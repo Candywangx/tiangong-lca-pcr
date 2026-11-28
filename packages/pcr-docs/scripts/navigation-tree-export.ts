@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash,randomBytes} from 'node:crypto';
-import {NAVIGATION_BINDING_FILE,NAVIGATION_PACK_LIMIT,NAVIGATION_ROWS_LIMIT,NAVIGATION_MANIFEST_LIMIT,PREFETCH_BUCKETS,PREFETCH_LIMIT,PREFETCH_NAME,navigationBucket,prefetchKey,prefetchRequestPath,treeRequestPath,readNavigationBinding,readNavigationManifest,readNavigationPack,verifyNavigationRow,type NavigationBinding,type NavigationManifest,type NavigationRow,type DecodedNavigationRow} from '../lib/navigation-trees.ts';
+import {encodeNavigationInline,verifyNavigationInline} from './navigation-inline-export.ts';
+import type {NavigationInlineArtifact} from '../lib/navigation-inline.ts';
+import {NAVIGATION_BINDING_FILE,NAVIGATION_INLINE_FILE,NAVIGATION_INLINE_FILE_LIMIT,NAVIGATION_PACK_LIMIT,NAVIGATION_ROWS_LIMIT,NAVIGATION_MANIFEST_LIMIT,PREFETCH_BUCKETS,PREFETCH_LIMIT,PREFETCH_NAME,navigationBucket,prefetchKey,prefetchRequestPath,treeRequestPath,readNavigationBinding,readNavigationManifest,readNavigationPack,verifyNavigationRow,type NavigationBinding,type NavigationManifest,type NavigationRow,type DecodedNavigationRow} from '../lib/navigation-trees.ts';
 const providerFile='generated/provider-runtime.json';
 const hash=(bytes:string|Uint8Array)=>createHash('sha256').update(bytes).digest('hex');
 const json=(value:unknown)=>Buffer.from(JSON.stringify(value)+'\n');
@@ -10,7 +12,7 @@ const route=(relative:string)=>'/'+relative.split('/').map(encodeURIComponent).j
 const navigationIndex=(relative:string)=>!['generated','_next'].includes(relative.split('/')[0]!)&&path.posix.basename(relative)==='index.txt';
 export interface NavigationInventoryFile {path:string;bytes:number;sha256?:string}
 export interface NavigationProbe {path:string;bytes:number;sha256:string}
-export interface NavigationWebProof {binding:NavigationProbe;manifest:NavigationProbe;packs:NavigationProbe[];samples:NavigationProbe[]}
+export interface NavigationWebProof {binding:NavigationProbe;manifest:NavigationProbe;packs:NavigationProbe[];samples:NavigationProbe[];inline?:NavigationProbe}
 export const NAVIGATION_SAMPLE_PATHS=['/__next._tree.txt','/en/docs/pcr/__next._tree.txt','/zh/docs/pcr/__next._tree.txt'] as const;
 const prefetchLocales=['/en/docs/','/zh/docs/'] as const;
 export interface NavigationPlan {added:{path:string;body:Buffer}[];removed:string[];provider:Buffer;binding:NavigationBinding;baseline:{path:string;identity:string;sha256:string}[]}
@@ -58,10 +60,10 @@ function selectPrefetch(files:readonly NavigationInventoryFile[],sourceCommit:st
 }
 export function planNavigationTrees(root:string,sourceCommit:string,files:readonly NavigationInventoryFile[],packPrefetch=false):NavigationPlan|undefined{
  if(!files.some(file=>file.path===providerFile))return;
- const providerBody=read(root,providerFile,1000000),provider:Record<string,unknown>=JSON.parse(providerBody.toString());if(provider.schemaVersion!==2&&provider.schemaVersion!==3)return;if(provider.schemaVersion===2&&Object.hasOwn(provider,'identityMoves')&&!Object.hasOwn(provider,'navigationBinding'))return;
+ const providerBody=read(root,providerFile,1000000),provider:Record<string,unknown>=JSON.parse(providerBody.toString());if(provider.schemaVersion!==2&&provider.schemaVersion!==3&&provider.schemaVersion!==4)return;if(provider.schemaVersion===2&&Object.hasOwn(provider,'identityMoves')&&!Object.hasOwn(provider,'navigationBinding'))return;
  const baseline:NavigationPlan['baseline']=[{path:providerFile,identity:identity(fs.lstatSync(path.join(root,providerFile))),sha256:hash(providerBody)}];
  assert.equal(provider.sourceCommit,sourceCommit);assert.equal(provider.navigationBinding,null,'Navigation preparation requires a fresh unbound profile');
- assert(!files.some(file=>file.path===NAVIGATION_BINDING_FILE||file.path.startsWith('generated/navigation/')),'Refusing existing navigation transport');
+ assert(!files.some(file=>file.path===NAVIGATION_BINDING_FILE||file.path===NAVIGATION_INLINE_FILE||file.path.startsWith('generated/navigation/')),'Refusing existing navigation transport');
  const trees=expectedTrees(files),actual=files.filter(file=>path.posix.basename(file.path)==='__next._tree.txt').map(file=>file.path).sort();assert.deepEqual(actual,trees,'Every route must have exactly one original tree payload');assert(trees.length>0);
  const prefetch=packPrefetch?selectPrefetch(files,sourceCommit):[];
  const prefetchKeys=[...new Set(prefetch.map(file=>prefetchKey(hash(route(file.path)))))].sort().join('');
@@ -81,6 +83,14 @@ export function planNavigationTrees(root:string,sourceCommit:string,files:readon
  const removedPaths=new Set(removed),contents=new Map(added.map(file=>[file.path,file.body]));
  const decoded=verifyNavigationInventory(contents,sourceCommit,[...files.filter(file=>!removedPaths.has(file.path)),...added.map(file=>({path:file.path,bytes:file.body.length,sha256:hash(file.body)}))]);
  for(const row of decoded.rows.values())assert(read(root,decodeURIComponent(row.path.slice(1)),NAVIGATION_PACK_LIMIT).equals(Buffer.from(row.body)),'Original navigation payload changed');
+ if(provider.schemaVersion===4){
+  assert.equal(provider.navigationInline,null,'Inline preparation requires a fresh unbound profile');
+  const artifact=encodeNavigationInline(decoded.rows,bindingBody),body=json(artifact);
+  assert(body.length<NAVIGATION_INLINE_FILE_LIMIT,'Inline navigation exceeds the existing static file bound');
+  added.push({path:NAVIGATION_INLINE_FILE,body});contents.set(NAVIGATION_INLINE_FILE,body);
+  verifyNavigationInventory(contents,sourceCommit,[...files.filter(file=>!removedPaths.has(file.path)),...added.map(file=>({path:file.path,bytes:file.body.length,sha256:hash(file.body)}))],true);
+  provider.navigationInline={path:NAVIGATION_INLINE_FILE,bytes:body.length,sha256:'sha256:'+hash(body)};
+ }
  provider.navigationBinding={path:NAVIGATION_BINDING_FILE,bytes:bindingBody.length,sha256:'sha256:'+hash(bindingBody)};
  return{added,removed,provider:json(provider),binding,baseline};
 }
@@ -97,7 +107,7 @@ export function applyNavigationPlan(root:string,plan:NavigationPlan):void{
   for(const file of plan.removed){unchanged(original.get(file)!);fs.unlinkSync(path.join(root,file));}
  }finally{fs.rmSync(temporary,{force:true});}
 }
-export function verifyNavigationInventory(contents:ReadonlyMap<string,Buffer>,sourceCommit:string,files:readonly NavigationInventoryFile[]):{binding:NavigationBinding;bindingFile:NavigationProbe;manifest:NavigationManifest;rows:Map<string,DecodedNavigationRow>}{
+export function verifyNavigationInventory(contents:ReadonlyMap<string,Buffer>,sourceCommit:string,files:readonly NavigationInventoryFile[],inlineRequired=false):{binding:NavigationBinding;bindingFile:NavigationProbe;manifest:NavigationManifest;rows:Map<string,DecodedNavigationRow>;inline?:NavigationProbe}{
  const bytes=contents.get(NAVIGATION_BINDING_FILE);assert(bytes&&bytes.length<=4096,'Missing or unbounded compiled navigation binding');const binding=readNavigationBinding(JSON.parse(bytes.toString('utf8')));assert.equal(binding.sourceCommit,sourceCommit);
  const manifestBytes=contents.get(binding.manifest.url.slice(1));assert(manifestBytes,'Missing navigation manifest');const manifest=readNavigationManifest(manifestBytes,binding,hash(manifestBytes));const rows=new Map<string,DecodedNavigationRow>();
  const required=new Set([NAVIGATION_BINDING_FILE,binding.manifest.url.slice(1),...manifest.packs.map(pack=>pack.url.slice(1))]);
@@ -114,12 +124,24 @@ export function verifyNavigationInventory(contents:ReadonlyMap<string,Buffer>,so
  }
  const actual=files.filter(file=>file.path===NAVIGATION_BINDING_FILE||file.path.startsWith('generated/navigation/'));assert.deepEqual(actual.map(file=>file.path).sort(),[...required].sort(),'Navigation artifact set differs');
  for(const file of actual){const body=contents.get(file.path);assert(body&&body.length===file.bytes);if(file.sha256)assert.equal(file.sha256.replace(/^sha256:/,''),hash(body));}
- return{binding,bindingFile:{path:'/'+NAVIGATION_BINDING_FILE,bytes:bytes.length,sha256:'sha256:'+hash(bytes)},manifest,rows};
+ const inlineBytes=contents.get(NAVIGATION_INLINE_FILE),inlineFile=files.find(file=>file.path===NAVIGATION_INLINE_FILE);
+ assert(Boolean(inlineBytes)===Boolean(inlineFile),'Inline navigation inventory differs');
+ assert(!inlineRequired||inlineBytes,'Missing required inline navigation');
+ let inline:NavigationProbe|undefined;
+ if(inlineBytes){
+  assert(inlineBytes.length<NAVIGATION_INLINE_FILE_LIMIT&&inlineFile&&inlineFile.bytes===inlineBytes.length,'Inline navigation file differs');
+  if(inlineFile.sha256)assert.equal(inlineFile.sha256.replace(/^sha256:/,''),hash(inlineBytes));
+  const artifact=JSON.parse(inlineBytes.toString('utf8')) as NavigationInlineArtifact;
+  assert(inlineBytes.equals(json(artifact)),'Noncanonical inline navigation artifact');
+  verifyNavigationInline(artifact,bytes,rows);
+  inline={path:'/'+NAVIGATION_INLINE_FILE,bytes:inlineBytes.length,sha256:'sha256:'+hash(inlineBytes)};
+ }
+ return{binding,bindingFile:{path:'/'+NAVIGATION_BINDING_FILE,bytes:bytes.length,sha256:'sha256:'+hash(bytes)},manifest,rows,...(inline?{inline}:{})};
 }
 /** The bounded list is declared before archive streaming; no trust in archive member order. */
 export function navigationProbeFiles(value:unknown):string[]{
  if(value===undefined)return[];
- assert(value&&typeof value==='object'&&!Array.isArray(value),'Invalid navigation web proof');const proof=value as Record<string,unknown>;assert.deepEqual(Object.keys(proof).sort(),['binding','manifest','packs','samples']);
+ assert(value&&typeof value==='object'&&!Array.isArray(value),'Invalid navigation web proof');const proof=value as Record<string,unknown>;assert.deepEqual(Object.keys(proof).sort(),['binding','manifest','packs','samples',...(Object.hasOwn(proof,'inline')?['inline']:[])].sort());
  function probe(value:unknown,expected:string|undefined,maximum:number):NavigationProbe{assert(value&&typeof value==='object'&&!Array.isArray(value));const p=value as Record<string,unknown>;assert.deepEqual(Object.keys(p).sort(),['bytes','path','sha256']);assert(typeof p.path==='string'&&typeof p.sha256==='string'&&/^sha256:[a-f0-9]{64}$/.test(p.sha256)&&typeof p.bytes==='number'&&Number.isSafeInteger(p.bytes)&&p.bytes>0&&p.bytes<=maximum);if(expected)assert.equal(p.path,expected);return{path:p.path,bytes:p.bytes,sha256:p.sha256};}
  const binding=probe(proof.binding,'/'+NAVIGATION_BINDING_FILE,4096),manifest=probe(proof.manifest,undefined,NAVIGATION_MANIFEST_LIMIT);assert.equal(manifest.path,'/generated/navigation/manifest-'+manifest.sha256.slice(7)+'.json');
  assert(Array.isArray(proof.samples));
@@ -132,7 +154,8 @@ export function navigationProbeFiles(value:unknown):string[]{
   const locale=prefetchLocales[i-NAVIGATION_SAMPLE_PATHS.length];
   if(locale)assert(sample.path.startsWith(locale)&&prefetchRequestPath(sample.path)===sample.path,'Invalid page prefetch representative');
  });
- return[binding.path,manifest.path,...packs.map(p=>p.path)].map(p=>p.slice(1));
+ const inline=Object.hasOwn(proof,'inline')?probe(proof.inline,'/'+NAVIGATION_INLINE_FILE,NAVIGATION_INLINE_FILE_LIMIT):undefined;
+ return[binding.path,manifest.path,...packs.map(p=>p.path),...(inline?[inline.path]:[])].map(p=>p.slice(1));
 }
 export function navigationWebProof(verified:ReturnType<typeof verifyNavigationInventory>):NavigationWebProof{
  const descriptor=(ref:{url:string;bytes:number;sha256:string}):NavigationProbe=>({path:ref.url,bytes:ref.bytes,sha256:'sha256:'+ref.sha256});
@@ -143,10 +166,10 @@ export function navigationWebProof(verified:ReturnType<typeof verifyNavigationIn
    const sample=urls.find(url=>url.startsWith(locale));assert(sample,'Missing page prefetch representative');samples.push(sample);
   }
  }
- const proof={binding:verified.bindingFile,manifest:descriptor(verified.binding.manifest),packs:verified.manifest.packs.map(descriptor),samples:samples.map(path=>{const row=verified.rows.get(path);assert(row,'Missing navigation representative');return{path,bytes:row.bytes,sha256:'sha256:'+row.sha256};})};navigationProbeFiles(proof);return proof;
+ const proof={binding:verified.bindingFile,manifest:descriptor(verified.binding.manifest),packs:verified.manifest.packs.map(descriptor),...(verified.inline?{inline:verified.inline}:{}),samples:samples.map(path=>{const row=verified.rows.get(path);assert(row,'Missing navigation representative');return{path,bytes:row.bytes,sha256:'sha256:'+row.sha256};})};navigationProbeFiles(proof);return proof;
 }
-export function verifyNavigationTrees(root:string,sourceCommit:string,required=false):ReturnType<typeof verifyNavigationInventory>|undefined{
+export function verifyNavigationTrees(root:string,sourceCommit:string,required=false,inlineRequired=false):ReturnType<typeof verifyNavigationInventory>|undefined{
  if(!fs.existsSync(path.join(root,NAVIGATION_BINDING_FILE))){assert(!required,'Missing compiled navigation binding');return;}
- const files=navigationFiles(root),contents=new Map<string,Buffer>();for(const file of files)if(file.path===NAVIGATION_BINDING_FILE||file.path.startsWith('generated/navigation/'))contents.set(file.path,read(root,file.path,NAVIGATION_PACK_LIMIT));
- return verifyNavigationInventory(contents,sourceCommit,files);
+ const files=navigationFiles(root),contents=new Map<string,Buffer>();for(const file of files)if(file.path===NAVIGATION_BINDING_FILE||file.path===NAVIGATION_INLINE_FILE||file.path.startsWith('generated/navigation/'))contents.set(file.path,read(root,file.path,file.path===NAVIGATION_INLINE_FILE?NAVIGATION_INLINE_FILE_LIMIT:NAVIGATION_PACK_LIMIT));
+ return verifyNavigationInventory(contents,sourceCommit,files,inlineRequired);
 }

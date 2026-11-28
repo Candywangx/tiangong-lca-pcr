@@ -8,9 +8,10 @@ import {Agent,createServer,request as httpRequest,type IncomingHttpHeaders} from
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {pathToFileURL} from 'node:url';
 import {gzipSync} from 'node:zlib';
-import {createProviderMiddleware} from '../../../middleware.ts';
+import {createProviderMiddleware,createInlineProviderMiddleware} from '../../../middleware.ts';
+import {encodeNavigationInline} from './navigation-inline-export.ts';
 import {prepareStaticRouteAliases} from './static-route-aliases.ts';
-import {PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS,providerRuntimeSourceRoot} from './provider-runtime.ts';
+import {PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS,INLINE_NAVIGATION_RUNTIME_PATHS,createProviderRuntime,providerRuntimeSourceRoot} from './provider-runtime.ts';
 import {verifyNavigationTrees,planNavigationTrees,applyNavigationPlan,navigationFiles,navigationWebProof,navigationProbeFiles} from './navigation-tree-export.ts';
 import {createNavigationHandler,readNavigationBody,readNavigationBinding,readNavigationManifest,readNavigationPack,verifyNavigationRow,treeRequestPath,PREFETCH_NAME,prefetchRequestPath} from '../lib/navigation-trees.ts';
 const hash=(bytes:string|Uint8Array)=>createHash('sha256').update(bytes).digest('hex');
@@ -31,23 +32,32 @@ function chunkStream(chunks:readonly unknown[]):ReadableStream<unknown>{
   else controller.enqueue(chunks[index++]);
  }});
 }
-async function providerFixture(){
+async function providerFixture(transport:'legacy'|'inline'='inline'){
  const f=fixture(),root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'provider-request-binding-')));
  const sourceRoot=providerRuntimeSourceRoot(import.meta.url),close=()=>fs.rmSync(root,{recursive:true,force:true});
  try{
-  for(const relative of [...PROVIDER_RUNTIME_PATHS,...NAVIGATION_RUNTIME_PATHS]){
+  for(const relative of [...PROVIDER_RUNTIME_PATHS,...NAVIGATION_RUNTIME_PATHS,...INLINE_NAVIGATION_RUNTIME_PATHS]){
    const target=path.join(root,relative);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(sourceRoot,relative),target);
   }
   const binding=path.join(root,'packages/pcr-docs/out/generated/navigation-binding.json');
-  fs.mkdirSync(path.dirname(binding),{recursive:true});fs.writeFileSync(binding,JSON.stringify(f.binding));
+  const bindingBytes=Buffer.from(JSON.stringify(f.binding)+'\n');
+  fs.mkdirSync(path.dirname(binding),{recursive:true});fs.writeFileSync(binding,bindingBytes);
+  const rows=readNavigationPack(f.pack,f.descriptor,source,hash(f.pack));
+  const artifact=encodeNavigationInline(new Map(rows.map(row=>[row.path,row])),bindingBytes),inlineBytes=Buffer.from(JSON.stringify(artifact)+'\n');
+  const profile=createProviderRuntime(root,source)!;
+  profile.navigationBinding={path:'generated/navigation-binding.json',bytes:bindingBytes.length,sha256:'sha256:'+hash(bindingBytes)};
+  profile.navigationInline={path:'generated/navigation-inline.json',bytes:inlineBytes.length,sha256:'sha256:'+hash(inlineBytes)};
+  fs.writeFileSync(path.join(root,'packages/pcr-docs/out/generated/navigation-inline.json'),inlineBytes);
+  fs.writeFileSync(path.join(root,'packages/pcr-docs/out/generated/provider-runtime.json'),JSON.stringify(profile));
   const provider:typeof import('../../../middleware.ts')=await import(pathToFileURL(path.join(root,'middleware.ts')).href);
-  const respond=(request:Request,fallback?:(request:Request)=>Response)=>provider.middleware({request,next(){if(fallback)return fallback(this.request);assert.fail('Unexpected static fallthrough');},rewrite(){assert.fail('Unexpected chapter rewrite');}});
+  const entry=transport==='legacy'?provider.createProviderMiddleware(f.binding):provider.middleware;
+  const respond=(request:Request,fallback?:(request:Request)=>Response)=>entry({request,next(){if(fallback)return fallback(this.request);assert.fail('Unexpected static fallthrough');},rewrite(){assert.fail('Unexpected chapter rewrite');}});
   const request=async(origin:string)=>{
    const response=await respond(new Request(origin+url));
    assert.equal(response.status,200);
    assert.deepEqual(Buffer.from(await response.arrayBuffer()),body);
   };
-  return{...f,request,respond,close};
+  return{...f,root,profile,artifact,request,respond,close};
  }catch(error){close();throw error;}
 }
 test('bounded navigation reads preserve Unicode across every string and binary boundary',async()=>{
@@ -127,8 +137,8 @@ test('cached provider middleware uses the active native fetch binding and retain
   assert.deepEqual(calls,[1,1,2,2],'A later request reuses the source-bound cached data');
  }finally{globalThis.fetch=originalFetch;}
 });
-test('real middleware snapshots request fetch before lazy binding and interleaved awaits',{timeout:10_000},async()=>{
- const f=await providerFixture(),originalFetch=globalThis.fetch,scope=new AsyncLocalStorage<number>(),calls:number[]=[];
+test('legacy provider snapshots request fetch across interleaved awaits',{timeout:10_000},async()=>{
+ const f=await providerFixture('legacy'),originalFetch=globalThis.fetch,scope=new AsyncLocalStorage<number>(),calls:number[]=[];
  let release=()=>{},started=()=>{},rejectFailure:(reason:unknown)=>void=()=>{};
  const gate=new Promise<void>(resolve=>{release=resolve;}),bothStarted=new Promise<void>(resolve=>{started=resolve;});
  const failed=new Promise<never>((_resolve,reject)=>{rejectFailure=reject;}),manifestOwners=new Set<number>();
@@ -150,8 +160,8 @@ test('real middleware snapshots request fetch before lazy binding and interleave
   assert.deepEqual(calls.sort(),[1,1,2,2]);
  }finally{release();await Promise.allSettled(pending);globalThis.fetch=originalFetch;f.close();}
 });
-test('real middleware coalesces request-owned pending work into authenticated shared data',{timeout:10_000},async()=>{
- const f=await providerFixture(),originalFetch=globalThis.fetch,scope=new AsyncLocalStorage<number>(),calls:number[]=[];
+test('legacy provider coalesces request-owned pending work into authenticated shared data',{timeout:10_000},async()=>{
+ const f=await providerFixture('legacy'),originalFetch=globalThis.fetch,scope=new AsyncLocalStorage<number>(),calls:number[]=[];
  let release=()=>{},started=()=>{};
  const gate=new Promise<void>(resolve=>{release=resolve;}),manifestStarted=new Promise<void>(resolve=>{started=resolve;});
  const pending:Promise<void>[]=[];
@@ -213,6 +223,38 @@ test('native HEAD egress retains representation metadata and keep-alive framing'
   const fallback=await f.respond(new Request(origin+'/en/docs/pcr/a/b/c/'+PREFETCH_NAME,{method:'HEAD'}),request=>{fallbackMethod=request.method;return new Response('fallback');});
   assert.equal(fallbackMethod,'HEAD');assert.equal(await fallback.text(),'fallback');assert.deepEqual(errors,[]);
  }finally{agent.destroy();server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));globalThis.fetch=originalFetch;f.close();}
+});
+test('v4 native entry serves concurrent requests with outbound fetch unavailable',async()=>{
+ const f=await providerFixture(),originalFetch=globalThis.fetch;
+ let calls=0;
+ try{
+  globalThis.fetch=async()=>{calls++;throw new Error('Outbound I/O is unavailable');};
+  await Promise.all(Array.from({length:24},(_,index)=>f.request('https://origin-'+index%3+'.test')));
+  assert.equal(calls,0);assert.deepEqual(f.calls,[]);
+ }finally{globalThis.fetch=originalFetch;f.close();}
+});
+test('v4 capability binds the complete companion and rejects a coherent substituted inventory',async()=>{
+ const f=await providerFixture();
+ try{
+  await assert.rejects(createInlineProviderMiddleware({...f.profile,schemaVersion:3},f.artifact));
+  await assert.rejects(createInlineProviderMiddleware({...f.profile,navigationInline:null},f.artifact));
+  const changedBody=Buffer.from('substituted original'),rows=readNavigationPack(f.pack,f.descriptor,source,hash(f.pack));
+  const changed=rows.map(row=>({...row,body:changedBody,bytes:changedBody.length,data:changedBody.toString('base64'),sha256:hash(changedBody)}));
+  const artifact=encodeNavigationInline(new Map(changed.map(row=>[row.path,row])),Buffer.from(f.artifact.originalBinding));
+  await assert.rejects(createInlineProviderMiddleware(f.profile,artifact),/differs from its v4 capability/);
+ }finally{f.close();}
+});
+test('v4 missing companion fails closed while unrelated routes retain their fallback',async()=>{
+ const f=await providerFixture(),originalFetch=globalThis.fetch;
+ try{
+  fs.unlinkSync(path.join(f.root,'packages/pcr-docs/out/generated/navigation-inline.json'));
+  globalThis.fetch=async()=>{assert.fail('Missing v4 data cannot select an outbound transport');};
+  const unknown=await f.respond(new Request('https://example.test/unknown'),()=>new Response('ordinary fallback'));
+  assert.equal(await unknown.text(),'ordinary fallback');
+  let fallback=false;
+  const known=await f.respond(new Request('https://example.test'+url),()=>{fallback=true;return new Response('invalid fallback');});
+  assert.equal(known.status,503);assert.equal(fallback,false);
+ }finally{globalThis.fetch=originalFetch;f.close();}
 });
 test('compiled binding restores original GET/HEAD/query bytes and leaves unknown routes alone',async()=>{
  const f=fixture(),handler=createNavigationHandler(f.binding,f.loader);

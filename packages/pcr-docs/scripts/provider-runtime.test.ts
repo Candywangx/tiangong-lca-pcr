@@ -4,7 +4,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { htmlAnchors, verifyPublishedChapterAnchors, providerRuntimeSourceRoot, createProviderRuntime, parseProviderRuntime, verifyProviderRuntimeSource, verifyProviderRuntimeExport, PROVIDER_RUNTIME_FILE, PROVIDER_RUNTIME_PATHS } from './provider-runtime.ts';
+import { htmlAnchors, verifyPublishedChapterAnchors, providerRuntimeSourceRoot, createProviderRuntime, parseProviderRuntime, verifyProviderRuntimeSource, verifyProviderRuntimeExport, verifyProviderRuntimeInventory, PROVIDER_RUNTIME_FILE, PROVIDER_RUNTIME_PATHS, NAVIGATION_RUNTIME_PATHS, INLINE_NAVIGATION_RUNTIME_PATHS } from './provider-runtime.ts';
+import {prepareStaticRouteAliases} from './static-route-aliases.ts';
+import {navigationFiles} from './navigation-tree-export.ts';
+import {createHash} from 'node:crypto';
 const source='a'.repeat(40);
 function fixture(){const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'pcr-provider-proof-')));const out=path.join(root,'out');fs.mkdirSync(out);return{root,out,cleanup:()=>fs.rmSync(root,{recursive:true,force:true})};}
 function write(root:string,file:string,value:string){const target=path.join(root,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,value);}
@@ -123,4 +126,33 @@ test('combined identity and navigation profile binds both capabilities with vers
  for(const key of ['navigationBinding','identityMoves'] as const){const changed=structuredClone(proof);delete changed[key];assert.throws(()=>parseProviderRuntime(changed,source));}
  const downgraded=structuredClone(proof);downgraded.schemaVersion=2;assert.throws(()=>parseProviderRuntime(downgraded,source));
  const closure=structuredClone(proof);closure.files.pop();assert.throws(()=>parseProviderRuntime(closure,source));
+}finally{f.cleanup();}});
+
+test('v4 source and export positively bind the complete inline companion',()=>{const f=fixture();try{
+ install(f.root);for(const file of [...NAVIGATION_RUNTIME_PATHS,...INLINE_NAVIGATION_RUNTIME_PATHS])write(f.root,file,'export {};\n');
+ const proof=createProviderRuntime(f.root,source)!;assert.equal(proof.schemaVersion,4);assert.equal(proof.files.length,6);
+ assert.equal(proof.navigationInline,null);verifyProviderRuntimeSource(f.root,proof,source);
+ write(f.out,PROVIDER_RUNTIME_FILE,JSON.stringify(proof));
+ for(const prefix of ['','en/docs/pcr/','zh/docs/pcr/']){
+  write(f.out,prefix+'index.txt','full '+prefix);write(f.out,prefix+'__next._full.txt','full '+prefix);write(f.out,prefix+'__next._tree.txt','tree '+prefix);
+ }
+ write(f.out,'en/docs/pcr/a/b/c/index.html','<h2 id="section">Target</h2>');
+ prepareStaticRouteAliases(f.out,source);
+ const qualified=verifyProviderRuntimeExport(f.out,source,proof)!;
+ assert.ok(qualified.navigationInline);assert.ok(qualified.navigationBinding);
+ const files=navigationFiles(f.out).map(file=>({...file,sha256:createHash('sha256').update(fs.readFileSync(path.join(f.out,file.path))).digest('hex')}));
+ verifyProviderRuntimeInventory(qualified,source,files);
+ assert.throws(()=>verifyProviderRuntimeInventory(qualified,source,files.filter(file=>file.path!==qualified.navigationInline!.path)),/inline/i);
+ const missing=structuredClone(qualified);delete missing.navigationInline;assert.throws(()=>parseProviderRuntime(missing,source));
+ const old=structuredClone(qualified);old.schemaVersion=2;delete old.navigationInline;old.files.pop();
+ write(f.out,PROVIDER_RUNTIME_FILE,JSON.stringify(old));assert.throws(()=>verifyProviderRuntimeExport(f.out,source),/Undeclared inline/);
+ write(f.out,PROVIDER_RUNTIME_FILE,JSON.stringify(qualified));
+ const data=path.join(f.out,qualified.navigationInline.path),original=fs.readFileSync(data);
+ const pretty=Buffer.from(JSON.stringify(JSON.parse(original.toString()),null,2)+'\n');
+ const formatted=structuredClone(qualified);formatted.navigationInline!.bytes=pretty.length;formatted.navigationInline!.sha256='sha256:'+createHash('sha256').update(pretty).digest('hex');
+ fs.writeFileSync(data,pretty);write(f.out,PROVIDER_RUNTIME_FILE,JSON.stringify(formatted));
+ assert.throws(()=>verifyProviderRuntimeExport(f.out,source),/Noncanonical inline/);
+ write(f.out,PROVIDER_RUNTIME_FILE,JSON.stringify(qualified));fs.writeFileSync(data,Buffer.concat([original,Buffer.from(' ')]));
+ assert.throws(()=>verifyProviderRuntimeExport(f.out,source));fs.writeFileSync(data,original);
+ fs.unlinkSync(data);assert.throws(()=>verifyProviderRuntimeExport(f.out,source));
 }finally{f.cleanup();}});

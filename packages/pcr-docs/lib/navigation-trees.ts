@@ -1,5 +1,7 @@
 /** Immutable, bounded transport for byte-exact Next navigation responses. No Node APIs. */
 export const NAVIGATION_BINDING_FILE='generated/navigation-binding.json';
+export const NAVIGATION_INLINE_FILE='generated/navigation-inline.json';
+export const NAVIGATION_INLINE_FILE_LIMIT=25_000_000;
 export const NAVIGATION_PACK_LIMIT=1_000_000;
 export const NAVIGATION_MANIFEST_LIMIT=16_384;
 export const NAVIGATION_ROWS_LIMIT=512;
