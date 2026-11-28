@@ -1,7 +1,7 @@
 ---
 lastReviewedAt: 2026-11-28
-lastReviewedCommit: 25689a458198d9606dc28d80b200806514ca93a0
-lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, bounded provider bytes, invocation-owned fetch and native HEAD egress metadata with coordinated package mirrors."
+lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
+lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
 title: Offline PCR distribution contract
 docType: contract
 scope: repo
@@ -331,6 +331,13 @@ use 120-minute limits, increased from 60 minutes, and are required in both quali
 The public product artifact output and publication guards remain unchanged. The publish job downloads
 the exact Actions artifact ID produced by that qualification and rechecks source
 identity after environment admission. Product publication is globally serialized.
+
+V4 web artifacts carry the declared `generated/navigation-inline.json` companion
+alongside the original navigation binding, manifest and packs. The product archive
+captures the complete companion under the ordinary static-data file bound. Sealing,
+tree verification and provider materialization check its canonical serialization,
+source/original-binding identity and exhaustive decoded equivalence before handoff.
+The provider profile binds its bytes/hash and source-owned runtime closure.
 
 ### Product identity and immutable artifacts
 

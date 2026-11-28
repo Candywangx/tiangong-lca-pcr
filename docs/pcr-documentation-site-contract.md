@@ -1,7 +1,7 @@
 ---
 lastReviewedAt: 2026-11-28
-lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, bounded provider bytes, invocation-owned fetch and native HEAD egress metadata with coordinated package mirrors."
-lastReviewedCommit: 25689a458198d9606dc28d80b200806514ca93a0
+lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
+lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
@@ -854,6 +854,33 @@ Reviewed published continuation URLs remain accessible through exact GET/HEAD mi
 `generated/provider-runtime.json` seals the exact middleware/import closure and routes to the product source. Export verification requires real target/default anchors, and the separate published-source anchor ledger requires every retained historical content anchor. Anchor checks use a dependency-free scanner for generated HTML below 25,000,000 UTF-8 bytes and at most 1,000 open elements: only first id attributes in the ordinary document tree count, with emitted character references decoded once. Quoted attribute text, comments, raw-text payloads, inert template content and foreign SVG/MathML descendants cannot supply chapter anchors. Unsupported malformed structure, declarative shadow templates or ambiguous character references fail closed; this scanner does not claim general browser error-recovery compatibility. The product archive and probe bind the proof. Provider import compares the actual regular source bytes before handoff and again before the atomic swap; a missing/substituted runtime fails. Historical immutable artifacts without this profile remain readable. Raw TypeScript export remains prohibited. New root middleware belongs to strict TypeScript and measured coverage inventories.
 
 Provider runtime profile version 3 binds identity restorations and packed navigation in the same source closure. It requires both `identityMoves` and `navigationBinding`, the original middleware files and both navigation runtime files. Readers retain version 1 and each historical version 2 profile. Capability checks use the declared fields, so an identity-only version 2 profile does not require packed navigation. Source verification normalizes only the export-bound navigation receipt, while retaining every identity move.
+
+Profile version 4 adds the source-owned inline runtime and a required `navigationInline`
+descriptor for `generated/navigation-inline.json`. Its source commit, original binding
+bytes/hash and whole companion bytes/hash are positively bound. The exporter retains
+the original binding, manifest and packs, verifies every original row, and encodes a
+digest-sorted index with independently authenticated delta blocks of at most 32 rows.
+Each block bounds its combined decoded canonical paths and bodies to 1,000,000 bytes.
+The complete companion uses canonical UTF-8 JSON followed by one newline.
+
+The sealer and importer independently reconstruct every companion row and compare
+the complete inventory, body bytes, hashes, buckets and index slots to the original
+verified transport. Archive capture and live probes include the companion descriptor.
+Missing, changed, noncanonical or undeclared v4 data fails qualification. Native and
+sealed serving use the same v4 factory, authenticate its whole-file capability and
+serve selected authenticated blocks from compiled literal data. Historical profile
+and v1/v2 packed-prefetch readers retain their explicit compatibility paths.
+
+The companion contributes one physical export file and is counted in navigation
+planning before capacity selection. Qualification applies the existing 20,000-file
+site limit and ordinary static-file bound. The original 4,096-byte binding,
+16,384-byte manifest, 1,000,000-byte pack and 512-row pack limits govern the retained
+source transport. Official provider compilation measures the complete function,
+including inline data and wrapper code, against its 5 MB code-package limit.
+
+Next compilation owns temporary literal slots for the binding, profile and companion.
+Cleanup compares each owned file identity and its null contents and preserves final
+replacements. V4 serving requires its positive capability and qualified companion.
 
 Navigation subrequests use serialized same-origin URLs and request identity encoding. The bounded reader accepts provider string, ArrayBuffer and ArrayBufferView chunks, counts UTF-8 bytes, preserves a split high surrogate across string chunks, and respects binary view offsets. Empty chunks retain pending text state. Unknown chunk types, byte-budget overflow, truncation and source/hash mismatches fail the request. Production acceptance verifies the original navigation URLs against the sealed response bytes.
 

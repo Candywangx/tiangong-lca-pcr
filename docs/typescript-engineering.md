@@ -22,8 +22,8 @@ checkPaths:
   - scripts/engineering/**
   - .github/workflows/**
 lastReviewedAt: 2026-11-28
-lastReviewedCommit: 25689a458198d9606dc28d80b200806514ca93a0
-lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, bounded provider bytes, invocation-owned fetch and native HEAD egress metadata with coordinated package mirrors."
+lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
+lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -374,6 +374,14 @@ The cached navigation transport receives a native fetch hook from each middlewar
 invocation. The entry captures that hook before lazy binding or asynchronous work.
 Interleaving regressions exercise separate request contexts, request-owned I/O and
 authenticated cache reuse.
+
+V4 provider serving imports a source-bound inline navigation companion. Export and
+import independently verify every retained original row and the complete encoded
+inventory. The native and sealed factories authenticate the v4 whole-file capability,
+then verify the index, selected block and response bytes. Cold block decoding is
+bounded to 32 rows and 1,000,000 combined decoded path/body bytes. The companion is
+an export derivative, and official function-size measurements include its compiled
+literal data together with runtime and wrapper code.
 
 ## YAML boundary
 
