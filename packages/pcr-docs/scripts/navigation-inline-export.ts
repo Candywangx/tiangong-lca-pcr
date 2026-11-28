@@ -2,16 +2,17 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {
- readNavigationBinding, navigationRequestPath, navigationBucket, type DecodedNavigationRow,
+ readNavigationBinding, navigationRequestPath, navigationBucket, PREFETCH_BUCKETS, type DecodedNavigationRow,
 } from '../lib/navigation-trees.ts';
 import {
  INLINE_BINDING_LIMIT, INLINE_BLOCK_LIMIT, INLINE_BLOCK_ROWS, INLINE_INDEX_LIMIT,
- readNavigationInlineBinding, readNavigationInlineIndex, type NavigationInlineArtifact, type NavigationInlineBinding,
+ readNavigationInlineArtifact, readNavigationInlineIndex, type NavigationInlineArtifact, type NavigationInlineBinding,
  type NavigationInlineIndex, type InlineEncodedRow, type InlineIndexEntry, type InlineBlockDescriptor,
 } from '../lib/navigation-inline.ts';
 
 const hash = (bytes: string | Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 const json = (value: unknown): string => JSON.stringify(value);
+const integer = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 function commonPrefix(left: ArrayLike<number> | string, right: ArrayLike<number> | string): number {
  let length = 0;
  while (length < left.length && length < right.length && left[length] === right[length]) length++;
@@ -54,15 +55,16 @@ export function encodeNavigationInline(expectedRows: ReadonlyMap<string, Decoded
   assert.equal(expectedRows.get(row.path), row, 'Duplicate or inconsistent original row identity');
   const body = Buffer.from(row.body);
   assert.equal(body.length, row.bytes); assert.equal(hash(body), row.sha256);
-  assert(body.length <= INLINE_BLOCK_LIMIT);
+  const expandedRowBytes = Buffer.byteLength(row.path) + body.length;
+  assert(expandedRowBytes <= INLINE_BLOCK_LIMIT);
   let encoded = encodeRow(row, previousPath, previousBody);
   let addedBytes = Buffer.byteLength(json(encoded)) + Number(current.length > 0);
-  if (current.length === INLINE_BLOCK_ROWS || expandedBytes + body.length > INLINE_BLOCK_LIMIT
+  if (current.length === INLINE_BLOCK_ROWS || expandedBytes + expandedRowBytes > INLINE_BLOCK_LIMIT
    || serializedBytes + addedBytes > INLINE_BLOCK_LIMIT) {
    flush(); encoded = encodeRow(row, previousPath, previousBody); addedBytes = Buffer.byteLength(json(encoded));
   }
   assert(serializedBytes + addedBytes <= INLINE_BLOCK_LIMIT, 'Inline row exceeds the original encoded pack limit');
-  current.push(encoded); currentPaths.push(row.path); expandedBytes += body.length; serializedBytes += addedBytes;
+  current.push(encoded); currentPaths.push(row.path); expandedBytes += expandedRowBytes; serializedBytes += addedBytes;
   previousPath = row.path; previousBody = body;
  }
  flush(); entries.sort(([left], [right]) => left < right ? -1 : 1);
@@ -83,9 +85,9 @@ export function encodeNavigationInline(expectedRows: ReadonlyMap<string, Decoded
 }
 
 /** Independent import/sealer implementation compares the complete decoded inventory to source bytes. */
-export function verifyNavigationInline(artifact: NavigationInlineArtifact, originalBindingBytes: Uint8Array,
+export function verifyNavigationInline(value: unknown, originalBindingBytes: Uint8Array,
  expectedRows: ReadonlyMap<string, DecodedNavigationRow>): void {
- const binding = readNavigationInlineBinding(artifact.binding);
+ const artifact = readNavigationInlineArtifact(value), binding = artifact.binding;
  assert.equal(binding.sourceBinding.bytes, originalBindingBytes.length);
  assert.equal(binding.sourceBinding.sha256, hash(originalBindingBytes));
  assert(Buffer.from(artifact.originalBinding).equals(Buffer.from(originalBindingBytes)));
@@ -103,16 +105,22 @@ export function verifyNavigationInline(artifact: NavigationInlineArtifact, origi
   const reference = index.blocks[blockId]!;
   assert.equal(Buffer.byteLength(raw), reference[0]); assert.equal(hash(raw), reference[1]);
   assert(reference[0] > 0 && reference[0] <= INLINE_BLOCK_LIMIT);
-  const rows = JSON.parse(raw) as InlineEncodedRow[];
+  const rows: unknown = JSON.parse(raw); assert(Array.isArray(rows));
   assert.equal(rows.length, reference[2]); assert(rows.length > 0 && rows.length <= INLINE_BLOCK_ROWS);
   let previousPath = '', previousBody = Buffer.alloc(0), expanded = 0;
   for (const [rowId, encoded] of rows.entries()) {
-   assert.equal(encoded.length, 8);
-   const [pathPrefix, pathSuffix, bodyPrefix, bodySuffix, data, bytes, sha256, bucket] = encoded;
-   for (const number of [pathPrefix, bodyPrefix, bodySuffix, bytes]) assert(Number.isSafeInteger(number) && number >= 0);
+   assert(Array.isArray(encoded) && encoded.length === 8);
+   const [pathPrefix, pathSuffix, bodyPrefix, bodySuffix, data, bytes, sha256, bucket] = encoded as unknown[];
+   assert(integer(pathPrefix) && integer(bodyPrefix) && integer(bodySuffix) && integer(bytes));
+   assert(typeof pathSuffix === 'string' && /^[\x21-\x7e]*$/.test(pathSuffix)
+    && typeof data === 'string' && typeof sha256 === 'string' && /^[a-f0-9]{64}$/.test(sha256)
+    && typeof bucket === 'string' && (/^[a-f0-9]$/.test(bucket) || (original.schemaVersion === 2
+     && /^p[a-f0-9]{2}$/.test(bucket) && Number.parseInt(bucket.slice(1), 16) < PREFETCH_BUCKETS)));
    assert(pathPrefix <= previousPath.length && bodyPrefix + bodySuffix <= previousBody.length);
    assert(bytes <= INLINE_BLOCK_LIMIT && bodyPrefix + bodySuffix <= bytes);
-   expanded += bytes; assert(expanded <= INLINE_BLOCK_LIMIT);
+   const pathBytes = pathPrefix + pathSuffix.length;
+   assert(bytes <= INLINE_BLOCK_LIMIT - expanded && pathBytes <= INLINE_BLOCK_LIMIT - expanded - bytes);
+   expanded += pathBytes + bytes;
    assert.equal(data.length, 4 * Math.ceil((bytes - bodyPrefix - bodySuffix) / 3));
    const pathname = previousPath.substring(0, pathPrefix) + pathSuffix;
    assert(pathname > previousPath); assert.equal(navigationRequestPath(pathname), pathname);

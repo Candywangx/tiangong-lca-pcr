@@ -42,7 +42,7 @@ function fixture(inputs: {path: string; body: Uint8Array}[], version: 1 | 2 = 1)
  return {artifact, rows, bindingBytes};
 }
 function request(path: string, method = 'GET', headers?: HeadersInit): Request {
- return new Request('https://example.test' + path, {method, headers});
+ return new Request('https://example.test' + path, {method, ...(headers === undefined ? {} : {headers})});
 }
 function rebindBlock(artifact: NavigationInlineArtifact, block: number): void {
  const index = JSON.parse(artifact.index) as NavigationInlineIndex, bytes = Buffer.from(artifact.blocks[block]!);
@@ -162,4 +162,48 @@ test('a selected response never hashes every row in its block', async () => {
   calls = 0; assert.equal((await handler(request(inputs[30]!.path)))?.status, 200);
   assert(calls <= 2, 'A warm block hashes only the selected path/body');
  } finally {crypto.subtle.digest = previousDigest;}
+});
+test('path prefix expansion shares the block allocation budget with bodies', async () => {
+ const common = 'long-'.repeat(8000);
+ const inputs = Array.from({length: 32}, (_, number) => ({path: tree(common + String(number).padStart(2, '0')), body: Buffer.from('x')}));
+ const f = fixture(inputs), index = JSON.parse(f.artifact.index) as NavigationInlineIndex;
+ assert(index.blocks.length > 1, 'Legal original rows split before repeated path prefixes expand beyond the block budget');
+ const handler = createInlineNavigationHandler(f.artifact);
+ for (const input of inputs) assert.equal((await handler(request(input.path)))?.status, 200);
+ const bad = structuredClone(f.artifact), combined: InlineEncodedRow[] = bad.blocks.flatMap(raw => JSON.parse(raw) as InlineEncodedRow[]);
+ const starts = index.blocks.map((_, block) => index.blocks.slice(0, block).reduce((total, reference) => total + reference[2], 0));
+ const raw = JSON.stringify(combined);
+ index.blocks = [[Buffer.byteLength(raw), hash(raw), combined.length, combined.reduce((total, row) => total + row[5], 0)]];
+ index.entries = index.entries.map(([pathHash, block, row]) => [pathHash, 0, starts[block]! + row]);
+ bad.blocks = [raw]; bad.index = JSON.stringify(index); bad.binding.index = {bytes: Buffer.byteLength(bad.index), sha256: hash(bad.index)};
+ assert.equal((await createInlineNavigationHandler(bad)(request(inputs[0]!.path)))?.status, 503);
+ assert.throws(() => verifyNavigationInline(bad, f.bindingBytes, f.rows));
+});
+test('a failed index authentication remains closed and can retry on the next request', async () => {
+ const path = tree('retry'), handler = createInlineNavigationHandler(fixture([{path, body: Buffer.from('ok')}]).artifact);
+ const previousDigest = crypto.subtle.digest.bind(crypto.subtle); let failurePending = true;
+ crypto.subtle.digest = async (...arguments_) => {
+  if (failurePending) {failurePending = false; throw new Error('Transient digest failure');}
+  return previousDigest(...arguments_);
+ };
+ try {
+  assert.equal((await handler(request(path)))?.status, 503);
+  assert.equal((await handler(request(path)))?.status, 200);
+ } finally {crypto.subtle.digest = previousDigest;}
+});
+test('independent import rejects extra fields and non-string transport fields', () => {
+ const f = fixture([{path: tree('types'), body: Buffer.from('x')}]);
+ const variants: unknown[] = [
+  {...f.artifact, unexpected: true}, {...f.artifact, originalBinding: Buffer.from(f.artifact.originalBinding)},
+  {...f.artifact, index: JSON.parse(f.artifact.index)}, {...f.artifact, blocks: [JSON.parse(f.artifact.blocks[0]!)]},
+ ];
+ for (const value of variants) {
+  assert.throws(() => createInlineNavigationHandler(value));
+  assert.throws(() => verifyNavigationInline(value, f.bindingBytes, f.rows));
+ }
+ for (const [field, value] of [[1, 42], [4, {type: 'Buffer', data: [120]}], [6, 42], [7, 1]] as const) {
+  const bad = structuredClone(f.artifact), rows = JSON.parse(bad.blocks[0]!) as unknown[][];
+  rows[0]![field] = value; bad.blocks[0] = JSON.stringify(rows); rebindBlock(bad, 0);
+  assert.throws(() => verifyNavigationInline(bad, f.bindingBytes, f.rows));
+ }
 });

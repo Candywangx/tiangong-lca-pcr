@@ -26,6 +26,7 @@ export interface NavigationInlineArtifact {
  index: string;
  blocks: string[];
 }
+/** Expanded bytes include every decoded canonical path and response body. */
 export type InlineBlockDescriptor = [bytes: number, sha256: string, rows: number, expandedBytes: number];
 export type InlineIndexEntry = [pathSha256: string, block: number, row: number];
 export interface NavigationInlineIndex {
@@ -78,6 +79,20 @@ export function readNavigationInlineBinding(value: unknown): NavigationInlineBin
   sourceBinding: descriptor(record.sourceBinding, INLINE_BINDING_LIMIT),
   index: descriptor(record.index, INLINE_INDEX_LIMIT),
  };
+}
+/** Shared shape gate prevents offline import accepting values the live constructor rejects. */
+export function readNavigationInlineArtifact(value: unknown): NavigationInlineArtifact {
+ const artifact = object(value);
+ exactFields(artifact, ['binding', 'originalBinding', 'index', 'blocks']);
+ const binding = readNavigationInlineBinding(artifact.binding);
+ requireValid(typeof artifact.originalBinding === 'string' && artifact.originalBinding.length <= INLINE_BINDING_LIMIT
+  && typeof artifact.index === 'string' && artifact.index.length <= INLINE_INDEX_LIMIT
+  && Array.isArray(artifact.blocks) && artifact.blocks.length > 0
+  && artifact.blocks.length <= 16 * NAVIGATION_ROWS_LIMIT + PREFETCH_LIMIT);
+ const blocks = artifact.blocks.map(raw => {
+  requireValid(typeof raw === 'string' && raw.length > 0 && raw.length <= INLINE_BLOCK_LIMIT); return raw;
+ });
+ return {binding, originalBinding: artifact.originalBinding, index: artifact.index, blocks};
 }
 function boundedText(value: unknown, expected: InlineDescriptor): Uint8Array {
  requireValid(typeof value === 'string' && value.length <= expected.bytes);
@@ -136,14 +151,18 @@ export function decodeNavigationInlineBlock(value: unknown, reference: InlineBlo
  for (const raw of value) {
   requireValid(Array.isArray(raw) && raw.length === 8);
   const [pathPrefix, pathSuffix, bodyPrefix, bodySuffix, data, bytes, sha256, bucket] = raw;
-  requireValid(integer(pathPrefix) && pathPrefix <= previousPath.length && typeof pathSuffix === 'string');
+  requireValid(integer(pathPrefix) && pathPrefix <= previousPath.length && typeof pathSuffix === 'string'
+   && /^[\x21-\x7e]*$/.test(pathSuffix) && integer(bytes) && bytes <= INLINE_BLOCK_LIMIT - expanded);
+  // Canonical URL paths are ASCII. Check prefix expansion before allocating the joined path.
+  const pathBytes = pathPrefix + pathSuffix.length;
+  requireValid(pathBytes <= INLINE_BLOCK_LIMIT - expanded - bytes);
   const path = previousPath.slice(0, pathPrefix) + pathSuffix;
   requireValid(navigationRequestPath(path) === path && path > previousPath
    && integer(bodyPrefix) && integer(bodySuffix) && bodyPrefix + bodySuffix <= previousBody.length
    && integer(bytes) && bytes <= INLINE_BLOCK_LIMIT && bodyPrefix + bodySuffix <= bytes
    && typeof data === 'string' && data.length === 4 * Math.ceil((bytes - bodyPrefix - bodySuffix) / 3)
    && base64Pattern.test(data) && digest(sha256) && validBucket(bucket, original));
-  expanded += bytes; requireValid(expanded <= INLINE_BLOCK_LIMIT);
+  expanded += pathBytes + bytes;
   const middle = atob(data);
   requireValid(btoa(middle) === data && bodyPrefix + middle.length + bodySuffix === bytes);
   const body = new Uint8Array(bytes);
@@ -166,24 +185,20 @@ function findEntry(entries: readonly InlineIndexEntry[], pathDigest: string): In
 interface AuthenticatedIndex { index: NavigationInlineIndex; original: NavigationBinding; prefetchKeys: Set<string> }
 /** The generated module is authenticated from its compact immutable binding. It performs no I/O. */
 export function createInlineNavigationHandler(value: unknown): (request: Request) => Promise<Response | undefined> {
- const artifact = object(value);
- exactFields(artifact, ['binding', 'originalBinding', 'index', 'blocks']);
- const binding = readNavigationInlineBinding(artifact.binding);
- requireValid(Array.isArray(artifact.blocks) && artifact.blocks.length > 0
-  && artifact.blocks.length <= 16 * NAVIGATION_ROWS_LIMIT + PREFETCH_LIMIT);
+ const artifact = readNavigationInlineArtifact(value), binding = artifact.binding;
  const blockTexts = artifact.blocks;
  let indexPromise: Promise<AuthenticatedIndex> | undefined;
  const cache = new Map<number, InlineDecodedRow[]>(), pending = new Map<number, Promise<InlineDecodedRow[]>>();
  const authenticateIndex = (): Promise<AuthenticatedIndex> => indexPromise ??= (async () => {
   const sourceBytes = boundedText(artifact.originalBinding, binding.sourceBinding);
   requireValid(await navigationDigest(sourceBytes) === binding.sourceBinding.sha256);
-  const original = readNavigationBinding(JSON.parse(artifact.originalBinding as string));
+  const original = readNavigationBinding(JSON.parse(artifact.originalBinding));
   requireValid(original.sourceCommit === binding.sourceCommit);
   const indexBytes = boundedText(artifact.index, binding.index);
   requireValid(await navigationDigest(indexBytes) === binding.index.sha256);
-  const index = readNavigationInlineIndex(JSON.parse(artifact.index as string), binding, original, blockTexts.length);
+  const index = readNavigationInlineIndex(JSON.parse(artifact.index), binding, original, blockTexts.length);
   return {index, original, prefetchKeys: new Set(original.schemaVersion === 2 ? original.prefetchKeys.match(/.{6}/g) : [])};
- })();
+ })().catch(error => {indexPromise = undefined; throw error;});
  const authenticateBlock = async (state: AuthenticatedIndex, block: number): Promise<InlineDecodedRow[]> => {
   for (;;) {
    const ready = cache.get(block); if (ready) return ready;
