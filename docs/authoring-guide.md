@@ -25,8 +25,8 @@ checkPaths:
   - library/pcrs/**
   - library/modules/**
 lastReviewedAt: 2026-11-28
-lastReviewedCommit: a292457a5d5e91943da74122293ed4b958c0331f
-lastReviewedNote: "PCR #201 reviewed the coordinated 0.4.13 version and its three package mirrors for the combined methodology library, immutable release workflow and production website."
+lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
+lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
 ---
 
 # Authoring Guide

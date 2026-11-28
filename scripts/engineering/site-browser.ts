@@ -1,4 +1,5 @@
-import {createProviderMiddleware} from '../../middleware.ts';
+import {NAVIGATION_INLINE_FILE} from '../../packages/pcr-docs/lib/navigation-trees.ts';
+import {createProviderMiddleware,createInlineProviderMiddleware} from '../../middleware.ts';
 import {NAVIGATION_BINDING_FILE,PREFETCH_NAME,prefetchRequestPath} from '../../packages/pcr-docs/lib/navigation-trees.ts';
 import {navigationWebProof,verifyNavigationTrees,type NavigationProbe} from '../../packages/pcr-docs/scripts/navigation-tree-export.ts';
 import {verifyProviderRuntimeExport,verifyProviderRuntimeSource,providerRuntimeSourceRoot,type ProviderRuntime} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
@@ -93,7 +94,9 @@ export async function withSiteExportServer<T>(root:string,callback:(origin:strin
  const providerIdentity=readIdentityJson(canonical,'generated/version.json');assert.ok(object(providerIdentity)&&typeof providerIdentity.sourceCommit==='string');
  const providerRuntime=verifyProviderRuntimeExport(canonical,providerIdentity.sourceCommit);
  if(providerRuntime)verifyProviderRuntimeSource(providerRuntimeSourceRoot(import.meta.url),providerRuntime,providerIdentity.sourceCommit);
- const providerMiddleware=createProviderMiddleware(providerRuntime!==undefined&&Object.hasOwn(providerRuntime,'navigationBinding')?readIdentityJson(canonical,NAVIGATION_BINDING_FILE):undefined);
+ const providerMiddleware=providerRuntime?.schemaVersion===4
+  ?await createInlineProviderMiddleware(providerRuntime,readIdentityJson(canonical,NAVIGATION_INLINE_FILE))
+  :createProviderMiddleware(providerRuntime!==undefined&&Object.hasOwn(providerRuntime,'navigationBinding')?readIdentityJson(canonical,NAVIGATION_BINDING_FILE):undefined);
  const server=createServer(async(request,response)=>{try{
   const raw=(request.url??'/').split('?')[0]!;const decoded=decodeURIComponent(raw);
   if(!decoded.startsWith('/')||decoded.includes('\\')||decoded.includes('\0')||decoded.split('/').some(segment=>segment==='.'||segment==='..')||/%(?:2f|5c)/iu.test(raw)){response.writeHead(403);response.end('Forbidden');return;}

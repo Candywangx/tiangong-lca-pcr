@@ -386,7 +386,7 @@ export async function verifyLiveWebsite({ origin, identity, counts, probes, fetc
   if(probes.navigation!==undefined){
     navigationProbeFiles(probes.navigation);
     const navigation=probes.navigation as NavigationWebProof;
-    for(const descriptor of [navigation.binding,navigation.manifest,...navigation.packs]){
+    for(const descriptor of [navigation.binding,navigation.manifest,...navigation.packs,...(navigation.inline?[navigation.inline]:[])]){
       const bytes=await request(descriptor.path,{limit:descriptor.bytes,fresh:true,mediaType:'application/json'});
       if(!bytes||bytes.length!==descriptor.bytes||sha256(bytes)!==descriptor.sha256)fail('PCR_WEB_NAVIGATION_HASH','Navigation transport differs from sealed bytes.');
     }
