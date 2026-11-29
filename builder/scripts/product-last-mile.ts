@@ -60,7 +60,7 @@ export function buildLastMileWorker(root: string, input: LastMileWorkerInput, ou
   });
   const kernel = stripTypeScriptTypes(sources[0]!.source, {mode: 'strip'});
   let wrapper = stripTypeScriptTypes(sources[1]!.source, {mode: 'strip'});
-  const importLine = "import {createRawLastMileKernel} from './raw-last-mile.ts';";
+  const importLine = "import {createRawLastMileKernel, RAW_LAST_MILE_HOP_HEADER} from './raw-last-mile.ts';";
   requireThat(!/^\s*import\s/mu.test(kernel) && wrapper.split(importLine).length === 2);
   wrapper = wrapper.replace(importLine, ''); requireThat(!/^\s*import\s/mu.test(wrapper));
   const entry = `\nconst releasePins=${JSON.stringify(config)};\nconst handleLastMile=createCloudflareRouteLastMile(releasePins);\nexport default {async fetch(request){\n const nativeRouteFetch=fetch;\n const url=new URL(request.url);\n if(url.hostname!==RAW_LAST_MILE_HOST)return new Response(null,{status:404,headers:{'cache-control':'no-store'}});\n return (await handleLastMile(request,nativeRouteFetch))??nativeRouteFetch(request);\n}};\n`;
@@ -79,7 +79,7 @@ export function buildLastMileWorker(root: string, input: LastMileWorkerInput, ou
       releaseInputs: input.pins.map(({originalFile: _original, rawManifestFile: _raw, ...proof}) => proof),
       separateApprovalRequired: {operation: 'Enable proxy on the existing DNS CNAME record', name: RAW_LAST_MILE_HOST, type: 'CNAME', currentTargetMustEqual: input.expectedCname,
         proposed: {proxied: true}, preserve: ['record id', 'zone/account', 'name', 'type', 'content/target', 'TTL'], scope: 'All hostname traffic crosses Cloudflare; only Worker execution is path-scoped', authorized: false},
-      preflight: ['Re-read exact account/zone/DNS record and routing conflicts', 'Verify active edge certificate and Full(strict) origin TLS without Host/SNI override',
+      preflight: ['Re-read exact account/zone/DNS record, Worker-name ownership and routing conflicts', 'Verify active edge certificate and Full(strict) origin TLS without Host/SNI override',
         'Check Cloudflare accepts this exact third-party CNAME and Makers domain/certificate remains active behind proxy', 'Confirm workers.dev and preview URLs disabled before route activation', 'Retain prior route/proxy settings and owner-approved rollback'],
       acceptance: ['Full actual cold GET and bodyless same-socket HEAD metadata on current and candidate pins', 'Identity and ordinary browser Accept-Encoding', '4-byte, suffix, huge64-bit bounds, If-Range, ETag/modified-since, auth/redirect/corrupt-source negatives', 'Current/historical en/zh reading, native v4 exact bytes/no-fetch and absence of resource failures', 'Stable channel remains held until exact production proof'],
       rollback: ['Remove/revert only the reviewed exact route', 'Restore exact prior existing-record proxy setting if it was changed', 'Keep the recorded qualified stable release if candidate strict acceptance fails', 'Never repoint CNAME target or expose a workers.dev hostname']};

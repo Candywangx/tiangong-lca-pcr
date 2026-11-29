@@ -98,3 +98,12 @@ test('bounded current/candidate pins select only complete approved bytes during 
   assert.throws(()=>createRawLastMileKernel({schemaVersion:1,bindings:[f.binding,nextPin,f.binding]}));
   assert.throws(()=>createRawLastMileKernel({schemaVersion:1,bindings:[f.binding,f.binding]}));
 });
+test('Cloudflare wrapper uses authenticated runtime original Accept-Encoding rather than its normalized header',async()=>{
+ const f=fixture(),wrapper=createCloudflareRouteLastMile(f.binding),request=f.request('HEAD',{'accept-encoding':'gzip, br'});
+ Object.defineProperty(request,'cf',{value:{clientAcceptEncoding:'br, identity;q=0'}});
+ assert.equal((await wrapper(request,(async(input,init)=>f.origin.get(String(input),init)) as typeof fetch))?.status,406);assert.equal(f.calls.length,0);
+ const allowed=f.request('HEAD',{'accept-encoding':'gzip, br'});Object.defineProperty(allowed,'cf',{value:{clientAcceptEncoding:'identity'}});
+ const pending=wrapper(allowed,(async(input,init)=>f.origin.get(String(input),init)) as typeof fetch);
+ Object.defineProperty(allowed,'headers',{get(){throw Error('Expired native headers');}});
+ const result=(await pending)!;assert.equal(result.status,200);assert.deepEqual(Buffer.from(await result.arrayBuffer()),f.bytes);assert.equal(f.calls.length,1);
+});
