@@ -524,7 +524,7 @@ async function generate() {
       modified,
       tracked,
       pcrs,
-      ...(providerProof?.schemaVersion === 4 ? {readingAliases: providerProof.routes} : {}),
+      ...((providerProof?.schemaVersion === 4 || providerProof?.schemaVersion === 5) ? {readingAliases: providerProof.routes} : {}),
       onEntry(number, entry) {
         for (const binding of entry.sourceBindings) {
           const prior = sourceFiles.get(binding.relative);

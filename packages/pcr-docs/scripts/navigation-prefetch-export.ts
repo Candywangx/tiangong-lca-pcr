@@ -7,21 +7,20 @@ import {PREFETCH_FRAME_ROWS, PREFETCH_ORIGINALS_FILE, decodePrefetchFrame, readP
  type PrefetchOriginalInventory, type PrefetchFrames, type PrefetchFrameDescriptor, type PrefetchEntry} from '../lib/navigation-prefetch.ts';
 const hash = (value: string | Uint8Array): string => createHash('sha256').update(value).digest('hex');
 const json = (value: unknown): Buffer => Buffer.from(JSON.stringify(value) + '\n');
-export interface CapturedPrefetchOriginals {inventory: PrefetchOriginalInventory; bytes: Buffer; bodies: ReadonlyMap<string, Buffer>}
+export interface CapturedPrefetchOriginals {inventory: PrefetchOriginalInventory; bytes: Buffer; readOriginal: (path: string) => Buffer}
 /** The caller reads regular files with no-follow and binds the returned bytes into its CAS baseline. */
 export function capturePrefetchOriginals(sourceCommit: string, expectedPaths: readonly string[],
  readOriginal: (url: string) => Buffer): CapturedPrefetchOriginals {
  assert(new Set(expectedPaths).size === expectedPaths.length);
- const bodies = new Map<string, Buffer>();
  const rows = [...expectedPaths].sort().map(url => {
-  assert.equal(prefetchRequestPath(url), url); const body = Buffer.from(readOriginal(url)); bodies.set(url, body);
+  assert.equal(prefetchRequestPath(url), url); const body = readOriginal(url);
   return [url, body.length, hash(body)];
  });
  const inventory = readPrefetchOriginals({schemaVersion: 1, sourceCommit, rows});
- return {inventory, bytes: json(inventory), bodies};
+ return {inventory, bytes: json(inventory), readOriginal};
 }
 function frame(rows: readonly {path: string; body: Buffer; sha256: string}[]): Buffer {
- const metadata = json(rows.map(row => [row.path, row.body.length, row.sha256]));
+ const metadata = json(rows.map(row => [row.path, row.body.length, row.sha256, navigationBucket(row.path, hash(row.path))]));
  const prefix = Buffer.alloc(4); prefix.writeUInt32LE(metadata.length);
  return Buffer.concat([prefix, metadata, ...rows.map(row => row.body)]);
 }
@@ -37,8 +36,7 @@ export function selectPrefetchOriginals(capture: CapturedPrefetchOriginals, requ
   const current = buckets.get(bucket) ?? {bytes: json({schemaVersion: 2, sourceCommit: capture.inventory.sourceCommit, bucket, rows: []}).length, rows: 0};
   const nextBytes = current.bytes + json({path, bytes, sha256, data: ''}).length - 1 + 4 * Math.ceil(bytes / 3) + Number(current.rows > 0);
   if (nextBytes > NAVIGATION_PACK_LIMIT || current.rows >= NAVIGATION_ROWS_LIMIT) continue;
-  const body = capture.bodies.get(path); assert(body && body.length === bytes && hash(body) === sha256, 'Captured original changed');
-  if (frame([{path, body, sha256}]).length > NAVIGATION_PACK_LIMIT || path.length + bytes > NAVIGATION_PACK_LIMIT) continue;
+  if (4 + json([[path, bytes, sha256, bucket]]).length + bytes > NAVIGATION_PACK_LIMIT || path.length + bytes > NAVIGATION_PACK_LIMIT) continue;
   buckets.set(bucket, {bytes: nextBytes, rows: current.rows + 1}); selected.push(path);
   if (selected.length === requiredRows) break;
  }
@@ -60,7 +58,7 @@ export function encodePrefetchFrames(capture: CapturedPrefetchOriginals, selecte
   blocks.push(compressed.toString('base64')); current = [];
  };
  for (const path of [...selected].sort()) {
-  const original = originals.get(path), saved = capture.bodies.get(path); assert(original && saved);
+  const original = originals.get(path), saved = capture.readOriginal(path); assert(original && saved);
   assert.equal(saved.length, original[1]); assert.equal(hash(saved), original[2]);
   const row = {path, body: Buffer.from(saved), sha256: original[2]}, proposed = [...current, row];
   if (current.length && (proposed.length > PREFETCH_FRAME_ROWS || expanded(proposed) > NAVIGATION_PACK_LIMIT || frame(proposed).length > NAVIGATION_PACK_LIMIT)) flush();
@@ -69,7 +67,8 @@ export function encodePrefetchFrames(capture: CapturedPrefetchOriginals, selecte
  entries.sort(([a], [b]) => a < b ? -1 : 1);
  const artifact = readPrefetchFrames({schemaVersion: 1, sourceCommit: capture.inventory.sourceCommit, encoding: 'br-frame-v1',
   originals: {bytes: capture.bytes.length, sha256: hash(capture.bytes)}, index: {rows: selected.length, blocks: references, entries}, blocks}, capture.inventory.sourceCommit);
- verifyPrefetchFrames(artifact, capture.bytes, capture.inventory.sourceCommit, new Map(selected.map(path => [path, capture.bodies.get(path)!])));
+ const decoded = verifyPrefetchFrames(artifact, capture.bytes, capture.inventory.sourceCommit);
+ for (const [path, body] of decoded) assert(body.equals(capture.readOriginal(path)), 'PAGE differs from pre-mutation original');
  return artifact;
 }
 /** Import never trusts codec-provided row hashes as proof of the original exporter bytes. */
@@ -88,6 +87,7 @@ export function verifyPrefetchFrames(value: unknown, inventoryBytes: Uint8Array,
   for (const [position, row] of decodePrefetchFrame(raw, reference).entries()) {
    const original = originals.get(row.path); assert(original && !decoded.has(row.path));
    assert.equal(row.body.length, original[1]); assert.equal(row.sha256, original[2]); assert.equal(hash(row.body), original[2]);
+   assert.equal(row.bucket, navigationBucket(row.path, hash(row.path)));
    assert(artifact.index.entries.some(entry => entry[0] === hash(row.path) && entry[1] === block && entry[2] === position), 'PAGE index slot differs');
    if (expectedSelected) {const expected = expectedSelected.get(row.path); assert(expected && Buffer.from(expected).equals(Buffer.from(row.body)), 'PAGE payload differs from captured original');}
    decoded.set(row.path, Buffer.from(row.body));

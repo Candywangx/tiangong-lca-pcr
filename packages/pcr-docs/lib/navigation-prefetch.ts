@@ -1,5 +1,5 @@
 /** Bounded opaque PAGE frames. The provider binds the complete canonical companion. */
-import {navigationDigest, navigationBucket, prefetchRequestPath, PREFETCH_LIMIT, NAVIGATION_PACK_LIMIT, NAVIGATION_INLINE_FILE_LIMIT} from './navigation-trees.ts';
+import {navigationDigest, navigationBucket, prefetchRequestPath, readNavigationBinding, PREFETCH_LIMIT, PREFETCH_BUCKETS, NAVIGATION_PACK_LIMIT, NAVIGATION_INLINE_FILE_LIMIT} from './navigation-trees.ts';
 import {NavigationBlockStore, readNavigationInlineArtifact, type NavigationInlineArtifact, type InlineDecodedRow, type InlineDescriptor} from './navigation-inline.ts';
 
 export const PREFETCH_ORIGINALS_FILE = 'generated/navigation-prefetch-originals.json';
@@ -78,6 +78,8 @@ export function readPrefetchFrames(value: unknown, sourceCommit: string): Prefet
 export function readNavigationInlineV5(value: unknown): NavigationInlineV5 {
  const artifact = record(value); exact(artifact, ['schemaVersion', 'tree', 'prefetch']); valid(artifact.schemaVersion === 5);
  const tree = readNavigationInlineArtifact(artifact.tree);
+ // v5 adds PAGE membership separately; historical mixed v2 inputs use the unchanged v4 factory.
+ valid(readNavigationBinding(JSON.parse(tree.originalBinding)).schemaVersion === 1);
  return {schemaVersion: 5, tree, prefetch: artifact.prefetch === null ? null : readPrefetchFrames(artifact.prefetch, tree.binding.sourceCommit)};
 }
 export type DecodePrefetchFrame = (compressed: Uint8Array, expectedBytes: number) => Promise<Uint8Array>;
@@ -85,7 +87,7 @@ export type DecodePrefetchFrame = (compressed: Uint8Array, expectedBytes: number
 export async function decodePrefetchBrotli(compressed: Uint8Array, expectedBytes: number): Promise<Uint8Array> {
  valid(integer(expectedBytes) && expectedBytes > 0 && expectedBytes <= NAVIGATION_PACK_LIMIT
   && compressed.length > 0 && compressed.length <= NAVIGATION_PACK_LIMIT);
- const transform = new DecompressionStream('brotli' as CompressionFormat);
+ const transform = new DecompressionStream('brotli' as ConstructorParameters<typeof DecompressionStream>[0]);
  const reader = transform.readable.getReader(), writer = transform.writable.getWriter();
  const output = new Uint8Array(expectedBytes); let offset = 0;
  const writing = (async () => {await writer.write(new Uint8Array(compressed).buffer); await writer.close();})();
@@ -112,12 +114,13 @@ export function decodePrefetchFrame(raw: Uint8Array, reference: PrefetchFrameDes
   && decoder.decode(header) === JSON.stringify(metadata) + '\n' && Array.isArray(metadata) && metadata.length === reference[4]);
  let offset = 4 + headerBytes, expanded = 0, previous = ''; const rows: InlineDecodedRow[] = [];
  for (const item of metadata) {
-  valid(Array.isArray(item) && item.length === 3); const [path, bytes, sha256] = item;
+  valid(Array.isArray(item) && item.length === 4); const [path, bytes, sha256, bucket] = item;
   valid(typeof path === 'string' && prefetchRequestPath(path) === path && path > previous
-   && integer(bytes) && bytes <= raw.length - offset && digest(sha256));
+   && integer(bytes) && bytes <= raw.length - offset && digest(sha256)
+   && typeof bucket === 'string' && /^p[a-f0-9]{2}$/.test(bucket) && Number.parseInt(bucket.slice(1), 16) < PREFETCH_BUCKETS);
   valid(path.length <= NAVIGATION_PACK_LIMIT - expanded - bytes);
   expanded += path.length + bytes;
-  rows.push({path, sha256, bucket: '', body: new Uint8Array(raw.subarray(offset, offset + bytes))});
+  rows.push({path, sha256, bucket, body: new Uint8Array(raw.subarray(offset, offset + bytes))});
   offset += bytes; previous = path;
  }
  valid(offset === raw.length && expanded === reference[5]); return rows;
@@ -139,14 +142,7 @@ export function createPrefetchFramesHandler(artifact: PrefetchFrames, store: Nav
     const compressed = Uint8Array.from(binary, character => character.charCodeAt(0));
     valid(await navigationDigest(compressed) === reference[1]); const raw = await decode(compressed, reference[2]);
     valid(raw.length === reference[2] && await navigationDigest(raw) === reference[3]);
-    const decoded = decodePrefetchFrame(raw, reference);
-    // Every metadata row is independently owned by its full path digest/index slot.
-    for (let row = 0; row < decoded.length; row++) {
-     const item = decoded[row]!, pathDigest = await navigationDigest(encoder.encode(item.path));
-     valid(entries.some(candidate => candidate[0] === pathDigest && candidate[1] === entry[1] && candidate[2] === row));
-     item.bucket = navigationBucket(item.path, pathDigest);
-    }
-    return decoded;
+    return decodePrefetchFrame(raw, reference);
    });
    const row = rows[entry[2]]!;
    valid(row.path === path && row.bucket === navigationBucket(path, sha256) && await navigationDigest(row.body) === row.sha256);

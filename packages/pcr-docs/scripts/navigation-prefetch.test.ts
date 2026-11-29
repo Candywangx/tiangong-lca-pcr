@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {createInlineProviderMiddleware} from '../../../middleware.ts';
+import {navigationFiles, planNavigationTrees, applyNavigationPlan, verifyNavigationTrees, navigationWebProof, navigationProbeFiles} from './navigation-tree-export.ts';
 import {NavigationBlockStore} from '../lib/navigation-inline.ts';
 import {createPrefetchFramesHandler, decodePrefetchBrotli, readNavigationInlineV5, readPrefetchOriginals} from '../lib/navigation-prefetch.ts';
 import {capturePrefetchOriginals, selectPrefetchOriginals, encodePrefetchFrames, verifyPrefetchFrames} from './navigation-prefetch-export.ts';
@@ -73,4 +78,46 @@ test('shared store limits tree and PAGE decoding together and retries rejection'
  await Promise.all(jobs); assert.equal(maximum, 2);
  await assert.rejects(store.load('failure', async () => {calls++; throw new Error('retry');}));
  await store.load('failure', async () => {calls++; return [];}); assert.equal(calls, 2);
+});
+test('v5 export independently binds every original owner and serves exact rows without fetching', async () => {
+ const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'pcr-v5-originals-')));
+ const put=(name:string,body:string|Buffer):void=>{const target=path.join(root,name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,body);};
+ const prefixes=['','en/docs/pcr/','zh/docs/pcr/','en/docs/pcr/other/'];
+ const pageName=decodeURIComponent(name),profile={schemaVersion:5,sourceCommit:source,navigationBinding:null,navigationInline:null,navigationPrefetchOriginals:null};
+ try{
+  put('generated/provider-runtime.json',JSON.stringify(profile));
+  for(const prefix of prefixes){put(prefix+'index.txt','index');put(prefix+'__next._tree.txt','tree:'+prefix);if(prefix)put(prefix+pageName,Buffer.from('page:'+prefix));}
+  const first=planNavigationTrees(root,source,navigationFiles(root))!;
+  assert.equal(first.added.some(file=>file.path.endsWith('navigation-prefetch-originals.json')),false);
+  const plan=planNavigationTrees(root,source,navigationFiles(root),2)!;
+  assert.equal(plan.binding.schemaVersion,1);assert.equal(plan.removed.filter(file=>file.endsWith(pageName)).length,2);
+  assert.equal(plan.baseline.filter(row=>row.path.endsWith(pageName)).length,3,'unselected physical originals also enter the baseline');
+  applyNavigationPlan(root,plan);
+  const verified=verifyNavigationTrees(root,source,true,true)!,proof=navigationWebProof(verified);
+  assert(verified.originals);assert(navigationProbeFiles(proof).includes('generated/navigation-prefetch-originals.json'));
+  const artifact=JSON.parse(fs.readFileSync(path.join(root,'generated/navigation-inline.json'),'utf8'));
+  const provider=JSON.parse(plan.provider.toString('utf8'));
+  const handler=await createInlineProviderMiddleware(provider,artifact);
+  let fallback=0;
+  for(const row of verified.rows.values()){
+   const response=await handler({request:new Request('https://example.test'+row.path+'?_rsc=exact'),next(){fallback++;return new Response('physical');},rewrite(){throw Error('unexpected rewrite');}},async()=>{throw Error('no fetch');});
+   assert.equal(response.status,200);assert.deepEqual(Buffer.from(await response.arrayBuffer()),Buffer.from(row.body));
+  }
+  assert.equal(fallback,0);
+  await assert.rejects(createInlineProviderMiddleware({...provider,navigationPrefetchOriginals:{...provider.navigationPrefetchOriginals,sha256:'sha256:'+'0'.repeat(64)}},artifact));
+  const physical=navigationFiles(root).find(file=>file.path.endsWith(pageName));assert(physical);
+  put(physical.path,'replacement');assert.throws(()=>verifyNavigationTrees(root,source,true,true),/Physical original PAGE differs/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+test('any captured physical original changing prevents mutation, even when unselected',()=>{
+ const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'pcr-v5-cas-')));
+ const put=(file:string,body:string):void=>{const target=path.join(root,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,body);};
+ try{
+  put('generated/provider-runtime.json',JSON.stringify({schemaVersion:5,sourceCommit:source,navigationBinding:null,navigationInline:null,navigationPrefetchOriginals:null}));
+  for(const prefix of ['en/docs/pcr/','zh/docs/pcr/']){put(prefix+'index.txt','index');put(prefix+'__next._tree.txt','tree');put(prefix+decodeURIComponent(name),prefix);}
+  const plan=planNavigationTrees(root,source,navigationFiles(root),1)!;
+  const physical=plan.baseline.find(row=>row.path.endsWith(decodeURIComponent(name))&&!plan.removed.includes(row.path));assert(physical);
+  put(physical.path,'changed');assert.throws(()=>applyNavigationPlan(root,plan),/original changed/);
+  assert.equal(fs.existsSync(path.join(root,'generated/navigation-inline.json')),false);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

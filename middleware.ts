@@ -4,7 +4,7 @@ import {
  createNavigationHandler,navigationRequestPath,navigationDigest,
  NAVIGATION_BINDING_FILE,NAVIGATION_INLINE_FILE,NAVIGATION_INLINE_FILE_LIMIT,
 } from './packages/pcr-docs/lib/navigation-trees.ts';
-import {createInlineNavigationHandler,readNavigationInlineBinding} from './packages/pcr-docs/lib/navigation-inline.ts';
+import {createInlineNavigationHandler,readNavigationInlineBinding,NavigationBlockStore} from './packages/pcr-docs/lib/navigation-inline.ts';
 interface EdgeOneContext {
  request:Request;
  rewrite(url:string):Response|Promise<Response>;
@@ -28,24 +28,36 @@ function record(value:unknown):Record<string,unknown>{
  if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Invalid inline provider capability.');
  return value as Record<string,unknown>;
 }
-/** The same positively bound v4 handler serves sealed and native requests. */
+/** The same positively bound handler serves sealed and native requests. */
 export async function createInlineProviderMiddleware(capability:unknown,value:unknown):Promise<ProviderMiddleware>{
- const profile=record(capability),artifact=record(value),binding=readNavigationInlineBinding(artifact.binding);
+ const profile=record(capability);
+ const prefetch=profile.schemaVersion===5?await import('./packages/pcr-docs/lib/navigation-prefetch.ts'):undefined;
+ const envelope=prefetch?.readNavigationInlineV5(value);
+ const artifact=record(envelope?.tree??value),binding=readNavigationInlineBinding(artifact.binding);
  const source=record(profile.navigationBinding),table=record(profile.navigationInline);
- if(profile.schemaVersion!==4||profile.sourceCommit!==binding.sourceCommit
+ if(![4,5].includes(profile.schemaVersion as number)||profile.sourceCommit!==binding.sourceCommit
   ||source.path!==NAVIGATION_BINDING_FILE||source.bytes!==binding.sourceBinding.bytes
   ||source.sha256!=='sha256:'+binding.sourceBinding.sha256
   ||table.path!==NAVIGATION_INLINE_FILE||typeof table.bytes!=='number'||!Number.isSafeInteger(table.bytes)
   ||table.bytes<=0||table.bytes>=NAVIGATION_INLINE_FILE_LIMIT||typeof table.sha256!=='string'
   ||!/^sha256:[a-f0-9]{64}$/.test(table.sha256))throw new Error('Unbound inline provider capability.');
- const navigation=createInlineNavigationHandler(value);
  const bytes=new TextEncoder().encode(JSON.stringify(value)+'\n');
  if(bytes.length!==table.bytes||'sha256:'+await navigationDigest(bytes)!==table.sha256)
-  throw new Error('Inline provider data differs from its v4 capability.');
- return providerHandler(navigation);
+  throw new Error(`Inline provider data differs from its v${String(profile.schemaVersion)} capability.`);
+ if(envelope){
+  const original=envelope.prefetch?.originals;
+  if(original){
+   const descriptor=record(profile.navigationPrefetchOriginals);
+   if(Object.keys(descriptor).sort().join(',')!=='bytes,path,sha256'||descriptor.path!==prefetch!.PREFETCH_ORIGINALS_FILE
+    ||descriptor.bytes!==original.bytes||descriptor.sha256!=='sha256:'+original.sha256)throw new Error('Unbound original PAGE capability.');
+  }else if(profile.navigationPrefetchOriginals!==null)throw new Error('Unexpected original PAGE capability.');
+ }
+ const store=new NavigationBlockStore(),tree=createInlineNavigationHandler(artifact,store);
+ const page=envelope?.prefetch?prefetch!.createPrefetchFramesHandler(envelope.prefetch,store):undefined;
+ return providerHandler(async request=>(page?await page(request):undefined)??tree(request));
 }
 let bound:Promise<ProviderMiddleware>|undefined;
-/** Literal data imports originate in the verified export and its v4 source capability. */
+/** Literal data imports originate in the verified export and its source capability. */
 export function middleware(context:EdgeOneContext):Response|Promise<Response>{
  const invocationFetch=fetch;
  if(!navigationRequestPath(new URL(context.request.url).pathname)||!['GET','HEAD'].includes(context.request.method))return chapters(context);
