@@ -26,6 +26,8 @@ process.on("message", (message: unknown) => {
       typeof raw.sourceDate !== "string" ||
       !Array.isArray(raw.modified) ||
       !Array.isArray(raw.tracked)
+      || (raw.readingAliases !== undefined && (!Array.isArray(raw.readingAliases) || !raw.readingAliases.every(alias =>
+        isUnknownRecord(alias) && typeof alias.from === "string" && typeof alias.to === "string" && typeof alias.anchor === "string")))
     ) {
       throw new Error("Invalid PCR generation initialization");
     }
@@ -37,6 +39,7 @@ process.on("message", (message: unknown) => {
       modified: new Map(raw.modified as Array<[string, string]>),
       tracked: new Map(raw.tracked as Array<[string, string]>),
       readContext: createPcrReadContext({ root: raw.root }),
+      ...(raw.readingAliases === undefined ? {} : {readingAliases: raw.readingAliases as Array<{from: string; to: string; anchor: string}>}),
     };
     send({ type: "ready", pid: process.pid, heapLimitBytes: v8.getHeapStatistics().heap_size_limit });
     return;
