@@ -21,9 +21,9 @@ checkPaths:
   - .docpact/config.yaml
   - builder/**
   - classifications/**
-lastReviewedAt: 2026-11-02
-lastReviewedCommit: ba81bd0091f6c8fe8bfc911c654af6d4dbb2423d
-lastReviewedNote: "PCR #164: independently reviewed the anchor refinement from ba81bd00. Apparent ids in attributes, comments, raw/inert content and consumed declarative shadow templates cannot satisfy ordinary-document anchor gates. All 112 focused checks and 3,318 authenticated incoming HTML pages pass; the independent shadow-root finding was reproduced in Chromium and narrowly repaired. Candidate content, additive mappings, runtime pins and source/resource guards remain unchanged. Fresh final-source hosted qualification and exact workspace integration remain required; no publication or scientific approval."
+lastReviewedAt: 2026-11-29
+lastReviewedCommit: d2845bab63df2f590fc6cc46947138db71998b0e
+lastReviewedNote: "PCR #208 reviewed original PR #168: 45 scaffold-to-candidate upgrades, additive accepted mappings, preserved Main methods and v4 navigation, and lossless bounded inspector dictionary transport. Final combined qualification remains required; no scientific approval."
 ---
 
 # Classification Policy

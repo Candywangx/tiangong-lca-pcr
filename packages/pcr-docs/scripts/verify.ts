@@ -1,3 +1,4 @@
+import { parseSourceVerifyWorkers, verifySourceDocuments } from "./verify-source-pool.ts";
 import {createProviderRuntime,verifyProviderRuntimeExport,verifyPublishedChapterAnchors} from './provider-runtime.ts';
 import {verifyStaticRouteAliases} from "./static-route-aliases.ts";
 import {verifySearchAssets} from "./search-assets.ts";
@@ -13,8 +14,6 @@ import { parseHTML, DOMParser } from "linkedom";
 import { verifyHostingContract } from "./hosting-contract.ts";
 import { publicHomeLanguages, canonicalHome } from "../lib/home-policy.ts";
 import {
-  inventoryMarkdown,
-  verifyRenderedBlocks,
   sha256,
   normalizeText,
 } from "./markdown.ts";
@@ -27,6 +26,7 @@ import { gettingStartedGuides, gettingStartedGuide } from "../lib/getting-starte
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
   root = path.resolve(app, "../.."),
   out = path.join(app, "out");
+const sourceVerifyWorkers = parseSourceVerifyWorkers(process.env.PCR_SOURCE_VERIFY_WORKERS);
 const manifest = parseSiteManifest(
     fs.readFileSync(path.join(app, ".generated/site.json"), "utf8"),
   ),
@@ -132,65 +132,8 @@ for (const record of [...manifest.records, ...(manifest.historicalRecords ?? [])
   const restored = decodeRecordData(JSON.parse(fs.readFileSync(path.join(out, record.dataUrl), "utf8")), record.dataKey);
   requireThat(JSON.stringify(restored) === expected, "Inspector data changed " + record.dataPath);
 }
-for (const source of report.documents) {
-  const original = fs.readFileSync(path.join(root, source.sourcePath), "utf8");
-  const inventory = inventoryMarkdown(original, source.sourcePath).nodes;
-  const rawMapping: unknown = JSON.parse(
-    fs.readFileSync(path.join(app, ".generated", source.inventoryPath), "utf8"),
-  );
-  const rawTargets=unknownField(rawMapping,"anchorTargets");
-  requireThat(isUnknownRecord(rawTargets)&&Object.values(rawTargets).every(value=>typeof value === "string"),"Invalid source anchor mapping");
-  const anchorTargets=rawTargets as Record<string,string>;
-  const resolveLink = (value: string) => {
-    if (value.startsWith("#"))
-      return anchorTargets[decodeURIComponent(value.slice(1))]!;
-    return (
-      report.links.find(
-        (link) => link.source === source.sourcePath && link.original === value,
-      )?.target ?? value
-    );
-  };
-  const pages = manifest.pages.filter(
-    (p) => p.sourcePath === source.sourcePath,
-  );
-  const allIds = pages.flatMap((p) => p.sourceNodeIds);
-  const actualOrder: string[] = [];
-  const orderedSource = inventory
-    .filter((node) => !node.isFootnote)
-    .map((node) => node.id);
-  requireThat(
-    allIds.length === inventory.length &&
-      new Set(allIds).size === inventory.length,
-    "Source coverage mismatch " + source.sourcePath,
-  );
-  for (const page of pages) {
-    const document = readPage(page.url);
-    verifyRenderedBlocks(document, inventory, page.sourceNodeIds, {
-      verifyLinks: true,
-      resolveLink,
-    });
-    const renderedIds = [
-      ...document.querySelectorAll("[data-source-node]"),
-    ].map((node) => node.getAttribute("data-source-node"));
-    requireThat(
-      renderedIds.length === page.sourceNodeIds.length &&
-        renderedIds.every((id) => id!==null&&page.sourceNodeIds.includes(id)),
-      "Unexpected source marker " + page.url,
-    );
-    actualOrder.push(...renderedIds.filter((id):id is string=>id!==null&&orderedSource.includes(id)));
-    requireThat(
-      document.querySelector(
-        '[data-source-document="' + source.sourcePath + '"]',
-      ),
-      "Missing document boundary " + page.url,
-    );
-    parsed.delete(page.url);
-  }
-  requireThat(
-    actualOrder.join("\n") === orderedSource.join("\n"),
-    "Source block order changed " + source.sourcePath,
-  );
-}
+await verifySourceDocuments({app, root, out, origin: manifest.origin, manifest, report,
+  documents: report.documents, parsed, readPage}, sourceVerifyWorkers);
 const publicHomes = publicHomeLanguages(manifest);
 const homeAlternates = Object.fromEntries(
   publicHomes.map((language) => [
@@ -286,6 +229,26 @@ requireThat(
     ?.includes("noindex"),
   "404 must be noindex",
 );
+const pageByCanonical = new Map(manifest.pages.map((p) => [p.canonical, p]));
+const recordById = new Map(manifest.records.map((r) => [r.id, r]));
+const historicalRecordByKey = new Map(
+  (manifest.historicalRecords ?? []).map((r) => [`${r.id}\0${r.version}`, r]),
+);
+const catalogUrlsByScope = new Map<string, string[]>();
+for (const record of manifest.records) {
+  for (const [language, url] of Object.entries(record.urls)) {
+    if (!url) continue;
+    const dKey = `${language}\0${record.slug[0] ?? ""}`;
+    const dList = catalogUrlsByScope.get(dKey);
+    if (dList) dList.push(url);
+    else catalogUrlsByScope.set(dKey, [url]);
+    const sdKey = `${dKey}\0${record.slug[1] ?? ""}`;
+    const sdList = catalogUrlsByScope.get(sdKey);
+    if (sdList) sdList.push(url);
+    else catalogUrlsByScope.set(sdKey, [url]);
+  }
+}
+for (const urls of catalogUrlsByScope.values()) urls.sort();
 for (const page of manifest.pages) {
   const document = readPage(page.url);
   for (const raw of (!page.recordVersion && page.pcrId ? downloadsByRecord.get(page.pcrId) : undefined) ?? []) {
@@ -321,14 +284,17 @@ for (const page of manifest.pages) {
     );
   }
   if (page.kind === "catalog" && page.slugs.length >= 2) {
-    const expected = manifest.records
-      .filter(
-        (record) =>
-          record.urls[page.language] &&
-          page.slugs.slice(1).every((slug, index) => record.slug[index] === slug),
-      )
-      .map((record) => record.urls[page.language])
-      .sort();
+    const scopeKey = `${page.language}\0${page.slugs.slice(1).join("\0")}`;
+    const expected = page.slugs.length <= 3
+      ? (catalogUrlsByScope.get(scopeKey) ?? [])
+      : manifest.records
+          .filter(
+            (record) =>
+              record.urls[page.language] &&
+              page.slugs.slice(1).every((slug, index) => record.slug[index] === slug),
+          )
+          .map((record) => record.urls[page.language]!)
+          .sort();
     const actual = [...document.querySelectorAll(".pcr-catalog-list a[href]")]
       .map((link) => link.getAttribute("href"))
       .sort();
@@ -364,7 +330,7 @@ for (const page of manifest.pages) {
         ?.getAttribute("href") === url,
       "Missing hreflang " + page.url + " " + language,
     );
-    const counterpart = manifest.pages.find((p) => p.canonical === url);
+    const counterpart = pageByCanonical.get(url);
     requireThat(
       counterpart?.alternates[page.language] === page.canonical,
       "Nonreciprocal hreflang " + page.url,
@@ -372,11 +338,8 @@ for (const page of manifest.pages) {
   }
   if (page.pcrId && (!page.part || page.part.index === 0)) {
     const record = page.recordVersion
-      ? manifest.historicalRecords!.find(
-          (record) =>
-            record.id === page.pcrId && record.version === page.recordVersion,
-        )
-      : manifest.records.find((record) => record.id === page.pcrId);
+      ? historicalRecordByKey.get(`${page.pcrId}\0${page.recordVersion}`)
+      : recordById.get(page.pcrId);
     requireThat(record,"Missing PCR record metadata");
     const rawData: unknown = JSON.parse(
       fs.readFileSync(path.join(app, ".generated", record.dataPath), "utf8"),
@@ -457,9 +420,10 @@ const sitemap = new DOMParser().parseFromString(
 const locations = [...sitemap.querySelectorAll("url > loc")].map(
   (n) => n.textContent,
 );
+const locationSet = new Set(locations);
 for (const language of manifest.languages)
   requireThat(
-    locations.includes(canonicalHome(manifest, language)) ===
+    locationSet.has(canonicalHome(manifest, language)) ===
       publicHomes.some((home) => home.code === language.code),
     "Home sitemap availability differs " + language.code,
   );
@@ -476,16 +440,16 @@ for (const page of manifest.pages.filter((page) => page.indexable))
     "Sitemap modification date differs " + page.url,
   );
 requireThat(
-  new Set(locations).size === locations.length,
+  locationSet.size === locations.length,
   "Duplicate sitemap URL",
 );
 for (const page of manifest.pages)
   requireThat(
-    locations.includes(page.canonical) === page.indexable,
+    locationSet.has(page.canonical) === page.indexable,
     "Sitemap indexing mismatch " + page.url,
   );
 requireThat(
-  !locations.includes(manifest.origin + "/zh/"),
+  !locationSet.has(manifest.origin + "/zh/"),
   "Duplicate Chinese home in sitemap",
 );
 requireThat(fs.existsSync(path.join(out, "404.html")), "Missing static 404");

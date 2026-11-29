@@ -26,9 +26,9 @@ checkPaths:
   - classifications/**
   - library/modules/**
   - docs/**
-lastReviewedAt: 2026-11-04
-lastReviewedCommit: 31074a2ca383d458abad6c5823d8c37a8f2645c9
-lastReviewedNote: "PCR #165: owner-reviewed reusable method source/package boundary, complete bilingual context projection, independently pinned consumer identities and honest review/scientific/study states. Existing PCR publication, mappings, catalog and runtime pins retain their contracts; independent source/translation review and final qualification evidence are tracked separately."
+lastReviewedAt: 2026-11-29
+lastReviewedCommit: d2845bab63df2f590fc6cc46947138db71998b0e
+lastReviewedNote: "PCR #208 reviewed original PR #168: 45 scaffold-to-candidate upgrades, additive accepted mappings, preserved Main methods and v4 navigation, and lossless bounded inspector dictionary transport. Final combined qualification remains required; no scientific approval."
 ---
 
 # TianGong LCA PCR Library
@@ -123,10 +123,8 @@ the complete coverage targets from fresh report paths.
 CI retains the stable `validate` aggregate check and separates full source tests
 into eight complete, source-bound shards. Full-corpus reproducibility remains a
 mandatory separate gate; `npm run test:offline:portable` runs compact real offline
-contracts on supported platforms. Proven current-PCR-only changes can select a
-reduced data lane with full global contracts and complete fresh sealed-product
-acceptance; its full code coverage is explicitly unmeasured. Every reusable
-release qualification selects full mode, even with an empty product tag. See
+contracts on supported platforms. Proven current-PCR-only changes can select a reduced `data` lane with full global contracts and complete fresh sealed-product
+acceptance; its full code coverage is explicitly unmeasured. Pull requests touching only governance/documentation files can select the fail-closed `docs-only` lane, and code-only PRs outside documentation-site/core/release/workflow boundaries can select the `pr-code` lane (`full` tests and coverage without rebuilding the full static site); pushes to `main`, `ci:full`-labeled PRs, and every reusable release qualification always select `full` mode, even with an empty product tag. See
 [CI qualification lanes](docs/typescript-engineering.md#ci-qualification-lanes)
 for allowed changes, evidence binding and complete-attempt retry requirements.
 The required `web-build` and `documentation` jobs separate the complete instrumented

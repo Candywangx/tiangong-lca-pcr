@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-11-04
-lastReviewedCommit: 31074a2ca383d458abad6c5823d8c37a8f2645c9
-lastReviewedNote: "PCR #165: owner-reviewed reusable method source/package boundary, complete bilingual context projection, independently pinned consumer identities and honest review/scientific/study states. Existing PCR publication, mappings, catalog and runtime pins retain their contracts; independent source/translation review and final qualification evidence are tracked separately."
+lastReviewedAt: 2026-11-28
+lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
+lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
 title: Agent-led PCR consumption and review
 docType: contract
 scope: repo

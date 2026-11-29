@@ -24,9 +24,9 @@ checkPaths:
   - .github/ISSUE_TEMPLATE/**
   - library/pcrs/**
   - library/modules/**
-lastReviewedAt: 2026-11-04
-lastReviewedCommit: 31074a2ca383d458abad6c5823d8c37a8f2645c9
-lastReviewedNote: "PCR #165: owner-reviewed reusable method source/package boundary, complete bilingual context projection, independently pinned consumer identities and honest review/scientific/study states. Existing PCR publication, mappings, catalog and runtime pins retain their contracts; independent source/translation review and final qualification evidence are tracked separately."
+lastReviewedAt: 2026-11-29
+lastReviewedCommit: d2845bab63df2f590fc6cc46947138db71998b0e
+lastReviewedNote: "PCR #208 reviewed original PR #168: 45 scaffold-to-candidate upgrades, additive accepted mappings, preserved Main methods and v4 navigation, and lossless bounded inspector dictionary transport. Final combined qualification remains required; no scientific approval."
 ---
 
 # Authoring Guide

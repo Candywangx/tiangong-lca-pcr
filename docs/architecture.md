@@ -26,9 +26,9 @@ checkPaths:
   - .github/ISSUE_TEMPLATE/**
   - classifications/**
   - library/modules/**
-lastReviewedAt: 2026-11-04
-lastReviewedCommit: 31074a2ca383d458abad6c5823d8c37a8f2645c9
-lastReviewedNote: "PCR #165: owner-reviewed reusable method source/package boundary, complete bilingual context projection, independently pinned consumer identities and honest review/scientific/study states. Existing PCR publication, mappings, catalog and runtime pins retain their contracts; independent source/translation review and final qualification evidence are tracked separately."
+lastReviewedAt: 2026-11-29
+lastReviewedCommit: d2845bab63df2f590fc6cc46947138db71998b0e
+lastReviewedNote: "PCR #208 reviewed original PR #168: 45 scaffold-to-candidate upgrades, additive accepted mappings, preserved Main methods and v4 navigation, and lossless bounded inspector dictionary transport. Final combined qualification remains required; no scientific approval."
 ---
 
 # PCR 资料库架构
@@ -36,6 +36,9 @@ lastReviewedNote: "PCR #165: owner-reviewed reusable method source/package bound
 已合并 PR #26 的 14 份 CPC 04 方法学沿用原有 PCR id 与语义目录；PR #28 现仅交付这 14 份的修复，
 不新增方法。恢复身份不扩大产品、路线、状态或交付边界，也不改变 `narrower` 关系。范围和验证记录见
 [两个 PR 的旧 ID 恢复记录](reviews/cpc04-pr26-pr28-original-ids-20261022/README.md)。
+
+本批 60 份 CPC 61 方法学在原有 scaffold 的 PCR id 和目录内升级，保留各自的范围、
+参考流及映射关系。
 
 ## 项目定位
 
