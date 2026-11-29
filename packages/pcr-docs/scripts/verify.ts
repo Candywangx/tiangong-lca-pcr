@@ -1,5 +1,7 @@
 import {boundInspectorSources} from '../lib/inspector-sources.ts';
-import {readOriginalInspector} from './inspector-originals.ts';
+import {readOriginalInspector,readRepositoryInspector} from './inspector-originals.ts';
+import {RAW_MANIFEST_FILE,parseRawManifest,requiresRawManifest,rawManifestEntries}from'../lib/raw-manifest.ts';
+import {verifyRawManifestSources,readCanonicalRawSource,createRawBinding}from'./raw-manifest-export.ts';
 import { parseSourceVerifyWorkers, verifySourceDocuments } from "./verify-source-pool.ts";
 import {createProviderRuntime,verifyProviderRuntimeExport,verifyPublishedChapterAnchors} from './provider-runtime.ts';
 import {verifyStaticRouteAliases} from "./static-route-aliases.ts";
@@ -29,6 +31,8 @@ const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
   root = path.resolve(app, "../.."),
   out = path.join(app, "out");
 const sourceVerifyWorkers = parseSourceVerifyWorkers(process.env.PCR_SOURCE_VERIFY_WORKERS);
+const productIdentity=fs.existsSync(path.join(root,'product-release.json'))?readProductIdentity(root,{requireClean:false}):undefined;
+const rawBlob=productIdentity!==undefined&&requiresRawManifest(productIdentity.version);
 const manifest = parseSiteManifest(
     fs.readFileSync(path.join(app, ".generated/site.json"), "utf8"),
   ),
@@ -36,6 +40,14 @@ const manifest = parseSiteManifest(
     fs.readFileSync(path.join(app, ".generated/report.json"), "utf8"),
   );
 if (report.sourceCommit !== manifest.sourceCommit) throw new Error("Search report source identity mismatch");
+const rawManifest=rawBlob?parseRawManifest(fs.readFileSync(path.join(out,RAW_MANIFEST_FILE)),productIdentity):undefined;
+const rawEntries=new Map(rawManifest?rawManifestEntries(rawManifest).map(entry=>[entry.path,entry]):[]);
+if(rawManifest){
+ verifyRawManifestSources(root,rawManifest,productIdentity!,report.downloads);
+ if(fs.existsSync(path.join(out,'generated/raw')))throw new Error('CAS export has a physical raw shadow');
+ const bytes=fs.readFileSync(path.join(out,RAW_MANIFEST_FILE)),binding=createRawBinding(rawManifest,bytes);
+ if(fs.readFileSync(path.join(app,'.generated/raw-binding.json'),'utf8')!==JSON.stringify(binding)+'\n')throw new Error('Raw binding differs from the canonical manifest');
+}else if(fs.existsSync(path.join(out,RAW_MANIFEST_FILE)))throw new Error('Undeclared raw manifest');
 await verifySearchAssets(out, manifest.sourceCommit, report.search);
 verifyStaticRouteAliases(out, manifest.sourceCommit);
 const providerRuntime = verifyProviderRuntimeExport(out, manifest.sourceCommit, createProviderRuntime(root, manifest.sourceCommit));
@@ -101,7 +113,8 @@ for (const raw of report.downloads) {
     'Invalid original download metadata: ' + raw.sourcePath);
   requireThat(inline || raw.url === '/generated/raw/' + raw.sourcePath,
     'Unbound physical download URL: ' + raw.sourcePath);
-  const bytes = inline ?? fs.readFileSync(path.join(out, raw.url));
+  const bytes = inline ?? (rawManifest?readCanonicalRawSource(root,raw.url):fs.readFileSync(path.join(out, raw.url)));
+  if(rawManifest){const entry=rawEntries.get(raw.url);requireThat(entry&&entry.bytes===raw.bytes&&'sha256:'+entry.sha256===raw.sha256,'Unbound CAS original: '+raw.url);}
   if (inline) {
     requireThat(raw.name === path.posix.basename(raw.sourcePath) && raw.bytes === inline.length,
       'Invalid inline download metadata: ' + raw.sourcePath);
@@ -133,7 +146,7 @@ for (const record of [...manifest.records, ...(manifest.historicalRecords ?? [])
   const expected = fs.readFileSync(path.join(app, ".generated", record.dataPath), "utf8");
   const originals = boundInspectorSources(record);
   const restored = originals
-    ? readOriginalInspector(path.join(out, 'generated/raw'), record.dataPath, originals)
+    ? (rawManifest?readRepositoryInspector(root,record.dataPath,originals):readOriginalInspector(path.join(out, 'generated/raw'), record.dataPath, originals))
     : decodeRecordData(JSON.parse(fs.readFileSync(path.join(out, record.dataUrl), "utf8")), record.dataKey);
   requireThat(JSON.stringify(restored) === expected, "Inspector data changed " + record.dataPath);
 }

@@ -6,7 +6,7 @@ export interface InspectorSources {
   structured: Download;
 }
 
-/** Match only the physical downloads belonging to this exact current or historical record. */
+/** Match unchanged original URLs belonging to this exact current or historical record. */
 export function inspectorSources(record: Pick<PcrRecord, 'sourcePath' | 'downloads'>): InspectorSources | undefined {
   const directory = '/generated/raw/' + record.sourcePath + '/';
   if (!record.sourcePath || /[%?#\\]/u.test(directory)

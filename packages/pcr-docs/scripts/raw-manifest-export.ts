@@ -4,7 +4,7 @@ import path from'node:path';
 import assert from'node:assert/strict';
 import {createHash}from'node:crypto';
 import {execFileSync}from'node:child_process';
-import {RAW_FILE_LIMIT,readRawManifest,rawManifestBytes,rawManifestEntries,rawManifestSourcePath,rawManifestMediaType,
+import {RAW_FILE_LIMIT,readRawManifest,readRawManifestBytes,rawManifestBytes,rawManifestEntries,rawManifestSourcePath,rawManifestMediaType,
  type RawManifest,type RawManifestIdentity,type RawManifestEntry,type RawBinding}from'../lib/raw-manifest.ts';
 export interface RawSourceDownload {name?:string;url:string;sourcePath:string;bytes:number;sha256:string}
 const hash=(bytes:Uint8Array)=>createHash('sha256').update(bytes).digest('hex');
@@ -52,6 +52,7 @@ export function verifyRawManifestSources(root:string,value:RawManifest,release:R
  for(const entry of entries){const body=readCanonicalRawSource(root,entry.path);assert.equal(body.length,entry.bytes,'Raw source byte length differs');assert.equal(hash(body),entry.sha256,'Raw source hash differs');}
  return entries;
 }
-export function createRawBinding(manifest:RawManifest):RawBinding{
- const bytes=rawManifestBytes(manifest);return{schemaVersion:1,sourceCommit:manifest.identity.sourceCommit,version:manifest.identity.version,sha256:'sha256:'+hash(bytes),bytes:bytes.length};
+export function createRawBinding(manifest:RawManifest,bytes:Uint8Array=rawManifestBytes(manifest)):RawBinding{
+ readRawManifestBytes(bytes,manifest.identity);
+ return{schemaVersion:1,sourceCommit:manifest.identity.sourceCommit,version:manifest.identity.version,sha256:'sha256:'+hash(bytes),bytes:bytes.length};
 }

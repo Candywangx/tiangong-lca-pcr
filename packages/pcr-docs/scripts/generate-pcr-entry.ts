@@ -33,6 +33,7 @@ export interface PcrEntryContext {
   readonly modified: ReadonlyMap<string, string>;
   readonly tracked: ReadonlyMap<string, string>;
   readonly readingAliases?: readonly {from: string; to: string; anchor: string}[];
+  readonly rawBlob?: boolean;
   readonly readContext: ReturnType<typeof createPcrReadContext>;
 }
 export interface PcrEntryResult {
@@ -131,7 +132,7 @@ export function generatePcrEntry(pcr: PcrWorkItem, context: PcrEntryContext): Pc
     const cached = downloadsBySource.get(relative);
     if (cached) return cached;
     const url = "/generated/raw/" + relative;
-    write("public/raw/" + relative, bytes);
+    if(!context.rawBlob)write("public/raw/" + relative, bytes);
     const item: Download = {
       name: path.posix.basename(relative),
       url,

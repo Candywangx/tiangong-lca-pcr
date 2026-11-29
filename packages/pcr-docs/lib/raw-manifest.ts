@@ -10,6 +10,10 @@ export type RawManifestRow=[path:string,bytes:number,sha256:string,mediaType:str
 export interface RawManifest {schemaVersion:1;identity:RawManifestIdentity;files:RawManifestRow[]}
 export interface RawManifestEntry {path:string;sourcePath:string;bytes:number;sha256:string;mediaType:string}
 export interface RawBinding {schemaVersion:1;sourceCommit:string;version:string;sha256:string;bytes:number}
+export function requiresRawManifest(version:string):boolean{
+ const match=/^(\d+)\.(\d+)\.(\d+)(?:-|$)/.exec(version);if(!match)throw new Error('Invalid raw transport release version.');
+ const major=Number(match[1]),minor=Number(match[2]),patch=Number(match[3]);return major>0||minor>4||minor===4&&patch>=15;
+}
 const utf8=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
 function valid(condition:unknown,message='Invalid raw manifest.'):asserts condition{if(!condition)throw new Error(message);}
 function record(value:unknown):Record<string,unknown>{valid(value!==null&&typeof value==='object'&&!Array.isArray(value));return value as Record<string,unknown>;}

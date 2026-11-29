@@ -12,6 +12,7 @@ export interface GeneratePcrPoolContext {
   readonly modified: ReadonlyMap<string, string>;
   readonly tracked: ReadonlyMap<string, string>;
   readonly readingAliases?: readonly {from: string; to: string; anchor: string}[];
+  readonly rawBlob?: boolean;
   readonly pcrs: readonly PcrWorkItem[];
   readonly onEntry: (index: number, result: PcrEntryResult) => void;
 }
@@ -187,6 +188,7 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
           modified: modifiedEntries,
           tracked: trackedEntries,
           ...(context.readingAliases === undefined ? {} : {readingAliases: context.readingAliases}),
+          ...(context.rawBlob===undefined?{}:{rawBlob:context.rawBlob}),
         },
       });
     }
