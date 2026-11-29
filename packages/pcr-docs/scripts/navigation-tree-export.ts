@@ -3,8 +3,8 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash,randomBytes} from 'node:crypto';
 import {encodeNavigationInline,verifyNavigationInline} from './navigation-inline-export.ts';
-import {PREFETCH_ORIGINALS_FILE, readNavigationInlineV5} from '../lib/navigation-prefetch.ts';
-import {capturePrefetchOriginals,selectPrefetchOriginals,encodePrefetchFrames,verifyPrefetchFrames} from './navigation-prefetch-export.ts';
+import {PREFETCH_ORIGINALS_FILE, readNavigationInlineV5,readPrefetchOriginals,type PrefetchFrames} from '../lib/navigation-prefetch.ts';
+import {capturePrefetchOriginals,selectPrefetchOriginals,encodePrefetchFrames,verifyPrefetchFrames,type CapturedPrefetchOriginals} from './navigation-prefetch-export.ts';
 import type {NavigationInlineArtifact} from '../lib/navigation-inline.ts';
 import {NAVIGATION_BINDING_FILE,NAVIGATION_INLINE_FILE,NAVIGATION_INLINE_FILE_LIMIT,NAVIGATION_PACK_LIMIT,NAVIGATION_ROWS_LIMIT,NAVIGATION_MANIFEST_LIMIT,PREFETCH_BUCKETS,PREFETCH_LIMIT,PREFETCH_NAME,navigationBucket,prefetchKey,prefetchRequestPath,treeRequestPath,readNavigationBinding,readNavigationManifest,readNavigationPack,verifyNavigationRow,type NavigationBinding,type NavigationManifest,type NavigationRow,type DecodedNavigationRow} from '../lib/navigation-trees.ts';
 const providerFile='generated/provider-runtime.json';
@@ -60,6 +60,21 @@ function selectPrefetch(files:readonly NavigationInventoryFile[],sourceCommit:st
  assert(prefetchLocales.every(prefix=>selected.some(file=>('/'+file.path).startsWith(prefix))),'Missing bounded page-prefetch representatives');
  return selected;
 }
+/** Keep the original evidence private while the encoder owns a separate mutable working view. */
+export function encodeCapturedPrefetch(capture:CapturedPrefetchOriginals,selected:readonly string[]):{artifact:PrefetchFrames;originalLedger:Buffer}{
+ const originalLedger=Buffer.from(capture.bytes),original=readPrefetchOriginals(JSON.parse(originalLedger.toString('utf8')));
+ assert(originalLedger.equals(json(original)),'Noncanonical captured PAGE originals');
+ const expectedPaths=[...selected],readOriginal=capture.readOriginal;
+ const codecView:CapturedPrefetchOriginals={
+  inventory:readPrefetchOriginals(JSON.parse(originalLedger.toString('utf8'))),
+  bytes:Buffer.from(originalLedger),readOriginal:url=>Buffer.from(readOriginal(url)),
+ };
+ const artifact=encodePrefetchFrames(codecView,[...expectedPaths]);
+ const verified=verifyPrefetchFrames(artifact,originalLedger,original.sourceCommit);
+ assert.deepEqual([...verified.keys()].sort(),[...expectedPaths].sort(),'Encoded PAGE membership differs from the original selection');
+ for(const [url,body]of verified)assert(body.equals(readOriginal(url)),'Encoded PAGE differs from the independent regular original');
+ return{artifact,originalLedger};
+}
 export function planNavigationTrees(root:string,sourceCommit:string,files:readonly NavigationInventoryFile[],packPrefetch:boolean|number=false):NavigationPlan|undefined{
  if(!files.some(file=>file.path===providerFile))return;
  const providerBody=read(root,providerFile,1000000),provider:Record<string,unknown>=JSON.parse(providerBody.toString());if(provider.schemaVersion!==2&&provider.schemaVersion!==3&&provider.schemaVersion!==4&&provider.schemaVersion!==5)return;if(provider.schemaVersion===2&&Object.hasOwn(provider,'identityMoves')&&!Object.hasOwn(provider,'navigationBinding'))return;
@@ -105,10 +120,10 @@ export function planNavigationTrees(root:string,sourceCommit:string,files:readon
      return body;
     });
     const selected=selectPrefetchOriginals(capture,required);
-    prefetchFrames=encodePrefetchFrames(capture,selected);
-    added.push({path:PREFETCH_ORIGINALS_FILE,body:capture.bytes});contents.set(PREFETCH_ORIGINALS_FILE,capture.bytes);
+    const encoded=encodeCapturedPrefetch(capture,selected);prefetchFrames=encoded.artifact;
+    added.push({path:PREFETCH_ORIGINALS_FILE,body:encoded.originalLedger});contents.set(PREFETCH_ORIGINALS_FILE,encoded.originalLedger);
     for(const url of selected){const name=decodeURIComponent(url.slice(1));removed.push(name);removedPaths.add(name);}
-    provider.navigationPrefetchOriginals={path:PREFETCH_ORIGINALS_FILE,bytes:capture.bytes.length,sha256:'sha256:'+hash(capture.bytes)};
+    provider.navigationPrefetchOriginals={path:PREFETCH_ORIGINALS_FILE,bytes:encoded.originalLedger.length,sha256:'sha256:'+hash(encoded.originalLedger)};
    }
    artifact={schemaVersion:5,tree,prefetch:prefetchFrames};
   }

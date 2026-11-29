@@ -7,7 +7,7 @@ import os from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {createInlineProviderMiddleware} from '../../../middleware.ts';
-import {navigationFiles, planNavigationTrees, applyNavigationPlan, verifyNavigationTrees, navigationWebProof, navigationProbeFiles} from './navigation-tree-export.ts';
+import {navigationFiles, planNavigationTrees, applyNavigationPlan, verifyNavigationTrees, navigationWebProof, navigationProbeFiles,encodeCapturedPrefetch} from './navigation-tree-export.ts';
 import {PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS,INLINE_NAVIGATION_RUNTIME_PATHS,PREFETCH_NAVIGATION_RUNTIME_PATHS,createProviderRuntime,providerRuntimeSourceRoot} from './provider-runtime.ts';
 import {NavigationBlockStore} from '../lib/navigation-inline.ts';
 import {createPrefetchFramesHandler, decodePrefetchBrotli, decodePrefetchFrame, readNavigationInlineV5, readPrefetchOriginals} from '../lib/navigation-prefetch.ts';
@@ -170,4 +170,18 @@ test('a malformed later metadata row prevents exposing an earlier row of its fra
  const metadata=Buffer.from(JSON.stringify([[url(0),1,'0'.repeat(64),'p00'],[{},1,'0'.repeat(64),'p00']])+'\n'),prefix=Buffer.alloc(4);
  prefix.writeUInt32LE(metadata.length);const raw=Buffer.concat([prefix,metadata,Buffer.from([1,2])]);
  assert.throws(()=>decodePrefetchFrame(raw,[1,'0'.repeat(64),raw.length,hash(raw),2,url(0).length+2]));
+});
+test('private pre-encoder originals survive a working accessor mutating shared capture evidence',()=>{
+ const original=Buffer.from('actual!!'),changed=Buffer.from('changed!'),path=url(0);
+ const capture=capturePrefetchOriginals(source,[path],()=>Buffer.from(original)),master=Buffer.from(capture.bytes);
+ const baseline=encodePrefetchFrames(capture,[path]),bound=encodeCapturedPrefetch(capture,[path]);
+ assert.deepEqual(bound.artifact,baseline,'Normal encoded bytes remain unchanged');assert(bound.originalLedger.equals(master));
+ capture.readOriginal=()=>{
+  capture.inventory.rows[0]![2]=hash(changed);
+  const replacement=Buffer.from(JSON.stringify(capture.inventory)+'\n');assert.equal(replacement.length,capture.bytes.length);
+  replacement.copy(capture.bytes);return Buffer.from(changed);
+ };
+ assert.throws(()=>encodeCapturedPrefetch(capture,[path]),/strictly equal|Captured original|differs/);
+ assert(bound.originalLedger.equals(master),'The private evidence is never handed to the mutable codec view');
+ assert.equal(verifyPrefetchFrames(bound.artifact,bound.originalLedger,source).get(path)?.equals(original),true);
 });
