@@ -373,6 +373,9 @@ materialization. On a cold read it downloads the manifest using its project
 credentials and verifies the digest and product identity. It serves GET and HEAD
 for declared URLs with the original file media type, attachment, noindex,
 nosniff and revalidation headers. ETags identify the unmodified source bytes.
+The raw JSON coverage index uses `no-transform` so the Edge HEAD response and
+the Cloud GET response describe the same uncompressed representation. Its ETag,
+range offsets and declared HEAD length refer to the original source bytes.
 Old deployments keep their own descriptors, and objects and manifests from
 earlier releases remain available for rollback. Object deletion is outside the
 release workflow.

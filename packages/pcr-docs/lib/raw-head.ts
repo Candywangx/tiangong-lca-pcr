@@ -18,6 +18,12 @@ export function rawLastModified(index: unknown, binding: unknown): string {
   return validateIndex(index,binding).lastModified;
 }
 const hex=(b:Uint8Array):string=>Array.from(b,n=>n.toString(16).padStart(2,'0')).join('');
+/** Edge may compress dynamic JSON HEAD even though the Blob-backed Cloud origin returns identity for GET. */
+export function rawCacheControl(mediaType:string):string {
+  return mediaType==='application/json'
+    ? 'public, max-age=0, must-revalidate, no-transform'
+    : 'public, max-age=0, must-revalidate';
+}
 export function etagMatches(value:string|null,etag:string):boolean {
   return value?.split(',').some(tag=>tag.trim()==='*'||tag.trim().replace(/^W\//,'')===etag)??false;
 }
@@ -45,7 +51,7 @@ export function createRawHeadHandler(input:unknown,binding:unknown) {
       if(size>=25_000_000 || !type)throw Error('Invalid raw file descriptor');
       const etag='"'+hex(data.subarray(start+36,start+52))+'"';
       const headers=new Headers({'content-type':type,'content-disposition':'attachment','x-robots-tag':'noindex',
-        'x-content-type-options':'nosniff','cache-control':'public, max-age=0, must-revalidate','accept-ranges':'bytes',
+        'x-content-type-options':'nosniff','cache-control':rawCacheControl(type),'accept-ranges':'bytes',
         'last-modified':index.lastModified,etag});
       if(etagMatches(request.headers.get('if-none-match'),etag)||modifiedSinceMatches(request,index.lastModified))
         return new Response(null,{status:304,headers});

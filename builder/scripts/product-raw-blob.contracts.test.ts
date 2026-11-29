@@ -113,3 +113,32 @@ test('native raw HEAD metadata matches real body validators without a Blob read'
     assert.throws(()=>writeRawHttpIndex(root,manifest),/differs/);
   }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('raw coverage JSON uses the original representation for browser HEAD, GET and Range',async()=>{
+  const {createRawHeadHandler,RAW_HEAD_ROW_BYTES}=await import('../../packages/pcr-docs/lib/raw-head.ts');
+  const {rawManifestBytes}=await import('../../packages/pcr-docs/lib/raw-manifest.ts');
+  const url='/generated/raw/classifications/indexes/cpc-3.0-coverage.json', json=Buffer.from('{"rows":[]}\n');
+  const digest=rawHash(json),key=rawHash(new TextEncoder().encode(url));
+  const ledger=rawManifestBytes({schemaVersion:1,identity:v1.identity,files:[[url,json.length,digest,'application/json']]});
+  const binding={...v1.binding,bytes:ledger.length,sha256:'sha256:'+rawHash(ledger)},store=new Memory();
+  store.objects.set(rawLedgerKey(rawHash(ledger)),Uint8Array.from(ledger).buffer);store.objects.set(rawObjectKey(digest),Uint8Array.from(json).buffer);
+  const get=createRawDownloadHandler(binding,store), row=Buffer.alloc(RAW_HEAD_ROW_BYTES);
+  Buffer.from(key,'hex').copy(row);row.writeUInt32BE(json.length,32);createHash('md5').update(json).digest().copy(row,36);row[52]=2;
+  const head=createRawHeadHandler({schemaVersion:1,sourceCommit:binding.sourceCommit,manifestSha256:binding.sha256,
+    lastModified:'Sun, 29 Nov 2026 08:00:00 GMT',table:row.toString('base64')},binding);
+  for(const accept of ['gzip, deflate, br','br','gzip','identity']){
+    const headers={'accept-encoding':accept};
+    const g=await get(new Request('https://fixture.test'+url,{headers}));
+    const h=await head(new Request('https://fixture.test'+url,{headers,method:'HEAD'}));assert(h);
+    for(const response of [g,h]){
+      assert.equal(response.headers.get('cache-control'),'public, max-age=0, must-revalidate, no-transform');
+      assert.equal(response.headers.get('content-encoding'),null);
+      assert.equal(response.headers.get('content-length'),String(json.length));
+      assert.equal(response.headers.get('content-type'),'application/json');
+    }
+    assert(Buffer.from(await g.arrayBuffer()).equals(json));
+    const part=await get(new Request('https://fixture.test'+url,{headers:{...headers,range:'bytes=1-4'}}));
+    assert.equal(part.status,206);assert.equal(part.headers.get('content-encoding'),null);
+    assert(Buffer.from(await part.arrayBuffer()).equals(json.subarray(1,5)));
+  }
+});

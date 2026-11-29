@@ -1,4 +1,4 @@
-import {etagMatches,modifiedSinceMatches} from './raw-head.ts';
+import {etagMatches,modifiedSinceMatches,rawCacheControl} from './raw-head.ts';
 import { createHash } from 'node:crypto';
 import { parseRawManifest, rawManifestRequestPath, RAW_MANIFEST_LIMIT, type RawBinding } from './raw-manifest.ts';
 
@@ -75,7 +75,7 @@ export function createRawDownloadHandler(input: unknown, store: RawObjectReader,
       // Match the original static server's HTTP validator. Integrity always uses the sealed SHA-256 above.
       const etag = '"' + createHash('md5').update(data).digest('hex') + '"';
       const headers = new Headers({'content-type':type, 'content-disposition':'attachment', 'x-robots-tag':'noindex',
-        'x-content-type-options':'nosniff', 'cache-control':'public, max-age=0, must-revalidate', etag});
+        'x-content-type-options':'nosniff', 'cache-control':rawCacheControl(type), etag});
       if(lastModified)headers.set('last-modified',lastModified);
       if (etagMatches(request.headers.get('if-none-match'),etag)||modifiedSinceMatches(request,lastModified))
         return new Response(null, {status:304, headers});
