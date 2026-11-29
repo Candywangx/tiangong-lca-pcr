@@ -45,6 +45,7 @@ function regularBytes(file: string, limit: number): Buffer {
 /** Produces a closed, dependency-free ES module; generated JS stays outside the source repository. */
 export function buildLastMileWorker(root: string, input: LastMileWorkerInput, output: string) {
   root = realpathSync(root);
+  requireThat(execFileSync('git',['status','--porcelain','--untracked-files=no'],{cwd:root,encoding:'utf8'}).trim()==='');
   requireThat(input && Array.isArray(input.pins) && input.pins.length >= 1 && input.pins.length <= 2
     && typeof input.expectedCname==='string'&&/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/u.test(input.expectedCname));
   const pins = input.pins.map(spec => lastMilePinFromRelease({releaseBytes: regularBytes(spec.releaseFile, 4_000_000),
@@ -52,7 +53,7 @@ export function buildLastMileWorker(root: string, input: LastMileWorkerInput, ou
     ...(spec.rawManifestFile === undefined ? {} : {rawManifestBytes: regularBytes(spec.rawManifestFile, RAW_MANIFEST_LIMIT)})}));
   const config = {schemaVersion: 1, bindings: readRawLastMileBindings({schemaVersion: 1, bindings: pins})};
   const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
-  const sources = runtimeFiles.map(file => {
+  const sources = [...runtimeFiles,'builder/scripts/product-last-mile.ts'].map(file => {
     const bytes = regularBytes(path.join(root, file), 1_000_000);
     const committed = execFileSync('git', ['show', sourceCommit + ':' + file], {cwd: root, maxBuffer: 1_000_000});
     requireThat(bytes.equals(committed)); return {path: file, bytes: bytes.length, sha256: hash(bytes), source: bytes.toString('utf8')};
@@ -73,6 +74,7 @@ export function buildLastMileWorker(root: string, input: LastMileWorkerInput, ou
     const plan = {schemaVersion: 1, sourceCommit, worker: {name: 'pcr-json-last-mile', main: 'worker.mjs', compatibility_date: '2026-11-29', workers_dev: false, preview_urls: false,
       routes: [{pattern: 'https://' + RAW_LAST_MILE_HOST + RAW_LAST_MILE_PATH + '*', zone_name: 'tiangong.earth'}]},
       workerSha256: hash(bundle), workerBytes: bundle.length,
+      stablePromotion:{eligible:pins.length===1,requiredPinCount:1,requiresExactQualifiedFinalSource:true,note:'Two pins are staging-only; rebuild candidate-only and requalify before stable. Retain old one-pin version for explicit rollback.'},
       sourceFiles: sources.map(({source: _source, ...file}) => file),
       releaseInputs: input.pins.map(({originalFile: _original, rawManifestFile: _raw, ...proof}) => proof),
       separateApprovalRequired: {operation: 'Enable proxy on the existing DNS CNAME record', name: RAW_LAST_MILE_HOST, type: 'CNAME', currentTargetMustEqual: input.expectedCname,
