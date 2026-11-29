@@ -678,7 +678,8 @@ Original files are never copied into the deployment to satisfy qualification.
 
 CAS browser qualification uses `--source-root <same-source checkout>` to construct
 an explicit external in-memory test store from authenticated canonical source
-bytes. It exercises normal current and available historical reading, field
+bytes. It uses the same production raw-download handler and exercises normal
+current and available historical reading, field
 inspection and original downloads against the extracted sealed website while
 preserving its unchanged tree. This test store is qualification infrastructure;
 actual Cloud Function/Blob acceptance remains a distinct native/live gate.

@@ -266,6 +266,8 @@ test('CAS server requires an explicit bound external store and leaves archive or
   await assert.rejects(withSiteExportServer(f.root,async()=>{}),/explicit authenticated external store/);
   await withSiteExportServer(f.root,async origin=>{
    const response=await fetch(origin+rawPath);assert.equal(response.status,200);assert.match(response.headers.get('content-disposition')??'',/^attachment/);assert.deepEqual(Buffer.from(await response.arrayBuffer()),raw);
+   const conditional=await fetch(origin+rawPath,{headers:{'if-none-match':response.headers.get('etag')!}});assert.equal(conditional.status,304);assert.equal((await conditional.arrayBuffer()).byteLength,0);
+   assert.equal((await fetch(origin+rawPath,{method:'POST'})).status,405);
    const head=await fetch(origin+rawPath,{method:'HEAD'});assert.equal(head.status,200);assert.equal(head.headers.get('content-length'),String(raw.length));assert.equal((await head.arrayBuffer()).byteLength,0);
    assert.equal((await fetch(origin+'/generated/raw/unknown')).status,404);
   },store);
