@@ -325,7 +325,11 @@ test('CAS import independently compares decoded SQLite originals and canonical p
  const manifest=readRawManifest({schemaVersion:1,identity,files:[['/generated/raw/'+key,bytes.length,productSha256(bytes).slice(7),'text/markdown;charset=utf-8']]});
  assert.deepEqual(await verifyRawManifestSqlite(filename,manifest),{sqliteFiles:1,matchedFiles:1});
  const omitted=readRawManifest({schemaVersion:1,identity,files:[['/generated/raw/classifications/indexes/cpc-3.0-coverage.json',1,productSha256('x').slice(7),'application/json']]});
- await assert.rejects(verifyRawManifestSqlite(filename,omitted),/omits an offline canonical original/);
+ await assert.rejects(verifyRawManifestSqlite(filename,omitted),/no independent SQLite originals/);
+ const extra=new DatabaseSync(filename);extra.prepare('INSERT INTO files VALUES (?,?,?,?)').run('library/pcrs/legacy/only/scaffold/pcr.en-US.md',bytes.length,productSha256(bytes),deflateRawSync(bytes));extra.close();
+ assert.deepEqual(await verifyRawManifestSqlite(filename,manifest),{sqliteFiles:2,matchedFiles:1},'Offline-only compatibility source remains valid');
+ const missing=readRawManifest({schemaVersion:1,identity,files:[...manifest.files,['/generated/raw/library/pcrs/b/pcr.en-US.md',bytes.length,productSha256(bytes).slice(7),'text/markdown;charset=utf-8']]});
+ await assert.rejects(verifyRawManifestSqlite(filename,missing),/Website current English original is missing/);
  const changed=new DatabaseSync(filename);changed.prepare('UPDATE files SET data=?').run(deflateRawSync(Buffer.alloc(bytes.length,0)));changed.close();
  await assert.rejects(verifyRawManifestSqlite(filename,manifest),/original bytes differ/);
 });

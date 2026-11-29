@@ -72,14 +72,15 @@ export async function verifyRawManifestSqlite(filename:string,manifest:RawManife
   const snapshotRow=db.prepare("SELECT value FROM metadata WHERE key = 'snapshot'").get();
   if(!snapshotRow||typeof snapshotRow.value!=='string')throw new Error('SQLite raw proof is missing its snapshot identity.');
   const snapshot:unknown=JSON.parse(snapshotRow.value);if(!snapshot||typeof snapshot!=='object'||!('source_commit'in snapshot)||snapshot.source_commit!==manifest.identity.sourceCommit||!('content_version'in snapshot)||snapshot.content_version!==manifest.identity.version)throw new Error('SQLite raw proof source differs.');
-  const expected=new Map(rawManifestEntries(manifest).map(entry=>[entry.sourcePath,entry]));let sqliteFiles=0,matchedFiles=0;
+  const expected=new Map(rawManifestEntries(manifest).map(entry=>[entry.sourcePath,entry]));let sqliteFiles=0,matchedFiles=0;const matchedPaths=new Set<string>();
   for(const row of db.prepare('SELECT key,size,sha256,data FROM files ORDER BY key').iterate()){
    sqliteFiles++;if(typeof row.key!=='string')throw new Error('Invalid SQLite original path.');
    const entry=expected.get(row.key);
-   if(!entry){if(/^library\/pcrs\/.+\/(?:manifest\.yaml|structured\.yaml|pcr\.en-US\.md)$/u.test(row.key))throw new Error('Raw manifest omits an offline canonical original: '+row.key);continue;}
+   if(!entry)continue; // The offline catalog also retains compatibility scaffolds omitted from the website.
    if(typeof row.size!=='number'||!Number.isSafeInteger(row.size)||row.size<0||row.size>=25_000_000||!(row.data instanceof Uint8Array)||row.size!==entry.bytes||row.sha256!=='sha256:'+entry.sha256)throw new Error('SQLite raw descriptor differs: '+row.key);
-   const bytes=inflateRawSync(row.data,{maxOutputLength:Math.max(1,row.size)});if(bytes.length!==entry.bytes||digest(bytes)!=='sha256:'+entry.sha256)throw new Error('SQLite raw original bytes differ: '+row.key);matchedFiles++;
+   const bytes=inflateRawSync(row.data,{maxOutputLength:Math.max(1,row.size)});if(bytes.length!==entry.bytes||digest(bytes)!=='sha256:'+entry.sha256)throw new Error('SQLite raw original bytes differ: '+row.key);matchedPaths.add(row.key);matchedFiles++;
   }
+  for(const entry of expected.values())if(entry.sourcePath.startsWith('library/pcrs/')&&!/\/(?:releases|revision)\//u.test(entry.sourcePath)&&/\/(?:manifest\.yaml|structured\.yaml|pcr\.en-US\.md)$/u.test(entry.sourcePath)&&!matchedPaths.has(entry.sourcePath))throw new Error('Website current English original is missing from the independent SQLite snapshot: '+entry.sourcePath);
   if(matchedFiles===0)throw new Error('Raw manifest has no independent SQLite originals.');return {sqliteFiles,matchedFiles};
  }finally{db.close();}
 }

@@ -144,6 +144,13 @@ npm pack ./dist/tiangong-pcr --pack-destination dist --ignore-scripts
 npm pack ./dist/tiangong-pcr-library --pack-destination dist --ignore-scripts
 ```
 
+The private CLI source manifest declares `pcrRuntimeDependencies` as dependency
+names. The tool builder resolves those roots and their nested or hoisted runtime
+closure from the root lockfile, preserving its exact versions. Production-only
+server dependencies, including the Blob SDK, stay outside the offline tool. Older
+source manifests without that declaration retain their original root-based
+packaging behavior.
+
 Run `npm pack` using the canonical build path printed by the builder (avoid a symlink
 alias for its directory: npm may omit bundled dependencies when packing through one).
 Build outputs must not already exist. The builder stages a complete snapshot before
