@@ -83,3 +83,18 @@ test('bounded source reader supports real provider views and Unicode splits and 
     assert.equal((await f.handler(f.request(), {kind: 'edgeone-zone-origin', async get() {return response;}}))?.status, 503);
   }
 });
+test('bounded current/candidate pins select only complete approved bytes during forward and rollback transitions', async () => {
+  const f=fixture(),next=Buffer.from('{"candidate":"different真实data"}\n');
+  const nextPin={...f.binding,sourceCommit:'d'.repeat(40),bytes:next.length,sha256:'sha256:'+digest(next),etag:'"'+digest(next,'md5')+'"',lastModified:'Mon, 30 Nov 2026 00:00:00 GMT'};
+  const kernel=createRawLastMileKernel({schemaVersion:1,bindings:[f.binding,nextPin]});
+  for(const body of [f.bytes,next,f.bytes]){
+    const result=(await kernel(f.request('HEAD'),{kind:'cloudflare-route-origin',async get(){return new Response(body,{headers:{'content-type':'application/json'}});}}))!;
+    assert.equal(result.status,200);assert.deepEqual(Buffer.from(result.body!),body);assert.equal(result.headers.etag,body===next?nextPin.etag:f.binding.etag);
+  }
+  assert.equal((await kernel(f.request(),{kind:'cloudflare-route-origin',async get(){return new Response('unapproved',{headers:{'content-type':'application/json'}});}}))?.status,503);
+  const ambiguous=createRawLastMileKernel({schemaVersion:1,bindings:[f.binding,{...f.binding,lastModified:nextPin.lastModified,sourceCommit:nextPin.sourceCommit}]});
+  assert.equal((await ambiguous(f.request(),f.origin))?.status,503);
+  assert.equal((await ambiguous(f.request(),{kind:'cloudflare-route-origin',async get(){return new Response(f.bytes,{headers:{'content-type':'application/json','last-modified':nextPin.lastModified}});}}))?.headers['last-modified'],nextPin.lastModified);
+  assert.throws(()=>createRawLastMileKernel({schemaVersion:1,bindings:[f.binding,nextPin,f.binding]}));
+  assert.throws(()=>createRawLastMileKernel({schemaVersion:1,bindings:[f.binding,f.binding]}));
+});

@@ -41,7 +41,18 @@ export function readRawLastMileBinding(value: unknown): RawLastMileBinding {
   return Object.freeze({schemaVersion: 1, sourceCommit: v.sourceCommit, bytes: v.bytes, sha256: v.sha256,
     etag: v.etag, lastModified: v.lastModified, ...(v.manifestSha256 === undefined ? {} : {manifestSha256: v.manifestSha256 as string})});
 }
-async function readExactBody(stream: ReadableStream<unknown>, length: number): Promise<Uint8Array<ArrayBuffer>> {
+/** At most current and candidate pins permit an explicit rolling cutover and rollback. */
+export function readRawLastMileBindings(value: unknown): readonly RawLastMileBinding[] {
+  if (value && typeof value === 'object' && !Array.isArray(value) && 'bindings' in value) {
+    const v=value as Record<string,unknown>;
+    requireThat(Object.keys(v).sort().join(',')==='bindings,schemaVersion'&&v.schemaVersion===1&&Array.isArray(v.bindings)&&v.bindings.length>=1&&v.bindings.length<=2);
+    const bindings=v.bindings.map(readRawLastMileBinding);
+    requireThat(new Set(bindings.map(binding=>JSON.stringify(binding))).size===bindings.length);
+    return Object.freeze(bindings);
+  }
+  return Object.freeze([readRawLastMileBinding(value)]);
+}
+async function readBoundedBody(stream: ReadableStream<unknown>, length: number): Promise<Uint8Array<ArrayBuffer>> {
   const output = new Uint8Array(length), reader = stream.getReader();
   let used = 0, surrogate = '';
   const append = (bytes: Uint8Array) => {requireThat(bytes.byteLength <= length - used); output.set(bytes, used); used += bytes.byteLength;};
@@ -63,7 +74,7 @@ async function readExactBody(stream: ReadableStream<unknown>, length: number): P
       append(bytes);
     }
     if (surrogate) append(encoder.encode(surrogate));
-    requireThat(used === length); return output;
+    return used===length?output:output.slice(0,used);
   } finally {await reader.cancel().catch(() => {});}
 }
 const matchesEtag = (value: string | null, expected: string) => value?.split(',').some(item => item.trim() === '*' || item.trim().replace(/^W\//u, '') === expected) ?? false;
@@ -92,7 +103,7 @@ const failure = (status: number, extra: Record<string, string> = {}): RawLastMil
   headers: {'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...extra}});
 
 export function createRawLastMileKernel(value: unknown) {
-  const binding = readRawLastMileBinding(value);
+  const bindings = readRawLastMileBindings(value),maximum=Math.max(...bindings.map(binding=>binding.bytes));
   return async (request: Request, origin: RawLastMileOrigin): Promise<RawLastMileResult | undefined> => {
     const url = new URL(request.url), method = request.method;
     if (url.protocol !== 'https:' || url.hostname !== RAW_LAST_MILE_HOST || url.port || url.username || url.password || url.pathname !== RAW_LAST_MILE_PATH) return;
@@ -112,12 +123,16 @@ export function createRawLastMileKernel(value: unknown) {
       // No client cookies/auth, conditional or Range headers reach the origin GET; cold integrity always covers the complete body.
       const status = response.status, actualUrl = response.url, redirected = response.redirected;
       const type = response.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase();
-      const coded = response.headers.get('content-encoding'), declared = response.headers.get('content-length');
+      const coded = response.headers.get('content-encoding'), declared = response.headers.get('content-length'),originDate=response.headers.get('last-modified'),originEtag=response.headers.get('etag');
       requireThat(status === 200 && !redirected && (!actualUrl || actualUrl === RAW_LAST_MILE_URL)
         && type === 'application/json' && (!coded || coded === 'identity')
-        && (!declared || /^\d+$/u.test(declared) && Number(declared) === binding.bytes) && response.body);
-      const body = await readExactBody(response.body, binding.bytes);
-      requireThat(await sha256(body) === binding.sha256);
+        && (declared===null || /^\d+$/u.test(declared) && bindings.some(binding=>Number(declared)===binding.bytes)) && response.body);
+      const body = await readBoundedBody(response.body,declared===null?maximum:Number(declared)),digest=await sha256(body);
+      requireThat(declared===null||body.length===Number(declared));
+      const matches=bindings.filter(binding=>binding.bytes===body.length&&binding.sha256===digest);
+      requireThat(matches.length>0);
+      const binding=matches.length===1?matches[0]!:matches.find(binding=>binding.lastModified===originDate);
+      requireThat(binding&&(!originDate||originDate===binding.lastModified)&&(!originEtag||originEtag.replace(/^W\//u,'')===binding.etag)); // Identical bodies with differing approved dates need exact origin metadata, never a version guess.
       const headers: Record<string, string> = {'content-type': 'application/json', 'content-disposition': 'attachment',
         'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=0, must-revalidate, no-transform',
         etag: binding.etag, 'last-modified': binding.lastModified, 'accept-ranges': 'bytes', vary: 'Accept-Encoding'};
