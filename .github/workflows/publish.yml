@@ -115,12 +115,15 @@ jobs:
           path: dist/product-release
           merge-multiple: true
           digest-mismatch: error
+      - name: Install the pinned production Blob SDK
+        run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
       - name: Verify, resume and publish the coordinated release
         env:
           GH_TOKEN: ${{ github.token }}
           PCR_PRODUCT_BUILD_ARTIFACT_ID: ${{ needs.quality-gate.outputs.product_artifact_id }}
           PCR_NPM_DIST_TAG_OIDC_ENABLED: ${{ vars.PCR_NPM_DIST_TAG_OIDC_ENABLED }}
           PCR_EDGEONE_PROJECT_ID: makers-5hadzwjpsblu
+          PCR_EDGEONE_BLOB_API_TOKEN: ${{ secrets.PCR_EDGEONE_BLOB_API_TOKEN }}
           PCR_EDGEONE_DEPLOY_HOOK_URL: ${{ secrets.PCR_EDGEONE_DEPLOY_HOOK_URL }}
           PCR_RETRY_WEB: ${{ inputs.retry_web }}
           PCR_RETRY_NPM: ${{ inputs.retry_npm || 'none' }}
