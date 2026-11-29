@@ -867,6 +867,17 @@ From an authorized workspace checkout, update or verify this consumer with
 check proves local integrity, not the private source identity; workspace
 integration additionally compares the selected Git blob.
 
+The PCR adapter preserves the checker's complete artifact traversal for Blob-backed
+raw URLs. It creates a disposable view outside the real export, reuses every static
+file unchanged and supplies only raw paths declared by the canonical authenticated
+manifest. Each original is checked against the repository source and served through
+the same raw handler for byte, MIME, length, noindex, attachment and revalidation
+checks before entering that view. Unknown paths remain missing. The original
+checker still evaluates every sitemap page, link, canonical and SEO rule. The
+report binds the manifest, original counts, real export digest and fixture cleanup;
+the real export is rehashed after the audit. No raw file is copied into a deployment
+or sealed archive. Historical physical-raw artifacts keep the original checker path.
+
 The offline consumption package described in [offline distribution](offline-distribution.md)
 contains English bodies only. This does not change the site exporter: repository mode
 continues to export and verify every declared language through complete core bundles.
