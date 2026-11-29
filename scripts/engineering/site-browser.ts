@@ -23,6 +23,7 @@ export class SiteBrowserError extends Error {
   readonly code:string;
   constructor(code:string,message:string,options?:ErrorOptions){super(message,options);this.name='SiteBrowserError';this.code=code;}
 }
+const QUALIFIED_PLAYWRIGHT_VERSION = '1.65.1';
 export const SITE_BROWSER_ENGINES = ['chromium','firefox','webkit'] as const;
 export interface SiteBrowserOptions {root:string;report:string;engines?:readonly SiteBrowserEngine[]}
 export interface ExportFile {path:string;bytes:number;sha256:string}
@@ -513,7 +514,10 @@ async function checkPagePrefetchResponses(origin:string,samples:readonly Navigat
 }
 
 export async function qualifySiteBrowser(options:SiteBrowserOptions){
- const metadata:unknown=createRequire(import.meta.url)('playwright/package.json');if(!object(metadata)||metadata.version!=='1.65.0')failure('SITE_BROWSER_RUNTIME','Qualification requires exact Playwright 1.65.0.');
+ const metadata: unknown = createRequire(import.meta.url)('playwright/package.json');
+ if (!object(metadata) || metadata.version !== QUALIFIED_PLAYWRIGHT_VERSION) {
+  failure('SITE_BROWSER_RUNTIME', `Qualification requires exact Playwright ${QUALIFIED_PLAYWRIGHT_VERSION}.`);
+ }
  const selectedEngines=options.engines?options.engines.map(parseSiteBrowserEngine):[...SITE_BROWSER_ENGINES];
  if(!selectedEngines.length||new Set(selectedEngines).size!==selectedEngines.length)failure('SITE_BROWSER_ARGUMENT','Selected engines must be non-empty and unique.');
  const browserTypes:Record<SiteBrowserEngine,BrowserType>={chromium,firefox,webkit};
@@ -524,7 +528,7 @@ export async function qualifySiteBrowser(options:SiteBrowserOptions){
  const languagePreferences:LanguagePreferenceEvidence[]=[];let nativeSamples:NativeDownload[]=[],inlineSamples:InlineDownload[]=[];
  const nativeDownloads:({engine:string}&Awaited<ReturnType<typeof checkNativeDownload>>)[]=[];
  const inlineDownloads:({engine:string}&Awaited<ReturnType<typeof checkNativeDownload>>)[]=[],inlineManifestDownloads:typeof inlineDownloads=[];
- const receipt={schemaVersion:1,operation:'existing-export-browser-qualification',startedAt:new Date().toISOString(),engines:selectedEngines,source:exported.source,export:{root:exported.root,treeSha256:exported.treeSha256,files:exported.files.length,bytes:exported.bytes,unchangedAfterCheck:false},toolSha256:hash(readFileSync(fileURLToPath(import.meta.url))),routes:exported.routes,availability:exported.availability,playwrightVersion:'1.65.0',staticRouteAliases:exported.staticRouteAliases,nativeDownloadNames:nativeSamples.map(item=>item.name),nativeDownloads,results,languagePreferences,chapterCompatibility,publishedChapterHttp,pagePrefetchHttp,inlineManifestAvailable:inlineSamples.some(item=>item.name==='manifest.yaml'),inlineManifestDownloads,inlineDownloadNames:inlineSamples.map(item=>item.name),inlineDownloads,status:'running',completedAt:'',failure:''};
+ const receipt={schemaVersion:1,operation:'existing-export-browser-qualification',startedAt:new Date().toISOString(),engines:selectedEngines,source:exported.source,export:{root:exported.root,treeSha256:exported.treeSha256,files:exported.files.length,bytes:exported.bytes,unchangedAfterCheck:false},toolSha256:hash(readFileSync(fileURLToPath(import.meta.url))),routes:exported.routes,availability:exported.availability,playwrightVersion:metadata.version,staticRouteAliases:exported.staticRouteAliases,nativeDownloadNames:nativeSamples.map(item=>item.name),nativeDownloads,results,languagePreferences,chapterCompatibility,publishedChapterHttp,pagePrefetchHttp,inlineManifestAvailable:inlineSamples.some(item=>item.name==='manifest.yaml'),inlineManifestDownloads,inlineDownloadNames:inlineSamples.map(item=>item.name),inlineDownloads,status:'running',completedAt:'',failure:''};
  try {const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSamples=samples.inline;receipt.nativeDownloadNames=nativeSamples.map(item=>item.name);receipt.inlineDownloadNames=inlineSamples.map(item=>item.name);receipt.inlineManifestAvailable=inlineSamples.some(item=>item.name==='manifest.yaml');requireNativeSamples(nativeSamples);await withSiteExportServer(exported.root,async origin=>{
   const boundSource=exported.source.sourceCommit;assert.ok(typeof boundSource==='string');const boundProvider=verifyProviderRuntimeExport(exported.root,boundSource);
   if(boundProvider!==undefined&&Object.hasOwn(boundProvider,'navigationBinding')){

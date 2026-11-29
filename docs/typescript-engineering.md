@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: 2026-11-28
-lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
-lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
+lastReviewedAt: 2026-11-29
+lastReviewedCommit: e81d6da02e402832f659ae8e86723ec0ace4ccb4
+lastReviewedNote: "PCR #207 reviewed the Playwright 1.65.1 exact runtime preflight, version receipt and matching three-engine qualification."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -427,10 +427,10 @@ JavaScript filenames. Browsers receive emitted JavaScript, never TypeScript sour
 
 The `browser` suite is an explicit part of `all`/`root`, using the existing Node
 test runner and pinned Playwright library rather than a second test-runner contract.
-Qualification currently uses exact Playwright 1.65.0; the root dependency, runtime
+Qualification currently uses exact Playwright 1.65.1; the root dependency, runtime
 preflight and receipt version remain coordinated, with fresh engine evidence when
-they change. The published 1.65.0 descriptor selects Chromium and headless shell
-revision 1254 (158.0.8127.18), Firefox 1572 (159.0), and WebKit 2388 (27.2).
+they change. The published 1.65.1 descriptor selects Chromium and headless shell
+revision 1255 (159.0.8154.6), Firefox 1572 (159.0), and WebKit 2388 (27.2).
 Fresh receipts retain the actual launched engine versions. Install its exact matching engines with `npm run browser:install`; Linux CI uses
 Playwright's `install --with-deps` so missing system libraries fail qualification.
 Tests exercise the actual compiled Viewer assets in Chromium, Firefox and WebKit:
@@ -561,7 +561,7 @@ missing metadata, document/asset/navigation failures and failed HTTP responses
 remain blocking; case counts and functional assertions are unchanged.
 
 The Playwright [Request contract](https://playwright.dev/docs/api/class-request)
-and pinned [Firefox network implementation](https://github.com/microsoft/playwright/blob/v1.65.0/packages/playwright-core/src/server/firefox/ffNetworkManager.ts)
+and pinned [Firefox network implementation](https://github.com/microsoft/playwright/blob/v1.65.1/packages/playwright-core/src/server/firefox/ffNetworkManager.ts)
 provide request identity and engine cancellation semantics. Exact WebKit strings
 and prefetch evidence were also reproduced against the pinned browser runtime in
 [PCR #106](https://github.com/tiangong-lca/pcr/issues/106#issuecomment-6064168510).
@@ -591,9 +591,9 @@ prefetch rules are unchanged. Receipts retain all original request failures,
 separate expected disabled-script events, asset bindings and policy observations.
 A `csp` request reason alone never proves that a server policy is harmless.
 
-The pinned [Chromium page implementation](https://github.com/microsoft/playwright/blob/v1.65.0/packages/playwright-core/src/server/chromium/crPage.ts#L563)
+The pinned [Chromium page implementation](https://github.com/microsoft/playwright/blob/v1.65.1/packages/playwright-core/src/server/chromium/crPage.ts#L563)
 disables script execution through the browser protocol; its
-[network implementation](https://github.com/microsoft/playwright/blob/v1.65.0/packages/playwright-core/src/server/chromium/crNetworkManager.ts#L544)
+[network implementation](https://github.com/microsoft/playwright/blob/v1.65.1/packages/playwright-core/src/server/chromium/crNetworkManager.ts#L544)
 can expose the protocol's blocked reason as failure text. Regression evidence must
 include realistic preload/modulepreload markup, positive native downloads,
 JavaScript-enabled controls and actual CSP/HTTP/hash failures in all three engines.
