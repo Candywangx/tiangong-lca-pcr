@@ -47,6 +47,7 @@ export interface PublisherIO {
   publishNpm(receipt: ProductPackageReceipt, directory: string, tag: string): Promise<void>;
   promoteLatest(receipt: ProductPackageReceipt): Promise<void>;
   verifyTarball(receipt: ProductPackageReceipt): Promise<{ bytes: number; sha256: string; integrity: string }>;
+  stageRawDownloads?(directory: string, manifest: ProductManifest): Promise<JsonObject>;
   verifyOfflinePair(directory: string, manifest: ProductManifest): Promise<{ verified: boolean; toolVersion: string; libraryVersion: string; sourceCommit: string }>;
   advanceDeploymentRef(sha: string, expectedSha: string | null): Promise<void>;
   triggerHook(): Promise<{ accepted: boolean }>;

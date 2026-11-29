@@ -35,7 +35,7 @@ export function headersFor(config: unknown, pathname: string, { firstMatch = fal
 }
 export function verifyHostingContract(config: unknown, downloads: readonly {url:string;name?:string;bytes?:number;sha256?:string}[]) {
   assert.equal(unknownField(config,"outputDirectory"), "packages/pcr-docs/out");
-  assert.equal(unknownField(config,"installCommand"), "node --version");
+  assert.equal(unknownField(config,"installCommand"), "npm ci --omit=dev --ignore-scripts --no-audit --no-fund");
   assert.equal(unknownField(config,"buildCommand"), "node builder/scripts/product-web-materialize.ts");
   // The provider imports sealed bytes; it does not run the product build toolchain.
   assert.equal(unknownField(config,"nodeVersion"), "24.18.0", "EdgeOne importer requires its qualified preinstalled Node 24 runtime");

@@ -1,4 +1,3 @@
-import {PREFETCH_NAVIGATION_RUNTIME_PATHS} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
@@ -6,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import type { TestContext } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { READER_CAPABILITIES } from "./reader-compatibility.ts";
 import { buildOfflineTool } from "./build-offline-packages.ts";
 
@@ -32,13 +31,12 @@ test("the sealed provider importer still loads without installed package depende
   t.after(() => rmSync(temp, { recursive: true, force: true }));
   for (const relative of [
     "builder/scripts/reader-compatibility.ts", "builder/scripts/release-types.ts", "builder/scripts/product-web-materialize.ts", "builder/scripts/product-release.ts",
-    "builder/scripts/product-identity.ts", "builder/scripts/product-web.ts", "builder/scripts/npm-release.ts",
+    "builder/scripts/product-raw.ts", "packages/pcr-docs/lib/raw-manifest.ts", "packages/pcr-docs/scripts/raw-manifest-export.ts", "builder/scripts/product-identity.ts", "builder/scripts/product-web.ts", "builder/scripts/npm-release.ts",
     "builder/lib/lifecycle-policy.ts", "builder/lib/lifecycle-vocab.ts",
     "packages/pcr-core/src/languages.ts", "packages/pcr-core/src/types.ts", "packages/pcr-core/src/vocabulary.ts", "packages/pcr-core/schemas/controlled-vocabulary.schema.json",
     "packages/pcr-docs/scripts/build-storage.ts", "packages/pcr-docs/scripts/static-route-aliases.ts", "packages/pcr-docs/scripts/provider-runtime.ts",
     "packages/pcr-docs/lib/navigation-trees.ts", "packages/pcr-docs/scripts/navigation-tree-export.ts",
     "packages/pcr-docs/lib/navigation-inline.ts", "packages/pcr-docs/scripts/navigation-inline-export.ts",
-    ...PREFETCH_NAVIGATION_RUNTIME_PATHS, "packages/pcr-docs/scripts/navigation-prefetch-export.ts",
   ]) {
     mkdirSync(path.dirname(path.join(temp, relative)), { recursive: true });
     cpSync(path.join(root, relative), path.join(temp, relative));
@@ -256,4 +254,13 @@ test("invalid manifests cannot redirect emitted bins outside the tool package", 
   write(root, "packages/tiangong-pcr-cli/package.json", { version: { bad: true }, bin: { "tiangong-pcr": "bin/tiangong-pcr.ts" } });
   assert.throws(() => buildOfflineTool({ root, output }), /Invalid tool version/u);
   assertRolledBack(temp, output);
+});
+
+test('raw Cloud Function source closure binds its actual SDK pin and loads without storage access',async()=>{
+ const {createRawSourceClosure,verifyRawSourceClosure,RAW_SOURCE_PATHS}=await import('./product-raw.ts');
+ const {readProductIdentity}=await import('./product-identity.ts');const root=repositoryRoot(),identity=readProductIdentity(root,{requireClean:false});
+ const closure=createRawSourceClosure(root,identity);assert.deepEqual(closure.files.map(file=>file.path),[...RAW_SOURCE_PATHS]);
+ assert.deepEqual(verifyRawSourceClosure(root,closure,identity),closure);
+ assert.throws(()=>verifyRawSourceClosure(root,{...closure,files:closure.files.map((file,index)=>index===0?{...file,sha256:'sha256:'+'0'.repeat(64)}:file)},identity),/differs/);
+ const entry=await import(pathToFileURL(path.join(root,'cloud-functions/generated/raw/[[default]].ts')).href);assert.equal(typeof entry.onRequest,'function');
 });

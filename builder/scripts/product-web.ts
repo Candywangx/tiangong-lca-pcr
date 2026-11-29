@@ -1,3 +1,5 @@
+import {rawManifestSamples,type RawSourceClosure} from './product-raw.ts';
+import {RAW_MANIFEST_FILE,RAW_MANIFEST_LIMIT,readRawManifestBytes,rawManifestEntries} from '../../packages/pcr-docs/lib/raw-manifest.ts';
 import {PROVIDER_RUNTIME_FILE,verifyProviderRuntimeExport,parseProviderRuntime,htmlAnchors} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import {verifyNavigationTrees,navigationWebProof,navigationProbeFiles,type NavigationWebProof} from '../../packages/pcr-docs/scripts/navigation-tree-export.ts';
 import { createHash, type BinaryLike } from "node:crypto";
@@ -15,7 +17,7 @@ export interface WebCounts extends Record<string, number> { pcrs: number; pages:
 export interface WebProbe { path: string; bytes: number; sha256: string }
 export interface StaticRouteAliasProbe { source: string; target: string; bytes: number; sha256: string }
 export interface StaticRouteAliasWebProof { schemaVersion: 1; sourceCommit: string; manifest: WebProbe; pairs: StaticRouteAliasProbe[] }
-export interface WebProbes { identity: ProductIdentity; counts: WebCounts; routes: WebProbe[]; rawDownload: WebProbe; staticRouteAliases?: StaticRouteAliasWebProof; providerRuntime?: WebProbe; navigation?:NavigationWebProof }
+export interface WebProbes { identity: ProductIdentity; counts: WebCounts; routes: WebProbe[]; rawDownload: WebProbe; rawManifest?: WebProbe; rawSamples?:WebProbe[]; rawClosure?:RawSourceClosure; staticRouteAliases?: StaticRouteAliasWebProof; providerRuntime?: WebProbe; navigation?:NavigationWebProof }
 export interface WebRequestOptions { method: "GET"; redirect: "manual"; credentials: "omit"; headers: Record<string, string>; signal: AbortSignal }
 export type WebFetch = (url: string, options: WebRequestOptions) => Promise<Response>;
 export interface LiveWebsiteOptions { origin: string; identity: unknown; counts: unknown; probes: unknown; fetcher?: WebFetch; timeoutMs?: number; maxBytes?: number }
@@ -28,6 +30,7 @@ const JSON_MAX_BYTES = 64 * 1024;
 export const LEGACY_WEB_PROBE_ROUTES = ["/zh/docs/pcr/", "/en/docs/pcr/"] as const;
 export const WEB_PROBE_ROUTES = [...LEGACY_WEB_PROBE_ROUTES, "/", "/zh/", "/en/"] as const;
 const RAW_PATH = "/generated/raw/classifications/indexes/cpc-3.0-coverage.json";
+export const requiresRawManifest=(version:string):boolean=>compareSemver(version,"0.4.15")>=0;
 export const STATIC_ROUTE_ALIAS_PROBE_SOURCES = ["/__next._full.txt", "/en/docs/pcr/__next._full.txt", "/zh/docs/pcr/__next._full.txt"] as const;
 /** Only historical immutable releases may omit the reviewed alias profile. */
 export function requiresStaticRouteAliases(version: string): boolean { return compareSemver(version, "0.4.9") >= 0; }
@@ -223,12 +226,18 @@ export function createWebProbes({ webDir, includeHomes = true, requireAliases }:
   const providerRuntime = verifyProviderRuntimeExport(webDir, identity.sourceCommit);
   const navigation=verifyNavigationTrees(webDir,identity.sourceCommit,providerRuntime!==undefined&&Object.hasOwn(providerRuntime,'navigationBinding'));
   if(navigation&&(providerRuntime===undefined||!Object.hasOwn(providerRuntime,'navigationBinding')))fail('PCR_WEB_NAVIGATION_RUNTIME','Packed navigation requires its sealed source-owned runtime.');
+  const rawManifestBytes = lstatSync(path.join(webDir, RAW_MANIFEST_FILE), {throwIfNoEntry:false}) ? readManaged(webDir,RAW_MANIFEST_FILE,RAW_MANIFEST_LIMIT) : undefined;
+  const rawManifest=rawManifestBytes ? readRawManifestBytes(rawManifestBytes,identity) : undefined;
+  if(requiresRawManifest(identity.version)&&!rawManifest)fail("PCR_WEB_PROBE_INVALID","New website exports require the authenticated Blob CAS manifest.");
+  const rawEntry=rawManifest && rawManifestEntries(rawManifest).find(entry=>entry.path===RAW_PATH);
+  if(rawManifest&&!rawEntry)fail("PCR_WEB_PROBE_INVALID","Raw manifest is missing the required coverage download.");
   return { identity: identityFields(identity), counts,
+    ...(rawManifest?{rawManifest:describe("/"+RAW_MANIFEST_FILE,RAW_MANIFEST_FILE),rawSamples:rawManifestSamples(rawManifest)}:{}),
     ...(navigation?{navigation:navigationWebProof(navigation)}:{}),
     ...(providerRuntime ? {providerRuntime: describe("/" + PROVIDER_RUNTIME_FILE, PROVIDER_RUNTIME_FILE)} : {}),
     ...(staticRouteAliases ? { staticRouteAliases } : {}),
     routes: (includeHomes ? WEB_PROBE_ROUTES : LEGACY_WEB_PROBE_ROUTES).map(urlPath => describe(urlPath, `${urlPath.slice(1)}index.html`)),
-    rawDownload: describe(RAW_PATH, RAW_PATH.slice(1)) };
+    rawDownload: rawEntry ? {path:rawEntry.path,bytes:rawEntry.bytes,sha256:"sha256:"+rawEntry.sha256} : describe(RAW_PATH, RAW_PATH.slice(1)) };
 }
 
 function originUrl(origin: string): URL {
@@ -285,6 +294,8 @@ export async function verifyLiveWebsite({ origin, identity, counts, probes, fetc
     sourceFingerprint: identity.sourceFingerprint, counts: probes.counts }, identity, counts);
   const routes = probes.routes.map((probe: unknown, index: number) => { validateProbe(probe, WEB_PROBE_ROUTES[index] ?? ""); return probe; });
   const rawDownload = probes.rawDownload; validateProbe(rawDownload, RAW_PATH);
+  if(requiresRawManifest((identity as ProductIdentity).version)&&probes.rawManifest===undefined)fail("PCR_WEB_PROBE_INVALID","New website acceptance requires the sealed raw manifest.");
+  if(probes.rawManifest!==undefined)validateProbe(probes.rawManifest,"/"+RAW_MANIFEST_FILE);
   const aliasProof = validateStaticRouteAliasWebProof(probes.staticRouteAliases, identity);
   const deadline = performance.now() + timeoutMs, checks: { path: string; status: number; bytes?: number; sha256?: string; contentType?: string; cacheControl?: string; nosniff?: boolean }[] = [];
 
@@ -310,7 +321,7 @@ export async function verifyLiveWebsite({ origin, identity, counts, probes, fetc
           || ((rsc || requireNosniff) && String(response.headers.get("x-content-type-options") ?? "").toLowerCase() !== "nosniff")) {
           fail("PCR_WEB_ALIAS_HEADERS", "Alias metadata and navigation payloads require their declared MIME and nosniff.", { path: urlPath });
         }
-        if (urlPath === RAW_PATH) requireRawHeaders(response.headers);
+        if (urlPath.startsWith("/generated/raw/")) requireRawHeaders(response.headers);
         if (mediaType && String(response.headers.get("content-type") ?? "").split(";", 1)[0]?.trim().toLowerCase() !== mediaType) {
           fail("PCR_WEB_CONTENT_TYPE", "Website probe has an unexpected media type.", { path: urlPath });
         }
@@ -346,6 +357,17 @@ export async function verifyLiveWebsite({ origin, identity, counts, probes, fetc
   for (const probe of liveRoutes) {
     const bytes = await request(probe.path, { limit: Math.max(maxBytes, probe.bytes), mediaType: "text/html" });
     if (bytes === null || bytes.length !== probe.bytes || sha256(bytes) !== probe.sha256) fail("PCR_WEB_HASH_MISMATCH", "Language route differs from the sealed export.", { path: probe.path });
+  }
+  if(probes.rawManifest!==undefined){
+    const descriptor=probes.rawManifest;
+    const bytes=await request(descriptor.path,{limit:RAW_MANIFEST_LIMIT,mediaType:"application/json",fresh:true,requireNosniff:true});
+    if(!bytes||bytes.length!==descriptor.bytes||sha256(bytes)!==descriptor.sha256)fail("PCR_WEB_HASH_MISMATCH","Live raw manifest differs from the sealed export.");
+    const rawManifest=readRawManifestBytes(bytes,identity as ProductIdentity);
+    const samples=rawManifestSamples(rawManifest);
+    if(JSON.stringify(samples)!==JSON.stringify(probes.rawSamples))fail("PCR_WEB_PROBE_INVALID","Raw current/historical samples differ from the authenticated inventory.");
+    for(const sample of samples){const body=await request(sample.path,{limit:Math.max(maxBytes,sample.bytes)});if(!body||body.length!==sample.bytes||sha256(body)!==sample.sha256)fail("PCR_WEB_HASH_MISMATCH","Current or historical Blob original differs.",{path:sample.path});}
+    const bound=rawManifestEntries(rawManifest).find(entry=>entry.path===RAW_PATH);
+    if(!bound||bound.bytes!==rawDownload.bytes||"sha256:"+bound.sha256!==rawDownload.sha256)fail("PCR_WEB_PROBE_INVALID","Raw download differs from its authenticated manifest.");
   }
   const raw = await request(RAW_PATH, { limit: Math.max(maxBytes, rawDownload.bytes) });
   if (raw === null || raw.length !== rawDownload.bytes || sha256(raw) !== rawDownload.sha256) fail("PCR_WEB_HASH_MISMATCH", "Raw download differs from the sealed export.", { path: RAW_PATH });
@@ -386,7 +408,7 @@ export async function verifyLiveWebsite({ origin, identity, counts, probes, fetc
   if(probes.navigation!==undefined){
     navigationProbeFiles(probes.navigation);
     const navigation=probes.navigation as NavigationWebProof;
-    for(const descriptor of [navigation.binding,navigation.manifest,...navigation.packs,...(navigation.inline?[navigation.inline]:[]),...(navigation.originals?[navigation.originals]:[])]){
+    for(const descriptor of [navigation.binding,navigation.manifest,...navigation.packs,...(navigation.inline?[navigation.inline]:[])]){
       const bytes=await request(descriptor.path,{limit:descriptor.bytes,fresh:true,mediaType:'application/json'});
       if(!bytes||bytes.length!==descriptor.bytes||sha256(bytes)!==descriptor.sha256)fail('PCR_WEB_NAVIGATION_HASH','Navigation transport differs from sealed bytes.');
     }
