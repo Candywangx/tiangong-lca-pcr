@@ -49,6 +49,10 @@ export function readRawSourceClosure(value:unknown,identity:ProductIdentity):Raw
 }
 export function createRawSourceClosure(root:string,identity:ProductIdentity):RawSourceClosure{
  root=realpathSync(root);
+ const packageValue=JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')) as {dependencies?:Record<string,unknown>};
+ const lock=JSON.parse(readFileSync(path.join(root,'package-lock.json'),'utf8')) as {packages?:Record<string,{version?:unknown;integrity?:unknown;dependencies?:Record<string,unknown>}>};
+ const name='@edgeone/pages-blob',pin=packageValue.dependencies?.[name],installed=lock.packages?.['node_modules/'+name];
+ if(typeof pin!=='string'||!/^\d+\.\d+\.\d+$/u.test(pin)||lock.packages?.['']?.dependencies?.[name]!==pin||installed?.version!==pin||typeof installed.integrity!=='string'||!/^sha512-[A-Za-z0-9+/]+={0,2}$/u.test(installed.integrity))throw new Error('Raw function SDK must have an exact integrity-bound lockfile pin.');
  const files=RAW_SOURCE_PATHS.map(relative=>{const file=path.join(root,relative);if(!lstatSync(file).isFile()||realpathSync(file)!==file)throw new Error('Raw function source must be a regular tracked file.');const bytes=readFileSync(file);const pinned=execFileSync('git',['show',identity.sourceCommit+':'+relative],{cwd:root,maxBuffer:25_000_000,stdio:['ignore','pipe','pipe']});if(!bytes.equals(pinned))throw new Error('Raw source closure differs from its pinned Git commit.');return {path:relative,bytes:bytes.length,sha256:digest(bytes)};});
  return readRawSourceClosure({schemaVersion:1,sourceCommit:identity.sourceCommit,files},identity);
 }

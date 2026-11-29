@@ -320,8 +320,9 @@ test('Blob CAS live acceptance authenticates manifest before the same original d
  f.files.set('generated/version.json',Buffer.from(JSON.stringify({...version(),releaseTag:casIdentity.tag})));
  f.files.set(RAW_MANIFEST_FILE,Buffer.from(manifest));
  const probes={...f.probes,identity:casIdentity,rawSamples:[],rawManifest:{path:'/'+RAW_MANIFEST_FILE,bytes:manifest.length,sha256:'sha256:'+createHash('sha256').update(manifest).digest('hex')}};
- await verifyLiveWebsite({...f.options,identity:casIdentity,probes});
+ const fetcher:WebFetch=async(url,options)=>{const response=await f.fetcher(url,options);if(new URL(url).pathname==='/'+RAW_MANIFEST_FILE)response.headers.set('x-content-type-options','nosniff');return response;};
+ await verifyLiveWebsite({...f.options,identity:casIdentity,probes,fetcher});
  assert(f.calls.some(call=>new URL(call.url).pathname==='/'+RAW_MANIFEST_FILE));
  f.files.set(RAW_MANIFEST_FILE,Buffer.from('{}'));
- await assert.rejects(verifyLiveWebsite({...f.options,identity:casIdentity,probes}),code('PCR_WEB_HASH_MISMATCH'));
+ await assert.rejects(verifyLiveWebsite({...f.options,identity:casIdentity,probes,fetcher}),code('PCR_WEB_HASH_MISMATCH'));
 });

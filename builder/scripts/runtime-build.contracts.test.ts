@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import type { TestContext } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { READER_CAPABILITIES } from "./reader-compatibility.ts";
 import { buildOfflineTool } from "./build-offline-packages.ts";
 
@@ -254,4 +254,13 @@ test("invalid manifests cannot redirect emitted bins outside the tool package", 
   write(root, "packages/tiangong-pcr-cli/package.json", { version: { bad: true }, bin: { "tiangong-pcr": "bin/tiangong-pcr.ts" } });
   assert.throws(() => buildOfflineTool({ root, output }), /Invalid tool version/u);
   assertRolledBack(temp, output);
+});
+
+test('raw Cloud Function source closure binds its actual SDK pin and loads without storage access',async()=>{
+ const {createRawSourceClosure,verifyRawSourceClosure,RAW_SOURCE_PATHS}=await import('./product-raw.ts');
+ const {readProductIdentity}=await import('./product-identity.ts');const root=repositoryRoot(),identity=readProductIdentity(root,{requireClean:false});
+ const closure=createRawSourceClosure(root,identity);assert.deepEqual(closure.files.map(file=>file.path),[...RAW_SOURCE_PATHS]);
+ assert.deepEqual(verifyRawSourceClosure(root,closure,identity),closure);
+ assert.throws(()=>verifyRawSourceClosure(root,{...closure,files:closure.files.map((file,index)=>index===0?{...file,sha256:'sha256:'+'0'.repeat(64)}:file)},identity),/differs/);
+ const entry=await import(pathToFileURL(path.join(root,'cloud-functions/generated/raw/[[default]].ts')).href);assert.equal(typeof entry.onRequest,'function');
 });

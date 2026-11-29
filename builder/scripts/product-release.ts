@@ -1,6 +1,6 @@
 import {createRawSourceClosure,readRawSourceClosure,verifyRawManifestSqlite,rawManifestSamples} from './product-raw.ts';
 import {RAW_MANIFEST_FILE,RAW_MANIFEST_LIMIT,readRawManifestBytes,rawManifestEntries} from '../../packages/pcr-docs/lib/raw-manifest.ts';
-import {verifyRawManifestSources} from '../../packages/pcr-docs/scripts/raw-manifest-export.ts';
+import {verifyRawManifestSources,type RawSourceDownload} from '../../packages/pcr-docs/scripts/raw-manifest-export.ts';
 import {PROVIDER_RUNTIME_FILE,verifyProviderRuntimeExport,verifyProviderRuntimeSource,verifyProviderRuntimeInventory,verifyPublishedChapterAnchors} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import {NAVIGATION_INLINE_FILE,NAVIGATION_INLINE_FILE_LIMIT,NAVIGATION_BINDING_FILE} from '../../packages/pcr-docs/lib/navigation-trees.ts';
 import {navigationProbeFiles,navigationWebProof,verifyNavigationInventory} from '../../packages/pcr-docs/scripts/navigation-tree-export.ts';
@@ -319,7 +319,11 @@ export async function buildProductRelease(root: string, tag: string, output: str
   writePrebuiltConfig({ root, webDir });
   const probes = createWebProbes({ webDir, requireAliases: requiresStaticRouteAliases(identity.version) });
   identicalIdentity(probes.identity, identity);
-  if(probes.rawManifest){verifyRawManifestSources(root,readRawManifestBytes(readFileSync(path.join(webDir,RAW_MANIFEST_FILE)),identity),identity);probes.rawClosure=createRawSourceClosure(root,identity);}
+  if(probes.rawManifest){
+    const reportValue:unknown=JSON.parse(readFileSync(path.join(root,'packages/pcr-docs/.generated/report.json'),'utf8'));
+    if(!isRecord(reportValue)||reportValue.sourceCommit!==identity.sourceCommit||!Array.isArray(reportValue.downloads)||!reportValue.downloads.every((row:unknown)=>isRecord(row)&&typeof row.url==='string'&&typeof row.sourcePath==='string'&&typeof row.sha256==='string'&&typeof row.bytes==='number'&&Number.isSafeInteger(row.bytes)&&row.bytes>=0))throw new Error('Raw sealing requires its complete same-source download inventory.');
+    verifyRawManifestSources(root,readRawManifestBytes(readFileSync(path.join(webDir,RAW_MANIFEST_FILE)),identity),identity,reportValue.downloads as RawSourceDownload[]);probes.rawClosure=createRawSourceClosure(root,identity);
+  }
   assertPrebuiltHosting(json(path.join(webDir, "edgeone.json")), probes.staticRouteAliases !== undefined);
   if (lstatSync(path.resolve(output), { throwIfNoEntry: false })) throw new Error("Product release output already exists; never replace sealed artifacts.");
   output = canonicalNewPath(output);
