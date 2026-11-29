@@ -411,7 +411,9 @@ for (const page of manifest.pages) {
     const target = new URL(value, manifest.origin);
     if (target.pathname.startsWith("/generated/") || gettingStartedGuides.some(guide => guide.rawUrl === target.pathname)) {
       requireThat(
-        fs.existsSync(path.join(out, decodeURIComponent(target.pathname))),
+        rawManifest&&target.pathname.startsWith('/generated/raw/')
+          ?rawEntries.has(target.pathname)
+          :fs.existsSync(path.join(out, decodeURIComponent(target.pathname))),
         "Broken download " + value,
       );
       continue;
