@@ -1,7 +1,7 @@
 ---
 lastReviewedAt: 2026-11-29
-lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate."
-lastReviewedCommit: 3d445a9341d457bfd742cf738f045e78e7423b76
+lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates."
+lastReviewedCommit: d61560dfa9133dcdb1674c821098d9b636588931
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
@@ -973,6 +973,71 @@ same production handler, never raw copies in the export or a fake production
 backend. Actual Makers Blob uploads/readbacks, current-source Preview and complete
 browser qualification remain required before publication. Offline CLI/library
 content and all scientific/translation states are unchanged.
+
+### Single-host last-mile representation kernel
+
+`lib/raw-last-mile.ts` is an optional framework-free native HTTP kernel for exactly
+`https://pcr.tiangong.earth/generated/raw/classifications/indexes/cpc-3.0-coverage.json`.
+It is source-controlled but does not install a route, change DNS, move the stable
+pointer, replace the Makers Cloud handler, or require a second public hostname.
+The existing v4 navigation and all other website/download paths remain separate.
+
+The caller supplies a trusted release-derived binding with the source commit,
+exact original length/SHA-256, original MD5 HTTP ETag and canonical Last-Modified.
+For a CAS release the selected immutable manifest digest is retained as provenance;
+its exact source row must have been authenticated before producing this binding.
+A manifest hash, validator or length claimed by an unverified origin response or
+client is not a trusted binding. No original bytes, derivative bytes or credentials
+are embedded in the kernel or its binding.
+
+Every matching GET and HEAD performs a complete identity GET of that same canonical
+URL through an explicitly supplied, request-captured native **origin-pull** transport.
+Client query, Authorization, Cookie, Range and conditional headers are not forwarded.
+Only HTTP 200 with the expected JSON media type, no nonidentity Content-Encoding,
+bounded exact bytes and the bound SHA-256 can supply a representation. Redirects,
+auth failures, truncated/oversized data, unavailable origins and changed content
+fail closed with 503/no-store; even a matching If-None-Match cannot bypass this read.
+The internal origin-hop marker grants no authorization and stops mistaken
+application re-dispatch rather than allowing an unbounded recursive request chain.
+
+The kernel serves identity data, including when an ordinary browser advertises
+Brotli/Gzip. If identity is explicitly forbidden it returns 406. Complete and
+single-range responses use the actual verified bytes, never zero-filled bodies or
+compressed placeholders. Logical HEAD carries the same real full representation
+internally; native HTTP egress must send zero body bytes with correct representation
+length and validators. HEAD ignores Range. GET retains four-byte/suffix/unsatisfiable
+ranges, If-Range and ETag/modified-since precedence. Unsupported multipart ranges
+retain the existing full-body behavior. Output metadata retains application/json,
+attachment, noindex/nosniff, original validators, freshness and no-transform.
+Programmatic/sealed raw-download HEAD contracts are not changed.
+
+`raw-last-mile-edgeone.ts` is solely for a **zone-level** EdgeOne Function whose
+native same-host fetch is documented to reach node cache/origin.
+`raw-last-mile-cloudflare.ts` is solely for a Worker **Route** in front of the
+existing DNS-defined Makers origin; it uses fixed bytes and manual response encoding.
+Neither wrapper permits an implicit global/default fetch. Makers middleware hooks,
+Worker Custom Domain self-fetch and an assumed Makers Cloud Function re-entry are
+not interchangeable transports. The no-recursion guarantee depends on selecting
+and proving the documented origin-pull execution context; the hop marker makes a
+wrong context fail closed rather than prove that context correct.
+
+Cold behavior is deliberate: there is no kernel body cache, and HEAD/304 still
+retrieve and hash the complete approximately 3 MB original. Local same-socket TLS
+proofs on the actual 0.4.14 and current source originals verify full nonplaceholder
+HEAD internals, zero HEAD wire bytes, exact following GET, four-byte ranges and
+failures. They do not establish provider routing, CPU limits or downstream header
+behavior. Before stable promotion the exact compiled target, cold origin behavior,
+normal Accept-Encoding, GET/HEAD/range/conditional/auth negatives and same-socket
+framing must pass on the authorized production path. Provider permission failures
+and unsupported compression controls remain negative evidence, never a waiver.
+
+Rollback removes only the reviewed exact-path trigger/route and restores its
+recorded prior state. If proxy/TLS settings were separately authorized, their
+original state requires its own verified restoration. Removing the kernel does
+not make the previously observed Makers JSON HEAD defect acceptable: production
+publication must remain held or return to its qualified stable version until the
+strict representation contract passes. These source modules perform no provider
+configuration or rollback mutations themselves.
 
 Navigation subrequests use serialized same-origin URLs and request identity encoding. The bounded reader accepts provider string, ArrayBuffer and ArrayBufferView chunks, counts UTF-8 bytes, preserves a split high surrogate across string chunks, and respects binary view offsets. Empty chunks retain pending text state. Unknown chunk types, byte-budget overflow, truncation and source/hash mismatches fail the request. Production acceptance verifies the original navigation URLs against the sealed response bytes.
 

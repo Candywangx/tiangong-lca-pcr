@@ -66,3 +66,18 @@ test('platform wrappers preserve fixed real HEAD body and explicit per-invocatio
   }
   for (const value of [{...f.binding, bytes: 25_000_000}, {...f.binding, extra: true}, {...f.binding, sha256: 'sha256:wrong'}, {...f.binding, etag: '"\r\ninjected"'}]) assert.throws(() => readRawLastMileBinding(value));
 });
+test('bounded source reader supports real provider views and Unicode splits and rejects malformed streams', async () => {
+  const f = fixture(), text = f.bytes.toString('utf8'), split = text.indexOf('😀') + 1;
+  const padded = new Uint8Array(f.bytes.length + 8); padded.set(f.bytes, 4);
+  const variants: unknown[][] = [[new DataView(padded.buffer, 4, f.bytes.length)], [new Uint8Array(padded.buffer, 4, f.bytes.length)], [new Uint8Array(f.bytes).buffer], [text.slice(0, split), new Uint8Array(0), '', text.slice(split)]];
+  for (const chunks of [...variants, [null], [{}], [f.bytes.subarray(1)], [Buffer.concat([f.bytes, Buffer.from('extra')])]]) {
+    const stream = new ReadableStream({start(controller) {for (const chunk of chunks) controller.enqueue(chunk); controller.close();}});
+    const result = (await f.handler(f.request(), {kind: 'edgeone-zone-origin', async get() {return new Response(stream, {headers: {'content-type': 'application/json'}});}}))!;
+    if (variants.includes(chunks)) {assert.equal(result.status, 200); assert.deepEqual(Buffer.from(result.body!), f.bytes);} else assert.equal(result.status, 503);
+  }
+  for (const property of ['url', 'redirected']) {
+    const response = new Response(f.bytes, {headers: {'content-type': 'application/json'}});
+    Object.defineProperty(response, property, {value: property === 'url' ? 'https://outside.invalid/elsewhere' : true});
+    assert.equal((await f.handler(f.request(), {kind: 'edgeone-zone-origin', async get() {return response;}}))?.status, 503);
+  }
+});
