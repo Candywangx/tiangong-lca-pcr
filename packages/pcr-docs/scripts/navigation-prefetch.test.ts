@@ -48,11 +48,15 @@ test('selection takes exact minimum with deterministic ties, without changing ca
 test('offline verification rejects self-declared provenance and malformed shapes', () => {
  const {capture, artifact} = fixture(3), changed = structuredClone(artifact);
  changed.originals.sha256 = '0'.repeat(64); assert.throws(() => verifyPrefetchFrames(changed, capture.bytes, source));
- for (const mutation of [(x: any) => {x.extra = true;}, (x: any) => {x.index.extra = true;},
-  (x: any) => {x.index.blocks[0][2] = '100';}, (x: any) => {x.blocks[0] += '=';},
-  (x: any) => {x.index.entries[1] = x.index.entries[0];}]) {
-  const invalid = structuredClone(artifact); mutation(invalid); assert.throws(() => verifyPrefetchFrames(invalid, capture.bytes, source));
- }
+ const invalidShapes:unknown[]=[
+  {...artifact,extra:true},
+  {...artifact,index:{...artifact.index,extra:true}},
+  {...artifact,index:{...artifact.index,blocks:artifact.index.blocks.map((reference,index)=>index===0
+   ?[reference[0],reference[1],'100',reference[3],reference[4],reference[5]]:reference)}},
+  {...artifact,blocks:[artifact.blocks[0]+'=',...artifact.blocks.slice(1)]},
+  {...artifact,index:{...artifact.index,entries:[artifact.index.entries[0],artifact.index.entries[0],...artifact.index.entries.slice(2)]}},
+ ];
+ for(const invalid of invalidShapes)assert.throws(()=>verifyPrefetchFrames(invalid,capture.bytes,source));
  assert.throws(() => readPrefetchOriginals({...capture.inventory, extra: true}));
  assert.throws(() => readNavigationInlineV5({schemaVersion: 5, tree: {}, prefetch: null}));
 });
