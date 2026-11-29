@@ -1,9 +1,10 @@
-import { getStore, type Store } from '@edgeone/pages-blob';
+/// <reference path="../../../packages/pcr-docs/lib/raw-binding.d.ts" />
+import { getStore } from '@edgeone/pages-blob';
 import { createRawDownloadHandler, RAW_STORE_NAME } from '../../../packages/pcr-docs/lib/raw-blob-route.ts';
 
 // SDK 0.0.19 accepts runtime-injected credentials when the object contains only name/consistency.
 declare module '@edgeone/pages-blob' {
-  function getStore(options: {name: string; consistency: 'strong'}): Store;
+  function getStore(options: {name: string; consistency: 'strong'}): import('@edgeone/pages-blob').Store;
 }
 
 let initialized: Promise<ReturnType<typeof createRawDownloadHandler>> | undefined;

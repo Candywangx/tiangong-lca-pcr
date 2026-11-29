@@ -58,7 +58,8 @@ export function createRawDownloadHandler(input: unknown, store: RawObjectReader)
       const [, bytes, digest, type] = row;
       const data = await readVerifiedObject(store, rawObjectKey(digest), bytes, digest);
       if (data === null) return failure(503, 'Download temporarily unavailable', head);
-      const etag = '"' + digest + '"';
+      // Match the original static server's HTTP validator. Integrity always uses the sealed SHA-256 above.
+      const etag = '"' + createHash('md5').update(data).digest('hex') + '"';
       const headers = new Headers({'content-type':type, 'content-disposition':'attachment', 'x-robots-tag':'noindex',
         'x-content-type-options':'nosniff', 'cache-control':'public, max-age=0, must-revalidate', etag});
       if (request.headers.get('if-none-match')?.split(',').some(tag => tag.trim() === '*' || tag.trim().replace(/^W\//, '') === etag))
