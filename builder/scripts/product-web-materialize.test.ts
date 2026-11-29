@@ -544,7 +544,7 @@ test("the provider importer loads without npm-installed dependencies", t => {
   const owned = fs.mkdtempSync(path.join(os.tmpdir(), "pcr-importer-no-install-"));
   t.after(() => fs.rmSync(owned, { recursive: true, force: true }));
   const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-  for (const relative of ["builder", "packages/pcr-core", "packages/pcr-docs/scripts", "packages/pcr-docs/lib/navigation-trees.ts", "packages/pcr-docs/lib/navigation-inline.ts", "packages/pcr-docs/lib/raw-manifest.ts"])
+  for (const relative of ["builder", "packages/pcr-core", "packages/pcr-docs/scripts", "packages/pcr-docs/lib/navigation-trees.ts", "packages/pcr-docs/lib/navigation-inline.ts", "packages/pcr-docs/lib/raw-manifest.ts", "packages/pcr-docs/lib/raw-head.ts"])
     fs.cpSync(path.join(source, relative), path.join(owned, relative), { recursive: true,
       filter: file => !file.split(path.sep).includes("node_modules") });
   assert.equal(fs.existsSync(path.join(owned, "node_modules")), false);
@@ -646,6 +646,7 @@ test('CAS materializer atomically supplies source-only pointer while publishing 
  assert.equal(fs.existsSync(path.join(f.root,'.edgeone/assets/generated/raw')),false);
  const pointer=JSON.parse(fs.readFileSync(path.join(f.root,RAW_BINDING_FILE),'utf8')) as unknown;
  assert.deepEqual(pointer,{schemaVersion:1,sourceCommit:f.identity.sourceCommit,version:f.identity.version,sha256:f.manifest.web.probes.rawManifest!.sha256,bytes:f.manifest.web.probes.rawManifest!.bytes});
+ const http=JSON.parse(fs.readFileSync(path.join(f.root,'packages/pcr-docs/.generated/raw-http.json'),'utf8')) as {sourceCommit:string;manifestSha256:string;lastModified:string;table:string};assert.equal(http.sourceCommit,f.identity.sourceCommit);assert.equal(http.manifestSha256,f.manifest.web.probes.rawManifest!.sha256);assert.equal(Buffer.from(http.table,'base64').length,53);
  assert.equal(fs.existsSync(path.join(f.root,'packages/pcr-docs/out',RAW_BINDING_FILE)),false);
  assert.deepEqual(readProductIdentity(f.root),f.identity);assert.deepEqual(fs.readdirSync(f.scratchBase),[]);
 });
@@ -655,4 +656,6 @@ test('coherently sealed raw manifest substitution and native source tampering ca
  const source=await fixture(t,()=>{},{rawCas:true,productVersion:'0.4.15'});
  write(path.join(source.root,RAW_SOURCE_PATHS[0]),'export {}; // substituted native entry\n');
  await assert.rejects(materializeProductWeb({...source.options,readIdentity:()=>source.identity}),/Raw source closure|Raw function\/SDK pin/);previousIsIntact(source);
+ const original=await fixture(t,()=>{},{rawCas:true,productVersion:'0.4.15'});write(path.join(original.root,'classifications/indexes/cpc-3.0-coverage.json'),'Substituted canonical original');
+ await assert.rejects(materializeProductWeb({...original.options,readIdentity:()=>original.identity}),/Raw HTTP index source differs/);previousIsIntact(original);
 });

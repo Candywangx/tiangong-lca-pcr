@@ -31,7 +31,7 @@ test("the sealed provider importer still loads without installed package depende
   t.after(() => rmSync(temp, { recursive: true, force: true }));
   for (const relative of [
     "builder/scripts/reader-compatibility.ts", "builder/scripts/release-types.ts", "builder/scripts/product-web-materialize.ts", "builder/scripts/product-release.ts",
-    "builder/scripts/product-raw.ts", "packages/pcr-docs/lib/raw-manifest.ts", "packages/pcr-docs/scripts/raw-manifest-export.ts", "builder/scripts/product-identity.ts", "builder/scripts/product-web.ts", "builder/scripts/npm-release.ts",
+    "packages/pcr-docs/lib/raw-head.ts", "packages/pcr-docs/scripts/raw-http-export.ts", "builder/scripts/product-raw.ts", "packages/pcr-docs/lib/raw-manifest.ts", "packages/pcr-docs/scripts/raw-manifest-export.ts", "builder/scripts/product-identity.ts", "builder/scripts/product-web.ts", "builder/scripts/npm-release.ts",
     "builder/lib/lifecycle-policy.ts", "builder/lib/lifecycle-vocab.ts",
     "packages/pcr-core/src/languages.ts", "packages/pcr-core/src/types.ts", "packages/pcr-core/src/vocabulary.ts", "packages/pcr-core/schemas/controlled-vocabulary.schema.json",
     "packages/pcr-docs/scripts/build-storage.ts", "packages/pcr-docs/scripts/static-route-aliases.ts", "packages/pcr-docs/scripts/provider-runtime.ts",

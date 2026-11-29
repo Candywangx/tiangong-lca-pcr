@@ -321,7 +321,7 @@ test('CAS import independently compares decoded SQLite originals and canonical p
  const {verifyRawManifestSqlite}=await import('./product-raw.ts');const {readRawManifest}=await import('../../packages/pcr-docs/lib/raw-manifest.ts');
  const f=fixture(t),identity=readProductIdentity(f.root),filename=path.join(f.container,'independent.sqlite'),key='library/pcrs/a/pcr.en-US.md',bytes=readFileSync(path.join(f.root,key));
  const db=new DatabaseSync(filename);db.exec('CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT);CREATE TABLE files(key TEXT PRIMARY KEY,size INTEGER,sha256 TEXT,data BLOB);');
- db.prepare('INSERT INTO metadata VALUES (?,?)').run('snapshot',JSON.stringify({source_commit:identity.sourceCommit}));db.prepare('INSERT INTO files VALUES (?,?,?,?)').run(key,bytes.length,productSha256(bytes),deflateRawSync(bytes));db.close();
+ db.prepare('INSERT INTO metadata VALUES (?,?)').run('snapshot',JSON.stringify({source_commit:identity.sourceCommit,content_version:identity.version}));db.prepare('INSERT INTO files VALUES (?,?,?,?)').run(key,bytes.length,productSha256(bytes),deflateRawSync(bytes));db.close();
  const manifest=readRawManifest({schemaVersion:1,identity,files:[['/generated/raw/'+key,bytes.length,productSha256(bytes).slice(7),'text/markdown;charset=utf-8']]});
  assert.deepEqual(await verifyRawManifestSqlite(filename,manifest),{sqliteFiles:1,matchedFiles:1});
  const omitted=readRawManifest({schemaVersion:1,identity,files:[['/generated/raw/classifications/indexes/cpc-3.0-coverage.json',1,productSha256('x').slice(7),'application/json']]});
