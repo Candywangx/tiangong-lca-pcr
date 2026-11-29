@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto';
-import { parseRawManifest } from './raw-manifest.ts';
+import { parseRawManifest, rawManifestRequestPath, RAW_MANIFEST_LIMIT, type RawBinding } from './raw-manifest.ts';
 
 export const RAW_STORE_NAME = 'pcr-raw-v1';
-export interface RawBinding {schemaVersion: 1; sourceCommit: string; version: string; sha256: string; bytes: number}
 export interface RawObjectReader {
   get(key: string, options: {type: 'arrayBuffer'; consistency: 'strong'}): Promise<ArrayBuffer | null>;
 }
@@ -15,7 +14,7 @@ function validatedBinding(input: unknown): RawBinding {
   const b = input as Record<string, unknown>;
   if (b.schemaVersion !== 1 || typeof b.sourceCommit !== 'string' || !/^[a-f0-9]{40}$/.test(b.sourceCommit)
       || typeof b.version !== 'string' || typeof b.sha256 !== 'string' || !/^sha256:[a-f0-9]{64}$/.test(b.sha256)
-      || typeof b.bytes !== 'number' || !Number.isSafeInteger(b.bytes) || b.bytes <= 0 || b.bytes >= 25_000_000)
+      || typeof b.bytes !== 'number' || !Number.isSafeInteger(b.bytes) || b.bytes <= 0 || b.bytes >= RAW_MANIFEST_LIMIT)
     throw Error('Invalid raw download binding');
   return {schemaVersion: 1, sourceCommit: b.sourceCommit, version: b.version, sha256: b.sha256, bytes: b.bytes};
 }
@@ -52,7 +51,7 @@ export function createRawDownloadHandler(input: unknown, store: RawObjectReader)
     if (!head && request.method !== 'GET') return failure(405, 'Method not allowed', false);
     try {
       const path = new URL(request.url).pathname;
-      if (!path.startsWith('/generated/raw/')) return failure(404, 'Not found', head);
+      if (!rawManifestRequestPath(path)) return failure(404, 'Not found', head);
       loading ??= load().catch(error => { loading = undefined; throw error; });
       const row = (await loading).get(path);
       if (!row) return failure(404, 'Not found', head);

@@ -4,7 +4,7 @@ import type { Store } from '@edgeone/pages-blob';
 import { getStore } from '@edgeone/pages-blob';
 import { parseRawManifest } from '../../packages/pcr-docs/lib/raw-manifest.ts';
 import { rawHash, rawLedgerKey, rawObjectKey, RAW_STORE_NAME, type RawObjectReader } from '../../packages/pcr-docs/lib/raw-blob-route.ts';
-import { readCanonicalRawSource } from '../../packages/pcr-docs/scripts/raw-manifest-source.ts';
+import { readCanonicalRawSource } from '../../packages/pcr-docs/scripts/raw-manifest-export.ts';
 import { readProductArchive } from './product-release.ts';
 import type { ProductManifest } from './release-types.ts';
 

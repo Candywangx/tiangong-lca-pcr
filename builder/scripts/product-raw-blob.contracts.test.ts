@@ -36,7 +36,7 @@ test('raw CAS reuses content across aliases, releases and retries, including an 
   for(const v of [v2,v1]){
     const serve=createRawDownloadHandler(v.binding,store);
     for(const url of urls){
-      const req=(method:string, headers?:HeadersInit)=>new Request('https://pcr.test'+url+'?download=1',{method,...(headers?{headers}:{})});
+      const req=(method:string, headers?:Record<string,string>)=>new Request('https://pcr.test'+url+'?download=1',{method,...(headers?{headers}:{})});
       const res=await serve(req('GET'));
       assert.equal(res.status,200);assert.deepEqual(new Uint8Array(await res.arrayBuffer()),data);
       assert.equal(res.headers.get('content-disposition'),'attachment');assert.equal(res.headers.get('content-type'),'application/octet-stream');
