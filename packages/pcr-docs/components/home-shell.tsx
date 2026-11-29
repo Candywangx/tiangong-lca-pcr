@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { SiteFooter } from '@/components/site-footer';
 import { baseOptions } from '@/lib/layout.shared';
 
 /**
@@ -23,6 +24,9 @@ export function HomeShell({
   children: ReactNode;
 }) {
   return (
-    <HomeLayout {...baseOptions(locale, library, coverage, home)}>{children}</HomeLayout>
+    <>
+      <HomeLayout {...baseOptions(locale, library, coverage, home)}>{children}</HomeLayout>
+      <SiteFooter locale={locale} variant="home" />
+    </>
   );
 }

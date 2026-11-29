@@ -24,8 +24,56 @@ export const SUMMARY_LIMIT = 170;
  */
 const MIN_CONTEXT_CHARACTERS = 12;
 
-const BOUNDARY_CHARACTERS = [" ", "。", "，", "、", "；", "：", ".", ",", ";", ":"];
-const TRAILING_PUNCTUATION = /[\s。，、；：.,;:]+$/u;
+const CLAUSE_BOUNDARIES = ["；", "，", ";", ","] as const;
+const WORD_BOUNDARIES = [" ", "、", "：", ":"] as const;
+const TRAILING_PUNCTUATION = /[\s。，、；：.,;:…!?！？]+$/u;
+const EN_DANGLING_TAIL =
+  /\s+(?:a|an|and|as|at|by|for|from|in|into|of|on|or|per|the|to|under|via|with)$/iu;
+const PERIOD_ABBREVIATIONS =
+  /(?:n\.e\.c|spp|sp|e\.g|i\.e|etc|vs|no|fig|sec|vol|approx|incl|excl|rev|ver|cf|al)$/iu;
+
+function codePointLength(value: string): number {
+  return [...value].length;
+}
+
+function findSentenceBoundary(clipped: string, minCodePoints: number): number {
+  for (let i = clipped.length - 1; i >= 0; i -= 1) {
+    const ch = clipped[i];
+    if (ch === "。" || ch === "！" || ch === "？") {
+      if (codePointLength(clipped.slice(0, i)) >= minCodePoints) return i;
+      break;
+    }
+    if (
+      (ch === "." || ch === "!" || ch === "?") &&
+      (i === clipped.length - 1 || /\s/u.test(clipped[i + 1]!))
+    ) {
+      if (ch === ".") {
+        const before = clipped.slice(0, i);
+        if (/\d$/u.test(before) && /^\d/u.test(clipped.slice(i + 1))) continue;
+        if (PERIOD_ABBREVIATIONS.test(before)) continue;
+        if (/(?:^|\s)[A-Za-z]$/u.test(before)) continue;
+      }
+      if (codePointLength(clipped.slice(0, i)) >= minCodePoints) return i;
+      break;
+    }
+  }
+  return -1;
+}
+
+function findLastBoundary(
+  clipped: string,
+  candidates: readonly string[],
+  minCodePoints: number,
+): number {
+  let best = -1;
+  for (const character of candidates) {
+    const index = clipped.lastIndexOf(character);
+    if (index > best && codePointLength(clipped.slice(0, index)) >= minCodePoints) {
+      best = index;
+    }
+  }
+  return best;
+}
 
 /** A projection shows at most this many source paragraphs, exactly as the previous one did. */
 const CONTEXT_PARAGRAPHS = 2;
@@ -40,19 +88,38 @@ export function plainText(value: unknown) {
 }
 
 /**
- * Bound text to `limit` Unicode code points and never split a surrogate pair. A cut inside the
- * source's own sentence or word boundary is preferred; the fallback is a code-point slice.
+ * Bound text to `limit` Unicode code points and never split a surrogate pair. Prefer a source
+ * sentence boundary first, then a clause boundary, then a word/enumeration boundary; the fallback
+ * is a code-point slice. `minContentStart` keeps sentence/clause cuts inside the body context when
+ * composing a title-plus-context summary.
  */
-export function clampSummary(value: unknown, limit = SUMMARY_LIMIT) {
+export function clampSummary(
+  value: unknown,
+  limit = SUMMARY_LIMIT,
+  minContentStart = 0,
+) {
   const text = plainText(value);
   const characters = [...text];
   if (characters.length <= limit) return text;
   const clipped = characters.slice(0, Math.max(1, limit - 1)).join("");
-  const boundary = Math.max(
-    ...BOUNDARY_CHARACTERS.map((character) => clipped.lastIndexOf(character)),
-  );
-  const body =
-    boundary >= Math.floor(limit * 0.6) ? clipped.slice(0, boundary) : clipped;
+  const minSentence = Math.max(minContentStart, Math.floor(limit * 0.45));
+  const minClause = Math.max(minContentStart, Math.floor(limit * 0.6));
+  const minWord = Math.floor(limit * 0.6);
+
+  let boundary = findSentenceBoundary(clipped, minSentence);
+  let fromSpace = false;
+  if (boundary < 0) boundary = findLastBoundary(clipped, CLAUSE_BOUNDARIES, minClause);
+  if (boundary < 0) {
+    boundary = findLastBoundary(clipped, WORD_BOUNDARIES, minWord);
+    fromSpace = boundary >= 0 && clipped[boundary] === " ";
+  }
+  let body = boundary >= 0 ? clipped.slice(0, boundary) : clipped;
+  if (fromSpace) {
+    const trimmed = body.replace(EN_DANGLING_TAIL, "");
+    if (codePointLength(trimmed) >= Math.max(minContentStart, Math.floor(limit * 0.55))) {
+      body = trimmed;
+    }
+  }
   return body.replace(TRAILING_PUNCTUATION, "") + "…";
 }
 
@@ -92,20 +159,21 @@ export function documentSummary({
   language,
   limit = SUMMARY_LIMIT,
 }: {title:unknown;nodes?:readonly SummarySourceNode[];fallbackNodes?:readonly SummarySourceNode[];language:string;limit?:number}) {
-  const label = clampSummary(title, limit);
+  const rawTitle = plainText(title);
+  const label = clampSummary(rawTitle, limit);
   const context =
     contextFrom(nodes) || (fallbackNodes.length ? contextFrom(fallbackNodes) : "");
   const separator = separatorFor(language);
-  const room = limit - [...label].length - [...separator].length;
+  const titleClipped = [...rawTitle].length > limit;
+  const room = titleClipped ? 0 : limit - [...label].length - [...separator].length;
   const kept = room > 0 ? [...context].slice(0, room).join("") : "";
-  const joined = kept ? label + separator + context : label;
-  const text = clampSummary(joined, limit);
-  const unbounded = plainText(title) + (context ? separator + context : "");
+  const head = label + separator;
+  const text = kept ? clampSummary(head + context, limit, [...head].length) : label;
+  const unbounded = rawTitle + (context ? separator + context : "");
   // Both flags describe the retained output, never the intent. The reader sees the title and the
   // separator first, so anything left after them is visible context; a boundary cut can land inside
   // the title (or exactly on the separator) and leave the reader with the title alone even though a
   // paragraph existed, and a title clipped before composition is still a clipped summary.
-  const head = label + separator;
   const visible = text.startsWith(head) ? text.slice(head.length).replace(/…$/u, "") : "";
   return {
     text,

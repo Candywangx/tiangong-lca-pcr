@@ -74,6 +74,7 @@ export type PcrRecord = {
     title?: string;
     mapping_type?: string;
   }>;
+  acceptedCpcCodes?: string[] | undefined;
   modules: Record<string, string[]>;
 };
 

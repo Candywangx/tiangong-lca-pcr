@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { publicHomeLanguages, canonicalHome } from './home-policy.ts';
-import type { DocPage, Language, SiteManifest } from '@/lib/types';
-import { languageFor } from '@/lib/source';
+import type { DocPage, Language, PcrRecord, SiteManifest } from '@/lib/types';
 
 export type PageStrings = {
   catalog: string;
@@ -97,13 +96,106 @@ export function routeName(locale: string): string {
   return 'Product category rules';
 }
 
+const TITLE_BOUNDARIES = ['；', ';', '。', '，', ',', '、', ' '] as const;
+const TITLE_TRAILING = /[\s；;。，,、：:…]+$/u;
+const MOBILE_META = { 'applicable-device': 'pc,mobile' } as const;
+
+function clampTitleSegment(value: string, maxCodePoints: number): string {
+  const normalized = value.replace(/\s+/gu, ' ').trim();
+  const characters = [...normalized];
+  if (characters.length <= maxCodePoints) return normalized;
+  const clipped = characters.slice(0, Math.max(1, maxCodePoints - 1)).join('');
+  const minCodePoints = Math.floor(maxCodePoints * 0.5);
+  let boundary = -1;
+  for (const separator of TITLE_BOUNDARIES) {
+    const index = clipped.lastIndexOf(separator);
+    if (index > boundary && [...clipped.slice(0, index)].length >= minCodePoints) {
+      boundary = index;
+    }
+  }
+  const body = boundary >= 0 ? clipped.slice(0, boundary) : clipped;
+  return `${body.replace(TITLE_TRAILING, '')}…`;
+}
+
+function recordForPage(page: DocPage, manifest: SiteManifest): PcrRecord | undefined {
+  if (!page.pcrId) return undefined;
+  return page.recordVersion
+    ? manifest.historicalRecords?.find(
+        (item) => item.id === page.pcrId && item.version === page.recordVersion,
+      )
+    : manifest.records.find((item) => item.id === page.pcrId);
+}
+
+/**
+ * Search-oriented document title while keeping the visible `<h1>` reader-oriented.
+ * Only explicitly accepted CPC codes from `record.acceptedCpcCodes` are emitted; unaccepted
+ * `classificationRefs` are never promoted into title claims.
+ */
+export function pageTitle(page: DocPage, manifest: SiteManifest): string {
+  const zh = page.locale === 'zh' || page.language === 'zh-CN';
+  const rawTitle = page.title.replace(/\s+/gu, ' ').trim();
+
+  if (page.kind !== 'pcr') {
+    const brand = zh ? '天工 PCR' : 'TianGong PCR';
+    if (page.kind === 'catalog' && page.slugs.length > 1) {
+      return zh ? `${rawTitle} · PCR 目录 · ${brand}` : `${rawTitle} — PCR Catalog · ${brand}`;
+    }
+    return `${rawTitle} · ${brand}`;
+  }
+
+  const record = recordForPage(page, manifest);
+  const cpcCode = record?.acceptedCpcCodes?.[0]?.trim() || undefined;
+  let productTitle = rawTitle;
+  let chapterLabel: string | undefined;
+  if (page.part && page.part.index > 0) {
+    const partLabel = page.part.label.replace(/\s+/gu, ' ').trim();
+    const expectedSuffix = ` · ${partLabel}`;
+    if (partLabel && rawTitle.endsWith(expectedSuffix) && rawTitle.length > expectedSuffix.length) {
+      productTitle = rawTitle.slice(0, -expectedSuffix.length);
+      chapterLabel = partLabel;
+    } else {
+      const separatorIndex = rawTitle.lastIndexOf(' · ');
+      if (separatorIndex > 0) {
+        productTitle = rawTitle.slice(0, separatorIndex);
+        chapterLabel = rawTitle.slice(separatorIndex + 3);
+      }
+    }
+  }
+
+  const base = chapterLabel ? `${productTitle} · ${chapterLabel}` : productTitle;
+  const versionSuffix = page.recordVersion ? ` · v${page.recordVersion}` : '';
+
+  if (zh) {
+    const intentTail = cpcCode
+      ? ` 产品类别规则（PCR）· CPC ${cpcCode}${versionSuffix}`
+      : ` 产品类别规则（PCR）${versionSuffix ? versionSuffix.replace(/^ /u, '') : ''}`;
+    const withBrand = `${base}${intentTail}${cpcCode || page.recordVersion ? ' ' : ''}· 天工 PCR`;
+    if ([...withBrand].length <= 65) return withBrand;
+    const withoutBrand = `${base}${intentTail}`;
+    if ([...withoutBrand].length <= 72) return withoutBrand;
+    const compactBase = chapterLabel
+      ? `${clampTitleSegment(productTitle, 30)} · ${clampTitleSegment(chapterLabel, 24)}`
+      : clampTitleSegment(productTitle, 45);
+    return `${compactBase}${intentTail}`;
+  }
+
+  const intentTail = ` — Product Category Rules (PCR)${cpcCode ? ` · CPC ${cpcCode}` : ''}${versionSuffix}`;
+  const withBrand = `${base}${intentTail} · TianGong PCR`;
+  if ([...withBrand].length <= 115) return withBrand;
+  const withoutBrand = `${base}${intentTail}`;
+  if ([...withoutBrand].length <= 125) return withoutBrand;
+  const compactBase = chapterLabel
+    ? `${clampTitleSegment(productTitle, 55)} · ${clampTitleSegment(chapterLabel, 35)}`
+    : clampTitleSegment(productTitle, 80);
+  return `${compactBase}${intentTail}`;
+}
+
 /**
  * The generator already resolved canonical URLs and verified counterparts: `canonical` is
  * absolute and `alternates` maps source BCP 47 codes to absolute URLs of pages that exist at the
  * same version. Both are used verbatim; nothing is concatenated and no counterpart is invented.
  */
 export function pageMetadata(page: DocPage, manifest: SiteManifest): Metadata {
-  const code = languageFor(manifest, page)?.code ?? manifest.defaultLocale;
   const alternates = page.alternates ?? {};
   const languages: Record<string, string> = {};
   for (const [source, url] of Object.entries(alternates)) {
@@ -112,10 +204,12 @@ export function pageMetadata(page: DocPage, manifest: SiteManifest): Metadata {
   const defaultCode = manifest.languages.find(language => language.route === manifest.defaultLocale)?.code;
   const xDefault = defaultCode ? languages[defaultCode] : undefined;
   if (xDefault && !page.part?.index) languages['x-default'] = xDefault;
+  const title = pageTitle(page, manifest);
 
   return {
-    title: page.title,
+    title,
     description: page.description || undefined,
+    other: { ...MOBILE_META },
     alternates: {
       canonical: page.canonical,
       ...(Object.keys(languages).length > 0 ? { languages } : {}),
@@ -124,7 +218,7 @@ export function pageMetadata(page: DocPage, manifest: SiteManifest): Metadata {
     openGraph: {
       type: 'article',
       siteName: 'TianGong PCR',
-      title: page.title,
+      title,
       description: page.description || undefined,
       url: page.canonical,
     },
@@ -141,21 +235,27 @@ export function homeMetadata(
   const homes = publicHomeLanguages(manifest);
   const indexable = homes.some((language: Language) => language.route === locale);
   if(indexable){for (const language of homes) languages[language.code] = canonicalHome(manifest,language);languages['x-default'] = `${manifest.origin}/`;}
-  const title = `${routeName(locale)} | TianGong PCR`;
+  const title =
+    locale === 'zh'
+      ? `${routeName(locale)}（PCR）· 天工 PCR`
+      : 'Product Category Rules (PCR) · TianGong PCR';
+  const description =
+    locale === 'zh'
+      ? '天工 LCA 产品类别规则（PCR）库：中英双语记录、分类覆盖与逐字节可校验源文件。'
+      : 'The TianGong LCA product category rules library: bilingual records, classification coverage and byte-verifiable sources.';
   const canonical = canonicalOverride === '/' ? `${manifest.origin}/` : canonicalOverride ?? `${manifest.origin}/${locale}/`;
 
   return {
     title,
-    description:
-      locale === 'zh'
-        ? '天工 LCA 产品类别规则（PCR）库：中英双语记录、分类覆盖与逐字节可校验源文件。'
-        : 'The TianGong LCA product category rules library: bilingual records, classification coverage and byte-verifiable sources.',
+    description,
+    other: { ...MOBILE_META },
     alternates: { canonical, languages },
     robots: indexable ? undefined : {index:false,follow:true},
     openGraph: {
       type: 'website',
       siteName: 'TianGong PCR',
       title,
+      description,
       url: canonical,
     },
   };
