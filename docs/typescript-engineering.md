@@ -383,6 +383,17 @@ bounded to 32 rows and 1,000,000 combined decoded path/body bytes. The companion
 an export derivative, and official function-size measurements include its compiled
 literal data together with runtime and wrapper code.
 
+V5 uses the same tree codec and a separately authenticated, binary-safe Brotli
+PAGE frame transport. The independent complete original-PAGE ledger is verified
+at export, archive sealing and import, while the runtime authenticates the chosen
+frame and served row. Both codecs share one two-pending/two-cache resource store.
+The pinned Node 24 runtime supports the explicit `brotli` constructor (added in
+[Node 24.7.0](https://nodejs.org/docs/latest-v24.x/api/webstreams.html#new-decompressionstreamformat));
+the provider ABI also requires a real native proof of the manual BufferSource
+writer/concurrent bounded reader. Tests cover opaque non-UTF8 responses, near-limit
+rows, source/capability substitutions, physical-owner inventory, queue bounds and
+legacy v1/v2/v4 behavior. No generated table is committed to source.
+
 ## YAML boundary
 
 `packages/pcr-core/src/yaml-lite.ts` retains the API names but uses pinned `yaml`

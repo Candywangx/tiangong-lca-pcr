@@ -4,8 +4,10 @@ import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import {pathToFileURL} from 'node:url';
 import {createInlineProviderMiddleware} from '../../../middleware.ts';
 import {navigationFiles, planNavigationTrees, applyNavigationPlan, verifyNavigationTrees, navigationWebProof, navigationProbeFiles} from './navigation-tree-export.ts';
+import {PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS,INLINE_NAVIGATION_RUNTIME_PATHS,PREFETCH_NAVIGATION_RUNTIME_PATHS,createProviderRuntime,providerRuntimeSourceRoot} from './provider-runtime.ts';
 import {NavigationBlockStore} from '../lib/navigation-inline.ts';
 import {createPrefetchFramesHandler, decodePrefetchBrotli, readNavigationInlineV5, readPrefetchOriginals} from '../lib/navigation-prefetch.ts';
 import {capturePrefetchOriginals, selectPrefetchOriginals, encodePrefetchFrames, verifyPrefetchFrames} from './navigation-prefetch-export.ts';
@@ -120,4 +122,27 @@ test('any captured physical original changing prevents mutation, even when unsel
   put(physical.path,'changed');assert.throws(()=>applyNavigationPlan(root,plan),/original changed/);
   assert.equal(fs.existsSync(path.join(root,'generated/navigation-inline.json')),false);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+test('real v5 lazy native entry shares authenticated binary data and preserves HEAD fallback context',async()=>{
+ const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'pcr-v5-entry-'))),sourceRoot=providerRuntimeSourceRoot(import.meta.url),oldFetch=globalThis.fetch;
+ const put=(name:string,body:string|Buffer):void=>{const target=path.join(root,name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,body);};
+ try{
+  for(const relative of [...PROVIDER_RUNTIME_PATHS,...NAVIGATION_RUNTIME_PATHS,...INLINE_NAVIGATION_RUNTIME_PATHS,...PREFETCH_NAVIGATION_RUNTIME_PATHS])put(relative,fs.readFileSync(path.join(sourceRoot,relative)));
+  const out=path.join(root,'packages/pcr-docs/out');
+  put('packages/pcr-docs/out/generated/provider-runtime.json',JSON.stringify(createProviderRuntime(root,source)));
+  const body=Buffer.from([0,255,128,3,10]),prefix='en/docs/pcr/record/';
+  for(const parent of ['',prefix]){
+   put('packages/pcr-docs/out/'+parent+'index.txt','index');put('packages/pcr-docs/out/'+parent+'__next._tree.txt','tree');
+  }
+  put('packages/pcr-docs/out/'+prefix+decodeURIComponent(name),body);
+  const plan=planNavigationTrees(out,source,navigationFiles(out),1)!;applyNavigationPlan(out,plan);
+  const entry:typeof import('../../../middleware.ts')=await import(pathToFileURL(path.join(root,'middleware.ts')).href);
+  globalThis.fetch=async()=>{throw Error('Native v5 must not fetch');};
+  const pathName='/'+prefix+name,request=async(method:string,path=pathName):Promise<Response>=>entry.middleware({request:new Request('https://example.test'+path,{method}),next(){return new Response(this.request.method);},rewrite(){throw Error('Unexpected rewrite');}});
+  const responses=await Promise.all(Array.from({length:6},()=>request('GET')));
+  for(const response of responses){assert.equal(response.status,200);assert.deepEqual(Buffer.from(await response.arrayBuffer()),body);}
+  const head=await request('HEAD');assert.equal(head.headers.get('content-length'),String(body.length));
+  assert.deepEqual(Buffer.from(await head.arrayBuffer()),body,'native adapter uses GET representation for platform HEAD framing');
+  assert.equal(await(await request('HEAD','/en/docs/pcr/absent/'+name)).text(),'HEAD','fallback retains the original request');
+ }finally{globalThis.fetch=oldFetch;fs.rmSync(root,{recursive:true,force:true});}
 });

@@ -107,6 +107,7 @@ export function verifyProviderRuntimeExport(out:string,sourceCommit:string,expec
   }
  }
  assert(proof.schemaVersion===4||proof.schemaVersion===5||!fs.existsSync(path.join(out,NAVIGATION_INLINE_FILE)),'Undeclared inline provider data');
+ assert(proof.schemaVersion===5||!fs.existsSync(path.join(out,PREFETCH_ORIGINALS_FILE)),'Undeclared original PAGE proof');
  const targets=new Map<string,Set<string>>();
  for(const route of proof.routes){assert(!fs.existsSync(path.join(out,decodeURIComponent(route.from.slice(1)),'index.html')),'Old compatibility URL must not shadow a current page');let anchors=targets.get(route.to);if(!anchors){const html=regular(out,decodeURIComponent(route.to.slice(1))+'index.html');anchors=htmlAnchors(html.toString('utf8'));targets.set(route.to,anchors);}assert(anchors.has(route.anchor),'Published default chapter anchor missing: '+route.from);}
  return proof;

@@ -339,6 +339,16 @@ tree verification and provider materialization check its canonical serialization
 source/original-binding identity and exhaustive decoded equivalence before handoff.
 The provider profile binds its bytes/hash and source-owned runtime closure.
 
+V5 retains that tree artifact inside the same companion and may add bounded
+Brotli PAGE frames. Its separately retained original-PAGE ledger is captured
+before encoding and bound by both the provider descriptor and release web proof.
+Archive capture explicitly permits only this named additional metadata file under
+the existing 25 MB static bound. Import independently restores all selected rows
+and compares them, plus every remaining physical PAGE's size/hash, to the complete
+source-commit-bound original inventory and expected route owners. The ledger is
+verification data, not a native literal or live fetch dependency. Historical
+v1/v2/v4 artifacts retain their existing verification paths.
+
 ### Product identity and immutable artifacts
 
 Each npm package in a sealed product bundle contains `product-release.json`. The website exposes

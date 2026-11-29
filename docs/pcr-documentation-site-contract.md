@@ -737,7 +737,7 @@ changed. All heading anchors, source ownership, ToCs and internal fragment links
 are rebuilt against the resulting parts. An old-to-new part and anchor routing
 audit makes affected documents reviewable.
 
-With a source-verified v4 provider profile, current English and Chinese PCR
+With a source-verified v4 or v5 provider profile, current English and Chinese PCR
 reading pages also coalesce adjacent complete post-tail groups when their combined
 serialized UTF-8 HTML fits the same 540,000-byte ceiling. Historical releases,
 optional languages and other document kinds retain their existing partitioning.
@@ -749,7 +749,8 @@ fields, IDs, titles, summaries, source-text scope, order and URLs. Physical read
 pagination does not merge search units or change ranking inputs. Client search
 navigation resolves retained logical URLs to their physical owners before requesting
 RSC assets. Exact middleware aliases retain direct old document requests, queries
-and fragments. No new provider profile or import-closure file is introduced.
+and fragments. This layout policy does not itself introduce a provider profile or
+import-closure file.
 
 `published-chapters.json` contains both prior published routes and retained logical
 reading routes. Its source-bound runtime proof authenticates the complete list.
@@ -917,6 +918,47 @@ including inline data and wrapper code, against its 5 MB code-package limit.
 Next compilation owns temporary literal slots for the binding, profile and companion.
 Cleanup compares each owned file identity and its null contents and preserves final
 replacements. V4 serving requires its positive capability and qualified companion.
+
+Profile version 5 retains the exact tree-v4 artifact inside the same canonical
+`generated/navigation-inline.json` as `{schemaVersion:5,tree,prefetch}`. The tree
+binding remains version 1. A null prefetch table leaves every original PAGE file
+physical. Historical profiles and mixed version-2 prefetch bindings continue
+through their existing explicit readers, including the v4 factory.
+
+When the exact projected sealed path set would reach 20,000 files, v5 selects only
+the number of original PAGE files needed to remain below that limit, counting one
+additional `generated/navigation-prefetch-originals.json` ledger and any missing
+sealed `edgeone.json`. Candidates use the existing primary-language Next basename
+and owner-index relation, ascending original byte length and canonical URL as the
+deterministic tie-break. The existing 600-row ceiling and original 512-row/1 MB
+bucket admission still apply. Failure to obtain enough admissible rows fails
+before output mutation; it never raises a limit or removes HTML, raw downloads,
+index/full aliases or search data.
+
+Before encoding, the exporter independently captures every original PAGE's
+canonical path, size and SHA-256 under its regular-file/no-follow change checks.
+The source-commit-bound canonical ledger is a separate verification input. The
+provider's `navigationPrefetchOriginals` descriptor and the companion both bind its
+exact bytes/hash. Export, seal and import verify every selected decoded row
+against that original inventory and require exactly one matching physical or
+packed PAGE for every expected physical index owner. Unselected physical files
+retain their original hashes. Codec-declared hashes alone are not original-source
+evidence. The public ledger remains below the ordinary 25 MB file bound and is
+neither compiled into the hot function nor fetched while serving requests.
+
+Selected opaque binary responses use Brotli quality 9/window 20 frames: a
+four-byte little-endian metadata length, canonical JSON metadata and concatenated
+original body bytes. Each frame holds at most 32 rows and independently bounds
+compressed bytes, decoded bytes and expanded canonical paths plus bodies to
+1,000,000 bytes. Runtime authenticates the whole companion, chosen compressed and
+decoded frame, complete frame structure, and the served row's path, bucket, size
+and body digest. It uses one explicit `DecompressionStream('brotli')` with manual
+BufferSource writes and concurrent bounded reads; no Blob/pipe bridge, alternate
+format or outbound request is used. Tree and PAGE decoding share the existing
+two-pending/two-cached-block limit. Both native and sealed serving use the same
+positively bound factory, including GET, HEAD and ETag behavior. Qualification
+still measures the complete native function below 5 MB and exercises the exact
+source in native Preview; a codec round-trip or diagnostic deployment is insufficient.
 
 Navigation subrequests use serialized same-origin URLs and request identity encoding. The bounded reader accepts provider string, ArrayBuffer and ArrayBufferView chunks, counts UTF-8 bytes, preserves a split high surrogate across string chunks, and respects binary view offsets. Empty chunks retain pending text state. Unknown chunk types, byte-budget overflow, truncation and source/hash mismatches fail the request. Production acceptance verifies the original navigation URLs against the sealed response bytes.
 
