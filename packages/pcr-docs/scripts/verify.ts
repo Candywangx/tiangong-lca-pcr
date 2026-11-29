@@ -1,3 +1,5 @@
+import {boundInspectorSources} from '../lib/inspector-sources.ts';
+import {readOriginalInspector} from './inspector-originals.ts';
 import { parseSourceVerifyWorkers, verifySourceDocuments } from "./verify-source-pool.ts";
 import {createProviderRuntime,verifyProviderRuntimeExport,verifyPublishedChapterAnchors} from './provider-runtime.ts';
 import {verifyStaticRouteAliases} from "./static-route-aliases.ts";
@@ -129,7 +131,10 @@ for (const record of manifest.records) {
 // Every public inspector record must restore its full generated source, including historical releases.
 for (const record of [...manifest.records, ...(manifest.historicalRecords ?? [])]) {
   const expected = fs.readFileSync(path.join(app, ".generated", record.dataPath), "utf8");
-  const restored = decodeRecordData(JSON.parse(fs.readFileSync(path.join(out, record.dataUrl), "utf8")), record.dataKey);
+  const originals = boundInspectorSources(record);
+  const restored = originals
+    ? readOriginalInspector(path.join(out, 'generated/raw'), record.dataPath, originals)
+    : decodeRecordData(JSON.parse(fs.readFileSync(path.join(out, record.dataUrl), "utf8")), record.dataKey);
   requireThat(JSON.stringify(restored) === expected, "Inspector data changed " + record.dataPath);
 }
 await verifySourceDocuments({app, root, out, origin: manifest.origin, manifest, report,

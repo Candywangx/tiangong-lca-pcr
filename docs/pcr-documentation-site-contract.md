@@ -686,6 +686,10 @@ context; it does not enable inline emission in current generation.
 
 ### Inspector data transport
 
+The exporter can serve a record's inspector from its physical manifest and structured YAML downloads. It chooses this transport only after verifying both exact source URLs, byte lengths and SHA-256 values and proving that the strict YAML parser restores the complete generated JSON in the original field order. Current records bind their own manifest. Historical records bind their versioned manifest snapshot. Both bind structured.yaml in the same directory. Fully matching records require no duplicate public inspector JSON file.
+
+The inspector loads those two files on demand and checks their bounds and hashes before displaying either result. The source parser follows the existing core types, aliases and nesting limits. The combined raw size and restored record must each fit the existing 25 MB bound. The export verifier independently reconstructs each selected record from the shipped bytes. Records without a matching pair use the existing keyed pack formats, which remain supported alongside legacy single-record payloads.
+
 The field inspector groups complete generated records into versioned JSON packs,
 using positional entries `[key, manifest, structured]`. Each record carries its
 exact transport key; current records and historical releases have distinct keys.

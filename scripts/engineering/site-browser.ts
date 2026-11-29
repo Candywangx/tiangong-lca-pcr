@@ -15,6 +15,7 @@ import {chromium, firefox, webkit} from 'playwright';
 import type {Page, Browser, BrowserType, Request, Response} from 'playwright';
 import { gettingStartedGuide } from '../../packages/pcr-docs/lib/getting-started.ts';
 import { decodeRecordData } from '../../packages/pcr-docs/lib/record-data.ts';
+import { decodeInspectorSources } from '../../packages/pcr-docs/lib/source-inspector-data.ts';
 import { INLINE_DOWNLOAD_NAMES, INLINE_MANIFEST_LIMIT, decodeInlineDownloadUrl } from '../../packages/pcr-docs/scripts/raw-download.ts';
 import { STATIC_ROUTE_ALIASES_FILE, verifyStaticRouteAliases } from '../../packages/pcr-docs/scripts/static-route-aliases.ts';
 import { LANGUAGE_PREFERENCE_KEY, preferredRoute } from '../../packages/pcr-docs/lib/language-preference.ts';
@@ -269,10 +270,30 @@ async function checkPage(page:Page,origin:string,route:SiteRoute,viewport:string
  }
  if(route.kind==='pcr'||route.kind==='history'){
   const inspector=page.locator('.pcr-inspector'),key=await inspector.getAttribute('data-record-key');
-  const received=page.waitForResponse(response=>new URL(response.url()).pathname.startsWith('/generated/data/')&&response.request().method()==='GET');
-  await inspector.getByRole('button',{name:expectedLocale==='zh'?'加载完整字段':'Load complete fields',exact:true}).click();
-  const response=await received;assert.equal(response.status(),200);
-  const data=decodeRecordData(await response.json(),key??undefined);
+  const usesOriginals = await inspector.getAttribute('data-inspector-transport') === 'source-yaml-v1';
+  const sources = usesOriginals ? await page.locator('a.pcr-download-name[download]').evaluateAll(links =>
+   links.map(node => {
+    const link = node as HTMLAnchorElement;
+    return {name: link.download, url: link.href, sha256: link.closest('li')?.querySelector('[title]')?.getAttribute('title')};
+   })) : [];
+  const readOriginal = (names: string[]) => {
+   const matches = sources.filter(source => names.includes(source.name));
+   assert.equal(matches.length, 1);
+   const source = matches[0]!;
+   return page.waitForResponse(response => response.url() === source.url && response.request().method() === 'GET')
+    .then(async response => {
+     assert.equal(response.status(), 200);
+     const bytes = await response.body();
+     assert.equal('sha256:' + hash(bytes), source.sha256);
+     return bytes;
+    });
+  };
+  const received = usesOriginals
+   ? Promise.all([readOriginal(['manifest.yaml', 'manifest.snapshot.yaml']), readOriginal(['structured.yaml'])])
+     .then(([manifest, structured]) => { assert(key); return decodeInspectorSources(key, manifest, structured); })
+   : page.waitForResponse(response => new URL(response.url()).pathname.startsWith('/generated/data/') && response.request().method() === 'GET')
+     .then(async response => { assert.equal(response.status(), 200); return decodeRecordData(await response.json(), key ?? undefined); });
+  const [data] = await Promise.all([received, inspector.getByRole('button',{name:expectedLocale==='zh'?'加载完整字段':'Load complete fields',exact:true}).click()]);
   for(const section of ['manifest','structured'])await inspector.locator('[data-field-section="'+section+'"]').waitFor();
   assert.equal(await inspector.locator('[data-field-path="manifest.id"] .pcr-field-value').textContent(),String(data.manifest.id));
   if (Object.hasOwn(data.manifest, "version")) assert.equal(await inspector.locator('[data-field-path="manifest.version"] .pcr-field-value').textContent(),String(data.manifest.version));

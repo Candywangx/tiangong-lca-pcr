@@ -1,3 +1,5 @@
+import {inspectorSources} from '../lib/inspector-sources.ts';
+import {readOriginalInspector} from './inspector-originals.ts';
 import fs from "node:fs";
 import path from "node:path";
 import type { PcrRecord } from "../lib/types.ts";
@@ -9,6 +11,7 @@ export function writeRecordDataPacks(stage: string, records: readonly PcrRecord[
   fs.mkdirSync(directory, {recursive: true});
   let pending: RecordDataEntry[] = [], owners: PcrRecord[] = [], files = 0, bytes = 0, originalBytes = 0, largestBytes = 0;
   const seen = new Set<string>();
+  let sourceBacked = 0;
   function flush() {
     if (!pending.length) return;
     const serialized = JSON.stringify(encodeRecordDataPack(pending));
@@ -20,7 +23,11 @@ export function writeRecordDataPacks(stage: string, records: readonly PcrRecord[
         throw new Error("Inspector packing changed record data: " + key);
     const relative = "data/pack-" + String(files).padStart(5, "0") + ".json";
     fs.writeFileSync(path.join(stage, "public", relative), serialized);
-    for (const record of owners) { record.dataUrl = "/generated/" + relative; record.dataKey = record.dataPath; }
+    for (const record of owners) {
+      delete record.inspectorTransport;
+      record.dataUrl = "/generated/" + relative;
+      record.dataKey = record.dataPath;
+    }
     files++; bytes += size; largestBytes = Math.max(largestBytes, size); pending = []; owners = [];
   }
   for (const record of records) {
@@ -28,13 +35,25 @@ export function writeRecordDataPacks(stage: string, records: readonly PcrRecord[
     seen.add(record.dataPath);
     const source = fs.readFileSync(path.join(stage, record.dataPath), "utf8");
     const data = parseRecordData(JSON.parse(source));
+    originalBytes += Buffer.byteLength(source);
+    const originals = inspectorSources(record);
+    if (originals) {
+      const restored = readOriginalInspector(path.join(stage, 'public/raw'), record.dataPath, originals);
+      if (JSON.stringify(restored) === JSON.stringify(data)) {
+        record.inspectorTransport = 'source-yaml-v1';
+        record.dataKey = record.dataPath;
+        record.dataUrl = originals.manifest.url;
+        sourceBacked++;
+        continue;
+      }
+    }
     const entry: RecordDataEntry = [record.dataPath, data.manifest, data.structured];
     if (pending.length && measureRecordDataPack([...pending, entry]).bytes >= MAX_RESTORED_RECORD_DATA_BYTES) flush();
     const proposed = JSON.stringify(encodeRecordDataPack([...pending, entry]));
     if (pending.length && Buffer.byteLength(proposed) > RECORD_DATA_PACK_BYTES) flush();
-    pending.push(entry); owners.push(record); originalBytes += Buffer.byteLength(source);
+    pending.push(entry); owners.push(record);
     if (pending.length === MAX_RECORDS_PER_PACK) flush();
   }
   flush();
-  return {records: records.length, files, bytes, originalBytes, largestBytes, targetBytes: RECORD_DATA_PACK_BYTES};
+  return {records: records.length, sourceBacked, files, bytes, originalBytes, largestBytes, targetBytes: RECORD_DATA_PACK_BYTES};
 }

@@ -1,8 +1,9 @@
+import {boundInspectorSources} from '../lib/inspector-sources.ts';
+import {readOriginalInspector} from './inspector-originals.ts';
 import {decodeBrotliSearchPack} from "./search-brotli.ts";
 import {readSearchManifest,unpackSearchFile} from "../lib/search-pack.ts";
 import {parseGenerationReport} from "./generation-report.ts";
 import {verifySearchAssets} from "./search-assets.ts";
-import {decodeRecordData} from "../lib/record-data.ts";
 import {decodeSearchEntries} from "../lib/search-wire.ts";
 import {Index} from "flexsearch";
 import {searchTerms} from "../lib/search-terms.ts";
@@ -214,11 +215,13 @@ test("real generator preserves multilingual released snapshots and excludes open
     for (const page of site.pages.filter(page => page.kind === "pcr"))
       assert.equal(Object.hasOwn(page, "downloads"), false, "current/history PCR metadata uses its owning record's downloads");
     assert.ok(allRecords.every(record => record.downloads.length > 0), "every current/history record retains original downloads");
-    assert.equal(new Set(allRecords.map(record => record.dataUrl)).size, 1, "Current and historical data share one bounded transport pack");
+    assert(allRecords.every(record => record.inspectorTransport === 'source-yaml-v1'), 'Current and historical records use their own verified originals');
     for (const record of allRecords) {
-      const packed: unknown = JSON.parse(fs.readFileSync(path.join(output, "public", record.dataUrl), "utf8"));
+      const originals = boundInspectorSources(record);
+      assert.ok(originals);
       const expected = fs.readFileSync(path.join(output, ".generated", record.dataPath), "utf8");
-      assert.equal(JSON.stringify(decodeRecordData(packed, record.dataKey)), expected);
+      const reconstructed = readOriginalInspector(path.join(output, "public/generated/raw"), record.dataPath, originals);
+      assert.equal(JSON.stringify(reconstructed), expected);
       assert.equal(fs.existsSync(path.join(output, "public/generated", record.dataPath)), false);
     }
     const source = createDocumentSource(site);
