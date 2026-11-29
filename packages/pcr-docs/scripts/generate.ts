@@ -1,6 +1,7 @@
 import {decodeBrotliSearchPack} from "./search-brotli.ts";
 import {requiresRawManifest,rawManifestBytes}from'../lib/raw-manifest.ts';
 import {createRawManifest,createRawBinding}from'./raw-manifest-export.ts';
+import {writeRawHttpIndex}from'./raw-http-export.ts';
 import {createProviderRuntime} from './provider-runtime.ts';
 import {serializeSiteMetadata} from "../lib/site-wire.ts";
 import {unknownField,errorMessage} from "../../pcr-core/src/types.ts";
@@ -915,7 +916,7 @@ async function generate() {
   manifest.counts.languages = codes.length;
   report.metrics = { ...manifest.counts, generationMs: Date.now() - started };
   report.summaries = { ...summaries, limit: SUMMARY_LIMIT };
-  const recordDataPacking = writeRecordDataPacks(stage, [...manifest.records, ...manifest.historicalRecords]);
+  const recordDataPacking = writeRecordDataPacks(stage, [...manifest.records, ...manifest.historicalRecords],rawBlob?{sourceRoot:root}:{});
   json("record-data-packing.json", recordDataPacking);
   console.log(JSON.stringify({event: "record-data-packing", ...recordDataPacking}));
   write("site.json", serializeSiteMetadata(manifest));
@@ -938,6 +939,7 @@ async function generate() {
     const rawManifest=createRawManifest(root,productIdentity,report.downloads),bytes=rawManifestBytes(rawManifest);
     write('public/raw-manifest.json',bytes);
     write('raw-binding.json',JSON.stringify(createRawBinding(rawManifest,bytes))+'\n');
+    writeRawHttpIndex(root,rawManifest,{outputDirectory:stage});
     if(fs.existsSync(path.join(stage,'public/raw')))throw new Error('Blob export must not contain physical raw files');
   }
   const providerRuntime = createProviderRuntime(root, commit);

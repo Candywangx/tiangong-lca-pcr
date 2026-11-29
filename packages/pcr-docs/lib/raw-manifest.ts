@@ -2,7 +2,8 @@
 export const RAW_MANIFEST_FILE='generated/raw-manifest.json';
 export const RAW_MANIFEST_LIMIT=25_000_000;
 export const RAW_FILE_LIMIT=25_000_000;
-export const RAW_MANIFEST_MAX_FILES=40_000;
+/** Allocation ceiling derived from the mandatory 64-byte digest in every wire row, not a storage quota. */
+export const RAW_MANIFEST_MAX_FILES=Math.floor((RAW_MANIFEST_LIMIT-1)/64);
 export const RAW_BINDING_FILE='packages/pcr-docs/.generated/raw-binding.json';
 const prefix='/generated/raw/';
 export interface RawManifestIdentity {schema:1;version:string;tag:string;sourceCommit:string;sourceFingerprint:string}

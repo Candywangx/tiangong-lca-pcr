@@ -16,6 +16,8 @@ import {listPcrs} from "../../pcr-core/src/index.ts";
 import {renderMarkdown} from "./markdown.ts";
 import type {PcrEntryResult} from "./generate-pcr-entry.ts";
 import {createRawManifest,verifyRawManifestSources}from'./raw-manifest-export.ts';
+import {parseRawManifest,RAW_MANIFEST_FILE,rawManifestBytes}from'../lib/raw-manifest.ts';
+import {createRawBinding}from'./raw-manifest-export.ts';
 
 const generateScript = fileURLToPath(new URL("./generate.ts", import.meta.url));
 const sha = (bytes: string | Uint8Array) => "sha256:" + createHash("sha256").update(bytes).digest("hex");
@@ -282,5 +284,26 @@ test('Blob production mode preserves serial/worker current and historical origin
   const manifest=createRawManifest(root,identity,downloads);assert.equal(manifest.files.length,downloads.length);
   assert.equal(verifyRawManifestSources(root,manifest,identity,downloads).length,downloads.length);
   assert(downloads.some(download=>download.sourcePath.includes('/releases/')),'Historical originals are part of the same complete inventory');
+ }finally{fs.rmSync(temporary,{recursive:true,force:true});}
+});
+
+test('real versioned generator publishes one canonical manifest and matching staged binding with no raw files',()=>{
+ const {temporary,root:sourceRoot}=buildMultiPcrFixture(),root=fs.realpathSync(sourceRoot),output=path.join(temporary,'cas-output');
+ try{
+  const config={schema:1,version:'0.4.15',node:'24.19.0',npm:'12.2.0',web:{site:'global',origin:'https://pcr.tiangong.earth'}};
+  fs.writeFileSync(path.join(root,'product-release.json'),JSON.stringify(config));
+  for(const[relative,name]of [['packages/tiangong-pcr-cli/package.json','@tiangong-lca/pcr'],['packages/tiangong-pcr-library/package.json','@tiangong-lca/pcr-library'],['packages/pcr-docs/package.json','@tiangong-lca/pcr-docs']]as const){
+   fs.mkdirSync(path.dirname(path.join(root,relative)),{recursive:true});fs.writeFileSync(path.join(root,relative),JSON.stringify({name,private:true,version:'0.4.15'}));
+  }
+  const git=(...args:string[])=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();git('add','-A');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','CAS release fixture');
+  const run=spawnSync(process.execPath,[generateScript,'--source-root',root,'--output-root',output],{encoding:'utf8',maxBuffer:8*1024*1024,env:{...process.env,PCR_DOCS_GENERATE_WORKERS:'2'}});
+  assert.equal(run.status,0,run.stderr);
+  const file=path.join(output,'public',RAW_MANIFEST_FILE),bytes=fs.readFileSync(file),manifest=parseRawManifest(bytes);
+  assert.equal(manifest.identity.sourceCommit,git('rev-parse','HEAD'));assert.equal(manifest.identity.version,'0.4.15');
+  assert.equal(fs.existsSync(path.join(output,'public/generated/raw')),false);
+  const binding=fs.readFileSync(path.join(output,'.generated/raw-binding.json'),'utf8');assert.equal(binding,JSON.stringify(createRawBinding(manifest,bytes))+'\n');
+  assert(fs.existsSync(path.join(output,'.generated/raw-http.json')));assert(Buffer.from(rawManifestBytes(manifest)).equals(bytes));
+  const report=JSON.parse(fs.readFileSync(path.join(output,'.generated/report.json'),'utf8'))as{downloads:PcrEntryResult['downloads']};
+  assert.equal(verifyRawManifestSources(root,manifest,manifest.identity,report.downloads).length,report.downloads.length);
  }finally{fs.rmSync(temporary,{recursive:true,force:true});}
 });
