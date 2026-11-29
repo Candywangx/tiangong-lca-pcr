@@ -4,12 +4,14 @@ import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {createInlineProviderMiddleware} from '../../../middleware.ts';
 import {navigationFiles, planNavigationTrees, applyNavigationPlan, verifyNavigationTrees, navigationWebProof, navigationProbeFiles} from './navigation-tree-export.ts';
 import {PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS,INLINE_NAVIGATION_RUNTIME_PATHS,PREFETCH_NAVIGATION_RUNTIME_PATHS,createProviderRuntime,providerRuntimeSourceRoot} from './provider-runtime.ts';
 import {NavigationBlockStore} from '../lib/navigation-inline.ts';
-import {createPrefetchFramesHandler, decodePrefetchBrotli, readNavigationInlineV5, readPrefetchOriginals} from '../lib/navigation-prefetch.ts';
+import {createPrefetchFramesHandler, decodePrefetchBrotli, decodePrefetchFrame, readNavigationInlineV5, readPrefetchOriginals} from '../lib/navigation-prefetch.ts';
+import {projectedSealedStaticFileCount} from './static-route-aliases.ts';
 import {capturePrefetchOriginals, selectPrefetchOriginals, encodePrefetchFrames, verifyPrefetchFrames} from './navigation-prefetch-export.ts';
 const source = '1'.repeat(40), name = '__next.%24d%24lang.docs.%24oc%24slug.__PAGE__.txt';
 const url = (index: number): string => `/en/docs/pcr/record-${String(index).padStart(4, '0')}/${name}`;
@@ -145,4 +147,27 @@ test('real v5 lazy native entry shares authenticated binary data and preserves H
   assert.deepEqual(Buffer.from(await head.arrayBuffer()),body,'native adapter uses GET representation for platform HEAD framing');
   assert.equal(await(await request('HEAD','/en/docs/pcr/absent/'+name)).text(),'HEAD','fallback retains the original request');
  }finally{globalThis.fetch=oldFetch;fs.rmSync(root,{recursive:true,force:true});}
+});
+test('the explicit Next Edge adapter fails closed instead of loading the native constructor',()=>{
+ const adapter=pathToFileURL(path.resolve(providerRuntimeSourceRoot(import.meta.url),'packages/pcr-docs/lib/navigation-platform/index.ts')).href;
+ const result=spawnSync(process.execPath,['--conditions=edge-light','--input-type=module','-e',
+  `import assert from 'node:assert/strict';import {decodePrefetchBrotli} from ${JSON.stringify(adapter)};await assert.rejects(decodePrefetchBrotli(new Uint8Array([1]),1),/requires the verified native provider codec/);`],{encoding:'utf8'});
+ assert.equal(result.status,0,result.stderr);
+});
+test('physical path projection counts one ledger, existing config and only the selected plan',()=>{
+ const files=['index.txt','__next._full.txt','__next._tree.txt','edgeone.json','generated/navigation-inline.json','page-a','page-b'];
+ const tree={removed:['__next._tree.txt'],added:[{path:'generated/navigation-inline.json',body:Buffer.alloc(1)}]};
+ assert.equal(projectedSealedStaticFileCount(files,['__next._full.txt'],tree),6);
+ const page={removed:[...tree.removed,'page-a','page-b'],added:[...tree.added,{path:'generated/navigation-prefetch-originals.json',body:Buffer.alloc(1)}]};
+ assert.equal(projectedSealedStaticFileCount(files,['__next._full.txt'],page),5);
+ const withoutConfig=files.filter(file=>file!=='edgeone.json');
+ assert.equal(projectedSealedStaticFileCount(withoutConfig,['__next._full.txt'],page),5);
+ const padded=[...files,...Array.from({length:19994},(_,index)=>'asset-'+index)];
+ const required=projectedSealedStaticFileCount(padded,['__next._full.txt'],tree)+1-19999;
+ assert.equal(required,2);assert.equal(projectedSealedStaticFileCount(padded,['__next._full.txt'],page),19999);
+});
+test('a malformed later metadata row prevents exposing an earlier row of its frame',()=>{
+ const metadata=Buffer.from(JSON.stringify([[url(0),1,'0'.repeat(64),'p00'],[{},1,'0'.repeat(64),'p00']])+'\n'),prefix=Buffer.alloc(4);
+ prefix.writeUInt32LE(metadata.length);const raw=Buffer.concat([prefix,metadata,Buffer.from([1,2])]);
+ assert.throws(()=>decodePrefetchFrame(raw,[1,'0'.repeat(64),raw.length,hash(raw),2,url(0).length+2]));
 });

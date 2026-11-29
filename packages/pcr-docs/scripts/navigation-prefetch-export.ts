@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {brotliCompressSync, brotliDecompressSync, constants} from 'node:zlib';
-import {NAVIGATION_PACK_LIMIT, NAVIGATION_ROWS_LIMIT, PREFETCH_LIMIT, navigationBucket, prefetchRequestPath} from '../lib/navigation-trees.ts';
+import {NAVIGATION_PACK_LIMIT, NAVIGATION_ROWS_LIMIT, NAVIGATION_INLINE_FILE_LIMIT, PREFETCH_LIMIT, navigationBucket, prefetchRequestPath} from '../lib/navigation-trees.ts';
 import {PREFETCH_FRAME_ROWS, PREFETCH_ORIGINALS_FILE, decodePrefetchFrame, readPrefetchFrames, readPrefetchOriginals,
  type PrefetchOriginalInventory, type PrefetchFrames, type PrefetchFrameDescriptor, type PrefetchEntry} from '../lib/navigation-prefetch.ts';
 const hash = (value: string | Uint8Array): string => createHash('sha256').update(value).digest('hex');
@@ -17,7 +17,8 @@ export function capturePrefetchOriginals(sourceCommit: string, expectedPaths: re
   return [url, body.length, hash(body)];
  });
  const inventory = readPrefetchOriginals({schemaVersion: 1, sourceCommit, rows});
- return {inventory, bytes: json(inventory), readOriginal};
+ const bytes=json(inventory);assert(bytes.length<NAVIGATION_INLINE_FILE_LIMIT,'Original PAGE ledger exceeds the existing static file bound');
+ return {inventory, bytes, readOriginal};
 }
 function frame(rows: readonly {path: string; body: Buffer; sha256: string}[]): Buffer {
  const metadata = json(rows.map(row => [row.path, row.body.length, row.sha256, navigationBucket(row.path, hash(row.path))]));

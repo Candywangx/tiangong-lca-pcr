@@ -960,6 +960,15 @@ positively bound factory, including GET, HEAD and ETag behavior. Qualification
 still measures the complete native function below 5 MB and exercises the exact
 source in native Preview; a codec round-trip or diagnostic deployment is insufficient.
 
+The native constructor lives in an explicit, source-bound platform adapter.
+Its small package scope maps the `edge-light` condition to an unsupported adapter
+that fails closed if executed: Next's intermediate Edge middleware is not a
+deployed serving target. Default native/Node resolution selects the verified
+Brotli bridge. Qualification checks actual Next compilation and the native
+compiler's selected source graph; it does not suppress unsupported-API diagnostics
+or hide constructor names. All adapter and package-resolution bytes belong to the
+positive v5 source closure.
+
 Navigation subrequests use serialized same-origin URLs and request identity encoding. The bounded reader accepts provider string, ArrayBuffer and ArrayBufferView chunks, counts UTF-8 bytes, preserves a split high surrogate across string chunks, and respects binary view offsets. Empty chunks retain pending text state. Unknown chunk types, byte-budget overflow, truncation and source/hash mismatches fail the request. Production acceptance verifies the original navigation URLs against the sealed response bytes.
 
 Middleware snapshots the active native fetch binding synchronously at request entry and supplies it to every subrequest for that invocation. Cached transports retain authenticated data and pending work. The request-lifetime regression invokes the real lazy-binding entry with distinct native fetch bindings, forced await interleaving and coalesced pending work.

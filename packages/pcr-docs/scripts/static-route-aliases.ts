@@ -4,7 +4,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import {PREFETCH_ORIGINALS_FILE} from '../lib/navigation-prefetch.ts';
-import {planNavigationTrees,applyNavigationPlan} from './navigation-tree-export.ts';
+import {planNavigationTrees,applyNavigationPlan,type NavigationPlan} from './navigation-tree-export.ts';
 
 export const STATIC_ROUTE_ALIASES_FILE = 'generated/static-route-aliases.json';
 export const MAX_STATIC_ROUTE_ALIASES_BYTES = 16 * 1024 * 1024;
@@ -16,6 +16,16 @@ export const STATIC_ROUTE_REWRITES = [
 export interface StaticRouteAlias { source: string; target: string; bytes: number; sha256: string }
 export interface StaticRouteAliases { schemaVersion: 1; sourceCommit: string; pairs: StaticRouteAlias[] }
 export interface StaticRouteAliasFile { path: string; bytes: number; sha256?: string }
+/** Count the resulting path set, never a union of alternative content-addressed plans. */
+export function projectedSealedStaticFileCount(files:Iterable<string>,fullSources:Iterable<string>,
+  plan?:Pick<NavigationPlan,'added'|'removed'>):number {
+  const projected=new Set(files);
+  for(const source of fullSources)projected.delete(source);
+  for(const removed of plan?.removed??[])projected.delete(removed);
+  for(const added of plan?.added??[])projected.add(added.path);
+  projected.add(STATIC_ROUTE_ALIASES_FILE);if(plan)projected.add('edgeone.json');
+  return projected.size;
+}
 const fullName = '__next._full.txt';
 const maximumFileBytes = 25_000_000;
 const maximumFiles = 20_000;
@@ -218,13 +228,7 @@ export function prepareStaticRouteAliases(out: string, expectedSourceCommit: str
   const inventory=[...files].map(([path,stat])=>({path,bytes:stat.size}));
   const treePlan=planNavigationTrees(out,expectedSourceCommit,inventory);
   // Count the exact projected path set, including each generated artifact only once.
-  const sealedFiles=(plan:typeof treePlan):number=>{
-    const projected=new Set(files.keys());
-    for(const source of sources)projected.delete(source);
-    for(const removed of plan?.removed??[])projected.delete(removed);
-    for(const added of plan?.added??[])projected.add(added.path);
-    projected.add(STATIC_ROUTE_ALIASES_FILE);if(plan)projected.add('edgeone.json');return projected.size;
-  };
+  const sealedFiles=(plan:typeof treePlan):number=>projectedSealedStaticFileCount(files.keys(),sources,plan);
   let navigation=treePlan;
   if(treePlan&&sealedFiles(treePlan)>=maximumFiles){
     const profile=JSON.parse(treePlan.provider.toString('utf8')) as {schemaVersion:unknown};

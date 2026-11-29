@@ -10,7 +10,7 @@ export const PROVIDER_RUNTIME_FILE='generated/provider-runtime.json';
 export const PROVIDER_RUNTIME_PATHS=['middleware.ts','packages/pcr-docs/lib/chapter-compatibility.ts','packages/pcr-docs/compatibility/published-chapters.json'] as const;
 export const NAVIGATION_RUNTIME_PATHS=['packages/pcr-docs/lib/navigation-trees.ts','packages/pcr-docs/lib/navigation-binding.d.ts'] as const;
 export const INLINE_NAVIGATION_RUNTIME_PATHS=['packages/pcr-docs/lib/navigation-inline.ts'] as const;
-export const PREFETCH_NAVIGATION_RUNTIME_PATHS=['packages/pcr-docs/lib/navigation-prefetch.ts'] as const;
+export const PREFETCH_NAVIGATION_RUNTIME_PATHS=['packages/pcr-docs/lib/navigation-prefetch.ts','packages/pcr-docs/lib/navigation-platform/package.json','packages/pcr-docs/lib/navigation-platform/index.ts','packages/pcr-docs/lib/navigation-platform/native.ts','packages/pcr-docs/lib/navigation-platform/next-edge.ts'] as const;
 export interface IdentityMove {from:string;to:string}
 export interface ProviderRuntime {schemaVersion:1|2|3|4|5;sourceCommit:string;files:{path:string;bytes:number;sha256:string}[];routes:{from:string;to:string;anchor:string}[];identityMoves?:IdentityMove[];navigationBinding?:{path:string;bytes:number;sha256:string}|null;navigationInline?:{path:string;bytes:number;sha256:string}|null;navigationPrefetchOriginals?:{path:string;bytes:number;sha256:string}|null}
 function record(value:unknown):Record<string,unknown>{assert(value&&typeof value==='object'&&!Array.isArray(value),'Invalid provider runtime object');return value as Record<string,unknown>;}

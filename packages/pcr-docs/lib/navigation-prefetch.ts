@@ -1,3 +1,5 @@
+import {decodePrefetchBrotli} from './navigation-platform/index.ts';
+export {decodePrefetchBrotli} from './navigation-platform/index.ts';
 /** Bounded opaque PAGE frames. The provider binds the complete canonical companion. */
 import {navigationDigest, navigationBucket, prefetchRequestPath, readNavigationBinding, PREFETCH_LIMIT, PREFETCH_BUCKETS, NAVIGATION_PACK_LIMIT, NAVIGATION_INLINE_FILE_LIMIT} from './navigation-trees.ts';
 import {NavigationBlockStore, readNavigationInlineArtifact, type NavigationInlineArtifact, type InlineDecodedRow, type InlineDescriptor} from './navigation-inline.ts';
@@ -83,27 +85,6 @@ export function readNavigationInlineV5(value: unknown): NavigationInlineV5 {
  return {schemaVersion: 5, tree, prefetch: artifact.prefetch === null ? null : readPrefetchFrames(artifact.prefetch, tree.binding.sourceCommit)};
 }
 export type DecodePrefetchFrame = (compressed: Uint8Array, expectedBytes: number) => Promise<Uint8Array>;
-/** Manual BufferSource I/O is verified in Node 24 and the native provider; no Blob or format fallback. */
-export async function decodePrefetchBrotli(compressed: Uint8Array, expectedBytes: number): Promise<Uint8Array> {
- valid(integer(expectedBytes) && expectedBytes > 0 && expectedBytes <= NAVIGATION_PACK_LIMIT
-  && compressed.length > 0 && compressed.length <= NAVIGATION_PACK_LIMIT);
- const transform = new DecompressionStream('brotli' as ConstructorParameters<typeof DecompressionStream>[0]);
- const reader = transform.readable.getReader(), writer = transform.writable.getWriter();
- const output = new Uint8Array(expectedBytes); let offset = 0;
- const writing = (async () => {await writer.write(new Uint8Array(compressed).buffer); await writer.close();})();
- const reading = (async () => {
-  for (;;) {
-   const {done, value} = await reader.read(); if (done) break;
-   let chunk: Uint8Array;
-   if (value instanceof ArrayBuffer) chunk = new Uint8Array(value);
-   else {valid(ArrayBuffer.isView(value)); chunk = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);}
-   valid(chunk.byteLength <= expectedBytes - offset); output.set(chunk, offset); offset += chunk.byteLength;
-  }
-  valid(offset === expectedBytes); return output;
- })();
- try {const [, result] = await Promise.all([writing, reading]); return result;}
- finally {await Promise.allSettled([reader.cancel(), writer.abort()]);}
-}
 /** Complete frame structure is checked before caching; each served opaque row is hashed again. */
 export function decodePrefetchFrame(raw: Uint8Array, reference: PrefetchFrameDescriptor): InlineDecodedRow[] {
  valid(raw.byteLength === reference[2] && raw.byteLength >= 4);
@@ -137,7 +118,7 @@ export function createPrefetchFramesHandler(artifact: PrefetchFrames, store: Nav
    while (low < high) {const middle = (low + high) >>> 1; if (entries[middle]![0] < sha256) low = middle + 1; else high = middle;}
    const entry = entries[low]; if (!entry || entry[0] !== sha256) return;
    const reference = state.index.blocks[entry[1]]!;
-   const rows = await store.load(`page:${state.sourceCommit}:${state.originals.sha256}:${reference[1]}`, async () => {
+   const rows = await store.load(`page:${state.sourceCommit}:${state.originals.sha256}:${reference.join(':')}`, async () => {
     const text = state.blocks[entry[1]]!, binary = atob(text); valid(binary.length === reference[0] && btoa(binary) === text);
     const compressed = Uint8Array.from(binary, character => character.charCodeAt(0));
     valid(await navigationDigest(compressed) === reference[1]); const raw = await decode(compressed, reference[2]);
