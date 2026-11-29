@@ -1,7 +1,7 @@
 ---
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: ee1614430e49291c261cb9caab1a2da4eb24597f
-lastReviewedNote: "PCR #209 separates raw website downloads from sealed deployment assets, binds them to immutable verified Blob content, and preserves canonical Git sources, both offline npm distributions and the released v4 navigation handler."
+lastReviewedCommit: d86f65712009d646d8a17f075143efd9c51d2df3
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate."
 title: Offline PCR distribution contract
 docType: contract
 scope: repo

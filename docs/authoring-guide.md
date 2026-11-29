@@ -25,8 +25,8 @@ checkPaths:
   - library/pcrs/**
   - library/modules/**
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: 61ea2a8f8aca024a9fc4beec3e6a07420bbe4555
-lastReviewedNote: "PCR #209 reviewed all 63 original CPC54 scaffold upgrades, retained candidate identities and prior measurement contracts, coordinated 0.4.15 mirrors, exact source-backed inspector reuse and independently bound bounded v5 PAGE transport. Positive native/Next adapter resolution, complete original-row and emitted-runtime checks are preserved. Scientific approval, actual Main ancestry, final hosted/native qualification, publication and root completion remain separate."
+lastReviewedCommit: d86f65712009d646d8a17f075143efd9c51d2df3
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate."
 ---
 
 # Authoring Guide
