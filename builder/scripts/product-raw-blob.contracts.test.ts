@@ -74,3 +74,42 @@ test('missing or corrupt Blob prevents release activation and cannot overwrite e
   assert.equal((await serve(req)).status,503);
   store.objects.set(rawObjectKey(sha),data.buffer);assert.equal((await serve(req)).status,200);
 });
+
+test('native raw HEAD metadata matches real body validators without a Blob read',async()=>{
+  const {mkdtempSync,mkdirSync,readFileSync,rmSync,writeFileSync}=await import('node:fs');
+  const {tmpdir}=await import('node:os'), path=await import('node:path');
+  const {execFileSync}=await import('node:child_process');
+  const {parseRawManifest}=await import('../../packages/pcr-docs/lib/raw-manifest.ts');
+  const {createRawHeadHandler}=await import('../../packages/pcr-docs/lib/raw-head.ts');
+  const {writeRawHttpIndex}=await import('../../packages/pcr-docs/scripts/raw-http-export.ts');
+  const root=mkdtempSync(path.join(tmpdir(),'pcr-raw-meta-'));
+  try{
+    for(const url of urls){
+      const file=path.join(root,url.slice('/generated/raw/'.length));
+      mkdirSync(path.dirname(file),{recursive:true});writeFileSync(file,data);
+    }
+    const git=(...args:string[])=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+    git('init','-q');git('add','library');
+    git('-c','user.name=Test','-c','user.email=fixture@example.invalid','-c','commit.gpgSign=false','commit','-qm','Raw fixtures');
+    const s=snapshot('0.4.15',git('rev-parse','HEAD')), manifest=parseRawManifest(s.bytes);
+    const date=writeRawHttpIndex(root,manifest);
+    const filename=path.join(root,'packages/pcr-docs/.generated/raw-http.json');
+    const input=JSON.parse(readFileSync(filename,'utf8')) as Record<string,unknown>;
+    const handler=createRawHeadHandler(input,s.binding), req=(url:string,headers?:Record<string,string>)=>new Request('https://fixture.test'+url,{method:'HEAD',...(headers?{headers}:{})});
+    for(const url of urls){
+      const r=await handler(req(url+'?x=1'));assert(r);
+      assert.equal(r.status,200);assert.equal(r.headers.get('content-length'),String(data.length));assert.equal(r.headers.get('last-modified'),date);
+      assert.equal(r.headers.get('etag'),'"'+createHash('md5').update(data).digest('hex')+'"');
+      // At the provider boundary a representation-sized placeholder is required; TLS strips it for HEAD.
+      assert.deepEqual(new Uint8Array(await r.arrayBuffer()),new Uint8Array(data.length));
+      assert.equal((await handler(req(url,{'if-modified-since':date})))?.status,304);
+      assert.equal((await handler(req(url,{'if-none-match':'"mismatch"','if-modified-since':date})))?.status,200);
+    }
+    assert.equal(await handler(req('/generated/raw/library/missing.yaml')),undefined);
+    assert.equal(await handler(new Request('https://fixture.test'+urls[0])),undefined);
+    assert.throws(()=>createRawHeadHandler({...input,sourceCommit:'f'.repeat(40)},s.binding));
+    assert.throws(()=>createRawHeadHandler({...input,lastModified:'Invalid Date'},s.binding));
+    writeFileSync(path.join(root,urls[0]!.slice('/generated/raw/'.length)),'corrupt');
+    assert.throws(()=>writeRawHttpIndex(root,manifest),/differs/);
+  }finally{rmSync(root,{recursive:true,force:true});}
+});
