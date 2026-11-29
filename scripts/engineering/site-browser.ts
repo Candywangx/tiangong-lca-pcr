@@ -105,7 +105,7 @@ export async function withSiteExportServer<T>(root:string,callback:(origin:strin
  const rawManifest=existsSync(path.join(canonical,RAW_MANIFEST_FILE))?readRawManifestBytes(readRegular(canonical,RAW_MANIFEST_FILE),assertProductIdentity(readIdentityJson(canonical,'generated/product-release.json'))):undefined;
  const rawRows=new Map(rawManifest?rawManifestEntries(rawManifest).map(entry=>[entry.path,entry]):[]);
  if(rawManifest&&(!rawBlobStore||rawBlobStore.manifestSha256!=='sha256:'+hash(readRegular(canonical,RAW_MANIFEST_FILE))||rawBlobStore.files!==rawRows.size))failure('SITE_EXPORT_INPUT','Blob CAS qualification requires an explicit authenticated external store.');
- const rawHandler=rawManifest&&rawBlobStore?createRawDownloadHandler({schemaVersion:1,sourceCommit:rawManifest.identity.sourceCommit,version:rawManifest.identity.version,sha256:rawBlobStore.manifestSha256,bytes:readRegular(canonical,RAW_MANIFEST_FILE).length},rawBlobStore):undefined;
+ const rawHandler=rawManifest&&rawBlobStore?createRawDownloadHandler({schemaVersion:1,sourceCommit:rawManifest.identity.sourceCommit,version:rawManifest.identity.version,sha256:rawBlobStore.manifestSha256,bytes:readRegular(canonical,RAW_MANIFEST_FILE).length},rawBlobStore,rawBlobStore.lastModified):undefined;
  const providerMiddleware=providerRuntime?.schemaVersion===4
   ?await createInlineProviderMiddleware(providerRuntime,readIdentityJson(canonical,NAVIGATION_INLINE_FILE))
   :createProviderMiddleware(providerRuntime!==undefined&&Object.hasOwn(providerRuntime,'navigationBinding')?readIdentityJson(canonical,NAVIGATION_BINDING_FILE):undefined);

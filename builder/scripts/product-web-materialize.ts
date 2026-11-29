@@ -1,3 +1,5 @@
+import {writeRawHttpIndex} from '../../packages/pcr-docs/scripts/raw-http-export.ts';
+import {readRawManifestBytes} from '../../packages/pcr-docs/lib/raw-manifest.ts';
 import {RAW_MANIFEST_FILE} from '../../packages/pcr-docs/lib/raw-manifest.ts';
 import {writeRawBinding,verifyRawSourceClosure} from './product-raw.ts';
 import {verifyProviderRuntimeExport,verifyProviderRuntimeSource} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
@@ -230,7 +232,7 @@ export async function materializeProductWeb({
     const providerRuntime = verifyProviderRuntimeExport(out, identity.sourceCommit);
     verifyProviderRuntimeSource(root, providerRuntime, identity.sourceCommit);
     sameIdentity(identity, readIdentity(root));
-    if(manifest.web.probes.rawManifest){verifyRawSourceClosure(root,manifest.web.probes.rawClosure,identity);writeRawBinding(root,fs.readFileSync(path.join(out,RAW_MANIFEST_FILE)),manifest.web.probes.rawManifest,identity);}
+    if(manifest.web.probes.rawManifest){verifyRawSourceClosure(root,manifest.web.probes.rawClosure,identity);const rawBytes=fs.readFileSync(path.join(out,RAW_MANIFEST_FILE));writeRawBinding(root,rawBytes,manifest.web.probes.rawManifest,identity);writeRawHttpIndex(root,readRawManifestBytes(rawBytes,identity));}
     assertDeadline();
     const published = publish({
       app: path.join(root, "packages/pcr-docs"), scratchApp,
