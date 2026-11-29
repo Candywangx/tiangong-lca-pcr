@@ -17,6 +17,7 @@ import {
 } from 'fumadocs-ui/components/dialog/search';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { searchDocuments } from '@/lib/search-client';
+import { readingTarget } from '@/lib/chapter-compatibility';
 import type { SearchResult } from '@/lib/types';
 
 const DEBOUNCE_MS = 160;
@@ -69,7 +70,7 @@ function toItems(results: SearchResult[]): SearchItemType[] {
   return results.map((result) => ({
     type: 'page' as const,
     id: result.id,
-    url: result.url,
+    url: readingTarget(result.url),
     // Titles are plain text; Fumadocs highlights the rendered query matches.
     content: result.content,
     description: result.description,

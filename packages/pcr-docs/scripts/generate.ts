@@ -107,6 +107,7 @@ for (const line of git(
   else if (line && changeDate && !modified.has(line))
     modified.set(line, changeDate);
 }
+const providerProof = createProviderRuntime(root, commit);
 const stage = fs.mkdtempSync(path.join(outputRoot, ".generated-stage-"));
 const write = (relative: string, content: string | Uint8Array) => {
   const target = path.join(stage, relative);
@@ -523,6 +524,7 @@ async function generate() {
       modified,
       tracked,
       pcrs,
+      ...(providerProof?.schemaVersion === 4 ? {readingAliases: providerProof.routes} : {}),
       onEntry(number, entry) {
         for (const binding of entry.sourceBindings) {
           const prior = sourceFiles.get(binding.relative);
@@ -929,6 +931,7 @@ async function generate() {
   });
   if (productIdentity) json("public/product-release.json", productIdentity);
   const providerRuntime = createProviderRuntime(root, commit);
+  if (JSON.stringify(providerRuntime) !== JSON.stringify(providerProof)) throw new Error("Provider source changed during generation.");
   if (providerRuntime) json("public/provider-runtime.json", providerRuntime);
   compileDocsBrowserAssets({outputRoot:path.join(stage,"public")});
   write(

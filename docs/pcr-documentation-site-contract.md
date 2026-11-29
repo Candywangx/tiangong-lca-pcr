@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-11-28
-lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
-lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
+lastReviewedAt: 2026-11-29
+lastReviewedNote: "PCR #208 reviewed original PR #168: 45 scaffold upgrades, additive mappings, preserved Main methods and v4 navigation, bounded lossless inspector transport and current-source adjacent reading groups. Original logical search wires and old route/anchor identities are preserved. Final Main qualification remains required; no scientific approval."
+lastReviewedCommit: 54ee11079da76071cc27e3481bd6b292d08b9a3b
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
@@ -699,6 +699,20 @@ unknown versions, duplicate or missing keys and malformed records, and preserves
 the inspector's visible retry behavior. Browser qualification exercises the actual
 inspector in both languages and for available historical releases.
 
+Inspector packs may use `schemaVersion: 2` dictionary transport when the complete
+encoded UTF-8 payload is smaller than the legacy positional pack. Repeated keys
+and string values share a deterministic dictionary; explicit tokens preserve
+numbers, strings, arrays, objects, property order and empty values. Unprofitable
+or more deeply nested data retains the legacy format, and the reader continues
+to accept version 1 and unkeyed originals. Before materializing any selected
+record, the dictionary reader validates every record, dictionary reference,
+duplicate key, token and nesting depth. It charges all restored JSON occurrences,
+including escapes, against the existing 25,000,000-byte ceiling; packs at or above
+that restored size are split or rejected. The 1,000,000-byte physical target,
+32-record limit and existing single-file budget remain unchanged. Generation and
+export verification retain exact per-record restoration checks; canonical source,
+server-side records, original downloads and reading content are unaffected.
+
 This is lossless file packing to reduce the number of exported transport files.
 Server-side record data, byte-exact raw downloads and complete static HTML remain
 intact. Inspector packing itself requires no rewrite; the separate exact Next
@@ -719,15 +733,33 @@ changed. All heading anchors, source ownership, ToCs and internal fragment links
 are rebuilt against the resulting parts. An old-to-new part and anchor routing
 audit makes affected documents reviewable.
 
-This layout optimization changes chapter partitioning and can remove continuation
-URLs from a newly generated site. Source anchors remain available on their new
-owning page; generated links resolve to those owners. It does not establish
-compatibility for an older continuation URL. Search records are page-scoped, so
-record count and query granularity can also change; the codec's same-wire
-restoration guarantee is separate from layout changes. Complete fresh generation,
-both-language search measurements and the actual final export file count and
-browser/product gates must qualify the combined source. Projected file savings are
-diagnostics, not a complete product result.
+With a source-verified v4 provider profile, current English and Chinese PCR
+reading pages also coalesce adjacent complete post-tail groups when their combined
+serialized UTF-8 HTML fits the same 540,000-byte ceiling. Historical releases,
+optional languages and other document kinds retain their existing partitioning.
+Both serial and worker generation receive the same verified route inventory.
+Ordered source nodes are checked before deriving physical ownership.
+
+Search retains the original post-tail logical parts, including complete record
+fields, IDs, titles, summaries, source-text scope, order and URLs. Physical reading
+pagination does not merge search units or change ranking inputs. Client search
+navigation resolves retained logical URLs to their physical owners before requesting
+RSC assets. Exact middleware aliases retain direct old document requests, queries
+and fragments. No new provider profile or import-closure file is introduced.
+
+`published-chapters.json` contains both prior published routes and retained logical
+reading routes. Its source-bound runtime proof authenticates the complete list.
+Existing targets are flattened to final owners, with every previous source URL,
+default anchor and historical anchor requirement retained. The current-layout
+review in `docs/reviews/pcr168-page-layout-20261129/` pins the uncoalesced source
+commit, affected canonical source hashes and complete logical anchor inventories;
+new draft logical URLs do not claim prior publication. Generation rejects a removed
+logical route unless its default and every original anchor belong to its exact
+same-language, same-record physical destination. Export, sealing and import retain
+the existing source, route, anchor, body and resource checks. Full fresh generation,
+logical search-wire equivalence, native downloads, actual physical export counts
+and browser/provider gates remain required; projected savings do not qualify a
+product.
 
 Chapter URLs use source heading identities, with content-derived continuation
 suffixes. Tables remain whole, and

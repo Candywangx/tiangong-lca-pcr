@@ -25,8 +25,8 @@ checkPaths:
   - library/pcrs/**
   - library/modules/**
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: e81d6da02e402832f659ae8e86723ec0ace4ccb4
-lastReviewedNote: "PCR #207 reviewed the Playwright 1.65.1 exact runtime preflight, version receipt and matching three-engine qualification."
+lastReviewedCommit: 54ee11079da76071cc27e3481bd6b292d08b9a3b
+lastReviewedNote: "PCR #208 reviewed original PR #168: 45 scaffold upgrades, additive mappings, preserved Main methods and v4 navigation, bounded lossless inspector transport and current-source adjacent reading groups. Original logical search wires and old route/anchor identities are preserved. Final Main qualification remains required; no scientific approval."
 ---
 
 # Authoring Guide

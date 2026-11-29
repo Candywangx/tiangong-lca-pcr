@@ -10,7 +10,11 @@ import { fileURLToPath } from "node:url";
 import { createAuthoringPcr } from "../../../builder/lib/pcr-authoring-fixture.ts";
 import { lifecycle, publish, syncStructured } from "../../../builder/lib/manifest-lifecycle.ts";
 import { renderYaml } from "../../pcr-core/src/yaml-lite.ts";
-import { parseGenerateWorkers, runGeneratePcrPool, type GeneratePcrPoolContext } from "./generate-pcr-pool.ts";
+import { parseGenerateWorkers, runGeneratePcrPool, generatePcrEntries, type GeneratePcrPoolContext } from "./generate-pcr-pool.ts";
+
+import {listPcrs} from "../../pcr-core/src/index.ts";
+import {renderMarkdown} from "./markdown.ts";
+import type {PcrEntryResult} from "./generate-pcr-entry.ts";
 
 const generateScript = fileURLToPath(new URL("./generate.ts", import.meta.url));
 const sha = (bytes: string | Uint8Array) => "sha256:" + createHash("sha256").update(bytes).digest("hex");
@@ -203,4 +207,54 @@ test("generate pool rejects invalid pool size, worker faults, and propagates tas
   await assert.rejects(runGeneratePcrPool(baseContext, { workers: 2, createChild: makeFakeChild("fail-first") }), /boom:pcr\.a/u);
   await assert.rejects(runGeneratePcrPool(baseContext, { workers: 1, createChild: makeFakeChild("bad-ready") }), /Invalid PCR generation child identity/u);
   await assert.rejects(runGeneratePcrPool(baseContext, { workers: 1, createChild: makeFakeChild("early-close") }), /closed before completion/u);
+});
+
+test("verified route inventory coalesces serial and worker reading pages without changing logical searches or downloads", async () => {
+  const {temporary, root: sourceRoot, pcrs: fixturePcrs} = buildMultiPcrFixture();
+  const root = fs.realpathSync(sourceRoot);
+  try {
+    const target = fixturePcrs[1]!;
+    for (const language of ["en-US", "zh-CN"]) {
+      const file = path.join(root, target.path, "pcr." + language + ".md");
+      fs.appendFileSync(file, Array.from({length: 4}, (_, i) => "\n\n## Extra " + i + "\n\n" + "x".repeat(120000)).join(""));
+    }
+    syncStructured({root, pcr: target.path});
+    const git = (...args: string[]) => execFileSync("git", args, {cwd: root, encoding: "utf8"});
+    git("add", "-A"); git("-c", "user.name=PCR Test", "-c", "user.email=pcr-test@example.invalid", "commit", "-qm", "Bounded reading groups");
+    const tracked = new Map(git("ls-tree", "-r", "HEAD").trim().split("\n").map(line => {
+      const [meta, name] = line.split("\t"); return [name!, meta!.split(" ")[2]!] as const;
+    }));
+    const pcrs = listPcrs({root, scope: "material"});
+    const base = {root, origin: "https://pcr.tiangong.earth", sourceDate: "2026-11-29T00:00:00Z", modified: new Map<string,string>(), tracked, pcrs};
+    const collect = async (name: string, workers: 1|2, readingAliases?: readonly {from:string;to:string;anchor:string}[]) => {
+      const entries: PcrEntryResult[] = [], stage = path.join(temporary, name); fs.mkdirSync(stage);
+      await generatePcrEntries({...base, stage, ...(readingAliases === undefined ? {} : {readingAliases}), onEntry(index, entry) {entries[index] = entry;}}, workers);
+      return {entries, stage};
+    };
+    const before = await collect("before", 1);
+    const aliases: Array<{from:string;to:string;anchor:string}> = [];
+    const targetEntry = before.entries.find(entry => entry.record.id === target.id)!;
+    for (const language of ["en-US", "zh-CN"]) {
+      const sourcePath = target.path + "/pcr." + language + ".md";
+      const result = renderMarkdown(fs.readFileSync(path.join(root, sourcePath), "utf8"), sourcePath, {packAdjacent: true});
+      const rootUrl = targetEntry.record.urls[language]!;
+      const urls = result.parts.map((part, i) => i ? rootUrl + "chapters/" + encodeURIComponent(part.slug) + "/" : rootUrl);
+      const owners = new Map(result.parts.flatMap((part, i) => part.anchors.map(anchor => [anchor, urls[i]!] as const)));
+      for (const [index, part] of result.logicalParts.entries()) {
+        const from = index ? rootUrl + "chapters/" + encodeURIComponent(part.slug) + "/" : rootUrl;
+        if (!urls.includes(from)) aliases.push({from, to: owners.get(part.anchors[0]!)!, anchor: part.anchors[0]!});
+      }
+    }
+    assert.ok(aliases.length >= 2);
+    const serial = await collect("serial", 1, aliases), parallel = await collect("parallel", 2, aliases);
+    assert.deepEqual(parallel.entries, serial.entries);
+    const search = (entries: PcrEntryResult[]) => entries.flatMap(entry => entry.searches.map(({page,text}) => ({
+      key: page.key, url: page.url, title: page.title, description: page.description, language: page.language,
+      domain: page.domain, subdomain: page.subdomain, pcrId: page.pcrId, indexable: page.indexable, text})));
+    assert.deepEqual(search(serial.entries), search(before.entries));
+    assert.ok(serial.entries.reduce((n, entry) => n + entry.pages.length, 0) < before.entries.reduce((n, entry) => n + entry.pages.length, 0));
+    const oldFiles = collectFiles(before.stage), newFiles = collectFiles(serial.stage);
+    for (const [file, body] of oldFiles) if (file.startsWith("public/raw/") || file.startsWith("data/")) assert.ok(body.equals(newFiles.get(file)!));
+    await assert.rejects(collect("missing", 1, aliases.slice(1)), /missing retained logical route/u);
+  } finally {fs.rmSync(temporary, {recursive: true, force: true});}
 });

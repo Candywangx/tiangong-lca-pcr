@@ -1,11 +1,14 @@
 import { middleware } from '../../../middleware.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CHAPTER_ALIASES, aliasesForTarget, compatibilityDestination, rewriteChapterRequest } from '../lib/chapter-compatibility.ts';
+import { CHAPTER_ALIASES, aliasesForTarget, compatibilityDestination, rewriteChapterRequest, readingTarget } from '../lib/chapter-compatibility.ts';
+import {createHash} from 'node:crypto';
+import layoutProof from '../../../docs/reviews/pcr168-page-layout-20261129/retained-routes.json' with {type:'json'};
+import anchorLedger from '../compatibility/published-chapter-anchors.json' with {type:'json'};
 import published from '../compatibility/published-chapters.json' with {type:'json'};
 
 test('published chapter routes restore exact query and fragment in both languages', () => {
-  assert.equal(CHAPTER_ALIASES.length,620);
+  assert.ok(CHAPTER_ALIASES.length >= layoutProof.prior.routes + layoutProof.removed);
   for (const language of ['en','zh']) {
     const entry=CHAPTER_ALIASES.find(row=>row.from.startsWith('/'+language+'/'))!;
     const query='?q=%E7%AB%A0%E8%8A%82&q=a+b&raw=%2f&empty=';
@@ -26,7 +29,7 @@ test('only exact old document paths can rewrite, without source mutation or open
   for(const pathname of ['/','/en/','/unknown/','/generated/raw/a','/_next/static/a.js',entry.from+'index.txt',entry.from+'__next._full.txt',entry.from.replace('/chapters/','/%2fchapters/'),entry.to])
     assert.equal(rewriteChapterRequest(new Request('https://example.org'+pathname)),undefined);
   assert.equal(compatibilityDestination('https://example.org'+entry.from,[]),undefined);
-  assert.equal(new Set(CHAPTER_ALIASES.map(row=>row.from)).size,620);
+  assert.equal(new Set(CHAPTER_ALIASES.map(row=>row.from)).size,CHAPTER_ALIASES.length);
   assert.equal(published.identityMoves.length,278);
   for(const row of CHAPTER_ALIASES){const move=published.identityMoves.find(item=>row.from===item.from||row.from.startsWith(item.from+'chapters/'));assert.ok(row.to.startsWith(move?.to??row.from.split('/chapters/')[0]!+'/'));assert.ok(row.anchor);assert.ok(!CHAPTER_ALIASES.some(other=>other.from===row.to));}
 });
@@ -47,4 +50,23 @@ test('equivalent percent encodings retain published Unicode chapter access witho
  assert.equal(rewriteChapterRequest(new Request('https://example.org'+lower+'?q=%2f')), 'https://example.org'+row.to+'?q=%2f');
  assert.equal(compatibilityDestination('https://example.org'+lower,aliasesForTarget(row.to)),row.to+'#'+encodeURIComponent(row.anchor));
  assert.equal(rewriteChapterRequest(new Request('https://example.org'+row.from.replace('/chapters/','/%2Fchapters/'))),undefined);
+});
+
+test('retained layout routes preserve the complete prior alias and anchor identities', () => {
+  const added = new Map(layoutProof.rows.flatMap(row => row.aliases.map(alias => [alias.from, alias] as const)));
+  const digest = (value: unknown) => 'sha256:' + createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  const priorSources = new Set(layoutProof.prior.aliasSources);
+  const priorMoves = new Set(layoutProof.prior.identityMoveSources);
+  assert.equal(priorSources.size, layoutProof.prior.routes);
+  assert.equal(added.size, 176);
+  assert.equal(digest(published.entries.filter(row => priorSources.has(row.from)).map(({from,anchor}) => ({from,anchor}))), layoutProof.prior.fromAndAnchorSha256);
+  assert.equal(digest(published.identityMoves.filter(row => priorMoves.has(row.from))), layoutProof.prior.identityMovesSha256);
+  assert.equal(digest(anchorLedger.requirements.filter(row => priorSources.has(row.from))), layoutProof.prior.anchorRequirementsSha256);
+  for (const [from, alias] of added) {
+    assert.deepEqual(published.entries.find(row => row.from === from), {from, to: alias.to, anchor: alias.anchor});
+    assert.deepEqual(anchorLedger.requirements.find(row => row.from === from)?.anchors, alias.anchors);
+    assert.equal(readingTarget(from + '?q=a+b'), alias.to + '?q=a+b#' + encodeURIComponent(alias.anchor!));
+    assert.equal(readingTarget(from + '#exact-fragment'), alias.to + '#exact-fragment');
+  }
+  for (const href of ['https://elsewhere.invalid/page', '//elsewhere.invalid/page', '/en/docs/no-alias/']) assert.equal(readingTarget(href), href);
 });
