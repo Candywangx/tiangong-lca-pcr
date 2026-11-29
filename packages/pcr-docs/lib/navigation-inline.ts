@@ -183,12 +183,29 @@ function findEntry(entries: readonly InlineIndexEntry[], pathDigest: string): In
  const entry = entries[low]; return entry?.[0] === pathDigest ? entry : undefined;
 }
 interface AuthenticatedIndex { index: NavigationInlineIndex; original: NavigationBinding; prefetchKeys: Set<string> }
+/** One bounded queue/cache is shared by every transport in a v5 provider instance. */
+export class NavigationBlockStore {
+ private readonly cache = new Map<string, InlineDecodedRow[]>();
+ private readonly pending = new Map<string, Promise<InlineDecodedRow[]>>();
+ async load(key: string, decode: () => Promise<InlineDecodedRow[]>): Promise<InlineDecodedRow[]> {
+  for (;;) {
+   const ready = this.cache.get(key); if (ready) return ready;
+   const running = this.pending.get(key); if (running) return running;
+   if (this.pending.size < INLINE_PENDING_BLOCKS) break;
+   await Promise.race([...this.pending.values()].map(job => job.catch(() => undefined)));
+  }
+  const job = decode().then(rows => {
+   if (this.cache.size >= INLINE_CACHE_BLOCKS) this.cache.delete(this.cache.keys().next().value!);
+   this.cache.set(key, rows); return rows;
+  }).finally(() => this.pending.delete(key));
+  this.pending.set(key, job); return job;
+ }
+}
 /** The generated module is authenticated from its compact immutable binding. It performs no I/O. */
-export function createInlineNavigationHandler(value: unknown): (request: Request) => Promise<Response | undefined> {
+export function createInlineNavigationHandler(value: unknown, sharedStore = new NavigationBlockStore()): (request: Request) => Promise<Response | undefined> {
  const artifact = readNavigationInlineArtifact(value), binding = artifact.binding;
  const blockTexts = artifact.blocks;
  let indexPromise: Promise<AuthenticatedIndex> | undefined;
- const cache = new Map<number, InlineDecodedRow[]>(), pending = new Map<number, Promise<InlineDecodedRow[]>>();
  const authenticateIndex = (): Promise<AuthenticatedIndex> => indexPromise ??= (async () => {
   const sourceBytes = boundedText(artifact.originalBinding, binding.sourceBinding);
   requireValid(await navigationDigest(sourceBytes) === binding.sourceBinding.sha256);
@@ -199,23 +216,14 @@ export function createInlineNavigationHandler(value: unknown): (request: Request
   const index = readNavigationInlineIndex(JSON.parse(artifact.index), binding, original, blockTexts.length);
   return {index, original, prefetchKeys: new Set(original.schemaVersion === 2 ? original.prefetchKeys.match(/.{6}/g) : [])};
  })().catch(error => {indexPromise = undefined; throw error;});
- const authenticateBlock = async (state: AuthenticatedIndex, block: number): Promise<InlineDecodedRow[]> => {
-  for (;;) {
-   const ready = cache.get(block); if (ready) return ready;
-   const underway = pending.get(block); if (underway) return underway;
-   if (pending.size < INLINE_PENDING_BLOCKS) break;
-   await Promise.race([...pending.values()].map(job => job.catch(() => undefined)));
-  }
-  const job = (async () => {
+ const authenticateBlock = (state: AuthenticatedIndex, block: number): Promise<InlineDecodedRow[]> =>
+  sharedStore.load(`tree:${binding.sourceCommit}:${binding.index.sha256}:${block}`, async () => {
    const reference = state.index.blocks[block]!;
    const bytes = boundedText(blockTexts[block], {bytes: reference[0], sha256: reference[1]});
    requireValid(await navigationDigest(bytes) === reference[1]);
    const decoded = decodeNavigationInlineBlock(JSON.parse(blockTexts[block] as string), reference, binding, state.original);
-   if (cache.size >= INLINE_CACHE_BLOCKS) cache.delete(cache.keys().next().value!);
-   cache.set(block, decoded); return decoded;
-  })().finally(() => pending.delete(block));
-  pending.set(block, job); return job;
- };
+   return decoded;
+  });
  return async request => {
   const target = new URL(request.url), path = navigationRequestPath(target.pathname);
   if (!path || !['GET', 'HEAD'].includes(request.method) || !['http:', 'https:'].includes(target.protocol)) return;
