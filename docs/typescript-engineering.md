@@ -22,8 +22,8 @@ checkPaths:
   - scripts/engineering/**
   - .github/workflows/**
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: e81d6da02e402832f659ae8e86723ec0ace4ccb4
-lastReviewedNote: "PCR #207 reviewed the Playwright 1.65.1 exact runtime preflight, version receipt and matching three-engine qualification."
+lastReviewedCommit: 61ea2a8f8aca024a9fc4beec3e6a07420bbe4555
+lastReviewedNote: "PCR #209 reviewed all 63 original CPC54 scaffold upgrades, retained candidate identities and prior measurement contracts, coordinated 0.4.15 mirrors, exact source-backed inspector reuse and independently bound bounded v5 PAGE transport. Positive native/Next adapter resolution, complete original-row and emitted-runtime checks are preserved. Scientific approval, actual Main ancestry, final hosted/native qualification, publication and root completion remain separate."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md

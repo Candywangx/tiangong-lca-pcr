@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-11-28
-lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
-lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
+lastReviewedAt: 2026-11-29
+lastReviewedCommit: 61ea2a8f8aca024a9fc4beec3e6a07420bbe4555
+lastReviewedNote: "PCR #209 reviewed all 63 original CPC54 scaffold upgrades, retained candidate identities and prior measurement contracts, coordinated 0.4.15 mirrors, exact source-backed inspector reuse and independently bound bounded v5 PAGE transport. Positive native/Next adapter resolution, complete original-row and emitted-runtime checks are preserved. Scientific approval, actual Main ancestry, final hosted/native qualification, publication and root completion remain separate."
 title: Offline PCR distribution contract
 docType: contract
 scope: repo
