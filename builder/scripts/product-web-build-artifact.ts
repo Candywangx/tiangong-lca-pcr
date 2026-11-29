@@ -1,3 +1,4 @@
+import {runProductSeo} from './product-seo.ts';
 /** Same-run transport of one completely verified website; never rebuilds content. */
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -146,7 +147,7 @@ export async function acceptWebBuildArtifact(options:Options & {input:string;web
   const seoReport=outputPath(options.root,options.seoReport);
   const checker=path.join(options.root,'scripts/vendor/workspace-seo/check.py'),snapshot=record(smallJson(path.join(options.root,'scripts/vendor/workspace-seo/manifest.json')),'SEO snapshot');
   if(snapshot.schema!==1||snapshot.generated!==true||snapshot.source_repository!=='tiangong-lca/workspace'||snapshot.source_path!=='scripts/seo/check.py'||typeof snapshot.source_commit!=='string'||!/^[a-f0-9]{40}$/u.test(snapshot.source_commit)||snapshot.sha256!==(await proof(checker)).sha256)throw new Error('SEO checker differs from its source manifest.');
-  try{execFileSync('python3',[checker,'--root',web,'--origin','https://pcr.tiangong.earth','--output',seoReport],{cwd:options.root,env:{...process.env,...options.env},stdio:'inherit'});}catch{throw new Error('SEO verification failed; original report is retained.');}
+  try{await runProductSeo({root:options.root,webDirectory:web,seoReport,checker,...(options.env?{env:options.env}:{})});}catch{throw new Error('SEO verification failed; original report is retained.');}
   assertSuccessfulSeo(seoReport);
   checkFiles(await tree(web),checked.manifest.archive);if(!same(binding(options),checked.current))throw new Error('Source changed during SEO acceptance.');
   const receipt={schema:1,kind:'pcr-web-build-acceptance',status:'accepted',binding:checked.current,handoff:await proof(path.join(checked.input,'handoff.json')),archive:checked.manifest.archive,buildLog:checked.manifest.buildLog,seo:await proof(seoReport),checker:{path:'scripts/vendor/workspace-seo/check.py',...await proof(checker)}};
