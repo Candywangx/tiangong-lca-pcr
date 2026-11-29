@@ -1,4 +1,3 @@
-import {PREFETCH_ORIGINALS_FILE} from '../../packages/pcr-docs/lib/navigation-prefetch.ts';
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, readFileSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
@@ -286,21 +285,47 @@ test("fresh current product sealing requires complete aliases and exact committe
   await assert.rejects(verifyProductWebTree(webDir, manifest), /tree differs/u);
 });
 
-test('only the named PAGE ledger uses the existing ordinary-data retention bound',async t=>{
- const owned=realpathSync(mkdtempSync(path.join(tmpdir(),'pcr-page-ledger-retention-')));
- t.after(()=>rmSync(owned,{recursive:true,force:true}));
- const root=path.join(owned,'web'),archive=path.join(owned,'web.tar.gz');
- const body=Buffer.alloc(1024*1024+1,0x61);
- put(path.join(root,PREFETCH_ORIGINALS_FILE),body);
- put(path.join(root,'generated/version.json'),body);
- await writeProductWebArchive(root,archive);
- const read=await readProductArchive(archive,{collect:[PREFETCH_ORIGINALS_FILE]});
- assert.ok(read.contents.get(PREFETCH_ORIGINALS_FILE)?.equals(body));
- await assert.rejects(readProductArchive(archive,{collect:['generated/version.json']}),/identity metadata exceeds/iu);
- put(path.join(root,PREFETCH_ORIGINALS_FILE),Buffer.alloc(25_000_001));
- const oversized=path.join(owned,'oversized.tar.gz');
- await writeProductWebArchive(root,oversized);
- let ledgerStarted=false;
- await assert.rejects(readProductArchive(oversized,{collect:[PREFETCH_ORIGINALS_FILE],onFileStart(entry){if(entry.path===PREFETCH_ORIGINALS_FILE)ledgerStarted=true;}}),/identity metadata exceeds/iu);
- assert.equal(ledgerStarted,false,'The bound is enforced before the ledger body callback or retained allocation');
+test('Blob binding and test-only CAS store bind exact source bytes without static export copies',async t=>{
+ const {createQualificationBlobStore,writeRawBinding,RAW_BINDING_FILE}=await import('./product-raw.ts');
+ const {rawManifestBytes}=await import('../../packages/pcr-docs/lib/raw-manifest.ts');
+ const f=fixture(t),identity=readProductIdentity(f.root),source='library/pcrs/a/pcr.en-US.md',body=readFileSync(path.join(f.root,source));
+ const bytes=rawManifestBytes({schemaVersion:1,identity,files:[['/generated/raw/'+source,body.length,productSha256(body).slice(7),'text/markdown;charset=utf-8']]});
+ const proof={path:'/generated/raw-manifest.json',bytes:bytes.length,sha256:productSha256(bytes)};
+ const store=createQualificationBlobStore(f.root,bytes,proof,identity);
+ assert.equal(store.files,1);assert.deepEqual(Buffer.from(store.read('/generated/raw/'+source)!),body);assert.equal(store.read('/generated/raw/not-listed'),undefined);
+ const copy=store.read('/generated/raw/'+source)!;copy[0]=0;assert.deepEqual(Buffer.from(store.read('/generated/raw/'+source)!),body);
+ assert.equal(existsSync(path.join(f.root,'packages/pcr-docs/out/generated/raw')),false);
+ const binding=writeRawBinding(f.root,bytes,proof,identity);assert.deepEqual(JSON.parse(readFileSync(path.join(f.root,RAW_BINDING_FILE),'utf8')),binding);
+ assert.throws(()=>writeRawBinding(f.root,bytes,{...proof,sha256:productSha256('changed')},identity),/sealed descriptor/);
+ put(path.join(f.root,source),'Changed after authenticated inventory');assert.throws(()=>createQualificationBlobStore(f.root,bytes,proof,identity),/source|hash|bytes/i);
+});
+
+test('sealed CAS tree authenticates full manifest and refuses reintroduced static originals',async t=>{
+ const f=fixture(t),bundle=path.join(f.container,'cas-source-bundle'),legacy=await f.build('cas-source-bundle'),webDir=path.join(f.container,'web');
+ const {RAW_MANIFEST_FILE,rawManifestBytes}=await import('../../packages/pcr-docs/lib/raw-manifest.ts');
+ const {RAW_SOURCE_PATHS}=await import('./product-raw.ts');const {createWebProbes}=await import('./product-web.ts');
+ const rawPath='generated/raw/classifications/indexes/cpc-3.0-coverage.json',raw=readFileSync(path.join(webDir,rawPath));
+ const bytes=rawManifestBytes({schemaVersion:1,identity:legacy.identity,files:[['/'+rawPath,raw.length,productSha256(raw).slice(7),'application/json']]});
+ rmSync(path.join(webDir,'generated/raw'),{recursive:true});put(path.join(webDir,RAW_MANIFEST_FILE),bytes);
+ const probes=createWebProbes({webDir});probes.rawClosure={schemaVersion:1,sourceCommit:legacy.identity.sourceCommit,files:RAW_SOURCE_PATHS.map(source=>({path:source,bytes:1,sha256:productSha256('x')}))};
+ const rebind=async()=>{const tree=await writeProductWebArchive(webDir,path.join(f.container,'cas-tree-'+Math.random()+'.tar.gz'));return {...legacy,web:{...legacy.web,...tree,probes}};};
+ await verifyProductWebTree(webDir,await rebind());
+ put(path.join(webDir,rawPath),raw);await assert.rejects(verifyProductWebTree(webDir,await rebind()),/zero static raw originals/);
+ rmSync(path.join(webDir,'generated/raw'),{recursive:true});put(path.join(webDir,RAW_MANIFEST_FILE),Buffer.from(bytes).toString('utf8')+' ');
+ await assert.rejects(verifyProductWebTree(webDir,await rebind()),/raw manifest|canonical/iu);
+ assert(existsSync(path.join(bundle,'release.json')),'Independent legacy positive fixture remains intact');
+});
+
+test('CAS import independently compares decoded SQLite originals and canonical path cardinality',async t=>{
+ const {DatabaseSync}=await import('node:sqlite'),{deflateRawSync}=await import('node:zlib');
+ const {verifyRawManifestSqlite}=await import('./product-raw.ts');const {readRawManifest}=await import('../../packages/pcr-docs/lib/raw-manifest.ts');
+ const f=fixture(t),identity=readProductIdentity(f.root),filename=path.join(f.container,'independent.sqlite'),key='library/pcrs/a/pcr.en-US.md',bytes=readFileSync(path.join(f.root,key));
+ const db=new DatabaseSync(filename);db.exec('CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT);CREATE TABLE files(key TEXT PRIMARY KEY,size INTEGER,sha256 TEXT,data BLOB);');
+ db.prepare('INSERT INTO metadata VALUES (?,?)').run('snapshot',JSON.stringify({source_commit:identity.sourceCommit}));db.prepare('INSERT INTO files VALUES (?,?,?,?)').run(key,bytes.length,productSha256(bytes),deflateRawSync(bytes));db.close();
+ const manifest=readRawManifest({schemaVersion:1,identity,files:[['/generated/raw/'+key,bytes.length,productSha256(bytes).slice(7),'text/markdown;charset=utf-8']]});
+ assert.deepEqual(await verifyRawManifestSqlite(filename,manifest),{sqliteFiles:1,matchedFiles:1});
+ const omitted=readRawManifest({schemaVersion:1,identity,files:[['/generated/raw/classifications/indexes/cpc-3.0-coverage.json',1,productSha256('x').slice(7),'application/json']]});
+ await assert.rejects(verifyRawManifestSqlite(filename,omitted),/omits an offline canonical original/);
+ const changed=new DatabaseSync(filename);changed.prepare('UPDATE files SET data=?').run(deflateRawSync(Buffer.alloc(bytes.length,0)));changed.close();
+ await assert.rejects(verifyRawManifestSqlite(filename,manifest),/original bytes differ/);
 });

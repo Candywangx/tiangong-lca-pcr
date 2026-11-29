@@ -660,3 +660,27 @@ acceptance. Both require an expected source commit and a new external report
 directory; neither builds, repacks or publishes. Reports preserve failures and
 owned-scratch cleanup. Registry bytes, npm latest and actual EdgeOne responses
 still require post-publication verification.
+
+From 0.4.15, the website archive contains the authenticated
+`generated/raw-manifest.json` and zero files under `generated/raw/`. Its sealed
+probe binds exact canonical manifest bytes and the complete original-path,
+byte-length, SHA-256 and media-type inventory to the product identity. Sealing
+checks that inventory against the same source snapshot and generation download
+report; sealed import also compares available original bytes independently with
+the English SQLite package. Chinese and historical source verification remains
+required even where that English snapshot has no corresponding file.
+
+The separate raw-function source proof binds its entrypoint, route/manifest
+modules and root dependency manifests. The dependency-free importer checks that
+closure, then atomically writes only the authenticated manifest pointer to
+`packages/pcr-docs/.generated/raw-binding.json` before platform compilation.
+Original files are never copied into the deployment to satisfy qualification.
+
+CAS browser qualification uses `--source-root <same-source checkout>` to construct
+an explicit external in-memory test store from authenticated canonical source
+bytes. It exercises normal current and available historical reading, field
+inspection and original downloads against the extracted sealed website while
+preserving its unchanged tree. This test store is qualification infrastructure;
+actual Cloud Function/Blob acceptance remains a distinct native/live gate.
+Historical released archives keep their original static/inline download paths,
+and offline npm/SQLite consumers remain self-contained.

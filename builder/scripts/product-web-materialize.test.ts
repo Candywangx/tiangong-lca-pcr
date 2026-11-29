@@ -1,7 +1,4 @@
-import {PREFETCH_ORIGINALS_FILE} from '../../packages/pcr-docs/lib/navigation-prefetch.ts';
-import {capturePrefetchOriginals,encodePrefetchFrames} from '../../packages/pcr-docs/scripts/navigation-prefetch-export.ts';
-import {PREFETCH_NAME,NAVIGATION_INLINE_FILE} from '../../packages/pcr-docs/lib/navigation-trees.ts';
-import {createProviderRuntime,PROVIDER_RUNTIME_FILE,PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS,INLINE_NAVIGATION_RUNTIME_PATHS,PREFETCH_NAVIGATION_RUNTIME_PATHS} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
+import {createProviderRuntime,PROVIDER_RUNTIME_FILE,PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS,INLINE_NAVIGATION_RUNTIME_PATHS} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import test, { type TestContext } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -12,7 +9,7 @@ import { createHash,randomBytes, type BinaryLike } from "node:crypto";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { readProductIdentity, type ProductIdentity } from "./product-identity.ts";
-import { writeProductWebArchive, validateProductManifest, verifyProductWebTree } from "./product-release.ts";
+import { writeProductWebArchive, validateProductManifest } from "./product-release.ts";
 import { prepareStaticRouteAliases, STATIC_ROUTE_ALIASES_FILE, STATIC_ROUTE_REWRITES } from "../../packages/pcr-docs/scripts/static-route-aliases.ts";
 import { createWebProbes, requiresStaticRouteAliases, STATIC_ROUTE_ALIAS_PROBE_SOURCES } from "./product-web.ts";
 import { publishOutput, selectScratchWorkspace, type ScratchOptions, type FilesystemFacts } from "../../packages/pcr-docs/scripts/build-storage.ts";
@@ -77,8 +74,7 @@ test("capacity reporting failures preserve successful and rejected atomic handof
 });
 
 async function fixture(t: TestContext, mutateWeb: (context: { webDir: string; identity: ProductIdentity }) => void = () => {},
-  { producerNode = process.versions.node, producerNpm = "11.17.0", productVersion = "0.3.0", providerRuntime = false, navigationRuntime = false,inlineRuntime=false,prefetchRuntime=false,treePayloadBytes=0 }: { producerNode?: string; producerNpm?: string; productVersion?: string; providerRuntime?: boolean; navigationRuntime?: boolean;inlineRuntime?:boolean;prefetchRuntime?:boolean;treePayloadBytes?:number } = {}) {
-  inlineRuntime=inlineRuntime||prefetchRuntime;
+  { producerNode = process.versions.node, producerNpm = "11.17.0", productVersion = "0.3.0", providerRuntime = false, navigationRuntime = false,inlineRuntime=false,treePayloadBytes=0 }: { producerNode?: string; producerNpm?: string; productVersion?: string; providerRuntime?: boolean; navigationRuntime?: boolean;inlineRuntime?:boolean;treePayloadBytes?:number } = {}) {
   navigationRuntime=navigationRuntime||inlineRuntime;
   const owned = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "pcr-materializer-test-"));
   t.after(() => fs.rmSync(owned, { recursive: true, force: true }));
@@ -98,7 +94,6 @@ async function fixture(t: TestContext, mutateWeb: (context: { webDir: string; id
   if(providerRuntime||navigationRuntime){for(const file of PROVIDER_RUNTIME_PATHS)write(path.join(root,file),file.endsWith('.json')?JSON.stringify({schemaVersion:1,entries:[{from:'/en/docs/pcr/a/b/c/chapters/old/',to:'/en/docs/pcr/a/b/c/',anchor:'section'}]}):'export {};\n');}
   if(navigationRuntime)for(const file of NAVIGATION_RUNTIME_PATHS)write(path.join(root,file),'export {};\n');
   if(inlineRuntime)for(const file of INLINE_NAVIGATION_RUNTIME_PATHS)write(path.join(root,file),'export {};\n');
-  if(prefetchRuntime)for(const file of PREFETCH_NAVIGATION_RUNTIME_PATHS)write(path.join(root,file),file.endsWith('.json')?'{}\n':'export {};\n');
   git(root, "add", "-A");
   git(root, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "--quiet", "-m", "fixture");
   const identity = readProductIdentity(root);
@@ -124,21 +119,6 @@ async function fixture(t: TestContext, mutateWeb: (context: { webDir: string; id
       if(navigationRuntime)write(path.join(webDir,source.replace('__next._full.txt','__next._tree.txt').slice(1)),treePayloadBytes?randomBytes(treePayloadBytes):'Exact current native tree '+target);
     }
     prepareStaticRouteAliases(webDir, identity.sourceCommit);
-  }
-  if(prefetchRuntime){
-    const urls=['en','zh'].map(locale=>'/'+locale+'/docs/pcr/'+encodeURIComponent(PREFETCH_NAME));
-    for(const url of urls)write(path.join(webDir,decodeURIComponent(url.slice(1))),'Original current PAGE '+url);
-    const capture=capturePrefetchOriginals(identity.sourceCommit,urls,url=>fs.readFileSync(path.join(webDir,decodeURIComponent(url.slice(1)))));
-    const selected=[capture.inventory.rows[0]![0]];
-    const inlinePath=path.join(webDir,NAVIGATION_INLINE_FILE),envelope=JSON.parse(fs.readFileSync(inlinePath,'utf8')) as {schemaVersion:number;prefetch:unknown};
-    envelope.prefetch=encodePrefetchFrames(capture,selected);
-    write(path.join(webDir,PREFETCH_ORIGINALS_FILE),capture.bytes);
-    const body=Buffer.from(JSON.stringify(envelope)+'\n');write(inlinePath,body);
-    const profilePath=path.join(webDir,PROVIDER_RUNTIME_FILE),profile=JSON.parse(fs.readFileSync(profilePath,'utf8')) as {navigationInline:unknown;navigationPrefetchOriginals:unknown};
-    profile.navigationInline={path:NAVIGATION_INLINE_FILE,bytes:body.length,sha256:'sha256:'+sha256(body)};
-    profile.navigationPrefetchOriginals={path:PREFETCH_ORIGINALS_FILE,bytes:capture.bytes.length,sha256:'sha256:'+sha256(capture.bytes)};
-    writeJson(profilePath,profile);
-    for(const url of selected)fs.unlinkSync(path.join(webDir,decodeURIComponent(url.slice(1))));
   }
   const probes = createWebProbes({ webDir });
   mutateWeb({ webDir, identity });
@@ -552,7 +532,7 @@ test("the provider importer loads without npm-installed dependencies", t => {
   const owned = fs.mkdtempSync(path.join(os.tmpdir(), "pcr-importer-no-install-"));
   t.after(() => fs.rmSync(owned, { recursive: true, force: true }));
   const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-  for (const relative of ["builder", "packages/pcr-core", "packages/pcr-docs/scripts", "packages/pcr-docs/lib/navigation-trees.ts", "packages/pcr-docs/lib/navigation-inline.ts", ...PREFETCH_NAVIGATION_RUNTIME_PATHS])
+  for (const relative of ["builder", "packages/pcr-core", "packages/pcr-docs/scripts", "packages/pcr-docs/lib/navigation-trees.ts", "packages/pcr-docs/lib/navigation-inline.ts", "packages/pcr-docs/lib/raw-manifest.ts"])
     fs.cpSync(path.join(source, relative), path.join(owned, relative), { recursive: true,
       filter: file => !file.split(path.sep).includes("node_modules") });
   assert.equal(fs.existsSync(path.join(owned, "node_modules")), false);
@@ -646,44 +626,4 @@ for(const change of ['missing','changed'] as const)test('v4 '+change+' companion
   if(change==='missing')fs.unlinkSync(file);else write(file,fs.readFileSync(file,'utf8')+' ');
  },{inlineRuntime:true,productVersion:'0.4.14'});
  await assert.rejects(materializeProductWeb(f.options),/inline|navigation|artifact/iu);previousIsIntact(f);
-});
-
-test('v5 original PAGE proof survives archive verification and atomic materialization',async t=>{
- const f=await fixture(t,()=>{},{prefetchRuntime:true,productVersion:'0.4.15'});
- const originals=present(f.manifest.web.probes.navigation?.originals);
- await materializeProductWeb(f.options);
- const out=path.join(f.root,'packages/pcr-docs/out');
- const profile=JSON.parse(fs.readFileSync(path.join(out,PROVIDER_RUNTIME_FILE),'utf8')) as {schemaVersion:number;navigationPrefetchOriginals:{path:string;bytes:number;sha256:string}};
- assert.equal(profile.schemaVersion,5);assert.equal('/'+profile.navigationPrefetchOriginals.path,originals.path);
- const bytes=fs.readFileSync(path.join(out,originals.path.slice(1)));
- assert.equal(bytes.length,originals.bytes);assert.equal('sha256:'+sha256(bytes),originals.sha256);
- assert.deepEqual(fs.readdirSync(f.scratchBase),[]);
-});
-for(const change of ['missing','changed','physical PAGE'] as const)test('v5 '+change+' original proof state preserves prior provider output',async t=>{
- const f=await fixture(t,({webDir})=>{
-  if(change==='missing')fs.unlinkSync(path.join(webDir,PREFETCH_ORIGINALS_FILE));
-  else if(change==='changed')fs.appendFileSync(path.join(webDir,PREFETCH_ORIGINALS_FILE),' ');
-  else write(path.join(webDir,'zh/docs/pcr',PREFETCH_NAME),'Changed unselected physical PAGE');
- },{prefetchRuntime:true,productVersion:'0.4.15'});
- await assert.rejects(materializeProductWeb(f.options),/original|PAGE|navigation|artifact/iu);previousIsIntact(f);
-});
-
-for(const profileVersion of [4,5] as const)test('coherent archive metadata cannot switch inline envelope capability '+profileVersion,async t=>{
- const f=await fixture(t,()=>{},{inlineRuntime:profileVersion===4,prefetchRuntime:profileVersion===5,productVersion:profileVersion===4?'0.4.14':'0.4.15'});
- const inlinePath=path.join(f.webDir,NAVIGATION_INLINE_FILE);
- const original=JSON.parse(fs.readFileSync(inlinePath,'utf8')) as {tree?:unknown};
- const changed=profileVersion===4?{schemaVersion:5,tree:original,prefetch:null}:original.tree;
- const inline=Buffer.from(JSON.stringify(changed)+'\n');write(inlinePath,inline);
- const inlineProbe={path:'/'+NAVIGATION_INLINE_FILE,bytes:inline.length,sha256:'sha256:'+sha256(inline)};
- const profilePath=path.join(f.webDir,PROVIDER_RUNTIME_FILE),profile=JSON.parse(fs.readFileSync(profilePath,'utf8')) as {navigationInline:unknown};
- profile.navigationInline={...inlineProbe,path:NAVIGATION_INLINE_FILE};writeJson(profilePath,profile);
- const profileBody=fs.readFileSync(profilePath);
- const navigation=present(f.manifest.web.probes.navigation);
- navigation.inline=inlineProbe;
- f.manifest.web.probes.providerRuntime={path:'/'+PROVIDER_RUNTIME_FILE,bytes:profileBody.length,sha256:'sha256:'+sha256(profileBody)};
- const target=path.join(f.owned,'recomputed-capability.tar.gz'),tree=await writeProductWebArchive(f.webDir,target),body=fs.readFileSync(target);
- f.manifest.web={...f.manifest.web,...tree,bytes:body.length,sha256:sha256(body)};
- f.manifest.artifacts=f.manifest.artifacts.map(proof=>proof.filename===f.manifest.web.filename?{filename:proof.filename,bytes:body.length,sha256:sha256(body)}:proof);
- await assert.rejects(verifyProductWebTree(f.webDir,f.manifest),/inline capability version differs/u);
- previousIsIntact(f);
 });
