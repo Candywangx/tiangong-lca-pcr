@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import { stageRawManifest, type RawStorage } from './product-raw-blob.ts';
 import { createRawDownloadHandler, rawHash, rawLedgerKey, rawObjectKey } from '../../packages/pcr-docs/lib/raw-blob-route.ts';
 
@@ -43,7 +44,9 @@ test('raw CAS reuses content across aliases, releases and retries, including an 
       assert.equal(res.headers.get('cache-control'),'public, max-age=0, must-revalidate');
       assert.equal(res.headers.get('x-content-type-options'),'nosniff');assert.equal(res.headers.get('x-robots-tag'),'noindex');
       const head=await serve(req('HEAD'));assert.equal(head.headers.get('content-length'),String(data.length));assert.equal((await head.arrayBuffer()).byteLength,0);
-      const unchanged=await serve(req('GET',{'if-none-match':'W/"'+sha+'"'}));assert.equal(unchanged.status,304);
+      const validator='"'+createHash('md5').update(data).digest('hex')+'"';
+      assert.equal(res.headers.get('etag'),validator);
+      const unchanged=await serve(req('GET',{'if-none-match':'W/'+validator}));assert.equal(unchanged.status,304);
       assert.equal((await serve(req('POST'))).status,405);
     }
     assert.equal((await serve(new Request('https://pcr.test/generated/raw/undefined.yaml'))).status,404);
