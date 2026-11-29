@@ -240,6 +240,15 @@ Formal sealed artifact and live publication evidence remain separate.
 
 ## CI qualification lanes
 
+Coverage capture writes complete transaction files outside `captures/`, then
+atomically and exclusively publishes their hard links as canonical JSON records.
+A terminated child may leave a retained `capture-transactions/*.pending` fragment;
+that diagnostic is never a measurement input and grants no coverage credit.
+Malformed canonical captures and missing authenticated execution proofs still
+fail closed. The inspector session remains active through native V8 flushing;
+publication changes do not disconnect it or alter coverage thresholds.
+
+
 `.github/workflows/validate.yml` freezes an exact-source CI decision with
 `scripts/engineering/ci-plan.ts`. The stable `validate` job is the aggregate gate:
 `scripts/engineering/ci-gate.ts` requires every job selected by that decision to

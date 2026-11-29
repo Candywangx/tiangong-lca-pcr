@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawn} from 'node:child_process';
+import {once} from 'node:events';
 import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,realpathSync,symlinkSync,readdirSync} from 'node:fs';
 import path from 'node:path';
 import {tmpdir} from 'node:os';
@@ -9,7 +10,7 @@ import {stripTypeScriptTypes} from 'node:module';
 import {collect,report,readConfig,thresholdFailures,measurementPath} from './coverage.ts';
 import {inventory} from './coverage-inventory.ts';
 import {emissionProofs,emit} from './coverage-emission.ts';
-import {retainMapSources} from './coverage-capture.ts';
+import {retainMapSources,publishCapture} from './coverage-capture.ts';
 import {mergeExternalCaptures} from './coverage-external.ts';
 import {proveMapping,excludedCapture} from './coverage-mapping.ts';
 import {config,object,parse,executionRoute,type Capture} from './coverage-types.ts';
@@ -252,4 +253,28 @@ test('actual Node-executed TSX receives credit only through exact compiler emiss
  const full=object(parse(readFileSync(path.join(output,'coverage-final.json'),'utf8')));const measured=object(full[path.join(root,'src/browser/widget.tsx')]);
  assert.ok(Object.values(object(measured.s)).some(value=>typeof value==='number'&&value>0));
  assert.ok(Object.values(object(measured.b)).some(value=>Array.isArray(value)&&value.includes(0)),'Unselected JSX branch must retain zero credit.');
+});
+
+
+test('capture publication survives worker termination without exposing a partial canonical record',async t=>{
+ const {root,base}=fixture(t),directory=path.join(base,'captures'),value=nativeCapture(root);mkdirSync(directory);
+ const moduleUrl=import.meta.url.replace(/coverage\.test\.(ts|js)$/u,'coverage-capture.$1');
+ const program=`const {publishCapture}=await import(${JSON.stringify(moduleUrl)});publishCapture(${JSON.stringify(directory)},${JSON.stringify(value)},()=>{process.send({staged:true});Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0);});`;
+ const child=spawn(process.execPath,['--input-type=module','-e',program],{stdio:['ignore','ignore','pipe','ipc']});child.stderr?.on('data',()=>{});
+ t.after(()=>{if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');});
+ let timer:ReturnType<typeof setTimeout>|undefined;
+ try{await Promise.race([once(child,'message'),new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(new Error('Capture staging child did not become ready')),10_000);})]);}finally{clearTimeout(timer);}
+ const stopped=once(child,'close');child.kill('SIGKILL');await stopped;
+ assert.deepEqual(readdirSync(directory),[],'Killed staging write must never appear as a capture');
+ const pending=readdirSync(path.join(base,'capture-transactions'));assert.equal(pending.length,1);assert(pending[0]!.endsWith('.pending'));
+ const filename=publishCapture(directory,value),before=readFileSync(filename);assert.deepEqual(JSON.parse(before.toString('utf8')),value);
+ assert.throws(()=>publishCapture(directory,{...value,fileSource:'conflicting original'}),{code:'EEXIST'});assert.deepEqual(readFileSync(filename),before,'Exclusive publication never overwrites an existing record');
+});
+test('transaction fragments earn no credit while malformed published captures remain rejected',async t=>{
+ const {root,base}=fixture(t),run=path.join(base,'run'),url=pathToFileURL(path.join(root,'src/a.ts')).href;
+ assert.equal(await collect(root,run,[process.execPath,'--input-type=module','-e',`await import(${JSON.stringify(url)});`]),0);
+ const initial=await report(root,path.join(base,'initial'),[run],false);
+ mkdirSync(path.join(run,'capture-transactions'),{recursive:true});writeFileSync(path.join(run,'capture-transactions','interrupted.pending'),'');
+ const repeated=await report(root,path.join(base,'repeated'),[run],false);assert.deepEqual(repeated.summary,initial.summary);assert.equal(repeated.scripts,initial.scripts);
+ writeFileSync(path.join(run,'captures','incomplete-canonical.json'),'');await assert.rejects(report(root,path.join(base,'rejected'),[run],false),/JSON/);
 });
