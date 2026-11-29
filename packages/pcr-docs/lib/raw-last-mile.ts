@@ -82,9 +82,9 @@ function rangeOf(value: string | null, size: number): [number, number] | 'unsati
   if (!match || !match[1] && !match[2]) return; // Preserve existing full-body behavior for multipart/unknown ranges.
   if (!match[1]) {
     const suffix = Number(match[2]);
-    return Number.isSafeInteger(suffix) && suffix > 0 ? [Math.max(0, size - suffix), size - 1] : 'unsatisfiable';
+    return suffix > 0 ? [Math.max(0, size - suffix), size - 1] : 'unsatisfiable';
   }
-  const start = Number(match[1]), end = match[2] ? Number(match[2]) : size - 1;
+  const start = Number(match[1]), end = match[2] ? Math.min(Number(match[2]),size-1) : size - 1;
   if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start >= size || end < start) return 'unsatisfiable';
   return [start, Math.min(end, size - 1)];
 }

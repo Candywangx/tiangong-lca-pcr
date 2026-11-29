@@ -40,6 +40,8 @@ test('real four-byte and suffix ranges, unsatisfiable ranges, If-Range, ETag and
   assert.equal((await f.handler(f.request('HEAD', {range: 'bytes=0-3'}), f.origin))?.status, 200);
   for (const headers of [{'if-none-match': f.binding.etag}, {'if-none-match': 'W/' + f.binding.etag}, {'if-modified-since': f.binding.lastModified}] as Record<string,string>[]) {const result = (await f.handler(f.request('HEAD', headers), f.origin))!; assert.equal(result.status, 304); assert.equal(result.body, null); assert.equal(result.headers.etag, f.binding.etag);}
   assert.equal((await f.handler(f.request('GET', {'if-none-match': '"wrong"', 'if-modified-since': f.binding.lastModified}), f.origin))?.status, 200);
+  for(const range of ['bytes=0-9223372036854775807','bytes=-9223372036854775807']){const result=(await f.handler(f.request('GET',{range}),f.origin))!;assert.equal(result.status,206);assert.deepEqual(Buffer.from(result.body!),f.bytes);assert.equal(result.headers['content-range'],'bytes 0-'+(f.bytes.length-1)+'/'+f.bytes.length);}
+  assert.equal((await f.handler(f.request('GET',{range:'bytes=9223372036854775807-'}),f.origin))?.status,416);
 });
 test('wrong source bytes, length, encoding, status, auth and redirects fail closed before any conditional success', async () => {
   const f = fixture();
