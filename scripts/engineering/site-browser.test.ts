@@ -5,10 +5,11 @@ import path from 'node:path';
 import test from 'node:test';
 import {inspectSiteExport,parseSiteBrowserArguments,prepareSiteBrowserReport,withSiteExportServer,isCancelledSitePrefetch,captureCancelledSiteRequest,emittedLanguageCodes,browserLanguageScenarios,findInlineDownload,findNativeDownloads,isNativeDownloadCancellation,bindNativeScriptPreloads,isExpectedDisabledScriptPreload,qualifySiteBrowser,publishedCompatibilitySamples,assertPublishedCompatibilityCoverage} from './site-browser.ts';
 import type {CancelledRequest,SiteBrowserEngine,ChapterCompatibilityEvidence} from './site-browser.ts';
+import {providerRuntimeSourceRoot} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import {prepareStaticRouteAliases} from '../../packages/pcr-docs/scripts/static-route-aliases.ts';
 import {preferredRoute} from '../../packages/pcr-docs/lib/language-preference.ts';
 test('browser compatibility selection includes restored roots and migrated chapters in each language',async()=>{
- const {createProviderRuntime,providerRuntimeSourceRoot}=await import('../../packages/pcr-docs/scripts/provider-runtime.ts');
+ const {createProviderRuntime}=await import('../../packages/pcr-docs/scripts/provider-runtime.ts');
  const proof=createProviderRuntime(providerRuntimeSourceRoot(import.meta.url),'a'.repeat(40))!;
  for(const language of ['en','zh']){
   const samples=publishedCompatibilitySamples(proof,language);assert.equal(samples.length,3);
@@ -19,7 +20,7 @@ test('browser compatibility selection includes restored roots and migrated chapt
  }
 });
 test('browser aggregate requires every selected route and access mode, including identity moves',async()=>{
- const {createProviderRuntime,providerRuntimeSourceRoot}=await import('../../packages/pcr-docs/scripts/provider-runtime.ts');
+ const {createProviderRuntime}=await import('../../packages/pcr-docs/scripts/provider-runtime.ts');
  const proof=createProviderRuntime(providerRuntimeSourceRoot(import.meta.url),'a'.repeat(40))!;
  const engines=['chromium','webkit'] as const;
  const rows:ChapterCompatibilityEvidence[]=[];
@@ -205,8 +206,23 @@ test('new exports require declared aliases but explicit archived product identit
 });
 
 test('missing native samples retain a failed browser receipt before any engine launch',async()=>{
- for(const engines of [undefined,['webkit'] as SiteBrowserEngine[]]){
-  const f=fixture();try{const report=path.join(f.parent,'missing-native-report');await assert.rejects(qualifySiteBrowser({root:f.root,report,...(engines?{engines}:{})}),/Missing native/u);const receipt=JSON.parse(readFileSync(path.join(report,'report.json'),'utf8'));assert.equal(receipt.status,'failed');assert.match(receipt.failure,/Missing native/u);assert.deepEqual(receipt.nativeDownloads,[]);assert.deepEqual(receipt.results,[]);assert.deepEqual(receipt.engines,engines??['chromium','firefox','webkit']);assert.deepEqual(receipt.pagePrefetchHttp,[]);}finally{f.close();}
+ const manifest = JSON.parse(readFileSync(path.join(providerRuntimeSourceRoot(import.meta.url), 'package.json'), 'utf8'));
+ for (const engines of [undefined, ['webkit'] as SiteBrowserEngine[]]) {
+  const f = fixture();
+  try {
+   const report = path.join(f.parent, 'missing-native-report');
+   await assert.rejects(qualifySiteBrowser({root: f.root, report, ...(engines ? {engines} : {})}), /Missing native/u);
+   const receipt = JSON.parse(readFileSync(path.join(report, 'report.json'), 'utf8'));
+   assert.equal(receipt.playwrightVersion, manifest.devDependencies.playwright);
+   assert.equal(receipt.status, 'failed');
+   assert.match(receipt.failure, /Missing native/u);
+   assert.deepEqual(receipt.nativeDownloads, []);
+   assert.deepEqual(receipt.results, []);
+   assert.deepEqual(receipt.engines, engines ?? ['chromium', 'firefox', 'webkit']);
+   assert.deepEqual(receipt.pagePrefetchHttp, []);
+  } finally {
+   f.close();
+  }
  }
 });
 test('HTTP 200 RSC aliases use verified encoded routes with queries and exact target bytes',async()=>{
