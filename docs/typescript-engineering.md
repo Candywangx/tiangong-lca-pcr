@@ -394,6 +394,14 @@ writer/concurrent bounded reader. Tests cover opaque non-UTF8 responses, near-li
 rows, source/capability substitutions, physical-owner inventory, queue bounds and
 legacy v1/v2/v4 behavior. No generated table is committed to source.
 
+Native and test engineering emission explicitly includes both platform adapters.
+After tsc, the owned emitted-asset stage projects only the scoped package import
+map from its verified `.ts` targets to their `.js` counterparts, preserving the
+`edge-light` and default branches. It verifies both emitted adapter files before
+installing metadata, rejects changed/unowned scope bytes and preserves unrelated
+compiler output. The compiled engineering entry point must execute this package
+resolution; successful source tests alone do not qualify the emitted runtime.
+
 ## YAML boundary
 
 `packages/pcr-core/src/yaml-lite.ts` retains the API names but uses pinned `yaml`

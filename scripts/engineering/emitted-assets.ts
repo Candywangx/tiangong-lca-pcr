@@ -76,7 +76,51 @@ export function stageTestRuntimeAssets(inputRoot = process.cwd(), group: "core" 
   } finally { rmSync(scratch, { recursive: true, force: true }); }
 }
 
+const PLATFORM_SCOPE='packages/pcr-docs/lib/navigation-platform';
+const PLATFORM_MARKER='.pcr-navigation-platform-assets.json';
+/** tsc rewrites relative TS imports, but package import maps need their own exact JS projection. */
+export function stageNavigationPlatformAssets(inputRoot=process.cwd(),lane:'test-engineering'|'engineering'='test-engineering'):{files:number;output:string}{
+ if(lane!=='test-engineering'&&lane!=='engineering')throw new Error('Unknown emitted navigation lane.');
+ const root=realpathSync(inputRoot),source=directory(root,PLATFORM_SCOPE),input=path.join(source,'package.json');regular(input);
+ const sourceBytes=readFileSync(input),value:unknown=JSON.parse(sourceBytes.toString('utf8'));
+ if(!object(value)||JSON.stringify(Object.keys(value).sort())!==JSON.stringify(['imports','type'])||value.type!=='module'
+  ||!object(value.imports)||JSON.stringify(Object.keys(value.imports))!==JSON.stringify(['#pcr-brotli-adapter']))throw new Error('Unexpected navigation package scope.');
+ const conditions=value.imports['#pcr-brotli-adapter'];
+ if(!object(conditions)||JSON.stringify(Object.keys(conditions))!==JSON.stringify(['edge-light','default'])
+  ||conditions['edge-light']!=='./next-edge.ts'||conditions.default!=='./native.ts')throw new Error('Unexpected navigation adapter conditions.');
+ const emitted=Buffer.from(JSON.stringify({type:'module',imports:{'#pcr-brotli-adapter':{'edge-light':'./next-edge.js',default:'./native.js'}}},null,2)+'\n');
+ const output=directory(root,`dist/${lane}`),target=directory(output,PLATFORM_SCOPE);
+ for(const name of ['index','native','next-edge']){regular(path.join(source,name+'.ts'));regular(path.join(target,name+'.js'));}
+ const config=path.join(target,'package.json'),marker=path.join(target,PLATFORM_MARKER);
+ let previousHash:string|undefined;
+ if(lstatSync(marker,{throwIfNoEntry:false})){
+  regular(marker);const prior:unknown=JSON.parse(readFileSync(marker,'utf8'));
+  if(!object(prior)||JSON.stringify(Object.keys(prior).sort())!==JSON.stringify(['owner','schema','sha256','sourceSha256'])
+   ||prior.schema!==1||prior.owner!=='pcr-navigation-platform-emitter'||typeof prior.sha256!=='string'||!/^[a-f0-9]{64}$/.test(prior.sha256)
+   ||typeof prior.sourceSha256!=='string'||!/^[a-f0-9]{64}$/.test(prior.sourceSha256))throw new Error('Unknown emitted navigation ownership.');
+  previousHash=prior.sha256;
+ }
+ if(lstatSync(config,{throwIfNoEntry:false})){
+  regular(config);const current=digest(readFileSync(config));
+  const compilerBytes=Buffer.from(JSON.stringify(value,null,4)+'\n');
+  if(![digest(emitted),digest(sourceBytes),digest(compilerBytes),previousHash].includes(current))throw new Error('Existing emitted navigation scope was modified.');
+ }
+ const scratch=mkdtempSync(path.join(target,'.pcr-navigation-stage-'));
+ try{
+  const staged=path.join(scratch,'package.json'),ownership=path.join(scratch,PLATFORM_MARKER);
+  writeFileSync(staged,emitted);writeFileSync(ownership,JSON.stringify({schema:1,owner:'pcr-navigation-platform-emitter',sourceSha256:digest(sourceBytes),sha256:digest(emitted)})+'\n');
+  renameSync(staged,config);renameSync(ownership,marker);
+  return{files:1,output:config};
+ }finally{rmSync(scratch,{recursive:true,force:true});}
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  try { if (process.argv.length !== 2) throw new Error('Usage: node scripts/engineering/emitted-assets.ts'); const core=stageTestRuntimeAssets(), builder=stageTestRuntimeAssets(process.cwd(),'builder'); process.stdout.write(JSON.stringify({files:core.files+builder.files,outputs:[core.output,builder.output]}) + '\n'); }
+  try {
+   const production=process.argv.length===3&&process.argv[2]==='--engineering';
+   if(process.argv.length!==2&&!production)throw new Error('Usage: node scripts/engineering/emitted-assets.ts [--engineering]');
+   const platform=stageNavigationPlatformAssets(process.cwd(),production?'engineering':'test-engineering');
+   const schemas=production?[]:[stageTestRuntimeAssets(),stageTestRuntimeAssets(process.cwd(),'builder')];
+   process.stdout.write(JSON.stringify({files:platform.files+schemas.reduce((n,result)=>n+result.files,0),outputs:[platform.output,...schemas.map(result=>result.output)]})+'\n');
+  }
   catch (error) { process.stderr.write((error instanceof Error ? error.message : String(error)) + '\n'); process.exitCode = 1; }
 }
