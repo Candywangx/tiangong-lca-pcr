@@ -1,3 +1,4 @@
+import {etagMatches,modifiedSinceMatches} from './raw-head.ts';
 import { createHash } from 'node:crypto';
 import { parseRawManifest, rawManifestRequestPath, RAW_MANIFEST_LIMIT, type RawBinding } from './raw-manifest.ts';
 
@@ -47,7 +48,7 @@ function byteRange(value: string | null, size: number): [number, number] | 'unsa
   return [start, Math.min(end, size - 1)];
 }
 
-export function createRawDownloadHandler(input: unknown, store: RawObjectReader) {
+export function createRawDownloadHandler(input: unknown, store: RawObjectReader, lastModified?: string) {
   const binding = validatedBinding(input);
   async function load() {
     const digest = binding.sha256.slice(7);
@@ -75,11 +76,12 @@ export function createRawDownloadHandler(input: unknown, store: RawObjectReader)
       const etag = '"' + createHash('md5').update(data).digest('hex') + '"';
       const headers = new Headers({'content-type':type, 'content-disposition':'attachment', 'x-robots-tag':'noindex',
         'x-content-type-options':'nosniff', 'cache-control':'public, max-age=0, must-revalidate', etag});
-      if (request.headers.get('if-none-match')?.split(',').some(tag => tag.trim() === '*' || tag.trim().replace(/^W\//, '') === etag))
+      if(lastModified)headers.set('last-modified',lastModified);
+      if (etagMatches(request.headers.get('if-none-match'),etag)||modifiedSinceMatches(request,lastModified))
         return new Response(null, {status:304, headers});
       headers.set('accept-ranges','bytes');
       const ifRange = request.headers.get('if-range');
-      const range = head || (ifRange && ifRange !== etag) ? undefined : byteRange(request.headers.get('range'),bytes);
+      const range = head || (ifRange && ifRange !== etag && !(lastModified && Date.parse(ifRange)>=Date.parse(lastModified))) ? undefined : byteRange(request.headers.get('range'),bytes);
       if (range === 'unsatisfiable') {
         headers.set('content-range','bytes */' + bytes);
         return new Response(null,{status:416,headers});
