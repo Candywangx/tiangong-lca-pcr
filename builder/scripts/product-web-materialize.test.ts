@@ -1,11 +1,11 @@
-import {createProviderRuntime,PROVIDER_RUNTIME_FILE,PROVIDER_RUNTIME_PATHS} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
+import {createProviderRuntime,PROVIDER_RUNTIME_FILE,PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS,INLINE_NAVIGATION_RUNTIME_PATHS} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import test, { type TestContext } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { createHash, type BinaryLike } from "node:crypto";
+import { createHash,randomBytes, type BinaryLike } from "node:crypto";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { readProductIdentity, type ProductIdentity } from "./product-identity.ts";
@@ -27,8 +27,55 @@ function write(file: string, value: string | Uint8Array): void { fs.mkdirSync(pa
 const writeJson = (file: string, value: unknown) => write(file, JSON.stringify(value));
 const git = (root: string, ...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 
+test("runtime diagnostics retain constrained process resources before an import failure", async t => {
+  const hostCpu = os.cpus()[0]!;
+  t.mock.method(os, "cpus", () => Array.from({ length: 128 }, () => hostCpu));
+  t.mock.method(os, "availableParallelism", () => 8);
+  t.mock.method(os, "totalmem", () => 128 * 1024 ** 3);
+  t.mock.method(process, "constrainedMemory", () => 14 * 1024 ** 3);
+  t.mock.method(process, "availableMemory", () => 10 * 1024 ** 3);
+  const diagnostics: Record<string, unknown>[] = [];
+  await assert.rejects(materializeProductWeb({ root: os.tmpdir(),
+    readIdentity() { throw new Error("original identity failure"); },
+    log: value => diagnostics.push(JSON.parse(value)),
+  }), /original identity failure/u);
+  assert.deepEqual(diagnostics, [{ event: "product-web-runtime", node: process.versions.node,
+    uv: process.versions.uv, platform: process.platform, architecture: process.arch,
+    rawHostLogicalCpuCount: 128, availableCpuCount: 8,
+    rawHostMemoryBytes: 128 * 1024 ** 3, constrainedMemoryBytes: 14 * 1024 ** 3,
+    availableMemoryBytes: 10 * 1024 ** 3 }]);
+});
+
+test("runtime diagnostics preserve unknown memory constraints and original argument errors", async t => {
+  t.mock.method(process, "constrainedMemory", () => 0);
+  const diagnostics: Record<string, unknown>[] = [];
+  await assert.rejects(materializeProductWeb({ timeoutMs: 0,
+    log: value => diagnostics.push(JSON.parse(value)),
+  }), /finite transfer deadline/u);
+  assert.equal(diagnostics[0]!.constrainedMemoryBytes, null);
+  await assert.rejects(materializeProductWeb({ timeoutMs: 0,
+    log() { throw new Error("reporting failure"); },
+  }), /finite transfer deadline/u);
+});
+
+test("capacity reporting failures preserve successful and rejected atomic handoffs", async t => {
+  const f = await fixture(t);
+  const published = await materializeProductWeb({ ...f.options,
+    log() { throw new Error("reporting failure"); },
+  });
+  assert.deepEqual(published.identity, f.identity);
+  assert.equal(fs.readFileSync(path.join(f.root, "packages/pcr-docs/out/index.html"), "utf8"), "<h1>Sealed web</h1>");
+  const refused = await fixture(t);
+  await assert.rejects(materializeProductWeb({ ...refused.options,
+    log() { throw new Error("reporting failure"); },
+    publish: options => publishOutput({ ...options, freeBytes: 1 }),
+  }), /cannot stage the export/u);
+  previousIsIntact(refused);
+});
+
 async function fixture(t: TestContext, mutateWeb: (context: { webDir: string; identity: ProductIdentity }) => void = () => {},
-  { producerNode = process.versions.node, producerNpm = "11.17.0", productVersion = "0.3.0", providerRuntime = false }: { producerNode?: string; producerNpm?: string; productVersion?: string; providerRuntime?: boolean } = {}) {
+  { producerNode = process.versions.node, producerNpm = "11.17.0", productVersion = "0.3.0", providerRuntime = false, navigationRuntime = false,inlineRuntime=false,treePayloadBytes=0 }: { producerNode?: string; producerNpm?: string; productVersion?: string; providerRuntime?: boolean; navigationRuntime?: boolean;inlineRuntime?:boolean;treePayloadBytes?:number } = {}) {
+  navigationRuntime=navigationRuntime||inlineRuntime;
   const owned = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "pcr-materializer-test-"));
   t.after(() => fs.rmSync(owned, { recursive: true, force: true }));
   const root = path.join(owned, "source"); fs.mkdirSync(root);
@@ -44,7 +91,9 @@ async function fixture(t: TestContext, mutateWeb: (context: { webDir: string; id
   ] as const) writeJson(path.join(root, relative), { name, private: true, version: config.version });
   write(path.join(root, "library/catalog.yaml"), "schema_version: 1\n");
   write(path.join(root, "classifications/example.txt"), "Source evidence remains unchanged.\n");
-  if(providerRuntime){for(const file of PROVIDER_RUNTIME_PATHS)write(path.join(root,file),file.endsWith('.json')?JSON.stringify({schemaVersion:1,entries:[{from:'/en/docs/pcr/a/b/c/chapters/old/',to:'/en/docs/pcr/a/b/c/',anchor:'section'}]}):'export {};\n');}
+  if(providerRuntime||navigationRuntime){for(const file of PROVIDER_RUNTIME_PATHS)write(path.join(root,file),file.endsWith('.json')?JSON.stringify({schemaVersion:1,entries:[{from:'/en/docs/pcr/a/b/c/chapters/old/',to:'/en/docs/pcr/a/b/c/',anchor:'section'}]}):'export {};\n');}
+  if(navigationRuntime)for(const file of NAVIGATION_RUNTIME_PATHS)write(path.join(root,file),'export {};\n');
+  if(inlineRuntime)for(const file of INLINE_NAVIGATION_RUNTIME_PATHS)write(path.join(root,file),'export {};\n');
   git(root, "add", "-A");
   git(root, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "--quiet", "-m", "fixture");
   const identity = readProductIdentity(root);
@@ -62,14 +111,15 @@ async function fixture(t: TestContext, mutateWeb: (context: { webDir: string; id
     releaseVersion: identity.version, releaseTag: identity.tag, sourceFingerprint: identity.sourceFingerprint,
     counts: { pcrs: 1, pages: 2, languages: 2, sourceBytes: 50 } });
   writeJson(path.join(webDir, "edgeone.json"), { headers: [], redirects: [], ...(requiresStaticRouteAliases(productVersion) ? { rewrites: STATIC_ROUTE_REWRITES } : {}) });
-  if (requiresStaticRouteAliases(productVersion)) {
+  if(providerRuntime||navigationRuntime){write(path.join(webDir,'en/docs/pcr/a/b/c/index.html'),'<h2 id="section">Published chapter</h2>');writeJson(path.join(webDir,PROVIDER_RUNTIME_FILE),createProviderRuntime(root,identity.sourceCommit));}
+  if (requiresStaticRouteAliases(productVersion)||navigationRuntime) {
     for (const source of STATIC_ROUTE_ALIAS_PROBE_SOURCES) {
       const target = source.replace("__next._full.txt", "index.txt"), payload = "Exact current native navigation " + target;
       write(path.join(webDir, source.slice(1)), payload); write(path.join(webDir, target.slice(1)), payload);
+      if(navigationRuntime)write(path.join(webDir,source.replace('__next._full.txt','__next._tree.txt').slice(1)),treePayloadBytes?randomBytes(treePayloadBytes):'Exact current native tree '+target);
     }
     prepareStaticRouteAliases(webDir, identity.sourceCommit);
   }
-  if(providerRuntime){write(path.join(webDir,'en/docs/pcr/a/b/c/index.html'),'<h2 id="section">Published chapter</h2>');writeJson(path.join(webDir,PROVIDER_RUNTIME_FILE),createProviderRuntime(root,identity.sourceCommit));}
   const probes = createWebProbes({ webDir });
   mutateWeb({ webDir, identity });
   const releasePath = "/tiangong-lca/pcr/releases/download/" + identity.tag + "/", manifestUrl = `https://github.com${releasePath}release.json`;
@@ -482,7 +532,7 @@ test("the provider importer loads without npm-installed dependencies", t => {
   const owned = fs.mkdtempSync(path.join(os.tmpdir(), "pcr-importer-no-install-"));
   t.after(() => fs.rmSync(owned, { recursive: true, force: true }));
   const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-  for (const relative of ["builder", "packages/pcr-core", "packages/pcr-docs/scripts"])
+  for (const relative of ["builder", "packages/pcr-core", "packages/pcr-docs/scripts", "packages/pcr-docs/lib/navigation-trees.ts", "packages/pcr-docs/lib/navigation-inline.ts"])
     fs.cpSync(path.join(source, relative), path.join(owned, relative), { recursive: true,
       filter: file => !file.split(path.sep).includes("node_modules") });
   assert.equal(fs.existsSync(path.join(owned, "node_modules")), false);
@@ -526,4 +576,54 @@ test('provider import rechecks closure at the actual atomic swap boundary',async
 test('provider import accepts the complete sealed middleware profile without modifying source',async t=>{
  const f=await fixture(t,()=>{},{providerRuntime:true});await materializeProductWeb(f.options);
  assert.deepEqual(readProductIdentity(f.root),f.identity);assert.ok(fs.existsSync(path.join(f.root,'packages/pcr-docs/out',PROVIDER_RUNTIME_FILE)));
+});
+
+
+test('profile 2 navigation closure survives sealed archive import and atomic provider asset handoff',async t=>{
+ const f=await fixture(t,()=>{},{navigationRuntime:true,productVersion:'0.4.10'});
+ const {verifyNavigationTrees}=await import('../../packages/pcr-docs/scripts/navigation-tree-export.ts');
+ assert.ok(f.manifest.web.probes.navigation);assert.ok(f.manifest.web.probes.providerRuntime);
+ await materializeProductWeb(f.options);
+ const out=path.join(f.root,'packages/pcr-docs/out'),verified=verifyNavigationTrees(out,f.identity.sourceCommit,true)!;
+ const profile=JSON.parse(fs.readFileSync(path.join(out,PROVIDER_RUNTIME_FILE),'utf8')) as {schemaVersion:number;navigationBinding:unknown};
+ assert.equal(profile.schemaVersion,2);assert.ok(profile.navigationBinding);
+ for(const source of STATIC_ROUTE_ALIAS_PROBE_SOURCES){
+  const tree=source.replace('__next._full.txt','__next._tree.txt'),target=source.replace('__next._full.txt','index.txt');
+  assert.equal(fs.existsSync(path.join(out,tree.slice(1))),false);
+  assert.equal(Buffer.from(present(verified.rows.get(tree)).body).toString(),'Exact current native tree '+target);
+ }
+ for(const probe of [f.manifest.web.probes.navigation.binding,f.manifest.web.probes.navigation.manifest,...f.manifest.web.probes.navigation.packs]){
+  const file=probe.path.slice(1);assert.equal(fs.statSync(path.join(out,file)).ino,fs.statSync(path.join(f.root,'.edgeone/assets',file)).ino);
+ }
+ assert.deepEqual(readProductIdentity(f.root),f.identity);assert.deepEqual(fs.readdirSync(f.scratchBase),[]);
+});
+for(const change of ['missing','substituted'] as const)test('profile 2 '+change+' pack with recomputed outer archive cannot replace prior output',async t=>{
+ const f=await fixture(t,({webDir})=>{
+  const binding=JSON.parse(fs.readFileSync(path.join(webDir,'generated/navigation-binding.json'),'utf8')) as {manifest:{url:string}};
+  const manifest=JSON.parse(fs.readFileSync(path.join(webDir,binding.manifest.url.slice(1)),'utf8')) as {packs:{url:string}[]};
+  const pack=path.join(webDir,present(manifest.packs[0]).url.slice(1));
+  if(change==='missing')fs.unlinkSync(pack);else write(pack,'coherently archived substituted pack');
+ },{navigationRuntime:true,productVersion:'0.4.10'});
+ await assert.rejects(materializeProductWeb(f.options),/navigation|artifact|Invalid/iu);previousIsIntact(f);
+});
+
+test('v4 complete inline data survives archive capture and atomic provider materialization',async t=>{
+ const f=await fixture(t,()=>{},{inlineRuntime:true,productVersion:'0.4.14',treePayloadBytes:700_000});
+ const inline=present(f.manifest.web.probes.navigation?.inline);
+ assert.ok(inline.bytes>1024*1024,'The complete data file exercises the ordinary static-data bound');
+ assert.ok(f.manifest.web.probes.navigation);
+ await materializeProductWeb(f.options);
+ const out=path.join(f.root,'packages/pcr-docs/out'),profile=JSON.parse(fs.readFileSync(path.join(out,PROVIDER_RUNTIME_FILE),'utf8')) as {schemaVersion:number;navigationInline:{path:string;sha256:string}};
+ assert.equal(profile.schemaVersion,4);assert.equal('/'+profile.navigationInline.path,inline.path);
+ const bytes=fs.readFileSync(path.join(out,inline.path.slice(1)));
+ assert.equal(bytes.length,inline.bytes);assert.equal(sha256(bytes),inline.sha256.slice(7));
+ assert.equal(fs.statSync(path.join(out,inline.path.slice(1))).ino,fs.statSync(path.join(f.root,'.edgeone/assets',inline.path.slice(1))).ino);
+ assert.deepEqual(fs.readdirSync(f.scratchBase),[]);
+});
+for(const change of ['missing','changed'] as const)test('v4 '+change+' companion in a recomputed archive preserves prior provider output',async t=>{
+ const f=await fixture(t,({webDir})=>{
+  const file=path.join(webDir,'generated/navigation-inline.json');
+  if(change==='missing')fs.unlinkSync(file);else write(file,fs.readFileSync(file,'utf8')+' ');
+ },{inlineRuntime:true,productVersion:'0.4.14'});
+ await assert.rejects(materializeProductWeb(f.options),/inline|navigation|artifact/iu);previousIsIntact(f);
 });

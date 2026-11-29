@@ -1,5 +1,15 @@
 /** Presentation labels only; canonical PCR identities and source text remain unchanged. */
 const zh: Readonly<Record<string,string>> = {
+  "electricity-gas-and-water-distribution-on-own-account": "电力、燃气和水的自营分配服务",
+  "postal-and-courier-services": "邮政和快递服务",
+  "supporting-transport-services": "运输支持服务",
+
+  "distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a": "批发零售、住宿餐饮、运输及公用事业配送服务",
+  "wholesale-trade-services-not-on-a-fee-or-contract-basis": "非按收费或合同提供的批发贸易服务",
+  "accommodation-food-and-beverage-services": "住宿和餐饮服务",
+  "passenger-transport-services": "旅客运输服务",
+  "freight-transport-services": "货物运输服务",
+  "rental-services-of-transport-vehicles-with-operators": "带操作人员的运输工具租赁服务",
   "rubber-and-plastics-products": "橡胶和塑料制品",
   "pharmaceutical-ingredients": "药用成分",
   "chemicals": "化学品",
@@ -63,11 +73,14 @@ const zh: Readonly<Record<string,string>> = {
     "农业、园艺和商品蔬菜种植产品",
   "products-of-wood-cork-straw-and-plaiting-materials":
     "木材、软木、秸秆和编织材料制品",
+  "professional-technical-and-business-services-except-research-developmen-146375cf":
+    "专业、技术和商务服务（研发、法律和会计服务除外）",
   "pulp-paper-and-paper-products-printed-matter-and-related-articles":
     "纸浆、纸及纸制品、印刷品和相关产品",
   "radio-television-and-communication-equipment-and-apparatus":
     "广播、电视和通信设备",
   "research-and-development-services": "研发服务",
+  "recreational-cultural-and-sporting-services": "娱乐、文化和体育服务",
   "special-purpose-machinery": "专用机械",
   "telecommunications-broadcasting-and-information-supply-services":
     "电信、广播和信息提供服务",
@@ -76,8 +89,13 @@ const zh: Readonly<Record<string,string>> = {
   "wastes-or-scraps": "废物或废料",
   "yarn-and-thread-woven-and-tufted-textile-fabrics": "纱线、机织和簇绒织物",
 };
+const en: Readonly<Record<string,string>> = {
+  "professional-technical-and-business-services-except-research-developmen-146375cf":
+    "Professional, technical and business services (except research, development, legal and accounting services)",
+};
 export function categoryTitle(slug: string, language: string) {
   if (language === "zh-CN" && zh[slug]) return zh[slug]!;
+  if (language === "en-US" && en[slug]) return en[slug]!;
   return slug
     .split("-")
     .map((word) => word[0]?.toUpperCase() + word.slice(1))

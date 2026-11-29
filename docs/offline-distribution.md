@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-11-20
-lastReviewedCommit: 7e2bec06ee03535bcd683c238d7b6803358c7ed0
-lastReviewedNote: "PCR #177 reviewed the coordinated 0.4.11 version sources, current source distribution, sealed publication and preserved candidate methodology and scientific states."
+lastReviewedAt: 2026-11-28
+lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
+lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
 title: Offline PCR distribution contract
 docType: contract
 scope: repo
@@ -332,6 +332,13 @@ The public product artifact output and publication guards remain unchanged. The 
 the exact Actions artifact ID produced by that qualification and rechecks source
 identity after environment admission. Product publication is globally serialized.
 
+V4 web artifacts carry the declared `generated/navigation-inline.json` companion
+alongside the original navigation binding, manifest and packs. The product archive
+captures the complete companion under the ordinary static-data file bound. Sealing,
+tree verification and provider materialization check its canonical serialization,
+source/original-binding identity and exhaustive decoded equivalence before handoff.
+The provider profile binds its bytes/hash and source-owned runtime closure.
+
 ### Product identity and immutable artifacts
 
 Each npm package in a sealed product bundle contains `product-release.json`. The website exposes
@@ -372,6 +379,21 @@ The EdgeOne build command runs the dependency-free
 identity, downloads only that canonical GitHub Release's manifest and web archive,
 checks hashes and identity, safely extracts to owned disk scratch and atomically
 hands the verified export to the provider. Routing headers/redirects are retained.
+Before identity validation or artifact download, the importer emits a
+`product-web-runtime` record with Node/libuv versions, raw host CPU/memory values,
+process-available CPU parallelism, constrained memory and currently available
+memory. Node's available-parallelism estimate accounts for affinity and Linux
+cgroup CPU quotas; it is an integer estimate. Raw host counts do not establish a
+build-machine entitlement. A zero native constrained-memory result is recorded
+as null because it means unknown or unconstrained, rather than zero capacity.
+
+The existing output guards emit `build-output-capacity` before and after staging.
+These records reuse the exact guard filesystem snapshots and include mount/device,
+total/free space, allocation unit, complete export allocation estimate, required
+staging capacity and the existing reserve. The post-stage record carries its own
+remaining-space check. Pre-stage or post-stage refusal retains its original
+threshold and error. Diagnostic write failures do not change acceptance or the
+atomic handoff.
 It does not rebuild the frontend. Existing disk/file limits, failure rollback and
 provider asset handoff remain enforced.
 

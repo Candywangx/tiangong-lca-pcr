@@ -14,9 +14,9 @@ whenToUpdate:
   - when repository-specific coding guidelines change
 checkPaths:
   - docs/repository-coding-guidelines.md
-lastReviewedAt: 2026-11-22
-lastReviewedCommit: d06ad563c256acd67b204b125a87794bf83d150e
-lastReviewedNote: "PCR #182 reviews hosted source-document concurrency, per-process heap and aggregate RSS, deterministic errors and the original publication checks."
+lastReviewedAt: 2026-11-28
+lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
+lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
 related:
   - docs/coding-principles.md
   - docs/ai-friendly-cli-design.md

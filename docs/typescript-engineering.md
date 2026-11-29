@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: 2026-11-22
-lastReviewedCommit: d06ad563c256acd67b204b125a87794bf83d150e
-lastReviewedNote: "PCR #182 reviews hosted source-document concurrency, per-process heap and aggregate RSS, deterministic errors and the original publication checks."
+lastReviewedAt: 2026-11-28
+lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
+lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -289,12 +289,18 @@ containing changed canonical PCR records. Its allowlist covers the four current
 files (`manifest.yaml`, `structured.yaml`, `pcr.en-US.md`, `pcr.zh-CN.md`), with
 supported associated catalog/material index, CPC 3.0 mapping/coverage, alias
 registry and `docs/adr/NNNN-<slug>.md` decision evidence. An ADR-only or derived-only
-change selects full mode. Unknown paths, shared modules, classification-system
-sources, code, schemas, vocabularies, dependencies, workflows, release history,
+change selects full mode.
+
+For `pull_request` events only (never `push` to `main`, `workflow_call`, or PRs labeled `ci:full`), two additional fail-closed reduced lanes avoid unnecessary 50-minute static-site and sealed-product rebuilds:
+- `docs-only`: strictly top-level repository docs/governance files (`AGENTS.md`, `README.md`, `.docpact/config.yaml`, `docs/<name>.md`) run `plan`, `contracts` (runtime, migration, strict typechecks), and `validate`.
+- `pr-code`: strictly non-web, non-release code/test paths (`builder/cli/**`, `builder/goal-harness/**`, `builder/lib/**` excluding `pcr-document-history.ts`, `packages/tiangong-pcr-cli/**`, `packages/pcr-viewer/**`, `skills/**`, `tests/**`, optionally alongside `docs-only` files) run `plan`, full `contracts`, all eight `test-shards`, and `validate`.
+
+Unknown paths, shared modules, `packages/pcr-core/**`, `packages/pcr-docs/**`, `builder/scripts/**`, `builder/lib/pcr-document-history.ts`, classification-system
+sources, schemas, vocabularies, dependencies, workflows, engineering harnesses, release history,
 revision workspaces and optional language files select full mode. Missing,
 unproven or non-ancestral base history also selects full mode. Reusable invocation
 or declared reusable inputs always select full mode, including an empty
-`product_tag`; a tag's truthiness never reduces formal release qualification.
+`product_tag`; a tag's truthiness never reduces formal release qualification. Source-document verification in `web-build` accepts 1 to 4 bounded child workers (`PCR_SOURCE_VERIFY_WORKERS=4` in CI, keeping aggregate RSS well within the unchanged 6 GB budget).
 
 Both modes run runtime/migration/strict type checks and complete global lint,
 alias/catalog/chain freshness and source-history invariants. Changed current PCRs
@@ -363,6 +369,19 @@ No caller needs TypeScript in `node_modules`, and installed tests explicitly dis
 Node's type stripping. Compiler/staging failure removes only owned staging files.
 The Git-connected provider importer retains its dependency-free module graph;
 a clean dependency-absent import probe verifies that boundary.
+
+The cached navigation transport receives a native fetch hook from each middleware
+invocation. The entry captures that hook before lazy binding or asynchronous work.
+Interleaving regressions exercise separate request contexts, request-owned I/O and
+authenticated cache reuse.
+
+V4 provider serving imports a source-bound inline navigation companion. Export and
+import independently verify every retained original row and the complete encoded
+inventory. The native and sealed factories authenticate the v4 whole-file capability,
+then verify the index, selected block and response bytes. Cold block decoding is
+bounded to 32 rows and 1,000,000 combined decoded path/body bytes. The companion is
+an export derivative, and official function-size measurements include its compiled
+literal data together with runtime and wrapper code.
 
 ## YAML boundary
 
@@ -516,6 +535,15 @@ completion, and keeps a real HTTP failure fatal. It runs in the consumer shard
 with installed browser runtimes, without a silent skip or an increased timeout.
 This controlled timing-class evidence and diagnostic replays of older sealed
 bytes do not replace fresh complete-source and sealed-product qualification.
+
+The denied-storage language probe also waits for current requests after opening
+its selector and before replacing the English document. The observer is attached
+before neutral entry, so it includes late work caused by language negotiation or
+newly visible links. It retains the same quiet period and timeout and does not
+suppress access-control errors. Controlled Chromium, Firefox and WebKit HTTP
+regressions hold a selector-started fetch through the old click timing and verify
+completion before navigation; a genuine HTTP failure remains fatal. This probe remains distinct
+from full sealed-product qualification.
 
 Browser request receipts retain engine, viewport, exact URL, method, resource
 kind, navigation flag, observed HTTP status, start/failure timestamps and phases,
