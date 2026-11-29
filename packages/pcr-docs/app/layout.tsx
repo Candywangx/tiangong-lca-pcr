@@ -6,6 +6,9 @@ const baiduSiteVerification = process.env.PCR_BAIDU_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteManifest().origin),
+  other: {
+    'applicable-device': 'pc,mobile',
+  },
   verification: {
     google: process.env.PCR_GOOGLE_SITE_VERIFICATION,
     other: baiduSiteVerification

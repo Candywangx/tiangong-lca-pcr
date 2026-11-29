@@ -315,3 +315,70 @@ The second chapter states the boundary of the synthetic product system.
   assert.equal(summaries[2]!.text, rendered.parts[2]!.title);
   assert.equal(new Set(summaries.map((summary) => summary.text)).size, summaries.length);
 });
+
+test("clampSummary prefers sentence boundaries over mid-clause fragments and avoids double ellipsis", () => {
+  const zhSummary = documentSummary({
+    title: "冷冻鹅肉",
+    nodes: [
+      paragraph(
+        "p1",
+        "本 PCR 仅适用于联合国 CPC 3.0 子类 21143 下以冷冻市场状态放行的净合格鹅肉。当工厂门口声明产品仍为鹅肉并在放行前冻结时，可覆盖整只整理后鹅胴体或鹅肉块。",
+      ),
+      paragraph(
+        "p2",
+        "CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽类食用内脏、作为产品销售的活鹅、其他禽类物种肉，以及经加工、保藏、调味或复合的肉制品不属于本类别。",
+      ),
+    ],
+    language: "zh-CN",
+  });
+  assert.equal(
+    zhSummary.text,
+    "冷冻鹅肉：本 PCR 仅适用于联合国 CPC 3.0 子类 21143 下以冷冻市场状态放行的净合格鹅肉。当工厂门口声明产品仍为鹅肉并在放行前冻结时，可覆盖整只整理后鹅胴体或鹅肉块…",
+  );
+  assert.equal(zhSummary.text.includes("以及经加"), false);
+
+  const enSummary = documentSummary({
+    title: "Meat of geese, frozen",
+    nodes: [
+      paragraph(
+        "p1",
+        "This PCR applies only to net conforming goose meat released in a frozen market state under CPC Version 3.0 subclass 21143. It covers a whole dressed goose carcass or goose-meat cuts.",
+      ),
+    ],
+    language: "en-US",
+  });
+  assert.equal(
+    enSummary.text,
+    "Meat of geese, frozen: This PCR applies only to net conforming goose meat released in a frozen market state under CPC Version 3.0 subclass 21143…",
+  );
+
+  // Abbreviations like spp. and n.e.c. do not falsely trigger a sentence boundary, and dangling
+  // English conjunctions are trimmed cleanly at the end of a clause.
+  const abbrSummary = documentSummary({
+    title: "Farmed abalone, live, fresh or chilled",
+    nodes: [
+      paragraph(
+        "p1",
+        "This PCR guides foreground data package construction for farmed abalone (Haliotis spp.) placed on the market as live, fresh, or chilled product across aquaculture routes.",
+      ),
+    ],
+    language: "en-US",
+  });
+  assert.equal(abbrSummary.text.includes("Haliotis spp."), true);
+  assert.equal(abbrSummary.text.endsWith("or…"), false);
+  assert.equal(abbrSummary.text.endsWith("fresh…"), true);
+
+  // Titles exceeding the limit never produce double ellipsis or broken `…: ` fragments.
+  const longTitle =
+    "Handkerchiefs, shawls, scarves, veils, ties, cravats, gloves and other made-up clothing accessories, of textile fabric, not knitted or crocheted; parts of garments or of clothing accessories";
+  const longSummary = documentSummary({
+    title: longTitle,
+    nodes: [paragraph("p1", "This PCR covers woven textile accessories at factory gate.")],
+    language: "en-US",
+  });
+  assert.equal(longSummary.titleOnly, true);
+  assert.equal(longSummary.contextDropped, true);
+  assert.equal(longSummary.text.includes("……"), false);
+  assert.equal(longSummary.text.includes("…:"), false);
+  assert.equal([...longSummary.text].length <= SUMMARY_LIMIT, true);
+});
