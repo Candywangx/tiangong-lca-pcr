@@ -552,3 +552,28 @@ test("observed alias cutover failures retain bounded convergence without extra u
   assert.deepEqual(invalid.state.waits, [], "Malformed sealed proof is not a live convergence condition");
   assert.equal(invalid.state.mutations.some(call => call.startsWith("latest:") || call === "github-complete" || call === "hook"), false);
 });
+
+test('raw release seals original evidence before staging and rechecks an operator bootstrap before stable promotion',async()=>{
+  const f=fixture(), {RAW_SOURCE_PATHS}=await import('./product-raw.ts');
+  const asset=Buffer.from('ledger'),digest=hash(asset),probe={path:'/generated/raw-manifest.json',bytes:asset.length,sha256:'sha256:'+digest};
+  f.manifest.web.probes.rawManifest=probe;f.manifest.web.probes.rawSamples=[];
+  f.manifest.web.probes.rawClosure={schemaVersion:1,sourceCommit:f.identity.sourceCommit,
+    files:RAW_SOURCE_PATHS.map(path=>({path,bytes:1,sha256:'sha256:'+'1'.repeat(64)}))};
+  const proof={...f.buildProof,manifestSha256:await f.io.manifestHash('current')};
+  const events:string[]=[];
+  f.io.rawManifestAsset=async()=>({bytes:asset,size:asset.length,sha256:digest});
+  f.io.firstRawBootstrap=async()=>{
+    for(const name of ['raw-manifest.json','release.json','build-proof.json',f.manifest.web.filename])assert(f.state.assets.has(name),name);
+    assert.equal(f.state.published.size,0);events.push('bootstrap');return{verified:true};
+  };
+  const web=f.io.verifyWeb.bind(f.io);
+  f.io.verifyWeb=async(m,opts)=>({...await web(m,opts),rawWire:{verified:true,sourceCommit:f.identity.sourceCommit,path:m.web.probes.rawDownload.path,rows:[1,2,3,4]}});
+  f.io.stageRawDownloads=async bytes=>{
+    assert(Buffer.from(bytes).equals(asset));
+    assert.equal(f.state.ref?.sha,f.identity.sourceCommit);assert.equal(f.state.latest.size,0);
+    events.push('live-stage');return{verified:true};
+  };
+  const result=await f.publish({buildProof:proof});
+  assert.equal(result.status,'complete');assert.deepEqual(events,['bootstrap','live-stage']);
+  assert.equal(f.state.latest.size,2);
+});

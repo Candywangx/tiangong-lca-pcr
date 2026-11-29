@@ -385,8 +385,15 @@ export function createProductionPublisherIO({ env, root, toolchain, fetcher = na
       if (response.status < 200 || response.status >= 300) fail("PCR_PRODUCT_WEB_TRIGGER_UNCERTAIN", "Explicit deployment retry was not accepted.", true);
       return { accepted: true }; // The provider documents no deployment-ID response schema.
     },
-    verifyWeb: (manifest, { timeoutMs = 120_000 } = {}) => verifyLiveWebsite({ origin: manifest.web.origin, identity: manifest.identity,
-      counts: manifest.web.probes.counts, probes: manifest.web.probes, fetcher, timeoutMs: timeout(Math.min(120_000, timeoutMs)) }),
+    async verifyWeb(manifest,{timeoutMs=120_000}={}){
+      const options={origin:manifest.web.origin,identity:manifest.identity,counts:manifest.web.probes.counts,probes:manifest.web.probes,
+        fetcher,timeoutMs:timeout(Math.min(120_000,timeoutMs))};
+      const web=await verifyLiveWebsite(options);
+      if(!manifest.web.probes.rawManifest)return web;
+      const {verifyProductionRawWire}=await import('./product-raw-wire.ts');
+      const rawWire=await verifyProductionRawWire(manifest,timeout(Math.min(120_000,timeoutMs)));
+      return {...web,rawWire};
+    },
     pause: milliseconds => new Promise<void>((resolve, reject) => { let bounded: number; try { bounded = timeout(milliseconds); } catch (error) { reject(error); return; }
       setTimeout(() => bounded < milliseconds ? reject(Object.assign(new Error("budget"), { code: "PCR_PRODUCT_BUDGET_EXHAUSTED" })) : resolve(), bounded); }),
     async cleanup() { for (const work of temporary) rmSync(work, { recursive: true, force: true }); },

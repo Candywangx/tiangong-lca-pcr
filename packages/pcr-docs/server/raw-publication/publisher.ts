@@ -87,11 +87,17 @@ export function createOriginPublisher(deps:PublisherDependencies){
       const store=deps.storage();
       const rowsAt=(i:number)=>ledger.objects.slice(i*batchSize,(i+1)*batchSize);
       const receiptKey=(i:number)=>`checks/v1/${cmd.digest}/${grant.runId}-${grant.attempt}/${i}`;
-      const receipt=(i:number)=>encode({schema:1,source:grant.sourceCommit,digest:cmd.digest,run:grant.runId,attempt:grant.attempt,index:i,
+      const receiptBinding=(i:number)=>({schema:1,source:grant.sourceCommit,digest:cmd.digest,run:grant.runId,attempt:grant.attempt,index:i,
         members:hash(encode(rowsAt(i).map(r=>[r[2],r[1]])))});
       const checked=async(i:number)=>{
-        const value=await read(store,receiptKey(i));if(value===null)return false;
-        const want=receipt(i);checkBytes(value,want.length,hash(want));return true;
+        const value=await read(store,receiptKey(i));if(value===null)return null;
+        if(value.length>1024)throw new OriginError(409,'batch_receipt_invalid');
+        let rec:unknown;try{rec=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(value)) as unknown;}catch{throw new OriginError(409,'batch_receipt_invalid');}
+        if(!rec || typeof rec!=='object'||!('uploaded'in rec)||!('reused'in rec))throw new OriginError(409,'batch_receipt_invalid');
+        const uploaded=rec.uploaded,reused=rec.reused;
+        if(typeof uploaded!=='number'||typeof reused!=='number'||!Number.isSafeInteger(uploaded)||uploaded<0
+          ||!Number.isSafeInteger(reused)||reused<0||uploaded+reused!==rowsAt(i).length)throw new OriginError(409,'batch_receipt_invalid');
+        const expected=encode({...receiptBinding(i),uploaded,reused});checkBytes(value,expected.length,hash(expected));return{uploaded,reused};
       };
       if(cmd.op==='activate'){
         await boundedWorkers(Array.from({length:groups},(_,i)=>i),8,async i=>{
@@ -101,8 +107,8 @@ export function createOriginPublisher(deps:PublisherDependencies){
         return reply({...common,verified:true,manifestUploaded});
       }
       if(cmd.index>=groups)throw new OriginError(400,'batch_out_of_range');
-      const memberCount=rowsAt(cmd.index).length;
-      if(await checked(cmd.index))return reply({...common,index:cmd.index,verified:true,uploaded:0,reused:memberCount,replayed:true});
+      const previous=await checked(cmd.index);
+      if(previous)return reply({...common,index:cmd.index,verified:true,...previous,replayed:true});
       if(cmd.op==='status')return reply({...common,index:cmd.index,verified:false});
       const flightKey=receiptKey(cmd.index);
       let pending=flights.get(flightKey);
@@ -117,7 +123,7 @@ export function createOriginPublisher(deps:PublisherDependencies){
             // putVerified repeats the strong read after fetching source, so a concurrent completed write is reused.
             if(await putVerified(store,key,bytes))uploaded++;else reused++;
           });
-          await putVerified(store,flightKey,receipt(cmd.index));
+          await putVerified(store,flightKey,encode({...receiptBinding(cmd.index),uploaded,reused}));
           return {uploaded,reused};
         };
         pending=stage().finally(()=>{flights.delete(flightKey);});flights.set(flightKey,pending);
