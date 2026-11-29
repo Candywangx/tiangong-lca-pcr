@@ -1,11 +1,17 @@
+import {rawCacheControl} from '../lib/raw-head.ts';
 import {STATIC_ROUTE_REWRITES} from "./static-route-aliases.ts";
 import {isUnknownRecord,unknownField} from "../../pcr-core/src/types.ts";
 import assert from "node:assert/strict";
 import { gettingStartedGuides } from "../lib/getting-started.ts";
 import { INLINE_DOWNLOAD_NAMES, INLINE_MANIFEST_LIMIT, decodeInlineDownloadUrl } from "./raw-download.ts";
 import { createHash } from "node:crypto";
-/** EdgeOne documents one URL-path wildcard (including nested paths), with optional suffix. */
+/** Supported EdgeOne patterns include one nested path wildcard or one terminal named segment. */
 export function matchesPath(pattern: string, pathname: string) {
+  const named=pattern.match(/^(\/(?:[A-Za-z0-9_.-]+\/)*):[A-Za-z_][A-Za-z0-9_]*$/u);
+  if (named) {
+    const prefix=named[1]!;
+    return pathname.startsWith(prefix) && /^[^/]+$/u.test(pathname.slice(prefix.length));
+  }
   if (
     !pattern.startsWith("/") ||
     (pattern.match(/\*/gu) ?? []).length > 1 ||
@@ -55,6 +61,14 @@ export function verifyHostingContract(config: unknown, downloads: readonly {url:
       assert.equal(headers['cache-control'], 'public, max-age=0, must-revalidate', 'Next navigation freshness: ' + route);
       assert.equal(headers['x-content-type-options'], 'nosniff', 'Next navigation nosniff: ' + route);
     }
+    const json = headersFor(config,"/generated/raw/classifications/indexes/cpc-3.0-coverage.json",{firstMatch});
+    assert.equal(json["cache-control"],rawCacheControl("application/json"),"Raw JSON proxy transformation policy");
+    assert.equal(json["content-disposition"],"attachment","Raw JSON attachment");
+    for(const name of ["version.json","raw-manifest.json","data/example.json","search/en-US/example.json","navigation/example.json"]){
+      const headers=headersFor(config,"/generated/"+name,{firstMatch});
+      assert.equal(headers["cache-control"],rawCacheControl("application/octet-stream"),"Generated asset revalidation: "+name);
+      assert.equal(headers["x-robots-tag"],"noindex","Generated asset indexing: "+name);
+    }
     const aliasHeaders = headersFor(config, '/generated/static-route-aliases.json', {firstMatch});
     assert.equal(aliasHeaders['cache-control'], 'public, max-age=0, must-revalidate');
     assert.equal(aliasHeaders['x-content-type-options'], 'nosniff');
@@ -75,6 +89,10 @@ export function verifyHostingContract(config: unknown, downloads: readonly {url:
         continue;
       }
       const headers = headersFor(config, raw.url, { firstMatch });
+      if (/\.(?:md|yaml|json)$/u.test(raw.url)) {
+        const type=raw.url.endsWith('.json')?'application/json':'application/octet-stream';
+        assert.equal(headers['cache-control'],rawCacheControl(type),"Raw artifact revalidation: "+raw.url);
+      }
       assert.equal(
         headers["x-robots-tag"],
         "noindex",
