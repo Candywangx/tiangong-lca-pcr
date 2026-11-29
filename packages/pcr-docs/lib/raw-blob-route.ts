@@ -1,3 +1,4 @@
+import {etagMatches,modifiedSinceMatches} from './raw-head.ts';
 import { createHash } from 'node:crypto';
 import { parseRawManifest, rawManifestRequestPath, RAW_MANIFEST_LIMIT, type RawBinding } from './raw-manifest.ts';
 
@@ -34,7 +35,20 @@ function failure(status: number, message: string, head: boolean): Response {
   }});
 }
 
-export function createRawDownloadHandler(input: unknown, store: RawObjectReader) {
+/** Unsupported multipart or unfamiliar units receive the full representation. */
+function byteRange(value: string | null, size: number): [number, number] | 'unsatisfiable' | undefined {
+  const match = value?.match(/^bytes=(\d*)-(\d*)$/i);
+  if (!match || (!match[1] && !match[2])) return;
+  if (!match[1]) {
+    const suffix = Number(match[2]);
+    return suffix > 0 && size > 0 ? [Math.max(0, size - suffix), size - 1] : 'unsatisfiable';
+  }
+  const start = Number(match[1]), end = match[2] ? Number(match[2]) : size - 1;
+  if (start >= size || end < start) return 'unsatisfiable';
+  return [start, Math.min(end, size - 1)];
+}
+
+export function createRawDownloadHandler(input: unknown, store: RawObjectReader, lastModified?: string) {
   const binding = validatedBinding(input);
   async function load() {
     const digest = binding.sha256.slice(7);
@@ -62,8 +76,22 @@ export function createRawDownloadHandler(input: unknown, store: RawObjectReader)
       const etag = '"' + createHash('md5').update(data).digest('hex') + '"';
       const headers = new Headers({'content-type':type, 'content-disposition':'attachment', 'x-robots-tag':'noindex',
         'x-content-type-options':'nosniff', 'cache-control':'public, max-age=0, must-revalidate', etag});
-      if (request.headers.get('if-none-match')?.split(',').some(tag => tag.trim() === '*' || tag.trim().replace(/^W\//, '') === etag))
+      if(lastModified)headers.set('last-modified',lastModified);
+      if (etagMatches(request.headers.get('if-none-match'),etag)||modifiedSinceMatches(request,lastModified))
         return new Response(null, {status:304, headers});
+      headers.set('accept-ranges','bytes');
+      const ifRange = request.headers.get('if-range');
+      const range = head || (ifRange && ifRange !== etag && !(lastModified && Date.parse(ifRange)>=Date.parse(lastModified))) ? undefined : byteRange(request.headers.get('range'),bytes);
+      if (range === 'unsatisfiable') {
+        headers.set('content-range','bytes */' + bytes);
+        return new Response(null,{status:416,headers});
+      }
+      if (range) {
+        const [start,end] = range;
+        headers.set('content-range',`bytes ${start}-${end}/${bytes}`);
+        headers.set('content-length',String(end - start + 1));
+        return new Response(new Uint8Array(data.subarray(start,end + 1)),{status:206,headers});
+      }
       headers.set('content-length', String(bytes));
       return new Response(head ? null : new Uint8Array(data), {status:200, headers});
     } catch {

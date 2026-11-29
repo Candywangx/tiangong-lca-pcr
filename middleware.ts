@@ -1,4 +1,6 @@
 /// <reference path="./packages/pcr-docs/lib/navigation-binding.d.ts" />
+/// <reference path="./packages/pcr-docs/lib/raw-binding.d.ts" />
+import {createRawHeadHandler} from './packages/pcr-docs/lib/raw-head.ts';
 import {rewriteChapterRequest} from './packages/pcr-docs/lib/chapter-compatibility.ts';
 import {
  createNavigationHandler,navigationRequestPath,navigationDigest,
@@ -44,9 +46,17 @@ export async function createInlineProviderMiddleware(capability:unknown,value:un
   throw new Error('Inline provider data differs from its v4 capability.');
  return providerHandler(navigation);
 }
+let rawHead:Promise<ReturnType<typeof createRawHeadHandler>>|undefined;
 let bound:Promise<ProviderMiddleware>|undefined;
 /** Literal data imports originate in the verified export and its v4 source capability. */
 export function middleware(context:EdgeOneContext):Response|Promise<Response>{
+ if(context.request.method==='HEAD' && new URL(context.request.url).pathname.startsWith('/generated/raw/')){
+  rawHead??=Promise.all([import('./packages/pcr-docs/.generated/raw-http.json',{with:{type:'json'}}),
+    import('./packages/pcr-docs/.generated/raw-binding.json',{with:{type:'json'}})])
+    .then(([index,binding])=>createRawHeadHandler(index.default,binding.default)).catch(error=>{rawHead=undefined;throw error;});
+  return rawHead.then(async handler=>await handler(context.request)??context.next())
+    .catch(()=>new Response(null,{status:503,headers:{'cache-control':'no-store'}}));
+ }
  const invocationFetch=fetch;
  if(!navigationRequestPath(new URL(context.request.url).pathname)||!['GET','HEAD'].includes(context.request.method))return chapters(context);
  bound??=Promise.all([

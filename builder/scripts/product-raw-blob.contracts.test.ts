@@ -47,6 +47,13 @@ test('raw CAS reuses content across aliases, releases and retries, including an 
       const validator='"'+createHash('md5').update(data).digest('hex')+'"';
       assert.equal(res.headers.get('etag'),validator);
       const unchanged=await serve(req('GET',{'if-none-match':'W/'+validator}));assert.equal(unchanged.status,304);
+      const partial=await serve(req('GET',{range:'bytes=1-4','if-range':validator}));
+      assert.equal(partial.status,206);assert.equal(partial.headers.get('content-range'),`bytes 1-4/${data.length}`);
+      assert.deepEqual(new Uint8Array(await partial.arrayBuffer()),data.slice(1,5));
+      const suffix=await serve(req('GET',{range:'bytes=-2'}));assert.equal(suffix.status,206);
+      assert.deepEqual(new Uint8Array(await suffix.arrayBuffer()),data.slice(-2));
+      assert.equal((await serve(req('GET',{range:'bytes=99999-'}))).status,416);
+      assert.equal((await serve(req('GET',{range:'bytes=1-4','if-range':'"old"'}))).status,200);
       assert.equal((await serve(req('POST'))).status,405);
     }
     assert.equal((await serve(new Request('https://pcr.test/generated/raw/undefined.yaml'))).status,404);
