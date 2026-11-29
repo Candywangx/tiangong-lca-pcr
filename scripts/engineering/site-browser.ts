@@ -96,7 +96,7 @@ export async function withSiteExportServer<T>(root:string,callback:(origin:strin
  const providerIdentity=readIdentityJson(canonical,'generated/version.json');assert.ok(object(providerIdentity)&&typeof providerIdentity.sourceCommit==='string');
  const providerRuntime=verifyProviderRuntimeExport(canonical,providerIdentity.sourceCommit);
  if(providerRuntime)verifyProviderRuntimeSource(providerRuntimeSourceRoot(import.meta.url),providerRuntime,providerIdentity.sourceCommit);
- const providerMiddleware=providerRuntime?.schemaVersion===4
+ const providerMiddleware=providerRuntime&&(providerRuntime.schemaVersion===4||providerRuntime.schemaVersion===5)
   ?await createInlineProviderMiddleware(providerRuntime,readIdentityJson(canonical,NAVIGATION_INLINE_FILE))
   :createProviderMiddleware(providerRuntime!==undefined&&Object.hasOwn(providerRuntime,'navigationBinding')?readIdentityJson(canonical,NAVIGATION_BINDING_FILE):undefined);
  const server=createServer(async(request,response)=>{try{

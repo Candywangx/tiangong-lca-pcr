@@ -1,3 +1,6 @@
+import {PREFETCH_ORIGINALS_FILE} from '../../packages/pcr-docs/lib/navigation-prefetch.ts';
+import {NAVIGATION_SAMPLE_PATHS} from '../../packages/pcr-docs/scripts/navigation-tree-export.ts';
+import {PREFETCH_NAME} from '../../packages/pcr-docs/lib/navigation-trees.ts';
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { prepareStaticRouteAliases, STATIC_ROUTE_ALIASES_FILE, rscAliasTarget } from "../../packages/pcr-docs/scripts/static-route-aliases.ts";
@@ -309,4 +312,31 @@ test('live acceptance requires actual published chapter rewriting when the seale
  const options={...f.options,probes:{...f.probes,providerRuntime:proof}};
  await assert.rejects(verifyLiveWebsite({...options,fetcher:changed(f,entries[0]!.from,()=>new Response('old chapter missing',{status:404}))}),code('PCR_WEB_STATUS'));
  const result=await verifyLiveWebsite(options);assert.ok(result.checks.some(check=>check.path.startsWith(entries[0]!.from)));assert.ok(result.checks.some(check=>check.path.startsWith(entries[1]!.from)));
+});
+
+test('live probes authenticate the original PAGE ledger separately from current sample bytes',async t=>{
+ const f=fixture(t);
+ const hash=(body:Buffer)=>'sha256:'+createHash('sha256').update(body).digest('hex');
+ const descriptor=(url:string,body:Buffer<ArrayBuffer>)=>{f.files.set(url.slice(1),body);return{path:url,bytes:body.length,sha256:hash(body)};};
+ const transport=Buffer.from('{"transport":"opaque sealed bytes"}');
+ const binding=descriptor('/generated/navigation-binding.json',transport);
+ const manifest=descriptor('/generated/navigation/manifest-'+hash(transport).slice(7)+'.json',transport);
+ const pack=descriptor('/generated/navigation/pack-'+hash(transport).slice(7)+'.json',transport);
+ const inline=descriptor('/generated/navigation-inline.json',transport);
+ const ledger=Buffer.from('{"originals":"independent sealed inventory"}');
+ const originals=descriptor('/'+PREFETCH_ORIGINALS_FILE,ledger);
+ const sampleBodies=new Map<string,Buffer>();
+ const samples=[...NAVIGATION_SAMPLE_PATHS,'/en/docs/pcr/'+encodeURIComponent(PREFETCH_NAME)].map(url=>{
+  const body=Buffer.from('Exact current response '+url);sampleBodies.set(url,body);return{path:url,bytes:body.length,sha256:hash(body)};
+ });
+ f.probes.navigation={binding,manifest,packs:[pack],inline,originals,samples};
+ const fetcher:WebFetch=async(url,options)=>{
+  const body=sampleBodies.get(new URL(url).pathname);
+  return body?new Response(body,{headers:{...fresh,'content-type':'text/x-component','x-content-type-options':'nosniff'}}):f.fetcher(url,options);
+ };
+ await verifyLiveWebsite({...f.options,fetcher});
+ assert.ok(f.calls.some(call=>new URL(call.url).pathname==='/'+PREFETCH_ORIGINALS_FILE));
+ const wrong=Buffer.from(ledger);wrong[0]=wrong[0]!^1;
+ await assert.rejects(verifyLiveWebsite({...f.options,fetcher:async(url,options)=>new URL(url).pathname==='/'+PREFETCH_ORIGINALS_FILE
+  ?new Response(wrong,{headers:{...fresh,'content-type':'application/json'}}):fetcher(url,options)}),code('PCR_WEB_NAVIGATION_HASH'));
 });

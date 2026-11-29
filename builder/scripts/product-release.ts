@@ -1,3 +1,4 @@
+import {PREFETCH_ORIGINALS_FILE} from '../../packages/pcr-docs/lib/navigation-prefetch.ts';
 import {PROVIDER_RUNTIME_FILE,verifyProviderRuntimeExport,verifyProviderRuntimeSource,verifyProviderRuntimeInventory,verifyPublishedChapterAnchors} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import {NAVIGATION_INLINE_FILE,NAVIGATION_INLINE_FILE_LIMIT,NAVIGATION_BINDING_FILE} from '../../packages/pcr-docs/lib/navigation-trees.ts';
 import {navigationProbeFiles,navigationWebProof,verifyNavigationInventory} from '../../packages/pcr-docs/scripts/navigation-tree-export.ts';
@@ -29,6 +30,12 @@ export interface ArchiveReadOptions {
 type ProductBuildOptions = { webDir?: string; getNpmVersion?: (root: string) => string } & Pick<NonNullable<Parameters<typeof buildPackageArtifact>[3]>, "builders" | "pack">;
 function completeEntry(entry: ArchiveEntry): asserts entry is ArchiveFile {
   if (typeof entry.sha256 !== "string") throw new Error("Archive entry has no completed content hash.");
+}
+/** Only these named transport data files use the existing ordinary-file bound. */
+function retainedWebDataLimit(name: string): number {
+  if (name === STATIC_ROUTE_ALIASES_FILE) return MAX_STATIC_ROUTE_ALIASES_BYTES;
+  if (name === NAVIGATION_INLINE_FILE || name === PREFETCH_ORIGINALS_FILE) return NAVIGATION_INLINE_FILE_LIMIT;
+  return 1024 * 1024;
 }
 const repository = "tiangong-lca/pcr";
 const json = (file: string): JsonObject => record(JSON.parse(readFileSync(file, "utf8")) as unknown, file);
@@ -268,7 +275,7 @@ export async function readProductArchive(filename: string, { allowDirectories = 
       if (type === "5") { if (size !== 0) throw new Error("Directory archive entry has a body."); continue; }
       const entry: ArchiveEntry = { path: name, bytes: size };
       const retained = collect.includes(name);
-      if (retained && size > (name === STATIC_ROUTE_ALIASES_FILE ? MAX_STATIC_ROUTE_ALIASES_BYTES : name === NAVIGATION_INLINE_FILE ? NAVIGATION_INLINE_FILE_LIMIT : 1024 * 1024)) throw new Error("Product archive identity metadata exceeds its bound.");
+      if (retained && size > retainedWebDataLimit(name)) throw new Error("Product archive identity metadata exceeds its bound.");
       const pieces: Uint8Array[] = [], hash = createHash("sha256");
       await onFileStart(entry);
       await reader.consume(size, async chunk => { hash.update(chunk); if (retained) pieces.push(chunk); await onFileChunk(entry, chunk); });
@@ -411,12 +418,27 @@ function checkWebMetadata(contents: ReadonlyMap<string, Buffer>, identity: Produ
   if (runtime || declaredRuntime) {
     if (!runtime || !declaredRuntime || runtime.length !== declaredRuntime.bytes || productSha256(runtime) !== declaredRuntime.sha256) throw new Error("Archived provider runtime proof differs.");
     const profile=verifyProviderRuntimeInventory(JSON.parse(runtime.toString("utf8")), identity.sourceCommit, files);
-    navigationRuntime=Object.hasOwn(profile,'navigationBinding');inlineRuntime=profile.schemaVersion===4;
+    navigationRuntime=Object.hasOwn(profile,'navigationBinding');inlineRuntime=profile.schemaVersion===4||profile.schemaVersion===5;
     if(inlineRuntime&&!probes.navigation?.inline)throw new Error('Missing sealed inline navigation proof');
     if(Object.hasOwn(profile,'navigationBinding')&&!probes.navigation)throw new Error('Missing sealed navigation proof');
+    if(inlineRuntime){
+      const body=contents.get(NAVIGATION_INLINE_FILE);
+      if(!body)throw new Error('Missing archived inline navigation');
+      const envelope=record(JSON.parse(body.toString('utf8')) as unknown,'archived inline navigation');
+      if((envelope.schemaVersion===5)!==(profile.schemaVersion===5))throw new Error('Archived inline capability version differs');
+    }
+    const originals=probes.navigation?.originals;
+    if(profile.schemaVersion===5){
+      const bound=profile.navigationPrefetchOriginals;
+      if(bound===undefined)throw new Error('Missing original PAGE capability descriptor');
+      if(bound===null){
+        if(originals||files.some(file=>file.path===PREFETCH_ORIGINALS_FILE))throw new Error('Undeclared archived prefetch original ledger');
+      }else if(!originals||bound.path!==originals.path.slice(1)||bound.bytes!==originals.bytes||bound.sha256!==originals.sha256)
+        throw new Error('Archived prefetch originals differ from provider capability');
+    }else if(originals||files.some(file=>file.path===PREFETCH_ORIGINALS_FILE))throw new Error('Prefetch originals require provider profile five');
   }
   if(probes.navigation){if(!navigationRuntime)throw new Error('Packed navigation requires provider profile 2');navigationProbeFiles(probes.navigation);const navigation=verifyNavigationInventory(contents,identity.sourceCommit,files,inlineRuntime);if(!sameJson(navigationWebProof(navigation),probes.navigation))throw new Error('Archived navigation proof differs');}
-  else if(files.some(file=>file.path===NAVIGATION_BINDING_FILE||file.path===NAVIGATION_INLINE_FILE||file.path.startsWith('generated/navigation/')))throw new Error('Undeclared archived navigation transport');
+  else if(files.some(file=>file.path===NAVIGATION_BINDING_FILE||file.path===NAVIGATION_INLINE_FILE||file.path===PREFETCH_ORIGINALS_FILE||file.path.startsWith('generated/navigation/')))throw new Error('Undeclared archived navigation transport');
   const hosting = JSON.parse(contents.get("edgeone.json")?.toString("utf8") ?? "null");
   assertPrebuiltHosting(hosting, probes.staticRouteAliases !== undefined);
   if (probes.staticRouteAliases) {
@@ -434,7 +456,7 @@ export async function verifyProductWebTree(webDir: string, value: unknown) {
   for (const file of tree.files) {
     const proof = await fileProof(path.join(tree.root, file.path)); file.sha256 = proof.sha256;
     if (["generated/product-release.json", "generated/version.json", "edgeone.json", PROVIDER_RUNTIME_FILE, ...navigationProbeFiles(manifest.web.probes.navigation), ...(manifest.web.probes.staticRouteAliases ? [STATIC_ROUTE_ALIASES_FILE] : [])].includes(file.path)) {
-      if (file.bytes > (file.path === STATIC_ROUTE_ALIASES_FILE ? MAX_STATIC_ROUTE_ALIASES_BYTES : file.path === NAVIGATION_INLINE_FILE ? NAVIGATION_INLINE_FILE_LIMIT : 1024 * 1024)) throw new Error("Product identity metadata exceeds its bound.");
+      if (file.bytes > retainedWebDataLimit(file.path)) throw new Error("Product identity metadata exceeds its bound.");
       contents.set(file.path, readFileSync(path.join(tree.root, file.path)));
     }
   }

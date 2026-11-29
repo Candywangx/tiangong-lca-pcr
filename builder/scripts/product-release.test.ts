@@ -1,3 +1,4 @@
+import {PREFETCH_ORIGINALS_FILE} from '../../packages/pcr-docs/lib/navigation-prefetch.ts';
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, readFileSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
@@ -283,4 +284,23 @@ test("fresh current product sealing requires complete aliases and exact committe
   rmSync(aliasPath); await assert.rejects(verifyProductWebTree(webDir, manifest), /tree differs/u); put(aliasPath, aliases);
   putJson(path.join(webDir, "edgeone.json"), { headers: [], redirects: [], rewrites: [] });
   await assert.rejects(verifyProductWebTree(webDir, manifest), /tree differs/u);
+});
+
+test('only the named PAGE ledger uses the existing ordinary-data retention bound',async t=>{
+ const owned=realpathSync(mkdtempSync(path.join(tmpdir(),'pcr-page-ledger-retention-')));
+ t.after(()=>rmSync(owned,{recursive:true,force:true}));
+ const root=path.join(owned,'web'),archive=path.join(owned,'web.tar.gz');
+ const body=Buffer.alloc(1024*1024+1,0x61);
+ put(path.join(root,PREFETCH_ORIGINALS_FILE),body);
+ put(path.join(root,'generated/version.json'),body);
+ await writeProductWebArchive(root,archive);
+ const read=await readProductArchive(archive,{collect:[PREFETCH_ORIGINALS_FILE]});
+ assert.ok(read.contents.get(PREFETCH_ORIGINALS_FILE)?.equals(body));
+ await assert.rejects(readProductArchive(archive,{collect:['generated/version.json']}),/identity metadata exceeds/iu);
+ put(path.join(root,PREFETCH_ORIGINALS_FILE),Buffer.alloc(25_000_001));
+ const oversized=path.join(owned,'oversized.tar.gz');
+ await writeProductWebArchive(root,oversized);
+ let ledgerStarted=false;
+ await assert.rejects(readProductArchive(oversized,{collect:[PREFETCH_ORIGINALS_FILE],onFileStart(entry){if(entry.path===PREFETCH_ORIGINALS_FILE)ledgerStarted=true;}}),/identity metadata exceeds/iu);
+ assert.equal(ledgerStarted,false,'The bound is enforced before the ledger body callback or retained allocation');
 });
