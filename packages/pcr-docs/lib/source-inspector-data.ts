@@ -19,7 +19,7 @@ async function readSource(file: Download, origin: string, signal?: AbortSignal):
   const url = new URL(file.url, origin);
   if (url.origin !== origin || url.pathname !== file.url || !url.pathname.startsWith('/generated/raw/'))
     throw new Error('Invalid inspector source URL.');
-  const response = await fetch(url.href, {...(signal ? {signal} : {}), redirect: 'error', credentials: 'omit'});
+  const response = await fetch(url.href, {...(signal ? {signal} : {}), redirect: 'error', credentials: 'same-origin'});
   if (response.status !== 200 || response.url !== url.href || !response.body)
     throw new Error('Inspector source is unavailable.');
   const result = new Uint8Array(file.bytes);
