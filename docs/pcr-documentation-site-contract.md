@@ -1,7 +1,7 @@
 ---
 lastReviewedAt: 2026-11-29
-lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates."
-lastReviewedCommit: d61560dfa9133dcdb1674c821098d9b636588931
+lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized."
+lastReviewedCommit: 89b66d2828b23da0fdef0959621643a03dc0bb15
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
@@ -981,6 +981,11 @@ content and all scientific/translation states are unchanged.
 It is source-controlled but does not install a route, change DNS, move the stable
 pointer, replace the Makers Cloud handler, or require a second public hostname.
 The existing v4 navigation and all other website/download paths remain separate.
+
+The optional [Worker preparation runbook](raw-last-mile-worker.md) describes the
+closed bundle, explicit proxy approval, exact route, TLS constraints and rollback.
+At most current/candidate pins are permitted during preparing cutover; a final
+candidate-only Worker must be requalified before stable promotion.
 
 The caller supplies a trusted release-derived binding with the source commit,
 exact original length/SHA-256, original MD5 HTTP ETag and canonical Last-Modified.
