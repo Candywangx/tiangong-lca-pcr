@@ -1,7 +1,7 @@
 ---
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: d86f65712009d646d8a17f075143efd9c51d2df3
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate."
+lastReviewedCommit: 6816db2f3609fe80e63bc86e6a714dd95b7c859f
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged."
 title: Offline PCR distribution contract
 docType: contract
 scope: repo
@@ -676,7 +676,16 @@ From 0.4.15, the website archive contains the authenticated
 probe binds exact canonical manifest bytes and the complete original-path,
 byte-length, SHA-256 and media-type inventory to the product identity. Sealing
 checks that inventory against the same source snapshot and generation download
-report; sealed import also compares available original bytes independently with
+report. In split CI jobs, `product:build` instead receives the explicit
+`--web-build-handoff <plan-directory> <artifact-directory>` input. It verifies
+the original source/run/attempt/qualification binding, complete measured build
+receipt and exact archive/materialized tree. That receipt's `sourceDownloads`
+must equal the canonical manifest cardinality; the tree binds every original
+path and descriptor before the consumer independently rereads all repository
+bytes. A bare manifest cannot replace this complete producer evidence. No
+consumer depends on, copies or fabricates the producer's private `.generated`
+directory. Original non-CAS releases retain their previous path.
+Sealed import also compares available original bytes independently with
 the English SQLite package. Chinese and historical source verification remains
 required even where that English snapshot has no corresponding file.
 

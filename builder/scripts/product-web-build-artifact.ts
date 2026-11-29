@@ -10,6 +10,8 @@ import {readCurrentQualificationPlan} from '../../scripts/engineering/qualificat
 import {assertBuildResources, WEB_BUILD_COMMANDS} from '../../packages/pcr-docs/scripts/resource-budget.ts';
 import {assertProductIdentity, readProductIdentity, readProductVersion, productSha256} from './product-identity.ts';
 import type {ProductIdentity} from './product-identity.ts';
+import {RAW_MANIFEST_FILE,RAW_MANIFEST_LIMIT,readRawManifestBytes,rawManifestEntries,requiresRawManifest} from '../../packages/pcr-docs/lib/raw-manifest.ts';
+import type {RawSourceDownload} from '../../packages/pcr-docs/scripts/raw-manifest-export.ts';
 import {createWebProbes, writePrebuiltConfig} from './product-web.ts';
 import {readProductArchive, writeProductWebArchive, productTreeSha256} from './product-release.ts';
 import {record, type ArtifactProof, type ArchiveFile} from './release-types.ts';
@@ -96,12 +98,33 @@ async function verifiedInput(options:Options & {input:string}) {
   if(!same(Object.keys(archive).sort(),['bytes','filename','files','sha256','treeSha256','uncompressedBytes'])||!same(Object.keys(log).sort(),['bytes','filename','sha256'])||archive.filename!=='web.tar.gz'||log.filename!=='build.log'||!positive(archive.files)||archive.files>=20000||!positive(archive.uncompressedBytes)||typeof archive.treeSha256!=='string'||!/^sha256:[a-f0-9]{64}$/u.test(archive.treeSha256))throw new Error('Invalid handoff archive proof.');
   for(const [name,value]of [['web.tar.gz',archive],['build.log',log]]as const){const actual=await proof(path.join(input,name));if(value.bytes!==actual.bytes||value.sha256!==actual.sha256)throw new Error('Handoff archive or build log checksum differs.');}
   const manifest=raw as unknown as Handoff,evidence=buildEvidence(path.join(input,'build.log'),current);let count=0,bytes=0;
-  const archived=await readProductArchive(path.join(input,'web.tar.gz'),{collect:['generated/product-release.json','generated/version.json','edgeone.json'],onFileStart(entry){count++;bytes+=entry.bytes;if(count>manifest.archive.files||count>=20000||entry.bytes>=25_000_000||bytes>manifest.archive.uncompressedBytes)throw new Error('Handoff archive exceeds its bounded inventory or has an oversized member.');}});
+  const archived=await readProductArchive(path.join(input,'web.tar.gz'),{collect:['generated/product-release.json','generated/version.json','edgeone.json',RAW_MANIFEST_FILE],onFileStart(entry){count++;bytes+=entry.bytes;if(count>manifest.archive.files||count>=20000||entry.bytes>=25_000_000||bytes>manifest.archive.uncompressedBytes)throw new Error('Handoff archive exceeds its bounded inventory or has an oversized member.');}});
   checkFiles(archived.files,manifest.archive);checkVerifiedTree(archived.files,evidence.verification);
   const archivedIdentity=assertProductIdentity(JSON.parse(archived.contents.get('generated/product-release.json')?.toString('utf8')??'null') as unknown);
   if(!same(archivedIdentity,current.identity))throw new Error('Archived product identity differs.');
+  const rawBytes=archived.contents.get(RAW_MANIFEST_FILE);
+  if(rawBytes){const raw=readRawManifestBytes(rawBytes,current.identity);if(!positive(evidence.verification.sourceDownloads)||raw.files.length!==evidence.verification.sourceDownloads)throw new Error('Raw generation cardinality differs from the complete verified producer.');}
+  else if(requiresRawManifest(current.identity.version))throw new Error('Complete raw generation manifest is missing.');
   if(!same(binding(options),current))throw new Error('Handoff source changed during verification.');
-  return {manifest,current,input};
+  return {manifest,current,input,evidence};
+}
+/** The complete producer verification binds both the raw cardinality and manifest
+ * through the exact archived web tree. A consumer never needs producer-private
+ * .generated files, and an unbound manifest alone cannot establish completeness. */
+export async function verifiedRawDownloadInventory(options:Options & {input:string;webDirectory:string}):Promise<RawSourceDownload[]|null> {
+  const checked=await verifiedInput(options),web=directory(options.webDirectory);
+  checkFiles(await tree(web),checked.manifest.archive);
+  const filename=path.join(web,RAW_MANIFEST_FILE);
+  if(!lstatSync(filename,{throwIfNoEntry:false})){
+    if(requiresRawManifest(checked.current.identity.version))throw new Error('Complete raw generation manifest is missing.');
+    return null; // Original physical/inline releases.
+  }
+  if(regular(filename).size>=RAW_MANIFEST_LIMIT)throw new Error('Raw generation inventory exceeds its existing bound.');
+  const bytes=readFileSync(filename),manifest=readRawManifestBytes(bytes,checked.current.identity);
+  const count=checked.evidence.verification.sourceDownloads;
+  if(!positive(count)||manifest.files.length!==count)throw new Error('Raw generation cardinality differs from the complete verified producer.');
+  if(!same(binding(options),checked.current))throw new Error('Source changed during raw generation handoff.');
+  return rawManifestEntries(manifest).map(entry=>({url:entry.path,sourcePath:entry.sourcePath,bytes:entry.bytes,sha256:'sha256:'+entry.sha256}));
 }
 export async function createWebBuildArtifact(options:Options & {webDirectory:string;buildLog:string;output:string}) {
   const expected=binding(options),evidence=buildEvidence(options.buildLog,expected),web=directory(options.webDirectory),output=outputPath(options.root,options.output);

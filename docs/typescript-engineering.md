@@ -22,8 +22,8 @@ checkPaths:
   - scripts/engineering/**
   - .github/workflows/**
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: d86f65712009d646d8a17f075143efd9c51d2df3
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate."
+lastReviewedCommit: 6816db2f3609fe80e63bc86e6a714dd95b7c859f
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -256,6 +256,13 @@ succeed and rejects unexpected skips, missing jobs and failed jobs. This include
 both `web-build` and `documentation` in full and data lanes; transfer or sealing
 failure cannot be hidden behind a successful web render. Local
 `npm run validate`, `npm test` and `all`/`root` remain complete entrypoints.
+
+The documentation worker packages a verified outside-root web artifact from a
+fresh checkout, not from producer-private generation directories. Its explicit
+`--web-build-handoff` input binds the source, invocation, complete successful
+build/tree and raw download cardinality before sealing checks every source byte.
+Missing, changed or foreign producer evidence fails closed; legacy non-CAS and
+ordinary same-checkout generation-report verification remain supported.
 
 The full test-shard jobs, web build and documentation sealing each have a
 120-minute GitHub Actions job timeout. This limit applies independently to each job; dependency

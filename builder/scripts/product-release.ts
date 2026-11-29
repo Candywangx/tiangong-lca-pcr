@@ -29,7 +29,9 @@ export interface ArchiveReadOptions {
   onFileChunk?: (entry: ArchiveEntry, chunk: Uint8Array) => unknown | Promise<unknown>;
   onFileEnd?: (entry: ArchiveFile) => unknown | Promise<unknown>;
 }
-type ProductBuildOptions = { webDir?: string; getNpmVersion?: (root: string) => string } & Pick<NonNullable<Parameters<typeof buildPackageArtifact>[3]>, "builders" | "pack">;
+type ProductBuildOptions = { webDir?: string; getNpmVersion?: (root: string) => string;
+  webBuildHandoff?: {planDirectory:string;input:string}
+} & Pick<NonNullable<Parameters<typeof buildPackageArtifact>[3]>, "builders" | "pack">;
 function completeEntry(entry: ArchiveEntry): asserts entry is ArchiveFile {
   if (typeof entry.sha256 !== "string") throw new Error("Archive entry has no completed content hash.");
 }
@@ -302,7 +304,7 @@ async function fileProof(file: string, filename = path.basename(file)): Promise<
   return { filename, bytes, sha256: hash.digest("hex") };
 }
 
-export async function buildProductRelease(root: string, tag: string, output: string, { webDir, builders = {}, pack = null, getNpmVersion = npmVersion }: ProductBuildOptions = {}): Promise<ProductManifest> {
+export async function buildProductRelease(root: string, tag: string, output: string, { webDir, webBuildHandoff, builders = {}, pack = null, getNpmVersion = npmVersion }: ProductBuildOptions = {}): Promise<ProductManifest> {
   root = realpathSync(root);
   const spec = productReleaseSpec(tag), config = readProductVersion(root), identity = readProductIdentity(root);
   if (identity.tag !== tag) throw new Error("Product build tag/version mismatch.");
@@ -319,8 +321,14 @@ export async function buildProductRelease(root: string, tag: string, output: str
   writePrebuiltConfig({ root, webDir });
   const probes = createWebProbes({ webDir, requireAliases: requiresStaticRouteAliases(identity.version) });
   identicalIdentity(probes.identity, identity);
+  // Only the explicit split-job path consumes authenticated producer evidence.
+  // Ordinary local builds retain their independent complete generation report.
+  const handedDownloads=webBuildHandoff
+    ? await (await import('./product-web-build-artifact.ts')).verifiedRawDownloadInventory({root,...webBuildHandoff,webDirectory:webDir})
+    : null;
   if(probes.rawManifest){
-    const reportValue:unknown=JSON.parse(readFileSync(path.join(root,'packages/pcr-docs/.generated/report.json'),'utf8'));
+    const reportValue:unknown=webBuildHandoff?{sourceCommit:identity.sourceCommit,downloads:handedDownloads}
+      :JSON.parse(readFileSync(path.join(root,'packages/pcr-docs/.generated/report.json'),'utf8'));
     if(!isRecord(reportValue)||reportValue.sourceCommit!==identity.sourceCommit||!Array.isArray(reportValue.downloads)||!reportValue.downloads.every((row:unknown)=>isRecord(row)&&typeof row.url==='string'&&typeof row.sourcePath==='string'&&typeof row.sha256==='string'&&typeof row.bytes==='number'&&Number.isSafeInteger(row.bytes)&&row.bytes>=0))throw new Error('Raw sealing requires its complete same-source download inventory.');
     verifyRawManifestSources(root,readRawManifestBytes(readFileSync(path.join(webDir,RAW_MANIFEST_FILE)),identity),identity,reportValue.downloads as RawSourceDownload[]);probes.rawClosure=createRawSourceClosure(root,identity);
   }
@@ -537,7 +545,8 @@ async function main() {
   if (command === "detect" && !args.length) { const release = detectProductRelease(root, text(process.env.BASE_REF, "BASE_REF"), text(process.env.HEAD_REF, "HEAD_REF")); emit({ any_changed: release !== null, release }); }
   else if (command === "identity" && !args.length) emit(readProductIdentity(root));
   else if (command === "context" && args.length === 1) emit(productReleaseContext(root, text(args[0], "command argument"), process.env));
-  else if (command === "build" && args.length === 3) emit(await buildProductRelease(root, text(args[0], "command argument"), text(args[1], "output path"), { webDir: text(args[2], "web path") }));
+  else if (command === "build" && (args.length === 3 || args.length === 6 && args[3]==='--web-build-handoff')) emit(await buildProductRelease(root, text(args[0], "command argument"), text(args[1], "output path"), { webDir: text(args[2], "web path"),
+    ...(args.length===6?{webBuildHandoff:{planDirectory:text(args[4],"plan directory"),input:text(args[5],"web build artifact")}}:{}) }));
   else if (command === "verify" && args.length === 1) emit(await verifyProductArtifacts(text(args[0], "command argument")));
   else if (command === "tag" && args.length === 1) emit(await bootstrapProductTag(root, text(args[0], "command argument"), process.env));
   else if (command === "tag" && !args.length) {
@@ -548,6 +557,6 @@ async function main() {
     const release = detectProductRelease(root, text(process.env.BASE_REF, "BASE_REF"), head);
     if (release) await tagAndDispatchProduct(release, head, githubRequest);
   }
-  else throw new Error("Usage: product-release.ts identity | detect | tag [explicit-v-tag] | context <tag> | build <tag> <new-output-directory> <verified-web-directory> | verify <artifact-directory>");
+  else throw new Error("Usage: product-release.ts identity | detect | tag [explicit-v-tag] | context <tag> | build <tag> <new-output-directory> <verified-web-directory> [--web-build-handoff <plan-directory> <artifact-directory>] | verify <artifact-directory>");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; });
