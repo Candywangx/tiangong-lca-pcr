@@ -23,12 +23,13 @@ export function writeRawBinding(root:string,bytes:Uint8Array,proof:WebProbe,iden
  try{writeFileSync(stage,JSON.stringify(binding)+'\n',{flag:'wx',mode:0o644});renameSync(stage,target);}finally{rmSync(stage,{force:true});}
  return binding;
 }
-export interface QualificationBlobStore {readonly manifestSha256:string;readonly files:number;readonly objects:number;read(path:string):Uint8Array|undefined}
+export interface QualificationBlobStore {readonly manifestSha256:string;readonly files:number;readonly objects:number;read(path:string):Uint8Array|undefined;get(key:string,options:{type:'arrayBuffer';consistency:'strong'}):Promise<ArrayBuffer|null>}
 /** Explicit test-only source-backed external store. It never writes into the export. */
 export function createQualificationBlobStore(root:string,manifestBytes:Uint8Array,proof:WebProbe,identity:ProductIdentity):QualificationBlobStore{
  const manifest=authenticateRawManifest(manifestBytes,proof,identity);
  const source=readProductIdentity(root,{requireClean:false});if((["schema","version","tag","sourceCommit","sourceFingerprint"] as const).some(key=>source[key]!==identity[key]))throw new Error("Qualification source snapshot differs from sealed product.");
  verifyRawManifestSources(root,manifest,identity);root=realpathSync(root);
+ const encoded=new Uint8Array(manifestBytes),manifestDigest=digest(encoded);
  const objects=new Map<string,Buffer>(),paths=new Map<string,string>();
  for(const entry of rawManifestEntries(manifest)){
   let file=root;for(const part of entry.sourcePath.split('/')){file=path.join(file,part);if(lstatSync(file).isSymbolicLink())throw new Error('Blob qualification sources must not contain symlinks.');}
@@ -37,7 +38,7 @@ export function createQualificationBlobStore(root:string,manifestBytes:Uint8Arra
   if(bytes.length!==entry.bytes||digest(bytes)!=='sha256:'+entry.sha256)throw new Error('Blob qualification source hash differs.');
   const existing=objects.get(entry.sha256);if(existing&&!existing.equals(bytes))throw new Error('Blob qualification digest collision.');objects.set(entry.sha256,bytes);paths.set(entry.path,entry.sha256);
  }
- return Object.freeze({manifestSha256:digest(manifestBytes),files:paths.size,objects:objects.size,read(key:string){const sha=paths.get(key),bytes=sha===undefined?undefined:objects.get(sha);return bytes===undefined?undefined:new Uint8Array(bytes);}});
+ return Object.freeze({manifestSha256:manifestDigest,files:paths.size,objects:objects.size,read(key:string){const sha=paths.get(key),bytes=sha===undefined?undefined:objects.get(sha);return bytes===undefined?undefined:new Uint8Array(bytes);},async get(key:string,options:{type:'arrayBuffer';consistency:'strong'}){if(options.type!=='arrayBuffer'||options.consistency!=='strong')throw new Error('Qualification Blob reads require explicit strong byte semantics.');const bytes=key==='manifests/sha256/'+manifestDigest.slice(7)?encoded:key.startsWith('objects/sha256/')?objects.get(key.slice('objects/sha256/'.length)):undefined;return bytes===undefined?null:new Uint8Array(bytes).buffer;}});
 }
 export const RAW_SOURCE_PATHS=['cloud-functions/generated/raw/[[default]].ts','packages/pcr-docs/lib/raw-blob-route.ts','packages/pcr-docs/lib/raw-manifest.ts','package.json','package-lock.json'] as const;
 export interface RawSourceClosure {schemaVersion:1;sourceCommit:string;files:WebProbe[]}

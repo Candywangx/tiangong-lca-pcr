@@ -1,3 +1,4 @@
+import {createRawDownloadHandler} from '../../packages/pcr-docs/lib/raw-blob-route.ts';
 import {RAW_MANIFEST_FILE,readRawManifestBytes,rawManifestEntries,type RawManifest} from '../../packages/pcr-docs/lib/raw-manifest.ts';
 import {createQualificationBlobStore,type QualificationBlobStore} from '../../builder/scripts/product-raw.ts';
 import {assertProductIdentity} from '../../builder/scripts/product-identity.ts';
@@ -104,18 +105,17 @@ export async function withSiteExportServer<T>(root:string,callback:(origin:strin
  const rawManifest=existsSync(path.join(canonical,RAW_MANIFEST_FILE))?readRawManifestBytes(readRegular(canonical,RAW_MANIFEST_FILE),assertProductIdentity(readIdentityJson(canonical,'generated/product-release.json'))):undefined;
  const rawRows=new Map(rawManifest?rawManifestEntries(rawManifest).map(entry=>[entry.path,entry]):[]);
  if(rawManifest&&(!rawBlobStore||rawBlobStore.manifestSha256!=='sha256:'+hash(readRegular(canonical,RAW_MANIFEST_FILE))||rawBlobStore.files!==rawRows.size))failure('SITE_EXPORT_INPUT','Blob CAS qualification requires an explicit authenticated external store.');
+ const rawHandler=rawManifest&&rawBlobStore?createRawDownloadHandler({schemaVersion:1,sourceCommit:rawManifest.identity.sourceCommit,version:rawManifest.identity.version,sha256:rawBlobStore.manifestSha256,bytes:readRegular(canonical,RAW_MANIFEST_FILE).length},rawBlobStore):undefined;
  const providerMiddleware=providerRuntime?.schemaVersion===4
   ?await createInlineProviderMiddleware(providerRuntime,readIdentityJson(canonical,NAVIGATION_INLINE_FILE))
   :createProviderMiddleware(providerRuntime!==undefined&&Object.hasOwn(providerRuntime,'navigationBinding')?readIdentityJson(canonical,NAVIGATION_BINDING_FILE):undefined);
  const server=createServer(async(request,response)=>{try{
   const raw=(request.url??'/').split('?')[0]!;const decoded=decodeURIComponent(raw);
   if(!decoded.startsWith('/')||decoded.includes('\\')||decoded.includes('\0')||decoded.split('/').some(segment=>segment==='.'||segment==='..')||/%(?:2f|5c)/iu.test(raw)){response.writeHead(403);response.end('Forbidden');return;}
-  if(rawManifest&&decoded.startsWith('/generated/raw/')){
-   const entry=rawRows.get(raw),bytes=entry&&rawBlobStore?.read(entry.path);
-   if(!entry||!bytes){response.writeHead(404);response.end();return;}
-   if(bytes.byteLength!==entry.bytes||hash(Buffer.from(bytes))!==entry.sha256)throw new Error('Qualification Blob bytes differ from manifest.');
-   const headers={'content-type':entry.mediaType,'content-length':bytes.byteLength,'content-disposition':'attachment; filename="'+path.posix.basename(entry.sourcePath)+'"','cache-control':'public, max-age=0, must-revalidate','x-content-type-options':'nosniff','x-robots-tag':'noindex','etag':'"sha256:'+entry.sha256+'"'};
-   response.writeHead(200,headers);response.end(request.method==='HEAD'?undefined:bytes);return;
+  if(rawHandler&&decoded.startsWith('/generated/raw/')){
+   const address=server.address();assert.ok(address&&typeof address==='object');const headers=new Headers();for(const [name,value]of Object.entries(request.headers))if(value!==undefined)headers.set(name,Array.isArray(value)?value.join(','):value);
+   const handled=await rawHandler(new Request(new URL(request.url??'/',`http://127.0.0.1:${address.port}`),{method:request.method??'GET',headers}));
+   response.writeHead(handled.status,Object.fromEntries(handled.headers));response.end(request.method==='HEAD'?undefined:Buffer.from(await handled.arrayBuffer()));return;
   }
   let providerPath:string|undefined,passed=false;
   if(providerRuntime){const address=server.address();assert.ok(address&&typeof address==='object');const headers=new Headers();for(const [name,value] of Object.entries(request.headers))if(value!==undefined)headers.set(name,Array.isArray(value)?value.join(','):value);
@@ -569,7 +569,7 @@ export async function qualifySiteBrowser(options:SiteBrowserOptions){
  let rawBlobStore:QualificationBlobStore|undefined;
  try {
  rawBlobStore=options.rawBlobStore??(exported.rawManifest&&options.sourceRoot?createQualificationBlobStore(options.sourceRoot,readRegular(exported.root,RAW_MANIFEST_FILE),{path:'/'+RAW_MANIFEST_FILE,bytes:readRegular(exported.root,RAW_MANIFEST_FILE).length,sha256:'sha256:'+hash(readRegular(exported.root,RAW_MANIFEST_FILE))},assertProductIdentity(readIdentityJson(exported.root,'generated/product-release.json'))):undefined);
- Object.assign(receipt,{rawCas:exported.rawManifest?{manifestSha256:rawBlobStore?.manifestSha256,files:rawBlobStore?.files,objects:rawBlobStore?.objects,staticRawFiles:0,store:'explicit-external-in-memory'}:null});
+ Object.assign(receipt,{rawCas:exported.rawManifest?{manifestSha256:rawBlobStore?.manifestSha256,files:rawBlobStore?.files,objects:rawBlobStore?.objects,staticRawFiles:0,store:'explicit-external-in-memory-same-production-handler'}:null});
 const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSamples=samples.inline;receipt.nativeDownloadNames=nativeSamples.map(item=>item.name);receipt.inlineDownloadNames=inlineSamples.map(item=>item.name);receipt.inlineManifestAvailable=inlineSamples.some(item=>item.name==='manifest.yaml');requireNativeSamples(nativeSamples);await withSiteExportServer(exported.root,async origin=>{
   const boundSource=exported.source.sourceCommit;assert.ok(typeof boundSource==='string');const boundProvider=verifyProviderRuntimeExport(exported.root,boundSource);
   if(boundProvider!==undefined&&Object.hasOwn(boundProvider,'navigationBinding')){

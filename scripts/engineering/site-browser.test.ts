@@ -262,7 +262,7 @@ test('CAS server requires an explicit bound external store and leaves archive or
   const raw=Buffer.from('exact original\r\n中文'),rawPath='/generated/raw/library/pcrs/a/b/c/pcr.en-US.md',sha=createHash('sha256').update(raw).digest('hex');
   const manifest=rawManifestBytes({schemaVersion:1,identity,files:[[rawPath,raw.length,sha,'text/markdown;charset=utf-8']]});
   f.put('generated/raw-manifest.json',Buffer.from(manifest).toString('utf8'));
-  const store={manifestSha256:'sha256:'+createHash('sha256').update(manifest).digest('hex'),files:1,objects:1,read(key:string){return key===rawPath?new Uint8Array(raw):undefined;}};
+  const store={manifestSha256:'sha256:'+createHash('sha256').update(manifest).digest('hex'),files:1,objects:1,read(key:string){return key===rawPath?new Uint8Array(raw):undefined;},async get(key:string){return key==='manifests/sha256/'+createHash('sha256').update(manifest).digest('hex')?new Uint8Array(manifest).buffer:key==='objects/sha256/'+sha?new Uint8Array(raw).buffer:null;}};
   await assert.rejects(withSiteExportServer(f.root,async()=>{}),/explicit authenticated external store/);
   await withSiteExportServer(f.root,async origin=>{
    const response=await fetch(origin+rawPath);assert.equal(response.status,200);assert.match(response.headers.get('content-disposition')??'',/^attachment/);assert.deepEqual(Buffer.from(await response.arrayBuffer()),raw);
