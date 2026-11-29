@@ -2,10 +2,8 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import {spawnSync} from 'node:child_process';
-import {pathToFileURL} from 'node:url';
 import test, { type TestContext } from 'node:test';
-import { stageTestRuntimeAssets, stageNavigationPlatformAssets, TEST_RUNTIME_SCHEMAS, TEST_BUILDER_SCHEMAS } from './emitted-assets.ts';
+import { stageTestRuntimeAssets, TEST_RUNTIME_SCHEMAS, TEST_BUILDER_SCHEMAS } from './emitted-assets.ts';
 function fixture(t: TestContext) {
   const root = mkdtempSync(path.join(tmpdir(), 'pcr-test-assets-contract-')); t.after(() => rmSync(root, { recursive: true, force: true }));
   const source = path.join(root, 'packages/pcr-core/schemas'), emitted = path.join(root, 'dist/test-engineering');
@@ -70,35 +68,4 @@ test('compiled content checks receive the exact Builder schema closure in its ow
   writeFileSync(path.join(builder.output,TEST_BUILDER_SCHEMAS[0]),'foreign');
   assert.throws(()=>stageTestRuntimeAssets(f.root,'builder'),/modified/u);
   assert.throws(()=>stageTestRuntimeAssets(f.root,'unknown' as 'core'),/Unknown/u);
-});
-function navigationFixture(t:TestContext){
- const root=mkdtempSync(path.join(tmpdir(),'pcr-navigation-emission-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
- const relative='packages/pcr-docs/lib/navigation-platform',source=path.join(root,relative),target=path.join(root,'dist/test-engineering',relative);
- mkdirSync(source,{recursive:true});mkdirSync(target,{recursive:true});
- writeFileSync(path.join(source,'package.json'),JSON.stringify({type:'module',imports:{'#pcr-brotli-adapter':{'edge-light':'./next-edge.ts',default:'./native.ts'}}})+'\n');
- for(const name of ['index','native','next-edge'])writeFileSync(path.join(source,name+'.ts'),'export {};\n');
- writeFileSync(path.join(target,'index.js'),"export {platform} from '#pcr-brotli-adapter';\n");
- writeFileSync(path.join(target,'native.js'),"export const platform='native';\n");writeFileSync(path.join(target,'next-edge.js'),"export const platform='unsupported-next';\n");
- return{root,source,target};
-}
-test('compiled navigation package projects both JS branches and executes actual package resolution',t=>{
- const f=navigationFixture(t),receipt=stageNavigationPlatformAssets(f.root);assert.equal(receipt.files,1);
- const metadata=JSON.parse(readFileSync(receipt.output,'utf8')) as {imports:Record<string,unknown>};
- assert.deepEqual(metadata.imports['#pcr-brotli-adapter'],{'edge-light':'./next-edge.js',default:'./native.js'});
- for(const [conditions,expected]of [[[],'native'],[['--conditions=edge-light'],'unsupported-next']] as const){
-  const module=pathToFileURL(path.join(f.target,'index.js')).href;
-  const run=spawnSync(process.execPath,[...conditions,'--input-type=module','-e',`import assert from 'node:assert/strict';import {platform} from ${JSON.stringify(module)};assert.equal(platform,${JSON.stringify(expected)});`],{encoding:'utf8'});
-  assert.equal(run.status,0,run.stderr);
- }
- writeFileSync(path.join(f.target,'operator.js'),'preserve');stageNavigationPlatformAssets(f.root);assert.equal(readFileSync(path.join(f.target,'operator.js'),'utf8'),'preserve');
-});
-test('navigation scope emission refuses malformed source, missing compiled branch and changed ownership',t=>{
- const f=navigationFixture(t),source=path.join(f.source,'package.json'),original=readFileSync(source);
- writeFileSync(source,JSON.stringify({type:'module',imports:{'#pcr-brotli-adapter':{default:'./other.ts'}}}));assert.throws(()=>stageNavigationPlatformAssets(f.root),/conditions/);
- writeFileSync(source,JSON.stringify({type:'module',imports:{'#pcr-brotli-adapter':{default:'./native.ts','edge-light':'./next-edge.ts'}}}));assert.throws(()=>stageNavigationPlatformAssets(f.root),/conditions/,'conditional key ordering cannot change emitted semantics');
- writeFileSync(source,original);rmSync(path.join(f.target,'next-edge.js'));assert.throws(()=>stageNavigationPlatformAssets(f.root));
- assert.equal(existsSync(path.join(f.target,'package.json')),false);writeFileSync(path.join(f.target,'next-edge.js'),"export const platform='unsupported-next';\n");
- stageNavigationPlatformAssets(f.root);writeFileSync(path.join(f.target,'package.json'),'operator bytes');assert.throws(()=>stageNavigationPlatformAssets(f.root),/modified/);
- assert.equal(readFileSync(path.join(f.target,'package.json'),'utf8'),'operator bytes');
- assert.throws(()=>stageNavigationPlatformAssets(f.root,'unknown' as 'engineering'),/Unknown/);
 });

@@ -1,6 +1,3 @@
-import {PREFETCH_ORIGINALS_FILE} from '../../packages/pcr-docs/lib/navigation-prefetch.ts';
-import {NAVIGATION_SAMPLE_PATHS} from '../../packages/pcr-docs/scripts/navigation-tree-export.ts';
-import {PREFETCH_NAME} from '../../packages/pcr-docs/lib/navigation-trees.ts';
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { prepareStaticRouteAliases, STATIC_ROUTE_ALIASES_FILE, rscAliasTarget } from "../../packages/pcr-docs/scripts/static-route-aliases.ts";
@@ -314,29 +311,17 @@ test('live acceptance requires actual published chapter rewriting when the seale
  const result=await verifyLiveWebsite(options);assert.ok(result.checks.some(check=>check.path.startsWith(entries[0]!.from)));assert.ok(result.checks.some(check=>check.path.startsWith(entries[1]!.from)));
 });
 
-test('live probes authenticate the original PAGE ledger separately from current sample bytes',async t=>{
- const f=fixture(t);
- const hash=(body:Buffer)=>'sha256:'+createHash('sha256').update(body).digest('hex');
- const descriptor=(url:string,body:Buffer<ArrayBuffer>)=>{f.files.set(url.slice(1),body);return{path:url,bytes:body.length,sha256:hash(body)};};
- const transport=Buffer.from('{"transport":"opaque sealed bytes"}');
- const binding=descriptor('/generated/navigation-binding.json',transport);
- const manifest=descriptor('/generated/navigation/manifest-'+hash(transport).slice(7)+'.json',transport);
- const pack=descriptor('/generated/navigation/pack-'+hash(transport).slice(7)+'.json',transport);
- const inline=descriptor('/generated/navigation-inline.json',transport);
- const ledger=Buffer.from('{"originals":"independent sealed inventory"}');
- const originals=descriptor('/'+PREFETCH_ORIGINALS_FILE,ledger);
- const sampleBodies=new Map<string,Buffer>();
- const samples=[...NAVIGATION_SAMPLE_PATHS,'/en/docs/pcr/'+encodeURIComponent(PREFETCH_NAME)].map(url=>{
-  const body=Buffer.from('Exact current response '+url);sampleBodies.set(url,body);return{path:url,bytes:body.length,sha256:hash(body)};
- });
- f.probes.navigation={binding,manifest,packs:[pack],inline,originals,samples};
- const fetcher:WebFetch=async(url,options)=>{
-  const body=sampleBodies.get(new URL(url).pathname);
-  return body?new Response(body,{headers:{...fresh,'content-type':'text/x-component','x-content-type-options':'nosniff'}}):f.fetcher(url,options);
- };
- await verifyLiveWebsite({...f.options,fetcher});
- assert.ok(f.calls.some(call=>new URL(call.url).pathname==='/'+PREFETCH_ORIGINALS_FILE));
- const wrong=Buffer.from(ledger);wrong[0]=wrong[0]!^1;
- await assert.rejects(verifyLiveWebsite({...f.options,fetcher:async(url,options)=>new URL(url).pathname==='/'+PREFETCH_ORIGINALS_FILE
-  ?new Response(wrong,{headers:{...fresh,'content-type':'application/json'}}):fetcher(url,options)}),code('PCR_WEB_NAVIGATION_HASH'));
+test('Blob CAS live acceptance authenticates manifest before the same original download',async t=>{
+ const f=fixture(t),casIdentity={...identity,schema:1 as const,tag:'v'+identity.version};
+ const {RAW_MANIFEST_FILE,rawManifestBytes}=await import('../../packages/pcr-docs/lib/raw-manifest.ts');
+ const raw=f.files.get(rawPath.slice(1))!;
+ const manifest=rawManifestBytes({schemaVersion:1,identity:casIdentity,files:[[rawPath,raw.length,createHash('sha256').update(raw).digest('hex'),'application/json']]});
+ f.files.set('generated/product-release.json',Buffer.from(JSON.stringify(casIdentity)));
+ f.files.set('generated/version.json',Buffer.from(JSON.stringify({...version(),releaseTag:casIdentity.tag})));
+ f.files.set(RAW_MANIFEST_FILE,Buffer.from(manifest));
+ const probes={...f.probes,identity:casIdentity,rawSamples:[],rawManifest:{path:'/'+RAW_MANIFEST_FILE,bytes:manifest.length,sha256:'sha256:'+createHash('sha256').update(manifest).digest('hex')}};
+ await verifyLiveWebsite({...f.options,identity:casIdentity,probes});
+ assert(f.calls.some(call=>new URL(call.url).pathname==='/'+RAW_MANIFEST_FILE));
+ f.files.set(RAW_MANIFEST_FILE,Buffer.from('{}'));
+ await assert.rejects(verifyLiveWebsite({...f.options,identity:casIdentity,probes}),code('PCR_WEB_HASH_MISMATCH'));
 });

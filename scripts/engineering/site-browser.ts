@@ -1,3 +1,6 @@
+import {RAW_MANIFEST_FILE,readRawManifestBytes,rawManifestEntries,type RawManifest} from '../../packages/pcr-docs/lib/raw-manifest.ts';
+import {createQualificationBlobStore,type QualificationBlobStore} from '../../builder/scripts/product-raw.ts';
+import {assertProductIdentity} from '../../builder/scripts/product-identity.ts';
 import {NAVIGATION_INLINE_FILE} from '../../packages/pcr-docs/lib/navigation-trees.ts';
 import {createProviderMiddleware,createInlineProviderMiddleware} from '../../middleware.ts';
 import {NAVIGATION_BINDING_FILE,PREFETCH_NAME,prefetchRequestPath} from '../../packages/pcr-docs/lib/navigation-trees.ts';
@@ -26,10 +29,10 @@ export class SiteBrowserError extends Error {
 }
 const QUALIFIED_PLAYWRIGHT_VERSION = '1.65.1';
 export const SITE_BROWSER_ENGINES = ['chromium','firefox','webkit'] as const;
-export interface SiteBrowserOptions {root:string;report:string;engines?:readonly SiteBrowserEngine[]}
+export interface SiteBrowserOptions {root:string;report:string;engines?:readonly SiteBrowserEngine[];rawBlobStore?:QualificationBlobStore;sourceRoot?:string}
 export interface ExportFile {path:string;bytes:number;sha256:string}
 export interface SiteRoute {kind:'home'|'catalog'|'pcr'|'module'|'history'|'guide';locale:'en'|'zh'|'default';path:string}
-export interface SiteExport {root:string;files:ExportFile[];treeSha256:string;bytes:number;source:Record<string,unknown>;routes:SiteRoute[];availability:{locale:string;kind:string;present:boolean}[];staticRouteAliases?:ReturnType<typeof verifyStaticRouteAliases>|undefined}
+export interface SiteExport {root:string;files:ExportFile[];treeSha256:string;bytes:number;source:Record<string,unknown>;routes:SiteRoute[];rawManifest?:RawManifest;availability:{locale:string;kind:string;present:boolean}[];staticRouteAliases?:ReturnType<typeof verifyStaticRouteAliases>|undefined}
 function object(value:unknown):value is Record<string,unknown>{return typeof value==='object'&&value!==null&&!Array.isArray(value);}
 function failure(code:string,message:string):never {throw new SiteBrowserError(code,message);}
 function contained(root:string,file:string){const rel=path.relative(root,file);return rel!==''&&!rel.startsWith('..'+path.sep)&&rel!=='..'&&!path.isAbsolute(rel);}
@@ -48,10 +51,10 @@ export function parseSiteBrowserEngine(value:string):SiteBrowserEngine {
 export function parseSiteBrowserArguments(args:readonly string[]):SiteBrowserOptions|'help' {
  if(args.length===1&&args[0]==='--help')return 'help';
  const values:Record<string,string>={};
- for(let i=0;i<args.length;i+=2){const key=args[i],value=args[i+1];if((key!=='--root'&&key!=='--report'&&key!=='--engine')||!value||value.startsWith('--')||values[key]!==undefined)failure('SITE_BROWSER_ARGUMENT','Expected --root <existing export>, --report <new evidence directory>, and optional --engine <chromium|firefox|webkit>.');values[key]=value;}
+ for(let i=0;i<args.length;i+=2){const key=args[i],value=args[i+1];if((key!=='--root'&&key!=='--report'&&key!=='--engine'&&key!=='--source-root')||!value||value.startsWith('--')||values[key]!==undefined)failure('SITE_BROWSER_ARGUMENT','Expected --root <existing export>, --report <new evidence directory>, and optional --engine <chromium|firefox|webkit> and --source-root <same-source checkout>.');values[key]=value;}
  if(!values['--root']||!values['--report'])failure('SITE_BROWSER_ARGUMENT','Both --root and --report are required.');
  const engines=values['--engine']?[parseSiteBrowserEngine(values['--engine'])]:undefined;
- return {root:path.resolve(values['--root']),report:path.resolve(values['--report']),...(engines?{engines}:{})};
+ return {root:path.resolve(values['--root']),report:path.resolve(values['--report']),...(engines?{engines}:{}),...(values['--source-root']?{sourceRoot:path.resolve(values['--source-root'])}:{})};
 }
 export function inspectSiteExport(input:string):SiteExport {
  const root=path.resolve(input);if(!existsSync(root)||lstatSync(root).isSymbolicLink()||!lstatSync(root).isDirectory())failure('SITE_EXPORT_INPUT','Root must be an existing export directory.');
@@ -64,6 +67,8 @@ export function inspectSiteExport(input:string):SiteExport {
  if(!object(source)||typeof source.sourceCommit!=='string'||! /^[a-f0-9]{40,64}$/u.test(source.sourceCommit)||typeof source.sourceFingerprint!=='string'||!/^sha256:[a-f0-9]{64}$/u.test(source.sourceFingerprint))failure('SITE_EXPORT_IDENTITY','Version metadata must bind sourceCommit and sourceFingerprint.');
  const release=readIdentityJson(canonical,'generated/product-release.json');
  if(!object(release)||release.sourceCommit!==source.sourceCommit||release.sourceFingerprint!==source.sourceFingerprint)failure('SITE_EXPORT_IDENTITY','Version and product identity disagree.');
+ const rawManifest=fileSet.has(RAW_MANIFEST_FILE)?readRawManifestBytes(readRegular(canonical,RAW_MANIFEST_FILE),assertProductIdentity(release)):undefined;
+ if(rawManifest&&files.some(file=>file.path.startsWith('generated/raw/')))failure('SITE_EXPORT_INPUT','Blob CAS export must contain zero static raw originals.');
  const routes:SiteRoute[]=[{kind:'home',locale:'default',path:'/'}],availability:SiteExport['availability']=[];
  for(const locale of ['en','zh'] as const){routes.push({kind:'guide',locale,path:gettingStartedGuide(locale).url},{kind:'home',locale,path:`/${locale}/`},{kind:'catalog',locale,path:`/${locale}/docs/pcr/`});
   const candidates=files.filter(file=>file.path.startsWith(`${locale}/docs/pcr/`)&&file.path.endsWith('/index.html')&&file.path.split('/').length===7).sort((a,b)=>b.bytes-a.bytes||a.path.localeCompare(b.path,'en'));
@@ -72,7 +77,7 @@ export function inspectSiteExport(input:string):SiteExport {
  }
  if(!availability.some(item=>item.kind==='module'&&item.present))failure('SITE_EXPORT_INPUT','No exported module page.');
  const staticRouteAliases=verifySiteExportAliases(canonical);
- return {staticRouteAliases,root:canonical,files,treeSha256:hash(files.map(file=>`${file.path}\0${file.bytes}\0${file.sha256}\n`).join('')),bytes:files.reduce((sum,file)=>sum+file.bytes,0),source,routes,availability};
+ return {staticRouteAliases,root:canonical,files,...(rawManifest?{rawManifest}:{}),treeSha256:hash(files.map(file=>`${file.path}\0${file.bytes}\0${file.sha256}\n`).join('')),bytes:files.reduce((sum,file)=>sum+file.bytes,0),source,routes,availability};
 }
 export function prepareSiteBrowserReport(report:string,root:string):string {
  const output=path.resolve(report),canonicalRoot=realpathSync(root);
@@ -91,17 +96,27 @@ export function verifySiteExportAliases(root:string):ReturnType<typeof verifySta
  if(object(release)&&typeof release.version==='string'&&/^(?:0\.[0-3]\.\d+|0\.4\.[0-8])$/u.test(release.version))return undefined;
  return failure('SITE_EXPORT_ALIASES','New exports require the source-bound static route alias manifest.');
 }
-export async function withSiteExportServer<T>(root:string,callback:(origin:string)=>Promise<T>):Promise<T> {
+export async function withSiteExportServer<T>(root:string,callback:(origin:string)=>Promise<T>,rawBlobStore?:QualificationBlobStore):Promise<T> {
  const canonical=realpathSync(root),aliases=new Map(verifySiteExportAliases(canonical)?.pairs.map(pair=>[pair.source,pair])??[]);
  const providerIdentity=readIdentityJson(canonical,'generated/version.json');assert.ok(object(providerIdentity)&&typeof providerIdentity.sourceCommit==='string');
  const providerRuntime=verifyProviderRuntimeExport(canonical,providerIdentity.sourceCommit);
  if(providerRuntime)verifyProviderRuntimeSource(providerRuntimeSourceRoot(import.meta.url),providerRuntime,providerIdentity.sourceCommit);
- const providerMiddleware=providerRuntime&&(providerRuntime.schemaVersion===4||providerRuntime.schemaVersion===5)
+ const rawManifest=existsSync(path.join(canonical,RAW_MANIFEST_FILE))?readRawManifestBytes(readRegular(canonical,RAW_MANIFEST_FILE),assertProductIdentity(readIdentityJson(canonical,'generated/product-release.json'))):undefined;
+ const rawRows=new Map(rawManifest?rawManifestEntries(rawManifest).map(entry=>[entry.path,entry]):[]);
+ if(rawManifest&&(!rawBlobStore||rawBlobStore.manifestSha256!=='sha256:'+hash(readRegular(canonical,RAW_MANIFEST_FILE))||rawBlobStore.files!==rawRows.size))failure('SITE_EXPORT_INPUT','Blob CAS qualification requires an explicit authenticated external store.');
+ const providerMiddleware=providerRuntime?.schemaVersion===4
   ?await createInlineProviderMiddleware(providerRuntime,readIdentityJson(canonical,NAVIGATION_INLINE_FILE))
   :createProviderMiddleware(providerRuntime!==undefined&&Object.hasOwn(providerRuntime,'navigationBinding')?readIdentityJson(canonical,NAVIGATION_BINDING_FILE):undefined);
  const server=createServer(async(request,response)=>{try{
   const raw=(request.url??'/').split('?')[0]!;const decoded=decodeURIComponent(raw);
   if(!decoded.startsWith('/')||decoded.includes('\\')||decoded.includes('\0')||decoded.split('/').some(segment=>segment==='.'||segment==='..')||/%(?:2f|5c)/iu.test(raw)){response.writeHead(403);response.end('Forbidden');return;}
+  if(rawManifest&&decoded.startsWith('/generated/raw/')){
+   const entry=rawRows.get(raw),bytes=entry&&rawBlobStore?.read(entry.path);
+   if(!entry||!bytes){response.writeHead(404);response.end();return;}
+   if(bytes.byteLength!==entry.bytes||hash(Buffer.from(bytes))!==entry.sha256)throw new Error('Qualification Blob bytes differ from manifest.');
+   const headers={'content-type':entry.mediaType,'content-length':bytes.byteLength,'content-disposition':'attachment; filename="'+path.posix.basename(entry.sourcePath)+'"','cache-control':'public, max-age=0, must-revalidate','x-content-type-options':'nosniff','x-robots-tag':'noindex','etag':'"sha256:'+entry.sha256+'"'};
+   response.writeHead(200,headers);response.end(request.method==='HEAD'?undefined:bytes);return;
+  }
   let providerPath:string|undefined,passed=false;
   if(providerRuntime){const address=server.address();assert.ok(address&&typeof address==='object');const headers=new Headers();for(const [name,value] of Object.entries(request.headers))if(value!==undefined)headers.set(name,Array.isArray(value)?value.join(','):value);
    const handled=await providerMiddleware({request:new Request(new URL(request.url??'/',`http://127.0.0.1:${address.port}`),{method:request.method??'GET',headers}),rewrite(target){providerPath=new URL(target).pathname;return new Response();},next(){passed=true;return new Response();}});
@@ -119,6 +134,7 @@ export interface InlineDownload {route:string;url:string;name:string;bytes:numbe
 export interface NativeDownload extends InlineDownload {transport:'inline'|'physical'}
 /** One bounded HTML scan keeps independent legacy-inline and representation-neutral maxima. */
 function scanDownloads(exported:SiteExport,includePhysical:boolean):{inline:InlineDownload[];native:NativeDownload[]} {
+ const rawEntries=new Map(exported.rawManifest?rawManifestEntries(exported.rawManifest).map(entry=>[entry.path,entry]):[]);
  const inline=new Map<string,InlineDownload>(),native=new Map<string,NativeDownload>(),files=new Map(exported.files.map(file=>[file.path,file])),checked=new Map<string,ExportFile>();
  for(const file of exported.files.filter(item=>item.path.startsWith('en/docs/pcr/')&&item.path.endsWith('/index.html'))){
   for(const [tag] of readRegular(exported.root,file.path).toString('utf8').matchAll(/<a\b[^>]*>/gu)){
@@ -137,7 +153,7 @@ function scanDownloads(exported:SiteExport,includePhysical:boolean):{inline:Inli
     assert.ok(url.startsWith('/generated/raw/library/pcrs/')&&!/[?#\\\0]/u.test(url)&&!/%(?:2f|5c)/iu.test(url),'Native download must name a physical original PCR file');
     const decoded=decodeURIComponent(url),parts=decoded.split('/');assert.ok(parts.length>=9&&parts.slice(1).every(part=>part!==''&&part!=='.'&&part!=='..'),'Unsafe original download path');
     assert.equal(path.posix.basename(decoded),name,'Native download filename differs from its physical file');
-    const key=decoded.slice(1);let emitted=checked.get(key);
+    const key=decoded.slice(1);const rawEntry=rawEntries.get(url);let emitted=rawEntry?{path:key,bytes:rawEntry.bytes,sha256:rawEntry.sha256}:checked.get(key);
     if(!emitted){emitted=files.get(key);assert.ok(emitted,'Native download target is absent from export');const bytes=readRegular(exported.root,key);assert.equal(bytes.length,emitted.bytes);assert.equal(hash(bytes),emitted.sha256);checked.set(key,emitted);}
     candidate={route,url,name:name!,bytes:emitted.bytes,sha256:emitted.sha256,transport:'physical'};
    }
@@ -550,7 +566,11 @@ export async function qualifySiteBrowser(options:SiteBrowserOptions){
  const nativeDownloads:({engine:string}&Awaited<ReturnType<typeof checkNativeDownload>>)[]=[];
  const inlineDownloads:({engine:string}&Awaited<ReturnType<typeof checkNativeDownload>>)[]=[],inlineManifestDownloads:typeof inlineDownloads=[];
  const receipt={schemaVersion:1,operation:'existing-export-browser-qualification',startedAt:new Date().toISOString(),engines:selectedEngines,source:exported.source,export:{root:exported.root,treeSha256:exported.treeSha256,files:exported.files.length,bytes:exported.bytes,unchangedAfterCheck:false},toolSha256:hash(readFileSync(fileURLToPath(import.meta.url))),routes:exported.routes,availability:exported.availability,playwrightVersion:metadata.version,staticRouteAliases:exported.staticRouteAliases,nativeDownloadNames:nativeSamples.map(item=>item.name),nativeDownloads,results,languagePreferences,chapterCompatibility,publishedChapterHttp,pagePrefetchHttp,inlineManifestAvailable:inlineSamples.some(item=>item.name==='manifest.yaml'),inlineManifestDownloads,inlineDownloadNames:inlineSamples.map(item=>item.name),inlineDownloads,status:'running',completedAt:'',failure:''};
- try {const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSamples=samples.inline;receipt.nativeDownloadNames=nativeSamples.map(item=>item.name);receipt.inlineDownloadNames=inlineSamples.map(item=>item.name);receipt.inlineManifestAvailable=inlineSamples.some(item=>item.name==='manifest.yaml');requireNativeSamples(nativeSamples);await withSiteExportServer(exported.root,async origin=>{
+ let rawBlobStore:QualificationBlobStore|undefined;
+ try {
+ rawBlobStore=options.rawBlobStore??(exported.rawManifest&&options.sourceRoot?createQualificationBlobStore(options.sourceRoot,readRegular(exported.root,RAW_MANIFEST_FILE),{path:'/'+RAW_MANIFEST_FILE,bytes:readRegular(exported.root,RAW_MANIFEST_FILE).length,sha256:'sha256:'+hash(readRegular(exported.root,RAW_MANIFEST_FILE))},assertProductIdentity(readIdentityJson(exported.root,'generated/product-release.json'))):undefined);
+ Object.assign(receipt,{rawCas:exported.rawManifest?{manifestSha256:rawBlobStore?.manifestSha256,files:rawBlobStore?.files,objects:rawBlobStore?.objects,staticRawFiles:0,store:'explicit-external-in-memory'}:null});
+const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSamples=samples.inline;receipt.nativeDownloadNames=nativeSamples.map(item=>item.name);receipt.inlineDownloadNames=inlineSamples.map(item=>item.name);receipt.inlineManifestAvailable=inlineSamples.some(item=>item.name==='manifest.yaml');requireNativeSamples(nativeSamples);await withSiteExportServer(exported.root,async origin=>{
   const boundSource=exported.source.sourceCommit;assert.ok(typeof boundSource==='string');const boundProvider=verifyProviderRuntimeExport(exported.root,boundSource);
   if(boundProvider!==undefined&&Object.hasOwn(boundProvider,'navigationBinding')){
    const navigation=verifyNavigationTrees(exported.root,boundSource,true)!;
@@ -578,8 +598,8 @@ export async function qualifySiteBrowser(options:SiteBrowserOptions){
    }}finally{await browser.close();}
   }
   if(boundProvider)assertPublishedCompatibilityCoverage(boundProvider,selectedEngines,chapterCompatibility);
- });const after=inspectSiteExport(exported.root);assert.equal(after.treeSha256,exported.treeSha256,'Export changed during browser qualification');receipt.export.unchangedAfterCheck=true;assert.equal(nativeDownloads.length,selectedEngines.length*3,'Selected engines must each verify all three native filenames');assert.ok(results.every(result=>!result.failure),`${results.filter(result=>result.failure).length} browser case(s) failed: ${results.find(result=>result.failure)?.failure}`);receipt.status='passed';return receipt;
+ },rawBlobStore);const after=inspectSiteExport(exported.root);assert.equal(after.treeSha256,exported.treeSha256,'Export changed during browser qualification');receipt.export.unchangedAfterCheck=true;assert.equal(nativeDownloads.length,selectedEngines.length*3,'Selected engines must each verify all three native filenames');assert.ok(results.every(result=>!result.failure),`${results.filter(result=>result.failure).length} browser case(s) failed: ${results.find(result=>result.failure)?.failure}`);receipt.status='passed';return receipt;
  }catch(error){receipt.status='failed';receipt.failure=message(error);throw error;}finally{receipt.completedAt=new Date().toISOString();writeFileSync(path.join(report,'report.json'),JSON.stringify(receipt,null,2)+'\n');}
 }
-export async function siteBrowserMain(args:readonly string[]){const options=parseSiteBrowserArguments(args);if(options==='help'){process.stdout.write('Usage: node scripts/engineering/site-browser.ts --root <existing export> --report <new evidence directory>\n');return;}const receipt=await qualifySiteBrowser(options);process.stdout.write(JSON.stringify({status:receipt.status,sourceCommit:receipt.source.sourceCommit,report:path.join(options.report,'report.json'),cases:receipt.results.length})+'\n');}
+export async function siteBrowserMain(args:readonly string[]){const options=parseSiteBrowserArguments(args);if(options==='help'){process.stdout.write('Usage: node scripts/engineering/site-browser.ts --root <existing export> --report <new evidence directory> [--source-root <same-source checkout>]\n');return;}const receipt=await qualifySiteBrowser(options);process.stdout.write(JSON.stringify({status:receipt.status,sourceCommit:receipt.source.sourceCommit,report:path.join(options.report,'report.json'),cases:receipt.results.length})+'\n');}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))siteBrowserMain(process.argv.slice(2)).catch((error:unknown)=>{process.stderr.write(JSON.stringify({code:error instanceof SiteBrowserError?error.code:'SITE_BROWSER_FAILED',message:message(error)})+'\n');process.exitCode=1;});
