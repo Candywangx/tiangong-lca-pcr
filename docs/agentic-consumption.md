@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-11-28
-lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
-lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
+lastReviewedAt: 2026-11-29
+lastReviewedCommit: 54ee11079da76071cc27e3481bd6b292d08b9a3b
+lastReviewedNote: "PCR #208 reviewed original PR #168: 45 scaffold upgrades, additive mappings, preserved Main methods and v4 navigation, bounded lossless inspector transport and current-source adjacent reading groups. Original logical search wires and old route/anchor identities are preserved. Final Main qualification remains required; no scientific approval."
 title: Agent-led PCR consumption and review
 docType: contract
 scope: repo
