@@ -380,13 +380,36 @@ Old deployments keep their own descriptors, and objects and manifests from
 earlier releases remain available for rollback. Object deletion is outside the
 release workflow.
 
-The production publisher reads `PCR_EDGEONE_BLOB_API_TOKEN` only during the
-protected `npm-release` job. The SDK requires a Makers API Token for external
-access to the explicitly bound production project. Keep the token out of website
-assets, function source, PR checks, logs and npm subprocesses. The serving Cloud
-Function uses the project's runtime credential. Storage, Blob operations,
-transfer and function invocations are metered separately. [Makers Blob](https://pages.edgeone.ai/document/blob-storage)
-and [plan limits](https://pages.edgeone.ai/document/billing-plan-comparison) describe the provider contract.
+GitHub calls the project-local writer on the existing `pcr.tiangong.earth` host
+with a short-lived OIDC token. The Cloud Function uses the production project's
+runtime credential. It verifies the GitHub signature, issuer, audience, immutable
+repository and owner IDs, `npm-release` environment, unified product tag, exact
+source SHA and protected publication workflow.
+
+Before staging, the job seals `release.json`, `build-proof.json`, the qualified
+artifacts and `raw-manifest.json` in the preparing GitHub Release. The authenticated
+origin independently binds the three metadata assets to the claimed tag and source.
+It fetches missing originals only from the corresponding public Git commit. Fresh
+batch receipts bind the original hashes to one Actions run and attempt. The manifest
+can be activated only after every batch has been strongly verified. An interrupted
+run can reuse existing immutable content. Candidate npm publication, the website
+pointer and stable channels remain behind the origin verification gate. Earlier
+deployments keep their own immutable manifest references.
+
+The first 0.4.15 release can initialize the existing project before its writer
+route is publicly deployed. Its operator stages the original sealed manifest
+through an authenticated project-linked runtime and signs the verified receipt
+locally. The protected environment variable `PCR_RAW_FIRST_RELEASE_AUTHORITY`
+binds the one-use public key to the exact new commit. The preparing release's
+`raw-bootstrap-<run>-<attempt>.json` must bind the qualified product bytes, complete
+object inventory, project, store, source and a verification time within six hours.
+This continuation accepts only the known preceding public 0.4.14 source. After
+deployment the actual same-host OIDC writer re-verifies all bytes and the
+manifest before either stable channel advances. Retire the local private key and
+protected public-key variable after the first stable release.
+Blob operations, transfer
+and function invocations are metered separately. [Makers Blob](https://pages.edgeone.ai/document/blob-storage)
+and [plan limits](https://pages.edgeone.ai/document/billing-plan-comparison) describe these charges.
 
 ### Product identity and immutable artifacts
 

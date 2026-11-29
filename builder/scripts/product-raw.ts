@@ -41,7 +41,7 @@ export function createQualificationBlobStore(root:string,manifestBytes:Uint8Arra
  }
  return Object.freeze({manifestSha256:manifestDigest,files:paths.size,objects:objects.size,lastModified,read(key:string){const sha=paths.get(key),bytes=sha===undefined?undefined:objects.get(sha);return bytes===undefined?undefined:new Uint8Array(bytes);},async get(key:string,options:{type:'arrayBuffer';consistency:'strong'}){if(options.type!=='arrayBuffer'||options.consistency!=='strong')throw new Error('Qualification Blob reads require explicit strong byte semantics.');const bytes=key==='manifests/sha256/'+manifestDigest.slice(7)?encoded:key.startsWith('objects/sha256/')?objects.get(key.slice('objects/sha256/'.length)):undefined;return bytes===undefined?null:new Uint8Array(bytes).buffer;}});
 }
-export const RAW_SOURCE_PATHS=['cloud-functions/generated/raw/[[default]].ts','packages/pcr-docs/lib/raw-blob-route.ts','packages/pcr-docs/lib/raw-manifest.ts','packages/pcr-docs/lib/raw-head.ts','packages/pcr-docs/scripts/raw-http-export.ts','package.json','package-lock.json'] as const;
+export const RAW_SOURCE_PATHS=['cloud-functions/api/raw-publish.ts','packages/pcr-docs/server/raw-publication/auth.ts','packages/pcr-docs/server/raw-publication/release.ts','packages/pcr-docs/server/raw-publication/publisher.ts','cloud-functions/generated/raw/[[default]].ts','packages/pcr-docs/lib/raw-blob-route.ts','packages/pcr-docs/lib/raw-manifest.ts','packages/pcr-docs/lib/raw-head.ts','packages/pcr-docs/scripts/raw-http-export.ts','package.json','package-lock.json'] as const;
 export interface RawSourceClosure {schemaVersion:1;sourceCommit:string;files:WebProbe[]}
 export function readRawSourceClosure(value:unknown,identity:ProductIdentity):RawSourceClosure{
  const v=value as Partial<RawSourceClosure>|null;
@@ -55,6 +55,10 @@ export function createRawSourceClosure(root:string,identity:ProductIdentity):Raw
  const lock=JSON.parse(readFileSync(path.join(root,'package-lock.json'),'utf8')) as {packages?:Record<string,{version?:unknown;integrity?:unknown;dependencies?:Record<string,unknown>}>};
  const name='@edgeone/pages-blob',pin=packageValue.dependencies?.[name],installed=lock.packages?.['node_modules/'+name];
  if(typeof pin!=='string'||!/^\d+\.\d+\.\d+$/u.test(pin)||lock.packages?.['']?.dependencies?.[name]!==pin||installed?.version!==pin||typeof installed.integrity!=='string'||!/^sha512-[A-Za-z0-9+/]+={0,2}$/u.test(installed.integrity))throw new Error('Raw function SDK must have an exact integrity-bound lockfile pin.');
+ const jose=packageValue.dependencies?.jose,verifier=lock.packages?.['node_modules/jose'];
+ if(typeof jose!=='string'||!/^\d+\.\d+\.\d+$/.test(jose)||lock.packages?.['']?.dependencies?.jose!==jose||verifier?.version!==jose
+   ||typeof verifier.integrity!=='string'||!/^sha512-[A-Za-z0-9+/]+={0,2}$/.test(verifier.integrity))throw new Error('OIDC verifier needs an exact integrity-bound lockfile pin.');
+
  const files=RAW_SOURCE_PATHS.map(relative=>{const file=path.join(root,relative);if(!lstatSync(file).isFile()||realpathSync(file)!==file)throw new Error('Raw function source must be a regular tracked file.');const bytes=readFileSync(file);const pinned=execFileSync('git',['show',identity.sourceCommit+':'+relative],{cwd:root,maxBuffer:25_000_000,stdio:['ignore','pipe','pipe']});if(!bytes.equals(pinned))throw new Error('Raw source closure differs from its pinned Git commit.');return {path:relative,bytes:bytes.length,sha256:digest(bytes)};});
  return readRawSourceClosure({schemaVersion:1,sourceCommit:identity.sourceCommit,files},identity);
 }

@@ -82,7 +82,7 @@ jobs:
     needs: [release-context, quality-gate]
     runs-on: ubuntu-latest
     environment: npm-release
-    timeout-minutes: 45
+    timeout-minutes: 100
     permissions:
       contents: write
       actions: read
@@ -115,7 +115,7 @@ jobs:
           path: dist/product-release
           merge-multiple: true
           digest-mismatch: error
-      - name: Install the pinned production Blob SDK
+      - name: Install pinned publication dependencies
         run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
       - name: Verify, resume and publish the coordinated release
         env:
@@ -123,7 +123,8 @@ jobs:
           PCR_PRODUCT_BUILD_ARTIFACT_ID: ${{ needs.quality-gate.outputs.product_artifact_id }}
           PCR_NPM_DIST_TAG_OIDC_ENABLED: ${{ vars.PCR_NPM_DIST_TAG_OIDC_ENABLED }}
           PCR_EDGEONE_PROJECT_ID: makers-5hadzwjpsblu
-          PCR_EDGEONE_BLOB_API_TOKEN: ${{ secrets.PCR_EDGEONE_BLOB_API_TOKEN }}
+          PCR_PRODUCT_PUBLISH_BUDGET_MS: 5400000
+          PCR_RAW_FIRST_RELEASE_AUTHORITY: ${{ vars.PCR_RAW_FIRST_RELEASE_AUTHORITY }}
           PCR_EDGEONE_DEPLOY_HOOK_URL: ${{ secrets.PCR_EDGEONE_DEPLOY_HOOK_URL }}
           PCR_RETRY_WEB: ${{ inputs.retry_web }}
           PCR_RETRY_NPM: ${{ inputs.retry_npm || 'none' }}

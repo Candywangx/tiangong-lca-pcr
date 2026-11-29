@@ -65,6 +65,7 @@ export async function coordinateProductPublication({ bundleDir, manifest: manife
   const buildProof = validateBuildProof(proofValue, identity);
   if (!numeric(context.runId) || !numeric(context.attempt)) fail("PCR_PRODUCT_CONTEXT_INVALID", "Publication needs a concrete Actions run and attempt.");
   let release: ReleaseRecord | null = null, assets: ReleaseAsset[] = [], receipts: AttemptReceipt[] = [], sequence = 0, selectedProof = buildProof, activeBundle = bundleDir;
+  let bootstrapRawBytes:Uint8Array|undefined;
   const activeRelease = (): ReleaseRecord => { if (!release) fail("PCR_PRODUCT_RELEASE_UNCERTAIN", "Preparing release is unavailable."); return release; };
 
   const guard = async ({ requireRef = false, requireLive = false, beforeSeal = false } = {}) => {
@@ -245,12 +246,6 @@ export async function coordinateProductPublication({ bundleDir, manifest: manife
       receipts.push(item as unknown as AttemptReceipt);
       if (item.runId === context.runId && item.attempt === context.attempt) sequence = Math.max(sequence, item.sequence);
     }
-    if (manifest.web.probes.rawManifest) {
-      const stage = io.stageRawDownloads;
-      if (!stage) fail("PCR_PRODUCT_RAW_BLOB_UNAVAILABLE", "The sealed product requires its raw Blob publisher.");
-      const staged = await mutate("raw-blob", "stage", () => stage(activeBundle, manifest), { accepted: value => value });
-      await record("raw-blob", "verify", "verified", staged);
-    }
     const proofBytes = Buffer.from(`${JSON.stringify(selectedProof, null, 2)}\n`);
     await io.putAsset(activeRelease(), "build-proof.json", { bytes: proofBytes, size: proofBytes.length, sha256: hex(proofBytes) });
     await record("github-release", "prepare", "verified", { artifactId: selectedProof.artifactId, sourceCommit: identity.sourceCommit });
@@ -261,6 +256,21 @@ export async function coordinateProductPublication({ bundleDir, manifest: manife
       await record("github-assets", `seal-${filename}`, "verified", { filename, bytes: descriptor.size, sha256: descriptor.sha256 });
     }
 
+    if(manifest.web.probes.rawManifest){
+      if(!io.rawManifestAsset||!io.stageRawDownloads)fail("PCR_PRODUCT_RAW_BLOB_UNAVAILABLE","Project-local staging is required.");
+      const asset=await io.rawManifestAsset(activeBundle,manifest),probe=manifest.web.probes.rawManifest;
+      if(asset.size!==probe.bytes||'sha256:'+asset.sha256!==probe.sha256)fail("PCR_PRODUCT_RAW_BLOB_INVALID","Raw manifest differs from the verified web proof.");
+      await mutate("github-assets","seal-raw-manifest",()=>io.putAsset(activeRelease(),"raw-manifest.json",asset));
+      const stage=io.stageRawDownloads;
+      const first=await io.firstRawBootstrap?.(activeRelease(),asset.bytes,manifest,selectedProof.manifestSha256,context.runId,context.attempt);
+      if(first){
+        bootstrapRawBytes=asset.bytes;
+        await record("raw-blob","first-primary-project-bootstrap","verified",first);
+      }else{
+        const staged=await mutate("raw-blob","stage",()=>stage(asset.bytes,manifest),{accepted:value=>value});
+        await record("raw-blob","verify","verified",staged);
+      }
+    }
     for (const [kind, receipt] of Object.entries(manifest.packages)) {
       const target = `npm-${kind}`, state = await io.registry(receipt.name, receipt.version);
       if (state.state === "present") checkRegistryMetadata(state.metadata, receipt);
@@ -324,6 +334,12 @@ export async function coordinateProductPublication({ bundleDir, manifest: manife
         }
       }
       if (!verified) try { await waitForWeb(); } catch (error) { return pending("web", safeCode(error)); }
+    }
+    if(bootstrapRawBytes){
+      const bytes=bootstrapRawBytes,stage=io.stageRawDownloads;
+      if(!stage)fail("PCR_PRODUCT_RAW_BLOB_UNAVAILABLE","The live project-local writer is required before stable promotion.");
+      const staged=await mutate("raw-blob","verify-in-production",()=>stage(bytes,manifest),{requireRef:true,requireLive:true,accepted:value=>value});
+      await record("raw-blob","live-verification","verified",staged);
     }
     for (const [kind, receipt] of Object.entries(manifest.packages)) {
       await guard({ requireRef: true, requireLive: true });
@@ -394,7 +410,6 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.length !== 1) fail("PCR_PRODUCT_USAGE", "Usage: node builder/scripts/product-publish.ts <verified-bundle-directory>");
   const env = {...process.env};
-  delete process.env.PCR_EDGEONE_BLOB_API_TOKEN;
   const result = await publishProduct({ bundleDir: text(args[0]), env }); console.log(JSON.stringify(result));
   if (result.status !== "complete") process.exitCode = 2;
 }

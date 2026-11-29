@@ -1,9 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import path from 'node:path';
-import type { Store } from '@edgeone/pages-blob';
-import { getStore } from '@edgeone/pages-blob';
 import { parseRawManifest } from '../../packages/pcr-docs/lib/raw-manifest.ts';
-import { rawHash, rawLedgerKey, rawObjectKey, RAW_STORE_NAME, type RawObjectReader } from '../../packages/pcr-docs/lib/raw-blob-route.ts';
+import { rawHash, rawLedgerKey, rawObjectKey, type RawObjectReader } from '../../packages/pcr-docs/lib/raw-blob-route.ts';
 import { readCanonicalRawSource } from '../../packages/pcr-docs/scripts/raw-manifest-export.ts';
 import { readProductArchive } from './product-release.ts';
 import type { ProductManifest } from './release-types.ts';
@@ -81,16 +79,16 @@ export async function stageRawManifest(store: RawStorage, manifestBytes: Uint8Ar
     paths:manifest.files.length, uniqueObjects:objects.size, uploaded, reused, manifestUploaded};
 }
 
-export async function stageProductRawBlob(root: string, directory: string, manifest: ProductManifest,
-  token: string | undefined, projectId: string | undefined) {
-  if (projectId !== 'makers-5hadzwjpsblu' || !token) fail('The protected production Blob publisher credential and project are required');
-  const proof = manifest.web.probes.rawManifest;
-  if (!proof) fail('The sealed product has no raw manifest proof');
-  const name = 'generated/raw-manifest.json';
-  const archive = await readProductArchive(path.join(directory, manifest.web.filename), {collect:[name]});
-  const bytes = archive.contents.get(name);
-  if (!bytes || archive.treeSha256 !== manifest.web.treeSha256 || archive.files.some(file => file.path.startsWith('generated/raw/')))
-    fail('Raw Blob delivery requires the sealed website with no static raw files');
-  const store: Store = getStore({name:RAW_STORE_NAME, consistency:'strong', projectId, token});
-  return stageRawManifest(store, bytes, proof, manifest.identity, url => readCanonicalRawSource(root, url));
+export async function qualifiedRawAsset(directory:string,manifest:ProductManifest){
+  const proof=manifest.web.probes.rawManifest;
+  if(!proof)fail('The sealed product has no raw manifest proof');
+  const name='generated/raw-manifest.json';
+  const archive=await readProductArchive(path.join(directory,manifest.web.filename),{collect:[name]});
+  const bytes=archive.contents.get(name);
+  if(!bytes||archive.treeSha256!==manifest.web.treeSha256||archive.files.some(file=>file.path.startsWith('generated/raw/')))
+    fail('Raw delivery requires its qualified site without static originals');
+  parseRawManifest(bytes,manifest.identity);
+  requireDigest(bytes,proof.bytes,proof.sha256.slice(7));
+  return {bytes,size:bytes.length,sha256:rawHash(bytes)};
 }
+export {readCanonicalRawSource};

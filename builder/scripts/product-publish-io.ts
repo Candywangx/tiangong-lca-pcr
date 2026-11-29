@@ -293,9 +293,31 @@ export function createProductionPublisherIO({ env, root, toolchain, fetcher = na
     },
     async publishNpm(receipt, directory, tag) { npm(["publish", path.join(directory, receipt.filename), "--access", "public", "--provenance", "--ignore-scripts", "--tag", tag, "--registry", registry], root); },
     async promoteLatest(receipt) { npm(["dist-tag", "add", `${receipt.name}@${receipt.version}`, "latest", "--registry", registry], root); },
-    async stageRawDownloads(directory, manifest) {
-      const {stageProductRawBlob} = await import('./product-raw-blob.ts');
-      return stageProductRawBlob(root, directory, manifest, env.PCR_EDGEONE_BLOB_API_TOKEN, env.PCR_EDGEONE_PROJECT_ID);
+    async rawManifestAsset(directory,manifest){
+      const {qualifiedRawAsset}=await import('./product-raw-blob.ts');
+      return qualifiedRawAsset(directory,manifest);
+    },
+    async firstRawBootstrap(release,bytes,manifest,productHash,runId,attempt){
+      const authority=env.PCR_RAW_FIRST_RELEASE_AUTHORITY;
+      if(!authority||manifest.identity.tag!=='v0.4.15'||!authority.startsWith(manifest.identity.sourceCommit+':'))return null;
+      const live=await this.getLiveIdentity();
+      if(live?.state!=='product')fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","Cannot establish the previous stable release");
+      const prior=assertProductIdentity(live.identity);
+      if(prior.sourceCommit===manifest.identity.sourceCommit)return null;
+      if(prior.version!=='0.4.14'||prior.sourceCommit!=='d2845bab63df2f590fc6cc46947138db71998b0e')
+        fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","First use requires the known previous public release");
+      const {verifyRawBootstrap}=await import('./product-raw-bootstrap.ts');
+      for(let n=0;n<100;n++){
+        const proof=(await this.listAssets(release)).find(a=>a.name===`raw-bootstrap-${runId}-${attempt}.json`);
+        if(proof)return verifyRawBootstrap(await this.readAsset(proof,4096),authority,manifest.identity,bytes,productHash,runId,attempt);
+        if(n<99)await this.pause(20_000);
+      }
+      return fail("PCR_PRODUCT_RAW_BOOTSTRAP_PENDING","Verified primary-project bootstrap proof is pending",true);
+    },
+    async stageRawDownloads(bytes,manifest){
+      const {actionsOriginClient,stageOriginDownloads}=await import('./product-raw-origin-client.ts');
+      const {readCanonicalRawSource}=await import('../../packages/pcr-docs/scripts/raw-manifest-export.ts');
+      return stageOriginDownloads(bytes,manifest.identity,url=>readCanonicalRawSource(root,url),actionsOriginClient(env));
     },
     async verifyOfflinePair(directory, manifest) {
       const work = mkdtempSync(path.join(tmpdir(), "pcr-product-install-")); temporary.push(work);
