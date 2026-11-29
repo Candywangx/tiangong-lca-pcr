@@ -205,8 +205,23 @@ test('new exports require declared aliases but explicit archived product identit
 });
 
 test('missing native samples retain a failed browser receipt before any engine launch',async()=>{
- for(const engines of [undefined,['webkit'] as SiteBrowserEngine[]]){
-  const f=fixture();try{const report=path.join(f.parent,'missing-native-report');await assert.rejects(qualifySiteBrowser({root:f.root,report,...(engines?{engines}:{})}),/Missing native/u);const receipt=JSON.parse(readFileSync(path.join(report,'report.json'),'utf8'));assert.equal(receipt.status,'failed');assert.match(receipt.failure,/Missing native/u);assert.deepEqual(receipt.nativeDownloads,[]);assert.deepEqual(receipt.results,[]);assert.deepEqual(receipt.engines,engines??['chromium','firefox','webkit']);assert.deepEqual(receipt.pagePrefetchHttp,[]);}finally{f.close();}
+ const manifest = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+ for (const engines of [undefined, ['webkit'] as SiteBrowserEngine[]]) {
+  const f = fixture();
+  try {
+   const report = path.join(f.parent, 'missing-native-report');
+   await assert.rejects(qualifySiteBrowser({root: f.root, report, ...(engines ? {engines} : {})}), /Missing native/u);
+   const receipt = JSON.parse(readFileSync(path.join(report, 'report.json'), 'utf8'));
+   assert.equal(receipt.playwrightVersion, manifest.devDependencies.playwright);
+   assert.equal(receipt.status, 'failed');
+   assert.match(receipt.failure, /Missing native/u);
+   assert.deepEqual(receipt.nativeDownloads, []);
+   assert.deepEqual(receipt.results, []);
+   assert.deepEqual(receipt.engines, engines ?? ['chromium', 'firefox', 'webkit']);
+   assert.deepEqual(receipt.pagePrefetchHttp, []);
+  } finally {
+   f.close();
+  }
  }
 });
 test('HTTP 200 RSC aliases use verified encoded routes with queries and exact target bytes',async()=>{
