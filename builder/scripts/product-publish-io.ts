@@ -71,6 +71,8 @@ const parse = (bytes: Uint8Array): unknown => {
 };
 
 export function createProductionPublisherIO({ env, root, toolchain, fetcher = nativePublisherFetch, run = spawnSync, platform = process.platform }: ProductionIOOptions): ProductionPublisherIO {
+  const childEnv = {...env};
+  delete childEnv.PCR_EDGEONE_BLOB_API_TOKEN;
   const token = env.GH_TOKEN || env.GITHUB_TOKEN, temporary: string[] = [], assetCache = new Map<number, ReleaseAsset[]>();
   const budgetMs = env.PCR_PRODUCT_PUBLISH_BUDGET_MS === undefined ? 45 * 60_000 : Number(env.PCR_PRODUCT_PUBLISH_BUDGET_MS);
   if (!Number.isSafeInteger(budgetMs) || budgetMs < 1000 || budgetMs > 2 * 60 * 60_000) fail("PCR_PRODUCT_CONFIG_INVALID", "Invalid bounded publisher execution budget.");
@@ -117,12 +119,12 @@ export function createProductionPublisherIO({ env, root, toolchain, fetcher = na
     fail("PCR_PRODUCT_DOWNLOAD_INVALID", "Release download has too many redirects.");
   };
   const npm = (args: string[], cwd: string, maxBuffer = 4 * 1024 * 1024) => {
-    const result = run("npm", args, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: timeout(600_000), maxBuffer });
+    const result = run("npm", args, { cwd, env:childEnv, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: timeout(600_000), maxBuffer });
     if (result.error || result.status !== 0) fail("PCR_PRODUCT_NPM_COMMAND_UNCERTAIN", "npm operation failed or its outcome is uncertain.", true);
     return result.stdout.trim();
   };
   const localNode = (args: string[], cwd: string) => {
-    const result = run(process.execPath, args, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: timeout(120_000), maxBuffer: 2 * 1024 * 1024 });
+    const result = run(process.execPath, args, { cwd, env:childEnv, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: timeout(120_000), maxBuffer: 2 * 1024 * 1024 });
     if (result.error || result.status !== 0) fail("PCR_PRODUCT_OFFLINE_PAIR_INVALID", "Installed offline product smoke verification failed.");
     return result.stdout.trim();
   };
@@ -291,6 +293,10 @@ export function createProductionPublisherIO({ env, root, toolchain, fetcher = na
     },
     async publishNpm(receipt, directory, tag) { npm(["publish", path.join(directory, receipt.filename), "--access", "public", "--provenance", "--ignore-scripts", "--tag", tag, "--registry", registry], root); },
     async promoteLatest(receipt) { npm(["dist-tag", "add", `${receipt.name}@${receipt.version}`, "latest", "--registry", registry], root); },
+    async stageRawDownloads(directory, manifest) {
+      const {stageProductRawBlob} = await import('./product-raw-blob.ts');
+      return stageProductRawBlob(root, directory, manifest, env.PCR_EDGEONE_BLOB_API_TOKEN, env.PCR_EDGEONE_PROJECT_ID);
+    },
     async verifyOfflinePair(directory, manifest) {
       const work = mkdtempSync(path.join(tmpdir(), "pcr-product-install-")); temporary.push(work);
       const receipts = Object.values(manifest.packages);

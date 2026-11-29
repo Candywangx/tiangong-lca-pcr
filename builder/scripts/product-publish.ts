@@ -245,6 +245,12 @@ export async function coordinateProductPublication({ bundleDir, manifest: manife
       receipts.push(item as unknown as AttemptReceipt);
       if (item.runId === context.runId && item.attempt === context.attempt) sequence = Math.max(sequence, item.sequence);
     }
+    if (manifest.web.probes.rawManifest) {
+      const stage = io.stageRawDownloads;
+      if (!stage) fail("PCR_PRODUCT_RAW_BLOB_UNAVAILABLE", "The sealed product requires its raw Blob publisher.");
+      const staged = await mutate("raw-blob", "stage", () => stage(activeBundle, manifest), { accepted: value => value });
+      await record("raw-blob", "verify", "verified", staged);
+    }
     const proofBytes = Buffer.from(`${JSON.stringify(selectedProof, null, 2)}\n`);
     await io.putAsset(activeRelease(), "build-proof.json", { bytes: proofBytes, size: proofBytes.length, sha256: hex(proofBytes) });
     await record("github-release", "prepare", "verified", { artifactId: selectedProof.artifactId, sourceCommit: identity.sourceCommit });
@@ -387,7 +393,9 @@ export async function publishProduct({ root = process.cwd(), bundleDir, env = pr
 async function main() {
   const args = process.argv.slice(2);
   if (args.length !== 1) fail("PCR_PRODUCT_USAGE", "Usage: node builder/scripts/product-publish.ts <verified-bundle-directory>");
-  const result = await publishProduct({ bundleDir: text(args[0]) }); console.log(JSON.stringify(result));
+  const env = {...process.env};
+  delete process.env.PCR_EDGEONE_BLOB_API_TOKEN;
+  const result = await publishProduct({ bundleDir: text(args[0]), env }); console.log(JSON.stringify(result));
   if (result.status !== "complete") process.exitCode = 2;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch(error => {
