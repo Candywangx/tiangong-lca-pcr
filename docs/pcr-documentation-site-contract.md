@@ -669,8 +669,9 @@ Older retained artifacts may contain inline originals under the former
 80 KiB per required-language Markdown file and a separate 16 KiB manifest limit.
 The eligibility encoder and bounded decoder remain compatibility/verification
 helpers. Those thresholds describe retained historical transport, not current
-export eligibility. New generation always stores physical originals under
-`/generated/raw/<sourcePath>` as specified above. Inline eligibility is not a
+export eligibility. Versions before 0.4.15 retain physical originals. Current
+Blob generation preserves the same `/generated/raw/<sourcePath>` URL contract
+through the authenticated route described below. Inline eligibility is not a
 current file-capacity control. The unchanged file-count, per-file, memory/build
 and browser gates still apply.
 
@@ -678,7 +679,7 @@ The internal `.generated/site.json` format retains the versioned
 `downloadTransport` table for compatibility with metadata containing repeated
 inline URLs. Only download `url` values use bounded integer references;
 `parseSiteManifest` restores complete URLs before validating the unchanged site
-DTO. Current physical-only exports leave the table's `urls` array empty. Legacy
+DTO. Current native-URL exports leave the table's `urls` array empty. Legacy
 uncompressed metadata remains readable. Duplicate/invalid tables, out-of-range
 references and conflicting transport fields fail closed. This compatibility
 preserves original bytes, native filenames, complete page content and required
@@ -686,9 +687,9 @@ context; it does not enable inline emission in current generation.
 
 ### Inspector data transport
 
-The exporter can serve a record's inspector from its physical manifest and structured YAML downloads. It chooses this transport only after verifying both exact source URLs, byte lengths and SHA-256 values and proving that the strict YAML parser restores the complete generated JSON in the original field order. Current records bind their own manifest. Historical records bind their versioned manifest snapshot. Both bind structured.yaml in the same directory. Fully matching records require no duplicate public inspector JSON file.
+The exporter can serve a record's inspector from its authenticated manifest and structured YAML originals, including Blob-backed same-origin downloads. It chooses this transport only after verifying both exact source URLs, byte lengths and SHA-256 values and proving that the strict YAML parser restores the complete generated JSON in the original field order. Current records bind their own manifest. Historical records bind their versioned manifest snapshot. Both bind structured.yaml in the same directory. Fully matching records require no duplicate public inspector JSON file.
 
-The inspector loads those two files on demand and checks their bounds and hashes before displaying either result. The source parser follows the existing core types, aliases and nesting limits. The combined raw size and restored record must each fit the existing 25 MB bound. The export verifier independently reconstructs each selected record from the shipped bytes. Records without a matching pair use the existing keyed pack formats, which remain supported alongside legacy single-record payloads.
+The inspector loads those two files on demand and checks their bounds and hashes before displaying either result. The source parser follows the existing core types, aliases and nesting limits. The combined raw size and restored record must each fit the existing 25 MB bound. The export verifier independently reconstructs each selected record from the exact repository originals and complete manifest; archive/browser qualification repeats the same byte-bound read path. Records without a matching pair use the existing keyed pack formats, which remain supported alongside legacy single-record payloads.
 
 The field inspector groups complete generated records into versioned JSON packs,
 using positional entries `[key, manifest, structured]`. Each record carries its
@@ -737,7 +738,7 @@ changed. All heading anchors, source ownership, ToCs and internal fragment links
 are rebuilt against the resulting parts. An old-to-new part and anchor routing
 audit makes affected documents reviewable.
 
-With a source-verified v4 or v5 provider profile, current English and Chinese PCR
+With a source-verified v4 provider profile, current English and Chinese PCR
 reading pages also coalesce adjacent complete post-tail groups when their combined
 serialized UTF-8 HTML fits the same 540,000-byte ceiling. Historical releases,
 optional languages and other document kinds retain their existing partitioning.
@@ -919,55 +920,48 @@ Next compilation owns temporary literal slots for the binding, profile and compa
 Cleanup compares each owned file identity and its null contents and preserves final
 replacements. V4 serving requires its positive capability and qualified companion.
 
-Profile version 5 retains the exact tree-v4 artifact inside the same canonical
-`generated/navigation-inline.json` as `{schemaVersion:5,tree,prefetch}`. The tree
-binding remains version 1. A null prefetch table leaves every original PAGE file
-physical. Historical profiles and mixed version-2 prefetch bindings continue
-through their existing explicit readers, including the v4 factory.
+Raw-file storage is independent of the shipped v4 navigation profile. Version
+0.4.15 uses real Makers Blob for repository originals, so the complete static
+export contains no files below `generated/raw/` and does not require the
+unpublished v5 PAGE transport or platform-adapter experiment. Original download
+URLs remain `/generated/raw/<sourcePath>`; source paths, byte lengths, SHA-256,
+HTTP media types and attachment/noindex/nosniff behavior remain bound.
 
-When the exact projected sealed path set would reach 20,000 files, v5 selects only
-the number of original PAGE files needed to remain below that limit, counting one
-additional `generated/navigation-prefetch-originals.json` ledger and any missing
-sealed `edgeone.json`. Candidates use the existing primary-language Next basename
-and owner-index relation, ascending original byte length and canonical URL as the
-deterministic tie-break. The existing 600-row ceiling and original 512-row/1 MB
-bucket admission still apply. Failure to obtain enough admissible rows fails
-before output mutation; it never raises a limit or removes HTML, raw downloads,
-index/full aliases or search data.
+`generated/raw-manifest.json` is canonical UTF-8 JSON with one trailing newline:
+`{schemaVersion:1,identity,files:[[path,bytes,sha256,mediaType],...]}`. Identity is
+exactly the product schema/version/tag/sourceCommit/sourceFingerprint. Full paths
+are strictly sorted and unique, under the safe canonical public-source prefix.
+Only tracked regular repository originals are eligible; aliases, traversal,
+unknown fields, duplicate rows and noncanonical encodings fail closed. The
+ordinary 25 MB file/manifest bounds remain unchanged. Row allocation follows the
+manifest byte bound, without inventing a provider raw-file quota.
 
-Before encoding, the exporter independently captures every original PAGE's
-canonical path, size and SHA-256 under its regular-file/no-follow change checks.
-The source-commit-bound canonical ledger is a separate verification input. The
-provider's `navigationPrefetchOriginals` descriptor and the companion both bind its
-exact bytes/hash. Export, seal and import verify every selected decoded row
-against that original inventory and require exactly one matching physical or
-packed PAGE for every expected physical index owner. Unselected physical files
-retain their original hashes. Codec-declared hashes alone are not original-source
-evidence. The public ledger remains below the ordinary 25 MB file bound and is
-neither compiled into the hot function nor fetched while serving requests.
+The generator independently collects every original download, verifies the full
+inventory and each repository byte, then emits the manifest and derives
+`.generated/raw-binding.json` from those exact bytes. This private compilation
+binding carries schemaVersion, sourceCommit, version, manifest SHA-256 and length;
+it is not another website asset. A private source-authenticated raw HTTP index
+retains legacy validators, byte lengths, media types and immutable release time
+for provider HEAD compatibility. Neither derived metadata file contains raw
+payloads. A missing or mismatched binding/index/manifest fails materialization.
 
-Selected opaque binary responses use Brotli quality 9/window 20 frames: a
-four-byte little-endian metadata length, canonical JSON metadata and concatenated
-original body bytes. Each frame holds at most 32 rows and independently bounds
-compressed bytes, decoded bytes and expanded canonical paths plus bodies to
-1,000,000 bytes. Runtime authenticates the whole companion, chosen compressed and
-decoded frame, complete frame structure, and the served row's path, bucket, size
-and body digest. It uses one explicit `DecompressionStream('brotli')` with manual
-BufferSource writes and concurrent bounded reads; no Blob/pipe bridge, alternate
-format or outbound request is used. Tree and PAGE decoding share the existing
-two-pending/two-cached-block limit. Both native and sealed serving use the same
-positively bound factory, including GET, HEAD and ETag behavior. Qualification
-still measures the complete native function below 5 MB and exercises the exact
-source in native Preview; a codec round-trip or diagnostic deployment is insufficient.
+Real Blob objects use `objects/sha256/<hex>` and an immutable manifest selected by
+its verified digest. The separately source-bound Cloud route serves only declared
+paths after authenticating the deployment manifest and original object bytes.
+YAML retains `application/octet-stream`, Markdown
+`text/markdown;charset=utf-8` and JSON `application/json`. GET/HEAD, validators,
+ranges and conditional responses retain their verified HTTP behavior. Mutable
+latest downloads and undeclared Blob objects cannot substitute for source-bound
+release evidence. Existing immutable products remain readable and are never
+rewritten; rollback reuses retained manifests and objects.
 
-The native constructor lives in an explicit, source-bound platform adapter.
-Its small package scope maps the `edge-light` condition to an unsupported adapter
-that fails closed if executed: Next's intermediate Edge middleware is not a
-deployed serving target. Default native/Node resolution selects the verified
-Brotli bridge. Qualification checks actual Next compilation and the native
-compiler's selected source graph; it does not suppress unsupported-API diagnostics
-or hide constructor names. All adapter and package-resolution bytes belong to the
-positive v5 source closure.
+Content-preserving CI compares complete source-specific generation downloads,
+repository originals, archives and the offline library. Local browser/consumer
+qualification uses an explicitly supplied external in-memory store through the
+same production handler, never raw copies in the export or a fake production
+backend. Actual Makers Blob uploads/readbacks, current-source Preview and complete
+browser qualification remain required before publication. Offline CLI/library
+content and all scientific/translation states are unchanged.
 
 Navigation subrequests use serialized same-origin URLs and request identity encoding. The bounded reader accepts provider string, ArrayBuffer and ArrayBufferView chunks, counts UTF-8 bytes, preserves a split high surrogate across string chunks, and respects binary view offsets. Empty chunks retain pending text state. Unknown chunk types, byte-budget overflow, truncation and source/hash mismatches fail the request. Production acceptance verifies the original navigation URLs against the sealed response bytes.
 

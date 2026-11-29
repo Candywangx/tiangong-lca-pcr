@@ -383,24 +383,17 @@ bounded to 32 rows and 1,000,000 combined decoded path/body bytes. The companion
 an export derivative, and official function-size measurements include its compiled
 literal data together with runtime and wrapper code.
 
-V5 uses the same tree codec and a separately authenticated, binary-safe Brotli
-PAGE frame transport. The independent complete original-PAGE ledger is verified
-at export, archive sealing and import, while the runtime authenticates the chosen
-frame and served row. Both codecs share one two-pending/two-cache resource store.
-The pinned Node 24 runtime supports the explicit `brotli` constructor (added in
-[Node 24.7.0](https://nodejs.org/docs/latest-v24.x/api/webstreams.html#new-decompressionstreamformat));
-the provider ABI also requires a real native proof of the manual BufferSource
-writer/concurrent bounded reader. Tests cover opaque non-UTF8 responses, near-limit
-rows, source/capability substitutions, physical-owner inventory, queue bounds and
-legacy v1/v2/v4 behavior. No generated table is committed to source.
-
-Native and test engineering emission explicitly includes both platform adapters.
-After tsc, the owned emitted-asset stage projects only the scoped package import
-map from its verified `.ts` targets to their `.js` counterparts, preserving the
-`edge-light` and default branches. It verifies both emitted adapter files before
-installing metadata, rejects changed/unowned scope bytes and preserves unrelated
-compiler output. The compiled engineering entry point must execute this package
-resolution; successful source tests alone do not qualify the emitted runtime.
+Raw Blob delivery is a separate source-bound contract from navigation v4. The
+pure raw-manifest parser validates canonical JSON bytes, exact product identity,
+sorted safe paths, byte bounds, SHA-256 and existing media types. Node preparation
+checks the complete generation download inventory and tracked regular originals
+without recreating a raw output tree. Private raw binding and HTTP metadata are
+derived during the atomic generation stage. Tests cover current/historical and
+serial/worker equivalence, complete cardinality, source substitution, canonical
+encoding, unsafe paths and independently installed consumers. Production routes
+must use the real pinned Makers SDK; explicit in-memory stores are test-only.
+The unpublished v5 Brotli PAGE/conditional-module experiment is not part of this
+release; ordinary and compiled engineering entry points retain shipped v4 paths.
 
 ## YAML boundary
 
