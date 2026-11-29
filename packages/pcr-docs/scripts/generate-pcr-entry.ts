@@ -11,7 +11,7 @@ import type { BuilderManifest } from "../../../builder/lib/types.ts";
 import type { DocPage, Download, PcrRecord as SitePcrRecord } from "../lib/types.ts";
 import type { GenerationReport } from "./generation-report.ts";
 import { routeFor, publicLanguage } from "./language-policy.ts";
-import { renderMarkdown, finalizePart, verifyRenderedBlocks, sha256 } from "./markdown.ts";
+import { renderMarkdown, finalizePart, verifyRenderedBlocks, verifyLogicalReadingRoutes, sha256 } from "./markdown.ts";
 import { documentSummary } from "./summaries.ts";
 
 export type ClassificationRef = { system: string; version: string; code: string; title?: string; mapping_type?: string };
@@ -32,6 +32,7 @@ export interface PcrEntryContext {
   readonly sourceDate: string;
   readonly modified: ReadonlyMap<string, string>;
   readonly tracked: ReadonlyMap<string, string>;
+  readonly readingAliases?: readonly {from: string; to: string; anchor: string}[];
   readonly readContext: ReturnType<typeof createPcrReadContext>;
 }
 export interface PcrEntryResult {
@@ -164,13 +165,19 @@ export function generatePcrEntry(pcr: PcrWorkItem, context: PcrEntryContext): Pc
     extra: Partial<DocPage> & { kind: DocPage["kind"] };
     alternates?: Record<string, string>;
   }) {
-    const rendered = renderMarkdown(artifact.text, artifact.path);
+    const packAdjacent = context.readingAliases !== undefined && !artifact.path.includes("/releases/")
+      && (language === "en-US" || language === "zh-CN");
+    const rendered = renderMarkdown(artifact.text, artifact.path, {packAdjacent});
     const urls = rendered.parts.map((part, i) => urlFor(language, i ? [...slugs, "chapters", part.slug] : slugs));
     const docAnchors = new Map(
       rendered.parts.flatMap((part, i) => part.anchors.map((id) => [id, urls[i] + "#" + encodeURIComponent(id)])),
     );
     for (const [alias, id] of Object.entries(rendered.anchorAliases)) docAnchors.set(alias, docAnchors.get(id)!);
     anchors.push([artifact.path, [...docAnchors.entries()]]);
+    const logicalUrls = rendered.logicalParts.map((part, i) => urlFor(language, i ? [...slugs, "chapters", part.slug] : slugs));
+    const readingAliases = new Map((context.readingAliases ?? []).map(alias => [alias.from, alias]));
+    verifyLogicalReadingRoutes(artifact.path, rendered.logicalParts, logicalUrls, urls, docAnchors, readingAliases);
+    const readingPages = new Map<string, DocPage>();
     const mapped: { url: string; sourceNodeIds: string[] }[] = [];
     rendered.parts.forEach((part, i) => {
       const nodeIds = new Set(part.sourceNodeIds);
@@ -224,17 +231,25 @@ export function generatePcrEntry(pcr: PcrWorkItem, context: PcrEntryContext): Pc
         throw new Error(artifact.path + ": " + errorMessage(error));
       }
       write(page.htmlPath!, html);
-      const ids = new Set(part.sourceNodeIds);
-      searches.push({
-        page,
-        text: rendered.inventory
-          .filter((n) => ids.has(n.id))
-          .map((n) => n.text)
-          .join("\n"),
-      });
+      readingPages.set(page.url, page);
       pages.push(page);
       mapped.push({ url: page.url, sourceNodeIds: page.sourceNodeIds });
     });
+    for (const [index, part] of rendered.logicalParts.entries()) {
+      const url = logicalUrls[index]!;
+      const owner = readingPages.get(readingAliases.get(url)?.to ?? url);
+      if (!owner) throw new Error(artifact.path + ": logical search has no reading owner.");
+      const ids = new Set(part.sourceNodeIds);
+      const summary = documentSummary({title: part.title,
+        nodes: rendered.inventory.filter(node => ids.has(node.id)),
+        fallbackNodes: index === 0 ? rendered.inventory : [], language});
+      const page: DocPage = {...owner, key: short(url), url, title: part.title, description: summary.text,
+        slugs: index ? [...slugs, "chapters", part.slug] : slugs, canonical: origin + url,
+        toc: part.toc, sourceNodeIds: part.sourceNodeIds, sourceHeadingId: part.sourceHeadingId,
+        sourceHeadingAnchor: index === 0 ? rendered.sourceHeadingAnchor : undefined,
+        part: {index, total: rendered.logicalParts.length, label: part.label}};
+      searches.push({page, text: rendered.inventory.filter(node => ids.has(node.id)).map(node => node.text).join("\n")});
+    }
     const inventoryPath = "inventory/" + short(artifact.path) + ".json";
     json(inventoryPath, {
       sourcePath: artifact.path,

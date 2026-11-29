@@ -291,7 +291,7 @@ export function inventoryMarkdown(source: unknown, fileKey: string) {
 export function renderMarkdown(
   source: unknown,
   fileKey: string,
-  { maxHtmlBytes = 180_000 } = {},
+  { maxHtmlBytes = 180_000, packAdjacent = false } = {},
 ) {
   const { original, tree } = prepareMarkdown(source, fileKey);
   const inventory = new Map(original.nodes.map((node) => [node.id, node]));
@@ -400,7 +400,20 @@ export function renderMarkdown(
     groups.pop();
   }
   if (!groups.length) throw new Error(fileKey + ": source body is empty.");
-  const parts = groups.map((group, index) => {
+  const logicalGroups = groups.map(group => ({ ...group, nodes: [...group.nodes] }));
+  if (packAdjacent) {
+    for (let index = 1; index < groups.length;) {
+      const previous = groups[index - 1]!, next = groups[index]!;
+      const combined = [...previous.nodes, ...next.nodes];
+      if (Buffer.byteLength(html(combined)) <= maxHtmlBytes * 3) {
+        previous.nodes = combined;
+        groups.splice(index, 1);
+      } else index++;
+    }
+    if (html(logicalGroups.flatMap(group => group.nodes)) !== html(groups.flatMap(group => group.nodes)))
+      throw new Error(fileKey + ": adjacent packing changed ordered source nodes.");
+  }
+  const partsFor = (groups: RenderGroup[]) => groups.map((group, index) => {
     const toc: {title:string;url:string;depth:number}[] = [];
     const anchors: string[] = [];
     visitHast({ type:"root", children: group.nodes }, (node) => {
@@ -452,6 +465,8 @@ export function renderMarkdown(
       sourceHeadingId: index === 0 ? sourceHeadingId : undefined,
     };
   });
+  const parts = partsFor(groups);
+  const logicalParts = groups.length === logicalGroups.length ? parts : partsFor(logicalGroups);
   const renderedIds = parts.flatMap((part) => part.sourceNodeIds);
   const renderedIdSet = new Set<string>();
   const duplicates: string[] = [];
@@ -475,6 +490,7 @@ export function renderMarkdown(
     anchorAliases,
     sourceHeadingAnchor,
     parts,
+    logicalParts,
   };
 }
 
@@ -606,5 +622,21 @@ export function verifyRenderedBlocks(
       if (!code || code.textContent.replace(/\n$/u, "") !== source.code)
         throw new Error("Code whitespace changed at " + id);
     }
+  }
+}
+
+/** Every removed logical URL and its complete anchor set must have one verified physical owner. */
+export function verifyLogicalReadingRoutes(fileKey: string, logicalParts: readonly RenderPart[],
+  logicalUrls: readonly string[], physicalUrls: readonly string[], anchors: ReadonlyMap<string, string>,
+  aliases: ReadonlyMap<string, {to: string; anchor: string}>): void {
+  if (logicalParts.length !== logicalUrls.length) throw new Error(fileKey + ": logical route inventory differs.");
+  const physical = new Set(physicalUrls);
+  for (const [index, part] of logicalParts.entries()) {
+    const url = logicalUrls[index]!;
+    if (physical.has(url)) continue;
+    const alias = aliases.get(url);
+    if (!alias || !physical.has(alias.to) || !part.anchors.includes(alias.anchor)
+      || part.anchors.some(anchor => !anchors.get(anchor)?.startsWith(alias.to + "#")))
+      throw new Error(fileKey + ": missing retained logical route or anchor ownership: " + url);
   }
 }

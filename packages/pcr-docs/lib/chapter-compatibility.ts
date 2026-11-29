@@ -29,3 +29,11 @@ export function compatibilityDestination(href: string, aliases: readonly Chapter
   const url = new URL(href), alias = aliases.find(row => row.from === documentPath(url.pathname));
   return alias ? alias.to + url.search + (url.hash || '#' + encodeURIComponent(alias.anchor)) : undefined;
 }
+
+/** Resolve a retained logical search URL before the client router requests physical RSC assets. */
+export function readingTarget(href: string): string {
+  if (!href.startsWith('/') || href.startsWith('//')) return href;
+  const url = new URL(href, 'https://pcr.tiangong.earth');
+  const alias = bySource.get(documentPath(url.pathname));
+  return alias ? alias.to + url.search + (url.hash || '#' + encodeURIComponent(alias.anchor)) : href;
+}
