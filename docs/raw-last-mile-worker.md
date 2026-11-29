@@ -14,7 +14,7 @@ checkPaths:
   - builder/scripts/product-last-mile*
   - packages/pcr-docs/lib/raw-last-mile*
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: 89b66d2828b23da0fdef0959621643a03dc0bb15
+lastReviewedCommit: e65a2aac2262174d3b3859e2aaa88e33637ca2b7
 lastReviewedNote: "Source-only preparation; no production route, DNS or proxy authorization is implied. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized."
 related:
   - pcr-documentation-site-contract.md
@@ -90,7 +90,10 @@ large starts remain unsatisfiable. No dummy body or synthetic compressed data ex
 Cloudflare documents [fixed-body Content-Length and manual encoding](https://developers.cloudflare.com/workers/runtime-apis/response/)
 and [no-transform preserving Content-Length](https://developers.cloudflare.com/speed/optimization/content/compression/).
 The Worker selects identity, sets no Content-Encoding and uses `encodeBody: manual`
-plus no-transform. Ordinary browser Brotli/Gzip advertisements still allow identity;
+plus no-transform. The Cloudflare wrapper snapshots the runtime's trusted
+`request.cf.clientAcceptEncoding` before any await, because the ordinary incoming
+header may be normalized; a client-supplied pseudoheader is not trusted. Ordinary
+browser Brotli/Gzip advertisements still allow identity;
 explicit identity refusal returns 406. Existing static 0.4.14 can select compressed
 representations: this layer preserves true original content/validators and symmetric
 HEAD/GET metadata, not the old compression algorithm choice.
