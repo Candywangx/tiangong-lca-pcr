@@ -324,7 +324,7 @@ export async function buildProductRelease(root: string, tag: string, output: str
   // Only the explicit split-job path consumes authenticated producer evidence.
   // Ordinary local builds retain their independent complete generation report.
   const handedDownloads=webBuildHandoff
-    ? await (await import('./product-web-build-artifact.ts')).verifiedRawDownloadInventory({root,...webBuildHandoff,webDirectory:webDir})
+    ? await (await import('./product-web-build-artifact.ts')).verifiedRawDownloadInventory({root,planDirectory:webBuildHandoff.planDirectory,input:webBuildHandoff.input,webDirectory:webDir})
     : null;
   if(probes.rawManifest){
     const reportValue:unknown=webBuildHandoff?{sourceCommit:identity.sourceCommit,downloads:handedDownloads}
@@ -355,7 +355,9 @@ export async function buildProductRelease(root: string, tag: string, output: str
       rmSync(work, { recursive: true });
     }
     const webFilename = `pcr-web-${spec.version}.tar.gz`;
-    const tree = await writeProductWebArchive(webDir, path.join(stage, webFilename));
+    const tree = webBuildHandoff
+      ? await (await import('./product-web-build-artifact.ts')).copyVerifiedWebBuildArchive({root,planDirectory:webBuildHandoff.planDirectory,input:webBuildHandoff.input,webDirectory:webDir,output:path.join(stage,webFilename)})
+      : await writeProductWebArchive(webDir, path.join(stage, webFilename));
     const web = { ...(await fileProof(path.join(stage, webFilename))), ...tree, origin: config.web.origin, probes };
     if (!receipts.tool || !receipts.library) throw new Error("Both product packages must be built.");
     const names = [receipts.tool.filename, receipts.library.filename, "library.sqlite", "library.sqlite.json", webFilename].sort();

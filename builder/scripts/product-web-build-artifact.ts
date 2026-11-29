@@ -126,6 +126,20 @@ export async function verifiedRawDownloadInventory(options:Options & {input:stri
   if(!same(binding(options),checked.current))throw new Error('Source changed during raw generation handoff.');
   return rawManifestEntries(manifest).map(entry=>({url:entry.path,sourcePath:entry.sourcePath,bytes:entry.bytes,sha256:'sha256:'+entry.sha256}));
 }
+/** Preserve the qualified gzip bytes; recompression can change platform header
+ * bytes even when every decompressed file and the complete tree are identical. */
+export async function copyVerifiedWebBuildArchive(options:Options & {input:string;webDirectory:string;output:string}):Promise<TreeProof> {
+  const checked=await verifiedInput(options),web=directory(options.webDirectory),output=outputPath(options.root,options.output);
+  if(output.startsWith(checked.input+path.sep)||output.startsWith(web+path.sep))throw new Error('Sealed archive cannot alter its artifact or web input.');
+  checkFiles(await tree(web),checked.manifest.archive);
+  // The caller owns its fresh sealing stage and its cleanup. Never unlink a
+  // destination that could have appeared concurrently before exclusive copy.
+  copyFileSync(path.join(checked.input,'web.tar.gz'),output,constants.COPYFILE_EXCL);
+  const actual=await proof(output),expected=checked.manifest.archive;
+  if(actual.bytes!==expected.bytes||actual.sha256!==expected.sha256)throw new Error('Copied qualified archive bytes differ.');
+  await verifiedInput(options);
+  return {files:expected.files,uncompressedBytes:expected.uncompressedBytes,treeSha256:expected.treeSha256};
+}
 export async function createWebBuildArtifact(options:Options & {webDirectory:string;buildLog:string;output:string}) {
   const expected=binding(options),evidence=buildEvidence(options.buildLog,expected),web=directory(options.webDirectory),output=outputPath(options.root,options.output);
   const relativeWeb=path.relative(realpathSync(options.root),web).split(path.sep).join('/');

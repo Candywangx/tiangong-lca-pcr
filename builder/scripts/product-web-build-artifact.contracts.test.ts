@@ -21,6 +21,7 @@ type Api = {
   materializeWebBuildArtifact:(options:Options & {input:string;output:string})=>Promise<unknown>;
   acceptWebBuildArtifact:(options:Options & {input:string;webDirectory:string;seoReport:string;output:string})=>Promise<unknown>;
   verifiedRawDownloadInventory:(options:Options & {input:string;webDirectory:string})=>Promise<RawSourceDownload[]|null>;
+  copyVerifiedWebBuildArchive:(options:Options & {input:string;webDirectory:string;output:string})=>Promise<unknown>;
 };
 async function api():Promise<Api> {
   const module:unknown=await import(pathToFileURL(path.resolve(import.meta.dirname,'product-web-build-artifact.ts')).href).catch(()=>null);
@@ -84,12 +85,20 @@ sys.exit(1 if failed else 0)
 
 test('CAS split consumer derives complete source-bound downloads without producer-private generated files',async t=>{
   const m=await api(),f=fixture(t,'full',true);await m.createWebBuildArtifact(f);
+  // Model an authenticated producer on another OS without changing its tree.
+  // Recompression on this host would silently replace this valid gzip header.
+  const archiveFile=path.join(f.output,'web.tar.gz'),foreignArchive=readFileSync(archiveFile);foreignArchive[9]=foreignArchive[9]===3?19:3;put(archiveFile,foreignArchive);
+  const transport=json(path.join(f.output,'handoff.json'));transport.archive={...transport.archive as object,sha256:createHash('sha256').update(foreignArchive).digest('hex')};save(path.join(f.output,'handoff.json'),transport);
   const consumer=path.join(f.parent,'clean-consumer');execFileSync('git',['clone','--quiet',f.root,consumer]);
   assert.equal(existsSync(path.join(consumer,'packages/pcr-docs/.generated')),false);
   await m.materializeWebBuildArtifact({...f,root:consumer,input:f.output,output:f.materialized});
   const downloads=await m.verifiedRawDownloadInventory({...f,root:consumer,input:f.output,webDirectory:f.materialized});
   assert.deepEqual(downloads,[...f.downloads].sort((a,b)=>a.url<b.url?-1:1));
   assert.equal(existsSync(path.join(consumer,'packages/pcr-docs/.generated')),false,'Consumption must not reconstruct a pretend producer directory');
+  const copied=path.join(f.parent,'sealed-original.tar.gz');
+  await m.copyVerifiedWebBuildArchive({...f,root:consumer,input:f.output,webDirectory:f.materialized,output:copied});
+  assert.deepEqual(readFileSync(copied),readFileSync(path.join(f.output,'web.tar.gz')),'Sealing must preserve the original qualified gzip bytes');
+  await assert.rejects(m.copyVerifiedWebBuildArchive({...f,root:consumer,input:f.output,webDirectory:f.materialized,output:path.join(f.materialized,'intruder.gz')}),/cannot alter/);
   await assert.rejects(m.verifiedRawDownloadInventory({...f,root:consumer,env:{...f.env,GITHUB_RUN_ATTEMPT:'3'},input:f.output,webDirectory:f.materialized}),/binding|invocation/i);
   put(path.join(f.materialized,'generated/raw-manifest.json'),'{}\n');
   await assert.rejects(m.verifiedRawDownloadInventory({...f,root:consumer,input:f.output,webDirectory:f.materialized}),/tree|inventory/i);
@@ -104,6 +113,9 @@ test('CAS handoff refuses mismatched complete generation cardinality and retains
   assert.equal(existsSync(f.materialized),false);
   const legacy=fixture(t);await m.createWebBuildArtifact(legacy);await m.materializeWebBuildArtifact({...legacy,input:legacy.output,output:legacy.materialized});
   assert.equal(await m.verifiedRawDownloadInventory({...legacy,input:legacy.output,webDirectory:legacy.materialized}),null);
+  const original=path.join(legacy.parent,'legacy-original.tar.gz');
+  await m.copyVerifiedWebBuildArchive({...legacy,input:legacy.output,webDirectory:legacy.materialized,output:original});
+  assert.deepEqual(readFileSync(original),readFileSync(path.join(legacy.output,'web.tar.gz')));
 });
 
 test('full and data handoffs preserve every web byte across independent checkouts and bind SEO acceptance',async t=>{
