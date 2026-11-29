@@ -710,6 +710,61 @@ async function generate() {
   const catalog: unknown = parseYaml(
     fs.readFileSync(path.join(root, "library/catalog.yaml"), "utf8"),
   );
+  const mappingPaths = unknownField(catalog, "classification_mappings") ?? [];
+  if (
+    !Array.isArray(mappingPaths) ||
+    !mappingPaths.every((value: unknown) => typeof value === "string")
+  ) {
+    throw new Error("Invalid classification mapping paths");
+  }
+  const acceptedCpcByPcr = new Map<string, string[]>();
+  for (const relative of mappingPaths) {
+    const bytes = fs.readFileSync(path.join(root, relative));
+    if (!tracked.has(relative) || tracked.get(relative) !== blobHash(bytes)) {
+      throw new Error("Source differs from pinned Git commit: " + relative);
+    }
+    const parsed: unknown = parseYaml(bytes.toString("utf8"));
+    const schemaVersion = unknownField(parsed, "schema_version");
+    const status = unknownField(parsed, "status");
+    const system = unknownField(parsed, "classification_system");
+    if (
+      schemaVersion !== 2 ||
+      status !== "current" ||
+      typeof system !== "string" ||
+      system.toUpperCase() !== "CPC"
+    ) {
+      continue;
+    }
+    const entries = unknownField(parsed, "mappings");
+    if (!Array.isArray(entries)) continue;
+    for (const entry of entries) {
+      const pcrId = unknownField(entry, "pcr_id");
+      const code = unknownField(entry, "code");
+      const acceptance = unknownField(entry, "acceptance");
+      if (
+        typeof pcrId === "string" &&
+        typeof code === "string" &&
+        code.trim() &&
+        unknownField(acceptance, "status") === "accepted"
+      ) {
+        const list = acceptedCpcByPcr.get(pcrId) ?? [];
+        if (!list.includes(code)) list.push(code);
+        acceptedCpcByPcr.set(pcrId, list);
+      }
+    }
+  }
+  for (const record of manifest.records) {
+    const accepted = acceptedCpcByPcr.get(record.id);
+    if (accepted && accepted.length > 0) record.acceptedCpcCodes = [...accepted];
+  }
+  for (const historical of manifest.historicalRecords) {
+    const accepted = acceptedCpcByPcr.get(historical.id)?.filter((code) =>
+      historical.classificationRefs.some(
+        (ref) => ref.system.toUpperCase() === "CPC" && ref.code === code,
+      ),
+    );
+    if (accepted && accepted.length > 0) historical.acceptedCpcCodes = accepted;
+  }
   const coveragePaths=unknownField(catalog,"classification_coverage_indexes") ?? [];
   if(!Array.isArray(coveragePaths)||!coveragePaths.every((value:unknown)=>typeof value === "string"))throw new Error("Invalid classification coverage paths");
   for (const relative of coveragePaths) {

@@ -27,7 +27,7 @@ checkPaths:
   - library/modules/**
   - docs/**
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: 54ee11079da76071cc27e3481bd6b292d08b9a3b
+lastReviewedCommit: fb4a24038bee26a3d13248059cd7c915eb7c6eec
 lastReviewedNote: "PCR #208 reviewed original PR #168: 45 scaffold upgrades, additive mappings, preserved Main methods and v4 navigation, bounded lossless inspector transport and current-source adjacent reading groups. Original logical search wires and old route/anchor identities are preserved. Final Main qualification remains required; no scientific approval."
 ---
 

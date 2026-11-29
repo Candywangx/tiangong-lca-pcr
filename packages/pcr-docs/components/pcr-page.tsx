@@ -1,5 +1,6 @@
 import { aliasesForTarget } from '../lib/chapter-compatibility';
 import { ChapterLocation } from './chapter-location';
+import { SiteFooter } from '@/components/site-footer';
 import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import type { ReactNode } from 'react';
 import type { DocPage } from '@/lib/types';
@@ -46,6 +47,7 @@ export function PcrPage({
       </DocsTitle>
       {/* The generated description is SEO metadata that already begins with this title. */}
       <DocsBody {...bodyProps}>{children}</DocsBody>
+      <SiteFooter locale={page.locale} variant="docs" />
     </DocsPage>
   );
 }
