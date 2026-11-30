@@ -8,10 +8,11 @@ import {Agent,createServer,request as httpRequest,type IncomingHttpHeaders} from
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {pathToFileURL} from 'node:url';
 import {gzipSync} from 'node:zlib';
+import packedChapters from '../compatibility/packed-chapters.json' with {type:'json'};
 import {createProviderMiddleware,createInlineProviderMiddleware} from '../../../middleware.ts';
 import {encodeNavigationInline} from './navigation-inline-export.ts';
 import {prepareStaticRouteAliases} from './static-route-aliases.ts';
-import {PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS,INLINE_NAVIGATION_RUNTIME_PATHS,createProviderRuntime,providerRuntimeSourceRoot} from './provider-runtime.ts';
+import {PROVIDER_RUNTIME_PATHS,PACKED_CHAPTERS_PATH,NAVIGATION_RUNTIME_PATHS,INLINE_NAVIGATION_RUNTIME_PATHS,createProviderRuntime,providerRuntimeSourceRoot} from './provider-runtime.ts';
 import {verifyNavigationTrees,planNavigationTrees,applyNavigationPlan,navigationFiles,navigationWebProof,navigationProbeFiles} from './navigation-tree-export.ts';
 import {createNavigationHandler,readNavigationBody,readNavigationBinding,readNavigationManifest,readNavigationPack,verifyNavigationRow,treeRequestPath,PREFETCH_NAME,prefetchRequestPath} from '../lib/navigation-trees.ts';
 const hash=(bytes:string|Uint8Array)=>createHash('sha256').update(bytes).digest('hex');
@@ -38,7 +39,8 @@ async function providerFixture(transport:'legacy'|'inline'='inline'){
  try{
   // The current entry also imports the separately bound CAS HEAD parser; these
   // navigation-only fixtures never activate its raw branch or supply a Blob store.
-  for(const relative of [...PROVIDER_RUNTIME_PATHS,...NAVIGATION_RUNTIME_PATHS,...INLINE_NAVIGATION_RUNTIME_PATHS,
+  for(const relative of [...PROVIDER_RUNTIME_PATHS,PACKED_CHAPTERS_PATH,...NAVIGATION_RUNTIME_PATHS,...INLINE_NAVIGATION_RUNTIME_PATHS,
+   ...packedChapters.documents.map(document=>document.sourcePath),
    'packages/pcr-docs/lib/raw-head.ts','packages/pcr-docs/lib/raw-manifest.ts']){
    const target=path.join(root,relative);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(sourceRoot,relative),target);
   }

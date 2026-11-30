@@ -15,7 +15,8 @@ test('CPC54 scoped coalescing retains every prior route and anchor identity', ()
  const retained = published.entries.filter(row => prior.has(row.from));
  assert.equal(retained.length, prior.size);
  assert.equal(digest(retained.map(({from,anchor}) => ({from,anchor}))), proof.prior.fromAndAnchorSha256);
- assert.equal(digest(published.identityMoves), proof.prior.identityMovesSha256);
+ // Bind the original moves while allowing later reviewed identities to be added.
+ assert.equal(digest(published.identityMoves.filter(move => prior.has(move.from))), proof.prior.identityMovesSha256);
  assert.equal(digest(anchors.requirements.filter(row => prior.has(row.from))), proof.prior.anchorRequirementsSha256);
 });
 test('all23 scoped logical routes retain their full anchor set and exact source bytes', () => {
