@@ -5,13 +5,13 @@ status: candidate
 sync_with: pcr.en-US.md
 ---
 
-# 原装盒家用电水壶自提零售服务
+# 原封不锈钢壶身电水壶到店自提零售服务
 
 ## 1. 范围与适用性
 
-本PCR定义完整全新市电家用电水壶的明确部分增量零售模块：保持原装盒完整原封，经非专门店收货并由顾客到店实物自提。类别内任何厂家/型号均可适用，须核验各自实际地区供电配置、批次、封条、完整BOM及常温储存证据。整壶、实际底座与电源连接、控制/壶盖及任何随附滤网、附件和说明均按一个原供应商整包核验；厂家案例不是全类别组件清单或LCI。不锈钢外观不能确定纯钢清单。本服务仍为家电类别的较窄子集。
+本PCR定义明确的部分增量零售作业模块：全新家用煮水电水壶，具有不锈钢容器/壶身、隐藏式电阻加热元件、沸腾自动断电、壶盖、手柄、壶嘴/滤网及可分离市电底座/线缆。完整电水壶以及每个供应商原装附件、说明和包装组件保持在完整原封盒中，由非专门商店收货、常温保管并实物交予顾客。这是跨制造商可复用的结构/功能/状态类别，不限飞利浦、Dualit、某商户或单一SKU。飞利浦HD9350/90与Dualit Classic Kettle仅为独立结构案例；均不证明实际门店交易、完整生产BOM、包装质量或现场符合性。CPC 3.0 62144覆盖非专门商店第448组家用电器相关服务；此水壶路线更窄，不覆盖整个叶类别。
 
-排除安装或送货家电、散装零件、冰箱、燃气器具、充电或电池器具、已开封或重新包装盒、旧货、通电展示或煮水测试、维修、安装和消费者使用。本路线不包含演示壶、煮水、洗壶或额定功率估算耗电。柜台目视检查仅针对密封盒及标签。任何开封、改变载体配置的损坏、测试、重新包装、增添购物袋或纸质收据、制冷剂设备或燃料燃烧，必须先有具体状态扩展及双语卡片才能声明完整；缺省不得视为无发生。必要支持基础设施仅作为completion_modules规定的明确模块排除，不能视为零负荷。
+排除玻璃/塑料/陶瓷容器水壶、炉灶水壶、外露浸入式元件或固定线缆水壶、温控/保温或多功能热水分配器、安装或送货家电、散装零件、冰箱、燃气器具、充电或电池器具、已开封或重新包装盒、旧货、通电展示或煮水测试、维修、安装和消费者使用。本路线不包含演示壶、煮水、洗壶或额定功率估算耗电。柜台目视检查仅针对密封盒及标签。任何开封、改变载体配置的损坏、测试、重新包装、增添购物袋或纸质收据、制冷剂设备或燃料燃烧，必须先有具体状态扩展及双语卡片才能声明完整；缺省不得视为无发生。必要支持基础设施仅作为completion_modules规定的明确模块排除，不能视为零负荷。
 
 ## 2. 产品类别识别
 
@@ -19,9 +19,9 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | canonical_pcr_id | pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-household-appliances |
 | classification_refs | CPC 3.0 62144; narrower |
-| covered_products | 原封全新完整家用电水壶原装盒顾客自提服务 |
-| excluded_products | 排除安装或送货家电、散装零件、冰箱、燃气器具、充电或电池器具、已开封或重新包装盒、旧货、通电展示或煮水测试、维修、安装和消费者使用。本路线不包含演示壶、煮水、洗壶或额定功率估算耗电。柜台目视检查仅针对密封盒及标签。任何开封、改变载体配置的损坏、测试、重新包装、增添购物袋或纸质收据、制冷剂设备或燃料燃烧，必须先有具体状态扩展及双语卡片才能声明完整；缺省不得视为无发生。必要支持基础设施仅作为completion_modules规定的明确模块排除，不能视为零负荷。 |
-| representative_product | 原装盒家用电水壶自提零售服务；按同质分层分别核验实际供应商、SKU/配置、批次及原始完整BOM。 |
+| covered_products | 供应商原装完整原封、全新不锈钢壶身、隐藏电阻加热、自动断电、可分离市电底座家用电水壶的到店自提零售服务；每个数据集为一个实际配置层 |
+| excluded_products | 排除玻璃/塑料/陶瓷容器水壶、炉灶水壶、外露浸入式元件或固定线缆水壶、温控/保温或多功能热水分配器、安装或送货家电、散装零件、冰箱、燃气器具、充电或电池器具、已开封或重新包装盒、旧货、通电展示或煮水测试、维修、安装和消费者使用。本路线不包含演示壶、煮水、洗壶或额定功率估算耗电。柜台目视检查仅针对密封盒及标签。任何开封、改变载体配置的损坏、测试、重新包装、增添购物袋或纸质收据、制冷剂设备或燃料燃烧，必须先有具体状态扩展及双语卡片才能声明完整；缺省不得视为无发生。必要支持基础设施仅作为completion_modules规定的明确模块排除，不能视为零负荷。 |
+| representative_product | 飞利浦HD9350/90与Dualit Classic Kettle仅为独立结构案例，不是必需SKU、默认容量/功率/质量/材料牌号或生产向量 |
 | production_route | 密封盒收货→常温货架保管→封盒目检→合格顾客实物自提 |
 | market_state | 全新、未通电未开封；无增添零售包装或打印 |
 
@@ -38,11 +38,11 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | 参考数量 | 1 |
-| 参考产品流 | 原封家用电水壶到店自提零售服务 |
+| 参考产品流 | 原封不锈钢壶身电水壶到店自提零售服务 |
 | 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | Item(s) |
-| 必需限定信息 | 实际家用电水壶市场版本及供应批次; 完整原装壶体/底座/线缆/滤网/附件及包装BOM版本; 封条及未通电未开封状态; 非专门商店及常温自提路线; 收货门及原始来源ID; 预先确定的池期间及最终验收/撤销截止日; 实际电表及支持模块覆盖; 商品与暂存废物保管及背景S/F/O/T台账; 供电方地域电压及线损 |
+| 必需限定信息 | 实际制造商/型号/市场版本、容量、额定电压/功率及供应批次; 有证据的容器钢牌号及表面处理; 隐藏加热元件、自动断电及可分离市电底座; 完整壶体/底座/线缆/滤网/控制器/壶盖/附件/说明及原装包装BOM/版本; 原封及未通电未开封状态; 非专门商店及常温自提路线; 收货门及原始来源ID; 配置层及原生来源/全部受益方对照; 预先确定池期间及最终验收/撤销截止; 实际电表/支持模块覆盖; 商品/暂存废物库存与来源S/F/O/T台账; 供电方地域电压及线损 |
 
 ## 4. 计量与单位规则
 
@@ -60,17 +60,17 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | declared_starting_condition | 实际原装盒完整到门店收货门且供应来源完整 |
 | starting_condition_role | declared_supply_chain_entry |
-| product_classification_scope | CPC 62144第448组商品中的更窄原封壶自提案例 |
+| product_classification_scope | CPC 62144第448组商品中更窄的原封不锈钢壶身家用电水壶自提类别 |
 | recursive_input_rule | 不递归投入同类零售服务；供应生产来源及收货门运输分开保留 |
 | upstream_dataset_requirement | F用同完整原装包及门级来源，后续耦合用准确S向量；供应数据未结阻断完整性 |
 | disclosure | 部分作业模块；披露全部必要支持模块、排除S背景及后续完成义务 |
 
 | rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
-| b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
-| scope_gate | retail; failures | 要求同一经证实家用电水壶市场配置的密封原装盒。完整原装包包括整壶、底座、线缆、滤网、控制和盖组件、所有随附附件/说明及每个实际原装包装组件。必须由供应商BOM及来源边界确认配置；目录尺寸及再生含量宣传不能确定质量或生产向量。禁止按任意组件质量或数量比例拆分原始来源向量。 | philips-hd9350-spec |
+| scope_gate | retail; failures | 要求供应商原装完整原封的全新家用电水壶，具有不锈钢容器/壶身、隐藏电阻加热元件、沸腾自动断电、壶盖/手柄/壶嘴/滤网及可分离市电底座/线缆。完整原装包包括整壶/控制器/壶盖组件、全部随附附件/说明及每个实际原装包装组件。排除其他容器材料、外露元件、固定线缆、炉灶/燃气/电池器具、保温/温控或多功能分配器、散件、旧货/开封/重包、通电展示/测试、维修、送货/安装及消费者使用。容量、市电额定值、钢牌号、表面处理、元件可维修性、来源及包装仅能作为class_strata下有独立证据的配置层变化；品牌不是适用条件。供应商BOM/来源边界须确认每个完整配置；目录尺寸、额定值、保修及再生含量宣传不证明质量或生产向量。禁止按任意组件质量或计数比例拆分原始来源向量。 | philips-hd9350-spec; dualit-classic-spec; retail-foreground-protocol |
+| class_strata | retail; failures | 每个数据集在观测前固定一个实际制造商/型号/市场/BOM/包装配置g、场址、收货门、密封状态及自提路线。不同制造商可用同一方法，但须提供自己的完整供应向量、状态记录、来源ID、实测电表/秤记录及受益方。不得把额定值、标称升数、表面处理、钢牌号或包装差异混为等价产品输出；案例数值或案例特定产品UUID不得传给其他配置。多配置研究分别发布最终受益层h的Q_h及结果；仅可经native_attribution合并原生来源原始量，不得平均归一化结果或删去零产出层。 | retail-foreground-protocol |
 | service_gate | pickup_service | 起点为密封盒有记录的门店收货；终点为同一原始ID的实际实物交付及合格验收。Q统计最终有效的不同原始ID，封条、正确SKU和完整供应配置由可追溯供应商记录担保；不假设店内开封检查。同一退回ID的重复交付或再售仅计一次。即使无实物退货，验收撤销仍移除先前验收；纯财务折扣/退款不移除仍然有效的验收。仅顾客持有但无合格验收不能算服务。 | retail-foreground-protocol |
-| custody | retail; failures | 建立仅商品数量平衡：G_open + I + R = H + U + K + L + G_close，H为顾客实物交付总次量、R为实物退回总次量、U为供应商实物交接、K为内部报废、L为实际外部保管丢失。K把商品转入暂存废物而非转出保管。完整整包废物数量另作W_open + K = D + W_close；实际出库D只扣暂存废物一次，不能再扣商品。整包实测kg与计数独立记录；服务分母不是库存平衡项。未知差额或外部接收方/状态阻断实物完整性。任何实际外部保管丢失L事件超出这两种供应商/顾客状态卡，须先扩展准确接收方/状态后才能完整；保留整个原始池及其丢失负荷，禁止删除子群或改称顾客留存。 | retail-foreground-protocol |
+| custody | retail; failures | 建立仅商品数量平衡：G_open + I + R + J = H + U + K + L + G_close，H为顾客实物交付总次量、R为实物退回总次量、U为供应商实物交接、K为内部报废、L为实际外部保管丢失。K把商品转入暂存废物而非转出保管。J仅记录同一完整原封未改变原装物从暂存废物实际重入商品，并须有供应商/状态重新接受证据；保留K与J两次总事件。未发生移动的账面报废取消只作版本修正，不是J。已出库/处理废物不能账面重入；回收/开封/返工物须另有具体状态扩展。完整整包废物数量另作W_open + K = D + J + W_close；实际出库D只扣暂存废物一次，不能再扣商品。整包实测kg与计数独立记录；服务分母不是库存平衡项。未知差额或外部接收方/状态阻断实物完整性。任何实际外部保管丢失L事件超出这两种供应商/顾客状态卡，须先扩展准确接收方/状态后才能完整；保留整个原始池及其丢失负荷，禁止删除子群或改称顾客留存。 | retail-foreground-protocol |
 | background_ownership | failed_original_package | 在完全相同收货门，每个原始供应来源仅归属一次：S为最终验收商品，F为零售商负责的不可恢复失败，O为未结或暂存，T为具名继续保管/背景责任方；S+F+O+T须守恒每个原始来源。同件退回替换原有状态。增量服务仅在failed_original_package中承担完整原装制造及入店运输的F/Q；S排除，后续产品系统必须还原其准确来源向量S/Q。O保留待结，T包括退供应商且须具名继续负责。背景重分配不产生实物移动。退供应商不得给予避免生产抵扣。未经授权的永久演示品须将同一原始来源作为T交给具名资产，禁止F再加第二份全新资产；此事件在扩展前阻断本无演示路线。 | retail-foreground-protocol |
 | route_absence | retail | 以场地平面、电路核查、采购/服务记录和事件观察证明本模块无水壶通电、增添包装/打印、燃烧或制冷剂设备。顾客交通/使用及送货/安装不属本路线。实际门店采暖/制冷、清洁和基础设施不得消失；这里只能按明确部分边界completion_modules方法排除。未知不为零；出现制冷剂/燃料路线必须有完整具体扩展才适用，不能留待选择未指明燃料。 | retail-foreground-protocol |
 
@@ -80,8 +80,8 @@ sync_with: pcr.en-US.md
 
 | process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
-| retail | 封盒收货、常温保管及自提 | required | 每个适用服务池 | foreground production | pickup_service |
-| failures | 失败原来源责任及完整废物出库 | conditional | 实际F来源或实际整封包废物；若无须以cp_background/cp_waste证明；未知阻断完整性 | failure handling | pickup_service |
+| retail | 封盒收货、常温保管及自提 | required | 每个适用服务池 | 前景生产 | pickup_service |
+| failures | 失败原来源责任及完整废物出库 | conditional | 实际F来源、退供应商交接U、最终外部未验收留存X_final或整封包废物出库D；若无，须分别以cp_background、cp_supplier、cp_external及cp_waste证明；未知阻断完整性 | 失败处理 | pickup_service |
 
 ### 过程：封盒零售作业（`retail`）
 
@@ -108,11 +108,11 @@ sync_with: pcr.en-US.md
 
 ##### 产品流
 
-###### 原封家用电水壶到店自提零售服务（`pickup_service`）
+###### 原封不锈钢壶身电水壶到店自提零售服务（`pickup_service`）
 
 每参考流1 Item(s)，由Q依accepted_count及cp_custody得到。这是服务输出而非商品制造。
 
-- 选定流：原封家用电水壶到店自提零售服务
+- 选定流：原封不锈钢壶身电水壶到店自提零售服务
 - 流属性/单位：物品数量 / Item(s)
 - 数量规则：1 Item(s)
 - 数值来源模式：前景记录（`foreground_record`）
@@ -129,11 +129,11 @@ sync_with: pcr.en-US.md
 
 ##### 产品流
 
-###### 门店收货门的完整原封家用电水壶器具包（`failed_original_package`）
+###### 门店收货门的完整原封不锈钢壶身电水壶器具包（`failed_original_package`）
 
 使用original_background的failure_source_count_per_service并关联准确供应V_s；包括完整原壶/底座/线缆/滤网/附件/说明/包装制造及入店运输。仅F责任，不是全部I或退供应商T。这是来源等价背景投入；商品实物流留在cp_custody，不是重复制造交换。
 
-- 选定流：门店收货门的完整原封家用电水壶器具包
+- 选定流：门店收货门的完整原封不锈钢壶身电水壶器具包
 - 流属性/单位：物品数量 / Item(s)
 - 数量规则：每参考流实测原来源失败整包数量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -148,11 +148,11 @@ sync_with: pcr.en-US.md
 
 ##### 产品流
 
-###### 交回供应商的完整原封家用电水壶器具包（`supplier_handoff_package`）
+###### 交回供应商的完整原封不锈钢壶身电水壶器具包（`supplier_handoff_package`）
 
 按physical_transfers计量实际退供应商实物总交接U/Q。台账保留原始ID、实际接收方、完整原封包状态及同门来源责任T。此为实物产品输出，不是第二份制造向量、自动抵扣或背景重分配产生的虚构移动。
 
-- 选定流：交回供应商的完整原封家用电水壶器具包
+- 选定流：交回供应商的完整原封不锈钢壶身电水壶器具包
 - 流属性/单位：物品数量 / Item(s)
 - 数量规则：每参考流实测具体状态原装包实物数量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -163,11 +163,11 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_supplier`
 - 来源：`retail-foreground-protocol`
 
-###### 由未合格验收顾客留存的完整原封家用电水壶器具包（`external_retained_package`）
+###### 由未合格验收顾客留存的完整原封不锈钢壶身电水壶器具包（`external_retained_package`）
 
 按physical_transfers计量实际最终未合格验收而外部留存的完整原封包X_final/Q，须具名接收方、封条/完整配置证据、原始实物交接事件且无实物退回。此状态替换同一原始ID/事件的先前验收去向；验收撤销不产生第二次移动。F或T具名背景责任另按original_background处理，均不产生避免生产抵扣。接收方未知或已开封/损坏状态阻断本卡及完整性。
 
-- 选定流：由未合格验收顾客留存的完整原封家用电水壶器具包
+- 选定流：由未合格验收顾客留存的完整原封不锈钢壶身电水壶器具包
 - 流属性/单位：物品数量 / Item(s)
 - 数量规则：每参考流实测具体状态原装包实物数量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -180,11 +180,11 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-###### 完整原封家用电水壶器具盒废物（`sealed_package_waste`）
+###### 完整原封不锈钢壶身电水壶器具盒废物（`sealed_package_waste`）
 
 使用waste_dispatch的实际whole_carrier_kg_per_service；完整原装器具及原包装仅含一次。报废库存不是出库；供应范围须匹配实际完整原封载体。
 
-- 选定流：完整原封家用电水壶器具盒废物
+- 选定流：完整原封不锈钢壶身电水壶器具盒废物
 - 流属性/单位：质量 / kg
 - 数量规则：每参考流实测出库整载体净kg。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -210,20 +210,23 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_custody | retail | pickup_service | 原始ID验收及保管事件台账 | pool_id; original_id; event_id; model_variant; supplier_lot; BOM_version; seal_state; receiving_gate; source_id; event_time; physical_recipient; physical_state; H; R; U; K; L; I; G_open; G_close; W_open; D; W_close; package_kg; X_final; gross_handover_id; physical_return_id; continuing_owner; background_responsibility; final_acceptance; revocation; financial_only; cutoff |预先冻结池/路线及截止。收货、每次实物交付/退回、报废、废物出库及验收变化均扫描密封盒序号/可追溯原始ID；保留封条照片、供应完整担保、签收及供应商/保管方收据。经校准秤单独记录实际整包kg。调查缺ID及外部未验收留存，不推定废物。 按accepted_count及custody_balance；实物流总量及最终有效Q独立保留；每参考流 | Item(s); kg | 每事件及期初/期末库存 | 完整声明池及关联后续修正 | 实际常温收货/货架/自提范围及所有接收方状态 | 每参考流 | 校准秤、带时标扫描、签收及保管链 |
+| cp_native | retail | retail_power; completion_modules | 原生来源至受益方对照 | native_source_id; original_g; final_h; component_X; stage_id; event_id; source_version; A_gX; D_gX; a_gX; native_unit; source_mode; beneficiary_id; d_gXh; d_gXb; allocation_unit; Q_h; reversal_id; previous_version | 每个实际原电表/资产/路段/材料/服务记录在归属前保留原配置g及来源边界；取得原归一化A/D及D证据，或互斥原始量模式的实测A。列举互不重叠来源组件X及全部实际受益方h，含其他商品、闲置、拒收/失败及零产出子群。采集power_allocation、asset_responsibility、cleaning_completion和transport_completion已固定的同单位因果驱动，核对来源总量和全部受益方。退回、重入及修正关联同一原事件/来源并替换版本。D、边界、受益方未知或正来源量但驱动总和为零均阻断归属，不作零活动。 本零售过程视图与cp_native_failures复用同一native_source_id/component_X/event_id/source_version台账；每份原记录仅采一次，保留跨过程受益方，不得把两视图相加成额外活动。 | 原生分子单位; 原生分母单位; 驱动单位 | 每个原来源、边界/配置层变更及修正 | 完整原生来源期间及所有关联受益方/历史 | 实际原来源及全部受益配置/场址 | native_attribution；最终Q_h前保留原始总量；每参考流 | 原电表/发票/BOM/合同、准确分母证据、完整受益台账及版本对账 |
+| cp_native_failures | failures | failed_original_package | 原始失败来源至受益方对照 | native_source_id; original_g; final_h; component_X; stage_id; event_id; source_version; A_gX; D_gX; a_gX; native_unit; source_mode; beneficiary_id; d_gXh; d_gXb; allocation_unit; Q_h; reversal_id; previous_version; source_id; source_originals; V_s; B_s_S; B_s_F; B_s_O; B_s_T; continuing_owner | 读取与cp_background完全相同的原供应商及事件记录，不新增制造或重复观测。保留原配置g、互不重叠组件X、原生A_gX/D_gX或互斥实测原始A_gX模式、有证据原分母及最终受益方h/Q_h。复用与cp_native共享的native_source_id/component_X/event_id/source_version键；保留全部受益方，含拒收/失败和零产出子群。按original_background核对准确完整V_s与S/F/O/T原来源计数；商品责任使用这些来源计数，禁止用作业驱动替代。逐原事件保留同ID退回、K/J暂存废物重入、状态/验收证据和版本替换。来源、D、状态或受益方未知，或正来源但适用驱动为零时阻断归属，不得把活动作零。本协议是同一原生台账的失败过程视图，不是额外供应流或再次分配。 | 原生分子单位; 原生分母单位; 驱动单位 | 每个原来源、边界/配置层变更及修正 | 完整原供应来源历史、池及全部关联受益/修正历史 | 实际完整来源配置及全部具名责任方 | native_attribution；original_background；同一共享来源台账一次；最终Q_h一次；每参考流 | 原供应清单/BOM、准确原生分母、来源守恒、同ID保管/重入及具名责任收据 |
+| cp_custody | retail | pickup_service | 原始ID验收及保管事件台账 | pool_id; original_id; event_id; model_variant; supplier_lot; BOM_version; seal_state; receiving_gate; source_id; event_time; physical_recipient; physical_state; H; R; U; K; J; L; I; G_open; G_close; W_open; D; W_close; package_kg; X_final; gross_handover_id; physical_return_id; continuing_owner; background_responsibility; final_acceptance; revocation; financial_only; cutoff |预先冻结池/路线及截止。收货、每次实物交付/退回、报废、合格暂存废物重入J、废物出库及验收变化均扫描密封盒序号/可追溯原始ID；保留封条照片、供应完整担保、签收及供应商/保管方收据。经校准秤单独记录实际整包kg。调查缺ID及外部未验收留存，不推定废物。 按accepted_count及custody_balance；实物流总量及最终有效Q独立保留；每参考流 | Item(s); kg | 每事件及期初/期末库存 | 完整声明池及关联后续修正 | 实际常温收货/货架/自提范围及所有接收方状态 | 每参考流 | 校准秤、带时标扫描、签收及保管链 |
 | cp_power | retail | retail_power | 电表及共用驱动台账 | pool_id; component_id; meter_id; calibration; meter_boundary; start_kWh; end_kWh; parent_kWh; included_submeter_ids; E_c; direct_kWh; beneficiary_id; d_bc; d_pc; driver_unit; active_s; reserved_terminal_h; illuminated_m2h; served_m2h; source_id; provider; voltage; geography; losses; Q |期初/期末及来源组件区间变化读取校准累计电表，绘制实际电路及全受益方。专表或分别实测对账的活动/待机/固定组件分子池互斥。逐受益方及闲置/闭店/失败期间记同单位驱动；保留来源与供电边界。不以通电水壶估计零售用电。 按electricity_calc；原始kWh先分配，再按3.6 MJ/kWh换算且仅除Q一次；每参考流 | kWh; s; h; m2*h | 表区间及每活动/预留区间 | 池内全部运行及闲置时段 | 仅纳入电路，不与支持模块重复 | 每参考流 | 电表校准、电路核查、全受益驱动对账及电费凭据 |
-| cp_background | failures | failed_original_package | 来源向量及最终背景责任台账 | pool_id; original_id; source_id; source_originals; actual_model_BOM; V_s; receiving_gate; inbound_transport_coverage; B_s_S; B_s_F; B_s_O; B_s_T; continuing_owner; physical_recipient; physical_state; replacement_version; Q |取得一份实际完整密封配置含原装包装及至声明门运输的供应商一手清单，或具有守恒来源ID的准确制造/组件向量；不得由壶身钢材推断。逐原始ID关联保管事件与最终责任。退供应商T保持具名继续负荷；外部失败留存须有实际接收方/状态及责任。迟发事件替换旧来源分配。 按original_background；来源计数及向量只计一次；每参考流 | Item(s); source vector | 每原来源及去向变化 | 原始收货历史至最终去向 | 同型号/包装/收货门及具名来源责任方 | 每参考流 | 签署完整供应BOM/清单、门级运输覆盖及具名责任收据 |
+| cp_background | failures | failed_original_package | 来源向量及最终背景责任台账 | pool_id; original_id; source_id; source_originals; actual_model_BOM; V_s; receiving_gate; inbound_transport_coverage; B_s_S; B_s_F; B_s_O; B_s_T; continuing_owner; physical_recipient; physical_state; replacement_version; Q |取得一份实际完整密封配置含原装包装及至声明门运输的供应商一手清单，或具有守恒来源ID的准确制造/组件向量；不得由壶身钢材推断。逐原始ID关联保管事件与最终责任；cp_native_failures复用这些同一供应/事件来源记录完成原生来源对照，不增加采集或再次分配。退供应商T保持具名继续负荷；外部失败留存须有实际接收方/状态及责任。迟发事件替换旧来源分配。 按original_background；来源计数及向量只计一次；每参考流 | Item(s); 来源向量 | 每原来源及去向变化 | 原始收货历史至最终去向 | 同型号/包装/收货门及具名来源责任方 | 每参考流 | 签署完整供应BOM/清单、门级运输覆盖及具名责任收据 |
 | cp_waste | failures | sealed_package_waste | 完整整包终端运单 | pool_id; consignment_id; original_id; seal_state; component_completeness; gross_kg; tare_kg; calibration; D; W_open; W_close; terminal_provider; treatment_admission; provider_transport_coverage; source_id; Q |实际废物交接时用校准秤称完整密封器具盒载体，仅减实际外加运单皮重，不减原包装。将完整内容及原封状态与原始ID和终端接收对应。仅暂存报废并非出库。开封、泄漏或拆件器具不得用本卡。 按waste_dispatch；实际出库净kg仅除Q一次；每参考流 | kg; Item(s) | 每运单及独立期末盘点 | 完整池及关联最终出库 | 实际暂存废物及接收终端边界 | 每参考流 | 毛/皮重单、封条/内容证据及终端路线签收 |
 | cp_supplier | failures | supplier_handoff_package | 具体状态实物交接/留存视图 | pool_id; original_id; event_id; U; X_final; physical_recipient; physical_state; seal_state; component_completeness; gross_handover_id; physical_return_id; final_acceptance; revocation; source_id; continuing_owner; background_responsibility; Q | 读取同一原始cp_custody台账及具名接收方签收；核实实际供应商出库或最终未验收外部留存时完整原封包。保留实际交接ID及任何退回/撤销；不得重测或重复原事件。完整来源/背景责任另行关联，不作实物抵扣。 | Item(s) | 每出库及最终外部状态变化 | 完整原始池及关联迟发修正 | 实际具名供应商/顾客及完整原封包 | 每参考流 | 签收、当前封条/配置观测、同一原始事件及来源ID |
 | cp_external | failures | external_retained_package | 具体状态实物交接/留存视图 | pool_id; original_id; event_id; U; X_final; physical_recipient; physical_state; seal_state; component_completeness; gross_handover_id; physical_return_id; final_acceptance; revocation; source_id; continuing_owner; background_responsibility; Q | 读取同一原始cp_custody台账及具名接收方签收；核实实际供应商出库或最终未验收外部留存时完整原封包。保留实际交接ID及任何退回/撤销；不得重测或重复原事件。完整来源/背景责任另行关联，不作实物抵扣。 | Item(s) | 每出库及最终外部状态变化 | 完整原始池及关联迟发修正 | 实际具名供应商/顾客及完整原封包 | 每参考流 | 签收、当前封条/配置观测、同一原始事件及来源ID |
-| cp_completion | retail | support modules | 模块存在性/来源/资产/路线台账 | module_id; actual_model_BOM; provider_contract; source_ids; stage_id; module_pool; module_version; raw_numerator; numerator_unit; original_denominator; beneficiary_id; presence_evidence; meter_kWh; served_m2h; O_j; I_j; U_j; C_j; E_j; W_j; D_j; H_open_j; H_close_j; Z_open_j; Z_close_j; Z_dispatch_j; carrier_id; container_residue_source_kg; whole_container_residue_net_kg; gas_interval_id; delta_h; gas_measurement_mode; rate_in_kgph; rate_out_kgph; rate_differential_kgph; concentration_mgpm3; airflow_measured_m3ph; airflow_common_m3ph; T_measured_K; T_common_K; P_measured_abs; P_common_abs; water_mole_measured; water_mole_common; concentration_state_basis; gas_volume_conversion_evidence; blank_rate_kgph; source_attribution_mode; source_fraction; source_attribution_evidence; A_jk; G_k; species_inlet_kg; species_outlet_air_kg; capture_export_kg; other_exit_kg; delta_air_stock_kg; delta_capture_stock_kg; species_mode; blank_kg; source_component_origin_kg; composition; concentration; species_conversion; dilution_water_kg; external_carrier_kg; V_supply; rho_supply; rho_discharge; cloth_source_id; a_b; L_area; terminal_cloth_kg; laundry_cloth_kg; laundry_event; laundry_provider_coverage; formulation_kg; added_water_kg; unused_kg; source_destination_kg; wet_carrier_kg; V_discharge; rho; temperature; asset_id; V_j; e_jb; exposure_unit; L_j; L_final; lifetime_version; previous_allocations; repair_source_id; replacement_source_id; terminal_net_kg; provider_stage_coverage; segment_id; trip_id; mode; m_b; d_st; C_b; C_all; capacity_unit; reserved_payload_kg_bst; reserved_h_bst; available_payload_kgh; reservation_intervals; empty_km; idle_h; attributed_provider_amount; provider_coverage; normalized_quantity; exchange_id; property; unit; pool_id; Q |以平面、合同、实测原始记录及全受益方盘点每个具名实际支持对象与作业。逐完整资产采集校准质量/电表、同单位暴露、寿命版本及实际终端收据；采集清洁配方/水/去向及按carrier_id的容器残液外运；按cleaning_completion采集气体来源/端口区间速率或浓度/气流、实际温度、绝对压力、湿/干基准及空白/来源归属模式；采集路线质量/距离/运力/空驶/闲置与供应边界。本PCR不提供任何实际观测。补充缺失具体双语原子卡及身份后才能完成；缺省须有原始记录。 执行completion_modules、cleaning_completion、lifetime_calc、transport_completion、combine_modules；保留每原始分子和原分母、准确来源去重后仅归一化至Q一次；每参考流 | kg; MJ; Item(s); m2*h; h; t*km; vehicle-km | 每事件、计量区间、模块修订及资产寿命修订 | 完整共同池及全部相关资产历史 | 所有实际必要支持受益方及路线 | 每参考流 | 签约有界合同/BOM、校准台账、模块来源去重及完整寿命修订 |
+| cp_completion | retail | 支持模块 | 模块存在性/来源/资产/路线台账 | module_id; actual_model_BOM; provider_contract; source_ids; stage_id; module_pool; module_version; raw_numerator; numerator_unit; original_denominator; beneficiary_id; presence_evidence; meter_kWh; served_m2h; O_j; I_j; U_j; C_j; E_j; W_j; D_j; H_open_j; H_close_j; Z_open_j; Z_close_j; Z_dispatch_j; carrier_id; container_residue_source_kg; whole_container_residue_net_kg; gas_interval_id; delta_h; gas_measurement_mode; rate_in_kgph; rate_out_kgph; rate_differential_kgph; concentration_mgpm3; airflow_measured_m3ph; airflow_common_m3ph; T_measured_K; T_common_K; P_measured_abs; P_common_abs; water_mole_measured; water_mole_common; concentration_state_basis; gas_volume_conversion_evidence; blank_rate_kgph; source_attribution_mode; source_fraction; source_attribution_evidence; A_jk; G_k; species_inlet_kg; species_outlet_air_kg; capture_export_kg; other_exit_kg; delta_air_stock_kg; delta_capture_stock_kg; species_mode; blank_kg; source_component_origin_kg; composition; concentration; species_conversion; dilution_water_kg; external_carrier_kg; V_supply; rho_supply; rho_discharge; cloth_source_id; a_b; L_area; terminal_cloth_kg; laundry_cloth_kg; laundry_event; laundry_provider_coverage; formulation_kg; added_water_kg; unused_kg; source_destination_kg; wet_carrier_kg; V_discharge; rho; temperature; asset_id; V_j; e_jb; exposure_unit; L_j; L_final; lifetime_version; previous_allocations; repair_source_id; replacement_source_id; terminal_net_kg; provider_stage_coverage; segment_id; trip_id; mode; m_b; d_st; C_b; C_all; capacity_unit; reserved_payload_kg_bst; reserved_h_bst; available_payload_kgh; reservation_intervals; empty_km; idle_h; attributed_provider_amount; provider_coverage; normalized_quantity; exchange_id; property; unit; pool_id; Q |以平面、合同、实测原始记录及全受益方盘点每个具名实际支持对象与作业。逐完整资产采集校准质量/电表、同单位暴露、寿命版本及实际终端收据；采集清洁配方/水/去向及按carrier_id的容器残液外运；按cleaning_completion采集气体来源/端口区间速率或浓度/气流、实际温度、绝对压力、湿/干基准及空白/来源归属模式；采集路线质量/距离/运力/空驶/闲置与供应边界。本PCR不提供任何实际观测。补充缺失具体双语原子卡及身份后才能完成；缺省须有原始记录。 执行completion_modules、cleaning_completion、lifetime_calc、transport_completion、combine_modules；保留每原始分子和原分母、准确来源去重后仅归一化至Q一次；每参考流 | kg; MJ; Item(s); m2*h; h; t*km; vehicle-km | 每事件、计量区间、模块修订及资产寿命修订 | 完整共同池及全部相关资产历史 | 所有实际必要支持受益方及路线 | 每参考流 | 签约有界合同/BOM、校准台账、模块来源去重及完整寿命修订 |
 
 ### 计算规则
 
 | rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
+| native_attribution | retail_power; completion_modules; failed_original_package | 保留原生来源g、组件X及最终受益方h。零售来源用cp_native，原失败来源用cp_native_failures；二者是同一来源/事件/版本台账的分过程视图，不是两次测量或可相加活动。本规则为electricity_calc、lifetime_calc、transport_completion及combine_modules的来源坐标核算，不得在这些计算后再次分配。电力中p=h、c=(g,X)、Q=Q_h；资产使用固定寿命暴露，不再乘第二个作业驱动。原生已归一化a_gX=A_gX/D_gX时仅一次还原N_gX=a_gX*D_gX；实测原始A_gX则N_gX=A_gX，两模式互斥。D_gX为有证据的原分母，绝不是最终Q_h。先细分来源；共享组件按适用固定同单位驱动N_gXh=N_gX*d_gXh/sum_all_b d_gXb分配，专属实测来源直接用原始量不得再乘份额。全部受益方须满足sum_h N_gXh=N_gX。保留来源/阶段/组件/版本，先去除服务方/模块重叠，再只合并相同交换/属性/单位原始量；q_h=sum_gX N_gXh/Q_h仅一次。服务方已分配的来源/组件不得再乘比例。商品S/F/O/T执行original_background，不能用作业驱动替代。实际适用的未开封同ID退回重入保管，不新增制造或服务计数；暂存废物重入须记录关联原K的实际J及完整原封配置/供应商重新接受证据，一并更新商品/废物库存并替换最终S/F/O/T责任，不能擦除K/J总事件；实际已出库/处理不能凭账面退回撤销。开封/维修/重包/回收材料须有单独具体状态/来源扩展。来源、D、受益方或重入状态未知，或Q_h=0，须保留原始记录并阻断最终归一化完整结果。 | native_source_id; original_g; final_h; component_X; A_gX; D_gX; a_gX; source_mode; d_gXh; d_gXb; Q_h; source_id; stage_id; source_version; event_id; reversal_id | attributed_native_raw_numerators; stratum_results | retail-foreground-protocol |
 | accepted_count | pickup_service | Q = 截止时最终合格验收有效的不同original_id数量；重复交付/再售仍为一项，最终撤销者不纳入，不能再次扣减。Q=0保留原始池，不能出归一化结果。 | original_id; final_acceptance; revocation; cutoff; pool_id | Q | retail-foreground-protocol |
-| custody_balance | retail; failures | 仅商品：G_open+I+R-H-U-K-L-G_close=0；暂存废物：W_open+K-D-W_close=0；逐原始ID/事件计量，整包kg独立对账。K为内部报废，D为之后废物出库，不能再次扣商品。 | G_open; I; R; H; U; K; L; G_close; W_open; D; W_close; original_id; event_id; package_kg | goods_balance; held_waste_balance | retail-foreground-protocol |
+| custody_balance | retail; failures | 仅商品：G_open+I+R+J-H-U-K-L-G_close=0；暂存废物：W_open+K-D-J-W_close=0；逐原始ID/事件计量，整包kg独立对账。K为内部报废总事件，J为实际合格同ID原封重入商品；D为之后废物出库，不能再次扣商品。保留原K及J事件ID，不新增制造/原来源或重复Q。 | G_open; I; R; J; H; U; K; L; G_close; W_open; D; W_close; original_id; event_id; package_kg | goods_balance; held_waste_balance | retail-foreground-protocol |
 | original_background | failed_original_package | 来源s保留每个实际原装包完整制造+入收货门运输向量V_s及最终原来源等价计数B_s_S、B_s_F、B_s_O、B_s_T；其和等于原来源数量。服务原始失败向量=sum_s B_s_F*V_s；后续验收产品向量=sum_s B_s_S*V_s/Q；T为具名继续责任，O未结。候选输入计数=sum_s B_s_F/Q，并分别关联实际V_s。禁止按任意kg比例拆V_s；以后拆组件须有核实组件来源向量。 | source_id; V_s; B_s_S; B_s_F; B_s_O; B_s_T; source_originals; continuing_owner; Q | failure_source_count_per_service; failure_vector; downstream_S_vector | retail-foreground-protocol |
 | physical_transfers | supplier_handoff_package; external_retained_package | 供应商输出=实际实物退供应商总计数U/Q。外部未验收输出=X_final/Q；X_final统计实际由外部留存、最终验收无效且有完整原封配置及具名接收方证据的不同原始ID，关联原始H事件且无实物退回记录。后续撤销须替换原状态/输出版本，禁止再加交接或重复来源制造。验收服务Q、实物流H/R/U及最终X_final独立保留。这些实物产品输出不自动取得替代或回收抵扣；须有具名继续责任T或明确零售失败F及准确原来源守恒。 | U; X_final; original_id; gross_handover_id; physical_return_id; physical_recipient; physical_state; seal_state; component_completeness; final_acceptance; revocation; source_id; continuing_owner; background_responsibility; Q | supplier_physical_count_per_service; external_unaccepted_count_per_service | retail-foreground-protocol |
 | electricity_calc | retail_power | 每个互不重叠组件c，A_pc = E_c*d_pc/sum_b d_bc；若专表则A_pc=直接实测kWh，二模式互斥。对账sum_b A_bc=E_c及sum_c E_c=父级合格kWh。零售投入=3.6*sum_c A_pc/Q MJ每参考流。每组件保留活动/待机/固定分子拆分及同单位驱动；独立不重叠电表不再扣父表。 | E_c; d_pc; d_bc; beneficiary_id; component_id; direct_kWh; parent_kWh; meter_boundary; Q | retail_MJ_per_service | retail-foreground-protocol |
@@ -248,11 +251,12 @@ sync_with: pcr.en-US.md
 
 | rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
+| check_class_native | retail; failures | 核对scope_gate全部物理类别条件、各配置供应向量、独立Q_h及同一守恒台账的分过程cp_native/cp_native_failures原来源至受益视图。案例目录数值/案例特定产品UUID不得复制到其他配置。最终Q_h归一化前核对全部原生A/D、互斥X、原g至最终h、退回/重入版本替换及所有受益方。未知或正来源零驱动状态阻断完成。 | retail-foreground-protocol |
 | check_scope | retail; failures | 禁止用本部分模块声明完整服务。确认实际原封包、路线及必需限定项，并核对缺省证据和每个具名模块。如有开封、实际新耗材、测试或受损载体，必须先在双语中新增具体实测原子卡及协议，方可声明该数据集完整。不得把必要实际交换当未知零删去。 | retail-foreground-protocol |
 | check_denominator | pickup_service | 要求Q>0且为最终有效的不同原始ID。重新计算所有迟发事件替换；筛选最终有效ID后不得再次扣撤销ID。独立比较商品和暂存废物平衡；无实物退货的验收撤销只改Q/背景，不改实物流总量。 | retail-foreground-protocol |
 | check_background | failed_original_package; sealed_package_waste | 按完整实际配置在S/F/O/T间守恒每个原始来源；保留外部未验收商品的最终接收方/状态及T具名责任方。未知O或保管丢失不能形成最终结果。仅在实际完整密封载体与处理接收相符时可用sealed_package_waste；开封、拆解、烧毁或泄漏载体须另行扩展。以后再售、退供应商或转为资产不得重复原始生产。 | retail-foreground-protocol |
 | check_measurement | retail_power; sealed_package_waste | 要求校准且覆盖完整期间的电表及运单毛/皮/净重记录。核对父边界、池分配和、单位、来源ID、供应方重叠及一次归一化。电力UUID不指定发电组合、电压或线损。水壶额定功率、两年保修、包装尺寸及再生含量宣传不是实测门店活动、寿命、完整BOM或符合性限值。 | philips-hd9350-spec; retail-foreground-protocol |
-| check_identity | pickup_service; failed_original_package; sealed_package_waste | 未绑定候选行必须保留具体未核实身份。作为绑定交换前，须独立读取官方原始流响应及匹配完整性凭据，核对公开状态、双语名称、产品/废物类型、配置/路线、属性/单位和介质。供应背景及处理方须匹配实际对象、收货门及终端载体。搜索命中、目录相似或服务计数单位不能证明身份或环境背景。 | retail-foreground-protocol |
+| check_identity | pickup_service; failed_original_package; supplier_handoff_package; external_retained_package; sealed_package_waste | 未绑定候选行必须保留具体未核实身份。作为绑定交换前，须独立读取官方原始流响应及匹配完整性凭据，核对公开状态、双语名称、产品/废物类型、配置/路线、属性/单位和介质。供应背景及处理方须匹配实际对象、收货门及终端载体。搜索命中、目录相似或服务计数单位不能证明身份或环境背景。 | retail-foreground-protocol |
 
 ## 10. 发布数据集画像
 
@@ -268,11 +272,11 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
-
 | 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62144 | official_guidance | UNSD CPC 3.0 62144, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62144 | 仅分类：非专门商店448组商品服务；更窄产品/服务案例，不声称全叶覆盖 |
 | philips-hd9350-spec | handbook | Philips HD9350/90 specification, issue 2023-03-12, version 7.7.1, pp.1–3, https://www.documents.philips.com/assets/20211219/a86748c87fd3478ebc96ae03005308a5.pdf | 仅实际器具身份及完整设备区分；不推算运行能耗、质量、寿命或完整供应清单 |
+| dualit-classic-spec | handbook | Dualit Classic Kettle官方产品页，保留2026-11-24快照，https://www.dualit.com/products/classic-kettle | 仅独立不锈钢壶身、隐藏元件、自动断电、可拆滤网及可分离底座结构案例；不推定商户渠道、数值默认、实际质量、完整BOM或现场符合性 |
+| un-cpc448 | official_guidance | UNSD CPC 3.0第448组家用电器及零件，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/448 | 仅确认商品层级；不声称水壶类别覆盖整个448组 |
 | ghg-product-2011 | standard | WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), chapter9 p.63, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅先细分再分配及物理关系原则；具体驱动为PCR前景协议选择，不宣称完整标准符合性 |
 | retail-foreground-protocol | method_factor | 本PCR第4–9节定义的前瞻前景计量/对账方法；仍须采集数据集特定原始记录 | 声明服务/保管/来源责任、实际表/秤采集及明确部分模块完成方法；为编制设计，不提供数字观测 |

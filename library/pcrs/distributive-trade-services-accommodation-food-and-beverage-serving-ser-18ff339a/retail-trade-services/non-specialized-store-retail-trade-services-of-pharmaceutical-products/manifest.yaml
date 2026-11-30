@@ -1,8 +1,8 @@
 schema_version: 1
 id: pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-pharmaceutical-products
 title:
-  en-US: Custody and checkout retail services for factory-sealed acetaminophen tablet product packages
-  zh-CN: 原厂封装对乙酰氨基酚片剂零售包装保管与结账服务
+  en-US: Incremental mixed-store custody and checkout service for sealed original bottled acetaminophen film-coated tablets
+  zh-CN: 非专门混合门店原封瓶装对乙酰氨基酚薄膜衣片的增量保管与结账服务
 status: candidate
 pcr_kind: product_category_rule
 content_maturity: authored_methodology
@@ -45,20 +45,31 @@ review_metadata:
       - reference_product_flow_uuid
   unresolved_flow_identities:
     - row_id: failed_pack
-      condition: Bind the real homogeneous complete original formulation/bottle/carton Product receiving flow on count basis and actual supplier vector including inbound; whole/component alternatives exclusive.
+      selected_name: Acetaminophen film-coated tablets in one complete original sealed bottle-sale pack, at receiving gate
+      status: unverified
+      completion_condition: Bind each actual homogeneous sole-active finished immediate-release formulation and complete original bottle/closure/seal/carton-where-present Product instance at receiving gate. Official direct original plus matching receipt/hash must establish exact name/type/state/count property-unit; actual supplier whole vector includes inbound. Different actual sources require separate instances; whole/component modes exclusive; no example NDC inheritance.
     - row_id: service_out
-      condition: Bind the actual partial custody and checkout service, not the pharmaceutical merchandise; exact service reference name and one final-valid original-ID denominator.
+      selected_name: Mixed-store custody and checkout service for one sealed original bottle-sale pack of acetaminophen film-coated tablets
+      status: unverified
+      completion_condition: Bind the actual partial mixed-store custody and checkout service Product instance for this class/configuration at final-valid acceptance gate, never medicine merchandise. Exact selected/reference name, official original/receipt/hash/type/count chain and distinct original-ID Q required.
     - row_id: gross_handover
-      condition: Bind actual intact sealed original-pack Product state at customer physical handover; non-characterized satellite only and no acceptance/background inference.
+      selected_name: Complete original sealed bottle-sale pack of acetaminophen film-coated tablets physically handed to customer
+      status: unverified
+      completion_condition: Bind actual homogeneous complete original sealed bottle-sale Product instance at customer custody gate. Official original/receipt/hash/type/state/count chain; actual recipient/quantity, non-characterized satellite only, no service/background inference.
     - row_id: supplier_handover
-      condition: Bind actual intact non-waste supplier-return Product and signed real receiver; physical movement does not establish source T responsibility.
+      selected_name: Complete original sealed bottle-sale pack of acetaminophen film-coated tablets physically returned to supplier
+      status: unverified
+      completion_condition: Bind actual intact non-waste homogeneous original bottle-sale Product instance at supplier physical handover. Official original/receipt/hash/type/state/count chain and signed actual receiver; physical return alone does not prove source T.
     - row_id: sealed_waste
-      condition: Bind the actual intact unopened pharmaceutical formulation plus full original bottle/carton Waste carrier, kg and matching receiver/treatment scope; no assumed hazard category or disposal route.
+      selected_name: Intact unopened acetaminophen film-coated-tablet waste in its complete original bottle-sale pack
+      status: unverified
+      completion_condition: Bind the actual intact unopened failed finished formulation plus complete actual original bottle/closure/seal and carton only where present Waste instance. Official original/receipt/hash/type/state/Mass-kg chain, calibrated direct net consignment and signed receiver full constituent/state/treatment scope required. No default hazard/treatment or actual mass; changed-state carriers need distinct instances.
   scope_limitations:
-    - Explicit partial custody and checkout module; complete retail business requires completion_gate and completion_sum with real atomic modules.
-    - Brand-independent intact finished acetaminophen tablet bottle/carton family, with homogeneous original supplier configurations separately documented; actual lot/BOM/provider quantities remain foreground obligations.
+    - Explicit partial incremental custody/checkout module; mandatory support completion_gate and completion_sum before a complete retail-service claim.
+    - "Cross-manufacturer physical class: non-sterile immediate-release oral film-coated tablets with acetaminophen as sole active, original sealed bottle-sale route with carton only where actually supplied; each dataset homogeneous in formulation/strength/count/package/supplier-source-vector."
+    - Brand/NDC are traceability strata and evidence examples, never exclusive admission or complete BOM/LCI; no clinical/safety/legal approval.
   identity_observation:
-    status: Selected rows and their direct public observations are enumerated in verified_flow_identities_current; reference property and unit support is recorded in current_reference_support. Identity does not establish actual occurrence, quantities, supplier backgrounds or independent scientific/translation approval. Unbound rows remain explicit.
+    status: historical_official_original_response_reverified_not_live
     electricity_observed_at_utc: 2026-10-26T07:03:23.286Z
     support_observed_on: 2026-10-19
   verified_flow_identities_current:
@@ -118,8 +129,8 @@ review_metadata:
       reference_unit: Item(s)
       verified_at_utc: 2026-11-24T09:54:15.856Z
       scope: Official reference identity/unit definitions only; does not identify an actual product supplier or provide measured foreground quantities
-  product_family_scope:
-    status: authored_candidate_pending_independent_review
-    brand_eligibility: brand_independent
-    rule_id: b_product_family
-    evidence_limit: Commercial examples are not class-wide defaults or complete BOM/LCI; actual homogeneous supplier/configuration strata and independent substantive review remain required
+  classification_review: Accepted narrower product-class mapping is recorded in docs/adr/cpc62-class-boundary-62173-20261126.md; candidate state does not establish scientific or publication approval.
+  methodology_review_status: not_independently_reviewed
+  evidence_limitations:
+    - Distinct Kenvue and TIME CAP LABS labeler examples establish real formulation/package/storage variation only; not all-member admission, complete BOM, masses, LCI, independent OEM or actual site conformity.
+    - Each new instance requires own release-type/formulation/seal/label/BOM/supplier-source and measured native source/denominator evidence; unresolved class, identities, scope, drivers or Q=0 remain blockers.

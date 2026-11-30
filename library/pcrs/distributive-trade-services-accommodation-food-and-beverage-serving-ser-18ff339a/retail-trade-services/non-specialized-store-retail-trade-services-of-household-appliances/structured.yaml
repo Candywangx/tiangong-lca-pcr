@@ -4,9 +4,9 @@ source_markdown: pcr.en-US.md
 product_category_identity:
   canonical_pcr_id: "pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-household-appliances"
   classification_refs: "CPC 3.0 62144; narrower"
-  covered_products: "Sealed new complete household electric kettle original-box customer pickup service"
-  excluded_products: "Exclude installed or delivered appliances, loose spare parts, refrigerators, gas appliances, rechargeable/battery appliances, opened/repacked boxes, used goods, active display/boiling tests, repair, installation and consumer use. No demonstration kettle, boiling water, kettle washing or rated-power energy estimate belongs to this route. Counter visual inspection is of the closed box and labels only. Any opening, damage that changes the carrier configuration, test, repackaging, added bag/printed receipt, refrigerant plant or fuel combustion requires a concrete state-specific extension and bilingual cards before completeness; absence must be evidenced, never inferred from silence. Necessary support infrastructure is excluded only as the explicitly named modules governed by completion_modules, not as zero burdens."
-  representative_product: "Pickup retail services for original-box household electric kettles; actual supplier, SKU/configuration, lot and complete original BOM verified separately for each homogeneous stratum."
+  covered_products: "Intact supplier-original sealed complete new stainless-steel-body, concealed-resistance-heater, automatic-shutoff, detachable-mains-base household kettle pickup retail service; each dataset is one actual configuration stratum"
+  excluded_products: "Exclude glass/plastic/ceramic-vessel kettles, stovetop kettles, exposed-immersion-element or fixed-cord kettles, temperature-controlled/keep-warm or multi-function hot-water dispensers, installed or delivered appliances, loose spare parts, refrigerators, gas appliances, rechargeable/battery appliances, opened/repacked boxes, used goods, active display/boiling tests, repair, installation and consumer use. No demonstration kettle, boiling water, kettle washing or rated-power energy estimate belongs to this route. Counter visual inspection is of the closed box and labels only. Any opening, damage that changes the carrier configuration, test, repackaging, added bag/printed receipt, refrigerant plant or fuel combustion requires a concrete state-specific extension and bilingual cards before completeness; absence must be evidenced, never inferred from silence. Necessary support infrastructure is excluded only as the explicitly named modules governed by completion_modules, not as zero burdens."
+  representative_product: "Philips HD9350/90 and Dualit Classic Kettle: independent construction examples only, not mandatory SKUs, default capacity/power/mass/material grade or production vectors"
   production_route: "Receive closed box → ambient rack custody → closed-box visual check → qualified physical customer pickup"
   market_state: "New, unpowered and unopened; no added retail packaging or printing"
 functional_unit:
@@ -17,15 +17,18 @@ functional_unit:
   reference_flow_link: "pickup_service"
 system_boundary:
   rules:
-    - rule_id: b_product_family
-      applies_to: "all inventory rows"
-      rule: "This PCR applies to the declared product family across manufacturers and brands. Brand, model, catalogue article, SKU and trade name identify actual study data, not an exclusive eligibility condition. The material/function, product state, fixed format where specified, process/channel and gate conditions below still apply. Establish separate homogeneous supplier/configuration/edition/package-BOM strata and their matching original background vectors; do not multiply a mixed-SKU count by one specimen vector. Use actual measured quantities and supported conversions. Manufacturer examples and their masses, dimensions, ratings, formulation or packaging claims are illustrative only, never class-wide defaults or complete BOM/LCI. Any actually different component, support chemical, package or carrier requires its concrete atomic card, matched property/unit, collection and nonoverlapping source boundary before completeness; an actual state or route outside the declared family requires a separately reviewed extension. Unknown applicability, identity or evidence remains unresolved. This candidate generalization does not establish independent scientific or translation approval."
-      source_ids: []
     - rule_id: scope_gate
       applies_to: "retail; failures"
-      rule: "Require closed original boxes of one evidenced household electric kettle market configuration. Complete original package includes the entire kettle, base, cord, filter, control and lid assemblies, all supplied accessories/instructions and every actual original packaging component. Supplier BOM/source boundary must confirm this configuration; catalogue dimensions and recycled-content claims cannot establish masses or production vectors. Never split the original source vector by arbitrary component mass or count fractions."
+      rule: "Require an intact supplier-original sealed complete new household kettle with stainless-steel vessel/body, concealed resistance heater, automatic boiling shut-off, lid/handle/spout/filter and detachable mains base/cord. Complete original package includes the entire kettle/control/lid assemblies, all supplied accessories/instructions and every actual original packaging component. Exclude other vessel materials, exposed heaters, fixed cords, stovetop/gas/battery appliances, keep-warm/temperature-controlled or multifunction dispensers, loose parts, used/opened/repacked goods, energized display/testing, repair, delivery/installation and consumer use. Capacity, mains rating, steel grade, finish, element repairability, source and package may vary only as separately evidenced configuration strata under class_strata; no brand is an applicability condition. Supplier BOM/source boundary must confirm each complete configuration; catalogue dimensions, nominal ratings, warranty and recycled-content claims do not establish masses or production vectors. Never split the original source vector by arbitrary component mass or count fractions."
       source_ids:
         - philips-hd9350-spec
+        - dualit-classic-spec
+        - retail-foreground-protocol
+    - rule_id: class_strata
+      applies_to: "retail; failures"
+      rule: "Each dataset fixes one actual manufacturer/model/market/BOM/package configuration g, site, receiving gate, sealed state and pickup route before observations. Different manufacturers can use the SAME methods with their own complete supplier vectors, state records, source IDs, measured electricity/scale data and beneficiaries. Do not mix ratings, nominal litres, finish, steel grade or package as equivalent product output; no example value or example-specific product UUID transfers to another configuration. A multi-stratum study publishes separate Q_h and results per final beneficiary stratum h; it may combine raw native sources only through native_attribution, never average normalized results or discard a zero-output stratum."
+      source_ids:
+        - retail-foreground-protocol
     - rule_id: service_gate
       applies_to: "pickup_service"
       rule: "Start at documented store receipt of the closed box; finish at actual physical handover plus qualified acceptance of that same original ID. Q counts distinct finally valid original IDs, with seal, correct SKU and complete supplier configuration warranted by traceable supplier records; no internal opening is presumed. Repeated handovers and resale of the same returned ID count once. Revocation removes its prior acceptance even without physical return; a financial discount/refund alone does not remove still-valid acceptance. Retention without qualified acceptance is not service."
@@ -33,7 +36,7 @@ system_boundary:
         - retail-foreground-protocol
     - rule_id: custody
       applies_to: "retail; failures"
-      rule: "Maintain a goods-only count balance: G_open + I + R = H + U + K + L + G_close, using gross customer physical handovers H and gross physical returns R, supplier handover U, internal condemnation K and actual external custody loss L. K transfers goods into held-waste stock, not outside custody. Separately W_open + K = D + W_close for intact whole-package waste counts; dispatch D removes held waste once, not goods twice. Track measured whole-package kg separately from counts; no service denominator is a stock-balance term. Unknown discrepancy or external recipient/state blocks physical completeness. Any observed external custody-loss L event lies outside these supplier/customer state-specific cards and requires an exact recipient/state extension before completeness; retain the entire original pool and its loss burden, never delete that cohort or relabel it as a customer retention."
+      rule: "Maintain a goods-only count balance: G_open + I + R + J = H + U + K + L + G_close, using gross customer physical handovers H and gross physical returns R, supplier handover U, internal condemnation K and actual external custody loss L. K transfers goods into held-waste stock, not outside custody. J records actual internal re-entry from held waste to goods only for the same intact sealed unchanged original with evidenced supplier/state reacceptance; retain both gross K and J events. A cancelled ledger-only condemnation without movement is a version correction, not J. Prior dispatched/treated waste cannot re-enter on paper; recovered/opened/reworked objects require a separate state-specific extension. Separately W_open + K = D + J + W_close for intact whole-package waste counts; dispatch D removes held waste once, not goods twice. Track measured whole-package kg separately from counts; no service denominator is a stock-balance term. Unknown discrepancy or external recipient/state blocks physical completeness. Any observed external custody-loss L event lies outside these supplier/customer state-specific cards and requires an exact recipient/state extension before completeness; retain the entire original pool and its loss burden, never delete that cohort or relabel it as a customer retention."
       source_ids:
         - retail-foreground-protocol
     - rule_id: background_ownership
@@ -49,14 +52,14 @@ system_boundary:
 boundary_abstraction:
   declared_starting_condition: "Actual intact original box at store receiving gate with complete supplier source identity"
   starting_condition_role: "declared_supply_chain_entry"
-  product_classification_scope: "Narrower sealed-kettle pickup case within CPC 62144 group448 goods"
+  product_classification_scope: "Narrower sealed stainless-steel-body household electric-kettle pickup class within CPC 62144 group448 goods"
   recursive_input_rule: "No recursive retail-service input; preserve supplier production source and receiving-gate transport separately"
   upstream_dataset_requirement: "Same complete original package and gate-specific source for F, exact S vector for downstream coupling; unresolved supplier data block completeness"
   disclosure: "Partial operation module; all necessary support modules, excluded S background and downstream completion obligations disclosed"
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Sealed household electric kettle store-pickup retail service"
+    name: "Sealed stainless-steel-body electric-kettle store-pickup retail service"
     uuid: ""
   flow_property_ref:
     uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
@@ -64,14 +67,20 @@ reference_flow_definition:
     uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
   reference_unit: "Item(s)"
   required_qualifiers:
-    - "actual household electric kettle market variant and supplier lot"
-    - "complete original device/base/cord/filter/accessory and package BOM version"
-    - "seal and unpowered unopened state"
+    - "actual manufacturer/model/market variant"
+    - capacity
+    - "rated voltage/power and supplier lot"
+    - "vessel steel grade and finishes if evidenced"
+    - "concealed heater"
+    - "automatic shutoff and detachable mains base"
+    - "complete device/base/cord/filter/control/lid/accessory/instruction and original-package BOM/version"
+    - "original seal and unpowered unopened state"
     - "non-specialized store and ambient pickup route"
     - "receiving gate and original source IDs"
+    - "configuration stratum and native-source/all-beneficiary crosswalk"
     - "prospective pool dates and final acceptance/revocation cutoff"
-    - "actual meter and support-module coverage"
-    - "goods and held-waste custody and background S/F/O/T ledger"
+    - "actual meter/support-module coverage"
+    - "goods/held-waste stocks and source S/F/O/T ledger"
     - "electricity provider geography voltage and losses"
 reference_flows:
   []
@@ -107,7 +116,7 @@ process_map:
   - id: failures
     name: "Failed original-source responsibility and intact waste dispatch"
     inclusion: "conditional"
-    inclusion_condition: "Actual F source or actual sealed whole-package waste; prove absence from cp_background/cp_waste if none; unknown blocks completeness"
+    inclusion_condition: "Actual F source, supplier handoff U, final external unaccepted retention X_final or sealed whole-package waste dispatch D; prove absence separately from cp_background, cp_supplier, cp_external and cp_waste if none; unknown blocks completeness"
     role: "failure handling"
     quantitative_reference: "pickup_service"
 process_inventory:
@@ -143,8 +152,8 @@ process_inventory:
     outputs:
       product:
         - row_id: pickup_service
-          role: "Sealed household electric kettle store-pickup retail service"
-          name: "Sealed household electric kettle store-pickup retail service"
+          role: "Sealed stainless-steel-body electric-kettle store-pickup retail service"
+          name: "Sealed stainless-steel-body electric-kettle store-pickup retail service"
           flow_type: "product"
           property_unit: "Number of items / Item(s)"
           description: "1 Item(s) per reference flow, from Q by accepted_count and cp_custody. This is the service output, not merchandise manufacturing."
@@ -170,8 +179,8 @@ process_inventory:
     inputs:
       product:
         - row_id: failed_original_package
-          role: "Complete sealed original household electric kettle appliance package at store receiving gate"
-          name: "Complete sealed original household electric kettle appliance package at store receiving gate"
+          role: "Complete sealed original stainless-steel-body electric-kettle appliance package at store receiving gate"
+          name: "Complete sealed original stainless-steel-body electric-kettle appliance package at store receiving gate"
           flow_type: "product"
           property_unit: "Number of items / Item(s)"
           description: "Use failure_source_count_per_service from original_background with exact supplier V_s; whole original kettle/base/cord/filter/accessories/instructions/package manufacturing plus inbound transport. Only F responsibility, not all I or supplier-return T. This is source-equivalent background input; gross merchandise movements remain cp_custody, not duplicate manufacturing exchanges."
@@ -196,8 +205,8 @@ process_inventory:
     outputs:
       product:
         - row_id: supplier_handoff_package
-          role: "Intact sealed original household electric kettle appliance package handed to supplier"
-          name: "Intact sealed original household electric kettle appliance package handed to supplier"
+          role: "Intact sealed original stainless-steel-body electric-kettle appliance package handed to supplier"
+          name: "Intact sealed original stainless-steel-body electric-kettle appliance package handed to supplier"
           flow_type: "product"
           property_unit: "Number of items / Item(s)"
           description: "Measured gross actual supplier-handoff U/Q under physical_transfers. Keep original ID, actual recipient, intact sealed full package state and same-gate source responsibility T in the ledger. This is a physical product output, not a second manufacturing vector, automatic credit or invented movement from a background reassignment."
@@ -215,8 +224,8 @@ process_inventory:
                 - retail-foreground-protocol
             ranges: []
         - row_id: external_retained_package
-          role: "Intact sealed original household electric kettle appliance package retained by unaccepted customer"
-          name: "Intact sealed original household electric kettle appliance package retained by unaccepted customer"
+          role: "Intact sealed original stainless-steel-body electric-kettle appliance package retained by unaccepted customer"
+          name: "Intact sealed original stainless-steel-body electric-kettle appliance package retained by unaccepted customer"
           flow_type: "product"
           property_unit: "Number of items / Item(s)"
           description: "Measure X_final/Q under physical_transfers for actual finally unaccepted external intact original packages, with identified recipient, seal/full configuration evidence, original gross handover event and no physical return. This state replaces any prior accepted disposition of that SAME original ID/event; acceptance revocation creates no second movement. Named F or T background responsibility follows original_background separately; neither creates avoided-production credit. Unknown recipient or opened/broken state blocks this card and completeness."
@@ -235,8 +244,8 @@ process_inventory:
             ranges: []
       waste:
         - row_id: sealed_package_waste
-          role: "Intact sealed complete household electric kettle appliance-box waste"
-          name: "Intact sealed complete household electric kettle appliance-box waste"
+          role: "Intact sealed complete stainless-steel-body electric-kettle appliance-box waste"
+          name: "Intact sealed complete stainless-steel-body electric-kettle appliance-box waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
           description: "Use actual whole_carrier_kg_per_service from waste_dispatch; includes complete original device and original package once. Condemnation stock is not dispatch; provider scope must match actual intact whole carrier."
@@ -258,7 +267,7 @@ process_inventory:
 allocation_rules:
   - rule_id: prospective_pool
     applies_to: "retail; failures"
-    rule: "Before observations fix a same-SKU/configuration/site/route pool and event cutoff. Include idle/closed periods, refused orders, repeated attempts, reversed acceptance and every failed or zero-sale subcohort. Attribute raw numerators before dividing once by final Q. Link late return/acceptance changes to original IDs and replace the original numerator, Q and fates together with version history; never shift them to a new successful cohort. Q=0 is explicitly unnormalizable with all raw amounts retained."
+    rule: "Before observations fix a same actual configuration/site/route stratum pool and event cutoff. Include idle/closed periods, refused orders, repeated attempts, reversed acceptance and every failed or zero-sale subcohort. Attribute raw numerators before dividing once by final Q. Link late return/acceptance changes to original IDs and replace the original numerator, Q and fates together with version history; never shift them to a new successful cohort. Q=0 is explicitly unnormalizable with all raw amounts retained."
     source_ids:
       - retail-foreground-protocol
   - rule_id: power_allocation
@@ -280,12 +289,36 @@ allocation_rules:
       - retail-foreground-protocol
 dataset_production:
   collection_protocols:
+    - protocol_id: cp_native
+      process_id: "retail"
+      flow_role: "retail_power; completion_modules"
+      record_type: "native-source to beneficiary crosswalk"
+      raw_fields: "native_source_id; original_g; final_h; component_X; stage_id; event_id; source_version; A_gX; D_gX; a_gX; native_unit; source_mode; beneficiary_id; d_gXh; d_gXb; allocation_unit; Q_h; reversal_id; previous_version"
+      collection_method: "For each actual original meter/asset/route/material/service record retain original configuration g and source boundary before attribution; obtain original normalized A/D and evidence for D, or actual raw A in an exclusive raw mode. Enumerate disjoint source components X and every actual beneficiary h including other goods, idle, refused/failed and zero-output cohorts. Collect the causal same-unit drivers already fixed by power_allocation, asset_responsibility, cleaning_completion and transport_completion; reconcile the source total and all beneficiaries. Link returns, re-entry and correction to the SAME original event/source and replace versions. An unknown D, boundary, beneficiary or positive source with zero total driver blocks attribution, not zero activity. This retail-process view and cp_native_failures reuse the same native_source_id/component_X/event_id/source_version ledger; collect each original record once, retain cross-process beneficiaries, and do not sum the two views as additional activity."
+      unit: "Native numerator unit; native denominator unit; driver unit"
+      frequency: "Every original source, boundary/stratum change and correction"
+      temporal_coverage: "Full native source period and all associated beneficiaries/history"
+      site_scope: "Actual original source and all served configurations/sites"
+      aggregation_rule: "native_attribution; raw totals before final Q_h once; per reference flow"
+      quality_evidence: "Original meters/invoices/BOM/contracts, exact denominator evidence, complete beneficiary ledger and version reconciliation"
+    - protocol_id: cp_native_failures
+      process_id: "failures"
+      flow_role: "failed_original_package"
+      record_type: "original-failure source to beneficiary crosswalk"
+      raw_fields: "native_source_id; original_g; final_h; component_X; stage_id; event_id; source_version; A_gX; D_gX; a_gX; native_unit; source_mode; beneficiary_id; d_gXh; d_gXb; allocation_unit; Q_h; reversal_id; previous_version; source_id; source_originals; V_s; B_s_S; B_s_F; B_s_O; B_s_T; continuing_owner"
+      collection_method: "Read the SAME original supplier and event records as cp_background, without new manufacture or repeated observation. Preserve original configuration g, disjoint component X, native A_gX/D_gX or exclusive raw A_gX mode, evidenced original denominator and final beneficiary h/Q_h. Reuse the native_source_id/component_X/event_id/source_version keys shared with cp_native; retain all beneficiaries including refused/failed and zero-output cohorts. Reconcile exact complete V_s and S/F/O/T original-source counts with original_background; merchandise responsibility uses these source counts, never the operational driver as a substitute. Preserve same-ID returns, K/J held-waste re-entry, state/acceptance evidence and version replacements against the original event. Unknown origin, D, state, beneficiary or positive source with zero applicable driver blocks attribution; never zero the activity. This is a failures-process view of the same native ledger, not an extra supplier flow or another allocation."
+      unit: "Native numerator unit; native denominator unit; driver unit"
+      frequency: "Every original source, boundary/stratum change and correction"
+      temporal_coverage: "Full original supplier-source history, pool and all linked beneficiary/correction histories"
+      site_scope: "Actual complete source configuration and all named responsibility owners"
+      aggregation_rule: "native_attribution; original_background; same shared source ledger once; final Q_h once; per reference flow"
+      quality_evidence: "Original supplier inventory/BOM, exact native denominator, source conservation, same-ID custody/re-entry and named-owner receipts"
     - protocol_id: cp_custody
       process_id: "retail"
       flow_role: "pickup_service"
       record_type: "original-ID acceptance and custody event ledger"
-      raw_fields: "pool_id; original_id; event_id; model_variant; supplier_lot; BOM_version; seal_state; receiving_gate; source_id; event_time; physical_recipient; physical_state; H; R; U; K; L; I; G_open; G_close; W_open; D; W_close; package_kg; X_final; gross_handover_id; physical_return_id; continuing_owner; background_responsibility; final_acceptance; revocation; financial_only; cutoff"
-      collection_method: "Prospectively freeze pool/route and cutoff. Scan each closed-box serial/traceable original ID on receipt, each physical handover/return, condemnation, waste dispatch and acceptance change; retain seal photos, supplier completeness warranty, signed acceptance and supplier/custodian receipt. Calibrated scale records actual whole-package kg separately. Investigate missing IDs and retained external unaccepted goods; do not infer waste. accepted_count and custody_balance; preserve gross movements and finally valid Q independently; per reference flow"
+      raw_fields: "pool_id; original_id; event_id; model_variant; supplier_lot; BOM_version; seal_state; receiving_gate; source_id; event_time; physical_recipient; physical_state; H; R; U; K; J; L; I; G_open; G_close; W_open; D; W_close; package_kg; X_final; gross_handover_id; physical_return_id; continuing_owner; background_responsibility; final_acceptance; revocation; financial_only; cutoff"
+      collection_method: "Prospectively freeze pool/route and cutoff. Scan each closed-box serial/traceable original ID on receipt, each physical handover/return, condemnation, qualified held-waste re-entry J, waste dispatch and acceptance change; retain seal photos, supplier completeness warranty, signed acceptance and supplier/custodian receipt. Calibrated scale records actual whole-package kg separately. Investigate missing IDs and retained external unaccepted goods; do not infer waste. accepted_count and custody_balance; preserve gross movements and finally valid Q independently; per reference flow"
       unit: "Item(s); kg"
       frequency: "Every event and opening/closing stock"
       temporal_coverage: "Whole declared pool plus linked later corrections"
@@ -309,11 +342,11 @@ dataset_production:
       flow_role: "failed_original_package"
       record_type: "source-vector and final background-owner ledger"
       raw_fields: "pool_id; original_id; source_id; source_originals; actual_model_BOM; V_s; receiving_gate; inbound_transport_coverage; B_s_S; B_s_F; B_s_O; B_s_T; continuing_owner; physical_recipient; physical_state; replacement_version; Q"
-      collection_method: "Obtain supplier primary inventory for one complete actual sealed configuration including original package and inbound transport to the declared gate, or exact manufacturing/component vectors with conserved source IDs; do not infer from main-body steel. Match each original ID and final responsibility to custody events. Supplier-return T retains named ongoing burden; failed external retention requires actual recipient/state and responsibility. Replace old source allocations on late events. original_background; source counts and vectors once; per reference flow"
+      collection_method: "Obtain supplier primary inventory for one complete actual sealed configuration including original package and inbound transport to the declared gate, or exact manufacturing/component vectors with conserved source IDs; do not infer from main-body steel. Match each original ID and final responsibility to custody events; cp_native_failures reuses these same supplier/event source records for the native-source crosswalk without extra collection or allocation. Supplier-return T retains named ongoing burden; failed external retention requires actual recipient/state and responsibility. Replace old source allocations on late events. original_background; source counts and vectors once; per reference flow"
       unit: "Item(s); source vector"
       frequency: "Every original source and fate change"
       temporal_coverage: "Original receipt history through final disposition"
-      site_scope: "Same model, package, receiving gate and named source owners"
+      site_scope: "Same actual model stratum, package, receiving gate and named source owners"
       aggregation_rule: "per reference flow"
       quality_evidence: "Signed complete supplier BOM/inventory, gate-specific transport coverage and named owner receipts"
     - protocol_id: cp_waste
@@ -365,6 +398,29 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "Signed bounded contracts/BOM, calibrated ledgers, module-source deduplication and complete lifetime revisions"
   calculation_rules:
+    - id: native_attribution
+      applies_to: "retail_power; completion_modules; failed_original_package"
+      rule: "Preserve native source g, component X and final beneficiary h. Use cp_native for retail sources and cp_native_failures for failure-original sources; these are process-specific views of the SAME source/event/version ledger, not two measurements or additive activities. This rule is the source-coordinate accounting for electricity_calc, lifetime_calc, transport_completion and combine_modules, never a second allocation applied after them. For electricity p=h, c=(g,X) and Q=Q_h; for assets use their fixed lifetime exposure rather than a second operational driver. For already normalized native a_gX=A_gX/D_gX restore N_gX=a_gX*D_gX once; a raw measured A_gX instead gives N_gX=A_gX, exclusive modes. D_gX is the evidenced ORIGINAL denominator, never final Q_h. Subdivide sources first; for a shared component allocate N_gXh=N_gX*d_gXh/sum_all_b d_gXb using the applicable fixed same-unit driver; a dedicated measured source uses its raw amount without another share. Reconcile sum_h N_gXh=N_gX over ALL beneficiaries. Preserve each source/stage/component/version and remove provider/module overlap before adding only matching exchange/property/unit raw amounts; q_h=sum_gX N_gXh/Q_h once. Source/component allocations already made by the provider are not multiplied again. Merchandise S/F/O/T uses original_background, not operational-driver substitution. Actual admitted unopened same-ID returns re-enter custody without new manufacture or service count; held-waste re-entry records actual J linked to the original K, with intact original seal/configuration and supplier reacceptance evidence, updating goods/waste stocks and replacing final S/F/O/T responsibility together without erasing gross K/J; actual prior dispatch/treatment cannot be undone by a paper return. Opened/repaired/repacked/recovered material requires a separate concrete state/source extension. Unknown origin, D, beneficiary, re-entry state or Q_h=0 retains raw records and blocks final normalized completeness."
+      inputs:
+        - native_source_id
+        - original_g
+        - final_h
+        - component_X
+        - A_gX
+        - D_gX
+        - a_gX
+        - source_mode
+        - d_gXh
+        - d_gXb
+        - Q_h
+        - source_id
+        - stage_id
+        - source_version
+        - event_id
+        - reversal_id
+      output: "attributed_native_raw_numerators; stratum_results"
+      source_ids:
+        - retail-foreground-protocol
     - id: accepted_count
       applies_to: "pickup_service"
       rule: "Q = count(distinct original_id where final qualified acceptance is valid at cutoff); repeated handover/resale stays one, revoked final acceptance is absent, not subtracted twice. For Q=0 retain raw pool, no normalized result."
@@ -379,11 +435,12 @@ dataset_production:
         - retail-foreground-protocol
     - id: custody_balance
       applies_to: "retail; failures"
-      rule: "Goods-only: G_open+I+R-H-U-K-L-G_close=0; held-waste: W_open+K-D-W_close=0; quantify each original ID/event, reconcile whole-package kg separately. K is internal condemnation; D is later waste dispatch, not another goods deduction."
+      rule: "Goods-only: G_open+I+R+J-H-U-K-L-G_close=0; held-waste: W_open+K-D-J-W_close=0; quantify each original ID/event, reconcile whole-package kg separately. K is gross internal condemnation; J is actual qualified same-ID sealed re-entry into goods; D is later waste dispatch, not another goods deduction. Keep original K and J event IDs; no new manufacture, original source or duplicate Q."
       inputs:
         - G_open
         - I
         - R
+        - J
         - H
         - U
         - K
@@ -400,7 +457,7 @@ dataset_production:
         - retail-foreground-protocol
     - id: original_background
       applies_to: "failed_original_package"
-      rule: "For source s retain its complete original manufacturing+inbound-to-receiving vector V_s per one actual original package and final source-equivalent counts B_s_S; B_s_F; B_s_O; B_s_T. Their sum equals source originals. Service raw failure vector = sum_s B_s_F*V_s; downstream accepted-product vector = sum_s B_s_S*V_s/Q; T is named continuing responsibility, O is unresolved. Candidate input count = sum_s B_s_F/Q, linked separately to each actual V_s. No arbitrary kg apportionment of V_s; verified component source vectors are required for any later component separation."
+      rule: "For source s retain its complete original manufacturing+inbound-to-receiving vector V_s per one actual original package of its own configuration and final source-equivalent counts B_s_S; B_s_F; B_s_O; B_s_T. Their sum equals source originals. Service raw failure vector = sum_s B_s_F*V_s; downstream accepted-product vector = sum_s B_s_S*V_s/Q; T is named continuing responsibility, O is unresolved. Candidate input count = sum_s B_s_F/Q, linked separately to each actual V_s. No arbitrary kg apportionment of V_s; verified component source vectors are required for any later component separation."
       inputs:
         - source_id
         - V_s
@@ -715,6 +772,11 @@ dataset_production:
       requirement: "This module alone is partial. Complete background use requires completed support modules, actual row-specific identities and quantities, aligned bilingual cards and exact-source/version/denominator aggregation. Do not infer compliance with a complete GHG or electrical safety standard."
       evidence: "Module manifest, bilingual parse, source hashes and reviewer completion record"
 validation_rules:
+  - rule_id: check_class_native
+    applies_to: "retail; failures"
+    rule: "Verify every physical class condition in scope_gate, each configuration-specific supplier vector, independent Q_h and the process-specific cp_native/cp_native_failures source-to-beneficiary views of one conserved ledger. Case catalogue values/example-specific product UUIDs cannot be copied to another configuration. Check all native A/D, disjoint X, original g to final h, return/re-entry replacements and all beneficiaries before final Q_h normalization. Unknown or positive-source zero-driver states block completion."
+    source_ids:
+      - retail-foreground-protocol
   - rule_id: check_scope
     applies_to: "retail; failures"
     rule: "Reject complete-service claims from this partial module. Confirm actual closed original package, route and required qualifiers; reconcile supported absence records and every named module. If opening, actual new consumable, test or damaged carrier exists, add specific measured atomic cards/protocols in both languages before declaring that dataset complete. No mandatory actual exchange may be dropped as an unknown zero."
@@ -737,7 +799,7 @@ validation_rules:
       - philips-hd9350-spec
       - retail-foreground-protocol
   - rule_id: check_identity
-    applies_to: "pickup_service; failed_original_package; sealed_package_waste"
+    applies_to: "pickup_service; failed_original_package; supplier_handoff_package; external_retained_package; sealed_package_waste"
     rule: "Unbound candidate rows remain specific unresolved identities. Before use as bound exchanges require independently read official original flow response plus matching integrity receipt, public state, bilingual names, product/waste type, configuration/route, property/unit and compartment match. Supplier background and treatment provider must match actual object, receiving gate and terminal carrier. A search result, catalogue similarity or service count unit does not prove identity or environmental background."
     source_ids:
       - retail-foreground-protocol
@@ -758,6 +820,14 @@ data_sources:
     type: "handbook"
     reference: "Philips HD9350/90 specification, issue 2023-03-12, version 7.7.1, pp.1–3, https://www.documents.philips.com/assets/20211219/a86748c87fd3478ebc96ae03005308a5.pdf"
     used_for: "Actual appliance identity and complete-device distinction only; no operating energy, mass, lifetime or supplier full inventory inferred"
+  - id: "dualit-classic-spec"
+    type: "handbook"
+    reference: "Dualit Classic Kettle official product page, retained 2026-11-24 snapshot, https://www.dualit.com/products/classic-kettle"
+    used_for: "Independent stainless-steel-body, concealed-element, automatic-shutoff, removable-filter and detachable-base construction example only; no merchant channel, numeric default, actual mass, complete BOM or site conformity inferred"
+  - id: "un-cpc448"
+    type: "official_guidance"
+    reference: "UNSD CPC 3.0 group448 Domestic appliances and parts thereof, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/448"
+    used_for: "Goods hierarchy confirmation only; no claim that the kettle class exhausts group448"
   - id: "ghg-product-2011"
     type: "standard"
     reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), chapter9 p.63, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
@@ -768,21 +838,21 @@ data_sources:
     used_for: "Declared service/custody/source ownership, actual meter/scale collection and explicit partial-module completion methods; authored design, no supplied numeric observations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ab3aae650c33a96d236e19b0d087e10f6812d122ddb2e1534431722268b18618"
+  source_sha256: "sha256:e965697752cf29db5bf86d9c189cfa555ab539cd789a5a41774fcbe905489ad1"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5777"
+    - unit_id: "normative_6758"
       family: "system_boundary"
       span:
         start:
-          offset: 5777
+          offset: 6758
           line: 55
           column: 1
         end:
-          offset: 11734
+          offset: 13409
           line: 77
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual intact original box at store receiving gate with complete supplier source identity |\n| starting_condition_role | declared_supply_chain_entry |\n| product_classification_scope | Narrower sealed-kettle pickup case within CPC 62144 group448 goods |\n| recursive_input_rule | No recursive retail-service input; preserve supplier production source and receiving-gate transport separately |\n| upstream_dataset_requirement | Same complete original package and gate-specific source for F, exact S vector for downstream coupling; unresolved supplier data block completeness |\n| disclosure | Partial operation module; all necessary support modules, excluded S background and downstream completion obligations disclosed |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_product_family | all inventory rows | This PCR applies to the declared product family across manufacturers and brands. Brand, model, catalogue article, SKU and trade name identify actual study data, not an exclusive eligibility condition. The material/function, product state, fixed format where specified, process/channel and gate conditions below still apply. Establish separate homogeneous supplier/configuration/edition/package-BOM strata and their matching original background vectors; do not multiply a mixed-SKU count by one specimen vector. Use actual measured quantities and supported conversions. Manufacturer examples and their masses, dimensions, ratings, formulation or packaging claims are illustrative only, never class-wide defaults or complete BOM/LCI. Any actually different component, support chemical, package or carrier requires its concrete atomic card, matched property/unit, collection and nonoverlapping source boundary before completeness; an actual state or route outside the declared family requires a separately reviewed extension. Unknown applicability, identity or evidence remains unresolved. This candidate generalization does not establish independent scientific or translation approval. |  |\n| scope_gate | retail; failures | Require closed original boxes of one evidenced household electric kettle market configuration. Complete original package includes the entire kettle, base, cord, filter, control and lid assemblies, all supplied accessories/instructions and every actual original packaging component. Supplier BOM/source boundary must confirm this configuration; catalogue dimensions and recycled-content claims cannot establish masses or production vectors. Never split the original source vector by arbitrary component mass or count fractions. | philips-hd9350-spec |\n| service_gate | pickup_service | Start at documented store receipt of the closed box; finish at actual physical handover plus qualified acceptance of that same original ID. Q counts distinct finally valid original IDs, with seal, correct SKU and complete supplier configuration warranted by traceable supplier records; no internal opening is presumed. Repeated handovers and resale of the same returned ID count once. Revocation removes its prior acceptance even without physical return; a financial discount/refund alone does not remove still-valid acceptance. Retention without qualified acceptance is not service. | retail-foreground-protocol |\n| custody | retail; failures | Maintain a goods-only count balance: G_open + I + R = H + U + K + L + G_close, using gross customer physical handovers H and gross physical returns R, supplier handover U, internal condemnation K and actual external custody loss L. K transfers goods into held-waste stock, not outside custody. Separately W_open + K = D + W_close for intact whole-package waste counts; dispatch D removes held waste once, not goods twice. Track measured whole-package kg separately from counts; no service denominator is a stock-balance term. Unknown discrepancy or external recipient/state blocks physical completeness. Any observed external custody-loss L event lies outside these supplier/customer state-specific cards and requires an exact recipient/state extension before completeness; retain the entire original pool and its loss burden, never delete that cohort or relabel it as a customer retention. | retail-foreground-protocol |\n| background_ownership | failed_original_package | At the identical receiving gate, assign each original supplier source once to S (final accepted goods), F (retailer-responsible irreversible failure), O (still open/held) or T (named continuing custodian/background owner), with S+F+O+T conserving each original source. Same-item returns replace prior states. The incremental service carries only F/Q of complete original manufacturing plus inbound-to-receiving transport in failed_original_package; S is excluded and downstream product systems must restore its exact source vector S/Q. O remains pending and T has named continuing responsibility including supplier return. Background reassignment creates no physical movement. No avoided-production credit on supplier returns. An unauthorized permanent demonstrator retains the SAME original source as T to the named asset; never F plus a second full new asset; such events block this no-demo route pending extension. | retail-foreground-protocol |\n| route_absence | retail | Require site plans, circuit walkdown, purchase/service logs and event observations proving no kettle energization, added packaging/printing, fuel combustion or refrigerant equipment inside this module. Customer travel/use and delivery/installation are outside the route. Actual store heating/cooling, cleaning and infrastructure do not disappear: only the explicitly partial completion_modules method may exclude them here. Unknown presence is not zero; a refrigerant/fuel route is ineligible until a fully specified extension exists, not a choice of an unspecified future fuel. | retail-foreground-protocol |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual intact original box at store receiving gate with complete supplier source identity |\n| starting_condition_role | declared_supply_chain_entry |\n| product_classification_scope | Narrower sealed stainless-steel-body household electric-kettle pickup class within CPC 62144 group448 goods |\n| recursive_input_rule | No recursive retail-service input; preserve supplier production source and receiving-gate transport separately |\n| upstream_dataset_requirement | Same complete original package and gate-specific source for F, exact S vector for downstream coupling; unresolved supplier data block completeness |\n| disclosure | Partial operation module; all necessary support modules, excluded S background and downstream completion obligations disclosed |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| scope_gate | retail; failures | Require an intact supplier-original sealed complete new household kettle with stainless-steel vessel/body, concealed resistance heater, automatic boiling shut-off, lid/handle/spout/filter and detachable mains base/cord. Complete original package includes the entire kettle/control/lid assemblies, all supplied accessories/instructions and every actual original packaging component. Exclude other vessel materials, exposed heaters, fixed cords, stovetop/gas/battery appliances, keep-warm/temperature-controlled or multifunction dispensers, loose parts, used/opened/repacked goods, energized display/testing, repair, delivery/installation and consumer use. Capacity, mains rating, steel grade, finish, element repairability, source and package may vary only as separately evidenced configuration strata under class_strata; no brand is an applicability condition. Supplier BOM/source boundary must confirm each complete configuration; catalogue dimensions, nominal ratings, warranty and recycled-content claims do not establish masses or production vectors. Never split the original source vector by arbitrary component mass or count fractions. | philips-hd9350-spec; dualit-classic-spec; retail-foreground-protocol |\n| class_strata | retail; failures | Each dataset fixes one actual manufacturer/model/market/BOM/package configuration g, site, receiving gate, sealed state and pickup route before observations. Different manufacturers can use the SAME methods with their own complete supplier vectors, state records, source IDs, measured electricity/scale data and beneficiaries. Do not mix ratings, nominal litres, finish, steel grade or package as equivalent product output; no example value or example-specific product UUID transfers to another configuration. A multi-stratum study publishes separate Q_h and results per final beneficiary stratum h; it may combine raw native sources only through native_attribution, never average normalized results or discard a zero-output stratum. | retail-foreground-protocol |\n| service_gate | pickup_service | Start at documented store receipt of the closed box; finish at actual physical handover plus qualified acceptance of that same original ID. Q counts distinct finally valid original IDs, with seal, correct SKU and complete supplier configuration warranted by traceable supplier records; no internal opening is presumed. Repeated handovers and resale of the same returned ID count once. Revocation removes its prior acceptance even without physical return; a financial discount/refund alone does not remove still-valid acceptance. Retention without qualified acceptance is not service. | retail-foreground-protocol |\n| custody | retail; failures | Maintain a goods-only count balance: G_open + I + R + J = H + U + K + L + G_close, using gross customer physical handovers H and gross physical returns R, supplier handover U, internal condemnation K and actual external custody loss L. K transfers goods into held-waste stock, not outside custody. J records actual internal re-entry from held waste to goods only for the same intact sealed unchanged original with evidenced supplier/state reacceptance; retain both gross K and J events. A cancelled ledger-only condemnation without movement is a version correction, not J. Prior dispatched/treated waste cannot re-enter on paper; recovered/opened/reworked objects require a separate state-specific extension. Separately W_open + K = D + J + W_close for intact whole-package waste counts; dispatch D removes held waste once, not goods twice. Track measured whole-package kg separately from counts; no service denominator is a stock-balance term. Unknown discrepancy or external recipient/state blocks physical completeness. Any observed external custody-loss L event lies outside these supplier/customer state-specific cards and requires an exact recipient/state extension before completeness; retain the entire original pool and its loss burden, never delete that cohort or relabel it as a customer retention. | retail-foreground-protocol |\n| background_ownership | failed_original_package | At the identical receiving gate, assign each original supplier source once to S (final accepted goods), F (retailer-responsible irreversible failure), O (still open/held) or T (named continuing custodian/background owner), with S+F+O+T conserving each original source. Same-item returns replace prior states. The incremental service carries only F/Q of complete original manufacturing plus inbound-to-receiving transport in failed_original_package; S is excluded and downstream product systems must restore its exact source vector S/Q. O remains pending and T has named continuing responsibility including supplier return. Background reassignment creates no physical movement. No avoided-production credit on supplier returns. An unauthorized permanent demonstrator retains the SAME original source as T to the named asset; never F plus a second full new asset; such events block this no-demo route pending extension. | retail-foreground-protocol |\n| route_absence | retail | Require site plans, circuit walkdown, purchase/service logs and event observations proving no kettle energization, added packaging/printing, fuel combustion or refrigerant equipment inside this module. Customer travel/use and delivery/installation are outside the route. Actual store heating/cooling, cleaning and infrastructure do not disappear: only the explicitly partial completion_modules method may exclude them here. Unknown presence is not zero; a refrigerant/fuel route is ineligible until a fully specified extension exists, not a choice of an unspecified future fuel. | retail-foreground-protocol |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -791,19 +861,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 318
+              offset: 323
               line: 8
-              column: 69
-          text: "# Pickup retail services for original-box household electric kettles"
+              column: 74
+          text: "# Sealed stainless-steel-body electric-kettle store-pickup retail service"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 5777
+              offset: 6758
               line: 55
               column: 1
             end:
-              offset: 5798
+              offset: 6779
               line: 55
               column: 22
           text: "## 5. System Boundary"
@@ -819,18 +889,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18420"
+    - unit_id: "normative_20315"
       family: "allocation"
       span:
         start:
-          offset: 18420
+          offset: 20315
           line: 198
           column: 1
         end:
-          offset: 21450
+          offset: 23356
           line: 207
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| prospective_pool | retail; failures | Before observations fix a same-SKU/configuration/site/route pool and event cutoff. Include idle/closed periods, refused orders, repeated attempts, reversed acceptance and every failed or zero-sale subcohort. Attribute raw numerators before dividing once by final Q. Link late return/acceptance changes to original IDs and replace the original numerator, Q and fates together with version history; never shift them to a new successful cohort. Q=0 is explicitly unnormalizable with all raw amounts retained. | retail-foreground-protocol |\n| power_allocation | retail_power | Use disjoint direct meters first. For a shared source separate measured active, idle and fixed lighting/fan numerator pools E_c in kWh, reconciling sum E_c to the parent after only included submeter deductions. Allocate each pool across every actual beneficiary b using a single causal same-unit positive driver d_bc: task-active seconds for active POS, reserved terminal-hours including idle for terminal idle, illuminated floor-area-hours for lighting, served floor-area-hours for a fan. No mixed driver sum; no numeric zero driver for a period with energy. Use electricity_calc. Keep all failed events as beneficiaries in the original pool. | ghg-product-2011; retail-foreground-protocol |\n| physical_transfer_allocation | supplier_handoff_package; external_retained_package | These cards preserve actual physical product custody outputs only; they are not co-products or additional functions for allocation. Do not allocate retail numerators away from Q to these transfers or treat product outputs as negative background demand. Keep source responsibility S/F/O/T, actual terminal treatment and physical transfer quantities separate; the final source owner carries the original burden once without substitution or recycling credits. | retail-foreground-protocol |\n| asset_responsibility | completion_modules | For each separately evidenced complete building, rack, POS terminal, lighting fixture, fan and handling trolley, choose direct subdivision or one causal beneficiary exposure e_jb in its declared unit and expected total lifetime exposure L_j in that SAME unit. Allocate manufacturing/installation vector V_j by e_jb/L_j; building/rack uses reserved m2*h, POS and fan/fixture/trolley use actual reserved service h including idle. Record all beneficiaries and historical versions, ensure cumulative fractions <=1, replace every previous allocation when L_j changes, and at actual retirement set final L_j=sum all lifetime exposures and correct all prior allocations. Separate event maintenance and actual terminal waste; no full asset purchase again beside exposure. Whole retired mass is direct net weighing OR exact component reconstruction, exclusive modes. Apply its final responsibility fraction once, never again a manufacture fraction. | ghg-product-2011; retail-foreground-protocol |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| prospective_pool | retail; failures | Before observations fix a same actual configuration/site/route stratum pool and event cutoff. Include idle/closed periods, refused orders, repeated attempts, reversed acceptance and every failed or zero-sale subcohort. Attribute raw numerators before dividing once by final Q. Link late return/acceptance changes to original IDs and replace the original numerator, Q and fates together with version history; never shift them to a new successful cohort. Q=0 is explicitly unnormalizable with all raw amounts retained. | retail-foreground-protocol |\n| power_allocation | retail_power | Use disjoint direct meters first. For a shared source separate measured active, idle and fixed lighting/fan numerator pools E_c in kWh, reconciling sum E_c to the parent after only included submeter deductions. Allocate each pool across every actual beneficiary b using a single causal same-unit positive driver d_bc: task-active seconds for active POS, reserved terminal-hours including idle for terminal idle, illuminated floor-area-hours for lighting, served floor-area-hours for a fan. No mixed driver sum; no numeric zero driver for a period with energy. Use electricity_calc. Keep all failed events as beneficiaries in the original pool. | ghg-product-2011; retail-foreground-protocol |\n| physical_transfer_allocation | supplier_handoff_package; external_retained_package | These cards preserve actual physical product custody outputs only; they are not co-products or additional functions for allocation. Do not allocate retail numerators away from Q to these transfers or treat product outputs as negative background demand. Keep source responsibility S/F/O/T, actual terminal treatment and physical transfer quantities separate; the final source owner carries the original burden once without substitution or recycling credits. | retail-foreground-protocol |\n| asset_responsibility | completion_modules | For each separately evidenced complete building, rack, POS terminal, lighting fixture, fan and handling trolley, choose direct subdivision or one causal beneficiary exposure e_jb in its declared unit and expected total lifetime exposure L_j in that SAME unit. Allocate manufacturing/installation vector V_j by e_jb/L_j; building/rack uses reserved m2*h, POS and fan/fixture/trolley use actual reserved service h including idle. Record all beneficiaries and historical versions, ensure cumulative fractions <=1, replace every previous allocation when L_j changes, and at actual retirement set final L_j=sum all lifetime exposures and correct all prior allocations. Separate event maintenance and actual terminal waste; no full asset purchase again beside exposure. Whole retired mass is direct net weighing OR exact component reconstruction, exclusive modes. Apply its final responsibility fraction once, never again a manufacture fraction. | ghg-product-2011; retail-foreground-protocol |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -839,19 +909,19 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 318
+              offset: 323
               line: 8
-              column: 69
-          text: "# Pickup retail services for original-box household electric kettles"
+              column: 74
+          text: "# Sealed stainless-steel-body electric-kettle store-pickup retail service"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 18420
+              offset: 20315
               line: 198
               column: 1
             end:
-              offset: 18460
+              offset: 20355
               line: 198
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -867,18 +937,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50659"
+    - unit_id: "normative_58993"
       family: "validation"
       span:
         start:
-          offset: 50659
-          line: 247
+          offset: 58993
+          line: 250
           column: 1
         end:
-          offset: 53416
-          line: 257
+          offset: 62397
+          line: 261
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_scope | retail; failures | Reject complete-service claims from this partial module. Confirm actual closed original package, route and required qualifiers; reconcile supported absence records and every named module. If opening, actual new consumable, test or damaged carrier exists, add specific measured atomic cards/protocols in both languages before declaring that dataset complete. No mandatory actual exchange may be dropped as an unknown zero. | retail-foreground-protocol |\n| check_denominator | pickup_service | Require Q>0 and distinct final-valid original IDs. Recompute all late-event replacements; do not subtract revoked IDs twice after filtering final-valid IDs. Compare physical goods-only and held-waste balances independently; service acceptance without physical return changes Q/background only, not gross stock movement. | retail-foreground-protocol |\n| check_background | failed_original_package; sealed_package_waste | Conserve every original source and exact complete configuration across S/F/O/T; retain final recipient/state evidence for external unaccepted goods and named owner of T. Unknown O or custody loss cannot establish a final result. Whole original-box waste may use sealed_package_waste only when actual whole closed carrier and treatment admission match; opened, dismantled, burnt or leaking carriers need distinct extensions. No double original production for later resale, supplier return or an asset transfer. | retail-foreground-protocol |\n| check_measurement | retail_power; sealed_package_waste | Require calibrated complete-period meters and consignment gross/tare/net records. Reconcile parent boundaries, pool allocation sums and units, source IDs, provider overlap and one normalization. The electricity UUID does not specify generation mix, voltage or losses. Nominal kettle power, two-year guarantee, packaging dimensions and recycled-content promotion are not measured store activity, lifetime, full BOM or conformity limits. | philips-hd9350-spec; retail-foreground-protocol |\n| check_identity | pickup_service; failed_original_package; sealed_package_waste | Unbound candidate rows remain specific unresolved identities. Before use as bound exchanges require independently read official original flow response plus matching integrity receipt, public state, bilingual names, product/waste type, configuration/route, property/unit and compartment match. Supplier background and treatment provider must match actual object, receiving gate and terminal carrier. A search result, catalogue similarity or service count unit does not prove identity or environmental background. | retail-foreground-protocol |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_class_native | retail; failures | Verify every physical class condition in scope_gate, each configuration-specific supplier vector, independent Q_h and the process-specific cp_native/cp_native_failures source-to-beneficiary views of one conserved ledger. Case catalogue values/example-specific product UUIDs cannot be copied to another configuration. Check all native A/D, disjoint X, original g to final h, return/re-entry replacements and all beneficiaries before final Q_h normalization. Unknown or positive-source zero-driver states block completion. | retail-foreground-protocol |\n| check_scope | retail; failures | Reject complete-service claims from this partial module. Confirm actual closed original package, route and required qualifiers; reconcile supported absence records and every named module. If opening, actual new consumable, test or damaged carrier exists, add specific measured atomic cards/protocols in both languages before declaring that dataset complete. No mandatory actual exchange may be dropped as an unknown zero. | retail-foreground-protocol |\n| check_denominator | pickup_service | Require Q>0 and distinct final-valid original IDs. Recompute all late-event replacements; do not subtract revoked IDs twice after filtering final-valid IDs. Compare physical goods-only and held-waste balances independently; service acceptance without physical return changes Q/background only, not gross stock movement. | retail-foreground-protocol |\n| check_background | failed_original_package; sealed_package_waste | Conserve every original source and exact complete configuration across S/F/O/T; retain final recipient/state evidence for external unaccepted goods and named owner of T. Unknown O or custody loss cannot establish a final result. Whole original-box waste may use sealed_package_waste only when actual whole closed carrier and treatment admission match; opened, dismantled, burnt or leaking carriers need distinct extensions. No double original production for later resale, supplier return or an asset transfer. | retail-foreground-protocol |\n| check_measurement | retail_power; sealed_package_waste | Require calibrated complete-period meters and consignment gross/tare/net records. Reconcile parent boundaries, pool allocation sums and units, source IDs, provider overlap and one normalization. The electricity UUID does not specify generation mix, voltage or losses. Nominal kettle power, two-year guarantee, packaging dimensions and recycled-content promotion are not measured store activity, lifetime, full BOM or conformity limits. | philips-hd9350-spec; retail-foreground-protocol |\n| check_identity | pickup_service; failed_original_package; supplier_handoff_package; external_retained_package; sealed_package_waste | Unbound candidate rows remain specific unresolved identities. Before use as bound exchanges require independently read official original flow response plus matching integrity receipt, public state, bilingual names, product/waste type, configuration/route, property/unit and compartment match. Supplier background and treatment provider must match actual object, receiving gate and terminal carrier. A search result, catalogue similarity or service count unit does not prove identity or environmental background. | retail-foreground-protocol |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -887,20 +957,20 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 318
+              offset: 323
               line: 8
-              column: 69
-          text: "# Pickup retail services for original-box household electric kettles"
+              column: 74
+          text: "# Sealed stainless-steel-body electric-kettle store-pickup retail service"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 50659
-              line: 247
+              offset: 58993
+              line: 250
               column: 1
             end:
-              offset: 50681
-              line: 247
+              offset: 59015
+              line: 250
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -917,248 +987,261 @@ normative_context:
           markdown: "---\n"
   bindings:
     - pointer: "/system_boundary/rules/0"
-      rule_id: "b_product_family"
-      identity_kind: "explicit"
-      unit_id: "normative_5777"
-      source_span:
-        start:
-          offset: 6678
-          line: 70
-          column: 1
-        end:
-          offset: 7908
-          line: 70
-          column: 1231
-    - pointer: "/system_boundary/rules/1"
       rule_id: "scope_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5777"
+      unit_id: "normative_6758"
       source_span:
         start:
-          offset: 7909
+          offset: 7700
+          line: 70
+          column: 1
+        end:
+          offset: 8948
+          line: 70
+          column: 1249
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "class_strata"
+      identity_kind: "explicit"
+      unit_id: "normative_6758"
+      source_span:
+        start:
+          offset: 8949
           line: 71
           column: 1
         end:
-          offset: 8493
+          offset: 9749
           line: 71
-          column: 585
+          column: 801
     - pointer: "/system_boundary/rules/2"
       rule_id: "service_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5777"
+      unit_id: "normative_6758"
       source_span:
         start:
-          offset: 8494
+          offset: 9750
           line: 72
           column: 1
         end:
-          offset: 9142
+          offset: 10398
           line: 72
           column: 649
     - pointer: "/system_boundary/rules/3"
       rule_id: "custody"
       identity_kind: "explicit"
-      unit_id: "normative_5777"
+      unit_id: "normative_6758"
       source_span:
         start:
-          offset: 9143
+          offset: 10399
           line: 73
           column: 1
         end:
-          offset: 10095
+          offset: 11770
           line: 73
-          column: 953
+          column: 1372
     - pointer: "/system_boundary/rules/4"
       rule_id: "background_ownership"
       identity_kind: "explicit"
-      unit_id: "normative_5777"
+      unit_id: "normative_6758"
       source_span:
         start:
-          offset: 10096
+          offset: 11771
           line: 74
           column: 1
         end:
-          offset: 11095
+          offset: 12770
           line: 74
           column: 1000
     - pointer: "/system_boundary/rules/5"
       rule_id: "route_absence"
       identity_kind: "explicit"
-      unit_id: "normative_5777"
+      unit_id: "normative_6758"
       source_span:
         start:
-          offset: 11096
+          offset: 12771
           line: 75
           column: 1
         end:
-          offset: 11732
+          offset: 13407
           line: 75
           column: 637
     - pointer: "/allocation_rules/0"
       rule_id: "prospective_pool"
       identity_kind: "explicit"
-      unit_id: "normative_18420"
+      unit_id: "normative_20315"
       source_span:
         start:
-          offset: 18533
+          offset: 20428
           line: 202
           column: 1
         end:
-          offset: 19109
+          offset: 21015
           line: 202
-          column: 577
+          column: 588
     - pointer: "/allocation_rules/1"
       rule_id: "power_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_18420"
+      unit_id: "normative_20315"
       source_span:
         start:
-          offset: 19110
+          offset: 21016
           line: 203
           column: 1
         end:
-          offset: 19838
+          offset: 21744
           line: 203
           column: 729
     - pointer: "/allocation_rules/2"
       rule_id: "physical_transfer_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_18420"
+      unit_id: "normative_20315"
       source_span:
         start:
-          offset: 19839
+          offset: 21745
           line: 204
           column: 1
         end:
-          offset: 20413
+          offset: 22319
           line: 204
           column: 575
     - pointer: "/allocation_rules/3"
       rule_id: "asset_responsibility"
       identity_kind: "explicit"
-      unit_id: "normative_18420"
+      unit_id: "normative_20315"
       source_span:
         start:
-          offset: 20414
+          offset: 22320
           line: 205
           column: 1
         end:
-          offset: 21448
+          offset: 23354
           line: 205
           column: 1035
     - pointer: "/validation_rules/0"
+      rule_id: "check_class_native"
+      identity_kind: "explicit"
+      unit_id: "normative_58993"
+      source_span:
+        start:
+          offset: 59088
+          line: 254
+          column: 1
+        end:
+          offset: 59681
+          line: 254
+          column: 594
+    - pointer: "/validation_rules/1"
       rule_id: "check_scope"
       identity_kind: "explicit"
-      unit_id: "normative_50659"
+      unit_id: "normative_58993"
       source_span:
         start:
-          offset: 50754
-          line: 251
+          offset: 59682
+          line: 255
           column: 1
         end:
-          offset: 51241
-          line: 251
+          offset: 60169
+          line: 255
           column: 488
-    - pointer: "/validation_rules/1"
+    - pointer: "/validation_rules/2"
       rule_id: "check_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_50659"
+      unit_id: "normative_58993"
       source_span:
         start:
-          offset: 51242
-          line: 252
+          offset: 60170
+          line: 256
           column: 1
         end:
-          offset: 51631
-          line: 252
+          offset: 60559
+          line: 256
           column: 390
-    - pointer: "/validation_rules/2"
+    - pointer: "/validation_rules/3"
       rule_id: "check_background"
       identity_kind: "explicit"
-      unit_id: "normative_50659"
+      unit_id: "normative_58993"
       source_span:
         start:
-          offset: 51632
-          line: 253
+          offset: 60560
+          line: 257
           column: 1
         end:
-          offset: 52241
-          line: 253
+          offset: 61169
+          line: 257
           column: 610
-    - pointer: "/validation_rules/3"
+    - pointer: "/validation_rules/4"
       rule_id: "check_measurement"
       identity_kind: "explicit"
-      unit_id: "normative_50659"
+      unit_id: "normative_58993"
       source_span:
         start:
-          offset: 52242
-          line: 254
+          offset: 61170
+          line: 258
           column: 1
         end:
-          offset: 52788
-          line: 254
+          offset: 61716
+          line: 258
           column: 547
-    - pointer: "/validation_rules/4"
+    - pointer: "/validation_rules/5"
       rule_id: "check_identity"
       identity_kind: "explicit"
-      unit_id: "normative_50659"
+      unit_id: "normative_58993"
       source_span:
         start:
-          offset: 52789
-          line: 255
+          offset: 61717
+          line: 259
           column: 1
         end:
-          offset: 53414
-          line: 255
-          column: 626
+          offset: 62395
+          line: 259
+          column: 679
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5777"
+      unit_id: "normative_6758"
       source_span:
         start:
-          offset: 5777
+          offset: 6758
           line: 55
           column: 1
         end:
-          offset: 5798
+          offset: 6779
           line: 55
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5777"
+      unit_id: "normative_6758"
       source_span:
         start:
-          offset: 5826
+          offset: 6807
           line: 59
           column: 1
         end:
-          offset: 6605
+          offset: 7627
           line: 66
           column: 144
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18420"
+      unit_id: "normative_20315"
       source_span:
         start:
-          offset: 18420
+          offset: 20315
           line: 198
           column: 1
         end:
-          offset: 18460
+          offset: 20355
           line: 198
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50659"
+      unit_id: "normative_58993"
       source_span:
         start:
-          offset: 50659
-          line: 247
+          offset: 58993
+          line: 250
           column: 1
         end:
-          offset: 50681
-          line: 247
+          offset: 59015
+          line: 250
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1167,5 +1250,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ab3aae650c33a96d236e19b0d087e10f6812d122ddb2e1534431722268b18618"
-  generated_content_sha256: "sha256:6dd6e19ebf9f0bda7cd5a261bfbd022f25557d00e7fa784c921803e306f5f9a4"
+    sha256: "sha256:e965697752cf29db5bf86d9c189cfa555ab539cd789a5a41774fcbe905489ad1"
+  generated_content_sha256: "sha256:1623a263a355200e9160ebcb718e3a0a4243971c8075ecf83cf792ffb505199e"
