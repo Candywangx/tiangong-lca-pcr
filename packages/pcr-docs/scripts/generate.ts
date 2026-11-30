@@ -886,7 +886,7 @@ async function generate() {
   });
   let plannedSearches: Array<{ language: string; docs: SearchDocument[]; logicalWires: string[]; layout: SearchLayout }>;
   if (generateWorkers > 1 && languageEntries.length > 0) {
-    const searchPool = new SearchLayoutPool(generateWorkers);
+    const searchPool = new SearchLayoutPool(4);
     try {
       plannedSearches = await Promise.all(
         languageEntries.map(async ({ language, docs }) => {
