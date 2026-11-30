@@ -71,10 +71,11 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
   const createChild = options.createChild ?? fork;
   const children: ChildState[] = [];
   const outcomes = new Map<number, { result?: PcrEntryResult; error?: Error }>();
+  const chunkSize = Math.min(64, Math.max(1, Math.ceil(context.pcrs.length / workerCount)));
   let nextIndex = 0;
   let frontier = 0;
   let firstFailure = Infinity;
-  const maxAhead = workerCount * 4;
+  const maxAhead = workerCount * chunkSize * 2;
   let ending = false,
     infrastructureFailure: Error | undefined;
   let wake: (() => void) | undefined;
@@ -209,10 +210,15 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
           nextIndex <= firstFailure &&
           nextIndex - frontier < maxAhead
         ) {
-          const index = nextIndex++;
-          const pcr = context.pcrs[index]!;
-          state.assigned.add(index);
-          send(state, { type: "batch", items: [{ index, pcr: { id: pcr.id, path: pcr.path, readiness: pcr.readiness } }] });
+          const end = Math.min(context.pcrs.length, nextIndex + chunkSize, firstFailure + 1);
+          const items: Array<{ index: number; pcr: PcrWorkItem }> = [];
+          for (let index = nextIndex; index < end; index++) {
+            const pcr = context.pcrs[index]!;
+            state.assigned.add(index);
+            items.push({ index, pcr: { id: pcr.id, path: pcr.path, readiness: pcr.readiness } });
+          }
+          nextIndex = end;
+          send(state, { type: "batch", items });
         }
       }
       failure = advance();
