@@ -11,12 +11,17 @@ import {createCiPlan} from '../../scripts/engineering/ci-plan.ts';
 import {writeQualificationPlan} from '../../scripts/engineering/qualification-plan.ts';
 import {readProductIdentity, PRODUCT_MIRRORS} from './product-identity.ts';
 import {productTreeSha256} from './product-release.ts';
+import {createRawManifest,type RawSourceDownload} from '../../packages/pcr-docs/scripts/raw-manifest-export.ts';
+import {rawManifestBytes} from '../../packages/pcr-docs/lib/raw-manifest.ts';
+import {prepareStaticRouteAliases,STATIC_ROUTE_REWRITES} from '../../packages/pcr-docs/scripts/static-route-aliases.ts';
 
 type Options = {root:string;planDirectory:string;env:NodeJS.ProcessEnv};
 type Api = {
   createWebBuildArtifact:(options:Options & {webDirectory:string;buildLog:string;output:string})=>Promise<unknown>;
   materializeWebBuildArtifact:(options:Options & {input:string;output:string})=>Promise<unknown>;
   acceptWebBuildArtifact:(options:Options & {input:string;webDirectory:string;seoReport:string;output:string})=>Promise<unknown>;
+  verifiedRawDownloadInventory:(options:Options & {input:string;webDirectory:string})=>Promise<RawSourceDownload[]|null>;
+  copyVerifiedWebBuildArchive:(options:Options & {input:string;webDirectory:string;output:string})=>Promise<unknown>;
 };
 async function api():Promise<Api> {
   const module:unknown=await import(pathToFileURL(path.resolve(import.meta.dirname,'product-web-build-artifact.ts')).href).catch(()=>null);
@@ -31,18 +36,21 @@ function inventory(root:string) {
   const walk=(directory:string)=>{for(const entry of readdirSync(directory,{withFileTypes:true})){const file=path.join(directory,entry.name);if(entry.isDirectory())walk(file);else {const bytes=readFileSync(file);files.push({path:path.relative(root,file).split(path.sep).join('/'),bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});}}};
   walk(root);return {files,bytes:files.reduce((n,f)=>n+f.bytes,0),treeSha256:productTreeSha256(files)};
 }
-function fixture(t:TestContext,mode:'full'|'data'='full') {
+function fixture(t:TestContext,mode:'full'|'data'='full',rawBlob=false) {
   const parent=mkdtempSync(path.join(tmpdir(),'pcr-web-handoff-')),root=path.join(parent,'source'),webDirectory=path.join(parent,'web'),planDirectory=path.join(parent,'plan');mkdirSync(root);mkdirSync(planDirectory);
   t.after(()=>rmSync(parent,{recursive:true,force:true}));
   const git=(...args:string[])=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:'pipe'}).trim();
   git('init','-q','-b','main');git('config','user.name','PCR handoff fixture');git('config','user.email','fixture@example.invalid');
   const npm=execFileSync('npm',['--version'],{encoding:'utf8'}).trim();
-  save(path.join(root,'product-release.json'),{schema:1,version:'0.4.7',node:process.versions.node,npm,web:{site:'global',origin:'https://pcr.tiangong.earth'}});
-  for(const [filename,name]of PRODUCT_MIRRORS)save(path.join(root,filename),{name,version:'0.4.7',private:true});
+  const version=rawBlob?'0.4.15':'0.4.7';
+  save(path.join(root,'product-release.json'),{schema:1,version,node:process.versions.node,npm,web:{site:'global',origin:'https://pcr.tiangong.earth'}});
+  for(const [filename,name]of PRODUCT_MIRRORS)save(path.join(root,filename),{name,version,private:true});
   put(path.join(root,'.gitignore'),'.reports/\ndist/\n');
   put(path.join(root,'library/pcrs/domain/category/item/manifest.yaml'),'status: candidate\n');put(path.join(root,'classifications/mapping.yaml'),'mappings: []\n');
+  const rawPaths=['library/pcrs/domain/category/item/manifest.yaml','library/pcrs/domain/category/item/structured.yaml','library/pcrs/domain/category/item/pcr.en-US.md','library/pcrs/domain/category/item/pcr.zh-CN.md','classifications/indexes/cpc-3.0-coverage.json'];
+  if(rawBlob)for(const relative of rawPaths.slice(1))put(path.join(root,relative),relative.endsWith('.json')?'{}\n':'Exact source 原文\n');
   put(path.join(root,'scripts/engineering/probe.test.ts'),"import test from 'node:test'; test('synthetic handoff source',()=>{});\n");
-  save(path.join(root,'edgeone.json'),{headers:[],redirects:[],buildCommand:'must not travel'});
+  save(path.join(root,'edgeone.json'),{headers:[],redirects:[],...(rawBlob?{rewrites:STATIC_ROUTE_REWRITES}:{}),buildCommand:'must not travel'});
   const checker = `import argparse,json,os,pathlib,sys
 p=argparse.ArgumentParser();p.add_argument('--root');p.add_argument('--origin');p.add_argument('--output');a=p.parse_args()
 assert pathlib.Path(a.root,'.well-known/complete.bin').is_file()
@@ -60,14 +68,55 @@ sys.exit(1 if failed else 0)
   const identity=readProductIdentity(root),counts={pcrs:1,pages:2,languages:2,sourceBytes:100};
   for(const p of ['index.html','zh/index.html','en/index.html','zh/docs/pcr/index.html','en/docs/pcr/index.html'])put(path.join(webDirectory,p),'<html>Complete source 原文🙂</html>');
   save(path.join(webDirectory,'generated/product-release.json'),identity);save(path.join(webDirectory,'generated/version.json'),{sourceCommit:head,releaseVersion:identity.version,releaseTag:identity.tag,sourceFingerprint:identity.sourceFingerprint,counts});
-  for(const p of ['index.txt','__next._tree.txt','__next._full.txt','en/docs/pcr/very-long-'+ 'a'.repeat(130)+'/__next.__PAGE__.txt','generated/search/shard.json','generated/data/records.json','generated/search-worker.mjs','generated/raw/classifications/indexes/cpc-3.0-coverage.json','.well-known/complete.bin'])put(path.join(webDirectory,p),Buffer.from([0,1,2,255,23]));
+  for(const p of ['index.txt','__next._tree.txt','__next._full.txt','en/docs/pcr/very-long-'+ 'a'.repeat(130)+'/__next.__PAGE__.txt','generated/search/shard.json','generated/data/records.json','generated/search-worker.mjs',...(rawBlob?[]:['generated/raw/classifications/indexes/cpc-3.0-coverage.json']),'.well-known/complete.bin'])put(path.join(webDirectory,p),Buffer.from([0,1,2,255,23]));
+  const downloads=rawBlob?rawPaths.map(sourcePath=>{const bytes=readFileSync(path.join(root,sourcePath));return {url:'/generated/raw/'+sourcePath,sourcePath,bytes:bytes.length,sha256:'sha256:'+createHash('sha256').update(bytes).digest('hex')};}):[];
+  if(rawBlob)put(path.join(webDirectory,'generated/raw-manifest.json'),rawManifestBytes(createRawManifest(root,identity,downloads)));
+  if(rawBlob){
+    for(const prefix of ['en/docs/pcr/','zh/docs/pcr/'])for(const name of ['index.txt','__next._full.txt'])put(path.join(webDirectory,prefix+name),Buffer.from([0,1,2,255,23]));
+    prepareStaticRouteAliases(webDirectory,head);
+  }
   const before=inventory(webDirectory),buildLog=path.join(parent,'build.log');
-  const verification={pcrs:1,pages:2,sourceDocuments:2,sourceDownloads:4,sourceCommit:head,files:before.files.length,bytes:before.bytes,treeSha256:before.treeSha256};
+  const verification={pcrs:1,pages:2,sourceDocuments:2,sourceDownloads:rawBlob?downloads.length:4,sourceCommit:head,files:before.files.length,bytes:before.bytes,treeSha256:before.treeSha256};
   const metrics={status:'passed',buildMs:123,peakResidentBytes:1024,memoryMeasurement:'process-tree-rss',stages:['scripts/generate.ts','node_modules/next/dist/bin/next build','scripts/static-route-aliases.ts','scripts/verify.ts'].map(command=>({command,durationMs:1,status:'passed',exitCode:0,peakResidentBytes:1024,memoryMeasurement:'process-tree-rss'})),relocation:{sourceCommit:head}};
   put(buildLog,'Synthetic successful build evidence, not full corpus qualification\n'+JSON.stringify(verification)+'\n'+JSON.stringify(metrics)+'\n');
   const output=path.join(parent,'artifact'),materialized=path.join(parent,'materialized'),seoReport=path.join(parent,'seo.json');
-  return {parent,root,webDirectory,planDirectory,env,buildLog,output,materialized,seoReport,git,before};
+  return {parent,root,webDirectory,planDirectory,env,buildLog,output,materialized,seoReport,git,before,downloads};
 }
+
+test('CAS split consumer derives complete source-bound downloads without producer-private generated files',async t=>{
+  const m=await api(),f=fixture(t,'full',true);await m.createWebBuildArtifact(f);
+  // Model an authenticated producer on another OS without changing its tree.
+  // Recompression on this host would silently replace this valid gzip header.
+  const archiveFile=path.join(f.output,'web.tar.gz'),foreignArchive=readFileSync(archiveFile);foreignArchive[9]=foreignArchive[9]===3?19:3;put(archiveFile,foreignArchive);
+  const transport=json(path.join(f.output,'handoff.json'));transport.archive={...transport.archive as object,sha256:createHash('sha256').update(foreignArchive).digest('hex')};save(path.join(f.output,'handoff.json'),transport);
+  const consumer=path.join(f.parent,'clean-consumer');execFileSync('git',['clone','--quiet',f.root,consumer]);
+  assert.equal(existsSync(path.join(consumer,'packages/pcr-docs/.generated')),false);
+  await m.materializeWebBuildArtifact({...f,root:consumer,input:f.output,output:f.materialized});
+  const downloads=await m.verifiedRawDownloadInventory({...f,root:consumer,input:f.output,webDirectory:f.materialized});
+  assert.deepEqual(downloads,[...f.downloads].sort((a,b)=>a.url<b.url?-1:1));
+  assert.equal(existsSync(path.join(consumer,'packages/pcr-docs/.generated')),false,'Consumption must not reconstruct a pretend producer directory');
+  const copied=path.join(f.parent,'sealed-original.tar.gz');
+  await m.copyVerifiedWebBuildArchive({...f,root:consumer,input:f.output,webDirectory:f.materialized,output:copied});
+  assert.deepEqual(readFileSync(copied),readFileSync(path.join(f.output,'web.tar.gz')),'Sealing must preserve the original qualified gzip bytes');
+  await assert.rejects(m.copyVerifiedWebBuildArchive({...f,root:consumer,input:f.output,webDirectory:f.materialized,output:path.join(f.materialized,'intruder.gz')}),/cannot alter/);
+  await assert.rejects(m.verifiedRawDownloadInventory({...f,root:consumer,env:{...f.env,GITHUB_RUN_ATTEMPT:'3'},input:f.output,webDirectory:f.materialized}),/binding|invocation/i);
+  put(path.join(f.materialized,'generated/raw-manifest.json'),'{}\n');
+  await assert.rejects(m.verifiedRawDownloadInventory({...f,root:consumer,input:f.output,webDirectory:f.materialized}),/tree|inventory/i);
+});
+
+test('CAS handoff refuses mismatched complete generation cardinality and retains original legacy path',async t=>{
+  const m=await api(),f=fixture(t,'data',true);
+  await m.createWebBuildArtifact(f);
+  const log=path.join(f.output,'build.log');put(log,readFileSync(log,'utf8').replace('"sourceDownloads":5','"sourceDownloads":4'));
+  const handoff=json(path.join(f.output,'handoff.json')),bytes=readFileSync(log);handoff.buildLog={filename:'build.log',bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};save(path.join(f.output,'handoff.json'),handoff);
+  await assert.rejects(m.materializeWebBuildArtifact({...f,input:f.output,output:f.materialized}),/cardinality/i);
+  assert.equal(existsSync(f.materialized),false);
+  const legacy=fixture(t);await m.createWebBuildArtifact(legacy);await m.materializeWebBuildArtifact({...legacy,input:legacy.output,output:legacy.materialized});
+  assert.equal(await m.verifiedRawDownloadInventory({...legacy,input:legacy.output,webDirectory:legacy.materialized}),null);
+  const original=path.join(legacy.parent,'legacy-original.tar.gz');
+  await m.copyVerifiedWebBuildArchive({...legacy,input:legacy.output,webDirectory:legacy.materialized,output:original});
+  assert.deepEqual(readFileSync(original),readFileSync(path.join(legacy.output,'web.tar.gz')));
+});
 
 test('full and data handoffs preserve every web byte across independent checkouts and bind SEO acceptance',async t=>{
   const m=await api();

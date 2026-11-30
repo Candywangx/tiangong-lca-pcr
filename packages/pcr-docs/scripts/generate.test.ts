@@ -1,8 +1,9 @@
+import {boundInspectorSources} from '../lib/inspector-sources.ts';
+import {readOriginalInspector} from './inspector-originals.ts';
 import {decodeBrotliSearchPack} from "./search-brotli.ts";
 import {readSearchManifest,unpackSearchFile} from "../lib/search-pack.ts";
 import {parseGenerationReport} from "./generation-report.ts";
 import {verifySearchAssets} from "./search-assets.ts";
-import {decodeRecordData} from "../lib/record-data.ts";
 import {decodeSearchEntries} from "../lib/search-wire.ts";
 import {Index} from "flexsearch";
 import {searchTerms} from "../lib/search-terms.ts";
@@ -214,11 +215,13 @@ test("real generator preserves multilingual released snapshots and excludes open
     for (const page of site.pages.filter(page => page.kind === "pcr"))
       assert.equal(Object.hasOwn(page, "downloads"), false, "current/history PCR metadata uses its owning record's downloads");
     assert.ok(allRecords.every(record => record.downloads.length > 0), "every current/history record retains original downloads");
-    assert.equal(new Set(allRecords.map(record => record.dataUrl)).size, 1, "Current and historical data share one bounded transport pack");
+    assert(allRecords.every(record => record.inspectorTransport === 'source-yaml-v1'), 'Current and historical records use their own verified originals');
     for (const record of allRecords) {
-      const packed: unknown = JSON.parse(fs.readFileSync(path.join(output, "public", record.dataUrl), "utf8"));
+      const originals = boundInspectorSources(record);
+      assert.ok(originals);
       const expected = fs.readFileSync(path.join(output, ".generated", record.dataPath), "utf8");
-      assert.equal(JSON.stringify(decodeRecordData(packed, record.dataKey)), expected);
+      const reconstructed = readOriginalInspector(path.join(output, "public/generated/raw"), record.dataPath, originals);
+      assert.equal(JSON.stringify(reconstructed), expected);
       assert.equal(fs.existsSync(path.join(output, "public/generated", record.dataPath)), false);
     }
     const source = createDocumentSource(site);
@@ -576,6 +579,155 @@ test("metadata summaries describe the page they belong to, and report title-only
     assert.ok(chineseDomain);
     assert.equal(chineseDomain.title, "Agriculture");
     assert.equal(chineseDomain.description, "Agriculture：本分类共 1 个 PCR 文档，分为 1 个子分类。");
+    assert.equal(site.records[0]!.acceptedCpcCodes, undefined);
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
+});
+
+test("generator attaches accepted CPC codes only from current v2 accepted mappings", () => {
+  const temporary = fs.mkdtempSync(path.join(tmpdir(), "pcr-site-cpc-")),
+    root = path.join(temporary, "source"),
+    output = path.join(temporary, "output");
+  fs.mkdirSync(root);
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, stdio: "pipe" });
+  try {
+    const acceptedPcr = createAuthoringPcr(root, {
+      schemaVersion: 2,
+      libraryPath: "library/pcrs/agriculture/crops/wheat-seed",
+      languages: ["en-US", "zh-CN"],
+      titles: { "en-US": "Wheat, seed", "zh-CN": "小麦种子" },
+    });
+    const heldPcr = createAuthoringPcr(root, {
+      schemaVersion: 2,
+      libraryPath: "library/pcrs/agriculture/crops/cut-flowers",
+      languages: ["en-US", "zh-CN"],
+      titles: { "en-US": "Cut flowers", "zh-CN": "切花" },
+    });
+    for (const file of ["manifest.yaml", "pcr.en-US.md", "pcr.zh-CN.md"]) {
+      const target = path.join(heldPcr.pcrDir, file);
+      fs.writeFileSync(
+        target,
+        fs
+          .readFileSync(target, "utf8")
+          .replaceAll("pcr.agriculture.crops.wheat-seed", "pcr.agriculture.crops.cut-flowers"),
+      );
+    }
+    for (const [fixture, code, title] of [
+      [acceptedPcr, "01111", "Wheat, seed"],
+      [heldPcr, "01962", "Cut flowers"],
+    ] as const) {
+      const manifestPath = path.join(fixture.pcrDir, "manifest.yaml");
+      const m = checkedManifest(fs.readFileSync(manifestPath, "utf8")) as BuilderManifest & {
+        classification_refs?: Array<{
+          system: string;
+          version: string;
+          code: string;
+          title: string;
+          mapping_type?: string;
+        }>;
+      };
+      m.classification_refs = [{ system: "CPC", version: "3.0", code, title, mapping_type: "exact" }];
+      fs.writeFileSync(manifestPath, renderYaml(m));
+      syncStructured({ root, pcr: fixture.libraryPath });
+      lifecycle({
+        root,
+        pcr: fixture.libraryPath,
+        status: "candidate",
+        "content-maturity": "authored_methodology",
+        translation: "zh-CN=reviewed",
+      });
+    }
+    const mappingPath = "classifications/mappings/cpc-3.0-to-pcr.yaml";
+    fs.mkdirSync(path.dirname(path.join(root, mappingPath)), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, mappingPath),
+      renderYaml({
+        schema_version: 2,
+        classification_system: "CPC",
+        classification_version: "3.0",
+        status: "current",
+        mappings: [
+          {
+            code: "01111",
+            label: "Wheat, seed",
+            pcr_id: "pcr.agriculture.crops.wheat-seed",
+            mapping_type: "exact",
+            confidence: "reviewed",
+            acceptance: {
+              status: "accepted",
+              decided_by: "test",
+              decided_at_utc: "2026-07-14T14:44:36Z",
+              decision_ref: "docs/adr/0002-test.md",
+            },
+          },
+        ],
+      }),
+    );
+    const registryPath = "classifications/aliases/pcr-id-aliases.yaml";
+    const registry = renderYaml({
+      schema_version: 1,
+      registry_kind: "legacy-pcr-id-aliases",
+      status: "current",
+      aliases: [],
+    });
+    fs.mkdirSync(path.dirname(path.join(root, registryPath)), { recursive: true });
+    fs.writeFileSync(path.join(root, registryPath), registry);
+    fs.writeFileSync(
+      path.join(root, "library/catalog.yaml"),
+      renderYaml({
+        schema_version: 1,
+        catalog_status: "current",
+        pcr_index: "library/indexes/pcr-index.yaml",
+        classification_mappings: [mappingPath],
+        pcr_id_aliases: {
+          path: registryPath,
+          hash_mode: "exact_bytes",
+          sha256: hash(registry),
+          entry_count: 0,
+        },
+      }),
+    );
+    fs.mkdirSync(path.join(root, "library/indexes"));
+    fs.writeFileSync(
+      path.join(root, "library/indexes/pcr-index.yaml"),
+      renderYaml({
+        schema_version: 1,
+        index_kind: "tiangong-pcr-material-catalog",
+        status: "current",
+        summary: { total: 2 },
+        pcrs: [
+          { id: "pcr.agriculture.crops.wheat-seed", path: acceptedPcr.libraryPath },
+          { id: "pcr.agriculture.crops.cut-flowers", path: heldPcr.libraryPath },
+        ],
+      }),
+    );
+    const guidePath = "packages/pcr-docs/public/getting-started.md";
+    fs.mkdirSync(path.dirname(path.join(root, guidePath)), { recursive: true });
+    fs.copyFileSync(new URL("../public/getting-started.md", import.meta.url), path.join(root, guidePath));
+    fs.copyFileSync(new URL("../public/getting-started.zh-CN.md", import.meta.url), path.join(root, "packages/pcr-docs/public/getting-started.zh-CN.md"));
+    git("init", "-q", "-b", "main");
+    git("add", "-A");
+    git(
+      "-c",
+      "user.name=PCR Test",
+      "-c",
+      "user.email=pcr-test@example.invalid",
+      "commit",
+      "-qm",
+      "Accepted CPC mapping fixture",
+    );
+    const result = spawnSync(
+      process.execPath,
+      [script, "--source-root", root, "--output-root", output],
+      { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 },
+    );
+    assert.equal(result.status, 0, result.stderr);
+    const site = parseSiteManifest(fs.readFileSync(path.join(output, ".generated/site.json")));
+    const accepted = site.records.find(record => record.id === "pcr.agriculture.crops.wheat-seed");
+    const held = site.records.find(record => record.id === "pcr.agriculture.crops.cut-flowers");
+    assert.deepEqual(accepted?.acceptedCpcCodes, ["01111"]);
+    assert.equal(held?.acceptedCpcCodes, undefined);
   } finally {
     fs.rmSync(temporary, { recursive: true, force: true });
   }

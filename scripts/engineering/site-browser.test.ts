@@ -5,10 +5,11 @@ import path from 'node:path';
 import test from 'node:test';
 import {inspectSiteExport,parseSiteBrowserArguments,prepareSiteBrowserReport,withSiteExportServer,isCancelledSitePrefetch,captureCancelledSiteRequest,emittedLanguageCodes,browserLanguageScenarios,findInlineDownload,findNativeDownloads,isNativeDownloadCancellation,bindNativeScriptPreloads,isExpectedDisabledScriptPreload,qualifySiteBrowser,publishedCompatibilitySamples,assertPublishedCompatibilityCoverage} from './site-browser.ts';
 import type {CancelledRequest,SiteBrowserEngine,ChapterCompatibilityEvidence} from './site-browser.ts';
+import {providerRuntimeSourceRoot} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import {prepareStaticRouteAliases} from '../../packages/pcr-docs/scripts/static-route-aliases.ts';
 import {preferredRoute} from '../../packages/pcr-docs/lib/language-preference.ts';
 test('browser compatibility selection includes restored roots and migrated chapters in each language',async()=>{
- const {createProviderRuntime,providerRuntimeSourceRoot}=await import('../../packages/pcr-docs/scripts/provider-runtime.ts');
+ const {createProviderRuntime}=await import('../../packages/pcr-docs/scripts/provider-runtime.ts');
  const proof=createProviderRuntime(providerRuntimeSourceRoot(import.meta.url),'a'.repeat(40))!;
  for(const language of ['en','zh']){
   const samples=publishedCompatibilitySamples(proof,language);assert.equal(samples.length,3);
@@ -19,7 +20,7 @@ test('browser compatibility selection includes restored roots and migrated chapt
  }
 });
 test('browser aggregate requires every selected route and access mode, including identity moves',async()=>{
- const {createProviderRuntime,providerRuntimeSourceRoot}=await import('../../packages/pcr-docs/scripts/provider-runtime.ts');
+ const {createProviderRuntime}=await import('../../packages/pcr-docs/scripts/provider-runtime.ts');
  const proof=createProviderRuntime(providerRuntimeSourceRoot(import.meta.url),'a'.repeat(40))!;
  const engines=['chromium','webkit'] as const;
  const rows:ChapterCompatibilityEvidence[]=[];
@@ -205,8 +206,23 @@ test('new exports require declared aliases but explicit archived product identit
 });
 
 test('missing native samples retain a failed browser receipt before any engine launch',async()=>{
- for(const engines of [undefined,['webkit'] as SiteBrowserEngine[]]){
-  const f=fixture();try{const report=path.join(f.parent,'missing-native-report');await assert.rejects(qualifySiteBrowser({root:f.root,report,...(engines?{engines}:{})}),/Missing native/u);const receipt=JSON.parse(readFileSync(path.join(report,'report.json'),'utf8'));assert.equal(receipt.status,'failed');assert.match(receipt.failure,/Missing native/u);assert.deepEqual(receipt.nativeDownloads,[]);assert.deepEqual(receipt.results,[]);assert.deepEqual(receipt.engines,engines??['chromium','firefox','webkit']);assert.deepEqual(receipt.pagePrefetchHttp,[]);}finally{f.close();}
+ const manifest = JSON.parse(readFileSync(path.join(providerRuntimeSourceRoot(import.meta.url), 'package.json'), 'utf8'));
+ for (const engines of [undefined, ['webkit'] as SiteBrowserEngine[]]) {
+  const f = fixture();
+  try {
+   const report = path.join(f.parent, 'missing-native-report');
+   await assert.rejects(qualifySiteBrowser({root: f.root, report, ...(engines ? {engines} : {})}), /Missing native/u);
+   const receipt = JSON.parse(readFileSync(path.join(report, 'report.json'), 'utf8'));
+   assert.equal(receipt.playwrightVersion, manifest.devDependencies.playwright);
+   assert.equal(receipt.status, 'failed');
+   assert.match(receipt.failure, /Missing native/u);
+   assert.deepEqual(receipt.nativeDownloads, []);
+   assert.deepEqual(receipt.results, []);
+   assert.deepEqual(receipt.engines, engines ?? ['chromium', 'firefox', 'webkit']);
+   assert.deepEqual(receipt.pagePrefetchHttp, []);
+  } finally {
+   f.close();
+  }
  }
 });
 test('HTTP 200 RSC aliases use verified encoded routes with queries and exact target bytes',async()=>{
@@ -235,5 +251,28 @@ test('sealed server executes source-bound provider middleware for published chap
    if(Object.hasOwn(proof,'navigationBinding'))for(const route of ['', 'en/docs/pcr/', 'zh/docs/pcr/']){const url=origin+'/'+route+'__next._tree.txt?_rsc=native';const response=await fetch(url);assert.equal(response.status,200);assert.equal(await response.text(),'exact tree '+route);assert.equal(response.headers.get('x-content-type-options'),'nosniff');assert.equal(response.headers.get('cache-control'),'public, max-age=0, must-revalidate');const head=await fetch(url,{method:'HEAD'});assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);}
   });
   const sealed=JSON.parse(readFileSync(path.join(f.root,PROVIDER_RUNTIME_FILE),'utf8')) as typeof proof;sealed.files[0]!.sha256='sha256:'+'0'.repeat(64);f.put(PROVIDER_RUNTIME_FILE,JSON.stringify(sealed));await assert.rejects(withSiteExportServer(f.root,async()=>assert.fail('Unbound provider code must not run')));
+ }finally{f.close();}
+});
+
+test('CAS server requires an explicit bound external store and leaves archive originals absent',async()=>{
+ const {createHash}=await import('node:crypto');const {rawManifestBytes}=await import('../../packages/pcr-docs/lib/raw-manifest.ts');
+ const f=fixture();try{
+  const identity={schema:1 as const,version:'0.4.14',tag:'v0.4.14',sourceCommit:'a'.repeat(40),sourceFingerprint:'sha256:'+'b'.repeat(64)};
+  f.put('generated/product-release.json',JSON.stringify(identity));
+  const raw=Buffer.from('exact original\r\n中文'),rawPath='/generated/raw/library/pcrs/a/b/c/pcr.en-US.md',sha=createHash('sha256').update(raw).digest('hex');
+  const manifest=rawManifestBytes({schemaVersion:1,identity,files:[[rawPath,raw.length,sha,'text/markdown;charset=utf-8']]});
+  f.put('generated/raw-manifest.json',Buffer.from(manifest).toString('utf8'));
+  const store={lastModified:'Sun, 29 Nov 2026 00:00:00 GMT',manifestSha256:'sha256:'+createHash('sha256').update(manifest).digest('hex'),files:1,objects:1,read(key:string){return key===rawPath?new Uint8Array(raw):undefined;},async get(key:string){return key==='manifests/sha256/'+createHash('sha256').update(manifest).digest('hex')?new Uint8Array(manifest).buffer:key==='objects/sha256/'+sha?new Uint8Array(raw).buffer:null;}};
+  await assert.rejects(withSiteExportServer(f.root,async()=>{}),/explicit authenticated external store/);
+  await withSiteExportServer(f.root,async origin=>{
+   const response=await fetch(origin+rawPath);assert.equal(response.status,200);assert.match(response.headers.get('content-disposition')??'',/^attachment/);assert.deepEqual(Buffer.from(await response.arrayBuffer()),raw);
+   const conditional=await fetch(origin+rawPath,{headers:{'if-none-match':response.headers.get('etag')!}});assert.equal(conditional.status,304);assert.equal((await conditional.arrayBuffer()).byteLength,0);
+   assert.equal(response.headers.get('last-modified'),store.lastModified);assert.equal((await fetch(origin+rawPath,{headers:{'if-modified-since':store.lastModified}})).status,304);
+   assert.equal((await fetch(origin+rawPath,{method:'POST'})).status,405);
+   const head=await fetch(origin+rawPath,{method:'HEAD'});assert.equal(head.status,200);assert.equal(head.headers.get('content-length'),String(raw.length));assert.equal((await head.arrayBuffer()).byteLength,0);
+   assert.equal((await fetch(origin+'/generated/raw/unknown')).status,404);
+  },store);
+  assert.equal(existsSync(path.join(f.root,rawPath.slice(1))),false);
+  f.put(rawPath.slice(1),raw.toString('utf8'));assert.throws(()=>inspectSiteExport(f.root),/zero static raw originals/);
  }finally{f.close();}
 });

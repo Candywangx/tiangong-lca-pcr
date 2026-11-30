@@ -1,3 +1,5 @@
+import {canonicalReadingParts} from './reading-routes.ts';
+import {PROVIDER_RUNTIME_PATHS, type ProviderRuntime} from './provider-runtime.ts';
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -10,12 +12,14 @@ import { fileURLToPath } from "node:url";
 import { createAuthoringPcr } from "../../../builder/lib/pcr-authoring-fixture.ts";
 import { lifecycle, publish, syncStructured } from "../../../builder/lib/manifest-lifecycle.ts";
 import { renderYaml } from "../../pcr-core/src/yaml-lite.ts";
-import { generatePcrEntries, parseGenerateWorkers, runGeneratePcrPool, type GeneratePcrPoolContext } from "./generate-pcr-pool.ts";
-import { listPcrs } from "../../pcr-core/src/index.ts";
-import { renderMarkdown } from "./markdown.ts";
-import { canonicalReadingParts } from "./reading-routes.ts";
-import { PROVIDER_RUNTIME_PATHS, type ProviderRuntime } from "./provider-runtime.ts";
-import type { PcrEntryResult } from "./generate-pcr-entry.ts";
+import { parseGenerateWorkers, runGeneratePcrPool, generatePcrEntries, type GeneratePcrPoolContext } from "./generate-pcr-pool.ts";
+
+import {listPcrs} from "../../pcr-core/src/index.ts";
+import {renderMarkdown} from "./markdown.ts";
+import type {PcrEntryResult} from "./generate-pcr-entry.ts";
+import {createRawManifest,verifyRawManifestSources}from'./raw-manifest-export.ts';
+import {parseRawManifest,RAW_MANIFEST_FILE,rawManifestBytes}from'../lib/raw-manifest.ts';
+import {createRawBinding}from'./raw-manifest-export.ts';
 
 const generateScript = fileURLToPath(new URL("./generate.ts", import.meta.url));
 const sha = (bytes: string | Uint8Array) => "sha256:" + createHash("sha256").update(bytes).digest("hex");
@@ -258,4 +262,100 @@ test("generate pool rejects invalid pool size, worker faults, and propagates tas
   await assert.rejects(runGeneratePcrPool(baseContext, { workers: 2, createChild: makeFakeChild("fail-first") }), /boom:pcr\.a/u);
   await assert.rejects(runGeneratePcrPool(baseContext, { workers: 1, createChild: makeFakeChild("bad-ready") }), /Invalid PCR generation child identity/u);
   await assert.rejects(runGeneratePcrPool(baseContext, { workers: 1, createChild: makeFakeChild("early-close") }), /closed before completion/u);
+});
+
+test("verified route inventory coalesces serial and worker reading pages without changing logical searches or downloads", async () => {
+  const {temporary, root: sourceRoot, pcrs: fixturePcrs} = buildMultiPcrFixture();
+  const root = fs.realpathSync(sourceRoot);
+  try {
+    const target = fixturePcrs[1]!;
+    for (const language of ["en-US", "zh-CN"]) {
+      const file = path.join(root, target.path, "pcr." + language + ".md");
+      fs.appendFileSync(file, Array.from({length: 4}, (_, i) => "\n\n## Extra " + i + "\n\n" + "x".repeat(120000)).join(""));
+    }
+    syncStructured({root, pcr: target.path});
+    const git = (...args: string[]) => execFileSync("git", args, {cwd: root, encoding: "utf8"});
+    git("add", "-A"); git("-c", "user.name=PCR Test", "-c", "user.email=pcr-test@example.invalid", "commit", "-qm", "Bounded reading groups");
+    const tracked = new Map(git("ls-tree", "-r", "HEAD").trim().split("\n").map(line => {
+      const [meta, name] = line.split("\t"); return [name!, meta!.split(" ")[2]!] as const;
+    }));
+    const pcrs = listPcrs({root, scope: "material"});
+    const base = {root, origin: "https://pcr.tiangong.earth", sourceDate: "2026-11-29T00:00:00Z", modified: new Map<string,string>(), tracked, pcrs};
+    const collect = async (name: string, workers: 1|2, readingAliases?: readonly {from:string;to:string;anchor:string}[]) => {
+      const entries: PcrEntryResult[] = [], stage = path.join(temporary, name); fs.mkdirSync(stage);
+      await generatePcrEntries({...base, stage, ...(readingAliases === undefined ? {} : {readingAliases}), onEntry(index, entry) {entries[index] = entry;}}, workers);
+      return {entries, stage};
+    };
+    const before = await collect("before", 1);
+    const aliases: Array<{from:string;to:string;anchor:string}> = [];
+    const targetEntry = before.entries.find(entry => entry.record.id === target.id)!;
+    for (const language of ["en-US", "zh-CN"]) {
+      const sourcePath = target.path + "/pcr." + language + ".md";
+      const result = renderMarkdown(fs.readFileSync(path.join(root, sourcePath), "utf8"), sourcePath, {packAdjacent: true});
+      const rootUrl = targetEntry.record.urls[language]!;
+      const urls = result.parts.map((part, i) => i ? rootUrl + "chapters/" + encodeURIComponent(part.slug) + "/" : rootUrl);
+      const owners = new Map(result.parts.flatMap((part, i) => part.anchors.map(anchor => [anchor, urls[i]!] as const)));
+      for (const [index, part] of result.logicalParts.entries()) {
+        const from = index ? rootUrl + "chapters/" + encodeURIComponent(part.slug) + "/" : rootUrl;
+        if (!urls.includes(from)) aliases.push({from, to: owners.get(part.anchors[0]!)!, anchor: part.anchors[0]!});
+      }
+    }
+    assert.ok(aliases.length >= 2);
+    const serial = await collect("serial", 1, aliases), parallel = await collect("parallel", 2, aliases);
+    assert.deepEqual(parallel.entries, serial.entries);
+    const search = (entries: PcrEntryResult[]) => entries.flatMap(entry => entry.searches.map(({page,text}) => ({
+      key: page.key, url: page.url, title: page.title, description: page.description, language: page.language,
+      domain: page.domain, subdomain: page.subdomain, pcrId: page.pcrId, indexable: page.indexable, text})));
+    assert.deepEqual(search(serial.entries), search(before.entries));
+    assert.ok(serial.entries.reduce((n, entry) => n + entry.pages.length, 0) < before.entries.reduce((n, entry) => n + entry.pages.length, 0));
+    const oldFiles = collectFiles(before.stage), newFiles = collectFiles(serial.stage);
+    for (const [file, body] of oldFiles) if (file.startsWith("public/raw/") || file.startsWith("data/")) assert.ok(body.equals(newFiles.get(file)!));
+    await assert.rejects(collect("missing", 1, aliases.slice(1)), /missing retained logical route/u);
+  } finally {fs.rmSync(temporary, {recursive: true, force: true});}
+});
+
+test('Blob production mode preserves serial/worker current and historical originals without static raw files',async()=>{
+ const {temporary,root:inputRoot}=buildMultiPcrFixture(),root=fs.realpathSync(inputRoot);
+ try{
+  const git=(...args:string[])=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
+  const tracked=new Map(git('ls-tree','-r','HEAD').split('\n').map(line=>{const[meta,file]=line.split('\t');return[file!,meta!.split(' ')[2]!]as const;}));
+  const base={root,origin:'https://pcr.tiangong.earth',sourceDate:'2026-11-29T00:00:00Z',modified:new Map<string,string>(),tracked,pcrs:listPcrs({root,scope:'material'})};
+  const collect=async(name:string,workers:1|2,rawBlob:boolean)=>{
+   const stage=path.join(temporary,name);fs.mkdirSync(stage);const entries:PcrEntryResult[]=[];
+   await generatePcrEntries({...base,stage,rawBlob,onEntry(index,entry){entries[index]=entry;}},workers);return{stage,entries};
+  };
+  const legacy=await collect('physical',1,false),serial=await collect('blob-serial',1,true),parallel=await collect('blob-workers',2,true);
+  assert.deepEqual(serial.entries,legacy.entries);assert.deepEqual(parallel.entries,serial.entries);
+  const files=collectFiles(legacy.stage);
+  for(const output of [serial,parallel]){
+   const actual=collectFiles(output.stage);assert(![...actual.keys()].some(file=>file.startsWith('public/raw/')));
+   for(const[file,body]of actual)assert(body.equals(files.get(file)!),'A non-raw artifact changed: '+file);
+  }
+  const downloads=[...new Map(serial.entries.flatMap(entry=>entry.downloads).map(download=>[download.url,download])).values()];
+  const identity={schema:1 as const,version:'0.4.15',tag:'v0.4.15',sourceCommit:git('rev-parse','HEAD'),sourceFingerprint:'sha256:'+'a'.repeat(64)};
+  const manifest=createRawManifest(root,identity,downloads);assert.equal(manifest.files.length,downloads.length);
+  assert.equal(verifyRawManifestSources(root,manifest,identity,downloads).length,downloads.length);
+  assert(downloads.some(download=>download.sourcePath.includes('/releases/')),'Historical originals are part of the same complete inventory');
+ }finally{fs.rmSync(temporary,{recursive:true,force:true});}
+});
+
+test('real versioned generator publishes one canonical manifest and matching staged binding with no raw files',()=>{
+ const {temporary,root:sourceRoot}=buildMultiPcrFixture(),root=fs.realpathSync(sourceRoot),output=path.join(temporary,'cas-output');
+ try{
+  const config={schema:1,version:'0.4.15',node:'24.19.0',npm:'12.2.0',web:{site:'global',origin:'https://pcr.tiangong.earth'}};
+  fs.writeFileSync(path.join(root,'product-release.json'),JSON.stringify(config));
+  for(const[relative,name]of [['packages/tiangong-pcr-cli/package.json','@tiangong-lca/pcr'],['packages/tiangong-pcr-library/package.json','@tiangong-lca/pcr-library'],['packages/pcr-docs/package.json','@tiangong-lca/pcr-docs']]as const){
+   fs.mkdirSync(path.dirname(path.join(root,relative)),{recursive:true});fs.writeFileSync(path.join(root,relative),JSON.stringify({name,private:true,version:'0.4.15'}));
+  }
+  const git=(...args:string[])=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();git('add','-A');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','CAS release fixture');
+  const run=spawnSync(process.execPath,[generateScript,'--source-root',root,'--output-root',output],{encoding:'utf8',maxBuffer:8*1024*1024,env:{...process.env,PCR_DOCS_GENERATE_WORKERS:'2'}});
+  assert.equal(run.status,0,run.stderr);
+  const file=path.join(output,'public',RAW_MANIFEST_FILE),bytes=fs.readFileSync(file),manifest=parseRawManifest(bytes);
+  assert.equal(manifest.identity.sourceCommit,git('rev-parse','HEAD'));assert.equal(manifest.identity.version,'0.4.15');
+  assert.equal(fs.existsSync(path.join(output,'public/generated/raw')),false);
+  const binding=fs.readFileSync(path.join(output,'.generated/raw-binding.json'),'utf8');assert.equal(binding,JSON.stringify(createRawBinding(manifest,bytes))+'\n');
+  assert(fs.existsSync(path.join(output,'.generated/raw-http.json')));assert(Buffer.from(rawManifestBytes(manifest)).equals(bytes));
+  const report=JSON.parse(fs.readFileSync(path.join(output,'.generated/report.json'),'utf8'))as{downloads:PcrEntryResult['downloads']};
+  assert.equal(verifyRawManifestSources(root,manifest,manifest.identity,report.downloads).length,report.downloads.length);
+ }finally{fs.rmSync(temporary,{recursive:true,force:true});}
 });

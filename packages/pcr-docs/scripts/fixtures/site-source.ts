@@ -41,11 +41,20 @@ type SourceApi = {
   navigationTree(context:{locale:string;catalogRoot?:boolean;domain?:string;subdomain?:string;record?:PcrRecord}):{type:'root';name:string;children:unknown[]};
   navMessages(locale:string):{library:string}; recordDownloads(record:PcrRecord,code:string):Download[];
 };
-type MetadataResult = {description?:string;robots?:unknown;alternates?:{canonical?:string;languages?:Record<string,string>}};
+type MetadataResult = {
+  title?: string;
+  description?: string;
+  robots?: unknown;
+  other?: Record<string, string>;
+  openGraph?: { title?: string; description?: string; url?: string };
+  alternates?: { canonical?: string; languages?: Record<string, string> };
+};
 type MetadataApi = {
-  pageMetadata(page:DocPage,manifest:SiteManifest):MetadataResult;
-  homeMetadata(locale:string,manifest:SiteManifest,override?:string):MetadataResult;
-  pageStrings(locale:string):{catalog:string}; routeName(locale:string):string;
+  pageTitle(page: DocPage, manifest: SiteManifest): string;
+  pageMetadata(page: DocPage, manifest: SiteManifest): MetadataResult;
+  homeMetadata(locale: string, manifest: SiteManifest, override?: string): MetadataResult;
+  pageStrings(locale: string): { catalog: string };
+  routeName(locale: string): string;
 };
 type StatusApi = {
   lifecycleStatus(value:string,locale:string):StatusText; readinessStatus(value:string,locale:string):StatusText;
@@ -74,8 +83,8 @@ export function compileSiteSourceFixture(temporary: string): void {
     types: ['node', 'react'], typeRoots: [path.join(docsRoot, 'node_modules/@types'), path.join(repositoryRoot, 'node_modules/@types')],
     lib: ['ES2024', 'DOM', 'DOM.Iterable'],
   }, files: [
-    ...['locale-link', 'i18n', 'translations', 'metadata', 'generated', 'source', 'site-contracts'].map(name => path.join(docsRoot, 'lib', `${name}.ts`)),
-    ...['status-badge', 'structured-summary', 'catalog', 'home-content', 'download-list', 'pcr-record', 'module-scaffold', 'breadcrumb-jsonld'].map(name => path.join(docsRoot, 'components', `${name}.tsx`)),
+    ...['locale-link', 'i18n', 'translations', 'metadata', 'generated', 'source', 'site-contracts', 'family-sites'].map(name => path.join(docsRoot, 'lib', `${name}.ts`)),
+    ...['status-badge', 'structured-summary', 'catalog', 'home-content', 'download-list', 'pcr-record', 'module-scaffold', 'breadcrumb-jsonld', 'site-footer'].map(name => path.join(docsRoot, 'components', `${name}.tsx`)),
   ] }));
   const compilerPackage = createRequire(path.join(repositoryRoot, 'package.json')).resolve('typescript/package.json');
   const installed: unknown = JSON.parse(fs.readFileSync(compilerPackage, 'utf8'));
@@ -204,6 +213,7 @@ async function run(temporary: string, scenario: string): Promise<void> {
       (value: SiteManifest) => { value.pages[0]!.toc = [{ title: 'x', url: '#x', depth: Infinity }]; },
       (value: SiteManifest) => { value.languages[0]!.required = 'yes' as unknown as boolean; },
       (value: SiteManifest) => { value.historicalRecords = [null] as unknown as PcrRecord[]; },
+      (value: SiteManifest) => { value.records[0]!.acceptedCpcCodes = [123] as unknown as string[]; },
       (value: SiteManifest) => { value.categoryTitles = { invalid: { en: 1 } } as unknown as SiteManifest['categoryTitles']; },
     ]) { const invalid = structuredClone(manifest); change(invalid); assert.throws(() => boundary.assertSiteManifest(invalid), /Invalid generated PCR site manifest/); }
     for (const invalid of [null, [], {}, 5, { ...manifest, counts: null }]) assert.throws(() => boundary.assertSiteManifest(invalid), TypeError);
@@ -238,11 +248,67 @@ async function run(temporary: string, scenario: string): Promise<void> {
       assert.deepEqual(entry.robots, { index: false, follow: true });
       assert.equal(entry.alternates?.canonical, page.canonical);
       assert.deepEqual(entry.alternates?.languages, { 'en-US': origin + '/en/exact/', 'zh-CN': origin + '/zh/exact/', 'x-default': origin + '/zh/exact/' });
+      assert.equal(entry.other?.['applicable-device'], 'pc,mobile');
+      assert.equal(entry.title, 'Fixture title — Product Category Rules (PCR) · TianGong PCR');
+      assert.equal(entry.openGraph?.title, entry.title);
+      const manifestWithCpc: SiteManifest = {
+        ...manifest,
+        records: [
+          { ...record, acceptedCpcCodes: ['01111'], classificationRefs: [{ system: 'CPC', version: '3.0', code: '01111' }] },
+          { ...manifest.records[1]!, classificationRefs: [{ system: 'CPC', version: '3.0', code: '99999' }] },
+          ...manifest.records.slice(2),
+        ],
+      };
+      const zhPage = manifest.pages.find(item => item.pcrId === record.id && item.locale === 'zh' && item.part?.index === 0)!;
+      assert.equal(
+        metadata.pageMetadata({ ...zhPage, title: '冷冻鹅肉' }, manifestWithCpc).title,
+        '冷冻鹅肉 产品类别规则（PCR）· CPC 01111 · 天工 PCR',
+      );
+      assert.equal(
+        metadata.pageMetadata({ ...page, title: 'Wheat, seed' }, manifestWithCpc).title,
+        'Wheat, seed — Product Category Rules (PCR) · CPC 01111 · TianGong PCR',
+      );
+      // Unaccepted classificationRefs must never be promoted into CPC title claims.
+      assert.equal(
+        metadata.pageMetadata({ ...zhPage, pcrId: manifest.records[1]!.id, title: '切花和花蕾' }, manifestWithCpc).title,
+        '切花和花蕾 产品类别规则（PCR）· 天工 PCR',
+      );
+      const longEnTitle = 'Sewing needles, knitting needles, bodkins, crochet hooks, embroidery stilettos and similar articles, for use in the hand, of iron or steel; safety pins and other pins';
+      const longEnMeta = metadata.pageMetadata({ ...page, title: longEnTitle }, manifestWithCpc);
+      assert.match(longEnMeta.title ?? '', /… — Product Category Rules \(PCR\) · CPC 01111$/u);
+      assert.equal((longEnMeta.title ?? '').includes('TianGong PCR'), false);
+      assert.equal(longEnMeta.openGraph?.title, longEnMeta.title);
+      const longZhTitle = '铁或钢制的手用缝衣针、编结针、锥子、钩针、刺绣打眼锥及类似品，未另列明的铁或钢制的安全别针及其他别针，贱金属制的搭扣与类似品';
+      const longZhMeta = metadata.pageMetadata({ ...zhPage, title: longZhTitle }, manifestWithCpc);
+      assert.match(longZhMeta.title ?? '', /… 产品类别规则（PCR）· CPC 01111$/u);
+      assert.equal((longZhMeta.title ?? '').includes('天工 PCR'), false);
+      const mediumZhTitle = '未另列明的铁或钢制安全别针及其他别针与类似金属制品部件集合说明及规范边界示例';
+      const mediumZhMeta = metadata.pageMetadata({ ...zhPage, title: mediumZhTitle }, manifestWithCpc);
+      assert.equal(mediumZhMeta.title, `${mediumZhTitle} 产品类别规则（PCR）· CPC 01111`);
+      const mediumEnTitle = 'Parts of producer gas or water gas generators and heat pump equipment';
+      const mediumEnMeta = metadata.pageMetadata({ ...page, title: mediumEnTitle }, manifestWithCpc);
+      assert.equal(mediumEnMeta.title, `${mediumEnTitle} — Product Category Rules (PCR) · CPC 01111`);
+      const chapterMeta = metadata.pageMetadata({ ...page, title: `${longEnTitle} · 8. Inventory`, part: { index: 1, total: 2, label: '8. Inventory' } }, manifestWithCpc);
+      assert.match(chapterMeta.title ?? '', /· 8\. Inventory — Product Category Rules \(PCR\) · CPC 01111$/u);
+      const zhChapterMeta = metadata.pageMetadata({ ...zhPage, title: `${longZhTitle} · 8. 数据清单`, part: { index: 1, total: 2, label: '8. 数据清单' } }, manifestWithCpc);
+      assert.match(zhChapterMeta.title ?? '', /· 8\. 数据清单 产品类别规则（PCR）· CPC 01111$/u);
+      const historicalPageMeta = metadata.pageMetadata(manifest.pages.find(item => item.recordVersion)!, manifestWithCpc);
+      assert.match(historicalPageMeta.title ?? '', /· v1\.0\.0/u);
+      const catalogPage = manifest.pages.find(item => item.kind === 'catalog' && item.locale === 'zh' && item.slugs.length === 2)!;
+      assert.equal(metadata.pageMetadata({ ...catalogPage, title: '农业' }, manifestWithCpc).title, '农业 · PCR 目录 · 天工 PCR');
+      const enCatalogPage = manifest.pages.find(item => item.kind === 'catalog' && item.locale === 'en' && item.slugs.length === 2)!;
+      assert.equal(metadata.pageMetadata({ ...enCatalogPage, title: 'Agriculture' }, manifestWithCpc).title, 'Agriculture — PCR Catalog · TianGong PCR');
+      const rootCatalogPage = manifest.pages.find(item => item.kind === 'catalog' && item.locale === 'en' && item.slugs.length === 1)!;
+      assert.equal(metadata.pageMetadata({ ...rootCatalogPage, title: 'PCR library' }, manifestWithCpc).title, 'PCR library · TianGong PCR');
       assert.equal(metadata.pageMetadata({ ...page, part: { index: 1, total: 2, label: 'second' }, alternates: { 'zh-CN': origin + '/zh/second/' } }, manifest).alternates?.languages?.['x-default'], undefined);
       assert.equal(metadata.pageMetadata(page, manifest).robots, undefined);
       assert.equal(metadata.pageMetadata(page, manifest).alternates?.languages, undefined);
-      assert.equal(metadata.homeMetadata('zh', manifest, '/').alternates?.canonical, origin + '/');
-      assert.equal(metadata.homeMetadata('en', manifest).alternates?.canonical, origin + '/en/');
+      const zhHome = metadata.homeMetadata('zh', manifest, '/');
+      const enHome = metadata.homeMetadata('en', manifest);
+      assert.equal(zhHome.alternates?.canonical, origin + '/');
+      assert.equal(zhHome.other?.['applicable-device'], 'pc,mobile');
+      assert.equal(enHome.alternates?.canonical, origin + '/en/');
+      assert.equal(enHome.other?.['applicable-device'], 'pc,mobile');
       assert.equal(metadata.homeMetadata('de', manifest).robots && typeof metadata.homeMetadata('de', manifest).robots, 'object');
       assert.deepEqual(metadata.homeMetadata('de', manifest).alternates?.languages, {});
       assert.deepEqual(Object.keys(metadata.homeMetadata('zh', manifest).alternates?.languages ?? {}), ['zh-CN', 'en-US', 'x-default']);
@@ -359,8 +425,36 @@ async function run(temporary: string, scenario: string): Promise<void> {
         assert.equal(breadcrumbValue.itemListElement[0].name, '</script><img src=x>');
         assert.equal(pageTrail('zh', page.url, 'Method')[0]?.name, '首页');
         const siteValue: unknown = JSON.parse(render(createElement(SiteJsonLd, { locale: 'en' })).querySelector('script')!.textContent);
-        assert.ok(isObject(siteValue));
-        assert.equal(siteValue.url, origin + '/');
+        assert.ok(isObject(siteValue) && Array.isArray(siteValue['@graph']));
+        const orgNode = siteValue['@graph'].find((item): item is Record<string, unknown> => isObject(item) && item['@type'] === 'Organization');
+        const websiteNode = siteValue['@graph'].find((item): item is Record<string, unknown> => isObject(item) && item['@type'] === 'WebSite');
+        assert.ok(orgNode && websiteNode);
+        assert.equal(orgNode['@id'], 'https://www.tiangong.earth/#organization');
+        assert.equal(orgNode.name, 'TianGong Initiative');
+        assert.equal(orgNode.alternateName, '天工计划');
+        assert.equal(orgNode.url, 'https://www.tiangong.earth');
+        assert.ok(Array.isArray(orgNode.sameAs) && orgNode.sameAs.includes('https://prism.tiangong.earth/'));
+        assert.equal(websiteNode.url, origin + '/');
+        assert.deepEqual(websiteNode.publisher, { '@id': 'https://www.tiangong.earth/#organization' });
+        const { SiteFooter } = await load('components/site-footer') as { SiteFooter: ComponentType<{ locale: string; variant?: 'home' | 'docs' }> };
+        const zhFooter = render(createElement(SiteFooter, { locale: 'zh', variant: 'home' }));
+        const zhLinks = [...zhFooter.querySelectorAll('footer a[href]')].map(link => link.getAttribute('href'));
+        assert.deepEqual(zhLinks, [
+          'https://www.tiangong.earth/zh-CN/lca-database',
+          'https://prism.tiangong.earth/',
+          'https://docs.tiangong.earth/',
+          'https://tidas.tiangong.earth/',
+          'https://lcdn.tiangong.earth/',
+        ]);
+        const enFooter = render(createElement(SiteFooter, { locale: 'en', variant: 'docs' }));
+        const enLinks = [...enFooter.querySelectorAll('footer a[href]')].map(link => link.getAttribute('href'));
+        assert.deepEqual(enLinks, [
+          'https://www.tiangong.earth/en/lca-database',
+          'https://prism.tiangong.earth/en/',
+          'https://docs.tiangong.earth/en/',
+          'https://tidas.tiangong.earth/en/',
+          'https://lcdn.tiangong.earth/',
+        ]);
       } else if (scenario === 'record') {
         const { PcrRecordPage } = await load('components/pcr-record') as {PcrRecordPage:ComponentType<{record:PcrRecord;page:DocPage;html:string}>};
         const { RootProvider } = await import(requireDocs.resolve('fumadocs-ui/provider/next')) as {RootProvider:ComponentType<{children?:import('react').ReactNode;search:{enabled:boolean}}>};
@@ -385,6 +479,20 @@ async function run(temporary: string, scenario: string): Promise<void> {
         assert.match(current.body.textContent ?? '', /Translation & evidence pending/);
         assert.equal(current.querySelectorAll('[aria-labelledby="pcr-history-heading"] a').length, 1);
         assert.equal(current.querySelector('a[download]')?.getAttribute('href'), '/original.md');
+        const guidanceLinks = [...current.querySelectorAll('[aria-labelledby="pcr-related-guidance-heading"] a[href]')].map(link => link.getAttribute('href'));
+        assert.deepEqual(guidanceLinks, ['https://www.tiangong.earth/en/lca-database', 'https://docs.tiangong.earth/en/']);
+        const recordFooterLinks = [...current.querySelectorAll('footer.pcr-site-footer a[href]')].map(link => link.getAttribute('href'));
+        assert.deepEqual(recordFooterLinks, [
+          'https://www.tiangong.earth/en/lca-database',
+          'https://prism.tiangong.earth/en/',
+          'https://docs.tiangong.earth/en/',
+          'https://tidas.tiangong.earth/en/',
+          'https://lcdn.tiangong.earth/',
+        ]);
+        const recordJsonLd: unknown = JSON.parse(current.querySelector('script[type="application/ld+json"]')!.textContent);
+        assert.ok(isObject(recordJsonLd) && Array.isArray(recordJsonLd['@graph']));
+        const techArticle = recordJsonLd['@graph'].find((item): item is Record<string, unknown> => isObject(item) && item['@type'] === 'TechArticle');
+        assert.deepEqual(techArticle?.publisher, { '@id': 'https://www.tiangong.earth/#organization' });
         const continuationPage = manifest.pages.find(item => item.locale==='zh' && item.pcrId===record.id && item.part?.index===1)!;
         const continuation = render(wrap(createElement(PcrRecordPage, {record:detailedRecord, page:continuationPage,html:'<p>Second chapter</p>'})));
         assert.equal(continuation.querySelector('a[download="pcr.zh-CN.md"]')?.getAttribute('href'), inlineUrl, 'continuations retain the record-owned download');

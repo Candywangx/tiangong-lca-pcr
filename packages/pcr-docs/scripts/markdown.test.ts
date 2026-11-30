@@ -6,6 +6,7 @@ import {
   finalizePart,
   verifyRenderedBlocks,
   inventoryMarkdown,
+  verifyLogicalReadingRoutes,
 } from "./markdown.ts";
 const source = `---
 language: en-US
@@ -274,4 +275,21 @@ test('adjacent complete groups merge at the exact existing byte ceiling but not 
   const result=renderMarkdown(sourceFor(3_000-overhead+extra),'adjacent-exact',{maxHtmlBytes:1_000,packAdjacent:true});
   assert.equal(result.parts.length,count);assert.deepEqual(result.parts.flatMap(p=>p.nodes),result.logicalParts.flatMap(p=>p.nodes));
  }
+});
+
+test('removed logical routes require their full original anchor set on one physical owner', () => {
+  const text = '---\nlanguage: en-US\n---\n# One PCR\n\n## Alpha\n\n' + 'a'.repeat(900) + '\n\n## Beta\n\n' + 'b'.repeat(900) + '\n';
+  const result = renderMarkdown(text, 'retained', {maxHtmlBytes: 1000, packAdjacent: true});
+  const root = '/en/docs/pcr/one/record/name/';
+  const logical = result.logicalParts.map((part, i) => i ? root + 'chapters/' + part.slug + '/' : root);
+  const anchor = result.logicalParts[1]!.anchors[0]!;
+  const anchors = new Map(result.parts[0]!.anchors.map(id => [id, root + '#' + id]));
+  const aliases = new Map([[logical[1]!, {to: root, anchor}]]);
+  const check = (routes = aliases, owned = anchors) => verifyLogicalReadingRoutes('retained', result.logicalParts, logical, [root], owned, routes);
+  check();
+  assert.throws(() => check(new Map()), /missing retained logical route/u);
+  assert.throws(() => check(new Map([[logical[1]!, {to: '/en/docs/pcr/other/', anchor}]])), /ownership/u);
+  assert.throws(() => check(new Map([[logical[1]!, {to: root, anchor: 'unrelated'}]])), /ownership/u);
+  const missing = new Map(anchors); missing.delete(anchor);
+  assert.throws(() => check(aliases, missing), /ownership/u);
 });

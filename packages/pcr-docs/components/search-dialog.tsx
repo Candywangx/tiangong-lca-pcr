@@ -17,8 +17,8 @@ import {
 } from 'fumadocs-ui/components/dialog/search';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { searchDocuments } from '@/lib/search-client';
-import type { SearchResult } from '@/lib/types';
 import { readingTarget } from '@/lib/chapter-compatibility';
+import type { SearchResult } from '@/lib/types';
 
 const DEBOUNCE_MS = 160;
 const MAX_RESULTS = 24;

@@ -11,7 +11,7 @@ import type { BuilderManifest } from "../../../builder/lib/types.ts";
 import type { DocPage, Download, PcrRecord as SitePcrRecord } from "../lib/types.ts";
 import type { GenerationReport } from "./generation-report.ts";
 import { routeFor, publicLanguage } from "./language-policy.ts";
-import { renderMarkdown, finalizePart, verifyRenderedBlocks, sha256 } from "./markdown.ts";
+import { renderMarkdown, finalizePart, verifyRenderedBlocks, verifyLogicalReadingRoutes, sha256 } from "./markdown.ts";
 import { documentSummary } from "./summaries.ts";
 import { canonicalReadingParts } from "./reading-routes.ts";
 import type { ProviderRuntime } from "./provider-runtime.ts";
@@ -34,6 +34,8 @@ export interface PcrEntryContext {
   readonly sourceDate: string;
   readonly modified: ReadonlyMap<string, string>;
   readonly tracked: ReadonlyMap<string, string>;
+  readonly readingAliases?: readonly {from: string; to: string; anchor: string}[];
+  readonly rawBlob?: boolean;
   readonly readContext: ReturnType<typeof createPcrReadContext>;
   readonly providerRuntime?: ProviderRuntime | undefined;
 }
@@ -97,7 +99,7 @@ function validateFrontmatter(bundle: ReturnType<typeof readPcrDocumentBundle>, l
 /** Render one canonical PCR (current + historical releases) into disjoint staged files and return deterministic metadata deltas. */
 export function generatePcrEntry(pcr: PcrWorkItem, context: PcrEntryContext): PcrEntryResult {
   const { root, stage, origin, sourceDate, modified, tracked, readContext } = context;
-  const retainedReadingRoutes = new Map(context.providerRuntime?.routes.map(row => [row.from, row]) ?? []);
+  const retainedReadingRoutes = new Map((context.readingAliases ?? context.providerRuntime?.routes ?? []).map(row => [row.from, row]));
   const write = (relative: string, content: string | Uint8Array) => {
     const target = path.join(stage, relative);
     fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -134,7 +136,7 @@ export function generatePcrEntry(pcr: PcrWorkItem, context: PcrEntryContext): Pc
     const cached = downloadsBySource.get(relative);
     if (cached) return cached;
     const url = "/generated/raw/" + relative;
-    write("public/raw/" + relative, bytes);
+    if(!context.rawBlob)write("public/raw/" + relative, bytes);
     const item: Download = {
       name: path.posix.basename(relative),
       url,
@@ -168,23 +170,20 @@ export function generatePcrEntry(pcr: PcrWorkItem, context: PcrEntryContext): Pc
     extra: Partial<DocPage> & { kind: DocPage["kind"] };
     alternates?: Record<string, string>;
   }) {
-    const rendered = renderMarkdown(artifact.text, artifact.path, {
-      packAdjacent: extra.kind === "pcr" && !artifact.path.includes("/releases/") && context.providerRuntime !== undefined,
-    });
+    const packAdjacent = (context.readingAliases !== undefined || context.providerRuntime !== undefined) && !artifact.path.includes("/releases/")
+      && (language === "en-US" || language === "zh-CN");
+    const rendered = renderMarkdown(artifact.text, artifact.path, {packAdjacent});
     rendered.parts = canonicalReadingParts(rendered.parts, slug => urlFor(language, [...slugs, "chapters", slug]), retainedReadingRoutes);
     const urls = rendered.parts.map((part, i) => urlFor(language, i ? [...slugs, "chapters", part.slug] : slugs));
     const docAnchors = new Map(
       rendered.parts.flatMap((part, i) => part.anchors.map((id) => [id, urls[i] + "#" + encodeURIComponent(id)])),
     );
-    for (const [index, part] of rendered.logicalParts.entries()) {
-      const oldUrl = urlFor(language, index ? [...slugs, "chapters", part.slug] : slugs);
-      if (urls.includes(oldUrl)) continue;
-      const route = retainedReadingRoutes.get(oldUrl);
-      if (!route || part.anchors.some(anchor => !docAnchors.get(anchor)?.startsWith(route.to + "#")))
-        throw new Error(artifact.path + ": missing retained reading route/anchor ownership for " + oldUrl);
-    }
     for (const [alias, id] of Object.entries(rendered.anchorAliases)) docAnchors.set(alias, docAnchors.get(id)!);
     anchors.push([artifact.path, [...docAnchors.entries()]]);
+    const logicalUrls = rendered.logicalParts.map((part, i) => urlFor(language, i ? [...slugs, "chapters", part.slug] : slugs));
+    const readingAliases = new Map((context.readingAliases ?? context.providerRuntime?.routes ?? []).map(alias => [alias.from, alias]));
+    verifyLogicalReadingRoutes(artifact.path, rendered.logicalParts, logicalUrls, urls, docAnchors, readingAliases);
+    const readingPages = new Map<string, DocPage>();
     const mapped: { url: string; sourceNodeIds: string[] }[] = [];
     rendered.parts.forEach((part, i) => {
       const nodeIds = new Set(part.sourceNodeIds);
@@ -238,24 +237,24 @@ export function generatePcrEntry(pcr: PcrWorkItem, context: PcrEntryContext): Pc
         throw new Error(artifact.path + ": " + errorMessage(error));
       }
       write(page.htmlPath!, html);
+      readingPages.set(page.url, page);
       pages.push(page);
       mapped.push({ url: page.url, sourceNodeIds: page.sourceNodeIds });
     });
-    // Preserve the fork's logical search units independently of packed reading pages.
     for (const [index, part] of rendered.logicalParts.entries()) {
+      const url = logicalUrls[index]!;
+      const owner = readingPages.get(readingAliases.get(url)?.to ?? url);
+      if (!owner) throw new Error(artifact.path + ": logical search has no reading owner.");
       const ids = new Set(part.sourceNodeIds);
-      const pageSlugs = index ? [...slugs, "chapters", part.slug] : slugs;
-      const url = urlFor(language, pageSlugs);
-      const page: DocPage = {
-        key: short(url), language, locale: routeFor(language), slugs: pageSlugs, url,
-        toc: [], indexable: true, canonical: origin + url,
-        alternates: {}, sourceNodeIds: [], lastModified: sourceDate,
-        ...extra, title: part.title,
-        description: documentSummary({ title: part.title,
-          nodes: rendered.inventory.filter(node => ids.has(node.id)),
-          fallbackNodes: index === 0 ? rendered.inventory : [], language }).text,
-      };
-      searches.push({ page, text: rendered.inventory.filter(node => ids.has(node.id)).map(node => node.text).join("\n") });
+      const summary = documentSummary({title: part.title,
+        nodes: rendered.inventory.filter(node => ids.has(node.id)),
+        fallbackNodes: index === 0 ? rendered.inventory : [], language});
+      const page: DocPage = {...owner, key: short(url), url, title: part.title, description: summary.text,
+        slugs: index ? [...slugs, "chapters", part.slug] : slugs, canonical: origin + url,
+        toc: part.toc, sourceNodeIds: part.sourceNodeIds, sourceHeadingId: part.sourceHeadingId,
+        sourceHeadingAnchor: index === 0 ? rendered.sourceHeadingAnchor : undefined,
+        part: {index, total: rendered.logicalParts.length, label: part.label}};
+      searches.push({page, text: rendered.inventory.filter(node => ids.has(node.id)).map(node => node.text).join("\n")});
     }
     const inventoryPath = "inventory/" + short(artifact.path) + ".json";
     json(inventoryPath, {

@@ -310,3 +310,19 @@ test('live acceptance requires actual published chapter rewriting when the seale
  await assert.rejects(verifyLiveWebsite({...options,fetcher:changed(f,entries[0]!.from,()=>new Response('old chapter missing',{status:404}))}),code('PCR_WEB_STATUS'));
  const result=await verifyLiveWebsite(options);assert.ok(result.checks.some(check=>check.path.startsWith(entries[0]!.from)));assert.ok(result.checks.some(check=>check.path.startsWith(entries[1]!.from)));
 });
+
+test('Blob CAS live acceptance authenticates manifest before the same original download',async t=>{
+ const f=fixture(t),casIdentity={...identity,schema:1 as const,tag:'v'+identity.version};
+ const {RAW_MANIFEST_FILE,rawManifestBytes}=await import('../../packages/pcr-docs/lib/raw-manifest.ts');
+ const raw=f.files.get(rawPath.slice(1))!;
+ const manifest=rawManifestBytes({schemaVersion:1,identity:casIdentity,files:[[rawPath,raw.length,createHash('sha256').update(raw).digest('hex'),'application/json']]});
+ f.files.set('generated/product-release.json',Buffer.from(JSON.stringify(casIdentity)));
+ f.files.set('generated/version.json',Buffer.from(JSON.stringify({...version(),releaseTag:casIdentity.tag})));
+ f.files.set(RAW_MANIFEST_FILE,Buffer.from(manifest));
+ const probes={...f.probes,identity:casIdentity,rawSamples:[],rawManifest:{path:'/'+RAW_MANIFEST_FILE,bytes:manifest.length,sha256:'sha256:'+createHash('sha256').update(manifest).digest('hex')}};
+ const fetcher:WebFetch=async(url,options)=>{const response=await f.fetcher(url,options);if(new URL(url).pathname==='/'+RAW_MANIFEST_FILE)response.headers.set('x-content-type-options','nosniff');return response;};
+ await verifyLiveWebsite({...f.options,identity:casIdentity,probes,fetcher});
+ assert(f.calls.some(call=>new URL(call.url).pathname==='/'+RAW_MANIFEST_FILE));
+ f.files.set(RAW_MANIFEST_FILE,Buffer.from('{}'));
+ await assert.rejects(verifyLiveWebsite({...f.options,identity:casIdentity,probes,fetcher}),code('PCR_WEB_HASH_MISMATCH'));
+});

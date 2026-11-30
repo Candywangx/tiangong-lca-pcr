@@ -1,5 +1,8 @@
+import {createRawSourceClosure,readRawSourceClosure,verifyRawManifestSqlite,rawManifestSamples} from './product-raw.ts';
+import {RAW_MANIFEST_FILE,RAW_MANIFEST_LIMIT,readRawManifestBytes,rawManifestEntries} from '../../packages/pcr-docs/lib/raw-manifest.ts';
+import {verifyRawManifestSources,type RawSourceDownload} from '../../packages/pcr-docs/scripts/raw-manifest-export.ts';
 import {PROVIDER_RUNTIME_FILE,verifyProviderRuntimeExport,verifyProviderRuntimeSource,verifyProviderRuntimeInventory,verifyPublishedChapterAnchors} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
-import {NAVIGATION_BINDING_FILE} from '../../packages/pcr-docs/lib/navigation-trees.ts';
+import {NAVIGATION_INLINE_FILE,NAVIGATION_INLINE_FILE_LIMIT,NAVIGATION_BINDING_FILE} from '../../packages/pcr-docs/lib/navigation-trees.ts';
 import {navigationProbeFiles,navigationWebProof,verifyNavigationInventory} from '../../packages/pcr-docs/scripts/navigation-tree-export.ts';
 import { type Stats, appendFileSync, closeSync, constants, cpSync, createReadStream, createWriteStream, fstatSync, lstatSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -12,7 +15,7 @@ import { pathToFileURL } from "node:url";
 import { compareSemver } from "../lib/lifecycle-policy.ts";
 import { assertIdentity, buildPackageArtifact, githubRequest, packages } from "./npm-release.ts";
 import { PRODUCT_VERSION_FILE, assertProductIdentity, productReleaseSpec, type ProductIdentity, type ProductReleaseSpec, productGit, productSha256, readProductIdentity, readProductVersion } from "./product-identity.ts";
-import { createWebProbes, writePrebuiltConfig, LEGACY_WEB_PROBE_ROUTES, WEB_PROBE_ROUTES, requiresStaticRouteAliases, validateStaticRouteAliasWebProof, assertStaticRouteAliasHosting, type WebProbes } from "./product-web.ts";
+import { createWebProbes, writePrebuiltConfig, LEGACY_WEB_PROBE_ROUTES, WEB_PROBE_ROUTES, requiresStaticRouteAliases, requiresRawManifest, validateStaticRouteAliasWebProof, assertStaticRouteAliasHosting, type WebProbes } from "./product-web.ts";
 
 import { STATIC_ROUTE_ALIASES_FILE, MAX_STATIC_ROUTE_ALIASES_BYTES, verifyStaticRouteAliasInventory } from "../../packages/pcr-docs/scripts/static-route-aliases.ts";
 
@@ -26,9 +29,18 @@ export interface ArchiveReadOptions {
   onFileChunk?: (entry: ArchiveEntry, chunk: Uint8Array) => unknown | Promise<unknown>;
   onFileEnd?: (entry: ArchiveFile) => unknown | Promise<unknown>;
 }
-type ProductBuildOptions = { webDir?: string; getNpmVersion?: (root: string) => string } & Pick<NonNullable<Parameters<typeof buildPackageArtifact>[3]>, "builders" | "pack">;
+type ProductBuildOptions = { webDir?: string; getNpmVersion?: (root: string) => string;
+  webBuildHandoff?: {planDirectory:string;input:string}
+} & Pick<NonNullable<Parameters<typeof buildPackageArtifact>[3]>, "builders" | "pack">;
 function completeEntry(entry: ArchiveEntry): asserts entry is ArchiveFile {
   if (typeof entry.sha256 !== "string") throw new Error("Archive entry has no completed content hash.");
+}
+/** Only these named transport data files use the existing ordinary-file bound. */
+function retainedWebDataLimit(name: string): number {
+  if (name === RAW_MANIFEST_FILE) return RAW_MANIFEST_LIMIT;
+  if (name === STATIC_ROUTE_ALIASES_FILE) return MAX_STATIC_ROUTE_ALIASES_BYTES;
+  if (name === NAVIGATION_INLINE_FILE) return NAVIGATION_INLINE_FILE_LIMIT;
+  return 1024 * 1024;
 }
 const repository = "tiangong-lca/pcr";
 const json = (file: string): JsonObject => record(JSON.parse(readFileSync(file, "utf8")) as unknown, file);
@@ -268,7 +280,7 @@ export async function readProductArchive(filename: string, { allowDirectories = 
       if (type === "5") { if (size !== 0) throw new Error("Directory archive entry has a body."); continue; }
       const entry: ArchiveEntry = { path: name, bytes: size };
       const retained = collect.includes(name);
-      if (retained && size > (name === STATIC_ROUTE_ALIASES_FILE ? MAX_STATIC_ROUTE_ALIASES_BYTES : 1024 * 1024)) throw new Error("Product archive identity metadata exceeds its bound.");
+      if (retained && size > retainedWebDataLimit(name)) throw new Error("Product archive identity metadata exceeds its bound.");
       const pieces: Uint8Array[] = [], hash = createHash("sha256");
       await onFileStart(entry);
       await reader.consume(size, async chunk => { hash.update(chunk); if (retained) pieces.push(chunk); await onFileChunk(entry, chunk); });
@@ -292,7 +304,7 @@ async function fileProof(file: string, filename = path.basename(file)): Promise<
   return { filename, bytes, sha256: hash.digest("hex") };
 }
 
-export async function buildProductRelease(root: string, tag: string, output: string, { webDir, builders = {}, pack = null, getNpmVersion = npmVersion }: ProductBuildOptions = {}): Promise<ProductManifest> {
+export async function buildProductRelease(root: string, tag: string, output: string, { webDir, webBuildHandoff, builders = {}, pack = null, getNpmVersion = npmVersion }: ProductBuildOptions = {}): Promise<ProductManifest> {
   root = realpathSync(root);
   const spec = productReleaseSpec(tag), config = readProductVersion(root), identity = readProductIdentity(root);
   if (identity.tag !== tag) throw new Error("Product build tag/version mismatch.");
@@ -309,6 +321,17 @@ export async function buildProductRelease(root: string, tag: string, output: str
   writePrebuiltConfig({ root, webDir });
   const probes = createWebProbes({ webDir, requireAliases: requiresStaticRouteAliases(identity.version) });
   identicalIdentity(probes.identity, identity);
+  // Only the explicit split-job path consumes authenticated producer evidence.
+  // Ordinary local builds retain their independent complete generation report.
+  const handedDownloads=webBuildHandoff
+    ? await (await import('./product-web-build-artifact.ts')).verifiedRawDownloadInventory({root,planDirectory:webBuildHandoff.planDirectory,input:webBuildHandoff.input,webDirectory:webDir})
+    : null;
+  if(probes.rawManifest){
+    const reportValue:unknown=webBuildHandoff?{sourceCommit:identity.sourceCommit,downloads:handedDownloads}
+      :JSON.parse(readFileSync(path.join(root,'packages/pcr-docs/.generated/report.json'),'utf8'));
+    if(!isRecord(reportValue)||reportValue.sourceCommit!==identity.sourceCommit||!Array.isArray(reportValue.downloads)||!reportValue.downloads.every((row:unknown)=>isRecord(row)&&typeof row.url==='string'&&typeof row.sourcePath==='string'&&typeof row.sha256==='string'&&typeof row.bytes==='number'&&Number.isSafeInteger(row.bytes)&&row.bytes>=0))throw new Error('Raw sealing requires its complete same-source download inventory.');
+    verifyRawManifestSources(root,readRawManifestBytes(readFileSync(path.join(webDir,RAW_MANIFEST_FILE)),identity),identity,reportValue.downloads as RawSourceDownload[]);probes.rawClosure=createRawSourceClosure(root,identity);
+  }
   assertPrebuiltHosting(json(path.join(webDir, "edgeone.json")), probes.staticRouteAliases !== undefined);
   if (lstatSync(path.resolve(output), { throwIfNoEntry: false })) throw new Error("Product release output already exists; never replace sealed artifacts.");
   output = canonicalNewPath(output);
@@ -332,7 +355,9 @@ export async function buildProductRelease(root: string, tag: string, output: str
       rmSync(work, { recursive: true });
     }
     const webFilename = `pcr-web-${spec.version}.tar.gz`;
-    const tree = await writeProductWebArchive(webDir, path.join(stage, webFilename));
+    const tree = webBuildHandoff
+      ? await (await import('./product-web-build-artifact.ts')).copyVerifiedWebBuildArchive({root,planDirectory:webBuildHandoff.planDirectory,input:webBuildHandoff.input,webDirectory:webDir,output:path.join(stage,webFilename)})
+      : await writeProductWebArchive(webDir, path.join(stage, webFilename));
     const web = { ...(await fileProof(path.join(stage, webFilename))), ...tree, origin: config.web.origin, probes };
     if (!receipts.tool || !receipts.library) throw new Error("Both product packages must be built.");
     const names = [receipts.tool.filename, receipts.library.filename, "library.sqlite", "library.sqlite.json", webFilename].sort();
@@ -380,6 +405,9 @@ export function validateProductManifest(value: unknown, { identity = null, toolc
     && typeof probe.sha256 === "string" && /^sha256:[a-f0-9]{64}$/u.test(probe.sha256)
     && typeof probe.bytes === "number" && Number.isSafeInteger(probe.bytes) && probe.bytes > 0 && probe.bytes < 25_000_000;
   if (probes.providerRuntime !== undefined && !validProbe(probes.providerRuntime, "/" + PROVIDER_RUNTIME_FILE)) throw new Error("Invalid provider runtime probe.");
+  if(requiresRawManifest(boundIdentity.version)&&probes.rawManifest===undefined)throw new Error("New sealed website requires the raw manifest.");
+  if(probes.rawManifest!==undefined&&!validProbe(probes.rawManifest,"/"+RAW_MANIFEST_FILE))throw new Error("Invalid raw manifest probe.");
+  if(probes.rawManifest){readRawSourceClosure(probes.rawClosure,boundIdentity);if(!Array.isArray(probes.rawSamples)||probes.rawSamples.length>8||!probes.rawSamples.every((sample:unknown)=>isRecord(sample)&&typeof sample.path==="string"&&sample.path.startsWith("/generated/raw/library/pcrs/")&&validProbe(sample,sample.path)))throw new Error("Invalid sealed raw samples.");}else if(probes.rawClosure!==undefined||probes.rawSamples!==undefined)throw new Error("Undeclared raw source closure/samples.");
   navigationProbeFiles(probes.navigation);
   if(probes.navigation&&!probes.providerRuntime)throw new Error('Packed navigation requires a provider runtime proof');
   const aliasProof = validateStaticRouteAliasWebProof(probes.staticRouteAliases, boundIdentity);
@@ -406,16 +434,27 @@ function checkWebMetadata(contents: ReadonlyMap<string, Buffer>, identity: Produ
   const version = record(JSON.parse(contents.get("generated/version.json")?.toString("utf8") ?? "null") as unknown, "archived web version");
   if (version?.sourceCommit !== identity.sourceCommit || version.releaseVersion !== identity.version || version.releaseTag !== identity.tag || version.sourceFingerprint !== identity.sourceFingerprint) throw new Error("Archived web version differs.");
   if (!sameJson(version.counts, probes.counts)) throw new Error("Archived web counts differ from probes.");
+  const rawBytes=contents.get(RAW_MANIFEST_FILE),rawProof=probes.rawManifest;
+  if(rawProof||rawBytes){
+    if(!rawProof||!rawBytes||rawBytes.length!==rawProof.bytes||productSha256(rawBytes)!==rawProof.sha256)throw new Error("Archived raw manifest differs from its sealed proof.");
+    const raw=readRawManifestBytes(rawBytes,identity);
+    if(files.some(file=>file.path.startsWith("generated/raw/")))throw new Error("Blob CAS web archive must contain zero static raw originals.");
+    if(!sameJson(rawManifestSamples(raw),probes.rawSamples))throw new Error("Archived raw sample inventory differs.");
+    const sample=rawManifestEntries(raw).find(entry=>entry.path===probes.rawDownload.path);
+    if(!sample||sample.bytes!==probes.rawDownload.bytes||"sha256:"+sample.sha256!==probes.rawDownload.sha256)throw new Error("Archived raw probe differs from its authenticated manifest.");
+  }
   const runtime = contents.get(PROVIDER_RUNTIME_FILE), declaredRuntime = probes.providerRuntime;
-  let navigationRuntime=false;
+  let navigationRuntime=false,inlineRuntime=false;
   if (runtime || declaredRuntime) {
     if (!runtime || !declaredRuntime || runtime.length !== declaredRuntime.bytes || productSha256(runtime) !== declaredRuntime.sha256) throw new Error("Archived provider runtime proof differs.");
     const profile=verifyProviderRuntimeInventory(JSON.parse(runtime.toString("utf8")), identity.sourceCommit, files);
-    navigationRuntime=Object.hasOwn(profile,'navigationBinding');
+    navigationRuntime=Object.hasOwn(profile,'navigationBinding');inlineRuntime=profile.schemaVersion===4;
+    if(inlineRuntime&&!probes.navigation?.inline)throw new Error('Missing sealed inline navigation proof');
     if(Object.hasOwn(profile,'navigationBinding')&&!probes.navigation)throw new Error('Missing sealed navigation proof');
+
   }
-  if(probes.navigation){if(!navigationRuntime)throw new Error('Packed navigation requires provider profile 2');navigationProbeFiles(probes.navigation);const navigation=verifyNavigationInventory(contents,identity.sourceCommit,files);if(!sameJson(navigationWebProof(navigation),probes.navigation))throw new Error('Archived navigation proof differs');}
-  else if(files.some(file=>file.path===NAVIGATION_BINDING_FILE||file.path.startsWith('generated/navigation/')))throw new Error('Undeclared archived navigation transport');
+  if(probes.navigation){if(!navigationRuntime)throw new Error('Packed navigation requires provider profile 2');navigationProbeFiles(probes.navigation);const navigation=verifyNavigationInventory(contents,identity.sourceCommit,files,inlineRuntime);if(!sameJson(navigationWebProof(navigation),probes.navigation))throw new Error('Archived navigation proof differs');}
+  else if(files.some(file=>file.path===NAVIGATION_BINDING_FILE||file.path===NAVIGATION_INLINE_FILE||file.path.startsWith('generated/navigation/')))throw new Error('Undeclared archived navigation transport');
   const hosting = JSON.parse(contents.get("edgeone.json")?.toString("utf8") ?? "null");
   assertPrebuiltHosting(hosting, probes.staticRouteAliases !== undefined);
   if (probes.staticRouteAliases) {
@@ -432,8 +471,8 @@ export async function verifyProductWebTree(webDir: string, value: unknown) {
   const tree = regularTree(webDir), contents = new Map<string, Buffer>();
   for (const file of tree.files) {
     const proof = await fileProof(path.join(tree.root, file.path)); file.sha256 = proof.sha256;
-    if (["generated/product-release.json", "generated/version.json", "edgeone.json", PROVIDER_RUNTIME_FILE, ...navigationProbeFiles(manifest.web.probes.navigation), ...(manifest.web.probes.staticRouteAliases ? [STATIC_ROUTE_ALIASES_FILE] : [])].includes(file.path)) {
-      if (file.bytes > (file.path === STATIC_ROUTE_ALIASES_FILE ? MAX_STATIC_ROUTE_ALIASES_BYTES : 1024 * 1024)) throw new Error("Product identity metadata exceeds its bound.");
+    if (["generated/product-release.json", "generated/version.json", "edgeone.json", RAW_MANIFEST_FILE, PROVIDER_RUNTIME_FILE, ...navigationProbeFiles(manifest.web.probes.navigation), ...(manifest.web.probes.staticRouteAliases ? [STATIC_ROUTE_ALIASES_FILE] : [])].includes(file.path)) {
+      if (file.bytes > retainedWebDataLimit(file.path)) throw new Error("Product identity metadata exceeds its bound.");
       contents.set(file.path, readFileSync(path.join(tree.root, file.path)));
     }
   }
@@ -441,7 +480,7 @@ export async function verifyProductWebTree(webDir: string, value: unknown) {
     || productTreeSha256(tree.files) !== manifest.web.treeSha256) throw new Error("Web materialized tree differs from its sealed manifest.");
   tree.files.forEach(completeEntry);
   checkWebMetadata(contents, manifest.identity, manifest.web.probes, tree.files);
-  if (!sameJson(createWebProbes({ webDir, includeHomes: manifest.web.probes.routes.length !== LEGACY_WEB_PROBE_ROUTES.length, requireAliases: manifest.web.probes.staticRouteAliases !== undefined }), manifest.web.probes)) throw new Error("Materialized web probes differ from the sealed release.");
+  if (!sameJson(createWebProbes({ webDir, includeHomes: manifest.web.probes.routes.length !== LEGACY_WEB_PROBE_ROUTES.length, requireAliases: manifest.web.probes.staticRouteAliases !== undefined }), (({rawClosure: _closure,...probes})=>probes)(manifest.web.probes))) throw new Error("Materialized web probes differ from the sealed release.");
   return { files: tree.files.length, uncompressedBytes: manifest.web.uncompressedBytes, treeSha256: manifest.web.treeSha256 };
 }
 
@@ -480,10 +519,10 @@ export async function verifyProductArtifacts(directory: string, { expectedIdenti
   }
   const webProof = proofs.find(proof => proof.filename === manifest.web.filename);
   if (!webProof || webProof.bytes !== manifest.web.bytes || webProof.sha256 !== manifest.web.sha256 || manifest.web.origin !== "https://pcr.tiangong.earth") throw new Error("Web artifact proof differs.");
-  const web = await readProductArchive(path.join(directory, manifest.web.filename), { collect: ["generated/product-release.json", "generated/version.json", "edgeone.json", PROVIDER_RUNTIME_FILE, ...navigationProbeFiles(manifest.web.probes.navigation), ...(manifest.web.probes.staticRouteAliases ? [STATIC_ROUTE_ALIASES_FILE] : [])] });
+  const web = await readProductArchive(path.join(directory, manifest.web.filename), { collect: ["generated/product-release.json", "generated/version.json", "edgeone.json", RAW_MANIFEST_FILE, PROVIDER_RUNTIME_FILE, ...navigationProbeFiles(manifest.web.probes.navigation), ...(manifest.web.probes.staticRouteAliases ? [STATIC_ROUTE_ALIASES_FILE] : [])] });
   if (web.treeSha256 !== manifest.web.treeSha256 || web.files.length !== manifest.web.files || web.files.reduce((bytes, file) => bytes + file.bytes, 0) !== manifest.web.uncompressedBytes) throw new Error("Web archive tree differs from product manifest.");
   checkWebMetadata(web.contents, manifest.identity, manifest.web.probes, web.files);
-  for (const probe of [...manifest.web.probes.routes, manifest.web.probes.rawDownload]) {
+  for (const probe of [...manifest.web.probes.routes, ...(manifest.web.probes.rawManifest?[]:[manifest.web.probes.rawDownload])]) {
     const relative = probe.path.endsWith("/") ? `${probe.path.slice(1)}index.html` : probe.path.slice(1);
     const file = web.files.find(entry => entry.path === relative);
     if (!file || file.bytes !== probe.bytes || `sha256:${file.sha256}` !== probe.sha256) throw new Error("Archived web probe differs from the release manifest.");
@@ -495,6 +534,7 @@ export async function verifyProductArtifacts(directory: string, { expectedIdenti
   }
   if (field(library, "snapshot", "source_commit") !== manifest.identity.sourceCommit || field(library, "snapshot", "content_version") !== manifest.identity.version) throw new Error("SQLite snapshot source/version differs.");
   if ((await fileProof(path.join(directory, "library.sqlite"))).sha256 !== text(library.sha256, "SQLite hash").replace(/^sha256:/u, "")) throw new Error("SQLite file differs from its sidecar.");
+  if(manifest.web.probes.rawManifest){const raw=readRawManifestBytes(web.contents.get(RAW_MANIFEST_FILE)!,manifest.identity);await verifyRawManifestSqlite(path.join(directory,"library.sqlite"),raw);}
   return manifest;
 }
 
@@ -507,7 +547,8 @@ async function main() {
   if (command === "detect" && !args.length) { const release = detectProductRelease(root, text(process.env.BASE_REF, "BASE_REF"), text(process.env.HEAD_REF, "HEAD_REF")); emit({ any_changed: release !== null, release }); }
   else if (command === "identity" && !args.length) emit(readProductIdentity(root));
   else if (command === "context" && args.length === 1) emit(productReleaseContext(root, text(args[0], "command argument"), process.env));
-  else if (command === "build" && args.length === 3) emit(await buildProductRelease(root, text(args[0], "command argument"), text(args[1], "output path"), { webDir: text(args[2], "web path") }));
+  else if (command === "build" && (args.length === 3 || args.length === 6 && args[3]==='--web-build-handoff')) emit(await buildProductRelease(root, text(args[0], "command argument"), text(args[1], "output path"), { webDir: text(args[2], "web path"),
+    ...(args.length===6?{webBuildHandoff:{planDirectory:text(args[4],"plan directory"),input:text(args[5],"web build artifact")}}:{}) }));
   else if (command === "verify" && args.length === 1) emit(await verifyProductArtifacts(text(args[0], "command argument")));
   else if (command === "tag" && args.length === 1) emit(await bootstrapProductTag(root, text(args[0], "command argument"), process.env));
   else if (command === "tag" && !args.length) {
@@ -518,6 +559,6 @@ async function main() {
     const release = detectProductRelease(root, text(process.env.BASE_REF, "BASE_REF"), head);
     if (release) await tagAndDispatchProduct(release, head, githubRequest);
   }
-  else throw new Error("Usage: product-release.ts identity | detect | tag [explicit-v-tag] | context <tag> | build <tag> <new-output-directory> <verified-web-directory> | verify <artifact-directory>");
+  else throw new Error("Usage: product-release.ts identity | detect | tag [explicit-v-tag] | context <tag> | build <tag> <new-output-directory> <verified-web-directory> [--web-build-handoff <plan-directory> <artifact-directory>] | verify <artifact-directory>");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; });

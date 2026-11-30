@@ -1,11 +1,13 @@
-import {createProviderRuntime,PROVIDER_RUNTIME_FILE,PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
+import {RAW_SOURCE_PATHS,createRawSourceClosure,RAW_BINDING_FILE} from './product-raw.ts';
+import {RAW_MANIFEST_FILE,rawManifestBytes} from '../../packages/pcr-docs/lib/raw-manifest.ts';
+import {createProviderRuntime,PROVIDER_RUNTIME_FILE,PROVIDER_RUNTIME_PATHS,NAVIGATION_RUNTIME_PATHS,INLINE_NAVIGATION_RUNTIME_PATHS} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import test, { type TestContext } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { createHash, type BinaryLike } from "node:crypto";
+import { createHash,randomBytes, type BinaryLike } from "node:crypto";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { readProductIdentity, type ProductIdentity } from "./product-identity.ts";
@@ -74,12 +76,13 @@ test("capacity reporting failures preserve successful and rejected atomic handof
 });
 
 async function fixture(t: TestContext, mutateWeb: (context: { webDir: string; identity: ProductIdentity }) => void = () => {},
-  { producerNode = process.versions.node, producerNpm = "11.17.0", productVersion = "0.3.0", providerRuntime = false, navigationRuntime = false }: { producerNode?: string; producerNpm?: string; productVersion?: string; providerRuntime?: boolean; navigationRuntime?: boolean } = {}) {
+  { producerNode = process.versions.node, producerNpm = "11.17.0", productVersion = "0.3.0", providerRuntime = false, navigationRuntime = false,inlineRuntime=false,rawCas=false,treePayloadBytes=0 }: { producerNode?: string; producerNpm?: string; productVersion?: string; providerRuntime?: boolean; navigationRuntime?: boolean;inlineRuntime?:boolean;rawCas?:boolean;treePayloadBytes?:number } = {}) {
+  navigationRuntime=navigationRuntime||inlineRuntime;
   const owned = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "pcr-materializer-test-"));
   t.after(() => fs.rmSync(owned, { recursive: true, force: true }));
   const root = path.join(owned, "source"); fs.mkdirSync(root);
   git(root, "init", "--quiet");
-  write(path.join(root, ".gitignore"), ".edgeone/\npackages/pcr-docs/out/\npackages/pcr-docs/out.stage-*/\npackages/pcr-docs/out.prev-*/\n");
+  write(path.join(root, ".gitignore"), ".edgeone/\npackages/pcr-docs/out/\npackages/pcr-docs/out.stage-*/\npackages/pcr-docs/out.prev-*/\npackages/pcr-docs/.generated/\n");
   const config = { schema: 1, version: productVersion, node: producerNode, npm: producerNpm,
     web: { origin: "https://pcr.tiangong.earth", site: "global" } };
   writeJson(path.join(root, "product-release.json"), config);
@@ -92,6 +95,12 @@ async function fixture(t: TestContext, mutateWeb: (context: { webDir: string; id
   write(path.join(root, "classifications/example.txt"), "Source evidence remains unchanged.\n");
   if(providerRuntime||navigationRuntime){for(const file of PROVIDER_RUNTIME_PATHS)write(path.join(root,file),file.endsWith('.json')?JSON.stringify({schemaVersion:1,entries:[{from:'/en/docs/pcr/a/b/c/chapters/old/',to:'/en/docs/pcr/a/b/c/',anchor:'section'}]}):'export {};\n');}
   if(navigationRuntime)for(const file of NAVIGATION_RUNTIME_PATHS)write(path.join(root,file),'export {};\n');
+  if(inlineRuntime)for(const file of INLINE_NAVIGATION_RUNTIME_PATHS)write(path.join(root,file),'export {};\n');
+  if(rawCas){
+    const source=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+    for(const relative of RAW_SOURCE_PATHS){fs.mkdirSync(path.dirname(path.join(root,relative)),{recursive:true});fs.copyFileSync(path.join(source,relative),path.join(root,relative));}
+    writeJson(path.join(root,'classifications/indexes/cpc-3.0-coverage.json'),{count:1});
+  }
   git(root, "add", "-A");
   git(root, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "--quiet", "-m", "fixture");
   const identity = readProductIdentity(root);
@@ -114,11 +123,16 @@ async function fixture(t: TestContext, mutateWeb: (context: { webDir: string; id
     for (const source of STATIC_ROUTE_ALIAS_PROBE_SOURCES) {
       const target = source.replace("__next._full.txt", "index.txt"), payload = "Exact current native navigation " + target;
       write(path.join(webDir, source.slice(1)), payload); write(path.join(webDir, target.slice(1)), payload);
-      if(navigationRuntime)write(path.join(webDir,source.replace('__next._full.txt','__next._tree.txt').slice(1)),'Exact current native tree '+target);
+      if(navigationRuntime)write(path.join(webDir,source.replace('__next._full.txt','__next._tree.txt').slice(1)),treePayloadBytes?randomBytes(treePayloadBytes):'Exact current native tree '+target);
     }
     prepareStaticRouteAliases(webDir, identity.sourceCommit);
   }
+  if(rawCas){const rawPath='generated/raw/classifications/indexes/cpc-3.0-coverage.json',body=fs.readFileSync(path.join(webDir,rawPath));
+    const manifest=rawManifestBytes({schemaVersion:1,identity,files:[['/'+rawPath,body.length,sha256(body),'application/json']]});
+    fs.rmSync(path.join(webDir,'generated/raw'),{recursive:true});write(path.join(webDir,RAW_MANIFEST_FILE),Buffer.from(manifest));
+  }
   const probes = createWebProbes({ webDir });
+  if(rawCas)probes.rawClosure=createRawSourceClosure(root,identity);
   mutateWeb({ webDir, identity });
   const releasePath = "/tiangong-lca/pcr/releases/download/" + identity.tag + "/", manifestUrl = `https://github.com${releasePath}release.json`;
   const filename = `pcr-web-${productVersion}.tar.gz`, archiveFile = path.join(owned, filename);
@@ -530,7 +544,7 @@ test("the provider importer loads without npm-installed dependencies", t => {
   const owned = fs.mkdtempSync(path.join(os.tmpdir(), "pcr-importer-no-install-"));
   t.after(() => fs.rmSync(owned, { recursive: true, force: true }));
   const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-  for (const relative of ["builder", "packages/pcr-core", "packages/pcr-docs/scripts", "packages/pcr-docs/lib/navigation-trees.ts"])
+  for (const relative of ["builder", "packages/pcr-core", "packages/pcr-docs/scripts", "packages/pcr-docs/lib/navigation-trees.ts", "packages/pcr-docs/lib/navigation-inline.ts", "packages/pcr-docs/lib/raw-manifest.ts", "packages/pcr-docs/lib/raw-head.ts"])
     fs.cpSync(path.join(source, relative), path.join(owned, relative), { recursive: true,
       filter: file => !file.split(path.sep).includes("node_modules") });
   assert.equal(fs.existsSync(path.join(owned, "node_modules")), false);
@@ -603,4 +617,45 @@ for(const change of ['missing','substituted'] as const)test('profile 2 '+change+
   if(change==='missing')fs.unlinkSync(pack);else write(pack,'coherently archived substituted pack');
  },{navigationRuntime:true,productVersion:'0.4.10'});
  await assert.rejects(materializeProductWeb(f.options),/navigation|artifact|Invalid/iu);previousIsIntact(f);
+});
+
+test('v4 complete inline data survives archive capture and atomic provider materialization',async t=>{
+ const f=await fixture(t,()=>{},{inlineRuntime:true,productVersion:'0.4.14',treePayloadBytes:700_000});
+ const inline=present(f.manifest.web.probes.navigation?.inline);
+ assert.ok(inline.bytes>1024*1024,'The complete data file exercises the ordinary static-data bound');
+ assert.ok(f.manifest.web.probes.navigation);
+ await materializeProductWeb(f.options);
+ const out=path.join(f.root,'packages/pcr-docs/out'),profile=JSON.parse(fs.readFileSync(path.join(out,PROVIDER_RUNTIME_FILE),'utf8')) as {schemaVersion:number;navigationInline:{path:string;sha256:string}};
+ assert.equal(profile.schemaVersion,4);assert.equal('/'+profile.navigationInline.path,inline.path);
+ const bytes=fs.readFileSync(path.join(out,inline.path.slice(1)));
+ assert.equal(bytes.length,inline.bytes);assert.equal(sha256(bytes),inline.sha256.slice(7));
+ assert.equal(fs.statSync(path.join(out,inline.path.slice(1))).ino,fs.statSync(path.join(f.root,'.edgeone/assets',inline.path.slice(1))).ino);
+ assert.deepEqual(fs.readdirSync(f.scratchBase),[]);
+});
+for(const change of ['missing','changed'] as const)test('v4 '+change+' companion in a recomputed archive preserves prior provider output',async t=>{
+ const f=await fixture(t,({webDir})=>{
+  const file=path.join(webDir,'generated/navigation-inline.json');
+  if(change==='missing')fs.unlinkSync(file);else write(file,fs.readFileSync(file,'utf8')+' ');
+ },{inlineRuntime:true,productVersion:'0.4.14'});
+ await assert.rejects(materializeProductWeb(f.options),/inline|navigation|artifact/iu);previousIsIntact(f);
+});
+
+test('CAS materializer atomically supplies source-only pointer while publishing zero static originals',async t=>{
+ const f=await fixture(t,()=>{},{rawCas:true,productVersion:'0.4.15'});await materializeProductWeb(f.options);
+ assert.equal(fs.existsSync(path.join(f.root,'packages/pcr-docs/out/generated/raw')),false);
+ assert.equal(fs.existsSync(path.join(f.root,'.edgeone/assets/generated/raw')),false);
+ const pointer=JSON.parse(fs.readFileSync(path.join(f.root,RAW_BINDING_FILE),'utf8')) as unknown;
+ assert.deepEqual(pointer,{schemaVersion:1,sourceCommit:f.identity.sourceCommit,version:f.identity.version,sha256:f.manifest.web.probes.rawManifest!.sha256,bytes:f.manifest.web.probes.rawManifest!.bytes});
+ const http=JSON.parse(fs.readFileSync(path.join(f.root,'packages/pcr-docs/.generated/raw-http.json'),'utf8')) as {sourceCommit:string;manifestSha256:string;lastModified:string;table:string};assert.equal(http.sourceCommit,f.identity.sourceCommit);assert.equal(http.manifestSha256,f.manifest.web.probes.rawManifest!.sha256);assert.equal(Buffer.from(http.table,'base64').length,53);
+ assert.equal(fs.existsSync(path.join(f.root,'packages/pcr-docs/out',RAW_BINDING_FILE)),false);
+ assert.deepEqual(readProductIdentity(f.root),f.identity);assert.deepEqual(fs.readdirSync(f.scratchBase),[]);
+});
+test('coherently sealed raw manifest substitution and native source tampering cannot replace good output',async t=>{
+ const changed=await fixture(t,({webDir})=>write(path.join(webDir,RAW_MANIFEST_FILE),'{}'),{rawCas:true,productVersion:'0.4.15'});
+ await assert.rejects(materializeProductWeb(changed.options),/raw manifest/iu);previousIsIntact(changed);
+ const source=await fixture(t,()=>{},{rawCas:true,productVersion:'0.4.15'});
+ write(path.join(source.root,RAW_SOURCE_PATHS[0]),'export {}; // substituted native entry\n');
+ await assert.rejects(materializeProductWeb({...source.options,readIdentity:()=>source.identity}),/Raw source closure|Raw function\/SDK pin/);previousIsIntact(source);
+ const original=await fixture(t,()=>{},{rawCas:true,productVersion:'0.4.15'});write(path.join(original.root,'classifications/indexes/cpc-3.0-coverage.json'),'Substituted canonical original');
+ await assert.rejects(materializeProductWeb({...original.options,readIdentity:()=>original.identity}),/Raw HTTP index source differs/);previousIsIntact(original);
 });

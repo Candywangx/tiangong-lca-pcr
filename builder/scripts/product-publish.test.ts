@@ -27,6 +27,11 @@ const identity: ProductIdentity = { schema: 1, version: "0.3.0", tag: "v0.3.0", 
 function fail(code: string): never { throw Object.assign(new Error("unsafe transport text SECRET"), { code }); };
 const metadata = (receipt: ProductPackageReceipt) => ({ name: receipt.name, version: receipt.version, gitHead: receipt.sourceCommit,
   dist: { integrity: receipt.integrity, tarball: `https://registry.npmjs.org/${receipt.name}/-/${receipt.filename}` } });
+const rawWireFixture=(m:ProductManifest)=>({verified:true,origin:m.web.origin,sourceCommit:m.identity.sourceCommit,path:m.web.probes.rawDownload.path,
+  rows:['identity','br','gzip','gzip, deflate, br'].map(accept=>({accept,coding:'identity',headCoding:accept==='identity'?'identity':accept==='gzip'?'gzip':'br',
+    encodedBytes:m.web.probes.rawDownload.bytes,originalBytes:m.web.probes.rawDownload.bytes,
+    headDeclaredEncodedBytes:accept==='identity'?m.web.probes.rawDownload.bytes:null,acceptedHeadCodingDifference:accept!=='identity',
+    sha256:m.web.probes.rawDownload.sha256,etag:'"'+createHash('md5').update('artifact').digest('hex')+'"',verified:true}))});
 
 test("untrusted build-proof fields cannot propagate into immutable public evidence", () => {
   const proof = { schema: 1, identity, manifestSha256: "a".repeat(64), artifactId: "99", runId: "10" };
@@ -551,4 +556,63 @@ test("observed alias cutover failures retain bounded convergence without extra u
   assert.equal((await invalid.publish()).status, "pending");
   assert.deepEqual(invalid.state.waits, [], "Malformed sealed proof is not a live convergence condition");
   assert.equal(invalid.state.mutations.some(call => call.startsWith("latest:") || call === "github-complete" || call === "hook"), false);
+});
+
+test('raw release seals original evidence before staging and rechecks an operator bootstrap before stable promotion',async()=>{
+  const f=fixture(), {RAW_SOURCE_PATHS}=await import('./product-raw.ts');
+  const asset=Buffer.from('ledger'),digest=hash(asset),probe={path:'/generated/raw-manifest.json',bytes:asset.length,sha256:'sha256:'+digest};
+  f.manifest.web.probes.rawManifest=probe;f.manifest.web.probes.rawSamples=[];
+  f.manifest.web.probes.rawClosure={schemaVersion:1,sourceCommit:f.identity.sourceCommit,
+    files:RAW_SOURCE_PATHS.map(path=>({path,bytes:1,sha256:'sha256:'+'1'.repeat(64)}))};
+  const proof={...f.buildProof,manifestSha256:await f.io.manifestHash('current')};
+  const events:string[]=[];
+  f.io.rawManifestAsset=async()=>({bytes:asset,size:asset.length,sha256:digest});
+  f.io.firstRawBootstrap=async()=>{
+    for(const name of ['raw-manifest.json','release.json','build-proof.json',f.manifest.web.filename])assert(f.state.assets.has(name),name);
+    assert.equal(f.state.published.size,0);events.push('bootstrap');return{verified:true};
+  };
+  const web=f.io.verifyWeb.bind(f.io);
+  f.io.verifyWeb=async(m,opts)=>({...await web(m,opts),rawWire:rawWireFixture(m)});
+  f.io.stageRawDownloads=async bytes=>{
+    assert(Buffer.from(bytes).equals(asset));
+    assert.equal(f.state.ref?.sha,f.identity.sourceCommit);assert.equal(f.state.latest.size,0);
+    events.push('live-stage');return{verified:true};
+  };
+  const result=await f.publish({buildProof:proof});
+  assert.equal(result.status,'complete');assert.deepEqual(events,['bootstrap','live-stage']);
+  assert.equal(f.state.latest.size,2);
+});
+
+test('raw stable promotion rejects an unstructured wire waiver despite four claimed rows',async()=>{
+  const f=fixture(),{RAW_SOURCE_PATHS}=await import('./product-raw.ts'),asset=Buffer.from('ledger');
+  f.manifest.web.probes.rawManifest={path:'/generated/raw-manifest.json',bytes:asset.length,sha256:'sha256:'+hash(asset)};
+  f.manifest.web.probes.rawSamples=[];
+  f.manifest.web.probes.rawClosure={schemaVersion:1,sourceCommit:f.identity.sourceCommit,
+    files:RAW_SOURCE_PATHS.map(path=>({path,bytes:1,sha256:'sha256:'+'1'.repeat(64)}))};
+  f.io.rawManifestAsset=async()=>({bytes:asset,size:asset.length,sha256:hash(asset)});
+  f.io.firstRawBootstrap=async()=>({verified:true});f.io.stageRawDownloads=async()=>({verified:true});
+  const web=f.io.verifyWeb.bind(f.io);
+  f.io.verifyWeb=async(m,opts)=>({...await web(m,opts),rawWire:{verified:true,origin:m.web.origin,sourceCommit:f.identity.sourceCommit,path:m.web.probes.rawDownload.path,rows:[1,2,3,4]}});
+  const result=await f.publish({buildProof:{...f.buildProof,manifestSha256:await f.io.manifestHash('current')}});
+  assert.equal(result.status,'pending');assert.equal(f.state.latest.size,0);
+  assert.equal(f.state.mutations.includes('github-complete'),false);
+});
+
+test('a failed post-flip OIDC prepare retains immutable candidates and blocks both stable channels with safe HTTP diagnostics',async()=>{
+  const f=fixture(),{RAW_SOURCE_PATHS}=await import('./product-raw.ts'),asset=Buffer.from('ledger');
+  f.manifest.web.probes.rawManifest={path:'/generated/raw-manifest.json',bytes:asset.length,sha256:'sha256:'+hash(asset)};
+  f.manifest.web.probes.rawSamples=[];
+  f.manifest.web.probes.rawClosure={schemaVersion:1,sourceCommit:f.identity.sourceCommit,
+    files:RAW_SOURCE_PATHS.map(path=>({path,bytes:1,sha256:'sha256:'+'1'.repeat(64)}))};
+  f.io.rawManifestAsset=async()=>({bytes:asset,size:asset.length,sha256:hash(asset)});
+  f.io.firstRawBootstrap=async()=>({verified:true});
+  const web=f.io.verifyWeb.bind(f.io);f.io.verifyWeb=async(m,opts)=>({...await web(m,opts),rawWire:rawWireFixture(m)});
+  f.io.stageRawDownloads=async()=>{throw Object.assign(new Error('PRIVATE_RESPONSE_OR_TOKEN'),{
+    code:'PCR_PRODUCT_ORIGIN_STAGE_HTTP_403',httpStatus:403,originOperation:'prepare',body:'PRIVATE_BODY',authorization:'PRIVATE_TOKEN'});};
+  const result=await f.publish({buildProof:{...f.buildProof,manifestSha256:await f.io.manifestHash('current')}});
+  assert.equal(result.status,'pending');if(result.status==='pending')assert.equal(result.code,'PCR_PRODUCT_ORIGIN_STAGE_HTTP_403');
+  assert.equal(f.state.published.size,2);assert.equal(f.state.latest.size,0);assert.equal(f.state.mutations.includes('github-complete'),false);
+  const failure=f.state.local.find(r=>r.target==='raw-blob'&&r.operation==='verify-in-production'&&r.state==='uncertain');
+  assert(failure);assert.deepEqual(failure.details,{code:'PCR_PRODUCT_ORIGIN_STAGE_HTTP_403',httpStatus:403,originOperation:'prepare'});
+  assert(!JSON.stringify(f.state.local).includes('PRIVATE'));
 });
