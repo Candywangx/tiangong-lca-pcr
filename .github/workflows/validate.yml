@@ -388,7 +388,7 @@ jobs:
       - name: Build and verify the two packages and sealed web artifact
         env:
           PRODUCT_TAG: ${{ inputs.product_tag || steps.candidate.outputs.tag }}
-        run: npm run product:build -- "$PRODUCT_TAG" dist/product-release "$RUNNER_TEMP/pcr-materialized-web"
+        run: npm run product:build -- "$PRODUCT_TAG" dist/product-release "$RUNNER_TEMP/pcr-materialized-web" --web-build-handoff "$RUNNER_TEMP/pcr-plan" "$RUNNER_TEMP/pcr-web-build"
       - name: Bind sealed product to complete web and SEO evidence
         run: node builder/scripts/product-web-build-artifact.ts bind-product "$RUNNER_TEMP/pcr-plan" "$RUNNER_TEMP/pcr-web-build" "$RUNNER_TEMP/pcr-web-acceptance.json" "$RUNNER_TEMP/pcr-seo-report.json" dist/product-release
       - name: Preserve the exact product bundle for qualification and publication
@@ -539,7 +539,7 @@ jobs:
           path: ${{ runner.temp }}/pcr-sealed-product
           merge-multiple: true
       - name: Qualify browsers against extracted sealed bytes
-        run: npm run qualify:web -- --bundle "${{ runner.temp }}/pcr-sealed-product" --expected-source "${{ github.sha }}" --report "${{ runner.temp }}/pcr-sealed-web" --engine "${{ matrix.engine }}"
+        run: npm run qualify:web -- --bundle "${{ runner.temp }}/pcr-sealed-product" --expected-source "${{ github.sha }}" --report "${{ runner.temp }}/pcr-sealed-web" --engine "${{ matrix.engine }}" --source-root "$GITHUB_WORKSPACE"
       - name: Preserve extracted web and browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

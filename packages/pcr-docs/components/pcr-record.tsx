@@ -1,3 +1,4 @@
+import { boundInspectorSources } from '../lib/inspector-sources.ts';
 import { StructuredSummary } from "@/components/structured-summary";
 import { DataInspector } from "@/components/data-inspector";
 import { DocumentBody } from "@/components/document-body";
@@ -12,6 +13,7 @@ import {
   translationStatus,
 } from "@/components/status-badge";
 import Link from "next/link";
+import { TIANGONG_ORG_ID, recordGuidanceCopy } from "@/lib/family-sites";
 import { getSiteManifest } from "@/lib/generated";
 import {
   languageCodeFor,
@@ -180,10 +182,13 @@ function StructuredData({
       url: page.canonical,
       dateModified: modified,
       ...(record.updatedAt ? { datePublished: record.updatedAt } : {}),
+      publisher: { "@id": TIANGONG_ORG_ID },
       isPartOf: {
         "@type": "WebSite",
+        "@id": `${manifest.origin}/#website`,
         name: "TianGong PCR",
         url: `${manifest.origin}/`,
+        publisher: { "@id": TIANGONG_ORG_ID },
       },
       about: {
         "@type": "DefinedTerm",
@@ -236,6 +241,7 @@ export function PcrRecordPage({
     library: text.zh ? "PCR 库" : "PCR library",
   });
   const source = sourceUrl(manifest, record.sourcePath);
+  const guidance = recordGuidanceCopy(page.locale);
   // The generator marks a snapshot page with the version it froze and the URL of the live record;
   // a current page carries neither. The corpus has no historical releases yet.
   const historical = Boolean(page.recordVersion);
@@ -486,7 +492,23 @@ export function PcrRecordPage({
           }}
         />
         <StructuredSummary record={record} page={page} />
-        <DataInspector key={record.dataPath} dataUrl={record.dataUrl} dataKey={record.dataKey} labels={text.inspector} />
+        <DataInspector key={record.dataPath} dataUrl={record.dataUrl} dataKey={record.dataKey} sources={boundInspectorSources(record)} labels={text.inspector} />
+        <section className="pcr-related-guidance" aria-labelledby="pcr-related-guidance-heading">
+          <h2 id="pcr-related-guidance-heading" className="pcr-section-title">
+            {guidance.heading}
+          </h2>
+          <p className="pcr-section-lede">{guidance.note}</p>
+          <ul className="pcr-related-guidance-list">
+            {guidance.links.map((item) => (
+              <li key={item.url}>
+                <a className="pcr-related-guidance-link" href={item.url}>
+                  <span className="pcr-related-guidance-name">{item.label}</span>
+                  <span className="pcr-related-guidance-detail">{item.detail}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </PcrPage>
   );

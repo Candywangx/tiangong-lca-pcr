@@ -400,7 +400,6 @@ export function renderMarkdown(
     groups.pop();
   }
   if (!groups.length) throw new Error(fileKey + ": source body is empty.");
-  // Keep the former page units for search identity/ranking and compatibility evidence.
   const logicalGroups = groups.map(group => ({ ...group, nodes: [...group.nodes] }));
   if (packAdjacent) {
     for (let index = 1; index < groups.length;) {
@@ -411,9 +410,9 @@ export function renderMarkdown(
         groups.splice(index, 1);
       } else index++;
     }
+    if (html(logicalGroups.flatMap(group => group.nodes)) !== html(groups.flatMap(group => group.nodes)))
+      throw new Error(fileKey + ": adjacent packing changed ordered source nodes.");
   }
-  if (html(logicalGroups.flatMap(group => group.nodes)) !== html(groups.flatMap(group => group.nodes)))
-    throw new Error(fileKey + ": adjacent packing changed the ordered HTML nodes.");
   const partsFor = (groups: RenderGroup[]) => groups.map((group, index) => {
     const toc: {title:string;url:string;depth:number}[] = [];
     const anchors: string[] = [];
@@ -466,8 +465,8 @@ export function renderMarkdown(
       sourceHeadingId: index === 0 ? sourceHeadingId : undefined,
     };
   });
-  const logicalParts = partsFor(logicalGroups);
   const parts = partsFor(groups);
+  const logicalParts = groups.length === logicalGroups.length ? parts : partsFor(logicalGroups);
   const renderedIds = parts.flatMap((part) => part.sourceNodeIds);
   const renderedIdSet = new Set<string>();
   const duplicates: string[] = [];
@@ -623,5 +622,21 @@ export function verifyRenderedBlocks(
       if (!code || code.textContent.replace(/\n$/u, "") !== source.code)
         throw new Error("Code whitespace changed at " + id);
     }
+  }
+}
+
+/** Every removed logical URL and its complete anchor set must have one verified physical owner. */
+export function verifyLogicalReadingRoutes(fileKey: string, logicalParts: readonly RenderPart[],
+  logicalUrls: readonly string[], physicalUrls: readonly string[], anchors: ReadonlyMap<string, string>,
+  aliases: ReadonlyMap<string, {to: string; anchor: string}>): void {
+  if (logicalParts.length !== logicalUrls.length) throw new Error(fileKey + ": logical route inventory differs.");
+  const physical = new Set(physicalUrls);
+  for (const [index, part] of logicalParts.entries()) {
+    const url = logicalUrls[index]!;
+    if (physical.has(url)) continue;
+    const alias = aliases.get(url);
+    if (!alias || !physical.has(alias.to) || !part.anchors.includes(alias.anchor)
+      || part.anchors.some(anchor => !anchors.get(anchor)?.startsWith(alias.to + "#")))
+      throw new Error(fileKey + ": missing retained logical route or anchor ownership: " + url);
   }
 }

@@ -151,11 +151,14 @@ test("offline distribution preserves contracts and installs without network", { 
     const npm = (args: string[], cwd: string): string => execFileSync(process.execPath, [npmCli, ...args, "--cache", path.join(temp, "empty-cache"), "--offline", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd, encoding: "utf8", env: { ...process.env, npm_config_registry: "http://127.0.0.1:1" }, stdio: ["ignore", "pipe", "pipe"] });
     const packed = parseNpmPackOutput(npm(["pack", tool, "--pack-destination", temp, "--json"], temp), "@tiangong-lca/pcr");
     assert.ok(array(packed.bundled).map(string).includes("ajv"), "Tool tarball must contain its locked dependency graph.");
+    assert.equal(toolBuild.bundled_dependencies.includes("@edgeone/pages-blob"), false, "Server-only production dependencies are outside the offline CLI closure.");
+    assert.equal(array(packed.bundled).map(string).includes("@edgeone/pages-blob"), false, "The actual npm tarball must exclude the Blob SDK.");
     npm(["pack", output, "--pack-destination", temp], temp);
     const installation = path.join(temp, "installation"); mkdirSync(installation);
     writeFileSync(path.join(installation, "package.json"), '{"private":true}\n');
     npm(["install", path.join(temp, `tiangong-lca-pcr-${toolBuild.version}.tgz`), path.join(temp, "tiangong-lca-pcr-library-0.1.0.tgz")], installation);
     const bin = installedBin(installation);
+    for(const relative of ["node_modules/@edgeone/pages-blob","node_modules/@tiangong-lca/pcr/node_modules/@edgeone/pages-blob"])assert.equal(existsSync(path.join(installation,relative)),false);
     const env: NodeJS.ProcessEnv = { ...process.env }; delete env.PCR_LIBRARY;
     const result = execFileSync(process.execPath, ["--no-strip-types", bin, "guidance", "--pcr", wheat, "--format", "json"], { cwd: installation, env, encoding: "utf8" });
     assert.equal(record(json(result).readiness).status, "review_required");

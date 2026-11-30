@@ -1,3 +1,7 @@
+import {writeRawHttpIndex} from '../../packages/pcr-docs/scripts/raw-http-export.ts';
+import {readRawManifestBytes} from '../../packages/pcr-docs/lib/raw-manifest.ts';
+import {RAW_MANIFEST_FILE} from '../../packages/pcr-docs/lib/raw-manifest.ts';
+import {writeRawBinding,verifyRawSourceClosure} from './product-raw.ts';
 import {verifyProviderRuntimeExport,verifyProviderRuntimeSource} from '../../packages/pcr-docs/scripts/provider-runtime.ts';
 import fs from "node:fs";
 import os from "node:os";
@@ -228,13 +232,14 @@ export async function materializeProductWeb({
     const providerRuntime = verifyProviderRuntimeExport(out, identity.sourceCommit);
     verifyProviderRuntimeSource(root, providerRuntime, identity.sourceCommit);
     sameIdentity(identity, readIdentity(root));
+    if(manifest.web.probes.rawManifest){verifyRawSourceClosure(root,manifest.web.probes.rawClosure,identity);const rawBytes=fs.readFileSync(path.join(out,RAW_MANIFEST_FILE));writeRawBinding(root,rawBytes,manifest.web.probes.rawManifest,identity);writeRawHttpIndex(root,readRawManifestBytes(rawBytes,identity));}
     assertDeadline();
     const published = publish({
       app: path.join(root, "packages/pcr-docs"), scratchApp,
       token: randomBytes(12).toString("hex"),
       providerRoot: isMemoryBacked(constraint) || env[PREBUILT_ASSETS_ENV] === "1" ? root : null,
       log,
-      beforeSwap() { assertDeadline(); sameIdentity(identity, readIdentity(root)); verifyProviderRuntimeSource(root, providerRuntime, identity.sourceCommit); assertDeadline(); },
+      beforeSwap() { assertDeadline(); sameIdentity(identity, readIdentity(root)); verifyProviderRuntimeSource(root, providerRuntime, identity.sourceCommit); if(manifest.web.probes.rawManifest)verifyRawSourceClosure(root,manifest.web.probes.rawClosure,identity); assertDeadline(); },
     });
     const result = { identity, web: { filename: manifest.web.filename, bytes: manifest.web.bytes,
       files, uncompressedBytes: bytes, treeSha256: tree.treeSha256 }, published };

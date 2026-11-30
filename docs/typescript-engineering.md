@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: 2026-11-27
-lastReviewedCommit: db60259a98f6baae72300a458e95264182303dd5
-lastReviewedNote: "PCR #182 reviews hosted source-document concurrency, per-process heap and aggregate RSS, deterministic errors and the original publication checks."
+lastReviewedAt: 2026-11-29
+lastReviewedCommit: 72faa95074b0f3e2cdd4256af806c60cffeb4262
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -240,6 +240,15 @@ Formal sealed artifact and live publication evidence remain separate.
 
 ## CI qualification lanes
 
+Coverage capture writes complete transaction files outside `captures/`, then
+atomically and exclusively publishes their hard links as canonical JSON records.
+A terminated child may leave a retained `capture-transactions/*.pending` fragment;
+that diagnostic is never a measurement input and grants no coverage credit.
+Malformed canonical captures and missing authenticated execution proofs still
+fail closed. The inspector session remains active through native V8 flushing;
+publication changes do not disconnect it or alter coverage thresholds.
+
+
 `.github/workflows/validate.yml` freezes an exact-source CI decision with
 `scripts/engineering/ci-plan.ts`. The stable `validate` job is the aggregate gate:
 `scripts/engineering/ci-gate.ts` requires every job selected by that decision to
@@ -247,6 +256,14 @@ succeed and rejects unexpected skips, missing jobs and failed jobs. This include
 both `web-build` and `documentation` in full and data lanes; transfer or sealing
 failure cannot be hidden behind a successful web render. Local
 `npm run validate`, `npm test` and `all`/`root` remain complete entrypoints.
+
+The documentation worker packages a verified outside-root web artifact from a
+fresh checkout, not from producer-private generation directories. Its explicit
+`--web-build-handoff` input binds the source, invocation, complete successful
+build/tree and raw download cardinality before sealing checks every source byte.
+The qualified original archive is copied, not recompressed on the consumer host.
+Missing, changed or foreign producer evidence fails closed; legacy non-CAS and
+ordinary same-checkout generation-report verification remain supported.
 
 The full test-shard jobs, web build and documentation sealing each have a
 120-minute GitHub Actions job timeout. This limit applies independently to each job; dependency
@@ -370,6 +387,31 @@ Node's type stripping. Compiler/staging failure removes only owned staging files
 The Git-connected provider importer retains its dependency-free module graph;
 a clean dependency-absent import probe verifies that boundary.
 
+The cached navigation transport receives a native fetch hook from each middleware
+invocation. The entry captures that hook before lazy binding or asynchronous work.
+Interleaving regressions exercise separate request contexts, request-owned I/O and
+authenticated cache reuse.
+
+V4 provider serving imports a source-bound inline navigation companion. Export and
+import independently verify every retained original row and the complete encoded
+inventory. The native and sealed factories authenticate the v4 whole-file capability,
+then verify the index, selected block and response bytes. Cold block decoding is
+bounded to 32 rows and 1,000,000 combined decoded path/body bytes. The companion is
+an export derivative, and official function-size measurements include its compiled
+literal data together with runtime and wrapper code.
+
+Raw Blob delivery is a separate source-bound contract from navigation v4. The
+pure raw-manifest parser validates canonical JSON bytes, exact product identity,
+sorted safe paths, byte bounds, SHA-256 and existing media types. Node preparation
+checks the complete generation download inventory and tracked regular originals
+without recreating a raw output tree. Private raw binding and HTTP metadata are
+derived during the atomic generation stage. Tests cover current/historical and
+serial/worker equivalence, complete cardinality, source substitution, canonical
+encoding, unsafe paths and independently installed consumers. Production routes
+must use the real pinned Makers SDK; explicit in-memory stores are test-only.
+The unpublished v5 Brotli PAGE/conditional-module experiment is not part of this
+release; ordinary and compiled engineering entry points retain shipped v4 paths.
+
 ## YAML boundary
 
 `packages/pcr-core/src/yaml-lite.ts` retains the API names but uses pinned `yaml`
@@ -414,10 +456,10 @@ JavaScript filenames. Browsers receive emitted JavaScript, never TypeScript sour
 
 The `browser` suite is an explicit part of `all`/`root`, using the existing Node
 test runner and pinned Playwright library rather than a second test-runner contract.
-Qualification currently uses exact Playwright 1.65.0; the root dependency, runtime
+Qualification currently uses exact Playwright 1.65.1; the root dependency, runtime
 preflight and receipt version remain coordinated, with fresh engine evidence when
-they change. The published 1.65.0 descriptor selects Chromium and headless shell
-revision 1254 (158.0.8127.18), Firefox 1572 (159.0), and WebKit 2388 (27.2).
+they change. The published 1.65.1 descriptor selects Chromium and headless shell
+revision 1255 (159.0.8154.6), Firefox 1572 (159.0), and WebKit 2388 (27.2).
 Fresh receipts retain the actual launched engine versions. Install its exact matching engines with `npm run browser:install`; Linux CI uses
 Playwright's `install --with-deps` so missing system libraries fail qualification.
 Tests exercise the actual compiled Viewer assets in Chromium, Firefox and WebKit:
@@ -548,7 +590,7 @@ missing metadata, document/asset/navigation failures and failed HTTP responses
 remain blocking; case counts and functional assertions are unchanged.
 
 The Playwright [Request contract](https://playwright.dev/docs/api/class-request)
-and pinned [Firefox network implementation](https://github.com/microsoft/playwright/blob/v1.65.0/packages/playwright-core/src/server/firefox/ffNetworkManager.ts)
+and pinned [Firefox network implementation](https://github.com/microsoft/playwright/blob/v1.65.1/packages/playwright-core/src/server/firefox/ffNetworkManager.ts)
 provide request identity and engine cancellation semantics. Exact WebKit strings
 and prefetch evidence were also reproduced against the pinned browser runtime in
 [PCR #106](https://github.com/tiangong-lca/pcr/issues/106#issuecomment-6064168510).
@@ -578,9 +620,9 @@ prefetch rules are unchanged. Receipts retain all original request failures,
 separate expected disabled-script events, asset bindings and policy observations.
 A `csp` request reason alone never proves that a server policy is harmless.
 
-The pinned [Chromium page implementation](https://github.com/microsoft/playwright/blob/v1.65.0/packages/playwright-core/src/server/chromium/crPage.ts#L563)
+The pinned [Chromium page implementation](https://github.com/microsoft/playwright/blob/v1.65.1/packages/playwright-core/src/server/chromium/crPage.ts#L563)
 disables script execution through the browser protocol; its
-[network implementation](https://github.com/microsoft/playwright/blob/v1.65.0/packages/playwright-core/src/server/chromium/crNetworkManager.ts#L544)
+[network implementation](https://github.com/microsoft/playwright/blob/v1.65.1/packages/playwright-core/src/server/chromium/crNetworkManager.ts#L544)
 can expose the protocol's blocked reason as failure text. Regression evidence must
 include realistic preload/modulepreload markup, positive native downloads,
 JavaScript-enabled controls and actual CSP/HTTP/hash failures in all three engines.

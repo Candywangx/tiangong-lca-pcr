@@ -1,4 +1,7 @@
 import {decodeBrotliSearchPack} from "./search-brotli.ts";
+import {requiresRawManifest,rawManifestBytes}from'../lib/raw-manifest.ts';
+import {createRawManifest,createRawBinding}from'./raw-manifest-export.ts';
+import {writeRawHttpIndex}from'./raw-http-export.ts';
 import {createProviderRuntime} from './provider-runtime.ts';
 import {serializeSiteMetadata} from "../lib/site-wire.ts";
 import {unknownField,errorMessage} from "../../pcr-core/src/types.ts";
@@ -80,6 +83,7 @@ ensureSourceHistory(root);
 const productIdentity = fs.existsSync(path.join(root, "product-release.json"))
   ? readProductIdentity(root, { requireClean: false })
   : null;
+const rawBlob=productIdentity!==null&&requiresRawManifest(productIdentity.version);
 const commit = git("rev-parse", "HEAD"),
   sourceDate = git(
     "log",
@@ -108,6 +112,7 @@ for (const line of git(
   else if (line && changeDate && !modified.has(line))
     modified.set(line, changeDate);
 }
+const providerProof = createProviderRuntime(root, commit);
 const stage = fs.mkdtempSync(path.join(outputRoot, ".generated-stage-"));
 const write = (relative: string, content: string | Uint8Array) => {
   const target = path.join(stage, relative);
@@ -131,7 +136,6 @@ const urlFor = (code: string, slugs: readonly string[]) =>
   "/docs/" +
   slugs.map(encodeURIComponent).join("/") +
   "/";
-const providerProof = createProviderRuntime(root, commit);
 const retainedReadingRoutes = new Map(providerProof?.routes.map(row => [row.from, row]) ?? []);
 const sourceFiles = new Map<string,{sha256:string;bytes:number}>(),
   sourceRoutes = new Map<string,string>(),
@@ -214,7 +218,7 @@ function download(relative: string, bytes: Uint8Array) {
   // A physical original is stored once instead of repeating base64 in each
   // reading page and its Next navigation payloads. Every source remains bound.
   const url = "/generated/raw/" + relative;
-  write("public/raw/" + relative, bytes);
+  if(!rawBlob)write("public/raw/" + relative, bytes);
   const item = {
     name: path.posix.basename(relative),
     url,
@@ -538,6 +542,8 @@ async function generate() {
       modified,
       tracked,
       pcrs,
+      ...(providerProof?.schemaVersion === 4 ? {readingAliases: providerProof.routes} : {}),
+      ...(rawBlob?{rawBlob:true}:{}),
       onEntry(number, entry) {
         for (const binding of entry.sourceBindings) {
           const prior = sourceFiles.get(binding.relative);
@@ -723,6 +729,61 @@ async function generate() {
   const catalog: unknown = parseYaml(
     fs.readFileSync(path.join(root, "library/catalog.yaml"), "utf8"),
   );
+  const mappingPaths = unknownField(catalog, "classification_mappings") ?? [];
+  if (
+    !Array.isArray(mappingPaths) ||
+    !mappingPaths.every((value: unknown) => typeof value === "string")
+  ) {
+    throw new Error("Invalid classification mapping paths");
+  }
+  const acceptedCpcByPcr = new Map<string, string[]>();
+  for (const relative of mappingPaths) {
+    const bytes = fs.readFileSync(path.join(root, relative));
+    if (!tracked.has(relative) || tracked.get(relative) !== blobHash(bytes)) {
+      throw new Error("Source differs from pinned Git commit: " + relative);
+    }
+    const parsed: unknown = parseYaml(bytes.toString("utf8"));
+    const schemaVersion = unknownField(parsed, "schema_version");
+    const status = unknownField(parsed, "status");
+    const system = unknownField(parsed, "classification_system");
+    if (
+      schemaVersion !== 2 ||
+      status !== "current" ||
+      typeof system !== "string" ||
+      system.toUpperCase() !== "CPC"
+    ) {
+      continue;
+    }
+    const entries = unknownField(parsed, "mappings");
+    if (!Array.isArray(entries)) continue;
+    for (const entry of entries) {
+      const pcrId = unknownField(entry, "pcr_id");
+      const code = unknownField(entry, "code");
+      const acceptance = unknownField(entry, "acceptance");
+      if (
+        typeof pcrId === "string" &&
+        typeof code === "string" &&
+        code.trim() &&
+        unknownField(acceptance, "status") === "accepted"
+      ) {
+        const list = acceptedCpcByPcr.get(pcrId) ?? [];
+        if (!list.includes(code)) list.push(code);
+        acceptedCpcByPcr.set(pcrId, list);
+      }
+    }
+  }
+  for (const record of manifest.records) {
+    const accepted = acceptedCpcByPcr.get(record.id);
+    if (accepted && accepted.length > 0) record.acceptedCpcCodes = [...accepted];
+  }
+  for (const historical of manifest.historicalRecords) {
+    const accepted = acceptedCpcByPcr.get(historical.id)?.filter((code) =>
+      historical.classificationRefs.some(
+        (ref) => ref.system.toUpperCase() === "CPC" && ref.code === code,
+      ),
+    );
+    if (accepted && accepted.length > 0) historical.acceptedCpcCodes = accepted;
+  }
   const coveragePaths=unknownField(catalog,"classification_coverage_indexes") ?? [];
   if(!Array.isArray(coveragePaths)||!coveragePaths.every((value:unknown)=>typeof value === "string"))throw new Error("Invalid classification coverage paths");
   for (const relative of coveragePaths) {
@@ -924,7 +985,7 @@ async function generate() {
   manifest.counts.languages = codes.length;
   report.metrics = { ...manifest.counts, generationMs: Date.now() - started };
   report.summaries = { ...summaries, limit: SUMMARY_LIMIT };
-  const recordDataPacking = writeRecordDataPacks(stage, [...manifest.records, ...manifest.historicalRecords]);
+  const recordDataPacking = writeRecordDataPacks(stage, [...manifest.records, ...manifest.historicalRecords],rawBlob?{sourceRoot:root}:{});
   json("record-data-packing.json", recordDataPacking);
   console.log(JSON.stringify({event: "record-data-packing", ...recordDataPacking}));
   write("site.json", serializeSiteMetadata(manifest));
@@ -943,7 +1004,16 @@ async function generate() {
       : {}),
   });
   if (productIdentity) json("public/product-release.json", productIdentity);
-  if (providerProof) json("public/provider-runtime.json", providerProof);
+  if(rawBlob&&productIdentity){
+    const rawManifest=createRawManifest(root,productIdentity,report.downloads),bytes=rawManifestBytes(rawManifest);
+    write('public/raw-manifest.json',bytes);
+    write('raw-binding.json',JSON.stringify(createRawBinding(rawManifest,bytes))+'\n');
+    writeRawHttpIndex(root,rawManifest,{outputDirectory:stage});
+    if(fs.existsSync(path.join(stage,'public/raw')))throw new Error('Blob export must not contain physical raw files');
+  }
+  const providerRuntime = createProviderRuntime(root, commit);
+  if (JSON.stringify(providerRuntime) !== JSON.stringify(providerProof)) throw new Error("Provider source changed during generation.");
+  if (providerRuntime) json("public/provider-runtime.json", providerRuntime);
   compileDocsBrowserAssets({outputRoot:path.join(stage,"public")});
   write(
     "public/search-engine.mjs",

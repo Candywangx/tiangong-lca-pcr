@@ -19,7 +19,7 @@ export interface AttemptReceipt {
   sequence: number; target: string; operation: string; state: string; details: JsonObject;
 }
 export interface WebAcceptance {
-  verified: boolean; origin: string; identity: unknown; counts: unknown;
+  verified: boolean; origin: string; identity: unknown; counts: unknown; rawWire?: {verified:boolean;origin:string;sourceCommit:string;path:string;rows:unknown[]};
   checks?: { path: string; status: number; bytes?: number; sha256?: string; contentType?: string; cacheControl?: string; nosniff?: boolean }[];
 }
 export interface PublisherIO {
@@ -47,6 +47,9 @@ export interface PublisherIO {
   publishNpm(receipt: ProductPackageReceipt, directory: string, tag: string): Promise<void>;
   promoteLatest(receipt: ProductPackageReceipt): Promise<void>;
   verifyTarball(receipt: ProductPackageReceipt): Promise<{ bytes: number; sha256: string; integrity: string }>;
+  rawManifestAsset?(directory:string,manifest:ProductManifest):Promise<{bytes:Buffer;size:number;sha256:string}>;
+  firstRawBootstrap?(release:ReleaseHandle,bytes:Uint8Array,manifest:ProductManifest,productHash:string,runId:string,attempt:string):Promise<JsonObject|null>;
+  stageRawDownloads?(bytes:Uint8Array, manifest: ProductManifest): Promise<JsonObject>;
   verifyOfflinePair(directory: string, manifest: ProductManifest): Promise<{ verified: boolean; toolVersion: string; libraryVersion: string; sourceCommit: string }>;
   advanceDeploymentRef(sha: string, expectedSha: string | null): Promise<void>;
   triggerHook(): Promise<{ accepted: boolean }>;
