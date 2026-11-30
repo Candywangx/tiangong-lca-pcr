@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import type { TestContext } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { READER_CAPABILITIES } from "./reader-compatibility.ts";
 import { buildOfflineTool } from "./build-offline-packages.ts";
 
@@ -31,7 +31,7 @@ test("the sealed provider importer still loads without installed package depende
   t.after(() => rmSync(temp, { recursive: true, force: true }));
   for (const relative of [
     "builder/scripts/reader-compatibility.ts", "builder/scripts/release-types.ts", "builder/scripts/product-web-materialize.ts", "builder/scripts/product-release.ts",
-    "builder/scripts/product-identity.ts", "builder/scripts/product-web.ts", "builder/scripts/npm-release.ts",
+    "packages/pcr-docs/lib/raw-head.ts", "packages/pcr-docs/scripts/raw-http-export.ts", "builder/scripts/product-raw.ts", "packages/pcr-docs/lib/raw-manifest.ts", "packages/pcr-docs/scripts/raw-manifest-export.ts", "builder/scripts/product-identity.ts", "builder/scripts/product-web.ts", "builder/scripts/npm-release.ts",
     "builder/lib/lifecycle-policy.ts", "builder/lib/lifecycle-vocab.ts",
     "packages/pcr-core/src/languages.ts", "packages/pcr-core/src/types.ts", "packages/pcr-core/src/vocabulary.ts", "packages/pcr-core/schemas/controlled-vocabulary.schema.json",
     "packages/pcr-docs/scripts/build-storage.ts", "packages/pcr-docs/scripts/static-route-aliases.ts", "packages/pcr-docs/scripts/provider-runtime.ts",
@@ -254,4 +254,41 @@ test("invalid manifests cannot redirect emitted bins outside the tool package", 
   write(root, "packages/tiangong-pcr-cli/package.json", { version: { bad: true }, bin: { "tiangong-pcr": "bin/tiangong-pcr.ts" } });
   assert.throws(() => buildOfflineTool({ root, output }), /Invalid tool version/u);
   assertRolledBack(temp, output);
+});
+
+test('raw Cloud Function source closure binds its actual SDK pin and loads without storage access',async()=>{
+ const {createRawSourceClosure,verifyRawSourceClosure,RAW_SOURCE_PATHS}=await import('./product-raw.ts');
+ const {readProductIdentity}=await import('./product-identity.ts');const root=repositoryRoot(),identity=readProductIdentity(root,{requireClean:false});
+ const closure=createRawSourceClosure(root,identity);assert.deepEqual(closure.files.map(file=>file.path),[...RAW_SOURCE_PATHS]);
+ assert.deepEqual(verifyRawSourceClosure(root,closure,identity),closure);
+ assert.throws(()=>verifyRawSourceClosure(root,{...closure,files:closure.files.map((file,index)=>index===0?{...file,sha256:'sha256:'+'0'.repeat(64)}:file)},identity),/differs/);
+ const entry=await import(pathToFileURL(path.join(root,'cloud-functions/generated/raw/[[default]].ts')).href);assert.equal(typeof entry.onRequest,'function');
+});
+
+test('CLI declared runtime closure excludes unrelated production server packages and retains nested and hoisted dependencies',t=>{
+ const {root,output,temp}=fixture(t);
+ const manifest=JSON.parse(readFileSync(path.join(root,'packages/tiangong-pcr-cli/package.json'),'utf8')) as Record<string,unknown>;
+ write(root,'packages/tiangong-pcr-cli/package.json',{...manifest,pcrRuntimeDependencies:['fixture-runtime']});
+ const lock=JSON.parse(readFileSync(path.join(root,'package-lock.json'),'utf8')) as {packages:Record<string,Record<string,unknown>>};
+ lock.packages['']!['dependencies']={'fixture-runtime':'1.0.0','@edgeone/pages-blob':'0.0.19'};
+ lock.packages['node_modules/fixture-runtime']!['dependencies']={'@fixture/nested':'2.0.0','fixture-hoisted':'3.0.0'};
+ lock.packages['node_modules/@edgeone/pages-blob']={version:'0.0.19',dependencies:{'server-only-child':'1.0.0'}};
+ lock.packages['node_modules/server-only-child']={version:'1.0.0'};
+ lock.packages['node_modules/fixture-hoisted']={version:'3.0.0'};
+ write(root,'package-lock.json',lock);
+ for(const [name,version]of [['@edgeone/pages-blob','0.0.19'],['server-only-child','1.0.0'],['fixture-hoisted','3.0.0']]){
+  write(root,'node_modules/'+name+'/package.json',{name,version});write(root,'node_modules/'+name+'/index.js','export {};\n');
+ }
+ const result=buildOfflineTool({root,output});assert.deepEqual(result.bundled_dependencies,['fixture-runtime']);
+ assert.equal(existsSync(path.join(output,'node_modules/@edgeone/pages-blob')),false);assert.equal(existsSync(path.join(output,'node_modules/server-only-child')),false);
+ assert(existsSync(path.join(output,'node_modules/fixture-runtime/node_modules/@fixture/nested/package.json')));assert(existsSync(path.join(output,'node_modules/fixture-hoisted/package.json')));
+ assert.equal(execFileSync(process.execPath,['--no-strip-types',path.join(output,'packages/tiangong-pcr-cli/bin/tiangong-pcr.js')],{cwd:temp,encoding:'utf8'}).trim(),'typed:{"asset":true}:runtime:nested');
+});
+test('explicit CLI runtime roots fail closed on invalid, duplicate or missing declarations',t=>{
+ const {root,output,temp}=fixture(t),file=path.join(root,'packages/tiangong-pcr-cli/package.json');
+ const manifest=JSON.parse(readFileSync(file,'utf8')) as Record<string,unknown>;
+ for(const roots of ['fixture-runtime',['fixture-runtime','fixture-runtime'],['../escape'],['absent-runtime']]){
+  write(root,'packages/tiangong-pcr-cli/package.json',{...manifest,pcrRuntimeDependencies:roots});
+  assert.throws(()=>buildOfflineTool({root,output}),/runtime dependency roots|Missing locked runtime dependency/);assertRolledBack(temp,output);
+ }
 });

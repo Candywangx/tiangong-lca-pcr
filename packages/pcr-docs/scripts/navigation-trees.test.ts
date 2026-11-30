@@ -36,7 +36,10 @@ async function providerFixture(transport:'legacy'|'inline'='inline'){
  const f=fixture(),root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'provider-request-binding-')));
  const sourceRoot=providerRuntimeSourceRoot(import.meta.url),close=()=>fs.rmSync(root,{recursive:true,force:true});
  try{
-  for(const relative of [...PROVIDER_RUNTIME_PATHS,...NAVIGATION_RUNTIME_PATHS,...INLINE_NAVIGATION_RUNTIME_PATHS]){
+  // The current entry also imports the separately bound CAS HEAD parser; these
+  // navigation-only fixtures never activate its raw branch or supply a Blob store.
+  for(const relative of [...PROVIDER_RUNTIME_PATHS,...NAVIGATION_RUNTIME_PATHS,...INLINE_NAVIGATION_RUNTIME_PATHS,
+   'packages/pcr-docs/lib/raw-head.ts','packages/pcr-docs/lib/raw-manifest.ts']){
    const target=path.join(root,relative);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(sourceRoot,relative),target);
   }
   const binding=path.join(root,'packages/pcr-docs/out/generated/navigation-binding.json');

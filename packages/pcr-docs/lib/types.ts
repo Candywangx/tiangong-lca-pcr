@@ -66,6 +66,7 @@ export type PcrRecord = {
   dataPath: string;
   dataUrl: string;
   dataKey?: string;
+  inspectorTransport?: "source-yaml-v1";
   classificationRefs: Array<{
     system: string;
     version: string;

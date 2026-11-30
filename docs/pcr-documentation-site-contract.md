@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-11-29
-lastReviewedNote: "PCR #208 reviewed original PR #168: 45 scaffold upgrades, additive mappings, preserved Main methods and v4 navigation, bounded lossless inspector transport and current-source adjacent reading groups. Original logical search wires and old route/anchor identities are preserved. Final Main qualification remains required; no scientific approval."
-lastReviewedCommit: fb4a24038bee26a3d13248059cd7c915eb7c6eec
+lastReviewedAt: 2026-11-30
+lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate."
+lastReviewedCommit: c9c935c70a95b9eccda48c3891adee9cbbf0c2c0
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
@@ -669,8 +669,9 @@ Older retained artifacts may contain inline originals under the former
 80 KiB per required-language Markdown file and a separate 16 KiB manifest limit.
 The eligibility encoder and bounded decoder remain compatibility/verification
 helpers. Those thresholds describe retained historical transport, not current
-export eligibility. New generation always stores physical originals under
-`/generated/raw/<sourcePath>` as specified above. Inline eligibility is not a
+export eligibility. Versions before 0.4.15 retain physical originals. Current
+Blob generation preserves the same `/generated/raw/<sourcePath>` URL contract
+through the authenticated route described below. Inline eligibility is not a
 current file-capacity control. The unchanged file-count, per-file, memory/build
 and browser gates still apply.
 
@@ -678,13 +679,17 @@ The internal `.generated/site.json` format retains the versioned
 `downloadTransport` table for compatibility with metadata containing repeated
 inline URLs. Only download `url` values use bounded integer references;
 `parseSiteManifest` restores complete URLs before validating the unchanged site
-DTO. Current physical-only exports leave the table's `urls` array empty. Legacy
+DTO. Current native-URL exports leave the table's `urls` array empty. Legacy
 uncompressed metadata remains readable. Duplicate/invalid tables, out-of-range
 references and conflicting transport fields fail closed. This compatibility
 preserves original bytes, native filenames, complete page content and required
 context; it does not enable inline emission in current generation.
 
 ### Inspector data transport
+
+The exporter can serve a record's inspector from its authenticated manifest and structured YAML originals, including Blob-backed same-origin downloads. It chooses this transport only after verifying both exact source URLs, byte lengths and SHA-256 values and proving that the strict YAML parser restores the complete generated JSON in the original field order. Current records bind their own manifest. Historical records bind their versioned manifest snapshot. Both bind structured.yaml in the same directory. Fully matching records require no duplicate public inspector JSON file.
+
+The inspector loads those two files on demand and checks their bounds and hashes before displaying either result. The source parser follows the existing core types, aliases and nesting limits. The combined raw size and restored record must each fit the existing 25 MB bound. The export verifier independently reconstructs each selected record from the exact repository originals and complete manifest; archive/browser qualification repeats the same byte-bound read path. Records without a matching pair use the existing keyed pack formats, which remain supported alongside legacy single-record payloads.
 
 The field inspector groups complete generated records into versioned JSON packs,
 using positional entries `[key, manifest, structured]`. Each record carries its
@@ -745,7 +750,8 @@ fields, IDs, titles, summaries, source-text scope, order and URLs. Physical read
 pagination does not merge search units or change ranking inputs. Client search
 navigation resolves retained logical URLs to their physical owners before requesting
 RSC assets. Exact middleware aliases retain direct old document requests, queries
-and fragments. No new provider profile or import-closure file is introduced.
+and fragments. This layout policy does not itself introduce a provider profile or
+import-closure file.
 
 `published-chapters.json` contains both prior published routes and retained logical
 reading routes. Its source-bound runtime proof authenticates the complete list.
@@ -861,6 +867,17 @@ From an authorized workspace checkout, update or verify this consumer with
 check proves local integrity, not the private source identity; workspace
 integration additionally compares the selected Git blob.
 
+The PCR adapter preserves the checker's complete artifact traversal for Blob-backed
+raw URLs. It creates a disposable view outside the real export, reuses every static
+file unchanged and supplies only raw paths declared by the canonical authenticated
+manifest. Each original is checked against the repository source and served through
+the same raw handler for byte, MIME, length, noindex, attachment and revalidation
+checks before entering that view. Unknown paths remain missing. The original
+checker still evaluates every sitemap page, link, canonical and SEO rule. The
+report binds the manifest, original counts, real export digest and fixture cleanup;
+the real export is rehashed after the audit. No raw file is copied into a deployment
+or sealed archive. Historical physical-raw artifacts keep the original checker path.
+
 The offline consumption package described in [offline distribution](offline-distribution.md)
 contains English bodies only. This does not change the site exporter: repository mode
 continues to export and verify every declared language through complete core bundles.
@@ -913,6 +930,133 @@ including inline data and wrapper code, against its 5 MB code-package limit.
 Next compilation owns temporary literal slots for the binding, profile and companion.
 Cleanup compares each owned file identity and its null contents and preserves final
 replacements. V4 serving requires its positive capability and qualified companion.
+
+Raw-file storage is independent of the shipped v4 navigation profile. Version
+0.4.15 uses real Makers Blob for repository originals, so the complete static
+export contains no files below `generated/raw/` and does not require the
+unpublished v5 PAGE transport or platform-adapter experiment. Original download
+URLs remain `/generated/raw/<sourcePath>`; source paths, byte lengths, SHA-256,
+HTTP media types and attachment/noindex/nosniff behavior remain bound.
+
+`generated/raw-manifest.json` is canonical UTF-8 JSON with one trailing newline:
+`{schemaVersion:1,identity,files:[[path,bytes,sha256,mediaType],...]}`. Identity is
+exactly the product schema/version/tag/sourceCommit/sourceFingerprint. Full paths
+are strictly sorted and unique, under the safe canonical public-source prefix.
+Only tracked regular repository originals are eligible; aliases, traversal,
+unknown fields, duplicate rows and noncanonical encodings fail closed. The
+ordinary 25 MB file/manifest bounds remain unchanged. Row allocation follows the
+manifest byte bound, without inventing a provider raw-file quota.
+
+The generator independently collects every original download, verifies the full
+inventory and each repository byte, then emits the manifest and derives
+`.generated/raw-binding.json` from those exact bytes. This private compilation
+binding carries schemaVersion, sourceCommit, version, manifest SHA-256 and length;
+it is not another website asset. A private source-authenticated raw HTTP index
+retains legacy validators, byte lengths, media types and immutable release time
+for provider HEAD compatibility. Neither derived metadata file contains raw
+payloads. A missing or mismatched binding/index/manifest fails materialization.
+
+Real Blob objects use `objects/sha256/<hex>` and an immutable manifest selected by
+its verified digest. The separately source-bound Cloud route serves only declared
+paths after authenticating the deployment manifest and original object bytes.
+YAML retains `application/octet-stream`, Markdown
+`text/markdown;charset=utf-8` and JSON `application/json`. GET/HEAD, validators,
+ranges and conditional responses retain their verified HTTP behavior. Mutable
+latest downloads and undeclared Blob objects cannot substitute for source-bound
+release evidence. Existing immutable products remain readable and are never
+rewritten; rollback reuses retained manifests and objects.
+
+Content-preserving CI compares complete source-specific generation downloads,
+repository originals, archives and the offline library. Local browser/consumer
+qualification uses an explicitly supplied external in-memory store through the
+same production handler, never raw copies in the export or a fake production
+backend. Actual Makers Blob uploads/readbacks, current-source Preview and complete
+browser qualification remain required before publication. Offline CLI/library
+content and all scientific/translation states are unchanged.
+
+### Single-host last-mile representation kernel
+
+`lib/raw-last-mile.ts` is an optional framework-free native HTTP kernel for exactly
+`https://pcr.tiangong.earth/generated/raw/classifications/indexes/cpc-3.0-coverage.json`.
+It is source-controlled but does not install a route, change DNS, move the stable
+pointer, replace the Makers Cloud handler, or require a second public hostname.
+The existing v4 navigation and all other website/download paths remain separate.
+
+The optional [Worker preparation runbook](raw-last-mile-worker.md) describes the
+closed bundle, explicit proxy approval, exact route, TLS constraints and rollback.
+At most current/candidate pins are permitted during preparing cutover; a final
+candidate-only Worker must be requalified before stable promotion.
+
+The caller supplies a trusted release-derived binding with the source commit,
+exact original length/SHA-256, original MD5 HTTP ETag and canonical Last-Modified.
+For a CAS release the selected immutable manifest digest is retained as provenance;
+its exact source row must have been authenticated before producing this binding.
+A manifest hash, validator or length claimed by an unverified origin response or
+client is not a trusted binding. No original bytes, derivative bytes or credentials
+are embedded in the kernel or its binding.
+
+Every matching GET and HEAD performs a complete identity GET of that same canonical
+URL through an explicitly supplied, request-captured native **origin-pull** transport.
+Client query, Authorization, Cookie, Range and conditional headers are not forwarded.
+Only HTTP 200 with the expected JSON media type, no nonidentity Content-Encoding,
+bounded exact bytes and the bound SHA-256 can supply a representation. Redirects,
+auth failures, truncated/oversized data, unavailable origins and changed content
+fail closed with 503/no-store; even a matching If-None-Match cannot bypass this read.
+The internal origin-hop marker grants no authorization and stops mistaken
+application re-dispatch rather than allowing an unbounded recursive request chain.
+
+The kernel serves identity data, including when an ordinary browser advertises
+Brotli/Gzip. If identity is explicitly forbidden it returns 406. Complete and
+single-range responses use the actual verified bytes, never zero-filled bodies or
+compressed placeholders. Logical HEAD carries the same real full representation
+internally; native HTTP egress must send zero body bytes with correct representation
+length and validators. HEAD ignores Range. GET retains four-byte/suffix/unsatisfiable
+ranges, If-Range and ETag/modified-since precedence. Unsupported multipart ranges
+retain the existing full-body behavior. Output metadata retains application/json,
+attachment, noindex/nosniff, original validators, freshness and no-transform.
+Programmatic/sealed raw-download HEAD contracts are not changed.
+
+`raw-last-mile-edgeone.ts` is solely for a **zone-level** EdgeOne Function whose
+native same-host fetch is documented to reach node cache/origin.
+`raw-last-mile-cloudflare.ts` is solely for a Worker **Route** in front of the
+existing DNS-defined Makers origin; it uses fixed bytes and manual response encoding.
+Neither wrapper permits an implicit global/default fetch. Makers middleware hooks,
+Worker Custom Domain self-fetch and an assumed Makers Cloud Function re-entry are
+not interchangeable transports. The no-recursion guarantee depends on selecting
+and proving the documented origin-pull execution context; the hop marker makes a
+wrong context fail closed rather than prove that context correct.
+
+Cold behavior is deliberate: there is no kernel body cache, and HEAD/304 still
+retrieve and hash the complete approximately 3 MB original. Local same-socket TLS
+proofs on the actual 0.4.14 and current source originals verify full nonplaceholder
+HEAD internals, zero HEAD wire bytes, exact following GET, four-byte ranges and
+failures. They do not establish provider routing, CPU limits or downstream header
+behavior. Before stable promotion the exact compiled target, cold origin behavior,
+normal Accept-Encoding, GET/HEAD/range/conditional/auth negatives and same-socket
+framing must pass on the authorized production path. Provider permission failures
+and unsupported compression controls remain negative evidence, never a waiver.
+
+Rollback removes only the reviewed exact-path trigger/route and restores its
+recorded prior state. If proxy/TLS settings were separately authorized, their
+original state requires its own verified restoration. Removing the kernel does
+not authorize a broader exception to the publication contract. The former
+unconditional equality hold is superseded only by the exact user-authorized
+direct-EdgeOne case below; every other mismatch remains a failure. These source modules perform no provider
+configuration or rollback mutations themselves.
+
+For current direct-EdgeOne publication, the user explicitly changed the original
+strict equality principle on 2026-11-30. Only the exact canonical CPC JSON URL
+`https://pcr.tiangong.earth/generated/raw/classifications/indexes/cpc-3.0-coverage.json`
+may have a bodyless, successful HEAD declare negotiated br/gzip while the following
+same-connection GET is identity with exact source size and SHA. The original type,
+MD5 ETag, download/security/cache headers, exact identity HEAD length, real encoded
+GET decoding/hash and identity Range remain required. A coded HEAD may omit its
+length; any declared length is its own bounded representation metadata, not an
+identity-body measurement. Publication records this accepted difference explicitly.
+The exception never applies to another path, origin, unnegotiated coding, other
+GET coding mismatch or navigation. The owning executable boundary and full scope
+are in [offline distribution](offline-distribution.md). Cloudflare proxying is
+rejected; neither proxy approval nor vendor repair blocks this accepted case.
 
 Navigation subrequests use serialized same-origin URLs and request identity encoding. The bounded reader accepts provider string, ArrayBuffer and ArrayBufferView chunks, counts UTF-8 bytes, preserves a split high surrogate across string chunks, and respects binary view offsets. Empty chunks retain pending text state. Unknown chunk types, byte-budget overflow, truncation and source/hash mismatches fail the request. Production acceptance verifies the original navigation URLs against the sealed response bytes.
 

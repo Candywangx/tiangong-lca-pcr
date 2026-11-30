@@ -1,4 +1,7 @@
 import {decodeBrotliSearchPack} from "./search-brotli.ts";
+import {requiresRawManifest,rawManifestBytes}from'../lib/raw-manifest.ts';
+import {createRawManifest,createRawBinding}from'./raw-manifest-export.ts';
+import {writeRawHttpIndex}from'./raw-http-export.ts';
 import {createProviderRuntime} from './provider-runtime.ts';
 import {serializeSiteMetadata} from "../lib/site-wire.ts";
 import {unknownField,errorMessage} from "../../pcr-core/src/types.ts";
@@ -79,6 +82,7 @@ ensureSourceHistory(root);
 const productIdentity = fs.existsSync(path.join(root, "product-release.json"))
   ? readProductIdentity(root, { requireClean: false })
   : null;
+const rawBlob=productIdentity!==null&&requiresRawManifest(productIdentity.version);
 const commit = git("rev-parse", "HEAD"),
   sourceDate = git(
     "log",
@@ -212,7 +216,7 @@ function download(relative: string, bytes: Uint8Array) {
   // A physical original is stored once instead of repeating base64 in each
   // reading page and its Next navigation payloads. Every source remains bound.
   const url = "/generated/raw/" + relative;
-  write("public/raw/" + relative, bytes);
+  if(!rawBlob)write("public/raw/" + relative, bytes);
   const item = {
     name: path.posix.basename(relative),
     url,
@@ -525,6 +529,7 @@ async function generate() {
       tracked,
       pcrs,
       ...(providerProof?.schemaVersion === 4 ? {readingAliases: providerProof.routes} : {}),
+      ...(rawBlob?{rawBlob:true}:{}),
       onEntry(number, entry) {
         for (const binding of entry.sourceBindings) {
           const prior = sourceFiles.get(binding.relative);
@@ -966,7 +971,7 @@ async function generate() {
   manifest.counts.languages = codes.length;
   report.metrics = { ...manifest.counts, generationMs: Date.now() - started };
   report.summaries = { ...summaries, limit: SUMMARY_LIMIT };
-  const recordDataPacking = writeRecordDataPacks(stage, [...manifest.records, ...manifest.historicalRecords]);
+  const recordDataPacking = writeRecordDataPacks(stage, [...manifest.records, ...manifest.historicalRecords],rawBlob?{sourceRoot:root}:{});
   json("record-data-packing.json", recordDataPacking);
   console.log(JSON.stringify({event: "record-data-packing", ...recordDataPacking}));
   write("site.json", serializeSiteMetadata(manifest));
@@ -985,6 +990,13 @@ async function generate() {
       : {}),
   });
   if (productIdentity) json("public/product-release.json", productIdentity);
+  if(rawBlob&&productIdentity){
+    const rawManifest=createRawManifest(root,productIdentity,report.downloads),bytes=rawManifestBytes(rawManifest);
+    write('public/raw-manifest.json',bytes);
+    write('raw-binding.json',JSON.stringify(createRawBinding(rawManifest,bytes))+'\n');
+    writeRawHttpIndex(root,rawManifest,{outputDirectory:stage});
+    if(fs.existsSync(path.join(stage,'public/raw')))throw new Error('Blob export must not contain physical raw files');
+  }
   const providerRuntime = createProviderRuntime(root, commit);
   if (JSON.stringify(providerRuntime) !== JSON.stringify(providerProof)) throw new Error("Provider source changed during generation.");
   if (providerRuntime) json("public/provider-runtime.json", providerRuntime);

@@ -71,6 +71,8 @@ const parse = (bytes: Uint8Array): unknown => {
 };
 
 export function createProductionPublisherIO({ env, root, toolchain, fetcher = nativePublisherFetch, run = spawnSync, platform = process.platform }: ProductionIOOptions): ProductionPublisherIO {
+  const childEnv = {...env};
+  delete childEnv.PCR_EDGEONE_BLOB_API_TOKEN;
   const token = env.GH_TOKEN || env.GITHUB_TOKEN, temporary: string[] = [], assetCache = new Map<number, ReleaseAsset[]>();
   const budgetMs = env.PCR_PRODUCT_PUBLISH_BUDGET_MS === undefined ? 45 * 60_000 : Number(env.PCR_PRODUCT_PUBLISH_BUDGET_MS);
   if (!Number.isSafeInteger(budgetMs) || budgetMs < 1000 || budgetMs > 2 * 60 * 60_000) fail("PCR_PRODUCT_CONFIG_INVALID", "Invalid bounded publisher execution budget.");
@@ -117,12 +119,12 @@ export function createProductionPublisherIO({ env, root, toolchain, fetcher = na
     fail("PCR_PRODUCT_DOWNLOAD_INVALID", "Release download has too many redirects.");
   };
   const npm = (args: string[], cwd: string, maxBuffer = 4 * 1024 * 1024) => {
-    const result = run("npm", args, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: timeout(600_000), maxBuffer });
+    const result = run("npm", args, { cwd, env:childEnv, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: timeout(600_000), maxBuffer });
     if (result.error || result.status !== 0) fail("PCR_PRODUCT_NPM_COMMAND_UNCERTAIN", "npm operation failed or its outcome is uncertain.", true);
     return result.stdout.trim();
   };
   const localNode = (args: string[], cwd: string) => {
-    const result = run(process.execPath, args, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: timeout(120_000), maxBuffer: 2 * 1024 * 1024 });
+    const result = run(process.execPath, args, { cwd, env:childEnv, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: timeout(120_000), maxBuffer: 2 * 1024 * 1024 });
     if (result.error || result.status !== 0) fail("PCR_PRODUCT_OFFLINE_PAIR_INVALID", "Installed offline product smoke verification failed.");
     return result.stdout.trim();
   };
@@ -291,6 +293,32 @@ export function createProductionPublisherIO({ env, root, toolchain, fetcher = na
     },
     async publishNpm(receipt, directory, tag) { npm(["publish", path.join(directory, receipt.filename), "--access", "public", "--provenance", "--ignore-scripts", "--tag", tag, "--registry", registry], root); },
     async promoteLatest(receipt) { npm(["dist-tag", "add", `${receipt.name}@${receipt.version}`, "latest", "--registry", registry], root); },
+    async rawManifestAsset(directory,manifest){
+      const {qualifiedRawAsset}=await import('./product-raw-blob.ts');
+      return qualifiedRawAsset(directory,manifest);
+    },
+    async firstRawBootstrap(release,bytes,manifest,productHash,runId,attempt){
+      const authority=env.PCR_RAW_FIRST_RELEASE_AUTHORITY;
+      if(!authority||manifest.identity.tag!=='v0.4.15'||!authority.startsWith(manifest.identity.sourceCommit+':'))return null;
+      const live=await this.getLiveIdentity();
+      if(live?.state!=='product')fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","Cannot establish the previous stable release");
+      const prior=assertProductIdentity(live.identity);
+      if(prior.sourceCommit===manifest.identity.sourceCommit)return null;
+      if(prior.version!=='0.4.14'||prior.sourceCommit!=='d2845bab63df2f590fc6cc46947138db71998b0e')
+        fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","First use requires the known previous public release");
+      const {verifyRawBootstrap}=await import('./product-raw-bootstrap.ts');
+      for(let n=0;n<100;n++){
+        const proof=(await this.listAssets(release)).find(a=>a.name===`raw-bootstrap-${runId}-${attempt}.json`);
+        if(proof)return verifyRawBootstrap(await this.readAsset(proof,4096),authority,manifest.identity,bytes,productHash,runId,attempt);
+        if(n<99)await this.pause(20_000);
+      }
+      return fail("PCR_PRODUCT_RAW_BOOTSTRAP_PENDING","Verified primary-project bootstrap proof is pending",true);
+    },
+    async stageRawDownloads(bytes,manifest){
+      const {actionsOriginClient,stageOriginDownloads}=await import('./product-raw-origin-client.ts');
+      const {readCanonicalRawSource}=await import('../../packages/pcr-docs/scripts/raw-manifest-export.ts');
+      return stageOriginDownloads(bytes,manifest.identity,url=>readCanonicalRawSource(root,url),actionsOriginClient(env));
+    },
     async verifyOfflinePair(directory, manifest) {
       const work = mkdtempSync(path.join(tmpdir(), "pcr-product-install-")); temporary.push(work);
       const receipts = Object.values(manifest.packages);
@@ -357,8 +385,15 @@ export function createProductionPublisherIO({ env, root, toolchain, fetcher = na
       if (response.status < 200 || response.status >= 300) fail("PCR_PRODUCT_WEB_TRIGGER_UNCERTAIN", "Explicit deployment retry was not accepted.", true);
       return { accepted: true }; // The provider documents no deployment-ID response schema.
     },
-    verifyWeb: (manifest, { timeoutMs = 120_000 } = {}) => verifyLiveWebsite({ origin: manifest.web.origin, identity: manifest.identity,
-      counts: manifest.web.probes.counts, probes: manifest.web.probes, fetcher, timeoutMs: timeout(Math.min(120_000, timeoutMs)) }),
+    async verifyWeb(manifest,{timeoutMs=120_000}={}){
+      const options={origin:manifest.web.origin,identity:manifest.identity,counts:manifest.web.probes.counts,probes:manifest.web.probes,
+        fetcher,timeoutMs:timeout(Math.min(120_000,timeoutMs))};
+      const web=await verifyLiveWebsite(options);
+      if(!manifest.web.probes.rawManifest)return web;
+      const {verifyProductionRawWire}=await import('./product-raw-wire.ts');
+      const rawWire=await verifyProductionRawWire(manifest,timeout(Math.min(120_000,timeoutMs)));
+      return {...web,rawWire};
+    },
     pause: milliseconds => new Promise<void>((resolve, reject) => { let bounded: number; try { bounded = timeout(milliseconds); } catch (error) { reject(error); return; }
       setTimeout(() => bounded < milliseconds ? reject(Object.assign(new Error("budget"), { code: "PCR_PRODUCT_BUDGET_EXHAUSTED" })) : resolve(), bounded); }),
     async cleanup() { for (const work of temporary) rmSync(work, { recursive: true, force: true }); },

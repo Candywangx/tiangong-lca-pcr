@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-11-28
-lastReviewedCommit: 9634301dab395894cf4bb3c36a2455eaf232f576
-lastReviewedNote: "PCR #205 reviewed candidate 0.4.14, source-bound v4 inline navigation, exhaustive original-row equivalence, owned compilation slots and coordinated package mirrors."
+lastReviewedAt: 2026-11-30
+lastReviewedCommit: c9c935c70a95b9eccda48c3891adee9cbbf0c2c0
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate."
 title: Offline PCR distribution contract
 docType: contract
 scope: repo
@@ -143,6 +143,13 @@ npm run offline:library -- --output dist/tiangong-pcr-library --version 0.4.6
 npm pack ./dist/tiangong-pcr --pack-destination dist --ignore-scripts
 npm pack ./dist/tiangong-pcr-library --pack-destination dist --ignore-scripts
 ```
+
+The private CLI source manifest declares `pcrRuntimeDependencies` as dependency
+names. The tool builder resolves those roots and their nested or hoisted runtime
+closure from the root lockfile, preserving its exact versions. Production-only
+server dependencies, including the Blob SDK, stay outside the offline tool. Older
+source manifests without that declaration retain their original root-based
+packaging behavior.
 
 Run `npm pack` using the canonical build path printed by the builder (avoid a symlink
 alias for its directory: npm may omit bundled dependencies when packing through one).
@@ -338,6 +345,95 @@ captures the complete companion under the ordinary static-data file bound. Seali
 tree verification and provider materialization check its canonical serialization,
 source/original-binding identity and exhaustive decoded equivalence before handoff.
 The provider profile binds its bytes/hash and source-owned runtime closure.
+
+### Raw downloads in Makers Blob
+
+Starting with 0.4.15, the website export and deployment archive contain zero
+physical files below `generated/raw/`. The sealed `generated/raw-manifest.json`
+binds each original download URL to its exact bytes, SHA-256 and HTTP media type.
+It includes the product identity and covers both current and historical records.
+Git retains the canonical originals. The published npm packages retain their
+offline content and resolution behavior.
+
+The serialized publisher stages the ledger in the production project's
+`pcr-raw-v1` Makers Blob store before publishing npm candidates or advancing
+`release/production`. It reads the authenticated manifest from the sealed archive
+and compares every listed source file with the checked-out release. It groups
+identical hashes, strongly reads each `objects/sha256/<digest>` key, writes only
+missing bytes and strongly verifies each write. A retry first reads the key
+again, including after an ambiguous write result. An existing object with
+different bytes stops publication. The publisher writes and verifies the
+`manifests/sha256/<digest>` entry only after all referenced objects pass.
+A release receipt records the manifest digest, number of paths, unique objects,
+uploads and reuses. The SDK's `onlyIfNew` option does not enforce exclusivity.
+The existing serialized release workflow owns production writes.
+
+The source-bound Cloud Function receives an immutable manifest descriptor during
+materialization. On a cold read it downloads the manifest using its project
+credentials and verifies the digest and product identity. It serves GET and HEAD
+for declared URLs with the original file media type, attachment, noindex,
+nosniff and revalidation headers. ETags identify the unmodified source bytes.
+The raw JSON coverage index uses `no-transform` to request an uncompressed
+representation, but Makers can still transform its downstream HEAD declaration.
+The user accepted one direct-EdgeOne limitation on 2026-11-30: only the exact
+`https://pcr.tiangong.earth/generated/raw/classifications/indexes/cpc-3.0-coverage.json`
+URL may report negotiated `br`/`gzip` on a bodyless HEAD while the following
+same-connection GET is identity and its complete original length/SHA match the
+sealed release. Unknown codings, a coding not accepted by that actual request,
+another origin/path, a coded GET with different HEAD coding, or an identity
+request do not receive this exception. Default/browser, Brotli, Gzip and identity
+requests all remain part of the real publication wire check.
+
+HEAD status, body suppression, original MIME/MD5 ETag, attachment/noindex/nosniff
+and revalidation headers remain required. Identity HEAD must declare the exact
+original size. For the accepted coded HEAD, Content-Length may be absent (the
+observed Makers response); any supplied positive, bounded length describes its
+advertised coded representation and is not compared with identity GET bytes.
+The receipt names it `headDeclaredEncodedBytes`, never a verified compressed-body
+measurement, and explicitly records `acceptedHeadCodingDifference`. Every GET
+still verifies its actual wire length and fully decoded original SHA; identity
+Range retains exact status, offsets and original bytes. The stable-promotion
+boundary revalidates all four structured rows, the exact origin/path, source,
+original digest/size and each row's negotiated scope. A generic waiver or four
+unstructured success markers cannot pass. Other raw paths, navigation, source
+integrity, offline consumption and publication ordering remain unchanged.
+Cloudflare proxying was rejected and vendor repair is not a release prerequisite
+for this accepted limitation; this does not authorize any other mismatch.
+Old deployments keep their own descriptors, and objects and manifests from
+earlier releases remain available for rollback. Object deletion is outside the
+release workflow.
+
+GitHub calls the project-local writer on the existing `pcr.tiangong.earth` host
+with a short-lived OIDC token. The Cloud Function uses the production project's
+runtime credential. It verifies the GitHub signature, issuer, audience, immutable
+repository and owner IDs, `npm-release` environment, unified product tag, exact
+source SHA and protected publication workflow.
+
+Before staging, the job seals `release.json`, `build-proof.json`, the qualified
+artifacts and `raw-manifest.json` in the preparing GitHub Release. The authenticated
+origin independently binds the three metadata assets to the claimed tag and source.
+It fetches missing originals only from the corresponding public Git commit. Fresh
+batch receipts bind the original hashes to one Actions run and attempt. The manifest
+can be activated only after every batch has been strongly verified. An interrupted
+run can reuse existing immutable content. Candidate npm publication, the website
+pointer and stable channels remain behind the origin verification gate. Earlier
+deployments keep their own immutable manifest references.
+
+The same-host publisher is available at `/api/raw-publish`.
+The first 0.4.15 release can initialize the existing project before its writer
+route is publicly deployed. Its operator stages the original sealed manifest
+through an authenticated project-linked runtime and signs the verified receipt
+locally. The protected environment variable `PCR_RAW_FIRST_RELEASE_AUTHORITY`
+binds the one-use public key to the exact new commit. The preparing release's
+`raw-bootstrap-<run>-<attempt>.json` must bind the qualified product bytes, complete
+object inventory, project, store, source and a verification time within six hours.
+This continuation accepts only the known preceding public 0.4.14 source. After
+deployment the actual same-host OIDC writer re-verifies all bytes and the
+manifest before either stable channel advances. Retire the local private key and
+protected public-key variable after the first stable release.
+Blob operations, transfer
+and function invocations are metered separately. [Makers Blob](https://pages.edgeone.ai/document/blob-storage)
+and [plan limits](https://pages.edgeone.ai/document/billing-plan-comparison) describe these charges.
 
 ### Product identity and immutable artifacts
 
@@ -621,3 +717,39 @@ acceptance. Both require an expected source commit and a new external report
 directory; neither builds, repacks or publishes. Reports preserve failures and
 owned-scratch cleanup. Registry bytes, npm latest and actual EdgeOne responses
 still require post-publication verification.
+
+From 0.4.15, the website archive contains the authenticated
+`generated/raw-manifest.json` and zero files under `generated/raw/`. Its sealed
+probe binds exact canonical manifest bytes and the complete original-path,
+byte-length, SHA-256 and media-type inventory to the product identity. Sealing
+checks that inventory against the same source snapshot and generation download
+report. In split CI jobs, `product:build` instead receives the explicit
+`--web-build-handoff <plan-directory> <artifact-directory>` input. It verifies
+the original source/run/attempt/qualification binding, complete measured build
+receipt and exact archive/materialized tree. That receipt's `sourceDownloads`
+must equal the canonical manifest cardinality; the tree binds every original
+path and descriptor before the consumer independently rereads all repository
+bytes. Sealing copies the original authenticated gzip archive byte for byte;
+recompression would change platform-dependent header bytes even for an identical
+tree. A bare manifest cannot replace this complete producer evidence. No
+consumer depends on, copies or fabricates the producer's private `.generated`
+directory. Original non-CAS releases retain their previous path.
+Sealed import also compares available original bytes independently with
+the English SQLite package. Chinese and historical source verification remains
+required even where that English snapshot has no corresponding file.
+
+The separate raw-function source proof binds its entrypoint, route/manifest
+modules and root dependency manifests. The dependency-free importer checks that
+closure, then atomically writes only the authenticated manifest pointer to
+`packages/pcr-docs/.generated/raw-binding.json` before platform compilation.
+Original files are never copied into the deployment to satisfy qualification.
+
+CAS browser qualification uses `--source-root <same-source checkout>` to construct
+an explicit external in-memory test store from authenticated canonical source
+bytes. It uses the same production raw-download handler and exercises normal
+current and available historical reading, field
+inspection and original downloads against the extracted sealed website while
+preserving its unchanged tree. This test store is qualification infrastructure;
+actual Cloud Function/Blob acceptance remains a distinct native/live gate.
+Historical released archives keep their original static/inline download paths,
+and offline npm/SQLite consumers remain self-contained.

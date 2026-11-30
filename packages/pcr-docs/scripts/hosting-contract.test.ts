@@ -28,7 +28,7 @@ test("inline artifact exception validates bytes and cannot waive physical downlo
 
   for (const changed of [{...inline,name:'pcr.de-DE.md'},{...inline,bytes:0},{...inline,sha256:'sha256:'+'0'.repeat(64)},{...inline,url:'data:text/html;base64,PGgxPng8L2gxPg=='}])
     assert.throws(() => verifyHostingContract(config, [changed]));
-  assert.throws(() => verifyHostingContract({...config,headers:config.headers.filter(rule => rule.source !== "/generated/raw/*")}, [...downloads,inline]), /Raw artifact (?:noindex|attachment)/u);
+  assert.throws(() => verifyHostingContract({...config,headers:config.headers.filter(rule => !rule.source.startsWith("/generated/raw/"))}, [...downloads,inline]), /Raw (?:artifact (?:noindex|attachment)|JSON)/u);
 });
 test("production headers cover nested raw sources and executable Worker modules", () => {
   assert.equal(
@@ -49,7 +49,7 @@ test("product build Node pin cannot replace the provider's qualified preinstalle
 test("moved download rules, missing module or guide MIME and redirect drift fail the gate", () => {
   for (const mutation of ["raw", "mime", "guide", "redirect", "output"]) {
     const broken = structuredClone(config);
-    if (mutation === "raw") broken.headers.find(rule => rule.source === "/generated/raw/*")!.source = "/downloads/*";
+    if (mutation === "raw") broken.headers.find(rule => rule.source === "/generated/raw/*.yaml")!.source = "/downloads/*";
     if (mutation === "mime" || mutation === "guide") {
       const rule = broken.headers.find(rule => rule.source === (mutation === "mime" ? "/generated/*.mjs" : "/getting-started*.md"))!;
       rule.headers = rule.headers.filter(

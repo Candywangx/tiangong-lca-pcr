@@ -22,8 +22,8 @@ checkPaths:
   - builder/**
   - classifications/**
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: 54ee11079da76071cc27e3481bd6b292d08b9a3b
-lastReviewedNote: "PCR #208 reviewed original PR #168: 45 scaffold upgrades, additive mappings, preserved Main methods and v4 navigation, bounded lossless inspector transport and current-source adjacent reading groups. Original logical search wires and old route/anchor identities are preserved. Final Main qualification remains required; no scientific approval."
+lastReviewedCommit: d86f65712009d646d8a17f075143efd9c51d2df3
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate."
 ---
 
 # Classification Policy

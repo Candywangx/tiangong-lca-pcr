@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import type {InspectorSources} from '../lib/inspector-sources.ts';
 import { decodeRecordData, type Json } from '../lib/record-data.ts';
 
 type Labels = {
@@ -91,7 +92,7 @@ function Section({ id, name, value }: { id: string; name: string; value: Json })
   );
 }
 
-export function DataInspector({ dataUrl, dataKey, labels }: { dataUrl: string; dataKey?: string | undefined; labels: Labels }) {
+export function DataInspector({ dataUrl, dataKey, sources, labels }: { dataUrl: string; dataKey?: string | undefined; sources?: InspectorSources | undefined; labels: Labels }) {
   const [state, setState] = useState<
     | { kind: 'idle' }
     | { kind: 'loading' }
@@ -102,10 +103,14 @@ export function DataInspector({ dataUrl, dataKey, labels }: { dataUrl: string; d
   const load = useCallback(
     (signal?: AbortSignal) => {
       setState({ kind: 'loading' });
-      fetch(dataUrl, { signal })
-        .then(async (response) => {
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const payload = decodeRecordData(await response.json(), dataKey);
+      const reading = sources && dataKey
+        ? import('../lib/source-inspector-data.ts').then(({ loadInspectorSources }) => loadInspectorSources(dataKey, sources, window.location.origin, signal))
+        : fetch(dataUrl, { signal }).then(async response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return decodeRecordData(await response.json(), dataKey);
+          });
+      reading
+        .then(payload => {
           if (signal?.aborted) return;
           setState({
             kind: 'ready',
@@ -118,11 +123,11 @@ export function DataInspector({ dataUrl, dataKey, labels }: { dataUrl: string; d
           setState({ kind: 'error' });
         });
     },
-    [dataUrl, dataKey],
+    [dataUrl, dataKey, sources],
   );
 
   return (
-    <section className="pcr-inspector" data-record-key={dataKey} aria-labelledby="pcr-inspector-heading">
+    <section className="pcr-inspector" data-record-key={dataKey} data-inspector-transport={sources ? 'source-yaml-v1' : undefined} aria-labelledby="pcr-inspector-heading">
       <h2 id="pcr-inspector-heading" className="pcr-section-title">
         {labels.title}
       </h2>

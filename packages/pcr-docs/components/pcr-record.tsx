@@ -1,3 +1,4 @@
+import { boundInspectorSources } from '../lib/inspector-sources.ts';
 import { StructuredSummary } from "@/components/structured-summary";
 import { DataInspector } from "@/components/data-inspector";
 import { DocumentBody } from "@/components/document-body";
@@ -491,7 +492,7 @@ export function PcrRecordPage({
           }}
         />
         <StructuredSummary record={record} page={page} />
-        <DataInspector key={record.dataPath} dataUrl={record.dataUrl} dataKey={record.dataKey} labels={text.inspector} />
+        <DataInspector key={record.dataPath} dataUrl={record.dataUrl} dataKey={record.dataKey} sources={boundInspectorSources(record)} labels={text.inspector} />
         <section className="pcr-related-guidance" aria-labelledby="pcr-related-guidance-heading">
           <h2 id="pcr-related-guidance-heading" className="pcr-section-title">
             {guidance.heading}

@@ -22,8 +22,8 @@ checkPaths:
   - scripts/engineering/**
   - .github/workflows/**
 lastReviewedAt: 2026-11-29
-lastReviewedCommit: e81d6da02e402832f659ae8e86723ec0ace4ccb4
-lastReviewedNote: "PCR #207 reviewed the Playwright 1.65.1 exact runtime preflight, version receipt and matching three-engine qualification."
+lastReviewedCommit: 72faa95074b0f3e2cdd4256af806c60cffeb4262
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -240,6 +240,15 @@ Formal sealed artifact and live publication evidence remain separate.
 
 ## CI qualification lanes
 
+Coverage capture writes complete transaction files outside `captures/`, then
+atomically and exclusively publishes their hard links as canonical JSON records.
+A terminated child may leave a retained `capture-transactions/*.pending` fragment;
+that diagnostic is never a measurement input and grants no coverage credit.
+Malformed canonical captures and missing authenticated execution proofs still
+fail closed. The inspector session remains active through native V8 flushing;
+publication changes do not disconnect it or alter coverage thresholds.
+
+
 `.github/workflows/validate.yml` freezes an exact-source CI decision with
 `scripts/engineering/ci-plan.ts`. The stable `validate` job is the aggregate gate:
 `scripts/engineering/ci-gate.ts` requires every job selected by that decision to
@@ -247,6 +256,14 @@ succeed and rejects unexpected skips, missing jobs and failed jobs. This include
 both `web-build` and `documentation` in full and data lanes; transfer or sealing
 failure cannot be hidden behind a successful web render. Local
 `npm run validate`, `npm test` and `all`/`root` remain complete entrypoints.
+
+The documentation worker packages a verified outside-root web artifact from a
+fresh checkout, not from producer-private generation directories. Its explicit
+`--web-build-handoff` input binds the source, invocation, complete successful
+build/tree and raw download cardinality before sealing checks every source byte.
+The qualified original archive is copied, not recompressed on the consumer host.
+Missing, changed or foreign producer evidence fails closed; legacy non-CAS and
+ordinary same-checkout generation-report verification remain supported.
 
 The full test-shard jobs, web build and documentation sealing each have a
 120-minute GitHub Actions job timeout. This limit applies independently to each job; dependency
@@ -382,6 +399,18 @@ then verify the index, selected block and response bytes. Cold block decoding is
 bounded to 32 rows and 1,000,000 combined decoded path/body bytes. The companion is
 an export derivative, and official function-size measurements include its compiled
 literal data together with runtime and wrapper code.
+
+Raw Blob delivery is a separate source-bound contract from navigation v4. The
+pure raw-manifest parser validates canonical JSON bytes, exact product identity,
+sorted safe paths, byte bounds, SHA-256 and existing media types. Node preparation
+checks the complete generation download inventory and tracked regular originals
+without recreating a raw output tree. Private raw binding and HTTP metadata are
+derived during the atomic generation stage. Tests cover current/historical and
+serial/worker equivalence, complete cardinality, source substitution, canonical
+encoding, unsafe paths and independently installed consumers. Production routes
+must use the real pinned Makers SDK; explicit in-memory stores are test-only.
+The unpublished v5 Brotli PAGE/conditional-module experiment is not part of this
+release; ordinary and compiled engineering entry points retain shipped v4 paths.
 
 ## YAML boundary
 

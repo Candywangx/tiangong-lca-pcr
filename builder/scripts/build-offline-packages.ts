@@ -44,10 +44,21 @@ function dependencies(value: unknown, label: string): Dependencies {
   return result;
 }
 
-function lockedPackages(value: unknown): { dependencies: Dependencies; packages: LockedPackage[] } {
+function lockedPackages(value: unknown, declaredRoots: unknown): { dependencies: Dependencies; packages: LockedPackage[] } {
   const entries = object(object(value, "lockfile").packages, "lockfile packages");
-  const runtimeDependencies = dependencies(object(entries[""], "lockfile root").dependencies, "root dependencies");
-  const packages: LockedPackage[] = [];
+  const rootDependencies = dependencies(object(entries[""], "lockfile root").dependencies, "root dependencies");
+  // Root production dependencies can also belong to server-only applications.
+  // Older source manifests retain their existing root-based packaging contract.
+  const roots = declaredRoots === undefined ? Object.keys(rootDependencies) : declaredRoots;
+  if (!Array.isArray(roots) || !roots.every((name: unknown): name is string => typeof name === "string" && PACKAGE_NAME.test(name))
+    || new Set(roots).size !== roots.length) throw new Error("Invalid CLI runtime dependency roots.");
+  const runtimeDependencies: Dependencies = {};
+  for (const name of roots) {
+    const version = rootDependencies[name];
+    if (!Object.hasOwn(rootDependencies, name) || typeof version !== "string") throw new Error(`Missing locked runtime dependency: ${name}`);
+    Object.defineProperty(runtimeDependencies, name, {value: version, enumerable: true});
+  }
+  const nodes = new Map<string, {locked: LockedPackage; entry: JsonObject}>();
   for (const [relative, value] of Object.entries(entries)) {
     if (relative.includes("\\") || path.posix.isAbsolute(relative) || (relative !== "" &&
       relative.split("/").some(part => part === "" || part === "." || part === ".."))) throw new Error(`Invalid lockfile dependency path: ${relative}`);
@@ -61,11 +72,43 @@ function lockedPackages(value: unknown): { dependencies: Dependencies; packages:
     if (typeof entry.version !== "string" || !SEMVER.test(entry.version)) throw new Error(`Invalid lockfile package version: ${relative}`);
     if (entry.dependencies !== undefined) dependencies(entry.dependencies, `dependencies of ${relative}`);
     if (entry.optionalDependencies !== undefined) dependencies(entry.optionalDependencies, `optional dependencies of ${relative}`);
-    packages.push({ relative, version: entry.version });
+    if (entry.peerDependencies !== undefined) dependencies(entry.peerDependencies, `peer dependencies of ${relative}`);
+    nodes.set(relative, {locked: { relative, version: entry.version }, entry});
   }
-  for (const name of Object.keys(runtimeDependencies)) {
-    if (!packages.some(entry => entry.relative === `node_modules/${name}`)) throw new Error(`Missing locked runtime dependency: ${name}`);
+  const selected = new Set<string>();
+  const queue = roots.map(name => `node_modules/${name}`);
+  const resolveDependency = (owner: string, name: string): string | undefined => {
+    for (let cursor = owner; cursor;) {
+      const candidate = cursor + "/node_modules/" + name;
+      if (nodes.has(candidate)) return candidate;
+      const split = cursor.lastIndexOf("/node_modules/");
+      cursor = split < 0 ? "" : cursor.slice(0, split);
+    }
+    const hoisted = "node_modules/" + name;
+    return nodes.has(hoisted) ? hoisted : undefined;
+  };
+  for (let index = 0; index < queue.length; index++) {
+    const relative = queue[index]!;
+    if (selected.has(relative)) continue;
+    const node = nodes.get(relative);
+    if (!node) throw new Error(`Missing locked runtime dependency: ${relative}`);
+    selected.add(relative);
+    const outgoing = new Map<string, boolean>();
+    for (const name of Object.keys(dependencies(node.entry.dependencies ?? {}, `dependencies of ${relative}`))) outgoing.set(name, false);
+    for (const name of Object.keys(dependencies(node.entry.optionalDependencies ?? {}, `optional dependencies of ${relative}`))) outgoing.set(name, true);
+    for (const name of Object.keys(dependencies(node.entry.peerDependencies ?? {}, `peer dependencies of ${relative}`))) {
+      if (outgoing.has(name)) continue;
+      const metadata = object(node.entry.peerDependenciesMeta ?? {}, `peer metadata of ${relative}`)[name];
+      outgoing.set(name, metadata !== undefined && object(metadata, `peer metadata of ${name}`).optional === true);
+    }
+    for (const [name, optional] of outgoing) {
+      const dependency = resolveDependency(relative, name);
+      if (dependency) queue.push(dependency);
+      else if (!optional) throw new Error(`Missing locked runtime dependency: ${name} required by ${relative}`);
+    }
   }
+  // Retain lockfile order for deterministic staging and legacy metadata order.
+  const packages = [...nodes.values()].filter(node => selected.has(node.locked.relative)).map(node => node.locked);
   return { dependencies: runtimeDependencies, packages };
 }
 
@@ -111,7 +154,7 @@ export function buildOfflineTool(options: OfflineToolOptions): OfflineToolResult
   if (typeof version !== "string" || !SEMVER.test(version)) throw new Error("Invalid tool version.");
   const bin = runtimeBins(template.bin);
   const repositoryMetadata = repository(template.repository);
-  const graph = lockedPackages(readJson(path.join(root, "package-lock.json")));
+  const graph = lockedPackages(readJson(path.join(root, "package-lock.json")), template.pcrRuntimeDependencies);
   mkdirSync(path.dirname(output), { recursive: true });
   output = path.join(realpathSync(path.dirname(output)), path.basename(output));
   if (pathExists(output)) throw new Error(`Output exists: ${output}`);
