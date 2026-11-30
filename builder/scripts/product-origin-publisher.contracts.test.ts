@@ -6,6 +6,7 @@ import {createOriginPublisher,type PublicationStore} from '../../packages/pcr-do
 import {hash,loadQualifiedLedger,ledgerFromBytes,fetchOriginal,type SourceFetch} from '../../packages/pcr-docs/server/raw-publication/release.ts';
 import {rawManifestBytes,type RawManifestRow} from '../../packages/pcr-docs/lib/raw-manifest.ts';
 import {stageOriginDownloads,actionsOriginClient,type OriginCommand} from './product-raw-origin-client.ts';
+import {createPublisherEntry,onRequest as productionEntry} from '../../cloud-functions/api/raw-publish.ts';
 
 const grant:ReleaseGrant={tag:'v0.4.15',version:'0.4.15',sourceCommit:'1'.repeat(40),runId:'1234',attempt:'1'};
 const identity={schema:1 as const,version:grant.version,tag:grant.tag,sourceCommit:grant.sourceCommit,sourceFingerprint:'sha256:'+'a'.repeat(64)};
@@ -17,6 +18,30 @@ const rows:RawManifestRow[]=Array.from({length:35},(_,i)=>{
   return [path,bytes.length,hash(bytes),'application/octet-stream'];
 });
 const ledger=rawManifestBytes({schemaVersion:1,identity,files:rows}),digest=hash(ledger);
+
+test('the Cloud entry preserves a Node-bridge internal URL and never treats host headers as authorization',async()=>{
+  // Official 1.7.7 createEdgeoneCompatibleRequest uses raw Node Host here;
+  // eo-pages-host is used separately for routing/logging, not Request.url.
+  const originalReq={url:'/api/raw-publish',headers:{host:'127.0.0.1:9000','x-forwarded-proto':'https, http',
+    'eo-pages-host':'pcr.tiangong.earth','x-forwarded-host':'arbitrary.example'}};
+  const protocol=originalReq.headers['x-forwarded-proto'].split(',')[0]!.trim().toLowerCase();
+  const request=new Request(protocol+'://'+originalReq.headers.host+originalReq.url,{method:'POST',
+    headers:{...originalReq.headers,'content-type':'application/json','content-length':'2'},body:'{}'});
+  Object.defineProperty(request,'body',{get:()=>({}),configurable:true});
+  const entry=createPublisherEntry(async actual=>{
+    assert.equal(actual,request);assert.equal(new URL(actual.url).hostname,'127.0.0.1');
+    assert.deepEqual(new Uint8Array(await actual.arrayBuffer()),new TextEncoder().encode('{}'));
+    return Response.json({delegated:true});
+  });
+  assert.deepEqual(await(await entry({request})).json(),{delegated:true});
+  for(const host of ['127.0.0.1:9000','pcr.tiangong.earth','arbitrary.example']){
+    const response=await productionEntry({request:new Request('http://'+host+'/api/raw-publish',{method:'POST',
+      headers:{'content-type':'application/json','x-forwarded-host':'pcr.tiangong.earth'},body:'{}'})});
+    assert.equal(response.status,401);assert.deepEqual(await response.json(),{code:'publisher_identity_required'});
+    assert.equal(response.headers.get('cache-control'),'no-store');
+  }
+  assert.equal((await productionEntry({request:new Request('http://127.0.0.1:9000/api/raw-publish')})).status,405);
+});
 
 test('real RS256 signature, issuer, audience, immutable repository subject and exact protected workflow constrain writes',async()=>{
   const {privateKey,publicKey}=await generateKeyPair('RS256',{extractable:true});
@@ -69,8 +94,33 @@ function fixture(){
     const response=await serve(new Request('https://fixture.test/api/raw-publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(command)}));
     const json=await response.json() as Record<string,unknown>;return {response,json};
   }
-  return {store,stored,writes,call,attempt:(n:string)=>{active={...grant,attempt:n};}};
+  return {store,stored,writes,call,serve,attempt:(n:string)=>{active={...grant,attempt:n};}};
 }
+test('native Request transfer bypasses the legacy body getter and bounds chunked bytes without Content-Length',async()=>{
+  const f=fixture(),command=JSON.stringify({op:'prepare',digest:'sha256:'+digest});
+  for(const [text,status] of [[command,200],['{bad',400],['x'.repeat(1025),413]] as const){
+    const request=new Request('http://internal:9000/api/raw-publish',{method:'POST',headers:{'content-type':'application/json'},body:text});
+    let getterCalls=0;
+    Object.defineProperty(request,'body',{get(){getterCalls++;throw Error('Private legacy JSON parse text must never be read');}});
+    const response=await f.serve(request);assert.equal(response.status,status);assert.equal(getterCalls,0);
+    if(status===400)assert.deepEqual(await response.json(),{code:'invalid_command'});
+  }
+  assert.equal(f.writes.length,0);
+  const empty=await f.serve(new Request('http://internal:9000/api/raw-publish',{method:'POST',headers:{'content-type':'application/json'}}));
+  assert.equal(empty.status,400);assert.deepEqual(await empty.json(),{code:'invalid_command'});
+});
+test('origin errors expose only safe numeric HTTP status and command phase',async()=>{
+  const token='eyJ.'+'x'.repeat(80)+'.sig';
+  const client=actionsOriginClient({ACTIONS_ID_TOKEN_REQUEST_URL:'https://fixture.actions.githubusercontent.com/oidc',
+    ACTIONS_ID_TOKEN_REQUEST_TOKEN:'PRIVATE_RUNNER_TOKEN'},async input=>{
+    if(new URL(String(input)).hostname.endsWith('.actions.githubusercontent.com'))return Response.json({value:token});
+    return new Response('PRIVATE_RESPONSE',{status:403});
+  });
+  await assert.rejects(client({op:'prepare',digest:'sha256:'+digest}),(error:unknown)=>{
+    assert(error instanceof Error&&'httpStatus'in error&&error.httpStatus===403&&'originOperation'in error&&error.originOperation==='prepare');
+    assert(!JSON.stringify(error).includes('PRIVATE')&&!error.message.includes(token));return true;
+  });
+});
 test('project-local CAS activation requires every current attempt batch; retries reuse bytes and manifests',async()=>{
   const f=fixture(),d='sha256:'+digest;
   assert.equal((await f.call({op:'activate',digest:d})).response.status,409);

@@ -51,7 +51,10 @@ export function actionsOriginClient(env:NodeJS.ProcessEnv,fetcher:typeof fetch=f
     const r=await fetcher(audience,{method:'POST',redirect:'error',headers:{authorization:'Bearer '+auth,'content-type':'application/json'},
       body:JSON.stringify(command),signal:AbortSignal.timeout(145_000)});
     if(r.status===401)credential=undefined;
-    if(r.status!==200){await r.body?.cancel();throw error('PCR_PRODUCT_ORIGIN_STAGE_HTTP_'+r.status);}
+    if(r.status!==200){
+      await r.body?.cancel();
+      throw Object.assign(error('PCR_PRODUCT_ORIGIN_STAGE_HTTP_'+r.status),{httpStatus:r.status,originOperation:command.op});
+    }
     const result=await replyJson(r,4096);
     if(!result||typeof result!=='object'||Array.isArray(result))throw error('PCR_PRODUCT_ORIGIN_RECEIPT_INVALID');
     return result as Reply;

@@ -18,6 +18,7 @@ export interface PublisherDependencies {
 }
 const encode=(value:unknown)=>new TextEncoder().encode(JSON.stringify(value)+'\n');
 const reply=(value:unknown,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
+const isNativeRequest=(value:unknown):boolean=>value instanceof Request;
 const read=async(s:PublicationStore,key:string)=>{
   const data=await s.get(key,{type:'arrayBuffer',consistency:'strong'});return data===null?null:new Uint8Array(data);
 };
@@ -34,13 +35,22 @@ async function strictRequest(req:Request):Promise<{op:'prepare'|'batch'|'activat
   const declared=req.headers.get('content-length'),limit=1024;
   if(declared!==null && (!/^\d+$/.test(declared)||Number(declared)>limit))throw new OriginError(413,'request_too_large');
   let bytes:Uint8Array;
-  if(req.body && typeof req.body.getReader==='function'){
-    const reader=req.body.getReader(),pieces:Uint8Array[]=[];let n=0;
+  // The official bridge supplies a genuine Request but shadows its .body getter
+  // with parsed JSON. A standard Request transfer uses the native body slot,
+  // avoids that getter and preserves a single bounded stream even without CL.
+  const standard=isNativeRequest(req);
+  let body:Request['body']|undefined;
+  if(standard)body=new Request(req).body;
+  else{try{body=req.body;}catch{body=undefined;}}
+  if(body && typeof body.getReader==='function'){
+    const reader=body.getReader(),pieces:Uint8Array[]=[];let n=0;
     try{for(;;){const {done,value}=await reader.read();if(done)break;
       if(!value||value.length>limit-n)throw new OriginError(413,'request_too_large');
       pieces.push(value);n+=value.length;
     }}finally{await reader.cancel().catch(()=>{});}
     bytes=Buffer.concat(pieces,n);
+  }else if(standard){
+    bytes=new Uint8Array();
   }else{
     // Makers' Node bridge exposes arrayBuffer even when its body is not a Web stream.
     // Require a bounded transport length before using this buffered compatibility path.

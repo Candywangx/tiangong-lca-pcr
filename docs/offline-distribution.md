@@ -1,7 +1,7 @@
 ---
 lastReviewedAt: 2026-11-30
-lastReviewedCommit: c9c935c70a95b9eccda48c3891adee9cbbf0c2c0
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate."
+lastReviewedCommit: 851586f5e8be5f33a24c2ec52077ba836fa38e11
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion."
 title: Offline PCR distribution contract
 docType: contract
 scope: repo
@@ -431,6 +431,46 @@ This continuation accepts only the known preceding public 0.4.14 source. After
 deployment the actual same-host OIDC writer re-verifies all bytes and the
 manifest before either stable channel advances. Retire the local private key and
 protected public-key variable after the first stable release.
+
+#### Node bridge authorization and the 0.4.16 recovery
+
+The Makers Node runner constructs `Request.url` from its internal transport Host.
+That hostname and client-supplied forwarding headers are not authorization. The
+Cloud entry passes the original Request to the publisher; fixed GitHub signature,
+issuer/audience, immutable repository IDs, tag, environment, workflow, source and
+run/attempt claims remain the write boundary. The client still calls only the
+canonical same-host URL. No project/store can be selected in a command.
+
+The official bridge shadows the instance body getter with parsed JSON. A genuine
+Request is transferred through `new Request(request).body` to read the native raw
+stream once without triggering that getter. The existing 1,024-byte per-chunk and
+aggregate limits apply with or without Content-Length, and any declared length
+must match. Only nonstandard Request-like adapters use the bounded buffered
+fallback. Malformed JSON/UTF-8 returns 400, size errors 413, authentication fails
+before body reads, and I/O failures remain 503. Public failure receipts retain only
+allowlisted codes, numeric HTTP status and known command phase, never tokens,
+claims, raw bodies or vendor error text.
+
+The incomplete 0.4.15 tag/source `d8f63b23ac4624e7f6bb0dc1c2c5bf0a09dec8d7`,
+its original seal, uploaded candidate versions and healthy site are immutable
+history; do not move that tag or force its latest channels. The only additional
+one-time recovery is from that exact live 0.4.15 source to a new true 0.4.16 source.
+Before accepting a new signature, the publisher authenticates the prior lightweight
+tag, preparing release's original embedded/build proof, sealed release and raw
+manifest, then compares every old/new original path, size, SHA and media type.
+It rechecks the exact live predecessor after waiting for the proof.
+
+The new schema 2 proof fixes `recoveryFrom` to that 0.4.15 tag/source and binds the
+new source, product/manifest hashes, full object inventory, current protected
+run/attempt and fresh one-use key. It permits zero object uploads and attests full
+current-run reuse verification. The old schema 1 remains byte-compatible; an old
+manifest, signature, key or attempt cannot satisfy 0.4.16. The operator performs
+fresh strong GETs, activates only the new manifest after all pass and preserves
+unknown-operation reconciliation. After cutover, the real same-host OIDC service
+must reverify every object and ledger before either latest channel or stable
+GitHub Release advances. A current-source retry uses that real OIDC path rather
+than another bootstrap. Formal stable delivery proceeds through 0.4.16; it never
+requires promotion of the incomplete 0.4.15 version.
 Blob operations, transfer
 and function invocations are metered separately. [Makers Blob](https://pages.edgeone.ai/document/blob-storage)
 and [plan limits](https://pages.edgeone.ai/document/billing-plan-comparison) describe these charges.
