@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-11-29
-lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized."
-lastReviewedCommit: b55e3438494e4f9ea5bbe5bc9df704a99bf49d6d
+lastReviewedAt: 2026-11-30
+lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate."
+lastReviewedCommit: c9c935c70a95b9eccda48c3891adee9cbbf0c2c0
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
@@ -1039,10 +1039,24 @@ and unsupported compression controls remain negative evidence, never a waiver.
 Rollback removes only the reviewed exact-path trigger/route and restores its
 recorded prior state. If proxy/TLS settings were separately authorized, their
 original state requires its own verified restoration. Removing the kernel does
-not make the previously observed Makers JSON HEAD defect acceptable: production
-publication must remain held or return to its qualified stable version until the
-strict representation contract passes. These source modules perform no provider
+not authorize a broader exception to the publication contract. The former
+unconditional equality hold is superseded only by the exact user-authorized
+direct-EdgeOne case below; every other mismatch remains a failure. These source modules perform no provider
 configuration or rollback mutations themselves.
+
+For current direct-EdgeOne publication, the user explicitly changed the original
+strict equality principle on 2026-11-30. Only the exact canonical CPC JSON URL
+`https://pcr.tiangong.earth/generated/raw/classifications/indexes/cpc-3.0-coverage.json`
+may have a bodyless, successful HEAD declare negotiated br/gzip while the following
+same-connection GET is identity with exact source size and SHA. The original type,
+MD5 ETag, download/security/cache headers, exact identity HEAD length, real encoded
+GET decoding/hash and identity Range remain required. A coded HEAD may omit its
+length; any declared length is its own bounded representation metadata, not an
+identity-body measurement. Publication records this accepted difference explicitly.
+The exception never applies to another path, origin, unnegotiated coding, other
+GET coding mismatch or navigation. The owning executable boundary and full scope
+are in [offline distribution](offline-distribution.md). Cloudflare proxying is
+rejected; neither proxy approval nor vendor repair blocks this accepted case.
 
 Navigation subrequests use serialized same-origin URLs and request identity encoding. The bounded reader accepts provider string, ArrayBuffer and ArrayBufferView chunks, counts UTF-8 bytes, preserves a split high surrogate across string chunks, and respects binary view offsets. Empty chunks retain pending text state. Unknown chunk types, byte-budget overflow, truncation and source/hash mismatches fail the request. Production acceptance verifies the original navigation URLs against the sealed response bytes.
 

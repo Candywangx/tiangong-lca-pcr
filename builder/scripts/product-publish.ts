@@ -7,6 +7,7 @@ import { compareSemver } from "../lib/lifecycle-policy.ts";
 import { assertCleanProductSource, assertProductIdentity, type ProductIdentity } from "./product-identity.ts";
 import { productReleaseContext, validateProductManifest } from "./product-release.ts";
 import { createProductionPublisherIO } from "./product-publish-io.ts";
+import { validateProductionRawWireProof } from "./product-raw-wire.ts";
 
 import { isRecord, field, text, type JsonObject, type ProductManifest, type ProductPackageReceipt } from "./release-types.ts";
 import type { BuildProof, PublicationContext, PublisherIO, ReleaseRecord, ReleaseAsset, AttemptReceipt, WebAcceptance } from "./publisher-types.ts";
@@ -143,8 +144,7 @@ export async function coordinateProductPublication({ bundleDir, manifest: manife
   const verifyWeb = async (options: { timeoutMs?: number } = {}) => {
     const proof = await io.verifyWeb(manifest, options);
     if (proof?.verified !== true || proof.origin !== manifest.web.origin || !same(proof.identity, identity) || !same(proof.counts, manifest.web.probes.counts)) fail("PCR_PRODUCT_WEB_UNVERIFIED", "The public site has not verified this sealed release.", { retryable: true });
-    if(manifest.web.probes.rawManifest && (proof.rawWire?.verified!==true||proof.rawWire.sourceCommit!==identity.sourceCommit||proof.rawWire.rows.length!==4))
-      fail("PCR_PRODUCT_RAW_WIRE_MISMATCH","The public raw JSON needs four verified HEAD/GET representation pairs.",{retryable:true});
+    if(manifest.web.probes.rawManifest)validateProductionRawWireProof(proof.rawWire,manifest);
     return proof;
   };
   const recordWebProof = async (proof: WebAcceptance) => {

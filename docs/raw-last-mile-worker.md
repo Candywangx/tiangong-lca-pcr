@@ -13,15 +13,28 @@ whenToUpdate:
 checkPaths:
   - builder/scripts/product-last-mile*
   - packages/pcr-docs/lib/raw-last-mile*
-lastReviewedAt: 2026-11-29
-lastReviewedCommit: e65a2aac2262174d3b3859e2aaa88e33637ca2b7
-lastReviewedNote: "Source-only preparation; no production route, DNS or proxy authorization is implied. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized."
+lastReviewedAt: 2026-11-30
+lastReviewedCommit: c9c935c70a95b9eccda48c3891adee9cbbf0c2c0
+lastReviewedNote: "Source-only preparation; no production route, DNS or proxy authorization is implied. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate."
 related:
   - pcr-documentation-site-contract.md
   - offline-distribution.md
 ---
 
 # Single-host raw download Worker
+
+## Current delivery boundary
+
+Cloudflare proxying was explicitly rejected. This retained runbook and source
+describe unactivated preparation, not the current delivery path or a pending
+approval. Current publication stays on direct EdgeOne. On 2026-11-30 the user
+accepted only the exact canonical CPC JSON URL's negotiated br/gzip HEAD declaration
+with a following byte-exact identity GET. Its bodyless/status/type/MD5/download
+headers, exact identity HEAD size, GET decoding/SHA, Range and all other paths
+remain checked; coded HEAD length is its own optional declaration. See the
+authoritative [publication contract](offline-distribution.md) and its executable
+wire gate. Do not activate this Worker, change DNS, or wait for vendor repair as
+a consequence of that exception.
 
 This optional last-mile layer retains only `pcr.tiangong.earth`. It does not create
 another custom domain, copy originals into deployment, move data away from Makers
@@ -149,6 +162,7 @@ route. Restore only the approved proxy flag to the recorded before-state, preser
 the original CNAME target; restore the qualified primary stable product pointer if
 needed. Recheck DNS, certificates, site/assets and the original same-socket baseline.
 Do not delete CAS objects, repoint the primary CNAME or change unrelated DNS/routes.
-Rollback itself needs its exact executed-state receipt. The known dynamic Makers
-JSON HEAD mismatch remains a failed contract, never an accepted fallback for a new
-stable channel.
+Rollback itself needs its exact executed-state receipt. The original blanket
+Makers JSON HEAD equality hold is superseded only by the narrowly documented
+user-authorized direct-EdgeOne exception above; no other failed contract becomes
+an accepted fallback.

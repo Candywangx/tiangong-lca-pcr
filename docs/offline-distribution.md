@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-11-29
-lastReviewedCommit: e65a2aac2262174d3b3859e2aaa88e33637ca2b7
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized."
+lastReviewedAt: 2026-11-30
+lastReviewedCommit: c9c935c70a95b9eccda48c3891adee9cbbf0c2c0
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate."
 title: Offline PCR distribution contract
 docType: contract
 scope: repo
@@ -373,10 +373,32 @@ materialization. On a cold read it downloads the manifest using its project
 credentials and verifies the digest and product identity. It serves GET and HEAD
 for declared URLs with the original file media type, attachment, noindex,
 nosniff and revalidation headers. ETags identify the unmodified source bytes.
-The raw JSON coverage index uses `no-transform` to request a consistent uncompressed representation. A successful native
-HEAD/GET wire check is required on the real hostname, since a provider can
-apply additional transformations after function execution. Its ETag,
-range offsets and declared HEAD length refer to the original source bytes.
+The raw JSON coverage index uses `no-transform` to request an uncompressed
+representation, but Makers can still transform its downstream HEAD declaration.
+The user accepted one direct-EdgeOne limitation on 2026-11-30: only the exact
+`https://pcr.tiangong.earth/generated/raw/classifications/indexes/cpc-3.0-coverage.json`
+URL may report negotiated `br`/`gzip` on a bodyless HEAD while the following
+same-connection GET is identity and its complete original length/SHA match the
+sealed release. Unknown codings, a coding not accepted by that actual request,
+another origin/path, a coded GET with different HEAD coding, or an identity
+request do not receive this exception. Default/browser, Brotli, Gzip and identity
+requests all remain part of the real publication wire check.
+
+HEAD status, body suppression, original MIME/MD5 ETag, attachment/noindex/nosniff
+and revalidation headers remain required. Identity HEAD must declare the exact
+original size. For the accepted coded HEAD, Content-Length may be absent (the
+observed Makers response); any supplied positive, bounded length describes its
+advertised coded representation and is not compared with identity GET bytes.
+The receipt names it `headDeclaredEncodedBytes`, never a verified compressed-body
+measurement, and explicitly records `acceptedHeadCodingDifference`. Every GET
+still verifies its actual wire length and fully decoded original SHA; identity
+Range retains exact status, offsets and original bytes. The stable-promotion
+boundary revalidates all four structured rows, the exact origin/path, source,
+original digest/size and each row's negotiated scope. A generic waiver or four
+unstructured success markers cannot pass. Other raw paths, navigation, source
+integrity, offline consumption and publication ordering remain unchanged.
+Cloudflare proxying was rejected and vendor repair is not a release prerequisite
+for this accepted limitation; this does not authorize any other mismatch.
 Old deployments keep their own descriptors, and objects and manifests from
 earlier releases remain available for rollback. Object deletion is outside the
 release workflow.
