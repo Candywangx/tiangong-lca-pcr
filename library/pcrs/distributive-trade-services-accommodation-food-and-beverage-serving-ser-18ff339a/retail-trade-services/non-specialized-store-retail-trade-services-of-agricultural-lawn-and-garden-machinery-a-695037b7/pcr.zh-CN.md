@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一套未开封电池割草机完整割草机套装的柜台自提零售服务 |
-| How much | 一个不同原完整套装的一份最终有效接受服务 |
-| How well | 以供应商批次/封闭证据支持正确声明配置及未开封完整状态，接收方确认接受；无现场准备 |
-| How long or cycle | 一个预先固定零售池期间，含至声明截止日全部原历史及版本化迟到事件更正 |
+| 参考对象 | 一套未开封电池割草机完整割草机套装的柜台自提零售服务 |
+| 数量要求 | 一个不同原完整套装的一份最终有效接受服务 |
+| 性能要求 | 以供应商批次/封闭证据支持正确声明配置及未开封完整状态，接收方确认接受；无现场准备 |
+| 使用寿命或周期 | 一个预先固定零售池期间，含至声明截止日全部原历史及版本化迟到事件更正 |
 | reference_flow_link | service_output |
 
 | 字段 | 值 |
@@ -270,7 +270,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_acceptance | service_output | Q=count_distinct(截止日latest_valid_acceptance=true的original_id); 仅Q>0时service_output=Q/Q=1个。纯财务事件保留接受。真实撤销只改变一次最新状态，不依赖实物退回。 | original_id; acceptance_event_id; event_date; latest_valid_acceptance; cut_off; pool_id; version | Q; service_output | `ghg-product-2011` |
 | c_goods | supplier_receipt; returned_kit; handover_kit; supplier_return_kit; internal_asset_kit | 仅商品计数平衡：N_open+N_R+N_C=N_close+N_H+N_T+N_I+N_K+N_missing+signed_r_goods。N_K为内部报废转态，N_missing为确认丢失，signed_r_goods保留调查及不确定性。废物发出不进入此商品方程。各卡采用独立实际总事件数仅除一次Q，不得用最终有效Q代替实物N_H。 | N_open; N_R; N_C; N_close; N_H; N_T; N_I; N_K; N_missing; signed_r_goods; original_id; physical_event_id; recipient; package_state; Q; cp_custody | 实物保管卡；商品库存对账 | `ego-lm2135sp` |
@@ -282,7 +282,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_lot | custody | 一个实际地区套装/批次，具有签字原厂包装/BOM及封闭记录；目录完整套装规格与真实本地库存及原厂装配/预充电分开。电池/充电器/刀片/背景不重复。 | 供应商记录；序列化接收影像；来源阶段清单审核 |
 | q_coverage | retail; custody; residual | 固定池保留全部事件、闭店/闲置日及零销售批次；迟到事件替换旧版本。计量有SI换算、校准不确定性及完整期间。缺失为未知。 | 电表/秤校准证书及检查日志；异常台账 |
@@ -312,7 +312,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Use |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62186 | official_guidance | United Nations Statistics Division, CPC3.0 subclass62186 explanatory note, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62186 | 仅限组441商品贸易服务；窄门店/渠道边界须实际证据 |
 | un-cpc44121 | official_guidance | United Nations Statistics Division, CPC3.0 subclass44121 Mowers for lawns, parks or sportsgrounds, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/44121 | 441内草坪割草机商品身份；非一般手工具 |

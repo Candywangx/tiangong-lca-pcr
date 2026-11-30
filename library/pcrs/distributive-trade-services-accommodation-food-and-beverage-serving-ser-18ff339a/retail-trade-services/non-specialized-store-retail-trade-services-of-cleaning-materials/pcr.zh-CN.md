@@ -28,10 +28,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 指定完整原瓶的收货至实体柜台合格验收增量零售服务 |
-| How much | 1个最终有效原ID服务；Q为期间同配置池的去重最终有效数量 |
-| How well | 正确SKU/批次/完整封口/接收方及数量状态验收，按service_count |
-| How long or cycle | 预先声明收货/储存/交付期间，延续晚退截止与原池更正，零销量不删 |
+| 参考对象 | 指定完整原瓶的收货至实体柜台合格验收增量零售服务 |
+| 数量要求 | 1个最终有效原ID服务；Q为期间同配置池的去重最终有效数量 |
+| 性能要求 | 正确SKU/批次/完整封口/接收方及数量状态验收，按service_count |
+| 使用寿命或周期 | 预先声明收货/储存/交付期间，延续晚退截止与原池更正，零销量不删 |
 | reference_flow_link | service_output |
 
 | 字段 | 值 |
@@ -64,7 +64,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 原全配方/完整容器及运输向量，按原ID的S/F/T/O守恒；原厂规格不代替LCI |
 | disclosure | 披露部分核心与每项实际补齐状态，不得声称整店完整；外部映射/ADR权威 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope_gate | retail; hygiene | 仅准硬表面含磨粒去污乳原装密封瓶，按实际批次完整乳状制剂与盖/标签/内衬BOM分池。厂家页面确认去除硬表面污垢的清洁微粒；页面所链2021-09-19 v05.2 SDS列碳酸钙但不是现批完整配方，必须以现批标签/SDS及供应方BOM验证确有去污磨粒，不能套旧SDS比例或名义密度。无磨粒或只有溶解表活的洗涤制剂不属于本路线，须另审分类。标称2升、成分范围、宣传和推荐用量不当实测kg/投料或合规限值。仅当实际门店、完整原包、当前用途和分类证据吻合才应用。 | un-cpc62176; un-cpc35334; cif-product; cif-sds |
@@ -347,7 +347,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | pool_allocation | core_electricity; cleaner_pack; wash_water; dry_wipe; rinsate; wet_wipe; used_bottle | 优先采用互斥直读表和事件细分。每个实测同单位来源池X_c独立分配：X_ch=X_c*d_ch/sum_all_h(d_ch)。设备活动来源采用实测占用设备秒；设备空闲/固定电力采用实际预约设备秒，包含关闭/失败/零销量预约；场所固定来源采用实测服务面积m2乘时长h。不得将这些驱动量相加或建立混合驱动量。先实测拆分活动/空闲/固定来源分子，并在原单位与母表对账。独立互斥表不再次扣除；仅当母边界实际含子表时才扣子表。同配置预先声明池保留失败和零产出批次。总驱动量为零或Q=0均不可归一化，不得删除。清洁直接泄漏事件随原池；实际共享托盘清洗按该清洗批内实测润湿托盘面积m2分配，并保留全部受益方。 | ghg-product |
 | asset_lifetime | retail; hygiene | 逐个实际同质资产/型号/BOM/边界向量V_a单独处理，制造/安装暴露e_ah/L_a的单位分别为：收银/ICT/摄像设备占用加预约设备h，货架实测占用货位体积m3*h，建筑/照明/风机服务地面面积m2*h，可重复使用接漏托盘的实测累计清洗润湿m2；同单位寿命L_a包含全部历史/当前/未来受益方及空置预约。制造、运行、维修、寿终互斥。寿命/向量修订时替换每个历史受益方为f_new_ah*V_new_a，记录delta=f_new_ah*V_new_a-f_old_ah*V_old_a；最终退役时f_final_ah=e_actual_ah/sum_all_h(e_actual_ah)。残余1-sum_old_f仅为QA，不得全压退役当期。独立维修和资产运输/寿终来源先归资产，再仅按相同历史比例/版本替换一次。整台退役设备直接净称重与BOM重建互斥；直接净重已排除拆出件。整包已含维修/运输/寿终则排除重复模块。最终累计比例合计1；暂估比例不得超过1。 |  |
@@ -368,7 +368,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | service_count | service_output | Q=截止日最终有效合格验收原ID的去重数量，已做关联晚退/验收撤销替换；再售仍每ID仅计一次，不从最终有效集合再次扣撤销。实物毛交付、退款、实物退回、重复处理与最终有效性分别记录。仅正确SKU/批次、完整闭合瓶、正确实体柜台接收方及认可数量/状态合格；仅客户占有不算验收。晚退按实际事件日期修订原池分子、分母及S/F/T/O版本；新池不重复归属。 | original_id; final_acceptance; cutoff; return_link; prior_version; pool_id | Q |  |
 | physical_ledgers | customer_pack; supplier_pack; transfer_pack; external_pack; failed_bottle | 仅商品Count平衡：G_close=G_open+receipts+physical_customer_returns-gross_customer_handover-supplier_handover-internal_handover-condemnation_count-confirmed_missing_count+signed_goods_residual。gross_customer_handover=initially_accepted_handover_count+never_accepted_at_handover_count，两者为互斥且不变的实际事件ID。customer_pack记录前者，external_pack记录后者，绝不是两行重复同一子集。后续验收/撤销或退回改变最终服务/来源责任，不改变原实物事件方向或初次交付类别。无移动的验收撤销仅重新分类原事件。报废是在内部把商品转为暂存废物。独立暂存废物kg：W_close=W_open+condemned_actual_kg+other_waste_received_kg-dispatched_actual_kg-confirmed_missing_waste_kg+signed_waste_residual。Count不是kg。报废ID关联另称整载体kg；出运直接用实测货批净kg，不再扣期初/期末或滞留库存。有符号未知残差须调查且阻断完整性。 | G_open; receipts; physical_customer_returns; gross_customer_handover; initially_accepted_handover_count; never_accepted_at_handover_count; supplier_handover; internal_handover; condemnation_count; confirmed_missing_count; signed_goods_residual; W_open; condemned_actual_kg; other_waste_received_kg; dispatched_actual_kg; confirmed_missing_waste_kg; signed_waste_residual | G_close; W_close |  |
@@ -381,7 +381,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | all inventory rows | 将实际身份、状态、批次、来源及完整BOM/背景边界与原厂规格分开核实；当前每未绑定行须满足identity_gate。 | 官方直接原件/收据及供应商现场记录 |
 | q_coverage | retail; hygiene | 覆盖全部期间/受益方，包含关闭/失败/零销量池、晚期替换、原始来源量及签字缺席；未知及实质残差阻断完整性。 | 全部事件/表/来源/版本账及校准不确定性 |
@@ -389,7 +389,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | complete_gate | all inventory rows | Q<=0、验收/来源/库存账未解决、实际来源/接收方/状态未核实、必要模块缺失、驱动量不受支持、原分母缺失、提供方范围重复或UUID未直接核实，均拒绝完整性。保留全部零销量记录和不确定性。本候选不构成安全、法律合规、完整GHG标准符合、科学批准或发布批准。 |  |
 | identity_gate | all inventory rows | 当前所有行均未采用Tiangong UUID。数据包完成前须逐精确行以亲读官方原响应及匹配的重算hash完整性收据绑定：公开状态、双语baseName、Product/Waste/Elementary方向/类型、精确配方/包装或服务边界、参考属性/单位链及适用外部compartment。搜索命中、形似UUID的外部UFI或原厂规格不是流绑定或量化LCI。身份不符须换经核实的行，不可静默替代。 |  |
@@ -411,7 +411,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Use |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62176 | official_guidance | UNSD CPC3.0 62176 explanatory note: https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62176 | 3531/3533分类边界；仅分类说明，不构成映射接受决定 |
 | un-cpc35334 | official_guidance | UNSD CPC3.0 35334: https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/35334 | 含磨粒去污制剂分类边界；不证明现场使用或完整配方。 |

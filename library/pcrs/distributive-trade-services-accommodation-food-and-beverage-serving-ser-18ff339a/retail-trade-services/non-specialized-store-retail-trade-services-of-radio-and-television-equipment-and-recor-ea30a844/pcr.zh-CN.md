@@ -13,7 +13,7 @@ sync_with: pcr.en-US.md
 
 ## 2. 产品类别识别
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-radio-and-television-equipment-and-recor-ea30a844 |
 | classification_refs | CPC 3.0 62142; narrower |
@@ -25,26 +25,26 @@ sync_with: pcr.en-US.md
 
 ## 3. 参考流
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| What | 确切原厂盒装收音机的柜台自提服务 |
-| How much | 1 Item(s) |
-| How well | 正确完整包实物交顾客且最终验收有效；c_acceptance |
-| How long or cycle | 一个事前声明相同配置服务池，含退货关闭及版本化后续修订 |
+| 参考对象 | 确切原厂盒装收音机的柜台自提服务 |
+| 数量要求 | 1 Item(s) |
+| 性能要求 | 正确完整包实物交顾客且最终验收有效；c_acceptance |
+| 使用寿命或周期 | 一个事前声明相同配置服务池，含退货关闭及版本化后续修订 |
 | reference_flow_link | service |
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 |
-| Reference product flow | 一台盒装模拟FM/MW便携收音机柜台自提零售服务 |
-| Reference flow property | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
-| Reference unit group | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| Reference unit | Item(s) |
-| Required qualifiers | 型号、EAN及实际供应商包装/BOM版本; 非专门店柜台路线及收货/交付边界; 原件ID及最终验收状态版本/日期; 预先声明的配置池及全部零销量期间; 演示机是否存在及一次 LR03 电池制造商/型号; 部分边界及已完成模块来源覆盖; 原供应商背景责任S/F/T/O |
+| 参考数量 | 1 |
+| 参考产品流 | 一台盒装模拟FM/MW便携收音机柜台自提零售服务 |
+| 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
+| 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
+| 参考单位 | Item(s) |
+| 必需限定信息 | 型号、EAN及实际供应商包装/BOM版本; 非专门店柜台路线及收货/交付边界; 原件ID及最终验收状态版本/日期; 预先声明的配置池及全部零销量期间; 演示机是否存在及一次 LR03 电池制造商/型号; 部分边界及已完成模块来源覆盖; 原供应商背景责任S/F/T/O |
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | m_count | service; failure_pack; supplier_return; demo_package; demo_cell | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 仅计所定义完整服务/包/设备/电池物件；不能以件数代替未测质量、时间或物流活动。 |
 | m_energy | metered_ac | 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 采用实际kWh*3.6；无音频功率或电池能量重复。 |
@@ -52,7 +52,7 @@ sync_with: pcr.en-US.md
 
 ## 5. 系统边界
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | b_scope | service | 起点为入店运输后的已记录门店收货边界，终点为合格柜台实物交付。本方法为部分增量服务。顾客出行、交付后使用及产品终端归下游商品系统；须明确记录此交接。在声称完整服务前，必要门店及物流模块仍须按 c_modules 补全。 共用网络/IT、安保及行政明确为本部分边界排除的业务功能。完成当前模块矩阵只建立所声明路线模块的清单，不建立整店或全部业务零售覆盖；这些排除须持续披露并禁止任何此类全覆盖声称。 | `ghg-product-2011` |
@@ -63,7 +63,7 @@ sync_with: pcr.en-US.md
 
 ### 边界概化
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | declared_starting_condition | 记录门店收货边界的实际完整原厂销售包 |
 | starting_condition_role | 披露商品背景交接，而非免费生产 |
@@ -256,7 +256,7 @@ F责任存在时；原包只计一次实际原厂附件/电池；须供应方完
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | a_pool | all | 采集前声明固定门店/配置池日期及最新版本；纳入未成功尝试、退货、闭店/闲置日及零销量子组。只可事前扩展为已声明相同配置池，不能事后挑选成功日。全池Q=0时保留原始负荷且不可归一化。晚退货/撤销以真实日期替换原池分子、分母及去向账；再售不能重复计原生产。 | `ghg-product-2011` |
 | a_direct | electricity | 优先不重叠直接计量。共享余量电表按有记录且与活动相关的结账就绪小时，覆盖闲置/失败服务及全部实际受益对象。仅在父表实测边界包含子表时扣除子表。份额须与池总量闭合；全受益驱动未知或为零阻断分配，不得默认权重。 | `ghg-product-2011` |
@@ -276,7 +276,7 @@ F责任存在时；原包只计一次实际原厂附件/电池；须供应方完
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_acceptance | service | Q = 原池版本中最终验收有效的distinct original_id数量。要求与实付/订单相联的确切完整包实物交付、顾客对正确型号/数量/状态验收及声明的退货评估关闭日。拒收、损失、演示、取消及撤销验收ID不计。相同原件退回再售至多一个最终有效服务。财务调整本身不撤销验收。更正原池，不二次扣撤销。未验收的最终外部保留属于独立实物保管及S/F/T/O去向，不是销售或自动废物。 实物状态互斥：G=可售商品，D=长期演示设备，H=留存判废设备。G_to_H和D_to_H为带日期内部判废转态，不是实物交运。G闭合：G_open+G_receipts+G_customer_returns+G_internal_in=G_close+G_gross_customer_handover+G_supplier_return+G_internal_out+G_to_D+G_to_H+G_loss。D闭合：D_open+D_direct_acquisition+G_to_D+D_internal_in=D_close+D_to_H+D_external_transfer+D_loss。H闭合：H_open+G_to_H+D_to_H+H_external_in=H_close+H_dispatch+H_loss。每原设备每转移计一次；电池单设账，不能把电池数加进设备数。纸/盒物态另有kg库存QA。只有H_dispatch移交批日期才发生实际废物交运；radio_waste此时用实测kg，不用判废件数。全部实物外部转移/保留须有具名接收方及物态具体卡才能完整。设备/电池/盒/纸kg按实测含水率/物态及实际组件BOM分别来源闭合，不能与件数平衡混算。 | original_id; event_id; actual_date; acceptance_evidence; acceptance_status_version; gross_handover; return; revocation; final_recipient; opening; receipt; closing; internal_transfer; demo_assignment; loss; waste; G_open; G_receipts; G_customer_returns; G_internal_in; G_close; G_gross_customer_handover; G_supplier_return; G_internal_out; G_to_D; G_to_H; G_loss; D_open; D_direct_acquisition; D_internal_in; D_close; D_to_H; D_external_transfer; D_loss; H_open; H_external_in; H_close; H_dispatch; H_loss; state_transfer_date; source_original_or_asset_id; component_source_id; carrier_state; moisture_state; component_BOM; internal_T_asset_cell_id | Q Item(s)及独立实物总事件平衡 | `ghg-product-2011` |
 | c_background | failure_pack | 每个以Item(s)计的原供应方来源s满足B_R_s=B_S_s+B_F_s+B_T_s+B_O_s。B_x_s=原始source_pack_quantity_s*互斥responsibility_fraction_x_s，仅乘一次，份额和为1。sum B_F_s用于failure_pack的B_F/Q；相联同型号收货边界完整供应方。B_S/Q仅一次交下游商品模型。B_T保留指定内部资产/电池或外部保管方/持续背景；B_O阻断最终闭合。原来源当量不等于碎片数或质量；后代载体共享原来源划分，不能各得一包。原生产及入店运输所有权相同。去向变化时按事件日期及供应方版本替换原分子。 failure_pack仅允许收货边界完整环境向量整体归F的原来源；该整来源责任份额为0或1。若仅特定组件归F，整包卡不可用：先取得实际供应商组件向量，再加具名组件卡，不能用V_pack的标称质量/件数份额。转演示来源属内部T；确切分解原向量转给c_exposure，不能又进入B_F。 | source_background_id; source_pack_quantity; S_F_T_O; responsibility_fraction; supplier_BOM; provider_coverage; event_date; provider_version; component_source_id; supplier_component_vectors; internal_T_asset_cell_id; state_transfer_date; source_vector; source_vector_conservation | B_F Item(s)，原边界S/T/O独立背景 | `ghg-product-2011` |
@@ -290,7 +290,7 @@ F责任存在时；原包只计一次实际原厂附件/电池；须供应方完
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | all | 未绑定服务/产品/废物流仅为候选。数据集完整前逐行把实际型号/材料/物态绑定官方直读UUID/名称/类型/属性/单位及限定信息，保留原响应/完整性回执及公开状态观察；数量属性不是零售服务身份。AC UUID仅标识使用点电力，不表示供应方地域、组合、电压或环境性能。 | 逐行原始身份回执及供应方/物态覆盖矩阵 |
 | q_quantity | all | 记录对象/地点/时间、实际原总量、校准、确切来源ID、一次归属和最终Q；保留不确定性及非零库存差异待查。厂家产品、净、毛和皮重是不同规格坐标，不是实测收货/电池/载体质量；不能互换，也不能把音频RMS功率当电力输入。 | 秤/电表日志、完整BOM、事件平衡及签署不确定性调查 |
@@ -299,7 +299,7 @@ F责任存在时；原包只计一次实际原厂附件/电池；须供应方完
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | v_scope | all | 核对同质SKU/BOM、柜台路线、确切参考输出名及必需限定信息；其他分类产品仍排除。拒绝在本路线纳入配送/安装/维修或演示机销售。 要求自然通风及门店边界全部燃烧/制冷剂回路不存在的带日期证明；未知或存在设备不适用本固定路线。 | `philips-tar1506-2024`; `un-cpc3-62142` |
 | v_ledgers | service; failure_pack; supplier_return | 要求Q>0及去重最终有效原件ID、独立闭合实物总库存、互斥S/F/T/O来源责任、实际供应商移交/保留状态及晚退/撤销后的原池版本替换。Q=0不可归一化。 | `ghg-product-2011` |
@@ -309,7 +309,7 @@ F责任存在时；原包只计一次实际原厂附件/电池；须供应方完
 
 ## 10. 发布数据集画像
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | dataset_role | unit_process |
 | downstream_use | secondary_dataset; background_dataset |
@@ -323,7 +323,7 @@ F责任存在时；原包只计一次实际原厂附件/电池；须供应方完
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | philips-tar1506-2024 | standard | Philips TAR1506/00 Portable Radio, issue 2024-10-14, v5.2.7, pages 1–2; https://www.documents.philips.com/assets/20241014/1f55ad86fb9f4159af28b20900bb715c.pdf | 实际型号、盒/附件及供电规格身份；不推定消耗、BOM或电池包含情况 |
 | ghg-product-2011 | official_guidance | GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–7 and 9; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 选用分析单位、边界透明及分配原则；本文可执行路线/账方法为声明的前景设计选择，无完整符合性声称 |

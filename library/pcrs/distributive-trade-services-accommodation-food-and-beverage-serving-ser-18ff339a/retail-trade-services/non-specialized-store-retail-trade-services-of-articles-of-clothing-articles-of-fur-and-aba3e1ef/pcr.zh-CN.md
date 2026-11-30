@@ -28,10 +28,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一件特定全新白色棉针织T恤的到店零售服务 |
-| How much | 截止日一个最终有效合格接受的唯一原始成衣；N为更正最终去重计数 |
-| How well | 同实际SKU/尺码、完整全新/未改BOM、合格交付状态及标签正确；重复试衣非另一输出 |
-| How long or cycle | 申报收货至最终裁定池及关联更正；记录实际持续时间，无默认 |
+| 参考对象 | 一件特定全新白色棉针织T恤的到店零售服务 |
+| 数量要求 | 截止日一个最终有效合格接受的唯一原始成衣；N为更正最终去重计数 |
+| 性能要求 | 同实际SKU/尺码、完整全新/未改BOM、合格交付状态及标签正确；重复试衣非另一输出 |
+| 使用寿命或周期 | 申报收货至最终裁定池及关联更正；记录实际持续时间，无默认 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -45,7 +45,7 @@ sync_with: pcr.en-US.md
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | count_basis | retail_service; failed_background; rack; hanger; mirror; pos; luminaire; mop; supplier_return; internal_transfer; failed_retention; cleaner_container | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 计每个定义的完整对象/服务；N仅计合格服务。成衣计数不确定其质量；同批调湿成衣/标签及包装质量须独立实测。 |
 | mass_state | failed_garment; water; cleaner; effluent; paper_bag; receipt; hangtag; corrugated_waste; paper_waste; sweepings; rack_waste; hanger_waste; mirror_waste; pos_waste; luminaire_waste; mop_waste; receipt_waste; bag_waste; cleaner_container_waste | 质量 | kg | 按申报含湿/组成/温度测实际完整载体/产品净kg；计数转kg须同批实测单件质量。面料g/m2不是整衣kg。体积换算须实际密度及状态。 |
@@ -66,7 +66,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 同门点兼容完整成衣/收货包装/入境供应；本模块B_f与下游B_s互斥 |
 | disclosure | partial增量部门范围；明确公共模块、原始/归一化基准、身份/活动/供应商缺口及更正 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope | all | 本候选模块覆盖非专门到店商店内一个实际同质全新白色圆领棉细针织T恤SKU、尺码及未改变的收货BOM；可行标本为厂家Original T0610820白色。面料标签不是完整成衣/包装BOM：记录缝线、领/品牌/洗护标签、印花/整理、吊牌和实际收货包装。厂家面料克重不是成衣净质量。毛皮、人造毛皮、其他服装/配饰、旧衣、线上配送、裁剪、改衣、印花、洗涤、蒸汽及整烫均在固定路线外。cp_completion要求明确发生/未发生证据；若发生任何排除处理或情况未知，未作明确中英原子卡/协议/背景扩展前不得称数据集完整。 | un-cpc-62133; fotl-original-t |
@@ -657,7 +657,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | pool | all | 事先申报一个场址/SKU/尺码/BOM/路线配置、起止日期、期初库存、最终退货裁定截止日及修订计划。失败、停业/闲置及零销量时段保留在同配置池。整个N=0池仍报告原始总量且不可归一化。迟到退货及接受撤销按实际事件日期替换原池N、背景归属及全部受影响原始分子，不再分配到新池。接受有效的纯退款/折扣不改变N。 | ghg-product-2011 |
 | shared | all | 优先专用计量/细分。共享电力用实测设备kW×时间含待机；清洁用实际处理面积×频次；架/衣架用占位数×时间；试衣镜/试衣用观察试衣占用×时间；POS用实测任务活动时间及有证据预留待机容量。保留闲置/停业容量，按正且已知的容量小时分到全部实际预留受益者。分配原始量之和等于完整母表总量；仅子表确在母表内时才扣除。收入、默认比例及零驱动不能替代。 | ghg-product-2011 |
@@ -680,7 +680,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_goods | garment | N = count_distinct(截止日具有一个有效最终合格顾客接受的original_id)。先解决完整有序接受/撤销/实物退回/重售历史；撤销后重售且最终接受有效的一件贡献1而非2，已最终确定N不再重复扣撤销。实物商品计数：opening_goods + receipts + customer_physical_returns + internal_in = gross_customer_handoffs + supplier_physical_handoffs + internal_out + goods_to_residue_parent_count + closing_goods + investigated_count_difference。closing_goods包括仍在商品保管中的全部可售、拒收/损坏及隔离商品，不含已在有记录goods_to_residue事件转入残余者。独立来源成衣kg平衡加入实测带符号环境/水分吸收或损失，并扣除转入残余、移除组件及捕集绒屑的来源成衣份额；外来污物/清洁剂/容器整体不是成衣kg。残余库存另账：opening_residue + generated_source_portions + measured_external_added_material = actual_dispatch + closing_residue + investigated_difference。产生事件同一时标从商品移除并进入残余库存；出运不再次移除商品。B_total=B_s+B_f+B_t+B_open按每原始收货门背景仅归属一次，与这些实物去向独立；failed_background=B_f/N，成功商品下游背景=B_s/N。 明确来源成衣质量式：opening_goods_kg + receipts_kg + physical_returns_kg + internal_in_kg + signed_environmental_moisture_kg = gross_handoffs_kg + supplier_handoffs_kg + internal_out_kg + goods_to_residue_source_kg + removed_source_component_kg + captured_source_lint_kg + closing_goods_kg + investigated_mass_difference。每来源份额仅入右侧一项；已仍在转移完整载体内的移除组件不得再加。 | original_id; event_id; SKU; size; BOM; event_time; opening; received; returns; transfers_in; gross_handovers; supplier_handoffs; transfers_out; waste_dispatch; closing; discrepancy; acceptance_status; revocations; recipient; responsibility; B_total; B_s; B_f; B_t; B_open; N; final_valid_acceptance; ordered_event_history; goods_to_residue_event; goods_to_residue_parent_count; closing_goods; source_garment_kg; signed_environmental_moisture_kg; removed_source_component_kg; captured_source_lint_kg; opening_residue; generated_source_portions; measured_external_added_material; actual_dispatch; closing_residue; opening_goods_kg; receipts_kg; physical_returns_kg; internal_in_kg; signed_environmental_moisture_kg; gross_handoffs_kg; supplier_handoffs_kg; internal_out_kg; goods_to_residue_source_kg; removed_source_component_kg; captured_source_lint_kg; closing_goods_kg; investigated_mass_difference | N及原始责任账；每参考流一个服务 | ghg-product-2011 |
 | calc_energy | electricity | E_att = sum(E_dedicated + E_shared*d_target/sum(d_all))；E为原始kWh，驱动覆盖全部实际受益者及待机/闲置预留容量；目标份额之和等于各原始共享母表总量。电力=3.6*E_att/N MJ。不得从另一个表扣除本不包含的独立部门电路。 | E_dedicated; E_shared; meter_boundary; d_target; d_all; kW; operating_hours; standby_hours; calibration; N | 每参考流电力MJ | ghg-product-2011 |
@@ -699,7 +699,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity | all | 每未绑定卡是具体候选，不是已采用Tiangong身份。以官方原响应及匹配完整性凭据绑定其确切中英名、类型/方向、状态/介质、限定信息、参考属性/单位及一个兼容背景；仅有数量不能解决身份。正式释放前须独立绑定参考服务输出。 | 原响应hash及数据集/属性/单位直读，加供应商范围及前景协议记录 |
 | bilingual | all | 中英须逐对象、方向、类型、单位、公式、分母、条件未发生、责任及强制义务一致；稳定ID及数组字段对齐。新增维修/过程/公共模块行在完整前须有两语及重生成结构化输出。 | 双语行/规则/协议/计算字段审计及解析数组 |
@@ -709,7 +709,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | reference | retail_service | 归一化须最终N>0且每参考流恰为1 Item(s)服务输出。核对同配置、申报池及最终接受/撤销关联。整个N=0仍为原始量且不可归一化。 | ghg-product-2011 |
 | raw_once | all | 每清单分子须有原始数量、状态/单位、归属驱动且仅除N一次；外部归一化值须先按有证据D_old恢复。核验全部卡ID、真实单过程协议及计算适用ID存在；不得有孤立归一化ID或重复来源ID。 | ghg-product-2011 |
@@ -733,7 +733,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62133 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62133 | 仅CPC3.0分类范围；较窄关系而非方法等同 |
 | fotl-original-t | handbook | https://www.fruitoftheloom.eu/shop/ecom_PrintableSellSheet?lang=en_GB&style=0610820 | 厂家Original T0610820产品单：可行白色棉细针织圆领成衣；不将实际批次/BOM/净质量及营销声明作为计量 |

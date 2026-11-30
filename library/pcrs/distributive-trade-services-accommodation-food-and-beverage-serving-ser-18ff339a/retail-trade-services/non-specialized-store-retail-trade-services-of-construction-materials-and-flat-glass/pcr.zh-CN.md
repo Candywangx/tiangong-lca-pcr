@@ -14,7 +14,7 @@ content_maturity: authored_methodology
 
 ## 2. 产品类别识别
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-construction-materials-and-flat-glass |
 | classification_refs | CPC 3.0 62161; narrower |
@@ -26,26 +26,26 @@ content_maturity: authored_methodology
 
 ## 3. 参考流
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| What | 增量零售保管及完好到店自提 |
-| How much | 1 kg |
-| How well | 准确同质SKU，依声明边缘/表面/尺寸规格最终有效验收 |
-| How long or cycle | 声明收货至最终验收队列含迟发更正 |
+| 参考对象 | 增量零售保管及完好到店自提 |
+| 数量要求 | 1 kg |
+| 性能要求 | 准确同质SKU，依声明边缘/表面/尺寸规格最终有效验收 |
+| 使用寿命或周期 | 声明收货至最终验收队列含迟发更正 |
 | reference_flow_link | glass_service |
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 |
-| Reference product flow | 到店自提原尺寸透明退火浮法玻璃零售服务 |
-| Reference flow property | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
-| Reference unit group | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
-| Reference unit | kg |
-| Required qualifiers | SKU; 制造商/批次; 成分; 实际长宽厚/净kg; 表面/边缘验收; 包装; 门店混合商品组合; 手工路线; 队列及修订; 供应地域/年份; 部分模块及补全 |
+| 参考数量 | 1 |
+| 参考产品流 | 到店自提原尺寸透明退火浮法玻璃零售服务 |
+| 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
+| 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
+| 参考单位 | kg |
+| 必需限定信息 | SKU; 制造商/批次; 成分; 实际长宽厚/净kg; 表面/边缘验收; 包装; 门店混合商品组合; 手工路线; 队列及修订; 供应地域/年份; 部分模块及补全 |
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | net_glass | glass_service; failed_original_glass; glass_cullet; supplier_glass_transfer; external_damaged_glass | 质量 | kg | 玻璃实际净重排除隔纸、架及箱。名义厚度/面积不等于实测质量。每参考流即每1kg服务输出。 |
 
@@ -53,7 +53,7 @@ content_maturity: authored_methodology
 
 ### 边界概化
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | declared_starting_condition | 实物接收供应商玻璃，保留原背景来源 |
 | starting_condition_role | retail_service |
@@ -62,7 +62,7 @@ content_maturity: authored_methodology
 | upstream_dataset_requirement | 原生产/入库向量分S/F/T/O；F显式投入 |
 | disclosure | 部分核心与强制支持补全；全部未解决身份 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope_gate | glass_service | 每池只纳入一个实际同质SKU：透明无镀层单片退火浮法玻璃，供应商预裁矩形原尺寸库存板，自收货至销售不改变尺寸。记录制造商/批次、成分声明、实测净kg及长宽厚、边缘、包装和验收规格。不同厚度、尺寸或处理方式分池。非专门店须以实际混合商品组合证明，与品牌许可无关。其他建材、镜子、玻纤、镀层/钢化/夹层/中空玻璃、切裁、磨边、安装及零售商配送不属本路线。 | un-cpc30-62161; guardian-clear-2021; guardian-types-2019 |
@@ -264,7 +264,7 @@ P_waste/Q；运单实测净重，仅处理
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | direct_first | all inventory rows | 核心用电仅为玻璃区照明电路；收银/IT及其他支持电另属支持模块。每次灯开关或受益方预留变化均读取区间表计。将实测kWh分成互斥顾客活动、亮灯空闲、关闭/待机区间池k，各池之和等于电路总量。每池固定驱动量均为预留照明地面面积*时间d_g_k = sum_i(A_reserved_g_i*duration_i)，单位m2*h，依据标记货区/通道平面图及带日期预留记录采集全部商品受益方。采集前将共用通道面积划为不重叠预留区域；包括空置但已预留面积。空闲/关闭未用容量归给仍持有预留的受益方，含零销售/失败队列。未分配共用面积或无责任空闲不得为零：须有前瞻全受益方预留计划，否则阻断分配。E_g = sum_k(E_k*d_g_k/sum_b d_b_k)。仅有排他预留证据时玻璃专属电路份额才为一。各受益方之和须与实测总量核对；不得混驱动量纲或对供应方已归属量二次分配。 | jrc-retail-2013 |
 | prospective_pool | glass_service | 前瞻声明同SKU/场址/路线的队列窗口，保留全部失败及零销售子期。Q为修订后不同原板最终有效验收净kg，不是销售收入或重复交付。全池Q为零不可归一化，按预定后续计划显式保留，不混配置隐藏。迟发事件重开原版本，按实际事件日替换全部受影响分子/分母。 | jrc-retail-2013 |
@@ -284,7 +284,7 @@ P_waste/Q；运单实测净重，仅处理
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | accepted_mass | glass_service | Q = 池中不同最终有效原板的实测净kg之和；验收撤销重分类原ID，不二次扣减。实物总交付/退回另列事件。 | original_id; net_kg; final_acceptance; event_date; pool_id | Q | jrc-retail-2013 |
 | glass_stock | glass_cullet | Goods_close = Goods_open+receipts+customer_returns-gross_customer_handovers-supplier_handoffs-external_handoffs-condemned-confirmed_missing_goods+unresolved_goods_delta；W_close = W_open+condemned-dispatched_cullet-confirmed_missing_waste+unresolved_waste_delta。各项kg，移动ID互斥。确认缺失kg须有带日期盘点、原血缘及调查签认；无签认继续T责任方时归原来源F，但不得虚构为已外运废物。待废玻璃缺失保留已分配原F责任，不产生第二个原制造投入。未知带符号残差须披露调查并阻断完整性，不默认零，不自动归F。gross_customer_handovers包含全部顾客出口，含破损/未验收；external_handoffs仅非顾客非供应商出口。damaged_external_handoff仅标子集，不再次扣减。判废为商品转待废内部移动，外运只从待废扣一次。 | Goods_open; receipts; customer_returns; gross_customer_handovers; supplier_handoffs; external_handoffs; damaged_external_handoff; condemned; W_open; dispatched_cullet; confirmed_missing_goods; confirmed_missing_waste; unresolved_goods_delta; unresolved_waste_delta; stocktake; investigation_signoff; original_id | Goods_close; W_close; unresolved_goods_delta; unresolved_waste_delta | jrc-retail-2013 |
@@ -296,7 +296,7 @@ P_waste/Q；运单实测净重，仅处理
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | quality_mass | glass_service | 不得以面积/名义厚度代质量；须校准净称重及同SKU连续性。 | 可追溯原始台账及签认边界核对 |
 | quality_fates | glass_cullet | 废物处理供应方须接收实际透明玻璃碎料污染/状态；称外运净重并另跟踪容器，不推定回收信用。 | 可追溯原始台账及签认边界核对 |
@@ -304,14 +304,14 @@ P_waste/Q；运单实测净重，仅处理
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | complete_identity | all inventory rows | 每行须核验准确物理身份、属性/单位链、供应边界及原始数量证据后方可称完整。无UUID即身份缺口。电UUID只指定交流电：仍须采集电压、供应商/年份/地域及交付/线损边界。不默认环境因子、密度、寿命或损耗率。 | jrc-retail-2013 |
 | reconcile | glass_service | 分别闭合玻璃商品及待处置废物平衡；核对责任划分、包装去向、全部供应边界、计量池及最终有效ID。外部留存破损须记录实际状态/接收人，不推定废物。确认来源不重复、面积不充当质量、无混入切裁路线，并在完整服务声明前完成complete_modules。未知阻断完整性。 | jrc-retail-2013 |
 
 ## 10. 发布数据集画像
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | dataset_role | partial_incremental_retail_service |
 | downstream_use | secondary_dataset; background_dataset |
@@ -325,7 +325,7 @@ P_waste/Q；运单实测净重，仅处理
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc30-62161 | official_guidance | UNSD CPC Version 3.0 explanatory note https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62161 | 仅分类语境；较窄玻璃子集 |
 | guardian-clear-2021 | handbook | Guardian Clear Float Glass, ©2021, https://www.guardianglass.com/content/dam/guardianindustriesholdings/collateral/apac/Clear%20Float_English%20version.pdf | 库存板与后续加工区别，不提供LCI数量或通用密度 |

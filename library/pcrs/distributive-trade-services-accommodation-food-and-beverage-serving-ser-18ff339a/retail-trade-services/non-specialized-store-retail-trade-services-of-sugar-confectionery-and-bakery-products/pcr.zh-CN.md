@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 向最终使用顾客提供所声明的部分干货零售服务 |
-| How much | 所声明单一标称1千克SKU的一袋最终验收并保留的完整商品；服务以袋数计量，不是实际糖质量的换算 |
-| How well | 交付时封口及现行批次质量规格合格；合同实物退货期及已记录迟发更正后，验收仍有效 |
-| How long or cycle | 从有证据的保管收货至最终验收、退货再售或终端失败；事前声明的同配置核算池涵盖全部失败和零销售时段 |
+| 参考对象 | 向最终使用顾客提供所声明的部分干货零售服务 |
+| 数量要求 | 所声明单一标称1千克SKU的一袋最终验收并保留的完整商品；服务以袋数计量，不是实际糖质量的换算 |
+| 性能要求 | 交付时封口及现行批次质量规格合格；合同实物退货期及已记录迟发更正后，验收仍有效 |
+| 使用寿命或周期 | 从有证据的保管收货至最终验收、退货再售或终端失败；事前声明的同配置核算池涵盖全部失败和零销售时段 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -287,7 +287,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_parent | retail_service; failed_background; supplier_transfer; failed_retained | N=count(唯一最终验收保留原袋)；收货与期初原袋责任=S+F+T+O，各最终原袋标识互斥；结清的单服务核算池中S=N。F=终端失败原袋+F_keep，每原袋一次；U_keep=F_keep+T_keep+O_keep，各责任互斥且不新增实物输出；q_failed=F/N，q_supplier=T_supplier/N，q_unqualified_keep=U_keep/N。T_supplier仅计实际供应商交付事件，不等于T；其他经确认继续系统保留实际接收方状态及既有实物载体。毛袋数库存核对：stock_open+receipts+C=H+T_supplier+terminal_parent_removals+stock_close；内部移动相抵。H包含真实失败外部交付及重复销售事件；receipts与退回记录实物进入事件，而原始背景分区仅计唯一原袋标识。U_keep是H经实际C更正后的最终保留子集，不是另一向外事件。N另行更正，不得代入毛库存方程。O阻断最终结清；N=0不得相除。 | N; S; F; F_keep; T; T_supplier; U_keep; T_keep; O_keep; O; H; C; stock_open; stock_close; receipts; terminal_parent_removals; cp_goods | normalized_parent_counts | ghg-product |
 | calc_energy | electricity_input | 仅对有证据的共用灯路E_c=sum(E_k*A_ck/A_allk)；否则E_c=专用实测kWh。q_energy=3.6*E_c/N MJ。电表翻转、时钟及灯路变更在归属前更正。A_allk包含预留闲置受益方；缺驱动或电表时段保持未解决。 | E_k; A_ck; A_allk; N; cp_energy | q_energy | ghg-product; jrc-retail |
@@ -296,7 +296,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity_completion | all inventory rows | 除electricity_input外，所有选定流仍为未验证的具体候选。最终数据集前，须以原官方流与支持记录及匹配哈希核对实际制造商SKU状态、流类型方向、属性单位及接收介质或接收方；绑定精确身份，否则保持不可用。相似搜索命中不充分。历史电力证据仅证明通用产品流身份及MJ换算，不证明当前供应商因子。 | 原官方记录状态哈希链；供应商接收方身份与范围；逐行完成条件 |
 | execution_quality | all inventory rows | 记录全部原始单位、时间标识、校准、抽样设计及不确定性；对账实际核算池库存灯路载体。缺值、未知身份材质、未确认转移与未测路径保持未解决。不得将示例、来源范围、价格或估计作为默认值或合规限值。须在评判差额前，依据仪器及抽样证据确定并论证计量不确定性与对账容差；不得把差额强行归入空气或废物以凑平。 | 原文件及签署更正；校准抽样不确定性；平衡与异常日志 |
@@ -326,7 +326,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc | official_guidance | 联合国统计司CPC3.0子类62125；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62125 | 分类范围：234、235、236组；仅取更窄糖品子集；不是零售方法 |
 | sugar-spec | standard | The Silver Spoon Company，SSC - Granulated Sugar，RCS-SS-004修订11，复核日期30/07/2026，第1及4页；https://media.supplychain.nhs.uk/media/documents/AES123/Marketing/90633_AES123%2030.07.23%20Silverspoon.pdf | 制造商原始规格：无添加干甜菜糖、规格中有1kg及干燥常温保管注意事项。不能证明实际袋材物料清单、当前批合规或通用数值限值；必须实际供应商证据 |

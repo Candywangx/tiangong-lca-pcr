@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 非专门混合门店单件原装密闭白色水性丙烯酸内墙涂料零售服务 |
-| How much | 一个不同原装罐ID的一次最终有效服务；不按名义装量换算 |
-| How well | 实际SKU、工厂颜色、光泽、密闭型号及批次正确；有完整状态及顾客验收证据 |
-| How long or cycle | 事先声明的源池及退货观察截止，保留所有迟到源修订 |
+| 参考对象 | 非专门混合门店单件原装密闭白色水性丙烯酸内墙涂料零售服务 |
+| 数量要求 | 一个不同原装罐ID的一次最终有效服务；不按名义装量换算 |
+| 性能要求 | 实际SKU、工厂颜色、光泽、密闭型号及批次正确；有完整状态及顾客验收证据 |
+| 使用寿命或周期 | 事先声明的源池及退货观察截止，保留所有迟到源修订 |
 | reference_flow_link | service_output |
 
 | 字段 | 值 |
@@ -736,7 +736,7 @@ sync_with: pcr.en-US.md
 | cp_split_support | split_support | split_cleaning_wipe; split_cleaning_broom; split_used_wipe; split_sweepings; split_broom_waste; split_cleaning_water; split_cleaning_sds; split_cleaning_mop; split_cleaning_effluent; split_mop_waste; split_cleaner_bottle; split_cleaner_bottle_waste; split_support_electricity; split_support_travel | 独立原始交换台账 | event_id; source_id; 发生/不存在证据; 准确物质或型号; 实际组成/SDS; 参考属性; 单位; 原始数量; 原始分母; 工时起止; 电表区间及上下级关系; 密度及温度; 完整载体净质量; 接收方及处理范围; 工具资产ID; 原配/替换件; 寿命及全部历史受益方; 历史修订差额; 全受益驱动; 直接/已归属状态; 旧整包撤销; 重叠来源 | 逐事件核实实际投入和外运；工时按签认起止记录，物料/废物称重，电力读取互斥电表，车辆记录实际路线公里。补齐来源分母、组成、背景、接收处理和全受益方，执行split_attribution与c_split_quantity。实际不同配方/型号或额外排放须新增准确卡；本候选不得被默认套用。 | 逐卡一个属性/单位 | 每事件及来源修订 | 原完整来源周期及全部受益历史 | 实际工单及互斥现场/供应门 | 每参考流 | 签认工时、校准、组成、去重和接收凭证 |
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_service | service_output | Q_p=count(distinct final_valid original_can_id)；Q_p>0时service_output=Q_p/Q_p=1 Item(s)。 | original_can_id; final_valid; pool_id; cp_sales | service_output |  |
 | calc_source | failed_original | N_F=sum_s F_s；failed_original=N_F/Q_p。每个F_s原装罐仅携带其自身完整原源V_s一次；保留S_s/F_s/T_s/O_s及实际源等效件数，不得用件数乘包装名义质量。 | q_s; S_s; F_s; T_s; O_s; V_s; Q_p; cp_sales | failed_original |  |
@@ -753,7 +753,7 @@ sync_with: pcr.en-US.md
 | c_split_quantity | cleaning_service; split_cleaning_wipe; split_cleaning_broom; split_used_wipe; split_sweepings; split_broom_waste; split_cleaning_water; split_cleaning_sds; split_cleaning_mop; split_cleaning_effluent; split_mop_waste; split_cleaner_bottle; split_cleaner_bottle_waste; split_support_electricity; split_support_travel | 对每个准确身份r及其单一单位，先以原始来源分母D_source还原已归一来源q_source，得到x_raw=q_source*D_source；已是原始量则不再还原。按split_attribution仅作一次尚未完成的归属，按来源ID/事件/版本去重，撤销旧整包和旧历史版本。合计互斥原始量为X_r；q_r=X_r/Q_p，只除最终参考分母一次。人工只计实测外购h，不计原工单数/面积为人工量；自营工时仅核对。资产数量、物料kg、电力kWh、车辆vehicle*km及载体kg分别计算，禁止跨属性相加或用人工工时乘已实测物理量。未知量/身份/背景阻止完整性。 | X_r; D_source; q_source; Q_p; cp_split_labour_operations; cp_split_support | q_r |  |
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | dq_measurement | all inventory rows | 校准秤/表计并记录单位、时间覆盖、不确定性、缺记录及实际源边界；未知数量仍待核。不编装量、寿命、排放或零默认。 | 校准证书；完整原始间隔/源记录 |
 | dq_translation | all inventory rows | 两种语言保持相同顺序的行/规则/协议ID、方向/类型、UUID、单位、公式变量、条件及义务强度；全部必需公式输入及协议process/flow_role须可解析。 | 双语语义对读及真实解析报告 |
@@ -786,7 +786,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Title | Reference | Used for |
+| 数据源编号 | 类型 | 标题 | 参考文献 | 用途 |
 | --- | --- | --- | --- | --- |
 | un-cpc3-62164 | official_guidance | 联合国统计司CPC3.0小类62164说明 | 联合国统计司CPC3.0小类62164说明; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62164 | 分类范围：实际说明关联group351；不提供数量或全小类适用性 |
 | bm-f551-2025 | handbook | Benjamin Moore Regal Select优质内墙涂料及底漆半光F551，F551 CE040225 | Benjamin Moore Regal Select优质内墙涂料及底漆半光F551，F551 CE040225; https://media.benjaminmoore.com/WebServices/prod/assets/production/datasheets/TDS_0551/F551_TDS_CE.pdf | 第1–2页：真实白色水性丙烯酸树脂产品及名义3.79L规格；区别开启、稀释及施工。不采用实际装量/BOM/LCI、排放因子或法规结论。 |

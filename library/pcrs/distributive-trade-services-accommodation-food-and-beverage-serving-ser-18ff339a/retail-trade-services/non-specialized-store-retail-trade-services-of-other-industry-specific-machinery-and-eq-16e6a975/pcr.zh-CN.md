@@ -14,7 +14,7 @@ content_maturity: authored_methodology
 
 ## 2. 产品类别识别
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-other-industry-specific-machinery-and-eq-16e6a975 |
 | classification_refs | CPC 3.0 62188；group445食品加工机械的较窄子集 |
@@ -26,26 +26,26 @@ content_maturity: authored_methodology
 
 ## 3. 参考流
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| What | 所定义切片机包的实体混合店最终零售及零售商安排原封送达 |
-| How much | 1 Item(s) |
-| How well | 精确实际批次/包、现场选购付款、完整原封状态及最新有效签署最终送达验收 |
-| How long or cycle | 一个完整事前定义的原ID服务周期，含全部尝试、退回及后续修订 |
+| 参考对象 | 所定义切片机包的实体混合店最终零售及零售商安排原封送达 |
+| 数量要求 | 1 Item(s) |
+| 性能要求 | 精确实际批次/包、现场选购付款、完整原封状态及最新有效签署最终送达验收 |
+| 使用寿命或周期 | 一个完整事前定义的原ID服务周期，含全部尝试、退回及后续修订 |
 | reference_flow_link | service_output |
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 |
-| Reference product flow | 一台最终验收合格原厂整包商用食品切片机的实体店零售与送达服务 |
-| Reference flow property | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
-| Reference unit group | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| Reference unit | Item(s) |
-| Required qualifiers | 实际门店及实体混合陈列/收银证据; 最终零售顾客用途; 实际地区/版本/完整供应装箱BOM; 原封和original_ID历史; 送达/接收/验收状态; 事前池/截止/Q; S/F/T/O及来源阶段; 局部核心补全及供应重叠; 不确定性及版本 |
+| 参考数量 | 1 |
+| 参考产品流 | 一台最终验收合格原厂整包商用食品切片机的实体店零售与送达服务 |
+| 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
+| 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
+| 参考单位 | Item(s) |
+| 必需限定信息 | 实际门店及实体混合陈列/收银证据; 最终零售顾客用途; 实际地区/版本/完整供应装箱BOM; 原封和original_ID历史; 送达/接收/验收状态; 事前池/截止/Q; S/F/T/O及来源阶段; 局部核心补全及供应重叠; 不确定性及版本 |
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | m_count | service_output; failed_original; supplier_return; external_retention; internal_transfer | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 按各规则数精确完整包/事件或最终服务，不能用净重或运输kg。 |
 | m_energy | ac_retail | 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 实际kWh按3.6MJ/kWh一次换算，原量与Q独立。 |
@@ -55,7 +55,7 @@ content_maturity: authored_methodology
 
 ### 边界概化
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | declared_starting_condition | 实际完整原包进入零售保管，关联供应发运来源及独立入场运输 |
 | starting_condition_role | foreground_boundary |
@@ -64,7 +64,7 @@ content_maturity: authored_methodology
 | upstream_dataset_requirement | 实际W_j发运制造/包装与独立I_j及精确供应阶段/分母；最终流身份与现场量在采集前未验证 |
 | disclosure | 增量服务排除S商品制造/入场及顾客后续机器使用；固定支持补齐前是局部核心。历史官方身份不是新鲜实时观测或科学批准。 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | `b_route` | retail; failure; custody | 适用性须有实际非专门实体店混合商品陈列选购/收银证据、将现场选购付款关联到本唯一包的收据，以及最终使用而非批发/转售目的。记录store_ID、布局/陈列证据、purchase_channel、cashier_receipt_ID、customer_use及delivery_order_ID。同一品牌的网络/邮购、批发、专门店交易均排除。Costco送货页面仅为型号/渠道发现线索，不证明合格实体交易、分店库存或零售而非批发。渠道未知阻断适用，不由建模者选择。 | un621; un62188; costco-hbs |
@@ -245,7 +245,7 @@ content_maturity: authored_methodology
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | `a_power` | retail | 优先采用互斥校准分表。将每一实测电源拆成不重叠的设备活跃、设备预留空闲、设施固定池，kWh合计与父表对账。活跃收银/搬运用实测事件设备秒；空闲设备/灯/风机用预留设备秒并保留零销量/关闭受益方；固定设施池（含HVAC用电）按c_species用实际服务预留m2*秒。逐同质池k，E_k_h=E_k*d_k_h/sum_all_h(d_k_h)，E_k>0时分母须正且已知。仅相加相容的归属kWh，E_h=sum_k E_k_h。不能把秒与面积时间相加为同一驱动。分表仅在确在父表内时扣除，不从独立互斥来源再扣。 | ghg2011 |
 | `a_assets` | retail | 逐实际同质资产/型号/BOM/阶段向量V_v保留持久台账。建筑/货架用实测预留服务面积秒；电动搬运/收银/ICT/灯/风机/HVAC设备用实测预留设备秒；复用清洁工具用实际每遍清洁m2。当期原N_asset_h=(e_recorded_h/L_expected_v)*V_v，实测e与有据预计寿命L同单位，并保留全部受益方。L/V/来源修订均以delta=f_new_h*V_new-f_old_h*V_old替换每一历史原责任方/池记录，不重启采购。报废时E_actual=sum_all_h(e_actual_h)>0，以f_final_h=e_actual_h/E_actual替换全部历史fV。采购/退役件数仅对账库存。实际维修/替换、资产运载及终端载体先归资产，再沿同一历史f一次；完整生命周期包已含组成不再加。寿命/BOM/阶段分离未知阻断完整性。 | ghg2011 |
@@ -265,7 +265,7 @@ content_maturity: authored_methodology
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `c_pool` | service_output | 事前在结果出现前固定单一场址/配置的批次池和观察截止。Q为最新签署验收/撤销历史下final_valid_acceptance=true的不同original_ID数。合格送达须精确未开包/铭牌关联身份、具名最终用户实际收货、完整原态验收且无未解不符。仅收银付款不构成Q。验收仍有效的纯财务退款不改Q；撤销即使无实物退回也移除原ID，计数中已不存在，不得再减。重复送达/退回/再售该原ID仅计一次。保留事件日期及全部失败/零销量池；后续事实按版本delta替换原池分子/分母/去向。Q=0不能归一化，不删除。仅Q>0时声明服务交换为1 Item(s)。 | store_ID; pool_ID; original_ID; configuration; cutoff; cashier_receipt_ID; delivery_order_ID; handover_event_ID; recipient_ID; final_valid_acceptance; acceptance_version; revocation_event_ID; event_date; Q | 最终服务分母Q；固定服务1 | ghg2011 |
 | `c_stock` | supplier_return; external_retention; internal_transfer; sealed_slicer_waste | 仅商品件数账predicted_closing_count=opening_count+new_receipts+customer_returns+supplier_returns+transfer_in-gross_customer_handovers-gross_supplier_handovers-transfer_out-condemnation_count-confirmed_missing_count。gross交接对每一实际交出的已验/未验事件各计一次；无移动验收撤销不构成新出库。signed_residual_count=observed_closing_count-predicted_closing_count，正为未解超额、负为未解短缺。判废为商品转待运废物的内部状态转换，不是外运。独立kg账predicted_held_kg=opening_held_kg+condemned_kg+returned_waste_kg-dispatched_kg-known_missing_waste_kg；signed_residual_kg=observed_held_kg-predicted_held_kg，同一正负含义。以event_ID关联件数和实称kg，不将二者相等。dispatched_kg及returned_waste_kg对全部实际废物出入记实物库存QA，不取决于接收或处理状态。W_dispatch_kg=sum_unique_terminal_originals(final_treatment_gross_kg-final_treatment_tare_kg)，仅包含最终实际完成整包完整处理的唯一原包份量，在匹配终端门直接实测，并有treatment_receipt_ID、original_ID、完整处理证据及同范围供应方。它不是全部尝试发运质量，不再扣库存/回用。拒收/返运尝试、仅收未处理及部分处理不得套完整处理供应方或作为已完整处理进入W_dispatch_kg。其实际运输、搬运和处理活动仍须按c_transport/c_complete的实际范围涵盖；部分处理或改态/开封须具体匹配原子扩展才完整，不得置零。无实物移动的接收/状态修订替换原处理/责任记录及全部受影响版本，不新增库存出口或重复终端原ID。外部留存N_ext为截止时在外且无有效验收的不同原包数，不是第二次毛移动。供应商N_ret、内部N_transfer为实际签署交接事件数，仅责任变更不生成实物流。 | opening_count; new_receipts; customer_returns; supplier_returns; transfer_in; gross_customer_handovers; gross_supplier_handovers; transfer_out; condemnation_count; confirmed_missing_count; observed_closing_count; predicted_closing_count; signed_residual_count; event_ID; opening_held_kg; condemned_kg; returned_waste_kg; dispatched_kg; known_missing_waste_kg; observed_held_kg; predicted_held_kg; signed_residual_kg; gross_kg; tare_kg; W_dispatch_kg; treatment_receipt_ID; terminal_original_ID; final_treatment_gross_kg; final_treatment_tare_kg; actual_treatment_status; actual_treatment_scope; complete_treatment_evidence; same_scope_provider; waste_attempt_ID; waste_return_ID; treatment_status_version; N_ext; N_ret; N_transfer | 独立原保管件数及待运废物kg账；归一保管N/Q及废物W_dispatch_kg/Q |  |
@@ -280,7 +280,7 @@ content_maturity: authored_methodology
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_route | retail; failure; custody | 须实际实体混合店最终零售选购付款、未开封单批身份及签署最终送达；渠道/型号/版本/BOM冲突保持阻断。 | cp_pool；签署门店/供应/接收证据 |
 | q_balance | retail; failure; custody | 保留每一失败/零销量/未解原包及全来源历史。对账分型件数/待运kg和S/F/T/O、正驱动份额、精确原量/归一模式及全历史替换；调查带符号残差与不确定性，不得缺失=0。 | cp_failure；cp_custody；cp_power；cp_support及版本守恒/重叠审计 |
@@ -288,7 +288,7 @@ content_maturity: authored_methodology
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | `v_applicability` | retail; failure; custody | b_route/b_machine gate或必需限定缺证即拒用；排除网络/批发、不同硬件及已开/上电路线；仅目录相似不足。 |  |
 | `v_measure` | retail; failure; custody | 须Q>0、单一归一参考分母、逐卡正确属性/单位及协议过程/行链接。查原F一次展开、实际直接废物kg和分型库存平衡；不得用净重/运输重量替代件数。 |  |
@@ -297,7 +297,7 @@ content_maturity: authored_methodology
 
 ## 10. 发布数据集画像
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | dataset_role | secondary_dataset; background_dataset |
 | downstream_use | 仅实际支持补齐后的精确合格送达零售服务；GOODS+service系统另加S上游一次 |
@@ -311,7 +311,7 @@ content_maturity: authored_methodology
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un621 | official_guidance | UNSD CPC3.0 subclass-group621 explanatory note, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/621 | 实体非专门店渠道；不能以未经证明的网上送货代替该渠道证据 |
 | un62188 | official_guidance | UNSD CPC3.0 62188 and group445, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62188 ; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/445 | group445实际商用食品加工机械子集；不称整leaf覆盖 |

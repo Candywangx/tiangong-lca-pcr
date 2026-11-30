@@ -36,11 +36,11 @@ This method addresses the identity and ownership problem of complete paired orth
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Counter retail service for one unopened adult aluminium axillary crutch adult crutch pair pack |
+| Reference product flow | Counter retail service for one unopened adult aluminium axillary crutch pair pack |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | Reference unit | Item(s) |
-| Required qualifiers | actual mixed-store assortment/channel; adult aluminium axillary crutch adult model; original lot/ID; two complete crutches per retail pack; actual accessories/enclosure BOM; dimensions and left/right configuration; actual non-sterile declaration; unopened/no-trial/no-adjustment; receiving gate; Q/cut-off/version; S/F/T/O; wholepack/component mode; provider scopes; partial core/completion status; geography/time |
+| Required qualifiers | actual mixed-store assortment/channel; adult aluminium axillary crutch model; original lot/ID; two complete crutches per retail pack; actual accessories/enclosure BOM; dimensions and left/right configuration; actual non-sterile declaration; unopened/no-trial/no-adjustment; receiving gate; Q/cut-off/version; S/F/T/O; wholepack/component mode; provider scopes; partial core/completion status; geography/time |
 
 All required qualifiers must be declared in dataset metadata, process notes or reference comments. Missing qualifiers make the definition incomplete.
 
@@ -156,11 +156,11 @@ Conditional only for actually separately removed corrugated case; exclude retail
 
 ##### Product flows
 
-###### Counter retail service for one unopened adult aluminium axillary crutch adult crutch pair pack (`retail_service`)
+###### Counter retail service for one unopened adult aluminium axillary crutch pair pack (`retail_service`)
 
 One service concerns the unopened adult pair pack, not one crutch or one case of eight pairs. Match exact model, actual package BOM and two complete crutches with original accessories; no clinical outcome or use-duration equivalence is claimed.
 
-- Selected flow: Counter retail service for one unopened adult aluminium axillary crutch adult crutch pair pack
+- Selected flow: Counter retail service for one unopened adult aluminium axillary crutch pair pack
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
 - Amount rule: 1 Item(s)
 - Value mode: `fixed_value`
@@ -228,11 +228,11 @@ Unopened whole pack physically retained by a named external customer without fin
 
 ##### Waste flows
 
-###### Rejected unopened adult aluminium axillary crutch adult crutch pair pack waste (`rejected_pack`)
+###### Rejected unopened adult aluminium axillary crutch pair pack waste (`rejected_pack`)
 
 Actual whole mixed original product carrier crosses to a verified receiver. Not disassembled into duplicate aluminium, vinyl and packaging flows; intact_waste sets composition/state/treatment admissibility.
 
-- Selected flow: Rejected unopened adult aluminium axillary crutch adult crutch pair pack waste
+- Selected flow: Rejected unopened adult aluminium axillary crutch pair pack waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: direct_dispatched_net_kg/Q kg
 - Value mode: `calculated_value`

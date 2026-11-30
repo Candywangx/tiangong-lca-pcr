@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 向买方交付原封干燥整粒食用小麦的零售服务 |
-| How much | 每参考流对应净重 1 千克小麦的服务 |
-| How well | 原封、完好且满足已声明买方验收等级及水分规格 |
-| How long or cycle | 门店接收至买方交付；跨期库存及可归属退货按 cp_stock 更正，声明实际停留时间 |
+| 参考对象 | 向买方交付原封干燥整粒食用小麦的零售服务 |
+| 数量要求 | 每参考流对应净重 1 千克小麦的服务 |
+| 性能要求 | 原封、完好且满足已声明买方验收等级及水分规格 |
+| 使用寿命或周期 | 门店接收至买方交付；跨期库存及可归属退货按 cp_stock 更正，声明实际停留时间 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -387,7 +387,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_normalize | all inventory rows | 每个交换的归一化量 = service_cohort_amount / Q；service_cohort_amount 为可归属服务批次交换数量，Q 是 cp_stock 的完成净千克数。分子包括原期间操作及后续可归属原交付的所有实际退货、更换、搬运和废物活动。持久记录事件至服务批次的所有权，更正原期间 Q 及每个受影响分子，并将相同事件从后期间新服务池中移除。即使事件跨期，也须将批次分配与每个实物期间电表及废物台账仅对账一次。原始单位仅换算一次，再归属；不得将已按千克表达的背景清单再次除以 Q。物理投入、废物及内部库存不得强制设为 1 千克。 | service_cohort_amount; Q; cp_stock | 每 1 千克参考流的交换数量 |  |
 | c_electricity | electricity_input | 电力 MJ = 计量 kWh x 3.6，再仅按 a_subdivision 分配一次并除以 Q。电表对账涵盖所声明路线内的照明、通风、结算及其他电负荷；供应数据集仅计至所声明交付 gate 的发电及网络损失。 | cp_energy; Q | 每参考流 MJ |  |
@@ -397,7 +397,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | all inventory rows | 具体数据集完成前，将每张实际卡绑定一个已核实流，并核对名称、物理状态、类型、属性单位及接收介质，包括参考服务。未绑定候选身份须保持明确，不得记零或视为已批准；不得暗用代理 UUID。供应商、接收方及完整 gate 范围需另行确认，不能仅凭通用流身份。 | 直读记录及供应接收范围证据 |
 | q_quality | retail_service | 声明买方验收要求、物种、等级、净重及湿基水分；核查收货证明或批次检查和原封包装完整性。采用有记录的代表性批次样品或可追溯供应商批次证书采集水分；不得仅为清单惯例打开销售包装。不得将 FAO 一般水分、温度或虫害处理建议作为默认设定、食品安全限值或已核实合规结论。 | 批次验收记录及 cp_stock |
@@ -427,7 +427,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc3-62111 | official_guidance | UNSD CPC Version 3.0, subclass 62111; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62111 | 官方分类及较窄关系；不提供零售方法或消耗默认值 |
 | fao-storage-management | handbook | FAO, Manual of the prevention of post-harvest grain losses, section 5.2 Store management; https://www.fao.org/4/x5065e/x5065E0a.htm | 仓储接收检查、保管、卫生、台账与水分背景；农业仓储建议不作为本零售路线默认工艺或限值 |

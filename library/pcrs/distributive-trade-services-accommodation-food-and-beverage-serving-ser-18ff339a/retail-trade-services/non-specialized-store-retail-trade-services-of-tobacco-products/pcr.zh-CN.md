@@ -28,10 +28,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 以一个指定完整消费包合格自用交付结束的专用增量手动烟柜保管及取货服务 |
-| How much | 一个最终验收的来源20支消费包；一项服务Item(s)，并非20项服务或kg商品流 |
-| How well | 同一已声明SKU、市场及包装，工厂封装完整并实际合格验收；不主张健康或合规性能 |
-| How long or cycle | 前瞻固定批组内实际收货至最终裁定历史，包括闲置、失败和重复操作 |
+| 参考对象 | 以一个指定完整消费包合格自用交付结束的专用增量手动烟柜保管及取货服务 |
+| 数量要求 | 一个最终验收的来源20支消费包；一项服务Item(s)，并非20项服务或kg商品流 |
+| 性能要求 | 同一已声明SKU、市场及包装，工厂封装完整并实际合格验收；不主张健康或合规性能 |
+| 使用寿命或周期 | 前瞻固定批组内实际收货至最终裁定历史，包括闲置、失败和重复操作 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -45,7 +45,7 @@ sync_with: pcr.en-US.md
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | count_basis | retail_service; failed_background; supplier_return; internal_transfer; failed_retention; cabinet_asset; brush_asset; lock_replacement | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 各行计其已定义实际完整服务、单包背景、资产或锁对象。N为最终服务数；其他计数不得固定为N。采用calc_service、calc_background、calc_assets、calc_lock及calc_transfers。每包20支标示绝不提供烟草质量或20倍服务产出。 |
 | carrier_mass | carton_waste; pack_waste; dust_waste; lock_waste; cabinet_eol; brush_eol | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 记录实际完整残余载体毛皮重、状态及来源部分；不得默认计数转kg。仅实测克可按g/1000=kg转换，不是材料含量换算。终端直接净称量不含已移除部件；互斥BOM重构使用实际原组成及移除记录。 |
@@ -64,7 +64,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 绑定恰至收货gate的同SKU原始生产、完整包装及入店背景；本模块B_f与下游B_s互斥；未知仍不完整 |
 | disclosure | 仅专用模块部分增量服务；须声明实际SKU场址gate批组N更正、未决身份、实测状态、预留及固定补齐矩阵；不主张完整零售或全标准符合性 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope | all | 仅可使用已声明的单一SKU、完整消费包及手动烟柜路线。雪茄、散装及手卷烟草、无烟烟草、加热烟草耗材、电子烟、尼古丁液、自动售货、自助取货、网购配送、冷藏或加湿储存及零售加工不适用。实际发现被排除路线时不得将其记为零；应停止适用，并在使用前为另行披露的扩展编制经审查的中英文具名卡和协议。 | un-cpc62128; pmi-manufacture; fda-retail |
@@ -344,7 +344,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | allocation_order | all | 先使用专用计量和记录ID。烟柜确为共用时，按包括库存和退回占用的各受益对象保留可用层架体积小时分配；固定闲置容量按已声明预留份额分配，不得删除空置时间。每个共用池须覆盖全部实际受益对象，份额合计为一。零驱动时段使用事先记录的预留容量份额，不得事后按销售份额替代；预留信息未知则不能闭合。商品失败和包装残余物仍须直接追溯。不得默认按价格、营业额或烟草质量分配。 | ghg-product-2011 |
 | assets | cabinet | 每个唯一烟柜及簸箕刷具套装须按calc_assets使用全受益对象寿命暴露量，保留累计分配和预测修订。原始完整防护壳体包括框架、卷帘、原装锁及锚件，排除既有内层层架、底座及柜台；原始套装包括簸箕、刷体和刷毛。之后实际替换锁芯的生产及被替换原锁属于事件负担。完整资产制造背景须排除之后维护；不得再次计入锁、锚件或套装部件制造。实际完整终端载体按最终更正的寿命责任份额分配一次；不得再乘制造份额、采用任意默认寿命或因延寿重置分配。 | ghg-product-2011 |
@@ -365,7 +365,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_service | retail_service | N为在声明截止时最终以完整状态验收并供自用的唯一来源单包数。关联退回及重售裁定后，每个合格原包只计一次；重复交接不增加产出。最终拒收、不合格留置、供应退回、内部转移、损失和未决或期末库存不计入N。N>0时参考产出为N/N = 1 Item(s)。合格验收被最终撤销时，即使接收方仍实物持包，也须删除原服务并更正全部归属负担；该失败留置包记录为F_ext及B_f或B_t。撤销N不以实物收回为条件。最终验收仍有效的仅价格调整不改变数量。 | original_pack_id; sku; actual_handover_dates; qualified_acceptance; physical_return_links; adjudication_version; cutoff | N Item(s); 1 Item(s)参考产出 | ghg-product-2011; fda-retail |
 | calc_stock | goods_account | 保管实物流量平衡：O + R + C = H + T + I + Wp + K，单位为来源单包当量；O为期初保管量，R为新收货，C为顾客实物退回，H为全部顾客实物交付（包括失败及重复），T为供应退回，I为离店的内部链条转移，Wp为转入废物的来源单包，K为期末保管量。同一单包可在多个实物事件出现；事件链接抵销再次进入。此式仅检查保管，不等于N。另须在每次事件称量来源包毛质量；破损后代按其实际来源商品及包装部分求和。外来灰尘、水分变化和运输纸箱另列。不得把标示20支换算为质量，也不得把全部粉尘或整个收集容器质量视作Wp。实测质量漂移须用实际状态及不确定性解释；差异不明则不能声明完整。 | opening_pack_ids; receiving_ids; gross_handover_ids; return_ids; supplier_receipts; transfer_ids; waste_parent_ids; closing_count; actual_gross_kg | 计数保管对账及独立kg组分对账 | ghg-product-2011 |
@@ -379,7 +379,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity | all | 每个选定流当前均为具体但未绑定的语义身份。只有绑定官方直读UUID、公开状态、原始记录字节及哈希和匹配回执，并对照实际卡核查官方中英文名称、产品或废物或基本类型、状态、属性及单位和介质后，才可宣称身份已验证。计数及质量支持UUID仅识别属性，绝不识别服务、壳体或卷烟包。身份或供应背景不可得将阻断完整数据集；在候选中按这些明确义务保留未绑定行本身并非错误。 | 官方原始响应及匹配回执；属性单位链；逐行未决及完成台账 |
 | coverage | all | 所有实际必要事件、零及失败批组、商品分区、终端载体、预留及历史资产受益对象必须对账。校准及不确定性按具体来源：保留秤分辨率、重复核查、计数对账、计时与长度核验、抽样误差及供应不确定性；不得虚构阈值或默认范围。缺失或未知须标记，并通过测量、已验证匹配来源或经明确审查且含敏感性的估计解决，绝不得数值0。N全为零不得归一化。 | 完整原始来源、事件、资产、残余对账；校准证书；不确定性及解决登记 |
@@ -388,7 +388,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | reference | all | SKU、20支封包路线、部分标签、最终验收标准、实际gate、N或限定字段缺失或矛盾时拒绝数据集。N=0时拒绝归一化。拒绝重复计服务、把仅价格撤销当实物退回、把未合格外部留置计成功。 | ghg-product-2011; fda-retail |
 | quantity | all | 须有原始保管及独立质量对账、完整收货背景分区、全受益对象分配及旧版更正、累计资产份额和终端残余闭合。拒绝标示支数换质量默认值、缺收货BOM、转移或废物背景重复、载体与所含物种重复、重复归一化、未知=0、直接净称量与BOM双扣或终端f平方。 | ghg-product-2011 |
@@ -411,7 +411,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62128 | official_guidance | 联合国统计司CPC3.0解释说明62128：https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62128 | 分类背景包括250组烟草产品；本具体服务子集较窄。该说明不创建编制身份或正向映射。 |
 | fda-retail | official_guidance | 美国FDA，《在零售店销售烟草产品》，卷烟规则部分，网页观察2026-10-27：https://www.fda.gov/tobacco-products/retail-sales-tobacco-products/selling-tobacco-products-retail-stores | 完整厂家包装及按计数零售操作的背景。本PCR自行选择一个20支SKU及人工交付；不复制年龄及包装法律限值，也不声称跨司法合规。须采集实际适用资格证据。 |

@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一罐密封玻璃罐天然蜂蜜的零售服务 |
-| How much | 同一明确 SKU 一罐最终接受零售服务 |
-| How well | 密封罐完整、净灌装量明确、接受可追溯且储存状态有记录；无数值质量默认 |
-| How long or cycle | 在明确年度池内从接收到最终接受交接或失败去向闭合，并修正迟到事件 |
+| 参考对象 | 一罐密封玻璃罐天然蜂蜜的零售服务 |
+| 数量要求 | 同一明确 SKU 一罐最终接受零售服务 |
+| 性能要求 | 密封罐完整、净灌装量明确、接受可追溯且储存状态有记录；无数值质量默认 |
+| 使用寿命或周期 | 在明确年度池内从接收到最终接受交接或失败去向闭合，并修正迟到事件 |
 | reference_flow_link | accepted_service |
 
 | 字段 | 值 |
@@ -65,7 +65,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 兼容蜂蜜罐生产、初级及供货包装、入店运输至完全相同门点；每项责任归属均定量且范围去重 |
 | disclosure | 声明 SKU、场址日历、门点、储存状态、池、顾客接受、最终去向、上游责任方和每项供应排除 |
 
-| rule_id | Rule | source_ids |
+| rule_id | 规则 | source_ids |
 | --- | --- | --- |
 | b_product_family | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | retail_gate | 前景从门店收货门记录密封蜂蜜罐接收开始，含检查、人工内转、常温储存展示、结算、泄漏清洁及最终接受或有记录的非销售去向。养蜂、取蜜、过滤、灌装和初级包装属于上游。本路线不允许开罐、加热、稀释、混配或分装。 | unsd-cpc62119; fao-honey-1996 |
@@ -392,7 +392,7 @@ sync_with: pcr.en-US.md
 
 本交换跨越所列过程边界；适用原始总量及归属分别保留。
 
-- 选定流: 二氟甲烷制冷剂R32，已供应 `7a62f5d4-1037-46ec-b1af-52418a986c4b`
+- 选定流: 二氟甲烷制冷剂R32 `7a62f5d4-1037-46ec-b1af-52418a986c4b`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则: 使用实际转入设备的替换 R32 质量，不是钢瓶采购质量；初始工厂充注只属于完整热泵资本，回收再用充注保留实际负荷历史；用库存、回收台账核对维修事件。归属一次后除以 D；不得设默认泄漏率。
 - 数值来源模式: calculated_value
@@ -426,13 +426,13 @@ sync_with: pcr.en-US.md
 
 ###### 排入城市空气的二氟甲烷 (`r32_air`)
 
-本交换跨越所列过程边界；适用原始总量及归属分别保留。
+按calc_r32_external核算实际外界分子R32释放；设备损失仅为内部源QA。F_air_attr_kg为已核实外界正F_air按allocate_pool归属一次的量；须有合并不确定性、室内/捕集闭合及实际近地城市空气介质证据。通量/介质未知即阻断使用，不得置零。
 
 官方记录未提供中文baseName；中文保留相同标准化学标识。
 
 - 选定流: HFC-32 `4d9a8790-3ddd-11dd-9ca6-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则: 通过闭合设备及回收质量平衡计算包括投运、维修和退役的实际 R32 空气释放；归属一次后除以 D。向接收方交付的回收量不是空气排放。指定城市空气区室；未闭合平衡为未知，不得置零。
+- 数量规则：F_air_attr_kg / D；cp_climate
 - 数值来源模式: calculated_value
 - 适用范围: site_specific
 - 归一化基准: 每参考流
@@ -573,7 +573,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Rule | source_ids |
+| rule_id | 规则 | source_ids |
 | --- | --- | --- |
 | allocate_pool | 优先直接事件归属和分表。仅对剩余共享池在所有实际受益方间分配：照明及舒适空调用电按实测占用面积小时，搬运结算按观察任务秒数，袋箱按包装占用体积，清洁按清洁面积及事件日志。保留闲置、闭店、失败和零驱动量。闲置剩余量在事先声明的同场址同配置年度池内按累计占用面积小时分配；全部驱动为零时保留未分配池并标为不完整。分配量总和须等于完整实测池，不得只按销售量分配或回退经济法。 | ghg-product-2011 |
 | asset_ledger | 对每项持久资产 a 及每个期间受益队列 k，记录完整制造安装负荷 B_a、实测暴露 x_a,k、预期总寿命暴露 L_a 及已入账份额。当期暂定份额 f_a,k = x_a,k / L_a；资本数量为 1 完整资产 * f_a,k / D_k，其上游负荷为 B_a * f_a,k / D_k。L_a 不得小于实际累计暴露，已入账总份额不得大于 1。暴露或寿命修订后，对每个受影响历史队列计算修正 f_new = x_new / L_new，将有符号修正 (f_new - f_posted) 回写该原队列分子；D_k 同时变化时也修正其归一化。不得重新启算 B_a。退役时计算 R_a = 1 - sum(修正后全寿命份额)，按 w_a,k = x_a,k / sum(全部实际寿命暴露) 将最终剩余分给同一预先声明的全寿命受益方，包括闲置失败队列；把 R_a * w_a,k 回写各原资本分子。最终责任 h_a,k = 修正 f_a,k + R_a * w_a,k，总和必须为 1。总暴露为零或受益整池零产出仍须明确保留且不可归一化。各实际末端载体以实测整体质量或完整件数 * h_a,k / D_k 仅归属一次；不得再乘 f_a,k。全部末端分配之和核对至唯一实际末端载体；先前未来情景以有符号实际减已入账修正替换并回写原队列。维护替换为有日期实际事件，除非有证据在不重叠供应包内，否则须具体卡。 | ghg-product-2011 |
@@ -589,22 +589,23 @@ sync_with: pcr.en-US.md
 | cp_consumables | retail | cleaner; cellulose_wipe; kraft_bag; receipt_paper | stock_and_event_record | 物料_id; 配方; 浓度; 单件质量; 期初库存; 入库; 期末库存; 未用退回; 泄漏_id; 罐_id; 发放数; 打印长度; 包装体积; 清洁面积; 受益方 | 用校准秤分别称量各实际物料配方；库存平衡和事件领用日志确定实际消耗及缺席。清洁剂为一项真实水溶产品，不得虚构其他清洁剂的混合物。 原始消耗质量先直接归属，剩余按 allocate_pool；组成份额不得重复；每参考流仅除以 D 一次 | kg; Item(s) | 每次领用泄漏；每期库存 | 包括失败处理和重做的完整年度池 | 蜂蜜货架及实际共享受益方 | 每参考流 | 供应商组成、库存发票、校验、领用记录及缺席调查 |
 | cp_waste | retail | broken_jar_waste; discarded_jar_waste; cardboard_waste; used_wipe_waste | handover_record | 载体_id; 泄漏_id; 罐_id; 接收方; 去向; 日期; 毛质量; 容器皮重; 水分; 分离组分; 吸附液; 运输范围; 处理范围; 受益方 | 各实际分流载体交接时用校准秤称量；核对签署地磅及接收凭证和罐去向；记录实际完整混合物和污染物，避免组分重复行。 净载体质量仅汇总一次，共享纸板清洁载体按 allocate_pool 分配，每参考流仅除以 D 一次 | kg | 每次泄漏、收集及交接 | 完整年度池及迟到退货修正 | 门店废物出口至具名运输处理接收系统 | 每参考流 | 校验、皮重检查、转移单、照片、去向台账和处理范围矩阵 |
 | cp_water | retail | clean_water; wash_effluent | meter_and_balance_record | 进水表; 排水表; 体积; 时间戳; 温度; 实测密度; 模式; 溶液质量; 液相蜂蜜质量; 擦拭截留质量; 废物截留; 蒸发; 库存变化; 其他外排; 回用环路; 清洁事件; 受益方; 下水道接收方 | 读取校准的独立进排水表；在记录温度下测实际废水密度。重建时测量全部修正并披露不确定性；不得混用模式。内部回用水与新鲜输入及实际下水道排放分别记录。 互斥应用 water_balance，allocate_pool 归属一次，每参考流除以 D 一次 | m3; kg | 每次清洁事件或有界计量周期 | 包括泄漏失败及闭店清洁的完整年度池 | 门店入口及实际下水道出口 | 每参考流 | 水表校验、密度方法、平衡不确定性、排水记录及模式声明 |
-| cp_climate | climate | climate_power; r32_topup; r32_air; r32_recovery | equipment_meter_and_mass_balance | 设备_id; R32身份; 期初充注; 期末充注; 加注; 回收; 钢瓶皮重; 维修日期; 投运; 退役; 电表_kWh; 区域面积小时; 闲置剩余; 受益方 | 检查铭牌和维修日志；校验电表及制冷剂秤。按实际回收接收方闭合充注、添加和回收平衡；解决负值或未知剩余。缺席须设备调查及发票，不得以零占位。 空气释放用闭合质量平衡，电量换算；allocate_pool 包含全部区域，每参考流仅除以 D 一次 | kWh; MJ; kg | 每次维修、充注、退役及电表周期 | 包括闲置的完整年度设备运行 | 为实际门店区域服务的有记录 R32 舒适热泵 | 每参考流 | 铭牌、校验、维修回收证明、区域调查及完整池核对 |
+| cp_climate | climate | climate_power; r32_topup; r32_air; r32_recovery | equipment_meter_and_mass_balance | equipment_id; R32_identity; charge_open; charge_close; additions; recoveries; imported_equipment_charge_kg; exported_equipment_charge_kg; cylinder_tare; service_date; commissioning; retirement; meter_kWh; zone_area_hours; idle_residual; beneficiary; control_volume_id; interval_id; path_id; path_direction; absolute_R32_concentration_kg_m3; integrated_path_air_volume_m3; gas_temperature_C; gas_pressure_Pa; calibration_id; correction_state; source_isolation_evidence; delta_indoor_R32_kg; delta_additional_capture_R32_kg; nonair_export_R32_kg; nonair_import_R32_kg; uncertainty; exterior_setting; release_height; D | 核实实际回路/设备及全部充注、设备进出和回收记录，校准秤与电表。按calc_r32_external区分设备损失和已核实外界排放；测全部来源隔离外界路径C/V、实际室内及额外捕集库存、互斥泄漏后输出/输入。保留原始绝对值/校准状态、匹配时间温压、合并不确定性及实际城市接收环境/排放高度。回路平衡已计回收不再作捕集扣减。设备不存在须调查/发票；通量、路径、来源区分或介质未知均阻断完整性。allocate_pool仅归属一次并除D一次；电量仅换算kWh到MJ一次。 | kWh; MJ; kg; kg/m3; m3 | 每次充注/投运/修理/退役及匹配外界空气量测区间 | 包括闲置的完整年度设备运行 | 为实际门店区域服务的有记录 R32 舒适热泵 | 每参考流 | 铭牌、校验、维修回收证明、区域调查及完整池核对 |
 | cp_assets | assets | heatpump_capital; building_capital; shelf_capital; pos_capital; heatpump_eol; building_eol; shelf_eol; pos_eol | persistent_asset_ledger | 资产_id; 配置; 制造安装边界; B; 购置日期; 受益方; 暴露; L; 已分配份额; 剩余; 修订; 维护事件; 末端数量; 末端净质量; 接收方; 处理范围; x_a,k; L_a; f_posted; f_new; 有符号修正; R_a; w_a,k; h_a,k; 末端原情景 | 分别盘点实际完整建筑壳体、货架、POS 及 R32 热泵；热泵资本包括工厂充注，末端整机质量不含另行回收气体。保留供应商完整资产清单和包排除范围；建筑货架调查面积小时，热泵调查受调节区域面积小时，POS 调查结算使用时间，含归属闲置暴露。以有日期的设计寿命证据、维修历史及实测计划暴露确定 L 并披露不确定性，前瞻修订且修正历史并保留最终剩余；不得默认寿命。称量完整末端载体或采用可追溯整件记录。记录维护替换日期，除非有证据在不重叠包内，否则补实际原子卡。 完整资产资本按 asset_ledger f=x/L，保留原队列有符号历史修正及退役 R*w 剩余入账；末端整体载体以 h 仅归属一次不得再乘 f，各归属量每参考流仅除以原 D 一次 | Item(s); kg; m2*h; s | 每次购置、期间分配、修订、维护及末端事件 | 全部历史未来寿命期间，研究换期不得重置 | 同一明确资产的全部受益方，含蜂蜜之外及搬迁后的场址 | 每参考流 | 资产登记、原供应范围、累计分配凭证、修订日志、末端票据及质量数量核对 |
 | cp_transport | retail | external_transport; empty_road_movement | consignment_route_record | 托运_id; 罐_id集; 原队列; 实际日期; 发方; 收方; 毛吨; 载货公里; 空驶公里; 全路线载荷; 分配; 供应包边界; 上游责任方; 空驶行程_id; 空载车辆公里; 供应空驶覆盖; 调度驱动; 对应重叠; 运输模式 | 采用实际承运单、载荷称重、GPS里程表及调度路线核对每趟载货空驶，包括零吨及零 t*km 行程。核实所选供应数据集中燃料、尾气、车辆资本维护末端及实测空驶路线覆盖。声明互斥的供应包覆盖或独立车辆公里模式。覆盖时保留实际空驶调度至供应包的覆盖证据；否则计算明确 empty_road_movement 行，并仅一次从载货供应清单扣除同一有证据空驶负荷。覆盖未知、扣减不能定量或因果调度驱动为零则阻断完整性。保留全部实际行程，不得以零 t*km 抹去，且不得重复入店运输。 汇总毛吨乘距离；完整路线分配一次，每参考流仅除以 D 一次 | t*km; vehicle*km | 每次实际托运及路线 | 完整年度池及迟到去向修订 | 门店至实际供应商或捐赠接收方的明确道路路线 | 每参考流 | 承运单、秤检查、路线日志、接收确认及供应范围矩阵 |
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | denominator | accepted_service | D = 经实物逆转后同 SKU 最终接受的唯一罐数，每罐只保留一次接受；仅财务价格退款不改变 D，外部留存拒收 F 不计入 D。记录实际事件日期及原队列。迟到退货修正原 D、全部应归属零售、空调及资产分子、上游耦合和去向记录；不得仅将其负荷转入新队列。失败和未售库存纳入事先固定的同配置年度池。整池零产出须保留数量且不得归一化。 | jar_id; cohort_id; acceptance; physical_return; actual_event_date | D | ghg-product-2011 |
 | normalize_service | all inventory rows | 各交换按唯一记录汇总原始数量，完成物理换算，按 allocate_pool 或 asset_ledger 归属一次，再仅除以 D 一次。服务输出为 1 Item(s)。原始总量、归属份额和最终数量分别可审计。D 必须大于零；未知输入不得为零。 | raw_quantity; attribution_fraction; D | exchange_per_reference_flow | ghg-product-2011 |
 | water_balance | clean_water; wash_effluent | 排水只选一个互斥模式。实测：effluent_kg = V_discharge * rho_effluent，不作蒸发修正。仅无排水表时重建：废水质量 = 外购水质量 + 实际清洁剂溶液质量 + 进入液相的蜂蜜质量 - 擦拭片及废物截留液质量 - 蒸发质量 - 液体库存质量净增加 - 其他实测液体外排质量。体积按所记温度下各自实测密度换算质量，干擦拭片质量不属于此液体平衡；不得加入内部循环。测量全部修正项及不确定性；未解决项阻断使用。进水仍为 inlet_volume * rho_water，不得减回用量。 | inlet_volume; V_discharge; rho_water; rho_effluent; correction_fields; discharge_mode | clean_water_kg; effluent_kg | jrc-retail-2013 |
 | physical_conversion | retail_power; climate_power; cleaner; failed_goods_background; broken_jar_waste; discarded_jar_waste | Electricity_MJ = metered_kWh * 3.6。蜂蜜净质量为实测整罐毛质量减对应空罐、盖、标签皮重，采用实际水分状态；不得用水密度换算蜂蜜。包装及废物整体载体质量与蜂蜜净质量分开。清洁剂整份溶液质量不得再乘浓度。数量质量换算使用同 SKU 实测质量及记录的不确定性，不得默认灌装质量。 | metered_kWh; gross_mass; matched_tare; solution_mass; concentration | converted_quantity | fao-honey-1996 |
+| calc_r32_external | r32_air; r32_topup; r32_recovery | 对同一实际回路及区间，L_equipment=charge_open+additions+imported_equipment_charge_kg-charge_close-recoveries-exported_equipment_charge_kg，单位R32 kg。charge_open/close为全部回路内库存；additions/recoveries为跨回路边界实测转移，含现场钢瓶转移仅一次。进出设备出厂充注跨回路边界一次，不是另一次r32_topup采购负荷。L_equipment仅为内部释放源，不是r32_air。测实体隔离该来源控制体的每个实际外界进出口，含回路直接室外释放和室内到外界路径。仅允许实际温压下原始绝对R32分子浓度C（kg/m3）及匹配已积分实际路径空气体积V（m3）：F_air=sum_out(V*C)-sum_in(V*C) kg。此式仅扣实际环境入口一次，不再额外扣环境背景，不再把已积分V乘时长，不用已扣入口/背景数据。仪器校准在报告C/V中记录一次，不再更正。须有排除不可辨其他R32源的实体隔离证据。独立核对L_equipment=F_air+delta_indoor_R32_kg+delta_additional_capture_R32_kg+nonair_export_R32_kg-nonair_import_R32_kg；非空气/捕集项为泄漏后互斥转移/库存，不含前式已扣回收或设备外带。库存增量正号表示累积，不得再从实测F_air扣捕集/库存。仅经核实超过合并不确定性的外界正释放按allocate_pool归属一次，再除D一次进入r32_air。不明负值、未检出或未知通量保持未决，不能设零或抵扣。须证明实际接收环境及排放高度匹配近地城市空气；否则所选基本流身份不适用，待具体核实替代身份。缺路径、来源隔离、闭合、介质或不确定性即阻断完整性。 | charge_open; charge_close; additions; recoveries; imported_equipment_charge_kg; exported_equipment_charge_kg; absolute_R32_concentration_kg_m3; integrated_path_air_volume_m3; delta_indoor_R32_kg; delta_additional_capture_R32_kg; nonair_export_R32_kg; nonair_import_R32_kg; source_isolation_evidence; uncertainty; exterior_setting; release_height; D; cp_climate | 内部L_equipment kg；外界F_air kg；r32_air归属kg/D | ghg-product-2011; jrc-retail-2013 |
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | quality_asset_scopes | heatpump_capital; building_capital; shelf_capital; pos_capital; heatpump_eol; building_eol; shelf_eol; pos_eol | 明确互斥完整资产：建筑壳体仅含基础、结构及固定围护，排除热泵、可移动货架、POS、运行公用工程及另计维修。货架仅为完整无动力钢货架，排除建筑、POS、热泵及灯具。POS 仅为完整终端，排除场所、货架、热泵及另识别外设。热泵仅为含工厂 R32 充注的完整已安装机组，排除建筑壳体、货架、POS、替换制冷剂、运行电力及末端气体回收处理。制造输入排除废物输出所表示的全部末端处理；维护替换仍为实际日期事件，存在时须独立原子卡。调查其他固定设备并在完整性前加入其明确互斥范围；组成未知或供应包重叠阻断使用。 | 资产组件范围矩阵；供应商清单；安装记录；包排除；维护调查 |
 | quality_configuration | all inventory rows | 声明一个 SKU：西方蜜蜂 Apis mellifera 天然分离蜜、无添加成分，记录花源产地、净灌装量皮重、罐盖标签规格、液态或结晶状态、密封、常温储存历史及接受证据。不同灌装量、包装型或转化不得混用一个 D。不引入数值食品安全限值或声称来源强制的温度默认。 | 供应规格；罐抽样；环境日志；检查接受记录 |
@@ -612,11 +613,12 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Rule | source_ids |
+| rule_id | 规则 | source_ids |
 | --- | --- | --- |
 | validate_identity | 每次绑定均须有官方原始流响应及完整性凭证，核验 UUID、公开状态、双语名、产品废物基本流类型、状态介质、属性单位链及参考角色。通用数量质量属性不能确定蜂蜜零售服务或完整资产身份。未绑定卡明确保留未解决状态，确认兼容身份及供应或处理边界前阻断定量数据集完整性。 | ghg-product-2011 |
 | validate_goods | 逐唯一罐核对：期初库存 + 收货 + 顾客实物退回 = 实物顾客交接毛事件 + 外部留存拒收 F + 退供 + 捐赠 + 弃置丢失离场 + 期末库存，内转抵消；接受交接毛事件含后续退回的离场，不含 F，与修正唯一 D 有别。仅对 D 去重再售历史。区分支付、价格退款和实物移动。蜂蜜净质量与整包质量分别核对，记录残留转入擦拭片及废水且不得重复。仅结晶不得自动认定损耗：须检查实际接受及去向。 | fao-honey-1996 |
 | validate_scope | 要求 D 大于零，迟到事件队列分子已修正，完整保留年度零产出，完全核对共享池，保持持久资产份额及末端剩余分配，供应包范围准确去重，实际水模式一致。任何缺失数量、条件活动未知、去向或上游责任未闭合、身份无依据均为明确不完整，不得置零或视为合规。实际额外交换补齐前不得声明完整。 | ghg-product-2011 |
+| validate_air_boundary | 拒绝仅由设备损失得到的r32_air。须有calc_r32_external原始外界路径、同源内部/空气/捕集闭合、一次入口更正、一次原池归属及实际近地城市空气身份。回收/库存不得扣两次；未决或介质不符通量阻断完整性。 | ghg-product-2011; jrc-retail-2013 |
 
 ## 10. 发布数据集画像
 

@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 接收、持有、陈列并在门店柜台向顾客交付声明浴巾 |
-| How much | 一件最终有效验收服务，不是一千克棉或一笔付款 |
-| How well | SKU正确、原包装配置保持记录状态、干燥未使用且无污染和损伤；最终接收方验收持续有效 |
-| How long or cycle | 一个接收至最终去向队列，声明退货截点；晚到更正重开原队列分子与分母 |
+| 参考对象 | 接收、持有、陈列并在门店柜台向顾客交付声明浴巾 |
+| 数量要求 | 一件最终有效验收服务，不是一千克棉或一笔付款 |
+| 性能要求 | SKU正确、原包装配置保持记录状态、干燥未使用且无污染和损伤；最终接收方验收持续有效 |
+| 使用寿命或周期 | 一个接收至最终去向队列，声明退货截点；晚到更正重开原队列分子与分母 |
 | reference_flow_link | service_out |
 
 | 字段 | 值 |
@@ -65,7 +65,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 兼容实际供应BOM/接收状态、明确B_S/B_F/B_T/B_O及源行分母 |
 | disclosure | 全部强制补全模块及身份有证据前仅为部分直接增量；不暗示方法批准 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | bound_scope | all processes | 仅采用第2节路径与限定信息。逐批核实原吊标/束带/包装成分和交付状态；可见污渍、异味、受潮、霉变、撕裂或要求原包装被改变时，隔离并记录处置。不假定零售洗涤或商品消毒。若实际发生该处理，则在另行审查的转化扩展中英编写并同步前，本路径不适用。 | ikea-towel-spec |
@@ -370,7 +370,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | alloc_direct | all inventory rows | 优先采用互不重叠直表与事件归属。共享柜台运行用实测活跃交易秒，共享库存空间用占用体积时，地面清洁逐次用实际清洁面积次；在全部实际受益对象间分配完整共享池。营业关闭/闲置/失败时段留在事先固定同配置池中。总驱动量为零时阻止分配，除非池开启前已前瞻声明有物理依据的正容量/预留时间驱动，覆盖闲置时段及全部受益者；零产出池无法归一化且不能丢弃。 | ghg-product-2011 |
 | alloc_assets | completion modules | 建筑、货架、收银终端、灯具、HVAC及可重复拖把/桶依calc_assets使用持久资产ID和全部受益对象寿命暴露。制造/安装与实际运行、维护事件及终端处理分离。购置/退役数量用于核对台账，不是在寿命份额以外另加消耗设备。废料、捐赠、退供或再售不自动给抵扣。 | ghg-product-2011 |
@@ -391,7 +391,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_accept | service_out | Q = 声明截点有效合格最终验收的唯一原单件谱系数。毛交付、拒收、重复扫码、内部移动及撤销验收不产生新产出。退回后再售，同一原单件至多一项最终有效服务。即使顾客保留失败物也撤销Q；单纯退款/折扣不撤销验收。晚到退回/决定按实际日期更正原池Q、成本和去向，不把更正转至新池。Q = 0的池保留并披露为无法归一化。 | cp_counter; cp_stock; final_acceptance_id; revocation_date; refund_only; item_id | Q | ghg-product-2011 |
 | calc_stock | supplier_towel; external_towel; waste_towel | 核对实物件数及实际状态质量台账：期初 + 新接收 + 顾客实物退回 + 内部调入 = 期末 + 顾客实物毛交付 + 退供交接 + 实际库存损失 + 内部调出。外部持有失败是原毛交付的分类子集，不再次扣库存。内部移动在关联地点间抵消且不产生另一制造负荷。件数闭合与质量闭合分开。对每种一致实际状态载体的千克账，左侧仅一次加带符号独立实测净环境交换E_env；观察含水/储存漂移是对该交换的独立检查，不是第二平衡项。浴巾主体千克及每种原包装载体千克分别记账；完整原包装交接卡是整个物理载体，其记录组分质量与同一整重核对，不把整体和组分作为重复交换相加。在接收、储存和送出时测批次含水并校准重复净称，记录吸水/失水及其他实际转移并保留带符号不确定性。即使干燥未使用浴巾，也不得把千克差额强塞浴巾损失。未解释差额阻止质量闭合。废物送出另建联单账；历史接收等价背景质量不是当前实物交接。 | cp_stock; stock_open; stock_close; receiving_net_kg; gross_handover; physical_return; supplier_return; external_retention; losses; lot_moisture_at_each_gate; repeated_net_weights; signed_environmental_exchange_kg; E_env; carrier_component_masses; whole_pack_handover_net_kg; moisture_drift_kg; uncertainty | 已对账实物去向 |  |
@@ -408,7 +408,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | quality_identity | all inventory rows | 参考服务及每个未绑定行在数据集发布前须有官方直读UUID/类型/状态/属性/单位/介质核实，以及匹配供应配方/规格及数量/背景证据。服务身份不得用浴巾生产UUID。柜台交流电身份不提供供应组合。 | 直读原记录与完整性凭证; 供应SKU/BOM/SDS; 数量及兼容背景边界 |
 | quality_cohort | service_out; all processes | 分配前声明事先池和截点；保留失败/零销售事件，将晚到验收变化核至原分子分母。外部持有/顾客失败状态或背景责任未知阻止完整清单。 | 单件/事件谱系、验收历史、库存与责任账、更正日志 |
@@ -417,7 +417,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | valid_reference | service_out | 要求一个声明实际SKU/配置、唯一正Q及服务/参考输出显示精确匹配。Q = 0为显式无法归一化结果，不发布归一数值。未解决服务UUID仅为候选身份，不是已核实数据集身份。 |  |
 | valid_accounting | all processes | 要求calc_stock实物平衡与calc_background责任、calc_accept分母分开，并有原队列晚到更正。确认每一原单件背景仅分一次，废物后代之间不重复祖先负荷。 | ghg-product-2011 |
@@ -440,7 +440,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | ecover-cleaner-formulation | handbook | ECOVER Belgium N.V., Technical Data Sheet, 24/05/2017, formulation3000714, 5L barcode5412533000061; https://cdn-s1.lyreco.com/staticswebshop/sds/ITIT/TS_ITIT_4192577_2018-04-03.pdf | 一种历史真实配制地面清洁剂及物理容器；使用前须匹配实际批次/SDS/配方及包装。不采用剂量、浓度份额、包重、密度或现配方等价 |
 | ikea-towel-spec | handbook | IKEA Taiwan, VÅGSJÖN 405.762.55; https://www.ikea.com.tw/en/products/bath-textiles/towels/vagsjon-art-40576255 | 仅为真实代表棉毛圈对象及标称规格；实际接收质量、包装、成分及零售路径须一手采集；护理建议不在零售过程 |

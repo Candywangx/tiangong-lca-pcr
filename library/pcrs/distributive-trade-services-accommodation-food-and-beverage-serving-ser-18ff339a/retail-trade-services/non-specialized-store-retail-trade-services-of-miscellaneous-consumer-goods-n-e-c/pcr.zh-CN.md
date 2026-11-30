@@ -28,10 +28,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 向到店顾客提供并交付一指定原包且获有效验收 |
-| How much | 一整四节包的最终有效验收零售服务 |
-| How well | 同实际SKU、未拆原包、未用电芯、已核验验收及批次日期规格 |
-| How long or cycle | 声明池内一次收货至最终去向周期，并修订后续退回/撤销 |
+| 参考对象 | 向到店顾客提供并交付一指定原包且获有效验收 |
+| 数量要求 | 一整四节包的最终有效验收零售服务 |
+| 性能要求 | 同实际SKU、未拆原包、未用电芯、已核验验收及批次日期规格 |
+| 使用寿命或周期 | 声明池内一次收货至最终去向周期，并修订后续退回/撤销 |
 | reference_flow_link | service_output |
 
 | 字段 | 值 |
@@ -45,7 +45,7 @@ sync_with: pcr.en-US.md
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | reference_count | service_output; failed_pack; external_pack | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 计实际完整包；四节为一包和一次服务。Q最终有效性与实物总数分开。 |
 | energy_conversion | ac | 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 实际归属kWh按1kWh=3.6MJ换算；电芯额定电压/容量不是门店用电。 |
@@ -64,7 +64,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 原供应整包向量或核实互斥组分/装配/入库模式；具名S/F/O/T |
 | disclosure | 增量服务；S商品背景在下游；F纳入；O/T守恒；回收分开；披露路线及未绑定身份 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope | store_sale | 仅适用有证据证明实际经营混合商品组合的非专门店、同一未使用LR6一次碱性四节消费品SKU及原封纸板包装和顾客到店交接。保留厂家/订单号、实际GTIN、电芯型号、四节数量、批次/日期、完整包装BOM和验收规格。VARTA4906订单04906 121414（目录GTIN4008496559435）仅为代表规格，不是LCI或默认质量。品牌非独占本身不能证明非专门店。排除轮胎、内胎、乐器、充电/锂/其他尺寸电池、散装、重包装、安装、测试/放电和配送服务。 | un-cpc-62159; varta-catalogue-2025 |
@@ -804,7 +804,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | denominator | service_output | 事先固定同SKU、同配置报告池，保留全部闲置/闭店/失败/零销量时段。Q为在披露结账时最终有效验收的不同原包ID数量，不是电芯数、交易数、收入或总交出。退回原包在撤销后再售最终只形成一次服务，所有尝试留原池。后续撤销即使无实物退回也将原ID从Q删除；验收仍有效的纯价格调整不影响Q。按实际事件日期替换原分子/去向/分母版本，不转记新批次。全Q为零的池保留原始总量并明确无法归一化；仅按事前同配置规则合并。 |  |
 | shared | store_sale; hygiene; residual; takeback | 优先物理细分/计量。每实际来源j分为计量互斥的活动/闲置/固定分子池R_j_k，sum_k以同来源单位核对母量。每池在全部受益方之间用一个固定同单位驱动量：照明/场所=预留地面m2*h；安防活动/连续运行/待机=保护地面m2*h；卫生=实际清洁m2；储存=占用/预留货架m3*h；收银活动=含失败/撤销尝试的实际处理秒；收银闲置/固定/启动=预留收银工作位秒，其时段归属按每受益方实际预留陈列m3占全受益预留陈列m3份额确定。仅所得秒数是驱动量，不加秒与m3。网关/ICT活动功率=实际归属传输字节；网关固定/闲置功率=预留用户位*h，其归属用同一时段陈列体积份额。管理活动来源=含退回/失败的实际任务秒；管理设备固定/闲置来源=预留工作站位*h，其归属同样按陈列预留。电信、监控、支付/记账供应服务分子遵守cp_support_services各自驱动量，并排除已分配场内电力/资本。逐池仅一次R_j_k*d_j_k_p/sum_all_b d_j_k_b；保留闭店/失败/零销量时段。全驱动量须已知正值；驱动量零/未知不能丢失来源。已隔离回收计划池只用takeback的alpha，不再用此第二驱动量。只有物理回路确在母表内才扣子表；不同ID不证明互斥。 | ghg-product-2011 |
@@ -830,7 +830,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | service_count | service_output | Q = count(distinct original_pack_id where acceptance_valid at closure)；迟延变更重开原池并替换，不再重复减撤销。 | original_pack_id; acceptance_valid; revocation_date; original_pool; cp_sale | Q |  |
 | failed_background | failed_pack | N_F=sum_s whole_mode_s*original_pack_count_s*F_s；清单=N_F/Q；每组件模式原来源whole_mode_s=0。 | whole_mode_s; original_pack_count_s; F_s; Q; supplier_vector_id; cp_sale; cp_components | N_F/Q |  |
@@ -849,7 +849,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | specification | service_output; failed_pack | 确认四节实际未用LR6碱性电芯、原纸板包装完整BOM及SKU/GTIN；供应批次优先于代表目录。目录质量/容量不得用作实测流。 | 供应商签字规格/BOM、收货检验和校准计量 |
 | reconstruction_inputs | effluent | 排他重构时，将reconstruction_full_liquid_inputs、dissolved_solids、opening_liquid_stock、closing_liquid_stock、source_pool_carrier_exports、evaporation逐项记实测kg、来源ID和不确定性。直接计量和重构不能混用。 | cp_hygiene全液体kg平衡和模式选择 |
@@ -858,7 +858,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | identity_gate | all inventory rows | 完整数据集之前须将每条未核实行绑定到真实天工流和匹配属性/单位、类型、状态及供应/处理边界。保留历史身份观测局限。AC的供应地域/年份/电压/组合须另核实；通用UUID不提供电网模型。即使有通用UUID，准确产品规格、纸板全BOM及按包计数服务仍必需。 |  |
 | closure_gate | all processes | 核对仅商品数量、新电芯数量、来源责任、全部废物库存/发运、小票纸、清洁配方来源质量及全受益方电表分配。数量、kg和服务Q不可互替。未知不为零；缺失不存在证据、未解决泄漏、供应缺口、无支持资产暴露或分母<=0均阻止完整归一化数据。记录实际不确定性和校准，不虚构数值验收限值。 |  |
@@ -880,7 +880,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62159 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62159 | 仅CPC3.0范围361、383、464；较窄选择不等于全叶方法 |
 | varta-catalogue-2025 | handbook | VARTA General Catalogue2025/26 pages19 and126–127; https://www.varta-ag.com/fileadmin/varta/consumer/downloads/general-catalogue/en/9018212241_EN_GC_AW2025-26_v01_SS-LQ_w-o-SHD.pdf | 代表4906 LR6四节消费订单04906 121414和纸板路线；仅规格，不是供应LCI/实际质量 |

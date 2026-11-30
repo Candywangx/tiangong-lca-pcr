@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 封盒到店自提增量零售作业 |
-| How much | 一个最终验收的原装完整器具盒ID |
-| How well | 正确SKU、原封完整且供应商担保完整原装配置；实际实物交接及有效合格验收 |
-| How long or cycle | 一个预先固定同配置池，从门店收货至最终验收及关联去向/修正结清 |
+| 参考对象 | 封盒到店自提增量零售作业 |
+| 数量要求 | 一个最终验收的原装完整器具盒ID |
+| 性能要求 | 正确SKU、原封完整且供应商担保完整原装配置；实际实物交接及有效合格验收 |
+| 使用寿命或周期 | 一个预先固定同配置池，从门店收货至最终验收及关联去向/修正结清 |
 | reference_flow_link | pickup_service |
 
 | 字段 | 值 |
@@ -65,7 +65,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | F用同完整原装包及门级来源，后续耦合用准确S向量；供应数据未结阻断完整性 |
 | disclosure | 部分作业模块；披露全部必要支持模块、排除S背景及后续完成义务 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope_gate | retail; failures | 要求同一经证实家用电水壶市场配置的密封原装盒。完整原装包包括整壶、底座、线缆、滤网、控制和盖组件、所有随附附件/说明及每个实际原装包装组件。必须由供应商BOM及来源边界确认配置；目录尺寸及再生含量宣传不能确定质量或生产向量。禁止按任意组件质量或数量比例拆分原始来源向量。 | philips-hd9350-spec |
@@ -197,7 +197,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | prospective_pool | retail; failures | 观测前固定同SKU/配置/场址/路线池及事件截止日。纳入闲置/闭店期间、拒绝订单、重复尝试、撤销验收及全部失败或零售出子群。先归属原始分子，再仅除以最终Q一次。迟发退货/验收变化须关联原始ID并连同版本记录同时替换原始分子、Q和去向；不得移到新成功群。Q=0时明确不可归一化且保留全部原始量。 | retail-foreground-protocol |
 | power_allocation | retail_power | 优先使用不重叠直接电表。共用来源先拆为实测活动、待机及固定照明/风扇电量分子池E_c（kWh），仅扣父表实际包含的分表后，sum E_c须与父表对账。每池按一个同单位正因果驱动d_bc分给所有实际受益方b：收银活动用任务活跃秒、收银待机用含闲置的预留终端小时、照明用照明面积小时、风扇用服务面积小时。不能合加不同维度驱动；有电量期间不能数值设零驱动。执行electricity_calc。失败事件同样作为原池受益方。 | ghg-product-2011; retail-foreground-protocol |
@@ -220,7 +220,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | accepted_count | pickup_service | Q = 截止时最终合格验收有效的不同original_id数量；重复交付/再售仍为一项，最终撤销者不纳入，不能再次扣减。Q=0保留原始池，不能出归一化结果。 | original_id; final_acceptance; revocation; cutoff; pool_id | Q | retail-foreground-protocol |
 | custody_balance | retail; failures | 仅商品：G_open+I+R-H-U-K-L-G_close=0；暂存废物：W_open+K-D-W_close=0；逐原始ID/事件计量，整包kg独立对账。K为内部报废，D为之后废物出库，不能再次扣商品。 | G_open; I; R; H; U; K; L; G_close; W_open; D; W_close; original_id; event_id; package_kg | goods_balance; held_waste_balance | retail-foreground-protocol |
@@ -236,7 +236,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_scope | retail; failures | 记录实际适用版本、封条、未动配置、常温路线、缺省观测及每个必要支持模块；未知不能编码为无。 | 供应BOM/标签/封条照片、场地平面及事件记录 |
 | q_period | retail; failures | 报告预先定义池、事件日期、截止、闲置/失败子群、Q及原始总量、迟发修正及版本。保管未结、O未结或Q=0时禁止最终归一化结果。 | 关联原始ID事件及版本台账 |
@@ -246,7 +246,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | check_scope | retail; failures | 禁止用本部分模块声明完整服务。确认实际原封包、路线及必需限定项，并核对缺省证据和每个具名模块。如有开封、实际新耗材、测试或受损载体，必须先在双语中新增具体实测原子卡及协议，方可声明该数据集完整。不得把必要实际交换当未知零删去。 | retail-foreground-protocol |
 | check_denominator | pickup_service | 要求Q>0且为最终有效的不同原始ID。重新计算所有迟发事件替换；筛选最终有效ID后不得再次扣撤销ID。独立比较商品和暂存废物平衡；无实物退货的验收撤销只改Q/背景，不改实物流总量。 | retail-foreground-protocol |
@@ -270,7 +270,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62144 | official_guidance | UNSD CPC 3.0 62144, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62144 | 仅分类：非专门商店448组商品服务；更窄产品/服务案例，不声称全叶覆盖 |
 | philips-hd9350-spec | handbook | Philips HD9350/90 specification, issue 2023-03-12, version 7.7.1, pp.1–3, https://www.documents.philips.com/assets/20211219/a86748c87fd3478ebc96ae03005308a5.pdf | 仅实际器具身份及完整设备区分；不推算运行能耗、质量、寿命或完整供应清单 |

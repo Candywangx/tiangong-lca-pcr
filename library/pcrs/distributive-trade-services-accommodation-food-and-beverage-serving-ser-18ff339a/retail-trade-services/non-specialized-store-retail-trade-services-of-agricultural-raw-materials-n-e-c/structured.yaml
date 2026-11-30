@@ -502,7 +502,7 @@ process_inventory:
             ranges: []
         - row_id: r32_topup
           role: "Difluoromethane refrigerant R32"
-          name: "Difluoromethane refrigerant, R32, supplied"
+          name: "Difluoromethane refrigerant, R32"
           flow_type: "product"
           flow_ref:
             uuid: "7a62f5d4-1037-46ec-b1af-52418a986c4b"
@@ -556,9 +556,9 @@ process_inventory:
           flow_ref:
             uuid: "4d9a8790-3ddd-11dd-9ca6-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This exchange crosses the stated process boundary; its applicable raw total and attribution are retained separately. The official record provides no Chinese baseName; the aligned rendering retains the same standard chemical identifier."
+          description: "Actual exterior molecular R32 release under calc_r32_external. Equipment loss is internal-source QA only. F_air_attr_kg is the verified positive exterior F_air attributed once under allocate_pool; require combined uncertainty, indoor/capture closure and actual urban-air-close-to-ground medium evidence. Unknown flux/medium blocks use, never zero. The official record provides no Chinese baseName; the aligned rendering retains the same standard chemical identifier."
           amount:
-            expression: "Calculate actual R32 air release from closed equipment and recovery mass balance including commissioning, repairs and decommissioning; attribute once and divide by D. Recovery to a receiver is not air emission. Specify urban air compartment; unresolved balance is unknown, never zero."
+            expression: "F_air_attr_kg / D; cp_climate"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -813,10 +813,10 @@ dataset_production:
       process_id: "climate"
       flow_role: "climate_power; r32_topup; r32_air; r32_recovery"
       record_type: "equipment_meter_and_mass_balance"
-      raw_fields: "equipment_id; R32_identity; charge_open; charge_close; additions; recoveries; cylinder_tare; service_date; commissioning; retirement; meter_kWh; zone_area_hours; idle_residual; beneficiary"
-      collection_method: "Inspect nameplate and service logs; calibrate electricity meters and refrigerant scales. Close charge/addition/recovery balance with actual recovery receivers; resolve negative or unknown residuals. Absence requires equipment survey and invoices, not a zero placeholder. Closed mass balance for air release, kWh conversion; allocate_pool including all zones, divide once by D per reference flow"
-      unit: "kWh; MJ; kg"
-      frequency: "Each service/charge/retirement and meter interval"
+      raw_fields: "equipment_id; R32_identity; charge_open; charge_close; additions; recoveries; imported_equipment_charge_kg; exported_equipment_charge_kg; cylinder_tare; service_date; commissioning; retirement; meter_kWh; zone_area_hours; idle_residual; beneficiary; control_volume_id; interval_id; path_id; path_direction; absolute_R32_concentration_kg_m3; integrated_path_air_volume_m3; gas_temperature_C; gas_pressure_Pa; calibration_id; correction_state; source_isolation_evidence; delta_indoor_R32_kg; delta_additional_capture_R32_kg; nonair_export_R32_kg; nonair_import_R32_kg; uncertainty; exterior_setting; release_height; D"
+      collection_method: "Inspect actual circuit/equipment and all charge/import/export/recovery records; calibrate scales and power meters. Use calc_r32_external to keep equipment loss separate from verified exterior emission. Measure all source-isolated exterior path C/V, actual indoor and additional capture stocks, and disjoint post-leak exports/imports. Retain raw absolute/calibration states, matched time/T/P, combined uncertainty and actual urban receiving environment/release height. Recovery already in the circuit balance is not another capture subtraction. Equipment absence requires survey/invoices; unknown flux, paths, source separation or medium blocks completeness. Apply allocate_pool once and divide D once; power retains one kWh-to-MJ conversion."
+      unit: "kWh; MJ; kg; kg/m3; m3"
+      frequency: "Every charge/commissioning/repair/retirement and matched exterior-air measurement interval"
       temporal_coverage: "Full annual equipment operation including idle periods"
       site_scope: "Documented R32 comfort heat pump serving actual store zones"
       aggregation_rule: "per reference flow"
@@ -893,6 +893,32 @@ dataset_production:
       output: "converted_quantity"
       source_ids:
         - fao-honey-1996
+    - id: calc_r32_external
+      applies_to: "r32_air; r32_topup; r32_recovery"
+      rule: "For the same actual circuit and interval, L_equipment=charge_open+additions+imported_equipment_charge_kg-charge_close-recoveries-exported_equipment_charge_kg in R32 kg. charge_open/close are all in-circuit stocks; additions/recoveries are measured transfers across that circuit boundary, including on-site cylinder transfers once. Imported/exported factory charge crosses that circuit boundary once, not another purchased r32_topup burden. L_equipment is an INTERNAL release source, not r32_air. Measure every actual exterior outlet/inlet of a control volume physically isolating that source, including direct outdoor circuit releases and indoor-to-outdoor paths. Only raw absolute molecular R32 concentrations C in kg/m3 and matching already integrated actual path air volumes V in m3 at recorded T/P are eligible: F_air=sum_out(V*C)-sum_in(V*C) kg. This subtracts actual environmental inlet once; do not additionally subtract ambient background, multiply integrated V by duration, or use already inlet-differenced/background-corrected data. Instrument calibration is documented once in reported C/V; no second correction. Require source-isolation evidence excluding indistinguishable other R32 sources. Independently reconcile L_equipment=F_air+delta_indoor_R32_kg+delta_additional_capture_R32_kg+nonair_export_R32_kg-nonair_import_R32_kg; nonair/capture terms are disjoint post-leak transfers/stocks and exclude recoveries or equipment exports already deducted above. Positive stock changes mean accumulation. Do not deduct capture/stocks again from measured F_air. Only a verified positive exterior release above combined uncertainty is attributable once under allocate_pool and divided once by D for r32_air. Unexplained negative/non-detect/unknown flux remains unresolved, not zero or a credit. Require evidence that the actual receiving environment and release height match urban air close to ground; otherwise this selected elementary identity is inapplicable pending a specifically verified replacement. Missing paths, source isolation, closure, medium or uncertainty blocks completeness."
+      inputs:
+        - charge_open
+        - charge_close
+        - additions
+        - recoveries
+        - imported_equipment_charge_kg
+        - exported_equipment_charge_kg
+        - absolute_R32_concentration_kg_m3
+        - integrated_path_air_volume_m3
+        - delta_indoor_R32_kg
+        - delta_additional_capture_R32_kg
+        - nonair_export_R32_kg
+        - nonair_import_R32_kg
+        - source_isolation_evidence
+        - uncertainty
+        - exterior_setting
+        - release_height
+        - D
+        - cp_climate
+      output: "Internal L_equipment kg; exterior F_air kg; r32_air attributed kg/D"
+      source_ids:
+        - ghg-product-2011
+        - jrc-retail-2013
   data_quality_requirements:
     - id: quality_asset_scopes
       applies_to: "heatpump_capital; building_capital; shelf_capital; pos_capital; heatpump_eol; building_eol; shelf_eol; pos_eol"
@@ -922,6 +948,12 @@ validation_rules:
     rule: "Require positive D, corrected late-event cohort numerators, complete annual zero-output retention, full shared-pool reconciliation, persistent asset fractions and terminal residual allocation, exact supplier-package scope deduplication and actual water-mode consistency. Any missing quantity, unknown conditional activity, unclosed fate/background responsibility or unsupported identity is an explicit incomplete result, not zero or compliance. Add actual additional exchanges before completeness."
     source_ids:
       - ghg-product-2011
+  - rule_id: validate_air_boundary
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reject r32_air derived only from equipment loss. Require calc_r32_external raw exterior paths, same-source internal/air/capture closure, one inlet correction, one original-pool attribution and actual urban-air-close-to-ground identity. Recovery/stock cannot be deducted twice; unresolved or wrong-medium flux blocks completeness."
+    source_ids:
+      - ghg-product-2011
+      - jrc-retail-2013
 published_dataset_profile:
   dataset_role: "Incremental ambient sealed-jar honey retail service unit process"
   downstream_use: "secondary_dataset; background_dataset"
@@ -949,7 +981,7 @@ data_sources:
     used_for: "General subdivision and physical allocation principles; this incremental service boundary, pools, lifetime ledger and loss coupling are explicit PCR choices, not a claim of full-standard conformity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:34a24b1468b047d57d1b81d5722af23f9949459c6781b7e48b9f27a2b51c9654"
+  source_sha256: "sha256:644baa8f2a7edaa6897c1eeb80c8a9321d0d85d3dea56b8ecf91695305aa800f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4581"
@@ -1000,15 +1032,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40100"
+    - unit_id: "normative_40066"
       family: "allocation"
       span:
         start:
-          offset: 40100
+          offset: 40066
           line: 574
           column: 1
         end:
-          offset: 42592
+          offset: 42558
           line: 581
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocate_pool | Prefer direct event attribution and submeters. Allocate only the residual shared pool among all actual beneficiaries: lighting/comfort electricity by measured occupied floor-area hours, handling/checkout by observed task seconds, bags/boxes by occupied packed volume, cleaning by logged cleaned area and events. Retain idle/closed/failure/zero-driver quantities. Distribute idle residual within a prospectively declared same-site/configuration annual pool using cumulative occupied area-hours; if all drivers are zero, keep the pool unallocated and incomplete. Sum allocated quantities equals each full measured pool, no sales-only denominator or economic fallback. | ghg-product-2011 |\n| asset_ledger | For each persistent asset a and each period/beneficiary cohort k, record complete manufacturing/installation burden B_a, measured exposure x_a,k, total expected lifetime exposure L_a and the posted fraction. The provisional current fraction is f_a,k = x_a,k / L_a; the capital quantity is 1 complete asset * f_a,k / D_k and its upstream burden is B_a * f_a,k / D_k. Keep L_a no smaller than cumulative actual exposure and total posted fractions no greater than 1. After exposure or lifetime revision, compute corrected f_new = x_new / L_new for every affected historical cohort and post signed correction (f_new - f_posted) to that original cohort numerator; revise its normalization if D_k also changes. Never restart B_a. At retirement compute R_a = 1 - sum(corrected lifetime fractions), and distribute that final residual to the same previously declared full-lifetime beneficiaries using w_a,k = x_a,k / sum(all actual lifetime exposures), including idle and failed cohorts; write R_a * w_a,k back to each original capital numerator. Final responsibility h_a,k = corrected f_a,k + R_a * w_a,k must sum to 1. A zero total exposure or entirely zero-output beneficiary pool remains explicit and unnormalizable. For each actual terminal carrier use its measured whole mass or complete count * h_a,k / D_k exactly once; never multiply by f_a,k again. Reconcile the sum of all terminal allocations to the one actual terminal carrier; replace prior future scenarios by signed actual-minus-posted corrections to their original cohorts. Maintenance/replacements are dated actual events with specific cards unless evidenced inside a disjoint supplier package. | ghg-product-2011 |\n\n"
@@ -1028,11 +1060,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40100
+              offset: 40066
               line: 574
               column: 1
             end:
-              offset: 40140
+              offset: 40106
               line: 574
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1048,18 +1080,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58062"
+    - unit_id: "normative_61480"
       family: "validation"
       span:
         start:
-          offset: 58062
-          line: 613
+          offset: 61480
+          line: 614
           column: 1
         end:
-          offset: 59889
-          line: 621
+          offset: 63701
+          line: 623
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_identity | Every binding requires an original official flow response and integrity receipt verifying UUID, public state, bilingual name, product/waste/elementary type, state/medium, property/unit chain and reference role. Generic count/mass properties do not identify a honey retail service or complete asset. Unbound cards remain explicitly unresolved and block quantitative dataset completeness until one compatible identity and provider/treatment boundary are confirmed. | ghg-product-2011 |\n| validate_goods | Reconcile each unique jar: opening stock + receipts + physical customer returns = gross physical customer handovers + external retained refusal F + supplier returns + donations + discarded/lost departures + closing stock, with internal movements cancelling; gross accepted handovers include subsequently returned departures, exclude F, and differ from corrected unique D. Deduplicate resale history for D only. Distinguish payments, price refunds and physical movements. Reconcile net honey and whole-package masses separately, record residue transfers to wipes/effluent without duplication. No crystallization-only automatic loss: inspect actual acceptance and fate. | fao-honey-1996 |\n| validate_scope | Require positive D, corrected late-event cohort numerators, complete annual zero-output retention, full shared-pool reconciliation, persistent asset fractions and terminal residual allocation, exact supplier-package scope deduplication and actual water-mode consistency. Any missing quantity, unknown conditional activity, unclosed fate/background responsibility or unsupported identity is an explicit incomplete result, not zero or compliance. Add actual additional exchanges before completeness. | ghg-product-2011 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_identity | Every binding requires an original official flow response and integrity receipt verifying UUID, public state, bilingual name, product/waste/elementary type, state/medium, property/unit chain and reference role. Generic count/mass properties do not identify a honey retail service or complete asset. Unbound cards remain explicitly unresolved and block quantitative dataset completeness until one compatible identity and provider/treatment boundary are confirmed. | ghg-product-2011 |\n| validate_goods | Reconcile each unique jar: opening stock + receipts + physical customer returns = gross physical customer handovers + external retained refusal F + supplier returns + donations + discarded/lost departures + closing stock, with internal movements cancelling; gross accepted handovers include subsequently returned departures, exclude F, and differ from corrected unique D. Deduplicate resale history for D only. Distinguish payments, price refunds and physical movements. Reconcile net honey and whole-package masses separately, record residue transfers to wipes/effluent without duplication. No crystallization-only automatic loss: inspect actual acceptance and fate. | fao-honey-1996 |\n| validate_scope | Require positive D, corrected late-event cohort numerators, complete annual zero-output retention, full shared-pool reconciliation, persistent asset fractions and terminal residual allocation, exact supplier-package scope deduplication and actual water-mode consistency. Any missing quantity, unknown conditional activity, unclosed fate/background responsibility or unsupported identity is an explicit incomplete result, not zero or compliance. Add actual additional exchanges before completeness. | ghg-product-2011 |\n| validate_air_boundary | Reject r32_air derived only from equipment loss. Require calc_r32_external raw exterior paths, same-source internal/air/capture closure, one inlet correction, one original-pool attribution and actual urban-air-close-to-ground identity. Recovery/stock cannot be deducted twice; unresolved or wrong-medium flux blocks completeness. | ghg-product-2011; jrc-retail-2013 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1076,12 +1108,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58062
-              line: 613
+              offset: 61480
+              line: 614
               column: 1
             end:
-              offset: 58084
-              line: 613
+              offset: 61502
+              line: 614
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1165,68 +1197,81 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_pool"
       identity_kind: "explicit"
-      unit_id: "normative_40100"
+      unit_id: "normative_40066"
       source_span:
         start:
-          offset: 40194
+          offset: 40160
           line: 578
           column: 1
         end:
-          offset: 40898
+          offset: 40864
           line: 578
           column: 705
     - pointer: "/allocation_rules/1"
       rule_id: "asset_ledger"
       identity_kind: "explicit"
-      unit_id: "normative_40100"
+      unit_id: "normative_40066"
       source_span:
         start:
-          offset: 40899
+          offset: 40865
           line: 579
           column: 1
         end:
-          offset: 42590
+          offset: 42556
           line: 579
           column: 1692
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_58062"
+      unit_id: "normative_61480"
       source_span:
         start:
-          offset: 58138
-          line: 617
+          offset: 61556
+          line: 618
           column: 1
         end:
-          offset: 58643
-          line: 617
+          offset: 62061
+          line: 618
           column: 506
     - pointer: "/validation_rules/1"
       rule_id: "validate_goods"
       identity_kind: "explicit"
-      unit_id: "normative_58062"
+      unit_id: "normative_61480"
       source_span:
         start:
-          offset: 58644
-          line: 618
+          offset: 62062
+          line: 619
           column: 1
         end:
-          offset: 59349
-          line: 618
+          offset: 62767
+          line: 619
           column: 706
     - pointer: "/validation_rules/2"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_58062"
+      unit_id: "normative_61480"
       source_span:
         start:
-          offset: 59350
-          line: 619
+          offset: 62768
+          line: 620
           column: 1
         end:
-          offset: 59887
-          line: 619
+          offset: 63305
+          line: 620
           column: 538
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_air_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_61480"
+      source_span:
+        start:
+          offset: 63306
+          line: 621
+          column: 1
+        end:
+          offset: 63699
+          line: 621
+          column: 394
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1254,27 +1299,27 @@ normative_context:
           column: 150
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40100"
+      unit_id: "normative_40066"
       source_span:
         start:
-          offset: 40100
+          offset: 40066
           line: 574
           column: 1
         end:
-          offset: 40140
+          offset: 40106
           line: 574
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58062"
+      unit_id: "normative_61480"
       source_span:
         start:
-          offset: 58062
-          line: 613
+          offset: 61480
+          line: 614
           column: 1
         end:
-          offset: 58084
-          line: 613
+          offset: 61502
+          line: 614
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1283,5 +1328,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:34a24b1468b047d57d1b81d5722af23f9949459c6781b7e48b9f27a2b51c9654"
-  generated_content_sha256: "sha256:9e36c476d7eb73b0bba87837e447e0d05c6102ffa39eb6225cb600797f37836e"
+    sha256: "sha256:644baa8f2a7edaa6897c1eeb80c8a9321d0d85d3dea56b8ecf91695305aa800f"
+  generated_content_sha256: "sha256:da2e67b816e0a7fdf5e084b2318835d444b31b44d9330871ac0c42aecfd90380"

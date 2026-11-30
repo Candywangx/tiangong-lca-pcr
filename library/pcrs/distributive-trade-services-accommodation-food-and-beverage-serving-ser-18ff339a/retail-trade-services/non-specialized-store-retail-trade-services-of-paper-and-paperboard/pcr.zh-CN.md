@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 混合店原封500张A4 80克每平方米白色复印纸令包零售服务 |
-| How much | 一次最终有效原令包零售服务，池内Q为不同合格原始ID数。 |
-| How well | 符合原未开启规格及消费者验收记录；适用b_gate排除和撤销。 |
-| How long or cycle | 从接收到声明退货政策期限的最终去向，保留后续原池修订。 |
+| 参考对象 | 混合店原封500张A4 80克每平方米白色复印纸令包零售服务 |
+| 数量要求 | 一次最终有效原令包零售服务，池内Q为不同合格原始ID数。 |
+| 性能要求 | 符合原未开启规格及消费者验收记录；适用b_gate排除和撤销。 |
+| 使用寿命或周期 | 从接收到声明退货政策期限的最终去向，保留后续原池修订。 |
 | reference_flow_link | paper_retail_service |
 
 | 字段 | 值 |
@@ -272,7 +272,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_goods | paper_retail_service; supplier_return_ream; external_retained_ream | Q=count(最终有效验收的不同original_ream_ID)。goods_predicted_close=goods_open_count+received_count+physical_customer_return_count-gross_customer_handover_count-supplier_handover_count-internal_transfer_count-condemnation_count-confirmed_missing_count；R_goods_count=goods_predicted_close-goods_close_count=signed_residual_count。R>0为未解释短缺，R<0为未解释盈余。顾客总交付已包含全部未验收实物交付一次，不能再减N_external。无移动撤销仅替换最终状态。N_return计期间内唯一签认实际(original_ream_ID, supplier_handover_event_ID)对：每个真实移动的完整原令计1，同一签收联单含多令时按实际不同原令与事件对计，不能把整联单只计1。同一原令真实重复向外移动须有不同实物交接事件ID，可逐次计；重复单据或无移动状态变更不能计。N_return是supplier_handover_count中实际合格完整未开封子集，不是N_T，也不是制造或服务。N_external计截账时在外部保管、完整未开封且无最终有效验收的不同原始ID，是截账状态，不是新流出或移动次数。supplier_return_ream=N_return/Q，external_retained_ream=N_external/Q；服务量=Q/Q=1 Item(s)。原始实物事件与最终保管、验收状态独立保留。  received_count仅含本式未另计的实际供应接收（含供应商真实实物退回门店）及内部调入；physical_customer_return_count仅含顾客退回；internal_transfer_count仅含内部调出。移动数量按实际原令单位计，事件类别互斥并保留original_ream_ID及transfer_ID；验收撤销、仅状态变更或报废不能进入这些接收、退回、调拨量。报废只列自身一项。汇总包含门店两侧时，同一transfer_ID调出与调入相消；保留相同原来源，不能新造制造或来源。 | original_ream_ID; final_acceptance_status; goods_open_count; received_count; physical_customer_return_count; gross_customer_handover_count; supplier_handover_count; internal_transfer_count; condemnation_count; goods_close_count; confirmed_missing_count; goods_predicted_close; R_goods_count; signed_residual_count; supplier_handover_event_ID; supplier_handover_signed; supplier_handover_state; duplicate_document_ID; external_custody_cutoff; external_custody_original_ID; external_custody_state; N_return; N_external; Q; cp_goods; transfer_ID | 最终有效服务件数及独立仅货物实物库存质控 | un-cpc62194 |
 | c_source | failed_ream | 逐同质原来源向量满足N_in=N_S+N_F+N_T+N_O，全部份额采用原来源等价令数。failed_ream=N_F/Q；N_F>0时供应商单位向量=W_F/N_F，因此背景贡献仅一次W_F/Q；有不存在证据的N_F=0不展开来源，不能除零。W_F为实际归属F的原发货制造及内包装向量之和，排除入场运输和外箱。另按a_transport添加互斥F入场运输，保留S、T、O向量及替换。不得用干湿千克或组件质量份额拆分环境向量。 | N_in; N_S; N_F; N_T; N_O; W_dispatch; W_F; responsibility_signoff; Q; cp_goods; cp_support | N_F/Q产品投入及一次原背景展开 | ghg-product2011 |
@@ -291,7 +291,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | all inventory rows | 所有行名都是具体语义候选，尚无核实的天工UUID。只有本地原始直读响应和精确哈希收据证明公开状态、正式中英名、类型、状态、介质、属性、单位链后才绑定。不能以标准标识、搜索片段或另一作者结论替代。每个实际扩展同样适用。 | 逐行原始直读及支持行完整性证据；未解清单保留在manifest。 |
 | q_measure | all inventory rows | 记录操作者、时间、原仪器、分辨率、校准漂移、皮重、样品回收、单位、原始覆盖和不确定度。核对实测父总量、实际原来源平衡、独立货物件数、待处理废物千克及最终有效Q；不能把报废件数转作千克。缺失数据保留明确不确定缺口并阻断完整性。 | 仪器及分类型台账审计；R=预测期末或当前量减独立观测期末或当前量。正R为未解释短缺，负R为未解释盈余，统一按b_waste、c_goods、c_source_history、c_support_material执行。单位及实物、责任台账分开，保留调查和修订历史。 |
@@ -323,7 +323,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Use |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62194 | official_guidance | UNSD CPC Version3.0 subclass62194, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62194 | 分类范围为321组排除32194，不自动证明路线适用。 |
 | un-cpc32194 | official_guidance | UNSD CPC Version3.0 subclass32194, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/32194 | 仅支持壁纸及窗用透明覆盖物排除。 |

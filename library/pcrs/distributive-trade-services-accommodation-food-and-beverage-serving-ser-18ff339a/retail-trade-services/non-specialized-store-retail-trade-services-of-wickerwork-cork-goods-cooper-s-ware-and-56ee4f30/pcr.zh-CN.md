@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 提供从门店收货门到顾客实物交接及最终有效验收的指定篮零售服务 |
-| How much | 一个最终有效验收的独立原始篮ID；Q对每个此类ID仅计一次 |
-| How well | 实际SKU及配置正确、篮完整可用、凭证匹配；事先声明最终验收条件 |
-| How long or cycle | 事先固定的门店及配置核算池，声明退货观察截止日；迟到事件修订原核算池 |
+| 参考对象 | 提供从门店收货门到顾客实物交接及最终有效验收的指定篮零售服务 |
+| 数量要求 | 一个最终有效验收的独立原始篮ID；Q对每个此类ID仅计一次 |
+| 性能要求 | 实际SKU及配置正确、篮完整可用、凭证匹配；事先声明最终验收条件 |
+| 使用寿命或周期 | 事先固定的门店及配置核算池，声明退货观察截止日；迟到事件修订原核算池 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -65,7 +65,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 每原始物取得完整B_j及收货门边界；支持提供商须有原LCI及分母；未知保持未决。 |
 | disclosure | 部分核心边界、原Q、S/F/O/T、原始来源、材料冲突及固定支持缺口随结果披露。 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | material_gate | custody | 制造商材料表将篮体及绑扎件列为藤和清漆、脚件列为聚乙烯及镀锌钢，但同一来源的描述或图像措辞出现竹。目录不能解决此冲突。收货时取得关联批次的供应商BOM并鉴别实物材料；保留植物种及来源或明确未解决的身份、清漆配方和干涂层质量、完整绑扎件及脚件以及任何衬里/胶/标签、干湿基准及含水率试验条件。使用前确认实际路线；材料或组成未知阻止完整建模。不得认为竹与藤环境等价。包装质量0.96千克不是实测篮净质量或组成比例。 | ikea-snidad |
@@ -253,7 +253,7 @@ N_F/Q Item(s)，N_F对每个归F的不同原始物仅计一次，并链接其实
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | final_service | retail_service | Q是截止日最后有效验收仍成立的不同原始ID集合基数。实物退回后重售最多贡献一个最终有效ID。即使没有实物退回，撤销也使验收无效；不得从已最终有效的集合再次扣撤销。仅退款或折扣而验收仍有效不减少产出。总实物保管、事件次数、拒收尝试及退货分开记录。事先固定同配置核算池保留重复工作、失败及零销售时段。Q=0时保留原始总量并标为不可归一化，不得删除或有选择地转给成功时段。迟到退货按实际日期和版本替换原池分子、Q及B责任/去向，不得在收到退货的池再次收费。 |  |
 | pool_allocation | retail_electricity | 先使用声明核心内实际搬运/陈列/收银电力的专用电表；若母表包含该电路，制作互不重叠支持时仅减一次。不得从已独立的电表再减。不可避免共用电力先拆分实测活动、待机及固定来源分子池，使其千瓦时合计与母表一致。活动池按所有受益者实测带电交易秒数分配；待机及固定池按所有受益者实测预留面积乘时间分配，包含闭店及失败时段。每池一个同单位驱动量，且总量已知为正。不得把秒与平方米小时相加、使用销售额或让零驱动隐藏待机能耗。仅分配后汇总同单位可归属千瓦时，再除Q一次。因果驱动或分池未知时保留未分配实测千瓦时并阻止完整服务结果。 | ghg-product-allocation |
@@ -277,7 +277,7 @@ N_F/Q Item(s)，N_F对每个归F的不同原始物仅计一次，并链接其实
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | service_count | retail_service | Q为截止时final_valid_acceptance=true的不同original_id数。应用final_service版本替换。Q>0时产出一个服务件，否则保留未归一化原始池。 | original_id; final_valid_acceptance; cutoff; source_pool_correction; cp_acceptance | Q；一个参考服务件 |  |
 | background_sum | basket_receipt; basket_handover; basket_supplier_return; basket_external_retention; retail_service | B_S为归S完整B_j之和，B_F为归F完整B_j之和，B_O/B_T独立保留。服务背景=B_F/Q；已售商品下游背景=B_S/Q，在增量服务之外仅附加一次。对同交换单位逐分量满足B_S+B_F+B_O+B_T=原始B_j之和。不得给完整B_j再乘篮千克比例、外运比例或已归一化保管次数。 N_F=不同F原始ID数；basket_receipt的N_F/Q输入以每原始物的原供应商B_j来源承载B_F/Q，不能再额外加B_F/Q。总收货事件仅作保管核对，不进该输入数量。 | B_j; receiving_gate; source/version; S/F/O/T_owner; component_inventory_vectors; Q; cp_custody; cp_acceptance; N_F; F_original_ids; original_supplier_inventory_vector; original_pack_BOM | 每参考流来源守恒背景向量 |  |
@@ -287,7 +287,7 @@ N_F/Q Item(s)，N_F对每个归F的不同原始物仅计一次，并链接其实
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | custody | 完整数据集前解决实际藤/竹材料冲突、植物种/来源、完整供应商BOM、涂层、脚件、衬里及原包装；明确保留未决谱系。不得将目录0.96千克转换为净质量或默认干物质。 | 关联批次供应商声明、实物鉴别及校准测量 |
 | q_time | retail; custody; residual | 覆盖事先声明的完整时段及全部失败/未售/闭店事件；迟到事件必须替换原池。观察日期与记账日期分开。 | 不可变事件ID及版本化核对 |
@@ -296,7 +296,7 @@ N_F/Q Item(s)，N_F对每个归F的不同原始物仅计一次，并链接其实
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | identity_check | custody; retail | 要求原始ID/批次核对、材料冲突解决、实际完整BOM及水分/包装基准。缺UUID明确保持未绑定；绑定前从正式原件确认名称/类型/属性/单位/状态/介质，不得推断等价。本候选不建立方法批准、全标准符合性或定量行业区间。 |  |
 | denominator_check | retail_service | 独立于总交接次数重新计算最终有效集合。每次退回/撤销/重售/损失须匹配原始来源及池修订。分别核对仅商品计数平衡、暂存废物状态台账及废物实测托运量。调查差异及不确定性；不得把未解释负值截零或虚构废物去向。 |  |
@@ -319,7 +319,7 @@ N_F/Q Item(s)，N_F对每个归F的不同原始物仅计一次，并链接其实
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62146 | official_guidance | United Nations Statistics Division, CPC 3.0:62146 explanatory note; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62146 ; retrieved2026-10-27 | 分类说明指向319组；较窄解释不是映射批准 |
 | ikea-snidad | handbook | IKEA SNIDAD 303.949.44 basket, rattan54x39cm, manufacturer product page; https://www.ikea.com/ca/en/p/snidad-basket-rattan-30394944/ ; retrieved2026-10-28 | 代表商品及材料栏目；同源竹/藤措辞冲突、无完整定量BOM；不提供门店数据/制造因子或质量默认值 |

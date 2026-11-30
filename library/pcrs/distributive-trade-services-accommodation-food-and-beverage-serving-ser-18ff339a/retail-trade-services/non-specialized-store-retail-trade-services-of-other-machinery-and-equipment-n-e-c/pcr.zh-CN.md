@@ -14,7 +14,7 @@ content_maturity: authored_methodology
 
 ## 2. 产品类别识别
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-other-machinery-and-equipment-n-e-c |
 | classification_refs | CPC 3.0 62189; narrower; goods43240 |
@@ -26,26 +26,26 @@ content_maturity: authored_methodology
 
 ## 3. 参考流
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| What | 特定完整阀的实体店零售验收服务 |
-| How much | 一个最终有效不同原件服务 |
-| How well | b_route/b_channel精确批次/配置、完整未用状态、实体选择/收银/取走及签署验收 |
-| How long or cycle | 事先定义同场址/配置批群至截止及以后验收/来源修订 |
+| 参考对象 | 特定完整阀的实体店零售验收服务 |
+| 数量要求 | 一个最终有效不同原件服务 |
+| 性能要求 | b_route/b_channel精确批次/配置、完整未用状态、实体选择/收银/取走及签署验收 |
+| 使用寿命或周期 | 事先定义同场址/配置批群至截止及以后验收/来源修订 |
 | reference_flow_link | service_output |
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 |
-| Reference product flow | 一只最终有效验收原装 螺纹连接全通径球阀的零售服务 |
-| Reference flow property | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
-| Reference unit group | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| Reference unit | Item(s) |
-| Required qualifiers | 实际混合店选货/收银证据; 实际场址时间和池/截止; 螺纹连接全通径球阀批次修订; 实际单件/主箱包装BOM; 完整未用gate及排除; 最新有效验收; 原来源和S/F/T/O历史; 局部核心及补齐状态; 原单位/分母/供应边界; 不确定性及未绑定身份 |
+| 参考数量 | 1 |
+| 参考产品流 | 一只最终有效验收原装 螺纹连接全通径球阀的零售服务 |
+| 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
+| 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
+| 参考单位 | Item(s) |
+| 必需限定信息 | 实际混合店选货/收银证据; 实际场址时间和池/截止; 螺纹连接全通径球阀批次修订; 实际单件/主箱包装BOM; 完整未用gate及排除; 最新有效验收; 原来源和S/F/T/O历史; 局部核心及补齐状态; 原单位/分母/供应边界; 不确定性及未绑定身份 |
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | m_count | service_output; failed_original; supplier_return; internal_transfer; external_retention | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 计实际单个完整原件，不计主箱、标称质量或额定水力功能；最终量仅每参考流及共同Q。 |
 | m_energy | electricity | 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | c_electricity实际kWh按精确3.6MJ/kWh换算，无额定阀功率或阀运行能量。 |
@@ -55,7 +55,7 @@ content_maturity: authored_methodology
 
 ### 边界概化
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | declared_starting_condition | 店接收完整未用同批原配置，供应方发运W_j与运输I_j分离 |
 | starting_condition_role | 零售保管入口，不证明上游零负担 |
@@ -261,7 +261,7 @@ c_goods归F的原完整阀制造/独立包装来源当量，排除另行补齐�
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_q | service_output | Q为事先定义同场址/配置核算池截止时最新签署final_valid_acceptance=true的不同original_ID数量。仅Q>0时服务输出固定1 Item(s)。撤销ID已不在集合，不得再扣。毛取走及每次失败/重复/拒收尝试独立保留。验收仍有效的纯退款不移除Q。迟到撤销按实际日期替换原Q及全部原池分子，不移至新盈利池；Q=0保留原来源且不可归一。 | original_ID; pool_ID; site_ID; configuration; acceptance_version; final_valid_acceptance; cutoff; event_date; gross_pickup_count; refund_only; Q | Q; service_output | ghg2011 |
 | c_goods | failed_original; supplier_return; internal_transfer; external_retention | 逐原来源j仅一次应用b_source。N_F=sum_j(F_j) Item(s)，W_F=sum_j(W_j*F_j)。实际failed_original交换为N_F/Q，N_F>0时每原来源当量制造专属provider为W_F/N_F，展开仅得W_F/Q，不再另加W_F。N_F=0不作provider除法。I_F=sum_j(I_j*F_j)为独立实际入场补全。carried_in_source_IDs与genuinely_new_source_IDs集合互斥。物理输出按实际供应商毛交回N_R/Q、内部转交N_T/Q。外部留存N_X/Q为截止时实际在外且无有效验收的不同原ID，是原取走的状态QA视图，不是新移动或再次扣库存。各项需具名接收者/当前完整状态及S/F/T/O责任，不从移动推定T。 | original_ID; source_ID; W_j; I_j; S_j; F_j; T_j; O_j; successor_ID; signed_source_handoff; carried_in_source_IDs; genuinely_new_source_IDs; N_F; W_F; I_F; N_R; N_T; N_X; gross_pickup_event_ID; cutoff_state; recipient_ID; Q | N_F/Q; N_R/Q; N_T/Q; N_X/Q | ghg2011 |
@@ -276,7 +276,7 @@ c_goods归F的原完整阀制造/独立包装来源当量，排除另行补齐�
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | retail; custody; residual | 核实原螺纹连接全通径球阀批次/标准手柄/独立包装及实际621店内选择/收银路线，不以网页或近名型号代替。BOM未知、开封/返工或来源状态未明阻止完整性。 | cp_retail；供应批号/BOM、陈列及签署实物交易 |
 | q_measurement | all inventory rows | 保留原量/单位/分母、校准方法、覆盖、责任/池/版本及不确定性。调查有符号残差和缺失/未知，不填零、截断或编默认。本文无经经验核实区间，敏感性情景须明确标记且不能填补实际来源缺口。 | 仪器检查、原来源台账、差异调查及明确不完整登记 |
@@ -293,7 +293,7 @@ c_goods归F的原完整阀制造/独立包装来源当量，排除另行补齐�
 
 ## 10. 发布数据集画像
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | dataset_role | unit_process |
 | downstream_use | secondary_dataset; background_dataset |
@@ -307,7 +307,7 @@ c_goods归F的原完整阀制造/独立包装来源当量，排除另行补齐�
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Use |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un621 | official_guidance | UN CPC Version3.0 group621, explanatory note, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/621 | 混合实体陈列/客户选择/收银路线，不证明具体分店交易 |
 | un62189 | official_guidance | UN CPC Version3.0 subclass62189 and goods43240, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62189 ; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/43240 | 较窄机械阀子集，不覆盖全leaf |

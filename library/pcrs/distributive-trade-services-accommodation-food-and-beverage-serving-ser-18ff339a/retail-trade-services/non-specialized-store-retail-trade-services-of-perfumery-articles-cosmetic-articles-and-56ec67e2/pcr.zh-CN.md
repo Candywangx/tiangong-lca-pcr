@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 指定原纸包皂条的收货、货架保管及有人电子收银增量服务。 |
-| How much | 一个最终有效验收的原皂条服务，按不同原皂条ID计数，不按皂质量或交易笔数。 |
-| How well | 批次/配置正确，原纸包及皂条完好，实物已交付并验收，且不存在未解决的身份/状态争议；不代表科学或安全批准。 |
-| How long or cycle | 事前冻结的同店同配置批次池；纳入全部营业、闭店、闲置及失败时段，直至结局关闭；迟发变化替换原池版本。 |
+| 参考对象 | 指定原纸包皂条的收货、货架保管及有人电子收银增量服务。 |
+| 数量要求 | 一个最终有效验收的原皂条服务，按不同原皂条ID计数，不按皂质量或交易笔数。 |
+| 性能要求 | 批次/配置正确，原纸包及皂条完好，实物已交付并验收，且不存在未解决的身份/状态争议；不代表科学或安全批准。 |
+| 使用寿命或周期 | 事前冻结的同店同配置批次池；纳入全部营业、闭店、闲置及失败时段，直至结局关闭；迟发变化替换原池版本。 |
 | reference_flow_link | accepted_service |
 
 | 字段 | 值 |
@@ -216,7 +216,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | service_denominator | accepted_service | Q=count(原池/版本中final_valid_acceptance=true的不同original_bar_id)。撤销即使没有实物退回，也仅取消一次最终有效性；保留验收的财务退款不取消。拒收、冲销、重试、实物退回、返工、缺失及内部移交为不同事件，关联同一原皂条。转售最多恢复一个最终服务。按门店/配置事前固定池，纳入全部失败/零销售期间，不能转移到成功月份；Q=0保持不可归一化并保留。迟发退货/撤销同时修订原分子、Q、S/F/T/O及源版本，绝不在新池重复计费。 | original_bar_id; pool_id; pool_version; final_valid_acceptance; acceptance_event_id; revocation_event_id; physical_return_event_id; financial_adjustment; event_time; failure_reason | Q；原版本替换 |  |
 | stock_balance | customer_pack; supplier_return; condemned_pack; failed_original_bar | 仅货物数量平衡：G_close=G_open+received_count+physical_customer_return_count+physical_supplier_return_in_count-gross_customer_handover_count-supplier_handover_out_count-internal_transfer_out_count-condemnation_count-confirmed_missing_count+signed_unresolved_goods_residual。顾客总实物交付已含从未验收交付，不能再扣一次。无实物流动的撤销不是新出库。判废是货物→待运废物内部变化，不是实物运出。独立待运废物kg平衡：W_close=W_open+measured_condemnation_kg+other_measured_waste_receipts_kg-dispatched_net_kg-confirmed_missing_waste_kg+signed_unresolved_waste_residual_kg。通过事件ID及实秤关联condemnation_count与measured_condemnation_kg，绝不等同。直接dispatched_net_kg不能再扣期初/期末库存。数量和质量残差保留正负号并调查；未解决残差或未知背景所有者阻断完整结果。 | G_open; G_close; received_count; physical_customer_return_count; physical_supplier_return_in_count; gross_customer_handover_count; supplier_handover_out_count; internal_transfer_out_count; condemnation_count; confirmed_missing_count; signed_unresolved_goods_residual; W_open; W_close; measured_condemnation_kg; other_measured_waste_receipts_kg; dispatched_net_kg; confirmed_missing_waste_kg; signed_unresolved_waste_residual_kg; event_id | 独立goodsCount及held-wastekg对账 |  |
@@ -225,7 +225,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | source_quality | all inventory rows | 原厂网页/标签不建立量化LCI、包材皮重或现场数量。要求签署实际批次配方及包材向量/BOM、阶段覆盖、地理/时间、不确定性及保管照片/称重；披露原始证据版本冲突。 | 供应商原数据及实际批次记录 |
 | calibration_quality | all inventory rows | 每项实测量保留仪器ID/单位、方法、校准有效性、检重/读数、采样覆盖、不确定性、原事件日期和责任操作人；完整结果前关闭全部缺口。不默认为零或采用无说明默认估计。 | cp_stock；cp_electricity；cp_support；签署对账 |
@@ -255,7 +255,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62175 | official_guidance | UNSD CPC3.0 explanatory note62175 https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62175 | 官方宽统计边界指向货物3532，不要求方法覆盖整叶。 |
 | bronner-product | handbook | Dr. Bronner OBBA05 Baby Unscented Pure-Castile Magic Bar Soap manufacturer specification https://www.drbronner.com/products/baby-unscented-pure-castile-bar-soap | 真实SKU/UPC、标称包装及所列投料成分；不提供量化LCI、实际批次验证或安全使用批准。 |

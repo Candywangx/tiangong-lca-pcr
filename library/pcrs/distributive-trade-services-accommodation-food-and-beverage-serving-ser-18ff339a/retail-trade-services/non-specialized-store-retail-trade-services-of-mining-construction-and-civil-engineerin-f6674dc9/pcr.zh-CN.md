@@ -28,10 +28,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 提供正确原包装便携式滚筒自提零售服务 |
-| How much | 一次最终有效原完整包交易，仅计一次 |
-| How well | 正确配置、有签字完整原装箱控制、无损未开封包装及有记录顾客验收；不作性能测试 |
-| How long or cycle | 一个预先声明场址/配置观察池，含失败尝试及迟到验收修正 |
+| 参考对象 | 提供正确原包装便携式滚筒自提零售服务 |
+| 数量要求 | 一次最终有效原完整包交易，仅计一次 |
+| 性能要求 | 正确配置、有签字完整原装箱控制、无损未开封包装及有记录顾客验收；不作性能测试 |
+| 使用寿命或周期 | 一个预先声明场址/配置观察池，含失败尝试及迟到验收修正 |
 | reference_flow_link | service_output |
 
 | 字段 | 值 |
@@ -215,7 +215,7 @@ Q>0时每声明参考流1 Item(s)；c_pool定义最终有效唯一ID。这是零
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_pool | service_output | Q=预先声明场址/配置池内最新签字final_valid_acceptance=true的不同original_ID数量。Q>0时声明固定服务参考为1 Item(s)。各计一次；最新已撤销ID已不在集合内，不得再扣。保留实际尝试日期、重复/拒绝/未决事件和原始来源历史。 | original_ID; pool_ID; attempt_ID; event_date; acceptance_version; final_valid_acceptance; revocation_date; configuration; cutoff | Q单位Item(s)；仅Q>0时service_output=1 Item(s) |  |
 | c_stock | supplier_handover; failed_retention | 仅商品保管：predicted_closing_count=opening_count+new_receipts+customer_physical_returns+supplier_physical_returns+transfer_in-gross_customer_pickups-gross_supplier_dispatch-transfer_out-confirmed_missing-condemnation_count。signed_residual_count=closing_count-predicted_closing_count，其中closing_count为实物观察库存；正值为未解实物多出，负值为未解短缺。确认遗失已一次扣除，不是签字残差。判废在内部把商品转留置废物，不是实际外运。独立kg台账用predicted_closing_kg=opening_kg+actual_condemned_kg-dispatch_kg-known_missing_kg；signed_residual_kg=closing_kg-predicted_closing_kg，采用相同正负定义。判废件数/kg按event_ID关联，不得把Item(s)等同kg。现场判废/处置在具体扩展前阻止本路线。外部留存失败已在毛自提内，不得再次扣库存。 | opening_count; new_receipts; customer_physical_returns; supplier_physical_returns; transfer_in; gross_customer_pickups; gross_supplier_dispatch; transfer_out; confirmed_missing; condemnation_count; closing_count; predicted_closing_count; signed_residual_count; event_ID; opening_kg; actual_condemned_kg; dispatch_kg; closing_kg; predicted_closing_kg; known_missing_kg; signed_residual_kg | 独立实物件数及kg对账，残差符号为观察减预测 |  |
@@ -230,7 +230,7 @@ Q>0时每声明参考流1 Item(s)；c_pool定义最终有效唯一ID。这是零
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_route | retail; failure; custody | 核实实际混合实体零售、精确便携式滚筒版本、无支架、完整原包装、未开封、现场商品无组装/通电/耗材、全期间b_facility_gate不存在证据及实际收货/自提。厂商标称数据仅是身份依据；包装或润滑不确定不是零。 | cp_goods；场址负责人签字路线、原装箱清单、版本/铭牌及封装证据 |
 | q_identity | all inventory rows | 各当前未绑定行只能在官方产品流UUID直读、正式中英文名、公开状态、精确包装/服务交接门及参考属性/单位链相符后绑定；目录型号或数量属性不能绑定实际包装/服务。电力UUID仅是历史身份，不提供电网组合/电压/供应方影响数据。 | 官方直读响应及哈希凭证；逐行绑定/数量/供应方条件 |
@@ -264,7 +264,7 @@ Q>0时每声明参考流1 Item(s)；c_pool定义最终有效唯一ID。这是零
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un62187 | official_guidance | UN CPC3.0 subclass62187, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62187; retrieved2026-10-30 | 准确说明仅444商品；范围限制 |
 | un444 | official_guidance | UN CPC3.0 groups444 and subclass44440, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/44440; retrieved2026-10-30 | 建筑/矿物/水泥搅拌机械适用性；不是通用手工具 |

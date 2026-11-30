@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 原封真空包装冷藏去骨猪里脊肉的店内零售服务 |
-| How much | 1 kg最终合格接受的湿态商品净内容物，含原封袋内保留滴液。 |
-| How well | 声明SKU、封口完整性及实测时间温度符合声明的供应商/当地验收规格；此处不设数值限值。 |
-| How long or cycle | 一个预先固定连续场址/SKU/配置报告池，至披露的退回/去向闭合及其后签认更正。 |
+| 参考对象 | 原封真空包装冷藏去骨猪里脊肉的店内零售服务 |
+| 数量要求 | 1 kg最终合格接受的湿态商品净内容物，含原封袋内保留滴液。 |
+| 性能要求 | 声明SKU、封口完整性及实测时间温度符合声明的供应商/当地验收规格；此处不设数值限值。 |
+| 使用寿命或周期 | 一个预先固定连续场址/SKU/配置报告池，至披露的退回/去向闭合及其后签认更正。 |
 | reference_flow_link | service_output |
 
 | 字段 | 值 |
@@ -44,7 +44,7 @@ sync_with: pcr.en-US.md
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | reference_net | service_output; failed_goods_background | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 收货及最终接受分别按同一含保留滴液的湿态净内容物定义实测，校准毛重减干袋皮重。不假设两者kg数值相等：按唯一包原源责任映射确定收货等价量。不得将包装或加冰计为猪肉。 |
 | electric_energy | cold_power; store_power | 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 对实测归属电力仅用一次3.6 MJ/kWh；该产品流不选择发电组合/供应方。 |
@@ -63,7 +63,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 匹配原收货门包装猪肉背景，含实际一层/运输包装及入库冷链运输；核实资产、公用设施及废物处理供应边界。 |
 | disclosure | 增量服务不含最终成功商品生产；完整产品使用者按每实际接受kg加入B_s/Q原门kg；B_f/Q失败/损失原门背景已在本服务中，不假设B_s等于Q。 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope_route | all | 仅适用预先声明的一种SKU配置：从未冷冻的生鲜冷藏去骨猪里脊肉，置于完整PA/PE真空袋内，零售商不重新包装、分切、烹调、加冰、提供购物袋或配送。记录物种、部位、供应商、袋结构/皮重、包装规格、温度验收规格及实际时间温度历史。不符合规格不构成合格服务。更换物种、冷冻路线、开放肉品、吸水垫或新增包装须先另行编写并检查配置。 | un-cpc62123; fao-cold02; fao-cold04 |
@@ -635,7 +635,7 @@ R290排空后实际完整拆下压缩机，归属后 / Q kg；实测设备质量
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | subdivision | all | 优先采用互不重叠的直接计量/细分。对剩余共用总量T_j规定实际受益方b和因果暴露d_bj：冷藏按占用包装体积小时并验证场址热负荷；非冷藏门店电力及建筑/暖通按面积小时；POS按通电交易时长；货架按体积小时；托盘车按有载及空载搬运时长；卫生按清洁面积事件。A_bj=T_j*d_bj/sum_b(d_bj)。保留空闲/停业/故障总量、全部受益方及零销售批组。零驱动期间按预先保留的容量时间在所有受益方间分配并披露；不得删除期间。核对sum A=T。 | ghg-product2011 |
 | asset_ownership | assets | 按序列号建立跨全部期间及受益方的持久资产账。实测质量m_a、预计总寿命因果暴露D_a、当前受益方暴露e_ap，f_ap=e_ap/D_a。修订寿命时用e_history/D_new替换此前所有份额，并向原批组记带符号更正；不得重启制造。累计份额不得超过1；最终报废时按所有寿命受益方的实测累计暴露（含空闲保留容量）一次分完残余。每份额对制造及相应终端载体各使用一次。批组外发生事件保留实际日期和原归属。 | ghg-product2011 |
@@ -661,7 +661,7 @@ R290排空后实际完整拆下压缩机，归属后 / Q kg；实测设备质量
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_stock | sale_ledger; fate_ledger | 实物移动按事件实际状态追踪，独立于Q及原收货等价背景。原内容物来源账：S_open_src + receipts_src + R_src + transfers_in_src = S_close_src + H_src + supplier_returns_src + transfers_out_src + separated_food_or_purge_src + source_species_release_from_contents。肉/滴液转移与从内容物进入室内或收集器的水/物种分别记录。每份源释放仅跨内容物边界一次，随后冷凝、混合或外排不得再次扣该源质量。各终点载体毛质量另行实测，并以配对测量/组成证据区分内容物源份额与清洁水、进口室内水分、化学品及包装。完整清洁废水或完整冷凝液不能代表原肉、滴液或源水损失。实物总交付H、退回R不论验收；外部F已在H内，不另加实物流出。源解析或平衡残差未知即未解决，不得为零。 | S_open_src; receipts_src; R_src; transfers_in_src; S_close_src; H_src; supplier_returns_src; transfers_out_src; separated_food_or_purge_src; source_species_release_from_contents; carrier_gross_mass; measured_source_composition | 实际状态的原内容物源平衡及独立完整载体账 | ghg-product2011 |
 | calc_q | service_output | Q=sum合格接受湿态净内容物-sum同一验收事件撤销量。关联退货/再售后每个最终接受包仅贡献一次；无实物退回的撤销另记F。保留滴液仍为净内容物；单纯价款折扣不扣质量。 | qualified_mass; reversal_mass; unique_pack_id; acceptance_spec | Q kg最终合格接受内容物 | ghg-product2011 |
@@ -675,7 +675,7 @@ R290排空后实际完整拆下压缩机，归属后 / Q kg；实测设备质量
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | configuration | all | 用检查证据确认路线资格：原封PA/PE猪里脊SKU，无吸水垫/零售新增包装，无冰/冷冻/配送/燃烧，实际R290冷柜及电暖通。供应商及当地食品安全准则确定所记录验收；本PCR不提供法律数值阈值。根据持有时长和偏差记录监测间隔充分性。 | 供应规格、封口、检查、冷链日志、设备铭牌及当地验收决定。 |
 | inventory_complete | all | 逐项保留实际流的真实过程、方向/类型、状态/介质、属性/单位、数量、采集及供应边界。卡片非空不证明实际发生。条件性不存在须有发票、检查或账簿证据；数量、身份、去向未解或缺测阻断完整数据集使用。 | 逐卡绑定表、校准原记录、条件性不存在证据及供应边界排除表。 |
@@ -683,7 +683,7 @@ R290排空后实际完整拆下压缩机，归属后 / Q kg；实测设备质量
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | identity_binding | all | 完整数据集使用前须独立将每个非电力流（包括服务）绑定至一个合适天工流；根据原始直读证据核对公开状态、准确双语名、类型、状态、介质、属性/单位及供应数据。质量支撑不等于猪肉/服务流。历史电力身份不等于供应组合或当前可用性。明确保留所有未解决身份及数量；未知绝不为零。 | ghg-product2011 |
 | balances | all | 要求解析来源的实际状态内容物库存及独立更正Q，并要求原门等价B_s/B_f/B_open/B_t闭合；不得将终点湿kg等同原生产kg。每项原肉/滴液转移及水物种释放均有原源归属；清洁水、化学品及环境水分排除在原内容物源质量外。终端完整液体载体质量不等于源食品损失。要求目标丙烷源E_j独立对平整房全源通量、捕集净库存及互斥外送。要求完整设备/工厂油包含性、保留/另排油证据及源专属油载体份额。来源/组成、库存、所有者或不确定性不闭合阻断完整性。 | fao-cold04; ghg-product2011 |
@@ -705,7 +705,7 @@ R290排空后实际完整拆下压缩机，归属后 / Q kg；实测设备质量
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62123 | official_guidance | UN Statistics Division, CPC Version 3.0, subclass 62123, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62123 | 分类含义：与第211组有关的零售服务；不是服务方法。 |
 | fao-cold02 | handbook | FAO, Manual on meat cold store operation and management, Cold preservation of meat products, https://www.fao.org/4/t0098e/T0098E02.htm | 冷藏与冷冻肉品及包装/保藏定性语境；不采用温度、时长或缩水系数。 |

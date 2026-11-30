@@ -20,17 +20,17 @@ sync_with: pcr.en-US.md
 | covered_products | 原封完整零售包装、不含灯泡的完整E27关节式桌面夹持工作灯。按实际配置核验灯臂、灯罩、夹具、弹簧、灯座、开关、线缆和插头BOM。 |
 | excluded_products | 声明灯具类别外产品、散装灯具/灯泡、独立备件、翻新或开箱销售、安装、送货及消费者操作；旧产品回收须另作补全扩展。 |
 | representative_product | 原封不含灯泡的完整E27关节式桌面夹持工作灯店内零售服务；按同质分层分别核验实际供应商、SKU/配置、批次及原始完整BOM。 |
-| production_route | 常温收货与上架；封闭包装外观检查；独立演示台采用 E27关节式桌面夹持工作灯和 SOLHETTA805.914.47 透明 E27 LED470lm2700K2.2W 演示灯泡；到店付款交付；最终退货状态核对。该透明灯泡不是网页推荐的乳白灯泡，必须核实实际灯座和额定参数的兼容性。 |
+| production_route | 常温收货与上架；原封包装外观检查；独立演示台采用不含灯泡的E27关节式夹持工作灯，另装实际兼容透明E27 LED演示灯泡（470 lm、2700 K）；到店付款交付及最终退货状态核对。核实实际灯座/额定参数兼容性和各供应商/型号完整BOM；目录型号和功率仅为示例。 |
 | market_state | 具有原始收货配置和包装 BOM 记录的全新完整原 SKU；常温干燥储存。后续开封或损坏库存按失败或退回状态追踪，不得自动成为封闭包装验收服务。 |
 
 ## 3. 参考流
 
 | 字段 | 值 |
 | --- | --- |
-| What | 通过规定的到店零售路线提供并交付指定完整灯具。 |
-| How much | 一个不同原始灯具 ID 的一项最终有效验收服务；Q 为事先定义池内最终有效的不同 ID 数。 |
-| How well | 正确 SKU；封闭完整包装；供应商装箱清单证明内容完整；有记录的客户验收；无未解决的验收撤销。仅付款不足。 |
-| How long or cycle | 从记录的门店收货至观察前声明的最终验收截止日期，所有后续已知退货均修正原池。消费者灯具或灯泡寿命不是服务持续期。 |
+| 参考对象 | 通过规定的到店零售路线提供并交付指定完整灯具。 |
+| 数量要求 | 一个不同原始灯具 ID 的一项最终有效验收服务；Q 为事先定义池内最终有效的不同 ID 数。 |
+| 性能要求 | 正确 SKU；封闭完整包装；供应商装箱清单证明内容完整；有记录的客户验收；无未解决的验收撤销。仅付款不足。 |
+| 使用寿命或周期 | 从记录的门店收货至观察前声明的最终验收截止日期，所有后续已知退货均修正原池。消费者灯具或灯泡寿命不是服务持续期。 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -40,7 +40,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | Item(s) |
-| 必需限定信息 | 门店及国家; SKU 白色及供应商修订版; 完整灯具及原始包装 BOM; 原始物品 ID 及收货门背景 ID; 常温到店路线; 池时间范围及验收截止日; 最终有效 Q 及修正版; 演示灯具及透明灯泡805.914.47 身份与兼容性; 电表包含关系及所有受益者分配; 部分边界及补全模块版本; 失败且外部保留货物的接收者及背景责任; 供应方及终端处理边界 |
+| 必需限定信息 | 门店及国家; SKU 白色及供应商修订版; 完整灯具及原始包装 BOM; 原始物品 ID 及收货门背景 ID; 常温到店路线; 池时间范围及验收截止日; 最终有效 Q 及修正版; 演示灯具及实际兼容透明E27 LED演示灯泡（470 lm、2700 K）的型号与完整BOM; 电表包含关系及所有受益者分配; 部分边界及补全模块版本; 失败且外部保留货物的接收者及背景责任; 供应方及终端处理边界 |
 
 全部必需限定信息须出现在数据集元数据或等效字段中。缺失限定信息阻止完整性。
 
@@ -65,7 +65,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 本文F与下游S的实际整包来源背景、互斥演示整灯及灯泡供应方和全部补全模块。 |
 | disclosure | 部分边界、未解决身份供应方范围字段、true/false/unknown适用性及补全版本。 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | b_gates | all inventory rows | 收货门固定为门店卸货接收：原始完整灯具、实际原始包装及门前入站运输。增量模块覆盖演示台运行和资产、失败货物收货门背景及实际发出残余物。成功商品的制造、包装和入站运输保留于下游商品背景 B_s；消费者使用与消费者处置在零售边界外。商品背景不含灯泡。 | ikea-tertial-70355455; ghg-product-standard-2011 |
@@ -82,7 +82,7 @@ sync_with: pcr.en-US.md
 | process_id | 过程名称 | 纳入状态 | 纳入条件 | 建模角色 | 定量参考 |
 | --- | --- | --- | --- | --- | --- |
 | sale | 保管与验收零售交付 | required | 规定的封闭包装路线；保留全部库存和验收事件。 | 前景零售服务 | 每参考流 |
-| bench | 演示台 | required | 独立持有的 E27关节式桌面夹持工作灯与透明 SOLHETTA805.914.47 灯泡；包含实际测试和待机。 | 前景零售服务 | 每参考流 |
+| bench | 演示台 | required | 独立持有的E27关节式夹持工作灯与实际兼容透明E27 LED演示灯泡（470 lm、2700 K），各自具型号特定完整BOM/来源；含实际测试和待机。 | 前景零售服务 | 每参考流 |
 | failure | 失败商品与残余物发运 | conditional | 发生不可逆失败、供应商或外部转移、原纸箱弃置时为 true；false 需完整保管及发运证据；unknown 阻止完整性。 | 前景零售服务 | 每参考流 |
 | retirement | 演示资产退役 | conditional | 实际资产退役时为 true；false 需资产库存台账；unknown 阻止完整性。 | 前景零售服务 | 每参考流 |
 
@@ -155,11 +155,11 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_assets`
 - 来源：`ikea-tertial-70355455`; `ghg-product-standard-2011`
 
-###### 完整 SOLHETTA805.914.47 透明 E27 LED 灯泡470lm2700K (`demo_bulb_input`)
+###### 完整透明E27 LED演示灯泡，470 lm、2700 K (`demo_bulb_input`)
 
-实际完整演示灯泡包括驱动、灯头、外壳及实际完整 BOM，非仅玻璃。它不是已售商品或其他灯泡型号。
+实际完整演示灯泡包括驱动、灯头、外壳及实际完整 BOM，非仅玻璃。它是支持资产，不是已售商品。本卡允许符合透明E27 LED/470 lm/2700 K规格的实际制造商/型号，但须分别保留完整供应商/型号/BOM来源层，不能把一个型号向量用于另一个。其他技术规格须另设具体经审核原子卡。引用目录货号仅为规格示例，不是排他适用资格或完整灯泡清单。
 
-- 选定流：完整 SOLHETTA805.914.47 透明 E27 LED 灯泡470lm2700K
+- 选定流：完整透明E27 LED演示灯泡，470 lm、2700 K
 - 流属性/单位：物品数量 / Item(s)
 - 数量规则：实际灯泡资产的 Sum_a f_ap/Q；cp_assets。不采用额定小时替换默认值。
 - 数值来源模式：`calculated_value`
@@ -336,11 +336,11 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_retirement`
 - 来源：`ikea-tertial-70355455`; `ghg-product-standard-2011`
 
-###### 退役的完整 SOLHETTA805.914.47 透明 E27 LED 灯泡 (`demo_bulb_waste`)
+###### 退役的完整透明E27 LED演示灯泡，470 lm、2700 K (`demo_bulb_waste`)
 
 实际拆下的完整灯泡，含灯头与驱动，非仅玻璃废物；任何灯具载体均不含它。灯泡碎片需单独状态卡及完整容纳载体称重。
 
-- 选定流：退役的完整 SOLHETTA805.914.47 透明 E27 LED 灯泡
+- 选定流：退役的完整透明E27 LED演示灯泡，470 lm、2700 K
 - 流属性/单位：质量 / kg
 - 数量规则：Sum_a W_bulb,a*f_ap(final)/Q；cp_retirement。不重复计入供应方已含处置输出。
 - 数值来源模式：`calculated_value`
@@ -355,7 +355,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | a_pool | all inventory rows | 测量前声明观察时间范围、SKU 配置和受益者池。同一配置池保留关闭、闲置、失败和零销售期间；原始分子按来源 ID 结转。全零输出池保持不可归一化并披露原始总量。晚到退货在原版中同时替换分子去向背景和最终有效 Q；不得对后续转售池再次收费。不默认回收或避免销售抵扣。 | ghg-product-standard-2011 |
 | a_meters | bench_electricity | 优先独立电表和直接事件细分。演示台服务多种商品时，将测试事件直接计量能耗归原物品池。剩余实测闲置和待机能耗按事先记录的演示台预留小时在所有实际受益者间分配，包括闭店预留时间。分配总和须等于完整电表总量。要求已知且为正的所有受益者驱动与包含关系；未知或驱动总量为零则阻止结果。 | ghg-product-standard-2011 |
@@ -376,7 +376,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_accept | retail_service |Q=count(修正截止时具有最终有效封闭包验收状态的不同original_item_id)。不再扣验收撤销。goods_closing_count=goods_opening_count+receipts_count+physical_returns_count-physical_handovers_count-supplier_goods_dispatch_count-goods_to_residue_count-demo_conversion_count+net_internal_transfers_count。商品转残余时按原ID件数立即从商品库存剔除，待运废物单独按载体kg盘点，发废物时不再次扣商品数。external_retention为早先交付子去向，不再扣库存。|cp_sale; original_item_id; final_acceptance_status; cutoff; goods_opening_count; receipts_count; physical_returns_count; physical_handovers_count; supplier_goods_dispatch_count; goods_to_residue_count; demo_conversion_count; net_internal_transfers_count| Q；独立物理库存核对 | ghg-product-standard-2011 |
 | c_energy | bench_electricity | E_total=终止kWh-起始kWh+核实缺口kWh。E_p=direct_event_kWh_p+(E_total-sum_all_direct_event_kWh)*reserved_hours_p/sum_all_reserved_hours。E_bench=3.6*E_p MJ。保留实测失败测试和闭店闲置部分。归属后仅输出E_bench/Q；无证据缺口或驱动总量不为正则阻止。 |cp_bench; opening_kWh; closing_kWh; verified_gap_kWh; direct_event_kWh_all; reserved_hours_all; Q| 每参考流MJ | ghg-product-standard-2011 |
@@ -389,7 +389,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | all inventory rows | 各未解决原子流仅在官方公开原记录与属性、单位、介质、类型、名称核实后绑定。整灯、灯泡、整包和纸箱候选不能继承单材料UUID。保留未知身份与匹配供应方补全条件。 | 官方原始记录、哈希完整性凭证及逐行语义比较 |
 | q_measure | all inventory rows | 保留校准、原记录ID、完整分时覆盖与不确定性。不采用无依据范围、名义质量、额定活动或零默认。重要流范围证据待可比记录解决；本候选提供采集方法。 | 原始记录、秤记录、供应商完整BOM及明确证据缺口 |
@@ -397,7 +397,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | v_reference | retail_service | 拒绝混合SKU或单位、开封损坏服务验收、缺原始ID、缺截止日或Q<=0的归一化。不同最终有效ID须与物理保管库存独立核对。 | ikea-tertial-70355455; ghg-product-standard-2011 |
 | v_balance | all inventory rows | 核对库存事件平衡、B_s+B_f+B_o+B_t=B、全部电表归属等于原总量及资产寿命比例<=1。外部保留失败具有接收者、状态和背景责任；供应商退回保留持续责任。不得重复原背景或发运载体。 | ghg-product-standard-2011 |
@@ -411,7 +411,7 @@ sync_with: pcr.en-US.md
 | downstream_use | secondary_dataset; background_dataset |
 | allowed_use | 相同SKU配置和声明路线，采用实际数据及兼容补全模块。 |
 | excluded_use | 整个CPC叶、灯泡制造、照明服务、消费者运行、声明类别外产品或未补全的比较总量。 |
-| required_metadata | 门店及国家; SKU 白色及供应商修订版; 完整灯具及原始包装 BOM; 原始物品 ID 及收货门背景 ID; 常温到店路线; 池时间范围及验收截止日; 最终有效 Q 及修正版; 演示灯具及透明灯泡805.914.47 身份与兼容性; 电表包含关系及所有受益者分配; 部分边界及补全模块版本; 失败且外部保留货物的接收者及背景责任; 供应方及终端处理边界 |
+| required_metadata | 门店及国家; SKU 白色及供应商修订版; 完整灯具及原始包装 BOM; 原始物品 ID 及收货门背景 ID; 常温到店路线; 池时间范围及验收截止日; 最终有效 Q 及修正版; 演示灯具及实际兼容透明E27 LED演示灯泡（470 lm、2700 K）的型号与完整BOM; 电表包含关系及所有受益者分配; 部分边界及补全模块版本; 失败且外部保留货物的接收者及背景责任; 供应方及终端处理边界 |
 | required_quality_disclosure | 候选方法、部分边界、身份BOM供应方范围缺口、不确定性、晚到退货寿命替换及全部模块版本。 |
 | update_trigger | SKU、供应商版本BOM、路线演示灯泡、电表、供应方、验收状态、资产寿命或补全范围改变。 |
 
@@ -419,9 +419,9 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | ikea-tertial-70355455 | official_guidance | 宜家，TERTIAL 白色工作灯703.554.55，产品细节、材料及尺寸，https://www.ikea.com/nl/en/p/tertial-work-lamp-white-70355455/ ；检索于2026-10-28。 | 确切代表灯具及灯泡排除；仅定性部件与规格证据。非完整BOM、实测净质量、门店测试、寿命或清单。 |
-| ikea-solhetta-80591447 | official_guidance | 宜家，SOLHETTA E27 LED470流明2700K805.914.47 透明，https://www.ikea.gr/en/products/solhetta-led-bulb-e27-470-lumen-2700-k/80591447/ ；检索于2026-10-28。 | 实际独立透明演示灯泡规格；2.2W及宣传25000h不是门店测量或默认寿命。玻璃材料条目不是完整灯泡BOM。 |
+| ikea-solhetta-80591447 | official_guidance | 宜家，SOLHETTA E27 LED470流明2700K805.914.47 透明，https://www.ikea.gr/en/products/solhetta-led-bulb-e27-470-lumen-2700-k/80591447/ ；检索于2026-10-28。 | 独立透明演示灯泡规格示例；实际型号/BOM须独立核实；2.2W及宣传25000h不是门店测量或默认寿命。玻璃材料条目不是完整灯泡BOM。 |
 | ghg-product-standard-2011 | standard | WRI/WBCSD，产品生命周期核算与报告标准2011，第6、7、9章，https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf ；查阅于2026-10-28。 | 分析单位、明确边界与细分及物理分配概念；PCR方程、额外资产范围及前景协议为已声明方法设计，并非来源规定数值因子或完整符合。 |
 | jrc-retail-bemp-2013 | official_guidance | 欧盟委员会JRC，零售业最佳环境管理实践，EUR25998EN2013，执行摘要投入产出图及照明2.1.6.7节，https://susproc.jrc.ec.europa.eu/activities/emas/documents/RetailTradeSector.pdf ；查阅于2026-10-28。 | 零售公用工程、照明、包装、运输及废物相关性；未采用百分比、绩效基准或通用默认量。 |

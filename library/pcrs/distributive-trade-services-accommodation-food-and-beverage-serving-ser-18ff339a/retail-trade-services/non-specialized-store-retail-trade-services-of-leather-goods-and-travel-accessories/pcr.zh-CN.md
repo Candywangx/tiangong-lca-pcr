@@ -30,10 +30,10 @@ content_maturity: authored_methodology
 
 | 字段 | 值 |
 | --- | --- |
-| What | 牛皮手袋 黑色牛皮手袋的柜台零售服务 |
-| How much | 1 Item(s)；Q 为最终有效不同原始 ID 数 |
-| How well | 准确型号/BOM、完整性、顾客验收及事件可追溯 |
-| How long or cycle | 一个固定12个月池加迟退替换历史；a_reference |
+| 参考对象 | 牛皮手袋 黑色牛皮手袋的柜台零售服务 |
+| 数量要求 | 1 Item(s)；Q 为最终有效不同原始 ID 数 |
+| 性能要求 | 准确型号/BOM、完整性、顾客验收及事件可追溯 |
+| 使用寿命或周期 | 一个固定12个月池加迟退替换历史；a_reference |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -49,7 +49,7 @@ content_maturity: authored_methodology
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | m_count | retail_service; failed_original; returned_intact; returned_damaged; handover_intact; handover_damaged; supplier_intact; supplier_damaged | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 计完整原套包/服务件数；不得由件数推断 kg；cp_goods；c_service；c_goods。 |
 | m_energy | counter_ac | 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留原始 kWh，仅以3.6MJ/kWh 换算分子；cp_power；c_power。 |
@@ -68,7 +68,7 @@ content_maturity: authored_methodology
 | upstream_dataset_requirement | B_u 完整制造/包装/真实供应商到门向量；模块源分母及互斥范围 |
 | disclosure | 部分增量边界；未绑定身份及缺少支持明确阻断完整结果 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | b_gate | all inventory rows | 记录原始套包 ID、接收批次、完整配置、供应商向量 ID/版本和声明门。向量 B_u 包含原商品制造、每项原包装及实际供应商至店铺各运输段，均仅一次。成功商品的顾客使用及末端处置在增量服务之外。不得假设未售商品负荷为零。 | longchamp-l1500987001; ghg-product-2011 |
@@ -248,7 +248,7 @@ content_maturity: authored_methodology
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | a_reference | all inventory rows | 活动前定义同配置12个月接收/服务池、结账日及退货观察窗口；保留所有失败及零销售时段。Q 为该池恰有一次最终有效合格顾客验收的不同原始 ID 数。后续撤销（含无实物退回）重分类该 ID，并用有日期的替换版本修订原分子、分母和去向。不再从最终有效集合重复扣除撤销数。验收仍有效的退款/折扣不改变 Q。退回原商品再次出售不产生第二个 ID 或服务。Q=0 时池不可归一化；将原始负荷带入事先声明的同配置延续池，不得删除或切换商品。 | ghg-product-2011 |
 | a_original | failed_original | 每个接收原商品 u 的 S/F/O/T 互斥归属系数之和为1。S 为最终有效已售背景，F 为零售商负责的失败/丢失/未合格验收的外部持有，O 为仍开放存货/背景，T 为有证据转交供应商或具名内部资产。完整原套包使用一个0/1 所有者，不按零件质量分割环境向量。B_u_S 之和进入另行披露的成功商品模块；N_F 源等价套包投入 failed_original，每个仅链接实际匹配的 B_u_F 一次。该卡保留独立原始源分层及实际 N_F_source 件数；每个不同供应商向量仅连接匹配层，再求兼容表征分子之和。同一型号不使不同供应商向量相同。O 结转原版本；T 保留签认的接收方后续责任，不能消失。实物供应商交接与背景 T 是不同账本。丢失原商品即使没有废物载体也有 F 责任；实物去向不明阻断完成使用。修订每个历史归属版本；原始接收、保管输出和废物后代均不再次取得 B_u。 | ghg-product-2011 |
@@ -269,7 +269,7 @@ content_maturity: authored_methodology
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_service | retail_service | Q=count(distinct final-valid original_id)；按修正版本保留最终有效性，不用毛销售再重复减撤销；每参考流输出1。 | original_id; acceptance_status; correction_version; Q; cp_goods | 1 Item(s) | ghg-product-2011 |
 | c_goods | failed_original; returned_intact; returned_damaged; handover_intact; handover_damaged; supplier_intact; supplier_damaged; discarded_pack | 每张卡的明确分子仅除 Q 一次；N_F 是具有 F 归属且匹配 B_u 的完整原套包数，不是全部接收数。W_dispatch=gross_kg-tare_kg 为直接实测完整废物货单净 kg；不再加产生量或库存修正。SFOT 与保管核对采用 a_original、v_conserve，不虚构实物交换。 | N_F; N_F_source; B_u; R_i; R_d; H_i; H_d; T_i; T_d; W_dispatch; gross_kg; tare_kg; Q; cp_goods | 归一化卡数量 | ghg-product-2011 |
@@ -278,7 +278,7 @@ content_maturity: authored_methodology
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_product | failed_original | 核实准确型号及实际批次完整 BOM/套包配置，不采用营销组成或另一国家/型号。记录缺失值及每个原商品的供应商门等价清单源。 | 签认供应商 BOM 及原向量边界 |
 | q_history | all inventory rows | 保存不可变事件和替换计算、实测不确定性、校准、零产出池、迟退、全部受益者及供应商背景延续；不得删除不利时段。 | 有日期账本及平衡异常 |
@@ -286,7 +286,7 @@ content_maturity: authored_methodology
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | v_identity | all inventory rows | 每个未绑定行在完成使用前必须独立解析为匹配实际类型、完整对象/状态和属性/单位的官方记录，保留原字节和完整性绑定回执。经核实的历史属性/单位支持不证明具体服务、商品、废物或供应商流存在。交流电仅表示使用点能量；使用前采集实际供电地域/电压/供应商及背景。 | ghg-product-2011 |
 | v_conserve | all inventory rows | 核对总保管件数：C_close=C_open+I+R_i+R_d-H_i-H_d-T_i-T_d-D-L。H_i 与 H_d 划分全部顾客毛实物离库，包括从未验收的离库；不再重叠扣除拒收离库。D 为实际作为废物发运的原套包件数；报废只是商品转为保留废物的状态变化，不是另一次离库。L 为经调查但接收方/状态不明的实物丢失；不得虚构废物发运。货币调整及无退回的验收撤销均不产生实物离库。独立保留商品和保留废物子库存及实测套包/包质量核对。 | ghg-product-2011 |
@@ -308,7 +308,7 @@ content_maturity: authored_methodology
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc3-62156 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62156 | CPC3.0 说明的2831、291、292 边界；仅分类用途 |
 | longchamp-l1500987001 | handbook | https://www.longchamp.com/en/en/products/handbag-xs-L1500987001.html | 制造商 L1500987001 产品详情；仅配置筛选，不是完整 BOM/LCI 或通用手袋身份 |

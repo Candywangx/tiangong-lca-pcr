@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 对一个明确定义原边桌包装提供零售可得性、结账及合格顾客自提 |
-| How much | 1 Item(s) |
-| How well | 精确合格SKU、交接时原封完整、已记录最终有效验收及完整保管/责任追踪 |
-| How long or cycle | 一个原包装从收货门至声明最终观察及后续修订关联的零售历史 |
+| 参考对象 | 对一个明确定义原边桌包装提供零售可得性、结账及合格顾客自提 |
+| 数量要求 | 1 Item(s) |
+| 性能要求 | 精确合格SKU、交接时原封完整、已记录最终有效验收及完整保管/责任追踪 |
+| 使用寿命或周期 | 一个原包装从收货门至声明最终观察及后续修订关联的零售历史 |
 | reference_flow_link | service_output |
 
 | 字段 | 值 |
@@ -68,7 +68,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 精确收货门B_i含完整桌/紧固件/涂层/包装BOM及进货运输；本处仅计F，S伴随量交下游；资产/清洁须有已记录完整供应方 |
 | disclosure | 增量服务排除验收商品生产及顾客出行/使用/报废；公开V_S/Q伴随量及全部未决绑定/供应方覆盖；不得声称完整产品系统 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | b_scope | all processes | 合格配置为非专门店、单一实际边桌SKU/颜色/尺寸/收货BOM和未拆且未改变的原销售包装、人工搬运以及顾客在门店出口自提。桌子为复合板家具，不是金属框座椅；CPC62141范围为组381但排除38111及3812。本边桌仅为较窄子集，不能推断覆盖全部家具或全部木制品。 | un-cpc62141; ikea-lack-spec |
@@ -520,7 +520,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | a_pool | all processes | 在观察销售前预先声明SKU/配置/场址/渠道池及报告/随访窗口。停机、闭店、失败和零销量区间保留在同池，不能只选销售日。Q=0整池保留为不可归一化的原始清单，只能按预先声明同配置合池规则合入，不能删除或除以1。迟发验收撤销须修订Q和全部原池归一化分子，不得同时保留旧版及替代版负担。 |  |
 | a_shared | electricity; cleaning_work; assets | 共享分配之前须优先细分和专表实测。共享池X_t按X_pt=X_t*d_pt/sum_b(d_bt)分给所有实际受益者b，包括其他商品、失败库存、闲置/闭店预留。电力须先建立互斥实测的设备运行、静止待机及固定照明/供暖回路kWh分量池，识别包含及独立回路，并将各池完整合计核对至实际总表。各分量池独立分配：运行设备按受益者实测kW*h，同配置待机池按受益者预留device*h，各固定照明/供暖区域池按精确时段受益者预留m2*h。池内驱动分子及全部受益者分母须为同单位。仅所得归属电力MJ分子可以相加，不能将kWh、device*h或m2*h加为一个驱动。分量分解未知或总表残差未解释阻止完成，不得视为零。清洁按calc_cleaning明确来源模式；货架按占用/预留体积时间；结账按占用/预留站时间；车按占用/预留设备时间；建筑按独占/预留面积时间。闲置预留须预先指定使用者并保留，全部受益者总驱动未知或为零则阻止分配。不能用零距离消除静止容量，也不能以价格替代物理驱动。核对完整实测总量，份额不得重复乘。本PCR借用GHG分配原则设计，不声称该标准规定这些精确驱动。 清洁按calc_cleaning事件/来源细分，同一同质pass按实测清洁m2，先归属事件数量后求和；独立计量持续时间相关来源才用其本池实测m2*h且互斥。两种驱动不能对同来源任选；每个来源仅有一种固定实测驱动模式。 | ghgp-product-2011 |
@@ -545,7 +545,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_accept | service_output | Q=声明观察版本时最终验收仍有效的原ID去重数量。保留全部失败/零销售批；筛选最终有效ID后不能再扣撤销。后续撤销更新原版本。 | original_ID; final_acceptance_status; observation_version; cp_service | Q |  |
 | calc_stock | retail; residual | C0_goods+C0_held_waste+收货+顾客实物退回=顾客实物总交接+废包交运+未另计外部流出+C1_goods+C1_held_waste（全为Item(s)）。顾客总交接仅含一次unqualified_retained原离开。判废只改变goods/held_waste状态：W0_count+新判失败包-已交运失败包=W1_count。另按源/材料/状态kg核对：期初质量+收货质量+退回质量+已记录新增质量+已记录吸湿增重=交接质量+交运质量+外部流出质量+期末质量+已记录移除质量+已记录失湿减重。计数及质量台账不可混合，须实测实际状态kg并调查不确定性/残差。不纳入供应商/跨店移动。 | C0_goods; C0_held_waste; receipts; customer_physical_returns; gross_customer_handovers; waste_package_dispatches; otherwise_unrecorded_external_exits; C1_goods; C1_held_waste; W0_count; new_failed_packages; dispatched_failed_packages; W1_count; opening_mass; received_mass; returned_mass; documented_added_mass; documented_moisture_gain; handover_mass; dispatch_mass; external_exit_mass; closing_mass; documented_removed_mass; documented_moisture_loss; cp_service; cp_waste | 已平衡实物台账 |  |
@@ -562,7 +562,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | all inventory rows | 逐行绑定一个匹配的产品/废物身份，核实属性/单位链及实物/服务范围；从保留原始直读确认正式双语名及限定。电力仅为不绑定供应方的使用点流。未解决服务、商品、资产/清洁包或废物身份均不得宣称已核实；完成须有精确供应方模型及实际数量。 | 身份直读原件；链；完整模型/BOM/供应方范围及逐行审核 |
 | q_sources | all processes | 制造商用于识别真实代表配置，不证明本门店路线或完整BOM。材料栏目包含桌面、桌腿及Panel，含纸覆膜、涂层、三聚氰胺膜和塑料封边，不能简化成纯木。包装重量3.59kg不是家具净质量，最大承重10kg不是桌质量，标称尺寸不是前景数量。以实际供应商部件/紧固件/包装BOM及校准收货实测为准。 | 实际SKU/颜色/配置；供应商BOM；称重及包装检查 |
@@ -571,7 +571,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | v_reference | service_output | 核实单一实际SKU/配置及未拆包合格交接；对最终有效原ID去重得到Q。Q须等于产出台账，不能再次扣除撤销。核查最终随访/迟发修订关联、实物退回与纯财务变动及原ID服务不重复。 |  |
 | v_balance | retail; residual | 对纳入路线以原ID加保管事件ID、全程计数单位核对C0_goods+C0_held_waste+收货+顾客实物退回=顾客实物总交接+实际废包交运+未在其他出口记录的外部流出+C1_goods+C1_held_waste。顾客总交接包含有效验收及未合格外部留存的原出口各一次；终态重分类不能新增移动。顾客退回为新日期向内事件。供应商/跨店移动按b_gates须证明不存在。废物产生是商品到待运废物的内部状态变化，非第二次保管出口：另核对期初待运废包数+新判失败完整包数-交运废包数=期末待运废包数。按实际湿度变化及部件增减独立核对实测材料/源/状态kg，计数项不能与kg相加。接收方/状态/背景未知或未解释残差阻止完成。 |  |
@@ -596,7 +596,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62141 | official_guidance | UNSD CPC Version3.0 subclass62141; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62141 | 分类边界：组381但排除38111及3812；不提供方法或因子 |
 | ikea-lack-spec | standard | IKEA UK, LACK side table white55×55cm, article304.499.08; https://www.ikea.com/gb/en/p/lack-side-table-white-30449908/ | 仅制造商代表材料/配置栏目；非完整BOM、场址清单、退回期限或分配因子 |

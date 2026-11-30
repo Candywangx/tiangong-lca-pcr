@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 指定完整原盐袋的零售收货、持有、展示及收银交付。 |
-| How much | 一个最终有效验收的原袋ID；Q为声明池/版本内最终验收仍有效的不同原袋ID数。 |
-| How well | 实际SKU/批次相符、原袋未开封且完整、未观察到漏盐/受潮/污染、标签可读，并有正确交易与实体交付记录；待检/拒收不构成验收。 |
-| How long or cycle | 一个预先声明的同配置池，覆盖所有收货队列、闭店/闲置/失败期间及后续验收更正；不得丢弃零销售队列。 |
+| 参考对象 | 指定完整原盐袋的零售收货、持有、展示及收银交付。 |
+| 数量要求 | 一个最终有效验收的原袋ID；Q为声明池/版本内最终验收仍有效的不同原袋ID数。 |
+| 性能要求 | 实际SKU/批次相符、原袋未开封且完整、未观察到漏盐/受潮/污染、标签可读，并有正确交易与实体交付记录；待检/拒收不构成验收。 |
+| 使用寿命或周期 | 一个预先声明的同配置池，覆盖所有收货队列、闭店/闲置/失败期间及后续验收更正；不得丢弃零销售队列。 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -67,7 +67,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 供应商发运时完整实际盐加袋的W、分段实际I及S/F/T/O记录；留存/未决库存保留原来源/版本，不得归零注销。 |
 | disclosure | 核心服务清单加calc_completion规定的必须支持补全。每个必需模块解决或证明不存在之前，标记为部分增量清单；不得声称完整零售或完整产品足迹。 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | boundary_scope | all processes | 仅在cp_applicability证明实际混合商品实体门店、本SKU/批次货架选购及收银交付后适用。制造商目录、门店定位、价格、提货或配送页面本身不能证明分店库存或CPC621渠道；线上/订单主导和批发情形不通过范围门。 | un-cpc62199; cargill-salt3201-2026 |
@@ -447,7 +447,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | allocation_pools | all inventory rows | 先直接计量及细分，再共享分配。每个互斥原始来源池R_z使用G_pz=R_z*d_pz/sum(all_d_bz)；纳入所有实际受益者及闲置/闭店/失败时段实测保留容量。建筑/货架空间用面积*时间，带电灯/风扇/POS容量用保留设备*时间，共享搬运用搬运时间，不默认按销售额或件数。专属来源仅归属一次。全体驱动总量未知或为零会阻断归属，不得删除R_z。 | jrc-retail-2013 |
 | allocation_history | all inventory rows | 持久来源/记录ID及替换版本约束每次分配。晚退、寿命修订和来源份额更改须替换每个受影响历史受益者结果，不得追加第二次计费或只改今天。失败和零销售队列仍在预定同配置池内。整个Q=0时保留原始分子并披露无法归一化。共产品或回收避免负荷均无自动抵扣。 |  |
@@ -470,7 +470,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_acceptance | retail_service | Q=count_distinct(original_ID with final_valid_acceptance=true)。重复扫描、退货后重售及同一原物多个小票不增加ID。撤销使final_valid_acceptance变为false，不得再从最终状态计数扣一次。毛交付和实体退回台账独立。待检、拒收、丢失及无合格验收的外留不产生服务。有效验收仍在的单纯退款/折扣不撤销验收。晚更正须替换原池/版本及其分子。 | original_ID; final_valid_acceptance; handover_ID; acceptance_ID; revocation_ID; physical_return_ID; pool_ID; version; cp_custody | Q |  |
 | calc_ownership | failed_original | 每个original_ID j保留完整供应商发运W_j向量及独立入站I_j向量。原物当前S/F/T/O终责任人恰有一个且份额为1；不得按标称盐纯度拆W。F表示整个原物已不可逆地无法用于合格封袋销售，且必须有最终失败证据；未知/丢失商品留在O并保留原W/I，直至调查解决责任人，期间阻断完整性。N_F=count_distinct(F original_ID)；W_F=sum_F(W_j)；I_F=sum_F(I_j)。failed_original=N_F/Q，供应方为W_F/N_F，故只展开W_F/Q一次；N_F=0时须有无失败证据且不使用该比值。本卡为背景供给，不是全库存的第二次实体收货。S在此排除；只有另行具名GOODS系统加W_S/Q及I_S/Q一次；T连同W_j/I_j由具名接收方/来源清单持续负责，包括退供应商；O保留未决。背景责任转移不是实体发运。报废盐/袋废物回收不得另获W；完整原物恢复再售时通过替换使其原W/I归S。部分产品挽救须有独立审查的源组件责任划分及扩展，方可完整。 完整增量零售必须补全全部实际零售支持模块及F制造W_F和独立I_F，来源/阶段不得重复。S制造W_S和入站I_S排除在增量零售结果之外。只有另行具名的验收商品GOODS系统才加W_S/Q和I_S/Q一次，并有其系统标签和来源清单；此可选GOODS耦合不是零售完整性条件。保留S/F/T/O历史以守恒原责任，不在此添加S负荷。 | original_ID; W_j; I_j; current_owner; owner_evidence; supplier_dispatch_gate; source_ID; provider_stage; N_F; pool_ID; version; cp_custody; cp_failure | N_F; W_S; W_F; W_T; W_O; I_S; I_F; I_T; I_O |  |
@@ -489,7 +489,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | quality_applicability | all processes | 不得由目录、近似尺寸或旧版推断分店渠道、批次/BOM、单位或来源门。未证实实际门店范围即不适用，而非零交换。 | cp_applicability原证据及版本对比。 |
 | quality_identity | all inventory rows | 流UUID必须有实际官方响应/回执哈希及观察状态/名称/type/属性/单位/状态/介质匹配。历史证据保持历史。未绑定候选行明确保留；盐体身份不能代表完整原盐袋，基本流介质不得猜测，Item(s)不得替代未定义支持活动。 | 逐行身份证据及未决完成登记。 |
@@ -501,7 +501,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | validation_scope | all processes | 缺少boundary_scope、完整必需限定信息及确切SKU/批次/实体渠道证据则拒绝应用。不得因分类标题宽便拓展到全部62199或全部盐。 | un-cpc62199 |
 | validation_quantity | all inventory rows | 用独立实体毛库存核对Q最终不同验收；检查原量->归属->除Q一次、实际单位及全部原来源/驱动平衡。Q=0保留且无法归一化。重复扣撤销、完整袋加组件重复、阶段重复、未审负排放及隐含未知归零均使完整性失败。 |  |
@@ -524,7 +524,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62199 | official_guidance | UNSD，CPC Version3.0 code62199，完整解释清单。https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62199 | 分类包含162组；不提供方法学或整叶覆盖。 |
 | cargill-salt3201-2026 | handbook | Cargill，Diamond Crystal Solar Naturals Salt Crystals，Salt-3201 (1-26)，第1-2页。https://www.cargill.com/doc/1432076383770/salt-3201-solar-naturals-sell-sheet.pdf | 具体候选产品/太阳蒸发路线/原塑袋标识、无添加及近似规格限制；不推断批次/BOM、实重、排放或标准符合性。 |

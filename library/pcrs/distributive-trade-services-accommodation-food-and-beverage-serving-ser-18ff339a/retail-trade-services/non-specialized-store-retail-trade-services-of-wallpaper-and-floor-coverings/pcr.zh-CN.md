@@ -31,10 +31,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 申明完整原封单卷的合格柜台零售交付 |
-| How much | 1 个最终有效原卷服务，按 Item(s) 计数 |
-| How well | 实际同 SKU/颜色/批次规格、原封完整且顾客验收有效；不暗示安装面积或安全批准 |
-| How long or cycle | 一个预先申明的门店/SKU/配置报告池，含失败、待机及迟到修正 |
+| 参考对象 | 申明完整原封单卷的合格柜台零售交付 |
+| 数量要求 | 1 个最终有效原卷服务，按 Item(s) 计数 |
+| 性能要求 | 实际同 SKU/颜色/批次规格、原封完整且顾客验收有效；不暗示安装面积或安全批准 |
+| 使用寿命或周期 | 一个预先申明的门店/SKU/配置报告池，含失败、待机及迟到修正 |
 | reference_flow_link | service |
 
 | 字段 | 值 |
@@ -653,7 +653,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_goods | service; failed_original | Q=count(去重最终有效 original_id)。仅 s 属于 U_whole 时，按 Item(s) 计 N_F_whole=sum_s q_s*f_F_s，B_F_whole=sum_s q_s*f_F_s*V_s；failed_original=N_F_whole/Q 仅连接 B_F_whole/Q。责任分化的每个原来源须移出 U_whole，不能部分留在整卷卡。每个实际新增组件/状态卡以 q_c_s 原生单位自有 N_F_c_s=q_c_s*f_F_c_s 和 B_F_c_s=N_F_c_s*V_c_s，数量为 N_F_c_s/Q。组件背景只能通过其组件卡进入 calc_completion，不能经 failed_original。逐原/组件向量保持 S/F/T/O 的 sum_owner f_owner_s=1，T/O 携带同一未分配来源。组件来源或卡缺失则阻断完整性。 | original_id; valid_acceptance; revocation_date; U_whole; q_s; f_F_s; V_s; q_c_s; component_native_unit; f_F_c_s; V_c_s; N_F_whole; B_F_whole; N_F_c_s; B_F_c_s; S_F_T_O_owner; Q | Q; N_F_whole/Q; B_F_whole/Q; component_card_N_F_c_s/Q; component_card_B_F_c_s/Q | ghg-product-2011 |
 | calc_shared | electricity | 各 active/idle/fixed 来源类采用 pool_allocation 固定驱动量：柜台/打印/支付 d_k_active_h=实测处理秒；其 d_k_idle_h=R_k_idle_h，d_k_fixed_h=R_k_all_h，为预留设备秒。R_k_c_h=sum_i device_seconds_k_c_i*A_h_i/sum_g A_g_i。其他来源类采用明确规定的同单位驱动量。K_trade=sum_k_c X_k_c*d_k_c_trade/sum_all_h d_k_c_h，加互斥直接实测 trade kWh；sum_c X_k_c 等于父来源 kWh，全部受益分配须复现各 X_k_c。不得相加类别驱动。MJ=3.6*K_trade，最终 electricity=MJ/Q。 | X_k_c; processing_s_k_h; device_seconds_k_c_i; A_h_i; A_g_i; R_k_idle_h; R_k_all_h; d_k_c_trade; d_k_c_h; all_beneficiaries; directly_measured_trade_kWh; containing_parent; submeter_id; K_trade; Q | K_trade; MJ/Q | ghg-product-2011 |
@@ -666,7 +666,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity | all | 每卡有已核实际流/类型/属性/单位/供应范围，或显式未决身份和完成条件，不能使用泛化集合选择器。 | 原生身份直读和匹配属性/单位链；供应签认清单 |
 | collection | all | 校准量具和完整时段/事件覆盖含零输出/失败/待机；不明不按零；重要量须真实记录而非编造范围。 | 校准及来源总额；失败与差额台账 |
@@ -699,7 +699,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62163 | official_guidance | United Nations, CPC3.0, EN/2100/62163; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62163 | 分类含272、32194、3691；本 PCR 仅为其中实际自粘乙烯基墙面覆盖物零售的较窄子范围。 |
 | tempaper-moire | handbook | Tempaper, Moire Dots Peel and Stick Wallpaper; https://tempaper.com/products/moire-dots-peel-stick-wallpaper | 原制造商产品/卷型、乙烯基/自粘/批号区别；不提供完整 BOM、定量 LCI 或现场量；未采用安装损耗因子。 |

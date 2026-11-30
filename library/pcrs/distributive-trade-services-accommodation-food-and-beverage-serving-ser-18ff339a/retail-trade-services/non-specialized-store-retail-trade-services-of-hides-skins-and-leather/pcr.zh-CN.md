@@ -31,10 +31,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 从零售收货闸口至顾客店内保留验收的整张原皮增量零售服务 |
-| How much | 一整张同配置原皮对应的一项完成服务；不是一张原皮商品的生产 |
-| How well | 核对物种、整张完整性、品级、毛被、保存及污染状态，符合实际顾客验收规格；不规定无依据的性能阈值 |
-| How long or cycle | 声明池时间及退货观察截止日，贯穿收货、存放、交接及迟发退回校正；不设默认存放期 |
+| 参考对象 | 从零售收货闸口至顾客店内保留验收的整张原皮增量零售服务 |
+| 数量要求 | 一整张同配置原皮对应的一项完成服务；不是一张原皮商品的生产 |
+| 性能要求 | 核对物种、整张完整性、品级、毛被、保存及污染状态，符合实际顾客验收规格；不规定无依据的性能阈值 |
+| 使用寿命或周期 | 声明池时间及退货观察截止日，贯穿收货、存放、交接及迟发退回校正；不设默认存放期 |
 | reference_flow_link | service |
 
 | 字段 | 值 |
@@ -70,7 +70,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 供应投入采用实际供应数据；原皮及其原收货前运输留在商品链，仅服务责任造成的永久损失在 lost_hide_supply 耦合一次 |
 | disclosure | 声明闸口、渠道、全部池、商品与服务背景责任、资产、外包和未知项；本方法不构成完整产品足迹或标准符合性声明 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | `boundary_receipt` | service; lost_hide_supply; discarded_hide; receipt_board | 在同一收货闸口，为每张原皮确定商品系统的生产、保存、供应商包装与进货运输责任方。成功售出或重售商品保留该责任方；不得对每张进货给本服务增加供应。服务造成的不可恢复损失，通过 lost_hide_supply 将原闸口背景转入一次，包括匹配的进货运输。退供应商须有明确持续背景责任和核实去向；抵款或退款不证明恢复。 | ghg-product-2011 |
@@ -78,6 +78,7 @@ sync_with: pcr.en-US.md
 | `boundary_screen` | all inventory rows | 通过场址检查、合同和台账，覆盖全池筛查公用工程、制冷、燃烧、化学或虫害处理、运输、排水、直接排放、进货包装及全部资产。仅有证据证明不存在才可条件排除；未知项须采集。具体卡外的实际交换须先双语原子扩展后才能称数据完整。 | jrc-retail-2013 |
 | `boundary_external_fate` | service; lost_hide_supply; discarded_hide | 外部保留但被拒收的商品记为 F，并记录实际保管方与实物状态；F 不是 N，也不自动成为 discarded_hide。确定谁继续承担生产、保存及进货运输背景，以及服务造成不可恢复损失时是否经 lost_hide_supply 转入。未有合格验收、核实重售或退回、或确认处置前，去向和责任保持未解决；单纯价格折让不改变商品去向或 N。 | ghg-product-2011 |
 | `boundary_capital_components` | building_shell; steel_rack; digital_scale; scale_load_cell; removed_load_cell; retired_scale; retired_rack; shell_demolition | building_shell 完整实物包包括地基、承重及围护构件、屋顶/墙/地板、永久隔断、门窗、固定电气布线与控制配电以及永久安装灯具，连同其初次安装。排除独立表达的 steel_rack、digital_scale 及全部称重传感器，排除其他可移动或插接设备、后续更换维修、运行及终端处理。该固定包范围为强制规定，不是后续建模者可自由选择的范围。shell_demolition 载体采用相同组分范围，仅计实际剩余物料；货架、衡器和另行拆下的配件不得再进入其终端质量。固定设施若另行拆出，须新增实际具体原子载体与事件卡，并核对剩余壳体载体，已为净重时不得再扣一次拆件。供应方完整包清单或规格须匹配此范围及明确的跨卡重叠矩阵；组成不明、遗漏或重叠须先解决，否则阻断数据完整性。 | ghg-product-2011; jrc-retail-2013 |
+| boundary_air_water | water_vapour; air_water | 原皮—空气界面位于门店控制体内，其有符号水残差仅为内部源项/摄取。water_vapour和air_water按calc_external_water表示已核实跨门店外界环境空气边界的传递，不是室内蒸发或吸水。室内空气/表面/捕集库存及实际冷凝/渗出载体分别保留。缺外界路径、匹配背景、来源隔离或不确定性证据即未解决，不得置零或作为基本流；即使证明直接处于室外，仍须同样的实际外界量及介质证据。 | ghg-product-2011; jrc-retail-2013 |
 
 ## 6. 过程清单结构
 
@@ -242,7 +243,7 @@ sync_with: pcr.en-US.md
 
 ###### 从环境空气吸收的水分（`air_water`）
 
-原皮与空气界面的原生水分传递，介质为环境空气。落盐、液体排出和固体降解分别处理；未识别的质量差不是水。 纳入条件：仅在测量区间有正向证据证明原皮吸收环境水分时。
+按calc_external_water核实的原池跨门店外界环境空气边界净水传递。原皮—空气交换仅为内部源/库存QA；室内空气/表面/捕集库存与实际液体载体分别处理，未识别水分残差不能形成基本流。 纳入条件：仅在实测区间已核实向内J超过不确定性且环境资源身份匹配时。
 
 - 选定流：从环境空气吸收的水分
 - 流属性/单位：质量 / kg
@@ -338,7 +339,7 @@ sync_with: pcr.en-US.md
 
 ###### 排入环境空气的水蒸气（`water_vapour`）
 
-原皮与空气界面的原生水分传递，介质为环境空气。落盐、液体排出和固体降解分别处理；未识别的质量差不是水。 纳入条件：仅在测量区间有正向证据证明原皮水分逸入空气时。
+按calc_external_water核实的原池跨门店外界环境空气边界净水传递。原皮—空气交换仅为内部源/库存QA；室内空气/表面/捕集库存与实际液体载体分别处理，未识别水分残差不能形成基本流。 纳入条件：仅在实测区间已核实向外J超过不确定性时。
 
 - 选定流：水蒸气 `fe0acd60-3ddc-11dd-ac04-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -495,7 +496,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | `allocation_pool` | all inventory rows | 在结果已知前按配置、场址和区间声明前瞻池。同配置池保留失败、零销售、关闭及闲置批次；N=0 的池保留分子并明确不可归一化。不得合并无关配置制造产出。后续实物退货及重售按实际日期修订原始池服务分子、N 和去向，不得把同一历史作为新工作分到新池。 | ghg-product-2011 |
 | `allocation_drivers` | all inventory rows | 优先采用直接细分与计量。共享照明和存放按全部实际商品实测占用面积时数归属；衡器、结账设备及其维修按记录任务分钟；卫生按实测受影响面积与清洁事件；货架按占用容量时数；建筑壳体按面积时数。直接量与共享分配须核对全部实测总量，并保留公共闲置、关闭及失败负荷。零驱动区间前须声明持续容量受益方；受益方缺失或总驱动为零时保持未解决。不得用销售额或售出原皮数量替代已证明的物理驱动。 | ghg-product-2011 |
@@ -508,7 +509,7 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_electricity | retail | electricity | measured_event_ledger | meter_id; interval_id; opening_kWh; closing_kWh; direct_kWh; common_kWh; beneficiary_id; area_hours; staff_task_minutes; outage; closed_period | 逐区间读取经核验电表，核对账单与分表边界。直接任务用电与公共照明分开；后者按所有商品受益方实测占用面积时数分配，包括闲置库存。结账设备仅按记录的员工任务分钟分配。关闭、失败和零驱动区间仍须保留并确定持续容量受益方；驱动缺失为未解决。 | MJ | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
+| cp_electricity | retail | electricity | measured_event_ledger | meter_id; interval_id; opening_kWh; closing_kWh; direct_kWh; common_kWh; beneficiary_id; area_hours; staff_task_minutes; outage; closed_period | 逐区间读取经核验电表，核对账单与分表边界。直接任务用电与公共照明分开；后者按所有商品受益方实测占用面积时数分配，包括闲置库存。结账设备仅按记录的员工任务分钟分配。关闭、失败和零驱动区间仍须保留并确定持续容量受益方；驱动缺失为未解决。 原始采集单位为kWh；calc_electricity仅以3.6将已归属分子换成MJ一次。 | kWh | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
 | cp_ldpe_sheet | retail | ldpe_sheet | measured_event_ledger | roll_id; opening_kg; receipts_kg; closing_kg; issued_kg; unused_return_kg; shared_use_kg; event_id; offcut_id | 用经校准的秤称量膜卷的领出及未使用退库量，并与原皮事件核对，包括废弃包装和重新包裹。数量采用领出减未使用退库减独立记录的其他受益方用量。期初加收货减期末库存仅作独立盘存核对；内部退库已包含期末库存，不得再从净库存消耗扣一次退库量。以供应商规格确认聚合物和添加剂；其他复合膜须另建卡。 | kg | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
 | cp_cotton_twine | retail | cotton_twine | measured_event_ledger | spool_id; dispensed_kg; unused_return_kg; other_use_kg; measured_m; measured_kg_per_m; event_id; material_spec | 称量领出线轴与未用退库量，将消耗和剪余绳对应同一服务事件。核验纤维与涂层组成。仅在直接质量不可得时，使用实测长度乘供应商核实的实测线密度，并保留校准样本。 | kg | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
 | cp_service | retail | service | measured_event_ledger | pool_id; hide_id; configuration_id; receipt_event; original_sale_event; presentation_event; event_date; accepted; qualified_acceptance; refused; externally_retained_refused_F; physical_return; refund_only; resale; transfer; final_state; final_recipient; closure_date; receipt_net_kg; accepted_net_kg; grade; species; preservation; hair_state; moisture_method; salt_state | 逐整张原皮身份扫描，贯穿收货至最终去向。每次事件及池关闭时核对收银、验收签字、盘存及实物退货。经过合格验收且最终由顾客保留的每张原皮只计一次。仍由外部人员实物持有的拒收原皮是 F 去向，不是产出 N；须独立记录实际接收方、状态及持续背景责任。拒收、内部转移及重复交接不产生输出。没有实物或合格性撤销的纯财务退款及价格折让不改变 N。记录迟发实物退货的实际日期，重开原始池的分子和分母，并链接重售且不重复其早期负荷。 | Item(s) | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
@@ -521,8 +522,8 @@ sync_with: pcr.en-US.md
 | cp_ldpe_scrap | fates | ldpe_scrap | measured_event_ledger | waste_id; gross_kg; tare_kg; polymer; contamination; event_ids; recipient_id; route | 交接前用经校准的秤逐个称量分离载体，扣容器皮重，记录实际水分与污染，将废物 ID 和原皮或收货 ID 对应已签收的接收方及路线记录。保留贮存变化，不得再把载体按组分或处理服务质量重复计入。不自动计替代收益。是否存在、质量或处理边界未知时不能称完整。 | kg | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
 | cp_twine_scrap | fates | twine_scrap | measured_event_ledger | waste_id; gross_kg; tare_kg; fibre; contamination; event_ids; recipient_id; route | 交接前用经校准的秤逐个称量分离载体，扣容器皮重，记录实际水分与污染，将废物 ID 和原皮或收货 ID 对应已签收的接收方及路线记录。保留贮存变化，不得再把载体按组分或处理服务质量重复计入。不自动计替代收益。是否存在、质量或处理边界未知时不能称完整。 | kg | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
 | cp_receipt_board | fates | receipt_board | measured_event_ledger | waste_id; receipt_id; gross_kg; tare_kg; coating; moisture; contamination; recipient_id; route | 交接前用经校准的秤逐个称量分离载体，扣容器皮重，记录实际水分与污染，将废物 ID 和原皮或收货 ID 对应已签收的接收方及路线记录。保留贮存变化，不得再把载体按组分或处理服务质量重复计入。不自动计替代收益。是否存在、质量或处理边界未知时不能称完整。 | kg | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
-| cp_water_vapour | fates | water_vapour | measured_event_ledger | hide_id; interval_id; opening_net_kg; closing_net_kg; opening_water_fraction; closing_water_fraction; moved_water_kg; moisture_method; uncertainty; air_compartment | 在同一标记状态及区间配对经校准的净称重与代表性水分测量，校正明确的收货、销售、退货及废物移动，并独立核对盐和组织固体平衡。确认空气介质及超出测量不确定性的方向，不得推定默认含水量；未知差额保持未解决。区间互斥，同一区间不得同时出现相反方向的净流。 | kg | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
-| cp_air_water | fates | air_water | measured_event_ledger | hide_id; interval_id; opening_net_kg; closing_net_kg; opening_water_fraction; closing_water_fraction; moved_water_kg; moisture_method; uncertainty; air_compartment | 在同一标记状态及区间配对经校准的净称重与代表性水分测量，校正明确的收货、销售、退货及废物移动，并独立核对盐和组织固体平衡。确认空气介质及超出测量不确定性的方向，不得推定默认含水量；未知差额保持未解决。区间互斥，同一区间不得同时出现相反方向的净流。 | kg | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
+| cp_water_vapour | fates | water_vapour | measured_event_ledger | ledger_id; record_id; hide_id; interval_id; opening_net_kg; closing_net_kg; opening_water_fraction; closing_water_fraction; moved_water_kg; moisture_method; control_volume_id; path_id; path_direction; dry_air_mass_kg; absolute_humidity_kg_per_kg_dry_air; gas_temperature_C; gas_pressure_Pa; actual_background_pair_id; background_dry_air_mass_kg; background_absolute_humidity; calibration_id; correction_state; source_isolation_evidence; delta_air_water_kg; delta_surface_capture_water_kg; nonair_export_water_kg; nonair_import_water_kg; uncertainty; air_compartment; exterior_setting; N | 两方向视图复用同一ledger_id/record_id，不是两次量测或两次计费。配对同状态原皮校准净称重和代表性测水，校正明确收货/退回/离库/渗出水，盐与组织账独立。原皮失水或吸水仅为内部源项/库存观察，不是外界交换。按calc_external_water对每个外界进出口测校准绝对湿度kg水/kg干空气及匹配温压下已积分实际干空气kg，保留原始绝对值和校准状态。对同一代表性通风/条件区间实测无原皮匹配背景。须有本原池实体隔离及其他水源匹配证据；混源、路径或背景未解决则阻断采用。测室内空气、表面/捕集库存及互斥非空气转移；冷凝或排水须另有实际完整载体卡。确认实际外界介质及超过合并不确定性的方向。不得默认水分、二扣背景、再乘时长或推定零值。原始J仅记一次，再按两方向计算规则拆其已核实符号。 | kg; kg/kg | 每事件并在池关闭时核对 | 同一带时间戳原池/控制体区间及匹配背景；保留全部闲置/失败区间 | 实体来源隔离门店区域的全部外界路径，非仅原皮—空气界面 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
+| cp_air_water | fates | air_water | measured_event_ledger | ledger_id; record_id; hide_id; interval_id; opening_net_kg; closing_net_kg; opening_water_fraction; closing_water_fraction; moved_water_kg; moisture_method; control_volume_id; path_id; path_direction; dry_air_mass_kg; absolute_humidity_kg_per_kg_dry_air; gas_temperature_C; gas_pressure_Pa; actual_background_pair_id; background_dry_air_mass_kg; background_absolute_humidity; calibration_id; correction_state; source_isolation_evidence; delta_air_water_kg; delta_surface_capture_water_kg; nonair_export_water_kg; nonair_import_water_kg; uncertainty; air_compartment; exterior_setting; N | 两方向视图复用同一ledger_id/record_id，不是两次量测或两次计费。配对同状态原皮校准净称重和代表性测水，校正明确收货/退回/离库/渗出水，盐与组织账独立。原皮失水或吸水仅为内部源项/库存观察，不是外界交换。按calc_external_water对每个外界进出口测校准绝对湿度kg水/kg干空气及匹配温压下已积分实际干空气kg，保留原始绝对值和校准状态。对同一代表性通风/条件区间实测无原皮匹配背景。须有本原池实体隔离及其他水源匹配证据；混源、路径或背景未解决则阻断采用。测室内空气、表面/捕集库存及互斥非空气转移；冷凝或排水须另有实际完整载体卡。确认实际外界介质及超过合并不确定性的方向。不得默认水分、二扣背景、再乘时长或推定零值。原始J仅记一次，再按两方向计算规则拆其已核实符号。 | kg; kg/kg | 每事件并在池关闭时核对 | 同一带时间戳原池/控制体区间及匹配背景；保留全部闲置/失败区间 | 实体来源隔离门店区域的全部外界路径，非仅原皮—空气界面 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
 | cp_steel_rack | capital | steel_rack | measured_event_ledger | asset_id; 货架尺寸和额定载荷；工厂涂层；安装配置; commissioned_date; ledger_snapshot_at; current_pool_start; total_life_capacity; prior_attributed_fraction; period_capacity; pool_capacity; remaining_all_capacity; all_beneficiaries; idle_capacity; revised_life_capacity; background_boundary | 维护跨期间及全部商品受益方的持久资产账。记录完整产品数量与技术规格、供应方制造安装范围，按对象分别实测占用货架容量时数、衡器任务分钟或建筑面积时数。闲置容量归属已记录的持续受益方。结转累计份额、残余责任和修订预期服务容量；寿命修订不得重新引入整套制造负荷。供应方范围排除运行、更换件及终端处理。 | Item(s) | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
 | cp_digital_scale | capital | digital_scale | measured_event_ledger | asset_id; 额定量程；准确度等级；秤台；电子部件；电源; commissioned_date; ledger_snapshot_at; current_pool_start; total_life_capacity; prior_attributed_fraction; period_capacity; pool_capacity; remaining_all_capacity; all_beneficiaries; idle_capacity; revised_life_capacity; background_boundary | 维护跨期间及全部商品受益方的持久资产账。记录完整产品数量与技术规格、供应方制造安装范围，按对象分别实测占用货架容量时数、衡器任务分钟或建筑面积时数。闲置容量归属已记录的持续受益方。结转累计份额、残余责任和修订预期服务容量；寿命修订不得重新引入整套制造负荷。供应方范围排除运行、更换件及终端处理。 | Item(s) | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
 | cp_building_shell | capital | building_shell | measured_event_ledger | asset_id; building_id; structural_fabric_spec; floor_area; fixed_wiring_and_luminaires_spec; initial_installation_spec; excluded_independent_assets; package_scope_matrix; commissioned_date; ledger_snapshot_at; current_pool_start; total_life_capacity; prior_attributed_fraction; period_capacity; pool_capacity; remaining_all_capacity; all_beneficiaries; idle_capacity; revised_life_capacity; background_boundary | 维护跨期间及全部商品受益方的持久资产账。记录完整产品数量与技术规格、供应方制造安装范围，按对象分别实测占用货架容量时数、衡器任务分钟或建筑面积时数。闲置容量归属已记录的持续受益方。结转累计份额、残余责任和修订预期服务容量；寿命修订不得重新引入整套制造负荷。供应方范围排除运行、更换件及终端处理。 | Item(s) | 每事件并在池关闭时核对 | 全池含失败、关闭、闲置及迟发退货修订 | 声明场址及配置；保存原始事件 ID 与全部受益方 | 每参考流 | 计量校准、原始读数、盘点、规格、签收、分配及版本化核对账 |
@@ -534,7 +535,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_electricity | electricity | E_attr = direct_kWh + sum(common_kWh * eligible_driver / all_beneficiary_driver); electricity_MJ = 3.6 * E_attr / N。kWh 到 MJ 的换算仅在归属后执行一次。 | direct_kWh; common_kWh; eligible_driver; all_beneficiary_driver; N; cp_electricity | electricity_MJ | ghg-product-2011; jrc-retail-2013 |
 | calc_ldpe_sheet | ldpe_sheet | LDPE_attr = issued_kg - unused_return_kg - shared_use_kg; LDPE_per_service = LDPE_attr / N。 | opening_kg; receipts_kg; closing_kg; issued_kg; unused_return_kg; shared_use_kg; N; cp_ldpe_sheet | LDPE_per_service | ghg-product-2011; jrc-retail-2013 |
@@ -549,8 +550,9 @@ sync_with: pcr.en-US.md
 | calc_ldpe_scrap | ldpe_scrap | W_ldpe_scrap = sum(归属于该池的 gross_kg - tare_kg); ldpe_scrap_per_service = W_ldpe_scrap / N。收集至处理的运输仅在接收供应边界或独立原子运输卡内记录一次。 | gross_kg; tare_kg; waste_id; recipient_id; N; cp_ldpe_scrap | ldpe_scrap_per_service | ghg-product-2011; jrc-retail-2013 |
 | calc_twine_scrap | twine_scrap | W_twine_scrap = sum(归属于该池的 gross_kg - tare_kg); twine_scrap_per_service = W_twine_scrap / N。收集至处理的运输仅在接收供应边界或独立原子运输卡内记录一次。 | gross_kg; tare_kg; waste_id; recipient_id; N; cp_twine_scrap | twine_scrap_per_service | ghg-product-2011; jrc-retail-2013 |
 | calc_receipt_board | receipt_board | W_receipt_board = sum(归属于该池的 gross_kg - tare_kg); receipt_board_per_service = W_receipt_board / N。收集至处理的运输仅在接收供应边界或独立原子运输卡内记录一次。 | gross_kg; tare_kg; waste_id; recipient_id; N; cp_receipt_board | receipt_board_per_service | ghg-product-2011; jrc-retail-2013 |
-| calc_water_vapour | water_vapour | B = opening_net_kg * opening_water_fraction - closing_net_kg * closing_water_fraction - moved_water_kg; Water_positive_kg = sum(已识别空气传递且 B > uncertainty 区间的 B); water_vapour_per_service = Water_positive_kg / N。moved_water_kg = 实测向外携带水量 - 实测向内携带水量，涵盖收货、实物退回、离库、废盐及废皮和任何已测渗出水。场所卫生用水不进入原皮原生水分账。仅在方向超过声明不确定性且原因已识别时采用空气传递量；未知或误差内差额仍未解决，不得自动设零或当作空气交换。实际渗出液须有独立原子载体卡。此法不测量同时发生的双向总交换。 | opening_net_kg; closing_net_kg; opening_water_fraction; closing_water_fraction; moved_water_kg; uncertainty; N; cp_water_vapour | water_vapour_per_service | ghg-product-2011; jrc-retail-2013 |
-| calc_air_water | air_water | B = opening_net_kg * opening_water_fraction - closing_net_kg * closing_water_fraction - moved_water_kg; Water_negative_kg = sum(已识别空气传递且 B < -uncertainty 区间的 -B); air_water_per_service = Water_negative_kg / N。moved_water_kg = 实测向外携带水量 - 实测向内携带水量，涵盖收货、实物退回、离库、废盐及废皮和任何已测渗出水。场所卫生用水不进入原皮原生水分账。仅在方向超过声明不确定性且原因已识别时采用空气传递量；未知或误差内差额仍未解决，不得自动设零或当作空气交换。实际渗出液须有独立原子载体卡。此法不测量同时发生的双向总交换。 | opening_net_kg; closing_net_kg; opening_water_fraction; closing_water_fraction; moved_water_kg; uncertainty; N; cp_air_water | air_water_per_service | ghg-product-2011; jrc-retail-2013 |
+| calc_external_water | water_vapour; air_water | S_hide = opening_net_kg*opening_water_fraction - closing_net_kg*closing_water_fraction - moved_water_kg为有符号原皮到空气的内部源kg；moved_water_kg是向外减向内携带水，含收货、退回、离库、废物及原皮直接渗出水。卫生水源不进入此原皮账。仅用校准原始绝对路径湿度x（kg水/kg干空气）及已积分干空气质量M（kg）：A=sum_out(M_actual*x_actual)-sum_in(M_actual*x_actual)；B_air=sum_out(M_background*x_background)-sum_in(M_background*x_background)；J=A-B_air kg，对应匹配且来源隔离的原池区间。每种条件各扣入口一次、匹配背景仅扣一次；已扣入口/背景报告不得用于此模式。已积分M不得再乘时长，传感器校准已在x/M中，PCR不再扣一次。保留有符号J及合并测量/背景/来源不确定性。独立核对同一目标归属区间S_hide=J+delta_air_water_kg+delta_surface_capture_water_kg+nonair_export_water_kg-nonair_import_water_kg；非空气项仅为水进入空气/捕集体之后的转移，不再计moved_water_kg已含原皮直接渗出水。库存增量正号表示累积，不得再从实测J扣库存/捕集。路径、来源隔离、其他源匹配、闭合缺失或符号未解决均阻断最终交换。完整冷凝/渗出载体另设实际卡，所含水不再排放一次。J为区间净传递，非同时双向总交换。 | S_hide; moved_water_kg; M_actual; x_actual; M_background; x_background; delta_air_water_kg; delta_surface_capture_water_kg; nonair_export_water_kg; nonair_import_water_kg; uncertainty; cp_water_vapour; cp_air_water | 有符号外界J kg及独立内部闭合 | ghg-product-2011; jrc-retail-2013 |
+| calc_water_vapour | water_vapour | Water_positive_kg=sum(互斥且已核实向外J>uncertainty区间的J)，取自calc_external_water；water_vapour_per_service=Water_positive_kg/N。共享台账/记录仅用一次，同一区间至多一个净方向。S_hide或库存残差不能替代外界J；未知/误差内符号阻断完整性，绝不归零截断。仅补缺失原池归属一次，来源已隔离后不再分配一次。 | J; uncertainty; N; calc_external_water; cp_water_vapour; cp_air_water | water_vapour_per_service | ghg-product-2011; jrc-retail-2013 |
+| calc_air_water | air_water | Water_negative_kg=sum(互斥且已核实向内J<-uncertainty区间的-J)，取自calc_external_water；air_water_per_service=Water_negative_kg/N。共享台账/记录仅用一次，同一区间至多一个净方向。S_hide或库存残差不能替代外界J；未知/误差内符号阻断完整性，绝不归零截断。仅补缺失原池归属一次，来源已隔离后不再分配一次。 | J; uncertainty; N; calc_external_water; cp_water_vapour; cp_air_water | air_water_per_service | ghg-product-2011; jrc-retail-2013 |
 | calc_steel_rack | steel_rack | F_steel_rack = (1 - prior_attributed_fraction) * pool_capacity / remaining_all_capacity; steel_rack_per_service = F_steel_rack / N。prior_attributed_fraction 为严格截至当前池本期之前的既有最终累计份额；pool_capacity 为当前池含闲置责任的容量时间归属量。在同一台账快照时点，remaining_all_capacity 包含当前池以及全部剩余未来受益方的暴露量，并使用同一资产特定量纲。修订的当前池份额替换旧版本，不得与旧版本相加。衡器可用分钟按任务记录加有记录的闲置责任归属，货架用容量时数，壳体用面积时数，须一致。跨期结转既有最终份额，将容量与实测可用量核对，最终剩余归属一次。寿命修订须在版本化完整账中替换受影响的历史份额及剩余容量，不得新增整套资产或再乘受益方比例。 | asset_id; ledger_snapshot_at; current_pool_start; prior_attributed_fraction; pool_capacity; remaining_all_capacity; revised_life_capacity; N; cp_steel_rack | steel_rack_per_service | ghg-product-2011; jrc-retail-2013 |
 | calc_digital_scale | digital_scale | F_digital_scale = (1 - prior_attributed_fraction) * pool_capacity / remaining_all_capacity; digital_scale_per_service = F_digital_scale / N。prior_attributed_fraction 为严格截至当前池本期之前的既有最终累计份额；pool_capacity 为当前池含闲置责任的容量时间归属量。在同一台账快照时点，remaining_all_capacity 包含当前池以及全部剩余未来受益方的暴露量，并使用同一资产特定量纲。修订的当前池份额替换旧版本，不得与旧版本相加。衡器可用分钟按任务记录加有记录的闲置责任归属，货架用容量时数，壳体用面积时数，须一致。跨期结转既有最终份额，将容量与实测可用量核对，最终剩余归属一次。寿命修订须在版本化完整账中替换受影响的历史份额及剩余容量，不得新增整套资产或再乘受益方比例。 | asset_id; ledger_snapshot_at; current_pool_start; prior_attributed_fraction; pool_capacity; remaining_all_capacity; revised_life_capacity; N; cp_digital_scale | digital_scale_per_service | ghg-product-2011; jrc-retail-2013 |
 | calc_building_shell | building_shell | F_building_shell = (1 - prior_attributed_fraction) * pool_capacity / remaining_all_capacity; building_shell_per_service = F_building_shell / N。prior_attributed_fraction 为严格截至当前池本期之前的既有最终累计份额；pool_capacity 为当前池含闲置责任的容量时间归属量。在同一台账快照时点，remaining_all_capacity 包含当前池以及全部剩余未来受益方的暴露量，并使用同一资产特定量纲。修订的当前池份额替换旧版本，不得与旧版本相加。衡器可用分钟按任务记录加有记录的闲置责任归属，货架用容量时数，壳体用面积时数，须一致。跨期结转既有最终份额，将容量与实测可用量核对，最终剩余归属一次。寿命修订须在版本化完整账中替换受影响的历史份额及剩余容量，不得新增整套资产或再乘受益方比例。 | asset_id; ledger_snapshot_at; current_pool_start; prior_attributed_fraction; pool_capacity; remaining_all_capacity; revised_life_capacity; N; cp_building_shell | building_shell_per_service | ghg-product-2011; jrc-retail-2013 |
@@ -562,7 +564,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity | all inventory rows | 核验每卡真实原子流、方向、类型、状态、介质、属性单位及中英名称；空 UUID 未解决，不能用近似商品或质量属性凑齐服务身份。补齐供应背景与量值后才可声明具体数据完整。 | 官方原始响应、完整性记录、供应规格及逐卡审核 |
 | coverage | all inventory rows | 逐卡记录存在、证实不存在或未知；未知不等于零。核对清单外全部实际交换，扩展原子卡及双语协议。 | 全池场址检查、合同、耗材与维修账、排水及废物去向 |
@@ -574,11 +576,12 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | `validation_scope` | service | 物种、保存状态、整张配置、终端自用顾客或实物渠道不符合声明范围的数据包应拒绝。要求全部限定信息及闸口责任。范围改变须方法审查，不能静默替换。 | un-cpc-62115 |
 | `validation_inventory` | all inventory rows | 每卡须有唯一且匹配其清单过程的协议 process_id、稳定原始事件 ID、完整单位、声明计算及核实供应方边界。共享事件或资产账的单过程视图复用原始 ID，但不得重复数量。身份、量值、是否不存在、背景或终端责任未知时须表现为未解决覆盖，不能是已认可完整。 | ghg-product-2011; jrc-retail-2013 |
 | `validation_reconcile` | all inventory rows | 检查同配置 N、全部失败和零产出批次、实物库存及每项最终去向；迟发退货后重算原始分子和分母。检验分子分配合计、正确量纲、电量与液体换算、互斥水分传递方向、完整资产累计份额及终端载体平衡。拒绝二次归一化、遗漏损失商品负荷、重复商品供应或自动废物与收益假设。 | ghg-product-2011 |
+| validation_air_boundary | water_vapour; air_water | 拒绝以界面水分残差作为外界基本流。须有calc_external_water原始绝对路径/背景证据、同源室内/表面/捕集闭合、超过合并不确定性的符号及匹配外界身份。两cp视图共享记录，不重复量测、时长、入口/背景或捕集更正。缺失/误差内符号保持未决并阻断完整性。 | ghg-product-2011; jrc-retail-2013 |
 
 ## 10. 发布数据集画像
 
@@ -596,7 +599,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62115 | official_guidance | UNSD CPC Version 3.0, subclass 62115 explanatory note; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62115 | 分类解释仅0295原皮；子集范围判断，不证明市场规模或具体前景量 |
 | fao-hides-2009 | handbook | Leach I. and Wilson R.T. (2009), Higher value addition through hides and skins, FAO Diversification booklet 8, pp.13-15 and22-23; https://www.fao.org/4/i0523e/i0523e.pdf | 仅保存状态、原皮与皮革差异、分级和标签的定性背景；不采用数值默认或完整技术规程 |

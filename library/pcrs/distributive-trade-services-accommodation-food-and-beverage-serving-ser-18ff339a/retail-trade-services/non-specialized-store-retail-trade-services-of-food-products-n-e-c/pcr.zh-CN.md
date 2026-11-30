@@ -28,10 +28,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 为所指定原始直条面包提供声明的人工常温零售服务 |
-| How much | 一份不同来源原包最终合格接受的服务；数量分母N按成功来源包计数，不按标称千克 |
-| How well | SKU/批次正确、原封、实际约定干产品状态及有记录的合同放行/验收；本PCR不提供数值质量限值 |
-| How long or cycle | 一个完整收货至最终验收周期，池追踪覆盖退回/撤销、残余及原队列更正 |
+| 参考对象 | 为所指定原始直条面包提供声明的人工常温零售服务 |
+| 数量要求 | 一份不同来源原包最终合格接受的服务；数量分母N按成功来源包计数，不按标称千克 |
+| 性能要求 | SKU/批次正确、原封、实际约定干产品状态及有记录的合同放行/验收；本PCR不提供数值质量限值 |
+| 使用寿命或周期 | 一个完整收货至最终验收周期，池追踪覆盖退回/撤销、残余及原队列更正 |
 | reference_flow_link | service_out |
 
 | 字段 | 值 |
@@ -465,7 +465,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_service | service_out | N = count_distinct(source_pack_id with final_accepted = true)；撤销验收即使实物保留店外也必须扣除；纯价格调整后有效验收仍保留。一个最终合格来源包提供一次服务；N/N = 1 Item(s)。总收银尝试、退货事件和票据副本不等于N。 | source_pack_id; final_accepted; acceptance_revocation_id; price_adjustment_id; cp_goods | N; service_out | src_method |
 | calc_background | failed_background; service_out; supplier_return; stock_transfer; failed_retained | 逐原始收货包i只归入一个最终S、F、T或O状态；对唯一原始收货包（含带原始gate的期初库存）有G = S_count + F_count + T_count + O_count。B_F = sum_i[1(F_i) * original_pack_background_i]；S同理得到B_S。failed_background仅对实际同质原包身份采用F_count/N Item(s)，其背景保留原始装量m_i及完整包装BOM。若批次装量/BOM/背景不同，必须拆分具名行身份并各用F_count/N，不得将不同物品平均成虚假同一背景。下游完整已售商品组装补一次B_S/N，不是0.5千克，也不是全部G背景。T以签署交接持续承接原始背景；O阻止最终关闭。整个来源包失败只归入一份原始背景，不因有多个废物后代而增加。 | source_pack_id; original_receiving_gate; original_pack_background_i; m_i; packaging_bom; responsibility_state; continuing_handoff; cp_goods | B_F; B_S; F_count; S_count; T_count; O_count | src_method |
@@ -479,7 +479,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity | all inventory rows | 每个未绑定行在最终数据可用前必须有一个准确实际对象/状态、属性/单位和适用直读身份证据。官方交流电仅为历史观测的能量基准产品身份，不是供应表现。用原始响应及完整性receipt重新核对UUID、状态、官方中英文名称和属性单位链/角色。候选未绑定身份必须披露，不得称已验证。 | 原始响应/receipt；逐行身份矩阵；匹配实际规格且无未解决完成缺项 |
 | completeness | all inventory rows | 要求全部协议字段、实际事件/库存/表计覆盖及完整资产模型纳入证据。未发生证据必须关联路线检查、维护/事件和设备/表计名录。未知身份/数量/供应边界、开放O、未解决残差或缺实际发生情况均阻止完整结论。保留不确定测量及方法、校准、误差界和敏感性，不得代零或虚构数值限值/默认值。 | 签署的完整性矩阵、缺失数据表、原始校准、覆盖及量化不确定性；配置/池版本 |
@@ -513,7 +513,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | src_un | official_guidance | 联合国统计司，CPC3.0子类62129解释说明; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62129 | 231、232、237组及2399类确定分类覆盖；237组含本意面子集。不提供环境因子或产品质量限值。 |
 | src_pasta | literature | Paone Distribuzione Srl，Spaghetti item210220技术表，2022年1月20日Rev00，意大利贸易机构托管; https://www.ice.it/en/my-home/repository/vetrine/546920/1674645309.69.pdf | 两页历史制造商实例支持干硬粒小麦粗粒粉直条面及标称500克PP膜包、胶带纸箱；实际前景SKU/装量/BOM/质量仍须采集。营养、水分、法规限值、保质期、烹煮或物流数值均不是清单默认或当前合规证据。 |

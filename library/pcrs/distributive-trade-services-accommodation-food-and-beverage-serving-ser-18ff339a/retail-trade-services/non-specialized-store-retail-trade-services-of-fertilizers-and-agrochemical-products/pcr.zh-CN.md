@@ -28,10 +28,10 @@ CPC 3.0 62172涵盖组346商品的贸易服务。本候选已编写方法有意�
 
 | 字段 | 值 |
 | --- | --- |
-| What | 提供指定原袋的部分增量零售暂存与验收核心服务 |
-| How much | 每个不同且最终验收有效原袋的一次服务 |
-| How well | 实际完整SKU/批次/BOM；原封及颗粒完整；最终验收证据、失败及责任已核对 |
-| How long or cycle | 一个预先固定池及声明退货时限，并修订原始历史 |
+| 参考对象 | 提供指定原袋的部分增量零售暂存与验收核心服务 |
+| 数量要求 | 每个不同且最终验收有效原袋的一次服务 |
+| 性能要求 | 实际完整SKU/批次/BOM；原封及颗粒完整；最终验收证据、失败及责任已核对 |
+| 使用寿命或周期 | 一个预先固定池及声明退货时限，并修订原始历史 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -47,7 +47,7 @@ CPC 3.0 62172涵盖组346商品的贸易服务。本候选已编写方法有意�
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | reference_count | retail_service | 物品数量 | Item(s) | 每个最终有效原包提供1 Item(s)服务；所有最终清单行每参考流；不能把参考件数当质量。 |
 | physical_counts | failed_original_pack; customer_pack_handover; supplier_pack_handover | 物品数量 | Item(s) | 原始整包计数，保留原始ID、事件和完整同质来源向量；不把标称净重作件数换算。 |
@@ -214,7 +214,7 @@ cp_waste按terminal_quantity得q_waste；实际外运整包净千克及接收方
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | final_q | retail | Q = count_distinct(final_valid_original_ids)；迟到变更先修订原池版本再归一化。不再次扣撤销；Q=0保留为不可归一化。 | final_valid_original_ids; original_id; acceptance_state; revocation_date; horizon; pool_version | Q | ghg-product-2011 |
 | goods_count_balance | retail | 仅商品件数：G_close=G_open+R_supplier+R_customer-H_customer-H_supplier-C_condemn-T_internal-M_missing+epsilon_G。每个事件ID仅一次；毛H_customer已含未验收移交。C_condemn仅移除一次商品，后续废物外运不再次出商品库。已确认失踪M_missing与带符号未解决残差epsilon_G分开。 | G_open; R_supplier; R_customer; H_customer; H_supplier; C_condemn; T_internal; M_missing; epsilon_G; event_id | G_close | ghg-product-2011 |
@@ -231,7 +231,7 @@ cp_waste按terminal_quantity得q_waste；实际外运整包净千克及接收方
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity_complete | all inventory rows | 未绑定行须直读正式Product/Waste流，核对精确身份、公开状态、双语名称、参考属性/单位链及实际状态/接口，并保留原件/receipt哈希。服务输出必须是服务，不能以肥料流或属性UUID代替。使用前逐行解决数量协议、供应边界及背景；检索命中不证明身份。 | 正式原始响应、匹配完整性receipt及逐行/供应范围评估 |
 | metrology | all inventory rows | 使用校准秤/表和同步事件时钟；保留序列号、校准日期/范围/分辨率、不确定度、缺测区间和替代版本。实际kg/Item(s)/kWh分开记录；标签仅作规格核验。不得虚构灌装、袋重、配方测定、密度、排放因子或法定阈值。 | 校准证书、原始日志、标签/批次及质量平衡审查 |
@@ -262,7 +262,7 @@ cp_waste按terminal_quantity得q_waste；实际外运整包净千克及接收方
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc3-62172 | official_guidance | UNSD CPC3.0 62172 https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62172 | 分类含组346贸易；不证明本子范围精确覆盖 |
 | yara-complex | official_guidance | Yara UK YaraMila COMPLEX https://www.yara.co.uk/crop-nutrition/fertiliser/compound/yaramila-complex/ | 厂商原件仅支持粒状12-11-18配方及25/600千克包装存在；实际量、BOM、LCI和合规不由网页证明 |

@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一套完整原封原厂玩具套装的零售保管/结账 |
-| How much | 一个最终有效验收originalID; 三车完整套装为一个服务，绝不是三个服务 |
-| How well | 实际完整原封配置、可追溯originalID及合格验收判据; 仅财务结算不足 |
-| How long or cycle | 一个预先固定且有验收截止及迟到修正版本的池; 不假设玩具使用寿命 |
+| 参考对象 | 一套完整原封原厂玩具套装的零售保管/结账 |
+| 数量要求 | 一个最终有效验收originalID; 三车完整套装为一个服务，绝不是三个服务 |
+| 性能要求 | 实际完整原封配置、可追溯originalID及合格验收判据; 仅财务结算不足 |
+| 使用寿命或周期 | 一个预先固定且有验收截止及迟到修正版本的池; 不假设玩具使用寿命 |
 | reference_flow_link | accepted_service |
 
 | 字段 | 值 |
@@ -46,7 +46,7 @@ sync_with: pcr.en-US.md
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | service_count | accepted_service | 物品数量 | Item(s) | 一套完整原封原套装对应1 Item(s)验收服务。Q为不同最终有效originalID数，实物毛件数独立。所有最终卡均按每1 Item(s)参考流。 |
 | mass_carrier | toy_waste | 质量 | kg | 测实际完整出运载体净kg，排除外加容器; 件数转质量核对采用匹配originalID实测kg，绝不用目录包裹运输重量。 |
@@ -65,7 +65,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 逐originalID实际G_i玩具/包件/到门来源; F仅绑定一次; S/O/T延续责任明确 |
 | disclosure | 部分保管/结账与失败供给模块; boundary_completion固定缺少模块; 未核实身份及数据缺口 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | route_gate | all inventory rows | 必须确认包含三辆车、可拆件、磁铁、涂层/胶黏剂/紧固件及原包装本体、封口、内托、标签和印刷的真实完整套装。供应商记录与检查/称重必须解决每种材料、状态和净质量; 网页所列包裹运输重量不等于玩具净重或包装皮重。不得以纯山毛榉木kg表示完整玩具。厂家3岁以上及CE说法仅为描述性声明：保留实物标签及适用辖区证据，不得声称已经核实合规，也不设安全限值。任何开封、缺件、电池、装配、测试、展示或新增袋/纸票/托盘，均须先在两语中增加具体状态的原子卡与协议，才可宣布数据集完整。 | ikea-lillabo-spec |
@@ -235,7 +235,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | pool_acceptance | accepted_service | 预先固定场址/渠道/货号/BOM/运行配置一致的池及起止日、修正截止日，保留全部失败、拒收、闲置及零销量子群。Q是截止时仍具完整原封套装合格最终验收的不同originalID数; 不得再扣一次撤销ID。验收仍有效的财务退款/折扣不改Q。无实物退回的撤销也移除验收。同一ID反复交付或转售至多形成一个最终服务，所有尝试均保留。迟到事件按实际日期替换原池分子、Q、库存/去向及S/F/O/T版本，不再计入新期。Q=0不能归一化，应明确结转到预先规定的同配置池，不得删除。 |  |
 | shared_subdivision | checkout_ac; all completion modules | 优先专表/细分。共享电力母表须拆分实测活跃、闲置和固定来源分子池E_j，其kWh合计核对母表。各j内采用同单位因果驱动，对所有实际受益者按E_j*d_pj/sum_b(d_bj)分配：活跃设备为实测忙碌h，闲置设备为预留h，场所固定运行为空间占用/预留m2*h。闭店/零销量预留不得删除。不得将h与m2*h或不兼容件数相加。所有受益者分母必须已知且为正，否则保留未解决。仅在分表线路确实包含于母表时扣一次; 独立不交叠表无需扣除。分配后kWh乘3.6转MJ，且仅除Q一次。 | ghg-product2011 |
@@ -256,7 +256,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | acceptance_count | accepted_service | Q = 截止时最终合格有效验收的不同originalID数; 输出=Q/Q=1 Item(s)。撤销ID已不在最终集合，不再扣减。迟到变化同时替换原分子与分母。 | originalID; 最终有效状态; 验收/撤销时刻; 截止日; cp_acceptance | Q; 1 Item(s) accepted_service |  |
 | custody_normalize | receipt; customer_return; customer_handover; supplier_transfer; internal_transfer; external_retention | 各事件类型r以实物毛事件数仅算q_r=N_r/Q。先校验custody_boundary; 来源责任或无退回撤销不得新增实物N_r。 | N_receipt; N_return; N_handover; N_supplier; N_internal; N_external; 互斥离店eventID集合; 初始验收状态; G_open; G_close; C_condemned; L_missing; Q; cp_custody | 六个分别件数/Q交换 |  |
@@ -270,7 +270,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_configuration | all inventory rows | 须取得真实完整供应商BOM与实测收货玩具/包件/组件质量; 检查无电池/电机及完整磁铁/漆/标签组件; 须实物年龄标签及签署无展示/装配/重包路线证据，不得假定。 | 供应商版本; 检查照片; 校准秤; 标签; 门/事件记录 |
 | q_coverage | all inventory rows | 覆盖预定全池，含拒收/失败/闭店/闲置事件、期初期末库存、无退回撤销及后来修正。保留抽样/不确定性/校准及原始件; 未解释漏事件或来源责任保持缺口。 | 事件完整性与库存/来源核对; 版本账 |
@@ -278,7 +278,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | v_identity | all inventory rows | 流身份未绑定会阻止数据库绑定及发布，不得据此伪造UUID。完整数据集使用前，直读每个选定流的类型、状态、介质及属性/单位链，保留原始精确字节哈希及匹配回执。交流电UUID仅表示使用点身份，不能选择电网/供应方/电压/线损。须提供实际上游电力来源及国家/期间。 |  |
 | v_balances | all inventory rows | 分别核对实物毛事件平衡、按originalID与实测质量从货品转废物的件数/质量换算、暂存废物平衡、最终验收账及G_i来源责任。玩具、包装及混合完整废物载体分别称重; 不得采用网页标称质量、未知填零或以质量份额拆分环境向量。S/F/O/T责任可在无实物移动时变化。检查各卡均为reference_flow且仅有一次最终/Q; 不得重复乘来源/去向或寿命份额。 |  |
@@ -301,7 +301,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc3-62153 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62153 | 官方原注：第385组商品相关贸易; 仅分类背景 |
 | ikea-lillabo-spec | handbook | https://www.ikea.com/us/en/p/lillabo-3-piece-train-set-60320094/ | 实际厂家套装身份、具名部件/材料、磁性连接及标签声明; 非完整质量BOM、无电池证明、零售活动证据或独立合规 |

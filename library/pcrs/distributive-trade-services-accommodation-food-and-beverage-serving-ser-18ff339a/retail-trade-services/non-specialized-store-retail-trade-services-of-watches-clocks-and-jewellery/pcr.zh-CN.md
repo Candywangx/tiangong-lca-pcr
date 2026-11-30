@@ -28,10 +28,10 @@ content_maturity: authored_methodology
 
 | 字段 | 值 |
 | --- | --- |
-| What | 增量安全柜台零售服务，不是原戒指制造 |
-| How much | 一个不同原包ID的一次最终有效服务 |
-| How well | 正确SKU/尺寸/完整原包在柜台验收，具有可追溯合格证据和最终状态 |
-| How long or cycle | 声明池从收货至观察截止日，并关联迟发返退替换修订 |
+| 参考对象 | 增量安全柜台零售服务，不是原戒指制造 |
+| 数量要求 | 一个不同原包ID的一次最终有效服务 |
+| 性能要求 | 正确SKU/尺寸/完整原包在柜台验收，具有可追溯合格证据和最终状态 |
+| 使用寿命或周期 | 声明池从收货至观察截止日，并关联迟发返退替换修订 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -45,7 +45,7 @@ content_maturity: authored_methodology
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | measure_count | retail_service; failed_original_packet; cabinet_manufacture; packet_receipt; packet_customer_return; packet_customer_handover; packet_supplier_return; packet_successor | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 分别计数具名完整原包、完整安装柜台单位份额或服务；三者为不同台账。不作质量/数量替换；各最终数量均为每参考流。 |
 | measure_energy | cabinet_electricity | 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 实际kWh乘3.6得MJ；仅除共同Q一次。不指定供应方的电力身份不表示供电组合。 |
@@ -298,7 +298,7 @@ content_maturity: authored_methodology
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_service | retail_service | Q = 最终有效验收状态的不同原ID数量；仅Q>0时参考输出 = Q/Q = 1 Item(s)。使用 b_acceptance 并替换迟发版本。 | Q; cp_custody | 1 Item(s) | ghg-product-2011 |
 | calc_custody | packet_receipt; packet_customer_return; packet_customer_handover; packet_supplier_return; packet_successor | 每个具名实物卫星行的归一化数量 = 其互斥毛实物事件数量 / Q。用 b_physical 总保管方程独立QA，不得以修正Q作毛保管流出。 | N_new_receipt; N_customer_return; N_customer_handover; N_supplier_handoff; N_successor_handoff; Q; cp_custody | 每参考流卫星Item(s) |  |
@@ -312,7 +312,7 @@ content_maturity: authored_methodology
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | dq_trace | all inventory rows | 保留原证据、校准/不确定性、实际日期/场址/批次、准确来源版本和每项来源ID/重叠决策；来源哈希不证明科学适用性。 | 原件及审计台账 |
 | dq_service | retail_service | 最终服务数量须独立于商品质量、价格、实物库存和毛交易数；不能仅凭支付推断实际合格验收。 | 原ID实物及最终状态台账 |
@@ -350,7 +350,7 @@ content_maturity: authored_methodology
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62154 | official_guidance | UNSD CPC Version 3.0 code62154, explanatory note: https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62154 | 分类包含组382及484；不等同整叶 |
 | tiffany-ring-spec | standard | Tiffany 1837 Ring in Silver, Narrow; SKU22993771; selected size6, no gemstone: https://www.tiffany.com/jewelry/rings/tiffany-1837-sterling-silver-rings-1152144421.html | 仅制造商产品规格；不提供量化制造/包装BOM或零售渠道证据 |

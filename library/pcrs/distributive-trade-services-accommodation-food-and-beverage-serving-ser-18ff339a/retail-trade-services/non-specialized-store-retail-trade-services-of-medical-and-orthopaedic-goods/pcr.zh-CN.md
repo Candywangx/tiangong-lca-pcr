@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一份有记录的原成人腋拐对包装柜台零售交付服务。 |
-| How much | 1 Item(s) 服务对应一份未开封完整对包装；两根拐不能算两份服务。 |
-| How well | 实际成人 SKU 正确、原包装完整、两根完整拐及附件、商业验收最终有效；不声称临床功能/适配。 |
-| How long or cycle | 一段事前固定的同配置池，自收货至截止日，持续修订命运/晚退货。 |
+| 参考对象 | 一份有记录的原成人腋拐对包装柜台零售交付服务。 |
+| 数量要求 | 1 Item(s) 服务对应一份未开封完整对包装；两根拐不能算两份服务。 |
+| 性能要求 | 实际成人 SKU 正确、原包装完整、两根完整拐及附件、商业验收最终有效；不声称临床功能/适配。 |
+| 使用寿命或周期 | 一段事前固定的同配置池，自收货至截止日，持续修订命运/晚退货。 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -290,7 +290,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | acceptance | retail_service | Q=count_distinct(final_valid_original_ids)。最终验收状态与所有实物交付/退回事件分开。Q>0 时服务输出恰为1 Item(s)；Q=0 时保留原始池并阻断归一化。 | final_valid_original_ids; acceptance_status; cut_off; original_pool_id; event_id | Q; retail_service | ghg-product-standard |
 | custody | retail; reverse | 商品计数：G_close=G_open+receipt_count+customer_return_count-gross_customer_handover_count-supplier_handoff_count-internal_transfer_count-condemnation_count-confirmed_missing_count+signed_goods_residual。交付总量对从未验收事件仅计一次。待运废物 kg：W_close=W_open+condemned_kg+other_actual_waste_receipt_kg-dispatched_net_kg-confirmed_missing_waste_kg+signed_waste_residual_kg。用事件 ID 关联实测 condemned_kg 和 condemnation_count，不能以标称重量把个数换 kg。残差保留带符号未解决量并调查，不默认确认为损失。 | G_open; receipt_count; customer_return_count; gross_customer_handover_count; supplier_handoff_count; internal_transfer_count; condemnation_count; confirmed_missing_count; signed_goods_residual; W_open; condemned_kg; other_actual_waste_receipt_kg; dispatched_net_kg; confirmed_missing_waste_kg; signed_waste_residual_kg; event_id | G_close; W_close | ghg-product-standard |
@@ -302,7 +302,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | primary_identity | retail_service; failed_original | 核实际成人型号、未开封一对、完整附件/外包装及实际非无菌供货。保留制造商版本与原批冲突，不用目录重量默认值或材料向量拆分。 | 批标签；供应 BOM/LCI 签字；实际门/数量 |
 | measurement_coverage | all inventory rows | 校准实际表秤并保留时钟同步、精度/不确定性、全时段及全部受益对象总量。直接和重建模式仅作独立核对，不能两种相加。 | 校准；拓扑；未经改写区间/事件原始记录 |
@@ -333,7 +333,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62174 | official_guidance | UN Statistics Division, CPC Version3.0, subclass62174 explanatory note, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62174 | 非专门商店对481组医疗/外科设备及矫形器具的贸易；仅分类语境，不授予全叶方法范围。 |
 | drive-rtl10400 | handbook | Drive DeVilbiss Healthcare, Retail Packaged Aluminum Crutches with Accessories, RTL10400 manufacturer specification, https://shop.drivemedical.com/us/en/products/mobility/crutches/underarm/retail-packaged-aluminum-crutches-with-accessories/p/RTL10400/downloadPdf | 实际成人对产品身份及原完整器械路线；不提供实际批净重、完整材料 BOM、LCI、无菌证明、临床建议或法规/安全批准。排除高个 RTL10402。 |

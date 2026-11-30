@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一包原厂封装 以太网交换机整包最终有效验收的零售服务 |
-| How much | 1 个零售服务，不是 1 千克或额定网络容量 |
-| How well | 实际版本/适配器/零售包装完好且接收人最终有效验收; 不推定安全/合规认证 |
-| How long or cycle | 一个预先固定的门店/配置/批次观察窗口，并持续更正原池后到退货 |
+| 参考对象 | 一包原厂封装 以太网交换机整包最终有效验收的零售服务 |
+| 数量要求 | 1 个零售服务，不是 1 千克或额定网络容量 |
+| 性能要求 | 实际版本/适配器/零售包装完好且接收人最终有效验收; 不推定安全/合规认证 |
+| 使用寿命或周期 | 一个预先固定的门店/配置/批次观察窗口，并持续更正原池后到退货 |
 | reference_flow_link | service_output |
 
 | 字段 | 值 |
@@ -250,7 +250,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `c_q` | service_output | Q = 截止时 final_valid_acceptance=true 的不同 original_kit_id 数；仅 Q>0 时 service_output=Q/Q=1 个。撤销采用替换集合成员，不再额外减撤销数。 | original_kit_id; final_valid_acceptance; cutoff; Q; cp_events | 一项最终有效服务 | `ghg-product-2011` |
 | `c_f` | failed_original_kit | N_F=按 b_original 从互斥结转/真正新原来源 ID 归为 F 的原完整整包源等价数量之和；failed_original_kit=N_F/Q。保留 S/F/T/O 来源向量守恒及供应商仅制造至发货范围，不能重复乘 F。 | N_F; S; F; T; O; original_source_id; source_vector_version; supplier_dispatch_scope; Q; cp_residual; carried_in_original_source_ids; genuinely_new_original_source_ids | 每参考流原整包当量 | `ghg-product-2011` |
@@ -266,7 +266,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | `q_identity` | all inventory rows | 数据包完整前，每个未绑定行须匹配一个官方直读流及其精确状态/类型/属性/单位和中文名，并在数据包证据保留原响应/哈希/回执。service_output 必须是真实零售服务而非硬件；failed_original_kit 必须是有证的原完整整包。ac_retail 仅是使用点交流电身份，仍需实际上游供电。历史身份观察不是当前批准。 | 直读原件/回执及逐行绑定表; 供应商批次 BOM |
 | `q_complete` | retail; residual | 在 b_partial 全部来源补全或有路线兼容的不存在证据前保留部分核心披露。未知数量、接收人、组件向量、处理、共享驱动量或分母阻断完整性；不能用标称质量/功率、隐式零或经济默认。汇总前每个额外实际交换须有具体双语卡/协议及再生成指导。 | 纳入/不存在/未知补全登记、来源阶段比对及双语投影审核 |
@@ -296,7 +296,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Use |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62185 | official_guidance | United Nations CPC 3.0 subclass 62185 explanatory note. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62185 | 真实商品组 471、4722、475、479; 仅非专门渠道分类语境 |
 | un-cpc4722 | official_guidance | United Nations CPC 3.0 class 4722. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/4722 | 有线/局域网络设备范围; 较窄子集，不赋予映射批准 |

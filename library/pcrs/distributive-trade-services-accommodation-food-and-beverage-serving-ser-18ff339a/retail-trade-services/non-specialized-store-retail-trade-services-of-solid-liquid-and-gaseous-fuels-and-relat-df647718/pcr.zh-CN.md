@@ -15,7 +15,7 @@ content_maturity: authored_methodology
 
 ## 2. 产品类别识别
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-solid-liquid-and-gaseous-fuels-and-relat-df647718 |
 | classification_refs | CPC3.0:62191; narrower |
@@ -27,26 +27,26 @@ content_maturity: authored_methodology
 
 ## 3. 参考流
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| What | 一袋合格原袋煤的收货、遮护储存陈列、收银验收及实物交接。 |
-| How much | 一个最终有效不同原袋服务；Q为预先声明门店/批次/配置池此类件数。 |
-| How well | 预先声明签署身份/封口及完整袋验收条件；实际净煤/水分/袋状态，绝不恒定名义40lb交换。 |
-| How long or cycle | 预先声明区间/截止及追溯原池的全部后续退回/撤销/来源修订。 |
+| 参考对象 | 一袋合格原袋煤的收货、遮护储存陈列、收银验收及实物交接。 |
+| 数量要求 | 一个最终有效不同原袋服务；Q为预先声明门店/批次/配置池此类件数。 |
+| 性能要求 | 预先声明签署身份/封口及完整袋验收条件；实际净煤/水分/袋状态，绝不恒定名义40lb交换。 |
+| 使用寿命或周期 | 预先声明区间/截止及追溯原池的全部后续退回/撤销/来源修订。 |
 | reference_flow_link | service_output |
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 |
-| Reference product flow | 一袋最终有效验收原装米粒级无烟煤的零售服务 |
-| Reference flow property | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
-| Reference unit group | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| Reference unit | Item(s) |
-| Required qualifiers | 实体混合店自选/收银证据; 实际供应商/工厂/批次/米粒级配置; 原袋BOM/封口; 净湿煤及全水分方法; Q/历史; 干煤与完整袋来源责任; 实际粉尘/水/载体路径; 截止; 原分母/供应范围和局部补齐 |
+| 参考数量 | 1 |
+| 参考产品流 | 一袋最终有效验收原装米粒级无烟煤的零售服务 |
+| 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
+| 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
+| 参考单位 | Item(s) |
+| 必需限定信息 | 实体混合店自选/收银证据; 实际供应商/工厂/批次/米粒级配置; 原袋BOM/封口; 净湿煤及全水分方法; Q/历史; 干煤与完整袋来源责任; 实际粉尘/水/载体路径; 截止; 原分母/供应范围和局部补齐 |
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | m_count | service_output; original_bag; supplier_return; external_retained; internal_transfer | 物品数量 | Item(s) | 分别计实际服务、完整原空包装来源和实物填充袋交接；件数不替煤kg、能量或未定义活动。 |
 | m_mass | original_coal; collected_coal; complete_bag_waste; empty_bag_waste; coal_air; water_air_out; water_air_in | 质量 | kg | 按c_mass/c_moisture/c_origin/c_dust/c_water使用实际同状态质量；供应原湿煤、原干煤来源份量、完整外运湿载体均不同，未知水分皮重不为零。 |
@@ -56,7 +56,7 @@ content_maturity: authored_methodology
 
 ### 边界概化
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | declared_starting_condition | 原煤与完整原袋供应商发运来源，随后实际门店收货和验收实体零售服务。 |
 | starting_condition_role | foreground_boundary |
@@ -65,7 +65,7 @@ content_maturity: authored_methodology
 | upstream_dataset_requirement | 实际供应煤装填和完整袋制造向量及核实边界属性单位原量；全入场支持处理模块具c_merge分母范围证据；未绑定不完整。 |
 | disclosure | 原批规格、门店时期路线、Q、原煤袋S/F/T/O、全条件事故水分粉尘路径、局部范围、不确定性和未解身份。 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | b_route | retail | 以同期布局/照片、签署现场审计、库存及交易收据，核实具名实际实体店广泛混合品类、陈列自选、收银付款随后交接。线上/邮购含同柜台线上自提、批发、配送均不属此路线。网页库存/线上自提横幅不是现场证明。观测前须证实原袋状态和验收条件。 | un621; coles |
@@ -375,7 +375,7 @@ c_water核实向外区间，湿煤减重本身不是排放。
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | a_electricity | electricity | 将互斥实测运行、设备预留空闲、固定设施原kWh细分并与总表对账。秤/收银/搬运/通风任务按实设备处理秒，预留带电设备灯风扇按预留设备秒，固定设施按受服务预留面积*时间。每来源N_h=E_source*d_h/sum_all_driver，同单位单驱动及全部实际受益含失败闭店空闲预留，仅合兼容kWh。总表含子表才扣。正来源驱动零/未知不完整，不改归未来销量。 | ghg2011 |
 | a_once | retail; failure; custody; residual; air | 不授替代/回收信用或负排放收益。supplier_return/external_retained/internal_transfer仅物理QA不新增商品需求；original_coal/original_bag是表征F输入，不能按保管旁账排除。实际废物处理仍纳入。按c_origin/c_transport/c_assets/c_digital/c_material/c_merge保全原来源责任，不同供应ID本身不证明无重叠。 | ghg2011 |
@@ -396,7 +396,7 @@ c_water核实向外区间，湿煤减重本身不是排放。
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_q | service_output | Q为预先声明门店/批次/配置池最新final_valid_acceptance=true的不同original_bag_ID数；退回再售仅一次，已不在集合的撤销不再扣。纯财务调整不撤验收。保留失败/零销售原池及实际日期；Q=0不可归一且不删除。 | original_bag_ID; pool_ID; event_ID; event_date; final_valid_acceptance; acceptance_version; cutoff; Q | 最终有效服务件数 |  |
 | c_custody | supplier_return; external_retained; internal_transfer | N_supplier计实际毛签署供应商交接，N_internal计实际毛签署内部交接。N_external计截止外部留存无最终有效验收不同原袋，关联早先毛交接，不是新移动。记录最终接收/状态和持续煤袋背景责任。损坏/开封态不属完整卡，完整前须具体实际状态卡。 | original_bag_ID; event_ID; recipient; state; final_valid_acceptance; original_owner; original_pool; N_supplier; N_internal; N_external; cutoff | 原分子 |  |
@@ -414,7 +414,7 @@ c_water核实向外区间，湿煤减重本身不是排放。
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_route | retail | 适用前核b_route/b_facility；原批封口BOM及Q不可从泛库存页或无烟营销推定。 | 签现场路线审计及实际来源交易证据 |
 | q_moisture | failure; residual | 执行c_moisture方法状态适用、密封来源链、合格SOP、水专属回收及重复异质不确定性，保失败结果，不编温时限默认。 | 原实验协议称重、空白回收及不确定性重采记录 |
@@ -424,7 +424,7 @@ c_water核实向外区间，湿煤减重本身不是排放。
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | v_identity | retail; failure; custody; residual; air | 各实际flowUUID须官方直读/公开状态/原件哈希证据及精确官方双语名type状态属性单位介质；候选未绑定在逐行完成前未验证。历史AC/count支持非新在线核验或供电组合。 |  |
 | v_quantity | retail; failure; custody; residual; air | 执行全部固定支持规则、来源驱动单位、共同Q及原分母；拒重复原来源、重叠载体、未释负通量库存、遗漏F输入、二次归一或丢零销售池。 |  |
@@ -432,7 +432,7 @@ c_water核实向外区间，湿煤减重本身不是排放。
 
 ## 10. 发布数据集画像
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | dataset_role | 增量前景零售服务候选方法；未提供已完成数据集。 |
 | downstream_use | secondary_dataset; background_dataset |
@@ -446,7 +446,7 @@ c_water核实向外区间，湿煤减重本身不是排放。
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un62191 | official_guidance | UNSD CPC Version3.0 subclass62191, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62191 | 明确含煤110组，不使全部燃料或全部木燃料等价。 |
 | un621 | official_guidance | UNSD CPC Version3.0 group621, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/621 | 实体非专门店渠道，仍须实际现场gate。 |

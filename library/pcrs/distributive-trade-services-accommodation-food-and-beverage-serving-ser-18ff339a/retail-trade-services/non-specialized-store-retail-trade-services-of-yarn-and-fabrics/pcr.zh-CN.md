@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 为指定面料提供手工检验/量长/裁剪柜台零售服务。 |
-| How much | 实测最终未洗松弛状态下最终验收可用面积1m2，排除布边及绘图拒收缺陷。 |
-| How well | 符合实际顾客合同规格、纤维/整理/批次/几何及合格验收；不假定法律或认证限值。 |
-| How long or cycle | 整个固定收货/服务批群至合同索赔/退货最终结案，含迟发签名更正。 |
+| 参考对象 | 为指定面料提供手工检验/量长/裁剪柜台零售服务。 |
+| 数量要求 | 实测最终未洗松弛状态下最终验收可用面积1m2，排除布边及绘图拒收缺陷。 |
+| 性能要求 | 符合实际顾客合同规格、纤维/整理/批次/几何及合格验收；不假定法律或认证限值。 |
+| 使用寿命或周期 | 整个固定收货/服务批群至合同索赔/退货最终结案，含迟发签名更正。 |
 | reference_flow_link | qualified_service |
 
 | 字段 | 值 |
@@ -397,7 +397,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_area | qualified_service | 对每块最终验收实物j，在记录温湿度状态下、不拉伸地测量松弛未洗最终尺寸。A_j=sum_k(l_jk*w_usable_jk)-A_defect_j，采用分段长度与可用宽度图，两侧布边及绘图拒收孔洞/缺陷仅扣一次；A_defect_j仅含可用宽度图尚未扣除的缺陷。不规则形状采用校准描绘多边形，不能再加矩形面积。Q为唯一终端验收A_j之和；外部留存但不合格、及后来撤销的验收均排除。布边可随实物交付，承担背景和实物质量，但不计可用Q。m2为面积，不是剪裁次数或标称码数。 | piece_id; terminal_acceptance_id; l_jk; w_usable_jk; A_defect_j; temperature; RH; polygon_area | Q m2 | kaufman-white-k001-1387 |
 | calc_source | failed_background; qualified_service | 收货时将布匹i划分为实测坐标单元c（含布边）；b_ic=a_full_ic*g_dry_ic，g_dry_ic=m_conditioned_sample_ic/(1+r_ic)/a_sample_ic；其中试样面积及所有原单元几何均在相同收货温湿度/松弛状态、干燥前测得；任何调湿状态尺寸修正须由配对试样实测，不假定湿干面积相等；干基回潮率r=(m_conditioned-m_dry)/m_dry采用经验证的批次特定干燥方法，保留不挥发整理物并报告挥发整理偏差。同坐标供应商已核实干态成品质量可替代抽样，不能叠加。追踪每一原始单元互斥分数u_ics,u_icf_service,u_icf_continuing,u_icopen，合计1；B_z=sum b_ic*u_icz。实际后代边界、全幅裁剪坐标及干布碎片确定u，不得以标称面积或湿重捷径代替。破坏试样/碎布、消费者实际获交的布边、布源棉絮均保留父级责任；单纯水分交换不生成第二笔布背景。B_original=B_s+B_f_service+B_f_continuing+B_open。B_f_service含无有据继续责任人的未验收外部留存之独立暂记负担，仅经签名重新归属释放，责任未明阻止最终完整性。本模块计B_f_service/Q；B_s/Q随下游成功商品背景仅附加一次。B_f_continuing/B_open作为独立负担台账保留，直到最终责任人明确；原尺寸/回潮率/背景不明不得结案。 | a_full_ic; m_conditioned_sample_ic; m_dry_ic; a_sample_ic; r_ic; u_ics; u_icf_service; u_icf_continuing; u_icopen | B_z kg dry finished fabric; B_f_service/Q kg/m2 | ghg-product-2011 |
@@ -411,7 +411,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity | all | 数据集就绪前，须将每个未验证流及其支持链绑定到匹配原始直读记录+receipt，核对精确哈希、观察状态、中英文官方名、流型、材料/状态/供应方限定、属性、单位及介质。供应商身份不是UUID。历史交流电证据仅支持身份，不提供电网因子/供应方/电压。缺失数量/身份保留显式缺口；candidate需审核，不可发布。 | 原始响应、receipt、哈希报告及逐卡完成矩阵。 |
 | measurement | all | 以可追溯检查及不确定性校准量尺/面积成像、天平、水分方法、电表及空气采样仪。状态改变时在收货、裁剪、实物退回及最终验收重复宽长测量；保留原几何、条件、抽样覆盖及缺陷。不设固定回潮率、标称44英寸幅宽或4.35oz/yd2默认值。不宣称符合未实际应用的标准。 | 校准证书、前后检查、批次抽样设计、原始不确定性传播及配对状态记录。 |
@@ -442,7 +442,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62131 | official_guidance | UNSD CPC3.0 subclass62131, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62131 | 实际官方注释将266棉机织布列于更广纺织组内；仅分类，不提供数量因子。 |
 | kaufman-white-k001-1387 | handbook | Robert Kaufman Fabrics, K001-1387 WHITE from Kona Cotton, https://www.robertkaufman.com/fabrics/kona_cotton/K001-1387/ | 厂商一手身份100%棉/WHITE；标称44英寸幅宽及4.35oz/yd2仅产品声明背景，不是默认值、因子、可用幅宽或合规限值，实际批次须计量。 |

@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一盆原育苗盆观赏植物的店内零售交付服务 |
-| How much | 为声明的同质SKU的一盆植物完成一次服务；多盆销售按盆数计服务数 |
-| How well | 按合同验收物种、等级、盆器及健康状态；已撤销销售不计合格产出 |
-| How long or cycle | 从收货到交付并纳入声明的合同退货窗口；不承诺顾客后续栽培寿命 |
+| 参考对象 | 一盆原育苗盆观赏植物的店内零售交付服务 |
+| 数量要求 | 为声明的同质SKU的一盆植物完成一次服务；多盆销售按盆数计服务数 |
+| 性能要求 | 按合同验收物种、等级、盆器及健康状态；已撤销销售不计合格产出 |
+| 使用寿命或周期 | 从收货到交付并纳入声明的合同退货窗口；不承诺顾客后续栽培寿命 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -669,7 +669,7 @@ Q_can_retirement / N；实际完整资产退役时称量一次，扣除维修时
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_can | watering_can | K_kg = 实测完整水壶制造gate质量 * 批群浇水体积 / 记录寿命期浇水体积。维修和退役依a_maintenance及cp_assets保持独立实际交换。 | cp_assets; cp_water | K_kg | ghg-product-standard |
 | c_normalize | all inventory rows except retail_service | q_i = Q_i / N；Q_i为本行单位的最终归属批群总量，N由cp_cohort确定。已归一化背景因子不得再除N。 | Q_i; N; cp_cohort | q_i | ghg-product-standard |
@@ -693,7 +693,7 @@ Q_can_retirement / N；实际完整资产退役时称量一次，扣除维修时
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | dq_identity | all inventory rows | 声明可用完整数据集前须明确具体供应/接收方/流身份、状态、属性及单位。未绑定身份保留显式记录；不得作零或虚构UUID。 | 直读记录、关联背景边界及身份检查 |
 | dq_conditions | holding; residual | 检查虫害、修剪、加湿、电供暖、浇水和包装等条件操作。缺席须有日志/检查；选定路线外操作发生时，补充适用方法前禁止完成。 | 设备/操作登记及未发生记录 |
@@ -727,7 +727,7 @@ Q_can_retirement / N；实际完整资产退役时称量一次，扣除维修时
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | unsd-cpc62112 | official_guidance | UNSD CPC 3.0 subclass 62112 — https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62112 | 官方较宽贸易服务范围；本PCR有意仅覆盖盆栽观赏活植物 |
 | isu-houseplant-care | extension_guidance | Iowa State University Extension and Outreach, How to Care for Houseplants — https://yardandgarden.extension.iastate.edu/how-to/how-care-houseplants | 定性养护过程筛查：需水取决于条件/物种/季节，及排水、光照和温度；不采用数值剂量或通用养护限值 |

@@ -14,7 +14,7 @@ sync_with: pcr.en-US.md
 
 ## 2. 产品类别识别
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.non-specialized-store-retail-trade-services-of-fruits-and-vegetables |
 | classification_refs | CPC 3.0 62121; narrower |
@@ -26,26 +26,26 @@ sync_with: pcr.en-US.md
 
 ## 3. 参考流
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| What | 提供所定义苹果零售服务 |
-| How much | 1 kg |
-| How well | 按service_gates最终收银验收品种等级状态及实测净果质量；无数值默认质量阈值 |
-| How long or cycle | 一个闭合收货队列池直至最终去向及退回解决，保留实际日期停留时长 |
+| 参考对象 | 提供所定义苹果零售服务 |
+| 数量要求 | 1 kg |
+| 性能要求 | 按service_gates最终收银验收品种等级状态及实测净果质量；无数值默认质量阈值 |
+| 使用寿命或周期 | 一个闭合收货队列池直至最终去向及退回解决，保留实际日期停留时长 |
 | reference_flow_link | retail_service |
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 |
-| Reference product flow | 整颗鲜食苹果门店零售服务，以验收净质量计吞吐 |
-| Reference flow property | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
-| Reference unit group | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
-| Reference unit | kg |
-| Required qualifiers | 门店及地域; 品种及等级; 产地及收获批; 收货验收湿基状态; 质量验收合同; R134a设备配置; 冷藏温湿度历史; 常温陈列时长; 袋路线; 队列池日期及退回闭合; D及B_s/B_f映射; 上游门口边界; 共享驱动及资产台账; 未解决身份及不确定性 |
+| 参考数量 | 1 |
+| 参考产品流 | 整颗鲜食苹果门店零售服务，以验收净质量计吞吐 |
+| 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
+| 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
+| 参考单位 | kg |
+| 必需限定信息 | 门店及地域; 品种及等级; 产地及收获批; 收货验收湿基状态; 质量验收合同; R134a设备配置; 冷藏温湿度历史; 常温陈列时长; 袋路线; 队列池日期及退回闭合; D及B_s/B_f映射; 上游门口边界; 共享驱动及资产台账; 未解决身份及不确定性 |
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `mass_basis` | retail_service | Mass | kg | 最终验收苹果湿基净千克仅作为服务吞吐；收货状态背景量与终点参考量不同，须用calc_goods_background，不得假定相等。 |
 | `mass_conversion` | failed_apples; cleaning_water; cleaning_effluent; apple_waste | Mass | kg | 相关时记录水分皮重密度。苹果用实际湿基称重；无匹配称重不得把数量或标称箱重转千克。水及废水须条件特定密度，不假定密度常数。 |
@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 
 ## 5. 系统边界
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | `scope_route` | all processes | 仅适用于非专营门店整颗鲜食苹果（Malus domestica）的店内零售；每数据集声明一个品种、等级和收货状态，采用普通空气R134a冷藏及常温陈列，以校准净质量销售。排除冷冻、干制、罐装、榨汁、切配、店内清洗打蜡、混合品种复合参考、气调、送货到家及其他果蔬。包含顾客使用指定LDPE袋的自助装袋。 | `un-cpc`; `cde-apples` |
@@ -69,7 +69,7 @@ sync_with: pcr.en-US.md
 
 ### 边界概化
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | declared_starting_condition | 整颗鲜苹果交付门店收货门口，品种湿基状态及上游责任已知 |
 | starting_condition_role | foreground_service_gate |
@@ -655,7 +655,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | `full_pool` | all inventory rows | 优先按计量表及唯一事件细分。共享源总量Q和因果驱动x的归属量Q_i = Q*x_i/sum(x_j)，分母包括全部实际受益者，含其他部门、失败队列、闲置和闭店期间。冷藏使用占用立方米小时及已声明空置备用能力，卫生清洁用实测任务时间，照明用占用平方米小时；须验证物理关系并纳入所有受益者。不得仅按成功苹果销售分配或删去零驱动时段。 | `ghg-product` |
 | `idle_zero` | all inventory rows | 预先声明同品种、等级、路线及配置的池与观察期，覆盖完整收货队列和退回处理。按结果产生前声明的保留能力份额分配零驱动备用量，核对含闲置闭店时间的全部Q。池内保留所有失败和零销售队列及实际负荷。全池零产出时保留原始总量并标记无法归一化，不得记零强度或删除；只可按预先合理规定与同配置池合并。 |  |
@@ -685,7 +685,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_service | retail_service | D为闭合池在顾客门口最终验收苹果湿基净千克之和，实物退回时撤销该次验收，再销售仅在新的最终验收时增加。拒收、重复搬运、内部转移、失败销售及捐赠不是服务输出；仅资金退款不改变D。参考输出为1千克。 | accepted_mass; physical_returns; resale_acceptance; cp_goods | D；参考输出 |  |
 | calc_goods_background | failed_apples | 对每个可追溯收货队列k，用校准的配对收货和去向称重及匹配子批实测水分、干物质观测，将最终售出果品分配为收货等价B_s,k；报告包括呼吸干物质损失和水分变化的实测状态转换。不得把缩耗水当作湿废果，或假定最终千克等于收货千克。在该闭合队列的每个唯一果品达到最终去向后，B_f,k = R_k - B_s,k，R_k为实收湿千克。B_f,k须保留全部丢失单位、拒收捐赠退供应商果品及无法归属成功果品的收货等价缩耗。记录互斥收货质量责任分区B_s + B_f = R，成功果品自身缩耗归B_s，不再归B_f。优先按身份配对称重；只有独立实测呼吸干物质变化、代表性采样和不确定性时才能采用干物质映射。缺转换证据即阻止背景耦合。 | R_k; fate_mass; paired_weights; moisture; respiratory_dry_loss; cp_goods; cp_respiration | B_s；B_f；B_f/D服务背景；B_s/D下游耦合 |  |
@@ -701,7 +701,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | all inventory rows | 逐具名流核官方状态类型名称介质属性单位及实际用途；明确保留候选缺口。电力身份仅为使用点无供应方能量，不是供电因子。 | 原始直读身份记录及逐行绑定决定 |
 | q_goods_state | failed_apples; retail_service | 缺收货至终点湿基映射、干物质呼吸证据、闭合唯一商品历史及B_s+B_f=R责任时不得出完整结果。正常水分损失及成功果品呼吸仍归同一成功果品收货等价。 | 配对校准称重、水分试验、队列台账、背景链接 |
@@ -739,7 +739,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | `v_scope` | all processes | 确认品种等级状态、普通空气R134a冷藏、常温陈列及收银净质量门口；不兼容加工、混品种或制冷剂不在范围内。 |  |
 | `v_reference` | retail_service | 要求D为正、唯一最终验收商品历史、精确1千克服务输出及一次归一化。拒收、实物退回、再售、仅资金退款、内部转移和捐赠须可区分。 |  |
@@ -750,7 +750,7 @@ sync_with: pcr.en-US.md
 
 ## 10. 发布数据集画像
 
-| Field | Value |
+| 字段 | 值 |
 | --- | --- |
 | dataset_role | 前景增量零售服务 |
 | downstream_use | secondary_dataset; background_dataset |
@@ -764,7 +764,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc | official_guidance | UNSD, CPC Version 3.0, subclass 62121, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62121 | 分类含蔬菜水果坚果及预制保存组；仅支持较窄范围声明 |
 | cde-apples | official_guidance | California Department of Education, Apples, Storage section, reviewed 2026-08-17, https://www.cde.ca.gov/ls/nu/fd/apples.asp | 苹果冷干贮藏及使用前不清洗支持所声明路线；学校食品指导，不提供零售合规阈值或损失因子 |

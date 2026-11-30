@@ -31,10 +31,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一件全新完整预装牵引球座原始单元的零售服务 |
-| How much | 1 Item(s) |
-| How well | 实际供应商配置精确匹配，客户验收完整、未用、身份一致 |
-| How long or cycle | 一个原单元首次零售归属周期，含观察窗及后续更正 |
+| 参考对象 | 一件全新完整预装牵引球座原始单元的零售服务 |
+| 数量要求 | 1 Item(s) |
+| 性能要求 | 实际供应商配置精确匹配，客户验收完整、未用、身份一致 |
+| 使用寿命或周期 | 一个原单元首次零售归属周期，含观察窗及后续更正 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -48,7 +48,7 @@ sync_with: pcr.en-US.md
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | reference_count | retail_service; failed_original; customer_handover; supplier_handover; internal_handover | 物品数量 | Item(s) | 一个验收服务为一个同质原单元归属周期。商品数量与kg独立，禁止用拖行km或厂家额定载荷作分母。 |
 | ac_energy | alternating_current | 净热值, 低位热值 | MJ | 实测kWh以精确系数3.6转MJ，不能推定供应因子或电压。 |
@@ -67,7 +67,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 供应商实际原向量及入场来源须S/F/T/O守恒；适用公用工程、完整废物处理及强制支撑闭合 |
 | disclosure | 实施固定补全方法并验证原子模块前为部分增量核心，不能仅凭这些卡声明完整商店 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope_gate | retail | 仅纳入上述范围和闸点。核心为收货、完整单元储存及柜台交付。预先固定相同配置、场址、期间池，保留闭店、失败和零销售期间。Q为最终有效原始单元ID去重数，每个原始单元最多一个服务；实物退货和转售不生成新原始ID。即使无实物移动，撤销验收也取消有效性；纯财务调整不取消。Q=0不能归一化，不得删除或替换为成功期间。 | un-cpc-62181; un-goods-49129; runnings-channel |
@@ -203,7 +203,7 @@ N_W/Q；应用waste_dispatch及waste_boundary。实际固态完整混合载体�
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | subdivide_sources | alternating_current; all inventory rows | 优先互斥直读电表和任务记录。每个同单位来源池a先分出实测active、idle及fixed分子，合计与总表核对（仅包含时扣子表）。收货/扫码设备活动用能按任务实测kWh分配；设备、收银和ICT闲置/固定来源按所有受益方实测预约设备小时分配，含失败/空置预约。实体照明/暖通/场所固定池按互斥分区实测服务面积m2乘时长h。不得把kWh、小时、m2*h、字节或事件数加为一个驱动量。各同单位池q_a按e_a_c/sum_c(e_a_c)分配，保留所有期间，要求总驱动量已知且为正，再求和兼容交换分子。 | ghg-allocation |
 | asset_history | all inventory rows | 每个同质实际资产型号/BOM/生命周期向量V各有终身台账。制造加安装、运行公用工程、实际维护/更换、终端处理边界互斥；有证据的完整包所含阶段排除外部重复模块。建筑/固定设施按m2*h暴露，设备/收银/ICT按预约设备h。复用清洁工具按各受益方实际清洁表面m2，e_recorded_h、L_expected及最终e_actual_h/E_actual_all均为同一工具型号清洁m2，绝不能套用h。每个历史受益池h初始f_old_h=e_recorded_h/L_expected，均使用该资产驱动单位。e_recorded_h为经校准计量日志记录的原池实际暴露，绝非预计未来暴露；L_expected为有证据的同单位预计全寿命总暴露；守恒所有受益/未用暴露且累计份额<=1。寿命/向量修订时重算每个历史f_new_h并以delta_h=f_new_h*V_new-f_old_h*V_old替换分子。实际最终退役明确定义E_actual_all=sum_all_h(e_actual_h)，即完整历史中全部受益方实测暴露总量，再用f_final_h=e_actual_h/E_actual_all，对每个历史池实施替换。不得重启制造或把残余全压当前Q。残余1-sum_old_f只是QA，不是替换法。实际整机终端净载体已排除拆件；互斥BOM重构须实测组件，不能再扣一次。资产/维护/退役运输先归属该实际资产，再遵循相同历史份额/版本；已归最终责任者的运输不再乘份额。 | ghg-allocation |
@@ -225,7 +225,7 @@ N_W/Q；应用waste_dispatch及waste_boundary。实际固态完整混合载体�
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | service_count | retail_service | Q=count_distinct(final_valid=true的original_id)，不得再次扣撤销ID。冻结池/观察窗，结转零产出期间并版本化迟到退货。 | original_id; final_valid; pool_id; observation_window; correction_version | Q |  |
 | source_f | failed_original | N_F=sum_s(n_original_s*F_s)。不可分原单元各完整来源F为0或1，source_vector_s仅沿该来源一次；S_s+F_s+T_s+O_s=1。组件去向不同时必须先建独立组件向量。 | n_original_s; S_s; F_s; T_s; O_s; source_vector_s | N_F |  |
@@ -236,7 +236,7 @@ N_W/Q；应用waste_dispatch及waste_boundary。实际固态完整混合载体�
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity | all inventory rows | 无精确绑定的行均未验证。实际使用前直读匹配官方公开流及收据，核对UUID、中英名称、状态、类型、限定、属性/单位及介质，绑定实际时空适用背景和实测数量。通用数量属性不证明零售服务或商品身份。 | 逐行绑定记录、原响应hash、供应商向量、电表/称重记录。 |
 | complete_scope | all inventory rows | cp_completion以原子卡、实际协议和双语sync闭合所有强制模块前，部分核心始终为部分。缺失/未知覆盖或验收证据失败阻止完整服务结果。 | 签字来源至阶段登记、重复矩阵及缺席证明。 |
@@ -244,7 +244,7 @@ N_W/Q；应用waste_dispatch及waste_boundary。实际固态完整混合载体�
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | scope_acceptance | retail_service | SKU/状态/渠道改变或长度/配置冲突未解决即拒绝，须实际门店混合商品及原批次身份证据。Q须正且为最终有效唯一ID，有限计量pass不批准科学适用性。 | un-cpc-62181; curt-model; runnings-channel |
 | balances | all inventory rows | 要求physical_fates、original_source、source_f及所有同单位池/资产历史对账。每项实际为真的条件交换须有卡/协议/背景，未知保持不完整。卫星排除仅适用于三项具名Product保管输出，绝不适用于failed_original或Waste。 |  |
@@ -266,7 +266,7 @@ N_W/Q；应用waste_dispatch及waste_boundary。实际固态完整混合载体�
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Use |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62181 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62181 | 官方货物491/492范围及分类适用性，不是商品清单 |
 | un-goods-49129 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/49129 | 机动车配件范围解释，不声称厂家指定此代码 |

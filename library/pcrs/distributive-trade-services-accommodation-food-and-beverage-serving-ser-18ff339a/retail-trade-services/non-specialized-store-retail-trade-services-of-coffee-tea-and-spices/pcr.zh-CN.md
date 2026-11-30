@@ -30,10 +30,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一袋密封250克无调味红茶的最终验收零售服务 |
-| How much | 一个唯一袋服务；不声明茶质量等价 |
-| How well | 未开封，匹配供应商/SKU/状态及签署验收规范；不自动声明法律符合性 |
-| How long or cycle | 完整收货至最终去向批群及声明验收/实物退回观察尾期；迟到修正重开原批群 |
+| 参考对象 | 一袋密封250克无调味红茶的最终验收零售服务 |
+| 数量要求 | 一个唯一袋服务；不声明茶质量等价 |
+| 性能要求 | 未开封，匹配供应商/SKU/状态及签署验收规范；不自动声明法律符合性 |
+| 使用寿命或周期 | 完整收货至最终去向批群及声明验收/实物退回观察尾期；迟到修正重开原批群 |
 | reference_flow_link | service |
 
 | 字段 | 值 |
@@ -341,7 +341,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | acceptance_calc | service | 每个母袋i仅在声明观察尾期结束后合格最终验收时s_i=1，否则s_i=0或未解决；Q=sum_i s_i。多次销售尝试不得新增s_i。后续实物冲回须替换原s_i并修订原批群全部分子/去向；追加带日期修正，不得只记入新池。Q=0保留原始总量不作/Q。无实物验收变化的财务退款不得自动改变s_i。 | packet_id; attempt_id; final_fate; final_acceptance_date; physical_return_id; cohort_id | Q个唯一最终验收袋服务 | ghg-product-2011 |
 | goods_calc | failed_background; supplier_transfer; external_failure; continuing_transfer; all | 将每个原袋仅分区一次：s_i为最终成功，t_i为本服务承担背景的失败终结，c_i为供应商/其他延续责任，o_i为未结库存/去向，须s_i+t_i+c_i+o_i=1，不得假设未知分区已闭合。B_terminal=sum t_i；下游成功背景=sum s_i原袋，延续背景=sum c_i，暂定背景=sum o_i；合计等于原袋收货加独立期初库存，不得按重复尝试累计。一个失败完整原袋即使残余实物已拆分或先前外部消费减少剩余质量，仍t_i=1；仅处理实际部件残余，不予信用、不编造废物。N_supplier、N_transfer及终结/延续N_external分别作为实物最终去向；外部延续归c_i，外部终结归t_i，不得形成两份背景。实物袋账另行满足期初+收货+实际顾客退回=毛实物交付+退供应商+其他保管转移+退役进入残余/消费的袋+期末，唯一事件仅一次；毛交付不是Q。仅供应商背景需要kg链接时，茶原始kg使用同一选定母袋对应的原批次实测净质量之和及实际袋质量；不得默认0.25*计数，也不得将最终水分修正kg当作原茶kg。本计数服务不将原商品分配给部分零售份额：任何开袋抽样/事故袋均为失败完整原袋，不声明部分成功服务。 | packet_id; original_lot; final_fate; recipient; background_owner; original_net_tea_kg; pouch_tare_kg; gross_handover_id; physical_return_id | 唯一终结背景B_terminal及实物输出数；独立毛库存平衡 | ghg-product-2011 |
@@ -353,7 +353,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_evidence | all | 按门店/批次/期间保留原始校准读数、抽样选择、保管链、供应商结构/验收声明及实际不确定性。未知/缺失数据须标记缺口，采用有证据的界限估计和敏感性分析或明确不完整结果，不得当零。任何示例、来源建议或估计区间均不得作默认值或法定合规限值。 | 原始电表/秤/实验室记录、带日期偏差及不确定性报告 |
 | q_absence | all | 期初、逐营业日及每次变化，以现场巡查、人员签署、采购/线路记录及事故/退货日志确认密封路线，并确认门店加工、配送、加热/制冷/除湿、清洁和事故载体是否发生。条件零须有实际未发生证据；未知即未解决。已存在共用服务属于partial_completion排除模块，不是未发生过程。 | 签署配置/未发生记录及补全矩阵 |
@@ -386,7 +386,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62127 | official_guidance | UNSD CPC3.0 explanatory note 62127, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62127 | 2391咖啡/茶及2392加工香辛料仅确定分类语境；本PCR范围较窄 |
 | tea-board-storage | official_guidance | Tea Board India FAQ, How should we store tea at home?, https://teaboard.gov.in/TEABOARDCSM/NDQ%3D | 仅定性防潮/光/异味保护；零售实施为PCR设计，不提供数值限值或具体袋验证 |

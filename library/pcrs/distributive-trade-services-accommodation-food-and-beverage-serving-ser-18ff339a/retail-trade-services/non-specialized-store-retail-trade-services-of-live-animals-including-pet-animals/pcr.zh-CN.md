@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 对一只身份明确的已断奶家养豚鼠提供零售选择、暂时保管、照护、购买者告知和到店验收交付。 |
-| How much | 1次完成的零售交付服务；N为闭合预登记核算池中最终未冲销、按单只动物计的验收交付次数。 |
-| How well | 采购及健康观察可追溯；具备适当住房、饲料和饮水、购买者告知记录及签收。失败或拒绝销售不计为产出。 |
-| How long or cycle | 从店内记录接收到批次每只动物最终处置且所声明退货期限届满；包括全部保管时段和重复销售尝试。 |
+| 参考对象 | 对一只身份明确的已断奶家养豚鼠提供零售选择、暂时保管、照护、购买者告知和到店验收交付。 |
+| 数量要求 | 1次完成的零售交付服务；N为闭合预登记核算池中最终未冲销、按单只动物计的验收交付次数。 |
+| 性能要求 | 采购及健康观察可追溯；具备适当住房、饲料和饮水、购买者告知记录及签收。失败或拒绝销售不计为产出。 |
+| 使用寿命或周期 | 从店内记录接收到批次每只动物最终处置且所声明退货期限届满；包括全部保管时段和重复销售尝试。 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -417,13 +417,13 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | normalize | 全部非参考卡 | q_ref = q_i / N；先按subdivide将实测量归属闭合批次，再仅归一化一次。loss_animal采用L / N。retail_service = N / N = 1 Item(s)。 | q_i; N; L; cp_custody; cp_custody_handover | 每参考流交换数量 |  |
 | air_mass | ammonia；methane；biogenic_co2 | G_s = sum(C_target * V * dt) * 0.000001。绝对读数模式：C_target = C_out - C_in - B_increment。B_increment仅为进气校正后仍存在、同一分子物种且气流/时段基准一致的室内非目标来源浓度增量；不含已通过C_in移除的室外背景。仪器已校差值模式：C_target = D_instrument - B_remaining，仪器已扣台账须列明此前已移除的进气及背景组成；B_remaining仅包括尚未扣除的室内非目标增量。两种模式互斥；不得重复扣C_in或相同背景，未知校正不得记零。浓度mg/m3，V为m3/h，dt为h，G_s为所命名分子物种原始内部kg；校准零点/量程及体积气流，报告N/C当量时须在积分前明确转换。不得将未解决负净值截为零；须调查背景/不确定性。直接气体质量因子不得再乘营养成分比例。 本式仅为源项测量面积分；原始G_s不归一化，传入terminal_species_balance，不直接作为基本流卡量。源项分层采样的r_s_j * H_j按cp_air所记互斥实测配置特定源项暴露仅计一次。浓度差形式仅在有证据源项实际进/出口流量兼容时采用V。否则采用各实际源项进/出口绝对体积通量及独立有证据非目标kg校正，以exterior_flux相同一致质量通量代数在所声明内部源项测量面求值；不得假定气流相等。保留两种互斥校正模式。 | reading_mode; C_out; C_in; B_increment; D_instrument; B_remaining; correction_ledger; V; dt; cp_air | 原始内部命名物种G_s kg，未归一化 |  |
 | animal_partition | 批次商品及服务 | 闭合后A = N + R + L + F；A为接收采购动物；R为责任延续的完整供应商退回；L为实际死亡D加不可恢复丢失M；F为按failed_external有记录商业冲销后外部继续保管动物。动物背景责任 = N只逐只链接成功动物 + 服务外F只逐只链接外部接收方动物 + 服务内L只loss_animal；R在供应商延续，不构成避免生产信用。 | A; N; R; L; F; D; M; cp_custody; cp_custody_handover | 闭合背景责任划分 |  |
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | terminal_species_balance | ammonia; methane; biogenic_co2 | E_s = G_s + S_open_s - S_close_s - X_s + F_s - D_s，各项均为同一实际命名分子物种在同一匹配店内保管区间的kg。G_s是从已声明住房/垫料源项测量面进入下游室内空气/捕集控制体的原始归属净转移，尚未归一化。S_open_s和S_close_s为该下游室内空气、表面或实际捕集库存中的归属库存，按期初加、期末减计；原本未释放的饲料/垫料内容物不属于此类捕集库存。X_s仅为该区间通过实际技术圈载体物理输出的互斥命名物种质量，排除期末库存及此前已记输出。内部转移或循环既不是X_s也不是店外释放。F_s及D_s为下游传输/储存/捕集内该分子有独立证据的生成及消耗；须有实测物种形态、反应/路径证据及可追溯化学计量分子质量换算，不得假定损失比例。铵等转化物不自动等于分子态氨：须采用有证据转化及实际载体组成，同一捕集部分不得同时在X_s与D_s计入。载体已将实测全部溶解/吸附成分质量记为组成；不得再次增列成分废物或空气产出，也不得从直接实测载体质量再次扣E_s。滞留捕集量在物理输出前为S_close_s，输出区间才计X_s；以相同ID及原源项/池责任将S_close_s衔接下一期S_open_s。该库存后续释放/输出或转化须修正原池实际分子，不得将同一部分再次归属后续池。存在期末滞留库存不证明未来释放为零；最终去向未解决时不得声称完整保管/寿命排放。现有废物卡外实际新载体或直接水/土环境转移，须在完整性声明前增加具体原子卡/协议及双语sync，不得虚构通用捕集流。按exterior_flux对账E_s；保留并调查有符号数值及不确定性，不给无依据吸收/避免排放信用。清单q_i为原池已对账归属E_s之和；仅以q_i / N归一化一次。 本逐物种方程只证明具名物种控制体的闭合，不证明总碳/总氮闭合。总C/N结论另须element_coverage完整实测元素账；该账未通过前披露总元素覆盖未验证，不由动物数量或气体平衡推定。 | G_s; S_open_s; S_close_s; X_s; F_s; D_s; cp_air; cp_waste | 分配/归一化前已对账终端E_s kg |  |
 | element_coverage | holding | 对e=C和N分别在相同全期/控制体核对I_e+S_open_e=O_e+S_close_e+R_e。I_e及O_e是所有真实外来/外出来源的元素kg：饲料、垫料、水/配方、活体接收/交付/转移、尸体、实际粪尿/混合废物、独立气水土出口；S含活体、待用饲料/垫料、现场残余及空气/捕集等实际库存。每kg物料按同状态实测干物质比例及干基元素质量分数求元素kg，或直接元素实测，互斥且转换一次；活体需同原ID期初期末质量与有据全体元素组成，增重仅作这些库存之差的QA，不能再次加出口。各原始物料部分、排气物种或捕获物若已含在完整混合载体/库存，不能重复列元素；分子出口按实际化学组成转为e的kg，非e原子不计。内部转移抵消，全部实际外来C/N与其他物种筛查（含可能N2）均须覆盖或有测量及重要性依据；呼吸CO2/氨等不能替代完整元素量。R_e为有符号未解释残差，仅对经校准测量不确定性评价，不变成默认排放或抵扣。缺组成、未测外口/库存或未解释残差阻止总元素闭合声明；保留物种核算已完成的明确局部覆盖，不编默认元素率。 | cp_material; cp_air; source_element_kg; animal_open_close_mass; dry_matter_fraction; elemental_fraction; all_external_element_paths; I_e; O_e; S_open_e; S_close_e; R_e | 具名C/N闭合或明确未验证覆盖 |  |
@@ -431,13 +431,13 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity | 全部交换 | 仅在原始官方记录及匹配receipt证明公开状态、类型、属性/单位及实际对象后绑定UUID，并保留官方中文baseName。空流UUID属于未验证，不证明不存在。服务身份与动物身份不同。 | 直读证据及绑定审查 |
 | completeness | 条件卡及未知 | 对每个条件卡记录实际发生或有证据未发生。数量、路径、服务包内容及气体排放未知时保持未解决并阻止完整数据集声明；不得用零替代。估计、检出区间及敏感性须与核实观察分开。 | 覆盖矩阵及未解决台账 |
 | period | 全部记录 | 采用按pool_allocation预登记、时间戳及退货政策明确的闭合核算池；清单数量与N覆盖同一生命周期。店内期间数据须按有记录动物/面积小时分配，不得用当月销售抹去此前或后续暂养成本。 | 批次闭合；表计及库存对账 |
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | gas_terminal_closure | ammonia; methane; biogenic_co2; wastewater; soiled_litter | 逐命名气体保留源项测量面、室内/管道/捕集库存及实际店外进/出口记录，并统一时间区间、温度、压力及干/湿体积基准。每个实测载体/物种部分须有一个source_record_id及一个互斥去向：期末库存、实际输出载体、有证据转化或店外净通量。在有记录传播不确定性内核对G_s、按符号计的期初/期末库存贡献、X_s、F_s、D_s及独立实测店外E_check_s；平衡或物种/来源归属未解决时阻断完整性，绝不记零。在各独立定义测量面分别仅扣一次室外进气及实际室内非目标门店/人员来源；店外验证不是从内部源项平衡再次扣除。 | 源项/库存/载体/物种形态台账及相同ID的独立店外通量 |
 
@@ -469,7 +469,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | defra-pet-sale-2026 | official_guidance | Defra，《作为宠物销售动物：地方政府法定指南》（原题：Selling animals as pets licensing: statutory guidance for local authorities），2026年6月1日更新，A/B/F部分。 https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/selling-animals-as-pets-licensing-statutory-guidance-for-local-authorities--2 | 仅支持物种特定零售照护及记录活动；范围为英格兰，不提供LCA默认数量、分配公式或通用合规阈值。 |
 | ghg-product-2011 | standard | WRI/WBCSD，《产品生命周期核算与报告标准》（原题：Product Life Cycle Accounting and Reporting Standard，2011），第6、7、9章；印刷页27–35、62–65。 https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 服务功能单位、边界披露、温室气体筛查及细分/物理分配的一般框架；PCR特定池、驱动及部分边界为作者选择，不是来源强制要求或全标准符合性。 |

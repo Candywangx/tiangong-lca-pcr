@@ -28,10 +28,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一本最终有效验收的全新大众平装书柜台零售服务 |
-| How much | 一本最终有效验收的原始实物副本 |
-| How well | 柜台交接完整、全新、正确同质版次及约定状态，声明关闭时验收有效 |
-| How long or cycle | 预先定义同配置池，截至关闭的全部尝试/闲置/退回历史；迟到事件修订原池 |
+| 参考对象 | 一本最终有效验收的全新大众平装书柜台零售服务 |
+| 数量要求 | 一本最终有效验收的原始实物副本 |
+| 性能要求 | 柜台交接完整、全新、正确同质版次及约定状态，声明关闭时验收有效 |
+| 使用寿命或周期 | 预先定义同配置池，截至关闭的全部尝试/闲置/退回历史；迟到事件修订原池 |
 | reference_flow_link | accepted_service |
 
 | 字段 | 值 |
@@ -65,7 +65,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 实际整书或组件 G、首次入店 H、供电及全部部分边界强制补全来源 |
 | disclosure | 原始 ID；同质配置；门；毛保管；最终 Q；S/F/O/T；排除项和未知补全 |
 
-| rule_id | Rule | source_ids |
+| rule_id | 规则 | source_ids |
 | --- | --- | --- |
 | b_product_family | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | boundary_scope | 仅适用于实体非专门店销售完整全新大众平装书：每个同质池只能包含同一 ISBN-13、出版品牌、版次/印次、装订、页数规格及接收状态。Signet 352 页 ISBN 所声明大众平装书版次 是有证据的代表产品，不证明其他版次适用；同 ISBN 下的实际版次变化仍须记录。排除二手书、精装书、报纸、杂志、地图、文具、电子书、订阅、印刷、撕封面及拆页。 | un-cpc-paperback-retail; prh-paperback-specification |
@@ -241,7 +241,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Rule | source_ids |
+| rule_id | 规则 | source_ids |
 | --- | --- | --- |
 | allocate_events | 预先声明同一配置池及关闭规则，纳入全部失败和零销售时段。Q 为关闭时顾客最终验收仍有效的不同原始 ID 数，每个仅计一次；不是交易数、扫码数、毛交接减去第二次撤销、销售额或实物库存。即使无实物退回，验收撤销也删除该 ID；有效验收下纯退款/折扣不删除。真实后续验收至多恢复同一 ID 一次。迟到事件按实际日期替换原池分子、Q 和终态；不得在新期间再次分配该修正。整个 Q=0 池保留未归一化全部分子，按预先允许规则并入后续同配置池，或明确保持不可归一化。 |  |
 | allocate_counter | 先细分专用柜台电表。共享柜台将实测母表电能拆成互斥的活动、待机和闭店闲置子池，均用 kWh，合计核对母表。活动子池按所有实际商品含失败事件的搬运/结账秒数分配；待机/闭店闲置按所有受益者预留柜台秒数分配。每个子池仅用秒/秒分配驱动量。保留失败和闲置预留；总分配驱动量未知或为零阻止分配。相加归属 kWh 后仅转换一次 MJ、除一次 Q。只有母表包含子表时才能扣除；独立互斥电表不得重复扣除。 | wri-product-allocation |
@@ -267,7 +267,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | service_count | accepted_service | Q = 最终有效验收的不同原始 ID 数；Q>0 时 accepted_service 输出为每参考流 1 Item(s)。遵循 allocate_events，不得再次减撤销数。 | original_id; final_acceptance_state; closure; cp_events | Q; accepted_service |  |
 | custody_normalize | original_receipt; customer_return; customer_handover; supplier_return; internal_transfer | 每个保管行数量 = 该行毛实物过界本数 / Q；实际重复过界均计数，但不得由此推定 Q 或新增制造投入。 | crossing_id; original_id; direction; recipient; state; crossing_count; Q; cp_events; cp_residual | custody_Item(s)_per_reference |  |
@@ -279,7 +279,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | quality_scope | 所有实际路线运行 | 保留预先固定池、确切版次及条件；活动/身份/数量未知不是零。 | 店铺调查；原始文件；明确未解决登记 |
 | quality_measurement | 所有采集记录 | 校准电表/秤、签署本数及实际事件时间覆盖每一天含闭店、闲置和失败时段。带不确定性调查差异，不得自动以零平衡。 | 校准证书；每日核对；缺失数据和不确定性记录 |
@@ -287,7 +287,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Rule | source_ids |
+| rule_id | 规则 | source_ids |
 | --- | --- | --- |
 | validate_identity | 每个 UUID 须核验留存正式原始响应、公开状态、双语名、类型、属性/单位链和实际边界。参考服务及完整书本保管/废物身份仍是未绑定候选，不得用通用书本或制造流替代。绑定前须提供原始供应方/BOM 和路线证据、数量记录及最终责任；未知不等于零。 |  |
 | validate_ledgers | 要求原始 ID 和毛事件 ID 唯一、总实物保管核对、外运完整书本质量/本数交叉核对、按最终验收建立 Q 及原始 G/H 来源划分。丢失或外部保留但验收无效的书保留 F/O/T 责任，不虚构实物废物。核实迟到版本替换，且无重复背景、撤销扣减或归一化。 |  |
@@ -309,7 +309,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-paperback-retail | official_guidance | 联合国统计司，CPC 3.0，62151 说明：https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62151 | 仅分类背景；印刷图书 322 组是子集，不代表子类全部产品 |
 | prh-paperback-specification | official_guidance | Penguin Random House Secondary Education，《1984》，ISBN 9780451524935，主产品块：https://penguinrandomhousesecondaryeducation.com/book/?isbn=9780451524935 | 代表全新大众平装书规格；不提供制造质量、BOM、环境因子或通用版次身份 |

@@ -28,10 +28,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 提供指定完整盒装载货运输车套件的零售可得性、保管和柜台交付。 |
-| How much | 一个最终有效验收的原始套件服务，按原始套件ID仅计一次；Q为池总量。 |
-| How well | 买方验收正确原封完整供应配置和纸箱状态，须有实际交付验收证据；不声称已经测试载荷能力、道路合法性、适用性或安全使用。 |
-| How long or cycle | 一个事先定义的场址配置日历年度池，包含零销售尝试及对原池的后续退货更正；实际保管时长须计量。 |
+| 参考对象 | 提供指定完整盒装载货运输车套件的零售可得性、保管和柜台交付。 |
+| 数量要求 | 一个最终有效验收的原始套件服务，按原始套件ID仅计一次；Q为池总量。 |
+| 性能要求 | 买方验收正确原封完整供应配置和纸箱状态，须有实际交付验收证据；不声称已经测试载荷能力、道路合法性、适用性或安全使用。 |
+| 使用寿命或周期 | 一个事先定义的场址配置日历年度池，包含零销售尝试及对原池的后续退货更正；实际保管时长须计量。 |
 | reference_flow_link | service_pickup |
 
 | 字段 | 值 |
@@ -243,7 +243,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | count_service | service_pickup | Q为原池在审计截止时final_valid_acceptance=true的不同original_kit_id数量。后续撤销即使无实物流动也重分类原ID。验收仍有效的退款折扣不改变Q。退回再售的一个原ID最多贡献一次最终有效数量；不得从已最终有效计数再扣撤销。Q>0时service_pickup=Q/Q。 | original_kit_id; final_valid_acceptance; audit_cutoff; original_pool_id; acceptance_event_id; revocation_event_id; physical_event_id; financial_only; Q | service_pickup | ghgp-product-2011 |
 | stock_goods | customer_return; customer_handover; supplier_handover; failed_kit | 仅商品数量平衡：G_open+R_new+U_customer+I_in=G_close+H_all+R_supplier+I_out+C_condemn+M_goods+epsilon_goods。H_all包含全部顾客实物总交付（初验收及从未验收）且事件ID互斥；不得另加失败交付出口。U_customer记录实际完整退回入口。无移动撤销不是另一出口。C_condemn为商品内部转为暂存废物；实际废物外运不得再次扣商品。M_goods为确认失踪数量，epsilon_goods为带符号未解决数量残差，两者明确保留；内部转移不产生服务。 | G_open; R_new; U_customer; I_in; G_close; H_all; R_supplier; I_out; C_condemn; M_goods; epsilon_goods; physical_event_id; original_kit_id | goods_balance | ghgp-product-2011 |
@@ -259,7 +259,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | quality_identity | all inventory rows | 每个未绑定行均保持未验证，直至官方直读身份、公开状态、准确双语名称类型属性单位及限定或环境区室与实际状态一致。service_pickup绑定本零售服务，failed_kit绑定完整原始制造产品，保管附属行绑定实际盒装商品，waste_kit绑定获接收的完整混合载体及匹配处理。交流电身份不能确立供应商电网组合电压或生命周期绩效，须采集实际供应。 | 官方原始响应及完整性凭证、实际供应处理门槛记录 |
 | quality_methods | all inventory rows | 每个实际字段须有采集人、仪器、场址、时间戳时区、原始ID单位频次期间、校准及不确定度。责任源所有人和独立审核人对账：原始量→固定因果归属→相容分子→一次/Q。未知值或驱动分母、未解决带符号残差、源遗漏及处理缺口阻断完整状态；不得虚构默认或夹零。 | 签署源账、校准、对账及未解决事项登记 |
@@ -291,7 +291,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Use |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62182 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62182 | 官方纳入493/495/496/499及自行车排除，仅窄路线分类语境 |
 | un-cpc49930 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/49930 | 非机械驱动车辆商品身份，结合真实直拉不可牵引原厂规格 |

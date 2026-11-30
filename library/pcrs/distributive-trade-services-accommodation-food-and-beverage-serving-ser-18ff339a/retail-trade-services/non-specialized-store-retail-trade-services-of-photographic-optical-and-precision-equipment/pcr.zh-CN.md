@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 对一件未开封完整双筒望远镜套装提供柜台零售处理。 |
-| How much | 一个不同原套装ID的一次最终有效验收服务。 |
-| How well | 完全匹配选定SKU/版本、封口完整、完整套装正确交付及按声明政策最终验收有效。不声称完成光学或校准测试。 |
-| How long or cycle | 一个声明池P，从收货/保管/柜台处理至验收期限，并对后续事件更正原池。 |
+| 参考对象 | 对一件未开封完整双筒望远镜套装提供柜台零售处理。 |
+| 数量要求 | 一个不同原套装ID的一次最终有效验收服务。 |
+| 性能要求 | 完全匹配选定SKU/版本、封口完整、完整套装正确交付及按声明政策最终验收有效。不声称完成光学或校准测试。 |
+| 使用寿命或周期 | 一个声明池P，从收货/保管/柜台处理至验收期限，并对后续事件更正原池。 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -65,7 +65,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 实际完整供应套装供应含原入店运输，按S/F/O/T划分；核实电力及处理供应方。 |
 | disclosure | 部分增量边界、实际来源/接收状态、零产出池及全部必需补全缺口。 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | boundary_route | all processes | 仅在供应商规格/BOM与全店及房东调查确认以下事实后适用：无电池/电子元件的非防抖被动光学仪器、器内封存氮气，无光学工作台/校准灯/靶标、无演示机、无镜片清洁介质、无打印收据/标签或零售商加包装。本路线仅允许全电、无温控的干燥场所：分配现场/房东边界内任何位置均无燃烧燃料、制冷剂设备、冷藏商品、热网或燃气服务。记录设备清册、公用合同及注明日期的巡检；排除来源存在或未知即阻止本路线，不能据此记零。器内封存氮气不是基本排放。 | nikon-p3-spec |
@@ -187,7 +187,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | allocation_pool | all processes | 按店址、相同SKU/套装版本、厂封路线、日历区间及验收期限预先声明池P。营业关闭、闲置、拒绝、撤销、失败及零销量期间均留在同配置池内，禁止只选成功期间。Q为截止时点P中最终验收有效的不同原套装ID数量；即使无实物退回也须撤销失效验收，纯财务退款/折扣仍保留有效验收。不得再从此不同最终有效集合扣除撤销。每件原套装转售最多形成一次最终服务。后续事件按实际日期替换原池Q、分子及S/F/O/T历史，不在转售新池再收费。Q=0时整个原始池不可归一化，仍须报告。 |  |
 | allocation_direct | pos_electricity; all completion modules | 先细分及直接计量，再分配。共用来源先分为实测活动、闲置及固定部件分子池，其同单位之和须与父项核对。各池分别按覆盖所有实际受益者的自身同单位因果驱动分配：活动收银秒、预留闲置秒、场所占用面积×小时，或IT设备预留小时。记录因果性及已知正的驱动总量；禁止不同维度相加或丢弃零驱动时段。固定/闲置池按含关闭期间的实测预留时长分配；缺受益者/预留证据则不能完整。仅相加兼容归属交换量，再除Q一次。不得用营业额/收入分配或给避免生产信用。 | ghg-product-2011 |
@@ -205,7 +205,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | service_q | retail_service | Q = count(distinct final_valid_original_ID)；服务数量=Q/Q=每参考流1 Item(s)；若Q=0则无归一化结果。 | final_valid_original_ID; acceptance_cutoff; pool_ID; cp_custody | Q; retail_service |  |
 | energy_mj | pos_electricity | E_POS = sum(池P归属实测kWh)；数量=3.6 * E_POS / Q MJ每参考流。按allocation_direct归属；不得用设备额定功率或光学放大倍数替代电量。 | meter_open; meter_close; meter_multiplier; source_pool_kWh; active_seconds; reserved_seconds; all_beneficiary_driver_seconds; Q; cp_energy | pos_electricity MJ每参考流 |  |
@@ -220,7 +220,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | quality_identity | all inventory rows | 逐个已绑定流核实正式原响应及匹配哈希回执、观察状态、中英名称、流类型、限定信息、属性/单位链及载体状态。未绑定服务、套装和废物身份仍未经核实；数据集完整前须取得逐行绑定以及实际完整BOM、数量及供应/处理边界。通用数量属性不代表服务身份。 | 正式响应及回执；供应商BOM；来源/去向范围 |
 | quality_pool | all processes | 保留原记录、实际事件日期及全部后续替换版本；记录不确定度、排除及结账延迟。每个Q须有可审计的不同最终有效ID集合；每个池和来源分子均核对，含Q=0。本PCR不提供损失率、包装质量、分配因子、寿命或合规阈值数值。 | 事件/库存核对；版本日志；不确定度表 |
@@ -228,7 +228,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | validate_reference | retail_service | 要求完全相同SKU/套装版本及厂封状态、Q的最终有效原ID集合、日期/期限和供应商被动无电池配置证据。参考显示须与retail_service选定名称相等；其身份是服务，不是望远镜制造。 | nikon-p3-spec |
 | validate_responsibility | all processes | 要求商品及待运废物平衡、接续接收方签署、守恒的原来源S/F/O/T、原F投入及一次原入店运输。外部保留的未验收商品不构成已验收服务，也不是自动零售商废物。后续验收撤销即使无退货也更正原分子及Q。毛客户交付不得再扣已包含的未验收。 |  |
@@ -250,7 +250,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc3-62152 | official_guidance | UNSD CPC Version 3.0, code62152 explanatory note. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62152 | 分类包含482及483组；本范围仅选择483组子集。 |
 | nikon-p3-spec | handbook | Nikon, PROSTAFF P3 8x42/10x42 official specification. https://imaging.nikon.com/sport-optics/lineup/binoculars/prostaff/prostaff_p3_x42/index.html | 实际8×42屋脊棱镜中央调焦型号锚定及封存氮气区别；不推定完整套装质量、BOM、无电池证据、零售因子或处理能力。 |

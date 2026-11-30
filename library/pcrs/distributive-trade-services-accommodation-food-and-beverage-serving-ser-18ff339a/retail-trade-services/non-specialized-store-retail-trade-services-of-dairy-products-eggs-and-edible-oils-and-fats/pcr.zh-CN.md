@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 提供规定的店内零售服务，保持瓶体完整、可追溯及供应商声明的储存条件 |
-| How much | 通过该服务最终合格接收的净油含量1 kg，Q > 0 |
-| How well | SKU/批次正确、密封瓶完整、身份/日期标签可读，并有遵守当前供应商储存说明的记录且顾客合格接收；单纯折扣或退款不改变实物状态或Q |
-| How long or cycle | 预先声明的同一配置完整报告池，自收货至交付/退回/去向解决；保留实际停留及失败/闲置/关闭时段；迟到事件重开原池 |
+| 参考对象 | 提供规定的店内零售服务，保持瓶体完整、可追溯及供应商声明的储存条件 |
+| 数量要求 | 通过该服务最终合格接收的净油含量1 kg，Q > 0 |
+| 性能要求 | SKU/批次正确、密封瓶完整、身份/日期标签可读，并有遵守当前供应商储存说明的记录且顾客合格接收；单纯折扣或退款不改变实物状态或Q |
+| 使用寿命或周期 | 预先声明的同一配置完整报告池，自收货至交付/退回/去向解决；保留实际停留及失败/闲置/关闭时段；迟到事件重开原池 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -48,7 +48,7 @@ sync_with: pcr.en-US.md
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | net_service_mass | retail_service; failed_oil_background | 质量 | kg | 用calc_oil_mass和cp_events测净油并排除全部包装；保持服务/参考流与交易油品分离。 |
 | electric_energy | store_electricity | 净热值, 低位热值 | MJ | 因果归属后按3.6将kWh换为MJ；参考质量规则不适用于此电力分子。 |
@@ -70,7 +70,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 成功商品背景由下游产品建模者合计一次；失败背景行覆盖同一收货门，包括初级包装及入店运输。电力、资本、维护、终端和废物供应方均需明确互斥边界 |
 | disclosure | 披露仅服务边界及下游组装方程、Q与实物总账、不成功外部留存、未解决去向/身份、全部供应方覆盖和门店限制；不暗示油品足迹或完整标准符合性 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope_gate | retail | 仅适用于到店购买的非专门化门店：人力搬运、自然通风、市电照明/POS，且无暖通空调、冷库、电梯、备用发电机或收货后的零售商运输。每项不存在须有带日期设备/路线调查。其他实际设备或交换必须先加入具名原子卡、采集协议及双语投影后才能完整；未知不等于不存在。 | jrc-retail-2013; un-cpc62122 |
@@ -764,7 +764,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | subdivide | retail; cleaning | 先直接计量及事件归属，再共享分配。剩余共享池L_k按L_k*d_ik/sum_i(d_ik)分配至每一实际受益方，包括其他商品。存储/照明空间采用实测占用货架体积小时，POS采用观察的结账任务秒数，清洁采用清洁面积事件暴露，并先记录因果关联。关闭/闲置剩余量分配给同一预先声明的受益方，不能只给成功销售。零驱动时段保留暂记余额，并用预先记录的容量时间暴露覆盖全部受益方；驱动未知则不能完成。核对全部实测上级池；仅在上级确实包含子表负荷时扣子表，独立互斥电表不得再扣。 | ghg-product-2011 |
 | asset_life | assets | 对台账版本v的资产a，预期全寿命暴露E_av包含全部受益方已发生实际暴露及剩余预测暴露。当前受益方份额f_aiv=e_aiv/E_av；建筑采用占用面积小时、货架采用货架体积小时、POS采用任务秒数。推车暴露为source_task_ID关联的载货搬运分钟加实际空车返位/定位分钟，已声明闲置/保留容量责任作为可归属分钟保留。共享空车移动按有记录的任务责任归属，跨全部受益方核对每一观测分钟；零载荷绝不抹去实际移动。过去实际及剩余预测暴露采用同一责任规则。购置数量N_a*f_aiv是完整资产数量份额。寿命/暴露修订时，以新分母重算应有累计份额，记调整量delta=应有累计份额减全部已记份额；替换旧分配，不重新开始制造。跨时段/所有者保持累计份额<=1，退役时归属实测最终剩余份额。终端服务数量只乘最终全寿命责任份额g_ai一次，不得用g_ai*f_ai。 | ghg-product-2011 |
@@ -789,7 +789,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_oil_mass | retail_service | 各同质批次用net_oil=gross_package-matched_empty_package_tare，或互斥体积模式net_oil=measured_fill_L*rho_oil(T)，密度单位kg/L。标称1000 mL和粗油密度表不能代替测量。瓶/盖/倒油嘴/标签不计净油。 | gross_package; matched_empty_package_tare; measured_fill_L; rho_oil(T); cp_events | 每唯一瓶/事件净油kg | spack-refined-oil; spack-packaging |
 | calc_acceptance | retail_service | Q=撤销/再次接收后最终合格接收的唯一净油质量之和。实物总交付H和退回R另记；仅撤销合格状态才将该瓶从Q移除。同一来源退回后转售质量在最终状态最多贡献一次。 | net_oil; event_ID; qualification_state; reversal_link; cp_events | Q kg最终合格服务吞吐量 | ghg-product-2011 |
@@ -806,7 +806,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | all inventory rows | 每个具体未绑流须经官方直读证明双语名、状态/类型、限定信息和属性/单位/介质适合后才能绑定；参考服务不得借用油品商品UUID。已绑电力身份不代表供应组合或供应方。 | 官方原件/完整性记录、逐行适用性及供应方/数量证据 |
 | q_mass | retail_service; failed_oil_background; external_retention; supplier_return; donated_oil; discarded_bottle; decanted_oil; broken_glass; cleaning_effluent; oily_pad_waste | 分别核对净油、毛包装及全部载体油份额；保留测量不确定度并调查残差，不强行归零。规定的标称瓶规格默认不能提供质量/密度。 | 校准秤/表；批次密度/皮重；事件库存及载体平衡 |
@@ -817,7 +817,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | v_service | retail_service | 要求一个服务参考流，基准为最终合格净油吞吐量1 kg并关联retail_service。拒绝商品UUID替代、毛瓶分母、标称体积密度假定、转售重复及纯财务Q调整。 | ghg-product-2011 |
 | v_ledgers | retail; residual; cleaning | 要求独立实物总库存闭合与最终合格台账、唯一油谱系、互斥终端载体及同门点含入店运输的背景责任者。外部失败留存/供应商退回须有接收人/状态及持续责任。去向未解决表示不完整，不自动成废物或零负担。 | ghg-product-2011 |
@@ -842,7 +842,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62122 | official_guidance | UNSD，CPC 3.0，子类62122解释注释：https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62122 | 分类包含植物油及多个其他组别；仅为较窄范围，不可等价为原奶/鲜壳蛋 |
 | spack-refined-oil | literature | Spack BV，Refined Sunflower Oil，制造商产品资料与储存建议，2026-10-27快照：https://www.spack.nl/en/our-products/sunflower-oil/refined-sunflower-oil/ | 植物/精炼产品、单一油配料、零售供应、阴凉/干燥/避光储存可行性；不用于密度、灌装质量、清单因子或安全认证 |

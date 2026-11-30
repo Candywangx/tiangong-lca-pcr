@@ -29,10 +29,10 @@ translation_status: aligned
 
 | 字段 | 值 |
 | --- | --- |
-| What | 以客户最终有效验收指定完整原包装商品为终点的柜台零售服务。 |
-| How much | 一件最终有效原包装商品的服务；Q为预先固定的同构源池中不同原包装ID的数量。 |
-| How well | 证实SKU/EAN、完整工具和包装配置、干燥未改动状态及客户验收；目录剪切能力不构成安全使用或验收测试阈值。 |
-| How long or cycle | 从收货门到最终柜台验收及关联退货/去向闭合；迟到事件按实际日期替换原源池版本。 |
+| 参考对象 | 以客户最终有效验收指定完整原包装商品为终点的柜台零售服务。 |
+| 数量要求 | 一件最终有效原包装商品的服务；Q为预先固定的同构源池中不同原包装ID的数量。 |
+| 性能要求 | 证实SKU/EAN、完整工具和包装配置、干燥未改动状态及客户验收；目录剪切能力不构成安全使用或验收测试阈值。 |
+| 使用寿命或周期 | 从收货门到最终柜台验收及关联退货/去向闭合；迟到事件按实际日期替换原源池版本。 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -232,7 +232,7 @@ sum dispatch_net_kg/Q；terminal_carriers；cp_terminal。含完整工具和实�
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | final_service | retail_service | Q为闭合时final_valid_acceptance成立的不同original_id数；retail_service=1 Item(s)。对最终有效集合版本化；过滤后不得再减撤销数。 | original_id; final_valid_acceptance; closure_date; pool_version; cp_goods | Q; retail_service | ghg-product-2011 |
 | failed_background | failed_original | n_failed=N_F/Q；B_F=sum_s(F_s*V_s)；failed_original将各实际同构完整源供应向量承接一次。供应向量不同时按源分开同一同构包装身份的交换实例；不得用标量数量替代未知向量组成。S背景仅属于下游GOODS；T保留具名继续责任；O阻止闭合。 | N_F; Q; F_s; V_s; S_s; T_s; O_s; cp_goods | n_failed; B_F | ghg-product-2011 |
@@ -243,7 +243,7 @@ sum dispatch_net_kg/Q；terminal_carriers；cp_terminal。含完整工具和实�
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_binding | all inventory rows | 要求确切类型、完整对象/状态、属性/单位及路线绑定；仅身份不提供LCI或实际数量。未绑定卡在直读证据和匹配供应/处理协议完成前保持待解决。 | 官方直读receipt；供应商/接收方签字规格；协议记录 |
 | q_temporal | all inventory rows | 保留原源ID、日期、分母集合和修订历史。未观测期间、负差额、未知模块或零产出源池不得默默删除或钳制为零。 | 完整签字库存/源守恒及修订 |
@@ -276,7 +276,7 @@ sum dispatch_net_kg/Q；terminal_carriers；cp_terminal。含完整工具和实�
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc3-62165 | official_guidance | UNSD CPC 3.0 explanatory note62165; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62165 ; retrieved2026-10-29 | 手工具及机床类别边界；较窄映射推断，不提供清单因子。 |
 | bahco-pliers-catalogue | handbook | BAHCO Plier Catalogue, PLIERS-ENG-20; https://media.bahco.com/media/media-download/catalogue/Bahco%20Plier%20Catalogue_UK.pdf ; pp.7-8 and14; retrieved2026-10-29 | 真实2101G-180型号/EAN、180mm、黑色表面、完整手工具及ERGO背景。名义230g不用于现场质量；实际批次/BOM/包装及LCI需供应商证据。 |

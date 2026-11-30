@@ -27,7 +27,7 @@ Partial incremental in-store retail service for individual tempered opal-glass d
 
 | Field | Value |
 | --- | --- |
-| What | Partial incremental physical-store retail service for one individual individual tempered opal-glass dinner plate |
+| What | Partial incremental physical-store retail service for one individual tempered opal-glass dinner plate |
 | How much | One distinct original plate with final-valid acceptance |
 | How well | Specified SKU intact without scratches/chips; no implied food-safety certification |
 | How long or cycle | Prospective pool interval and final cutoff with lifetime/source late corrections disclosed |
@@ -36,7 +36,7 @@ Partial incremental in-store retail service for individual tempered opal-glass d
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Partial incremental physical-store retail service for one individual individual tempered opal-glass dinner plate |
+| Reference product flow | Partial incremental physical-store retail service for one individual tempered opal-glass dinner plate |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | Reference unit | Item(s) |
@@ -124,11 +124,11 @@ One exact supplier contract service comprising the original complete plate, atta
 
 ##### Product flows
 
-###### Partial incremental physical-store retail service for one individual individual tempered opal-glass dinner plate (`accepted_service`)
+###### Partial incremental physical-store retail service for one individual tempered opal-glass dinner plate (`accepted_service`)
 
 One finally valid retail acceptance service for one original specified intact plate. This service flow is distinct from glass-plate manufacturing; its UUID remains unbound.
 
-- Selected flow: Partial incremental physical-store retail service for one individual individual tempered opal-glass dinner plate
+- Selected flow: Partial incremental physical-store retail service for one individual tempered opal-glass dinner plate
 - Flow property / unit: Number of items / Item(s)
 - Amount rule: 1 Item(s)
 - Value mode: Calculated value (`calculated_value`)

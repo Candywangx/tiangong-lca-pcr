@@ -20,7 +20,7 @@ This candidate method covers one homogeneous SKU: a new complete articulated E27
 | covered_products | Complete articulated E27 desk clamp work lamps without bulbs, in intact original retail packs. Verify the actual arm, shade, clamp, springs, socket, switch, cable and plug BOM per configuration. |
 | excluded_products | Products outside the declared lamp family, loose lamps/bulbs, detached replacement parts, refurbished/open-box sales, installation, home delivery and consumer operation. Old-product takeback requires a separate completion extension. |
 | representative_product | In-store retail services for complete articulated E27 desk work lamps supplied without a bulb; actual supplier, SKU/configuration, lot and complete original BOM verified separately for each homogeneous stratum. |
-| production_route | Ambient receiving and shelving; visual sealed-pack check; separate bench E27 clamp work lamp lamp with SOLHETTA805.914.47 clear E27 LED470lm2700K2.2W demonstrator; walk-in payment and handover; final return-status reconciliation. This clear bulb is not the page recommended opal bulb. Actual socket/rating compatibility must be verified. |
+| production_route | Ambient receiving and shelving; visual sealed-pack check; separate bench articulated E27 clamp work lamp without bulb, fitted with an actual compatible clear E27 LED demonstration bulb (470 lm, 2700 K); walk-in payment/handover and final return-status reconciliation. Verify actual socket/rating compatibility and each supplier/model complete BOM; catalogue models and wattages are examples only. |
 | market_state | New complete original SKU with documented original receiving configuration and packaging BOM; ambient dry storage. Stock later opened/damaged is tracked as a failure/return state and cannot silently become sealed accepted service. |
 
 ## 3. Reference Flow
@@ -40,7 +40,7 @@ This candidate method covers one homogeneous SKU: a new complete articulated E27
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | Reference unit | Item(s) |
-| Required qualifiers | store and country; SKU white and supplier revision; complete lamp and original packaging BOM; original item IDs and receiving-gate background IDs; ambient walk-in route; pool horizon and acceptance cutoff; final-valid Q and correction version; bench lamp and clear bulb805.914.47 identity and compatibility; meter containment and all-beneficiary allocation; partial boundary and completion module versions; failed retained goods recipient and background responsibility; provider and terminal-treatment boundaries |
+| Required qualifiers | store and country; SKU white and supplier revision; complete lamp and original packaging BOM; original item IDs and receiving-gate background IDs; ambient walk-in route; pool horizon and acceptance cutoff; final-valid Q and correction version; bench lamp and actual compatible clear E27 LED demonstration bulb (470 lm, 2700 K), model and complete BOM; meter containment and all-beneficiary allocation; partial boundary and completion module versions; failed retained goods recipient and background responsibility; provider and terminal-treatment boundaries |
 
 All required qualifiers must be present in dataset metadata or equivalent data fields. Missing qualifiers block completeness.
 
@@ -82,7 +82,7 @@ All required qualifiers must be present in dataset metadata or equivalent data f
 | process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
 | sale | Custody and accepted retail handover | required | Specified sealed-pack route; all stock and acceptance events retained. | foreground retail service | per reference flow |
-| bench | Demonstration bench | required | Separate owned E27 clamp work lamp lamp and clear SOLHETTA805.914.47 bulb; includes actual tests and standby. | foreground retail service | per reference flow |
+| bench | Demonstration bench | required | Separate owned articulated E27 clamp work lamp and actual compatible clear E27 LED demonstration bulb (470 lm, 2700 K), each with model-specific complete BOM/source; includes actual tests and standby. | foreground retail service | per reference flow |
 | failure | Failed merchandise and residual dispatch | conditional | True if irrevocable failures, supplier/external transfers or discarded original cartons occur; false needs complete custody and dispatch evidence; unknown blocks completeness. | foreground retail service | per reference flow |
 | retirement | Demonstration asset retirement | conditional | True upon actual asset retirement; false requires asset-stock ledger; unknown blocks completeness. | foreground retail service | per reference flow |
 
@@ -155,11 +155,11 @@ Lifetime-attributed acquisition of the actual demonstrator, including full actua
 - Collection protocol: `cp_assets`
 - Sources: `ikea-tertial-70355455`; `ghg-product-standard-2011`
 
-###### Complete SOLHETTA805.914.47 clear E27 LED bulb470lm2700K (`demo_bulb_input`)
+###### Complete clear E27 LED demonstration bulb, 470 lm, 2700 K (`demo_bulb_input`)
 
-Whole actual demo bulb includes driver, base, envelope and actual full BOM, not glass alone. It is not sold merchandise or another bulb model.
+Whole actual demo bulb includes driver, base, envelope and actual full BOM, not glass alone. It is a supporting asset, not sold merchandise. This card admits actual manufacturers/models meeting the stated clear E27 LED/470 lm/2700 K specification, with independent complete supplier/model/BOM source strata; never reuse one model vector for another. A different technical specification requires its own concrete reviewed atomic card. The cited catalogue article is an illustrative specification source, not exclusive eligibility or a complete bulb inventory.
 
-- Selected flow: Complete SOLHETTA805.914.47 clear E27 LED bulb470lm2700K
+- Selected flow: Complete clear E27 LED demonstration bulb, 470 lm, 2700 K
 - Flow property / unit: Number of items / Item(s)
 - Amount rule: Sum_a f_ap/Q for actual bulb assets; cp_assets. No rated-hour replacement default.
 - Value mode: `calculated_value`
@@ -336,11 +336,11 @@ Whole actual retired demo device excluding removed bulb. Except for the separate
 - Collection protocol: `cp_retirement`
 - Sources: `ikea-tertial-70355455`; `ghg-product-standard-2011`
 
-###### Retired complete SOLHETTA805.914.47 clear E27 LED bulb (`demo_bulb_waste`)
+###### Retired complete clear E27 LED demonstration bulb, 470 lm, 2700 K (`demo_bulb_waste`)
 
 One actual whole removed bulb including base and driver, not glass-only waste; no lamp carrier includes it. Broken bulb fragments require a separate state-specific card and weighed whole contained carrier.
 
-- Selected flow: Retired complete SOLHETTA805.914.47 clear E27 LED bulb
+- Selected flow: Retired complete clear E27 LED demonstration bulb, 470 lm, 2700 K
 - Flow property / unit: Mass / kg
 - Amount rule: Sum_a W_bulb,a*f_ap(final)/Q; cp_retirement. No duplicate supplier-contained disposal output.
 - Value mode: `calculated_value`
@@ -411,7 +411,7 @@ One actual whole removed bulb including base and driver, not glass-only waste; n
 | downstream_use | secondary_dataset; background_dataset |
 | allowed_use | Same SKU/configuration and declared route with actual data and compatible completed modules. |
 | excluded_use | Whole CPC leaf, bulb manufacture, illumination service, consumer operation, products outside the declared family, or uncompleted comparative total. |
-| required_metadata | store and country; SKU white and supplier revision; complete lamp and original packaging BOM; original item IDs and receiving-gate background IDs; ambient walk-in route; pool horizon and acceptance cutoff; final-valid Q and correction version; bench lamp and clear bulb805.914.47 identity and compatibility; meter containment and all-beneficiary allocation; partial boundary and completion module versions; failed retained goods recipient and background responsibility; provider and terminal-treatment boundaries |
+| required_metadata | store and country; SKU white and supplier revision; complete lamp and original packaging BOM; original item IDs and receiving-gate background IDs; ambient walk-in route; pool horizon and acceptance cutoff; final-valid Q and correction version; bench lamp and actual compatible clear E27 LED demonstration bulb (470 lm, 2700 K), model and complete BOM; meter containment and all-beneficiary allocation; partial boundary and completion module versions; failed retained goods recipient and background responsibility; provider and terminal-treatment boundaries |
 | required_quality_disclosure | Candidate method, partial boundary, identity/BOM/provider/range gaps, uncertainty, late-return/lifetime replacements and all module versions. |
 | update_trigger | Changed SKU, supplier revision/BOM, route/bench bulb, meters, providers, acceptance status, asset life or completion scope. |
 
@@ -422,6 +422,6 @@ The retained manufacturer and retailer sources document examples of this product
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
 | ikea-tertial-70355455 | official_guidance | IKEA, TERTIAL work lamp white703.554.55, product details/materials/measurements, https://www.ikea.com/nl/en/p/tertial-work-lamp-white-70355455/ ; retrieved2026-10-28. | Exact representative luminaire and bulb exclusion; qualitative component/specification evidence only. Not complete BOM or measured net mass, shop tests, life or inventory. |
-| ikea-solhetta-80591447 | official_guidance | IKEA, SOLHETTA E27 LED470 lumen2700K805.914.47 clear, https://www.ikea.gr/en/products/solhetta-led-bulb-e27-470-lumen-2700-k/80591447/ ; retrieved2026-10-28. | Real separate clear demonstration bulb specification;2.2W and advertised25000h are not shop measurements or default lifetime. Glass material entry is not complete bulb BOM. |
+| ikea-solhetta-80591447 | official_guidance | IKEA, SOLHETTA E27 LED470 lumen2700K805.914.47 clear, https://www.ikea.gr/en/products/solhetta-led-bulb-e27-470-lumen-2700-k/80591447/ ; retrieved2026-10-28. | Illustrative separate clear demonstration-bulb specification; actual model/BOM must be independently verified;2.2W and advertised25000h are not shop measurements or default lifetime. Glass material entry is not complete bulb BOM. |
 | ghg-product-standard-2011 | standard | WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard2011, chapters6,7,9, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf ; consulted2026-10-28. | Unit of analysis, explicit boundary and subdivision/physical-allocation concepts; PCR equations, added asset scope and foreground protocols are declared method design, not source-prescribed numerical factors or full conformity. |
 | jrc-retail-bemp-2013 | official_guidance | European Commission JRC, Best Environmental Management Practice in the Retail Trade Sector, EUR25998EN2013, executive input-output scheme and lighting section2.1.6.7, https://susproc.jrc.ec.europa.eu/activities/emas/documents/RetailTradeSector.pdf ; consulted2026-10-28. | Retail utilities, lighting, packaging, transport and waste relevance; no percentage, performance benchmark or generic default amount adopted. |

@@ -33,10 +33,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 指定原厂文件柜包装的自提零售服务 |
-| How much | 一项不同原始包装的最终有效服务 |
-| How well | 同一真实原厂已组装办公文件柜配置及完整原厂内容物/包装验收；不声明安装 |
-| How long or cycle | 一个事先声明池期间；晚事件更正原始池/版本 |
+| 参考对象 | 指定原厂文件柜包装的自提零售服务 |
+| 数量要求 | 一项不同原始包装的最终有效服务 |
+| 性能要求 | 同一真实原厂已组装办公文件柜配置及完整原厂内容物/包装验收；不声明安装 |
+| 使用寿命或周期 | 一个事先声明池期间；晚事件更正原始池/版本 |
 | reference_flow_link | service |
 
 | 字段 | 值 |
@@ -242,7 +242,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_goods | failed_pack; service; goods_handover; supplier_return; transfer_out; external_failure | Q=count(distinct final_valid_original_ids)；N_F=sum(F_o)；N_customer=initially_accepted_physical_handover_count；N_supplier=supplier_handoff_count；N_transfer=transfer_handoff_count；N_external=never_accepted_physical_handover_count；gross_customer_handover_count=initially_accepted_physical_handover_count+never_accepted_physical_handover_count，事件ID互斥。商品专用平衡：opening_goods_count+receipt_count+physical_customer_return_count-gross_customer_handover_count-supplier_handoff_count-transfer_handoff_count-condemnation_count-confirmed_missing_goods_count-closing_goods_count=signed_goods_residual。仅撤销状态不增加移动。b_source来源守恒独立；service=1 Item(s)，其余卡的原始N仅除Q一次。 | final_valid_original_ids; revoked_original_ids; never_accepted_handover_ids; financial_only_adjustment_ids; F_o; S_o; T_o; O_o; opening_goods_count; receipt_count; physical_customer_return_count; gross_customer_handover_count; initially_accepted_physical_handover_count; never_accepted_physical_handover_count; externally_retained_unaccepted_original_ids; supplier_handoff_count; transfer_handoff_count; condemnation_count; confirmed_missing_goods_count; closing_goods_count; signed_goods_residual; N_external; Q | 原始数量N_F、Q、N_customer、N_supplier、N_transfer、N_external及有符号商品差额signed_goods_residual |  |
 | c_energy | operating_ac | 按a_energy，n_j=measured_kWh_j*driver_pool_j/sum_all_beneficiary_drivers_j；AC_MJ=3.6*sum(n_j)；最终量=AC_MJ/Q。 | measured_kWh_j; driver_pool_j; sum_all_beneficiary_drivers_j; n_j; AC_MJ; Q; cp_energy | AC_MJ/Q |  |
@@ -252,7 +252,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_scope | all inventory rows | 要求真实分店渠道、批次/配置/物料清单及全路线存在/不存在门槛；网站或本部分核心均不证明完整。 | 签署分店/库存/收货及cp_support范围审计。 |
 | q_lineage | all inventory rows | 保留原始事件/来源身份、同单位分配总量、每次历史资产替换及服务商组分重叠证据。有符号差额须调查，不钳为零或自动给环境信用。 | cp_goods；cp_energy；cp_waste；cp_support签署版本台账。 |
@@ -282,7 +282,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Use |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc-62183 | official_guidance | UNSD CPC3.0 62183, 分类说明; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62183 ; 取用日期2026-10-30 | 仅分类范围，不是方法批准 |
 | hon-pricer | handbook | HON 2026 Workspaces Pricer, 印刷页699–700 / PDF页738–739; https://res.cloudinary.com/hni-corporation/image/upload/v1693390891/HON/Marketing%20Resources/hon.com/Files/HON-Workspaces-Pricer.pdf ; 取用日期2026-10-30 | 仅H314尺寸、锁/涂装选项和列出随附部件；不提供供应清单背景/实批物料清单或现场量 |

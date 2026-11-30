@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 一件单件钢化乳白玻璃餐盘的实体店零售部分增量服务 |
-| How much | 一件具有最终有效验收的不同原盘 |
-| How well | 规定SKU完整且无划痕/缺口；不隐含食品安全认证 |
-| How long or cycle | 事先声明池期间及最终截止，并披露寿命/来源后续更正 |
+| 参考对象 | 一件单件钢化乳白玻璃餐盘的实体店零售部分增量服务 |
+| 数量要求 | 一件具有最终有效验收的不同原盘 |
+| 性能要求 | 规定SKU完整且无划痕/缺口；不隐含食品安全认证 |
+| 使用寿命或周期 | 事先声明池期间及最终截止，并披露寿命/来源后续更正 |
 | reference_flow_link | accepted_service |
 
 | 字段 | 值 |
@@ -44,7 +44,7 @@ sync_with: pcr.en-US.md
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | service_count | accepted_service; supplier_return; external_unaccepted; failed_supply | 物品数量 | Item(s) | 一个服务为一个原盘验收；实物交接事件与供应来源当量为不同件数账本；没有实际盘ID不得换算包装/套件数。 |
 | electricity_energy | electricity | 净热值, 低位热值 | MJ | 采用实际kWh*3.6；不以额定功率或标称盘质量代替用电。 |
@@ -63,7 +63,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 精确已验证整件供应或互斥组件加运输来源；失败F纳入，验收S留待补齐 |
 | disclosure | 仅部分增量零售；全部必要支持及验收生产排除明确保留 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | route | retail | 仅适用于事先固定的门店/SKU/供应商配置及池期间：收货、无加热的常温陈列与人工搬运、有人值守结账、顾客自提及实际废物交接。本路线不允许门店洗盘、食品演示、维修、零售商新增包装、纸质小票或配送。以收货观察、POS配置、作业规程与计量图证明存在或不存在；路线改变或未知时，须增加具名原子流卡、协议及双语规则后方可使用；供应商运输包装仍纳入。 资格还要求门店/建筑服务有文件证明无热调节、燃烧、制冷剂设备或外购供热/供冷，物流为有证据的非热调节电动道路运输。排除系统存在或未知即不适用此固定PCR路线，不能设零。 |  |
@@ -237,7 +237,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | pool | retail | 观察前声明同配置池，包含闲置、闭店、失败与零销售期间。整池Q=0时保留所有原始分子并标为不可归一；仅可并入事先声明的后续兼容池，或保持未归一披露。不得删除失败时段或只选成功交易。延迟退货/验收/来源修订须替换原池Q、每项受影响分子和去向版本；使用更正账本，不得又向新队列收费。 |  |
 | electricity_allocation | electricity | 优先采用独立直接计量。共享总表时按不重叠表/时段ID区分实测的收银活动、陈列照明和闲置分量，并与总MJ核对。收银活动按包括失败尝试的实际服务秒数；陈列按所有货物占用货架面积*h；闲置按所有受益者保留货架面积*h分配。各分量使用自己的同单位驱动，不能把秒与m2*h相加。驱动总量为零/未知时，将完整分量池结转至事先声明的兼容时段或判定归属失败；不能消失。仅在子表位于父表范围内时扣减；独立电表不得重复扣减。 |  |
@@ -259,7 +259,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | service_calc | accepted_service | Q = 截止时final_valid_acceptance=true的不同original_plate_id数量；Q>0时服务量=Q/Q=1。毛保管及撤销次数仅核查，不从最终有效ID数再次扣除。 | original_plate_id; acceptance_version; final_valid_acceptance; cutoff; gross_handover_event_id; revocation_event_id | Q及单服务输出 |  |
 | electricity_calc | electricity | E_MJ = 3.6*E_kWh；E_target = E_direct + sum_c(E_component_c*d_target_c/sum_b(d_bc))；归一量=E_target/Q。分量表与直接表互斥。原始量→归属量→归一量仅一次。 | E_kWh; meter_id; parent_boundary; E_direct; E_component_c; component_interval_id; d_target_c; d_bc; driver_unit_c; Q | 每服务MJ |  |
@@ -271,7 +271,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity_quality | retail | 记录实际制造商/SKU/批次及供应的完整盘/标签/涂层/包装BOM；供应证据须区分钢化乳白玻璃与陶瓷。不推断纯二氧化硅或未定义套装。OEM页面仅支持身份/护理，不支持场址数量、完整制造清单或包装皮重。 | 收货照片；供应商规格；实际配置比对 |
 | measure_quality | retail; waste | 保留校准表/秤ID、不确定性、分辨率、时间戳及皮重记录，核查整个期间及库存闭合。未知不是零；调查有符号差异。每流均有原始总量、归属分子及一次Q归一。 | 校准记录；联单；计量图；核对 |
@@ -280,7 +280,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | scope_check | retail | 拒绝SKU/单件/材质/无热调节门店/电动非热调节物流路线之外适用。热调节、燃烧、制冷剂系统或外购供热/供冷存在或未知即不符合此固定路线，不是推迟选择的可选燃料/物质。其他包装、清洗、小票打印或新增袋未知时为阻断范围缺口；应用改变的路线前须另作受审支持扩展。 |  |
 | quantity_check | retail | 归一要求Q>0及最终有效原ID精确审计；分别核对商品毛保管、待运废物及来源责任。确认无退货的验收撤销移除服务但不虚构实物事件。 |  |
@@ -304,7 +304,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | unsd-cpc-62145 | official_guidance | UNSD CPC Version 3.0 subclass62145 explanatory note; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62145 | 分类背景：家用塑料/玻璃/陶瓷/金属货物；不声称覆盖整个叶节点 |
 | ikea-oftast-30258913 | standard | IKEA OFTAST plate white25cm article30258913 manufacturer specification; https://www.ikea.com/se/en/p/oftast-plate-white-30258913/ | 具体单盘材质/尺寸身份及损伤/护理区分；不是前景实测质量、量值、完整BOM或生命周期因子 |

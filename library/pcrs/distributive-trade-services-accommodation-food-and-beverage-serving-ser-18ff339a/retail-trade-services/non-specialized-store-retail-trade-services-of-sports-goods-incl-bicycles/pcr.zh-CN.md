@@ -28,10 +28,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 提供指定未使用完整一对，并在柜台交付取得合格最终验收 |
-| How much | 一个最终验收有效的唯一原始成对商品；两只哑铃合计构成一次服务 |
-| How well | 两只符合 SKU 且完整；检查包覆和手柄状态；连接验收身份与实物交接 |
-| How long or cycle | 一个预先声明的同配置商店池及更正窗口；全部后续更正保留原池和版本 |
+| 参考对象 | 提供指定未使用完整一对，并在柜台交付取得合格最终验收 |
+| 数量要求 | 一个最终验收有效的唯一原始成对商品；两只哑铃合计构成一次服务 |
+| 性能要求 | 两只符合 SKU 且完整；检查包覆和手柄状态；连接验收身份与实物交接 |
+| 使用寿命或周期 | 一个预先声明的同配置商店池及更正窗口；全部后续更正保留原池和版本 |
 | reference_flow_link | service_output |
 
 | 字段 | 值 |
@@ -45,7 +45,7 @@ sync_with: pcr.en-US.md
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | count_service | service_output; failed_original; customer_pair; supplier_pair; external_damaged | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 一个计数按具体行定义为完整一对或一对服务，不是其中两只；商品及服务账分开。 |
 | electric_units | ac_input | 净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 实测kWh乘3.6=MJ；不推效率或发电因子。 |
@@ -64,7 +64,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 每个 original_id 必须有实际供应商向量，恰好覆盖一个完整成对商品、全部原包装及到门运输一次；不以标称重量代理 |
 | disclosure | 部分核心：点用交流电、F原始背景输入及实测完整成对商品去向。完整服务声明之前须按固定规则补全场址支持、包装去向、清洁、到门后运输和资本 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope_gate | retail; custody | 仅适用单一有据完整成对配置及柜台路线。出现零售加袋、纸凭证、组装、演示、维修、对外销售配送、缺件成对商品、组件脱落或需要尚未表征流的实际配置，须在完整性成立之前修订具体原子卡、对齐协议和双语；未知为阻断，不等于不存在。 | xprt-spec |
@@ -207,7 +207,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | service_pool | service_output | Q为版本日期时原池中 final_valid=1 的不同 original_id 数。撤销验收即便无实物退货也置 final_valid=0；集合只计一次，不再减撤销次数。验收仍有效的纯退款或折扣保留在Q。同一原件重复尝试或再售不再增加Q。后续更正按实际事件日和替换版本重算原池分子、责任、去向和Q，不得在新池重复收费。预先固定的同配置池须保留失败、闲置和零售出日。Q=0不可归一化，仍需报告。 | ghg-product |
 | electric_allocation | ac_input | 优先使用互不重叠的直接线路计量。每个完整活动来源池按全部实际受益方实测任务活动秒分配；闲置固定池的共享照明风扇按预留面积乘对应小时、收银按预留终端小时分配。先分开实测活动、闲置、固定来源分子并核对总和等于父表kWh，不相加不相容驱动。各子池 p，alpha_p=d_target_p/sum_all_beneficiaries(d_b_p)；E_target_kWh=sum_p(E_p_kWh*alpha_p)。闭店、失败、闲置及未用容量仍归运营方，不删除。总驱动为零或未知阻断完成，不能仅摊给成功销售。仅从实际包含子表的父表减子表，不从独立表减。 | ghg-product; jrc-retail |
@@ -228,7 +228,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_core | ac_input; failed_original; service_output; customer_pair; supplier_pair; external_damaged; damaged_pair_waste | Q>0时依次为3.6*E_target_kWh/Q MJ；N_F/Q Item(s)；Q/Q=1 Item(s)；H_intact/Q Item(s)；H_supplier/Q Item(s)；H_damaged/Q Item(s)；W_pair_kg/Q kg。原量是未归一化池总量，归属一次后除Q一次。 | Q; E_target_kWh; N_F; H_intact; H_supplier; H_damaged; W_pair_kg; cp_service; cp_energy; cp_ownership; cp_custody; cp_waste | 每参考流、各行对应单位数量 | ghg-product |
 | calc_custody | customer_pair; supplier_pair; external_damaged; damaged_pair_waste | 商品期末=商品期初+收货+顾客实物退回-H_intact-H_damaged-H_supplier-内部报废转移-商品丢失；待运废物期末=待运废物期初+内部报废转移-实际废物发运-待运废物丢失。两式按原事件ID计完整成对商品。报废转移只减商品，发运只减待运废物。无实物移动的验收撤销不再作库存流出。调查全部残差；次数不替代废物实测kg。 | opening_goods; receipt_ids; physical_return_ids; H_intact; H_damaged; H_supplier; condemnation_ids; dispatch_ids; loss_ids; held_waste_open; closing_goods; held_waste_close; cp_custody; cp_waste | 独立毛商品及待运废物核对；不调整Q | ghg-product |
@@ -242,7 +242,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity_quality | all inventory rows | 具体未绑定身份仅为候选。绑定需官方原始直读UUID、公开状态、准确双语名、产品废物类型、完整成对包装状态及属性单位链；不得以标称质量或泛钢材代理。服务参考身份独立于数量属性，仍未解决。 | 原始响应及匹配完整性凭证；实际供应商背景及边界证据 |
 | measurement_quality | all inventory rows | 记录对象地点时间、完整时间覆盖、校准不确定性、原单位、全部来源受益事件ID及替换版本。未知量或无证据不变零。按测量不确定性调查残差，不虚构通过容差。 | 校准；发票；保管验收责任核对；完整原账 |
@@ -250,7 +250,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | reference_check | service_output | 要求准确原始成对配置、最终有效不同Q>0和一个Item(s)服务。Q=0报告不可归一化。检查全部最终amount.basis.kind=reference_flow及每参考流文本，仅应用各行对应单位。 | ghg-product |
 | reconciliation_check | all inventory rows | 核查来源S/F/O/T守恒、实际F输入背景、独立毛商品及待运废物平衡、互斥顾客状态、后续更正和完整来源ID去重。实物外部失败需接收方状态责任；不从验收失败推废物。 | ghg-product |

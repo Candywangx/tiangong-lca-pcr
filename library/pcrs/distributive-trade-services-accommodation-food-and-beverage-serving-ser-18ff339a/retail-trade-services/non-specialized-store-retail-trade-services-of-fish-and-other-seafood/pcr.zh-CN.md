@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 提供部分增量到店自提零售服务 |
-| How much | 1 kg 已合格接受的沥液净鱼肉对应服务 |
-| How well | 按预先声明的实际包装、物种、切割、完整性、温度历史和接受规范；失败不算服务 |
-| How long or cycle | 从零售收货门至顾客接受自提及原批群退回/去向核对关闭；记录实际时间 |
+| 参考对象 | 提供部分增量到店自提零售服务 |
+| 数量要求 | 1 kg 已合格接受的沥液净鱼肉对应服务 |
+| 性能要求 | 按预先声明的实际包装、物种、切割、完整性、温度历史和接受规范；失败不算服务 |
+| 使用寿命或周期 | 从零售收货门至顾客接受自提及原批群退回/去向核对关闭；记录实际时间 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -66,7 +66,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 最终获接受及仍可继续利用的商品，其生产、供应商消费/外包装及至相同零售收货门的入境运输均排除。服务导致不可恢复的鱼损失和未接受外部留存以该门 B 衔接。所有 F 保留顾客/供货方继续责任和最终去向；未解决 F 暂计 B 并阻止最终完整。仅凭有证据的责任重分配释放暂计，不得消失。不得自动抵扣避免生产。 |
 | disclosure | 本数据集是部分增量柜体服务。声称完整零售服务前，须以同一批群/D 接入实测公共建筑壳体与装修、建筑维护和终端、房间HVAC、普通照明、柜外货架、收银设备及用电、手推车/托盘搬运、共享厕所与清洁、员工/行政设备和顾客购物袋终端模块。范围矩阵须将制造/安装、运行、维护、终端和运输各分配给唯一模块；仅从确实包含柜分表的上级表中减去柜电量。缺失接入即不完整，绝非零。 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | scope_gate | retail_service | 仅非专门店到店自提服务：供应商普通空气密封包装、生鲜冷藏、从未冻结、去皮去骨 Salmo salar 鱼片。建池前记录养殖/野生来源、物种、切割、包装配方、沥除游离液体净质量方法及接受标准。排除整鱼、活体、软体动物、冷冻/解冻、熟制、熏制、盐渍、真空/MAP、切片、再包装和配送路线。 | fao-fish-2013 |
@@ -405,7 +405,7 @@ sync_with: pcr.en-US.md
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | same_configuration_pool | retail_service | 预先声明场址/柜/物种/切割/包装配置和观察期；包含失败、关闭、空闲及零销售批群。按原商品ID保留跨期库存和迟到退货。Q 为成功接受的净鱼肉；实物退回或后来失格的量从原 Q 撤销，亦修订原分子/去向。仅退款/折价不改变实物库存或 Q。重复处理/转售并非此前已计质量的新净服务，除非先撤销原接受。整池 Q 为零须保留为不可归一化并进入预定同配置池，不得删除。 | ghg-product-2011 |
 | causal_allocation | all inventory rows | 优先互斥直接计量和事件细分。共享制冷按所有受益者实测占用货架体积小时并辅以负荷/温度证据分配；空闲期按预先声明预留容量小时分配，保留损失及失败。全部受益者份额须和为一并与各实测池对账。驱动缺失或无依据即分配未解决。分配一次后再除 D；收入及默认等分不能替代。 | ghg-product-2011 |
@@ -428,7 +428,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_service | retail_service; external_failed_goods | D = sum(Q_original-Q_reversed)；F 为未获合格接受而外部留存的终点沥液净鱼肉。完整消费包毛质量台账闭合：期初+收货+R_phys = 期末+H_gross+S+consumer_pack_sourced_removed_mass。H_gross、R_phys及S包含实际交出/退回/转交的全部原鱼肉、游离液体、吸水垫和包装。末项含完整废弃包的全量Z，加上实际样品、分离/泄漏液体及其他出流中仅源自这些原消费包的实测逐源份额。必须排除J内外购水/清洁剂、增加LDPE袋、外纸箱及其他单独投入物。不得将完整J载体放入该消费包平衡。保留逐源组分矩阵，将每份原包质量仅一次对到实际完整载体和接收者；完整废水/废物交换另保留全载体质量。移除外箱与增加袋另设购入/库存/去向台账。内部转移抵销。未分离滴液随顾客商品实际交付，但不计D，亦不自动归零售废物/损失。追踪calc_background实测收货等价映射；最终归一化前D须为正。 | Q_original; Q_reversed; F; H_gross; R_phys; S; opening; receipts; closing; Z; consumer_pack_sourced_removed_mass; source_component_matrix; cp_goods | D; F; physical_closure | fao-fish-2013 |
 | calc_background | failed_goods_background | 通过匹配收货SKU/供应批样品测原消费包ID i的收货门沥液净鱼肉 R_i。在每个存龄/最终去向层配对测收货等价和终点沥液鱼肉及包内滴液；完整最终获接受包的 k_i = R_i / d_i，成功商品门需求为 k_i*d_i = R_i，而非 d_i。不默认 k_i=1。拆分/泄漏/抽样包通过配对的逐源鱼肉/液体实测及唯一历史求互斥收货鱼肉去向份额 w_is、w_if、w_iopen；鱼肉产生的滴液随其原商品去向，不自动归损失。须有实测映射及传播不确定度；映射缺失阻止完整。B_s = sum(R_i*w_is)；B_f = sum(R_i*w_if)；B_open = sum(R_i*w_iopen)。核对未闭时 R_flesh = B_s+B_f+B_open；最终关闭时 B_open=0 且 R_flesh = B_s+B_f。D 为撤销后终点接受沥液鱼肉。成功商品下游衔接必须按 B_s/D kg收货等价鱼肉，带原包装及实际至相同门的入境运输，不得默认1kg；本部分服务排除该成功商品生产。按最终背景责任人分 B_f = B_f_service+B_f_continuing+B_f_provisional：真正服务导致不可恢复损失及分配给服务的未接受F归服务责任；可再利用退供/F保留可追溯延续责任人；未解决F留暂计并阻止最终完整。B = B_f_service+B_f_provisional 为 failed_goods_background 投入分子。收货等价 F_receipt = sum(R_i*w_iF) 是B_f中追踪子集，而实物F/D仍是终点净鱼肉。迟退/转售修订原B_s/B_f、D和责任；不得重复计成功商品生产或删除延续责任。 | R_i; R_flesh; d_i; k_i; w_is; w_if; w_iopen; w_iF; B_s; B_f; B_open; B_f_service; B_f_continuing; B_f_provisional; F_receipt; final_owner; cp_goods; D | B; B_s; B_f; F_receipt | jrc-retail-2013 |
@@ -441,7 +441,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_scope | all inventory rows | 为每个实际交换保留巡查存在/缺席和范围矩阵、互斥供应方阶段及明确下游补齐模块；拒绝整个分类覆盖声称。 | 有日期巡查、供应方范围、路线/包装照片和接入清单 |
 | q_records | all inventory rows | 保留原时间戳、ID、原单位、校准、取样计划和缺失数据不确定度；无默认、暗示零或编造阈值。保留全部零驱动间隔和预定批群池。 | 原表、日志、校准及含未解决差异的签署对账 |
@@ -450,7 +450,7 @@ sync_with: pcr.en-US.md
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | identity_binding | all inventory rows | 每个适用行核准一个官方流原件与匹配凭证、公开状态、准确双语名、类型、状态/介质及属性单位链前，数据集不得完整。未绑定服务不得复用鲑鱼生产UUID。交流电UUID仅确定使用点能量身份；供应方/电网/电压背景仍需证据。 |  |
 | denominator_closure | retail_service | 检查 D 为正、独立实物质量闭合、唯一包装历史、迟退分子与分母更正、保留全部零销售池以及 F 最终责任/背景。财务退款不能替代实物证据。 |  |
@@ -473,7 +473,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | fao-fish-2013 | official_guidance | FAO/WHO Codex, Code of Practice for Fish and Fishery Products CAC/RCP 52-2003, amendments through 2013, section 18.1.1/18.1.3/18.1.7; https://www.fao.org/input/download/standards/10273/CXP_052e.pdf; retrieved 2026-10-27 | 定性：收货、冷藏、包装保护、轮换、滴液及展示；无数值阈值或法律符合性采用 |
 | jrc-retail-2013 | official_guidance | European Commission JRC, Best Environmental Management Practice in the Retail Trade Sector, EUR 25998 EN, 2013, section 1.2.1/Table 1.2; https://susproc.jrc.ec.europa.eu/activities/emas/documents/RetailTradeSector.pdf; retrieved 2026-10-27 | 定性零售直接投入/产出和商品链区分；所设部分边界、卡、计量和责任是本规则设计 |

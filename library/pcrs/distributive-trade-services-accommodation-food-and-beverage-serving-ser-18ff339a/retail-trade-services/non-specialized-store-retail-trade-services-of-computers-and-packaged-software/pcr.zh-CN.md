@@ -30,10 +30,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | b_scope 整包的零售保管、结账和已验收交付 |
-| How much | 一个最终有效不同原始整包的验收；Q/Q |
-| How well | 配置正确、未用原厂封条、包内容完整、接收方具名且验收有效 |
-| How long or cycle | 声明池收货至验收周期，含失败尝试、闭店/空闲与后续更正 |
+| 参考对象 | b_scope 整包的零售保管、结账和已验收交付 |
+| 数量要求 | 一个最终有效不同原始整包的验收；Q/Q |
+| 性能要求 | 配置正确、未用原厂封条、包内容完整、接收方具名且验收有效 |
+| 使用寿命或周期 | 声明池收货至验收周期，含失败尝试、闭店/空闲与后续更正 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -276,7 +276,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_accept | retail_service | Q=count_distinct(final_valid_serials)；仅当 Q>0 时产出=Q/Q。有效集合已完成更正，不得再次减去撤销 ID。 | final_valid_serials; original_serial; acceptance_event; revocation_event; physical_return_event; financial_only_event; cutoff; pool_version; cp_checkout | 一项验收合格零售服务 |  |
 | c_goods_balance | failed_pack | 仅商品个数平衡：G_close=G_open+receipts+customer_returns+internal_in-gross_customer_handover-supplier_handover-internal_out-condemnation_count-confirmed_missing_count；signed_goods_residual=observed_G_close-G_close。gross_customer_handover 由互斥的 initially_accepted 和 never_accepted 出库组成。无实物移动的撤销不是第二次出库。报废将商品转为暂存废物，外运不得再次扣商品。 | G_open; receipts; customer_returns; internal_in; gross_customer_handover; initially_accepted; never_accepted; supplier_handover; internal_out; condemnation_count; confirmed_missing_count; observed_G_close; original_serial; event_id; cp_receiving | 独立商品个数对账 |  |
@@ -289,7 +289,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | dq_identity | all inventory rows | 未绑定流身份逐行保持未核实。量化完整使用前须取得官方直读原响应及匹配哈希回执、观察状态、双语名/限定信息、类型、流属性/单位链与介质，再匹配实际供应/处理背景。个数/单位支持不能建立服务或整包身份。AC 历史身份不能建立当前供电技术或地区。 | 原始记录、签署完整性矩阵与双语解析/实读审计 |
 | dq_quantities | all inventory rows | 必须有实际现场证据、全池覆盖、采集责任人、带日期的场址/期间、校准与签署对账。原厂规格仅为配置证据：不得据此推定实际批次 BOM、实测质量/能量、量化 LCI、环境信用、安全/合规批准或各仓普遍库存。未知必须明确保留，不得编造范围/默认值/因子。 | 原始记录、签署完整性矩阵与双语解析/实读审计 |
@@ -319,7 +319,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Use |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62184 | official_guidance | United Nations CPC Version3.0 subclass62184 explanatory note — https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62184 | 包含452与478商品；仅采用较窄硬件范围 |
 | apple-mini-spec | standard | Apple, Mac mini(2024) Tech Specs — https://support.apple.com/en-us/121555 | 真实配置和包内容；只用于所述规格及局限，不提供量化 LCI/实际 BOM/批准 |

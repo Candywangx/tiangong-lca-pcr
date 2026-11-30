@@ -47,6 +47,12 @@ system_boundary:
       source_ids:
         - ghg-product-2011
         - jrc-retail-2013
+    - rule_id: boundary_air_water
+      applies_to: "water_vapour; air_water"
+      rule: "The hide-air interface lies inside the store control volume. Its signed water residual is an internal source/uptake only. water_vapour and air_water represent verified transfer across the store exterior environmental-air boundary under calc_external_water, not room evaporation or room uptake. Keep indoor air/surface/capture stocks and actual condensate/runoff carriers separate. No exterior-path, matched-background, source-isolation or uncertainty evidence means unresolved, not zero or an elementary exchange. A demonstrably direct outdoor route still requires the same actual exterior quantity and medium evidence."
+      source_ids:
+        - ghg-product-2011
+        - jrc-retail-2013
 boundary_abstraction:
   declared_starting_condition: "Whole dry-salted bovine raw hides with preservation complete arrive at retailer receiving gate with goods, packaging, salt, water state and ownership documented"
   starting_condition_role: "incremental_retail_service"
@@ -355,7 +361,7 @@ process_inventory:
           name: "Water absorbed from ambient air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Native water transfer at the hide-air interface, assigned to ambient air. Salt shedding, liquid drainage and solid degradation are separate fates; unidentified mass difference is not water. Inclusion: Only for positively evidenced ambient-water uptake by hides in a measured interval."
+          description: "Verified original-pool net water transfer across the store EXTERIOR environmental-air boundary under calc_external_water. Hide-air exchange is internal source/stock QA only. Indoor air/surface/capture storage and actual liquid carriers are separate; no elementary exchange follows from an unidentified moisture residual. Inclusion: Only for verified negative exterior J beyond uncertainty in a measured interval and a matching environmental-resource identity."
           amount:
             expression: "Water_negative_kg / N; cp_air_water"
             value_mode: "calculated_value"
@@ -482,7 +488,7 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Native water transfer at the hide-air interface, assigned to ambient air. Salt shedding, liquid drainage and solid degradation are separate fates; unidentified mass difference is not water. Inclusion: Only for positively evidenced native-hide water loss to air in a measured interval."
+          description: "Verified original-pool net water transfer across the store EXTERIOR environmental-air boundary under calc_external_water. Hide-air exchange is internal source/stock QA only. Indoor air/surface/capture storage and actual liquid carriers are separate; no elementary exchange follows from an unidentified moisture residual. Inclusion: Only for verified positive exterior J beyond uncertainty in a measured interval."
           amount:
             expression: "Water_positive_kg / N; cp_water_vapour"
             value_mode: "calculated_value"
@@ -729,8 +735,8 @@ dataset_production:
       flow_role: "electricity"
       record_type: "measured_event_ledger"
       raw_fields: "meter_id; interval_id; opening_kWh; closing_kWh; direct_kWh; common_kWh; beneficiary_id; area_hours; staff_task_minutes; outage; closed_period"
-      collection_method: "Read verified meters every interval and reconcile billing and submeter boundaries. Separate direct task electricity from common lighting; allocate the latter by measured occupied area-hours across all merchandise beneficiaries including idle stock. Use recorded staff task minutes only for checkout equipment. Preserve closed, failed and zero-driver intervals with a documented continuing-capacity beneficiary; missing driver is unresolved."
-      unit: "MJ"
+      collection_method: "Read verified meters every interval and reconcile billing and submeter boundaries. Separate direct task electricity from common lighting; allocate the latter by measured occupied area-hours across all merchandise beneficiaries including idle stock. Use recorded staff task minutes only for checkout equipment. Preserve closed, failed and zero-driver intervals with a documented continuing-capacity beneficiary; missing driver is unresolved. Raw collection is kWh; calc_electricity converts the attributed numerator to MJ by3.6 exactly once."
+      unit: "kWh"
       frequency: "Every event and reconcile at pool closure"
       temporal_coverage: "Full pool including failures, closed/idle intervals and late-return revisions"
       site_scope: "Declared site/configuration; retain original event IDs and all beneficiaries"
@@ -884,24 +890,24 @@ dataset_production:
       process_id: "fates"
       flow_role: "water_vapour"
       record_type: "measured_event_ledger"
-      raw_fields: "hide_id; interval_id; opening_net_kg; closing_net_kg; opening_water_fraction; closing_water_fraction; moved_water_kg; moisture_method; uncertainty; air_compartment"
-      collection_method: "Pair calibrated net weighing with representative moisture measurements on the same tagged state and interval, correct explicit receiving/sales/returns/waste movements, and reconcile salt and tissue balances separately. Resolve the air compartment and sign above measurement uncertainty. Do not infer a default moisture content; unknown differences remain unresolved. Keep intervals disjoint, with no simultaneous opposite-direction net flow for one interval."
-      unit: "kg"
+      raw_fields: "ledger_id; record_id; hide_id; interval_id; opening_net_kg; closing_net_kg; opening_water_fraction; closing_water_fraction; moved_water_kg; moisture_method; control_volume_id; path_id; path_direction; dry_air_mass_kg; absolute_humidity_kg_per_kg_dry_air; gas_temperature_C; gas_pressure_Pa; actual_background_pair_id; background_dry_air_mass_kg; background_absolute_humidity; calibration_id; correction_state; source_isolation_evidence; delta_air_water_kg; delta_surface_capture_water_kg; nonair_export_water_kg; nonair_import_water_kg; uncertainty; air_compartment; exterior_setting; N"
+      collection_method: "Use the same ledger_id/record_id in these two directional views, never two measurements or two charges. Pair same-state calibrated hide weights and representative water assays; correct explicit receiving/returns/dispatch/runoff and keep salt/tissue balances separate. Hide water loss or uptake is an internal source/stock observation, not an exterior exchange. For calc_external_water measure every exterior inlet/outlet path with calibrated absolute humidity in kg water/kg dry air and integrated actual dry-air kg at matched T/P; retain raw absolute and calibration states. Measure a matched empty-hide background over the same represented ventilation/condition interval. Require physical isolation of this original pool and matched other water sources; unresolved mixed sources, paths or background block adoption. Measure indoor air, surface/capture stocks and disjoint non-air transfers; condensed or drained water requires its own actual whole-carrier card. Resolve actual exterior medium and sign beyond combined uncertainty. No default moisture, second background subtraction, extra duration multiplier or inferred zero. Record raw J once and split only its verified sign under the two directional calculation rules."
+      unit: "kg; kg/kg"
       frequency: "Every event and reconcile at pool closure"
-      temporal_coverage: "Full pool including failures, closed/idle intervals and late-return revisions"
-      site_scope: "Declared site/configuration; retain original event IDs and all beneficiaries"
+      temporal_coverage: "Same timestamped original-pool/control-volume interval and matched background; retain all idle/failure intervals"
+      site_scope: "All exterior paths of the physically source-isolated store zone, not the hide-air interface alone"
       aggregation_rule: "per reference flow"
       quality_evidence: "Calibration, raw readings, stocktake, specification, signed acceptance, allocation and versioned reconciliation"
     - protocol_id: cp_air_water
       process_id: "fates"
       flow_role: "air_water"
       record_type: "measured_event_ledger"
-      raw_fields: "hide_id; interval_id; opening_net_kg; closing_net_kg; opening_water_fraction; closing_water_fraction; moved_water_kg; moisture_method; uncertainty; air_compartment"
-      collection_method: "Pair calibrated net weighing with representative moisture measurements on the same tagged state and interval, correct explicit receiving/sales/returns/waste movements, and reconcile salt and tissue balances separately. Resolve the air compartment and sign above measurement uncertainty. Do not infer a default moisture content; unknown differences remain unresolved. Keep intervals disjoint, with no simultaneous opposite-direction net flow for one interval."
-      unit: "kg"
+      raw_fields: "ledger_id; record_id; hide_id; interval_id; opening_net_kg; closing_net_kg; opening_water_fraction; closing_water_fraction; moved_water_kg; moisture_method; control_volume_id; path_id; path_direction; dry_air_mass_kg; absolute_humidity_kg_per_kg_dry_air; gas_temperature_C; gas_pressure_Pa; actual_background_pair_id; background_dry_air_mass_kg; background_absolute_humidity; calibration_id; correction_state; source_isolation_evidence; delta_air_water_kg; delta_surface_capture_water_kg; nonair_export_water_kg; nonair_import_water_kg; uncertainty; air_compartment; exterior_setting; N"
+      collection_method: "Use the same ledger_id/record_id in these two directional views, never two measurements or two charges. Pair same-state calibrated hide weights and representative water assays; correct explicit receiving/returns/dispatch/runoff and keep salt/tissue balances separate. Hide water loss or uptake is an internal source/stock observation, not an exterior exchange. For calc_external_water measure every exterior inlet/outlet path with calibrated absolute humidity in kg water/kg dry air and integrated actual dry-air kg at matched T/P; retain raw absolute and calibration states. Measure a matched empty-hide background over the same represented ventilation/condition interval. Require physical isolation of this original pool and matched other water sources; unresolved mixed sources, paths or background block adoption. Measure indoor air, surface/capture stocks and disjoint non-air transfers; condensed or drained water requires its own actual whole-carrier card. Resolve actual exterior medium and sign beyond combined uncertainty. No default moisture, second background subtraction, extra duration multiplier or inferred zero. Record raw J once and split only its verified sign under the two directional calculation rules."
+      unit: "kg; kg/kg"
       frequency: "Every event and reconcile at pool closure"
-      temporal_coverage: "Full pool including failures, closed/idle intervals and late-return revisions"
-      site_scope: "Declared site/configuration; retain original event IDs and all beneficiaries"
+      temporal_coverage: "Same timestamped original-pool/control-volume interval and matched background; retain all idle/failure intervals"
+      site_scope: "All exterior paths of the physically source-isolated store zone, not the hide-air interface alone"
       aggregation_rule: "per reference flow"
       quality_evidence: "Calibration, raw readings, stocktake, specification, signed acceptance, allocation and versioned reconciliation"
     - protocol_id: cp_steel_rack
@@ -1192,33 +1198,50 @@ dataset_production:
       source_ids:
         - ghg-product-2011
         - jrc-retail-2013
+    - id: calc_external_water
+      applies_to: "water_vapour; air_water"
+      rule: "S_hide = opening_net_kg*opening_water_fraction - closing_net_kg*closing_water_fraction - moved_water_kg is signed INTERNAL hide-to-air source kg; moved_water_kg is outgoing minus incoming carried water, including receipts, returns, dispatch, waste and direct hide runoff. Keep hygiene sources outside that hide ledger. Use only calibrated RAW ABSOLUTE path humidity x in kg water/kg dry air and already integrated dry-air mass M in kg: A=sum_out(M_actual*x_actual)-sum_in(M_actual*x_actual); B_air=sum_out(M_background*x_background)-sum_in(M_background*x_background); J=A-B_air kg for the matched source-isolated original-pool interval. Each condition subtracts inlet once, and the matched background is removed once; already inlet-differenced/background-corrected reports are ineligible. Do not multiply integrated M by duration again. Sensor calibration is already in x/M, not another PCR subtraction. Retain signed J and combined measurement/background/source uncertainty. Independently reconcile S_hide=J+delta_air_water_kg+delta_surface_capture_water_kg+nonair_export_water_kg-nonair_import_water_kg on the same target-attributed interval; nonair terms refer only to post-air/capture transfers, not direct hide runoff already in moved_water_kg. Positive stock changes mean accumulation. Do not deduct stocks/capture again from measured J. Missing paths, source isolation, matched other sources, closure or unresolved sign blocks the final exchange. Whole condensate/runoff carriers have separate actual cards; their water is not emitted again. J is net interval transfer, not simultaneous gross exchange."
+      inputs:
+        - S_hide
+        - moved_water_kg
+        - M_actual
+        - x_actual
+        - M_background
+        - x_background
+        - delta_air_water_kg
+        - delta_surface_capture_water_kg
+        - nonair_export_water_kg
+        - nonair_import_water_kg
+        - uncertainty
+        - cp_water_vapour
+        - cp_air_water
+      output: "Signed exterior J kg and independent internal closure"
+      source_ids:
+        - ghg-product-2011
+        - jrc-retail-2013
     - id: calc_water_vapour
       applies_to: "water_vapour"
-      rule: "B = opening_net_kg * opening_water_fraction - closing_net_kg * closing_water_fraction - moved_water_kg; Water_positive_kg = sum(B only for identified-air intervals where B > uncertainty); water_vapour_per_service = Water_positive_kg / N. moved_water_kg = measured outgoing carried water - measured incoming carried water, covering receipt, physical returns, dispatch, waste salt/waste hides and any measured runoff water. Keep premises-hygiene water outside the native-hide balance. Accept an air-transfer amount only when its sign exceeds stated uncertainty and the cause is identified; unknown or within-uncertainty residuals remain unresolved, not zero or automatic air exchange. Any actual runoff requires its own atomic carrier card. This does not measure simultaneous gross exchange."
+      rule: "Water_positive_kg=sum(J for disjoint verified outward intervals with J>uncertainty) from calc_external_water; water_vapour_per_service=Water_positive_kg/N. Use each shared ledger/record once. One interval has at most one net direction. S_hide or a stock residual cannot replace exterior J; unknown/within-uncertainty sign blocks completeness, never zero-clamping. Apply any missing original-pool attribution once, not again after source isolation."
       inputs:
-        - opening_net_kg
-        - closing_net_kg
-        - opening_water_fraction
-        - closing_water_fraction
-        - moved_water_kg
+        - J
         - uncertainty
         - N
+        - calc_external_water
         - cp_water_vapour
+        - cp_air_water
       output: "water_vapour_per_service"
       source_ids:
         - ghg-product-2011
         - jrc-retail-2013
     - id: calc_air_water
       applies_to: "air_water"
-      rule: "B = opening_net_kg * opening_water_fraction - closing_net_kg * closing_water_fraction - moved_water_kg; Water_negative_kg = sum(-B only for identified-air intervals where B < -uncertainty); air_water_per_service = Water_negative_kg / N. moved_water_kg = measured outgoing carried water - measured incoming carried water, covering receipt, physical returns, dispatch, waste salt/waste hides and any measured runoff water. Keep premises-hygiene water outside the native-hide balance. Accept an air-transfer amount only when its sign exceeds stated uncertainty and the cause is identified; unknown or within-uncertainty residuals remain unresolved, not zero or automatic air exchange. Any actual runoff requires its own atomic carrier card. This does not measure simultaneous gross exchange."
+      rule: "Water_negative_kg=sum(-J for disjoint verified inward intervals with J<-uncertainty) from calc_external_water; air_water_per_service=Water_negative_kg/N. Use each shared ledger/record once. One interval has at most one net direction. S_hide or a stock residual cannot replace exterior J; unknown/within-uncertainty sign blocks completeness, never zero-clamping. Apply any missing original-pool attribution once, not again after source isolation."
       inputs:
-        - opening_net_kg
-        - closing_net_kg
-        - opening_water_fraction
-        - closing_water_fraction
-        - moved_water_kg
+        - J
         - uncertainty
         - N
+        - calc_external_water
+        - cp_water_vapour
         - cp_air_water
       output: "air_water_per_service"
       source_ids:
@@ -1400,6 +1423,12 @@ validation_rules:
     rule: "Check same-configuration N, all failed and zero-output cohorts, physical stock and every terminal fate; recompute original numerator and denominator after late returns. Test numerator allocation sums, positive dimensions, kWh/MJ and liquid conversions, disjoint moisture-transfer signs, complete-asset cumulative fractions and terminal carrier balance. Reject double normalization, lost-goods burden omission, repeated goods provision or automatic waste/credit assumptions."
     source_ids:
       - ghg-product-2011
+  - rule_id: validation_air_boundary
+    applies_to: "water_vapour; air_water"
+    rule: "Reject interface moisture residuals as exterior basic flows. Require calc_external_water raw absolute path/background evidence, same-source indoor/surface/capture closure, sign above combined uncertainty and a matching exterior identity. The two cp views share records; no double measurement, duration, inlet/background or capture correction. Missing/within-uncertainty sign remains unresolved and blocks completeness."
+    source_ids:
+      - ghg-product-2011
+      - jrc-retail-2013
 published_dataset_profile:
   dataset_role: "incremental_retail_service"
   downstream_use: "secondary_dataset; background_dataset"
@@ -1427,7 +1456,7 @@ data_sources:
     used_for: "Screening direct retail energy, water, chemicals, packing/wastes and the indirect goods chain; no factors, industry ranges or presumption that a listed activity necessarily occurs"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:cabd3d4564c0e56788fff4fd9f9beb659ac1936cc68254857beabed6057bf5e7"
+  source_sha256: "sha256:4f30439bb491db8aae303555c7e54b5e0c69cdc8c4cde65ed242f47c36ae6456"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6497"
@@ -1438,10 +1467,10 @@ normative_context:
           line: 60
           column: 1
         end:
-          offset: 12192
-          line: 82
+          offset: 12899
+          line: 83
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Whole dry-salted bovine raw hides with preservation complete arrive at retailer receiving gate with goods, packaging, salt, water state and ownership documented |\n| starting_condition_role | incremental_retail_service |\n| product_classification_scope | Explicit subset of CPC 3.0 62115, raw hides of 0295; no tanned leather |\n| recursive_input_rule | No unexplained recursive input of the same retail service; actual subcontracted steps require specific non-duplicated boundaries and cards |\n| upstream_dataset_requirement | Use actual supplier data for inputs; merchandise and original inbound transport remain in goods chain, with service-responsibility permanent losses coupled once in lost_hide_supply |\n| disclosure | Disclose gates, channel, all pools, goods/service background responsibility, assets, subcontractors and unknowns; this method is not a complete merchandise footprint or a standard-conformity claim |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_product_family | all inventory rows | This PCR applies to the declared product family across manufacturers and brands. Brand, model, catalogue article, SKU and trade name identify actual study data, not an exclusive eligibility condition. The material/function, product state, fixed format where specified, process/channel and gate conditions below still apply. Establish separate homogeneous supplier/configuration/edition/package-BOM strata and their matching original background vectors; do not multiply a mixed-SKU count by one specimen vector. Use actual measured quantities and supported conversions. Manufacturer examples and their masses, dimensions, ratings, formulation or packaging claims are illustrative only, never class-wide defaults or complete BOM/LCI. Any actually different component, support chemical, package or carrier requires its concrete atomic card, matched property/unit, collection and nonoverlapping source boundary before completeness; an actual state or route outside the declared family requires a separately reviewed extension. Unknown applicability, identity or evidence remains unresolved. This candidate generalization does not establish independent scientific or translation approval. |  |\n| `boundary_receipt` | service; lost_hide_supply; discarded_hide; receipt_board | At the same receiving gate, fix the goods-system owner of production, preservation, supplier packing and inbound transport for every hide. Successful/resold goods retain that owner; do not add provision for every input hide to this service. Service-caused irrecoverable losses transfer that original-gate background once through lost_hide_supply, including the matched inbound transport. Goods supplier returns require named continuing background ownership and verified fate; a credit or a refund does not prove recovery. | ghg-product-2011 |\n| `boundary_terminal` | all inventory rows | Include all service operation, hygiene, packing, actual maintenance, relevant complete-asset manufacture/installation and terminal responsibility. Treatment providers begin at measured handover and identify collection/transport and treatment exactly once. Supplier datasets for assets exclude operation, replacement and end-of-life represented here. | jrc-retail-2013 |\n| `boundary_screen` | all inventory rows | Screen utilities, refrigeration, combustion, chemical/pest treatment, transport, drainage, direct emissions, incoming packaging and all assets with site inspection, contracts and ledgers for the full pool. Only evidenced absence permits conditional exclusion; unknowns require collection. Actual exchanges outside named cards require bilingual atomic extension before dataset completeness. | jrc-retail-2013 |\n| `boundary_external_fate` | service; lost_hide_supply; discarded_hide | Keep externally retained but refused goods as F with actual custodian and physical state; F is never N and is not automatically discarded_hide. Identify who continues production/preservation/inbound-transport background and whether a service-caused irreversible loss transfers that burden through lost_hide_supply. Until qualified acceptance, verified resale/return or confirmed disposal, keep fate and responsibility unresolved; a price discount alone changes neither goods fate nor N. | ghg-product-2011 |\n| `boundary_capital_components` | building_shell; steel_rack; digital_scale; scale_load_cell; removed_load_cell; retired_scale; retired_rack; shell_demolition | The building_shell complete physical package includes its foundations, structural fabric, roof/walls/floors, permanent partitions, doors/windows, fixed electrical wiring/control distribution and permanently mounted luminaires, together with their initial installation. It excludes the independently represented steel_rack, digital_scale and all load cells, and excludes other movable/plug-in equipment, subsequent replacements/repairs, operation and terminal treatment. This fixed package scope is mandatory, not a later modeller choice. The shell_demolition carrier has the same component scope, limited to actual remaining material; rack, scale and separately removed parts never re-enter its terminal mass. If fixed components are separately removed, add the actual specific atomic carrier/event cards and reconcile the remaining shell carrier without subtracting already-net removed mass twice. Match supplier package bill/specification to this scope and an explicit cross-card overlap matrix; unknown composition, omission or overlap blocks dataset completeness until resolved. | ghg-product-2011; jrc-retail-2013 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Whole dry-salted bovine raw hides with preservation complete arrive at retailer receiving gate with goods, packaging, salt, water state and ownership documented |\n| starting_condition_role | incremental_retail_service |\n| product_classification_scope | Explicit subset of CPC 3.0 62115, raw hides of 0295; no tanned leather |\n| recursive_input_rule | No unexplained recursive input of the same retail service; actual subcontracted steps require specific non-duplicated boundaries and cards |\n| upstream_dataset_requirement | Use actual supplier data for inputs; merchandise and original inbound transport remain in goods chain, with service-responsibility permanent losses coupled once in lost_hide_supply |\n| disclosure | Disclose gates, channel, all pools, goods/service background responsibility, assets, subcontractors and unknowns; this method is not a complete merchandise footprint or a standard-conformity claim |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_product_family | all inventory rows | This PCR applies to the declared product family across manufacturers and brands. Brand, model, catalogue article, SKU and trade name identify actual study data, not an exclusive eligibility condition. The material/function, product state, fixed format where specified, process/channel and gate conditions below still apply. Establish separate homogeneous supplier/configuration/edition/package-BOM strata and their matching original background vectors; do not multiply a mixed-SKU count by one specimen vector. Use actual measured quantities and supported conversions. Manufacturer examples and their masses, dimensions, ratings, formulation or packaging claims are illustrative only, never class-wide defaults or complete BOM/LCI. Any actually different component, support chemical, package or carrier requires its concrete atomic card, matched property/unit, collection and nonoverlapping source boundary before completeness; an actual state or route outside the declared family requires a separately reviewed extension. Unknown applicability, identity or evidence remains unresolved. This candidate generalization does not establish independent scientific or translation approval. |  |\n| `boundary_receipt` | service; lost_hide_supply; discarded_hide; receipt_board | At the same receiving gate, fix the goods-system owner of production, preservation, supplier packing and inbound transport for every hide. Successful/resold goods retain that owner; do not add provision for every input hide to this service. Service-caused irrecoverable losses transfer that original-gate background once through lost_hide_supply, including the matched inbound transport. Goods supplier returns require named continuing background ownership and verified fate; a credit or a refund does not prove recovery. | ghg-product-2011 |\n| `boundary_terminal` | all inventory rows | Include all service operation, hygiene, packing, actual maintenance, relevant complete-asset manufacture/installation and terminal responsibility. Treatment providers begin at measured handover and identify collection/transport and treatment exactly once. Supplier datasets for assets exclude operation, replacement and end-of-life represented here. | jrc-retail-2013 |\n| `boundary_screen` | all inventory rows | Screen utilities, refrigeration, combustion, chemical/pest treatment, transport, drainage, direct emissions, incoming packaging and all assets with site inspection, contracts and ledgers for the full pool. Only evidenced absence permits conditional exclusion; unknowns require collection. Actual exchanges outside named cards require bilingual atomic extension before dataset completeness. | jrc-retail-2013 |\n| `boundary_external_fate` | service; lost_hide_supply; discarded_hide | Keep externally retained but refused goods as F with actual custodian and physical state; F is never N and is not automatically discarded_hide. Identify who continues production/preservation/inbound-transport background and whether a service-caused irreversible loss transfers that burden through lost_hide_supply. Until qualified acceptance, verified resale/return or confirmed disposal, keep fate and responsibility unresolved; a price discount alone changes neither goods fate nor N. | ghg-product-2011 |\n| `boundary_capital_components` | building_shell; steel_rack; digital_scale; scale_load_cell; removed_load_cell; retired_scale; retired_rack; shell_demolition | The building_shell complete physical package includes its foundations, structural fabric, roof/walls/floors, permanent partitions, doors/windows, fixed electrical wiring/control distribution and permanently mounted luminaires, together with their initial installation. It excludes the independently represented steel_rack, digital_scale and all load cells, and excludes other movable/plug-in equipment, subsequent replacements/repairs, operation and terminal treatment. This fixed package scope is mandatory, not a later modeller choice. The shell_demolition carrier has the same component scope, limited to actual remaining material; rack, scale and separately removed parts never re-enter its terminal mass. If fixed components are separately removed, add the actual specific atomic carrier/event cards and reconcile the remaining shell carrier without subtracting already-net removed mass twice. Match supplier package bill/specification to this scope and an explicit cross-card overlap matrix; unknown composition, omission or overlap blocks dataset completeness until resolved. | ghg-product-2011; jrc-retail-2013 |\n| boundary_air_water | water_vapour; air_water | The hide-air interface lies inside the store control volume. Its signed water residual is an internal source/uptake only. water_vapour and air_water represent verified transfer across the store exterior environmental-air boundary under calc_external_water, not room evaporation or room uptake. Keep indoor air/surface/capture stocks and actual condensate/runoff carriers separate. No exterior-path, matched-background, source-isolation or uncertainty evidence means unresolved, not zero or an elementary exchange. A demonstrably direct outdoor route still requires the same actual exterior quantity and medium evidence. | ghg-product-2011; jrc-retail-2013 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1478,16 +1507,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32219"
+    - unit_id: "normative_33229"
       family: "allocation"
       span:
         start:
-          offset: 32219
-          line: 496
+          offset: 33229
+          line: 497
           column: 1
         end:
-          offset: 34786
-          line: 505
+          offset: 35796
+          line: 506
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_pool` | all inventory rows | Declare a prospective pool by configuration, site and interval before outcomes are known. Retain unsuccessful, zero-sale, closed and idle cohorts in the same configuration pool; a pool with N=0 retains its numerator and is explicitly unnormalizable. Do not join unrelated configurations to manufacture output. Later physical returns and resale revise the original pool service numerator, N and fates using actual event dates; never allocate the same history to a new pool as fresh work. | ghg-product-2011 |\n| `allocation_drivers` | all inventory rows | Prefer direct subdivision and meters. Attribute shared lighting/holding by measured occupied area-hours across all actual goods; scale/checkout equipment and repair by recorded task-minutes; hygiene by measured affected area and cleaning events; rack by occupied capacity-hours; building shell by area-hours. Reconcile direct plus shared allocation to full measured totals, retaining common idle/closed/failure burdens. Declare continuing capacity beneficiaries before zero-driver intervals; missing beneficiary or zero total driver remains unresolved. Do not substitute sales value or sold-hide count for a demonstrated physical driver. | ghg-product-2011 |\n| `allocation_asset` | steel_rack; digital_scale; building_shell; scale_load_cell; removed_load_cell; retired_scale; retired_rack; shell_demolition | Keep one persistent ledger per complete asset for all beneficiaries and periods. Allocate only the attributable remaining manufacture/installation fraction, carry past attribution and final residual, and correct histories after lifespan revisions without restarting the whole burden. Keep operations, actual replacements and terminal carrier accounting disjoint. Terminal responsibility uses its own reconciled full-life fractions; applying both that fraction and a manufacturing fraction to the same terminal mass is prohibited. | ghg-product-2011 |\n| `allocation_fate` | all inventory rows | There is no saleable co-product credit in this route. Contaminated salt, hides and packaging are actual carriers linked to receiving treatment; record reuse or supplier return only with recipient/state/continuing ownership evidence. No automatic waste or avoided-product credit for refused goods or failed handover. Any recovered saleable output needs a named card, actual function and independently reviewed allocation before use. | ghg-product-2011 |\n\n"
       headings:
@@ -1506,12 +1535,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32219
-              line: 496
+              offset: 33229
+              line: 497
               column: 1
             end:
-              offset: 32259
-              line: 496
+              offset: 33269
+              line: 497
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1526,18 +1555,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_79496"
+    - unit_id: "normative_84284"
       family: "validation"
       span:
         start:
-          offset: 79496
-          line: 575
+          offset: 84284
+          line: 577
           column: 1
         end:
-          offset: 80967
-          line: 583
+          offset: 86266
+          line: 586
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_scope` | service | Reject a dataset whose species, preservation state, whole-hide configuration, final own-use customer or physical channel does not meet the declared scope. Require all qualifiers and gate responsibilities. Scope changes require methodology review rather than silent substitution. | un-cpc-62115 |\n| `validation_inventory` | all inventory rows | Require one unique protocol process_id per card matching its inventory process, stable raw event IDs, complete units, declared calculations and verified supplier boundaries. Single-process views of shared event/asset ledgers reuse original IDs but never duplicate amounts. Unknown identities, quantities, absence, or background/terminal responsibility must appear as unresolved coverage, never approved completeness. | ghg-product-2011; jrc-retail-2013 |\n| `validation_reconcile` | all inventory rows | Check same-configuration N, all failed and zero-output cohorts, physical stock and every terminal fate; recompute original numerator and denominator after late returns. Test numerator allocation sums, positive dimensions, kWh/MJ and liquid conversions, disjoint moisture-transfer signs, complete-asset cumulative fractions and terminal carrier balance. Reject double normalization, lost-goods burden omission, repeated goods provision or automatic waste/credit assumptions. | ghg-product-2011 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_scope` | service | Reject a dataset whose species, preservation state, whole-hide configuration, final own-use customer or physical channel does not meet the declared scope. Require all qualifiers and gate responsibilities. Scope changes require methodology review rather than silent substitution. | un-cpc-62115 |\n| `validation_inventory` | all inventory rows | Require one unique protocol process_id per card matching its inventory process, stable raw event IDs, complete units, declared calculations and verified supplier boundaries. Single-process views of shared event/asset ledgers reuse original IDs but never duplicate amounts. Unknown identities, quantities, absence, or background/terminal responsibility must appear as unresolved coverage, never approved completeness. | ghg-product-2011; jrc-retail-2013 |\n| `validation_reconcile` | all inventory rows | Check same-configuration N, all failed and zero-output cohorts, physical stock and every terminal fate; recompute original numerator and denominator after late returns. Test numerator allocation sums, positive dimensions, kWh/MJ and liquid conversions, disjoint moisture-transfer signs, complete-asset cumulative fractions and terminal carrier balance. Reject double normalization, lost-goods burden omission, repeated goods provision or automatic waste/credit assumptions. | ghg-product-2011 |\n| validation_air_boundary | water_vapour; air_water | Reject interface moisture residuals as exterior basic flows. Require calc_external_water raw absolute path/background evidence, same-source indoor/surface/capture closure, sign above combined uncertainty and a matching exterior identity. The two cp views share records; no double measurement, duration, inlet/background or capture correction. Missing/within-uncertainty sign remains unresolved and blocks completeness. | ghg-product-2011; jrc-retail-2013 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1554,12 +1583,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79496
-              line: 575
+              offset: 84284
+              line: 577
               column: 1
             end:
-              offset: 79518
-              line: 575
+              offset: 84306
+              line: 577
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1653,97 +1682,123 @@ normative_context:
           offset: 12190
           line: 80
           column: 1282
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "boundary_air_water"
+      identity_kind: "explicit"
+      unit_id: "normative_6497"
+      source_span:
+        start:
+          offset: 12191
+          line: 81
+          column: 1
+        end:
+          offset: 12897
+          line: 81
+          column: 707
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_pool"
       identity_kind: "explicit"
-      unit_id: "normative_32219"
+      unit_id: "normative_33229"
       source_span:
         start:
-          offset: 32332
-          line: 500
+          offset: 33342
+          line: 501
           column: 1
         end:
-          offset: 32882
-          line: 500
+          offset: 33892
+          line: 501
           column: 551
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_32219"
+      unit_id: "normative_33229"
       source_span:
         start:
-          offset: 32883
-          line: 501
+          offset: 33893
+          line: 502
           column: 1
         end:
-          offset: 33587
-          line: 501
+          offset: 34597
+          line: 502
           column: 705
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_asset"
       identity_kind: "explicit"
-      unit_id: "normative_32219"
+      unit_id: "normative_33229"
       source_span:
         start:
-          offset: 33588
-          line: 502
+          offset: 34598
+          line: 503
           column: 1
         end:
-          offset: 34288
-          line: 502
+          offset: 35298
+          line: 503
           column: 701
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_fate"
       identity_kind: "explicit"
-      unit_id: "normative_32219"
+      unit_id: "normative_33229"
       source_span:
         start:
-          offset: 34289
-          line: 503
+          offset: 35299
+          line: 504
           column: 1
         end:
-          offset: 34784
-          line: 503
+          offset: 35794
+          line: 504
           column: 496
     - pointer: "/validation_rules/0"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_79496"
+      unit_id: "normative_84284"
       source_span:
         start:
-          offset: 79591
-          line: 579
+          offset: 84379
+          line: 581
           column: 1
         end:
-          offset: 79919
-          line: 579
+          offset: 84707
+          line: 581
           column: 329
     - pointer: "/validation_rules/1"
       rule_id: "validation_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_79496"
+      unit_id: "normative_84284"
       source_span:
         start:
-          offset: 79920
-          line: 580
+          offset: 84708
+          line: 582
           column: 1
         end:
-          offset: 80422
-          line: 580
+          offset: 85210
+          line: 582
           column: 503
     - pointer: "/validation_rules/2"
       rule_id: "validation_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_79496"
+      unit_id: "normative_84284"
       source_span:
         start:
-          offset: 80423
-          line: 581
+          offset: 85211
+          line: 583
           column: 1
         end:
-          offset: 80965
-          line: 581
+          offset: 85753
+          line: 583
           column: 543
+    - pointer: "/validation_rules/3"
+      rule_id: "validation_air_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_84284"
+      source_span:
+        start:
+          offset: 85754
+          line: 584
+          column: 1
+        end:
+          offset: 86264
+          line: 584
+          column: 511
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1771,27 +1826,27 @@ normative_context:
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32219"
+      unit_id: "normative_33229"
       source_span:
         start:
-          offset: 32219
-          line: 496
+          offset: 33229
+          line: 497
           column: 1
         end:
-          offset: 32259
-          line: 496
+          offset: 33269
+          line: 497
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79496"
+      unit_id: "normative_84284"
       source_span:
         start:
-          offset: 79496
-          line: 575
+          offset: 84284
+          line: 577
           column: 1
         end:
-          offset: 79518
-          line: 575
+          offset: 84306
+          line: 577
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1800,5 +1855,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:cabd3d4564c0e56788fff4fd9f9beb659ac1936cc68254857beabed6057bf5e7"
-  generated_content_sha256: "sha256:9a980b47eafd11dab23458cb886d6c7cd94e5d89c66ddb1f90fceb362109c0d7"
+    sha256: "sha256:4f30439bb491db8aae303555c7e54b5e0c69cdc8c4cde65ed242f47c36ae6456"
+  generated_content_sha256: "sha256:33971e9e72fa4ae62db159889b7c369880bed877e200e90c1b297b15d7a96fa0"

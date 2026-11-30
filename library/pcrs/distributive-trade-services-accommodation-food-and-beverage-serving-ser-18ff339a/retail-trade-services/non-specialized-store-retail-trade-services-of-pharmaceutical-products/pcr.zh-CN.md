@@ -29,10 +29,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 为实际同质原包装提供声明的部分保管与结账服务 |
-| How much | 一项不同最终有效验收的原包装服务；预定池内共Q项服务 |
-| How well | 实际SKU/批号/效期/封签/储存及最终验收有证据，无未经审查的召回/退货放行资格；不涉及调剂或安全批准 |
-| How long or cycle | 声明收货至柜台保管池，含完整迟到事件与原源史；按披露截止时点修正最终验收服务 |
+| 参考对象 | 为实际同质原包装提供声明的部分保管与结账服务 |
+| 数量要求 | 一项不同最终有效验收的原包装服务；预定池内共Q项服务 |
+| 性能要求 | 实际SKU/批号/效期/封签/储存及最终验收有证据，无未经审查的召回/退货放行资格；不涉及调剂或安全批准 |
+| 使用寿命或周期 | 声明收货至柜台保管池，含完整迟到事件与原源史；按披露截止时点修正最终验收服务 |
 | reference_flow_link | service_out |
 
 | 字段 | 值 |
@@ -225,7 +225,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | valid_count | service_out | Q=count(在截止时点具有当前最终有效合格服务的不同original_pack_id)。退回/转售沿用原ID。已撤销验收不在该集合中，不能再次扣除。验收有效的财务调整仍留在集合。 | original_pack_id; acceptance_version; final_valid; cutoff; cp_goods | Q |  |
 | physical_stock | gross_handover; supplier_handover; sealed_waste | 仅商品件数平衡：G_close=G_open+N_receipt+N_customer_return+N_transfer_in-N_gross_customer_handover-N_supplier_handover-N_transfer_out-N_condemn-N_confirmed_missing+R_goods。N_gross_customer_handover包括全部实物客户交付（含从未验收），不能再次扣除未验收交付。无移动撤销不产生库存出库。报废认定是商品转持有废物的内部变化。独立地W_close_kg=W_open_kg+W_condemn_kg+W_received_kg-W_dispatch_kg-W_other_exit_kg-W_missing_kg+R_waste_kg。按事件ID连接N_condemn与独立称重W_condemn_kg，绝不能把Item(s)等同kg。带符号未决R保留调查与不确定性；确认丢失须独立证据。 | G_close; G_open; N_receipt; N_customer_return; N_transfer_in; N_gross_customer_handover; N_supplier_handover; N_transfer_out; N_condemn; N_confirmed_missing; R_goods; W_close_kg; W_open_kg; W_condemn_kg; W_received_kg; W_dispatch_kg; W_other_exit_kg; W_missing_kg; R_waste_kg; event_id; cp_goods; cp_waste | typed_stock_checks |  |
@@ -237,7 +237,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | lot_trace | service_out; failed_pack | 原SKU/批号/封签/储存/效期/召回状态及完整原源向量须追溯同一不可变ID；标称片数/成分规格不是质量或LCI。 | 实际标签、签署供应商批次/BOM/向量及完整事件史 |
 | source_quality | all inventory rows | 使用实际地域/时间/技术/提供方范围及不确定性、校准、完整性披露。官方标签、历史UUID观察或一般方法都不是场址定量LCI。 | 提供方清单及原始活动记录；不确定性及缺失字段登记 |
@@ -269,7 +269,7 @@ sync_with: pcr.en-US.md
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| source_id | 标题 | Type | Reference | Use |
+| source_id | 标题 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- | --- |
 | un-cpc3-62173 | 联合国统计司，CPC 3.0 子类62173解释性说明 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62173 | 仅作分类上下文：涉及352组商品的零售服务；本原封包装混合门店子范围较窄。 |
 | dailymed-tylenol-37806 | Kenvue Brands LLC，泰诺特强对乙酰氨基酚薄膜衣片，DailyMed SPL组17cfa99d-abb2-4d77-9e0e-e77109fbb61a，2026年1月21日更新 | official_guidance | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17cfa99d-abb2-4d77-9e0e-e77109fbb61a | 仅支持商品身份及储存/封签上下文：06包装为一纸盒内一塑料瓶、标称100片；500mg是成分规格。不建立完整BOM/LCI、实际批次数量、用药建议、合法性或安全批准。 |

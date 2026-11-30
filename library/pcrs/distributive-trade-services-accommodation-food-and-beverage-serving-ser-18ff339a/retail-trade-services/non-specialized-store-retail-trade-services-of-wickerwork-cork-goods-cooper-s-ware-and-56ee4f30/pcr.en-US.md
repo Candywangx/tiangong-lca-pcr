@@ -38,7 +38,7 @@ This is a partial incremental method with fixed completion duties; omitted store
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Ambient store retail of complete lacquered-rattan lacquered-rattan baskets with customer takeaway |
+| Reference product flow | Ambient store retail of complete lacquered-rattan baskets with customer takeaway |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | Reference unit | Item(s) |
@@ -183,11 +183,11 @@ The selected flow uses the single Net calorific value energy property. The inven
 
 ##### Product flows
 
-###### Ambient store retail of complete lacquered-rattan lacquered-rattan baskets with customer takeaway (`retail_service`)
+###### Ambient store retail of complete lacquered-rattan baskets with customer takeaway (`retail_service`)
 
 1 item per reference flow; Q/Q for Q>0, using final_service and cp_acceptance. This is one accepted-original service, not the merchandise manufacturing flow.
 
-- Selected flow: Ambient store retail of complete lacquered-rattan lacquered-rattan baskets with customer takeaway
+- Selected flow: Ambient store retail of complete lacquered-rattan baskets with customer takeaway
 - Flow property / unit: Number of items / Item(s)
 - Amount rule: 1 Item(s)
 - Value mode: `calculated_value`

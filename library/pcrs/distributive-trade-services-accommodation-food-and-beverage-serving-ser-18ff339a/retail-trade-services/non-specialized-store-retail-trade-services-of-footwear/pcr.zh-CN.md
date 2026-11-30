@@ -28,24 +28,24 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 所声明一双鞋的零售检查、试穿协助及合格柜台交付 |
-| How much | 1项完成的双鞋服务；1 Item(s)为恰好匹配的一只左鞋和一只右鞋的服务，绝非一只鞋 |
-| How well | 双鞋匹配SKU、尺码、宽度、颜色和声明构造；检查记录状态和试穿决定；接收者接受占有及约定状态。价格/付款本身不证明验收。 |
-| How long or cycle | 一个事先固定的相同配置核算池，直至声明的退货成熟截止日，保留全部营业、闲置、失败和零销售区间；迟到事件修订原池。 |
+| 参考对象 | 所声明一双鞋的零售检查、试穿协助及合格柜台交付 |
+| 数量要求 | 1项完成的双鞋服务；1 Item(s)为恰好匹配的一只左鞋和一只右鞋的服务，绝非一只鞋 |
+| 性能要求 | 双鞋匹配SKU、尺码、宽度、颜色和声明构造；检查记录状态和试穿决定；接收者接受占有及约定状态。价格/付款本身不证明验收。 |
+| 使用寿命或周期 | 一个事先固定的相同配置核算池，直至声明的退货成熟截止日，保留全部营业、闲置、失败和零销售区间；迟到事件修订原池。 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 |
-| Reference product flow | 非专营店内成对皮鞋面橡胶外底休闲鞋的柜台零售服务 |
-| Reference flow property | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
-| Reference unit group | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| Reference unit | Item(s) |
-| Required qualifiers | 门店和核算池ID; SKU/颜色; 动物物种和鞋面涂层; 底料配方; 内里/鞋垫/鞋带/胶黏剂BOM; 尺码体系/尺码/宽度; original_pair_id和left/right_source_id（禁止重新配双）; 不含包装的实测双鞋质量; 试穿和验收关口; 退货截止/版本; 原包装; 共用驱动量; 资产寿命模型; 背景归属S/F/T/O; 供应方范围 |
+| 参考数量 | 1 |
+| 参考产品流 | 非专营店内成对皮鞋面橡胶外底休闲鞋的柜台零售服务 |
+| 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
+| 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
+| 参考单位 | Item(s) |
+| 必需限定信息 | 门店和核算池ID; SKU/颜色; 动物物种和鞋面涂层; 底料配方; 内里/鞋垫/鞋带/胶黏剂BOM; 尺码体系/尺码/宽度; original_pair_id和left/right_source_id（禁止重新配双）; 不含包装的实测双鞋质量; 试穿和验收关口; 退货截止/版本; 原包装; 共用驱动量; 资产寿命模型; 背景归属S/F/T/O; 供应方范围 |
 
 ## 4. 计量与单位规则
 
-| rule_id | Applies to | Required property | Required unit | Rule |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | m_count | retail_service | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | Q数实际匹配双鞋；无身份配对和最终验收不得自动将2只鞋视为1双。 |
 | m_mass | water; cleaner; cleaner_container; receipt_core; receipt_wrap; receipt_carton; floor_wipe; tryon_socks; receipt; bag; box; stuffing; film; unworn_transfer; failed_retained; cleaner_bottle_waste; shoe_waste; cardboard_waste; mixed_dry_waste; effluent | 质量 | kg | 用声明材料状态实测净kg。g/1000；件数转换使用实际批次组分kg/件并拒绝混批。匹配双鞋质量M_pair=m_left+m_right且不含包装，不是其他尺码或单只失败的固定转换。 |
@@ -670,7 +670,7 @@ c_transport计算实际原始静止怠速运营：活动/Q；仅纳入实际观�
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_accept | retail_service | Q=count_distinct(在截止/版本时恰有一个最终有效合格验收的original_pair_id)，先将每个关联撤销对原验收应用一次。原始验收/撤销分立保留；不得从已最终有效计数再次减撤销。重复扫描和试穿不是额外服务。有效验收下纯财务调整不改Q或实物库存。错码、左左或混配、以及未经合格验收的接收者保留均无服务产出。整池零产出保留为不可归一化，不得删除。 | accepted_pair_event; revoked_event; old_event_id; original_pair_id; pair_id; left_id; right_id; SKU; size; width; financial_only_flag; cutoff/version | Q Item(s)及修正原池版本 | src_ghg |
 | c_stock | retail; residual | 每鞋ID/状态：商品期初+实物收货+实物退回+内部入=实物交付+供应商出+内部出+转待存废物+商品期末。待存废物独立控制体：废物期初+商品转入产生=实际交运+废物期末；不得将产生和交运算作两次商品出。验收撤销不是实物退回。追踪原鞋来源份额至碎片和待存废物；包装另账。这些数量/身份方程不证明kg闭合：在一个声明控制体内，实测鞋/包装来源净kg加实测外来水分/污物增益，等于外出来源份额、剩余库存、废物产生及实测来源材料/水分损失，附不确定性。实际移除来源份额仅进入一个载体；未解决质量变化须调查，不设零。Q独立。 | opening_stock; gross_received_shoes; gross_return_shoes; gross_handover_shoes; supplier/internal movements; to_held_waste; waste_open; generated_from_goods; actual_dispatch; waste_close; goods_close; original_pack_component_id; source_portion_kg; external_moisture_dirt_kg; measured_source_loss_kg; mass_uncertainty | 按实物状态的数量和实测kg核对 | src_retail |
@@ -686,7 +686,7 @@ c_transport计算实际原始静止怠速运营：活动/Q；仅纳入实际观�
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | q_identity | all | 每未绑定行须有官方原响应/收据、准确hash、观察状态、双语名、产品/废物/基本类型、限定、介质及属性单位链，并匹配前景供应方。电力身份不识别电网供应方。不虚构UUID或批质量。 | 逐行绑定清单与来源/供应方矩阵；未解决为未核实，不是零 |
 | q_measurement | all | 所有协议须完整原始记录、具名采集者/负责审阅者、时间戳、覆盖、校准/砝码检查、电表拓扑和不确定性。缺失/不存在/观测零相异。签名调查支持每条排除路线；额外实际材料或设备在完成使用前须具名原子卡。 | 签名原账、校准和跨全部受益方完整池的范围核对 |
@@ -717,7 +717,7 @@ c_transport计算实际原始静止怠速运营：活动/Q；仅纳入实际观�
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | src_un | official_guidance | UNSD CPC3.0，子类62134说明，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62134 | 分类包括293–296组；本PCR为较窄构造/路线，非完全等价 |
 | src_clarks | literature | Clarks2016春夏季目录，PDF35/印页33，Stratton Way26102520/26102519；https://clarks.scene7.com/is/content/clarks/Americas/US/B2B/Marketing/SS16/Catalog/Dual%20Gender%20Independent%20CatalogSS16.pdf | 历史皮鞋面橡胶底休闲构造及多尺码/宽度；不提供当前供应、牛物种、质量、配方或退货政策默认值 |

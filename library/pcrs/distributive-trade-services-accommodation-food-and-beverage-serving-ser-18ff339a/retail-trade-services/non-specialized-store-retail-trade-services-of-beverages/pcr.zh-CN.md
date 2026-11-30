@@ -27,10 +27,10 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| What | 密封500 mL PET瓶装无气泉水的常温人工货架零售服务 |
-| How much | 一瓶最终合格验收商品的服务；不是标称500 mL水量的生产 |
-| How well | 同质SKU、原封完整、标签/保质期和供应方储存及合同验收要求满足并记录 |
-| How long or cycle | 从指定签字收货至最终客户验收与原批次合同退货闭合；迟到事件须更正原版本 |
+| 参考对象 | 密封500 mL PET瓶装无气泉水的常温人工货架零售服务 |
+| 数量要求 | 一瓶最终合格验收商品的服务；不是标称500 mL水量的生产 |
+| 性能要求 | 同质SKU、原封完整、标签/保质期和供应方储存及合同验收要求满足并记录 |
+| 使用寿命或周期 | 从指定签字收货至最终客户验收与原批次合同退货闭合；迟到事件须更正原版本 |
 | reference_flow_link | retail_service |
 
 | 字段 | 值 |
@@ -62,7 +62,7 @@ sync_with: pcr.en-US.md
 | upstream_dataset_requirement | 同一收货关口的完整瓶装商品/外箱膜份额/入库运输背景及精确供应方范围，成功与失败责任按calc_goods互斥 |
 | disclosure | 局部货架模块；具名遗漏模块、相同原批次N、未决身份及末端计划均须披露；不得作为完整零售服务 |
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | b_product_family | all inventory rows | 本PCR跨制造商及品牌适用于已声明产品类别。品牌、型号、目录货号、SKU及商品名用于识别实际研究数据，不是排他性准入条件。下述材质/功能、产品状态、明确规定的固定规格、工艺/渠道及门口条件仍须满足。不同供应商、配置、版次或包装BOM须分别建立同质分层及其匹配的原始背景向量，不得将混合SKU个数乘以一个标本向量。使用实际测量数量及有依据的换算。厂家案例中的质量、尺寸、额定参数、配方及包装声明仅作示例，绝不是全类别默认值或完整BOM/LCI。实际存在不同部件、支持清洁剂、包装或载体时，须在声明完整前提供具体原子卡、匹配属性/单位、采集方法及不重叠来源边界；超出已声明类别的实际状态或路线须另行审查扩展。适用性、身份或证据未知仍为未解决。本候选类别扩展不构成独立科学或翻译审核批准。 |  |
 | route | all inventory rows | 仅适用于密封、无调味、无气泉水，标称500 mL一次性PET瓶，须明确瓶盖、标签规格及同质SKU。接收已灌装商品及干瓦楞纸箱、LDPE收缩膜；逐瓶手搬至完整钢货架；本模块不含推车、托盘车、电机、冷藏、分装、开瓶、现场重新包装或车辆交付。按供应商标签/说明及实际温度、保质期、封口检查决定验收；不得虚构温度或法律限值。 | evian-faq; evian-500ml |
@@ -293,7 +293,7 @@ sum(f_terminal_j*m_terminal_j)/N; calc_asset; cp_asset_end。末端直接净称�
 
 ## 7. 分配与共产品处理
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | shared | all inventory rows | 先按SKU/任务/容器直接识别。共享干擦巾/螺栓事件按整个事件覆盖期所有实际受益对象记录的货架面积小时分配：a_i=x_i/sum(x_all)，原总量只分配一次。空置保留容量作为明确分配的闲置受益对象，并包括失败批次。全部驱动为零或未知时保留未决原始池，不得自动均分或置零。所有分配份额须与原总量对账后才除N。人体代谢能与工时不是物质交换；用于执行PCR测量的数据/设备不作为货架经营投入。 | ghg-product-2011 |
 | asset_ledger | shelf_asset; terminal_shelf | 对完整货架的所有受益对象和期间维护唯一持续台账。calc_asset以货架面积小时确定制造及末端责任，包括保留/闲置区间；预期寿命变化须更正旧分配，不得重启制造。更换螺栓采购/拆除归实际维护事件，不再乘寿命比例。不得采用替代抵扣、避免生产或价格分配。 | ghg-product-2011 |
@@ -317,7 +317,7 @@ sum(f_terminal_j*m_terminal_j)/N; calc_asset; cp_asset_end。末端直接净称�
 
 ### 计算规则
 
-| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_reference | retail_service | N = 原批次退货/再售闭合后唯一最终合格验收原瓶ID数。H与U为总实物流转瓶数，不是N。同一原瓶退货/再售不产生多次服务。归一时N须正；N=0保留整个原始池并在预设相同配置内执行所需归属/合并，不得虚构1或删池。 | H; U; final_ids; cp_goods | N | ghg-product-2011 |
 | calc_goods | failed_goods_background; supplier_return; external_failed | O_original仅含尚未服务的原期初瓶；R_original仅计首次收到且尚未计入的原瓶，不含实物退货/再售循环。原瓶分区：O_original + R_original = B_success + B_service + B_continue + B_open；B_service = F_store + F_external；B_continue包括具名后续责任方的有证据供应商退回；其他实际转移C_other须在完整前有独立具名卡及协议，未决责任保持暂定；B_open为未决门店库存。仅因同一原密封同质瓶经唯一ID和封口核查存续至合格验收，才有B_success=N；不设500mL与kg相等。后续再售的失败瓶从F移出并仅进入成功一次，同时更正原背景。另行核对总实物库存：S_open + R_gross + U = S_close + H + C_supplier + C_other + W_count；外部留存失败已在H中，不得再次扣F_external。老客户退货关联原ID，不作为新收货。B_service/N进入failed_goods_background；B_success/N完整原商品背景仅在下游追加一次。最终责任未知保留B_open/暂定并阻断闭合；仅财务退款不改变两式。 | original_ids; ownership; stock; H; U; cp_goods | B_service; B_success; C_supplier; F_external | ghg-product-2011 |
@@ -332,7 +332,7 @@ sum(f_terminal_j*m_terminal_j)/N; calc_asset; cp_asset_end。末端直接净称�
 
 ### 数据质量要求
 
-| requirement_id | Applies to | Requirement | Evidence |
+| requirement_id | 适用对象 | 质量要求 | 证据 |
 | --- | --- | --- | --- |
 | identity_completion | all inventory rows | 各具体流目前均未绑定。数据集完整前，须以官方流原响应与匹配哈希receipt绑定精确材料/服务、方向/类型、完整载体边界、状态及接收方；核实属性/单位/介质和正式双语名。无相容流则保留未决；搜索命中不是绑定证据。计数/质量支持UUID只识别属性，不识别这些具体交换。须采集实际市场/地区/日期/SKU及供应商当前瓶身/盖/标签规格，建模再生含量时须有其证据：美国产品页称除盖/标签外100%再生塑料，而国际FAQ称除盖/标签外系列平均40% rPET。两者为不同市场/时点/系列表述，不证明研究SKU；均不得作为默认或产地/合规/因子主张。 | 原响应；receipt；正式名称及状态/属性/单位审计；逐行映射 |
 | data_closure | all inventory rows | 保留源原字段、逐日覆盖、仪器分度/核查/校准、归属版本、库存、收据及接收方。说明不确定性与带符号差额；计量容差须来自实际仪器/抽样依据，不得虚构合规限值。缺失、未知、开封/漏瓶状态或未确认的未发生均不是零；证据解决前阻断受影响完整性。 | 完整台账；校准；事件及不存在记录；量化不确定性和差额对账 |
@@ -341,7 +341,7 @@ sum(f_terminal_j*m_terminal_j)/N; calc_asset; cp_asset_end。末端直接净称�
 
 ## 9. 校验规则
 
-| rule_id | Applies to | Rule | source_ids |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | scope_check | all inventory rows | 要求实际相同密封瓶/SKU/路线和经实测确认的不存在条件；CPC62126比本模块宽，仅在另行接受后采用narrower映射。不得推及其他饮料或整店服务。 | un-cpc62126 |
 | quantity_check | all inventory rows | 要求最终N为正，原实物与原背景分区完整，纳入所有失败/零产出/迟到池，仅归一一次，寿命及事件对账，使用实际完整载体，并无所含物、已更正旧份额或供应方已含服务重复。任何未决关系或末端/继续责任缺失阻断完整结果。 | ghg-product-2011 |
@@ -364,7 +364,7 @@ sum(f_terminal_j*m_terminal_j)/N; calc_asset; cp_asset_end。末端直接净称�
 
 保留的厂家及零售商来源说明本产品类别的案例和明确引用的技术区别，不将适用性限定于所列品牌/型号，也不为其他配置提供数值清单默认值。实际产品与供应商证据仍须按b_product_family取得。
 
-| Source id | Type | Reference | Used for |
+| 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | un-cpc62126 | official_guidance | UNSD CPC3.0 62126, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62126 | 分类含241–244；本范围仅其瓶装泉水服务子集。分类不证明方法成熟度。 |
 | evian-faq | literature | evian international FAQ, snapshot 2026-10-27, https://www.evian.com/en_int/faq | PET瓶材料和阴凉干燥清洁储存建议的定性示例；美国500mL页100%再生塑料与国际系列平均40%rPET（均排除盖/标签）属于不同市场/时点/系列；两者及旧2025目标均不支持默认再生含量、实际SKU组成或法律分类。 |
