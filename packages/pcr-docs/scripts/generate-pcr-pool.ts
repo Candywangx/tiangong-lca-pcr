@@ -16,8 +16,10 @@ export interface GeneratePcrPoolContext {
   readonly pcrs: readonly PcrWorkItem[];
   readonly onEntry: (index: number, result: PcrEntryResult) => void;
 }
+export type GenerateWorkerCount = 1 | 2 | 3 | 4;
+
 export interface GeneratePcrPoolOptions {
-  readonly workers?: 1 | 2;
+  readonly workers?: GenerateWorkerCount;
   readonly workerFile?: URL;
   readonly createChild?: typeof fork;
 }
@@ -30,14 +32,16 @@ interface ChildState {
   closed: boolean;
 }
 
-export function parseGenerateWorkers(raw: string | undefined): 1 | 2 {
+export function parseGenerateWorkers(raw: string | undefined): GenerateWorkerCount {
   if (raw === undefined || raw === "1") return 1;
   if (raw === "2") return 2;
-  throw new Error("PCR_DOCS_GENERATE_WORKERS must be 1 or 2");
+  if (raw === "3") return 3;
+  if (raw === "4") return 4;
+  throw new Error("PCR_DOCS_GENERATE_WORKERS must be 1, 2, 3, or 4");
 }
 
-/** Retain ordinary serial generation unless the caller explicitly selects two child workers. */
-export async function generatePcrEntries(context: GeneratePcrPoolContext, workers: 1 | 2): Promise<void> {
+/** Retain ordinary serial generation unless the caller explicitly selects child workers. */
+export async function generatePcrEntries(context: GeneratePcrPoolContext, workers: GenerateWorkerCount): Promise<void> {
   if (workers === 1 || context.pcrs.length <= 1) {
     const readContext = createPcrReadContext({ root: context.root });
     withPcrReadContextSession({
@@ -56,9 +60,12 @@ export async function generatePcrEntries(context: GeneratePcrPoolContext, worker
 }
 
 export async function runGeneratePcrPool(context: GeneratePcrPoolContext, options: GeneratePcrPoolOptions = {}): Promise<void> {
-  const workerCount = options.workers ?? 2;
-  if (workerCount !== 1 && workerCount !== 2) throw new Error("Invalid PCR generation pool size");
+  const requestedWorkers = options.workers ?? 2;
+  if (requestedWorkers !== 1 && requestedWorkers !== 2 && requestedWorkers !== 3 && requestedWorkers !== 4) {
+    throw new Error("Invalid PCR generation pool size");
+  }
   if (!context.pcrs.length) return;
+  const workerCount = Math.min(requestedWorkers, context.pcrs.length);
   const workerFile =
     options.workerFile ??
     new URL(import.meta.url.endsWith(".js") ? "./generate-pcr-worker.js" : "./generate-pcr-worker.ts", import.meta.url);
@@ -150,13 +157,14 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
     }
   }
   try {
+    const childHeapMb = workerCount >= 4 ? 1024 : workerCount === 3 ? 1280 : 2048;
     for (let number = 0; number < workerCount; number++) {
       const batch = batches[number]!;
       const child = createChild(workerFile, [], {
         serialization: "advanced",
         stdio: ["ignore", "inherit", "inherit", "ipc"],
         env: { ...process.env, NODE_OPTIONS: buildNodeOptions(process.env.NODE_OPTIONS) },
-        execArgv: [...process.execArgv, "--max-old-space-size=2048"],
+        execArgv: [...process.execArgv, `--max-old-space-size=${childHeapMb}`],
       });
       const state: ChildState = {
         child,

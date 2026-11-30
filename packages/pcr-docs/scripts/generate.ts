@@ -20,7 +20,6 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { parseArgs } from "node:util";
-import { Index } from "flexsearch";
 import { gzipSync } from "node:zlib";
 import { parseHTML } from "linkedom";
 import {
@@ -41,10 +40,10 @@ import {
   sha256,
 } from "./markdown.ts";
 import { SUMMARY_LIMIT, catalogSummary, documentSummary } from "./summaries.ts";
-import { searchTerms } from "../lib/search-terms.ts";
 import { unpackSearchFile, readSearchManifest } from "../lib/search-pack.ts";
-import { planSearchPacks } from "./search-layout.ts";
-import { encodeSearchEntries, SEARCH_SCORE_SLOTS } from "../lib/search-wire.ts";
+import { planSearchPacks, planSearchPacksAsync, type SearchLayout } from "./search-layout.ts";
+import { SearchLayoutPool } from "./search-layout-pool.ts";
+import { buildSearchLogicalWires } from "./search-layout-worker.ts";
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { values: options } = parseArgs({
   options: {
@@ -879,41 +878,35 @@ async function generate() {
     if (mutated) fs.writeFileSync(file, document.body.innerHTML);
   }
   const searchBudgetFailures: string[] = [];
-  for (const [language, docs] of searches) {
+  const languageEntries = [...searches.entries()].map(([language, docs]) => {
     docs.forEach((doc, i) => {
       doc.record.id = String(i);
     });
-    const logicalWires: string[] = [];
-    let bucket: SearchDocument[] = [],
-      bytes = 0;
-    async function flush() {
-      if (!bucket.length) return;
-      const index = new Index({tokenize: "strict", resolution: SEARCH_SCORE_SLOTS, encode: (value: unknown) => searchTerms(value, language)});
-      for (const doc of bucket) index.add(Number(doc.record.id), doc.text);
-      const entries: Record<string, unknown[]> = {};
-      await index.export((key, value) => {
-        const parsed: unknown = JSON.parse(value);
-        if (!Array.isArray(parsed) || JSON.stringify(parsed) !== value)
-          throw new Error("Unsupported serialized search export: " + language + "/" + key);
-        entries[key] = parsed;
-      });
-      const payload = JSON.stringify({
-        ...encodeSearchEntries(entries, 4),
-        records: bucket.map((d) => d.record),
-      });
-      if (Buffer.byteLength(payload) > 20_000_000)
-        throw new Error("Search shard exceeds 20MB: " + language);
-      logicalWires.push(payload);
-      bucket = [];
-      bytes = 0;
+    return { language, docs };
+  });
+  let plannedSearches: Array<{ language: string; docs: SearchDocument[]; logicalWires: string[]; layout: SearchLayout }>;
+  if (generateWorkers > 1 && languageEntries.length > 0) {
+    const searchPool = new SearchLayoutPool(generateWorkers);
+    try {
+      plannedSearches = await Promise.all(
+        languageEntries.map(async ({ language, docs }) => {
+          const logicalWires = await searchPool.buildWires(docs, language);
+          const layout = await planSearchPacksAsync(logicalWires, commit, language, searchPool);
+          return { language, docs, logicalWires, layout };
+        }),
+      );
+    } finally {
+      await searchPool.close();
     }
-    for (const doc of docs) {
-      const size = Buffer.byteLength(doc.text);
-      if (bytes + size > 2_000_000) await flush();
-      bucket.push(doc); bytes += size;
+  } else {
+    plannedSearches = [];
+    for (const { language, docs } of languageEntries) {
+      const logicalWires = await buildSearchLogicalWires(docs, language);
+      const layout = planSearchPacks(logicalWires, commit, language);
+      plannedSearches.push({ language, docs, logicalWires, layout });
     }
-    await flush();
-    const layout = planSearchPacks(logicalWires, commit, language);
+  }
+  for (const { language, docs, logicalWires, layout } of plannedSearches) {
     const shards = layout.manifest.files, logicalShardCount = logicalWires.length;
     for (const {descriptor, payload} of layout.files) {
       const expected = logicalWires.slice(descriptor.firstLogicalShard, descriptor.firstLogicalShard + descriptor.logicalShardCount);

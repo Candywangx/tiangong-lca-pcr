@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
-import { stageRawManifest, type RawStorage } from './product-raw-blob.ts';
+import { DEFAULT_RAW_BLOB_CONCURRENCY, parseRawBlobConcurrency, stageRawManifest, type RawStorage } from './product-raw-blob.ts';
 import { createRawDownloadHandler, rawHash, rawLedgerKey, rawObjectKey } from '../../packages/pcr-docs/lib/raw-blob-route.ts';
 
 const urls = ['/generated/raw/library/pcrs/domain/category/first/manifest.yaml',
@@ -33,6 +33,15 @@ test('raw CAS reuses content across aliases, releases and retries, including an 
   assert.equal((await stage(v1)).uniqueObjects,1);
   assert.equal((await stage(v1)).uploaded,0);
   assert.equal((await stage(v2)).uploaded,0);
+  assert.equal(parseRawBlobConcurrency(undefined), DEFAULT_RAW_BLOB_CONCURRENCY);
+  assert.equal(parseRawBlobConcurrency(''), DEFAULT_RAW_BLOB_CONCURRENCY);
+  assert.equal(parseRawBlobConcurrency('1'), 1);
+  assert.equal(parseRawBlobConcurrency('32'), 32);
+  for (const invalid of ['0', '33', '-1', '1.5', 'fast']) {
+    assert.throws(() => parseRawBlobConcurrency(invalid), /PCR_RAW_BLOB_CONCURRENCY/);
+  }
+  await assert.rejects(stageRawManifest(store, v1.bytes, v1.proof, v1.identity, () => data, { ...options, concurrency: 0 }), /concurrency/);
+  assert.equal((await stageRawManifest(store, v1.bytes, v1.proof, v1.identity, () => data, { ...options, concurrency: 4 })).uniqueObjects, 1);
   assert.deepEqual(store.writes,[rawObjectKey(sha),rawLedgerKey(rawHash(v1.bytes)),rawLedgerKey(rawHash(v2.bytes))]);
   for(const v of [v2,v1]){
     const serve=createRawDownloadHandler(v.binding,store);

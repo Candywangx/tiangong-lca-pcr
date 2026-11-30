@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {packSearchShards,unpackSearchFile,readSearchManifest,type SearchManifest,type SearchPhysicalFile} from '../lib/search-pack.ts';
-import {escapeSearchDictionary} from './search-layout.ts';
+import {escapeSearchDictionary, planSearchPacksAsync} from './search-layout.ts';
+import {SearchLayoutPool} from './search-layout-pool.ts';
+import {buildSearchLogicalWires} from './search-layout-worker.ts';
 type Layout={manifest:SearchManifest;manifestText:string;files:{descriptor:SearchPhysicalFile;payload:string}[];rawBytes:number;gzipBytes:number};
 type Planner=(wires:readonly string[],commit:string,language:string)=>Layout;
 const commit='a'.repeat(40),language='zh-CN';
@@ -87,4 +89,38 @@ test('an unavailable v8 layout cannot suppress an eligible v7 layout',async()=>{
   const layout=(await planner())(wires,commit,language);
   assert.ok(layout.manifest.schemaVersion===7||layout.manifest.schemaVersion===10);
   assert.doesNotThrow(()=>readSearchManifest(layout.manifest,language));
+});
+
+test('parallel search layout pool produces byte-for-byte identical wires and packs to serial planning', async () => {
+  const plan = await planner();
+  const docs = Array.from({ length: 12 }, (_, i) => ({
+    record: {
+      id: String(i),
+      type: 'page' as const,
+      url: `/zh/docs/pcr/item-${i}/`,
+      content: `条目标题 ${i}`,
+      description: `条目描述 ${i}`,
+      language,
+      kind: 'pcr' as const,
+      breadcrumbs: ['PCR'],
+    },
+    text: `条目 ${i} 生命周期评价核算规则 ${'碳足迹 '.repeat(15)}`,
+  }));
+  const serialWires = await buildSearchLogicalWires(docs, language);
+  const wires = Array.from({ length: 35 }, (_, i) => wire(i));
+  const serialLayout = plan(wires, commit, language);
+  const pool = new SearchLayoutPool(2);
+  try {
+    const [parallelWires, parallelLayout] = await Promise.all([
+      pool.buildWires(docs, language),
+      planSearchPacksAsync(wires, commit, language, pool),
+    ]);
+    assert.deepEqual(parallelWires, serialWires);
+    assert.equal(parallelLayout.manifestText, serialLayout.manifestText);
+    assert.deepEqual(parallelLayout.files, serialLayout.files);
+    await assert.rejects(pool.planVersion(['{bad'], commit, language, 7));
+  } finally {
+    await pool.close();
+  }
+  await assert.rejects(pool.buildWires([], language), /closed/u);
 });
