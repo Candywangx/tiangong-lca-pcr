@@ -317,7 +317,7 @@ sources, schemas, vocabularies, dependencies, workflows, engineering harnesses, 
 revision workspaces and optional language files select full mode. Missing,
 unproven or non-ancestral base history also selects full mode. Reusable invocation
 or declared reusable inputs always select full mode, including an empty
-`product_tag`; a tag's truthiness never reduces formal release qualification. Generation (`PCR_DOCS_GENERATE_WORKERS=2` in CI, supported `1` through `4`), post-generation search packing (4 bounded workers when generation workers > 1), and source/exported-page verification (`PCR_SOURCE_VERIFY_WORKERS=4` in CI, supported `1` through `4`) in `web-build` use bounded child workers with explicit per-worker heap ceilings so aggregate RSS stays well within the unchanged 6 GB budget while producing byte-for-byte identical outputs.
+`product_tag`; a tag's truthiness never reduces formal release qualification. Generation (`PCR_DOCS_GENERATE_WORKERS=2` in CI, supported `1` through `4`), post-generation search packing (2 bounded workers when generation workers > 1), and source/exported-page verification (`PCR_SOURCE_VERIFY_WORKERS=4` in CI, supported `1` through `4`) in `web-build` use bounded child workers with explicit per-worker heap ceilings so aggregate RSS stays well within the unchanged 6 GB budget while producing byte-for-byte identical outputs.
 
 Both modes run runtime/migration/strict type checks and complete global lint,
 alias/catalog/chain freshness and source-history invariants. Changed current PCRs

@@ -877,22 +877,28 @@ async function generate() {
     }
     if (mutated) fs.writeFileSync(file, document.body.innerHTML);
   }
+  // Release generation-only lookup tables before spawning search workers.
+  sourceAnchors.clear();
+  sourceRoutes.clear();
+  modified.clear();
   const searchBudgetFailures: string[] = [];
   const languageEntries = [...searches.entries()].map(([language, docs]) => {
     docs.forEach((doc, i) => {
       doc.record.id = String(i);
     });
-    return { language, docs };
+    return { language, docs, recordCount: docs.length };
   });
-  let plannedSearches: Array<{ language: string; docs: SearchDocument[]; logicalWires: string[]; layout: SearchLayout }>;
+  searches.clear();
+  let plannedSearches: Array<{ language: string; recordCount: number; logicalWires: string[]; layout: SearchLayout }>;
   if (generateWorkers > 1 && languageEntries.length > 0) {
-    const searchPool = new SearchLayoutPool(4);
+    const searchPool = new SearchLayoutPool(2);
     try {
       plannedSearches = await Promise.all(
-        languageEntries.map(async ({ language, docs }) => {
-          const logicalWires = await searchPool.buildWires(docs, language);
-          const layout = await planSearchPacksAsync(logicalWires, commit, language, searchPool);
-          return { language, docs, logicalWires, layout };
+        languageEntries.map(async (entry) => {
+          const logicalWires = await searchPool.buildWires(entry.docs, entry.language);
+          entry.docs.length = 0;
+          const layout = await planSearchPacksAsync(logicalWires, commit, entry.language, searchPool);
+          return { language: entry.language, recordCount: entry.recordCount, logicalWires, layout };
         }),
       );
     } finally {
@@ -900,13 +906,14 @@ async function generate() {
     }
   } else {
     plannedSearches = [];
-    for (const { language, docs } of languageEntries) {
-      const logicalWires = await buildSearchLogicalWires(docs, language);
-      const layout = planSearchPacks(logicalWires, commit, language);
-      plannedSearches.push({ language, docs, logicalWires, layout });
+    for (const entry of languageEntries) {
+      const logicalWires = await buildSearchLogicalWires(entry.docs, entry.language);
+      entry.docs.length = 0;
+      const layout = planSearchPacks(logicalWires, commit, entry.language);
+      plannedSearches.push({ language: entry.language, recordCount: entry.recordCount, logicalWires, layout });
     }
   }
-  for (const { language, docs, logicalWires, layout } of plannedSearches) {
+  for (const { language, recordCount, logicalWires, layout } of plannedSearches) {
     const shards = layout.manifest.files, logicalShardCount = logicalWires.length;
     for (const {descriptor, payload} of layout.files) {
       const expected = logicalWires.slice(descriptor.firstLogicalShard, descriptor.firstLogicalShard + descriptor.logicalShardCount);
@@ -921,13 +928,13 @@ async function generate() {
     const rawBytes = shards.reduce((sum, shard) => sum + shard.bytes, manifestAsset.bytes);
     const gzipBytes = shards.reduce((sum, shard) => sum + shard.gzipBytes, manifestAsset.gzipBytes);
     if (rawBytes !== layout.rawBytes || gzipBytes !== layout.gzipBytes) throw new Error("Search layout accounting mismatch");
-    console.log(JSON.stringify({event: "search-index-size", language, rawBytes, gzipBytes, shards: logicalShardCount, physicalFiles: shards.length, records: docs.length}));
+    console.log(JSON.stringify({event: "search-index-size", language, rawBytes, gzipBytes, shards: logicalShardCount, physicalFiles: shards.length, records: recordCount}));
     if (rawBytes > 20_000_000 || gzipBytes > 4_000_000)
       searchBudgetFailures.push("Search exceeds the per-language browser budget: " + language + " (raw " + rawBytes + "/20000000; gzip " + gzipBytes + "/4000000)");
     else readSearchManifest(JSON.parse(searchManifest), language);
     report.search.push({
       language,
-      records: docs.length,
+      records: recordCount,
       rawBytes,
       gzipBytes,
       shards,

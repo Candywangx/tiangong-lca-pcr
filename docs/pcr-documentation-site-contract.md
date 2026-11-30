@@ -460,10 +460,10 @@ ceiling per process and 6 GB process-tree memory guard remain unchanged; a heap 
 
 The hosted web build sets `PCR_DOCS_GENERATE_WORKERS=2` (supported values `1` through `4`) for
 independent PCR entry rendering (maintaining >1 GB RSS headroom under the 6 GB guard) and uses a
-4-worker pool (`search-layout-pool.ts` / `search-layout-worker.ts`, `--max-old-space-size=768`) after
+2-worker pool (`search-layout-pool.ts` / `search-layout-worker.ts`, `--max-old-space-size=768`) after
 generation workers exit for parallel per-language FlexSearch/Brotli search-pack planning, applying
 bounded per-worker heap limits (`--max-old-space-size=768` for 4 generation workers, `1024` for 3,
-`2048` for 2) while preserving byte-for-byte identical outputs to serial mode. It also sets `PCR_SOURCE_VERIFY_WORKERS=4`
+`1536` for 2) while preserving byte-for-byte identical outputs to serial mode. It also sets `PCR_SOURCE_VERIFY_WORKERS=4`
 (supported values `1` through `4`) for verification of independent source documents and, after source-worker
 shutdown, per-page exported HTML verification (`verify-page-pool.ts` / `verify-page-worker.ts`, bounded at
 `--max-old-space-size=1024` when more than two workers are selected). Each admitted document and exported

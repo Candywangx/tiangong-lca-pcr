@@ -249,9 +249,8 @@ export async function planSearchPacksAsync(
     seen.add(key);
     uniqueCuts.push(ends);
   }
-  const compactLayouts = await Promise.all(
-    uniqueCuts.map((ends) => contextLayoutAsync(wires, baseline, ends, true, runner)),
-  );
-  for (const layout of compactLayouts) consider(layout);
+  for (const ends of uniqueCuts) {
+    consider(await contextLayoutAsync(wires, baseline, ends, true, runner));
+  }
   return selected;
 }
