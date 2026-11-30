@@ -1,7 +1,7 @@
 ---
 lastReviewedAt: 2026-11-30
 lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion."
-lastReviewedCommit: 851586f5e8be5f33a24c2ec52077ba836fa38e11
+lastReviewedCommit: 37768735da9c4e6ee306500c5d5204cf42f0a974
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
@@ -458,14 +458,21 @@ deadline, cleanup and atomic handoff remain enforced. The export uses two static
 with at most one static page render in flight per worker. Its 4 GB Node heap
 ceiling per process and 6 GB process-tree memory guard remain unchanged; a heap ceiling is not proof of total resident memory.
 
-The hosted web build sets `PCR_SOURCE_VERIFY_WORKERS=4` (supported values `1` through `4`) for verification of
-independent source documents. Each admitted document still undergoes the complete
-Markdown inventory, rendered-block, link, source-marker and ordering checks.
-Worker Node child processes inherit the build environment and apply a bounded per-process heap
-limit (`--max-old-space-size=2048` when more than two workers are selected). The existing process-tree RSS check includes the parent and all active children.
-The verifier waits for all assigned documents and child shutdown before continuing
-with the global export checks. It reports document validation errors in source
-order. An unset value or `1` runs the serial verification path.
+The hosted web build sets `PCR_DOCS_GENERATE_WORKERS=2` (supported values `1` through `4`) for
+independent PCR entry rendering (maintaining >1 GB RSS headroom under the 6 GB guard) and uses a
+2-worker pool (`search-layout-pool.ts` / `search-layout-worker.ts`, `--max-old-space-size=768`) after
+generation workers exit for parallel per-language FlexSearch/Brotli search-pack planning, applying
+bounded per-worker heap limits (`--max-old-space-size=768` for 4 generation workers, `1024` for 3,
+`1536` for 2) while preserving byte-for-byte identical outputs to serial mode. It also sets `PCR_SOURCE_VERIFY_WORKERS=4`
+(supported values `1` through `4`) for verification of independent source documents and, after source-worker
+shutdown, per-page exported HTML verification (`verify-page-pool.ts` / `verify-page-worker.ts`, bounded at
+`--max-old-space-size=1024` when more than two workers are selected). Each admitted document and exported
+page still undergoes the complete Markdown inventory, rendered-block, link, source-marker, structured-rule,
+and ordering checks. Worker Node child processes inherit the build environment and the existing 6 GB
+process-tree RSS check includes the parent and all active children. Both verifiers wait for all assigned
+work and child shutdown before continuing and report validation errors deterministically in source/page
+order. An unset value or `1` runs the serial paths. Makers Blob CAS staging in `builder/scripts/product-raw-blob.ts`
+supports bounded concurrency via `PCR_RAW_BLOB_CONCURRENCY` (`1` through `32`, default `16`).
 
 Each attempted stage emits `build-stage` diagnostics with its command, duration,
 sampled peak process-tree RSS, measurement availability, child exit code and

@@ -45,9 +45,25 @@ async function ensureStored(store: RawStorage, key: string, data: Uint8Array, di
   return fail('Raw Blob readback did not complete');
 }
 
+export const DEFAULT_RAW_BLOB_CONCURRENCY = 16;
+export const MAX_RAW_BLOB_CONCURRENCY = 32;
+
+export function parseRawBlobConcurrency(raw: string | undefined): number {
+  if (raw === undefined || raw === '') return DEFAULT_RAW_BLOB_CONCURRENCY;
+  if (!/^\d+$/u.test(raw)) fail('PCR_RAW_BLOB_CONCURRENCY must be an integer between 1 and ' + MAX_RAW_BLOB_CONCURRENCY);
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 1 || value > MAX_RAW_BLOB_CONCURRENCY) {
+    fail('PCR_RAW_BLOB_CONCURRENCY must be an integer between 1 and ' + MAX_RAW_BLOB_CONCURRENCY);
+  }
+  return value;
+}
+
 export async function stageRawManifest(store: RawStorage, manifestBytes: Uint8Array, proof: Proof,
   identity: ProductManifest['identity'], readOriginal: (url: string) => Uint8Array,
-  {verifyOnly = false, pause = delay}: {verifyOnly?: boolean; pause?: (ms: number) => Promise<unknown>} = {}) {
+  {verifyOnly = false, pause = delay, concurrency = parseRawBlobConcurrency(process.env.PCR_RAW_BLOB_CONCURRENCY)}: {verifyOnly?: boolean; pause?: (ms: number) => Promise<unknown>; concurrency?: number} = {}) {
+  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > MAX_RAW_BLOB_CONCURRENCY) {
+    fail('Raw Blob staging concurrency must be an integer between 1 and ' + MAX_RAW_BLOB_CONCURRENCY);
+  }
   if (proof.path !== '/generated/raw-manifest.json' || !/^sha256:[0-9a-f]{64}$/.test(proof.sha256)) fail('Invalid sealed raw manifest proof');
   requireDigest(manifestBytes, proof.bytes, proof.sha256.slice(7));
   const manifest = parseRawManifest(manifestBytes, identity);
@@ -70,7 +86,7 @@ export async function stageRawManifest(store: RawStorage, manifestBytes: Uint8Ar
       }
     } catch (error) {stopped = true; throw error;}
   }
-  const results = await Promise.allSettled(Array.from({length:Math.min(8, objects.size)}, worker));
+  const results = await Promise.allSettled(Array.from({length:Math.min(concurrency, objects.size)}, worker));
   for (const r of results) if (r.status === 'rejected') throw r.reason;
   // An existing deployment continues referencing its own manifest throughout staging.
   // The new manifest becomes readable only after all unique object bytes have been confirmed.

@@ -21,8 +21,8 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: 2026-11-29
-lastReviewedCommit: 72faa95074b0f3e2cdd4256af806c60cffeb4262
+lastReviewedAt: 2026-11-30
+lastReviewedCommit: 37768735da9c4e6ee306500c5d5204cf42f0a974
 lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged."
 related:
   - repository-coding-guidelines.md
@@ -317,7 +317,7 @@ sources, schemas, vocabularies, dependencies, workflows, engineering harnesses, 
 revision workspaces and optional language files select full mode. Missing,
 unproven or non-ancestral base history also selects full mode. Reusable invocation
 or declared reusable inputs always select full mode, including an empty
-`product_tag`; a tag's truthiness never reduces formal release qualification. Source-document verification in `web-build` accepts 1 to 4 bounded child workers (`PCR_SOURCE_VERIFY_WORKERS=4` in CI, keeping aggregate RSS well within the unchanged 6 GB budget).
+`product_tag`; a tag's truthiness never reduces formal release qualification. Generation (`PCR_DOCS_GENERATE_WORKERS=2` in CI, supported `1` through `4`), post-generation search packing (2 bounded workers when generation workers > 1), and source/exported-page verification (`PCR_SOURCE_VERIFY_WORKERS=4` in CI, supported `1` through `4`) in `web-build` use bounded child workers with explicit per-worker heap ceilings so aggregate RSS stays well within the unchanged 6 GB budget while producing byte-for-byte identical outputs.
 
 Both modes run runtime/migration/strict type checks and complete global lint,
 alias/catalog/chain freshness and source-history invariants. Changed current PCRs

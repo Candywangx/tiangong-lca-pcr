@@ -16,8 +16,10 @@ export interface GeneratePcrPoolContext {
   readonly pcrs: readonly PcrWorkItem[];
   readonly onEntry: (index: number, result: PcrEntryResult) => void;
 }
+export type GenerateWorkerCount = 1 | 2 | 3 | 4;
+
 export interface GeneratePcrPoolOptions {
-  readonly workers?: 1 | 2;
+  readonly workers?: GenerateWorkerCount;
   readonly workerFile?: URL;
   readonly createChild?: typeof fork;
 }
@@ -26,18 +28,19 @@ interface ChildState {
   readonly joined: Promise<number | null>;
   readonly assigned: Set<number>;
   ready: boolean;
-  dispatched: boolean;
   closed: boolean;
 }
 
-export function parseGenerateWorkers(raw: string | undefined): 1 | 2 {
+export function parseGenerateWorkers(raw: string | undefined): GenerateWorkerCount {
   if (raw === undefined || raw === "1") return 1;
   if (raw === "2") return 2;
-  throw new Error("PCR_DOCS_GENERATE_WORKERS must be 1 or 2");
+  if (raw === "3") return 3;
+  if (raw === "4") return 4;
+  throw new Error("PCR_DOCS_GENERATE_WORKERS must be 1, 2, 3, or 4");
 }
 
-/** Retain ordinary serial generation unless the caller explicitly selects two child workers. */
-export async function generatePcrEntries(context: GeneratePcrPoolContext, workers: 1 | 2): Promise<void> {
+/** Retain ordinary serial generation unless the caller explicitly selects child workers. */
+export async function generatePcrEntries(context: GeneratePcrPoolContext, workers: GenerateWorkerCount): Promise<void> {
   if (workers === 1 || context.pcrs.length <= 1) {
     const readContext = createPcrReadContext({ root: context.root });
     withPcrReadContextSession({
@@ -56,20 +59,23 @@ export async function generatePcrEntries(context: GeneratePcrPoolContext, worker
 }
 
 export async function runGeneratePcrPool(context: GeneratePcrPoolContext, options: GeneratePcrPoolOptions = {}): Promise<void> {
-  const workerCount = options.workers ?? 2;
-  if (workerCount !== 1 && workerCount !== 2) throw new Error("Invalid PCR generation pool size");
+  const requestedWorkers = options.workers ?? 2;
+  if (requestedWorkers !== 1 && requestedWorkers !== 2 && requestedWorkers !== 3 && requestedWorkers !== 4) {
+    throw new Error("Invalid PCR generation pool size");
+  }
   if (!context.pcrs.length) return;
+  const workerCount = Math.min(requestedWorkers, context.pcrs.length);
   const workerFile =
     options.workerFile ??
     new URL(import.meta.url.endsWith(".js") ? "./generate-pcr-worker.js" : "./generate-pcr-worker.ts", import.meta.url);
   const createChild = options.createChild ?? fork;
   const children: ChildState[] = [];
-  const batches: Array<Array<{ index: number; pcr: PcrWorkItem }>> = Array.from({ length: workerCount }, () => []);
-  context.pcrs.forEach((pcr, index) => {
-    batches[index % workerCount]!.push({ index, pcr: { id: pcr.id, path: pcr.path, readiness: pcr.readiness } });
-  });
   const outcomes = new Map<number, { result?: PcrEntryResult; error?: Error }>();
+  const chunkSize = Math.min(64, Math.max(1, Math.ceil(context.pcrs.length / workerCount)));
+  let nextIndex = 0;
   let frontier = 0;
+  let firstFailure = Infinity;
+  const maxAhead = workerCount * chunkSize * 2;
   let ending = false,
     infrastructureFailure: Error | undefined;
   let wake: (() => void) | undefined;
@@ -94,6 +100,7 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
   function complete(index: number, outcome: { result?: PcrEntryResult; error?: Error }): void {
     if (index < frontier || outcomes.has(index)) throw new Error("Duplicate PCR generation result");
     outcomes.set(index, outcome);
+    if (outcome.error) firstFailure = Math.min(firstFailure, index);
     changed();
   }
   function advance(): Error | undefined {
@@ -150,19 +157,18 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
     }
   }
   try {
+    const childHeapMb = workerCount >= 4 ? 768 : workerCount === 3 ? 1024 : 1536;
     for (let number = 0; number < workerCount; number++) {
-      const batch = batches[number]!;
       const child = createChild(workerFile, [], {
         serialization: "advanced",
         stdio: ["ignore", "inherit", "inherit", "ipc"],
         env: { ...process.env, NODE_OPTIONS: buildNodeOptions(process.env.NODE_OPTIONS) },
-        execArgv: [...process.execArgv, "--max-old-space-size=2048"],
+        execArgv: [...process.execArgv, `--max-old-space-size=${childHeapMb}`],
       });
       const state: ChildState = {
         child,
-        assigned: new Set(batch.map((item) => item.index)),
+        assigned: new Set(),
         ready: false,
-        dispatched: false,
         closed: false,
         joined: new Promise((resolve) =>
           child.once("close", (code) => {
@@ -196,10 +202,23 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
       let failure = advance();
       if (failure) throw failure;
       if (infrastructureFailure) throw infrastructureFailure;
-      for (const [number, state] of children.entries()) {
-        if (state.ready && !state.dispatched) {
-          state.dispatched = true;
-          send(state, { type: "batch", items: batches[number]! });
+      for (const state of children) {
+        if (
+          state.ready &&
+          state.assigned.size === 0 &&
+          nextIndex < context.pcrs.length &&
+          nextIndex <= firstFailure &&
+          nextIndex - frontier < maxAhead
+        ) {
+          const end = Math.min(context.pcrs.length, nextIndex + chunkSize, firstFailure + 1);
+          const items: Array<{ index: number; pcr: PcrWorkItem }> = [];
+          for (let index = nextIndex; index < end; index++) {
+            const pcr = context.pcrs[index]!;
+            state.assigned.add(index);
+            items.push({ index, pcr: { id: pcr.id, path: pcr.path, readiness: pcr.readiness } });
+          }
+          nextIndex = end;
+          send(state, { type: "batch", items });
         }
       }
       failure = advance();
