@@ -34,7 +34,7 @@ export class SearchLayoutPool implements SearchPackRunner {
         serialization: "advanced",
         stdio: ["ignore", "inherit", "inherit", "ipc"],
         env: { ...process.env, NODE_OPTIONS: buildNodeOptions(process.env.NODE_OPTIONS) },
-        execArgv: [...process.execArgv, "--max-old-space-size=1024"],
+        execArgv: [...process.execArgv, "--max-old-space-size=768"],
       });
       const slot: WorkerSlot = {
         child,

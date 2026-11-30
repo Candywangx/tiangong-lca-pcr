@@ -461,11 +461,11 @@ ceiling per process and 6 GB process-tree memory guard remain unchanged; a heap 
 The hosted web build sets `PCR_DOCS_GENERATE_WORKERS=4` (supported values `1` through `4`) for
 independent PCR entry rendering and parallel per-language FlexSearch/Brotli search-pack planning
 (`search-layout-pool.ts` / `search-layout-worker.ts`), applying bounded per-worker heap limits
-(`--max-old-space-size=1024` for 4 generation workers and search-pack workers, `1280` for 3, `2048` for 2)
+(`--max-old-space-size=768` for 4 generation workers and search-pack workers, `1024` for 3, `2048` for 2)
 while preserving byte-for-byte identical outputs to serial mode. It also sets `PCR_SOURCE_VERIFY_WORKERS=4`
 (supported values `1` through `4`) for verification of independent source documents and, after source-worker
 shutdown, per-page exported HTML verification (`verify-page-pool.ts` / `verify-page-worker.ts`, bounded at
-`--max-old-space-size=1536` when more than two workers are selected). Each admitted document and exported
+`--max-old-space-size=1024` when more than two workers are selected). Each admitted document and exported
 page still undergoes the complete Markdown inventory, rendered-block, link, source-marker, structured-rule,
 and ordering checks. Worker Node child processes inherit the build environment and the existing 6 GB
 process-tree RSS check includes the parent and all active children. Both verifiers wait for all assigned

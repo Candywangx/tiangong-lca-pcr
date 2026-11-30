@@ -28,7 +28,6 @@ interface ChildState {
   readonly joined: Promise<number | null>;
   readonly assigned: Set<number>;
   ready: boolean;
-  dispatched: boolean;
   closed: boolean;
 }
 
@@ -71,12 +70,11 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
     new URL(import.meta.url.endsWith(".js") ? "./generate-pcr-worker.js" : "./generate-pcr-worker.ts", import.meta.url);
   const createChild = options.createChild ?? fork;
   const children: ChildState[] = [];
-  const batches: Array<Array<{ index: number; pcr: PcrWorkItem }>> = Array.from({ length: workerCount }, () => []);
-  context.pcrs.forEach((pcr, index) => {
-    batches[index % workerCount]!.push({ index, pcr: { id: pcr.id, path: pcr.path, readiness: pcr.readiness } });
-  });
   const outcomes = new Map<number, { result?: PcrEntryResult; error?: Error }>();
+  let nextIndex = 0;
   let frontier = 0;
+  let firstFailure = Infinity;
+  const maxAhead = workerCount * 4;
   let ending = false,
     infrastructureFailure: Error | undefined;
   let wake: (() => void) | undefined;
@@ -101,6 +99,7 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
   function complete(index: number, outcome: { result?: PcrEntryResult; error?: Error }): void {
     if (index < frontier || outcomes.has(index)) throw new Error("Duplicate PCR generation result");
     outcomes.set(index, outcome);
+    if (outcome.error) firstFailure = Math.min(firstFailure, index);
     changed();
   }
   function advance(): Error | undefined {
@@ -157,9 +156,8 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
     }
   }
   try {
-    const childHeapMb = workerCount >= 4 ? 1024 : workerCount === 3 ? 1280 : 2048;
+    const childHeapMb = workerCount >= 4 ? 768 : workerCount === 3 ? 1024 : 2048;
     for (let number = 0; number < workerCount; number++) {
-      const batch = batches[number]!;
       const child = createChild(workerFile, [], {
         serialization: "advanced",
         stdio: ["ignore", "inherit", "inherit", "ipc"],
@@ -168,9 +166,8 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
       });
       const state: ChildState = {
         child,
-        assigned: new Set(batch.map((item) => item.index)),
+        assigned: new Set(),
         ready: false,
-        dispatched: false,
         closed: false,
         joined: new Promise((resolve) =>
           child.once("close", (code) => {
@@ -204,10 +201,18 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
       let failure = advance();
       if (failure) throw failure;
       if (infrastructureFailure) throw infrastructureFailure;
-      for (const [number, state] of children.entries()) {
-        if (state.ready && !state.dispatched) {
-          state.dispatched = true;
-          send(state, { type: "batch", items: batches[number]! });
+      for (const state of children) {
+        if (
+          state.ready &&
+          state.assigned.size === 0 &&
+          nextIndex < context.pcrs.length &&
+          nextIndex <= firstFailure &&
+          nextIndex - frontier < maxAhead
+        ) {
+          const index = nextIndex++;
+          const pcr = context.pcrs[index]!;
+          state.assigned.add(index);
+          send(state, { type: "batch", items: [{ index, pcr: { id: pcr.id, path: pcr.path, readiness: pcr.readiness } }] });
         }
       }
       failure = advance();
