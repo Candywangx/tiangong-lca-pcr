@@ -94,8 +94,33 @@ function fixture(){
     const response=await serve(new Request('https://fixture.test/api/raw-publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(command)}));
     const json=await response.json() as Record<string,unknown>;return {response,json};
   }
-  return {store,stored,writes,call,attempt:(n:string)=>{active={...grant,attempt:n};}};
+  return {store,stored,writes,call,serve,attempt:(n:string)=>{active={...grant,attempt:n};}};
 }
+test('native Request transfer bypasses the legacy body getter and bounds chunked bytes without Content-Length',async()=>{
+  const f=fixture(),command=JSON.stringify({op:'prepare',digest:'sha256:'+digest});
+  for(const [text,status] of [[command,200],['{bad',400],['x'.repeat(1025),413]] as const){
+    const request=new Request('http://internal:9000/api/raw-publish',{method:'POST',headers:{'content-type':'application/json'},body:text});
+    let getterCalls=0;
+    Object.defineProperty(request,'body',{get(){getterCalls++;throw Error('Private legacy JSON parse text must never be read');}});
+    const response=await f.serve(request);assert.equal(response.status,status);assert.equal(getterCalls,0);
+    if(status===400)assert.deepEqual(await response.json(),{code:'invalid_command'});
+  }
+  assert.equal(f.writes.length,0);
+  const empty=await f.serve(new Request('http://internal:9000/api/raw-publish',{method:'POST',headers:{'content-type':'application/json'}}));
+  assert.equal(empty.status,400);assert.deepEqual(await empty.json(),{code:'invalid_command'});
+});
+test('origin errors expose only safe numeric HTTP status and command phase',async()=>{
+  const token='eyJ.'+'x'.repeat(80)+'.sig';
+  const client=actionsOriginClient({ACTIONS_ID_TOKEN_REQUEST_URL:'https://fixture.actions.githubusercontent.com/oidc',
+    ACTIONS_ID_TOKEN_REQUEST_TOKEN:'PRIVATE_RUNNER_TOKEN'},async input=>{
+    if(new URL(String(input)).hostname.endsWith('.actions.githubusercontent.com'))return Response.json({value:token});
+    return new Response('PRIVATE_RESPONSE',{status:403});
+  });
+  await assert.rejects(client({op:'prepare',digest:'sha256:'+digest}),(error:unknown)=>{
+    assert(error instanceof Error&&'httpStatus'in error&&error.httpStatus===403&&'originOperation'in error&&error.originOperation==='prepare');
+    assert(!JSON.stringify(error).includes('PRIVATE')&&!error.message.includes(token));return true;
+  });
+});
 test('project-local CAS activation requires every current attempt batch; retries reuse bytes and manifests',async()=>{
   const f=fixture(),d='sha256:'+digest;
   assert.equal((await f.call({op:'activate',digest:d})).response.status,409);

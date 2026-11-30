@@ -28,7 +28,14 @@ export class PublisherError extends Error {
   }
 }
 function fail(code: string, message: string, options?: { target?: string | null; retryable?: boolean }): never { throw new PublisherError(code, message, options); }
-const safeCode = (error: unknown): string => { const code = field(error, "code"); return typeof code === "string" && /^(?:PCR_PRODUCT|PCR_WEB)_[A-Z_]{1,70}$/u.test(code) ? code : "PCR_PRODUCT_OPERATION_UNCERTAIN"; };
+const safeCode = (error: unknown): string => { const code = field(error, "code"); return typeof code === "string"
+  && (/^(?:PCR_PRODUCT|PCR_WEB)_[A-Z_]{1,70}$/u.test(code)||/^PCR_PRODUCT_ORIGIN_STAGE_HTTP_[1-5][0-9]{2}$/u.test(code)) ? code : "PCR_PRODUCT_OPERATION_UNCERTAIN"; };
+function safeFailureDetails(error:unknown):JsonObject{
+  const httpStatus=field(error,'httpStatus'),originOperation=field(error,'originOperation');
+  return {code:safeCode(error),
+    ...(typeof httpStatus==='number'&&Number.isInteger(httpStatus)&&httpStatus>=100&&httpStatus<=599?{httpStatus}:{}),
+    ...(typeof originOperation==='string'&&['prepare','batch','activate','status'].includes(originOperation)?{originOperation}:{})};
+}
 function npmRetryChoice(value: unknown, eventName: string | undefined): string {
   const choice = value === undefined ? "none" : value;
   if (typeof choice !== "string" || !["none", "tool", "library"].includes(choice)) fail("PCR_PRODUCT_NPM_RETRY_INVALID", "Choose exactly none, tool or library for explicit npm recovery.");
@@ -120,7 +127,7 @@ export async function coordinateProductPublication({ bundleDir, manifest: manife
   const mutate = async <T>(target: string, operation: string, work: () => Promise<T>, { requireRef = false, requireLive = false, accepted = {} }: { requireRef?: boolean; requireLive?: boolean; accepted?: JsonObject | ((result: T) => JsonObject) } = {}): Promise<T> => {
     await guard({ requireRef, requireLive }); await record(target, operation, "intent");
     try { const result = await work(); await record(target, operation, "accepted", typeof accepted === "function" ? accepted(result) : accepted); return result; }
-    catch (error) { await record(target, operation, "uncertain", { code: safeCode(error) }); throw error; }
+    catch (error) { await record(target, operation, "uncertain", safeFailureDetails(error)); throw error; }
   };
   const pending = async (target: string, code: string): Promise<PublicationOutcome> => {
     await record(target, "acceptance", "pending", { code });
@@ -372,7 +379,7 @@ export async function coordinateProductPublication({ bundleDir, manifest: manife
   } catch (error) {
     if (release?.id && receipts.length) {
       const candidateTarget = field(error, "target"), target = typeof candidateTarget === "string" ? candidateTarget : "coordinator";
-      try { await record(target, "failure", "uncertain", { code: safeCode(error) }); } catch { /* existing intents remain authoritative */ }
+      try { await record(target, "failure", "uncertain", safeFailureDetails(error)); } catch { /* existing intents remain authoritative */ }
       return { status: "pending", identity, target, code: safeCode(error), releaseId: activeRelease().id };
     }
     if (error instanceof PublisherError) throw error;

@@ -299,17 +299,57 @@ export function createProductionPublisherIO({ env, root, toolchain, fetcher = na
     },
     async firstRawBootstrap(release,bytes,manifest,productHash,runId,attempt){
       const authority=env.PCR_RAW_FIRST_RELEASE_AUTHORITY;
-      if(!authority||manifest.identity.tag!=='v0.4.15'||!authority.startsWith(manifest.identity.sourceCommit+':'))return null;
-      const live=await this.getLiveIdentity();
-      if(live?.state!=='product')fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","Cannot establish the previous stable release");
-      const prior=assertProductIdentity(live.identity);
-      if(prior.sourceCommit===manifest.identity.sourceCommit)return null;
-      if(prior.version!=='0.4.14'||prior.sourceCommit!=='d2845bab63df2f590fc6cc46947138db71998b0e')
-        fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","First use requires the known previous public release");
-      const {verifyRawBootstrap}=await import('./product-raw-bootstrap.ts');
+      const {verifyRawBootstrap,rawBootstrapPredecessor,assertRecoveryOriginals}=await import('./product-raw-bootstrap.ts');
+      const predecessor=rawBootstrapPredecessor(manifest.identity);
+      if(!authority||!predecessor||!authority.startsWith(manifest.identity.sourceCommit+':'))return null;
+      const readPrior=async()=>{
+        const live=await this.getLiveIdentity();
+        if(live?.state!=='product')fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","Cannot establish the previous public release");
+        return assertProductIdentity(live.identity);
+      };
+      const prior=await readPrior();
+      if(prior.sourceCommit===manifest.identity.sourceCommit&&prior.version===manifest.identity.version
+        &&prior.tag===manifest.identity.tag&&prior.sourceFingerprint===manifest.identity.sourceFingerprint)return null;
+      const requirePredecessor=(observed:ReturnType<typeof assertProductIdentity>)=>{
+        if(observed.version!==predecessor.version||observed.tag!==predecessor.tag||observed.sourceCommit!==predecessor.sourceCommit)
+          fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","Bootstrap requires its exact approved predecessor");
+      };
+      requirePredecessor(prior);
+      if(manifest.identity.version==='0.4.16'){
+        const oldTag=await this.getTag(predecessor.tag),oldRelease=await this.getRelease(predecessor.tag);
+        if(oldTag?.type!=='commit'||oldTag.sha!==predecessor.sourceCommit||!oldRelease||oldRelease.tag_name!==predecessor.tag
+          ||oldRelease.draft||oldRelease.prerelease!==true)fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","The incomplete predecessor seal is unavailable");
+        const assets=await this.listAssets(oldRelease);
+        const originalAsset=async(name:string,limit:number)=>{
+          const matches=assets.filter(asset=>asset.name===name);
+          if(matches.length!==1)fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","The predecessor seal is incomplete");
+          return this.readAsset(matches[0]!,limit);
+        };
+        const [oldReleaseBytes,oldProofBytes]=await Promise.all([originalAsset('release.json',1024*1024),originalAsset('build-proof.json',16*1024)]);
+        const oldManifest=validateProductManifest(parse(oldReleaseBytes),{identity:prior});
+        const {validateBuildProof}=await import('./product-publish.ts');
+        const oldProof=validateBuildProof(parse(oldProofBytes),prior);
+        const marker=oldRelease.body?.match(/<!--pcr-product-build-proof:([A-Za-z0-9+/=]+)-->/u)?.[1];
+        if(!marker||marker.length>16*1024)fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","The original predecessor proof is absent");
+        const embedded=validateBuildProof(parse(Buffer.from(marker,'base64')),prior);
+        if(oldProof.manifestSha256!==digest(oldReleaseBytes)||embedded.manifestSha256!==oldProof.manifestSha256
+          ||embedded.runId!==oldProof.runId||embedded.artifactId!==oldProof.artifactId)
+          fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","The original predecessor proof differs");
+        const probe=oldManifest.web.probes.rawManifest;
+        if(!probe)fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","The predecessor has no original ledger");
+        const oldRaw=await originalAsset('raw-manifest.json',probe.bytes);
+        if(oldRaw.length!==probe.bytes||'sha256:'+digest(oldRaw)!==probe.sha256)
+          fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","The original predecessor ledger differs");
+        assertRecoveryOriginals(prior,oldRaw,manifest.identity,bytes);
+      }
       for(let n=0;n<100;n++){
         const proof=(await this.listAssets(release)).find(a=>a.name===`raw-bootstrap-${runId}-${attempt}.json`);
-        if(proof)return verifyRawBootstrap(await this.readAsset(proof,4096),authority,manifest.identity,bytes,productHash,runId,attempt);
+        if(proof){
+          const verified=verifyRawBootstrap(await this.readAsset(proof,4096),authority,manifest.identity,bytes,productHash,runId,attempt);
+          const latest=await readPrior();requirePredecessor(latest);
+          if(latest.sourceFingerprint!==prior.sourceFingerprint)fail("PCR_PRODUCT_RAW_BOOTSTRAP_INVALID","The predecessor changed during bootstrap");
+          return verified;
+        }
         if(n<99)await this.pause(20_000);
       }
       return fail("PCR_PRODUCT_RAW_BOOTSTRAP_PENDING","Verified primary-project bootstrap proof is pending",true);
