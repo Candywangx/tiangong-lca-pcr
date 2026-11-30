@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { PACKED_CHAPTERS_PATH, htmlAnchors, verifyPublishedChapterAnchors, providerRuntimeSourceRoot, createProviderRuntime, parseProviderRuntime, verifyProviderRuntimeSource, verifyProviderRuntimeExport, verifyProviderRuntimeInventory, PROVIDER_RUNTIME_FILE, PROVIDER_RUNTIME_PATHS, NAVIGATION_RUNTIME_PATHS, INLINE_NAVIGATION_RUNTIME_PATHS } from './provider-runtime.ts';
+import {  htmlAnchors, verifyPublishedChapterAnchors, providerRuntimeSourceRoot, createProviderRuntime, parseProviderRuntime, verifyProviderRuntimeSource, verifyProviderRuntimeExport, verifyProviderRuntimeInventory, PROVIDER_RUNTIME_FILE, PROVIDER_RUNTIME_PATHS, NAVIGATION_RUNTIME_PATHS, INLINE_NAVIGATION_RUNTIME_PATHS } from './provider-runtime.ts';
 import {prepareStaticRouteAliases} from './static-route-aliases.ts';
 import {navigationFiles} from './navigation-tree-export.ts';
 const source='a'.repeat(40);
@@ -137,28 +137,31 @@ test('only real document anchors qualify; raw, inert, foreign and consumed shado
  assert.throws(()=>htmlAnchors('<h2 id="section"></h3>'));
 });
 
-test('retained reading routes bind exact source bytes and all anchors without changing publication evidence',()=>{const f=fixture();try{
+test('retained source evidence qualifies unified routes without adding a runtime import',()=>{const f=fixture();try{
  install(f.root);
  const sourcePath='library/pcrs/a/b/c/pcr.en-US.md';write(f.root,sourcePath,'# Original\n');
  const sourceSha256='sha256:'+createHash('sha256').update('# Original\n').digest('hex');
  const entry={from:'/en/docs/pcr/a/b/c/chapters/packed/',to:'/en/docs/pcr/a/b/c/',anchor:'section'};
- const document={sourcePath,sourceSha256,entries:[entry]};
- const mapping={schemaVersion:1,baselineCommit:source,documents:[document]};write(f.root,PACKED_CHAPTERS_PATH,JSON.stringify(mapping));
- write(f.root,'packages/pcr-docs/compatibility/packed-chapter-anchors.json',JSON.stringify({...mapping,documents:[{...document,entries:[{...entry,anchors:['section','second']}]}]}));
- write(f.root,'packages/pcr-docs/compatibility/published-chapter-anchors.json',JSON.stringify({schemaVersion:1,baseline:'published fixture',requirements:[{from:'/en/docs/pcr/a/b/c/chapters/old/',anchors:['section']}]}));
- const proof=createProviderRuntime(f.root,source)!;assert.equal(proof.files.length,4);assert.equal(proof.routes.length,2);
  const publishedFile=PROVIDER_RUNTIME_PATHS[2];
  const published=JSON.parse(fs.readFileSync(path.join(f.root,publishedFile),'utf8'));
- write(f.root,publishedFile,JSON.stringify({...published,entries:[...published.entries,entry]}));
- const duplicated=createProviderRuntime(f.root,source)!;assert.equal(duplicated.routes.length,2);assert.deepEqual(duplicated.routes,proof.routes);
+ const unified={...published,entries:[...published.entries,entry]};write(f.root,publishedFile,JSON.stringify(unified));
+ const ledger={schemaVersion:1,baselineCommit:source,documents:[{sourcePath,sourceSha256,entries:[{...entry,anchors:['section','second']}]}]};
+ const evidencePath='packages/pcr-docs/compatibility/packed-chapter-anchors.json';write(f.root,evidencePath,JSON.stringify(ledger));
+ write(f.root,'packages/pcr-docs/compatibility/published-chapter-anchors.json',JSON.stringify({schemaVersion:1,baseline:'published fixture',requirements:[{from:published.entries[0].from,anchors:['section']},{from:entry.from,anchors:['section','second']}]}));
+ const proof=createProviderRuntime(f.root,source)!;assert.equal(proof.files.length,3);assert.equal(proof.routes.length,2);
+ assert.deepEqual(proof.files.map(row=>row.path),[...PROVIDER_RUNTIME_PATHS]);
+ write(f.root,publishedFile,JSON.stringify({...unified,entries:[...unified.entries,entry]}));
+ assert.throws(()=>createProviderRuntime(f.root,source));
  write(f.root,publishedFile,JSON.stringify({...published,entries:[...published.entries,{...entry,anchor:'conflict'}]}));
- assert.throws(()=>createProviderRuntime(f.root,source),/Conflicting published\/packed chapter route/);
+ assert.throws(()=>createProviderRuntime(f.root,source),/Retained reading route differs/);
  write(f.root,publishedFile,JSON.stringify(published));
+ assert.throws(()=>createProviderRuntime(f.root,source),/Retained reading route differs/);
+ write(f.root,publishedFile,JSON.stringify(unified));
  write(f.out,PROVIDER_RUNTIME_FILE,JSON.stringify(proof));write(f.out,'en/docs/pcr/a/b/c/index.html','<main><h2 id="section">Body</h2><p id="second">Second</p></main>');
  verifyProviderRuntimeExport(f.out,source,proof);verifyPublishedChapterAnchors(f.root,f.out,proof);
  write(f.out,'en/docs/pcr/a/b/c/index.html','<h2 id="section">Body</h2><!-- <p id="second"></p> -->');
- assert.throws(()=>verifyPublishedChapterAnchors(f.root,f.out,proof),/Retained reading anchor missing/);
- write(f.root,sourcePath,'# Changed\n');assert.throws(()=>createProviderRuntime(f.root,source),/Packed chapter source changed/);
+ assert.throws(()=>verifyPublishedChapterAnchors(f.root,f.out,proof),/Published chapter anchor missing/);
+ write(f.root,sourcePath,'# Changed\n');assert.throws(()=>createProviderRuntime(f.root,source),/Retained chapter source changed/);
  }finally{f.cleanup();}});
 
 test('combined identity and navigation profile binds both capabilities with version three',()=>{const f=fixture();try{

@@ -1407,9 +1407,16 @@ chapter from the upstream restoration, giving 306 identity moves and 879 routes.
 Identity declarations are bounded at
 400 (previously 300); the existing 2,000-route bound, source-file byte limits,
 website file count, search-transfer and build-resource budgets remain unchanged.
-The provider closure includes the packed registry when present and verifies it
-together with identity moves, navigation binding and the upstream v4 inline-navigation proof.
-Where the upstream retained-layout ledger and the fork packed ledger register the
-same source URL, destination and anchor, runtime composition emits one route while
-retaining both source ledgers. A differing destination or anchor fails closed. Source downloads and PCR
+All 879 routes use the upstream-style `published-chapters.json` registry in this
+fork. Consolidation retained its 847 entries unchanged and added the 32 missing
+routes from the former 231-entry `packed-chapters.json`; the other 199 routes and
+their full anchor requirements were already covered. The duplicate runtime registry
+and its import were removed. `published-chapter-anchors.json` covers every route.
+The unchanged `packed-chapter-anchors.json` remains build/test evidence only: its
+source hashes, exact destinations and complete historical anchors are checked
+against the unified routes and generated HTML. It does not supply runtime routes.
+The provider closure retains identity moves, navigation binding and the upstream
+v4 inline-navigation proof. Historical CPC54 qualification retains its original
+278-move hash, scoped by its immutable prior-route inventory; the complete 306-move
+fork inventory has a separate pinned regression check. Source downloads and PCR
 methodology are unchanged by this routing reconciliation.
