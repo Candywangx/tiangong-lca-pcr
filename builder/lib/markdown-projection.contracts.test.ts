@@ -5,6 +5,77 @@ import { NormativeProjectionError } from "../../packages/pcr-core/src/compiler/n
 import { parsePcrMarkdownToStructured } from "./markdown-projection.ts";
 import { normalizeHeader, parseTable, tableCell } from "./markdown-table.ts";
 
+test("Chinese functional-unit labels preserve canonical keys beside the reference definition", () => {
+  const source = [
+    "## 3. 参考流", "",
+    "| 字段 | 值 |", "| --- | --- |",
+    "| What | 原封小麦零售服务 |",
+    "| How much | 净重 1 kg 小麦对应的服务 |",
+    "| How well | 原封且符合声明等级 |",
+    "| How long or cycle | 门店接收到买方交付 |",
+    "| reference_flow_link | retail_service |", "",
+    "| 字段 | 值 |", "| --- | --- |",
+    "| Reference amount | 1 |",
+    "| Reference product flow | 小麦零售服务 |",
+    "| Reference flow property | Number of items |",
+    "| Reference unit group | Number of items |",
+    "| Reference unit | item |",
+    "| Required qualifiers | 门店; 包装规格 |", "",
+  ].join("\n");
+  const labels = new Map([
+    ["What", "参考对象"], ["How much", "数量要求"],
+    ["How well", "性能要求"], ["How long or cycle", "使用寿命或周期"],
+    ["Reference amount", "参考数量"], ["Reference product flow", "参考产品流"],
+    ["Reference flow property", "参考流属性"], ["Reference unit group", "参考单位组"],
+    ["Reference unit", "参考单位"], ["Required qualifiers", "必需限定信息"],
+  ]);
+  const localized = source.replace(/^\| ([^|]+) \|/gmu, (row, label: string) =>
+    labels.has(label) ? `| ${labels.get(label)} |` : row,
+  );
+  const before = parsePcrMarkdownToStructured(source);
+  const after = parsePcrMarkdownToStructured(localized);
+  assert.ok(after.functionalUnit);
+  assert.ok(after.referenceFlowDefinition);
+  assert.deepEqual(after.functionalUnit, before.functionalUnit);
+  assert.deepEqual(after.referenceFlowDefinition, before.referenceFlowDefinition);
+  assert.equal(after.functionalUnit.what, "原封小麦零售服务");
+  assert.equal(after.functionalUnit.how_much, "净重 1 kg 小麦对应的服务");
+  assert.equal(after.referenceFlowDefinition.reference_amount, "1");
+});
+
+test("localized calculation, quality and source headers retain every projected field", () => {
+  const source = [
+    "## 8. 前景数据采集、计算与质量规则", "",
+    "### 计算规则", "",
+    "| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |",
+    "| --- | --- | --- | --- | --- | --- |",
+    "| calc_material | 零售 | M / N | M; N | kg/service | method-source |", "",
+    "### 数据质量要求", "",
+    "| requirement_id | Applies to | Requirement | Evidence |",
+    "| --- | --- | --- | --- |",
+    "| quality_mass | 零售 | 使用匹配期间的实测质量。 | 称量台账 |", "",
+    "## 11. 数据源", "",
+    "| Source id | Type | Title | Reference | Used for |",
+    "| --- | --- | --- | --- | --- |",
+    "| method-source | secondary_dataset | 标题 | https://example.org/method | 材料计量 |", "",
+  ].join("\n");
+  const localized = source
+    .replace("| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |",
+      "| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |")
+    .replace("| requirement_id | Applies to | Requirement | Evidence |",
+      "| requirement_id | 适用对象 | 质量要求 | 证据 |")
+    .replace("| Source id | Type | Title | Reference | Used for |",
+      "| 数据源编号 | 类型 | 标题 | 参考文献 | 用途 |");
+  const before = parsePcrMarkdownToStructured(source);
+  const after = parsePcrMarkdownToStructured(localized);
+  assert.equal(after.calculationRules.length, 1);
+  assert.equal(after.dataQualityRequirements.length, 1);
+  assert.equal(after.dataSources.length, 1);
+  assert.deepEqual(after.calculationRules, before.calculationRules);
+  assert.deepEqual(after.dataQualityRequirements, before.dataQualityRequirements);
+  assert.deepEqual(after.dataSources, before.dataSources);
+});
+
 test("typed Markdown table preserves row order, alias lookup and empty-row filtering", () => {
   const { table, nextIndex } = parseTable([
     "| Flow role | `Tiangong UUID` |",
