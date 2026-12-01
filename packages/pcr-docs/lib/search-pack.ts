@@ -492,12 +492,12 @@ function disjointRow(columns:readonly string[], ids:number[], budget:{remaining:
  return sequence(restored,false);
 }
 /** Unsupported/non-disjoint postings retain literal v12 channel strings. */
-export function encodeSearchDisjointTails(packed:{shards:unknown[];numericColumns:string[][]}):(string | DisjointTail)[] {
+export function encodeSearchDisjointTails(packed:{shards:unknown[];numericColumns:string[][]}, policy: 'smaller-json' | 'all-supported' = 'smaller-json'):(string | DisjointTail)[] {
  const columns=packed.numericColumns, owners=tailOwners(packed.shards,columns[4]!.length), budget={remaining:SEARCH_RAW_LIMIT};
  return columns[4]!.map((text,row)=>{
   const ids=subsetRecordIds(owners[row]!); if (!ids) return text;
   const encoded=disjointRow(columns.map(column=>column[row]!),ids,budget);
-  return encoded && typeof encoded !== 'string' && JSON.stringify(encoded).length < JSON.stringify(text).length ? encoded : text;
+  return encoded && typeof encoded !== 'string' && (policy === 'all-supported' || JSON.stringify(encoded).length < JSON.stringify(text).length) ? encoded : text;
  });
 }
 function restoreSearchDisjointTails(shards:unknown[], columns:string[][], tails:unknown[]):string[] {

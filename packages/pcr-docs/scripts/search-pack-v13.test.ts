@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {brotliCompressSync,gzipSync} from 'node:zlib';
-import {packSearchShards,unpackSearchFile,readSearchManifest,type SearchManifestV13,type SearchPhysicalFile} from '../lib/search-pack.ts';
+import {brotliCompressSync,constants,gzipSync} from 'node:zlib';
+import {encodeSearchDisjointTails,packSearchShards,unpackSearchFile,readSearchManifest,type SearchManifestV13,type SearchPhysicalFile} from '../lib/search-pack.ts';
 import {encodeBrotliSearchPack,decodeBrotliSearchPack} from './search-brotli.ts';
 const hash=(bytes:string|Uint8Array)=>'sha256:'+createHash('sha256').update(bytes).digest('hex');
 const commit='a'.repeat(40),language='zh-CN';
@@ -16,8 +16,19 @@ function wire(records=57,overlap=false):string {
  }
  return JSON.stringify({entries:{map:[terms,headers,postings],native:{keep:['__proto__',null]}},columnarMaps:['map'],records:Array.from({length:records},(_,i)=>({id:String(i+200),url:'/record/'+i,content:'完整正文😀 '+i,extra:{keep:[i,null]}}))});
 }
-function fixture(wires=[wire()]) {
- const inner=packSearchShards(wires,commit,language,0,8,true),payload=encodeBrotliSearchPack(inner,8,true,true,true),bytes=Buffer.from(payload);
+function fixture(wires=[wire()], forceEncoded=false) {
+ const inner=packSearchShards(wires,commit,language,0,8,true);
+ let payload=encodeBrotliSearchPack(inner,8,true,true,true);
+ if(forceEncoded){
+  // Decoder corruption cases must exercise encoded tails even when the writer
+  // chooses literal tails for this corpus's final compressed size.
+  const envelope=JSON.parse(payload) as {data:string;codedBytes:number};
+  const pack=JSON.parse(Buffer.from(decodeBrotliSearchPack(Buffer.from(envelope.data,'base64'),envelope.codedBytes)).toString()) as Coded;
+  pack.numericColumns[4]=encodeSearchDisjointTails(JSON.parse(inner));
+  const coded=Buffer.from(JSON.stringify(pack));
+  payload=JSON.stringify({...envelope,codedBytes:coded.length,data:brotliCompressSync(coded,{params:{[constants.BROTLI_PARAM_QUALITY]:11,[constants.BROTLI_PARAM_LGWIN]:23}}).toString('base64')});
+ }
+ const bytes=Buffer.from(payload);
  const file:SearchPhysicalFile={url:'/generated/search/zh-CN/pack-000.json',bytes:bytes.length,gzipBytes:gzipSync(bytes,{level:9}).length,sha256:hash(bytes),firstLogicalShard:0,logicalShardCount:wires.length,records:wires.reduce((sum,w)=>sum+(JSON.parse(w) as {records:unknown[]}).records.length,0),logicalShards:wires.map(w=>({wireBytes:Buffer.byteLength(w),wireSha256:hash(w),records:(JSON.parse(w) as {records:unknown[]}).records.length}))};
  const manifest:SearchManifestV13={schemaVersion:13,sourceCommit:commit,language,logicalShardCount:wires.length,files:[file]};
  return {wires,inner,bytes,file,manifest};
@@ -36,22 +47,22 @@ function replace(f:ReturnType<typeof fixture>,mutate:(pack:Coded)=>void):Buffer 
  return Buffer.from(JSON.stringify({...envelope,codedBytes:bytes.length,data:brotliCompressSync(bytes).toString('base64')}));
 }
 test('v13 restores exact wires with disjoint score lists, zero-bit tails and 53-bit ranks',async()=>{
- const f=fixture();assert.deepEqual(await read(f),f.wires);
+ const f=fixture([wire()],true);assert.deepEqual(await read(f),f.wires);
  const {pack}=coded(f),tail=pack.numericColumns[4][0];assert.equal(typeof tail,'object');
  assert.ok(typeof tail!=='string'&&tail!==undefined&&tail.bits>53);
  const full=JSON.parse(wire()) as {entries:{map:[string[],number[],number[][]]}};
  full.entries.map[1]=Array(240).fill(513);full.entries.map[2]=Array.from({length:240},()=>[200,...Array(56).fill(1)]);
- const zero=fixture([JSON.stringify(full)]),zeroTail=coded(zero).pack.numericColumns[4][0];
+ const zero=fixture([JSON.stringify(full)],true),zeroTail=coded(zero).pack.numericColumns[4][0];
  assert.ok(typeof zeroTail!=='string'&&zeroTail!==undefined);assert.equal(zeroTail.bits,0);assert.equal(zeroTail.data,'');assert.deepEqual(await read(zero),zero.wires);
 });
 test('v13 keeps literal fallback for overlapping lists, noncanonical IDs and larger record sets',async()=>{
  const unsorted=JSON.parse(wire()) as {records:unknown[]};unsorted.records.reverse();
- const f=fixture([wire(),wire(57,true),JSON.stringify(unsorted),wire(58)]),tails=coded(f).pack.numericColumns[4];
+ const f=fixture([wire(),wire(57,true),JSON.stringify(unsorted),wire(58)],true),tails=coded(f).pack.numericColumns[4];
  assert.equal(typeof tails[0],'object');for(const value of tails.slice(1))assert.equal(typeof value,'string');
  assert.deepEqual(await read(f),f.wires);
 });
 test('v13 rejects malformed ranks, lengths, padding, ownership and record identities',async()=>{
- const f=fixture();
+ const f=fixture([wire()],true);
  const mutations:((pack:Coded)=>void)[]=[
   p=>{(p.numericColumns[4][0] as Tail).length++;},
   p=>{(p.numericColumns[4][0] as Tail).length=20_000_001;},
@@ -72,6 +83,30 @@ test('v13 rejects malformed ranks, lengths, padding, ownership and record identi
 test('v13 fails before decompression on a physical identity mismatch',async()=>{
  const f=fixture();let decoded=false;
  await assert.rejects(unpackSearchFile(f.manifest,{...f.file,sha256:'sha256:'+'0'.repeat(64)},f.bytes,hash,()=>{decoded=true;return new Uint8Array();}));assert.equal(decoded,false);
+});
+
+test('v13 selects complete-envelope gzip cost and restores every candidate exactly',async()=>{
+ const heads=JSON.parse(wire()) as {entries:{map:[string[],number[],number[][]]}};
+ heads.entries.map[1]=Array(240).fill(513);heads.entries.map[2]=Array.from({length:240},()=>[200]);
+ const headsWire=JSON.stringify(heads);
+ const headsInner=JSON.parse(packSearchShards([headsWire],commit,language,0,8,true)) as {shards:unknown[];numericColumns:string[][]};
+ assert.equal(typeof encodeSearchDisjointTails(headsInner)[0],'string');
+ assert.equal(typeof encodeSearchDisjointTails(headsInner,'all-supported')[0],'object');
+ for(const logical of [[wire()],[wire(),wire(57,true),wire(58)],[headsWire]]){
+  const f=fixture(logical),{envelope,pack}=coded(f);
+  const inner=JSON.parse(f.inner) as {shards:unknown[];numericColumns:string[][]};
+  const candidates=[encodeSearchDisjointTails(inner),inner.numericColumns[4]!,encodeSearchDisjointTails(inner,'all-supported')].map(tails=>{
+   const bytes=Buffer.from(JSON.stringify({...pack,numericColumns:[...pack.numericColumns.slice(0,4),tails]}));
+   return Buffer.from(JSON.stringify({...envelope,codedBytes:bytes.length,data:brotliCompressSync(bytes,{params:{
+    [constants.BROTLI_PARAM_QUALITY]:11,[constants.BROTLI_PARAM_LGWIN]:23,
+   }}).toString('base64')}));
+  });
+  const sizes=candidates.map(bytes=>gzipSync(bytes,{level:9}).length);
+  assert.deepEqual(f.bytes,candidates[sizes.indexOf(Math.min(...sizes))]);
+  assert.ok(f.file.gzipBytes<=sizes[0]!,'retain or improve the former whole-pack transfer size');
+  assert.equal(encodeBrotliSearchPack(f.inner,8,true,true,true),f.bytes.toString());
+  for(const bytes of candidates)assert.deepEqual(await read(f,bytes),logical);
+ }
 });
 
 test('v13 preserves varied score partitions and noncontiguous numeric record identities',async()=>{

@@ -731,8 +731,9 @@ Search manifest version 10 adds a lossless Brotli envelope around a selected
 v7, v8 or v9 physical pack. The envelope binds its original transport version,
 exact inner UTF-8 length and SHA-256, source commit, language and first logical
 shard. Its canonical base64 holds Brotli quality-11 bytes with a fixed 23-bit
-(8 MiB) window across the shared v10–13 writer. Each pack is compressed once;
-the writer does not compare window sizes. The stream carries the window size,
+(8 MiB) window across the shared v10–13 writer. The writer does not compare
+window sizes. V13 compares bounded tail representations as described below.
+The stream carries the window size,
 with no envelope schema or logical-byte change. Compared with the former 22-bit
 window, encoding time and decoder memory can increase; emitted-Worker
 compatibility and the existing build resource gates remain required.
@@ -797,6 +798,20 @@ This applies only to canonical, ascending numeric record IDs, at most 57 records
 per logical shard, and disjoint, ascending score lists. Unsupported rows retain
 their complete literal v12 strings. This optimization does not assert that all
 engine exports have disjoint lists.
+
+V13 chooses tail representations by the actual level-9 gzip size of the complete
+Brotli/base64 JSON envelope. It evaluates at most three distinct coded packs
+sequentially: the former per-row smaller-JSON heuristic, all literal tails, and
+all supported combinatorial tails (including rows whose JSON is not smaller).
+Unsupported rows remain literal in every candidate. Duplicate coded packs are
+compressed only once; decoded and physical byte bounds apply before selection.
+Ties retain the earlier candidate, preserving the prior representation when it
+is equally small. An oversized candidate cannot suppress a bounded alternative;
+if all fail the bounds, the existing layout fallback remains responsible.
+The enclosing layout still measures the complete manifest and file costs against
+the unchanged language budgets. No decoder/schema change or exhaustive search
+over per-row combinations is introduced. Additional encoder work remains subject
+to the existing build resource gates.
 
 Ranks use canonical truncated binary, with zero bits for a forced selection.
 At most 56 unreserved documents remain; all binomial coefficients fit exactly
