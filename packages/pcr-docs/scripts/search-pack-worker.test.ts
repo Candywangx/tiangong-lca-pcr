@@ -20,7 +20,7 @@ for(const scenario of ["decoder-retry","brotli-overflow","brotli-truncated","bro
  assert.equal(result.status,0,result.stdout+result.stderr);assert.equal(result.signal,null);
 });
 
-for(const version of [10,11,12,13])for(const window of [23,24])test(`emitted Worker v${version}: Brotli window ${window}`,()=>{
- const result=spawnSync(process.execPath,[fileURLToPath(new URL("./fixtures/search-pack-worker.ts",import.meta.url)),output,`window-${window}`,String(version)],{encoding:"utf8",timeout:30_000});
+for(const version of [10,11,12,13])test(`emitted Worker v${version}: Brotli 8 MiB window`,()=>{
+ const result=spawnSync(process.execPath,[fileURLToPath(new URL("./fixtures/search-pack-worker.ts",import.meta.url)),output,"window-23",String(version)],{encoding:"utf8",timeout:30_000});
  assert.equal(result.status,0,result.stdout+result.stderr);assert.equal(result.signal,null);
 });

@@ -16,7 +16,7 @@ for(const version of [7,8,9] as const)test('v10 restores every logical byte thro
  const f=fixture(version);assert.equal(encodeBrotliSearchPack(f.inner,version),f.payload);
  assert.deepEqual((await unpackSearchFile(readSearchManifest(f.manifest,language),f.file,f.bytes,hash,decodeBrotliSearchPack)).map(x=>JSON.stringify(x)),wires);
 });
-test('Brotli window selection improves distant repetition and restores exact logical bytes', async () => {
+test('Brotli uses a fixed 8 MiB window and restores distant repetition exactly', async () => {
  const alphabet = Buffer.from('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/');
  const block = Buffer.alloc(4 * 1024 * 1024 + 65536);
  let state = 0x12345678;
@@ -29,12 +29,9 @@ test('Brotli window selection improves distant repetition and restores exact log
  const inner = packSearchShards([logical],commit,language,0,8);
  const payload = encodeBrotliSearchPack(inner,8);
  const envelope = JSON.parse(payload) as {data:string};
- const candidates = [22,23,24].map(window => JSON.stringify({...envelope,data:brotliCompressSync(inner,{params:{
-  [constants.BROTLI_PARAM_QUALITY]:11,[constants.BROTLI_PARAM_LGWIN]:window,
- }}).toString('base64')}));
- const costs = candidates.map(candidate => gzipSync(candidate,{level:9}).length);
- assert.ok(costs[0]! > Math.min(...costs), 'a wider window must recover the distant repetition');
- assert.equal(payload,candidates[costs.indexOf(Math.min(...costs))]);
+ assert.equal(envelope.data,brotliCompressSync(inner,{params:{
+  [constants.BROTLI_PARAM_QUALITY]:11,[constants.BROTLI_PARAM_LGWIN]:23,
+ }}).toString('base64'));
  const bytes = Buffer.from(payload);
  const file:SearchPhysicalFile = {url:'/generated/search/zh-CN/pack-000.json',bytes:bytes.length,
   gzipBytes:gzipSync(bytes,{level:9}).length,sha256:hash(bytes),firstLogicalShard:0,logicalShardCount:1,records:1,
