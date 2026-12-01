@@ -91,6 +91,14 @@ Rules:
 - Do not use CPC, HS, ISIC, NAICS, or another external classification system as the canonical PCR directory tree.
 - Do not include external classification codes in PCR directory names. Use semantic PCR slugs such as `wheat-seed`; keep CPC, HS, ISIC, NAICS, and similar codes in mappings and `classification_refs`.
 - If a classification leaf maps to an existing PCR, update the mapping file instead of duplicating the PCR.
+- The 14 CPC 04 PCRs delivered by merged PR #26 retain their original ids and semantic directories from the
+  CPC 3.0 leaf-slug inventory; PR #28 repaired those records without adding new methods. Keep narrower product,
+  route, state and gate boundaries in methodology and mapping relations rather than replacement ids.
+  Current accepted decisions live in `classifications/mappings/` and `docs/adr/`. Historical identity-restoration
+  evidence remains available in the [immutable archive](https://github.com/Candywangx/tiangong-lca-pcr/blob/acd016b01883b64d96a321198d65a889d8e96f97/docs/reviews/cpc04-pr26-pr28-original-ids-20261022/README.md); it does not establish current readiness or qualification.
+- The 60 CPC 61 methods in PR #31 upgrade their original scaffold ids and semantic directories from the
+  CPC 3.0 leaf-slug inventory. Keep each method's specific scope, reference flow and accepted mapping relation;
+  do not recreate replacement ids for this batch. See `docs/cpc61-original-identity-restoration.md`.
 - The frozen 115 CPC section 3 methods retain the original IDs and directories from baseline
   `7d0a48078779e09b3ca6aadf1b0bd619505303a4` and upgrade those records in place. Preserve narrower
   product and process boundaries in methodology and mappings; do not create replacement IDs for them.

@@ -33,9 +33,14 @@ lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC 
 
 # PCR 资料库架构
 
-已合并 PR #26 的 14 份 CPC 04 方法学沿用原有 PCR id 与语义目录；PR #28 现仅交付这 14 份的修复，
-不新增方法。恢复身份不扩大产品、路线、状态或交付边界，也不改变 `narrower` 关系。范围和验证记录见
-[两个 PR 的旧 ID 恢复记录](reviews/cpc04-pr26-pr28-original-ids-20261022/README.md)。
+已合并 PR #26 的 14 份 CPC 04 方法学沿用原有 PCR id 与语义目录；PR #28 修复这些记录，
+没有新增方法。恢复身份不扩大产品、路线、状态或交付边界，也不改变 `narrower` 关系。
+当前接受的分类映射及其依据以 `classifications/mappings/` 和 `docs/adr/` 为准；
+[身份恢复的历史记录](https://github.com/Candywangx/tiangong-lca-pcr/blob/acd016b01883b64d96a321198d65a889d8e96f97/docs/reviews/cpc04-pr26-pr28-original-ids-20261022/README.md)保留在固定提交的归档中，
+不代表当前内容的审核、验证或发布状态。
+
+PR #31 的 60 份 CPC 61 方法学在原有 scaffold 的 PCR id 和目录内升级，保留各自的范围、
+参考流及映射关系。范围与身份对照见 [CPC 61 原 ID 升级记录](cpc61-original-identity-restoration.md)。
 
 本批 60 份 CPC 61 方法学在原有 scaffold 的 PCR id 和目录内升级，保留各自的范围、
 参考流及映射关系。

@@ -847,6 +847,12 @@ test("checked-in three-chain pilot derives the exact execution and review plan",
     /Virgin Upland cotton delivered after ginning and baling/u,
   );
 
+  const restoredCottonEdge = chains["cotton-textile"]!.edges.find(edge => edge.id === "raw-cotton-to-carded-or-combed-cotton");
+  assert.ok(restoredCottonEdge);
+  assert.equal(restoredCottonEdge.scheduling_status, "ready");
+  assert.match(String(unknownField(restoredCottonEdge, "review_notes")), /gin gate.*virgin Upland cotton/u);
+  assert.match(String(unknownField(restoredCottonEdge, "review_notes")), /farm-gate seed cotton is not/u);
+
   const cottonPreparationEdge = chains["cotton-textile"]!.edges.find(
     (edge) => edge.id === "carded-or-combed-cotton-to-cotton-yarn",
   );
