@@ -134,6 +134,15 @@ function normalizeProjectionHeader(value: unknown) {
     ["纳入条件", "inclusion_condition"],
     ["建模角色", "role"],
     ["定量参考", "quantitative_reference"],
+    ["公式或规则", "formula_or_rule"],
+    ["输入", "inputs"],
+    ["输出", "output"],
+    ["质量要求", "requirement"],
+    ["证据", "evidence"],
+    ["数据源编号", "source_id"],
+    ["类型", "type"],
+    ["参考文献", "reference"],
+    ["用途", "used_for"],
   ]);
   return localizedHeaders.get(raw) ?? normalizeHeader(raw);
 }
@@ -477,7 +486,10 @@ function parseReferenceFlowDefinitionTable(table: MarkdownTable): ReferenceFlowD
   };
 }
 
-function parseFieldValueTable(table: MarkdownTable): FlatFields | null {
+function parseFieldValueTable(
+  table: MarkdownTable,
+  normalizeField: (value: unknown) => string = normalizeStructuredId,
+): FlatFields | null {
   const headerIndex = new Map(
     table.headers.map((header, index) => [normalizeProjectionHeader(header), index]),
   );
@@ -489,7 +501,7 @@ function parseFieldValueTable(table: MarkdownTable): FlatFields | null {
   }
   const result: FlatFields = {};
   for (const row of table.rows) {
-    const key = normalizeStructuredId(tableCell(row, headerIndex, ["field"]));
+    const key = normalizeField(tableCell(row, headerIndex, ["field"]));
     const value = stripInlineCode(tableCell(row, headerIndex, ["value"]));
     if (key) {
       result[key] = value;
@@ -499,7 +511,15 @@ function parseFieldValueTable(table: MarkdownTable): FlatFields | null {
 }
 
 function parseFunctionalUnitTable(table: MarkdownTable): FlatFields | null {
-  const fields = parseFieldValueTable(table);
+  const localizedFields = new Map([
+    ["参考对象", "what"],
+    ["数量要求", "how_much"],
+    ["性能要求", "how_well"],
+    ["使用寿命或周期", "how_long_or_cycle"],
+  ]);
+  const fields = parseFieldValueTable(table, value =>
+    localizedFields.get(stripInlineCode(value).trim()) ?? normalizeStructuredId(value),
+  );
   if (!fields) {
     return null;
   }

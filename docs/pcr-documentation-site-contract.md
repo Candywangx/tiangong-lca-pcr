@@ -1,7 +1,7 @@
 ---
 lastReviewedAt: 2026-11-30
-lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion."
-lastReviewedCommit: 851586f5e8be5f33a24c2ec52077ba836fa38e11
+lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion. Fork reconciliation preserves files-v13 lossless search transport, exact logical identities, legacy readers and existing budgets without publication or methodology promotion."
+lastReviewedCommit: ba59f26b6bc1b73905bc27122f6b36a921d7aa4f
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
@@ -775,6 +775,29 @@ record fields, native exports, search cutoffs and ranking remain unchanged.
 The worker uses its existing Brotli decoder and verifies the restored v8 pack
 and each logical wire before importing the index.
 
+When v12 still exceeds a language budget, v13 measures the same bounded group
+layouts. Its schema-9 `v8-disjoint-brotli-base64` envelope keeps the v12 dictionary
+and arithmetic channels. Supported posting-remainder rows use a combinatorial
+rank instead of literal VLQs. For each term, the original first document of every
+nonempty score list is reserved before ranking the remaining documents in score
+order; each earlier list also removes its selected documents from later choices.
+This applies only to canonical, ascending numeric record IDs, at most 57 records
+per logical shard, and disjoint, ascending score lists. Unsupported rows retain
+their complete literal v12 strings. This optimization does not assert that all
+engine exports have disjoint lists.
+
+Ranks use canonical truncated binary, with zero bits for a forced selection.
+At most 56 unreserved documents remain; all binomial coefficients fit exactly
+below `Number.MAX_SAFE_INTEGER`. Each encoded row binds its original VLQ character
+length, exact bit count and canonical base64 with zero padding. The reader checks
+ownership and the original expanded byte count before arithmetic decoding, then
+checks record identities, score masks, list counts, first predictors, subset
+bounds, full bit consumption and restored VLQ length. Numeric restoration retains
+the shared 20 MB expansion guard. The canonical v8 hash and every logical wire
+hash are verified before import. All earlier readers and encoders, the 56-logical-
+shard physical cap, 20 MB byte limits and 4 MB gzip language limit remain intact.
+No text, token, record, posting order or result behavior is removed or changed.
+
 The generator retains the original sixteen-member greedy layout as a candidate
 and compares v7, v8 and v9 over a bounded set of consecutive pack boundaries near balanced cuts.
 At each cut position it retains at most sixteen paths. Physical dictionary strings
@@ -1384,9 +1407,16 @@ chapter from the upstream restoration, giving 306 identity moves and 879 routes.
 Identity declarations are bounded at
 400 (previously 300); the existing 2,000-route bound, source-file byte limits,
 website file count, search-transfer and build-resource budgets remain unchanged.
-The provider closure includes the packed registry when present and verifies it
-together with identity moves, navigation binding and the upstream v4 inline-navigation proof.
-Where the upstream retained-layout ledger and the fork packed ledger register the
-same source URL, destination and anchor, runtime composition emits one route while
-retaining both source ledgers. A differing destination or anchor fails closed. Source downloads and PCR
+All 879 routes use the upstream-style `published-chapters.json` registry in this
+fork. Consolidation retained its 847 entries unchanged and added the 32 missing
+routes from the former 231-entry `packed-chapters.json`; the other 199 routes and
+their full anchor requirements were already covered. The duplicate runtime registry
+and its import were removed. `published-chapter-anchors.json` covers every route.
+The unchanged `packed-chapter-anchors.json` remains build/test evidence only: its
+source hashes, exact destinations and complete historical anchors are checked
+against the unified routes and generated HTML. It does not supply runtime routes.
+The provider closure retains identity moves, navigation binding and the upstream
+v4 inline-navigation proof. Historical CPC54 qualification retains its original
+278-move hash, scoped by its immutable prior-route inventory; the complete 306-move
+fork inventory has a separate pinned regression check. Source downloads and PCR
 methodology are unchanged by this routing reconciliation.

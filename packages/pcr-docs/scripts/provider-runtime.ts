@@ -7,7 +7,7 @@ import {NAVIGATION_BINDING_FILE,NAVIGATION_INLINE_FILE,NAVIGATION_INLINE_FILE_LI
 import {verifyNavigationTrees} from './navigation-tree-export.ts';
 export const PROVIDER_RUNTIME_FILE='generated/provider-runtime.json';
 export const PROVIDER_RUNTIME_PATHS=['middleware.ts','packages/pcr-docs/lib/chapter-compatibility.ts','packages/pcr-docs/compatibility/published-chapters.json'] as const;
-export const PACKED_CHAPTERS_PATH='packages/pcr-docs/compatibility/packed-chapters.json';
+const RETAINED_CHAPTER_EVIDENCE_PATH='packages/pcr-docs/compatibility/packed-chapter-anchors.json';
 export const NAVIGATION_RUNTIME_PATHS=['packages/pcr-docs/lib/navigation-trees.ts','packages/pcr-docs/lib/navigation-binding.d.ts'] as const;
 export const INLINE_NAVIGATION_RUNTIME_PATHS=['packages/pcr-docs/lib/navigation-inline.ts'] as const;
 export interface IdentityMove {from:string;to:string}
@@ -59,8 +59,7 @@ export function parseProviderRuntime(value:unknown,sourceCommit:string):Provider
  assert(valid,'Invalid provider runtime capability version');
  exact(proof,['schemaVersion','sourceCommit','files','routes',...(navigation?['navigationBinding']:[]),...(identity?['identityMoves']:[]),...(inline?['navigationInline']:[])]);
  assert.equal(proof.sourceCommit,sourceCommit);assert(Array.isArray(proof.files));
- const packed=proof.files.some(raw=>record(raw).path===PACKED_CHAPTERS_PATH);
- const expectedPaths:readonly string[]=[...PROVIDER_RUNTIME_PATHS,...(packed?[PACKED_CHAPTERS_PATH]:[]),...(navigation?NAVIGATION_RUNTIME_PATHS:[]),...(inline?INLINE_NAVIGATION_RUNTIME_PATHS:[])];
+ const expectedPaths:readonly string[]=[...PROVIDER_RUNTIME_PATHS,...(navigation?NAVIGATION_RUNTIME_PATHS:[]),...(inline?INLINE_NAVIGATION_RUNTIME_PATHS:[])];
  assert.equal(proof.files.length,expectedPaths.length);
  const files=proof.files.map((raw,index)=>{const file=record(raw);exact(file,['path','bytes','sha256']);assert.equal(file.path,expectedPaths[index]);assert(typeof file.bytes==='number'&&Number.isSafeInteger(file.bytes)&&file.bytes>0&&file.bytes<1_000_000);assert(typeof file.sha256==='string'&&/^sha256:[a-f0-9]{64}$/u.test(file.sha256));return{path:expectedPaths[index]!,bytes:file.bytes,sha256:file.sha256};});
  const navigationBinding=navigation?exportDescriptor(proof.navigationBinding,NAVIGATION_BINDING_FILE,4096):undefined;
@@ -74,25 +73,13 @@ export function createProviderRuntime(root:string,sourceCommit:string):ProviderR
  const navigation=NAVIGATION_RUNTIME_PATHS.map(file=>fs.existsSync(path.join(root,file)));assert(navigation.every(Boolean)||navigation.every(present=>!present),'Incomplete navigation runtime closure');const hasNavigation=navigation.every(Boolean);
  const inline=INLINE_NAVIGATION_RUNTIME_PATHS.map(file=>fs.existsSync(path.join(root,file))),hasInline=inline.every(Boolean);
  assert(inline.every(Boolean)||inline.every(present=>!present),'Incomplete inline runtime closure');assert(!hasInline||hasNavigation,'Inline runtime requires navigation closure');
- const sourcePaths:readonly string[]=[...PROVIDER_RUNTIME_PATHS,...(fs.existsSync(path.join(root,PACKED_CHAPTERS_PATH))?[PACKED_CHAPTERS_PATH]:[]),...(hasNavigation?NAVIGATION_RUNTIME_PATHS:[]),...(hasInline?INLINE_NAVIGATION_RUNTIME_PATHS:[])];
+ const sourcePaths:readonly string[]=[...PROVIDER_RUNTIME_PATHS,...(hasNavigation?NAVIGATION_RUNTIME_PATHS:[]),...(hasInline?INLINE_NAVIGATION_RUNTIME_PATHS:[])];
  const files=sourcePaths.map(file=>{const bytes=regular(root,file);return{path:file,bytes:bytes.length,sha256:hash(bytes)};});
  const mapping=record(JSON.parse(regular(root,PROVIDER_RUNTIME_PATHS[2]).toString('utf8')) as unknown);assert(mapping.schemaVersion===1||mapping.schemaVersion===2);exact(mapping,mapping.schemaVersion===1?['schemaVersion','entries']:['schemaVersion','entries','identityMoves']);
  const hasIdentity=mapping.schemaVersion===2;
  const moves=hasIdentity?identityMoveRows(mapping.identityMoves):[];
  const routes=[...routeRows(mapping.entries,moves)];
- if(sourcePaths.includes(PACKED_CHAPTERS_PATH)){
-  const packed=record(JSON.parse(regular(root,PACKED_CHAPTERS_PATH).toString('utf8')) as unknown);
-  exact(packed,['schemaVersion','baselineCommit','documents']);assert.equal(packed.schemaVersion,1);assert(typeof packed.baselineCommit==='string'&&/^[a-f0-9]{40}$/u.test(packed.baselineCommit)&&Array.isArray(packed.documents));
-  const sources=new Set<string>();
-  for(const raw of packed.documents){const document=record(raw);exact(document,['sourcePath','sourceSha256','entries']);
-   assert(typeof document.sourcePath==='string'&&/^library\/pcrs\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/pcr\.(?:en-US|zh-CN)\.md$/u.test(document.sourcePath)&&!sources.has(document.sourcePath));sources.add(document.sourcePath);
-   assert.equal(hash(regular(root,document.sourcePath)),document.sourceSha256,'Packed chapter source changed; review retained routes before regeneration');
-   routes.push(...routeRows(document.entries,moves));
-  }
- }
- const unique=new Map<string,(typeof routes)[number]>();
- for(const row of routes){const prior=unique.get(row.from);if(prior)assert.deepEqual(row,prior,'Conflicting published/packed chapter route');else unique.set(row.from,row);}
- routes.splice(0,routes.length,...[...unique.values()].sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:0));
+ retainedChapterEvidence(root,routes);
  return parseProviderRuntime({schemaVersion:hasInline?4:hasNavigation&&hasIdentity?3:hasNavigation||hasIdentity?2:1,sourceCommit,files,routes,...(hasNavigation?{navigationBinding:null}:{}),...(hasIdentity?{identityMoves:mapping.identityMoves}:{}),...(hasInline?{navigationInline:null}:{})},sourceCommit);
 }
 function sourceProof(proof:ProviderRuntime|undefined):ProviderRuntime|undefined{
@@ -225,22 +212,37 @@ export function verifyProviderRuntimeInventory(value:unknown,sourceCommit:string
  return proof;
 }
 
+/** Retained source evidence qualifies routes; it never supplies runtime routes or imports. */
+function retainedChapterEvidence(root:string,routes:ProviderRuntime['routes']):{entries:(ProviderRuntime['routes'][number]&{anchors:string[]})[]}[]{
+ if(!fs.existsSync(path.join(root,RETAINED_CHAPTER_EVIDENCE_PATH)))return [];
+ const ledger=record(JSON.parse(regular(root,RETAINED_CHAPTER_EVIDENCE_PATH).toString('utf8')) as unknown);
+ exact(ledger,['schemaVersion','baselineCommit','documents']);assert.equal(ledger.schemaVersion,1);
+ assert(typeof ledger.baselineCommit==='string'&&/^[a-f0-9]{40}$/u.test(ledger.baselineCommit)&&Array.isArray(ledger.documents));
+ const bySource=new Map(routes.map(row=>[row.from,row])),sources=new Set<string>(),seen=new Set<string>();
+ return ledger.documents.map(raw=>{
+  const document=record(raw);exact(document,['sourcePath','sourceSha256','entries']);
+  assert(typeof document.sourcePath==='string'&&/^library\/pcrs\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/pcr\.(?:en-US|zh-CN)\.md$/u.test(document.sourcePath)&&!sources.has(document.sourcePath));sources.add(document.sourcePath);
+  assert.equal(hash(regular(root,document.sourcePath)),document.sourceSha256,'Retained chapter source changed; review evidence before regeneration');
+  assert(Array.isArray(document.entries));
+  const entries=document.entries.map(raw=>{
+   const row=record(raw);exact(row,['from','to','anchor','anchors']);
+   assert(typeof row.from==='string'&&!seen.has(row.from)&&Array.isArray(row.anchors)&&row.anchors.length>0);seen.add(row.from);
+   const route=bySource.get(row.from);assert(route&&route.to===row.to&&route.anchor===row.anchor,'Retained reading route differs');
+   const anchors=row.anchors.map(anchor=>{assert(typeof anchor==='string'&&anchor.length>0);return anchor;});
+   return {...route,anchors};
+  });return {entries};
+ });
+}
+
 /** The published anchor ledger is source evidence, not runtime routing data. */
 export function verifyPublishedChapterAnchors(root:string,out:string,proof:ProviderRuntime|undefined):void {
  if(!proof)return;
  const raw=record(JSON.parse(regular(root,'packages/pcr-docs/compatibility/published-chapter-anchors.json').toString('utf8')) as unknown);exact(raw,['schemaVersion','baseline','requirements']);assert.equal(raw.schemaVersion,1);assert(typeof raw.baseline==='string'&&Array.isArray(raw.requirements));const published=record(JSON.parse(regular(root,PROVIDER_RUNTIME_PATHS[2]).toString('utf8')) as unknown);const publishedRoutes=routeRows(published.entries,published.schemaVersion===2?identityMoveRows(published.identityMoves):[]);assert.equal(raw.requirements.length,publishedRoutes.length);const publishedSources=new Set(publishedRoutes.map(row=>row.from));
  const routes=new Map(proof.routes.map(row=>[row.from,row])),seen=new Set<string>(),targets=new Map<string,Set<string>>();
  for(const item of raw.requirements){const row=record(item);exact(row,['from','anchors']);assert(typeof row.from==='string'&&publishedSources.has(row.from)&&!seen.has(row.from)&&Array.isArray(row.anchors)&&row.anchors.length>0);seen.add(row.from);const route=routes.get(row.from);assert(route,'Published anchor route lacks compatibility');let anchors=targets.get(route.to);if(!anchors){anchors=htmlAnchors(regular(out,decodeURIComponent(route.to.slice(1))+'index.html').toString('utf8'));targets.set(route.to,anchors);}for(const anchor of row.anchors)assert(typeof anchor==='string'&&anchors.has(anchor),'Published chapter anchor missing: '+row.from+'#'+String(anchor));}
- if(fs.existsSync(path.join(root,PACKED_CHAPTERS_PATH))){
-  const packed=record(JSON.parse(regular(root,PACKED_CHAPTERS_PATH).toString('utf8')) as unknown);
-  const ledger=record(JSON.parse(regular(root,'packages/pcr-docs/compatibility/packed-chapter-anchors.json').toString('utf8')) as unknown);
-  exact(ledger,['schemaVersion','baselineCommit','documents']);assert.equal(ledger.schemaVersion,1);assert.equal(ledger.baselineCommit,packed.baselineCommit);assert(Array.isArray(ledger.documents));
-  const projected=ledger.documents.map(raw=>{const document=record(raw);exact(document,['sourcePath','sourceSha256','entries']);assert(Array.isArray(document.entries));
-   const entries=document.entries.map(raw=>{const row=record(raw);exact(row,['from','to','anchor','anchors']);assert(typeof row.from==='string'&&Array.isArray(row.anchors)&&row.anchors.length>0);const route=routes.get(row.from);assert(route&&route.to===row.to&&route.anchor===row.anchor,'Retained reading route differs');
-    let anchors=targets.get(route.to);if(!anchors){anchors=htmlAnchors(regular(out,decodeURIComponent(route.to.slice(1))+'index.html').toString('utf8'));targets.set(route.to,anchors);}
-    for(const anchor of row.anchors)assert(typeof anchor==='string'&&anchors.has(anchor),'Retained reading anchor missing: '+row.from+'#'+String(anchor));
-    return{from:row.from,to:row.to,anchor:row.anchor};});return{sourcePath:document.sourcePath,sourceSha256:document.sourceSha256,entries};});
-  assert.deepEqual(projected,packed.documents,'Incomplete retained reading anchor ledger');
+ for(const document of retainedChapterEvidence(root,proof.routes))for(const row of document.entries){
+  let anchors=targets.get(row.to);if(!anchors){anchors=htmlAnchors(regular(out,decodeURIComponent(row.to.slice(1))+'index.html').toString('utf8'));targets.set(row.to,anchors);}
+  for(const anchor of row.anchors)assert(anchors.has(anchor),'Retained reading anchor missing: '+row.from+'#'+anchor);
  }
 
 }

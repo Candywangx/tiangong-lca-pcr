@@ -40,10 +40,17 @@ test('all retained packed documents preserve current logical chapter owners and 
   }
  }
  assert.equal(documents,packedAnchors.documents.length);assert(retained>=31);
+ const historical=packedAnchors.documents.flatMap(document=>document.entries);
+ assert.equal(historical.length,231);
+ for(const {from,to,anchor,anchors} of historical){
+  assert.deepEqual(published.entries.find(row=>row.from===from),{from,to,anchor});
+  const evidence=anchorLedger.requirements.find(row=>row.from===from);
+  assert(evidence&&anchors.every(value=>evidence.anchors.includes(value)));
+ }
 });
 
 test('published chapter routes restore exact query and fragment in both languages', () => {
-  assert.equal(PUBLISHED_CHAPTER_ALIASES.length,847);assert.equal(CHAPTER_ALIASES.length,879);
+  assert.equal(PUBLISHED_CHAPTER_ALIASES.length,879);assert.equal(CHAPTER_ALIASES.length,879);
   for (const language of ['en','zh']) {
     const entry=CHAPTER_ALIASES.find(row=>row.from.startsWith('/'+language+'/'))!;
     const query='?q=%E7%AB%A0%E8%8A%82&q=a+b&raw=%2f&empty=';
@@ -66,6 +73,9 @@ test('only exact old document paths can rewrite, without source mutation or open
   assert.equal(compatibilityDestination('https://example.org'+entry.from,[]),undefined);
   assert.equal(new Set(CHAPTER_ALIASES.map(row=>row.from)).size,879);
   assert.equal(published.identityMoves.length,306);
+ // Pin all fork merge identities from ba59f26b6; the CPC54 proof separately pins the original 278.
+ assert.equal('sha256:'+createHash('sha256').update(JSON.stringify(published.identityMoves)).digest('hex'),
+  'sha256:00f0e08f94c4c1b3d0185c6c625e8f801b1491d9608ad5afde520c1df30d9111');
   for(const row of CHAPTER_ALIASES){const move=published.identityMoves.find(item=>row.from===item.from||row.from.startsWith(item.from+'chapters/'));assert.ok(row.to.startsWith(move?.to??row.from.split('/chapters/')[0]!+'/'));assert.ok(row.anchor);assert.ok(!CHAPTER_ALIASES.some(other=>other.from===row.to));}
 });
 
@@ -88,7 +98,8 @@ test('equivalent percent encodings retain published Unicode chapter access witho
 });
 
 test('logical search hits preserve identity/ranking data while client navigation uses an existing reading target',()=>{
- const row=CHAPTER_ALIASES.find(item=>!PUBLISHED_CHAPTER_ALIASES.some(p=>p.from===item.from))!;
+ const retained=packedAnchors.documents.flatMap(document=>document.entries)[0]!;
+ const row=CHAPTER_ALIASES.find(item=>item.from===retained.from)!;
  assert(row);assert.equal(readingTarget(row.from+'?q=a+b&x=%2f'),row.to+'?q=a+b&x=%2f#'+encodeURIComponent(row.anchor));
  assert.equal(readingTarget(row.from+'?q=1#explicit'),row.to+'?q=1#explicit');
  assert.equal(readingTarget('/unknown/?q=1#explicit'),'/unknown/?q=1#explicit');
