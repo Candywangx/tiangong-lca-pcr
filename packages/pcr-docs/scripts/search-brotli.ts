@@ -1,5 +1,5 @@
 /** Node-only encoding and bounded verification of the v10 physical transport. */
-import {brotliCompressSync, brotliDecompressSync, constants} from 'node:zlib';
+import {brotliCompressSync, brotliDecompressSync, constants, gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {encodeSearchChannel, SearchChannelCapacityError} from '../lib/search-arithmetic.ts';
 import {SEARCH_RAW_LIMIT,encodeSearchDisjointTails} from '../lib/search-pack.ts';
@@ -20,8 +20,24 @@ export function encodeBrotliSearchPack(payload:string, innerVersion:7|8|9, conte
     coded = Buffer.from(JSON.stringify({...pack, dictionary, numericColumns}));
     if (coded.length > SEARCH_RAW_LIMIT) throw new SearchChannelCapacityError();
   }
-  const compressed=brotliCompressSync(coded,{params:{[constants.BROTLI_PARAM_QUALITY]:11,[constants.BROTLI_PARAM_LGWIN]:22}});
-  return JSON.stringify({schemaVersion:disjoint?9:compact?8:context?7:6,encoding:disjoint?'v8-disjoint-brotli-base64':compact?'v8-compact-brotli-base64':context?'v8-context-brotli-base64':'v4-brotli-base64',sourceCommit:inner.sourceCommit,language:inner.language,firstLogicalShard:inner.firstLogicalShard,innerVersion,...(context?{codedBytes:coded.length}:{}),innerBytes:bytes.length,innerSha256:'sha256:'+createHash('sha256').update(bytes).digest('hex'),data:compressed.toString('base64')});
+  const envelope={schemaVersion:disjoint?9:compact?8:context?7:6,encoding:disjoint?'v8-disjoint-brotli-base64':compact?'v8-compact-brotli-base64':context?'v8-context-brotli-base64':'v4-brotli-base64',sourceCommit:inner.sourceCommit,language:inner.language,firstLogicalShard:inner.firstLogicalShard,innerVersion,...(context?{codedBytes:coded.length}:{}),innerBytes:bytes.length,innerSha256:'sha256:'+createHash('sha256').update(bytes).digest('hex')};
+  let selected = '', selectedGzip = Infinity, selectedFits = false;
+  // Keep the original window as the baseline. Evaluate sequentially so candidate
+  // compressors do not multiply the layout worker's concurrent memory use.
+  for (const window of [22, 23, 24]) {
+    const compressed = brotliCompressSync(coded, {params:{
+      [constants.BROTLI_PARAM_QUALITY]:11, [constants.BROTLI_PARAM_LGWIN]:window,
+    }});
+    const candidate = JSON.stringify({...envelope, data:compressed.toString('base64')});
+    const fits = Buffer.byteLength(candidate) <= SEARCH_RAW_LIMIT;
+    const gzipBytes = fits ? gzipSync(candidate, {level:9}).length : Infinity;
+    if (!selected || (fits && (!selectedFits || gzipBytes < selectedGzip))) {
+      selected = candidate;
+      selectedGzip = gzipBytes;
+      selectedFits = fits;
+    }
+  }
+  return selected;
 }
 export function decodeBrotliSearchPack(bytes:Uint8Array, expected:number):Uint8Array {
   if(!Number.isSafeInteger(expected)||expected<1||expected>SEARCH_RAW_LIMIT)throw new Error('Invalid search decompression bound.');

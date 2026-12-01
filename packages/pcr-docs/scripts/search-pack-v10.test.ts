@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {brotliCompressSync, gzipSync} from 'node:zlib';
+import {brotliCompressSync, constants, gzipSync} from 'node:zlib';
 import {packSearchShards,unpackSearchFile,readSearchManifest,type SearchManifest,type SearchPhysicalFile} from '../lib/search-pack.ts';
 import {encodeBrotliSearchPack,decodeBrotliSearchPack} from './search-brotli.ts';
 const hash=(bytes:string|Uint8Array)=>'sha256:'+createHash('sha256').update(bytes).digest('hex');
@@ -15,6 +15,32 @@ function fixture(version:7|8|9=9){
 for(const version of [7,8,9] as const)test('v10 restores every logical byte through inner v'+version,async()=>{
  const f=fixture(version);assert.equal(encodeBrotliSearchPack(f.inner,version),f.payload);
  assert.deepEqual((await unpackSearchFile(readSearchManifest(f.manifest,language),f.file,f.bytes,hash,decodeBrotliSearchPack)).map(x=>JSON.stringify(x)),wires);
+});
+test('Brotli window selection improves distant repetition and restores exact logical bytes', async () => {
+ const alphabet = Buffer.from('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/');
+ const block = Buffer.alloc(4 * 1024 * 1024 + 65536);
+ let state = 0x12345678;
+ for (let i = 0; i < block.length; i++) {
+  state ^= state << 13; state ^= state >>> 17; state ^= state << 5;
+  block[i] = alphabet[(state >>> 0) & 63]!;
+ }
+ const text = block.toString('ascii');
+ const logical = JSON.stringify({entries:{native:[text,text]},records:[{id:'0',url:'/distant',content:'完整中文😀'}]});
+ const inner = packSearchShards([logical],commit,language,0,8);
+ const payload = encodeBrotliSearchPack(inner,8);
+ const envelope = JSON.parse(payload) as {data:string};
+ const candidates = [22,23,24].map(window => JSON.stringify({...envelope,data:brotliCompressSync(inner,{params:{
+  [constants.BROTLI_PARAM_QUALITY]:11,[constants.BROTLI_PARAM_LGWIN]:window,
+ }}).toString('base64')}));
+ const costs = candidates.map(candidate => gzipSync(candidate,{level:9}).length);
+ assert.ok(costs[0]! > Math.min(...costs), 'a wider window must recover the distant repetition');
+ assert.equal(payload,candidates[costs.indexOf(Math.min(...costs))]);
+ const bytes = Buffer.from(payload);
+ const file:SearchPhysicalFile = {url:'/generated/search/zh-CN/pack-000.json',bytes:bytes.length,
+  gzipBytes:gzipSync(bytes,{level:9}).length,sha256:hash(bytes),firstLogicalShard:0,logicalShardCount:1,records:1,
+  logicalShards:[{wireBytes:Buffer.byteLength(logical),wireSha256:hash(logical),records:1}]};
+ const manifest:SearchManifest = {schemaVersion:10,sourceCommit:commit,language,logicalShardCount:1,files:[file]};
+ assert.deepEqual((await unpackSearchFile(manifest,file,bytes,hash,decodeBrotliSearchPack)).map(value=>JSON.stringify(value)),[logical]);
 });
 test('v10 rejects forged envelopes, expansion bounds, truncation, trailing bytes and stale inner hashes',async()=>{
  const mutations:((p:Record<string,unknown>)=>void)[]=[

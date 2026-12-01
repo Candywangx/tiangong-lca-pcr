@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {createHash} from "node:crypto";
-import {gzipSync} from "node:zlib";
+import {brotliCompressSync,constants,gzipSync} from "node:zlib";
 import {Index} from "flexsearch";
 import {searchTerms} from "../../lib/search-terms.ts";
 import {encodeSearchEntries,createSearchTermDictionary} from "../../lib/search-wire.ts";
@@ -39,7 +39,15 @@ async function wire(records:SearchResult[]):Promise<string>{
 }
 async function install(groups:SearchResult[][]){
  nativeEntries.length=0;const wires=await Promise.all(groups.map(wire));
- const payload=makePack(wires),bytes=searchUtf8(payload);
+ let payload=makePack(wires);
+ if(scenario.startsWith("window-")){
+  const window=Number(scenario.slice(7));assert.ok(window===23||window===24);
+  const envelope=JSON.parse(payload) as {data:string;innerBytes:number;codedBytes?:number};
+  const coded=decodeBrotliSearchPack(Buffer.from(envelope.data,"base64"),envelope.codedBytes??envelope.innerBytes);
+  envelope.data=brotliCompressSync(coded,{params:{[constants.BROTLI_PARAM_QUALITY]:11,[constants.BROTLI_PARAM_LGWIN]:window}}).toString("base64");
+  payload=JSON.stringify(envelope);
+ }
+ const bytes=searchUtf8(payload);
  if((version===7||version===8)&&scenario==="channels"){
   const packed:unknown=JSON.parse(payload);assert.ok(packed&&typeof packed==="object"&&"numericColumns"in packed&&Array.isArray(packed.numericColumns)&&Array.isArray(packed.numericColumns[0])&&packed.numericColumns[0].length>0,"real FlexSearch cutoff corpus must exercise numeric channels");
   assert.equal(packed.numericColumns.length,version===8?5:4);
@@ -80,7 +88,8 @@ if(scenario==="decoder-retry"){
  responses.set(root+"manifest.json",JSON.stringify(manifest));responses.set(root+"pack-000.json",changed);
  const failed=await query();assert.ok(failed.error);assert.equal(failed.results,undefined);assert.equal(imported.length,0);
  responses.set(root+"manifest.json",originalManifest);responses.set(root+"pack-000.json",payload);assert.equal(valid(await query()).length,2);
-}else if(scenario==="chinese"){const result=valid(await query());assert.equal(result.length,2);assert.equal(result.find(record=>record.url==="/运输/仓储")!.description,"完整中文边界😀");assert.deepEqual(imported,nativeEntries);}
+}else if(scenario.startsWith("window-")){const result=valid(await query());assert.equal(result.length,2);assert.equal(result[0]!.content,"Wheat first");assert.deepEqual(imported,nativeEntries);}
+else if(scenario==="chinese"){const result=valid(await query());assert.equal(result.length,2);assert.equal(result.find(record=>record.url==="/运输/仓储")!.description,"完整中文边界😀");assert.deepEqual(imported,nativeEntries);}
 else if(scenario==="cutoff"||scenario==="channels"){const result=valid(await query());assert.equal(result.length,30);assert.equal(result[0]!.url,"/exact");assert.deepEqual(imported,nativeEntries);}
 else if(scenario==="duplicates"){const result=valid(await query());assert.equal(result.length,3);assert.equal(result.find(record=>record.url==="/same")!.description,"first full record");assert.ok(result.some(record=>record.url==="/first"));assert.ok(result.some(record=>record.url==="/second"));assert.deepEqual(imported,nativeEntries);}
 else if(scenario==="late-retry"||scenario==="late-import-retry"||scenario==="identity"){

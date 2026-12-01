@@ -730,7 +730,15 @@ suppress an eligible earlier transport.
 Search manifest version 10 adds a lossless Brotli envelope around a selected
 v7, v8 or v9 physical pack. The envelope binds its original transport version,
 exact inner UTF-8 length and SHA-256, source commit, language and first logical
-shard. Its canonical base64 holds Brotli quality-11 bytes with a 22-bit window.
+shard. Its canonical base64 holds Brotli quality-11 bytes. The shared v10–13
+writer evaluates 22-, 23- and 24-bit windows sequentially, retaining the original
+22-bit candidate as the baseline. Among candidates within the physical raw-byte
+bound, it selects the smallest complete JSON envelope measured with level-9 gzip;
+ties retain the smaller window. If none fits, the original candidate remains for
+the existing layout rejection/fallback. Window selection changes no envelope
+schema or logical bytes; the Brotli stream carries the window size. Larger windows
+can increase encoding time and decoder memory, so emitted-Worker compatibility
+and the existing build resource gates remain required.
 Selection compares the complete manifest and actual level-9 gzip file sizes; the
 older layout remains available when the envelope does not improve transfer size.
 The sixteen-member limit, 20 MB physical and restored-byte bounds, 4 MB language
