@@ -458,14 +458,21 @@ deadline, cleanup and atomic handoff remain enforced. The export uses two static
 with at most one static page render in flight per worker. Its 4 GB Node heap
 ceiling per process and 6 GB process-tree memory guard remain unchanged; a heap ceiling is not proof of total resident memory.
 
-The hosted web build sets `PCR_SOURCE_VERIFY_WORKERS=4` (supported values `1` through `4`) for verification of
-independent source documents. Each admitted document still undergoes the complete
-Markdown inventory, rendered-block, link, source-marker and ordering checks.
-Worker Node child processes inherit the build environment and apply a bounded per-process heap
-limit (`--max-old-space-size=2048` when more than two workers are selected). The existing process-tree RSS check includes the parent and all active children.
-The verifier waits for all assigned documents and child shutdown before continuing
-with the global export checks. It reports document validation errors in source
-order. An unset value or `1` runs the serial verification path.
+The hosted web build sets `PCR_DOCS_GENERATE_WORKERS=2` (supported values `1` through `4`) for
+independent PCR entry rendering (maintaining >1 GB RSS headroom under the 6 GB guard) and uses a
+2-worker pool (`search-layout-pool.ts` / `search-layout-worker.ts`, `--max-old-space-size=768`) after
+generation workers exit for parallel per-language FlexSearch/Brotli search-pack planning, applying
+bounded per-worker heap limits (`--max-old-space-size=768` for 4 generation workers, `1024` for 3,
+`1536` for 2) while preserving byte-for-byte identical outputs to serial mode. It also sets `PCR_SOURCE_VERIFY_WORKERS=4`
+(supported values `1` through `4`) for verification of independent source documents and, after source-worker
+shutdown, per-page exported HTML verification (`verify-page-pool.ts` / `verify-page-worker.ts`, bounded at
+`--max-old-space-size=1024` when more than two workers are selected). Each admitted document and exported
+page still undergoes the complete Markdown inventory, rendered-block, link, source-marker, structured-rule,
+and ordering checks. Worker Node child processes inherit the build environment and the existing 6 GB
+process-tree RSS check includes the parent and all active children. Both verifiers wait for all assigned
+work and child shutdown before continuing and report validation errors deterministically in source/page
+order. An unset value or `1` runs the serial paths. Makers Blob CAS staging in `builder/scripts/product-raw-blob.ts`
+supports bounded concurrency via `PCR_RAW_BLOB_CONCURRENCY` (`1` through `32`, default `16`).
 
 Each attempted stage emits `build-stage` diagnostics with its command, duration,
 sampled peak process-tree RSS, measurement availability, child exit code and

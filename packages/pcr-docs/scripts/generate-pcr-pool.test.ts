@@ -111,20 +111,23 @@ function buildMultiPcrFixture(largeReadingPages = false): { temporary: string; r
   return { temporary, root, pcrs };
 }
 
-test("parseGenerateWorkers accepts 1 or 2 and rejects invalid values", () => {
+test("parseGenerateWorkers accepts 1 through 4 and rejects invalid values", () => {
   assert.equal(parseGenerateWorkers(undefined), 1);
   assert.equal(parseGenerateWorkers("1"), 1);
   assert.equal(parseGenerateWorkers("2"), 2);
-  for (const invalid of ["", "0", "3", "two"]) {
+  assert.equal(parseGenerateWorkers("3"), 3);
+  assert.equal(parseGenerateWorkers("4"), 4);
+  for (const invalid of ["", "0", "5", "two"]) {
     assert.throws(() => parseGenerateWorkers(invalid), /PCR_DOCS_GENERATE_WORKERS/u);
   }
 });
 
-test("parallel 2-worker generation produces byte-for-byte identical outputs to serial generation", () => {
+test("parallel 2-worker and 4-worker generation produces byte-for-byte identical outputs to serial generation", () => {
   const { temporary, root } = buildMultiPcrFixture();
   try {
     const out1 = path.join(temporary, "out-1");
     const out2 = path.join(temporary, "out-2");
+    const out4 = path.join(temporary, "out-4");
     const run = (output: string, workers: string) =>
       spawnSync(process.execPath, [generateScript, "--source-root", root, "--output-root", output], {
         encoding: "utf8",
@@ -136,16 +139,21 @@ test("parallel 2-worker generation produces byte-for-byte identical outputs to s
     const r2 = run(out2, "2");
     assert.equal(r2.status, 0, r2.stderr);
     assert.match(r2.stdout, /"event":"pcr-document-generation"/u);
+    const r4 = run(out4, "4");
+    assert.equal(r4.status, 0, r4.stderr);
+    assert.match(r4.stdout, /"event":"pcr-document-generation"/u);
 
     const files1 = collectFiles(out1);
-    const files2 = collectFiles(out2);
-    assert.deepEqual([...files1.keys()], [...files2.keys()]);
-    for (const [rel, bytes1] of files1) {
-      const bytes2 = files2.get(rel)!;
-      if (rel === ".generated/report.json") {
-        assert.equal(normalizeReport(bytes1), normalizeReport(bytes2), rel);
-      } else {
-        assert.ok(bytes1.equals(bytes2), "Output differed for " + rel);
+    for (const outDir of [out2, out4]) {
+      const filesN = collectFiles(outDir);
+      assert.deepEqual([...files1.keys()], [...filesN.keys()]);
+      for (const [rel, bytes1] of files1) {
+        const bytesN = filesN.get(rel)!;
+        if (rel === ".generated/report.json") {
+          assert.equal(normalizeReport(bytes1), normalizeReport(bytesN), rel);
+        } else {
+          assert.ok(bytes1.equals(bytesN), "Output differed for " + rel);
+        }
       }
     }
   } finally {
@@ -213,7 +221,7 @@ test("generate pool rejects invalid pool size, worker faults, and propagates tas
     ],
     onEntry() {},
   };
-  await assert.rejects(runGeneratePcrPool(baseContext, { workers: 3 as never }), /Invalid PCR generation pool size/u);
+  await assert.rejects(runGeneratePcrPool(baseContext, { workers: 5 as never }), /Invalid PCR generation pool size/u);
   await runGeneratePcrPool({ ...baseContext, pcrs: [] }, { workers: 2 });
 
   // Fake child that reports failure for pcr.a

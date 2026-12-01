@@ -1,10 +1,12 @@
-import {decodeBrotliSearchPack} from "./search-brotli.ts";
+import {decodeBrotliSearchPack,encodeBrotliSearchPack} from "./search-brotli.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {packSearchShards,unpackSearchFile,readSearchManifest,type SearchManifest,type SearchPhysicalFile} from '../lib/search-pack.ts';
-import {escapeSearchDictionary} from './search-layout.ts';
+import {escapeSearchDictionary, planSearchPacksAsync, planVersion, transport} from './search-layout.ts';
+import {SearchLayoutPool} from './search-layout-pool.ts';
+import {buildSearchLogicalWires} from './search-layout-worker.ts';
 type Layout={manifest:SearchManifest;manifestText:string;files:{descriptor:SearchPhysicalFile;payload:string}[];rawBytes:number;gzipBytes:number};
 type Planner=(wires:readonly string[],commit:string,language:string)=>Layout;
 const commit='a'.repeat(40),language='zh-CN';
@@ -87,4 +89,61 @@ test('an unavailable v8 layout cannot suppress an eligible v7 layout',async()=>{
   const layout=(await planner())(wires,commit,language);
   assert.ok(layout.manifest.schemaVersion===7||layout.manifest.schemaVersion===10);
   assert.doesNotThrow(()=>readSearchManifest(layout.manifest,language));
+});
+
+test('parallel search layout pool produces byte-for-byte identical wires and packs to serial planning', async () => {
+  const plan = await planner();
+  const docs = Array.from({ length: 12 }, (_, i) => ({
+    record: {
+      id: String(i),
+      type: 'page' as const,
+      url: `/zh/docs/pcr/item-${i}/`,
+      content: `条目标题 ${i}`,
+      description: `条目描述 ${i}`,
+      language,
+      kind: 'pcr' as const,
+      breadcrumbs: ['PCR'],
+    },
+    text: `条目 ${i} 生命周期评价核算规则 ${'碳足迹 '.repeat(15)}`,
+  }));
+  const serialWires = await buildSearchLogicalWires(docs, language);
+  const wires = Array.from({ length: 35 }, (_, i) => wire(i));
+  const serialLayout = plan(wires, commit, language);
+  const pool = new SearchLayoutPool(2);
+  try {
+    const [parallelWires, parallelLayout] = await Promise.all([
+      pool.buildWires(docs, language),
+      planSearchPacksAsync(wires, commit, language, pool),
+    ]);
+    assert.deepEqual(parallelWires, serialWires);
+    assert.equal(parallelLayout.manifestText, serialLayout.manifestText);
+    assert.deepEqual(parallelLayout.files, serialLayout.files);
+    const inner = packSearchShards([wire(0, ['中文'])], commit, language, 0, 8, true);
+    const disjoint = await pool.encodeBrotli(inner, 8, true, true, true);
+    assert.equal(disjoint?.payload, encodeBrotliSearchPack(inner, 8, true, true, true));
+    await assert.rejects(pool.planVersion(['{bad'], commit, language, 7));
+  } finally {
+    await pool.close();
+  }
+  await assert.rejects(pool.buildWires([], language), /closed/u);
+});
+
+test('async planning retains the v13 fallback when earlier transports exceed the language budget', async () => {
+  const wires = [wire(0, ['中文'])];
+  // Simulate over-budget earlier candidates without allocating a full production corpus.
+  const overBudget = 4_000_001;
+  const layout = await planSearchPacksAsync(wires, commit, language, {
+    async planVersion(input, source, locale, version) {
+      return {...planVersion(input, source, locale, version)!, gzipBytes: overBudget};
+    },
+    async encodeBrotli(payload, version, context, compact, disjoint) {
+      const encoded = transport(encodeBrotliSearchPack(payload, version, context, compact, disjoint));
+      return disjoint ? encoded : {...encoded, gzipBytes: overBudget};
+    },
+  });
+  assert.equal(layout.manifest.schemaVersion, 13);
+  const manifest = readSearchManifest(layout.manifest, language);
+  const restored = await unpackSearchFile(manifest, layout.files[0]!.descriptor,
+    Buffer.from(layout.files[0]!.payload), hash, decodeBrotliSearchPack);
+  assert.deepEqual(restored.map(value => JSON.stringify(value)), wires);
 });
