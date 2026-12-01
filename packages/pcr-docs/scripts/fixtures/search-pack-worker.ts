@@ -40,7 +40,7 @@ async function wire(records:SearchResult[]):Promise<string>{
 async function install(groups:SearchResult[][]){
  nativeEntries.length=0;const wires=await Promise.all(groups.map(wire));
  let payload=makePack(wires);
- if(scenario.startsWith("window-")){
+ if(typeof scenario === "string" && scenario.startsWith("window-")){
   const window=Number(scenario.slice(7));assert.ok(window===23||window===24);
   const envelope=JSON.parse(payload) as {data:string;innerBytes:number;codedBytes?:number};
   const coded=decodeBrotliSearchPack(Buffer.from(envelope.data,"base64"),envelope.codedBytes??envelope.innerBytes);
