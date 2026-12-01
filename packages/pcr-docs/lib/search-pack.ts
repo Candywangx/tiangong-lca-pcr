@@ -337,14 +337,20 @@ function verifyChannelOwnership(shards: unknown[], count: number): void {
   }
   if (usedChannels.size !== count) return fail();
 }
-// With one known first document per score list, at most 56 remaining documents
-// are ranked. C(56,28) is exactly representable below Number.MAX_SAFE_INTEGER.
-const subsetChoices: number[][] = Array.from({length:57}, () => []);
-for (let n = 0; n <= 56; n++) {
- subsetChoices[n]![0] = subsetChoices[n]![n] = 1;
- for (let k = 1; k < n; k++) subsetChoices[n]![k] = subsetChoices[n-1]![k-1]! + subsetChoices[n-1]![k]!;
+// Bound the combinatorial work independently of the byte/expansion guards.
+// BigInt keeps ranks exact beyond the former 57-record safe-Number limit.
+const subsetRecordLimit = 256;
+const subsetChoices: bigint[][] = [[1n]];
+function subsetChoose(n:number, k:number):bigint {
+ if (k < 0 || k > n) return 0n;
+ if (!natural(n) || n >= subsetRecordLimit) return fail();
+ for (let row=subsetChoices.length; row<=n; row++) {
+  const values:bigint[] = Array<bigint>(row+1).fill(1n), previous=subsetChoices[row-1]!;
+  for (let column=1; column<row; column++) values[column]=previous[column-1]!+previous[column]!;
+  subsetChoices.push(values);
+ }
+ return subsetChoices[n]![k]!;
 }
-const subsetChoose = (n:number, k:number):number => k < 0 || k > n ? 0 : subsetChoices[n]![k]!;
 interface DisjointTail {length:number; bits:number; data:string}
 function disjointTail(value:unknown): value is DisjointTail {
  return object(value) && Object.keys(value).length === 3 && natural(value.length) && value.length >= 1 && value.length <= SEARCH_RAW_LIMIT &&
@@ -364,7 +370,7 @@ function tailOwners(shards:unknown[], count:number):unknown[][] {
  return owners;
 }
 function subsetRecordIds(records:unknown[]):number[] | undefined {
- if (!records.length || records.length > 57) return;
+ if (!records.length || records.length > subsetRecordLimit) return;
  const ids:number[] = [];
  for (const record of records) {
   if (!object(record) || typeof record.id !== 'string') return;
@@ -384,31 +390,31 @@ function subsetBits(encoded?:DisjointTail) {
   const padding = binary.length*8 - encoded.bits;
   if (padding && binary.charCodeAt(binary.length-1) % 2**padding) return fail();
  }
- function read(width:number):number {
-  let value = 0;
+ function read(width:number):bigint {
+  let value = 0n;
   for (let i=0; i<width; i++) {
    if (!encoded || offset >= encoded.bits) return fail();
-   value = value*2 + Math.floor(binary.charCodeAt(Math.floor(offset/8)) / 2**(7-offset%8))%2; offset++;
+   value = value*2n + BigInt(Math.floor(binary.charCodeAt(Math.floor(offset/8)) / 2**(7-offset%8))%2); offset++;
   }
   return value;
  }
- function write(value:number,width:number) {
+ function write(value:bigint,width:number) {
   for (let i=width-1; i>=0; i--) {
    if (bits >= SEARCH_RAW_LIMIT*8) return fail();
-   byte = byte*2 + Math.floor(value/2**i)%2;
+   byte = byte*2 + Number((value >> BigInt(i)) & 1n);
    if (++bits%8 === 0) { output.push(byte); byte = 0; }
   }
  }
  return {
-  rank(total:number, value?:number):number {
-   if (!natural(total) || total < 1 || total > Number.MAX_SAFE_INTEGER) return fail();
-   const width = Math.floor(Math.log2(total)), short = 2**(width+1)-total;
+  rank(total:bigint, value?:bigint):bigint {
+   if (total < 1n || total >= (1n << BigInt(subsetRecordLimit))) return fail();
+   const width = total.toString(2).length-1, short = (1n << BigInt(width+1))-total;
    if (encoded) {
-    const prefix = read(width), rank = prefix < short ? prefix : prefix*2 + read(1)-short;
-    if (!natural(rank) || rank >= total) return fail();
+    const prefix = read(width), rank = prefix < short ? prefix : prefix*2n + read(1)-short;
+    if (rank < 0n || rank >= total) return fail();
     return rank;
    }
-   if (!natural(value) || value >= total) return fail();
+   if (value === undefined || value < 0n || value >= total) return fail();
    if (value < short) write(value,width); else write(value+short,width+1);
    return value;
   },
@@ -421,7 +427,7 @@ function subsetBits(encoded?:DisjointTail) {
   }
  };
 }
-function unrankSubset(rank:number, n:number, k:number):number[] {
+function unrankSubset(rank:bigint, n:number, k:number):number[] {
  const selected = Array<number>(k);
  let maximum = n-1;
  for (let j=k; j>0; j--) {
@@ -429,7 +435,7 @@ function unrankSubset(rank:number, n:number, k:number):number[] {
   while (index >= j && subsetChoose(index,j) > rank) index--;
   selected[j-1] = index; rank -= subsetChoose(index,j); maximum = index-1;
  }
- if (rank !== 0) return fail();
+ if (rank !== 0n) return fail();
  return selected;
 }
 /** The original score order, first predictors and VLQ spelling remain canonical. */
@@ -463,7 +469,7 @@ function disjointRow(columns:readonly string[], ids:number[], budget:{remaining:
    let selected:number[];
    if (encoded) selected=unrankSubset(tape.rank(subsetChoose(available.length,k)),available.length,k).map(index=>available[index]!);
    else {
-    selected=[]; let value=ids[head]!, rankValue=0;
+    selected=[]; let value=ids[head]!, rankValue=0n;
     for (let j=0; j<k; j++) {
      const gap=raw![ri++]; if (gap === undefined || gap <= 0) return;
      value += gap; const position=positions.get(value), index=position === undefined ? -1 : available.indexOf(position);
@@ -492,12 +498,12 @@ function disjointRow(columns:readonly string[], ids:number[], budget:{remaining:
  return sequence(restored,false);
 }
 /** Unsupported/non-disjoint postings retain literal v12 channel strings. */
-export function encodeSearchDisjointTails(packed:{shards:unknown[];numericColumns:string[][]}, policy: 'smaller-json' | 'all-supported' = 'smaller-json'):(string | DisjointTail)[] {
+export function encodeSearchDisjointTails(packed:{shards:unknown[];numericColumns:string[][]}):(string | DisjointTail)[] {
  const columns=packed.numericColumns, owners=tailOwners(packed.shards,columns[4]!.length), budget={remaining:SEARCH_RAW_LIMIT};
  return columns[4]!.map((text,row)=>{
   const ids=subsetRecordIds(owners[row]!); if (!ids) return text;
   const encoded=disjointRow(columns.map(column=>column[row]!),ids,budget);
-  return encoded && typeof encoded !== 'string' && (policy === 'all-supported' || JSON.stringify(encoded).length < JSON.stringify(text).length) ? encoded : text;
+  return encoded && typeof encoded !== 'string' && JSON.stringify(encoded).length < JSON.stringify(text).length ? encoded : text;
  });
 }
 function restoreSearchDisjointTails(shards:unknown[], columns:string[][], tails:unknown[]):string[] {

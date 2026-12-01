@@ -730,13 +730,7 @@ suppress an eligible earlier transport.
 Search manifest version 10 adds a lossless Brotli envelope around a selected
 v7, v8 or v9 physical pack. The envelope binds its original transport version,
 exact inner UTF-8 length and SHA-256, source commit, language and first logical
-shard. Its canonical base64 holds Brotli quality-11 bytes with a fixed 23-bit
-(8 MiB) window across the shared v10–13 writer. The writer does not compare
-window sizes. V13 compares bounded tail representations as described below.
-The stream carries the window size,
-with no envelope schema or logical-byte change. Compared with the former 22-bit
-window, encoding time and decoder memory can increase; emitted-Worker
-compatibility and the existing build resource gates remain required.
+shard. Its canonical base64 holds Brotli quality-11 bytes with a 22-bit window.
 Selection compares the complete manifest and actual level-9 gzip file sizes; the
 older layout remains available when the envelope does not improve transfer size.
 The sixteen-member limit, 20 MB physical and restored-byte bounds, 4 MB language
@@ -794,28 +788,19 @@ and arithmetic channels. Supported posting-remainder rows use a combinatorial
 rank instead of literal VLQs. For each term, the original first document of every
 nonempty score list is reserved before ranking the remaining documents in score
 order; each earlier list also removes its selected documents from later choices.
-This applies only to canonical, ascending numeric record IDs, at most 57 records
+This applies only to canonical, ascending numeric record IDs, at most 256 records
 per logical shard, and disjoint, ascending score lists. Unsupported rows retain
 their complete literal v12 strings. This optimization does not assert that all
 engine exports have disjoint lists.
 
-V13 chooses tail representations by the actual level-9 gzip size of the complete
-Brotli/base64 JSON envelope. It evaluates at most three distinct coded packs
-sequentially: the former per-row smaller-JSON heuristic, all literal tails, and
-all supported combinatorial tails (including rows whose JSON is not smaller).
-Unsupported rows remain literal in every candidate. Duplicate coded packs are
-compressed only once; decoded and physical byte bounds apply before selection.
-Ties retain the earlier candidate, preserving the prior representation when it
-is equally small. An oversized candidate cannot suppress a bounded alternative;
-if all fail the bounds, the existing layout fallback remains responsible.
-The enclosing layout still measures the complete manifest and file costs against
-the unchanged language budgets. No decoder/schema change or exhaustive search
-over per-row combinations is introduced. Additional encoder work remains subject
-to the existing build resource gates.
-
 Ranks use canonical truncated binary, with zero bits for a forced selection.
-At most 56 unreserved documents remain; all binomial coefficients fit exactly
-below `Number.MAX_SAFE_INTEGER`. Each encoded row binds its original VLQ character
+At most 255 unreserved documents remain. Binomial coefficients, combinatorial
+ranks and truncated-binary arithmetic use exact `BigInt` values, including ranks
+beyond `Number.MAX_SAFE_INTEGER`. The binomial table grows lazily and is bounded
+by the 256-record cap; bit widths are derived from integer bit lengths. Record
+IDs, positions and byte counts retain their existing bounded Number rules. Rows
+above the cap retain literal strings. The prior smaller-JSON row selection and
+fixed quality-11 / 22-bit Brotli window remain unchanged. Each encoded row binds its original VLQ character
 length, exact bit count and canonical base64 with zero padding. The reader checks
 ownership and the original expanded byte count before arithmetic decoding, then
 checks record identities, score masks, list counts, first predictors, subset
@@ -824,6 +809,10 @@ the shared 20 MB expansion guard. The canonical v8 hash and every logical wire
 hash are verified before import. All earlier readers and encoders, the 56-logical-
 shard physical cap, 20 MB byte limits and 4 MB gzip language limit remain intact.
 No text, token, record, posting order or result behavior is removed or changed.
+The expanded reader retains the original v13 bit spelling for the former domain.
+Older readers reject encoded rows beyond their 57-record cap; the source-bound
+Worker and packs must be delivered together. This does not relax any byte or
+expansion bound, and larger-shard CPU/memory costs remain subject to CI gates.
 
 The generator retains the original sixteen-member greedy layout as a candidate
 and compares v7, v8 and v9 over a bounded set of consecutive pack boundaries near balanced cuts.
