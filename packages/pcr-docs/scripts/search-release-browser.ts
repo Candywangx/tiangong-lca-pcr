@@ -45,12 +45,15 @@ try{
    await input.fill('missingreleaseprobe');
    await page.waitForFunction(()=>document.querySelector('[data-pcr-search]')?.textContent?.includes('No PCR matches'));
    assert.equal(workers,1);
+   const navigationsBefore=navigations;
+   const documentMarker=await page.evaluate(()=>{const value=crypto.randomUUID();document.documentElement.dataset.searchReleaseAudit=value;return value;});
    current=b;
    await input.fill('releaseprobe');
    await page.waitForFunction(()=>document.querySelector('[data-pcr-search] [role="option"]')?.textContent?.includes('Releaseprobe b'));
-   assert.equal(workers,2);assert.equal(navigations,1,'Recovery must not reload the open page');assert.ok(removed>0,'Old immutable shards must actually be unavailable');
+   assert.equal(workers,2);assert.equal(navigations,navigationsBefore,'Recovery must not navigate or reload the open page');
+   assert.equal(await page.evaluate(()=>document.documentElement.dataset.searchReleaseAudit),documentMarker,'Recovery must preserve the same live document');assert.ok(removed>0,'Old immutable shards must actually be unavailable');
    assert.equal(await dialog.locator('.pcr-search-error').count(),0);
-   results.push({engine,version:browser.version(),workers,navigations,removedShardRequests:removed,result:await dialog.getByRole('option').innerText()});
+   results.push({engine,version:browser.version(),workers,navigationsBefore,navigationsAfter:navigations,sameDocument:true,removedShardRequests:removed,result:await dialog.getByRole('option').innerText()});
   }finally{await browser.close();}
  }
  fs.mkdirSync(path.dirname(report),{recursive:true});
