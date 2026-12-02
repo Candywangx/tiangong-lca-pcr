@@ -21,7 +21,7 @@ Exclude own-account truck distribution and operation (69230), mains water interm
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-water-except-through-mains |
-| classification_refs | CPC 3.0 85686, Intermediation services for the distribution of water, except through mains (proposed narrower scope) |
+| classification_refs | CPC 3.0 85686, Intermediation services for the distribution of water, except through mains (narrower scope) |
 | covered_products | Paid platform brokerage of a supplier-accepted, buyer-received and financially reconciled shipment of independently supplied bulk raw water by road tanker |
 | excluded_products | Water supply or resale on own account, mains brokerage, freight-only brokerage or haulage, separately leased sensors, packaged drinking water, sewage evacuation and unfulfilled bookings |
 | representative_product | Completed raw-water tanker shipment brokerage service |

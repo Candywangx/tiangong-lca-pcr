@@ -21,7 +21,7 @@ JAO's 19 January 2022 notice and its original workbook show actual allocations f
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.intermediation-services-for-electricity-transmission |
-| classification_refs | CPC 3.0 85681, Intermediation services for electricity transmission (proposed narrower scope) |
+| classification_refs | CPC 3.0 85681, Intermediation services for electricity transmission (narrower scope) |
 | covered_products | Third-party operation of a completed explicit day-ahead auction of physical transmission capacity for one France–Switzerland border direction |
 | excluded_products | Electricity trade and implicit coupling, grid capacity calculation and grid operation, distribution, intraday and longer-term allocation, standalone market-administration outputs |
 | representative_product | Completed explicit day-ahead transmission capacity auction service for one border direction |

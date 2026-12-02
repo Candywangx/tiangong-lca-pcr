@@ -21,7 +21,7 @@ CPC 教育研发子类范围更宽，包括课程、教学法、政策和教育�
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-education |
-| classification_refs | CPC 3.0 81212 教育研究与开发服务，拟采用更窄范围 |
+| classification_refs | CPC 3.0 81212 教育研究与开发服务，范围较窄 |
 | covered_products | 对面向小学数学教师的学科内容导向专业发展干预与常规做法进行对照的委托随机现场试验，含接收方验收的报告和可追溯证据包 |
 | excluded_products | 常规学校教育、指导、培训、测试或监测、单独提供的调查或二手分析，以及第 1 节范围之外的其他教育研发路线 |
 | representative_product | 一份由接收方验收的委托试验报告及其经过质量保证、可追溯的支持证据包 |

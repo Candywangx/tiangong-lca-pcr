@@ -21,7 +21,7 @@ The RCN–Sitel agreement documents contracted live inbound operation, queue ent
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.telephone-call-centre-services |
-| classification_refs | CPC 3.0 85921, Telephone call centre services (proposed narrower scope) |
+| classification_refs | CPC 3.0 85921, Telephone call centre services (narrower scope) |
 | covered_products | Contracted live-agent inbound telephone answers to eligible non-emergency customer-information inquiries |
 | excluded_products | Message-taking and wake-up calls, staffing, standalone carrier or platform supply, automated self-service, outbound campaigns, telephone orders and solicitation, emergency response, account transactions and downstream case resolution |
 | representative_product | One eligible inbound telephone information inquiry answered by a live agent |

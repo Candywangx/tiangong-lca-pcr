@@ -18,7 +18,7 @@ status: candidate
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.bookkeeping-services |
-| classification_refs | CPC 3.0 82222，narrower，拟议 |
+| classification_refs | CPC 3.0 82222，较窄 |
 | covered_products | 针对一个实体、一个账簿和一个月度会计期间的独立外包电子入账与银行对账服务 |
 | excluded_products | 独立审计或鉴证、财务报表编制或审阅、纳税申报相关记账及申报、薪资服务、执行付款、收款催收、综合管理服务、初始建账和单独的历史账目清理 |
 | representative_product | 经客户验收的月末电子交易明细账及约定银行账户的对账证据 |

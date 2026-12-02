@@ -21,7 +21,7 @@ content_maturity: authored_methodology
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-water-except-through-mains |
-| classification_refs | CPC 3.0 85686，非管网供水中介服务（拟议窄范围） |
+| classification_refs | CPC 3.0 85686，非管网供水中介服务（较窄范围） |
 | covered_products | 独立供应商以道路罐车交付散装原水，由供应商接单、买方签收并完成款项核对的收费平台经纪服务 |
 | excluded_products | 自营供水或转售、管网供水中介、纯货运经纪或运输、单独出租的传感器、包装饮用水、污水清运和未履行的订单 |
 | representative_product | 已完成的原水罐车交付经纪服务 |

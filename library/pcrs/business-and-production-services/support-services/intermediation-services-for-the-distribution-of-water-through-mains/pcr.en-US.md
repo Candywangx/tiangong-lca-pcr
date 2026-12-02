@@ -19,7 +19,7 @@ CPC 3.0 subclass 85684 covers brokers or agents for mains distribution supplied 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-water-through-mains |
-| classification_refs | CPC 3.0 85684, Intermediation services for the distribution of water through mains (proposed narrower scope) |
+| classification_refs | CPC 3.0 85684, Intermediation services for the distribution of water through mains (narrower scope) |
 | covered_products | Fee- or commission-based procurement brokerage of one accepted eligible business mains-water supply contract |
 | excluded_products | Water resale or retail supply, mains operation, off-mains water, sewerage or wastewater, generic advice, leads alone and ongoing account services |
 | representative_product | Accepted business mains-water supply contract brokerage service |

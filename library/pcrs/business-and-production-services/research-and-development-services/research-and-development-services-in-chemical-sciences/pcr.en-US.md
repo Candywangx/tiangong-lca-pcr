@@ -14,14 +14,14 @@ This PCR covers a commissioned or grant-scoped laboratory research service inves
 
 The WEATHER-MIC Joint Call and consortium final report document funded laboratory investigation of weathering, including LDPE surface oxidation characterized by infrared spectroscopy (weather-mic-joint-call; weather-mic-final-report-2019). Zvekic et al. independently studied photochemical changes in LDPE and other polymers using time-resolved infrared spectra (zvekic-ldpe-infrared-2022). Martínez-Romo et al. specifically examined photo-oxidation of LDPE film using infrared indices (martinez-ldpe-film-2015). This PCR covers the LDPE solid-surface chemistry task. Use the modelled project's own activity and acceptance records to determine quantities and delivery.
 
-CPC 3.0 distinguishes R&D by subject matter. The focus on polymer surface chemistry supports a proposed narrower relation to 81112 across eligible research stages (unsd-cpc3-2025; unsd-cpc3-rd-2026). Exclude routine composition or purity testing and conformity work (8344), earth and environmental sciences as the main research objective (81114), chemical process development or scale-up (81122), materials engineering for product performance (81126), independently delivered interdisciplinary R&D (81300), field fate or ecotoxicology research, commercial manufacture, own-account R&D originals intended for sale (81400) and licensing (73330). Applicability depends on the question and agreed deliverable.
+CPC 3.0 distinguishes R&D by subject matter. The focus on polymer surface chemistry supports a narrower mapping to 81112 across eligible research stages (unsd-cpc3-2025; unsd-cpc3-rd-2026). Exclude routine composition or purity testing and conformity work (8344), earth and environmental sciences as the main research objective (81114), chemical process development or scale-up (81122), materials engineering for product performance (81126), independently delivered interdisciplinary R&D (81300), field fate or ecotoxicology research, commercial manufacture, own-account R&D originals intended for sale (81400) and licensing (73330). Applicability depends on the question and agreed deliverable.
 
 ## 2. Product Category Identity
 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-chemical-sciences |
-| classification_refs | CPC 3.0 81112; narrower; proposed classification reference |
+| classification_refs | CPC 3.0 81112; narrower |
 | covered_products | Specified laboratory research service on the surface photo-oxidation of known LDPE film |
 | excluded_products | Routine assay or certification; field fate or ecotoxicology; process scale-up; materials engineering; commercial manufacture; R&D originals for sale; licensing |
 | representative_product | One accepted LDPE surface photo-oxidation research service package |

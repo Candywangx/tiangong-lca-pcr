@@ -14,14 +14,14 @@ sync_with: pcr.en-US.md
 
 苏格兰自然遗产机构（SNH）委托牛津大学野生动物保护研究组（WildCRU）研究这一关系。第 356 号委托报告记载了标本和照片评估、接触式三维数字化仪的使用，以及利用已有分类数据进行的计算比较，其中包括 Carlos Driscoll 提供的既有分类结果。NatureScot 的保护综述将该研究与相机陷阱野外调查列为不同任务。历史委托涉及更广的材料范围，其报告证明委托关系及研究实际开展情况。被建模案例须有自己的馆藏样本组、交付验收和前景记录（snh-wildcat-356；naturescot-wildcat-review-2019）。
 
-这一动物学问题支持拟议的 CPC 3.0 较窄分类引用。范围排除野外生态调查、栖息地或种群监测、常规物种鉴定或符合性判定、活体或新标本采集、制备新标本、分子实验、工业生物技术，以及许可交易或自行开发的研发原件。遗传分类标签仅作为既有对照数据输入（unsd-cpc3-2025；naturescot-wildcat-review-2019）。
+这一动物学问题支持CPC 3.0 的较窄映射。范围排除野外生态调查、栖息地或种群监测、常规物种鉴定或符合性判定、活体或新标本采集、制备新标本、分子实验、工业生物技术，以及许可交易或自行开发的研发原件。遗传分类标签仅作为既有对照数据输入（unsd-cpc3-2025；naturescot-wildcat-review-2019）。
 
 ## 2. 产品类别识别
 
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-biological-sciences |
-| classification_refs | CPC 3.0 81111；较窄；拟议分类引用 |
+| classification_refs | CPC 3.0 81111；较窄 |
 | covered_products | 受委托比较馆藏野猫及对照标本的物理形态与既有独立分类数据 |
 | excluded_products | 野外生态调查；常规鉴定；活体或新标本采集；新标本制备；分子实验；工业生物技术；研发原件及许可 |
 | representative_product | 一份已验收的馆藏野猫标本比较研究成果包 |

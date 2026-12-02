@@ -18,7 +18,7 @@ The FCC Environment Developments Limited standalone accounts provide an example 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.services-of-holding-equity-of-subsidiary-companies |
-| classification_refs | CPC 3.0 71701, proposed narrower mapping |
+| classification_refs | CPC 3.0 71701, narrower mapping |
 | covered_products | A pure holding company's recurring own-account maintenance of one existing direct controlling equity interest in a named subsidiary with a documented operating company and standalone audited year-end closeout |
 | excluded_products | Subsidiary operations and active head-office management, treasury or financing conduits, investment or portfolio management, holding assets pooled for fund or trust beneficiaries, standalone trustee or custody services, incorporation, and acquisition, disposal or restructuring projects |
 | representative_product | One evidenced entity-year of maintaining a controlling subsidiary equity interest, with standalone signed accounts and a signed audit report |

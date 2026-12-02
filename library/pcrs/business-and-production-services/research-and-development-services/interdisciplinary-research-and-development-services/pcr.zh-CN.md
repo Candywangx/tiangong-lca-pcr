@@ -22,7 +22,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.interdisciplinary-research-and-development-services |
-| classification_refs | CPC 3.0 81300，拟关联至跨学科研发服务中的较窄范围。 |
+| classification_refs | CPC 3.0 81300，涵盖跨学科研发服务中的较窄范围。 |
 | covered_products | 受委托开展的干预前户外公共空间现场研究，整合物理环境研究、微气候模拟和针对老年人体验及空间使用情况的结构化研究。 |
 | excluded_products | 单一学科研发、常规检测或调查、并列提供的各学科服务、独立设计咨询、施工、自行开发的研发原件及许可。 |
 | representative_product | 一套经委托方验收的微气候与老年使用者基线现场研究综合成果包。 |

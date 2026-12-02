@@ -18,7 +18,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.landscape-care-and-maintenance-services |
-| classification_refs | CPC 3.0 85950，拟议较窄关系 |
+| classification_refs | CPC 3.0 85950，较窄关系 |
 | covered_products | 使用电池旋转割草机按合同常规修剪已建成的非运动游憩草坪，并将草屑原地归还 |
 | excluded_products | 新建草坪和新栽植；草坪翻修；独立打边和修边；运动草坪和生态保护修剪；一般物业清洁和垃圾捡拾；独立草屑运输和处理；其他景观养护工作 |
 | representative_product | 在指定合同轮次内完成修剪并验收的 1 m2 草坪，草屑归回该草坪 |

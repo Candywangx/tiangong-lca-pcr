@@ -18,7 +18,7 @@ One completed service requires evidence of delivery and client acceptance of the
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.executive-retained-search-services |
-| classification_refs | CPC 3.0 85111, narrower, proposed |
+| classification_refs | CPC 3.0 85111, narrower |
 | covered_products | One client-accepted, externally supplied, exclusive retained search for one executive or senior management vacancy |
 | excluded_products | Success-only permanent placement, client-only recruiting, temporary staffing, bundled vacancies without separately accepted outputs, abandoned assignments, onboarding and standalone post-hire work |
 | representative_product | Accepted retained search for one senior vacancy with delivered confidential shortlist, assessment and contracted closeout |

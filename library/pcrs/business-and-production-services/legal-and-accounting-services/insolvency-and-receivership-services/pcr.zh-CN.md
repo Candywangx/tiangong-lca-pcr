@@ -21,7 +21,7 @@ Crown Jules Media Ltd 的最终报告记载了 Andrew Dix 受任后开展的工�
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.insolvency-and-receivership-services |
-| classification_refs | CPC 3.0 82400，破产和接管服务（拟议较窄范围） |
+| classification_refs | CPC 3.0 82400，破产和接管服务（较窄范围） |
 | covered_products | 英格兰或威尔士一家已停止经营的无清偿能力私人有限公司在 CVL 程序中由清算人受任后的事务管理，执业机构不实际处理清算财产实物，且无债权人分配 |
 | excluded_products | 独立咨询及任命前协助、有清偿能力的公司清算及注销、强制清算、接管、破产受托、重组及救助管理、单独采购的法律或会计工作、清算中公司的交易与经营、财产实物追索、估值、销售、运输及处理，以及有债权人分配的案件 |
 | representative_product | 一宗面向债权人的自愿清算案件事务管理服务 |

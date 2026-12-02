@@ -18,7 +18,7 @@ CPC 3.0 子类 71311 还包括团体寿险及具有储蓄或满期给付功能�
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.life-insurance-services |
-| classification_refs | CPC 3.0 71311（较窄候选） |
+| classification_refs | CPC 3.0 71311（较窄范围） |
 | covered_products | 英国零售线上直销、个别核保、单一被保险人、固定期限及固定保额的寿险保障，含同一保额的终末期疾病提前给付 |
 | excluded_products | 团体及联合寿险、终身寿险、保额变化、储蓄或满期给付型寿险、单独的意外身故和重大疾病产品、已启用的生效前保障、额外合同保障、养老金、再保险、独立投资和中介服务 |
 | representative_product | 所声明的固定保额定期寿险分层内，一个单人有效保障保单日当量 |

@@ -21,7 +21,7 @@ CPC 3.0 子类 81114 涵盖水文学、生态学和环境地球科学研发。�
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-earth-and-environmental-sciences |
-| classification_refs | CPC 3.0 81114（拟议较窄范围） |
+| classification_refs | CPC 3.0 81114（较窄范围） |
 | covered_products | 受托对英格兰滨海沙丘间湿地天然地下水动态开展现场观测、建模及比较的研究 |
 | excluded_products | 独立调查与检测、咨询和工程服务、场址干预、其他研究路线及自行开展的研发原件 |
 | representative_product | 受托沙丘间湿地地下水动态研究服务 |

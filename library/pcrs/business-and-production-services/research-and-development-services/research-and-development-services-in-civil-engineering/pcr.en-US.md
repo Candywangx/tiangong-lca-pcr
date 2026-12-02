@@ -21,7 +21,7 @@ Exclude standalone routine conformity, inspection and certification tests with f
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-civil-engineering |
-| classification_refs | CPC 3.0 81121; narrower scope proposed |
+| classification_refs | CPC 3.0 81121; narrower scope |
 | covered_products | Commissioned laboratory flexural research on novel concrete slab-beam joints where an identified structural uncertainty is investigated through a controlled trial matrix and an accepted research result package |
 | excluded_products | Routine conformity testing, certification, ordinary engineering design, actual manufacture and construction, own-account R&D originals, and other civil engineering research routes |
 | representative_product | Commissioned flexural research service for a novel concrete slab-beam joint |

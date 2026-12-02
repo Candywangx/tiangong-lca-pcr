@@ -18,7 +18,7 @@ CPC 3.0 子类 82320 涵盖个人和非法人企业的纳税申报准备与筹�
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.individual-tax-preparation-and-planning-services |
-| classification_refs | CPC 3.0 82320，拟议覆盖范围更窄 |
+| classification_refs | CPC 3.0 82320，覆盖范围较窄 |
 | covered_products | 受委托编制、复核并经授权电子提交一份工资薪金所得个人所得税原始申报表，且取得主管机关接收确认 |
 | excluded_products | 公司或非法人企业税务工作、独立筹划或咨询、簿记、雇主工资申报、仅编制、仅代报、自助申报、纯纸质申报、延期、更正申报、稽查、申诉、代理及税款缴纳 |
 | representative_product | 已完成的工资薪金所得个人所得税申报编制及电子申报服务 |

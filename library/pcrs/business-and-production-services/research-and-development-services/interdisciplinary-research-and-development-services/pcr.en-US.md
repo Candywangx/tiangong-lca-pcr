@@ -22,7 +22,7 @@ A separately ordered routine survey, an engineering simulation with neither soci
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.interdisciplinary-research-and-development-services |
-| classification_refs | CPC 3.0 81300, proposed narrower scope within interdisciplinary R&D services. |
+| classification_refs | CPC 3.0 81300, narrower scope within interdisciplinary R&D services. |
 | covered_products | Commissioned pre-intervention outdoor public-space campaigns integrating physical environmental research, microclimate simulation and structured research on older adults' experiences and use. |
 | excluded_products | Single-field R&D, routine tests or surveys, parallel discipline services, standalone design consulting, construction, own-account R&D originals and licensing. |
 | representative_product | One accepted integrated result package from a baseline microclimate and older-user field campaign. |

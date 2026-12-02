@@ -20,7 +20,7 @@ FCC Environment Developments Limited 的公开报送文件是一例针对该公�
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.financial-auditing-services |
-| classification_refs | CPC 3.0 82210，较窄，拟议 |
+| classification_refs | CPC 3.0 82210，较窄 |
 | covered_products | 对一家在英国注册的私人有限公司自身年度财务报表开展独立法定外部审计，向公司成员出具报告并受控完成审计档案归整 |
 | excluded_products | 合并报表集团审计、仅供集团审计使用的组成部分工作、簿记、财务报表编制、单独委托的会计审阅和商定程序、内部或管理审计以及独立的所得税申报表编制或报送 |
 | representative_product | 已完成的单体年度法定外部审计，独立审计师报告已签署、注明日期并向公司成员出具 |

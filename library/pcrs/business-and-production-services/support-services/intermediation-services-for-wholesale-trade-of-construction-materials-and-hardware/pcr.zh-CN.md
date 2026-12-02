@@ -21,7 +21,7 @@ CPC 3.0 将子类 85516 归入批发中介服务类 8551。零售中介归入 85
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-construction-materials-and-hardware |
-| classification_refs | CPC 3.0 85516（拟议较窄范围） |
+| classification_refs | CPC 3.0 85516（较窄范围） |
 | covered_products | 收费的线上撮合服务，由英国企业现场卖家向通过核验的企业贸易伙伴出售一批同质的再利用 Britmac 三分隔架空地板接线盒供其转售，在单一现场提货 |
 | excluded_products | 库存现货结账、混合批次或多场所订单、自用采购、中介取得所有权或转售、审计和另行签约的现场经纪、拆卸、翻修、实物商品与货运、商品交易及独立广告 |
 | representative_product | 已验收的再利用架空地板接线盒批发撮合订单 |

@@ -18,7 +18,7 @@ The model applies to routine maintenance visits. Declare the starting soiling an
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.window-cleaning-services |
-| classification_refs | CPC 3.0 85320, Window cleaning services. The proposed PCR scope covers a narrower subset. |
+| classification_refs | CPC 3.0 85320, Window cleaning services. This PCR covers a narrower subset. |
 | covered_products | A contracted visit to clean an exterior face of installed building window glass by a ground-operated purified-water-fed pole. |
 | excluded_products | Interior glass, rope or cradle access, platform or ladder work, chemical stripping, post-construction cleaning, window manufacturing and installation, façade washing, and whole-facility janitorial services. |
 | representative_product | One accepted square metre of one exterior window-glass face for one declared maintenance visit. |

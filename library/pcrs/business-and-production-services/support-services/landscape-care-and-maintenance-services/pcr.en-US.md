@@ -18,7 +18,7 @@ The rule covers incidental return of stray clippings to the accepted turf when t
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.landscape-care-and-maintenance-services |
-| classification_refs | CPC 3.0 85950, proposed narrower relationship |
+| classification_refs | CPC 3.0 85950, narrower relationship |
 | covered_products | Contracted routine battery-electric rotary mowing of established non-sports amenity turf, with in-place clipping return |
 | excluded_products | New turf and planting; turf renovation; separate edging and trimming; sports and conservation mowing; general property cleaning and litter collection; separate clipping haulage and treatment; all other landscaping work |
 | representative_product | One accepted square metre mown in a specified contract round, with clippings returned to the same turf |

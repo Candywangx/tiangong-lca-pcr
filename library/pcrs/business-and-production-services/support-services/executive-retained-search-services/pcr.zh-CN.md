@@ -18,7 +18,7 @@ status: candidate
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.executive-retained-search-services |
-| classification_refs | CPC 3.0 85111，narrower，拟议 |
+| classification_refs | CPC 3.0 85111，较窄 |
 | covered_products | 一次由外部机构独家提供、客户已验收的单个高管或高级管理岗位保留费制寻访 |
 | excluded_products | 仅成功后付费的长期录用介绍、客户自行招聘、临时用工、未独立验收产出的多岗位打包委托、中止任务、入职和独立的任职后服务 |
 | representative_product | 一次已验收的高级岗位保留费制寻访，已交付保密短名单、候选人评估和合同约定的结项成果 |
@@ -241,7 +241,7 @@ status: candidate
 
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
-| unsd-cpc3-retained-search | official_guidance | 联合国统计司，CPC 3.0 版解释性注释，2025 年 6 月 30 日，子类 85111 和 85112，PDF 第 445 页。https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=445 | 专业保留费制寻访阶段、费用独立于录用、客户决策、与成功付费职业介绍的区别，以及拟议窄范围映射的依据。 |
+| unsd-cpc3-retained-search | official_guidance | 联合国统计司，CPC 3.0 版解释性注释，2025 年 6 月 30 日，子类 85111 和 85112，PDF 第 445 页。https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=445 | 专业保留费制寻访阶段、费用独立于录用、客户决策、与成功付费职业介绍的区别，以及较窄范围映射的依据。 |
 | cornell-search-firm-guide | official_guidance | 康奈尔大学人力资源部，《Executive Search Firms》，协议要求与保留费制和成功付费区别的常见问题。https://hr.cornell.edu/people-leaders/hiring-transitions/advertising-recruiting/executive-search-firms | 客户采购和岗位专属协议的凭据要求，以及通过费用结构和独家性区分服务。 |
 | fresno-fire-chief-search-2022 | literature | 弗雷斯诺市与 Ralph Andersen & Associates 签署的顾问协议，2022 年 12 月 6 日，附件 A 第 1–4 页。https://documents.fresno.gov/WebLink/DocView.aspx?dbid=0&id=13787215&repo=LF-Repository | 已签单岗位委托条款，涵盖岗位画像、主动接触、筛选、寻访报告、收费节点、候选人费用、重复接触和结项。 |
 | tamus-gallagher-retained-agreement-2022 | literature | 得州农工大学系统和 Gallagher 签署的保留费制高管寻访协议 AB0745920，2022 年 7 月 8 日起生效，条款和保证见第 1 页，签署见第 2 页。https://assets.system.tamus.edu/files/budgets-acct/pdf/SB20_Contracts/AB0745920.pdf | 已签多岗位案例支持岗位说明、筛选、提交最终候选人、账单与服务结项的区别、经批准的直接费用和替代寻访。该协议不能证明单岗位产出。 |

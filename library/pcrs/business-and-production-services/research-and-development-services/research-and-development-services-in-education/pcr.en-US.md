@@ -21,7 +21,7 @@ The wider CPC education R&D subclass includes work on curriculum, pedagogy, poli
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-education |
-| classification_refs | CPC 3.0 81212 Research and development services in education, proposed narrower scope |
+| classification_refs | CPC 3.0 81212 Research and development services in education, narrower scope |
 | covered_products | Commissioned randomized field trial of content-focused elementary mathematics teacher professional development against usual practice, with a recipient-accepted report and traceable evidence package |
 | excluded_products | Routine schooling, coaching, training, testing or monitoring, standalone survey or secondary analysis, and other education R&D routes outside section 1 |
 | representative_product | One commissioned trial report with its quality-assured and traceable supporting evidence package, accepted by the recipient |

@@ -18,7 +18,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.insurance-brokerage-and-agency-services |
-| classification_refs | 拟归入 CPC 3.0 71610 的较窄子范围，即销售中介中的独立直接保险安排服务。该子类包括销售保险和养老金产品的服务 [unsd-cpc3-2025]。 |
+| classification_refs | 归入 CPC 3.0 71610 的较窄子范围，即销售中介中的独立直接保险安排服务。该子类包括销售保险和养老金产品的服务 [unsd-cpc3-2025]。 |
 | covered_products | 独立的客户方保险经纪人为一个直接商业财产保险方案进行市场询价投保或市场询价续保，并完成客户验收。 |
 | excluded_products | 保险人承担风险及核保、再保险或其安排、理赔公估及理赔权益协助、非财产险险种、代表保险人的代理销售、独立咨询、交付后持续服务、未经市场询价的自动续保。 |
 | representative_product | 经纪人为一个客户、一个商业财产保险方案及一个声明的保障期限完成确认和验收的保险安排服务。 |

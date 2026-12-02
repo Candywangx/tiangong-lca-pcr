@@ -20,7 +20,7 @@ Exclude ordinary client bookkeeping, drafting or preparing the accounts, standal
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.financial-auditing-services |
-| classification_refs | CPC 3.0 82210, narrower, proposed |
+| classification_refs | CPC 3.0 82210, narrower |
 | covered_products | Independent statutory external audit of one UK-registered private limited company's own annual financial statements, ending in an issued report to its members and controlled file assembly |
 | excluded_products | Consolidated group audit, component work solely for a group audit, bookkeeping, preparing financial statements, standalone accounting review and agreed-upon procedures, internal or management audit, and separate income tax preparation or filing |
 | representative_product | Completed entity-level annual statutory external audit with a dated and signed independent auditor's report issued to the members |

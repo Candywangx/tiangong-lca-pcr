@@ -20,7 +20,7 @@ Community Health Choice 为其自 2020 年 1 月 1 日生效的得克萨斯州�
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.actuarial-services |
-| classification_refs | 拟归入 CPC 3.0 71630 的较窄子范围。该子类包括保险风险及保费计算 [unsd-cpc3-2025]。 |
+| classification_refs | 归入 CPC 3.0 71630 的较窄子范围。该子类包括保险风险及保费计算 [unsd-cpc3-2025]。 |
 | covered_products | 为一个发行人、一个州、一个美国个人市场单一风险池及一个明确的费率申报周期完成的外部精算交付件。 |
 | excluded_products | 保险与理赔处理、医疗服务、保险经纪、申报事务及监管审查、内部精算、团体小规模市场及其他保险市场，以及独立咨询、准备金、养老基金和偿付能力相关业务。 |
 | representative_product | 注明日期、经精算认证、含所需附表且与第一部分相应数据核对的第三部分精算备忘录，由发行人或其代表验收。 |

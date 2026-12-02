@@ -21,7 +21,7 @@ JAO 于 2022 年 1 月 19 日发布的通知及原始工作簿记录了 1 月 20
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.intermediation-services-for-electricity-transmission |
-| classification_refs | CPC 3.0 85681，输电中介服务（拟议的较窄范围） |
+| classification_refs | CPC 3.0 85681，输电中介服务（较窄范围） |
 | covered_products | 第三方运营的一次法国—瑞士单向跨境物理输电容量日前显式拍卖服务 |
 | excluded_products | 电力交易和隐式市场耦合、输电容量计算和电网运行、配电、日内和更长期限容量分配，以及单独的市场管理产出 |
 | representative_product | 已完成的一个边界传输方向上的输电容量日前显式拍卖服务 |

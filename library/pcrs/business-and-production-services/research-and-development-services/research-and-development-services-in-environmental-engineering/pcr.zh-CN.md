@@ -21,7 +21,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-environmental-engineering |
-| classification_refs | CPC 3.0 81125，拟议的较窄覆盖范围 |
+| classification_refs | CPC 3.0 81125，较窄覆盖范围 |
 | covered_products | 受委托开展的原创环境工程研究，将区域直接饮用回用作为其他饮用水供应方案的替代，对比系统运行能耗和用电相关温室气体排放 |
 | excluded_products | 例行评估、独立水处理工艺或水利基础设施研发、工程设计及许可、供水与污水处理、施工、自行开发的研发原件 |
 | representative_product | 经验收的区域饮用水供应比较研究包 |

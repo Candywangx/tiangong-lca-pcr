@@ -21,7 +21,7 @@ The principal question concerns environmental performance across alternative reg
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-environmental-engineering |
-| classification_refs | CPC 3.0 81125, proposed narrower coverage |
+| classification_refs | CPC 3.0 81125, narrower coverage |
 | covered_products | Commissioned original environmental engineering research into regional direct potable reuse as a substitute for other potable supply options, comparing system operating energy and electricity-related greenhouse gases |
 | excluded_products | Routine assessments, standalone water-process or water-infrastructure R&D, engineering design and permitting, water supply and wastewater treatment, construction, and own-account research originals |
 | representative_product | Accepted regional potable water supply comparison research package |

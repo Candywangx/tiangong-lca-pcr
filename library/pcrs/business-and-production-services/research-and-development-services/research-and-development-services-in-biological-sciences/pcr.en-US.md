@@ -14,14 +14,14 @@ This PCR covers commissioned zoological research that tests a new question about
 
 Scottish Natural Heritage (SNH) contracted Oxford's Wildlife Conservation Research Unit (WildCRU) to investigate this relationship. Commissioned Report 356 documents specimen and photograph assessment, the use of a contact 3D digitizer, and computed comparisons against available classifications, including pre-existing classifications supplied by Carlos Driscoll. NatureScot's conservation review lists the research separately from the camera-trap survey work. The historical commission covered a wider set of material. Its report establishes performed research and the commissioned relationship. The modelled case requires its own archival cohort, handoff acceptance and foreground records (snh-wildcat-356; naturescot-wildcat-review-2019).
 
-The zoological research question supports a proposed narrower CPC 3.0 reference. Scope excludes field ecological surveys and habitat or population monitoring, routine species identification or conformity work, live-animal or new specimen collection, preparation of new specimens, molecular work, industrial biotechnology, and licensing or own-account originals. Genetic classification labels can enter only as pre-existing comparator data (unsd-cpc3-2025; naturescot-wildcat-review-2019).
+The zoological research question supports a narrower CPC 3.0 mapping. Scope excludes field ecological surveys and habitat or population monitoring, routine species identification or conformity work, live-animal or new specimen collection, preparation of new specimens, molecular work, industrial biotechnology, and licensing or own-account originals. Genetic classification labels can enter only as pre-existing comparator data (unsd-cpc3-2025; naturescot-wildcat-review-2019).
 
 ## 2. Product Category Identity
 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-biological-sciences |
-| classification_refs | CPC 3.0 81111; narrower; proposed classification reference |
+| classification_refs | CPC 3.0 81111; narrower |
 | covered_products | Commissioned comparison of physical morphology of archived wildcat and comparison specimens with independently produced pre-existing classification data |
 | excluded_products | Field ecological survey; routine identification; live or new specimen collection; preparation of new specimens; molecular work; industrial biotechnology; R&D originals and licensing |
 | representative_product | One accepted comparative research package for archived wildcat specimens |

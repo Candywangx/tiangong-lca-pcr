@@ -18,7 +18,7 @@ The provider's reconciliation and the customer's acceptance are service completi
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.bookkeeping-services |
-| classification_refs | CPC 3.0 82222, narrower, proposed |
+| classification_refs | CPC 3.0 82222, narrower |
 | covered_products | Recurring standalone outsourced electronic posting and bank reconciliation for one entity, one ledger and one monthly accounting period |
 | excluded_products | Independent audit or assurance, financial-statement compilation or review, tax-return bookkeeping and filing, payroll, payment execution, collections, general management bundles, setup and separate historical cleanup |
 | representative_product | Accepted electronic month-end transaction register with evidence of reconciliation for the agreed bank accounts |

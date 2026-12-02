@@ -21,7 +21,7 @@ Juva 报告称，2019 年 11 月，已接入的种植户使用 Trias Westland �
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-steam-hot-water-and-air-conditioning-su-1caced84 |
-| classification_refs | CPC 3.0 85685，蒸汽、热水和空调供应通过管网输配的中介服务（拟议较窄范围） |
+| classification_refs | CPC 3.0 85685，蒸汽、热水和空调供应通过管网输配的中介服务（较窄范围） |
 | covered_products | 已完成的一笔第三方撮合，通过同一热力管网在符合条件的温室种植户之间重新分配地热热水交付权益 |
 | excluded_products | 独立软件、仅挂牌、自营转售、直接供热、管网工程或实体控制、其他公用事业市场及非管网供应 |
 | representative_product | 已完成对账的地热热水交易撮合服务 |

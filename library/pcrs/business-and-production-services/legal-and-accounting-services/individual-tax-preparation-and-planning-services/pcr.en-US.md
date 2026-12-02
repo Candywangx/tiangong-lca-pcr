@@ -18,7 +18,7 @@ CPC 3.0 subclass 82320 includes tax preparation and planning for both individual
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.individual-tax-preparation-and-planning-services |
-| classification_refs | CPC 3.0 82320, proposed narrower coverage |
+| classification_refs | CPC 3.0 82320, narrower coverage |
 | covered_products | Contracted preparation, review and authorized electronic filing of one original wage-earner individual income tax return with receiving-authority acceptance |
 | excluded_products | Corporate or unincorporated business work, standalone planning or advice, bookkeeping, employer wage reporting, preparation-only, filing-only, self-service and paper-only filing, extensions, amendments, audit, appeals, representation and remittance |
 | representative_product | Completed wage-earner income tax return preparation and e-filing service |

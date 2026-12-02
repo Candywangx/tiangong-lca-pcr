@@ -19,7 +19,7 @@ The CPC subclass also covers other corporate returns and standalone advice. The 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.corporate-tax-consulting-and-preparation-services |
-| classification_refs | CPC 3.0 82310, Corporate tax consulting and preparation services (proposed narrower scope) |
+| classification_refs | CPC 3.0 82310, Corporate tax consulting and preparation services (narrower scope) |
 | covered_products | Agent preparation and electronic submission of one original CT600 package for one ordinary annual period of one established, trading UK private limited company outside a corporate group |
 | excluded_products | Financial statement preparation, audit, bookkeeping, payroll and PAYE, personal and unincorporated-business returns, VAT, group work, standalone advice, payment or refund administration, legal representation, formal amendments and enquiries after the original filing |
 | representative_product | Accepted outsourced original UK Company Tax Return filing |

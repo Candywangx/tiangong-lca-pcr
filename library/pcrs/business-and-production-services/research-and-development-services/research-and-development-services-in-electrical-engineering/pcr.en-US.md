@@ -21,7 +21,7 @@ The principal research question must concern electrical power-system interaction
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-electrical-engineering |
-| classification_refs | CPC 3.0 81123, proposed narrower coverage |
+| classification_refs | CPC 3.0 81123, narrower coverage |
 | covered_products | Commissioned laboratory research on the interaction and stability of multiple residential PV inverters with autonomous Volt/VAR control, delivered as an accepted evidence package |
 | excluded_products | Sensor and electronic readout R&D, routine conformity testing, standard engineering implementation, field deployment, grid operation, manufacture or sale of the inverter, and own-account R&D originals |
 | representative_product | Accepted laboratory PV inverter stability research package |

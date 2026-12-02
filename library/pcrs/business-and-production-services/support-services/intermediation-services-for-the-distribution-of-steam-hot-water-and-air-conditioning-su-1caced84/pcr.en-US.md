@@ -21,7 +21,7 @@ Exclude a software license, portal access without live matching, an advice-only 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-steam-hot-water-and-air-conditioning-su-1caced84 |
-| classification_refs | CPC 3.0 85685, Intermediation services for the distribution of steam, hot water and air-conditioning supply through mains (proposed narrower scope) |
+| classification_refs | CPC 3.0 85685, Intermediation services for the distribution of steam, hot water and air-conditioning supply through mains (narrower scope) |
 | covered_products | One completed third-party match reassigning geothermal hot-water delivery between eligible greenhouse growers through the same heat network |
 | excluded_products | Standalone software, listings alone, own-account resale, direct heat supply, network engineering or physical control, other utility markets and off-mains supply |
 | representative_product | Reconciled geothermal hot-water trade matching service |

@@ -19,7 +19,7 @@ CPC 3.0 子类 85684 涵盖由其他供应商通过管网供水的经纪或代�
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.intermediation-services-for-the-distribution-of-water-through-mains |
-| classification_refs | CPC 3.0 85684，管网供水中介服务（拟议较窄范围） |
+| classification_refs | CPC 3.0 85684，管网供水中介服务（较窄范围） |
 | covered_products | 按服务费或佣金计酬、促成一份符合条件且获接受的商业客户管网供水合同的采购经纪服务 |
 | excluded_products | 水转售或零售供水、管网运营、非管网供水、排污或污水、通用咨询、仅转介线索和持续账户服务 |
 | representative_product | 获接受的商业客户管网供水合同经纪服务 |

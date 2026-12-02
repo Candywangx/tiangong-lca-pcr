@@ -21,7 +21,7 @@ RCN 与 Sitel 的协议记录了外包人工呼入运营、入队、放弃来电
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.telephone-call-centre-services |
-| classification_refs | CPC 3.0 85921，电话呼叫中心服务（拟议狭义映射） |
+| classification_refs | CPC 3.0 85921，电话呼叫中心服务（较窄映射） |
 | covered_products | 按合同由人工坐席通过呼入电话答复符合条件的非紧急客户信息咨询 |
 | excluded_products | 代为留言和叫醒电话、人员派驻、独立通信传输或平台供应、自动自助服务、外呼活动、电话接单和募捐、应急处置、账户交易和后续个案处理 |
 | representative_product | 由人工坐席完成的一件符合条件的呼入电话信息咨询 |

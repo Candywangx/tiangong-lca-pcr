@@ -21,7 +21,7 @@ The magistrate's report records claimed out-of-court work of 85.9 hours across i
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.legal-advisory-and-representation-services-concerning-criminal-law |
-| classification_refs | CPC 3.0 82110, Legal advisory and representation services concerning criminal law (proposed narrower scope) |
+| classification_refs | CPC 3.0 82110, Legal advisory and representation services concerning criminal law (narrower scope) |
 | covered_products | Completed post-appointment trial-level criminal defense of one defendant in one U.S. federal district court case by one external CJA-appointed lawyer and associated provider staff, through the first trial-level judgment |
 | excluded_products | Salaried public defender or predecessor-counsel services, uncompleted appointments, plea-only and stand-alone advisory services, capital proceedings, appeals, collateral proceedings, remanded or repeat trials, civil advice and certification, separately contracted defense specialist deliverables, and court, prosecution, policing, probation and detention operations |
 | representative_product | A completed external CJA trial defense through the entry of judgment |

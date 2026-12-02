@@ -21,7 +21,7 @@ CPC 3.0 subclass 81114 includes hydrology, ecology and environmental geoscience 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-earth-and-environmental-sciences |
-| classification_refs | CPC 3.0 81114 (proposed narrower scope) |
+| classification_refs | CPC 3.0 81114 (narrower scope) |
 | covered_products | Commissioned field-to-model research comparing naturally occurring groundwater regimes in English coastal dune wetlands |
 | excluded_products | Independent surveys and testing, advisory and engineering services, interventions, other research routes and own-account R&D originals |
 | representative_product | Commissioned dune wetland groundwater research service |

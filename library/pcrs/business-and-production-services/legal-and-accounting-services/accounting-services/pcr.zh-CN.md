@@ -11,7 +11,7 @@ status: candidate
 
 本 PCR 适用于外部执业会计师受托，按委托适用的 APES 315 版本，为一个符合特殊目的报表编制条件的澳大利亚私营主体编制历史年度特殊目的财务报表。须依据该主体适用的财务报告要求记录其编制资格和报告基础，并记录用途、预期使用者和可单独识别的编制条款及所用资源。会计师依据管理层或治理层提供的信息编制约定的报表及附注，执行事务所签发前复核，并出具经签署、注明日期且不提供鉴证保证的编制报告。客户对其基础信息和报告判断负责。须取得客户对这些责任的书面确认，以及载明日期、能够证明最终文件已按委托交付和验收的记录。［来源：`unsd-cpc3-accounting`、`apes315-2023`］
 
-排除财务审计、有限保证财务报表审阅、其他证明业务、估值、预测性报表及通用目的报表、簿记、工资核算、独立企业税务工作、无法拆分的打包业务，以及以融资、报税或收购尽调为目的的后续报表使用。CPC 3.0 将有限保证审阅及部分税表与财务报表打包服务归入会计服务。本拟议映射仅覆盖编制路线。编制业务中的事务所内部复核仍纳入该编制活动。［来源：`unsd-cpc3-accounting`、`apes315-2023`］
+排除财务审计、有限保证财务报表审阅、其他证明业务、估值、预测性报表及通用目的报表、簿记、工资核算、独立企业税务工作、无法拆分的打包业务，以及以融资、报税或收购尽调为目的的后续报表使用。CPC 3.0 将有限保证审阅及部分税表与财务报表打包服务归入会计服务。本映射仅覆盖编制路线。编制业务中的事务所内部复核仍纳入该编制活动。［来源：`unsd-cpc3-accounting`、`apes315-2023`］
 
 Nisus Payroll Pty Ltd 的交易附件载有 Verus Advisory Pty Ltd 为截至 2023 年 6 月 30 日的年度编制的报表；编制报告致该客户，日期为 2023 年 10 月 27 日。报告列示资产负债表、损益表、会计政策和附注。附注 1 记载董事认定客户为非报告主体，并为满足成员所需而编制报表。Nisus Payroll 是接受编制服务的客户名称。附件另列税务申报表及单独签署的董事声明。公开副本明确编制机构和报告日期。编制人可见签名、按实际启动日期适用的准则版本、书面责任确认、验收、收费条款及资源量仍须另外取证。澳大利亚 Holloway Aged Care Services Incorporated 的 2023 年度报表载有 Hotchkin Hughes Pty Ltd 实际签署并注明日期的 APES 315 非鉴证编制报告。这些实例证明服务路线和产出形式。具体委托的适用性及资源清单须以该委托实际记录为据。［来源：`nisus-compilation-2023`、`holloway-compilation-2023`、`apes315-2023`］
 
@@ -20,7 +20,7 @@ Nisus Payroll Pty Ltd 的交易附件载有 Verus Advisory Pty Ltd 为截至 202
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.accounting-services |
-| classification_refs | CPC 3.0 82221，narrower，拟议 |
+| classification_refs | CPC 3.0 82221，较窄 |
 | covered_products | 外部受托为一个澳大利亚私营主体编制年度特殊目的财务报表，具有已签非鉴证报告及客户验收记录 |
 | excluded_products | 鉴证、内部编制、簿记、工资核算、独立委托税务工作、无法拆分的打包服务及报表下游使用 |
 | representative_product | 一个主体的年度报表包，包含资产负债表、损益表、相关政策、附注及已签非鉴证编制报告 |
@@ -280,7 +280,7 @@ Nisus Payroll Pty Ltd 的交易附件载有 Verus Advisory Pty Ltd 为截至 202
 
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
-| unsd-cpc3-accounting | official_guidance | 联合国统计司，《CPC 3.0 解释说明》，2025 年 6 月 30 日，小类 82210、82221–82223 及组 823，PDF 第 412 页、印刷第 411–413 页。https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=412 | 支持拟议的较窄编制范围，以及与审计、簿记、工资核算和独立税务业务的区分。 |
+| unsd-cpc3-accounting | official_guidance | 联合国统计司，《CPC 3.0 解释说明》，2025 年 6 月 30 日，小类 82210、82221–82223 及组 823，PDF 第 412 页、印刷第 411–413 页。https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=412 | 支持较窄的编制范围，以及与审计、簿记、工资核算和独立税务业务的区分。 |
 | apes315-2023 | standard | APESB，《APES 315 财务信息编制》，2023 年 3 月，第 1.2 条、第 2–12 节、附录 3–4。https://apesb.org.au/wp-content/uploads/2023/03/APES_315_March_2023.pdf | 适用于自 2023 年 4 月 1 日起开始的委托，允许提前采用。规定非鉴证职责、条款及报告基础、工作底稿、复核、客户责任、签署及出具后事项处理。 |
 | nisus-compilation-2023 | literature | Braiin Ltd 向 SEC 提交的附件 2.10，《重述股权买卖协议》，附表 3 公司账目，Nisus Payroll Pty Ltd 2023 年特殊目的编制报告（2023 年 10 月 27 日）、董事声明、附注 1 和附件 A。https://www.sec.gov/Archives/edgar/data/2076975/000149315226001917/ex2-10.htm | 证明历史客户、供应方、年度报表类别、用途及非鉴证说明。附件 A 列有数据室试算平衡表文件，但无法证明目标年度编制工作区实际使用这些文件。公开件无可见的编制人签署、收费或验收凭据及资源量。 |
 | holloway-compilation-2023 | literature | Holloway Aged Care Services Incorporated 截至 2023 年 6 月 30 日的财务报表，印刷页第 22 页的已签声明，以及印刷页第 23 页（PDF 文件第 22 页）Hotchkin Hughes Pty Ltd 2023 年 9 月 1 日的编制报告。https://irp.cdn-website.com/77433653/files/uploaded/2023%20Financial%20Statements%20%28signed%29.pdf#page=22 | 澳大利亚注册协会已签的历史年度非鉴证编制报告，证明产出及责任形式；不提供委托费用、独立验收凭证或实测用量。 |

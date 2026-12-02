@@ -21,7 +21,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-electrical-engineering |
-| classification_refs | CPC 3.0 81123，拟议的较窄覆盖范围 |
+| classification_refs | CPC 3.0 81123，较窄覆盖范围 |
 | covered_products | 委托开展多台住宅光伏逆变器自主 Volt/VAR 控制的相互作用与稳定性实验室研究，并交付经接收方验收的证据包 |
 | excluded_products | 传感器及电子读出研发、例行符合性试验、标准工程实施、现场部署、电网运行、逆变器制造或销售及自行开发的研发原件 |
 | representative_product | 经验收的光伏逆变器稳定性实验室研究包 |

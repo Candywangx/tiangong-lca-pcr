@@ -14,14 +14,14 @@ sync_with: pcr.en-US.md
 
 WEATHER-MIC 联合征集项目及其联盟最终报告记录了受资助的实验室风化研究，其中使用红外光谱表征低密度聚乙烯的表面氧化（weather-mic-joint-call；weather-mic-final-report-2019）。Zvekic 等独立利用时间序列红外光谱研究了低密度聚乙烯和其他聚合物的光化学变化（zvekic-ldpe-infrared-2022）。Martínez-Romo 等专门使用红外指标研究了低密度聚乙烯薄膜的光氧化（martinez-ldpe-film-2015）。本 PCR 涵盖低密度聚乙烯固体表面化学任务。数量与交付须以建模项目自身的活动及验收记录为准。
 
-CPC 3.0 按研究主题区分研发服务。聚合物表面化学这一重点支持在符合条件的研究阶段与 81112 建立拟议的较窄关系（unsd-cpc3-2025；unsd-cpc3-rd-2026）。排除常规成分、纯度检测或合规检验（8344），以地球与环境科学为主要目标的研究（81114），化工过程研发或放大（81122），面向产品性能的材料工程（81126），独立交付的跨学科研发（81300），现场环境归趋或生态毒理研究，商业制造，自行开发以供出售的研发原件（81400），以及许可（73330）。适用性取决于研究问题和约定的交付物。
+CPC 3.0 按研究主题区分研发服务。聚合物表面化学这一重点支持在符合条件的研究阶段与 81112 建立较窄的映射关系（unsd-cpc3-2025；unsd-cpc3-rd-2026）。排除常规成分、纯度检测或合规检验（8344），以地球与环境科学为主要目标的研究（81114），化工过程研发或放大（81122），面向产品性能的材料工程（81126），独立交付的跨学科研发（81300），现场环境归趋或生态毒理研究，商业制造，自行开发以供出售的研发原件（81400），以及许可（73330）。适用性取决于研究问题和约定的交付物。
 
 ## 2. 产品类别识别
 
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-chemical-sciences |
-| classification_refs | CPC 3.0 81112; narrower; 拟议分类参照 |
+| classification_refs | CPC 3.0 81112；较窄 |
 | covered_products | 已知低密度聚乙烯薄膜表面光氧化的特定实验室研究服务 |
 | excluded_products | 常规检测或认证；现场环境归趋或生态毒理；工艺放大；材料工程；商业制造；待售研发原件；许可 |
 | representative_product | 一份已验收的低密度聚乙烯表面光氧化研究服务包 |

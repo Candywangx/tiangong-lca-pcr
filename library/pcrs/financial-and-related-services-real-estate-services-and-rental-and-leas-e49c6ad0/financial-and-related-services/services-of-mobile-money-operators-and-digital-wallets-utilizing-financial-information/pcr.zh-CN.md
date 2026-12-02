@@ -18,7 +18,7 @@ PayPal UK Ltd 是实际服务实例。其英国账户条款区分电子货币账
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.services-of-mobile-money-operators-and-digital-wallets-utilizing-financial-information |
-| classification_refs | CPC 3.0 71594，拟议较窄映射 |
+| classification_refs | CPC 3.0 71594，较窄映射 |
 | covered_products | 同一家受监管电子货币运营商账本上使用既有余额、在既有钱包之间完成的英国境内英镑个人转账 |
 | excluded_products | 银行存款、银行账户之间的转账、钱包充值和提交指令时的外部资金支付、现金存取、钱包开户、商户收单、捐赠及商品或服务付款、独立支付处理或清算、跨运营商转账、跨境或换汇付款，以及不使用财务信息的钱包功能 |
 | representative_product | 一笔在现有英国个人钱包之间完成扣账与入账且收款方英镑余额可用的转账 |

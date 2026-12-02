@@ -18,7 +18,7 @@ PayPal UK Ltd is a real example. Its UK account terms distinguish e-money from b
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.services-of-mobile-money-operators-and-digital-wallets-utilizing-financial-information |
-| classification_refs | CPC 3.0 71594, proposed narrower mapping |
+| classification_refs | CPC 3.0 71594, narrower mapping |
 | covered_products | UK domestic GBP personal transfers using existing balances and existing wallets on the same regulated e-money operator's ledger |
 | excluded_products | Bank deposits and account-to-account bank transfers, wallet loading and external funding at instruction, cash-in and cash-out, wallet account opening, merchant acquiring, donations and payments for goods or services, standalone payment processing or clearing, inter-operator transfers, cross-border or currency-converted payments, and wallet functions that do not use financial information |
 | representative_product | One completed debit-to-credit transfer between existing UK personal wallets with a usable recipient GBP balance |

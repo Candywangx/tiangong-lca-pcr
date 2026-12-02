@@ -21,7 +21,7 @@ The named Site Item listing documents the hardware design and offer channel unde
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.support-services.intermediation-services-for-wholesale-trade-of-construction-materials-and-hardware |
-| classification_refs | CPC 3.0 85516 (proposed narrower scope) |
+| classification_refs | CPC 3.0 85516 (narrower scope) |
 | covered_products | Fee-based online matching of a UK business Site Seller and verified business Trade Partner for one homogeneous lot of reclaimed Britmac three-compartment raised-floor service boxes for resale, collected at one site |
 | excluded_products | Stock checkout, mixed or multi-site orders, purchases for own use, title-taking or resale by the intermediary, audits and separately contracted on-site brokerage, dismantling, refurbishment, physical goods and freight services, commodity trading and standalone advertising |
 | representative_product | Accepted wholesale brokerage order for reclaimed raised-floor service boxes |

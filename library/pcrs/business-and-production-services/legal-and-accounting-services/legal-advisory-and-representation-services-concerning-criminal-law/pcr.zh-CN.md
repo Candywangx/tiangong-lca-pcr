@@ -21,7 +21,7 @@ content_maturity: authored_methodology
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.legal-advisory-and-representation-services-concerning-criminal-law |
-| classification_refs | CPC 3.0 82110，刑事法律咨询与代理服务（拟议较窄范围） |
+| classification_refs | CPC 3.0 82110，刑事法律咨询与代理服务（较窄范围） |
 | covered_products | 外聘指定 CJA 律师及服务方相关人员，在任命生效后为美国联邦地区法院一案一名被告完成的一审刑事辩护，至录入首次一审判决 |
 | excluded_products | 受薪公设辩护人或前任律师的服务、未完成的任命、仅认罪处置的案件及独立咨询、死刑程序、上诉、附带救济程序、发回或重审、民事咨询和认证、单独委托的辩方专业交付、法院、检方、警务、缓刑监督及羁押运作 |
 | representative_product | 完成至判决录入的外聘指定 CJA 一审辩护 |

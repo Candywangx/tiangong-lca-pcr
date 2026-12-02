@@ -21,7 +21,7 @@ Exclude R&D whose principal question concerns power generation, storage, transmi
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-electronic-engineering |
-| classification_refs | CPC 3.0 81124, proposed narrower coverage |
+| classification_refs | CPC 3.0 81124, narrower coverage |
 | covered_products | Commissioned laboratory experimental development and bench characterization of prototype SiC UV photodiode-array readout electronics, with an accepted research evidence package |
 | excluded_products | Electrical power engineering R&D, telecom networks or radio-link work, materials and wafer-process development as the research service, routine testing, standard integration, electronics manufacture or supply, field monitoring and own-account R&D originals |
 | representative_product | Accepted commissioned UV sensor readout research campaign package |

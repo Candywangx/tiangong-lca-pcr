@@ -21,7 +21,7 @@ The Crown Jules Media Ltd final account records post-appointment work by Andrew 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.insolvency-and-receivership-services |
-| classification_refs | CPC 3.0 82400, Insolvency and receivership services (proposed narrower scope) |
+| classification_refs | CPC 3.0 82400, Insolvency and receivership services (narrower scope) |
 | covered_products | Administration following appointment as liquidator for one ceased-trading insolvent private limited company in England or Wales under CVL, with no physical estate asset handling by the practice and no creditor distribution |
 | excluded_products | Standalone advice and pre-appointment assistance, solvent liquidation and strike-off, compulsory winding up, receivership, bankruptcy trusteeship, restructuring and rescue administration, separately procured legal or accounting work, estate trading and operating activity, physical asset recovery, valuation, sale, transport and treatment, and cases with creditor distributions |
 | representative_product | Completed administration of a creditor-facing voluntary winding-up case |

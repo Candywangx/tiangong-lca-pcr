@@ -21,7 +21,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-civil-engineering |
-| classification_refs | CPC 3.0 81121；拟议较窄范围 |
+| classification_refs | CPC 3.0 81121；较窄范围 |
 | covered_products | 受托开展的新型混凝土板梁接缝实验室受弯研究，通过受控试验矩阵调查已明确的结构不确定性，并交付已验收的研究成果包 |
 | excluded_products | 常规合格性试验、认证、常规工程设计、实际制造和施工、自行开发的研发原件及其他土木工程研究路线 |
 | representative_product | 受托新型混凝土板梁接缝受弯研究服务 |

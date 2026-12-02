@@ -18,7 +18,7 @@ The SEC-filed agreement records Prudential as cedant and RGA Reinsurance Company
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.accident-and-health-reinsurance-services |
-| classification_refs | CPC 3.0 71420, proposed narrower association |
+| classification_refs | CPC 3.0 71420, narrower association |
 | covered_products | Assumption and administration of a signed excess-of-loss participation for an AD&D portfolio ceded by the primary insurer, on a losses-occurring basis |
 | excluded_products | Direct cover; broker-only placement; stand-alone adjusting; facultative and quota-share arrangements; onward retrocession as output; general medical, disability, life and annuity cover |
 | representative_product | One subscribing reinsurer's separately assumed share of a defined AD&D treaty layer for its actual coverage term |

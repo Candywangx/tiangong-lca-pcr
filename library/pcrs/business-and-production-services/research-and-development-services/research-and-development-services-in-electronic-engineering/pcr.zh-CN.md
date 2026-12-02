@@ -21,7 +21,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.research-and-development-services.research-and-development-services-in-electronic-engineering |
-| classification_refs | CPC 3.0 81124，拟议的较窄覆盖范围 |
+| classification_refs | CPC 3.0 81124，较窄覆盖范围 |
 | covered_products | 委托开展的碳化硅紫外光电二极管阵列原型读出电子系统实验室试验开发及台架表征，并交付经接受的研究证据包 |
 | excluded_products | 电力工程研发、电信网络或无线电链路工作、以材料及晶圆工艺开发为研究对象的服务、例行检验、标准集成、电子设备制造或供应、现场监测和自行开发的研究原件 |
 | representative_product | 经接受的委托紫外传感器读出研发项目包 |

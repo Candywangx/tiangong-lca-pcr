@@ -18,7 +18,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.accident-and-health-reinsurance-services |
-| classification_refs | CPC 3.0 71420，拟议较窄关联 |
+| classification_refs | CPC 3.0 71420，较窄关联 |
 | covered_products | 承担并管理原保险人分出的 AD&D 业务组合的已签超额赔款份额，按损失发生期提供保障 |
 | excluded_products | 直接保险、单独的经纪安排及理赔服务、临时分保、成数再保险、作为产出的转分保、一般医疗、失能保险、寿险及年金 |
 | representative_product | 一家接受再保险人就确定的 AD&D 合约保障层，在实际保障期内单独承担的一份责任 |

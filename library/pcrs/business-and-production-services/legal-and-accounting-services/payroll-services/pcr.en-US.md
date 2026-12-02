@@ -21,7 +21,7 @@ A public managed-payroll specification documents import of fixed and variable da
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.payroll-services |
-| classification_refs | CPC 3.0 82223, Payroll services (proposed narrower scope) |
+| classification_refs | CPC 3.0 82223, Payroll services (narrower scope) |
 | covered_products | Standalone outsourced regular electronic payroll run delivered for one defined employer cohort and pay period |
 | excluded_products | Staffing or employer-of-record service, general bookkeeping, bundled management, tax filing, deposit or cheque preparation, disbursement and remittance, standalone archive/record access, and paper delivery |
 | representative_product | Accepted outsourced electronic payroll run |

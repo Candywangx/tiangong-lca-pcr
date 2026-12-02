@@ -19,7 +19,7 @@ content_maturity: authored_methodology
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.legal-and-accounting-services.corporate-tax-consulting-and-preparation-services |
-| classification_refs | CPC 3.0 82310，公司税咨询与申报编制服务（拟议较窄范围） |
+| classification_refs | CPC 3.0 82310，公司税咨询与申报编制服务（较窄范围） |
 | covered_products | 为一家已设立、持续经营且不属于企业集团的英国私人有限公司，在一个常规年度期间内由代理人编制并电子提交一份原始 CT600 申报资料 |
 | excluded_products | 财务报表编制、审计、记账、薪资核算及 PAYE、个人及非公司制经营主体的申报、增值税、集团业务、独立咨询、付款或退款管理、法律代理和原始申报后的正式更正与税务问询 |
 | representative_product | 已验收的外包英国公司税原始申报服务 |

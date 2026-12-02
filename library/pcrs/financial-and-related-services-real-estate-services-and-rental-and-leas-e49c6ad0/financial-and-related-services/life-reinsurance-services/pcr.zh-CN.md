@@ -20,7 +20,7 @@ CPC 3.0 子类 71410 包括人寿保险的再保险，也列入年金再保险�
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.life-reinsurance-services |
-| classification_refs | CPC 3.0 71410（较窄候选） |
+| classification_refs | CPC 3.0 71410（较窄范围） |
 | covered_products | Massachusetts Mutual Life Insurance Company 分出、Hannover Life Reassurance Company of America 在同一自动比例 YRT 条约下分入的美国纽约州以外 Strategic Edge 团体万能寿险基础死亡风险，无变额附加条款 |
 | excluded_products | 直接保险和原保险理赔管理、变额及其他附加条款、账户投资、养老金和年金、意外及健康保障、临时分保及非比例再保险、单独转分保及中介 |
 | representative_product | 已记录条约分保群组在一个日历报告月内的一个有效死亡风险分保月当量 |

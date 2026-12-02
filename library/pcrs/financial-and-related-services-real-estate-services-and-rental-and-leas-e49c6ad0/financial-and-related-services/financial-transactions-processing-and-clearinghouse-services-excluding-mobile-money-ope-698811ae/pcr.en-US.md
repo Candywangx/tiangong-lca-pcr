@@ -16,7 +16,7 @@ This PCR covers a domestic single-currency automated clearing house operator's s
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0.financial-and-related-services.financial-transactions-processing-and-clearinghouse-services-excluding-mobile-money-ope-698811ae |
-| classification_refs | CPC 3.0 71593; proposed narrower mapping |
+| classification_refs | CPC 3.0 71593; narrower mapping |
 | covered_products | Operator-side batch clearing for domestic interbank customer credit transfers in one currency, with scheduled net-position handoff |
 | excluded_products | Direct debits, cheque clearing, merchant card acquiring and processing, instant payments, cross-border transfers, foreign exchange, securities clearance and settlement, mobile money operator and digital wallet services, retail banking, and final funds settlement |
 | representative_product | One distinct forward customer credit-transfer instruction cleared in a scheduled batch with documented inclusion in an accepted net-position handoff |
