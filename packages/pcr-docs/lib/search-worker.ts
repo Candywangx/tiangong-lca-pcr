@@ -54,7 +54,7 @@ async function load(language:string):Promise<SearchShard[] | DemandSearchSession
   if(root.sha256!==await demandDigest(searchUtf8(manifestText))||root.bytes!==searchUtf8(manifestText).length||root.sourceCommit!==manifest.sourceCommit)throw new SearchVersionMismatchError("Search manifest integrity mismatch.");
   return new DemandSearchSession(readDemandManifest(manifest,language),()=>createIndex(language));
  }
- if(record(manifest)&&(manifest.schemaVersion===5||manifest.schemaVersion===6||manifest.schemaVersion===7||manifest.schemaVersion===8||manifest.schemaVersion===9||manifest.schemaVersion===10||manifest.schemaVersion===11||manifest.schemaVersion===12||manifest.schemaVersion===13)&&Object.hasOwn(manifest,"files")){
+ if(record(manifest)&&(manifest.schemaVersion===5||manifest.schemaVersion===6||manifest.schemaVersion===7||manifest.schemaVersion===8||manifest.schemaVersion===9||manifest.schemaVersion===10||manifest.schemaVersion===11||manifest.schemaVersion===12||manifest.schemaVersion===13||manifest.schemaVersion===14)&&Object.hasOwn(manifest,"files")){
   if(Object.hasOwn(manifest,"shards")||Object.hasOwn(manifest,"termDictionary"))throw new Error("Invalid search manifest.");
   const parsed=readSearchManifest(manifest,language);
   if(searchUtf8(manifestText).byteLength+parsed.files.reduce((sum,file)=>sum+file.bytes,0)>SEARCH_RAW_LIMIT)throw new Error("Invalid search transport.");

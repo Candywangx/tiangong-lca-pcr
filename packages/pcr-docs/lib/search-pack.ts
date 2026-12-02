@@ -1,3 +1,4 @@
+import {restoreSortedSearchContext} from "./search-sorted.ts";
 import {encodeSearchChannel, decodeSearchChannel, SearchChannelCapacityError} from "./search-arithmetic.ts";
 /** Lossless physical transport for existing, independently queried v4 logical indexes. */
 export const SEARCH_PACK_MEMBERS = 16;
@@ -28,11 +29,12 @@ export interface SearchManifestV10 extends Omit<SearchManifestV5, "schemaVersion
 export interface SearchManifestV11 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 11 }
 export interface SearchManifestV12 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 12 }
 export interface SearchManifestV13 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 13 }
-export type SearchManifest = SearchManifestV5 | SearchManifestV6 | SearchManifestV7 | SearchManifestV8 | SearchManifestV9 | SearchManifestV10 | SearchManifestV11 | SearchManifestV12 | SearchManifestV13;
+export interface SearchManifestV14 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 14 }
+export type SearchManifest = SearchManifestV5 | SearchManifestV6 | SearchManifestV7 | SearchManifestV8 | SearchManifestV9 | SearchManifestV10 | SearchManifestV11 | SearchManifestV12 | SearchManifestV13 | SearchManifestV14;
 export type SearchDigest = (bytes: Uint8Array) => string | Promise<string>;
 export function searchUtf8(text: string): Uint8Array { return utf8.encode(text); }
 export function readSearchManifest(value: unknown, language: string): SearchManifest {
- if (!object(value) || Object.hasOwn(value, "shards") || Object.hasOwn(value, "termDictionary") || (value.schemaVersion !== 5 && value.schemaVersion !== 6 && value.schemaVersion !== 7 && value.schemaVersion !== 8 && value.schemaVersion !== 9 && value.schemaVersion !== 10 && value.schemaVersion !== 11 && value.schemaVersion !== 12 && value.schemaVersion !== 13) || value.language !== language || !commit(value.sourceCommit) || !natural(value.logicalShardCount) || !Array.isArray(value.files)) return fail();
+ if (!object(value) || Object.hasOwn(value, "shards") || Object.hasOwn(value, "termDictionary") || (value.schemaVersion !== 5 && value.schemaVersion !== 6 && value.schemaVersion !== 7 && value.schemaVersion !== 8 && value.schemaVersion !== 9 && value.schemaVersion !== 10 && value.schemaVersion !== 11 && value.schemaVersion !== 12 && value.schemaVersion !== 13 && value.schemaVersion !== 14) || value.language !== language || !commit(value.sourceCommit) || !natural(value.logicalShardCount) || !Array.isArray(value.files)) return fail();
  let next = 0, raw = 0, gzip = 0;
  const urls = new Set<string>();
  for (const file of value.files) {
@@ -337,14 +339,20 @@ function verifyChannelOwnership(shards: unknown[], count: number): void {
   }
   if (usedChannels.size !== count) return fail();
 }
-// With one known first document per score list, at most 56 remaining documents
-// are ranked. C(56,28) is exactly representable below Number.MAX_SAFE_INTEGER.
-const subsetChoices: number[][] = Array.from({length:57}, () => []);
-for (let n = 0; n <= 56; n++) {
- subsetChoices[n]![0] = subsetChoices[n]![n] = 1;
- for (let k = 1; k < n; k++) subsetChoices[n]![k] = subsetChoices[n-1]![k-1]! + subsetChoices[n-1]![k]!;
+// Bound the combinatorial work independently of the byte/expansion guards.
+// BigInt keeps ranks exact beyond the former 57-record safe-Number limit.
+const subsetRecordLimit = 256;
+const subsetChoices: bigint[][] = [[1n]];
+function subsetChoose(n:number, k:number):bigint {
+ if (k < 0 || k > n) return 0n;
+ if (!natural(n) || n >= subsetRecordLimit) return fail();
+ for (let row=subsetChoices.length; row<=n; row++) {
+  const values:bigint[] = Array<bigint>(row+1).fill(1n), previous=subsetChoices[row-1]!;
+  for (let column=1; column<row; column++) values[column]=previous[column-1]!+previous[column]!;
+  subsetChoices.push(values);
+ }
+ return subsetChoices[n]![k]!;
 }
-const subsetChoose = (n:number, k:number):number => k < 0 || k > n ? 0 : subsetChoices[n]![k]!;
 interface DisjointTail {length:number; bits:number; data:string}
 function disjointTail(value:unknown): value is DisjointTail {
  return object(value) && Object.keys(value).length === 3 && natural(value.length) && value.length >= 1 && value.length <= SEARCH_RAW_LIMIT &&
@@ -364,7 +372,7 @@ function tailOwners(shards:unknown[], count:number):unknown[][] {
  return owners;
 }
 function subsetRecordIds(records:unknown[]):number[] | undefined {
- if (!records.length || records.length > 57) return;
+ if (!records.length || records.length > subsetRecordLimit) return;
  const ids:number[] = [];
  for (const record of records) {
   if (!object(record) || typeof record.id !== 'string') return;
@@ -384,31 +392,31 @@ function subsetBits(encoded?:DisjointTail) {
   const padding = binary.length*8 - encoded.bits;
   if (padding && binary.charCodeAt(binary.length-1) % 2**padding) return fail();
  }
- function read(width:number):number {
-  let value = 0;
+ function read(width:number):bigint {
+  let value = 0n;
   for (let i=0; i<width; i++) {
    if (!encoded || offset >= encoded.bits) return fail();
-   value = value*2 + Math.floor(binary.charCodeAt(Math.floor(offset/8)) / 2**(7-offset%8))%2; offset++;
+   value = value*2n + BigInt(Math.floor(binary.charCodeAt(Math.floor(offset/8)) / 2**(7-offset%8))%2); offset++;
   }
   return value;
  }
- function write(value:number,width:number) {
+ function write(value:bigint,width:number) {
   for (let i=width-1; i>=0; i--) {
    if (bits >= SEARCH_RAW_LIMIT*8) return fail();
-   byte = byte*2 + Math.floor(value/2**i)%2;
+   byte = byte*2 + Number((value >> BigInt(i)) & 1n);
    if (++bits%8 === 0) { output.push(byte); byte = 0; }
   }
  }
  return {
-  rank(total:number, value?:number):number {
-   if (!natural(total) || total < 1 || total > Number.MAX_SAFE_INTEGER) return fail();
-   const width = Math.floor(Math.log2(total)), short = 2**(width+1)-total;
+  rank(total:bigint, value?:bigint):bigint {
+   if (total < 1n || total >= (1n << BigInt(subsetRecordLimit))) return fail();
+   const width = total.toString(2).length-1, short = (1n << BigInt(width+1))-total;
    if (encoded) {
-    const prefix = read(width), rank = prefix < short ? prefix : prefix*2 + read(1)-short;
-    if (!natural(rank) || rank >= total) return fail();
+    const prefix = read(width), rank = prefix < short ? prefix : prefix*2n + read(1)-short;
+    if (rank < 0n || rank >= total) return fail();
     return rank;
    }
-   if (!natural(value) || value >= total) return fail();
+   if (value === undefined || value < 0n || value >= total) return fail();
    if (value < short) write(value,width); else write(value+short,width+1);
    return value;
   },
@@ -421,7 +429,7 @@ function subsetBits(encoded?:DisjointTail) {
   }
  };
 }
-function unrankSubset(rank:number, n:number, k:number):number[] {
+function unrankSubset(rank:bigint, n:number, k:number):number[] {
  const selected = Array<number>(k);
  let maximum = n-1;
  for (let j=k; j>0; j--) {
@@ -429,7 +437,7 @@ function unrankSubset(rank:number, n:number, k:number):number[] {
   while (index >= j && subsetChoose(index,j) > rank) index--;
   selected[j-1] = index; rank -= subsetChoose(index,j); maximum = index-1;
  }
- if (rank !== 0) return fail();
+ if (rank !== 0n) return fail();
  return selected;
 }
 /** The original score order, first predictors and VLQ spelling remain canonical. */
@@ -463,7 +471,7 @@ function disjointRow(columns:readonly string[], ids:number[], budget:{remaining:
    let selected:number[];
    if (encoded) selected=unrankSubset(tape.rank(subsetChoose(available.length,k)),available.length,k).map(index=>available[index]!);
    else {
-    selected=[]; let value=ids[head]!, rankValue=0;
+    selected=[]; let value=ids[head]!, rankValue=0n;
     for (let j=0; j<k; j++) {
      const gap=raw![ri++]; if (gap === undefined || gap <= 0) return;
      value += gap; const position=positions.get(value), index=position === undefined ? -1 : available.indexOf(position);
@@ -559,13 +567,14 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
  if (bytes.byteLength !== file.bytes || bytes.byteLength > SEARCH_RAW_LIMIT || await digest(bytes) !== file.sha256) return fail();
  let value: unknown;
  try { value = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); } catch { return fail(); }
- if(manifest.schemaVersion===10 || manifest.schemaVersion===11 || manifest.schemaVersion===12 || manifest.schemaVersion===13){
+ if(manifest.schemaVersion===10 || manifest.schemaVersion===11 || manifest.schemaVersion===12 || manifest.schemaVersion===13 || manifest.schemaVersion===14){
   const compact = manifest.schemaVersion >= 12;
-  const disjoint = manifest.schemaVersion === 13;
+  const sorted = manifest.schemaVersion === 14;
+  const disjoint = manifest.schemaVersion >= 13;
   const context = manifest.schemaVersion >= 11;
   if (!object(value) || Object.keys(value).length !== (context ? 10 : 9) ||
-      value.schemaVersion !== (disjoint ? 9 : compact ? 8 : context ? 7 : 6) ||
-      value.encoding !== (disjoint ? "v8-disjoint-brotli-base64" : compact ? "v8-compact-brotli-base64" : context ? "v8-context-brotli-base64" : "v4-brotli-base64") ||
+      value.schemaVersion !== (sorted ? 10 : disjoint ? 9 : compact ? 8 : context ? 7 : 6) ||
+      value.encoding !== (sorted ? "v8-sorted-disjoint-brotli-base64" : disjoint ? "v8-disjoint-brotli-base64" : compact ? "v8-compact-brotli-base64" : context ? "v8-context-brotli-base64" : "v4-brotli-base64") ||
       value.sourceCommit !== manifest.sourceCommit || value.language !== manifest.language ||
       value.firstLogicalShard !== file.firstLogicalShard ||
       (value.innerVersion !== 7 && value.innerVersion !== 8 && value.innerVersion !== 9) ||
@@ -579,7 +588,13 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
   if(!binary.length||binary.length>SEARCH_RAW_LIMIT||btoa(binary)!==value.data)return fail();
   const compressed=Uint8Array.from(binary,c=>c.charCodeAt(0)),coded=await decompress(compressed,codedBytes);
   if(coded.length!==codedBytes)return fail();
-  const inner=context?restoreContextPack(coded,value.innerBytes,compact,disjoint):coded;
+  let contextBytes = coded;
+  if (sorted) {
+   const decoded: unknown = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(coded));
+   contextBytes = utf8.encode(JSON.stringify(restoreSortedSearchContext(decoded, SEARCH_RAW_LIMIT)));
+   if (contextBytes.length > SEARCH_RAW_LIMIT) return fail();
+  }
+  const inner=context?restoreContextPack(contextBytes,value.innerBytes,compact,disjoint):contextBytes;
   return unpackSearchPayload({...manifest,schemaVersion:value.innerVersion},{...file,bytes:value.innerBytes,sha256:value.innerSha256},inner,digest,undefined,compact);
  }
  if (!object(value) || value.schemaVersion !== (manifest.schemaVersion === 9 ? 5 : manifest.schemaVersion === 8 ? 4 : manifest.schemaVersion === 7 ? 3 : manifest.schemaVersion === 6 ? 2 : 1) || value.encoding !== (manifest.schemaVersion === 9 ? arithmeticEncoding : manifest.schemaVersion === 8 ? compactEncoding : manifest.schemaVersion === 7 ? channelEncoding : manifest.schemaVersion === 6 ? numericEncoding : encoding) || value.sourceCommit !== manifest.sourceCommit || value.language !== manifest.language || value.firstLogicalShard !== file.firstLogicalShard || !Array.isArray(value.dictionary) || value.dictionary.length > 1_000_000 || !value.dictionary.every((term: unknown): term is string => typeof term === "string") || new Set(value.dictionary).size !== value.dictionary.length || !Array.isArray(value.shards) || value.shards.length !== file.logicalShardCount || value.shards.length > (compactInner ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS)) return fail();

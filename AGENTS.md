@@ -324,7 +324,7 @@ and provider compilation do not authorize deployment or promote methodology stat
 New website search generation uses query-scoped manifest v15: preserve existing tokenization,
 logical bucket candidates, complete records and ranking while loading bounded term/record shards.
 Use the shared search budget and source/hash bindings; total static search bytes are monitored
-separately from query limits. Historical v1–13 whole-language limits do not gate v15 generation.
+separately from query limits. Historical v1–14 whole-language limits do not gate v15 generation.
 See the [website contract](docs/pcr-documentation-site-contract.md#query-scoped-inverted-shards-v15).
 
 Generated `.generated/`, `public/generated/`, `.next/` and `out/` are derivatives,
