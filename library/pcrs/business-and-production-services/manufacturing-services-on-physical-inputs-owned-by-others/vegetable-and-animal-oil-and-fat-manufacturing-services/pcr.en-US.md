@@ -54,7 +54,7 @@ The accepted oil mass quantifies the service. The customer-owned oil is also rec
 | --- | --- | --- | --- | --- |
 | `measure_release` | Service reference and released oil | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure gross release mass and actual vessel tare with calibrated equipment. Count each accepted release once, including only the accepted fraction of a split lot. Exclude rejected oil, rework still in process and oil held in stock from the denominator. |
 | `measure_moisture` | Seed, released oil, press cake and relevant seed/oil residues | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg; wet-basis mass fraction | Pair each as-weighed net mass W with a representative moisture fraction w for its actual condition and lot. Report dry mass as W × (1 − w) for reconciliation. Retain wet as-released oil mass for the reference. |
-| `measure_electricity` | Electricity | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | kWh; MJ | Retain original meter units and convert 1 kWh = 3.6 MJ if needed. |
+| `measure_electricity` | Electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh; MJ | Retain original meter units and convert 1 kWh = 3.6 MJ if needed. |
 | `measure_liquids` | Applicable cleaning water or effluent | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg; m3 | Where a mass balance requires it, convert liquid volume to mass using supported density under the measured conditions. Preserve the original quantity, density source and unit conversion. |
 
 The technical sources document process stages. Quantities, lot moisture, utility loads, losses and acceptance limits come from the actual installation and contract. No transferable numerical ranges are specified.
