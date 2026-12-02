@@ -40,7 +40,7 @@ const isPrCodePath = (p: string): boolean => {
   if (isDocsOnlyPath(p)) return true;
   if (p === 'builder/lib/pcr-document-history.ts') return false;
   return p.startsWith('builder/cli/')
-    || p.startsWith('builder/goal-harness/')
+    || p.startsWith('builder/batch/')
     || p.startsWith('builder/lib/')
     || p.startsWith('packages/tiangong-pcr-cli/')
     || p.startsWith('packages/pcr-viewer/')

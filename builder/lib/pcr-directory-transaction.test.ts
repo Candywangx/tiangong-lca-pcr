@@ -24,7 +24,8 @@ import {
   transactionStatePaths,
 } from "./pcr-directory-transaction.ts";
 
-import { jsonRecord, type UnknownRecord } from "../goal-harness/domain.ts";
+import { isUnknownRecord, type UnknownRecord } from "../../packages/pcr-core/src/types.ts";
+function jsonRecord(text: string): UnknownRecord { const value: unknown = JSON.parse(text); assert.ok(isUnknownRecord(value)); return value; }
 import type { PcrTransactionPaths } from "./pcr-directory-transaction.ts";
 
 const temporaryRoots: string[] = [];

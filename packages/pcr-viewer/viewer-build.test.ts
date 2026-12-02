@@ -2225,8 +2225,6 @@ test("viewer scripts can run from paths containing spaces and non-ASCII characte
       "--scope",
       "material",
       "--snapshot-id", "viewer-unicode-fixture",
-      "--goal-id", "goal-unicode-fixture",
-      "--harness-snapshot-id", "harness-unicode-fixture",
       "--sequence", "1",
       "--source-ref", "refs/heads/main",
       "--integration-commit", fixtureCommit,
@@ -2384,8 +2382,6 @@ function snapshotPublishOptions({ root, artifactStore, sequence }: {root:string;
     root,
     artifactStore,
     snapshotId: `viewer-${sequence}`,
-    goalId: "goal-viewer-test",
-    harnessSnapshotId: `harness-${sequence}`,
     sequence,
     sourceRef: "refs/tiangong-viewer-sources/goal-viewer-test/harness-test",
     integrationCommit: String(sequence).repeat(40).slice(0, 40),
@@ -2401,8 +2397,6 @@ function snapshotPublishOptions({ root, artifactStore, sequence }: {root:string;
 function acceptedIntegrationHead(overrides: UnknownRecord = {}) {
   return {
     snapshotId: "viewer-bootstrap-accepted",
-    goalId: "goal-viewer-bootstrap",
-    harnessSnapshotId: "harness-bootstrap-accepted",
     sequence: 1,
     sourceRef: "refs/tiangong-viewer-sources/goal-viewer-bootstrap/harness-bootstrap-accepted",
     integrationCommit: "a".repeat(40),

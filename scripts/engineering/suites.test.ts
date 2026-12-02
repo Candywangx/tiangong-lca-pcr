@@ -54,9 +54,9 @@ function readRunResult(stdout: string): SuiteRunResult {
   return JSON.parse(line.slice("SUITE_RESULT ".length)) as SuiteRunResult;
 }
 
-test("all/root retain 89 existing root tests, nine docs tests, and every engineering test exactly once", () => {
+test("all/root retain all current root, docs and engineering tests exactly once", () => {
   const inventory = discoverSuites(REPOSITORY_ROOT);
-  const roots = ["builder/cli", "builder/goal-harness", "builder/lib", "builder/scripts", "packages/pcr-core", "packages/tiangong-pcr-cli", "packages/pcr-viewer"];
+  const roots = ["builder/cli", "builder/lib", "builder/scripts", "packages/pcr-core", "packages/tiangong-pcr-cli", "packages/pcr-viewer"];
   const priorRootTests = roots.flatMap(directory =>
     readdirSync(path.join(REPOSITORY_ROOT, directory))
       .filter(name => /\.test\.(?:mjs|ts)$/.test(name))
@@ -71,7 +71,7 @@ test("all/root retain 89 existing root tests, nine docs tests, and every enginee
   assert.deepEqual(all, discoverTestFiles(REPOSITORY_ROOT));
   for (const file of priorRootTests) assert.ok(all.includes(file), file);
   assert.ok(inventory.unit.includes("builder/lib/markdown-table.test.ts"));
-  assert.ok(inventory.integration.includes("builder/cli/goal.test.ts"));
+  assert.ok(inventory.integration.includes("builder/cli/pcr-check.test.ts"));
   assert.ok(inventory.recovery.includes("builder/lib/pcr-directory-transaction.test.ts"));
   assert.ok(inventory.offline.includes("packages/pcr-core/offline-library.test.ts"));
   assert.ok(Object.isFrozen(inventory));

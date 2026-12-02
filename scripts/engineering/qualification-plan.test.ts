@@ -47,7 +47,7 @@ function mutateReceipt(directory: string, shard: ShardName, mutate: (receipt: Re
 }
 
 test("fixed shard ownership partitions discovered tests exactly once and includes future declared tests", () => {
-  const files = ["builder/goal-harness/new.unit.test.ts", "builder/cli/goal-new.integration.test.ts", "builder/lib/new.unit.test.ts",
+  const files = ["builder/batch/new.unit.test.ts", "builder/cli/batch-new.integration.test.ts", "builder/lib/new.unit.test.ts",
     "builder/scripts/product-new.product.test.ts", "packages/pcr-core/new.unit.test.ts", FULL_CORPUS_TEST,
     "packages/tiangong-pcr-cli/new.integration.test.ts", "packages/pcr-viewer/new.integration.test.ts",
     "packages/pcr-docs/new.test.ts", "scripts/engineering/qualification-plan.test.ts", "future/new.unit.test.ts"];

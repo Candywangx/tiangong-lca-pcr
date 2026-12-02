@@ -14,8 +14,7 @@ const id = 'pcr.agriculture-forestry-and-fishery-products.products-of-agricultur
 const guidance = buildGuidance({ root: process.cwd(), pcrId: id });
 function input(sequence = 1, overrides: UnknownRecord = {}) {
   return {
-    snapshotId: `edge-${sequence}`, goalId: 'goal-edge', harnessSnapshotId: 'harness-edge',
-    capturedAt: '2026-10-04T00:00:00Z', validatedAt: '2026-10-04T00:01:00Z',
+    snapshotId: `edge-${sequence}`, capturedAt: '2026-10-04T00:00:00Z', validatedAt: '2026-10-04T00:01:00Z',
     validationSummary: { status: 'passed', checks: 3 }, catalogScope: 'material', sequence,
     generatorContractSha256: sha256Ref('edge-generator'),
     source: { catalog: sha256Ref('edge-catalog'), aliases: sha256Ref('edge-aliases'),
@@ -47,7 +46,7 @@ function prepared(t: TestContext, phase = 'prepared') {
 function abandonmentExpected(value: UnknownRecord) {
   const capture = object(value.capture);
   return { snapshot_id: field(value.reservation, 'snapshot_id'), sequence: value.sequence,
-    goal_id: 'goal-edge', harness_snapshot_id: 'harness-edge', captured_at: '2026-10-04T00:00:00Z', validated_at: '2026-10-04T00:01:00Z',
+    captured_at: '2026-10-04T00:00:00Z', validated_at: '2026-10-04T00:01:00Z',
     source_ref: capture.source_ref, integration_commit: capture.integration_commit, base_commit: capture.base_commit, tree_hash: capture.tree_hash };
 }
 function rehashManifest(store: ViewerSnapshotStore, manifest: BackendSnapshotManifest) {

@@ -38,8 +38,6 @@ function fixtureStore() {
 function snapshotInput(overrides:UnknownRecord = {}) {
   return {
     snapshotId: "snapshot-001",
-    goalId: "goal-001",
-    harnessSnapshotId: "harness-001",
     capturedAt: "2026-09-05T00:00:00Z",
     validatedAt: "2026-09-05T00:01:00Z",
     validationSummary: { status: "passed", checks: 12 },
