@@ -290,7 +290,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3 | official_guidance | [联合国统计司，《产品总分类第 3.0 版说明》，2025 年 6 月 30 日，第 460 页子类 85950](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | 对公园和市政绿地的景观养护和维护服务进行分类。 |
 | coxhoe-tender | official_guidance | [科克斯霍教区议会，《2026–2029 年场地养护合同一般工程规范》，2026 年 1 月，第 3.4 至 3.10 节](https://coxhoeparishcouncil.gov.uk/wp-content/uploads/2026/01/2.-Coxhoe-Parish-Council-Grounds-Maintenance-Tender-Part-2-Gen-Spec-of-Works.pdf) | 留茬高度、完工质量、检查和不同草屑去向的合同实例。 |

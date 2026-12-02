@@ -285,7 +285,7 @@ content_maturity: authored_methodology
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_completed_account | completed_collection | 匹配实际获准的合格移交、涉及的账户及提供方活动。核对 IRS 入账以确认移交欠款足额偿付，核实机构全额缴清的处置结果与交回，并核查合同下有记录的应得服务费用。对每个合格账户计一次。排除入账未核实、存在未解决的重要冲回或转交、未完成的分期安排或 IRS 独立追收。 | cp_work; cp_close | 去重后的合格完成数 | gao-pdc-2019; tas-pdc-roadmap; tigta-pca-2025 |
 | calc_fee_reconcile | 商业对账元数据 | 将已核对的案件结果与有效合同中的涵盖活动、费用收款方、费用基准、缴款入账状态和调整对应。对可计佣金的工作核实应付金额与已记录或确认的金额。已全额缴清但不计佣金、也没有其他已记录应得费用的案件在批次中单独标记，不计入本有偿路径的服务产出。费用记录缺失时视为未核实。按实际范围核对合并账单，禁止推算个案费率。 | cp_close | 经核实的合同和费用状态 | us-irc-6306; tas-pca-contracts-2021; tigta-pca-2025 |
@@ -294,7 +294,7 @@ content_maturity: authored_methodology
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_private_trace | 服务资格和结案 | 通过授权证据核实合同、移交时的资格、全额缴清、机构工作、交回、费用状态和调整截止日。证据关联仅由数据持有方控制。建模数据包不得含纳税人姓名、标识、原始账户记录或历程。 | cp_work; cp_close |
 | dq_resource_coverage | 实物及供应商清单 | 核实原始记录、交付接口、单位、期间、区域适配性、共享资源分母、重要遗漏、重叠和不确定性。缺失的重要数值仍为未知。 | cp_mail; cp_work; cp_site; cp_systems |

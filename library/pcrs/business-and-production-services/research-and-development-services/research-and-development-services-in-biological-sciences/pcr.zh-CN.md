@@ -232,7 +232,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | matched_cohort | 研究证据 | 保留总体及纳入条件的局限、馆藏编号与个体对应、关联可靠性、数据源版本、缺失及损坏标本、每种评估方式、排除项和不确定性。单独处理有歧义的匹配，说明排除项如何影响可比性。 | cp_archive; cp_scoring; cp_comparator；已验收报告及索引所列观察 |
 | measured_coverage | 前景与供应商范围 | 声明电表覆盖、校准、归属驱动量、已核对的残余量、估算量、处理和供应商边界、身份缺口及未解决的已知交换。区分记录为零、已核实未发生和缺失证据。 | cp_archive_energy; cp_assessment_energy; cp_delivery_energy; cp_digitizer; cp_comparator；保管交接及供应商记录 |

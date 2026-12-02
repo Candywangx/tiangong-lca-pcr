@@ -247,7 +247,7 @@ CPC 3.0 的 71131 还涵盖以其他住宅用地或建筑物作抵押的购置�
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3-71131-2025 | official_guidance | 联合国统计司《中央产品分类》第 3.0 版解释性说明，2025 年 6 月 30 日，第 382 页，类别 7113、子类 71131。https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 71131 涵盖居民用地或建筑的抵押购置贷款和房屋净值贷款，明确排除另行归类的单独估价服务。 |
 | cfpb-reg-x-origination | official_guidance | 美国消费者金融保护局，Regulation X § 1024.2 定义，访问于 2026-12-02。https://www.consumerfinance.gov/rules-policy/regulations/1024/2/ | 将申请、贷款处理、核贷及放款列为发放环节，并区分贷款机构和中介角色。用作美国业务流程证据。 |

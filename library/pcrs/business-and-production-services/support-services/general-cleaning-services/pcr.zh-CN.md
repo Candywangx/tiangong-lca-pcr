@@ -311,7 +311,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 计算公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `unique_event_area` | accepted_floor_clean | A 为每个事件已验收去重净面积在全部合格事件中的总和。事件内合并重叠区域，把各次返工关联原事件。 | cp_area | 申报事件验收面积 m2 | `wa-des-janitorial-24723`, `polk-janitorial-24-610` |
 | `dose_conversion` | mop_product; care_detergent | 优先使用称得的供应状态净投加量；否则质量 kg 等于投加体积 L 乘以密度 kg/L。用投配日志核实声明比例的分母是水还是配成液，使用对应口径的已记录批次关系并保留投加量校验。新增用水单独记录。 | cp_mop; cp_wash | 每批或每洗涤负载的供应状态产品质量 kg | `ny-ogs-floor-care-2021`, `eu-indoor-cleaning-2018` |
@@ -322,7 +322,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_service` | 服务 | 覆盖一致的申报运行期及地面、污物和服务分层。记录计划和验收面积、漏做、失败或返工及其资源消耗，将各纳入分区事件与验收制度关联。 | 工单、地面分区图、清洁日志及签收或合同认可的记录 |
 | `quality_water` | mop; pad_care | 按相同水量基准核对记录的进水、转移、排水、滞留液及有证据的蒸发。需要时记录产品含水对核查的影响，并记录污物带入及不确定性，不强行做等式平衡。分开保留剂量浓度和液体去向证据，说明重要差异。 | 桶具或公用工程计量、标签或安全数据表、进排水记录和接收路径证据 |
@@ -351,7 +351,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc-3-notes-2025 | official_guidance | [联合国统计司，CPC 3.0 解释性说明，2025 年 6 月 30 日，第 449 页](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=449) | 一般清洁及邻近服务范围，包括单列的窗户清洁 |
 | wa-des-janitorial-24723 | standard | [华盛顿州企业服务部，已授标保洁服务合同 24723，2024 年，第 8 节及附录 A 第 1 类第 1.5 项](https://apps.des.wa.gov/contracting/24723ContractAeonConstruction.pdf) | 采购湿拖任务、质量、检查验收和整改证据 |

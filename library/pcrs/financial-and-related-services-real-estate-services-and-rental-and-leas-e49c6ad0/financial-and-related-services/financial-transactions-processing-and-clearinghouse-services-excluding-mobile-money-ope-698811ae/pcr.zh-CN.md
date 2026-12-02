@@ -395,7 +395,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | `unsd-cpc3-2026` | official_guidance | 联合国统计司《产品总分类》3.0 版，2026 年 10 月白皮草案，71593 和 71594，PDF 第 702–703 页。https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf#page=702 | 支付指令清算、较宽子类下的其他产品，以及独立的证券交易处理、移动货币和数字钱包类别。 |
 | `bis-retail-payments-2020` | literature | 国际清算银行《支付创新》，BIS Quarterly Review，2020 年 3 月，零售支付系统相关部分。https://www.bis.org/publications/innovations-payments | 区分面向客户的渠道、清算与最终结算，并说明批处理与递延净额结算实例。 |

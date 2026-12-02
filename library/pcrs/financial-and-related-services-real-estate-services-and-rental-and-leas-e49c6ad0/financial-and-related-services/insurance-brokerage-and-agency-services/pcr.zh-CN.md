@@ -243,7 +243,7 @@ sync_with: pcr.en-US.md
 
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频率 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_cases | confirm_placement | 验收产出和无产出的业务总体 | 委托及保险安排台账 | 去标识化业务编号、方案与期限、地理与可比分层、委托日期、分别记录接洽及报价数量、修订、客户指令、保险人确认、收讫及验收或结案日期和状态 | 核对委托、市场答复、承保授权及交付记录；按客户、方案和保障期限去重，并使工作记录与原业务保持关联。 | 件 | 每项业务及每次状态变化 | 报告期内结案业务从受理到结案的完整作业；另登记未结业务 | 分层所涉及的全部经纪作业地点及外包份额 | 每参考流 | 注明日期的验收与承保凭证、独立的报价量及未达成和未结业务数量、遮盖敏感信息的识别码及异常记录 |
 | cp_electricity | work_support | 工作场所电力 | 电表、能源账单及工时记录 | 场址、电表及统计时段、账单或分表 kWh、覆盖设备和地点、可归属的运行或占用驱动量及驱动量总计 | 核对电表边界与发票，并调节核对直接用量和分配用量；仅记录可归属业务的居家办公电量。 | kWh | 每个账单或分表统计区间 | 与该组业务作业重叠的所有时间区间，包括结案报告期之前的作业 | 供电区域及工作场所 | 每参考流 | 账单或计量追溯信息、核对及共用负荷估算的不确定性 |
@@ -256,7 +256,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | placement_normalization | 所有清单行 | 对除参考产出外的各项交换，合计同一分层内全部已验收和已结未达成业务的直接归属量及分摊的共用量。总量除以该分层严格大于零的已验收保险安排数量。已验收保险安排的参考产出为一件。未结业务的用量结转至结案所属业务组。 | cp_cases、各关联采集协议的归属活动量、报告期与分层、已验收数量 | 各项交换按其单位计量的每参考流数量 | ec-pef-2021, surrey-brokerage-2024, esd-brokerage-2017 |
 | shared_resource_quantity | office_electricity, district_heat, site_visit_car | 将各适用的共用资源总量乘以某项业务或环节的驱动量占全部使用该共用资源活动驱动量总计的比例。专用资源数量仅累计一次。 | 已细分的直接数量、共用资源总量、记录的驱动量及对应使用总体 | 按参考流归一化之前的各项业务活动量 | ec-pef-2021, itu-l1410-2024 |
@@ -265,7 +265,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | quality_case_reconciliation | 参考流和业务组 | 按分层保留完整的业务状态汇总，记录受理及结案截点，避免重复计算报价和交付，并核对未结作业和未达成业务的数量与范围内经纪活动总量。 | 限制敏感信息的台账及日期和状态核对 |
 | quality_activity_reconciliation | 所有资源 | 对重要活动取得运营方或供应商的一手记录，分别说明实测覆盖、有依据的代理数据和缺口。按照地区、技术、时间、单位及等效服务范围选择背景数据。保留重要缺口、共用资源分配和设备寿命的不确定性示例。不规定通用每单电量、设备寿命、出行距离或请求量。 | 计量或服务边界、注明日期的供应商记录、匹配判断、负荷覆盖及敏感性说明 |
@@ -295,7 +295,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3-2025 | official_guidance | [联合国统计司《CPC 3.0 解释性说明》，2025 年 6 月 30 日](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)，第 393 页及子类 71334 和 71434 | 子类 71610 包括销售保险及养老金产品的服务。相邻类别区分理赔公估、保险产品和再保险产品。分类未规定环境清单或保险安排计数方法。 |
 | surrey-brokerage-2024 | official_guidance | [萨里市保险经纪服务招标 RFP 1220-030-2024-004](https://www.surrey.ca/sites/default/files/media/tender_docs/rfp_2024-004-insurance_brokerage_services.pdf)，第 2.1 和 2.2 节 | 公共采购方关于收集核保信息、取得保险报价、比较条款并交付暂保凭证或保单确认的证据。该招标还涵盖其他服务，也未提供运营清单。 |

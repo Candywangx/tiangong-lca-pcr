@@ -397,14 +397,14 @@ CPC 3.0 按研究主题区分研发服务。聚合物表面化学这一重点支
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | convert_electricity | preparation_power; weathering_power; spectroscopy_power; delivery_power; closeout_power | 将应归属的实测电量（kWh）乘以 3.6，得到同一供电接口的 MJ 数值。仅转换一次。 | cp_energy; 实测 kWh | MJ | eu-pef-2021 |
 | sum_attributed_inventory | 所有清单行 | 核对实测分配、配置、存量和实际移交后，按独立交换汇总记录量。以一份已验收服务包表示每参考流的总量，并保留原分子单位或记录一次换算。 | cp_acceptance; cp_energy; cp_material; cp_supplier; cp_waste | 每参考流 | eu-pef-2021 |
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | study_trace | 实验室研究任务 | 将项目及问题绑定至每个实验系列、对照、无效运行、重复试验、光谱集和解释。记录为交付服务包提供支持的作业。 | 研究计划；试样及运行台账；cp_acceptance |
 | quantity_trace | 实际资源及废物总量 | 分别披露电表覆盖、校准、缺失时段、共用负载驱动量、分配残余、供应商覆盖以及估计量或缺失量。未知量属于清单缺口。 | cp_energy; cp_material; cp_waste; cp_supplier |

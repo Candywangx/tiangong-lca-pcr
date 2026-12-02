@@ -207,7 +207,7 @@ status: candidate
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `attribute_energy` | office_electricity | 将直接计量 kWh 与共用电表应归属 kWh 加总，先扣除下级电表或其他清单已单独覆盖的负荷。各共用电表余额乘以本周期驱动量除以匹配的总驱动量。电表覆盖之外的终端以独立实测 kW 乘使用小时数，或以 W 乘小时数再除以 1000 得到电量。 | cp_energy | 每参考流可归属电量 kWh | `ghgp-product-standard` |
 | `attribute_device_and_hosting` | laptop_production, payroll_hosting | 将本周期设备用量除以同单位的有据寿命期用量，作为生产份额。托管的每个组成部分及期间取覆盖的供应商清单单位量，乘以可归属工作量除以匹配总工作量。保留各组成部分的覆盖凭据并剔除已独立计量的活动。 | cp_assets, cp_hosting | 每参考流可归属的物品数量份额 | `ghgp-product-standard` |
@@ -216,7 +216,7 @@ status: candidate
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_closed_cycle` | completed_cycle | 核实同一周期的合格群体与合同、实际符合条件的实发薪人数为正，以及发放、交付与结项。区分获授权但未结项与结项后发生纠正的状态。不得以服务商服务组合或客户全体员工数代替本组实发薪人数。 | cp_cycle、已签 CSA、期间合格发薪群体汇总、薪资结项和交付凭据 |
 | `quality_comparability` | 所有清单行 | 比较相当的发薪频次、合格服务量、当地职责划分、交付渠道、调整和供应商覆盖，记录实质性差异的影响。区分证据缺失与有据证明未发生。保留活动数据、资源计量基础、共用资源池敏感性及供应商覆盖缺口。 | cp_cycle、cp_energy、cp_assets、cp_hosting、cp_paper 及覆盖核查 |

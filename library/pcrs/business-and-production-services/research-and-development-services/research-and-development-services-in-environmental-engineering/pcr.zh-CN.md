@@ -216,7 +216,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_site_electricity | research_grid_electricity | 分场址及计量时段汇总直接归属的交付电量，并加上同场址同时段不重叠的剩余共用用电份额。采用工作负载估算时，以实测平均功率乘以分配边界内有记录的用时。将 kWh 乘 3.6 得到 MJ。 | cp_site_electricity | 场址用电 MJ，每参考流 | ghgp-product-standard-2011; nist-si-energy |
 | calc_laptop | research_laptop | 有证据表明专用且不再使用的资产全量计入。对可复用设备，将可归属用时除以同基准且有独立依据的全寿命使用时长，并应用于对应生产清单。汇总资产当量前核对重叠。 | cp_laptop | 笔记本电脑当量，每参考流 | ghgp-product-standard-2011 |
@@ -225,7 +225,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_scenario_trace | 情景输入和输出证据 | 每个情景选取一个代表性结果，追溯至声明的模型版本和输入。区分观测值、估算值、外推值和预测值，标明影响可比性的假设，并说明通过盈亏平衡分析处置的场址特定过程。 | 来源及版本登记、核验记录和敏感性分析 |
 | dq_inventory_coverage | 服务实际资源 | 核查实测与估算活动与委托项目在地理、技术和时间上的匹配性。对账电表层级、供方边界和共用资源分配。重大遗漏、待核实数值或路线应在清单结项前披露。 | 资源和供方记录、声明的截止点、记录的排除项及有依据的估算值 |

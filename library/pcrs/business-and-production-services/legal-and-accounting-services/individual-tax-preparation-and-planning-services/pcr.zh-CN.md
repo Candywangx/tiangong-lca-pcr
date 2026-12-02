@@ -263,7 +263,7 @@ CPC 3.0 子类 82320 涵盖个人和非法人企业的纳税申报准备与筹�
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc30-82320-2025 | official_guidance | United Nations Statistics Division, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, printed p. 413, https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 子类 82320 涵盖个人及非法人企业，与公司税务子类 82310 相邻。 |
 | irs-form1040-2025 | official_guidance | Internal Revenue Service, 2025 Form 1040, pp. 1–2, https://www.irs.gov/pub/irs-prior/f1040--2025.pdf | 提供工资薪金所得个人申报示例，并区分工资凭证和财务字段与服务交换量。 |

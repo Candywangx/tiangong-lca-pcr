@@ -248,7 +248,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `calculate_count` | accepted_engagement 和清单 | 参考产出为 1 Item(s)。将实际可归属总量计入一项委托。对范围和各项条件匹配的同质集合，将每项可归属总量除以实际核实的合格委托数。不合格委托的参考产出为零。 | cp_completion, 可归属总量 | 每一声明的参考流的交换量 | sec-maa-colonial-proxy-2013, sec-maa-merger-close-2013 |
 | `calculate_energy` | 电力行 | MJ = 实测的可归属 kWh × 3.6。保持声明的产出基准。 | cp_arrange_energy, cp_opinion_energy, cp_close_energy | 每一声明的参考流的 MJ | |
@@ -258,7 +258,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_milestones` | accepted_engagement | 对同一委托核对实际交易安排、已签署意见的交付、买方验收及有效交割。区分意见交付记录、付款条款和委托最终签收。 | cp_completion, sec-maa-colonial-proxy-2013, sec-maa-merger-close-2013 |
 | `quality_activity` | 前景交换 | 保留完整性和不确定性审查、任务与期间归属、供应商边界、可追溯的标识和实际测量或记录值。通用服务报价、费用、交割日期及公开估值不能提供实物数量。 | cp_arrange_energy, cp_opinion_energy, cp_close_energy, cp_asset, cp_air, cp_hosting, cp_other |

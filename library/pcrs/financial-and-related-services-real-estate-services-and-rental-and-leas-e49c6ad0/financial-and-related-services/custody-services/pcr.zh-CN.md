@@ -342,7 +342,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3-2025 | official_guidance | [联合国统计司《CPC 3.0 解释性说明》，2025 年 6 月 30 日](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)，第 389–391 页，子类 71523、71530、71541、71542 及 71559 | 界定按指令提供的保管和记账，并区别组合决策、受托职能、处理和清算及市场管理。账户月是本 PCR 规定的功能单位。 |
 | usbank-apollo-custody-2019 | handbook | [Apollo Tactical Income Fund Inc. 与 U.S. Bank National Association 托管协议，2019 年 3 月 1 日，附件 9(a)](https://www.sec.gov/Archives/edgar/data/1526697/000119312521162249/d179951dex999a.htm)，第 3.1–3.4、3.6、3.8、4(a) 及 5 节 | 客户账簿区分、授权处理、按要求提供月度账户与托管报告及客户持仓在存管系统内标识的原始协议。本 PCR 增加验收判断，并不纳入该个案的其他捆绑服务。 |

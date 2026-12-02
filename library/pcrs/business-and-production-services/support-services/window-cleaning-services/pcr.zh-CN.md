@@ -369,7 +369,7 @@ sync_with: pcr.en-US.md
 
 原始记录保留未归一化数量。汇总规则表明最终报告基准，采集阶段只记录原始分子，不再次除以面积。
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频率 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_treatment_water | prepare_water | 制水及库存 | 批次计量及库存台账 | 批次及出水口编号、供水方、场址、处理配置、进水、合格纯水、浓水、启动排水、维护冲洗排水、损失、转移、期初及期末库存与设备存水、工况阶段、溶解性固体测值及去向 | 制水操作人读取各实际接口的经校准仪表或经核实的定时体积记录，核对水箱读数并查验出水路径及接收记录。 | L | 每批次及每次水箱转移 | 完整报告期及库存结转 | 声明的制水地点及水箱 | 每参考流 | 校准、水箱台账、水质读数、出水或接收方凭证 |
 | cp_ro_power | prepare_water | 制水设备用电 | 设备及供电计量记录 | 制水设备、电源、计量边界、读数、必要时长、工况模式、对应批次 | 电力数据保管人计量制水设备耗电。使用实测共用回路时，按已测得的可归因运行时段和负载核对总量。 | kWh | 每次制水批次 | 匹配对应制水批次的报告期间及结转库存所属批次 | 制水场址 | 每参考流 | 仪表记录及供电凭证 |
@@ -382,7 +382,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_area | accepted_glazing | 按每次计划服务汇总实测、唯一且验收合格的外侧玻璃单元或互不重叠的验收子区。在声明的服务组内合计为 A。归一化前要求 A 有限且大于零。返工后验收只在原计划服务下计一次。 | cp_area | A，单位 m² |  |
 | calc_exchange | 所有清单行 | 汇总每项交换归属于对应服务组的活动量，计入适用的期初结转和返工，扣除期末结转。将归属分子除以 A。保留分子单位、原始总量和分配比例。 | A、服务和批次记录、已归属的交换数量 | 每参考流的交换数量 | ghgp-product-standard-2011 |
@@ -391,7 +391,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | q_acceptance | accepted_glazing | 保留有日期的窗户清单，内容包括唯一场址、服务和表面编号、尺寸、验收子区、排除项。记录清洁前污损、是否首次清洁、干燥后检验方法和时间、缺陷、补救作业、天气中止及最终验收。无法全面目检时应说明抽检设计。 | 标注的测绘记录、检验和合同验收签认 |
 | q_water | prepare_water, pole_clean | 采用经校准的体积读数或在实际工况下经验证的流量与时间测量。声明所供纯水的水质测量方法和读数。量化平衡不确定度并调查不闭合量。技术文档支持可采用的工艺配置。实际体积及废物流去向由现场记录建立。 | 计量与校准记录、处理批次及库存台账、排放或接收证据 |
@@ -420,7 +420,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3-notes | official_guidance | United Nations Statistics Division, CPC Ver. 3.0 Explanatory Notes, 30 June 2025, p. 449, subclasses 85320 and 85330. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 区分窗户清洁和一般保洁，并为较窄的地面外窗清洁作业范围提供分类依据。 |
 | north-lanarkshire-window-award-2021 | official_guidance | North Lanarkshire Council, Provision of Window and Glazing Cleaning 2022–2025, award NLC-CPT-21-020, section II. https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=OCT431033 | 实际合同范围，并证实供水杆与其他作业方式可分别识别。 |

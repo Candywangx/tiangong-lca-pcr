@@ -358,7 +358,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_energy | field_pivot_electricity, field_pump_electricity, field_controls_electricity, closeout_electricity | 在每个计量时段内，按接口加总互不重叠的可归属读数，将交付电力的 kWh 乘以 3.6 得到 MJ。只对扣除了单列回路后的剩余共用负荷分配。 | cp_field_energy; cp_closeout_energy | 按接口和负荷的 MJ 每参考流 | ghgp-product-standard-2011 |
 | calc_assets | 单独供应或复用的设备 | 依据有证据的范围和去向，全额记录专用采购量，并剔除已含在总成内的部件。共用可复用资产适用同口径下工作包占用量除以有依据的总寿命占用量的比例，再乘以一件资产的匹配隐含清单。分别记录运行投入和废物。 | cp_trial_equipment; cp_disposition | 按资产分别归属的件数每参考流 | ghgp-product-standard-2011 |
@@ -367,7 +367,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_eligibility | 参考产品 | 展示有记录的工程不确定性、试验比较、具明确特征的田间及对照条件、已完成的工作和关联确切工作包的验收。从设备销售、许可及部署中区分研发贡献。 | 授权、基准、试验及运行记录、版本化交付物和签署验收 |
 | dq_traceability | 试验活动 | 按场址、时间、设备和核查的计量边界，对照试验及对照小区作业、干式与灌水行走及适用的运行。保留数量、边界或交换身份未解决事项为明确缺口，不设默认值。 | 配置及运行日志、校准、市场或来源记录及覆盖证据 |

@@ -240,7 +240,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | package_total | 所有清单流 | 将各可兼容分子单位下的可归属交换总量除以验收成果包数量。一个参考流的除数为 1。单独建模的场址、设备类别和供应方接口分别保留。 | cp_acceptance；可归属的交换量 | 每 Item(s) 的交换量 | eu-pef-2021 |
 | energy_total | development_power; experiment_power; handoff_power | 将不重叠的测量时段归属本研究，并将 kWh 乘以 3.6 换算成 MJ。若对采样功率积分，应以实际有记录的 h 时段对实测 kW 积分求 kWh。标记未匹配或缺失的时段。 | cp_development_power; cp_experiment_power; cp_handoff_power; cp_jobs | 每 Item(s) 可归属的 MJ | eu-pef-2021 |
@@ -249,7 +249,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | comparison_trace | 所有基准观测 | 保留代码及负载来源、平台和计时设置、成功与失败的试验，以及比较可复现性的证据。 | 成果清单、基准方案、作业及输出日志、结果汇总 |
 | physical_trace | 实物资源记录及供应方服务 | 匹配计量接口、场址、时段、运行方和主机或设备覆盖范围。将重要记录的缺失量在数据集评估中列为未解决。 | 电表记录、调度及设备记录、分配及供应方覆盖证明 |

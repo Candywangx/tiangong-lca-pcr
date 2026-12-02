@@ -218,7 +218,7 @@ Oh Happy Games SASU 是法国桌游出版商和卖方。其 Faire 批发店铺�
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_pool_share | 共享支持交换 | 直接归属后，将各可比剩余资源池乘以合格活动驱动量与对应驱动总量之比。计入有据的空闲或预留用量分配，将总额与原资源池核对，再一次性加回直接归属量。显列尚未解决的实质相关余额。 | cp_order; cp_electricity; cp_supplier; cp_asset; cp_ancillary | 按交换及队列划分的数量 | ghg-product-2011; gsf-sci-1-1-0 |
 | calc_energy | office_electricity; hosting_electricity | 归属电量 kWh 乘以 3.6 MJ/kWh。运营方 ICT 电量未含设施附属用电时，在换算前仅一次计入已核实的同场址、同时段附属用电。缺失电表地理位置、计量边界或实质相关负载时不得形成完整结果。 | cp_electricity | 按订单归一后的 MJ | gsf-sci-1-1-0 |
@@ -227,7 +227,7 @@ Oh Happy Games SASU 是法国桌游出版商和卖方。其 Faire 批发店铺�
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_route | completed_order | 确认实际买方为转售而采购、商品篮子仅含合格游戏、平台有代理权限且订单由平台引流。依据生效协议确认实际结算的正额佣金。 | cp_order |
 | dq_cohort | 观察队列 | 报告纳入日期、平台获客与卖方引流划分、完成和失败数、未解决案例及截尾活动、结算和签收边界、游戏数量分布。 | cp_order |

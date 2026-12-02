@@ -49,7 +49,7 @@ content_maturity: authored_methodology
 
 ## 4. 计量与单位规则
 
-| rule_id | 适用对象 | 必需属性 | 必需单位 | 规则 |
+| rule_id | 适用对象 | required_property | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | count_closed_option | 参考产品 | 物品数量 | Item(s) | 通过 cp_close 将每一唯一合格标项计一次。建模交换按每参考流归一化。 |
 | retain_market_fields | 场次和成交记录 | 轮次数、历时、交易数量及货币 | 轮、min、MT 和记录币种 | 分别用原始单位和时段保存出价、竞价及信用限额、最终数量、成交、价格、发票与调整，供核对。同样保留基础设施监测记录的输入单位。 |
@@ -217,7 +217,7 @@ content_maturity: authored_methodology
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | close_option_count | closed_option | 按场次、卖方、规格与合同期汇总记录。连接双方最终通知，区分现行有效成交与取消或被替代成交，核实有记录的交接及平台结案。仅当至少一笔有效成交保留、卖方费用已经核对，且截至所声明日期不存在未结的重大平台争议或标项冲销时，将标项计一次。取消或未结的工作与成功产出分别记录。 | cp_rounds; cp_close | 合格最终标项唯一计数 | gdt-rules-v9; gdt-seller-fees; fonterra-supply-sep2026 |
 | reconcile_seller_fee | 卖方费用记录 | 按实际卖方及场次层级核对合同收费、有符号的抵扣或预付款抵扣及欠款，与已开票及清算台账一致。实售数量仅用于核验有记录的商业计费依据。合并发票应能从所选标项追溯至涵盖的计费活动，不能按标项或私下成交笔数重复计费。平台公布的费率表证实计费机制，个案协商费率及结清台账须另核。 | cp_close | 匹配的收费及费用核对证据 | gdt-rules-v9; gdt-seller-fees |
@@ -226,7 +226,7 @@ content_maturity: authored_methodology
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_case | 日期及标项 | 保留实际私密成交及交接、适用版本、费用核对及截止状态的可审计证据。分别提供允许披露的汇总证据及受控的私密证据引用。 | cp_rounds; cp_close |
 | dq_pool | 每个重大资源池 | 说明地区、计量日期与单位、资源和受益方覆盖、直接计量与分配量及待核实剩余量和不确定性。按实际共享区间核对，不从公开拍卖总量外推。 | cp_rounds; cp_ict; cp_site |

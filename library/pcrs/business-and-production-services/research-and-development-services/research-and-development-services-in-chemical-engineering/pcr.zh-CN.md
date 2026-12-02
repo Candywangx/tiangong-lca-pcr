@@ -482,7 +482,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入项 | 输出项 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | normalize_per_package | 全部交换 | 汇总验收版本的可归属采集量，再除以对应台账代表的已验收成果包数量。单套成果包的选定台账分母为 1。归一化前细分批次记录或分配共用活动。 | 已验收的参考数量和归属记录 | 每参考流的交换量 | ghgp-product-standard-2011 |
 | charge_and_stock | 溶剂及耗材 | 按实供配方汇总新装、补加及此前未计入且实际分配给成果包的库存。物料平衡应核对期初及期末装料、未投用退回、样品、转移、废物和损失。内部循环不计作新增供应。 | 批次台账、校准质量、转移和去向 | 项目投入和独立的库存及去向台账 | rti-dynamic-solvent-2022; ghgp-product-standard-2011 |
@@ -492,7 +492,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | accepted_scope | 产品及项目边界 | 记录研究问题、约定覆盖范围、证据版本及具名接收方的验收。仅有提交、入选或机构收存记录时，验收仍未解决。 | 接收方签署验收或合同约定的等效凭证，须可追溯版本 |
 | paired_run_quality | 实测及模型结果 | 展示对照及强化运行的来源、一致的条件或已披露差异、不确定性及验证适用域。保留偏高或校准失败等不利结果。 | 仪器和运行版本、独立核实或对照残差 |

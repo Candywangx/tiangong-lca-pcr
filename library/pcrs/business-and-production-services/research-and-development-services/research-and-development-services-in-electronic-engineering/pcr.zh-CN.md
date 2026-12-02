@@ -267,7 +267,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calculate_campaign_energy | bench_electricity, closeout_electricity | 对覆盖时段内可归属的实测用电和无重叠的分配用电求和，再乘 3.6 MJ/kWh。对各阶段的直接计量时段和设施用电份额分别去重。 | cp_lab_energy; cp_closeout_energy | 每参考流的 MJ | ghgp-product-standard-2011 |
 | calculate_room_share | bench_electricity, closeout_electricity | 剔除已计入的直接计量负荷。将相关共用实测负荷按项目所占且有依据的负荷加权占用时数分摊可变负荷，或按受调节台位的面积时数分摊稳定房间基荷。匹配核算时段并披露闲置量及无法核实的份额。 | cp_lab_energy; cp_closeout_energy; 设施及预约记录 | 每参考流可归属的设施电力 | ghgp-product-standard-2011 |
@@ -276,7 +276,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_research_evidence | 所有项目 | 建立初始委托范围和五项研发判据的证据。向接收方接受的版本核对试验条件、技术基准、重复或失败的运行、性能结果及其不确定性。 | 委托、试验计划、运行日志、校准记录、数据及验收 |
 | dq_inventory_reconciliation | 设施、设备、采购活动和废物 | 声称完整前须核对场址、时段、物项及废物流转边界。缺失的供方环节、设施份额、设备寿命或废物处理路径须列为未知，直到获得证据。供应及处理数据集应有记录证明其地理及技术代表性。 | 有边界的计量和采购台账、设备使用率、供方范围、接收证据、缺口及敏感性记录 |
@@ -304,7 +304,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | un-cpc3-electronic-engineering | official_guidance | [联合国统计司《CPC 3.0 版解释性说明》，2025 年 6 月 30 日](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)，印刷页 405（81123 和 81124），及子类 81400 | 区分电子仪器及光电系统研发、相邻的电气工程研发与自行开发的原件。 |
 | oecd-frascati-2015 | handbook | [OECD《弗拉斯卡蒂手册 2015》](https://doi.org/10.1787/9789264239012-en)，第 2.5–2.20、2.47–2.50 和 2.112–2.113 段 | 研发判据、原型和研究报告，以及例行检测与后续生产的区分。 |

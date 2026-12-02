@@ -214,7 +214,7 @@ JAO 于 2022 年 1 月 19 日发布的通知及原始工作簿记录了 1 月 20
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_count | completed_auction | 关联各次尝试和副本后，对每场单向拍卖及其交付日只计一个最终生效结果。每个适用方向分别计一次。仅在核实时认可效力完备的零分配结果。最终生效或必需权利证据缺失的情形仍待解决。 | cp_auction | 已完成单向拍卖次数 | jao-daily-rules-2025 |
 | c_pool | 共享资源池 | 逐个匹配资源池，从实测总量中扣除直接归属部分。将有证据的剩余量乘以目标工作负载分配依据占全部工作负载依据的比例，再加回直接归属量。电表或供应商服务边界须相互排除重复。证据不足的剩余量保留为缺口。 | cp_auction; cp_office; cp_platform; cp_cloud; cp_asset | 按各独立资源归属的用量 | ghg-product-standard-2011; gsf-sci-1-1-0 |
@@ -225,7 +225,7 @@ JAO 于 2022 年 1 月 19 日发布的通知及原始工作簿记录了 1 月 20
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_delivery | completed_auction | 在受控记录中保存生效版本、单向范围、时间及状态沿革。仅公开脱敏摘要，排除投标内容、参与者身份、保密财务字段及基础设施细节。 | cp_auction |
 | dq_pools | support | 核对资源池覆盖、资源归属、单位匹配、供应商已包含层级以及未观测用量的表示方式。对重要的闲置负荷、分配假设和硬件寿命做敏感性分析。缺值作为缺口，不能视为零。 | cp_office; cp_platform; cp_cloud; cp_asset |

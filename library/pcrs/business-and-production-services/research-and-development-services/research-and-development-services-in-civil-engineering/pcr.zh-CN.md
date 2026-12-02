@@ -470,7 +470,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3-civil-81121 | official_guidance | 联合国统计司 CPC 3.0 解释说明，2025 年 6 月 30 日版，PDF 第 405 页，子类 81121。https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=405 | 明确纳入结构工程研发及较广子类的边界 |
 | unsd-cpc3-originals-81400 | official_guidance | 联合国统计司 CPC 3.0 子类 81400 解释说明。https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/81400 | 自行开发的研发原件的经济产品边界 |

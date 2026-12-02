@@ -229,7 +229,7 @@ CPC 3.0 子类 85684 涵盖由其他供应商通过管网供水的经纪或代�
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | allocate_pool | 共享交换 | 对各交换及匹配时段，从实测资源池总量扣除直接归属量。将有凭证的余量乘以案件匹配驱动量与所有受益方驱动总量的比值，再加上直接归属量。无分母依据时，将余量作为明确缺口保留。 | cp_case; cp_office; cp_compute; cp_cloud; cp_asset; cp_rail | 各交换按案件归属的用量 | ghg-product-standard-2011; gsf-sci-1-1-0 |
 | convert_energy | office_electricity; computing_electricity | 将归属用电量 kWh 乘以 3.6 MJ/kWh。仅计量 IT 用电时，在适用且有匹配证据的情况下乘一次附加负荷因子。 | cp_office; cp_compute | 每参考流的 MJ | ghg-product-standard-2011; gsf-sci-1-1-0 |
@@ -239,7 +239,7 @@ CPC 3.0 子类 85684 涵盖由其他供应商通过管网供水的经纪或代�
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_scope | accepted_contract | 在受控访问环境中保留可审计的职责、报酬及接受记录链接。发布去标识的计数、日期和覆盖范围。 | cp_case |
 | dq_inventory | support | 核对直接、共享及未归属用量，确认实际资源分母并标注缺失范围。分别报告活动和上游清单的覆盖范围，对存在实质不确定性的分配开展敏感性检验。 | cp_office; cp_compute; cp_cloud; cp_asset; cp_rail |

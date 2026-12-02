@@ -212,7 +212,7 @@ Airbnb 的 2024 财年 Form 10-K 报告了实际入住次数的增长，并说�
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_count | completed_booking | 在入住、中介费、结算款及工单状态核对后，对独立的合格原始预订键计数。报告批组统一采用计数 N。依据 recognize_once 处理重复、替代预订、退款与冲销。 | cp_booking | 合格已完成预订数 N，单位为件 | airbnb-2024-10k |
 | calc_power | platform_electricity | 汇总同一批组有证据的直接与分配电量 kWh，包括可归属的失败工作，再除以 N。 | cp_power, cp_work, cp_booking, N | 每笔合格预订的 kWh | ec-pef-2021 |
@@ -223,7 +223,7 @@ Airbnb 的 2024 财年 Form 10-K 报告了实际入住次数的增长，并说�
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_booking | 合格参考流 | 保留从原始预订至实际入住、中介费、结算款及预订已关闭工单的追溯关系。发布结果使用隐私保护键。 | 脱敏事件、财务及工单记录和匹配审计轨迹 |
 | dq_period | 批组、场址及观察期 | 将计数预订与可归属活动匹配，包括入住期间之外的活动。披露延期、未匹配、未关闭、取消及迟发调整的案件，并评估其代表性影响。 | 计数核对、已声明的观察规则、工单状态及附日期的工作负载证据 |

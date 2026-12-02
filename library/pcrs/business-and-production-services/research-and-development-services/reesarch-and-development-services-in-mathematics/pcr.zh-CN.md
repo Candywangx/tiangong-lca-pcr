@@ -233,7 +233,7 @@ Youcef Saad 于 1989 年 10 月撰写的 RIACS 技术报告 89.40（NASA-CR-1889
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | reproducible_scope | 数学研究证据 | 保留新颖性说明、链与算子假设、基准来源、方法与环境版本、精度、初始向量、基线、停止准则及排除原因。报告收敛局限，并提供独立于残差大小的概率解精度佐证。 | cp_jobs; cp_acceptance |
 | traceable_resources | 物理及外购交换 | 标明电表、硬件、时间戳、场址及供应商边界、归属驱动量和未能解释的差额。区分直接测量、分配后测量值、有证据估算、已核实未发生及数量缺失。 | cp_formulation_power; cp_trials_power; cp_handoff_power; cp_jobs; cp_workstation; cp_hosted |

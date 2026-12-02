@@ -202,7 +202,7 @@ status: candidate
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `attribute_electricity` | work_electricity | 汇总直接计量电量、单独实测终端负荷乘以使用小时数所得的电量（若负荷以瓦计量，则乘积除以 1000），以及剔除下级重复计量后的应分配电表余额。各期间的余额乘以委托驱动量除以同一资源池总驱动量。 | cp_resources | 每参考流应归属电量（kWh） | `ghgp-product-standard` |
 | `attribute_assets_and_hosting` | laptop_share, hosted_recruitment | 用委托设备用量除以有据的设备寿命用量计算生产份额，或将已核对的期间生产份额乘以期间内配对用量份额。托管清单各资源和期间按照应归属用量占匹配总用量之比分摊。分母须匹配且为正，并核对分配份额。 | cp_assets, cp_hosting | 每参考流应归属的物品份额 | `ghgp-product-standard` |
@@ -211,7 +211,7 @@ status: candidate
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_acceptance` | completed_search | 核实委托、各项约定交付记录的版本及独立的客户验收。寻访机构委任或人员录用公告可用作节点证据，不能替代交付物验收凭据。 | cp_search、客户方验收、已签委托及匹配的寻访标识 |
 | `quality_coverage` | 所有清单行 | 保留期间、地域、技术、供应商范围及工作量证据。比较相当的岗位级别、寻访范围、工作方式和出行条件。记录数据缺口及重大排除项，分别处理缺失和有据证实未发生的活动。 | cp_resources、cp_assets、cp_hosting、cp_travel |

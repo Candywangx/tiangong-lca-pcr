@@ -233,14 +233,14 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | normalize_completion | 所有清单行 | 将受理组中每项可归属交换总量除以已签署、盖章且交付的不同证书正数数量。分子包括失败尝试可归属的用量，并单独记录。 | 合格受理组、所归属交换总量、合格证书计数、cp_completion | 每参考流的交换数量 | `la-commercial-deed-2017`, `ec-pef-2021` |
 | reconcile_trip | provider_petrol_transport | 将匹配路线分摊的实际车辆里程加总并与原始行程记录核对，再除以完成证书数。 | cp_trip、cp_completion | 每参考流的运输量 | `hutton-fidelity-2013`, `ec-pef-2021` |
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_case_trace | 合格性、结局及保密 | 核验外部供应方角色、有效任命、日期与签名正确的证书、受控日志确认，以及向指定接收方交付。导出的生命周期数据集不得含个人身份资料、签名、指纹、文书文本或受控公证日志。 | 脱敏或聚合的受控资料、核验授权、接收及核对记录 |
 | dq_resources | 物理交换与缺口 | 记录各交换的数量、单位、时间、地点、供应方覆盖和数据连接。保留有依据的未发生记录，区分缺失资料和观测为零。历史资料支持边界定义，未提供前景作业用量。 | 计量表、行程表、领料与供应记录、废物处理凭证及缺口登记 |

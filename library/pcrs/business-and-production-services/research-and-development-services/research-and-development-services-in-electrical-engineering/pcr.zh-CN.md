@@ -281,7 +281,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_energy | lab_grid_electricity, analysis_grid_electricity, lab_grid_export | 按阶段、接口及方向分别汇总适用的直接读数及另有依据且无重叠的分配量或按工作负载推算的用量。各电量和乘以 3.6 MJ/kWh。核对设施总量，外送电量不作抵减。 | cp_lab_electricity; cp_analysis_electricity; cp_trial | 各交换每参考流的 MJ | nist-si-energy; ghgp-product-standard-2011 |
 | calc_assets | pv_inverter, ac_grid_simulator, dc_pv_simulator | 专用设备采用有记录的可归属件数。对可复用的设备，将符合范围的项目使用时数除以同口径且有依据的全寿命使用时数。若时数不适用，分子和分母须采用同一有依据的因果物理度量。将所得份额用于该设备的生产清单。剔除重复的已组装部件后，按资产类型汇总同口径份额。 | cp_asset; cp_trial; cp_disposition | 每参考流的可归属设备当量件数 | ghgp-product-standard-2011 |
@@ -289,7 +289,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_trial_integrity | 研究工作及交付 | 确立原有技术不确定性及五项研发判据。保留实测电压及无功功率响应、情景及版本元数据、校准、重复及失败运行、无效数据和解释局限。披露未测的条件。 | 委托、研究方案、运行日志及曲线、验收及版本记录 |
 | dq_resource_closure | 资源清单 | 对同一场址、接口、方向和时段边界的原始读数进行对账。追踪供方重叠、共用负荷、资产寿命和最终去向。记录估算和覆盖局限，并分析重大分配的敏感性。重大未知项待证据补足后闭合。 | 电表、预约、供方、资产、转移及处理记录 |

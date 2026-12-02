@@ -230,7 +230,7 @@ CPC 3.0 子类 82223 包括在线薪资处理以及薪资台账和相关文件�
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | interval_share | 共享资源池 | 按场址和时段划分。对每一资源池，将扣除直接归属后的实测总量乘以批次有证据的分配驱动量与所有受益方可比驱动总量的比值，再与该批次直接归属量相加。保留各池、地区、供给渠道与分子单位的区分。 | cp_run; cp_office; cp_host; cp_supplier; cp_assets | 各交换每参考流归属的清单量 | ghg-product-standard-2011; gsf-sci-1-1-0 |
 | office_energy | office_electricity | 对办公室电表运用 interval_share，将归属的 kWh 乘以 3.6 MJ/kWh。 | cp_run; cp_office | 每参考流的 MJ | ghg-product-standard-2011 |
@@ -241,7 +241,7 @@ CPC 3.0 子类 82223 包括在线薪资处理以及薪资台账和相关文件�
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_acceptance | accepted_run | 核实一套完整的已验收成果，包括雇主签核和交付凭证。在获授权的访问环境下保留审计关联，下游清单只含汇总数量、覆盖范围、时间戳或可复核的引用，不含员工标识、工资、扣款、凭据或工资单。 | cp_run |
 | dq_pool_trace | 共享资源 | 将已分配、其他受益方和未分配的用量与实际电表或供应商资源池核对，记录分配依据和余量。共享份额重要时，以合理的其他依据进行敏感性检验。分别报告实测层和估算层及其不确定性。 | cp_office; cp_host; cp_supplier; cp_assets |
@@ -270,7 +270,7 @@ CPC 3.0 子类 82223 包括在线薪资处理以及薪资台账和相关文件�
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3-payroll-2026 | official_guidance | 联合国统计司，CPC 3.0 解释性说明，2026 年 10 月，CPC3 表第 3657–3658、3676、3866 行；https://unsdsna.azure-api.net/files/pages/cpc/CPC_Ver3_Exp_Notes_2026-10-23_for_Website.xlsx | 独立薪资处理和文件服务、其他更广功能，以及与簿记、打包管理和长期人员供应的区分 |
 | unsd-cpc3-payroll-2025 | official_guidance | 联合国统计司，CPC 3.0 解释性说明，2025 年 6 月 30 日，第 412 页；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=412 | 核实 82223 的纳入与排除项，为同一分类的早期发行版本 |

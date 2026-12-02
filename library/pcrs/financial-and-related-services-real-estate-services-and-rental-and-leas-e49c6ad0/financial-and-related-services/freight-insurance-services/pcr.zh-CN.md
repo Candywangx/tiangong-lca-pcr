@@ -238,14 +238,14 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `normalize_interval` | 所有清单行 | 汇总各服务阶段包括关联跟进中可归属于唯一实际保障期的计量或交付量。可归属总量除以一个已核实的保障期。仅对可证明等效的保障期，才将该组经核对的可归属总量除以其已核实且互异的实际保障期数，期数须为正。期数为空或未经核实则不计算单位保障期结果。 | cp_policy_interval; cp_bind_power; cp_admin_power; cp_claims_power; cp_office_paper; cp_claim_linkage; cp_survey_delivery; cp_other_resources | 每参考流的各项交换量 | `jrc-ilcd-detailed-guidance-2010` |
 | `apportion_shared_resource` | 重要共享资源 | 用实测共享资源总量乘以符合条件的保障期实测驱动量占相应全池驱动量总和的比例。核查分母为正，并核对已分派份额加有记录的剩余量等于实测总量，再按参考流归一化。 | 实测总量；适用保障期驱动量；全池驱动量；分配记录 | 以实测单位表示的可归属交换量 | `jrc-ilcd-detailed-guidance-2010` |
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_effective_cover` | freight_cover_interval | 核实保险人、托运人保险利益、实际保障期及有资料支持的境内公路货运风险暴露。保留可连接保单、货运和赔案证据的隐私保护关联键。追溯批单和任何提前终止。 | cp_policy_interval；保单及合格货运记录 |
 | `quality_complete_inventory` | 服务资源记录 | 筛查各阶段和供应方的重要交换。核实各匹配的原生流、属性、单位和上游边界。依实际记录或适用于研究的有依据区间定量，报告未解决的身份、数量或访问缺口。该公开案例未提供保险人的实体资源量。 | 原始记录、匹配的流身份、供应方清单及覆盖核对 |

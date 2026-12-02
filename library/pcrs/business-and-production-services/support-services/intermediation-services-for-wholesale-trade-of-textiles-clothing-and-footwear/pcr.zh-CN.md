@@ -310,7 +310,7 @@ Paris Fashion Shops（PFS）刊载 E&F 卖方的买家评论，仅向已下单�
 
 ### 计算规则
 
-| rule_id | 适用对象 | 规则 | Inputs | Output | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | seller_reconciliation | settled_order | 按有版本的 SKU 核对验收及最终保留数量。核对最终卖方发票、贷项记录和在实际有据的费用及其他加扣款后支付的净额。追溯批量付款中各订单的份额，计数前解决未说明差异。仅当全部关闭条件满足时每个唯一键计一次。 | cp_order | 每参考流的 item | pfs-terms; pfs-commission; pfs-settlement |
 | asset_pool | laptop_share; server_share; retired_laptop | 用有据的配置质量或实际废弃质量乘以相应使用寿命资源池的归属份额。核对互不重叠的使用份额总和不超过一，并披露剩余或未来使用。 | cp_assets; cp_waste; cp_tasks | 每参考流的 kg | gsf-sci-1-1-0; ghg-product-standard-2011 |
@@ -351,7 +351,7 @@ Paris Fashion Shops（PFS）刊载 E&F 卖方的买家评论，仅向已下单�
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3-85513 | official_guidance | 联合国统计司，CPC 3.0 解释说明，2025 年 6 月 30 日，第 450 页第 85 类、第 855 组、第 8551 类和第 85513 子类，相邻第 8552 类见第 451 页；https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=450 | 批发中介、商品范围及其与零售中介的区分；该子类仅列名称，未给出更细纳入项 |
 | pfs-ef-buyers | literature | Paris Fashion Shops，ROBE PULL 页面 E&F 卖方评价区，评价资格及 2026 年 8 月 17 日、10 月 22 日、11 月 6 日评论；https://parisfashionshops.com/fr/femme/produit/ef-robe-pull_6af36a48e2c0d?color=ECRU | 批发渠道的实际成衣采购、到货及同单发货短缺实例。所据卖方层级陈述未披露所展示 SKU、约定费用、物流方式或非公开验收凭证 |

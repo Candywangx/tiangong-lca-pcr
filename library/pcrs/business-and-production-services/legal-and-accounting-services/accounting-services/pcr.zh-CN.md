@@ -239,7 +239,7 @@ Nisus Payroll Pty Ltd 的交易附件载有 Verus Advisory Pty Ltd 为截至 202
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `attribute_electricity` | office_electricity | 核对上下级计量后汇总直接实测 kWh 与单独归属的剩余 kWh。实测功率（瓦）乘运行小时数，再除以 1000，得到 kWh。各剩余资源池的净 kWh 乘委托用量与同一因果驱动量和期间对应的总用量之比。 | cp_electricity | 每参考流可归属电量（kWh） | `ghgp-product-standard` |
 | `attribute_devices` | laptop_share | 按委托用量除以有据寿命期用量分配每项设备的生产，或将已核对的期间生产份额乘对应的期间委托用量占比。核对同一寿命或期间设备分摊。 | cp_device | 每参考流可归属物品份额 | `ghgp-product-standard` |
@@ -250,7 +250,7 @@ Nisus Payroll Pty Ltd 的交易附件载有 Verus Advisory Pty Ltd 为截至 202
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_eligibility` | completed_compilation | 核实实际授权、财务报表所涵盖的私营主体及适用的年度期间、已签报告和报表版本、客户责任书面确认及有日期的验收。以实际委托记录核实有独立凭据的费用范围。单凭公开副本或账单不足以证明所有条件。 | cp_engagement、带日期的委托协议及费用范围、对应工作底稿、已签报告及验收记录 |
 | `quality_resource_coverage` | 所有清单行 | 对各重大清单行记录技术、地域、实际工作时段、范围、直接使用量和匹配的驱动量。核查远程工作、共享托管和持续归档覆盖的重叠及遗漏。区分有据证实未发生和缺少重要数量，披露数据集或证据缺口。 | cp_electricity、cp_device、cp_compute、cp_storage、cp_printing、cp_travel、cp_shredding |

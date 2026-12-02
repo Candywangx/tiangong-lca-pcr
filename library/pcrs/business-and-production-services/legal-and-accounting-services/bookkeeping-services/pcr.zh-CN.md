@@ -190,7 +190,7 @@ status: candidate
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `electricity_attribution` | work_electricity | 对纳入的各区间直接计量活动电量和分配的共享电量求和。共享电量等于剩余表计 kWh 乘以本次月结的驱动量再除以同一资源、场所和区间的驱动总量。对实测设备负荷积分时，kWh 等于功率瓦数乘以运行小时再除以 1000，并与覆盖该设备的表计核对。 | cp_electricity、工时记录、表计层级 | 每声明的参考流的归属电量 kWh | `itu-ict-lca-2024` `ghgp-product-standard` |
 | `asset_attribution` | laptop_share | 记录的任务使用时间除以有证据的寿命总使用时间。若采用有证据的区间份额，将区间份额乘以同设备同区间的月结使用时间除以总使用时间。按匹配的设备制造清单合计各份额，每台设备不超过一份完整寿命份额。 | cp_asset、寿命或区间记录 | 每声明的参考流的笔记本电脑制造归属份额，单位为件 | `itu-ict-lca-2024` `ghgp-product-standard` |
@@ -199,7 +199,7 @@ status: candidate
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_completion` | accepted_month_end_close | 保留从原始凭证和授权调整到实际验收交付成果的关联。按照约定标准，以有证据的时间性差异或获批调整说明对账差异。记录实际异常、处置结果和返工，或从记录证实其未发生。 | cp_close、签署或以其他方式记录的验收、银行对账单与账簿的核对链 |
 | `quality_comparability` | accepted_month_end_close | 仅比较账户和期间覆盖、入账与对账范围、工作量与复杂度、起始数据状况、验收标准及基础设施覆盖相当的月结。报告实际数量、异常处理工作量及局限。 | cp_close、范围与作业记录、供应商覆盖证据 |
@@ -227,7 +227,7 @@ status: candidate
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3-bookkeeping | official_guidance | 联合国统计司《中央产品分类》第 3.0 版解释性说明，2025 年 6 月 30 日，第 412 页，小类 82210、82221、82222 和 82223。https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=412 | 经营交易分类与记录的分类依据，以及与审计、财务报表编制、纳税申报相关记账和薪资服务的区分。未提供环境清单数值。 |
 | intuit-monthly-bookkeeping | handbook | Intuit QuickBooks《了解 Intuit Experts 记账服务》，全流程记账及客户职责两节。https://quickbooks.intuit.com/learn-support/en-us/help-article/new-subscriptions/learn-quickbooks-live-bookkeeping-service/L5lZiwlRS_US_en_US | 经常性电子记账的实际供应商工作流程、客户供给记录以及与历史清理、付款、税务、薪资的界限。为一家供应商实例。 |

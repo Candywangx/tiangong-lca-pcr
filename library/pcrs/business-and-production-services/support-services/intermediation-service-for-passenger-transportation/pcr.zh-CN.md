@@ -209,7 +209,7 @@ CPC 3.0 85610 涵盖不同客运方式和渠道的中介与预订业务，本 PC
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | count_orders | issued_booking | 核对签发、报酬和最终状态后，对不同的合格原订单计数。执行 reconcile_output_state 并记录批组及结案截止点。 | cp_orders | 合格计数 N | trainline-pdf-ticket, trainline-receipts, nrcot-2026-july |
 | calc_power | office_electricity | 汇总直接归属和按物理依据分配给批组工作的一切办公 kWh，再除以 N。 | cp_office_power, cp_work, N | 每笔已签发订票的 kWh | ghg-product-standard |
@@ -220,7 +220,7 @@ CPC 3.0 85610 涵盖不同客运方式和渠道的中介与预订业务，本 PC
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_join | 范围及产出 | 保留零售商供应一笔已签发的 PDF 预订、独立铁路运营商承运以及订票费或佣金已取得并完成对账的匹配证据。公开材料只用去标识化且无法兑换或使用的记录。 | 订票及签发元数据、条款、脱敏结算与事件记录 |
 | dq_cutoff | 订单和期间 | 按首次合格签发划分批组，并根据有记录的处理和对账周期设定观察截止点。跟踪跨期工作，披露未结案件和后续调整，与已确认订单区分。 | 批组日志、签发和调整键、截止点依据和结案状态 |

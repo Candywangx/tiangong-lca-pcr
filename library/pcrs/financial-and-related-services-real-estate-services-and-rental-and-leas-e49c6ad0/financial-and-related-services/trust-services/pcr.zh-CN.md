@@ -302,7 +302,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | normalize_service | 所有清单行 | 对每项资源合计已结案的可比完整期间分组中的专用和归属用量。将已结案但未成功的完整信托财年的有记录作业计入资源总量。除以去重后已完成并符合条件的信托财年正计数，记录一件参考流。针对单一信托财年，使用其自身的可归属资源和有证据的完成状态。已完成产出为零时，只报告活动和状态，不计算单位结果。 | cp_close 及相关协议中的已归属交换 | 各交换单位每参考流 | ec-pef-2021, pvl-trust-agreement-2011 |
 | distribute_pool | office_electricity, datacentre_electricity, office_computer, hosted_compute, hosted_storage, data_transmission, statutory_audit, copy_paper, letter_delivery, waste_copy_paper | 按场址、供应商和时段，从总量中扣除已含的单独计量专用活动。用剩余数量乘以该信托财年驱动量占全部使用者相同驱动量的份额，再将可归属专用量加回一次。与原资源总量核对。驱动量总计缺失或为零且无未使用的证据时，共用量仍未解决。 | 实测共用总量、专用量及所有使用者的驱动量记录 | 归一化前的可归属活动量 | ec-pef-2021, itu-l1410-2024 |
@@ -312,7 +312,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | effective_scope | 委任和服务产出 | 证明全期有效委任、角色及账户连续性、实际决定以及必要结账与报告操作。分别核验例外和实际期间。 | 去标识委托、期间及证据台账 |
 | measured_resources | 办公、供应商及 ICT | 优先采用可归属的场址或供应商原始记录。从功能、地点、时段及技术说明替代数据依据。披露缺乏证据的重要数量、流身份缺口、覆盖重叠，以及对分配选择、留存或设备寿命的敏感性。 | 电表及负载台账、单元过程范围、数据缺失登记和敏感性分析 |

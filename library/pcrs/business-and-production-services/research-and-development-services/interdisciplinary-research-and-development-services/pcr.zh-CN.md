@@ -319,7 +319,7 @@ sync_with: pcr.en-US.md
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calculate_inventory | 所有清单行 | 对每个物理量，将互不重叠的各资源记录乘以有证据的研究归属份额，并在已验收的研究范围内汇总各部分。保留未取整的分子合计，纳入可归属的失败和重复尝试。本单元过程的分母是由委托方记录确定的一套验收成果包。 | cp_acceptance, cp_field_power, cp_travel, cp_consumables, cp_waste, cp_compute, cp_cloud, cp_field_equipment, cp_analysis_equipment | 每参考流的可归属交换量 | ghgp-product-standard-2011 |
 | calculate_shared | 现场和分析的共用资源 | 研究归属份额等于本研究的物理驱动量除以相同资源池、时段和设备或地点的物理驱动总量。专用资源采用直接计量数量。对每项共用资源核对本研究、其他用途及未分配份额之和等于一，且每份均在零与一之间。上级表计覆盖子表时只扣除该子表一次。 | cp_field_power, cp_travel, cp_consumables, cp_compute, cp_cloud, cp_field_equipment, cp_analysis_equipment | 按研究和资源池满足守恒的数量 | ghgp-product-standard-2011 |
@@ -327,7 +327,7 @@ sync_with: pcr.en-US.md
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | quality_coverage | 现场与分析证据 | 披露时间窗口、场地覆盖、实际样本与缺失情况、时区及匹配规则、气象站的空间偏移、模型假设、实测和模拟数据的区别以及样本人群限制。记录匹配排除项并保留匿名化核验证据。 | 现场和分析记录、知情同意程序及模型质控 |
 | quality_inventory | 现场与分析清单 | 优先使用直接计量、活动日志及供应方一手记录的数量和日期。对重大共用资源和替代数据，报告中心值以及证据支持的高低活动量或分配情景及假设，按适用情况采用有证据的活动量下界，并从同一表计总量、行程范围、供应方用量时段或发出库存确定上界。若边界涵盖整个共用活动而非仅本研究，须披露。逐一对照总量及相容系统范围核对各情景。无法确定重大缺失数量或份额的上下界时，标记清单完整性尚未解决。禁止用通用研究数量范围填补，缺测也不得直接填零。 | 原始记录、观测时段、计量及路线精度、供应方范围、基于证据的情景边界与已核对余量 |
@@ -356,7 +356,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| source_id | type | reference | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3-rd-2025 | official_guidance | [联合国统计司 CPC 3.0 解释说明，2025 年 6 月 30 日](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=410)，第 404、408–410 页 | 第 8 部类及第 81 大类背景；813、8130 和 81300 的学科整合要求；与专业领域研发服务及原件的相邻类别区别。 |
 | oecd-frascati-2015 | official_guidance | [OECD 弗拉斯卡蒂手册 2015](https://doi.org/10.1787/9789264239012-en)，第 2 章 §§2.2–2.4、2.7–2.8 | 研发判定条件、成果的记录与可迁移性及与常规相关工作的界限。 |

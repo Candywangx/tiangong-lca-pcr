@@ -515,7 +515,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | release_evidence | 研究成果包 | 将协议、证据范围、版本、实际执行场址与研究接收方关联至有日期的首次验收。列明已证实的准则并记录可验收的负面或无定论结果。 | cp_acceptance |
 | comparable_specimens | 材料比较 | 报告物料路线、目标及实测组成、实际设备和方法、批次配对和试样时间顺序、校准和调节、变异性与排除的重复试验。保留研究样件的局限，区分实际执行与项目计划。 | cp_fiber; cp_specimen; cp_tests; cp_prototype |

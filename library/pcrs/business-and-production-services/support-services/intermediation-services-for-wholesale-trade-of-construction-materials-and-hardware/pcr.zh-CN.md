@@ -80,7 +80,7 @@ CPC 3.0 将子类 85516 归入批发中介服务类 8551。零售中介归入 85
 
 ### 过程图
 
-| process_id | 过程名称 | 纳入方式 | 纳入条件 | 角色 | 定量参考 |
+| process_id | 过程名称 | inclusion | 纳入条件 | role | 定量参考 |
 | --- | --- | --- | --- | --- | --- |
 | qualify | 核验账户及现场物料批次 | required | 纳入可归属的注册、资格核验和挂牌工作 | supporting | 每参考流 |
 | match | 核对报价与卖方接受 | required | 保留被拒、过期、取消和修订的尝试及其结果 | foreground | 每参考流 |
@@ -239,7 +239,7 @@ CPC 3.0 将子类 85516 归入批发中介服务类 8551。零售中介归入 85
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | shared_quantity | 共享清单 | 对每一计量资源池和对应时段，以直接归属后的剩余总量乘以合格队列有证据的物理驱动量占所有受益方驱动量的比例。直接归属量仅加一次，并分别跟踪空闲及缺乏归属证据的剩余负荷。按供给接口、地区和单位分别保留交换量。 | cp_order; cp_office; cp_host; cp_supplier; cp_asset; cp_visit | 按交换和队列归属的原始单位量 | ghg-product-standard-2011; gsf-sci-1-1-0 |
 | energy_conversion | office_electricity; hosting_electricity | 按 3.6 MJ/kWh 转换可归属的电量。符合 cp_host 时，在转换前对 ICT 用电仅应用一次同一场所、同一时期实测的设施能耗与 ICT 能耗之比。 | cp_office; cp_host | 按订单归一化后每参考流的 MJ | gsf-sci-1-1-0 |
@@ -248,7 +248,7 @@ CPC 3.0 将子类 85516 归入批发中介服务类 8551。零售中介归入 85
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_eligible_order | accepted_order | 独立于账户注册核验企业身份和转售用途。对账最终批次及验收链，数据集中不公开个人信息、合同或财务记录。 | cp_order |
 | dq_cohort | 可比订单 | 披露已验收及失败案例数、未结案例及其处理、批次大小和状态分布、现场及 ICT 边界和已知选择效应。报告实质性活动遗漏与不确定性。 | cp_order; cp_office; cp_host; cp_supplier; cp_asset; cp_visit |

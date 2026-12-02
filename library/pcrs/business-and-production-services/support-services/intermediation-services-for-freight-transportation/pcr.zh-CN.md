@@ -180,7 +180,7 @@ CPC 3.0 85630 涵盖多种渠道和运输方式的有偿货运中介服务。本
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | count_orders | confirmed_brokerage | 核对状态后统计不同的合格已接受订单键。仅按 allocate_completion 纳入已披露且在接受后取消的已完成经纪安排。 | cp_orders | 合格已接受安排数量 N | montway-customer-terms, usdot-broker-records |
 | calc_power | office_electricity | 汇总订单组内直接归属及核对后分配的 kWh，含合格未完成工作的用量，并除以 N。 | cp_power, cp_work, cp_orders, N | 每项已接受安排的用电量，单位 kWh | ec-pef-2021 |
@@ -189,7 +189,7 @@ CPC 3.0 85630 涵盖多种渠道和运输方式的有偿货运中介服务。本
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_order_join | 服务边界 | 关联订单、已匹配承运人、接受和通知以及经纪报酬与承运收费。记录拆分、贷项、替换和取消状态。发布清单不得包含个人信息。 | 关联并脱敏的合同、事件和台账记录 |
 | dq_resource_match | 前景活动 | 采用与计数订单匹配的期间、场址及工作负载。记录跨订单组时间边界的工作处理、分配覆盖、代理数据不确定性及共用待机和未完成工作处理的敏感性。 | 账单、计量或用量日志、工作记录和对账 |
