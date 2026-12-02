@@ -54,7 +54,7 @@ Declare the qualifiers in dataset metadata, process notes, reference flow commen
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | First accepted truss release | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use a calibrated factory scale and matched gross and tare readings, or a traceable direct net reading. Include the retained joints and shop primer of the accepted article. Remove slings, fixtures, transport frames, dunnage and separately recorded packaging. A nominal or invoiced mass can serve only as a cross-check. |
 | `same_release_cohort` | Eligible service and all exchanges | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Sum the net readings of uniquely identified first accepted trusses. Match the numerator to their attributable work, including recorded qualifying rework and rejects. Divide each attributed exchange total by the same positive cohort kg. |
-| `electricity_unit` | Metered electricity | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Keep the source readings and meter boundary in kWh and convert as 1 kWh = 3.6 MJ. Report power and time only as separately justified allocation evidence. |
+| `electricity_unit` | Metered electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Keep the source readings and meter boundary in kWh and convert as 1 kWh = 3.6 MJ. Report power and time only as separately justified allocation evidence. |
 | `consumable_identity_basis` | Joining and priming consumables | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile stock issued and returned on the stated as-supplied basis. For volumetric gas or primer records state the actual composition or supplier product, measured conditions and evidenced conversion before comparing with mass records. Keep retained primer solids, spent material and any measured release distinct. |
 
 ## 5. System Boundary
@@ -128,7 +128,7 @@ Use this row when measured supply matches the verified low-voltage end-use flow.
 
 - Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ / `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Attributed meter kWh converted to MJ for the matched cohort, with local submeter coverage and any residual shared share disclosed.
+- Amount rule: Attributed meter kWh converted to MJ for the matched cohort, with local submeter coverage and any residual shared share disclosed. Carry the converted MJ amount into native reference property slot 0 (Net calorific value) at 1 MJ per 1 MJ of metered delivery only after verifying that the target exchange or its adapter preserves the MJ amount at the same end-use boundary. Record the property and unit mapping with the dataset. Leave the exchange link unresolved if this mapping cannot be verified.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
