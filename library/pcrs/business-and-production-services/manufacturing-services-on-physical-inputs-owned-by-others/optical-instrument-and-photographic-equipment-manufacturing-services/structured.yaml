@@ -90,9 +90,9 @@ measurement_rules:
     applies_to: "grid_power"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "kWh or MJ"
-    rule: "Keep source energy units and time boundaries. Convert measured kWh to MJ only when needed using 1 kWh = 3.6 MJ."
+    rule: "Keep the original units and time boundaries for measured electricity. Convert measured kWh to MJ only when needed using 1 kWh = 3.6 MJ."
   - id: water_basis
     applies_to: "tap_water and wastewater_transfer"
     required_property_ref:
@@ -135,7 +135,7 @@ process_inventory:
           name: "Purchased grid electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Use the measured or defensibly attributed electricity for the job and its shop auxiliaries. Reconcile overlapping meters and allocate shared support across all served jobs."
+          description: "Use the measured or defensibly attributed electricity for the job and its shop auxiliaries. Reconcile overlapping meters and allocate shared support across all served jobs. Before binding a native exchange, confirm the site supply and verify that the native property and supported unit represent the attributed electrical amount. Preserve the native property identity."
           amount:
             expression: "Attributable cohort amount for the exchange divided by Q."
             value_mode: "calculated_value"
@@ -589,18 +589,18 @@ data_sources:
     used_for: "Unit-process boundaries, subdivision, allocation and quality of inventory evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:99e2197bf31b1f7644d60a2b3f43d77706c3b60a3d0e3aa2cffa321b8ecec6d3"
+  source_sha256: "sha256:38eef96c537ad3fefa986b64a85eb6b453df94d35863a98f3dad103cb0a49c01"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7779"
+    - unit_id: "normative_7803"
       family: "system_boundary"
       span:
         start:
-          offset: 7779
+          offset: 7803
           line: 63
           column: 1
         end:
-          offset: 11093
+          offset: 11117
           line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable new uncoated BOROFLOAT 33 blank owned by the customer and received unfinished at the declared workshop. The executed order specifies the separate job and fee. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Fee service for first completion of a classified optical element. The physical window is a customer property return. |\n| recursive_input_rule | Record actual material custody at intake. Keep internal staging, return loops, recirculated liquid and in-scope corrections inside the job. Carry opening work and its attributable prior burdens once via a linked work-in-progress ledger. |\n| upstream_dataset_requirement | In the owner's completed component model, link actual blank supply and inbound freight once, including attributable losses. Link shop utilities, consumed supplies and external waste treatment once at their respective boundaries. |\n| disclosure | Declare the workshop and period, fee and title evidence, blank lot and state, intended eligible application, order revision, custody keys, positive gate evidence, utility boundaries, stock carryover, recovery and actual outlets. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_order | fee, title and custody | Join the executed order, invoice or payment evidence, and material tracing for the same job. Verify customer physical title before intake and through window return, using customer stock issue or acquisition documentation and contractual title terms. A customer delivery receipt establishes transfer of custody. It cannot on its own establish ownership. Verify separately who controls any returns and residuals. | unsd-cpc3-2025 |\n| b_gate | shop_finishing | Include attributable receiving, staging, setup, fixed-workshop optical finishing, necessary in-shop cleaning and handling, acceptance inspection, corrections, gate preparation and shop utilities and controls used for the order. End at evidenced first authorized workshop handback of a complete conforming window. Exclude earlier glass making and blank preparation, independent engineering or coating orders, outbound freight beyond the gate and downstream device assembly or operation. | unsd-cpc3-2025; uqg-contract-polishing; advanced-custom-windows; jrc-ilcd-2010 |\n| b_failed | attempts and stock | Trace the first successful handback to the blank and retain all job-attributable failed attempts and rework leading to it. Record open work, holds, terminal rejects and returns with their separate states. Carry outstanding work and its burdens to the actual disposition without counting it in Q. | advanced-borofloat-windows; jrc-ilcd-2010 |\n| b_outlets | water, residuals and emissions | Record in-shop circulation and capture, storage, external transfers and direct releases as distinct pathways. Identify receiver, outlet and actual destination. Quantify each confirmed direct environmental release as a separate elementary exchange by substance and receiving compartment. A sewer or offsite waste transfer links to treatment. Internal recycled liquid enters the external inventory only as separately measured new input or an actual outlet. | epa-flat-glass-1974; jrc-ilcd-2010 |\n\n"
@@ -620,11 +620,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7779
+              offset: 7803
               line: 63
               column: 1
             end:
-              offset: 7800
+              offset: 7824
               line: 63
               column: 22
           text: "## 5. System Boundary"
@@ -640,15 +640,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21279"
+    - unit_id: "normative_21499"
       family: "allocation"
       span:
         start:
-          offset: 21279
+          offset: 21499
           line: 288
           column: 1
         end:
-          offset: 23240
+          offset: 23460
           line: 297
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | shop_finishing | Subdivide and use direct order records first. Trace directly identified setup, tool consumption, corrections, failed work, inspection and attributed standby to the causing jobs. Include a terminal reject's burdens in a positive cohort where the linked order history establishes causation. Segregate zero-delivery independent jobs and disclose their quantities and treatment. Assign them no per-item dataset. | jrc-ilcd-2010 |\n| a_shared | meters, auxiliary equipment and common supplies | Identify all jobs served within each shared interval. Use contemporaneous measured job loads or a justified physical driver, such as matched logged operating time with observed representative demand for electricity. Reconcile the full interval across directly traced, allocated, idle and unresolved quantities. Use the same documented process for shared materials based on measured stock and withdrawals. The fee and billed count establish the commercial order only. | jrc-ilcd-2010 |\n| a_custody | owner glass and fee service | Retain physical transfers of glass independently from the service output, and keep them trace-linked. Separately account for workshop-purchased inputs, attributable loss and linked customer blank supply. The owner's combined model carries the blank's upstream burden and the service burden once. | unsd-cpc3-2025; jrc-ilcd-2010 |\n| a_outlets | solid and liquid residuals | Follow the recorded owner, state, destination and actual intended use. Link external treatment for waste, including waste delivered to a potential recovery operator. A recovery shipment alone does not show useful output or substitution. Treat any documented multifunctionality under the applicable study allocation hierarchy, with use and displaced function evidenced before any credit. | epa-flat-glass-1974; jrc-ilcd-2010 |\n\n"
@@ -668,11 +668,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21279
+              offset: 21499
               line: 288
               column: 1
             end:
-              offset: 21319
+              offset: 21539
               line: 288
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -688,15 +688,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31947"
+    - unit_id: "normative_32167"
       family: "validation"
       span:
         start:
-          offset: 31947
+          offset: 32167
           line: 327
           column: 1
         end:
-          offset: 33780
+          offset: 34000
           line: 337
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | order and article | Require an executed distinct-fee job, prior and retained customer title, clear civilian inspection use and first completion into the specified uncoated optical element. Reject evidence that only describes supplier-owned goods, ordinary glass finishing, an excluded job or an already complete or coated article. | unsd-cpc3-2025; unsd-cpc3-48311; advanced-custom-windows |\n| v_denom | finishing_service | Verify the linked output is 1 item per delivered service. Require positive Q before normalization, match count to affirmative inspection and first authorized workshop handback, and reconcile other piece dispositions without duplicates. | advanced-borofloat-windows; jrc-ilcd-2010 |\n| v_evidence | foreground quantities | Reconcile interval, cohort, units and measurement coverage for electricity, inputs and outputs, including auxiliary loads, carryover, rejects and corrections. Require supported drivers and glass basis. Flag unresolved material quantities or unmatched causal burdens. | epa-flat-glass-1974; jrc-ilcd-2010 |\n| v_outlet | actual destinations | Require a documented pathway, quantities and compatible units. Verify transfer treatment links and receiving compartments for direct environmental releases. An unsupported outlet or consequential closure difference makes the inventory incomplete. | epa-flat-glass-1974; jrc-ilcd-2010 |\n| v_reuse | native identity and comparisons | Before native package reuse verify the actual flow types, identities and compatible properties and units, including the distinct service and physical window. Compare datasets only with equivalent article state, gate, service scope, cohort and allocation and fate coverage. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
@@ -716,11 +716,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31947
+              offset: 32167
               line: 327
               column: 1
             end:
-              offset: 31969
+              offset: 32189
               line: 327
               column: 23
           text: "## 9. Validation Rules"
@@ -740,219 +740,219 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_order"
       identity_kind: "explicit"
-      unit_id: "normative_7779"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 9111
+          offset: 9135
           line: 78
           column: 1
         end:
-          offset: 9577
+          offset: 9601
           line: 78
           column: 467
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7779"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 9578
+          offset: 9602
           line: 79
           column: 1
         end:
-          offset: 10174
+          offset: 10198
           line: 79
           column: 597
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_failed"
       identity_kind: "explicit"
-      unit_id: "normative_7779"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 10175
+          offset: 10199
           line: 80
           column: 1
         end:
-          offset: 10550
+          offset: 10574
           line: 80
           column: 376
     - pointer: "/system_boundary/rules/3"
       rule_id: "b_outlets"
       identity_kind: "explicit"
-      unit_id: "normative_7779"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 10551
+          offset: 10575
           line: 81
           column: 1
         end:
-          offset: 11091
+          offset: 11115
           line: 81
           column: 541
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_21279"
+      unit_id: "normative_21499"
       source_span:
         start:
-          offset: 21392
+          offset: 21612
           line: 292
           column: 1
         end:
-          offset: 21847
+          offset: 22067
           line: 292
           column: 456
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_21279"
+      unit_id: "normative_21499"
       source_span:
         start:
-          offset: 21848
+          offset: 22068
           line: 293
           column: 1
         end:
-          offset: 22395
+          offset: 22615
           line: 293
           column: 548
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_21279"
+      unit_id: "normative_21499"
       source_span:
         start:
-          offset: 22396
+          offset: 22616
           line: 294
           column: 1
         end:
-          offset: 22769
+          offset: 22989
           line: 294
           column: 374
     - pointer: "/allocation_rules/3"
       rule_id: "a_outlets"
       identity_kind: "explicit"
-      unit_id: "normative_21279"
+      unit_id: "normative_21499"
       source_span:
         start:
-          offset: 22770
+          offset: 22990
           line: 295
           column: 1
         end:
-          offset: 23238
+          offset: 23458
           line: 295
           column: 469
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_31947"
+      unit_id: "normative_32167"
       source_span:
         start:
-          offset: 32042
+          offset: 32262
           line: 331
           column: 1
         end:
-          offset: 32445
+          offset: 32665
           line: 331
           column: 404
     - pointer: "/validation_rules/1"
       rule_id: "v_denom"
       identity_kind: "explicit"
-      unit_id: "normative_31947"
+      unit_id: "normative_32167"
       source_span:
         start:
-          offset: 32446
+          offset: 32666
           line: 332
           column: 1
         end:
-          offset: 32759
+          offset: 32979
           line: 332
           column: 314
     - pointer: "/validation_rules/2"
       rule_id: "v_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_31947"
+      unit_id: "normative_32167"
       source_span:
         start:
-          offset: 32760
+          offset: 32980
           line: 333
           column: 1
         end:
-          offset: 33104
+          offset: 33324
           line: 333
           column: 345
     - pointer: "/validation_rules/3"
       rule_id: "v_outlet"
       identity_kind: "explicit"
-      unit_id: "normative_31947"
+      unit_id: "normative_32167"
       source_span:
         start:
-          offset: 33105
+          offset: 33325
           line: 334
           column: 1
         end:
-          offset: 33425
+          offset: 33645
           line: 334
           column: 321
     - pointer: "/validation_rules/4"
       rule_id: "v_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_31947"
+      unit_id: "normative_32167"
       source_span:
         start:
-          offset: 33426
+          offset: 33646
           line: 335
           column: 1
         end:
-          offset: 33778
+          offset: 33998
           line: 335
           column: 353
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7779"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 7779
+          offset: 7803
           line: 63
           column: 1
         end:
-          offset: 7800
+          offset: 7824
           line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7779"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 7828
+          offset: 7852
           line: 67
           column: 1
         end:
-          offset: 9038
+          offset: 9062
           line: 74
           column: 246
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21279"
+      unit_id: "normative_21499"
       source_span:
         start:
-          offset: 21279
+          offset: 21499
           line: 288
           column: 1
         end:
-          offset: 21319
+          offset: 21539
           line: 288
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31947"
+      unit_id: "normative_32167"
       source_span:
         start:
-          offset: 31947
+          offset: 32167
           line: 327
           column: 1
         end:
-          offset: 31969
+          offset: 32189
           line: 327
           column: 23
 projection_metadata:
@@ -962,5 +962,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:99e2197bf31b1f7644d60a2b3f43d77706c3b60a3d0e3aa2cffa321b8ecec6d3"
-  generated_content_sha256: "sha256:3a5cd2409a8a5df039bcae8a4a1b6dda9038ca0e17faded5de6c39982c88c786"
+    sha256: "sha256:38eef96c537ad3fefa986b64a85eb6b453df94d35863a98f3dad103cb0a49c01"
+  generated_content_sha256: "sha256:f223bf918af9d7fe0e155548d8ac8ab853222ce6ec102bbc6eeb24acee928f08"
