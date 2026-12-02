@@ -80,9 +80,9 @@ measurement_rules:
     applies_to: "electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "MJ"
-    rule: "Preserve raw metered kWh by meter and interval and convert attributable electricity using 1 kWh = 3.6 MJ. Reconcile the meter hierarchy before summing line and release energy."
+    rule: "Preserve raw metered kWh by meter and interval and convert attributable electricity using 1 kWh = 3.6 MJ. Reconcile the meter hierarchy before summing line and release energy. For fabrication_electricity and acceptance_electricity, keep the metered electrical energy in the foreground records. Before binding a native exchange, verify the actual supply and confirm that the native flow property and unit represent the measured quantity directly or through a documented and verified mapping. Retain the native property identity."
   - id: component_basis
     applies_to: "physical material movements"
     required_property_ref:
@@ -608,18 +608,18 @@ data_sources:
     used_for: "Inventory accounting, multifunctionality, subdivision and relevant physical allocation. The PCR specifies site calculations."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1a984fb19313160489e7c1b0f98ab82166c56d6d0f485dfe91d162623e092640"
+  source_sha256: "sha256:da2b9c692057ef2f14f3866a1e1230cd4f5d57e8dc17470d3ccef0fae79488ea"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7937"
+    - unit_id: "normative_8293"
       family: "system_boundary"
       span:
         start:
-          offset: 7937
+          offset: 8293
           line: 59
           column: 1
         end:
-          offset: 11580
+          offset: 11936
           line: 78
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The fabricator first takes documented custody at the plant of customer-owned steel and free-issued major components allocated to an eligible work order. Declare the received form, constituent material identifiers where available, lot or serial and custody terms. |\n| starting_condition_role | Customer inputs cross into the processing boundary as physical custody movements. Declare the purchaser of fabricator supplies and where their background burdens are attributed. |\n| product_classification_scope | Paid factory transformation and first accepted handover of one complete new conventional open steel freight wagon of a declared configuration. |\n| recursive_input_rule | Represent in-plant moves and rework as internal ledger movements. If a qualifying fabricator buys a separate transformation as part of the same order, link the supported upstream stage and stop the recursion at the actual received state. Require matching custody and ensure disjoint activities. |\n| upstream_dataset_requirement | Link provider-purchased materials, utilities and treatment to compatible background datasets. Track principal customer material quantities and inherited burdens in the customer wagon model. In a coupled model account for each provider and customer contribution once. |\n| disclosure | Declare the gate, accepted cohort and custody transfer points. Record supplier geography, measurement period, missing links, justified allocation, relevant observed composition and fates, and which inventory or model carries each inherited burden. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| establish_gate | order and boundary | Start at recorded physical custody receipt. Include storage and handling attributable to the order, factory fabrication, assembly, actual finishing, site testing and recorded signoff needed for acceptance, attributed cleaning and residual handling or treatment. End production at the first documented accepted handover at the agreed plant point. If acceptance and physical collection occur on separate dates, tie both records to the same wagon and account for attributable holding through the declared handover. Escalate a contract where first acceptance can only occur after external freight or commissioning. | `unsd-cpc-3-0-2025`, `lok-sabha-wagon-procurement-1995` |\n| own_and_trace | principal feed and completed wagon | Verify the title clauses, custody receipts and first acceptance/handover against the same order and configuration. Keep the fabrication fee traceable alongside the customer's steel, major assemblies, completed wagon and unused stock return records. If the service graph cannot retain an unburdened physical custody transfer consistently with the study model, keep the transfer in a linked physical ledger and assign inherited customer material burdens once in the customer model. | `unsd-cpc-3-0-2025`, `lok-sabha-wagon-orders-1993`, `ec-pef-2021` |\n| actual_inputs_and_fates | plant supplies, releases and residuals | Identify every actual material and utility separately by grade, formulation, supply point and relevant treatment or transport destination. Include attributable energy and consumables for fabrication, finishing, in-plant handling and tests. Identify any measured or calculated site release by medium and substance. Record returns, internal reuse and waste routes distinctly, attach the burdens of contracted treatment once, and disclose gaps as gaps. | `titagarh-prospectus-2008`, `lok-sabha-wagon-procurement-1995`, `ec-pef-2021` |\n\n"
@@ -639,11 +639,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7937
+              offset: 8293
               line: 59
               column: 1
             end:
-              offset: 7958
+              offset: 8314
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -659,15 +659,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24295"
+    - unit_id: "normative_24651"
       family: "allocation"
       span:
         start:
-          offset: 24295
+          offset: 24651
           line: 314
           column: 1
         end:
-          offset: 26435
+          offset: 26791
           line: 322
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| assign_activity | shared fabrication, finishing and tests | Assign direct metered or otherwise verified activities by order and wagon. Subdivide meter boundaries before allocating shared loads. For the remainder choose actual exchange-specific drivers, such as metered machine load and recorded occupancy for fabrication or test-bay load and occupied test time for inspection. Attribute start-up and standby to the work causing them or justify how pooled idle loads are shared within the same meter interval. Compare the chosen driver with actual loads, reconcile all shares to each measured pool, and report sensitivities for material estimates. | `ec-pef-2021` |\n| assign_wip_and_failure | stock, trials, failure and rework | Preserve opening and closing WIP by job, including its prior resource use. Trace attributable repeat work, inspection and failed units to the accepted service cohort when records support causation. Allocate unavoidable group losses only across the documented homogeneous order cohort. Retain orphan quantities or canceled orders as unresolved or separate activity, with an explicit disposition. Rework and repeated signoffs create one service count at most. | `ec-pef-2021` |\n| assign_custody_and_fate | customer materials, equipment and residuals | Class the completed wagon and usable returns as custody legs. Assign each provider resource, residue transport or treatment and material upstream contribution once at its modelled boundary. Record reusable provider or customer equipment as equipment, separate from the wagon parts and fee. Attribute any equipment impacts included by the study using evidenced use and life, with a single chosen capital treatment. Keep scrap waste treatment separate from documented scrap sale. A separately marketed recovered output requires review of multifunctionality under the study method before applying the service model. Exclude avoided virgin material credits for scrap return or disposal from the service result. | `unsd-cpc-3-0-2025`, `ec-pef-2021` |\n\n"
@@ -687,11 +687,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24295
+              offset: 24651
               line: 314
               column: 1
             end:
-              offset: 24335
+              offset: 24691
               line: 314
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -707,15 +707,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36442"
+    - unit_id: "normative_36798"
       family: "validation"
       span:
         start:
-          offset: 36442
+          offset: 36798
           line: 352
           column: 1
         end:
-          offset: 38447
+          offset: 38803
           line: 361
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_applicability | order and route | Require the contract to establish retained customer ownership of principal steel and major components, customer title to completed output, and the distinct fee. Confirm newly made nonpowered open freight stock, one declared configuration and a plant gate. If title, fee or gate is ambiguous, hold applicability pending records. | `unsd-cpc-3-0-2025`, `unsd-isic4-3020`, `lok-sabha-wagon-orders-1993` |\n| verify_count | reference_product and cohort | Require one service reference of 1 item. Reproduce N from unique first accepted handovers, the accepted configuration and signer authority. Check duplicates, cancellations, testing-only records, invoice and delivery timing, and cross-period opening and closing WIP. Reject zero denominators and administrative capacity equivalents. | `lok-sabha-wagon-orders-1993`, `lok-sabha-wagon-procurement-1995` |\n| verify_reconciliation | metering, inventories and destinations | Reconcile quantities before normalization. Check assembly/component overlap, one assignment of inherited upstream burdens, traced steel and coating balances, energy normalization and pooled shares, rework and rejected wagon activities, conditional absences and distinct custody or treatment fates. Require one normalization for non-reference exchanges and report remaining differences. | `titagarh-prospectus-2008`, `ec-pef-2021` |\n| verify_interpretation | evidence and intended use | Identify checks performed, unresolved scope, transfers and unsupported native links, and report evidence coverage. Reject a claim of a complete comparable service dataset if material activities, owner assignment or residual paths remain unknown. A site acceptance record establishes the counting event for this inventory. Environmental results confer no railway safety approval or authorization to operate. | `lok-sabha-wagon-procurement-1995`, `ec-pef-2021` |\n\n"
@@ -735,11 +735,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36442
+              offset: 36798
               line: 352
               column: 1
             end:
-              offset: 36464
+              offset: 36820
               line: 352
               column: 23
           text: "## 9. Validation Rules"
@@ -759,180 +759,180 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "establish_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7937"
+      unit_id: "normative_8293"
       source_span:
         start:
-          offset: 9662
+          offset: 10018
           line: 74
           column: 1
         end:
-          offset: 10372
+          offset: 10728
           line: 74
           column: 711
     - pointer: "/system_boundary/rules/1"
       rule_id: "own_and_trace"
       identity_kind: "explicit"
-      unit_id: "normative_7937"
+      unit_id: "normative_8293"
       source_span:
         start:
-          offset: 10373
+          offset: 10729
           line: 75
           column: 1
         end:
-          offset: 10977
+          offset: 11333
           line: 75
           column: 605
     - pointer: "/system_boundary/rules/2"
       rule_id: "actual_inputs_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_7937"
+      unit_id: "normative_8293"
       source_span:
         start:
-          offset: 10978
+          offset: 11334
           line: 76
           column: 1
         end:
-          offset: 11578
+          offset: 11934
           line: 76
           column: 601
     - pointer: "/allocation_rules/0"
       rule_id: "assign_activity"
       identity_kind: "explicit"
-      unit_id: "normative_24295"
+      unit_id: "normative_24651"
       source_span:
         start:
-          offset: 24408
+          offset: 24764
           line: 318
           column: 1
         end:
-          offset: 25074
+          offset: 25430
           line: 318
           column: 667
     - pointer: "/allocation_rules/1"
       rule_id: "assign_wip_and_failure"
       identity_kind: "explicit"
-      unit_id: "normative_24295"
+      unit_id: "normative_24651"
       source_span:
         start:
-          offset: 25075
+          offset: 25431
           line: 319
           column: 1
         end:
-          offset: 25613
+          offset: 25969
           line: 319
           column: 539
     - pointer: "/allocation_rules/2"
       rule_id: "assign_custody_and_fate"
       identity_kind: "explicit"
-      unit_id: "normative_24295"
+      unit_id: "normative_24651"
       source_span:
         start:
-          offset: 25614
+          offset: 25970
           line: 320
           column: 1
         end:
-          offset: 26433
+          offset: 26789
           line: 320
           column: 820
     - pointer: "/validation_rules/0"
       rule_id: "verify_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_36442"
+      unit_id: "normative_36798"
       source_span:
         start:
-          offset: 36537
+          offset: 36893
           line: 356
           column: 1
         end:
-          offset: 36981
+          offset: 37337
           line: 356
           column: 445
     - pointer: "/validation_rules/1"
       rule_id: "verify_count"
       identity_kind: "explicit"
-      unit_id: "normative_36442"
+      unit_id: "normative_36798"
       source_span:
         start:
-          offset: 36982
+          offset: 37338
           line: 357
           column: 1
         end:
-          offset: 37431
+          offset: 37787
           line: 357
           column: 450
     - pointer: "/validation_rules/2"
       rule_id: "verify_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_36442"
+      unit_id: "normative_36798"
       source_span:
         start:
-          offset: 37432
+          offset: 37788
           line: 358
           column: 1
         end:
-          offset: 37930
+          offset: 38286
           line: 358
           column: 499
     - pointer: "/validation_rules/3"
       rule_id: "verify_interpretation"
       identity_kind: "explicit"
-      unit_id: "normative_36442"
+      unit_id: "normative_36798"
       source_span:
         start:
-          offset: 37931
+          offset: 38287
           line: 359
           column: 1
         end:
-          offset: 38445
+          offset: 38801
           line: 359
           column: 515
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7937"
+      unit_id: "normative_8293"
       source_span:
         start:
-          offset: 7937
+          offset: 8293
           line: 59
           column: 1
         end:
-          offset: 7958
+          offset: 8314
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7937"
+      unit_id: "normative_8293"
       source_span:
         start:
-          offset: 7986
+          offset: 8342
           line: 63
           column: 1
         end:
-          offset: 9589
+          offset: 9945
           line: 70
           column: 265
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24295"
+      unit_id: "normative_24651"
       source_span:
         start:
-          offset: 24295
+          offset: 24651
           line: 314
           column: 1
         end:
-          offset: 24335
+          offset: 24691
           line: 314
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36442"
+      unit_id: "normative_36798"
       source_span:
         start:
-          offset: 36442
+          offset: 36798
           line: 352
           column: 1
         end:
-          offset: 36464
+          offset: 36820
           line: 352
           column: 23
 projection_metadata:
@@ -942,5 +942,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1a984fb19313160489e7c1b0f98ab82166c56d6d0f485dfe91d162623e092640"
-  generated_content_sha256: "sha256:263792792515da2872dd9358953bda41a1a44c2240bc6edafed4cf9e8594a79a"
+    sha256: "sha256:da2b9c692057ef2f14f3866a1e1230cd4f5d57e8dc17470d3ccef0fae79488ea"
+  generated_content_sha256: "sha256:b9449b30dcf6a6b879a527646466e71704c8c994c14ed1cd1b9d80d994d9f2c1"
