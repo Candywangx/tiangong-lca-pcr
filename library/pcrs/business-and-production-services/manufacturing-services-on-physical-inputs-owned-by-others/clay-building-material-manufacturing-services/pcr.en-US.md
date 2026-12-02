@@ -54,8 +54,8 @@ Document each required qualifier in dataset metadata, process notes or the refer
 | --- | --- | --- | --- | --- |
 | reference_mass | reference_product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh the eligible cooled lot on a calibrated scale at the stated release condition. Deduct the actual tare for pallets, kiln furniture and packaging. Preserve lot counts for reconciliation. Exclude holds, rejects and destroyed samples. Nominal brick weights, invoiced counts and shipped masses cannot substitute for a net release measurement. |
 | material_condition | prepared_clay, unused_clay_return, green_reject, fired_reject, brick_custody_return, captured_dust | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Keep as-weighed net mass and condition, including representative wet-basis free moisture for wet clay, green stock and comparable rejects. Compare only like conditions or apply a documented moisture conversion. Where site water is measured in m3, retain that inventory unit and document the condition-specific density used to calculate added water mass for stock reconciliation. Keep as-released fired mass as measured and account independently for water and firing transformation in stock checks. |
-| electricity_energy | forming_electricity, kiln_electricity, release_electricity | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve raw kWh and convert once using 1 kWh = 3.6 MJ. Reconcile overlapping meters and identify consumption by source. |
-| gas_energy | kiln_natural_gas | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Where pipeline natural gas is used, retain metered volume, conditions, correction and the supplier's calorific value for the period. Multiply corrected volume by the matching calorific value and declare gross or net basis. Reconcile against supplier energy and count the carrier once. |
+| electricity_energy | forming_electricity, kiln_electricity, release_electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Quantify metered electrical energy. Preserve raw kWh and convert once using 1 kWh = 3.6 MJ. Reconcile overlapping meters and identify consumption by source. Verify the actual supply and native flow property and unit before binding a native exchange. If the native field uses Net calorific value, require a verified mapping that preserves metered electrical energy and retains the native property identity. |
+| gas_energy | kiln_natural_gas | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Where pipeline natural gas is used, quantify total consumed fuel energy. Retain metered volume, conditions, correction and the supplier's calorific value for the period. Multiply corrected volume by the calorific value at matching reference conditions. Declare whether the energy uses a gross (higher heating value) or net (lower heating value) basis. Reconcile against supplier energy on the same documented basis and count the carrier once. Before binding a native exchange, verify the flow property, unit and calorific basis. A native Net calorific value field requires the net basis. |
 
 ## 5. System Boundary
 
@@ -201,7 +201,7 @@ The exchange is the supplied pipeline fuel entering thermal operations.
 
 - Selected flow: Pipeline natural gas for drying and firing
 - Flow property / unit: Energy / MJ
-- Amount rule: Where pipeline natural gas is used, calculate consumed energy for the matched thermal equipment from metered energy or corrected volume and matched calorific value. Account for fuel supply and direct plant releases separately.
+- Amount rule: Where pipeline natural gas is used, calculate consumed energy for the matched thermal equipment from metered energy or corrected volume and matched calorific value, on the declared gross or net basis. Account for fuel supply and direct plant releases separately.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
