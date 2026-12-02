@@ -96,7 +96,7 @@ measurement_rules:
     applies_to: "Metered electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "MJ"
     rule: "Keep the source readings and meter boundary in kWh and convert as 1 kWh = 3.6 MJ. Report power and time only as separately justified allocation evidence."
   - id: consumable_identity_basis
@@ -168,7 +168,7 @@ process_inventory:
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ / 93a60a57-a3c8-11da-a746-0800200c9a66"
           description: "Use this row when measured supply matches the verified low-voltage end-use flow. Check the delivery boundary and model the actual regional supply. Other electricity supply configurations retain their own rows."
           amount:
-            expression: "Attributed meter kWh converted to MJ for the matched cohort, with local submeter coverage and any residual shared share disclosed."
+            expression: "Attributed meter kWh converted to MJ for the matched cohort, with local submeter coverage and any residual shared share disclosed. Carry the converted MJ amount into native reference property slot 0 (Net calorific value) at 1 MJ per 1 MJ of metered delivery only after verifying that the target exchange or its adapter preserves the MJ amount at the same end-use boundary. Record the property and unit mapping with the dataset. Leave the exchange link unresolved if this mapping cannot be verified."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -701,7 +701,7 @@ data_sources:
     used_for: "Qualitative evidence for fabrication inventory, utilities, ancillary supplies and scrap. Its scope differs and its industry results supply no quantity for this service."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4fd587d9bfdf8cab93d04b7354825831887ef62776e30b7d366a594f0791dda0"
+  source_sha256: "sha256:38dc114c3164362610fa36e79359d59c76e6e0be70358e5a4fbc23e13ef359b3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7352"
@@ -752,15 +752,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27694"
+    - unit_id: "normative_28062"
       family: "allocation"
       span:
         start:
-          offset: 27694
+          offset: 28062
           line: 359
           column: 1
         end:
-          offset: 30135
+          offset: 30503
           line: 368
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_assign_job` | Shop activities and shared utilities | Prefer direct job or machine meters, stock issue records and timestamped work orders. For a shared pool reconcile readings after deducting directly measured uses and assign the remainder by a measured causal driver, such as logged occupied machine time within the same operating mode. Derive a different driver for loads with different behavior. Account for all jobs drawing from the pool and separately identify uncovered and idle quantities. Report driver coverage, the sensitivity to a reasonable alternative and any unresolved share. | `aisc-structural-steel-fabrication-epd` |\n| `allocation_rework` | Rework and rejects | Retain actual burdens of attributable factory rework and terminal rejects that belong to the accepted production cohort. Preserve each retry and reject disposition, count each physical truss only once on first acceptance, and keep work in progress with its future cohort. Report wholly failed orders with no eligible mass separately, with the related burden and resulting effect on coverage. | `aisc-structural-steel-fabrication-epd`; `ds-steel-roof-truss-epd` |\n| `allocation_title_residue` | Customer stock, stock returns and discard | Physical title and custody transfers do not create a co-product or authorize economic allocation. Record reusable section and plate as segregated owner returns. Separate discarded scrap, discarded rejected articles, captured dust and primer residue, even if the owner receives them. Require actual disposition evidence and account for any charging or sale arrangement separately from mass and from the service fee. | `unsd-cpc-3-0-notes-2025`; `bhel-jagdishpur-steel-work-terms`; `aisc-structural-steel-fabrication-epd` |\n| `allocation_residual_fate` | Recycling, treatment and possible secondary output | Keep the factory inventory and externally linked treatment distinct. Record each measured waste mass, receiver, asserted route and evidence for final fate. Do not assume recovery, substitution, avoided production or zero burden from ownership, a scrap receipt or an outlet label. If a distinct secondary output is demonstrated, disclose its acceptance, handoff and accounting decision in the consuming study. | `aisc-structural-steel-fabrication-epd`; `bhel-jagdishpur-steel-work-terms` |\n\n"
@@ -780,11 +780,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27694
+              offset: 28062
               line: 359
               column: 1
             end:
-              offset: 27734
+              offset: 28102
               line: 359
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -800,15 +800,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38663"
+    - unit_id: "normative_39031"
       family: "validation"
       span:
         start:
-          offset: 38663
+          offset: 39031
           line: 400
           column: 1
         end:
-          offset: 40733
+          offset: 41101
           line: 409
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_eligibility` | Offer, ownership and release | Require the actual fabrication charge, customer principal-stock and output title, matched initial material custody and first accepted release at the fabrication gate. A seller's own-account invoice, incomplete article, custody-only tally or bundled erection line cannot substantiate this service. | `unsd-cpc-3-0-notes-2025`; `metallfors-steel-fabrication-fees`; `unsd-isic4-2511` |\n| `validation_reference` | Reference quantity and matched cohort | Require one stable first-release identifier per article, positive measured accepted net mass, unchanged drawing revision within the cohort and a traceable normalization series. Reject repeated acceptance, names or weights used as a proxy for title, gross weights, missing tare, and a zero eligible denominator. Check the service and custody rows share the same acceptance event without a second physical output. | `ds-steel-roof-truss-epd`; `aisc-structural-steel-fabrication-epd` |\n| `validation_materials_fate` | Steel balance and actual outlets | Reconcile documented steel inputs, stock, retained metal and measured outputs within justified measurement uncertainty. Require distinct owner returns, rejects, offcuts, captured residues and direct emissions. Flag any unsupported destination, unquantified release or unresolved balance and disclose resulting incompleteness. | `bhel-jagdishpur-steel-work-terms`; `aisc-structural-steel-fabrication-epd` |\n| `validation_coverage` | Native exchange mapping, data and interpretation | Review native identities against documented product, waste or elementary role, unit and actual state before exchange publication. Report observed and missing coverage, unknown causes and unsuccessful workload. No public fee, aggregate EPD value, numeric yield, gas-use or emission amount substitutes for matched site evidence. | `aisc-structural-steel-fabrication-epd`; `hustal-load-bearing-steel-epd`; `ds-steel-roof-truss-epd` |\n\n"
@@ -828,11 +828,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38663
+              offset: 39031
               line: 400
               column: 1
             end:
-              offset: 38685
+              offset: 39053
               line: 400
               column: 23
           text: "## 9. Validation Rules"
@@ -904,105 +904,105 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_assign_job"
       identity_kind: "explicit"
-      unit_id: "normative_27694"
+      unit_id: "normative_28062"
       source_span:
         start:
-          offset: 27807
+          offset: 28175
           line: 363
           column: 1
         end:
-          offset: 28455
+          offset: 28823
           line: 363
           column: 649
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_27694"
+      unit_id: "normative_28062"
       source_span:
         start:
-          offset: 28456
+          offset: 28824
           line: 364
           column: 1
         end:
-          offset: 28963
+          offset: 29331
           line: 364
           column: 508
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_title_residue"
       identity_kind: "explicit"
-      unit_id: "normative_27694"
+      unit_id: "normative_28062"
       source_span:
         start:
-          offset: 28964
+          offset: 29332
           line: 365
           column: 1
         end:
-          offset: 29560
+          offset: 29928
           line: 365
           column: 597
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_residual_fate"
       identity_kind: "explicit"
-      unit_id: "normative_27694"
+      unit_id: "normative_28062"
       source_span:
         start:
-          offset: 29561
+          offset: 29929
           line: 366
           column: 1
         end:
-          offset: 30133
+          offset: 30501
           line: 366
           column: 573
     - pointer: "/validation_rules/0"
       rule_id: "validation_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_38663"
+      unit_id: "normative_39031"
       source_span:
         start:
-          offset: 38758
+          offset: 39126
           line: 404
           column: 1
         end:
-          offset: 39200
+          offset: 39568
           line: 404
           column: 443
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference"
       identity_kind: "explicit"
-      unit_id: "normative_38663"
+      unit_id: "normative_39031"
       source_span:
         start:
-          offset: 39201
+          offset: 39569
           line: 405
           column: 1
         end:
-          offset: 39750
+          offset: 40118
           line: 405
           column: 550
     - pointer: "/validation_rules/2"
       rule_id: "validation_materials_fate"
       identity_kind: "explicit"
-      unit_id: "normative_38663"
+      unit_id: "normative_39031"
       source_span:
         start:
-          offset: 39751
+          offset: 40119
           line: 406
           column: 1
         end:
-          offset: 40223
+          offset: 40591
           line: 406
           column: 473
     - pointer: "/validation_rules/3"
       rule_id: "validation_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_38663"
+      unit_id: "normative_39031"
       source_span:
         start:
-          offset: 40224
+          offset: 40592
           line: 407
           column: 1
         end:
-          offset: 40731
+          offset: 41099
           line: 407
           column: 508
   diagnostics:
@@ -1032,26 +1032,26 @@ normative_context:
           column: 246
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27694"
+      unit_id: "normative_28062"
       source_span:
         start:
-          offset: 27694
+          offset: 28062
           line: 359
           column: 1
         end:
-          offset: 27734
+          offset: 28102
           line: 359
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38663"
+      unit_id: "normative_39031"
       source_span:
         start:
-          offset: 38663
+          offset: 39031
           line: 400
           column: 1
         end:
-          offset: 38685
+          offset: 39053
           line: 400
           column: 23
 projection_metadata:
@@ -1061,5 +1061,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4fd587d9bfdf8cab93d04b7354825831887ef62776e30b7d366a594f0791dda0"
-  generated_content_sha256: "sha256:3bd7e4a9eb422a22cb82ac841a37861263c432730dfd618569848b729c0219d0"
+    sha256: "sha256:38dc114c3164362610fa36e79359d59c76e6e0be70358e5a4fbc23e13ef359b3"
+  generated_content_sha256: "sha256:a5fe8e9aa0b77ac73a6d7c65ed54ef2fee7ff3b72f831a682b6fde8d23009ca1"
