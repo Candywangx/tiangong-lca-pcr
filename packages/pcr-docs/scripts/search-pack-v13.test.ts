@@ -46,7 +46,7 @@ test('v13 restores exact wires with disjoint score lists, zero-bit tails and 53-
 });
 test('v13 keeps literal fallback for overlapping lists, noncanonical IDs and larger record sets',async()=>{
  const unsorted=JSON.parse(wire()) as {records:unknown[]};unsorted.records.reverse();
- const f=fixture([wire(),wire(57,true),JSON.stringify(unsorted),wire(58)]),tails=coded(f).pack.numericColumns[4];
+ const f=fixture([wire(),wire(57,true),JSON.stringify(unsorted),wire(257)]),tails=coded(f).pack.numericColumns[4];
  assert.equal(typeof tails[0],'object');for(const value of tails.slice(1))assert.equal(typeof value,'string');
  assert.deepEqual(await read(f),f.wires);
 });
@@ -78,7 +78,7 @@ test('v13 preserves varied score partitions and noncontiguous numeric record ide
  let state=1729;
  const random=(max:number)=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state%max;};
  const wires:string[]=[];
- for(const count of [9,17,28,41,57]){
+ for(const count of [9,17,28,41,57,58,96,128,256]){
   const ids=Array.from({length:count},(_,i)=>100000+i*3),headers:number[]=[],postings:number[][]=[],terms:string[]=[];
   for(let i=0;i<200;i++){
    const lists=Array.from({length:9},()=>[] as number[]);
@@ -90,4 +90,39 @@ test('v13 preserves varied score partitions and noncontiguous numeric record ide
   wires.push(JSON.stringify({entries:{map:[terms,headers,postings]},columnarMaps:['map'],records:ids.map(id=>({id:String(id),url:'/p/'+id,content:'完整数据 '+id}))}));
  }
  const f=fixture(wires);assert.deepEqual(await read(f),wires);
+});
+
+test('v13 preserves the legacy bit spelling and exact ranks beyond 53 bits up to 256 records',async()=>{
+ for(const count of [57,58,96,128,256]){
+  const full=JSON.parse(wire(count)) as {entries:{map:[string[],number[],number[][]]}};
+  const k=Math.floor((count-1)/2),ids=[200,...Array.from({length:k},(_,i)=>200+count-k+i)];
+  const deltas=ids.map((id,i)=>i?id-ids[i-1]!:id);
+  full.entries.map[1]=Array(240).fill(513);full.entries.map[2]=Array.from({length:240},()=>[...deltas]);
+  const f=fixture([JSON.stringify(full)]),tail=coded(f).pack.numericColumns[4][0];
+  assert.ok(tail!==undefined&&typeof tail!=='string');
+  // The last k positions have maximum combinatorial rank. Its truncated-binary
+  // spelling is all ones, independently of the production ranking algorithm.
+  let total=1n;
+  for(let i=1;i<=k;i++)total=total*BigInt(count-i)/BigInt(i);
+  const width=total.toString(2).length-1;
+  const perTerm=(total&(total-1n))===0n?width:width+1;
+  if(count===57){
+   const choices:number[][]=[[1]];
+   for(let n=1;n<count;n++){
+    const row=Array<number>(n+1).fill(1);
+    for(let j=1;j<n;j++)row[j]=choices[n-1]![j-1]!+choices[n-1]![j]!;
+    choices.push(row);
+   }
+   const legacy=choices[count-1]![k]!;
+   assert.ok(Number.isSafeInteger(legacy));assert.equal(total,BigInt(legacy));
+   assert.equal(perTerm,Math.floor(Math.log2(legacy))+1);
+  }else assert.ok(total>BigInt(Number.MAX_SAFE_INTEGER));
+  assert.equal(tail.bits,240*perTerm);
+  const expected=Buffer.alloc(Math.ceil(tail.bits/8),255),padding=expected.length*8-tail.bits;
+  if(padding)expected[expected.length-1]=255-(2**padding-1);
+  assert.equal(tail.data,expected.toString('base64'));
+  assert.deepEqual(await read(f),f.wires);
+  await assert.rejects(read(f,replace(f,p=>{(p.numericColumns[4][0] as Tail).bits--;})));
+  await assert.rejects(read(f,replace(f,p=>{const t=p.numericColumns[4][0] as Tail;t.data=t.data.slice(0,-4);})));
+ }
 });
