@@ -46,6 +46,9 @@ const zh: Readonly<Record<string,string>> = {
   "electricity-town-gas-steam-and-hot-water": "电力、城市燃气、蒸汽和热水",
   "fabricated-metal-products-except-machinery-and-equipment":
     "金属制品（机械设备除外）",
+  "financial-and-related-services": "金融及相关服务",
+  "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0":
+    "金融及相关服务、房地产服务、出租和租赁服务",
   "fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products":
     "鱼、甲壳类、软体动物及其他水生无脊椎动物产品",
   "food-products-beverages-and-tobacco-textiles-apparel-and-leather-products":
@@ -58,6 +61,7 @@ const zh: Readonly<Record<string,string>> = {
   "grain-mill-products-starches-and-starch-products-other-food-products":
     "谷物加工品、淀粉及淀粉制品和其他食品",
   "knitted-or-crocheted-fabrics-wearing-apparel": "针织或钩编织物及服装",
+  "legal-and-accounting-services": "法律和会计服务",
   "leather-and-leather-products-footwear": "皮革、皮革制品及鞋类",
   "live-animals-and-animal-products-excluding-meat":
     "活体动物及动物产品（肉类除外）",
@@ -83,6 +87,7 @@ const zh: Readonly<Record<string,string>> = {
   "research-and-development-services": "研发服务",
   "recreational-cultural-and-sporting-services": "娱乐、文化和体育服务",
   "special-purpose-machinery": "专用机械",
+  "support-services": "支持服务",
   "telecommunications-broadcasting-and-information-supply-services":
     "电信、广播和信息提供服务",
   "textile-articles-other-than-apparel": "服装以外的纺织制品",
@@ -91,6 +96,8 @@ const zh: Readonly<Record<string,string>> = {
   "yarn-and-thread-woven-and-tufted-textile-fabrics": "纱线、机织和簇绒织物",
 };
 const en: Readonly<Record<string,string>> = {
+  "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0":
+    "Financial and related services, real estate services, and rental and leasing services",
   "professional-technical-and-business-services-except-research-developmen-146375cf":
     "Professional, technical and business services (except research, development, legal and accounting services)",
 };
