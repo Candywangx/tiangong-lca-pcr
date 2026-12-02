@@ -98,7 +98,7 @@ measurement_rules:
     applies_to: "metered electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "kWh"
     rule: "Retain interval meter readings and convert kWh to MJ using the factor 3.6 if required. Resolve overlap between station and shared meters before normalization."
 process_map:
@@ -156,7 +156,7 @@ process_inventory:
           name: "Low-voltage electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Use the measured supply applicable to the workshop. Include attributable station draw and separately reconciled shared workshop loads. For a manual station, verify the absence of powered station draw separately from any shared load."
+          description: "Use the measured supply applicable to the workshop. Include attributable station draw and separately reconciled shared workshop loads. For a manual station, verify the absence of powered station draw separately from any shared load. Before linking a native exchange, verify the site supply identity and document how its actual flow property, unit and amount represent the metered electrical energy."
           amount:
             expression: "Attributable cohort quantity divided by accepted service items"
             value_mode: "foreground_record"
@@ -481,7 +481,7 @@ data_sources:
     used_for: "Supports primary data quality and subdivision and causal physical allocation principles, adapted to a workshop service inventory."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7cef78aa28f7f2ad750122436cc7c4fe0e30dbd1473adb1ba53017b5f273ac02"
+  source_sha256: "sha256:58c14fa48df6dbed8887ddfe7de528d60f6f3d39491a0d42d1569d4b0073d416"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6776"
@@ -532,15 +532,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_17682"
+    - unit_id: "normative_17848"
       family: "allocation"
       span:
         start:
-          offset: 17682
+          offset: 17848
           line: 230
           column: 1
         end:
-          offset: 19682
+          offset: 19848
           line: 238
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_electricity` | dedicated and shared workshop electricity | Match the service and material records to the declared cohort. Identify independent shop activities, such as regripping and retail sales, separately even where they share a meter or receipt. Subdivide measured station loads by order when possible. Subtract the directly attributed readings from a containing meter before allocating the residual. For shared workshop operation, use measured loads and the time of attributable activity across the complete served population. Use time alone only for a demonstrated comparable load and disclose sensitivity. Keep retail and unrelated repair demand out of this service. Report the gap if meter coverage or an evidenced allocation driver is missing. | `ghg-protocol-product-2011` |\n| `allocation_rework` | failed attempts, holds and corrections before handoff | Keep attributable repeat string and electricity consumption, setup and cleanup with the originating job or a justified, defined workshop cohort, including eligible jobs with no accepted handoff. Partition unrelated and ineligible work. Track replacement frames with separate IDs and documented custody, and count only qualifying first handoffs. Carry unresolved holds separately, reconcile late dispositions and prevent counting across both periods. | `california-boe-tennis-1954`, `ghg-protocol-product-2011` |\n| `allocation_title_and_residues` | finished racket, returns and material treatment | Attribute provider foreground burdens to the service. The completed racket, unused owner string and other custody returns earn no co-product allocation or credit. Document each actual waste destination and responsibility. Keep treatment counted once across the service and downstream goods models. Evaluate any genuine saleable output separately before use. | `unsd-cpc-3-2025`, `ghg-protocol-product-2011` |\n\n"
@@ -560,11 +560,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 17682
+              offset: 17848
               line: 230
               column: 1
             end:
-              offset: 17722
+              offset: 17888
               line: 230
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -580,15 +580,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28830"
+    - unit_id: "normative_28996"
       family: "validation"
       span:
         start:
-          offset: 28830
+          offset: 28996
           line: 268
           column: 1
         end:
-          offset: 30735
+          offset: 30901
           line: 277
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_order` | eligibility and release | Verify the actual paid job, continuous customer title, never-strung intake state, owner-provided compatible new string, work-order checks and first physical handoff. Exclude stock sales, restrings, and nonmatching activities. Treat missing qualification evidence as unresolved. | `unsd-cpc-3-2025`, `california-boe-tennis-1954`, `ipontennis-stringing-terms` |\n| `validate_service_denominator` | count, cohorts and custody | Require exactly one service reference and a strictly positive eligible handoff count for normalized data. Match first physical transfers to unique frame IDs and check failed work, duplicates, substitutions and hold carryovers. Reconcile frame outcomes and actual string lot quantities on recorded measurement bases. | `california-boe-tennis-1954`, `yonkers-tennis-pro-shop`, `ghg-protocol-product-2011` |\n| `validate_activity_and_linkage` | exchanges, meter support and dispositions | Reconcile interval energy coverage and attribution, actual ancillary consumption, owner component linkage and each actual waste handling route. Check that quantities use the same eligible cohort and that upstream production, allocated energy and treatment are each linked once. Distinguish supported zeros, exclusions, and unknowns. | `unsd-cpc-3-2025`, `ghg-protocol-product-2011` |\n| `validate_native_and_claims` | native identities and downstream use | Require a compatible native product flow for the service and separately confirm each linked exchange's specific identity, flow property and unit. Disclose unresolved identities and uncovered checks before reuse. Limit the result to the declared workshop service and disclose any evidence gap affecting use. | `unsd-cpc-3-2025`, `ipontennis-stringing-terms`, `ghg-protocol-product-2011` |\n\n"
@@ -608,11 +608,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28830
+              offset: 28996
               line: 268
               column: 1
             end:
-              offset: 28852
+              offset: 29018
               line: 268
               column: 23
           text: "## 9. Validation Rules"
@@ -684,92 +684,92 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_17682"
+      unit_id: "normative_17848"
       source_span:
         start:
-          offset: 17795
+          offset: 17961
           line: 234
           column: 1
         end:
-          offset: 18593
+          offset: 18759
           line: 234
           column: 799
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_17682"
+      unit_id: "normative_17848"
       source_span:
         start:
-          offset: 18594
+          offset: 18760
           line: 235
           column: 1
         end:
-          offset: 19185
+          offset: 19351
           line: 235
           column: 592
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_title_and_residues"
       identity_kind: "explicit"
-      unit_id: "normative_17682"
+      unit_id: "normative_17848"
       source_span:
         start:
-          offset: 19186
+          offset: 19352
           line: 236
           column: 1
         end:
-          offset: 19680
+          offset: 19846
           line: 236
           column: 495
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligible_order"
       identity_kind: "explicit"
-      unit_id: "normative_28830"
+      unit_id: "normative_28996"
       source_span:
         start:
-          offset: 28925
+          offset: 29091
           line: 272
           column: 1
         end:
-          offset: 29340
+          offset: 29506
           line: 272
           column: 416
     - pointer: "/validation_rules/1"
       rule_id: "validate_service_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_28830"
+      unit_id: "normative_28996"
       source_span:
         start:
-          offset: 29341
+          offset: 29507
           line: 273
           column: 1
         end:
-          offset: 29809
+          offset: 29975
           line: 273
           column: 469
     - pointer: "/validation_rules/2"
       rule_id: "validate_activity_and_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_28830"
+      unit_id: "normative_28996"
       source_span:
         start:
-          offset: 29810
+          offset: 29976
           line: 274
           column: 1
         end:
-          offset: 30273
+          offset: 30439
           line: 274
           column: 464
     - pointer: "/validation_rules/3"
       rule_id: "validate_native_and_claims"
       identity_kind: "explicit"
-      unit_id: "normative_28830"
+      unit_id: "normative_28996"
       source_span:
         start:
-          offset: 30274
+          offset: 30440
           line: 275
           column: 1
         end:
-          offset: 30733
+          offset: 30899
           line: 275
           column: 460
   diagnostics:
@@ -799,26 +799,26 @@ normative_context:
           column: 184
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_17682"
+      unit_id: "normative_17848"
       source_span:
         start:
-          offset: 17682
+          offset: 17848
           line: 230
           column: 1
         end:
-          offset: 17722
+          offset: 17888
           line: 230
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28830"
+      unit_id: "normative_28996"
       source_span:
         start:
-          offset: 28830
+          offset: 28996
           line: 268
           column: 1
         end:
-          offset: 28852
+          offset: 29018
           line: 268
           column: 23
 projection_metadata:
@@ -828,5 +828,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7cef78aa28f7f2ad750122436cc7c4fe0e30dbd1473adb1ba53017b5f273ac02"
-  generated_content_sha256: "sha256:36eace618861f018d385ce89715746fa4d251c0d1e24168d34c88642bcf9fb68"
+    sha256: "sha256:58c14fa48df6dbed8887ddfe7de528d60f6f3d39491a0d42d1569d4b0073d416"
+  generated_content_sha256: "sha256:be281149c46beed48f39ab32810d0315b8ba8c934b68cb5714a1eb6cc695ba87"

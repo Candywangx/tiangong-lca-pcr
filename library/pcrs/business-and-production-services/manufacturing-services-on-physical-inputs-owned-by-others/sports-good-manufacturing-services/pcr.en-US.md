@@ -55,7 +55,7 @@ One service item corresponds to one accepted racket. The finished racket's physi
 | `accepted_item_count` | reference product | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | Count one item for each unique frame with verified eligibility, required release checks and first accepted physical handoff. A hold, rejected job, duplicate scan, extra pull, repeated attempt or replacement after handoff adds no reference item. |
 | `matched_service_basis` | all inventory rows | Number of items | Item(s) | Normalize each attributable exchange by the accepted service item count for the same workshop, defined cohort and reporting cutoffs. Keep the measured numerator in its own unit. A positive release count is required to report normalized results. |
 | `string_quantity_basis` | issued string, retained string, unused returns and trimmings | Length `838aaa23-0117-11db-92e3-0800200c9a66` | m | Record actual net quantities for each string separately on a common measurement state including matched measurement conditions. If reporting mass on a separate row, weigh it directly or use an independently measured lot-specific kg per m for the same string and measurement state. Preserve original readings and uncertainty. Keep only one burden link for the same physical string portion. |
-| `electricity_basis` | metered electricity | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | kWh | Retain interval meter readings and convert kWh to MJ using the factor 3.6 if required. Resolve overlap between station and shared meters before normalization. |
+| `electricity_basis` | metered electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh | Retain interval meter readings and convert kWh to MJ using the factor 3.6 if required. Resolve overlap between station and shared meters before normalization. |
 
 ## 5. System Boundary
 
@@ -125,7 +125,7 @@ Record the net measured length of the customer-supplied lot crossing intake when
 
 ###### Low-voltage electricity (`station_electricity`)
 
-Use the measured supply applicable to the workshop. Include attributable station draw and separately reconciled shared workshop loads. For a manual station, verify the absence of powered station draw separately from any shared load.
+Use the measured supply applicable to the workshop. Include attributable station draw and separately reconciled shared workshop loads. For a manual station, verify the absence of powered station draw separately from any shared load. Before linking a native exchange, verify the site supply identity and document how its actual flow property, unit and amount represent the metered electrical energy.
 
 - Selected flow: Low-voltage electricity
 - Flow property / unit: Energy / kWh
