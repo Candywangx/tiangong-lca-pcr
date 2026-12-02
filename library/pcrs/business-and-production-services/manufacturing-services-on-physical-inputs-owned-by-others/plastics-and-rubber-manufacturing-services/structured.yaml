@@ -93,9 +93,9 @@ measurement_rules:
     applies_to: "grid_electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "kWh, MJ"
-    rule: "Use metered interval energy or integrate observed power over elapsed time. Preserve meter units and convert 1 kWh to 3.6 MJ once where required."
+    rule: "Use metered interval energy or integrate observed power over elapsed time. Preserve meter units and convert 1 kWh to 3.6 MJ once where required. Before binding a native exchange, verify the selected flow's declared property slot and document how its unit and amount basis preserve the attributable metered electrical energy. Retain the native property identity and leave the exchange binding unresolved until compatibility is verified."
   - id: matched_basis
     applies_to: "all inventory rows"
     required_property_ref:
@@ -639,18 +639,18 @@ data_sources:
     used_for: "General inventory principles for subdivision and justified allocation, and measured data quality and coverage."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3d31aec43f8f288bb6a555035eaa37240667769e492bd2c38ed3e97c13644a6a"
+  source_sha256: "sha256:88db4c407b2fe1ca7a157871d75e0cb491c79034209d19a8eba31cec0a28e9b5"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7502"
+    - unit_id: "normative_7793"
       family: "system_boundary"
       span:
         start:
-          offset: 7502
+          offset: 7793
           line: 59
           column: 1
         end:
-          offset: 10242
+          offset: 10533
           line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Prepared virgin PP resin and individually identified compatible additives owned by the customer, documented at the compounder's intake and suitable for the specified grade. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower CPC 3.0 88423 fee-based manufacturing of primary-form PP compound pellets on physical inputs owned by the customer. |\n| recursive_input_rule | Track authorized internal rework as linked stock and operations inside the same foreground boundary. Carry prior burdens once with traceable lots crossing periods. Treat externally prepared inputs as identified upstream feeds. |\n| upstream_dataset_requirement | Use the applicable upstream data once for each material in the customer pellet product system, and once for energy and consumed operator supplies in the conversion service. Preserve material pass-through quantities and use a combined product inventory with explicit linkage and no duplicated incoming material burdens. |\n| disclosure | Declare intake and release gates, accepted grade and pellet condition, ownership and fee, line and utility coverage, stock and cohort matching, rework and purges, water circuit, residual mass and actual destination, and quantitative gaps. |\n\n### Custody and attribution\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_toll_intake | pp_compounding | Verify the service order, fee and customer title to the identified feed and resulting pellets. Include intake checks, in-plant custody before release, feed handling, setup and attributable changeover. Link polymer synthesis and other upstream production as separate activities in the customer system where applicable. | unsd-cpc3-2025; unsd-isic4-resin; ccc-toll-compounding |\n| b_pellet_release | pp_compounding_service; accepted_pellets_return | Include dosing, melt blending, primary-form pelletization, cooling, conditioning, inspection and in-boundary rework. Stop normal operations at recorded conforming net-mass release before dispatch or shaping into plastic articles or parts. Keep post-release transport and downstream forming separately modeled. | unsd-cpc3-2025; unsd-isic4-resin; unsd-isic4-articles; green-plast-pp-compounding |\n| b_actual_losses | pp_compounding | Follow material losses through recovery, documented waste handoff or actual entry to a receiving compartment. Record collected pellet spills, purges and captured fines separately from environmental releases. Keep the origin, treatment responsibility and downstream handoff evidence for each actual residual. | lyb-jackson-pp; ec-environmental-footprint-2021 |\n\n"
@@ -670,11 +670,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7502
+              offset: 7793
               line: 59
               column: 1
             end:
-              offset: 7523
+              offset: 7814
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -690,15 +690,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22472"
+    - unit_id: "normative_22763"
       family: "allocation"
       span:
         start:
-          offset: 22472
+          offset: 22763
           line: 314
           column: 1
         end:
-          offset: 24349
+          offset: 24640
           line: 322
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_and_shared | Line and common equipment | Assign directly metered run, start-up, changeover and rework resources to causal orders. For shared cooling, extraction, air supply or testing, use synchronized measurements of branch demand, load and duty to subdivide service use. Reconcile to the same supply meter after separating non-production use and explicitly allocating or disclosing standby. Justify the physical driver and sensitivity where direct subdivision is impracticable. | green-plast-pp-compounding; ec-environmental-footprint-2021 |\n| a_rework_and_failed_runs | Work in progress and grade campaigns | Link approved internal rework to the donor and receiving lots by unique movement and mass. Carry prior attributable burden once and add later work once. Link losses and failed runs to their causal order or campaign and keep them in its numerator. Postpone normalization for zero-release campaigns or report them separately with their burdens and reason, without assigning them to an unrelated grade. | green-plast-pp-compounding; ec-environmental-footprint-2021 |\n| a_customer_and_residue | Customer material, conversion service and residuals | Attribute the conversion to the service while retaining accepted pellets and other property returns as physical custody transfers with their measured quantities. Use linked customer material burdens once in the combined product system. Classify each leaving residual by actual owner, function and fate. Subdivide any independently demonstrated co-product activity where possible and document a justified causal partition for a shared activity. Apply no default recycling, substitution or disposal credit. | unsd-cpc3-2025; ccc-toll-compounding; ec-environmental-footprint-2021; lyb-jackson-pp |\n\n"
@@ -718,11 +718,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22472
+              offset: 22763
               line: 314
               column: 1
             end:
-              offset: 22512
+              offset: 22803
               line: 314
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -738,15 +738,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34381"
+    - unit_id: "normative_34672"
       family: "validation"
       span:
         start:
-          offset: 34381
+          offset: 34672
           line: 356
           column: 1
         end:
-          offset: 36154
+          offset: 36445
           line: 365
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_order | scope and fee | Check declared customer title and service fee, prepared PP feed with identified additives, and a single grade of bulk primary-form pellet output. Flag own-account transactions, resin synthesis, waste reprocessing or flows measured beyond the pellet release gate for separate study. | unsd-cpc3-2025; unsd-isic4-resin; unsd-isic4-articles; ccc-toll-compounding |\n| v_reference_reconciliation | pp_compounding_service; accepted_pellets_return | Confirm 1 kg reference flow and a unique positive matched Q. Reconcile accepted mass to the signed release and measured net weight. Flag nonconforming output, any duplicate release and incomplete acceptance evidence in Q. Exclude the service exchange from the solids sum. | green-plast-pp-compounding; ec-environmental-footprint-2021 |\n| v_loss_and_rework | stock and residuals | Reconcile net feed and opening inventory against accepted and other outbound solids and closing inventory, checking the actual weighing and solids bases. Verify internal rework and captured pellets against movements and destinations. Record material imbalance as unresolved unless corroborated; an unreconciled difference alone cannot establish a release. | lyb-jackson-pp; green-plast-pp-compounding; ec-environmental-footprint-2021 |\n| v_utility_and_identity | energy, water and exchange records | Check measured coverage, synchronization, allocation and unit conversion, positive matched denominator and complete native flow identities for any native dataset claim. Flag unsupported fills, untraced stock burdens, mismatched cohorts and inferred zeros. | green-plast-pp-compounding; ec-environmental-footprint-2021 |\n\n"
@@ -766,11 +766,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34381
+              offset: 34672
               line: 356
               column: 1
             end:
-              offset: 34403
+              offset: 34694
               line: 356
               column: 23
           text: "## 9. Validation Rules"
@@ -790,180 +790,180 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_toll_intake"
       identity_kind: "explicit"
-      unit_id: "normative_7502"
+      unit_id: "normative_7793"
       source_span:
         start:
-          offset: 8965
+          offset: 9256
           line: 76
           column: 1
         end:
-          offset: 9376
+          offset: 9667
           line: 76
           column: 412
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_pellet_release"
       identity_kind: "explicit"
-      unit_id: "normative_7502"
+      unit_id: "normative_7793"
       source_span:
         start:
-          offset: 9377
+          offset: 9668
           line: 77
           column: 1
         end:
-          offset: 9843
+          offset: 10134
           line: 77
           column: 467
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_actual_losses"
       identity_kind: "explicit"
-      unit_id: "normative_7502"
+      unit_id: "normative_7793"
       source_span:
         start:
-          offset: 9844
+          offset: 10135
           line: 78
           column: 1
         end:
-          offset: 10240
+          offset: 10531
           line: 78
           column: 397
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_and_shared"
       identity_kind: "explicit"
-      unit_id: "normative_22472"
+      unit_id: "normative_22763"
       source_span:
         start:
-          offset: 22585
+          offset: 22876
           line: 318
           column: 1
         end:
-          offset: 23139
+          offset: 23430
           line: 318
           column: 555
     - pointer: "/allocation_rules/1"
       rule_id: "a_rework_and_failed_runs"
       identity_kind: "explicit"
-      unit_id: "normative_22472"
+      unit_id: "normative_22763"
       source_span:
         start:
-          offset: 23140
+          offset: 23431
           line: 319
           column: 1
         end:
-          offset: 23671
+          offset: 23962
           line: 319
           column: 532
     - pointer: "/allocation_rules/2"
       rule_id: "a_customer_and_residue"
       identity_kind: "explicit"
-      unit_id: "normative_22472"
+      unit_id: "normative_22763"
       source_span:
         start:
-          offset: 23672
+          offset: 23963
           line: 320
           column: 1
         end:
-          offset: 24347
+          offset: 24638
           line: 320
           column: 676
     - pointer: "/validation_rules/0"
       rule_id: "v_scope_order"
       identity_kind: "explicit"
-      unit_id: "normative_34381"
+      unit_id: "normative_34672"
       source_span:
         start:
-          offset: 34476
+          offset: 34767
           line: 360
           column: 1
         end:
-          offset: 34871
+          offset: 35162
           line: 360
           column: 396
     - pointer: "/validation_rules/1"
       rule_id: "v_reference_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_34381"
+      unit_id: "normative_34672"
       source_span:
         start:
-          offset: 34872
+          offset: 35163
           line: 361
           column: 1
         end:
-          offset: 35288
+          offset: 35579
           line: 361
           column: 417
     - pointer: "/validation_rules/2"
       rule_id: "v_loss_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_34381"
+      unit_id: "normative_34672"
       source_span:
         start:
-          offset: 35289
+          offset: 35580
           line: 362
           column: 1
         end:
-          offset: 35768
+          offset: 36059
           line: 362
           column: 480
     - pointer: "/validation_rules/3"
       rule_id: "v_utility_and_identity"
       identity_kind: "explicit"
-      unit_id: "normative_34381"
+      unit_id: "normative_34672"
       source_span:
         start:
-          offset: 35769
+          offset: 36060
           line: 363
           column: 1
         end:
-          offset: 36152
+          offset: 36443
           line: 363
           column: 384
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7502"
+      unit_id: "normative_7793"
       source_span:
         start:
-          offset: 7502
+          offset: 7793
           line: 59
           column: 1
         end:
-          offset: 7523
+          offset: 7814
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7502"
+      unit_id: "normative_7793"
       source_span:
         start:
-          offset: 7551
+          offset: 7842
           line: 63
           column: 1
         end:
-          offset: 8863
+          offset: 9154
           line: 70
           column: 256
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22472"
+      unit_id: "normative_22763"
       source_span:
         start:
-          offset: 22472
+          offset: 22763
           line: 314
           column: 1
         end:
-          offset: 22512
+          offset: 22803
           line: 314
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34381"
+      unit_id: "normative_34672"
       source_span:
         start:
-          offset: 34381
+          offset: 34672
           line: 356
           column: 1
         end:
-          offset: 34403
+          offset: 34694
           line: 356
           column: 23
 projection_metadata:
@@ -973,5 +973,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3d31aec43f8f288bb6a555035eaa37240667769e492bd2c38ed3e97c13644a6a"
-  generated_content_sha256: "sha256:560d8c7a7cabc146084e0a2f91b17f938611a36f394d7f1ee9938ac7034e7291"
+    sha256: "sha256:88db4c407b2fe1ca7a157871d75e0cb491c79034209d19a8eba31cec0a28e9b5"
+  generated_content_sha256: "sha256:e45db09991cfe964c4c02b1c71e5c5bf19b24e0bc67a199329a7361280dc9000"
