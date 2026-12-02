@@ -60,6 +60,7 @@ For update PCR work:
 For translation, review, or publish work:
 
 - read the matching file under `builder/docs/workflows/`
+- factual review requires an independent reviewer and the seven-dimension `builder/docs/workflows/factual-review-pcr.md`; verify both exact-byte stamps after any edit
 - read only the contracts named by that workflow
 - for an already published PCR, read `builder/docs/contracts/published-revision-contract.md` and operate on
   `--workspace revision`

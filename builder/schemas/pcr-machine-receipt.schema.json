@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tiangong-lca.org/schemas/pcr/v1/pcr-machine-receipt.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "pcr_path",
+    "workspace",
+    "files",
+    "options"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "pcr-machine-check"
+    },
+    "pcr_path": {
+      "type": "string",
+      "pattern": "^library/pcrs/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+$"
+    },
+    "workspace": {
+      "enum": [
+        "current",
+        "revision"
+      ]
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest.yaml",
+        "pcr.en-US.md",
+        "pcr.zh-CN.md",
+        "structured.yaml"
+      ],
+      "properties": {
+        "manifest.yaml": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pcr.en-US.md": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pcr.zh-CN.md": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "structured.yaml": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strict",
+        "verify_uuids",
+        "check_materials"
+      ],
+      "properties": {
+        "strict": {
+          "type": "boolean"
+        },
+        "verify_uuids": {
+          "type": "boolean"
+        },
+        "check_materials": {
+          "type": "boolean"
+        }
+      }
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    }
+  }
+}

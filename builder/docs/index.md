@@ -9,6 +9,7 @@ Use this index to choose the smallest relevant builder context.
 - `workflows/update-pcr.md`: update an existing PCR from a user request, source file, reviewer note, dataset, or database alignment change.
 - `workflows/translate-pcr.md`: keep bilingual PCR renderings aligned.
 - `workflows/review-pcr.md`: review PCR methodology quality.
+- `workflows/factual-review-pcr.md`: independent seven-dimension factual challenge and exact-byte review stamp.
 - `workflows/publish-pcr.md`: publish or version a PCR.
 - `workflows/intake-feedback-issue.md`: triage external PCR feedback or missing-PCR issues.
 - `workflows/update-pcr-from-feedback.md`: apply accepted feedback to PCR content, mappings, translations, or public CLI behavior.

@@ -17,8 +17,8 @@ import {
 interface CliOptions extends UnknownRecord {_ : string[];root?:string}
 const COMMAND_OPTIONS: Readonly<Record<string,{readonly values:readonly string[];readonly booleans:readonly string[]}>> = Object.freeze({
   check: Object.freeze({
-    values: ["root", "pcr", "workspace", "format"],
-    booleans: ["help"],
+    values: ["root", "pcr", "workspace", "format", "tiangong-cli", "materials-root", "receipt-out", "commit-sha", "factual-review"],
+    booleans: ["help", "strict", "strict-authoring", "verify-uuids", "check-materials"],
   }),
   init: Object.freeze({
     values: ["root", "sample-pcr", "pcr-id", "title-en", "title-zh-CN"],
@@ -193,7 +193,15 @@ function runCommand(command: string | undefined, options: CliOptions) {
     if (options.format && (typeof options.format !== "string" || !["human", "json"].includes(options.format))) {
       throw Object.assign(new Error("--format must be human or json."), { code: "PCR_CHECK_FORMAT_INVALID" });
     }
-    const result = checkPcr(options);
+    const textOption = (key: string) => typeof options[key] === 'string' ? options[key] : undefined;
+    const result = checkPcr({ ...options, strict: options.strict === true || options['strict-authoring'] === true,
+      verifyUuids: options['verify-uuids'] === true, checkMaterials: options['check-materials'] === true,
+      ...(textOption('tiangong-cli') ? { tiangongCli: textOption('tiangong-cli')! } : {}),
+      ...(textOption('materials-root') ? { materialsRoot: textOption('materials-root')! } : {}),
+      ...(textOption('receipt-out') ? { receiptOut: textOption('receipt-out')! } : {}),
+      ...(textOption('factual-review') ? { factualReview: textOption('factual-review')! } : {}),
+      ...(textOption('commit-sha') ? { commitSha: textOption('commit-sha')! } : {}),
+    });
     return {
       messages: [options.format === "json" ? JSON.stringify(result, null, 2)
         : `PASS ${result.pcr_path} (${result.workspace}): measurement checks complete.\n${result.warnings.join("\n")}`],
