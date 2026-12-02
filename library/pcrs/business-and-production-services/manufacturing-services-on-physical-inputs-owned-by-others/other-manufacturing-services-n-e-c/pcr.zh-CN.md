@@ -11,7 +11,9 @@ sync_with: pcr.en-US.md
 
 本规则适用于加工方收取加工费，为常规户外遮阳伞裁剪、缝制全新且独立交付的替换伞面。主体来料为客户自有、未使用且已整理完成的户外机织布。加工方按客户确定的伞架版型制作，交付可单独订购的成品伞部件。实际订单须证明主体面料和新制伞面直至首次验收放行始终归客户所有，且加工费可单独识别。加工方可供应缝制辅料，须分别记录其来源及权属。旧伞面可作版型参考，不能作为新伞面用料。新部件首次验收合格并在车间交接点交给客户或其授权接收方时，服务结束（`unsd-cpc3-parasol-service-2025`、`treasure-garden-replacement-canopy-2021`、`plia-parasols-faq`）。
 
-第 88 部门总注以投入、产出权属和加工费为判定条件。本路线属于 CPC 3.0 `88909` 的较窄子范围。实物产出是专用遮阳伞部件（CPC 3.0 `38922`），完整伞具另属 CPC 3.0 `38921`。联合国统计司 CPC 2.1 对照表将伞部件类商品和该未另分类制造服务均对应至 ISIC 第四版第 3290 类，其活动说明包含遮阳伞制造。须根据成品部件的专用伞架版型和用途将本路线与一般纺织制品制造区分。零售价格、面料处理附加费或客户提供面料均不足以单独证实来料加工交易（`unsd-cpc3-parasol-service-2025`、`unsd-cpc3-parasol-parts`、`unsd-cpc3-complete-parasol`、`unsd-cpc21-parasol-parts-isic`、`unsd-cpc21-other-manufacturing-isic`、`unsd-isic4-3290`）。
+按第 88 部门总注关于投入与产出权属以及加工费的条件确认来料加工交易。零售价格、面料处理附加费或客户提供面料均不足以单独证实该交易（`unsd-cpc3-parasol-service-2025`）。
+
+生产独立交付的纺织伞面的服务须另行审查分类。此前 CPC 2.1 对照表将伞部件商品子类 38922 对应至 HS 品目 66.03。HS 2022 第 66 章注释 2 将纺织材料制部件及罩套排除在该品目之外，并要求随完整制品报验但未装配的此类物品单独归类。伞架适配性、CPC 3.0 的伞部件通用类名和 ISIC 第四版第 3290 类的对应关系，均不足以将分体伞面归入 CPC 3.0 的 38922 或将加工服务归入 88909。服务分类审查应纳入纺织制成品制造服务 88215 进行比对。仅凭 HS 商品归类不能确定服务子类（`unsd-cpc3-parasol-parts`、`unsd-cpc21-parasol-parts-isic`、`wco-hs2022-chapter66-note2`、`unsd-cpc3-made-up-textile-services`）。
 
 排除整伞制造、自营销售伞面、单独供应或修理伞架、伞骨或底座、旧伞面修理或改制、伞面装配、安装及现场作业。还应排除机织布生产、涂层或印花、通用缝制罩和防风雨收纳保护罩、帐篷布、遮篷、固定遮阳结构、场外运输，以及新伞面或旧伞面、伞架的使用和报废处理。另行签约的活动须按实际范围单独分类。
 
@@ -20,7 +22,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-manufacturing-services-n-e-c |
-| classification_refs | CPC 3.0 `88909`，限于第 1 节所述收费来料加工子范围 |
+| classification_refs | CPC 3.0 `88909`，供另行审查服务分类时参考 |
 | covered_products | 裁剪和缝制客户自有户外机织布，按指定遮阳伞架制造独立交付的新替换伞面 |
 | excluded_products | 自营商品、整伞、旧伞面修理、伞架及其修理、装配或安装、印花、通用罩、帐篷、遮篷和固定遮阳结构 |
 | representative_product | 按客户既有伞架版型制造并独立验收的成品替换伞面加工服务 |
@@ -64,7 +66,7 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | declared_starting_condition | 已按获批伞架版型规格及加工费订单入场，已识别客户权属及批号的未用成品户外机织布 |
 | starting_condition_role | 来自单独核算面料供应链的客户自有实物投入 |
-| product_classification_scope | 收费裁剪和缝制可单独订购、单独验收并独立交付的全新遮阳伞成品部件 |
+| product_classification_scope | 收费裁剪和缝制全新分体式遮阳伞面，可单独订购并独立验收。服务子类按第 1 节另行确定。 |
 | recursive_input_rule | 裁片、同订单返工和重裁按内部在制品追踪。未用来料及返还的可用裁片关联原批号。用于版型参考的旧伞面不作为新伞面材料投入。 |
 | upstream_dataset_requirement | 加工方投入、能源及其废物处理各链接一次。组合评估对实际使用或损失的客户面料链接一次相匹配的面料供应，并在相应责任方的节点各链接一次废物处理。可用客户库存另行记录。 |
 | disclosure | 声明加工费和权属证据、场址和批组、版型及合格伞面编号、清单覆盖和负荷链接节点、实测与估计交换量、面料平衡、共用负荷分配依据及已确认的实物接收与处理去向。 |
@@ -75,7 +77,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | `require_eligible_order` | 服务订单 | 将加工费约定、账单或交易凭证与已识别的来料和放行记录相匹配。证实收料时面料属于客户且新伞面直至交接始终归该客户所有。单凭收料凭证或公开价格不足以确认适用性。 | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021`; `plia-parasols-faq` |
 | `bound_workshop_operations` | 车间交接点 | 纳入范围内收料验收、代管、备料、按版排料、裁剪、缝制、收尾、按指定版型检查适配、最终检查、首次分体放行交接，以及可归属的车间搬运、清理、重裁、返工与残余物分类。单列无关作业和范围外阶段，包括放行后运输准备、运输、装配和使用阶段影响。 | `treasure-garden-replacement-canopy-2021`; `plia-parasols-faq`; `plia-bespoke-parasol` |
-| `separate_source_and_treatment_links` | 实物交换与自营商品区分 | 保存代管总收料量和面料净用量，核对批后调整、授权移交和留存库存。在声明的节点对客户来料生产和最终废物处理各链接一次。以合同与施工记录区分加工服务和卖方自有伞面或整伞的销售。 | `unsd-cpc3-parasol-service-2025`; `unsd-cpc3-parasol-parts`; `unsd-cpc3-complete-parasol`; `treasure-garden-replacement-canopy-2021` |
+| `separate_source_and_treatment_links` | 实物交换与自营商品区分 | 保存代管总收料量和面料净用量，核对批后调整、授权移交和留存库存。在声明的节点对客户来料生产和最终废物处理各链接一次。以合同与施工记录区分加工服务和卖方自有伞面或整伞的销售。 | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021` |
 
 ## 6. 过程清单结构
 
@@ -164,7 +166,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
-- 来源：`unsd-cpc3-parasol-parts`; `treasure-garden-replacement-canopy-2021`; `plia-parasols-faq`
+- 来源：`treasure-garden-replacement-canopy-2021`; `plia-parasols-faq`
 
 ###### 返还后可继续使用的未裁面料（`unused_woven_cloth_return`）
 
@@ -262,7 +264,7 @@ sync_with: pcr.en-US.md
 
 | rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
-| `validate_service_gate` | 适用性和参考流 | 未证明客户保留权属至交接、加工费不能单独识别、属于商品销售或旧伞面修理、仅在装上伞架后才交接时，判为不适用。确认产出为对应声明版型的独立成品部件。 | `unsd-cpc3-parasol-service-2025`; `unsd-cpc3-parasol-parts`; `unsd-cpc3-complete-parasol` |
+| `validate_service_gate` | 适用性和参考流 | 未证明客户保留权属至交接、加工费不能单独识别、属于商品销售或旧伞面修理、仅在装上伞架后才交接时，判为不适用。确认产出为对应声明版型的独立成品部件。需要填写服务代码时，另行记录子类判定证据或将分类报告为未确定。 | `unsd-cpc3-parasol-service-2025`; `treasure-garden-replacement-canopy-2021`; `plia-parasols-faq` |
 | `validate_count_and_cohort` | 参考与清单分母 | 按匹配的唯一验收交接编号重新计算 N。单件结果需要正值 N。拒绝作业与交接区间不匹配、重复交接、重复计入返工或计入任何不合格件。确认留存库存和已结失败作业均有明确去向。 | |
 | `validate_ledger_and_inventory` | 质量、电力与最终使用或处理 | 核对面料与在制品平衡，无重叠分配计量区段，并按返还或送处凭证追踪责任。检查客户来料上游负荷或废物处理是否重复链接。原生数据集放行前确认实际供给和废物流身份及服务 UUID 的件数支持。证据缺失、未解决及受影响检查标记为不完整。 | |
 | `validate_comparable_use` | 下游范围 | 复用前确认车间交接条件、适用面料和伞架版型、所声明的分配及成品验收。检查结果同时报告实际数据覆盖、缺失或代理信息。 | |
@@ -283,12 +285,11 @@ sync_with: pcr.en-US.md
 
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
-| `unsd-cpc3-parasol-service-2025` | official_guidance | [联合国统计司《CPC 3.0 解释性说明》，2025 年 6 月 30 日，第 473、485 页](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=473) | 第 88 部门权属及加工费条件，子类 88909 援引该部门总注，据此判定较窄服务范围 |
-| `unsd-cpc3-parasol-parts` | official_guidance | [联合国统计司 CPC 3.0 38922](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/38922) | 可独立识别的成品伞部件商品类证据 |
-| `unsd-cpc3-complete-parasol` | official_guidance | [联合国统计司 CPC 3.0 38921](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/38921) | 与完整雨伞及遮阳伞商品区分 |
-| `unsd-cpc21-parasol-parts-isic` | official_guidance | [联合国统计司 CPC 2.1 38922 对应关系](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/1074/38922) | 伞部件商品类及对应 HS 商品关联 ISIC 第四版第 3290 类，用于佐证活动边界 |
-| `unsd-cpc21-other-manufacturing-isic` | official_guidance | [联合国统计司 CPC 2.1 88909 对应关系](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/1074/88909) | 未另分类制造服务对应 ISIC 第四版第 3290 类，用于佐证活动边界 |
-| `unsd-isic4-3290` | official_guidance | [联合国统计司 ISIC 第四版第 3290 类](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/27/3290) | 雨伞与遮阳伞制造活动说明 |
+| `unsd-cpc3-parasol-service-2025` | official_guidance | [联合国统计司 CPC 3.0 第 88 部门解释性说明](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88) | 判定来料加工交易的权属与加工费条件 |
+| `unsd-cpc3-parasol-parts` | official_guidance | [联合国统计司 CPC 3.0 38922](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/38922) | 比对所用的伞部件商品通用子类名称 |
+| `unsd-cpc21-parasol-parts-isic` | official_guidance | [联合国统计司 CPC 2.1，印刷页第 75、309 页](https://unstats.un.org/unsd/classifications/unsdclassifications/cpcv21.pdf#page=89) | 38922 与 HS 品目 66.03 及 ISIC 第四版第 3290 类的历史对应关系 |
+| `wco-hs2022-chapter66-note2` | official_guidance | [世界海关组织 HS 2022 第 66 章注释 2](https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1266_2022e.pdf?la=en) | 品目 66.03 的商品排除项及未装配纺织部件和罩套的单独归类要求 |
+| `unsd-cpc3-made-up-textile-services` | official_guidance | [联合国统计司 CPC 3.0 88215](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88215) | 供另行比对的纺织制成品制造服务子类 |
 | `treasure-garden-replacement-canopy-2021` | handbook | [Treasure Garden 2021 年产品目录，印刷页第 80–81、138 页](https://imgdataserver.com/site/docs/EX/EX2021.pdf#page=83) | 按伞架规格单订的替换伞面，包括 UCP409 对应的 C809 及其客户自有面料选项，以及与订单关联的布料接管与返还流程。支持实物路线，加工费及权属须以实际订单为准。 |
 | `plia-parasols-faq` | handbook | [Plia Parasols 常见问题，替换及定制伞面条目](https://pliaparasols.co.uk/pages/frequently-asked-questions) | 独立佐证可单独订购不含伞架的替换面料伞面，并提供客户自备布料的定制服务。 |
 | `plia-bespoke-parasol` | handbook | [Plia Parasols 定制遮阳伞](https://pliaparasols.co.uk/products/bespoke-parasol-canopy) | 客户选料及车间缝制证据来自整伞销售，仅用于识别作业。 |
