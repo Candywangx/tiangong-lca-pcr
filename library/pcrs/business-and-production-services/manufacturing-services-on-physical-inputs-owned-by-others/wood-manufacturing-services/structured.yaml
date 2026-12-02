@@ -88,9 +88,9 @@ measurement_rules:
     applies_to: "grid_electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "kWh; MJ"
-    rule: "Report integrated electrical energy. If converting, apply 1 kWh = 3.6 MJ once and retain the original meter unit. kW describes power and requires integration over operating time for energy."
+    rule: "Report integrated electrical energy. If converting, apply 1 kWh = 3.6 MJ once and retain the original meter unit. kW describes power and requires integration over operating time for energy. Before linking a native exchange, verify its property and unit. If the native property differs from Energy, require a documented, verified mapping and retain the native property identity. The shared energy unit group establishes unit conversion only."
   - id: cohort_basis
     applies_to: "all inventory rows"
     required_property_ref:
@@ -530,18 +530,18 @@ data_sources:
     used_for: "Interpreting dry and wet moisture bases, oven-dry measurement, and electrical meter species and temperature corrections."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:31f3a2baaba101b3629a20700040e2e400a5b5caf4d4bf7d25417be26d70e384"
+  source_sha256: "sha256:7ff664a4dede528fd66bd2211d5776530900f72548ba41de7f854b4e01d393d7"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6874"
+    - unit_id: "normative_7125"
       family: "system_boundary"
       span:
         start:
-          offset: 6874
+          offset: 7125
           line: 59
           column: 1
         end:
-          offset: 9709
+          offset: 9960
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned, already-dry rough solid-softwood lumber accepted into plant custody and suitable for the declared planing route. Record lot, moisture, ownership, receipt, and any rejection. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower coverage of CPC 3.0 wood manufacturing services, for fee-based planing of already-dry rough solid-softwood lumber owned by the customer. |\n| recursive_input_rule | Begin with dry rough boards. Retain internal passes and reinspection within the same order and carry their burdens into the release cohort once. |\n| upstream_dataset_requirement | Link logging, primary sawing, drying of incoming wood and external transport on the owner's side when covered by the product study. Link actual upstream supply for electricity and other operator-purchased inputs to the service. Count each upstream wood and service burden once in a combined lumber model. |\n| disclosure | Disclose site, starting and release conditions, custody and residue ownership, physical transfers, scope exclusions, plant and meter boundaries, stock/WIP reconciliation, actual residue treatment and timing. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_intake | planing | Include intake checks, related in-plant handling and staging of conforming dry lots, setup and trials, feeding and planing, any in-line end trimming, dust extraction, inspection and internal rework before accepted release. Record wet or otherwise out-of-scope incoming lots and segregate any drying and other preparation beyond this route. | unsd-cpc3-2025; corrim-pnw-lumber-2020 |\n| b_first_release | planing_service; planed_lumber_return | End at documented first positive release ahead of transport packaging, finished stock storage after release, truck loading and dispatch. Follow associated residues to their documented handoff or treatment boundary. Reconcile already released opening stock and later shipments separately from Q. | corrim-pnw-lumber-2020 |\n| b_custody | wood transfers | Keep ownership evidence for the intake and accepted and nonconforming boards. Include the physical quantities and attributable wood loss when connecting the service to the owner's goods model. Refer to the linked upstream wood supply without duplicating its burdens in the service. | unsd-cpc3-2025 |\n| b_actual_exchanges | planing | Record any additional attributable electricity source, fuel, water, consumable, waste or elementary release individually, supported by actual site use, material or compartment and units. Record co-located drying and primary sawing in separate meter or allocation ledgers. Support absence with route evidence. | corrim-pnw-lumber-2020 |\n\n"
@@ -561,11 +561,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6874
+              offset: 7125
               line: 59
               column: 1
             end:
-              offset: 6895
+              offset: 7146
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -581,15 +581,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19793"
+    - unit_id: "normative_20044"
       family: "allocation"
       span:
         start:
-          offset: 19793
+          offset: 20044
           line: 285
           column: 1
         end:
-          offset: 21390
+          offset: 21641
           line: 293
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | planing | Subdivide line, extraction and in-plant handling records first by order and equipment. Assign setup, rejects, rework and run-specific idling to the jobs that cause them. Preserve these burdens when an interval has no release. Scope-matched overhead serving multiple jobs is attributable to all the jobs it serves under an evidenced driver. | corrim-pnw-lumber-2020 |\n| a_shared | grid_electricity | Prefer dedicated, matched submeter data. Where circuits serve multiple lines, multiply actual equipment service time by measured operating-state power, or use synchronized measured extraction airflow with the corresponding fan load and documented pressure conditions. Include all served lines and idle states. Reconcile shares to supply meters and disclose gaps and sensitivity. Use a justified allocation driver only for the unmetered shared part. | corrim-pnw-lumber-2020 |\n| a_material | wood transfers and residuals | Assign planing burdens to the service and retain output boards and unused or off-grade returns as customer custody transfers. Record the quantity, owner, and fate of each separated residual. Where a recovered stream is independently marketed, check separate functions and seek subdivision first. Review any residual allocation using a documented causal relationship or a justified alternative with sensitivity. No automatic displacement credit applies. Preserve the unallocated dry-wood balance. | unsd-cpc3-2025; corrim-pnw-lumber-2020 |\n\n"
@@ -609,11 +609,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19793
+              offset: 20044
               line: 285
               column: 1
             end:
-              offset: 19833
+              offset: 20084
               line: 285
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -629,15 +629,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29902"
+    - unit_id: "normative_30153"
       family: "validation"
       span:
         start:
-          offset: 29902
+          offset: 30153
           line: 324
           column: 1
         end:
-          offset: 31533
+          offset: 31784
           line: 333
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | dataset | Verify fee, customer ownership of rough and planed wood, incoming dry softwood state, route, physical outputs and first-release gate. Reject use for merchant lumber, drying, panels, article manufacture or an inseparable integrated mill inventory. | unsd-cpc3-2025; unsd-isic4-wood-planing; corrim-pnw-lumber-2020 |\n| v_reference | planing_service | Require one service reference of 1 m3 of accepted actual solid volume, a positive measured Q and all qualifiers. Reject nominal-size, dispatch or gross bundle volume, repeated acceptance, and rejected or rework stock outside first positive release. | corrim-pnw-lumber-2020 |\n| v_reconcile | physical wood, energy and residues | Verify site, stock, period, order and release linkage. Reconcile attributable energy to supply, dry wood to recorded fates and residual, and first-release Q to accepted custody transfer. Review residuals exceeding justified site measurement uncertainty or uncovered periods. Enforce evidence-backed absence and consistent attribution with the upstream customer model. | corrim-pnw-lumber-2020; usda-fpl-wood-moisture-2021 |\n| v_native | inventory and references | Verify any eventual native service UUID separately from wood goods and confirm reference volume support; verify inventory UUID, unit and flow type per exchange before claiming native linkage. Report unresolved identity, quantity, attribution, and coverage where relevant. A finite structure or unit check alone leaves site evidence and methodology subject to review. | |\n\n"
@@ -657,11 +657,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29902
+              offset: 30153
               line: 324
               column: 1
             end:
-              offset: 29924
+              offset: 30175
               line: 324
               column: 23
           text: "## 9. Validation Rules"
@@ -681,193 +681,193 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_intake"
       identity_kind: "explicit"
-      unit_id: "normative_6874"
+      unit_id: "normative_7125"
       source_span:
         start:
-          offset: 8219
+          offset: 8470
           line: 74
           column: 1
         end:
-          offset: 8624
+          offset: 8875
           line: 74
           column: 406
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_first_release"
       identity_kind: "explicit"
-      unit_id: "normative_6874"
+      unit_id: "normative_7125"
       source_span:
         start:
-          offset: 8625
+          offset: 8876
           line: 75
           column: 1
         end:
-          offset: 9006
+          offset: 9257
           line: 75
           column: 382
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_custody"
       identity_kind: "explicit"
-      unit_id: "normative_6874"
+      unit_id: "normative_7125"
       source_span:
         start:
-          offset: 9007
+          offset: 9258
           line: 76
           column: 1
         end:
-          offset: 9338
+          offset: 9589
           line: 76
           column: 332
     - pointer: "/system_boundary/rules/3"
       rule_id: "b_actual_exchanges"
       identity_kind: "explicit"
-      unit_id: "normative_6874"
+      unit_id: "normative_7125"
       source_span:
         start:
-          offset: 9339
+          offset: 9590
           line: 77
           column: 1
         end:
-          offset: 9707
+          offset: 9958
           line: 77
           column: 369
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_19793"
+      unit_id: "normative_20044"
       source_span:
         start:
-          offset: 19906
+          offset: 20157
           line: 289
           column: 1
         end:
-          offset: 20295
+          offset: 20546
           line: 289
           column: 390
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_19793"
+      unit_id: "normative_20044"
       source_span:
         start:
-          offset: 20296
+          offset: 20547
           line: 290
           column: 1
         end:
-          offset: 20803
+          offset: 21054
           line: 290
           column: 508
     - pointer: "/allocation_rules/2"
       rule_id: "a_material"
       identity_kind: "explicit"
-      unit_id: "normative_19793"
+      unit_id: "normative_20044"
       source_span:
         start:
-          offset: 20804
+          offset: 21055
           line: 291
           column: 1
         end:
-          offset: 21388
+          offset: 21639
           line: 291
           column: 585
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_29902"
+      unit_id: "normative_30153"
       source_span:
         start:
-          offset: 29997
+          offset: 30248
           line: 328
           column: 1
         end:
-          offset: 30333
+          offset: 30584
           line: 328
           column: 337
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_29902"
+      unit_id: "normative_30153"
       source_span:
         start:
-          offset: 30334
+          offset: 30585
           line: 329
           column: 1
         end:
-          offset: 30643
+          offset: 30894
           line: 329
           column: 310
     - pointer: "/validation_rules/2"
       rule_id: "v_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_29902"
+      unit_id: "normative_30153"
       source_span:
         start:
-          offset: 30644
+          offset: 30895
           line: 330
           column: 1
         end:
-          offset: 31120
+          offset: 31371
           line: 330
           column: 477
     - pointer: "/validation_rules/3"
       rule_id: "v_native"
       identity_kind: "explicit"
-      unit_id: "normative_29902"
+      unit_id: "normative_30153"
       source_span:
         start:
-          offset: 31121
+          offset: 31372
           line: 331
           column: 1
         end:
-          offset: 31531
+          offset: 31782
           line: 331
           column: 411
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6874"
+      unit_id: "normative_7125"
       source_span:
         start:
-          offset: 6874
+          offset: 7125
           line: 59
           column: 1
         end:
-          offset: 6895
+          offset: 7146
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6874"
+      unit_id: "normative_7125"
       source_span:
         start:
-          offset: 6923
+          offset: 7174
           line: 63
           column: 1
         end:
-          offset: 8146
+          offset: 8397
           line: 70
           column: 225
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19793"
+      unit_id: "normative_20044"
       source_span:
         start:
-          offset: 19793
+          offset: 20044
           line: 285
           column: 1
         end:
-          offset: 19833
+          offset: 20084
           line: 285
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29902"
+      unit_id: "normative_30153"
       source_span:
         start:
-          offset: 29902
+          offset: 30153
           line: 324
           column: 1
         end:
-          offset: 29924
+          offset: 30175
           line: 324
           column: 23
 projection_metadata:
@@ -877,5 +877,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:31f3a2baaba101b3629a20700040e2e400a5b5caf4d4bf7d25417be26d70e384"
-  generated_content_sha256: "sha256:e5727e99db2cd01242b857de408e7c585809cb6fa8625aa1cd2e5cb5cac2f61c"
+    sha256: "sha256:7ff664a4dede528fd66bd2211d5776530900f72548ba41de7f854b4e01d393d7"
+  generated_content_sha256: "sha256:682e82a16937083381497c114be034f5fc9318d85e79dab6073b406a814bc1f3"
