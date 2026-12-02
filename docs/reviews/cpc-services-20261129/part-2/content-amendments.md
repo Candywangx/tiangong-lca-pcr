@@ -78,6 +78,60 @@ Independently reviewed bilingual measurement property against immutable native d
 
 Author: `b862d774e6d4efdc86412a6d4e677c9c9e5ac047`; integration: `4dc964bac26fde9f6fcecbabaeab84c1cb90ff23`.
 
+## CPC 88711
+
+Bilingual physical electrical-energy measurement uses Energy. Existing low-voltage native flow 0e7a3092 retains its actual NCV slot0/MJ. Conditional delivered-MJ mapping requires actual exchange/adapter verification at the same end-use boundary; not inferred solely from shared units. No concrete adapter test or fresh successful native GET is claimed.
+
+Author: `9af360c803cb2ba6b1bc99381bd53d31aa7351f0`; integration: `725ac5a28f6e4ce69d5e6f9001302b4a49878db2`.
+
+## CPC 88732
+
+Independently reviewed bilingual physical electrical-energy measurement: Energy f6811440, unchanged 1kWh=3.6MJ, actual meter/perimeter and cohort normalization. Native electricity UUIDs remain unresolved; preserve actual native property and require verified unit/amount compatibility before binding. No new verified native flow or adapter is claimed.
+
+Author: `a39b0e438f35a53b74b8e81df384c8efe7a7cbb8`; integration: `da702abd275a78e90de9dda8c681e628a53bd096`.
+
+## CPC 88733
+
+Independently reviewed bilingual physical electrical-energy measurement: Energy f6811440, unchanged 1kWh=3.6MJ, actual meter/perimeter and cohort normalization. Native electricity UUIDs remain unresolved; preserve actual native property and require verified unit/amount compatibility before binding. No new verified native flow or adapter is claimed.
+
+Author: `ebdf7ad2e3a07ddcff0eafb7f30816aeb9d0e34e`; integration: `0bb11eb16c86ff12f5b3529753212c680502c958`.
+
+## CPC 88748
+
+Independently reviewed bilingual physical electrical-energy measurement: Energy f6811440, unchanged 1kWh=3.6MJ, actual meter/perimeter and cohort normalization. Native electricity UUIDs remain unresolved; preserve actual native property and require verified unit/amount compatibility before binding. No new verified native flow or adapter is claimed.
+
+Author: `b574223ec51cc656714f2aa6720096fed75cf740`; integration: `d097bc40442b5e8f54cdd6df713d154f5da025ac`.
+
+## CPC 88811
+
+Bilingual physical electrical-energy measurement uses Energy. Independently parsed retained medium-voltage flow c07611c7 v01.01.000 SHA d464d9547a5acced20e7c01dcda23c3c0e9012d5c4379783f154c6ca2ad52907: native slot0 is NCV. Corrected bilingual native inventory property to NCV/MJ while retaining flow identity. Same-interface delivered MJ mapping requires concrete exchange/adapter verification; no completed adapter verification claimed.
+
+Author: `231360576922cf85bb47eae745dbf0bc0c718022`; integration: `e0964c9f51d59c7f520dea5190d26129214bd927`.
+
+## CPC 88823
+
+Independently reviewed bilingual physical electrical-energy measurement: Energy f6811440, unchanged 1kWh=3.6MJ, actual meter/perimeter and cohort normalization. Native electricity UUIDs remain unresolved; preserve actual native property and require verified unit/amount compatibility before binding. No new verified native flow or adapter is claimed.
+
+Author: `64c09695e94c3df8e430dcb6f1afc1671096b046`; integration: `435297dc8345d039c1bad1190356534f5804a9f2`.
+
+## CPC 88824
+
+Independently reviewed bilingual physical metered electricity uses Energy f6811440, with unchanged kWh/MJ conversion, disjoint metering and cohort. Native exchange remains unresolved until actual site supply/property/unit/amount compatibility is established. Existing material, waste, service reference and rework boundaries retained.
+
+Author: `fc36e3ba62ac6851b6fc48c0d68ded1d8fc1f49c`; integration: `e83796ba391529227c3b5e71fddbafe951aaf919`.
+
+## CPC 88902
+
+Independently reviewed bilingual physical metered electricity uses Energy f6811440, with unchanged kWh/MJ conversion, disjoint metering and cohort. Native exchange remains unresolved until actual site supply/property/unit/amount compatibility is established. Existing material, waste, service reference and rework boundaries retained.
+
+Author: `f302a37b19852534f5c41df78f3448892eb5a8d9`; integration: `52472b62623f5ea44467e01f3053a8180ad2a04f`.
+
+## CPC 88905
+
+Independently reviewed bilingual physical metered electricity uses Energy f6811440, with unchanged kWh/MJ conversion, disjoint metering and cohort. Native exchange remains unresolved until actual site supply/property/unit/amount compatibility is established. Existing material, waste, service reference and rework boundaries retained.
+
+Author: `251e2ab6f7db1396ee94d4f7b2f4e142371fb24a`; integration: `6227686b56399a726367e9733523958c71aa5531`.
+
 ## CPC 88909
 
 Withdraw positive 88909 classification: WCO HS66 note2 excludes detached textile parts/covers from6603; historic CPC2.1 38922 goods correspondence and ISIC3290 cannot prove this service subclass. Independently reviewed EN/ZH scope, retained title/fee/first-handover cohort and nine inventory rows. Retain original candidate identity and88909 manual-review coordinate, compare88215 separately without remapping. Actual-order and native identity gaps remain; no scientific approval.
