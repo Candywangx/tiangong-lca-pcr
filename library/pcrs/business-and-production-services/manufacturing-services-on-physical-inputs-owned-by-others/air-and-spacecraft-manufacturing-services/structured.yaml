@@ -91,9 +91,9 @@ measurement_rules:
     applies_to: "grid electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "MJ"
-    rule: "Retain attributable meter readings by interval in kWh and convert using 1 kWh = 3.6 MJ. Reconcile parent meters and submeters before summing."
+    rule: "Retain attributable meter readings by interval in kWh and convert using 1 kWh = 3.6 MJ. Reconcile parent meters and submeters before summing. Before creating a native exchange, verify that the selected flow’s property, unit and amount are compatible with the metered quantity, and retain the flow’s actual native property identity."
 process_map:
   - id: hangar_completion
     name: "Hangar custody and initial cabin completion"
@@ -520,18 +520,18 @@ data_sources:
     used_for: "Inventory quality, subdivision and physical attribution principles."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:635e43983ab18c05cd817e337a3bef3acf3e1b6fb9b3034e02817972f8bb8e68"
+  source_sha256: "sha256:ea5a5ae8fd9c6558951ffa6043c245528f9e8b7499480ed3ab9572b61e06dde8"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7573"
+    - unit_id: "normative_7763"
       family: "system_boundary"
       span:
         start:
-          offset: 7573
+          offset: 7763
           line: 59
           column: 1
         end:
-          offset: 10869
+          offset: 11059
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The provider records custody receipt at the fixed hangar of a new green airframe supplied by its customer and sourced from a separate original manufacturer. |\n| starting_condition_role | The customer's existing airframe crosses the service gate in custody. The owner retains title and carries the existing airframe's inherited burdens in the customer model. |\n| product_classification_scope | One distinct paid on-site initial completion of a complete civilian passenger cabin ending in documented first acceptance and same-owner custody hand-back. |\n| recursive_input_rule | Set the incoming boundary at the observed green state. Record site-internal material movement, reuse and rework within the same job. Keep any independently evidenced background supply and treatment activity distinct from work already recorded in the job. |\n| upstream_dataset_requirement | Link incremental cabin materials, job-attributed utilities and contracted treatment using compatible background datasets. In a combined customer model carry each pre-existing or incremental burden once. |\n| disclosure | State the incoming and outgoing physical states, job period and hangar gate, customer and provider roles, item-level inventory scope, exclusions, allocation and unreconciled gaps. Identify which model carries the inherited airframe and incremental cabin burdens. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| ownership_gate | service contract and arrival | Confirm the separate original manufacturer, pre-work green receipt, title to the incoming airframe, continuity of title through completion, and the distinct paid cabin scope from linked documents. For a transfer bundled with provider sale of the aircraft, use the goods boundary. | `unsd-cpc-3-0-2025`, `comlux-dc-contract-2019`, `cboe-aircraft-outfitting-1965`, `sec-bombardier-purchase-2007` |\n| close_gate | on-site completion and custody return | Include documented job-attributed material use and aggregate hangar utility demand, pre-acceptance cabin rework and attributable holding. Close at recorded same-owner hand-back following first complete cabin acceptance, with both events matched to the same job and airframe. If flight or offsite work is inseparable from that acceptance or gate, withhold a bounded result. | `comlux-first-delivery-2020`, `ec-pef-2021` |\n| physical_transfers | inherited burdens and new inputs | Keep one incoming green airframe and one outgoing cabin-completed aircraft as separate linked physical observations. If the service dataset cannot represent custody exchanges without duplicating inherited burdens, link its physical ledger and retain the inherited airframe in the customer's model. Assign incremental cabin materials, including applicable owner-supplied new materials, once across the linked models and disclose where each is carried. | `unsd-cpc-3-0-2025`, `ec-pef-2021` |\n| waste_gate | attributable residuals | Include recorded job cleanup and management of actual attributable residuals. Record on-site segregation and documented transfer separately from background transport and treatment. Use observed fates and flag unknown destinations. | `ec-pef-2021` |\n\n"
@@ -551,11 +551,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7573
+              offset: 7763
               line: 59
               column: 1
             end:
-              offset: 7594
+              offset: 7784
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -571,15 +571,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19307"
+    - unit_id: "normative_19497"
       family: "allocation"
       span:
         start:
-          offset: 19307
+          offset: 19497
           line: 237
           column: 1
         end:
-          offset: 20783
+          offset: 20973
           line: 245
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| attributable_first | materials and hangar utilities | Assign job-tagged material and directly metered hangar use first. For shared resources, use an independently evidenced physical partition for the same meter, zone and intervals. Reconcile included jobs, excluded work and the unassigned balance against each shared total. If a material share is unresolved, disclose the gap and withhold a complete result. Service fees are eligibility evidence. | `ec-pef-2021` |\n| single_service | accepted job and physical hand-back | Assign included burdens to the one accepted service. Retain the physical aircraft hand-back and unused owner material returns as custody movements and reconcile them separately. Repaired or reworked cabin items within the original scope carry their actual attributable inputs and residual burdens under the original job. Keep open, cancelled and rejected jobs visible and segregate their burdens. | `unsd-cpc-3-0-2025`, `ec-pef-2021` |\n| actual_fates | residuals and recovered materials | Keep internal reuse, unused returns and each waste destination distinct. Attribute evidenced treatment and transport once. If recoverable scrap leaves the gate, disclose the actual treatment path and any method-specific downstream modelling separately. The foreground job inventory carries no automatic avoided-production credit. | `ec-pef-2021` |\n\n"
@@ -599,11 +599,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19307
+              offset: 19497
               line: 237
               column: 1
             end:
-              offset: 19347
+              offset: 19537
               line: 237
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -619,15 +619,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28697"
+    - unit_id: "normative_28887"
       family: "validation"
       span:
         start:
-          offset: 28697
+          offset: 28887
           line: 275
           column: 1
         end:
-          offset: 30279
+          offset: 30469
           line: 284
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_title_and_fee | applicability | Reject application where actual title, separate OEM supply, the paid attributable cabin scope or the absence of overlaps with excluded work cannot be demonstrated. An order announcement, aircraft sale amount or invoice by itself gives insufficient evidence. | `unsd-cpc-3-0-2025`, `cboe-aircraft-outfitting-1965`, `comlux-dc-contract-2019`, `sec-bombardier-purchase-2007` |\n| verify_first_return | reference output | Require matching first complete cabin acceptance and documented hand-back to the same owner on one airframe after receipt at the hangar gate. A duplicate, interim release, repeat acceptance, missing return or conflicting aircraft ID cannot support the reference count. | `comlux-first-delivery-2020`, `unsd-cpc-3-0-2025` |\n| reconcile_before_use | physical and environmental ledger completeness | Check dates, material flows, unit conversions, actual fate and non-overlapping utility numerators against the same closed job. Flag missing evidence separately from a documented absent exchange. Require verified native identity and measurement compatibility for each native exchange. | `ec-pef-2021` |\n| prevent_double_count | model linkage | Check the service count independently of the physical hand-back and trace the original airframe and each incremental burden to its one modelling location. Carry unresolved balance, unknown destinations and unsupported shared loads as explicit gaps. | `unsd-cpc-3-0-2025`, `ec-pef-2021` |\n\n"
@@ -647,11 +647,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28697
+              offset: 28887
               line: 275
               column: 1
             end:
-              offset: 28719
+              offset: 28909
               line: 275
               column: 23
           text: "## 9. Validation Rules"
@@ -671,193 +671,193 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "ownership_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7573"
+      unit_id: "normative_7763"
       source_span:
         start:
-          offset: 9109
+          offset: 9299
           line: 74
           column: 1
         end:
-          offset: 9554
+          offset: 9744
           line: 74
           column: 446
     - pointer: "/system_boundary/rules/1"
       rule_id: "close_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7573"
+      unit_id: "normative_7763"
       source_span:
         start:
-          offset: 9555
+          offset: 9745
           line: 75
           column: 1
         end:
-          offset: 10030
+          offset: 10220
           line: 75
           column: 476
     - pointer: "/system_boundary/rules/2"
       rule_id: "physical_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_7573"
+      unit_id: "normative_7763"
       source_span:
         start:
-          offset: 10031
+          offset: 10221
           line: 76
           column: 1
         end:
-          offset: 10578
+          offset: 10768
           line: 76
           column: 548
     - pointer: "/system_boundary/rules/3"
       rule_id: "waste_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7573"
+      unit_id: "normative_7763"
       source_span:
         start:
-          offset: 10579
+          offset: 10769
           line: 77
           column: 1
         end:
-          offset: 10867
+          offset: 11057
           line: 77
           column: 289
     - pointer: "/allocation_rules/0"
       rule_id: "attributable_first"
       identity_kind: "explicit"
-      unit_id: "normative_19307"
+      unit_id: "normative_19497"
       source_span:
         start:
-          offset: 19420
+          offset: 19610
           line: 241
           column: 1
         end:
-          offset: 19887
+          offset: 20077
           line: 241
           column: 468
     - pointer: "/allocation_rules/1"
       rule_id: "single_service"
       identity_kind: "explicit"
-      unit_id: "normative_19307"
+      unit_id: "normative_19497"
       source_span:
         start:
-          offset: 19888
+          offset: 20078
           line: 242
           column: 1
         end:
-          offset: 20380
+          offset: 20570
           line: 242
           column: 493
     - pointer: "/allocation_rules/2"
       rule_id: "actual_fates"
       identity_kind: "explicit"
-      unit_id: "normative_19307"
+      unit_id: "normative_19497"
       source_span:
         start:
-          offset: 20381
+          offset: 20571
           line: 243
           column: 1
         end:
-          offset: 20781
+          offset: 20971
           line: 243
           column: 401
     - pointer: "/validation_rules/0"
       rule_id: "verify_title_and_fee"
       identity_kind: "explicit"
-      unit_id: "normative_28697"
+      unit_id: "normative_28887"
       source_span:
         start:
-          offset: 28792
+          offset: 28982
           line: 279
           column: 1
         end:
-          offset: 29206
+          offset: 29396
           line: 279
           column: 415
     - pointer: "/validation_rules/1"
       rule_id: "verify_first_return"
       identity_kind: "explicit"
-      unit_id: "normative_28697"
+      unit_id: "normative_28887"
       source_span:
         start:
-          offset: 29207
+          offset: 29397
           line: 280
           column: 1
         end:
-          offset: 29572
+          offset: 29762
           line: 280
           column: 366
     - pointer: "/validation_rules/2"
       rule_id: "reconcile_before_use"
       identity_kind: "explicit"
-      unit_id: "normative_28697"
+      unit_id: "normative_28887"
       source_span:
         start:
-          offset: 29573
+          offset: 29763
           line: 281
           column: 1
         end:
-          offset: 29948
+          offset: 30138
           line: 281
           column: 376
     - pointer: "/validation_rules/3"
       rule_id: "prevent_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_28697"
+      unit_id: "normative_28887"
       source_span:
         start:
-          offset: 29949
+          offset: 30139
           line: 282
           column: 1
         end:
-          offset: 30277
+          offset: 30467
           line: 282
           column: 329
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7573"
+      unit_id: "normative_7763"
       source_span:
         start:
-          offset: 7573
+          offset: 7763
           line: 59
           column: 1
         end:
-          offset: 7594
+          offset: 7784
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7573"
+      unit_id: "normative_7763"
       source_span:
         start:
-          offset: 7622
+          offset: 7812
           line: 63
           column: 1
         end:
-          offset: 9036
+          offset: 9226
           line: 70
           column: 280
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19307"
+      unit_id: "normative_19497"
       source_span:
         start:
-          offset: 19307
+          offset: 19497
           line: 237
           column: 1
         end:
-          offset: 19347
+          offset: 19537
           line: 237
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28697"
+      unit_id: "normative_28887"
       source_span:
         start:
-          offset: 28697
+          offset: 28887
           line: 275
           column: 1
         end:
-          offset: 28719
+          offset: 28909
           line: 275
           column: 23
 projection_metadata:
@@ -867,5 +867,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:635e43983ab18c05cd817e337a3bef3acf3e1b6fb9b3034e02817972f8bb8e68"
-  generated_content_sha256: "sha256:54ea381ee68a7cc1aa88584a6b2c023f493ec8cec68b16725435283084acbdc8"
+    sha256: "sha256:ea5a5ae8fd9c6558951ffa6043c245528f9e8b7499480ed3ab9572b61e06dde8"
+  generated_content_sha256: "sha256:d02921f45a287c73d5d5eb7065c79a471eee6cbdad9b10c0b547f0d422f3ce47"

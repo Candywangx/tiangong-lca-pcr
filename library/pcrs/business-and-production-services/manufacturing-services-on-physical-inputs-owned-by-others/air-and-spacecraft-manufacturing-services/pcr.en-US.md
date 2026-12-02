@@ -54,7 +54,7 @@ Declare each qualifier in the dataset or linked evidence. The verified native co
 | --- | --- | --- | --- | --- |
 | accepted_job_count | reference product | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | item | Count one distinct job only when its single airframe has matching first whole-cabin acceptance and hand-back records. Repeat signoffs, partial milestones, quotations, billing lines and unclosed work add zero to the count. |
 | material_mass | separately identified cabin materials and residuals | Mass | kg | Use recorded net mass for each actual material and state. Convert supplier counts to mass only from documented net mass for that exact article or lot. Track the airframe by identity and state. Airframe mass, seat count and hours supply no service conversion. |
-| meter_energy | grid electricity | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Retain attributable meter readings by interval in kWh and convert using 1 kWh = 3.6 MJ. Reconcile parent meters and submeters before summing. |
+| meter_energy | grid electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Retain attributable meter readings by interval in kWh and convert using 1 kWh = 3.6 MJ. Reconcile parent meters and submeters before summing. Before creating a native exchange, verify that the selected flow’s property, unit and amount are compatible with the metered quantity, and retain the flow’s actual native property identity. |
 
 ## 5. System Boundary
 
