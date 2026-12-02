@@ -20,7 +20,7 @@ function reset(reason: Error) {
   }
   pending.clear();
 }
-/** Lazy per-language full-text index; parsing and search stay off the UI thread. */
+/** Lazy per-language query-scoped full-text search; parsing and search stay off the UI thread. */
 export function searchDocuments(
   query: string,
   language: string,
@@ -42,12 +42,13 @@ export function searchDocuments(
       id: number;
       results?: SearchResult[];
       error?: string;
+      errorCode?: string;
     }>) => {
       const request = pending.get(data.id);
       if (!request) return;
       pending.delete(data.id);
       request.cleanup();
-      if (data.error) request.reject(new Error(data.error));
+      if (data.error) request.reject(Object.assign(new Error(data.error), {code:data.errorCode}));
       else request.resolve(data.results ?? []);
     };
     worker.onerror = () => reset(new Error("Search worker is unavailable."));
@@ -56,6 +57,7 @@ export function searchDocuments(
   return new Promise((resolve, reject) => {
     const onAbort = () => {
       pending.delete(id);
+      worker?.postMessage({cancel:id});
       reject(new DOMException("Search superseded.", "AbortError"));
     };
     pending.set(id, {
