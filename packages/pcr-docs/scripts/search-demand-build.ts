@@ -1,3 +1,4 @@
+import {assertDemandEquivalence} from './search-demand-equivalence.ts';
 import {gzipSync, gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {decodeSearchEntries} from '../lib/search-wire.ts';
@@ -50,12 +51,15 @@ export function planDemandSearch(wires: readonly string[], sourceCommit: string,
   assertDemandDirectoryBudget(manifestText);
   readDemandManifest(manifest, language);
   // Independent native decompressor and validators run before staging any files.
+  const restoredTerms: DemandTerm[] = [], restoredRecords: DemandRecord[] = [];
   for (const {payload, descriptor} of files) {
     const expanded = gunzipSync(payload, {maxOutputLength: descriptor.expandedBytes});
     if (hash(expanded) !== descriptor.expandedSha256) throw Error('Search roundtrip mismatch.');
     const data: unknown = JSON.parse(expanded.toString('utf8'));
-    if (descriptor.kind === 'terms') readDemandTerms(data, manifest, descriptor); else readDemandRecords(data, manifest, descriptor);
+    if (descriptor.kind === 'terms') for (const row of readDemandTerms(data, manifest, descriptor)) restoredTerms.push(row);
+    else for (const row of readDemandRecords(data, manifest, descriptor)) restoredRecords.push(row);
   }
+  assertDemandEquivalence(manifest, restoredTerms, restoredRecords, wires);
   return {manifest, manifestText, files, rawBytes: Buffer.byteLength(manifestText) + files.reduce((sum, file) => sum + file.descriptor.bytes, 0), gzipBytes: gzipSync(manifestText, {level: 9}).length + files.reduce((sum, file) => sum + file.descriptor.gzipBytes, 0)};
 }
 export function assertDemandDirectoryBudget(text: string): void {

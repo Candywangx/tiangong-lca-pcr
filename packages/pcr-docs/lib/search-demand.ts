@@ -4,6 +4,7 @@ import type { SearchResult } from './types.ts';
 export const SEARCH_DEMAND_VERSION = 15;
 import {SEARCH_DEMAND_LIMITS} from './search-budget.ts';
 export {SEARCH_DEMAND_LIMITS} from './search-budget.ts';
+export class SearchAssetUnavailableError extends Error {}
 export class SearchQueryLimitError extends Error { readonly code = "SEARCH_QUERY_LIMIT"; }
 export interface DemandFile {
   url: string; bytes: number; gzipBytes: number; sha256: string;

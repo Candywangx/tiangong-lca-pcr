@@ -1,4 +1,4 @@
-import {DemandBudget, SEARCH_DEMAND_LIMITS, boundedSearchBytes, decodeDemandFile, demandQueryTerms, selectDemandFiles, readDemandTerms, readDemandRecords, recordKey, type DemandFile, type DemandManifest} from './search-demand.ts';
+import {SearchAssetUnavailableError, DemandBudget, SEARCH_DEMAND_LIMITS, boundedSearchBytes, decodeDemandFile, demandQueryTerms, selectDemandFiles, readDemandTerms, readDemandRecords, recordKey, type DemandFile, type DemandManifest} from './search-demand.ts';
 import type {SearchResult} from './types.ts';
 export interface DemandIndex {import(key: string, payload: string): void; search(query: string, options: {limit: number}): (string | number)[]}
 export function rankSearchResults(results: SearchResult[], query: string, language: string): SearchResult[] {
@@ -18,6 +18,7 @@ export class DemandSearchSession {
     const cached = this.cache.get(file.url);
     if (cached) { this.cache.delete(file.url); this.cache.set(file.url, cached); return cached.value; }
     const response = await fetch(file.url, {redirect: 'error', signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000)});
+    if (response.status === 404 || response.status === 410) throw new SearchAssetUnavailableError('Search shard is unavailable.');
     if (!response.ok) throw Error('Search shard is unavailable.');
     const bytes = await boundedSearchBytes(response.body, file.bytes);
     const value = await decodeDemandFile(file, bytes);

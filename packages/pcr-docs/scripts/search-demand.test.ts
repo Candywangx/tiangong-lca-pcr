@@ -108,22 +108,60 @@ test('frequent terms straddling physical ranges remain complete and preserve the
 test('static verification authenticates roots, compressed bytes and complete source-bound accounting',async()=>{
  const fs=await import('node:fs'),path=await import('node:path'),{tmpdir}=await import('node:os'),{createHash}=await import('node:crypto');
  const {verifySearchAssets}=await import('./search-assets.ts');
- const {layout}=await fixture('en-US'),root=fs.mkdtempSync(path.join(tmpdir(),'search-demand-assets-'));
+ const {layout,wires}=await fixture('en-US'),root=fs.mkdtempSync(path.join(tmpdir(),'search-demand-assets-'));
  const manifest={url:'/generated/search/en-US/manifest.json',bytes:Buffer.byteLength(layout.manifestText),gzipBytes:gzipSync(layout.manifestText,{level:9}).length,records:0,sha256:'sha256:'+createHash('sha256').update(layout.manifestText).digest('hex')};
  const report={language:'en-US',records:layout.manifest.records,rawBytes:layout.rawBytes,gzipBytes:layout.gzipBytes,shards:layout.manifest.files,manifest,logicalShardCount:layout.manifest.logicalShardCount};
  try{
+  fs.writeFileSync(path.join(root,'en-US.json.gz'),gzipSync(JSON.stringify({sourceCommit:commit,language:'en-US',wires})));
   fs.mkdirSync(path.join(root,'generated/search/en-US'),{recursive:true});
   fs.writeFileSync(path.join(root,manifest.url),layout.manifestText);
   const roots='export default '+JSON.stringify({'en-US':{sourceCommit:commit,sha256:manifest.sha256,bytes:manifest.bytes}})+';\n';
   fs.writeFileSync(path.join(root,'generated/search-roots.mjs'),roots);
   for(const file of layout.files)fs.writeFileSync(path.join(root,file.descriptor.url),file.payload);
-  await verifySearchAssets(root,commit,[report]);
-  await assert.rejects(verifySearchAssets(root,'b'.repeat(40),[report]),/source/);
-  await assert.rejects(verifySearchAssets(root,commit,[{...report,rawBytes:0}]),/accounting/);
+  await verifySearchAssets(root,commit,[report],root);
+  await assert.rejects(verifySearchAssets(root,'b'.repeat(40),[report],root),/source/);
+  await assert.rejects(verifySearchAssets(root,commit,[{...report,rawBytes:0}],root),/accounting/);
   fs.writeFileSync(path.join(root,'generated/search-roots.mjs'),roots.replace(commit,'b'.repeat(40)));
-  await assert.rejects(verifySearchAssets(root,commit,[report]),/binding/);
+  await assert.rejects(verifySearchAssets(root,commit,[report],root),/binding/);
   fs.writeFileSync(path.join(root,'generated/search-roots.mjs'),roots);
   fs.appendFileSync(path.join(root,layout.files[0]!.descriptor.url),'x');
-  await assert.rejects(verifySearchAssets(root,commit,[report]),/physical/);
+  await assert.rejects(verifySearchAssets(root,commit,[report],root),/physical/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test('final assets must equal all original terms, posting ID order and full records even after valid rehashing',async()=>{
+ const fs=await import('node:fs'),path=await import('node:path'),{tmpdir}=await import('node:os');
+ const {sha256}=await import('./markdown.ts'),{verifySearchAssets}=await import('./search-assets.ts');
+ const {decodeSearchEntries}=await import('../lib/search-wire.ts');
+ const {wires}=await fixture('en-US'),root=fs.mkdtempSync(path.join(tmpdir(),'search-full-equivalence-'));
+ const reference={sourceCommit:commit,language:'en-US',wires};
+ fs.writeFileSync(path.join(root,'en-US.json.gz'),gzipSync(JSON.stringify(reference)));
+ async function verify(candidate:string[]){
+  const layout=planDemandSearch(candidate,commit,'en-US');
+  fs.mkdirSync(path.join(root,'generated/search/en-US'),{recursive:true});
+  fs.writeFileSync(path.join(root,'generated/search/en-US/manifest.json'),layout.manifestText);
+  const manifest={url:'/generated/search/en-US/manifest.json',bytes:Buffer.byteLength(layout.manifestText),gzipBytes:gzipSync(layout.manifestText,{level:9}).length,records:0,sha256:sha256(layout.manifestText)};
+  fs.writeFileSync(path.join(root,'generated/search-roots.mjs'),'export default '+JSON.stringify({'en-US':{sourceCommit:commit,sha256:manifest.sha256,bytes:manifest.bytes}})+';\n');
+  for(const file of layout.files)fs.writeFileSync(path.join(root,file.descriptor.url),file.payload);
+  const report={language:'en-US',records:layout.manifest.records,rawBytes:layout.rawBytes,gzipBytes:layout.gzipBytes,shards:layout.manifest.files,manifest,logicalShardCount:layout.manifest.logicalShardCount};
+  return verifySearchAssets(root,commit,[report],root);
+ }
+ try{
+  await verify(wires);
+  for(const mutation of ['missing-term','extra-term','posting-order','record-context'] as const){
+   const original=JSON.parse(wires[0]!) as {entries:unknown;sparseMaps:unknown;scoreMasks:unknown;postingDeltas:unknown;columnarMaps:unknown;records:SearchResult[]};
+   const entries=decodeSearchEntries(original.entries,original.sparseMaps,4,original.scoreMasks,original.postingDeltas,original.columnarMaps);
+   const rows=entries['1.map'] as [string,(number[]|null)[]][];
+   if(mutation==='missing-term'){const at=rows.findIndex(row=>row[0]==='rare_term');assert.ok(at>=0);rows.splice(at,1);}
+   if(mutation==='extra-term')rows.push(['invented_product',[[0]]]);
+   if(mutation==='posting-order'){const slot=rows.flatMap(row=>row[1]).find(slot=>slot&&slot.length>1)!;slot.reverse();}
+   if(mutation==='record-context')original.records[0]!.description+=' silently altered';
+   const changed=[JSON.stringify({...encodeSearchEntries(entries,4),records:original.records}),...wires.slice(1)];
+   await assert.rejects(verify(changed),/Search reference|Unexpected search reference/,mutation);
+  }
+  fs.writeFileSync(path.join(root,'en-US.json.gz'),gzipSync(JSON.stringify({...reference,sourceCommit:'b'.repeat(40)})));
+  await assert.rejects(verify(wires),/reference source identity/);
+  fs.unlinkSync(path.join(root,'en-US.json.gz'));
+  await assert.rejects(verify(wires),/ENOENT/,'Reference absence must fail the production verification gate');
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

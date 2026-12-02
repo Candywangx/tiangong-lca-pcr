@@ -226,7 +226,11 @@ After a complete v15 export, run
 `node packages/pcr-docs/scripts/search-demand-browser.ts <export> <reference-root> <new-report.json>`.
 Generation retains gzip-compressed original logical wires under
 `.generated/search-reference/` for independent full-record and ordered-result
-comparisons. These audit inputs are never public assets and a relocated build may
+comparisons. Generation and final export verification both compare **every** term,
+logical bucket, score-slot/posting ID order and complete record with these original
+wires; missing, extra, reordered or changed content fails the full CI web build even
+when all derived hashes have been recomputed. Final verification requires a matching
+source/language reference and fails if it is absent. These audit inputs are never public assets and a relocated build may
 discard them with its scratch checkout. The audit exercises actual emitted Workers
 in Chromium, Firefox and WebKit, including cold/warm byte counts and elapsed times.
 `search-demand-baseline.ts <reference-root> <export> <new-output-root>` runs the
@@ -234,6 +238,12 @@ retained old planner on those exact same wires for comparison. Baseline evidence
 diagnostic and does not qualify an over-budget legacy transport. The historical
 `search-v5-corpus-audit.ts [assets-root]` continues to audit captured v5–13 artifacts;
 it is not the v15 audit entry point. No historical audit qualifies a new source.
+`node packages/pcr-docs/scripts/search-release-browser.ts <export> <report.json>`
+also exercises the actual built dialog/client and emitted Worker in all three
+browsers: keep the page open, switch synthetic search releases, remove old shards,
+and require recovery without navigation or reload. CI regression tests use fresh
+Worker realms and the emitted modules for stalled headers/bodies, concurrent
+release recovery, bounded retry and legacy directory compatibility.
 
 ### Page summaries
 
@@ -601,6 +611,12 @@ parsing, then verifies the expanded hash and shape before caching/import. Export
 verification independently uses Node gzip decoding and checks posting ownership,
 record references, complete record counts, roots, source/report identities and
 actual static byte totals. A mixed release fails closed and remains retryable.
+A directory/root mismatch has a distinct version-conflict code. The client replaces
+the Worker (including its module cache) and retries each active query at most once.
+Concurrent callers share the replacement; canceled queries do not retry. A removed
+content-addressed shard (404/410) triggers a fresh directory check before classifying
+a release conflict. Ordinary network, query-budget and shard-integrity errors do
+not bypass validation or cause unbounded retries.
 
 `lib/search-budget.ts` is shared with `scripts/resource-budget.ts` and defines:
 
@@ -618,7 +634,12 @@ The initial directory and small executable modules are reported separately.
 Gzip is an explicit file representation, so the query-byte bound does not depend
 on provider HTTP compression. The browser fetches the gzip bytes without an HTTP
 `Content-Encoding` contract, then decompresses explicitly. Fetches are bounded in
-time; queries are serialized in each language session and cancellation stops
+time: the shared directory request has its own 15-second deadline through response
+body consumption, independent of individual query cancellation. A rejected shared
+load clears itself so subsequent queries can retry. Before format identification,
+reads retain the legacy 20 MB raw ceiling; v15 directories then enforce their
+512 KB raw limit before root validation, while legacy v1–13 retain their existing
+format-specific budgets (including the v5 global dictionary). Queries are serialized in each language session and cancellation stops
 queued/active query work. A broad/long query exceeding a bound returns an explicit
 localized refinement prompt, never a partial success. Frequent terms are retained,
 not stop-word filtered; ordinary common-term queries must pass the corpus probes.

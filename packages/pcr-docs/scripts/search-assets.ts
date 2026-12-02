@@ -1,4 +1,5 @@
-import {readDemandManifest, readDemandTerms, readDemandRecords, recordKey} from "../lib/search-demand.ts";
+import {assertDemandEquivalence, readDemandReference} from './search-demand-equivalence.ts';
+import {readDemandManifest, readDemandTerms, readDemandRecords, recordKey, type DemandTerm, type DemandRecord} from "../lib/search-demand.ts";
 import {assertDemandDirectoryBudget} from "./search-demand-build.ts";
 import {decodeBrotliSearchPack} from "./search-brotli.ts";
 import fs from "node:fs";
@@ -12,12 +13,13 @@ import {isUnknownRecord} from "../../pcr-core/src/types.ts";
 import {sha256} from "./markdown.ts";
 import type {GenerationReport} from "./generation-report.ts";
 /** Verify exported bytes, source binding, accounting and independent logical engine imports. */
-export async function verifySearchAssets(out:string, sourceCommit:string, reports:GenerationReport["search"]):Promise<void> {
+export async function verifySearchAssets(out:string, sourceCommit:string, reports:GenerationReport["search"], referenceRoot?:string):Promise<void> {
  for(const report of reports){
   const manifestBytes=fs.readFileSync(path.join(out,`generated/search/${report.language}/manifest.json`));
   const value:unknown=JSON.parse(manifestBytes.toString("utf8"));
   if(isUnknownRecord(value)&&value.schemaVersion===15){
-   await verifyDemandAssets(out,sourceCommit,report,manifestBytes,value);continue;
+   if(!referenceRoot)throw Error('Search reference root is required for v15 verification');
+   await verifyDemandAssets(out,sourceCommit,report,manifestBytes,value,referenceRoot);continue;
   }
   const manifest=readSearchManifest(value,report.language);
   if(manifest.sourceCommit!==sourceCommit||manifest.logicalShardCount!==report.logicalShardCount||JSON.stringify(manifest.files)!==JSON.stringify(report.shards))throw new Error("Search source/report identity mismatch");
@@ -41,7 +43,7 @@ export async function verifySearchAssets(out:string, sourceCommit:string, report
  }
 }
 
-async function verifyDemandAssets(out:string,sourceCommit:string,report:GenerationReport['search'][number],manifestBytes:Buffer,value:unknown):Promise<void>{
+async function verifyDemandAssets(out:string,sourceCommit:string,report:GenerationReport['search'][number],manifestBytes:Buffer,value:unknown,referenceRoot:string):Promise<void>{
  const manifest=readDemandManifest(value,report.language);
  assertDemandDirectoryBudget(manifestBytes.toString('utf8'));
  if(manifest.sourceCommit!==sourceCommit||manifest.logicalShardCount!==report.logicalShardCount||manifest.records!==report.records||JSON.stringify(manifest.files)!==JSON.stringify(report.shards))throw Error('Search source/report identity mismatch');
@@ -55,6 +57,7 @@ async function verifyDemandAssets(out:string,sourceCommit:string,report:Generati
  const records=new Set<string>(),references=new Set<string>(),owners=new Set<string>();
  const indexes=new Map<number,Index>();
  const maps=new Map<number,unknown[]>();
+ const restoredTerms:DemandTerm[]=[],restoredRecords:DemandRecord[]=[];
  for(const file of manifest.files){
   const bytes=fs.readFileSync(path.join(out,file.url));
   if(bytes.length!==file.bytes||sha256(bytes)!==file.sha256||gzipSync(bytes,{level:9}).length!==file.gzipBytes)throw Error('Search physical identity mismatch');
@@ -62,14 +65,17 @@ async function verifyDemandAssets(out:string,sourceCommit:string,report:Generati
   if(decoded.length!==file.expandedBytes||sha256(decoded)!==file.expandedSha256)throw Error('Search expanded identity mismatch');
   const data:unknown=JSON.parse(decoded.toString('utf8'));
   if(file.kind==='terms')for(const [term,shard,slots]of readDemandTerms(data,manifest,file)){
+   restoredTerms.push([term,shard,slots]);
    const key=shard+':'+term;if(owners.has(key))throw Error('Duplicate search posting ownership');owners.add(key);
    const rows=maps.get(shard)??[];rows.push([term,slots]);maps.set(shard,rows);
    for(const slot of slots)for(const id of slot??[])references.add(recordKey(shard,String(id)));
   }else for(const [shard,record]of readDemandRecords(data,manifest,file)){
+   restoredRecords.push([shard,record]);
    const key=recordKey(shard,record.id);if(records.has(key))throw Error('Duplicate search record ownership');records.add(key);
   }
   raw+=bytes.length;gzip+=file.gzipBytes;
  }
  if(records.size!==manifest.records||[...references].some(key=>!records.has(key))||raw!==report.rawBytes||gzip!==report.gzipBytes)throw Error('Search accounting or posting reference mismatch');
+ assertDemandEquivalence(manifest,restoredTerms,restoredRecords,readDemandReference(referenceRoot,manifest));
  for(const [shard,map]of maps){const index=new Index({tokenize:'strict',resolution:SEARCH_SCORE_SLOTS,encode:(value:unknown)=>searchTerms(value,report.language)});index.import('1.map',JSON.stringify(map));indexes.set(shard,index);}
 }
