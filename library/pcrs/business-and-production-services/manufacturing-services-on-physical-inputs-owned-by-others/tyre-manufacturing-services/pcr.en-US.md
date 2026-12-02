@@ -54,7 +54,7 @@ Use the items property and unit-group basis for counts. Before native modelling,
 | --- | --- | --- | --- | --- |
 | count_service | reference product | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | item | Count each distinct casing and eligible order once at first accepted workshop handback. Repeated signoffs, rejects, replacements, uncollected work and invoice entries alone yield no service count. |
 | measure_rubber | casing and material balance | Mass | kg | Keep count and mass distinct. Weigh the casing and finished return in matching unmounted states without rim, envelope or tare. Weigh additions and removed streams for the matched order. Use mass for physical reconciliation. |
-| convert_electricity | attributable electricity | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Keep raw kWh, supply, meter and interval. Convert reconciled attributable electricity at 1 kWh = 3.6 MJ. Keep distinct energy supplies separate. |
+| convert_electricity | attributable electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Keep raw kWh, supply, meter and interval. Convert reconciled attributable electricity at 1 kWh = 3.6 MJ. Keep distinct energy supplies separate. Before binding `route_electricity` to a native exchange, verify the selected flow's declared property slot and document how its amount basis and unit preserve the attributable metered electrical energy. Retain the native property identity and leave the binding unresolved until compatibility is verified. |
 
 ## 5. System Boundary
 
