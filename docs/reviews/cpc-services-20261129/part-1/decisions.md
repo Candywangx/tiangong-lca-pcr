@@ -14,6 +14,8 @@ language: zh-CN
 
 [逐项审阅与作者快照校验值](decisions.json)
 
+[历史追溯、213/210 数量口径及最终文件校验](README.md)。内部分类接受不等于上游维护者或科学批准。
+
 ## CPC 86111
 
 映射关系为 `narrower`。 第 461–462 页的 86111 包括初级市场作物准备，邻项 86112 属于繁殖用种子处理。来料脱粒玉米的合同烘干和筛理以食用或饲用初级市场为交付目标，覆盖 86111 的一部分。 [UNSD《CPC 3.0 解释说明》](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)
@@ -432,7 +434,7 @@ Candidate, authored methodology and aligned translation; independent scientific 
 
 ## CPC 89200
 
-映射关系为 `narrower`。 CPC 89200 的原 ID、受托 PP 成形但交付状态用途不可识别的中间坯件，及原有 narrower 关系复核一致。manifest 现经正式映射定位当前决定。历史审阅结论及旧字节保留于第 004 批。 [原决定](batch-004.md#cpc-89200)
+映射关系为 `narrower`。 CPC 89200 的原 ID、受托 PP 成形但交付状态用途不可识别的中间坯件，及原有 narrower 关系复核一致。manifest 现经正式映射定位当前决定。历史审阅结论及旧字节保留于第 004 批。 [原决定](../batch-004.md#cpc-89200)
 
 只修订 manifest 的分类说明。接受净重、客户来料、回料、能源和残余物流的方法字节与已验证的第 004 批一致。
 

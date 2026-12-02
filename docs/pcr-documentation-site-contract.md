@@ -1463,3 +1463,7 @@ v4 inline-navigation proof. Historical CPC54 qualification retains its original
 278-move hash, scoped by its immutable prior-route inventory; the complete 306-move
 fork inventory has a separate pinned regression check. Source downloads and PCR
 methodology are unchanged by this routing reconciliation.
+
+## Targeted candidate-page evidence
+
+`site-browser.ts --pcr-paths <domain/subdomain/slug,...>` adds exact bilingual PCR leaves to the ordinary exported-site qualification. Every requested EN/ZH page must exist; missing pages fail instead of substituting a sample. Each engine checks the requested pages on both viewports, desktop TOC navigation, exact-target search navigation and all three original-file downloads from each locale. Receipts bind the exported source and file tree, screenshots and downloaded bytes. This evidence does not promote candidate methodology or replace scientific review.
