@@ -148,17 +148,17 @@ test('v14 static verification checks complete source, receipt and manifest-inclu
 });
 
 
-test('v14 accepts 57 to 256 members across the reader and actual bilingual capacity audit',async()=>{
+for(const members of [57,88]) test(`v14 accepts ${members} members through the actual bilingual capacity audit and enforces the 256 cap`,async()=>{
  const root=fs.mkdtempSync(path.join(tmpdir(),'search-v14-audit-')),input=path.join(root,'input'),output=path.join(root,'output');
  const wire=JSON.stringify({...encodeSearchEntries({'1.reg':[0],'1.map':[['water',[[0]]]]},4),records:[record(0,0)]});
  try{
   for(const language of ['en-US','zh-CN']){
-   const f=fixture(Array.from({length:57},()=>wire),language);readSearchManifest(f.manifest,language);assert.deepEqual(await restore(f),f.wires);
+   const f=fixture(Array.from({length:members},()=>wire),language);readSearchManifest(f.manifest,language);assert.deepEqual(await restore(f),f.wires);
    const dir=path.join(input,language);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify(f.manifest));fs.writeFileSync(path.join(dir,'pack-000.json'),f.bytes);
   }
   execFileSync(process.execPath,['packages/pcr-docs/scripts/search-capacity-audit.ts',input,output],{cwd:process.cwd(),stdio:'pipe'});
   const report=JSON.parse(fs.readFileSync(path.join(output,'comparison.json'),'utf8')) as {reports:{language:string;logicalShards:number;exactLogicalWireEquality:boolean}[]};
-  assert.deepEqual(report.reports.map(row=>[row.language,row.logicalShards,row.exactLogicalWireEquality]),[['en-US',57,true],['zh-CN',57,true]]);
+  assert.deepEqual(report.reports.map(row=>[row.language,row.logicalShards,row.exactLogicalWireEquality]),[['en-US',members,true],['zh-CN',members,true]]);
   const maximum=fixture(Array.from({length:256},()=>wire));readSearchManifest(maximum.manifest,'en-US');assert.deepEqual(await restore(maximum),maximum.wires);
   assert.throws(()=>fixture(Array.from({length:257},()=>wire)));
   assert.throws(()=>readSearchManifest({...maximum.manifest,schemaVersion:13},'en-US'));
