@@ -102,7 +102,7 @@ measurement_rules:
     applies_to: "Electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "kWh, MJ"
     rule: "Preserve meter kWh for reconciliation and convert once for an MJ flow using 1 kWh = 3.6 MJ. Match the facility supply interface and metering perimeter."
   - id: fuel_mass
@@ -210,8 +210,8 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "c07611c7-3863-50ed-9836-29e12103149a"
-          property_unit: "Energy / MJ"
-          description: "Use this flow only for a verified compatible medium-voltage supply interface. Attribute final-line readings to that actual supply and reconcile the metering perimeter, including any in-boundary distribution loss once. Use separate matching flows for other supply types."
+          property_unit: "Net calorific value / MJ"
+          description: "Use this flow only for a verified compatible medium-voltage supply interface. Attribute final-line readings to that actual supply and reconcile the metering perimeter, including any in-boundary distribution loss once. Use separate matching flows for other supply types. The selected flow records delivered electricity in MJ using its native reference property Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (slot 0). For a concrete dataset, use 1 native MJ per 1 MJ of attributed metered electrical energy only after verifying that the target exchange or adapter preserves the delivered-MJ amount at the same supply interface and retains the native property. Document that mapping or leave the native exchange link unresolved."
           amount:
             expression: "Verified attributed electricity converted once from kWh to MJ, divided by N."
             value_mode: "calculated_value"
@@ -637,7 +637,7 @@ data_sources:
     used_for: "Attributable scope, data quality, subdivision, physical allocation and documented collection for the declared conversion inventory."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5b52f8fd369989c2bd95b123c59cc16f6fabfc15e1f2290d9d02028d55ddc8c9"
+  source_sha256: "sha256:1316fed33c20605ff9e4a5dfd53aae1cd4a451bb04bdf5025ad57e68d4494847"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6803"
@@ -688,15 +688,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22646"
+    - unit_id: "normative_23128"
       family: "allocation"
       span:
         start:
-          offset: 22646
+          offset: 23128
           line: 289
           column: 1
         end:
-          offset: 24616
+          offset: 25098
           line: 297
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_shared | Final-line utilities | Use direct meters or traceable order- or line-specific use first. For a meter covering both final assembly and other stages, identify and subtract the independently measured excluded activity and any already assigned submeter quantity. For only the remaining physically linked pool, use measured demand by line or zone and matched hours under comparable operating states. Attribute actual shared base demand with measured load and served time, and retain its unresolved share rather than allocating the plant residual by vehicle count. Verify that the sum of scopes, periods and allocated shares closes to the meter. | eu-car-manufacturing-bemp-2019, ghg-protocol-product-2011 |\n| a_custody | Finished minivan, owner stock returns and waste | Assign the conversion inventory to the single paid service. Record the physical vehicle and usable returned stock in the custody balance. Amounts and prices of owner material do not create co-product shares or credits. Attribute handling, documented losses and assigned waste treatment once, using actual responsibility and fate. Assess any independently produced commercial output in a subdivided process before combining results. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| a_cohort | Pre-release correction and closed unsuccessful orders | Attribute pre-release repeat moves, checks and correction to the original or documented recipient order. Carry open or held work and its resources forward. A closed unsuccessful attempt can add burden only when assigned to the same eligible program, received state, site and comparable release cohort with a documented causal basis. It adds zero accepted service items. List unrelated and unassignable amounts separately, and withhold comparable intensity when a material share is unresolved. | ghg-protocol-product-2011 |\n\n"
@@ -716,11 +716,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22646
+              offset: 23128
               line: 289
               column: 1
             end:
-              offset: 22686
+              offset: 23168
               line: 289
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -736,15 +736,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35906"
+    - unit_id: "normative_36388"
       family: "validation"
       span:
         start:
-          offset: 35906
+          offset: 36388
           line: 329
           column: 1
         end:
-          offset: 37899
+          offset: 38381
           line: 338
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_title | Work order and input state | Verify an actual new conventional combustion passenger minivan first manufactured to completion from consigned principal prepared inputs and an already painted body. Verify customer ownership through completed handback and a separately paid conversion line for the same order. Reject provider-owned principal inputs or finished output, a vehicle-sale price, a commercial bus or truck, a used vehicle or a mere custody or check-only activity. | unsd-cpc3-2025, unsd-isic4-2910, unsd-cpc3-passenger-goods, fisker-magna-2021, nio-jac-2022 |\n| v_reference | assembly_service | Require 1 item as the quantitative reference. Reproduce the denominator from verified first accepted handback and payment evidence for unique vehicle identifiers. Reject repeat counts and unresolved titles, fees or acceptance. Keep physical custody mass, service count and price in distinct fields. | unsd-cpc3-2025, magna-voyager-q3-2003 |\n| v_meter_and_cohort | Electricity, custody and resource totals | Verify the identity and received state of each cohort and the matching of metering intervals and earlier attributable work. Check excluded paint or body load, submeter overlap, shared energy evidence, embedded parts, pre-release rework and work-in-progress reconciliation. Material amounts without a supported physical attribution keep the inventory incomplete. | eu-car-manufacturing-bemp-2019, ghg-protocol-product-2011 |\n| v_fuel_and_fates | Finished vehicle, factory fuel and actual residuals | Reproduce net handback mass and actual fuel and material balances. Reject duplicate attribution of retained fuel, later tailpipe emissions, unresolved waste described as credited recovery, false zero and mass inferred from a model catalogue. Confirm actual recipients, indicated supply and flow identities, and unit support. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
@@ -764,11 +764,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35906
+              offset: 36388
               line: 329
               column: 1
             end:
-              offset: 35928
+              offset: 36410
               line: 329
               column: 23
           text: "## 9. Validation Rules"
@@ -853,92 +853,92 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_shared"
       identity_kind: "explicit"
-      unit_id: "normative_22646"
+      unit_id: "normative_23128"
       source_span:
         start:
-          offset: 22759
+          offset: 23241
           line: 293
           column: 1
         end:
-          offset: 23480
+          offset: 23962
           line: 293
           column: 722
     - pointer: "/allocation_rules/1"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_22646"
+      unit_id: "normative_23128"
       source_span:
         start:
-          offset: 23481
+          offset: 23963
           line: 294
           column: 1
         end:
-          offset: 24022
+          offset: 24504
           line: 294
           column: 542
     - pointer: "/allocation_rules/2"
       rule_id: "a_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_22646"
+      unit_id: "normative_23128"
       source_span:
         start:
-          offset: 24023
+          offset: 24505
           line: 295
           column: 1
         end:
-          offset: 24614
+          offset: 25096
           line: 295
           column: 592
     - pointer: "/validation_rules/0"
       rule_id: "v_scope_title"
       identity_kind: "explicit"
-      unit_id: "normative_35906"
+      unit_id: "normative_36388"
       source_span:
         start:
-          offset: 36001
+          offset: 36483
           line: 333
           column: 1
         end:
-          offset: 36585
+          offset: 37067
           line: 333
           column: 585
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_35906"
+      unit_id: "normative_36388"
       source_span:
         start:
-          offset: 36586
+          offset: 37068
           line: 334
           column: 1
         end:
-          offset: 36961
+          offset: 37443
           line: 334
           column: 376
     - pointer: "/validation_rules/2"
       rule_id: "v_meter_and_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_35906"
+      unit_id: "normative_36388"
       source_span:
         start:
-          offset: 36962
+          offset: 37444
           line: 335
           column: 1
         end:
-          offset: 37451
+          offset: 37933
           line: 335
           column: 490
     - pointer: "/validation_rules/3"
       rule_id: "v_fuel_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_35906"
+      unit_id: "normative_36388"
       source_span:
         start:
-          offset: 37452
+          offset: 37934
           line: 336
           column: 1
         end:
-          offset: 37897
+          offset: 38379
           line: 336
           column: 446
   diagnostics:
@@ -968,26 +968,26 @@ normative_context:
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22646"
+      unit_id: "normative_23128"
       source_span:
         start:
-          offset: 22646
+          offset: 23128
           line: 289
           column: 1
         end:
-          offset: 22686
+          offset: 23168
           line: 289
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35906"
+      unit_id: "normative_36388"
       source_span:
         start:
-          offset: 35906
+          offset: 36388
           line: 329
           column: 1
         end:
-          offset: 35928
+          offset: 36410
           line: 329
           column: 23
 projection_metadata:
@@ -997,5 +997,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5b52f8fd369989c2bd95b123c59cc16f6fabfc15e1f2290d9d02028d55ddc8c9"
-  generated_content_sha256: "sha256:e3a2fdde719dcff4d21c2ca5bbdd274eacdd2bfb49ba0e1b6912ac99c3ac8a1a"
+    sha256: "sha256:1316fed33c20605ff9e4a5dfd53aae1cd4a451bb04bdf5025ad57e68d4494847"
+  generated_content_sha256: "sha256:ca4a8977b7db22c29aa96462ea30b9b229d87dd12ad09725ff04db96c771406f"
