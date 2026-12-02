@@ -121,6 +121,8 @@ test('parallel search layout pool produces byte-for-byte identical wires and pac
     const inner = packSearchShards([wire(0, ['中文'])], commit, language, 0, 8, true);
     const disjoint = await pool.encodeBrotli(inner, 8, true, true, true);
     assert.equal(disjoint?.payload, encodeBrotliSearchPack(inner, 8, true, true, true));
+    const joint = await pool.encodeBrotli(inner, 8, true, true, true, true, true);
+    assert.equal(joint?.payload, encodeBrotliSearchPack(inner, 8, true, true, true, true, true));
     await assert.rejects(pool.planVersion(['{bad'], commit, language, 7));
   } finally {
     await pool.close();
@@ -163,6 +165,26 @@ test('async planning selects v14 only after legacy budgets fail and binds normal
     },
   });
   assert.equal(layout.manifest.schemaVersion,14);
+  const manifest=readSearchManifest(layout.manifest,language),file=layout.files[0]!;
+  const restored=await unpackSearchFile(manifest,file.descriptor,Buffer.from(file.payload),hash,decodeBrotliSearchPack);
+  assert.deepEqual(restored.map(value=>JSON.stringify(value)),[normalizeSearchWire(input)]);
+});
+
+test('async planning selects v15 only after v14 exceeds budget and restores the same normalized wires', async () => {
+  const {normalizeSearchWire} = await import('../lib/search-sorted.ts');
+  const {encodeSearchEntries} = await import('../lib/search-wire.ts');
+  const input = JSON.stringify({...encodeSearchEntries({'1.reg':[0,1], '1.map':[['water',[[0,1]]],['allocation',[[1,0]]]]},4),records:[{id:'0'},{id:'1'}]});
+  const overBudget = 4_000_001;
+  const layout = await planSearchPacksAsync([input], commit, language, {
+    async planVersion(wires, source, locale, version) {
+      return {...planVersion(wires, source, locale, version)!, gzipBytes:overBudget};
+    },
+    async encodeBrotli(payload, version, context, compact, disjoint, sorted, joint) {
+      const result = transport(encodeBrotliSearchPack(payload, version, context, compact, disjoint, sorted, joint));
+      return joint ? result : {...result,gzipBytes:overBudget};
+    },
+  });
+  assert.equal(layout.manifest.schemaVersion,15);
   const manifest=readSearchManifest(layout.manifest,language),file=layout.files[0]!;
   const restored=await unpackSearchFile(manifest,file.descriptor,Buffer.from(file.payload),hash,decodeBrotliSearchPack);
   assert.deepEqual(restored.map(value=>JSON.stringify(value)),[normalizeSearchWire(input)]);

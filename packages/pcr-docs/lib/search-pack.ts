@@ -31,15 +31,16 @@ export interface SearchManifestV11 extends Omit<SearchManifestV5, "schemaVersion
 export interface SearchManifestV12 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 12 }
 export interface SearchManifestV13 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 13 }
 export interface SearchManifestV14 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 14 }
-export type SearchManifest = SearchManifestV5 | SearchManifestV6 | SearchManifestV7 | SearchManifestV8 | SearchManifestV9 | SearchManifestV10 | SearchManifestV11 | SearchManifestV12 | SearchManifestV13 | SearchManifestV14;
+export interface SearchManifestV15 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 15 }
+export type SearchManifest = SearchManifestV5 | SearchManifestV6 | SearchManifestV7 | SearchManifestV8 | SearchManifestV9 | SearchManifestV10 | SearchManifestV11 | SearchManifestV12 | SearchManifestV13 | SearchManifestV14 | SearchManifestV15;
 export type SearchDigest = (bytes: Uint8Array) => string | Promise<string>;
 export function searchUtf8(text: string): Uint8Array { return utf8.encode(text); }
 export function readSearchManifest(value: unknown, language: string): SearchManifest {
- if (!object(value) || Object.hasOwn(value, "shards") || Object.hasOwn(value, "termDictionary") || (value.schemaVersion !== 5 && value.schemaVersion !== 6 && value.schemaVersion !== 7 && value.schemaVersion !== 8 && value.schemaVersion !== 9 && value.schemaVersion !== 10 && value.schemaVersion !== 11 && value.schemaVersion !== 12 && value.schemaVersion !== 13 && value.schemaVersion !== 14) || value.language !== language || !commit(value.sourceCommit) || !natural(value.logicalShardCount) || !Array.isArray(value.files)) return fail();
+ if (!object(value) || Object.hasOwn(value, "shards") || Object.hasOwn(value, "termDictionary") || (value.schemaVersion !== 5 && value.schemaVersion !== 6 && value.schemaVersion !== 7 && value.schemaVersion !== 8 && value.schemaVersion !== 9 && value.schemaVersion !== 10 && value.schemaVersion !== 11 && value.schemaVersion !== 12 && value.schemaVersion !== 13 && value.schemaVersion !== 14 && value.schemaVersion !== 15) || value.language !== language || !commit(value.sourceCommit) || !natural(value.logicalShardCount) || !Array.isArray(value.files)) return fail();
  let next = 0, raw = 0, gzip = 0;
  const urls = new Set<string>();
  for (const file of value.files) {
-  if (!object(file) || typeof file.url !== "string" || !file.url.startsWith(`/generated/search/${encodeURIComponent(language)}/`) || !/^\/generated\/search\/[A-Za-z0-9-]+\/[A-Za-z0-9-]+\.json$/.test(file.url) || urls.has(file.url) || !natural(file.bytes) || file.bytes > SEARCH_RAW_LIMIT || !natural(file.gzipBytes) || !hash(file.sha256) || file.firstLogicalShard !== next || !natural(file.logicalShardCount) || file.logicalShardCount < 1 || file.logicalShardCount > (value.schemaVersion === 14 ? SEARCH_SORTED_PACK_MEMBERS : value.schemaVersion >= 12 ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS) || !Array.isArray(file.logicalShards) || file.logicalShards.length !== file.logicalShardCount || !natural(file.records)) return fail();
+  if (!object(file) || typeof file.url !== "string" || !file.url.startsWith(`/generated/search/${encodeURIComponent(language)}/`) || !/^\/generated\/search\/[A-Za-z0-9-]+\/[A-Za-z0-9-]+\.json$/.test(file.url) || urls.has(file.url) || !natural(file.bytes) || file.bytes > SEARCH_RAW_LIMIT || !natural(file.gzipBytes) || !hash(file.sha256) || file.firstLogicalShard !== next || !natural(file.logicalShardCount) || file.logicalShardCount < 1 || file.logicalShardCount > (value.schemaVersion >= 14 ? SEARCH_SORTED_PACK_MEMBERS : value.schemaVersion >= 12 ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS) || !Array.isArray(file.logicalShards) || file.logicalShards.length !== file.logicalShardCount || !natural(file.records)) return fail();
   let records = 0, restoredBytes = 0;
   for (const logical of file.logicalShards) {
    if (!object(logical) || !natural(logical.wireBytes) || logical.wireBytes > SEARCH_RAW_LIMIT || !hash(logical.wireSha256) || !natural(logical.records)) return fail();
@@ -347,7 +348,7 @@ const subsetRecordLimit = 256;
 const subsetChoices: bigint[][] = [[1n]];
 function subsetChoose(n:number, k:number):bigint {
  if (k < 0 || k > n) return 0n;
- if (!natural(n) || n >= subsetRecordLimit) return fail();
+ if (!natural(n) || n > subsetRecordLimit) return fail();
  for (let row=subsetChoices.length; row<=n; row++) {
   const values:bigint[] = Array<bigint>(row+1).fill(1n), previous=subsetChoices[row-1]!;
   for (let column=1; column<row; column++) values[column]=previous[column-1]!+previous[column]!;
@@ -510,6 +511,126 @@ export function encodeSearchDisjointTails(packed:{shards:unknown[];numericColumn
   return encoded && typeof encoded !== 'string' && JSON.stringify(encoded).length < JSON.stringify(text).length ? encoded : text;
  });
 }
+interface JointPostings {firstLength:number;tailLength:number;reuse:boolean;bits:number;data:string}
+function jointPostings(value:unknown):value is JointPostings {
+ return object(value) && Object.keys(value).length===5 && typeof value.reuse==='boolean' && natural(value.firstLength) && value.firstLength>=1 && value.firstLength<=SEARCH_RAW_LIMIT &&
+  natural(value.tailLength) && value.tailLength>=1 && value.tailLength<=SEARCH_RAW_LIMIT && natural(value.bits) && value.bits<=SEARCH_RAW_LIMIT*8 &&
+  typeof value.data==='string' && value.data.length<=Math.ceil(SEARCH_RAW_LIMIT/3)*4;
+}
+/** V15 ranks complete, disjoint score lists; original first predictors and tail spelling are restored exactly. */
+function jointRow(columns:readonly string[],ids:number[],budget:{remaining:number},encoded?:JointPostings,useCache=false):JointPostings | [string,string] | undefined {
+ const parse=(text:string,signed=false)=>{const reader=numericReader(text,budget),values=reader.values(signed);reader.end();return values;};
+ const ranks=parse(columns[1]!),lengths=parse(columns[2]!);
+ const first=encoded?undefined:parse(columns[3]!,true),tail=encoded?undefined:parse(columns[4]!);
+ const firstLength=encoded?.firstLength??columns[3]!.length,tailLength=encoded?.tailLength??columns[4]!.length;
+ if(encoded){charge(budget,firstLength+tailLength);useCache=encoded.reuse;}
+ const tape=subsetBits(encoded?{length:tailLength,bits:encoded.bits,data:encoded.data}:undefined);
+ const positions=new Map(ids.map((id,index)=>[id,index])),previous=Array<number>(9).fill(0),firstOut:string[]=[],tailOut:string[]=[];
+ // At most 256 contexts, each owning at most 256 document positions; state is reset per logical map.
+ const cache=new Map<string,number[][]>();
+ let li=0,fi=0,ti=0,firstBytes=0,tailBytes=0;
+ for(const rank of ranks){
+  const header=rankedHeaders[rank];if(header===undefined)return fail();
+  const slots=postingSlots([header],9);if(!slots)return fail();
+  const sizes=slots.map(()=>lengths[li++]);
+  if(sizes.some(length=>length===undefined||length>ids.length))return encoded?fail():undefined;
+  let groups:number[][]=[];
+  if(!encoded){
+   for(let list=0;list<slots.length;list++){
+    const length=sizes[list]!,slot=slots[list]!,selected:number[]=[];
+    if(length){
+     const prediction=first![fi++];if(prediction===undefined)return fail();
+     let id=previous[slot]!+prediction;previous[slot]=id;
+     for(let j=0;j<length;j++){
+      if(j){const gap=tail![ti++];if(gap===undefined)return fail();if(gap<=0)return;id+=gap;}
+      const position=positions.get(id);if(position===undefined||(j&&position<=selected[j-1]!))return;
+      selected.push(position);
+     }
+    }
+    groups.push(selected);
+   }
+  }
+  const key=rank+':'+sizes.join(','),prior=useCache?cache.get(key):undefined;
+  const reused=prior!==undefined&&(encoded?tape.rank(2n)===1n:JSON.stringify(prior)===JSON.stringify(groups));
+  if(!encoded&&prior)tape.rank(2n,reused?1n:0n);
+  if(reused)groups=prior!;
+  else{
+   const used=new Set<number>();
+   for(let list=0;list<slots.length;list++){
+    const length=sizes[list]!,available=ids.map((_,index)=>index).filter(index=>!used.has(index));
+    if(length>available.length)return encoded?fail():undefined;
+    if(encoded)groups.push(unrankSubset(tape.rank(subsetChoose(available.length,length)),available.length,length).map(index=>available[index]!));
+    else{
+     let rankValue=0n;
+     for(const [j,position]of groups[list]!.entries()){
+      const index=available.indexOf(position);if(index<0)return;rankValue+=subsetChoose(index,j+1);
+     }
+     tape.rank(subsetChoose(available.length,length),rankValue);
+    }
+    for(const position of groups[list]!)used.add(position);
+   }
+   if(encoded&&prior&&JSON.stringify(prior)===JSON.stringify(groups))return fail();
+  }
+  if(encoded){
+   for(let list=0;list<slots.length;list++){
+    const selected=groups[list]!;if(!selected.length)continue;
+    const slot=slots[list]!,head=ids[selected[0]!]!,prediction=head-previous[slot]!;previous[slot]=head;
+    const text=unsigned(prediction<0?-prediction*2-1:prediction*2);firstBytes+=text.length;
+    if(firstBytes>=firstLength)return fail();firstOut.push(text);
+    let last=head;
+    for(const position of selected.slice(1)){
+     const id=ids[position]!,text=unsigned(id-last);last=id;tailBytes+=text.length;
+     if(tailBytes>=tailLength)return fail();tailOut.push(text);
+    }
+   }
+  }
+  if(useCache){cache.set(key,groups);if(cache.size>256)cache.delete(cache.keys().next().value!);}
+ }
+ if(li!==lengths.length||(!encoded&&(fi!==first!.length||ti!==tail!.length)))return fail();
+ const data=tape.finish();
+ if(!encoded)return {firstLength,tailLength,reuse:useCache,...data};
+ const firstText=unsigned(firstOut.length)+firstOut.join(''),tailText=unsigned(tailOut.length)+tailOut.join('');
+ if(firstText.length!==firstLength||tailText.length!==tailLength)return fail();
+ return [firstText,tailText];
+}
+export function encodeSearchJointPostings(packed:{shards:unknown[];numericColumns:string[][]}):{firsts:(JointPostings|string)[];tails:(null|string)[]} {
+ const columns=packed.numericColumns,owners=tailOwners(packed.shards,columns[3]!.length),budget={remaining:SEARCH_RAW_LIMIT},cacheBudget={remaining:SEARCH_RAW_LIMIT};
+ const firsts:(JointPostings|string)[]=[],tails:(null|string)[]=[];
+ for(let row=0;row<columns[3]!.length;row++){
+  const ids=subsetRecordIds(owners[row]!),encoded=ids?jointRow(columns.map(column=>column[row]!),ids,budget):undefined;
+  const cached=ids&&encoded?jointRow(columns.map(column=>column[row]!),ids,cacheBudget,undefined,true):undefined;
+  if(encoded&&!Array.isArray(encoded)){firsts.push(cached&&!Array.isArray(cached)&&cached.bits<encoded.bits?cached:encoded);tails.push(null);}
+  else{firsts.push(columns[3]![row]!);tails.push(columns[4]![row]!);}
+ }
+ return {firsts,tails};
+}
+/** Check all expansion declarations before rebuilding either original VLQ channel. */
+function restoreSearchJointPostings(input:unknown):unknown {
+ if(!object(input)||!Array.isArray(input.shards)||input.shards.length>SEARCH_SORTED_PACK_MEMBERS||!Array.isArray(input.numericColumns)||input.numericColumns.length!==5)return fail();
+ const columns=input.numericColumns,firsts=columns[3],tails=columns[4];
+ if(!Array.isArray(firsts)||firsts.length>1_000_000||!Array.isArray(tails)||tails.length!==firsts.length)return fail();
+ let expanded=0;
+ for(let i=0;i<firsts.length;i++){
+  const first:unknown=firsts[i],tail:unknown=tails[i];
+  if(jointPostings(first)&&tail===null)expanded+=first.firstLength+first.tailLength;
+  else if(typeof first==='string'&&typeof tail==='string'&&/^[A-Za-z0-9+/]+$/u.test(first)&&/^[A-Za-z0-9+/]+$/u.test(tail))expanded+=first.length+tail.length;
+  else return fail();
+  if(expanded+2*firsts.length>SEARCH_RAW_LIMIT)return fail();
+ }
+ const budget={remaining:SEARCH_RAW_LIMIT},headers=decodeSearchChannel(columns[1],budget,2),lengths=decodeSearchChannel(columns[2],budget,1);
+ if(headers.length!==firsts.length||lengths.length!==firsts.length)return fail();
+ const owners=tailOwners(input.shards,firsts.length),restoredFirst:string[]=[],restoredTail:string[]=[];
+ for(let row=0;row<firsts.length;row++){
+  const first:unknown=firsts[row],tail:unknown=tails[row];
+  if(typeof first==='string'&&typeof tail==='string'){charge(budget,first.length+tail.length);restoredFirst.push(first);restoredTail.push(tail);continue;}
+  const ids=subsetRecordIds(owners[row]!);if(!ids||!jointPostings(first))return fail();
+  const restored=jointRow(['',headers[row]!,lengths[row]!,'',''],ids,budget,first);if(!Array.isArray(restored))return fail();
+  restoredFirst.push(restored[0]);restoredTail.push(restored[1]);
+ }
+ const result={...input,numericColumns:[...columns.slice(0,3),encodeSearchChannel(restoredFirst,1),restoredTail]};
+ if(utf8.encode(JSON.stringify(result)).length>SEARCH_RAW_LIMIT)return fail();
+ return result;
+}
 function restoreSearchDisjointTails(shards:unknown[], columns:string[][], tails:unknown[]):string[] {
  const owners=tailOwners(shards,tails.length), budget={remaining:SEARCH_RAW_LIMIT};
  return tails.map((value,row)=>{
@@ -569,14 +690,15 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
  if (bytes.byteLength !== file.bytes || bytes.byteLength > SEARCH_RAW_LIMIT || await digest(bytes) !== file.sha256) return fail();
  let value: unknown;
  try { value = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); } catch { return fail(); }
- if(manifest.schemaVersion===10 || manifest.schemaVersion===11 || manifest.schemaVersion===12 || manifest.schemaVersion===13 || manifest.schemaVersion===14){
+ if(manifest.schemaVersion===10 || manifest.schemaVersion===11 || manifest.schemaVersion===12 || manifest.schemaVersion===13 || manifest.schemaVersion===14 || manifest.schemaVersion===15){
   const compact = manifest.schemaVersion >= 12;
-  const sorted = manifest.schemaVersion === 14;
+  const sorted = manifest.schemaVersion >= 14;
+  const joint = manifest.schemaVersion === 15;
   const disjoint = manifest.schemaVersion >= 13;
   const context = manifest.schemaVersion >= 11;
   if (!object(value) || Object.keys(value).length !== (context ? 10 : 9) ||
-      value.schemaVersion !== (sorted ? 10 : disjoint ? 9 : compact ? 8 : context ? 7 : 6) ||
-      value.encoding !== (sorted ? "v8-sorted-disjoint-brotli-base64" : disjoint ? "v8-disjoint-brotli-base64" : compact ? "v8-compact-brotli-base64" : context ? "v8-context-brotli-base64" : "v4-brotli-base64") ||
+      value.schemaVersion !== (joint ? 11 : sorted ? 10 : disjoint ? 9 : compact ? 8 : context ? 7 : 6) ||
+      value.encoding !== (joint ? "v8-sorted-joint-brotli-base64" : sorted ? "v8-sorted-disjoint-brotli-base64" : disjoint ? "v8-disjoint-brotli-base64" : compact ? "v8-compact-brotli-base64" : context ? "v8-context-brotli-base64" : "v4-brotli-base64") ||
       value.sourceCommit !== manifest.sourceCommit || value.language !== manifest.language ||
       value.firstLogicalShard !== file.firstLogicalShard ||
       (value.innerVersion !== 7 && value.innerVersion !== 8 && value.innerVersion !== 9) ||
@@ -593,7 +715,7 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
   let contextBytes = coded;
   if (sorted) {
    const decoded: unknown = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(coded));
-   contextBytes = utf8.encode(JSON.stringify(restoreSortedSearchContext(decoded, SEARCH_RAW_LIMIT)));
+   contextBytes = utf8.encode(JSON.stringify(restoreSortedSearchContext(joint ? restoreSearchJointPostings(decoded) : decoded, SEARCH_RAW_LIMIT)));
    if (contextBytes.length > SEARCH_RAW_LIMIT) return fail();
   }
   const inner=context?restoreContextPack(contextBytes,value.innerBytes,compact,disjoint,sorted):contextBytes;
