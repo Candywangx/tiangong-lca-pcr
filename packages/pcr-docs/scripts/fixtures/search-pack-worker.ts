@@ -7,15 +7,16 @@ import {createHash} from "node:crypto";
 import {gzipSync} from "node:zlib";
 import {Index} from "flexsearch";
 import {searchTerms} from "../../lib/search-terms.ts";
-import {encodeSearchEntries,createSearchTermDictionary} from "../../lib/search-wire.ts";
+import {normalizeSearchWire} from "../../lib/search-sorted.ts";
+import {decodeSearchEntries,encodeSearchEntries,createSearchTermDictionary} from "../../lib/search-wire.ts";
 import {packSearchShards,unpackSearchFile,searchUtf8,type SearchPhysicalFile,type SearchManifest} from "../../lib/search-pack.ts";
 import type {SearchResult} from "../../lib/types.ts";
 const output=process.argv[2],scenario=process.argv[3];assert.ok(output&&scenario);
 const language=scenario==="chinese"?"zh-CN":"en-US";
 const root=`/generated/search/${language}/`,sourceCommit="a".repeat(40);
-const requestedVersion=Number(process.argv[4]??6);assert.ok(requestedVersion===5||requestedVersion===6||requestedVersion===7||requestedVersion===8||requestedVersion===9||requestedVersion===10||requestedVersion===11||requestedVersion===12||requestedVersion===13);
-const version:5|6|7|8|9|10|11|12|13=requestedVersion;
-const makePack=(wires:string[])=>{const packed=packSearchShards(wires,sourceCommit,language,0,version===11||version===12||version===13?8:version===10?9:version);return version>=11?encodeBrotliSearchPack(packed,8,true,version>=12,version===13):version===10?encodeBrotliSearchPack(packed,9):packed;};
+const requestedVersion=Number(process.argv[4]??6);assert.ok(requestedVersion===5||requestedVersion===6||requestedVersion===7||requestedVersion===8||requestedVersion===9||requestedVersion===10||requestedVersion===11||requestedVersion===12||requestedVersion===13||requestedVersion===14);
+const version:5|6|7|8|9|10|11|12|13|14=requestedVersion;
+const makePack=(wires:string[])=>{const packed=packSearchShards(wires,sourceCommit,language,0,version===11||version===12||version===13||version===14?8:version===10?9:version);return version>=11?encodeBrotliSearchPack(packed,8,true,version>=12,version>=13,version===14):version===10?encodeBrotliSearchPack(packed,9):packed;};
 const digest=(bytes:Uint8Array)=>"sha256:"+createHash("sha256").update(bytes).digest("hex");
 let decoderFailures=scenario==="decoder-retry"?1:0;
 const responses=new Map<string,string>(),requests:string[]=[],imported:[string,string][]=[];
@@ -38,7 +39,17 @@ async function wire(records:SearchResult[]):Promise<string>{
  return JSON.stringify({...encodeSearchEntries(entries,4),records});
 }
 async function install(groups:SearchResult[][]){
- nativeEntries.length=0;const wires=await Promise.all(groups.map(wire));
+ nativeEntries.length=0;const originalWires=await Promise.all(groups.map(wire));
+ const wires=version===14?originalWires.map(normalizeSearchWire):originalWires;
+ if(version===14){
+  // V14 normalizes term-key order; the emitted engine must import the exact normalized native exports.
+  nativeEntries.length=0;
+  for(const wire of wires){
+   const value=JSON.parse(wire) as {entries:unknown;sparseMaps:unknown;scoreMasks:unknown;postingDeltas:unknown;columnarMaps:unknown};
+   const entries=decodeSearchEntries(value.entries,value.sparseMaps,4,value.scoreMasks,value.postingDeltas,value.columnarMaps);
+   for(const [key,data]of Object.entries(entries))nativeEntries.push([key,JSON.stringify(data)]);
+  }
+ }
  const payload=makePack(wires),bytes=searchUtf8(payload);
  if(scenario==="large-subsets"){
   const envelope=JSON.parse(payload) as {data:string;codedBytes:number};

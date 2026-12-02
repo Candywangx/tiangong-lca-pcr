@@ -1,3 +1,4 @@
+import {restoreSortedSearchContext} from "./search-sorted.ts";
 import {encodeSearchChannel, decodeSearchChannel, SearchChannelCapacityError} from "./search-arithmetic.ts";
 /** Lossless physical transport for existing, independently queried v4 logical indexes. */
 export const SEARCH_PACK_MEMBERS = 16;
@@ -28,11 +29,12 @@ export interface SearchManifestV10 extends Omit<SearchManifestV5, "schemaVersion
 export interface SearchManifestV11 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 11 }
 export interface SearchManifestV12 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 12 }
 export interface SearchManifestV13 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 13 }
-export type SearchManifest = SearchManifestV5 | SearchManifestV6 | SearchManifestV7 | SearchManifestV8 | SearchManifestV9 | SearchManifestV10 | SearchManifestV11 | SearchManifestV12 | SearchManifestV13;
+export interface SearchManifestV14 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 14 }
+export type SearchManifest = SearchManifestV5 | SearchManifestV6 | SearchManifestV7 | SearchManifestV8 | SearchManifestV9 | SearchManifestV10 | SearchManifestV11 | SearchManifestV12 | SearchManifestV13 | SearchManifestV14;
 export type SearchDigest = (bytes: Uint8Array) => string | Promise<string>;
 export function searchUtf8(text: string): Uint8Array { return utf8.encode(text); }
 export function readSearchManifest(value: unknown, language: string): SearchManifest {
- if (!object(value) || Object.hasOwn(value, "shards") || Object.hasOwn(value, "termDictionary") || (value.schemaVersion !== 5 && value.schemaVersion !== 6 && value.schemaVersion !== 7 && value.schemaVersion !== 8 && value.schemaVersion !== 9 && value.schemaVersion !== 10 && value.schemaVersion !== 11 && value.schemaVersion !== 12 && value.schemaVersion !== 13) || value.language !== language || !commit(value.sourceCommit) || !natural(value.logicalShardCount) || !Array.isArray(value.files)) return fail();
+ if (!object(value) || Object.hasOwn(value, "shards") || Object.hasOwn(value, "termDictionary") || (value.schemaVersion !== 5 && value.schemaVersion !== 6 && value.schemaVersion !== 7 && value.schemaVersion !== 8 && value.schemaVersion !== 9 && value.schemaVersion !== 10 && value.schemaVersion !== 11 && value.schemaVersion !== 12 && value.schemaVersion !== 13 && value.schemaVersion !== 14) || value.language !== language || !commit(value.sourceCommit) || !natural(value.logicalShardCount) || !Array.isArray(value.files)) return fail();
  let next = 0, raw = 0, gzip = 0;
  const urls = new Set<string>();
  for (const file of value.files) {
@@ -565,13 +567,14 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
  if (bytes.byteLength !== file.bytes || bytes.byteLength > SEARCH_RAW_LIMIT || await digest(bytes) !== file.sha256) return fail();
  let value: unknown;
  try { value = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); } catch { return fail(); }
- if(manifest.schemaVersion===10 || manifest.schemaVersion===11 || manifest.schemaVersion===12 || manifest.schemaVersion===13){
+ if(manifest.schemaVersion===10 || manifest.schemaVersion===11 || manifest.schemaVersion===12 || manifest.schemaVersion===13 || manifest.schemaVersion===14){
   const compact = manifest.schemaVersion >= 12;
-  const disjoint = manifest.schemaVersion === 13;
+  const sorted = manifest.schemaVersion === 14;
+  const disjoint = manifest.schemaVersion >= 13;
   const context = manifest.schemaVersion >= 11;
   if (!object(value) || Object.keys(value).length !== (context ? 10 : 9) ||
-      value.schemaVersion !== (disjoint ? 9 : compact ? 8 : context ? 7 : 6) ||
-      value.encoding !== (disjoint ? "v8-disjoint-brotli-base64" : compact ? "v8-compact-brotli-base64" : context ? "v8-context-brotli-base64" : "v4-brotli-base64") ||
+      value.schemaVersion !== (sorted ? 10 : disjoint ? 9 : compact ? 8 : context ? 7 : 6) ||
+      value.encoding !== (sorted ? "v8-sorted-disjoint-brotli-base64" : disjoint ? "v8-disjoint-brotli-base64" : compact ? "v8-compact-brotli-base64" : context ? "v8-context-brotli-base64" : "v4-brotli-base64") ||
       value.sourceCommit !== manifest.sourceCommit || value.language !== manifest.language ||
       value.firstLogicalShard !== file.firstLogicalShard ||
       (value.innerVersion !== 7 && value.innerVersion !== 8 && value.innerVersion !== 9) ||
@@ -585,7 +588,13 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
   if(!binary.length||binary.length>SEARCH_RAW_LIMIT||btoa(binary)!==value.data)return fail();
   const compressed=Uint8Array.from(binary,c=>c.charCodeAt(0)),coded=await decompress(compressed,codedBytes);
   if(coded.length!==codedBytes)return fail();
-  const inner=context?restoreContextPack(coded,value.innerBytes,compact,disjoint):coded;
+  let contextBytes = coded;
+  if (sorted) {
+   const decoded: unknown = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(coded));
+   contextBytes = utf8.encode(JSON.stringify(restoreSortedSearchContext(decoded, SEARCH_RAW_LIMIT)));
+   if (contextBytes.length > SEARCH_RAW_LIMIT) return fail();
+  }
+  const inner=context?restoreContextPack(contextBytes,value.innerBytes,compact,disjoint):contextBytes;
   return unpackSearchPayload({...manifest,schemaVersion:value.innerVersion},{...file,bytes:value.innerBytes,sha256:value.innerSha256},inner,digest,undefined,compact);
  }
  if (!object(value) || value.schemaVersion !== (manifest.schemaVersion === 9 ? 5 : manifest.schemaVersion === 8 ? 4 : manifest.schemaVersion === 7 ? 3 : manifest.schemaVersion === 6 ? 2 : 1) || value.encoding !== (manifest.schemaVersion === 9 ? arithmeticEncoding : manifest.schemaVersion === 8 ? compactEncoding : manifest.schemaVersion === 7 ? channelEncoding : manifest.schemaVersion === 6 ? numericEncoding : encoding) || value.sourceCommit !== manifest.sourceCommit || value.language !== manifest.language || value.firstLogicalShard !== file.firstLogicalShard || !Array.isArray(value.dictionary) || value.dictionary.length > 1_000_000 || !value.dictionary.every((term: unknown): term is string => typeof term === "string") || new Set(value.dictionary).size !== value.dictionary.length || !Array.isArray(value.shards) || value.shards.length !== file.logicalShardCount || value.shards.length > (compactInner ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS)) return fail();

@@ -814,7 +814,53 @@ Older readers reject encoded rows beyond their 57-record cap; the source-bound
 Worker and packs must be delivered together. This does not relax any byte or
 expansion bound, and larger-shard CPU/memory costs remain subject to CI gates.
 
-The generator retains the original sixteen-member greedy layout as a candidate
+### Sorted-key search transport (v14)
+
+When the retained v7–13 layouts exceed a language budget, the planner may compare
+v14 over the same logical source-text buckets and bounded physical groups. This
+is a versioned normalization exception to the original-export-order guarantees
+of v1–13, not permission to weaken their readers or rewrite historical artifacts.
+The generator decodes each v4 wire and sorts only the outer `[term, slots]` pairs
+of each supported FlexSearch `*.map` by deterministic UTF-16 lexicographic order.
+Every unique term keeps its complete score vector, null slots and posting IDs in
+their original order. Export-key order, non-map exports, complete records,
+logical bucket membership/order, tokenizer, per-bucket thirty-candidate cutoff,
+URL deduplication and final result ranking remain unchanged. Changing posting
+order or merging logical indexes is outside this exception.
+
+The normalization step checks the complete term-to-ordered-slots mapping against
+the original export. Old unsorted export/wire bytes and hashes are **not** claimed
+to be recoverable without their permutation; v14 receipts instead authenticate
+the canonical normalized wire. Exact compression roundtrip of that normalized
+wire and equivalence to the original search semantics are separate requirements.
+The tests compare old native-engine and decoded-normalized query results,
+including ordered common/multiword, CJK, identifier and absent-term queries.
+A replacement golden or newly computed hash alone does not establish equivalence.
+
+The schema-10 `v8-sorted-disjoint-brotli-base64` physical envelope uses the existing
+v13 score/posting channels and a per-pack sorted dictionary. Its front coding
+stores each term's longest common prefix length and remaining suffix. Lengths
+use UTF-16 code units; JSON preserves suffix surrogate code units exactly. The
+reader rejects malformed/noncanonical VLQs, invalid prefix lengths, duplicates,
+out-of-order terms, invalid references and inconsistent channel ownership before
+accepting restoration. Each map uses increasing sorted dictionary IDs, encoded
+as nonnegative gaps with an initial previous ID of minus one. Native column
+fallbacks participate in the same numbering and restoration rules. No old-order
+permutation table is stored. Restoration reconstructs the canonical first-appearance
+v8 representation and then reuses the existing authenticated score/posting and
+logical-wire verifier before engine import.
+
+V14 retains quality 11 / LGWIN 22 Brotli and at most 56 logical members per physical
+pack. The complete manifest plus all physical files remain subject to the existing
+20,000,000-byte raw and 4,000,000-byte gzip per-language budgets. Each pack also
+retains all physical, coded, canonical-inner, summed restored-wire and numeric
+expansion limits. It does not introduce a per-query budget, single unbounded
+physical pack, on-demand query routing or a search backend. Existing formats remain
+readable; the source-bound Worker, codec closure and selected artifacts must be
+delivered together. Local size experiments do not establish full browser, build,
+performance or publication qualification; the exact-source CI checks remain required.
+
+The legacy v7–13 planner retains the original sixteen-member greedy layout as a candidate
 and compares v7, v8 and v9 over a bounded set of consecutive pack boundaries near balanced cuts.
 At each cut position it retains at most sixteen paths. Physical dictionary strings
 may use equivalent lowercase JSON Unicode escapes when that pack's actual level-9
