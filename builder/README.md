@@ -1,6 +1,6 @@
 ---
-lastReviewedAt: 2026-12-02
-lastReviewedCommit: 101bb60448f7646d96640702898d9b6fbb0456ae
+lastReviewedAt: "2026-12-02"
+lastReviewedCommit: "f6dd7a7646eee6b7b1f94bea871fa875fa36244e"
 ---
 
 # PCR Library Builder
@@ -316,8 +316,12 @@ npm run batch:integrate -- --ledger /absolute/ignored/batch/ledger.json --max-ta
 
 Init requires a configured Git author identity and creates `codex/batch-<id>-integration`; optional fixed slots use `codex/batch-<id>-author-N`.
 Assign creates a missing slot explicitly and resets only a clean, free, owned slot to the latest integrated baseline.
-The controller prepares normal dependencies in each new worktree (`npm ci` and
-`npm --prefix packages/pcr-docs ci` before the full integration gate); the ledger is not a dependency installer.
+When the source root has an installed `node_modules/` directory, init and lazy slot creation automatically attach
+its immediate children to the new integration/author worktree. Each target `node_modules/` is a real directory with
+child symlinks, so the repository's `node_modules/` ignore rule keeps Git clean; existing children are preserved.
+This reuses the source installation without downloading packages. If it is absent, prepare root dependencies with
+`npm ci`; package-specific dependencies such as `packages/pcr-docs/node_modules/` still require their normal setup
+(`npm --prefix packages/pcr-docs ci` before the full integration gate).
 Authors using `map_existing` change no PCR content; other actions may change only that PCR's four files.
 Published/deprecated current content is immutable; use the independent revision workflow for subsequent versions.
 State flow is queued → authoring → check_passed → factual_passed → integrated. A hold diverts an unintegrated task
@@ -329,7 +333,10 @@ rerun if selected, so a strict-only receipt must not be described as externally 
 Integration preflights every selected task's two stamps, author commit/scope, target baseline, canonical source coverage
 and accepted-edge Schema before installing any file. A pack cannot repeat a PCR path, PCR ID or CPC code. Explicit
 `--tasks` order is normalized to the frozen manifest; `--max-tasks N` takes up to N eligible tasks, including a smaller
-final pack. Conflicting accepted edges are never replaced. For each task, the integrator installs its four controlled
+final pack. Conflicting accepted edges are never replaced. Mapping updates render only the new edges with the shared
+double-quoted YAML renderer and insert them by code/PCR ID. Existing entries, quotes, comments and their order stay
+byte-identical; sorted inputs remain sorted, while historical inversions are preserved to avoid unrelated diff noise.
+For each task, the integrator installs its four controlled
 files, rechecks both stamps and strict PCR checks, and writes its own durable ADR. It merges all accepted edges and
 runs `aliases:build`, `catalog:build`, then `validate` **once for the entire pack**. `--with-docs` appends one `docs:build`
 after validate; it defaults off. Qualification must leave the controlled tree unchanged, and authors are checked again

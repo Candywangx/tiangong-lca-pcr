@@ -27,8 +27,8 @@ checkPaths:
   - classifications/**
   - library/modules/**
 lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "101bb60448f7646d96640702898d9b6fbb0456ae"
-lastReviewedNote: "Reviewed manifest-ordered packed batch integration, one qualification and commit per pack, exact pending task/check recovery, authoritative ADRs with local author provenance, optional website gate and frozen-total delivery reconciliation. PCR identity, scientific approval and publication boundaries are unchanged."
+lastReviewedCommit: "f6dd7a7646eee6b7b1f94bea871fa875fa36244e"
+lastReviewedNote: "Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit."
 ---
 
 # PCR 资料库架构
@@ -338,8 +338,10 @@ Builder 的通用检查层复用参考数量、清单基准、采集协议和计
 机器重量 M 可以是后续数据生产时测量的变量，PCR 必须规定其测量方法、净重/配置范围和换算关系。
 
 批量生产由聊天主 AI 当 Controller：先查现有 PCR、accepted mappings 和共享原文，再按已审定的
-语义方法族 Wave Manifest 显式分配干净作者 worktree。`builder/batch/` 只维护原子写入账本与状态，
-不抓会话、不轮询、不合成脏基线、不发布 Viewer。`pcr:check --strict` 与独立事实审稿单绑定同一组
+语义方法族 Wave Manifest 显式分配干净作者 worktree。`builder/batch/` 维护原子写入账本与状态，
+不抓会话、不轮询、不合成脏基线、不发布 Viewer。新建工位会在真实的 node_modules 目录内逐项
+软链来源工位已安装的根依赖，保持 Git 干净；包级依赖仍按各自流程准备。Mapping 增量插入仅渲染
+新边，保留已有条目的字节和顺序，避免全表重排。`pcr:check --strict` 与独立事实审稿单绑定同一组
 四文件 SHA-256；`batch:verify` 独立重跑检查后才可进入 factual_passed。干净分支合稿器在
 `builder/lib/batch-integrator.ts`，复用 accepted-edge Schema、coverage 来源验证、aliases/catalog 构建
 及完整 validate。多个待合入任务按审定清单顺序组成一包，整包预检后逐篇安装、严格检查并生成

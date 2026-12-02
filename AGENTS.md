@@ -30,8 +30,8 @@ checkPaths:
   - library/modules/**
   - docs/**
 lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "101bb60448f7646d96640702898d9b6fbb0456ae"
-lastReviewedNote: "Reviewed manifest-ordered packed batch integration, one qualification and commit per pack, exact pending task/check recovery, authoritative ADRs with local author provenance, optional website gate and frozen-total delivery reconciliation. PCR identity, scientific approval and publication boundaries are unchanged."
+lastReviewedCommit: "f6dd7a7646eee6b7b1f94bea871fa875fa36244e"
+lastReviewedNote: "Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit."
 ---
 
 # AGENTS.md - TianGong LCA PCR Library
@@ -208,7 +208,8 @@ and shared files before advancing delivery. Preserve worktrees and evidence on i
 
 Batch production uses the main chat AI as controller and the explicit `batch:*` ledger under
 `builder/batch/`. Start from a reviewed semantic Wave Manifest and a clean baseline; deduplicate against existing
-PCRs, accepted mappings and shared materials before assigning work. The ledger creates owned clean worktrees,
+PCRs, accepted mappings and shared materials before assigning work. The ledger creates owned clean worktrees and
+attaches installed root dependencies through child symlinks inside a real ignored `node_modules/` directory. It
 never captures dirty source, scrapes sessions, starts an app-server, or publishes Viewer snapshots. Historical
 Goal state is retained as evidence only and is not resumed or migrated automatically.
 
@@ -216,6 +217,7 @@ Goal state is retained as evidence only and is not resumed or migrated automatic
 an independent factual-review pass on the same four exact-byte hashes. Missing/stale stamps block integration.
 `batch:integrate` packs eligible tasks in manifest order on a clean owned branch, preserves existing accepted edges,
 writes an authoritative ADR per task and runs alias/catalog builders and the complete validate gate once per pack.
+Mapping insertion preserves the exact bytes and order of existing edges; only new edges are rendered and ordered.
 Optional `--with-docs` adds the website gate. One commit advances the whole pack; pending recovery binds all task IDs
 and the actual checks. ADRs identify author commits as local source records and embed both stamps and exact-byte hashes
 for public review. Status reconciles the frozen manifest total with delivered, eligible, in-progress, queued and held

@@ -7,6 +7,7 @@ import { requireFactualPass } from '../lib/factual-review.ts';
 import { integrateTasks, integrationChecks, orderedIntegrationTasks } from '../lib/batch-integrator.ts';
 import { assertDraftTarget, clean, git, head, requireTaskIdentity, verifyAuthorScope, ownedWorktree } from './git.ts';
 import { readJson, readLedger, readManifest, saveLedger, withLedger } from './store.ts';
+import { attachWorktreeDependencies } from './dependencies.ts';
 import type { BatchLedger, BatchTask, TaskState } from './types.ts';
 
 export interface BatchOptions {
@@ -31,6 +32,7 @@ function ensureSlot(ledger: BatchLedger, file: string, name: string): string {
   const root = path.join(path.dirname(file), 'worktrees', name);
   mkdirSync(path.dirname(root), { recursive: true });
   git(ledger.root, 'worktree', 'add', '-b', `codex/batch-${ledger.manifest.batch_id}-${name}`, root, ledger.baseline);
+  attachWorktreeDependencies(ledger.root, root); clean(root);
   ledger.slots[name] = root; return root;
 }
 function revoke(task: BatchTask, reason: string): void {
@@ -54,6 +56,7 @@ function initialize(options: BatchOptions): BatchLedger {
   const integration = path.join(directory, 'worktrees', 'integration');
   mkdirSync(path.dirname(integration), { recursive: true });
   git(root, 'worktree', 'add', '-b', `codex/batch-${manifest.batch_id}-integration`, integration, baseline);
+  attachWorktreeDependencies(root, integration); clean(integration);
   const ledger: BatchLedger = { schema_version: 1, root, manifest, baseline, integration_worktree: integration,
     slots: {}, tasks: manifest.tasks.map(task => ({ ...task, state: 'queued', reason: '' })) };
   saveLedger(options.ledger, ledger);

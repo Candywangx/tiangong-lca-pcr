@@ -3,7 +3,7 @@ import { buildCoverageIndex } from '../scripts/build-catalog.ts';
 import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { materialFixture, syncProjection } from '../lib/fixtures/checked-pcr.ts';
@@ -15,6 +15,7 @@ import { FACTUAL_DIMENSIONS } from '../lib/factual-review.ts';
 import { runBatch, batchStatus, batchStatusReport } from './commands.ts';
 import { git } from './git.ts';
 import { readLedger, saveLedger } from './store.ts';
+import { attachWorktreeDependencies } from './dependencies.ts';
 import type { BatchLedger, WaveTask } from './types.ts';
 function put(root: string, file: string, content: string) { mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); writeFileSync(path.join(root, file), content); }
 function commit(root: string) { git(root, 'add', '.'); git(root, 'commit', '-qm', 'fixture'); }
@@ -33,7 +34,7 @@ function setup(t: TestContext, count = 1, overrides: Record<string, string> = {}
     for (const file of PCR_FILES) put(f.root, `${task.pcr_path}/${file}`, readFileSync(path.join(f.pcrDir, file), 'utf8').replaceAll(String(pcrId), task.pcr_id));
     syncProjection(path.join(f.root, task.pcr_path));
   }
-  put(f.root, '.gitignore', 'state/\n');
+  put(f.root, '.gitignore', 'state/\nnode_modules/\n');
   // Use the production coverage projector so another pack can read the newly accepted mapping.
   const moduleUrl = (relative: string) => new URL(relative + path.extname(fileURLToPath(import.meta.url)), import.meta.url).href;
   const catalog = `const {buildCoverageIndex}=await import(${JSON.stringify(moduleUrl('../scripts/build-catalog'))});
@@ -176,6 +177,47 @@ test('default pack qualifies once, commits once and embeds authoritative public 
   assert.equal(git(done.integration_worktree, 'status', '--porcelain'), '');
   const mapping = parseYaml(readFileSync(path.join(done.integration_worktree, 'classifications/mappings/cpc-3.0-to-pcr.yaml'), 'utf8'));
   assert.equal((unknownField(mapping, 'mappings') as unknown[]).length, 2);
+});
+
+test('new integration, fixed and lazy author worktrees attach loadable dependencies and stay Git-clean through integration', t => {
+  const probe = `const {default:Ajv}=await import('ajv');const {parse}=await import('yaml');
+    if(!new Ajv().validate({type:'object'},parse('fixture: true')))throw new Error('dependency probe failed');`;
+  const f = setup(t, 2, { 'aliases:build': probe });
+  attachWorktreeDependencies(path.resolve('.'), f.root);
+  const initialized = runBatch('init', { ...f.options, slots: 1 });
+  const first = authorTask(f, 0), lazy = authorTask(f, 1);
+  for (const root of [initialized.integration_worktree, first.author, lazy.author]) {
+    const modules = path.join(root, 'node_modules');
+    assert.ok(lstatSync(modules).isDirectory()); assert.equal(lstatSync(modules).isSymbolicLink(), false);
+    for (const name of readdirSync(path.join(f.root, 'node_modules'))) {
+      assert.ok(lstatSync(path.join(modules, name)).isSymbolicLink(), name);
+      assert.equal(realpathSync(path.join(modules, name)), realpathSync(path.join(f.root, 'node_modules', name)));
+    }
+    execFileSync(process.execPath, ['--input-type=module', '-e', probe], { cwd: root, env: { ...process.env, NODE_PATH: '' } });
+    assert.equal(git(root, 'status', '--porcelain', '--untracked-files=all'), '');
+  }
+  runBatch('verify', stamps(first)); runBatch('verify', stamps(lazy));
+  const done = runBatch('integrate', f.options);
+  assert.ok(done.tasks.every(task => task.state === 'integrated'));
+  assert.equal(git(done.integration_worktree, 'status', '--porcelain', '--untracked-files=all'), '');
+  assert.deepEqual(checkLog(done), checks);
+});
+
+test('dependency attachment is optional, idempotent and never replaces existing entries or top-level symlinks', t => {
+  const f = setup(t), target = path.join(f.root, 'state/dependency-target'); mkdirSync(target, { recursive: true });
+  attachWorktreeDependencies(f.root, target); assert.equal(existsSync(path.join(target, 'node_modules')), false);
+  put(f.root, 'node_modules', 'not a directory'); attachWorktreeDependencies(f.root, target);
+  assert.equal(existsSync(path.join(target, 'node_modules')), false);
+  // A separate fixture provides the installed source; the non-directory fixture remains untouched.
+  const installed = setup(t); put(installed.root, 'node_modules/kept', 'source bytes'); put(target, 'node_modules/kept', 'existing local bytes');
+  put(installed.root, 'node_modules/new-entry', 'new source bytes');
+  attachWorktreeDependencies(installed.root, target); attachWorktreeDependencies(installed.root, target);
+  assert.equal(readFileSync(path.join(target, 'node_modules/kept'), 'utf8'), 'existing local bytes');
+  assert.ok(lstatSync(path.join(target, 'node_modules/new-entry')).isSymbolicLink());
+  const unsafe = path.join(f.root, 'state/top-level-link'); mkdirSync(unsafe);
+  symlinkSync(path.join(installed.root, 'node_modules'), path.join(unsafe, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
+  assert.throws(() => attachWorktreeDependencies(installed.root, unsafe), /DEPENDENCY_DIRECTORY_REQUIRED/);
+  assert.equal(readFileSync(path.join(installed.root, 'node_modules/kept'), 'utf8'), 'source bytes');
 });
 
 test('CLI explicit tasks use manifest order, with-docs runs once, and max-tasks seals the smaller remainder', t => {

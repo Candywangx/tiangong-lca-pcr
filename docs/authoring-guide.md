@@ -25,8 +25,8 @@ checkPaths:
   - library/pcrs/**
   - library/modules/**
 lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "101bb60448f7646d96640702898d9b6fbb0456ae"
-lastReviewedNote: "Reviewed manifest-ordered packed batch integration, one qualification and commit per pack, exact pending task/check recovery, authoritative ADRs with local author provenance, optional website gate and frozen-total delivery reconciliation. PCR identity, scientific approval and publication boundaries are unchanged."
+lastReviewedCommit: "f6dd7a7646eee6b7b1f94bea871fa875fa36244e"
+lastReviewedNote: "Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit."
 ---
 
 # Authoring Guide
@@ -227,6 +227,10 @@ running one full validation and recording one commit for the pack. `--with-docs`
 Use `batch:status` to reconcile the frozen wave total and list held CPCs/reasons. Generated authoritative ADRs embed
 both stamps and exact file hashes; author commits are local isolated source records, while public review uses the
 integrated bytes and embedded evidence. See the builder guide for complete-pack interruption recovery.
+
+New batch worktrees reuse an available root dependency installation through child symlinks within a real ignored
+`node_modules/` directory. Mapping integration inserts only newly accepted edges; existing bytes and historical order
+are retained so a small acceptance decision produces a small review diff.
 
 CI may select the bounded data lane for proven changes to current canonical PCR
 files and supported associated derived/evidence files. Whole-library lint,

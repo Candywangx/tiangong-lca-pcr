@@ -16,6 +16,7 @@ integrate: [--task <id> | --tasks <id1,id2,...> | --max-tasks <N>] [--with-docs]
            --max-tasks takes up to N eligible tasks, including a smaller final pack.
 
 Init creates an owned clean integration branch; assign uses owned clean author worktrees.
+New worktrees attach installed root dependencies inside a real ignored node_modules directory.
 Verify requires strict machine checks plus independent factual pass on the same exact four files.
 Integration runs aliases:build, catalog:build and validate once per pack; --with-docs appends docs:build.
 Status reports the frozen wave total, delivered/eligible/in-progress/queued/held balance and held CPC reasons.

@@ -8,6 +8,7 @@ import { assertClassificationMapping } from './schema-contracts.ts';
 import { assertBinding, pcrBinding, verifyMachineReceipt } from './pcr-check-receipt.ts';
 import { requireFactualPass } from './factual-review.ts';
 import { checkPcr } from './pcr-check.ts';
+import { insertAcceptedMappingEdges } from './mapping-yaml.ts';
 import { assertDraftTarget, clean, controlledPaths, fileTree, git, head, requireTaskIdentity, verifyCommitScope, commitBinding } from '../batch/git.ts';
 import type { BatchManifest, BatchTask } from '../batch/types.ts';
 
@@ -80,12 +81,14 @@ export function integrateTasks({ root, tasks: requested, manifest, baseline, wit
     return { task, authorCommit: task.author_commit, binding, adrPath, paths: controlledPaths(task) };
   });
   const mappingPath = `classifications/mappings/${manifest.classification_system}-${manifest.classification_version}-to-pcr.yaml`;
-  const mapping = parseYaml(readFileSync(path.join(root, mappingPath), 'utf8'));
+  const mappingSource = readFileSync(path.join(root, mappingPath), 'utf8');
+  const mapping = parseYaml(mappingSource);
   assertClassificationMapping(mapping);
   if (!isUnknownRecord(mapping) || mapping.schema_version !== 2 || mapping.status !== 'current' || !Array.isArray(mapping.mappings))
     throw new Error('BATCH_CURRENT_ACCEPTED_MAPPING_REQUIRED');
   // One verified read of the pre-integration coverage; later writes must not read a stale index.
   const entries = readClassificationCoverage({ root, system: manifest.classification_system, version: manifest.classification_version }).entries;
+  const additions: unknown[] = [];
   for (const { task, adrPath } of prepared) {
     for (const code of task.cpc_codes) {
       const label = entries.find(entry => entry.code === code)?.label;
@@ -96,11 +99,11 @@ export function integrateTasks({ root, tasks: requested, manifest, baseline, wit
           throw new Error(`BATCH_MAPPING_CONFLICT: ${code}; existing accepted edges cannot be replaced`);
         continue;
       }
-      mapping.mappings.push({ code, label, pcr_id: task.pcr_id, mapping_type: task.mapping_type, confidence: 'reviewed',
+      additions.push({ code, label, pcr_id: task.pcr_id, mapping_type: task.mapping_type, confidence: 'reviewed',
         acceptance: { status: 'accepted', decided_by: manifest.approved_by, decided_at_utc: manifest.approved_at_utc, decision_ref: adrPath } });
     }
   }
-  assertClassificationMapping(mapping);
+  const mappingBytes = insertAcceptedMappingEdges(mappingSource, additions);
   for (const { task, authorCommit, binding, adrPath, paths } of prepared) {
     if (task.action !== 'map_existing') git(root, 'restore', '--source', authorCommit, '--staged', '--worktree', '--', ...paths);
     const actual = pcrBinding(root, task.pcr_path); assertBinding(actual, binding);
@@ -110,7 +113,7 @@ export function integrateTasks({ root, tasks: requested, manifest, baseline, wit
     mkdirSync(path.join(root, 'docs/adr'), { recursive: true });
     writeFileSync(path.join(root, adrPath), mappingAdr(manifest, task), { flag: 'wx' });
   }
-  writeFileSync(path.join(root, mappingPath), renderYaml(mapping));
+  if (mappingBytes !== mappingSource) writeFileSync(path.join(root, mappingPath), mappingBytes);
   const allowed = new Set([...prepared.flatMap(item => [...item.paths, item.adrPath]), mappingPath,
     'classifications/aliases/pcr-id-aliases.yaml', 'library/catalog.yaml', 'library/indexes/pcr-index.yaml',
     ...git(root, 'ls-files', 'classifications/indexes/').split('\n')]);
