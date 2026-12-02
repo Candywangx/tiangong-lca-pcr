@@ -265,7 +265,12 @@ npm run pcr:check -- --pcr library/pcrs/<domain>/<subdomain>/<slug> --strict \
 ```
 
 `TIANGONG_LCA_CLI` also configures the UUID reader (executable or JS/TS entrypoint). UUID verification performs
-bounded public `flow get --state-code 100 --json` reads and matches returned UUID and EN/ZH official baseName.
+bounded `dataset flow versions --id <uuid> --limit 100 --json` reads, follows complete visible pages and selects the
+latest published version. It then calls `dataset flow get --id <uuid> --version <version> --json` and checks the actual
+`data.subject.stateCode === 100`, subject ID, original `data.content.flowDataSet` UUID and EN/ZH official baseName.
+Only an unsupported-command/capability error triggers the legacy `flow get --state-code 100 --json` fallback.
+Authentication, input and service failures retain the CLI error code (for example `SUPABASE_OAUTH_LOGIN_REQUIRED`);
+they cannot issue a machine receipt. Dataset versions remain lookup evidence outside canonical PCR content.
 No Chinese baseName uses the verified English fallback. Semantic applicability remains a reviewer responsibility.
 Materials checks reuse `pcr:materials` and require exact DOI/URL identity with intact registered originals;
 title similarity and metadata-only registration do not pass. Ordinary default database UUID evidence does not
@@ -316,12 +321,12 @@ npm run batch:integrate -- --ledger /absolute/ignored/batch/ledger.json --max-ta
 
 Init requires a configured Git author identity and creates `codex/batch-<id>-integration`; optional fixed slots use `codex/batch-<id>-author-N`.
 Assign creates a missing slot explicitly and resets only a clean, free, owned slot to the latest integrated baseline.
-When the source root has an installed `node_modules/` directory, init and lazy slot creation automatically attach
-its immediate children to the new integration/author worktree. Each target `node_modules/` is a real directory with
+When the source root has installed `node_modules/` or `packages/pcr-docs/node_modules/` directories, init and lazy slot
+creation automatically attach each available directory's immediate children to the new integration/author worktree.
+Each target `node_modules/` is a real directory with
 child symlinks, so the repository's `node_modules/` ignore rule keeps Git clean; existing children are preserved.
-This reuses the source installation without downloading packages. If it is absent, prepare root dependencies with
-`npm ci`; package-specific dependencies such as `packages/pcr-docs/node_modules/` still require their normal setup
-(`npm --prefix packages/pcr-docs ci` before the full integration gate).
+This reuses source installations without downloading packages. Prepare any missing source installation with
+`npm ci` or `npm --prefix packages/pcr-docs ci` before creating worktrees for the full integration gate.
 Authors using `map_existing` change no PCR content; other actions may change only that PCR's four files.
 Published/deprecated current content is immutable; use the independent revision workflow for subsequent versions.
 State flow is queued → authoring → check_passed → factual_passed → integrated. A hold diverts an unintegrated task
@@ -331,7 +336,10 @@ check_passed. A check receipt must select strict; UUID/material checks are expli
 rerun if selected, so a strict-only receipt must not be described as externally verified.
 
 Integration preflights every selected task's two stamps, author commit/scope, target baseline, canonical source coverage
-and accepted-edge Schema before installing any file. A pack cannot repeat a PCR path, PCR ID or CPC code. Explicit
+and accepted-edge Schema before installing any file. It first checks the actual `npm --version` on PATH against the
+major version in `package.json.packageManager`; an unavailable or mismatched npm fails immediately with the integration
+worktree clean, before restoring files or running builds. Small standalone fixtures without that pin are supported.
+A pack cannot repeat a PCR path, PCR ID or CPC code. Explicit
 `--tasks` order is normalized to the frozen manifest; `--max-tasks N` takes up to N eligible tasks, including a smaller
 final pack. Conflicting accepted edges are never replaced. Mapping updates render only the new edges with the shared
 double-quoted YAML renderer and insert them by code/PCR ID. Existing entries, quotes, comments and their order stay

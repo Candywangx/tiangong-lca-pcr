@@ -24,9 +24,9 @@ checkPaths:
   - .github/ISSUE_TEMPLATE/**
   - library/pcrs/**
   - library/modules/**
-lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "f6dd7a7646eee6b7b1f94bea871fa875fa36244e"
-lastReviewedNote: "Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit."
+lastReviewedAt: "2026-12-03"
+lastReviewedCommit: "04768a4cf45911603798f4f88112d117ea58ffe4"
+lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged."
 ---
 
 # Authoring Guide
@@ -122,7 +122,12 @@ node ./bin/tiangong-lca.js search process --input ./search-process.request.json 
 node ./bin/tiangong-lca.js flow get --id <flow-id> --json
 ```
 
-`search flow` should be used for product, waste, and elementary flow candidates. `flow get` should be used to confirm the selected row and copy its referenced flow property UUID. Unit group UUIDs are resolved from the referenced flow property support row. Unresolved unit group UUIDs stay blank and are tracked in review metadata.
+Use the installed CLI's flow search to find product, waste, and elementary flow candidates. Current CLI versions use
+`dataset flow versions --id <uuid> --json`, followed by `dataset flow get --id <uuid> --version <version> --json` to
+confirm the selected published row and copy its referenced flow property UUID. `pcr:check --verify-uuids` resolves a
+published version automatically and retains the legacy `flow get` fallback only for unsupported commands. Unit group
+UUIDs are resolved from the referenced flow property support row. Unresolved unit group UUIDs stay blank and are
+tracked in review metadata.
 
 Every database-backed selection should record in the PCR content:
 
@@ -228,8 +233,9 @@ Use `batch:status` to reconcile the frozen wave total and list held CPCs/reasons
 both stamps and exact file hashes; author commits are local isolated source records, while public review uses the
 integrated bytes and embedded evidence. See the builder guide for complete-pack interruption recovery.
 
-New batch worktrees reuse an available root dependency installation through child symlinks within a real ignored
-`node_modules/` directory. Mapping integration inserts only newly accepted edges; existing bytes and historical order
+New batch worktrees reuse available root and `packages/pcr-docs` dependency installations through child symlinks within
+real ignored `node_modules/` directories. Integration checks the actual npm major against the repository packageManager
+pin before any file writes. Mapping integration inserts only newly accepted edges; existing bytes and historical order
 are retained so a small acceptance decision produces a small review diff.
 
 CI may select the bounded data lane for proven changes to current canonical PCR

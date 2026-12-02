@@ -1,5 +1,32 @@
 /** Presentation labels only; canonical PCR identities and source text remain unchanged. */
 const zh: Readonly<Record<string,string>> = {
+  // Service labels translate the CPC 3.0 English structure (UNSD has not published a Chinese 3.0 edition):
+  // https://unstats.un.org/unsd/classifications/Econ/CPC
+  "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0":
+    "金融及相关服务、房地产服务以及出租和租赁服务",
+  "financial-and-related-services": "金融及相关服务",
+  "real-estate-services": "房地产服务",
+  "leasing-or-rental-services-without-operator": "不配备操作人员的租赁或出租服务",
+  "retail-trade-services": "零售贸易服务",
+  "legal-and-accounting-services": "法律和会计服务",
+  "support-services": "支持服务",
+  "support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7":
+    "农业、狩猎、林业、渔业、采矿业和公用事业的支持和运营服务",
+  "maintenance-repair-and-installation-except-construction-services":
+    "保养、维修和安装服务（建筑施工除外）",
+  "manufacturing-services-on-physical-inputs-owned-by-others": "对他人拥有的实物投入提供的制造服务",
+  "other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72":
+    "其他制造服务、出版、印刷和复制服务以及材料回收服务",
+  "public-administration-and-other-services-provided-to-the-community-as-a-01837dcb":
+    "公共管理和向全社会提供的其他服务以及强制性社会保障服务",
+  "education-services": "教育服务",
+  "human-health-and-social-care-services": "人类卫生和社会照护服务",
+  "sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207":
+    "污水和废物的收集、处理、处置及其他环境保护服务",
+  "services-of-membership-organizations": "会员组织服务",
+  "other-services": "其他服务",
+  "domestic-services": "家政服务",
+  "services-provided-by-extraterritorial-organizations-and-bodies": "域外组织和机构提供的服务",
   "electricity-gas-and-water-distribution-on-own-account": "电力、燃气和水的自营分配服务",
   "postal-and-courier-services": "邮政和快递服务",
   "supporting-transport-services": "运输支持服务",

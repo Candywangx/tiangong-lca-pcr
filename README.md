@@ -26,9 +26,9 @@ checkPaths:
   - classifications/**
   - library/modules/**
   - docs/**
-lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "f6dd7a7646eee6b7b1f94bea871fa875fa36244e"
-lastReviewedNote: "Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit."
+lastReviewedAt: "2026-12-03"
+lastReviewedCommit: "04768a4cf45911603798f4f88112d117ea58ffe4"
+lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged."
 ---
 
 # TianGong LCA PCR Library

@@ -156,6 +156,7 @@ An authored PCR is not acceptable unless:
 - new author tasks and explicitly selected draft/revision work run `pcr:check` after sync. Unknown measurement relationships require review and cannot be declared passing. General lint only reports historical findings; do not batch-edit old PCRs.
 - The chat controller assigns clean author slots from a reviewed semantic wave. Before accepting a task, require `pcr:check --strict` and an independent factual pass on identical four-file hashes. See `builder/README.md` for `batch:*`.
 - Integrate eligible tasks as one manifest-ordered pack with one full validation and one commit; use `--max-tasks` to bound a pack and `--with-docs` for the optional final website gate. Recover all recorded pending task IDs together. Report the frozen wave total and held CPC/reason details from `batch:status`; public ADR review uses embedded hashes/stamps and integrated bytes, with local author commits identified explicitly.
+- New worktrees attach available root and docs-package dependencies using real ignored directories with child symlinks. Integration rejects an actual npm major mismatch before file writes; activate the repository toolchain first.
 - process inventory is organized by process, direction, flow type, and individual flow row
 - every inventory flow card represents exactly one atomic exchange that can resolve to one Tiangong flow: write
   electricity, steam or purchased heat, each fuel, each refrigerant, water, every chemical or ingredient, every

@@ -5,14 +5,70 @@ import type { PcrMarkdownProjection } from './markdown-projection.ts';
 import { queryMaterials, readMaterial } from './shared-materials.ts';
 
 export type FlowReader = (uuid: string) => unknown;
-export function cliFlowReader(cli = process.env.TIANGONG_LCA_CLI ?? 'tiangong-lca'): FlowReader {
+export type FlowCommandRunner = (command: string, args: readonly string[]) => {
+  status: number | null; stdout: string; stderr: string; error?: Error;
+};
+class FlowCliError extends Error {
+  readonly code: string;
+  constructor(code: string, uuid: string, message: string) {
+    super(`PCR_UUID_CLI_ERROR [${code}]: ${uuid}; ${message}`); this.code = code;
+  }
+}
+function cliError(response: unknown, uuid: string): FlowCliError | undefined {
+  const error = field(response, 'error'), code = field(error, 'code');
+  if (typeof code === 'string') return new FlowCliError(code, uuid, String(field(error, 'message') ?? 'CLI operation failed'));
+  if (error || field(response, 'status') === 'failed') return new FlowCliError('CLI_OPERATION_FAILED', uuid, String(field(response, 'outcome') ?? 'CLI operation failed'));
+  return undefined;
+}
+const runFlowCommand: FlowCommandRunner = (command, args) => spawnSync(command, args,
+  { encoding: 'utf8', timeout: 30_000, maxBuffer: 4 * 1024 * 1024, windowsHide: true });
+
+/** UUID-only PCRs resolve the latest visible published version, then read that exact version. */
+export function cliFlowReader(cli = process.env.TIANGONG_LCA_CLI ?? 'tiangong-lca', run: FlowCommandRunner = runFlowCommand): FlowReader {
+  let legacy = false;
   return uuid => {
     const script = /\.(?:[cm]?js|ts)$/u.test(cli);
-    const result = spawnSync(script ? process.execPath : cli,
-      [...(script ? [cli] : []), 'flow', 'get', '--id', uuid, '--state-code', '100', '--json'],
-      { encoding: 'utf8', timeout: 30_000, maxBuffer: 4 * 1024 * 1024, windowsHide: true });
-    if (result.error || result.status !== 0) throw new Error(`PCR_UUID_READ_FAILED: ${uuid}`);
-    try { return JSON.parse(result.stdout) as unknown; } catch { throw new Error(`PCR_UUID_READ_INVALID: ${uuid}`); }
+    const request = (args: string[]): unknown => {
+      const result = run(script ? process.execPath : cli, [...(script ? [cli] : []), ...args, '--json']);
+      if (result.error) throw new Error(`PCR_UUID_READ_FAILED: ${uuid}; ${result.error.message}`);
+      let response: unknown;
+      for (const output of [result.stdout, result.stderr]) {
+        try { response = JSON.parse(output) as unknown; } catch { continue; }
+        const error = cliError(response, uuid); if (error) throw error;
+        if (result.status === 0) return response;
+      }
+      throw new Error(`${result.status === 0 ? 'PCR_UUID_READ_INVALID' : 'PCR_UUID_READ_FAILED'}: ${uuid}; CLI exit ${result.status}`);
+    };
+    const oldGet = () => request(['flow', 'get', '--id', uuid, '--state-code', '100']);
+    if (legacy) return oldGet();
+    try {
+      let version: string | undefined, cursor: string | undefined;
+      const seen = new Set<string>();
+      do {
+        const page = request(['dataset', 'flow', 'versions', '--id', uuid, '--limit', '100', ...(cursor ? ['--cursor', cursor] : [])]);
+        const items = field(field(page, 'data'), 'items'), completeness = field(page, 'completeness');
+        if (field(page, 'schemaVersion') !== 1 || field(page, 'operation') !== 'dataset flow versions' || field(page, 'status') !== 'completed' || !Array.isArray(items) ||
+          field(completeness, 'truncated') !== false) throw new Error(`PCR_UUID_VERSIONS_INVALID: ${uuid}`);
+        for (const item of items) {
+          const candidate = field(item, 'version');
+          if (field(item, 'type') !== 'flow' || field(item, 'id') !== uuid || typeof candidate !== 'string' || !/^\d{2}\.\d{2}\.\d{3}$/u.test(candidate))
+            throw new Error(`PCR_UUID_VERSIONS_INVALID: ${uuid}`);
+          if (field(item, 'stateCode') === 100 && (!version || candidate > version)) version = candidate;
+        }
+        const next = field(completeness, 'nextCursor');
+        if (field(completeness, 'hasMore') === false && next === null) break;
+        if (field(completeness, 'hasMore') !== true || typeof next !== 'string' || !next || seen.has(next) || seen.size >= 100)
+          throw new Error(`PCR_UUID_VERSIONS_INCOMPLETE: ${uuid}`);
+        seen.add(next); cursor = next;
+      } while (cursor);
+      if (!version) throw new Error(`PCR_UUID_PUBLISHED_VERSION_UNAVAILABLE: ${uuid}`);
+      const response = request(['dataset', 'flow', 'get', '--id', uuid, '--version', version]);
+      if (field(field(field(response, 'data'), 'subject'), 'version') !== version) throw new Error(`PCR_UUID_VERSION_MISMATCH: ${uuid}`);
+      return response;
+    } catch (error) {
+      if (!(error instanceof FlowCliError) || !['UNKNOWN_COMMAND', 'CAPABILITY_UNSUPPORTED'].includes(error.code)) throw error;
+      legacy = true; return oldGet();
+    }
   };
 }
 export function verifyFlowIdentities(en: PcrMarkdownProjection, zh: PcrMarkdownProjection, read: FlowReader): void {
@@ -26,8 +82,16 @@ export function verifyFlowIdentities(en: PcrMarkdownProjection, zh: PcrMarkdownP
       let names = cache.get(uuid);
       if (!names) {
         const response = read(uuid);
-        const info = field(field(field(field(response, 'flow'), 'flowDataSet'), 'flowInformation'), 'dataSetInformation');
-        if (field(response, 'ok') === false || field(response, 'valid') === false || field(response, 'state_code') !== 100 ||
+        const error = cliError(response, uuid); if (error) throw error;
+        const modern = field(response, 'schemaVersion') !== undefined;
+        const data = field(response, 'data'), subject = field(data, 'subject');
+        // The dataset CLI maps the database state_code to subject.stateCode; content is the original flow document.
+        const flow = modern ? field(data, 'content') : field(response, 'flow');
+        const state = modern ? field(subject, 'stateCode') : field(response, 'state_code');
+        const info = field(field(field(flow, 'flowDataSet'), 'flowInformation'), 'dataSetInformation');
+        if ((modern && (field(response, 'schemaVersion') !== 1 || field(response, 'status') !== 'completed' ||
+          field(response, 'operation') !== 'dataset flow get' || field(subject, 'type') !== 'flow' || field(subject, 'id') !== uuid)) ||
+          field(response, 'ok') === false || field(response, 'valid') === false || state !== 100 ||
           String(field(info, 'common:UUID') ?? '').toLowerCase() !== uuid) throw new Error(`PCR_UUID_IDENTITY_INVALID: ${uuid}`);
         const raw = field(field(info, 'name'), 'baseName');
         const translations = new Map((Array.isArray(raw) ? raw : [raw]).map(item => [field(item, '@xml:lang'), field(item, '#text')]));

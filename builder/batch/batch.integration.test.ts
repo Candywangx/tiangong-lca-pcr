@@ -187,13 +187,18 @@ test('new integration, fixed and lazy author worktrees attach loadable dependenc
   const initialized = runBatch('init', { ...f.options, slots: 1 });
   const first = authorTask(f, 0), lazy = authorTask(f, 1);
   for (const root of [initialized.integration_worktree, first.author, lazy.author]) {
-    const modules = path.join(root, 'node_modules');
-    assert.ok(lstatSync(modules).isDirectory()); assert.equal(lstatSync(modules).isSymbolicLink(), false);
-    for (const name of readdirSync(path.join(f.root, 'node_modules'))) {
-      assert.ok(lstatSync(path.join(modules, name)).isSymbolicLink(), name);
-      assert.equal(realpathSync(path.join(modules, name)), realpathSync(path.join(f.root, 'node_modules', name)));
+    attachWorktreeDependencies(f.root, root); // Reattaching both directories must be harmless.
+    for (const relative of ['node_modules', 'packages/pcr-docs/node_modules']) {
+      const modules = path.join(root, relative);
+      assert.ok(lstatSync(modules).isDirectory()); assert.equal(lstatSync(modules).isSymbolicLink(), false);
+      for (const name of readdirSync(path.join(f.root, relative))) {
+        assert.ok(lstatSync(path.join(modules, name)).isSymbolicLink(), name);
+        assert.equal(realpathSync(path.join(modules, name)), realpathSync(path.join(f.root, relative, name)));
+      }
     }
     execFileSync(process.execPath, ['--input-type=module', '-e', probe], { cwd: root, env: { ...process.env, NODE_PATH: '' } });
+    execFileSync(process.execPath, ['-e', 'require("next/package.json");require("react/package.json")'],
+      { cwd: path.join(root, 'packages/pcr-docs'), env: { ...process.env, NODE_PATH: '' } });
     assert.equal(git(root, 'status', '--porcelain', '--untracked-files=all'), '');
   }
   runBatch('verify', stamps(first)); runBatch('verify', stamps(lazy));
@@ -218,6 +223,47 @@ test('dependency attachment is optional, idempotent and never replaces existing 
   symlinkSync(path.join(installed.root, 'node_modules'), path.join(unsafe, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
   assert.throws(() => attachWorktreeDependencies(installed.root, unsafe), /DEPENDENCY_DIRECTORY_REQUIRED/);
   assert.equal(readFileSync(path.join(installed.root, 'node_modules/kept'), 'utf8'), 'source bytes');
+});
+
+test('nested docs dependencies attach independently of root dependencies and preserve existing children', t => {
+  const source = setup(t), target = setup(t), relative = 'packages/pcr-docs/node_modules';
+  put(source.root, `${relative}/kept`, 'source bytes'); put(target.root, `${relative}/kept`, 'existing docs bytes');
+  put(source.root, `${relative}/fixture-package/package.json`, JSON.stringify({ name: 'fixture-package', version: '1.0.0' }));
+  attachWorktreeDependencies(source.root, target.root); attachWorktreeDependencies(source.root, target.root);
+  assert.equal(existsSync(path.join(target.root, 'node_modules')), false);
+  assert.ok(lstatSync(path.join(target.root, relative)).isDirectory());
+  assert.equal(readFileSync(path.join(target.root, relative, 'kept'), 'utf8'), 'existing docs bytes');
+  assert.ok(lstatSync(path.join(target.root, relative, 'fixture-package')).isSymbolicLink());
+  execFileSync(process.execPath, ['-e', 'require("fixture-package/package.json")'], { cwd: path.join(target.root, 'packages/pcr-docs'), env: { ...process.env, NODE_PATH: '' } });
+  assert.equal(git(target.root, 'status', '--porcelain', '--untracked-files=all'), '');
+});
+
+test('actual npm major mismatch fails before any integration writes or qualification commands', t => {
+  const f = setup(t);
+  const filename = path.join(f.root, 'package.json');
+  const pkg = JSON.parse(readFileSync(filename, 'utf8')) as Record<string, unknown>;
+  put(f.root, 'package.json', JSON.stringify({ ...pkg, packageManager: 'npm@999.0.0' })); commit(f.root);
+  runBatch('init', f.options); runBatch('verify', stamps(authorTask(f)));
+  const before = readLedger(f.options.ledger), started = Date.now();
+  assert.throws(() => runBatch('integrate', f.options), /BATCH_NPM_VERSION_MISMATCH: requires npm 999.*actual npm/);
+  assert.ok(Date.now() - started < 5_000, 'Must fail quickly, before expensive qualification');
+  const after = readLedger(f.options.ledger);
+  assert.equal(after.baseline, before.baseline); assert.equal(after.pending, undefined);
+  assert.equal(after.tasks[0]!.state, 'factual_passed');
+  assert.equal(git(after.integration_worktree, 'rev-parse', 'HEAD'), before.baseline);
+  assert.equal(git(after.integration_worktree, 'status', '--porcelain', '--untracked-files=all'), '');
+  assert.equal(existsSync(path.join(after.integration_worktree, 'state/checks.log')), false);
+  assert.equal(existsSync(path.join(after.integration_worktree, 'docs/adr/batch-test-wave-baler.md')), false);
+});
+
+test('matching actual npm major permits the pack and still runs qualification once', t => {
+  const f = setup(t), filename = path.join(f.root, 'package.json');
+  const pkg = JSON.parse(readFileSync(filename, 'utf8')) as Record<string, unknown>;
+  const version = execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim();
+  put(f.root, 'package.json', JSON.stringify({ ...pkg, packageManager: `npm@${version}` })); commit(f.root);
+  runBatch('init', f.options); runBatch('verify', stamps(authorTask(f)));
+  const done = runBatch('integrate', f.options);
+  assert.equal(done.tasks[0]!.state, 'integrated'); assert.deepEqual(checkLog(done), checks);
 });
 
 test('CLI explicit tasks use manifest order, with-docs runs once, and max-tasks seals the smaller remainder', t => {

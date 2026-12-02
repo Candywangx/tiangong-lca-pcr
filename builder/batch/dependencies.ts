@@ -3,11 +3,14 @@ import path from 'node:path';
 
 /** Keep node_modules/ a real, Git-ignored directory; reuse only its immediate children. */
 export function attachWorktreeDependencies(sourceRoot: string, worktree: string): void {
-  const source = path.resolve(sourceRoot, 'node_modules');
+  for (const relative of ['node_modules', 'packages/pcr-docs/node_modules']) attachDirectory(sourceRoot, worktree, relative);
+}
+function attachDirectory(sourceRoot: string, worktree: string, relative: string): void {
+  const source = path.resolve(sourceRoot, relative);
   if (!statSync(source, { throwIfNoEntry: false })?.isDirectory()) return;
-  const target = path.resolve(worktree, 'node_modules');
+  const target = path.resolve(worktree, relative);
   const existing = lstatSync(target, { throwIfNoEntry: false });
-  if (existing && !existing.isDirectory()) throw new Error('BATCH_DEPENDENCY_DIRECTORY_REQUIRED: node_modules must be a real directory');
+  if (existing && !existing.isDirectory()) throw new Error(`BATCH_DEPENDENCY_DIRECTORY_REQUIRED: ${relative} must be a real directory`);
   mkdirSync(target, { recursive: true });
   for (const name of readdirSync(source).sort()) {
     const destination = path.join(target, name);

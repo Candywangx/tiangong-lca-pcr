@@ -26,9 +26,9 @@ checkPaths:
   - .github/ISSUE_TEMPLATE/**
   - classifications/**
   - library/modules/**
-lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "f6dd7a7646eee6b7b1f94bea871fa875fa36244e"
-lastReviewedNote: "Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit."
+lastReviewedAt: "2026-12-03"
+lastReviewedCommit: "04768a4cf45911603798f4f88112d117ea58ffe4"
+lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged."
 ---
 
 # PCR 资料库架构
@@ -340,7 +340,8 @@ Builder 的通用检查层复用参考数量、清单基准、采集协议和计
 批量生产由聊天主 AI 当 Controller：先查现有 PCR、accepted mappings 和共享原文，再按已审定的
 语义方法族 Wave Manifest 显式分配干净作者 worktree。`builder/batch/` 维护原子写入账本与状态，
 不抓会话、不轮询、不合成脏基线、不发布 Viewer。新建工位会在真实的 node_modules 目录内逐项
-软链来源工位已安装的根依赖，保持 Git 干净；包级依赖仍按各自流程准备。Mapping 增量插入仅渲染
+软链来源工位已安装的根依赖和 packages/pcr-docs/node_modules，保持 Git 干净。整合前先核对
+实际 npm 主版本与 packageManager，环境不符在写文件前立即退出。Mapping 增量插入仅渲染
 新边，保留已有条目的字节和顺序，避免全表重排。`pcr:check --strict` 与独立事实审稿单绑定同一组
 四文件 SHA-256；`batch:verify` 独立重跑检查后才可进入 factual_passed。干净分支合稿器在
 `builder/lib/batch-integrator.ts`，复用 accepted-edge Schema、coverage 来源验证、aliases/catalog 构建

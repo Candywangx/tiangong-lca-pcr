@@ -23,6 +23,22 @@ export interface IntegrateOptions {
 }
 export interface IntegrateTasksOptions extends Omit<IntegrateOptions, 'task'> { tasks: readonly BatchTask[] }
 
+/** Inspect the actual executable used by the build commands, not npm's inherited user-agent. */
+function checkIntegrationEnvironment(root: string): void {
+  const filename = path.join(root, 'package.json');
+  if (!existsSync(filename)) return;
+  const required = unknownField(JSON.parse(readFileSync(filename, 'utf8')) as unknown, 'packageManager');
+  if (required === undefined) return; // Small standalone fixtures need not declare a toolchain contract.
+  const expected = typeof required === 'string' ? /^npm@(\d+)\./u.exec(required)?.[1] : undefined;
+  if (!expected) throw new Error('BATCH_PACKAGE_MANAGER_INVALID: expected an npm packageManager pin');
+  const result = spawnSync('npm', ['--version'], { cwd: root, encoding: 'utf8', timeout: 5_000, windowsHide: true });
+  const actual = result.stdout?.trim();
+  if (result.error || result.status !== 0 || !/^\d+\.\d+\.\d+$/u.test(actual ?? ''))
+    throw new Error(`BATCH_NPM_UNAVAILABLE: cannot read actual npm --version; ${result.error?.message ?? `exit ${result.status}`}`);
+  if (actual!.split('.')[0] !== expected)
+    throw new Error(`BATCH_NPM_VERSION_MISMATCH: requires npm ${expected} from packageManager ${required}; actual npm ${actual}. Fix PATH before integrating.`);
+}
+
 /** Canonical manifest order, not CLI argument order, determines a pack. */
 export function orderedIntegrationTasks(manifest: BatchManifest, tasks: readonly BatchTask[]): BatchTask[] {
   if (!tasks.length) throw new Error('BATCH_NO_ELIGIBLE_TASKS');
@@ -63,6 +79,7 @@ export function integrateTasks({ root, tasks: requested, manifest, baseline, wit
   if (head(root) !== baseline) throw new Error('BATCH_BASELINE_MOVED');
   const branch = git(root, 'branch', '--show-current');
   if (!branch || branch === 'main' || branch === 'master') throw new Error('BATCH_INTEGRATION_BRANCH_REQUIRED');
+  checkIntegrationEnvironment(root);
   const tasks = orderedIntegrationTasks(manifest, requested);
   // Finish every task's source/target/stamp preflight before restoring any file.
   const prepared = tasks.map(task => {
