@@ -1467,3 +1467,5 @@ methodology are unchanged by this routing reconciliation.
 ## Targeted candidate-page evidence
 
 `site-browser.ts --pcr-paths <domain/subdomain/slug,...>` adds exact bilingual PCR leaves to the ordinary exported-site qualification. Every requested EN/ZH page must exist; missing pages fail instead of substituting a sample. Each engine checks the requested pages on both viewports, desktop TOC navigation, exact-target search navigation and all three original-file downloads from each locale. Receipts bind the exported source and file tree, screenshots and downloaded bytes. This evidence does not promote candidate methodology or replace scientific review.
+
+The same-source optional `config/site-browser-targets.json` array supplies additional semantic paths to sealed CI qualification. It adds checks to the ordinary sample set, never replaces them. The browser receipt records its SHA-256 and required download count; the sealer verifies that count.

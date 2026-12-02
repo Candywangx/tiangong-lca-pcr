@@ -571,7 +571,16 @@ export async function qualifySiteBrowser(options:SiteBrowserOptions){
  if(!selectedEngines.length||new Set(selectedEngines).size!==selectedEngines.length)failure('SITE_BROWSER_ARGUMENT','Selected engines must be non-empty and unique.');
  const browserTypes:Record<SiteBrowserEngine,BrowserType>={chromium,firefox,webkit};
  const exported=inspectSiteExport(options.root),languageCodes=emittedLanguageCodes(exported),report=prepareSiteBrowserReport(options.report,exported.root),results:BrowserEvidence[]=[];
- const targeted=options.targetPcrPaths?targetedPcrRoutes(options.targetPcrPaths,exported.files):[];
+ const profileKey='config/site-browser-targets.json';
+ let profile:readonly string[]|undefined;
+ let targetProfileSha256:string|undefined;
+ if(options.sourceRoot&&existsSync(path.join(options.sourceRoot,profileKey))){
+  const bytes=readRegular(options.sourceRoot,profileKey),value:unknown=JSON.parse(bytes.toString('utf8'));
+  if(!Array.isArray(value)||!value.every((item:unknown):item is string=>typeof item==='string'))failure('SITE_BROWSER_ARGUMENT','Target profile must be a semantic PCR path array.');
+  profile=value;targetProfileSha256=hash(bytes);
+ }
+ const targetPaths=options.targetPcrPaths??profile;
+ const targeted=targetPaths?targetedPcrRoutes(targetPaths,exported.files):[];
  exported.routes.push(...targeted.filter(route=>!exported.routes.some(existing=>existing.path===route.path)));
  const chapterCompatibility:ChapterCompatibilityEvidence[]=[];
  const publishedChapterHttp:{from:string;to:string;sha256:string}[]=[];
@@ -579,12 +588,12 @@ export async function qualifySiteBrowser(options:SiteBrowserOptions){
  const languagePreferences:LanguagePreferenceEvidence[]=[];let nativeSamples:NativeDownload[]=[],inlineSamples:InlineDownload[]=[];
  const nativeDownloads:({engine:string}&Awaited<ReturnType<typeof checkNativeDownload>>)[]=[];
  const inlineDownloads:({engine:string}&Awaited<ReturnType<typeof checkNativeDownload>>)[]=[],inlineManifestDownloads:typeof inlineDownloads=[];
- const receipt={schemaVersion:1,operation:'existing-export-browser-qualification',startedAt:new Date().toISOString(),engines:selectedEngines,source:exported.source,export:{root:exported.root,treeSha256:exported.treeSha256,files:exported.files.length,bytes:exported.bytes,unchangedAfterCheck:false},toolSha256:hash(readFileSync(fileURLToPath(import.meta.url))),routes:exported.routes,availability:exported.availability,playwrightVersion:metadata.version,staticRouteAliases:exported.staticRouteAliases,nativeDownloadNames:nativeSamples.map(item=>item.name),nativeDownloads,results,languagePreferences,chapterCompatibility,publishedChapterHttp,pagePrefetchHttp,inlineManifestAvailable:inlineSamples.some(item=>item.name==='manifest.yaml'),inlineManifestDownloads,inlineDownloadNames:inlineSamples.map(item=>item.name),inlineDownloads,status:'running',completedAt:'',failure:''};
+ const receipt={schemaVersion:1,operation:'existing-export-browser-qualification',startedAt:new Date().toISOString(),engines:selectedEngines,source:exported.source,export:{root:exported.root,treeSha256:exported.treeSha256,files:exported.files.length,bytes:exported.bytes,unchangedAfterCheck:false},toolSha256:hash(readFileSync(fileURLToPath(import.meta.url))),routes:exported.routes,availability:exported.availability,playwrightVersion:metadata.version,targetProfileSha256,expectedNativeDownloads:0,staticRouteAliases:exported.staticRouteAliases,nativeDownloadNames:nativeSamples.map(item=>item.name),nativeDownloads,results,languagePreferences,chapterCompatibility,publishedChapterHttp,pagePrefetchHttp,inlineManifestAvailable:inlineSamples.some(item=>item.name==='manifest.yaml'),inlineManifestDownloads,inlineDownloadNames:inlineSamples.map(item=>item.name),inlineDownloads,status:'running',completedAt:'',failure:''};
  let rawBlobStore:QualificationBlobStore|undefined;
  try {
  rawBlobStore=options.rawBlobStore??(exported.rawManifest&&options.sourceRoot?createQualificationBlobStore(options.sourceRoot,readRegular(exported.root,RAW_MANIFEST_FILE),{path:'/'+RAW_MANIFEST_FILE,bytes:readRegular(exported.root,RAW_MANIFEST_FILE).length,sha256:'sha256:'+hash(readRegular(exported.root,RAW_MANIFEST_FILE))},assertProductIdentity(readIdentityJson(exported.root,'generated/product-release.json'))):undefined);
  Object.assign(receipt,{rawCas:exported.rawManifest?{manifestSha256:rawBlobStore?.manifestSha256,files:rawBlobStore?.files,objects:rawBlobStore?.objects,staticRawFiles:0,store:'explicit-external-in-memory-same-production-handler'}:null});
-const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSamples=samples.inline;receipt.nativeDownloadNames=nativeSamples.map(item=>item.name);receipt.inlineDownloadNames=inlineSamples.map(item=>item.name);receipt.inlineManifestAvailable=inlineSamples.some(item=>item.name==='manifest.yaml');requireNativeSamples(nativeSamples);for(const route of targeted){const enPath=route.path.replace(/^\/zh\//u,'/en/');const perPcr=findNativeDownloads({...exported,files:exported.files.filter(file=>!file.path.startsWith('en/docs/pcr/')||file.path===enPath.slice(1)+'index.html')});for(const sample of perPcr)nativeSamples.push({...sample,route:route.path});}await withSiteExportServer(exported.root,async origin=>{
+const samples=scanDownloads(exported,true);nativeSamples=samples.native;inlineSamples=samples.inline;receipt.nativeDownloadNames=nativeSamples.map(item=>item.name);receipt.inlineDownloadNames=inlineSamples.map(item=>item.name);receipt.inlineManifestAvailable=inlineSamples.some(item=>item.name==='manifest.yaml');requireNativeSamples(nativeSamples);for(const route of targeted){const enPath=route.path.replace(/^\/zh\//u,'/en/');const perPcr=findNativeDownloads({...exported,files:exported.files.filter(file=>!file.path.startsWith('en/docs/pcr/')||file.path===enPath.slice(1)+'index.html')});for(const sample of perPcr)nativeSamples.push({...sample,route:route.path});}receipt.expectedNativeDownloads=selectedEngines.length*nativeSamples.length;await withSiteExportServer(exported.root,async origin=>{
   const boundSource=exported.source.sourceCommit;assert.ok(typeof boundSource==='string');const boundProvider=verifyProviderRuntimeExport(exported.root,boundSource);
   if(boundProvider!==undefined&&Object.hasOwn(boundProvider,'navigationBinding')){
    const navigation=verifyNavigationTrees(exported.root,boundSource,true)!;
