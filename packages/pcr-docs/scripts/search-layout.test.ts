@@ -65,7 +65,7 @@ test('layout reduces duplicated adjacent topic dictionaries without discarding r
 test('the original physical layout remains a candidate and larger inputs stay contiguous and bounded',async()=>{
   const plan=await planner(),wires=Array.from({length:79},(_,i)=>wire(i,['alpha','beta'])),layout=plan(wires,commit,language);
   assert.ok(layout.gzipBytes<=greedy(wires).gzipBytes);
-  let next=0;for(const file of layout.files){assert.equal(file.descriptor.firstLogicalShard,next);assert.ok(file.descriptor.logicalShardCount<=16);next+=file.descriptor.logicalShardCount;}
+  let next=0;for(const file of layout.files){assert.equal(file.descriptor.firstLogicalShard,next);assert.ok(file.descriptor.logicalShardCount<=(layout.manifest.schemaVersion===14?256:16));next+=file.descriptor.logicalShardCount;}
   assert.equal(next,wires.length);
   const empty=plan([],commit,language);assert.equal(readSearchManifest(empty.manifest,language).logicalShardCount,0);
 });

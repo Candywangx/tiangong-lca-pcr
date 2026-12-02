@@ -1,10 +1,10 @@
 import { Index } from "flexsearch";
-import { encodeSearchEntries, SEARCH_SCORE_SLOTS } from "../lib/search-wire.ts";
+import { encodeSearchEntries, normalizeSearchMaps, SEARCH_SCORE_SLOTS } from "../lib/search-wire.ts";
 import { searchTerms } from "../lib/search-terms.ts";
 import { SearchChannelCapacityError } from "../lib/search-arithmetic.ts";
 import type { SearchResult } from "../lib/types.ts";
 import { encodeBrotliSearchPack } from "./search-brotli.ts";
-import { planVersion, transport } from "./search-layout.ts";
+import { planVersion, planSortedSearchPacks, transport } from "./search-layout.ts";
 
 export interface SearchDocumentInput {
   record: SearchResult;
@@ -35,7 +35,7 @@ export async function buildSearchLogicalWires(
       entries[key] = parsed;
     });
     const payload = JSON.stringify({
-      ...encodeSearchEntries(entries, 4),
+      ...encodeSearchEntries(normalizeSearchMaps(entries), 4),
       records: bucket.map((d) => d.record),
     });
     if (Buffer.byteLength(payload) > 20_000_000) {
@@ -57,6 +57,7 @@ export async function buildSearchLogicalWires(
 
 export type SearchWorkerPayload =
   | { type: "build-wires"; language: string; docs: SearchDocumentInput[] }
+  | { type: "plan-sorted"; wires: string[]; sourceCommit: string; language: string }
   | { type: "plan-version"; wires: string[]; sourceCommit: string; language: string; version: 7 | 8 | 9 }
   | { type: "encode-brotli"; payload: string; innerVersion: 7 | 8 | 9; context: boolean; compact: boolean; disjoint?: boolean };
 
@@ -68,6 +69,7 @@ export async function executeSearchWorkerTask(
   if (message.type === "build-wires") {
     return buildSearchLogicalWires(message.docs, message.language);
   }
+  if (message.type === "plan-sorted") return planSortedSearchPacks(message.wires,message.sourceCommit,message.language);
   if (message.type === "plan-version") {
     try {
       return planVersion(message.wires, message.sourceCommit, message.language, message.version);
