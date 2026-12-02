@@ -65,7 +65,7 @@ test('layout reduces duplicated adjacent topic dictionaries without discarding r
 test('the original physical layout remains a candidate and larger inputs stay contiguous and bounded',async()=>{
   const plan=await planner(),wires=Array.from({length:79},(_,i)=>wire(i,['alpha','beta'])),layout=plan(wires,commit,language);
   assert.ok(layout.gzipBytes<=greedy(wires).gzipBytes);
-  let next=0;for(const file of layout.files){assert.equal(file.descriptor.firstLogicalShard,next);assert.ok(file.descriptor.logicalShardCount<=(layout.manifest.schemaVersion===14?256:16));next+=file.descriptor.logicalShardCount;}
+  let next=0;for(const file of layout.files){assert.equal(file.descriptor.firstLogicalShard,next);assert.ok(file.descriptor.logicalShardCount<=16);next+=file.descriptor.logicalShardCount;}
   assert.equal(next,wires.length);
   const empty=plan([],commit,language);assert.equal(readSearchManifest(empty.manifest,language).logicalShardCount,0);
 });
@@ -146,4 +146,24 @@ test('async planning retains the v13 fallback when earlier transports exceed the
   const restored = await unpackSearchFile(manifest, layout.files[0]!.descriptor,
     Buffer.from(layout.files[0]!.payload), hash, decodeBrotliSearchPack);
   assert.deepEqual(restored.map(value => JSON.stringify(value)), wires);
+});
+
+test('async planning selects v14 only after legacy budgets fail and binds normalized wires', async () => {
+  const {normalizeSearchWire} = await import('../lib/search-sorted.ts');
+  const {encodeSearchEntries} = await import('../lib/search-wire.ts');
+  const input = JSON.stringify({...encodeSearchEntries({'1.reg':[0,1], '1.map':[['water',[[0,1]]],['allocation',[[1,0]]]]},4),records:[{id:'0'},{id:'1'}]});
+  const overBudget = 4_000_001;
+  const layout = await planSearchPacksAsync([input], commit, language, {
+    async planVersion(wires, source, locale, version) {
+      return {...planVersion(wires, source, locale, version)!, gzipBytes:overBudget};
+    },
+    async encodeBrotli(payload, version, context, compact, disjoint, sorted) {
+      const result = transport(encodeBrotliSearchPack(payload, version, context, compact, disjoint, sorted));
+      return sorted ? result : {...result,gzipBytes:overBudget};
+    },
+  });
+  assert.equal(layout.manifest.schemaVersion,14);
+  const manifest=readSearchManifest(layout.manifest,language),file=layout.files[0]!;
+  const restored=await unpackSearchFile(manifest,file.descriptor,Buffer.from(file.payload),hash,decodeBrotliSearchPack);
+  assert.deepEqual(restored.map(value=>JSON.stringify(value)),[normalizeSearchWire(input)]);
 });

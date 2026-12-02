@@ -788,14 +788,19 @@ and arithmetic channels. Supported posting-remainder rows use a combinatorial
 rank instead of literal VLQs. For each term, the original first document of every
 nonempty score list is reserved before ranking the remaining documents in score
 order; each earlier list also removes its selected documents from later choices.
-This applies only to canonical, ascending numeric record IDs, at most 57 records
+This applies only to canonical, ascending numeric record IDs, at most 256 records
 per logical shard, and disjoint, ascending score lists. Unsupported rows retain
 their complete literal v12 strings. This optimization does not assert that all
 engine exports have disjoint lists.
 
 Ranks use canonical truncated binary, with zero bits for a forced selection.
-At most 56 unreserved documents remain; all binomial coefficients fit exactly
-below `Number.MAX_SAFE_INTEGER`. Each encoded row binds its original VLQ character
+At most 255 unreserved documents remain. Binomial coefficients, combinatorial
+ranks and truncated-binary arithmetic use exact `BigInt` values, including ranks
+beyond `Number.MAX_SAFE_INTEGER`. The binomial table grows lazily and is bounded
+by the 256-record cap; bit widths are derived from integer bit lengths. Record
+IDs, positions and byte counts retain their existing bounded Number rules. Rows
+above the cap retain literal strings. The prior smaller-JSON row selection and
+fixed quality-11 / 22-bit Brotli window remain unchanged. Each encoded row binds its original VLQ character
 length, exact bit count and canonical base64 with zero padding. The reader checks
 ownership and the original expanded byte count before arithmetic decoding, then
 checks record identities, score masks, list counts, first predictors, subset
@@ -804,44 +809,58 @@ the shared 20 MB expansion guard. The canonical v8 hash and every logical wire
 hash are verified before import. All earlier readers and encoders, the 56-logical-
 shard physical cap, 20 MB byte limits and 4 MB gzip language limit remain intact.
 No text, token, record, posting order or result behavior is removed or changed.
+The expanded reader retains the original v13 bit spelling for the former domain.
+Older readers reject encoded rows beyond their 57-record cap; the source-bound
+Worker and packs must be delivered together. This does not relax any byte or
+expansion bound, and larger-shard CPU/memory costs remain subject to CI gates.
 
-Manifest version 14 introduces a canonical term-order export and a lossless sorted
-transport. Before generating logical v4 wires, supported native `*.map` arrays
-with unique term keys are sorted by JavaScript UTF-16 code-unit order (never
-locale-sensitive collation). Only the map's key insertion order changes: every
-term, score vector, posting order, export-key order and complete record remains.
-Duplicate-key and unsupported maps retain their original order. The pinned strict
-FlexSearch reader looks up terms by key; ordered-result equivalence tests cover
-single/multiple terms, ties, both languages and the per-shard thirty-hit cutoff.
-The authenticated logical hashes now bind these normalized wires. Exact original
-unsorted JSON bytes are not claimed; every earlier transport reader remains intact.
+### Sorted-key search transport (v14)
 
-V14 uses envelope schema 11, `v14-front-brotli-base64`, around inner schema 10,
-`v4-columnar-sorted-positive-vlq`. Each physical group has one lexicographically
-sorted shared dictionary. Its front coding stores a canonical unsigned VLQ sequence
-of maximal UTF-16 prefix lengths plus exact suffix strings, including spaces,
-empty strings and unpaired surrogates. The reader bounds expanded JSON bytes before
-concatenation, rejects invalid/nonmaximal prefixes and non-increasing terms, and
-requires complete dictionary use. Sorted map IDs use positive unsigned deltas from
-an initial ID of -1; no permutation, ZigZag or first-appearance commands are needed.
-Score ranks, posting lengths, first-value prediction, literal/disjoint remainders
-and the existing arithmetic codecs retain their v13 validation and fallback rules.
-The decoded inner bytes and every normalized logical wire are authenticated exactly.
+When the retained v7–13 layouts exceed a language budget, the planner may compare
+v14 over the same logical source-text buckets and bounded physical groups. This
+is a versioned normalization exception to the original-export-order guarantees
+of v1–13, not permission to weaken their readers or rewrite historical artifacts.
+The generator decodes each v4 wire and sorts only the outer `[term, slots]` pairs
+of each supported FlexSearch `*.map` by deterministic UTF-16 lexicographic order.
+Every unique term keeps its complete score vector, null slots and posting IDs in
+their original order. Export-key order, non-map exports, complete records,
+logical bucket membership/order, tokenizer, per-bucket thirty-candidate cutoff,
+URL deduplication and final result ranking remain unchanged. Changing posting
+order or merging logical indexes is outside this exception.
 
-The member-count ceiling is 256 **only for v14**. The planner greedily combines
-consecutive shards while their summed restored wire bytes remain at most 20 MB.
-A language whose full logical wire sum exceeds 20 MB must still use multiple
-physical files: a larger member cap never waives this byte guard. Physical bytes,
-Brotli output, expanded inner bytes, dictionary restoration, arithmetic and numeric
-expansion retain their independent bounds. Brotli quality 11 uses a 22-bit window;
-22/23/24 measurements do not justify doubling/quadrupling the window for negligible
-transfer savings. The complete manifest and all physical files remain subject to
-20,000,000 raw bytes and **4,000,000 level-9 gzip bytes per language**. Worker loading,
-independent logical indexes, URLs, tokenization, ranking, result cutoffs and retry
-behavior are unchanged. Node and emitted Worker/WASM tests, whole-asset verification
-and exact-source complete builds remain required before delivery qualification.
+The normalization step checks the complete term-to-ordered-slots mapping against
+the original export. Old unsorted export/wire bytes and hashes are **not** claimed
+to be recoverable without their permutation; v14 receipts instead authenticate
+the canonical normalized wire. Exact compression roundtrip of that normalized
+wire and equivalence to the original search semantics are separate requirements.
+The tests compare old native-engine and decoded-normalized query results,
+including ordered common/multiword, CJK, identifier and absent-term queries.
+A replacement golden or newly computed hash alone does not establish equivalence.
 
-The generator retains the original sixteen-member greedy layout as a candidate
+The schema-10 `v8-sorted-disjoint-brotli-base64` physical envelope uses the existing
+v13 score/posting channels and a per-pack sorted dictionary. Its front coding
+stores each term's longest common prefix length and remaining suffix. Lengths
+use UTF-16 code units; JSON preserves suffix surrogate code units exactly. The
+reader rejects malformed/noncanonical VLQs, invalid prefix lengths, duplicates,
+out-of-order terms, invalid references and inconsistent channel ownership before
+accepting restoration. Each map uses increasing sorted dictionary IDs, encoded
+as nonnegative gaps with an initial previous ID of minus one. Native column
+fallbacks participate in the same numbering and restoration rules. No old-order
+permutation table is stored. Restoration reconstructs the canonical first-appearance
+v8 representation and then reuses the existing authenticated score/posting and
+logical-wire verifier before engine import.
+
+V14 retains quality 11 / LGWIN 22 Brotli and at most 56 logical members per physical
+pack. The complete manifest plus all physical files remain subject to the existing
+20,000,000-byte raw and 4,000,000-byte gzip per-language budgets. Each pack also
+retains all physical, coded, canonical-inner, summed restored-wire and numeric
+expansion limits. It does not introduce a per-query budget, single unbounded
+physical pack, on-demand query routing or a search backend. Existing formats remain
+readable; the source-bound Worker, codec closure and selected artifacts must be
+delivered together. Local size experiments do not establish full browser, build,
+performance or publication qualification; the exact-source CI checks remain required.
+
+The legacy v7–13 planner retains the original sixteen-member greedy layout as a candidate
 and compares v7, v8 and v9 over a bounded set of consecutive pack boundaries near balanced cuts.
 At each cut position it retains at most sixteen paths. Physical dictionary strings
 may use equivalent lowercase JSON Unicode escapes when that pack's actual level-9
@@ -1469,3 +1488,5 @@ methodology are unchanged by this routing reconciliation.
 `site-browser.ts --pcr-paths <domain/subdomain/slug,...>` adds exact bilingual PCR leaves to the ordinary exported-site qualification. Every requested EN/ZH page must exist; missing pages fail instead of substituting a sample. Each engine checks the requested pages on both viewports, desktop TOC navigation, exact-target search navigation and all three original-file downloads from each locale. Each page case uses a fresh browser context so bilingual pages sharing original source URLs independently prove cold HTTP 200 and exact source bytes; the language-preference journeys retain their deliberate shared-session checks. Receipts bind the exported source and file tree, screenshots and downloaded bytes. This evidence does not promote candidate methodology or replace scientific review.
 
 The same-source optional `config/site-browser-targets.json` array supplies additional semantic paths to sealed CI qualification. It adds checks to the ordinary sample set, never replaces them. The browser receipt records its SHA-256 and required download count; the sealer verifies that count.
+
+V14 sorted packs accept at most 256 logical members, consistently enforced by the layout planner, encoder, browser/Node reader and capacity audit. V12/v13 retain 56. Every candidate cut still charges the complete restored logical bytes against the unchanged 20,000,000-byte bound, and the manifest-inclusive gzip budget remains 4,000,000 bytes per language.
