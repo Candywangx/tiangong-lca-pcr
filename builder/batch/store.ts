@@ -1,6 +1,7 @@
 import { closeSync, constants, existsSync, fstatSync, fsyncSync, lstatSync, mkdirSync, openSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
+import { isUnknownRecord } from '../../packages/pcr-core/src/types.ts';
 import { assertBuilderContract } from '../lib/schema-contracts.ts';
 import type { BatchLedger, BatchManifest } from './types.ts';
 
@@ -18,7 +19,12 @@ export function readManifest(file: string): BatchManifest {
   return manifest;
 }
 export function readLedger(file: string): BatchLedger {
-  const value = readJson(file); assertBuilderContract('batch-ledger.schema.json', value);
+  const value = readJson(file);
+  // Preserve recovery of the previous one-task pending format; writes always use task_ids.
+  if (isUnknownRecord(value) && isUnknownRecord(value.pending) && Object.hasOwn(value.pending, 'task_id') && !Object.hasOwn(value.pending, 'task_ids')) {
+    const { task_id, ...pending } = value.pending; value.pending = { ...pending, task_ids: [task_id] };
+  }
+  assertBuilderContract('batch-ledger.schema.json', value);
   return value as BatchLedger;
 }
 export function saveLedger(file: string, value: BatchLedger): void {

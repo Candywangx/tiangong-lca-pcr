@@ -1,6 +1,6 @@
 ---
-lastReviewedAt: 2026-10-04
-lastReviewedCommit: 712f1fed5e4ddc3c1a65ed58fbd1b9fbdb46a387
+lastReviewedAt: 2026-12-02
+lastReviewedCommit: 101bb60448f7646d96640702898d9b6fbb0456ae
 ---
 
 # PCR Library Builder
@@ -304,7 +304,14 @@ npm run batch:hold -- --ledger /absolute/ignored/batch/ledger.json \
   --task <task-id> --reason 'Boundary or original evidence unresolved'
 npm run batch:status -- --ledger /absolute/ignored/batch/ledger.json
 npm run batch:status -- --ledger /absolute/ignored/batch/ledger.json --format json
-npm run batch:integrate -- --ledger /absolute/ignored/batch/ledger.json [--task <task-id>]
+# One pack of all currently eligible tasks; one integration commit.
+npm run batch:integrate -- --ledger /absolute/ignored/batch/ledger.json
+# Alternative selectors (mutually exclusive), always in reviewed manifest order:
+npm run batch:integrate -- --ledger /absolute/ignored/batch/ledger.json --task <task-id>
+npm run batch:integrate -- --ledger /absolute/ignored/batch/ledger.json --tasks <id1,id2,id3>
+npm run batch:integrate -- --ledger /absolute/ignored/batch/ledger.json --max-tasks 12
+# Optional final website gate, for example before preparing a PR:
+npm run batch:integrate -- --ledger /absolute/ignored/batch/ledger.json --max-tasks 24 --with-docs
 ```
 
 Init requires a configured Git author identity and creates `codex/batch-<id>-integration`; optional fixed slots use `codex/batch-<id>-author-N`.
@@ -319,16 +326,38 @@ batch. Verification failures retain reasons and revoke prior eligibility. Missin
 check_passed. A check receipt must select strict; UUID/material checks are explicit options and independently
 rerun if selected, so a strict-only receipt must not be described as externally verified.
 
-Integration rechecks both stamps, author scope, target baseline, canonical source coverage and accepted-edge Schema.
-Conflicting accepted edges are never replaced. It installs only the four controlled PCR files, writes a durable ADR
-with both stamps, and invokes existing aliases:build, catalog:build and validate before committing. Source publication,
-scientific approval, push and PR creation are separate actions. Status reports task counts, reasons and next commands;
-a changed author tree is visibly stale and is rejected at verify/integrate. JSON status returns `{ledger, summary}`;
-summary includes live eligible count, per-state counts, reasons and copyable next commands.
+Integration preflights every selected task's two stamps, author commit/scope, target baseline, canonical source coverage
+and accepted-edge Schema before installing any file. A pack cannot repeat a PCR path, PCR ID or CPC code. Explicit
+`--tasks` order is normalized to the frozen manifest; `--max-tasks N` takes up to N eligible tasks, including a smaller
+final pack. Conflicting accepted edges are never replaced. For each task, the integrator installs its four controlled
+files, rechecks both stamps and strict PCR checks, and writes its own durable ADR. It merges all accepted edges and
+runs `aliases:build`, `catalog:build`, then `validate` **once for the entire pack**. `--with-docs` appends one `docs:build`
+after validate; it defaults off. Qualification must leave the controlled tree unchanged, and authors are checked again
+before committing. All pack tasks receive one integration commit, their final four-file hashes and `integration_checks`;
+the baseline advances once. Human integration output lists the checks; JSON includes them on each integrated task.
+
+Each ADR has accepted, authoritative decision frontmatter dated from `approved_at_utc`. Its `author_commit` is a local
+isolated author-worktree source record, not a separately pushed remote commit. Public reviewers use the embedded
+four-file exact-byte SHA-256 hashes, complete machine/factual stamps and actual integrated bytes; inability to look up
+the local author SHA on GitHub does not break that evidence. Source publication, scientific approval, push and PR
+creation remain separate actions.
+
+`batch:status` uses the original Wave Manifest length as `summary.delivery.frozen_total`. The delivery balance is
+`integrated + eligible + in_progress + queued + held`: integrated means committed; eligible means live, matching dual
+stamps; in_progress is authoring plus check_passed; held is manual_review. `summary.held` lists every held task's
+`task_id`, `cpc_codes` and reason, also printed as a separate human-readable section for delivery/PR reconciliation.
+JSON status returns `{ledger, summary}` and retains per-state counts and copyable next commands. If an author tree or
+stamp becomes stale, the task is excluded from eligible, `summary.stale` explains it, and delivery reports
+`balanced: false` with an explicit `unreconciled` count. The frozen denominator never shrinks to hide held or stale work.
 
 Failures keep the owned integration worktree for inspection and never reset the caller. Inspect the reported failed
 command; use existing pcr:recover/catalog:recover if their transaction requires it. Preserve diagnostics before any
-manual clean-baseline restoration. A process stopped after commit can be reconciled by repeating integrate for that
-exact task: the ledger must contain the qualified tree and the actual commit must have that tree and recorded parent.
+manual clean-baseline restoration. A process stopped after commit can be reconciled by repeating integrate with no
+selector: `pending.task_ids` pins the entire qualified pack, and the actual commit must have the recorded tree and
+parent. Recovery rechecks every task's stamps and advances all tasks together without rerunning qualification. Partial
+pack recovery is rejected; assign/verify/hold remain blocked while pending. `pending.checks` preserves the actual ordered
+three checks or four with docs; recovery cannot add an unperformed docs check. The earlier singleton `pending.task_id`
+format is accepted on read and normalized to `task_ids` on the next write. If interruption happened before commit or
+the retained tree differs, preserve the pending evidence and inspect the worktree manually; recovery never resets it.
 A retained lock is never stolen automatically; inspect its PID and remove only a proven inactive batch lock before
 retrying. No automatic retries or background polling occur. `--help` works for every command.

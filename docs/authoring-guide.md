@@ -25,8 +25,8 @@ checkPaths:
   - library/pcrs/**
   - library/modules/**
 lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "585fffeeeb117f15ba7d39de300bdc1df2b491bf"
-lastReviewedNote: "Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate."
+lastReviewedCommit: "101bb60448f7646d96640702898d9b6fbb0456ae"
+lastReviewedNote: "Reviewed manifest-ordered packed batch integration, one qualification and commit per pack, exact pending task/check recovery, authoritative ADRs with local author provenance, optional website gate and frozen-total delivery reconciliation. PCR identity, scientific approval and publication boundaries are unchanged."
 ---
 
 # Authoring Guide
@@ -221,6 +221,12 @@ measurement relationship using finite rules; missing conversion is an error and 
 Symbolic machine mass M is a collection requirement, not a fabricated numeric input. Batch tasks additionally require `pcr:check --strict` and an independent factual review on the exact same four-file
 snapshot. Follow `builder/docs/workflows/factual-review-pcr.md` and `builder/README.md`; these checks also work
 for individual PCR review without a batch.
+
+The controller may integrate multiple eligible tasks as one manifest-ordered pack (`--tasks` or `--max-tasks`),
+running one full validation and recording one commit for the pack. `--with-docs` additionally checks the website.
+Use `batch:status` to reconcile the frozen wave total and list held CPCs/reasons. Generated authoritative ADRs embed
+both stamps and exact file hashes; author commits are local isolated source records, while public review uses the
+integrated bytes and embedded evidence. See the builder guide for complete-pack interruption recovery.
 
 CI may select the bounded data lane for proven changes to current canonical PCR
 files and supported associated derived/evidence files. Whole-library lint,

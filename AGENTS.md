@@ -30,8 +30,8 @@ checkPaths:
   - library/modules/**
   - docs/**
 lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "585fffeeeb117f15ba7d39de300bdc1df2b491bf"
-lastReviewedNote: "Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate."
+lastReviewedCommit: "101bb60448f7646d96640702898d9b6fbb0456ae"
+lastReviewedNote: "Reviewed manifest-ordered packed batch integration, one qualification and commit per pack, exact pending task/check recovery, authoritative ADRs with local author provenance, optional website gate and frozen-total delivery reconciliation. PCR identity, scientific approval and publication boundaries are unchanged."
 ---
 
 # AGENTS.md - TianGong LCA PCR Library
@@ -214,8 +214,12 @@ Goal state is retained as evidence only and is not resumed or migrated automatic
 
 `batch:verify` independently reruns `pcr:check --strict` and the receipt's selected UUID/material checks, then requires
 an independent factual-review pass on the same four exact-byte hashes. Missing/stale stamps block integration.
-`batch:integrate` uses a clean owned branch, preserves existing accepted edges, writes an ADR and runs the existing
-alias/catalog builders and complete validate gate. Failures preserve the integration tree. Published current
+`batch:integrate` packs eligible tasks in manifest order on a clean owned branch, preserves existing accepted edges,
+writes an authoritative ADR per task and runs alias/catalog builders and the complete validate gate once per pack.
+Optional `--with-docs` adds the website gate. One commit advances the whole pack; pending recovery binds all task IDs
+and the actual checks. ADRs identify author commits as local source records and embed both stamps and exact-byte hashes
+for public review. Status reconciles the frozen manifest total with delivered, eligible, in-progress, queued and held
+tasks, explicitly listing held CPCs/reasons and stale evidence. Failures preserve the integration tree. Published current
 records cannot be edited by a batch; use the established revision workflow. See `builder/README.md`.
 
 Builder measurement inspection reuses canonical reference, inventory, collection and calculation rules in both languages.

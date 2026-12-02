@@ -13,10 +13,10 @@ export interface BatchManifest {
 export interface BatchTask extends WaveTask {
   state: TaskState; reason: string; author_id?: string; slot?: string; base_commit?: string;
   author_commit?: string; machine?: MachineReceipt; factual?: FactualReview;
-  integration_commit?: string; integrated_binding?: PcrBinding;
+  integration_commit?: string; integration_checks?: string[]; integrated_binding?: PcrBinding;
 }
 export interface BatchLedger {
   schema_version: 1; root: string; manifest: BatchManifest; baseline: string; integration_worktree: string;
   slots: Record<string, string>; tasks: BatchTask[];
-  pending?: { task_id: string; base: string; tree: string; checks: string[] };
+  pending?: { task_ids: string[]; base: string; tree: string; checks: string[] };
 }

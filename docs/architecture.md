@@ -27,8 +27,8 @@ checkPaths:
   - classifications/**
   - library/modules/**
 lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "585fffeeeb117f15ba7d39de300bdc1df2b491bf"
-lastReviewedNote: "Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate."
+lastReviewedCommit: "101bb60448f7646d96640702898d9b6fbb0456ae"
+lastReviewedNote: "Reviewed manifest-ordered packed batch integration, one qualification and commit per pack, exact pending task/check recovery, authoritative ADRs with local author provenance, optional website gate and frozen-total delivery reconciliation. PCR identity, scientific approval and publication boundaries are unchanged."
 ---
 
 # PCR 资料库架构
@@ -342,7 +342,12 @@ Builder 的通用检查层复用参考数量、清单基准、采集协议和计
 不抓会话、不轮询、不合成脏基线、不发布 Viewer。`pcr:check --strict` 与独立事实审稿单绑定同一组
 四文件 SHA-256；`batch:verify` 独立重跑检查后才可进入 factual_passed。干净分支合稿器在
 `builder/lib/batch-integrator.ts`，复用 accepted-edge Schema、coverage 来源验证、aliases/catalog 构建
-及完整 validate，生成 ADR 并记录实际提交。失败保留现场，缺章、改字和越界提交不能放行。
+及完整 validate。多个待合入任务按审定清单顺序组成一包，整包预检后逐篇安装、严格检查并生成
+authoritative ADR；每包只跑一次 aliases/catalog/validate，可用 `--with-docs` 追加 docs:build。
+一个提交统一推进账本，pending 绑定整包 task_ids 和实际检查序列，恢复不可拆包。ADR 内嵌双章与
+四文件指纹，并说明作者 commit 是不单独推送的本地来源，公开复核使用合入字节与内嵌证据。
+status 用固定 Wave 总数对账已入库、可入库、进行中、待开始、暂缓，单列暂缓 CPC/原因和失效证据。
+失败保留现场，缺章、改字和越界提交不能放行。
 七维挑刺规程可脱离批次使用，详见 `builder/docs/workflows/factual-review-pcr.md`。
 
 PCR production 可以使用公共证据和领域常识初始化候选过程结构，但最终 UUID 和关键定量规则

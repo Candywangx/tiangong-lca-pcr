@@ -4,7 +4,7 @@ import { errorMessage } from '../../packages/pcr-core/src/types.ts';
 import { checkPcr } from '../lib/pcr-check.ts';
 import { assertBinding, pcrBinding, verifyMachineReceipt } from '../lib/pcr-check-receipt.ts';
 import { requireFactualPass } from '../lib/factual-review.ts';
-import { integrateTask, INTEGRATION_CHECKS } from '../lib/batch-integrator.ts';
+import { integrateTasks, integrationChecks, orderedIntegrationTasks } from '../lib/batch-integrator.ts';
 import { assertDraftTarget, clean, git, head, requireTaskIdentity, verifyAuthorScope, ownedWorktree } from './git.ts';
 import { readJson, readLedger, readManifest, saveLedger, withLedger } from './store.ts';
 import type { BatchLedger, BatchTask, TaskState } from './types.ts';
@@ -12,6 +12,7 @@ import type { BatchLedger, BatchTask, TaskState } from './types.ts';
 export interface BatchOptions {
   root: string; ledger: string; manifest?: string; baseline?: string; slots?: number;
   task?: string; slot?: string; author?: string; machine?: string; factual?: string; reason?: string;
+  tasks?: string[]; maxTasks?: number; withDocs?: boolean;
   tiangongCli?: string; materialsRoot?: string;
 }
 function required(value: string | undefined, name: string): string {
@@ -86,45 +87,83 @@ function verify(ledger: BatchLedger, file: string, task: BatchTask, options: Bat
     task.state = 'factual_passed'; task.reason = '';
   } catch (error) { task.reason = errorMessage(error); saveLedger(file, ledger); throw error; }
 }
-function finishIntegration(ledger: BatchLedger, task: BatchTask, commit: string): void {
-  task.integration_commit = commit; task.integrated_binding = pcrBinding(ledger.integration_worktree, task.pcr_path);
-  task.state = 'integrated'; task.reason = ''; ledger.baseline = commit; delete ledger.pending;
+export function validateIntegrationSelection(options: Pick<BatchOptions, 'task' | 'tasks' | 'maxTasks'>): void {
+  if ([options.task, options.tasks, options.maxTasks].filter(value => value !== undefined).length > 1)
+    throw new Error('Choose only one of --task, --tasks or --max-tasks');
+  if (options.task !== undefined) required(options.task, 'task');
+  if (options.tasks !== undefined && (!options.tasks.length || options.tasks.some(id => !id.trim() || id !== id.trim()) || new Set(options.tasks).size !== options.tasks.length))
+    throw new Error('--tasks requires distinct, nonempty comma-separated task IDs');
+  if (options.maxTasks !== undefined && (!Number.isSafeInteger(options.maxTasks) || options.maxTasks < 1))
+    throw new Error('--max-tasks must be a positive integer');
 }
-function integrate(ledger: BatchLedger, file: string, task: BatchTask): void {
+export function selectIntegrationTasks(ledger: BatchLedger, options: BatchOptions): BatchTask[] {
+  validateIntegrationSelection(options);
+  const ids = options.task !== undefined ? [options.task] : options.tasks;
+  const selected = ids ? ids.map(id => taskFor(ledger, id))
+    : ledger.pending ? ledger.pending.task_ids.map(id => taskFor(ledger, id)) : ledger.tasks.filter(task => task.state === 'factual_passed');
+  const ordered = [...selected].sort((a, b) => ledger.manifest.tasks.findIndex(t => t.task_id === a.task_id) - ledger.manifest.tasks.findIndex(t => t.task_id === b.task_id));
+  const pack = orderedIntegrationTasks(ledger.manifest, options.maxTasks === undefined ? ordered : ordered.slice(0, options.maxTasks));
+  if (ledger.pending && JSON.stringify(pack.map(task => task.task_id)) !== JSON.stringify(ledger.pending.task_ids))
+    throw new Error('BATCH_PENDING_INTEGRATION: recover the complete recorded task_ids pack');
+  return pack;
+}
+function finishIntegration(ledger: BatchLedger, tasks: BatchTask[], commit: string, checks: string[]): void {
+  // Collect and verify every binding before advancing any task or the shared baseline.
+  const bindings = tasks.map(task => {
+    const binding = pcrBinding(ledger.integration_worktree, task.pcr_path);
+    verifyMachineReceipt(task.machine, binding, true); requireFactualPass(task.factual, binding, task.author_id);
+    return binding;
+  });
+  tasks.forEach((task, index) => {
+    task.integration_commit = commit; task.integration_checks = [...checks]; task.integrated_binding = bindings[index]!;
+    task.state = 'integrated'; task.reason = '';
+  });
+  ledger.baseline = commit; delete ledger.pending;
+}
+function integrate(ledger: BatchLedger, file: string, tasks: BatchTask[], options: BatchOptions): void {
   ownedWorktree(ledger.integration_worktree, `codex/batch-${ledger.manifest.batch_id}-integration`);
   if (ledger.pending) {
     const pending = ledger.pending;
-    if (pending.task_id !== task.task_id) throw new Error('BATCH_PENDING_INTEGRATION: recover the recorded task first');
+    if (options.withDocs && !pending.checks.includes('docs:build')) throw new Error('BATCH_PENDING_CHECKS: recorded pack did not run docs:build');
     clean(ledger.integration_worktree);
     const commit = head(ledger.integration_worktree);
-    if (git(ledger.integration_worktree, 'rev-parse', 'HEAD^') !== pending.base ||
+    if (ledger.baseline !== pending.base || tasks.some(task => task.state !== 'factual_passed') ||
+      git(ledger.integration_worktree, 'rev-parse', 'HEAD^') !== pending.base ||
       git(ledger.integration_worktree, 'rev-parse', 'HEAD^{tree}') !== pending.tree ||
-      JSON.stringify(pending.checks) !== JSON.stringify(INTEGRATION_CHECKS)) throw new Error('BATCH_PENDING_TREE: inspect retained qualified tree before manual recovery');
-    const binding = pcrBinding(ledger.integration_worktree, task.pcr_path);
-    verifyMachineReceipt(task.machine, binding, true); requireFactualPass(task.factual, binding, task.author_id);
-    finishIntegration(ledger, task, commit); return;
+      JSON.stringify(pending.checks) !== JSON.stringify(integrationChecks(pending.checks.includes('docs:build'))))
+      throw new Error('BATCH_PENDING_TREE: inspect retained qualified tree before manual recovery');
+    finishIntegration(ledger, tasks, commit, pending.checks); return;
   }
+  if (tasks.some(task => task.state !== 'factual_passed')) throw new Error('BATCH_DUAL_STAMPS_REQUIRED');
+  const verifyAuthors = () => {
+    for (const task of tasks) {
+      const authorRoot = ledger.slots[task.slot ?? ''];
+      try {
+        if (!authorRoot || verifyAuthorScope(authorRoot, task) !== task.author_commit) throw new Error('BATCH_AUTHOR_HEAD_CHANGED');
+        const binding = pcrBinding(authorRoot, task.pcr_path);
+        verifyMachineReceipt(task.machine, binding, true); requireFactualPass(task.factual, binding, task.author_id);
+        if (task.machine?.commit_sha && task.machine.commit_sha !== task.author_commit) throw new Error('BATCH_RECEIPT_COMMIT_MISMATCH');
+      } catch (error) { revoke(task, errorMessage(error)); throw error; }
+    }
+  };
   try {
-    if (task.state !== 'factual_passed' || !task.slot) throw new Error('BATCH_DUAL_STAMPS_REQUIRED');
-    const authorRoot = ledger.slots[task.slot];
-    try {
-      if (!authorRoot || verifyAuthorScope(authorRoot, task) !== task.author_commit) throw new Error('BATCH_AUTHOR_HEAD_CHANGED');
-      const binding = pcrBinding(authorRoot, task.pcr_path);
-      verifyMachineReceipt(task.machine, binding, true); requireFactualPass(task.factual, binding, task.author_id);
-    } catch (error) { revoke(task, errorMessage(error)); throw error; }
-    const commit = integrateTask({ root: ledger.integration_worktree, task, manifest: ledger.manifest, baseline: ledger.baseline,
-      onQualified: (tree, checks) => { ledger.pending = { task_id: task.task_id, base: ledger.baseline, tree, checks }; saveLedger(file, ledger); } });
-    finishIntegration(ledger, task, commit);
-  } catch (error) { task.reason = errorMessage(error); saveLedger(file, ledger); throw error; }
+    verifyAuthors();
+    const checks = integrationChecks(options.withDocs);
+    const commit = integrateTasks({ root: ledger.integration_worktree, tasks, manifest: ledger.manifest, baseline: ledger.baseline,
+      withDocs: options.withDocs ?? false, beforeCommit: verifyAuthors,
+      onQualified: (tree, checks) => { ledger.pending = { task_ids: tasks.map(task => task.task_id), base: ledger.baseline, tree, checks }; saveLedger(file, ledger); } });
+    finishIntegration(ledger, tasks, commit, checks);
+  } catch (error) { for (const task of tasks) task.reason = errorMessage(error); saveLedger(file, ledger); throw error; }
 }
 export function runBatch(command: string, options: BatchOptions): BatchLedger {
   options = { ...options, root: path.resolve(options.root), ledger: path.resolve(options.ledger) };
+  if (command === 'integrate') validateIntegrationSelection(options);
   if (command === 'status') return readLedger(options.ledger);
   return withLedger(options.ledger, () => {
     if (command === 'init') return initialize(options);
     const ledger = readLedger(options.ledger);
+    if (ledger.pending && command !== 'integrate') throw new Error('BATCH_PENDING_INTEGRATION');
     if (command === 'assign') {
-      if (ledger.pending) throw new Error('BATCH_PENDING_INTEGRATION');
       const task = taskFor(ledger, options.task);
       if (task.state !== 'queued') throw new Error('BATCH_TASK_NOT_QUEUED');
       const name = slotName(required(options.slot, 'slot'));
@@ -139,14 +178,11 @@ export function runBatch(command: string, options: BatchOptions): BatchLedger {
       task.author_id = author; task.slot = name; task.base_commit = ledger.baseline; task.state = 'authoring'; task.reason = '';
     } else if (command === 'verify') verify(ledger, options.ledger, taskFor(ledger, options.task), options);
     else if (command === 'hold') {
-      if (ledger.pending) throw new Error('BATCH_PENDING_INTEGRATION');
       const task = taskFor(ledger, options.task);
       if (task.state === 'integrated') throw new Error('BATCH_ALREADY_INTEGRATED');
       task.reason = required(options.reason, 'reason'); task.state = 'manual_review'; delete task.machine; delete task.factual;
     } else if (command === 'integrate') {
-      const selected = options.task ? [taskFor(ledger, options.task)] : ledger.tasks.filter(t => t.state === 'factual_passed');
-      if (!selected.length) throw new Error('BATCH_NO_ELIGIBLE_TASKS');
-      for (const task of selected) { integrate(ledger, options.ledger, task); saveLedger(options.ledger, ledger); }
+      integrate(ledger, options.ledger, selectIntegrationTasks(ledger, options), options);
     } else throw new Error(`Unknown batch command: ${command}`);
     saveLedger(options.ledger, ledger); return ledger;
   });
@@ -167,23 +203,37 @@ export function batchStatusReport(ledger: BatchLedger, file: string) {
         const binding = pcrBinding(root, task.pcr_path); clean(root);
         if (head(root) !== task.author_commit) throw new Error('Author head changed');
         verifyMachineReceipt(task.machine, binding, true); requireFactualPass(task.factual, binding, task.author_id);
-        next = `integrate --task ${task.task_id}`; eligible = true;
+        if (task.machine?.commit_sha && task.machine.commit_sha !== task.author_commit) throw new Error('Receipt commit changed');
+        next = ledger.pending ? 'integrate' : `integrate --task ${task.task_id}`; eligible = true;
       } catch (error) { reason = `STALE: ${errorMessage(error)}; reverify required`; }
     }
     const next_command = ['queued', 'authoring', 'check_passed', 'factual_passed'].includes(task.state)
-      ? `npm run batch:${next} --ledger ${quote(file)}`.replace(' --task', ' -- --task') : next;
-    return { task_id: task.task_id, state: task.state, slot: task.slot ?? null, eligible, reason, next_command };
+      ? `npm run batch:${next.replace(/^(\S+)/u, '$1 --')} --ledger ${quote(file)}` : next;
+    return { task_id: task.task_id, cpc_codes: task.cpc_codes, state: task.state, slot: task.slot ?? null, eligible, reason, next_command,
+      integration_checks: task.integration_checks ?? null };
   });
+  const delivery = { frozen_total: ledger.manifest.tasks.length, integrated: counts.integrated!, eligible: tasks.filter(t => t.eligible).length,
+    in_progress: counts.authoring! + counts.check_passed!, queued: counts.queued!, held: counts.manual_review! };
+  const accounted = delivery.integrated + delivery.eligible + delivery.in_progress + delivery.queued + delivery.held;
+  const stale = tasks.filter(t => t.state === 'factual_passed' && !t.eligible).map(t => ({ task_id: t.task_id, reason: t.reason }));
   return { batch_id: ledger.manifest.batch_id, total: ledger.tasks.length, counts, eligible: tasks.filter(t => t.eligible).length,
+    delivery: { ...delivery, accounted, unreconciled: delivery.frozen_total - accounted, balanced: accounted === delivery.frozen_total && !stale.length }, stale,
+    held: tasks.filter(t => t.state === 'manual_review').map(t => ({ task_id: t.task_id, cpc_codes: t.cpc_codes, reason: t.reason })),
     baseline: ledger.baseline, integration_worktree: ledger.integration_worktree, pending: ledger.pending ?? null, tasks };
 }
 export function batchStatus(ledger: BatchLedger, file: string): string {
   const report = batchStatusReport(ledger, file);
+  const d = report.delivery;
   return [`Batch ${report.batch_id}: ${report.total} tasks; eligible=${report.eligible}`,
+    `Delivery: frozen_total=${d.frozen_total} = integrated=${d.integrated} + eligible=${d.eligible} + in_progress=${d.in_progress} + queued=${d.queued} + held=${d.held}`,
+    `Reconciliation: ${d.balanced ? 'BALANCED' : `UNBALANCED; unreconciled=${d.unreconciled}; inspect stale evidence and task inventory`}`,
     Object.entries(report.counts).map(([state, count]) => `${state}=${count}`).join(' | '),
     `Baseline: ${report.baseline}`, `Integration: ${report.integration_worktree}`,
     'TASK | STATE | SLOT | BLOCKER | NEXT COMMAND',
     ...report.tasks.map(t => `${t.task_id} | ${t.state} | ${t.slot ?? '-'} | ${t.reason || '-'} | ${t.next_command}`),
-    ...(report.pending ? [`Pending qualified commit: ${report.pending.task_id}; retry that exact integrate command to reconcile its tree.`] : []),
+    'Held / manual_review (task_id | cpc_codes | reason):',
+    ...(report.held.length ? report.held.map(t => `${t.task_id} | ${t.cpc_codes.join(', ')} | ${t.reason}`) : ['None']),
+    ...report.tasks.filter(t => t.integration_checks).map(t => `Checks ${t.task_id}: ${t.integration_checks!.join(' -> ')}`),
+    ...(report.pending ? [`Pending qualified pack: ${report.pending.task_ids.join(', ')}; checks=${report.pending.checks.join(' -> ')}; retry integrate with no selector to reconcile the complete recorded tree.`] : []),
   ].join('\n');
 }

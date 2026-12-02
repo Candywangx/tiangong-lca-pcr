@@ -28,7 +28,7 @@ Use this index to choose the smallest relevant builder context.
 
 - `tools/tiangong-lca-cli.md`: Tiangong CLI lookup use and fallback behavior.
 - `tools/data-sources-and-tools.md`: source roles, evidence priority, and tool selection.
-- `../README.md#chat-controller-batches`: explicit `batch:*` ledger, clean worktrees and dual-stamp integration.
+- `../README.md#chat-controller-batches`: explicit `batch:*` ledger, clean worktrees, dual-stamp packed integration, optional website gate and frozen-total delivery reconciliation.
 - `tools/shared-materials.md`: query and verify shared original literature before further acquisition.
 
 ## Planning Artifacts
