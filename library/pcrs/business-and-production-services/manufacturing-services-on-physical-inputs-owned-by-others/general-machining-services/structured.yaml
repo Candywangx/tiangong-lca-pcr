@@ -100,9 +100,9 @@ measurement_rules:
     applies_to: "grid_power"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "kWh, MJ"
-    rule: "Use actual in-scope electrical readings. If measured power is integrated, retain interval coverage and elapsed time. Convert 1 kWh to 3.6 MJ once when needed. Verify the equipment, fixture and meter boundary against the actual job. [doe-energy-uses; doe-energy-intensity]"
+    rule: "Use actual in-scope electrical readings. If measured power is integrated, retain interval coverage and elapsed time. Convert 1 kWh to 3.6 MJ once when needed. Verify the equipment, fixture and meter boundary against the actual job. Before binding grid_power to a native exchange, verify the selected flow’s declared property slot and document that the native unit and amount basis preserve the attributable metered electricity. Retain the native property identity and leave the binding unresolved until compatibility is verified. [doe-energy-uses; doe-energy-intensity]"
   - id: same_cohort
     applies_to: "all inventory rows"
     required_property_ref:
@@ -714,18 +714,18 @@ data_sources:
     used_for: "Unit-process LCI, subdivision, allocation, evidence quality and treatment of recoverable output."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:49f0fe8b6341e2b2c8ffffe8bea7b6685b7c1abebe42dd690ceed158d8374cb5"
+  source_sha256: "sha256:6d3e4743b6f2a0af3bd2103aee8bb1d89d64fe33b0fae44119291cddda5f7cff"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7874"
+    - unit_id: "normative_8174"
       family: "system_boundary"
       span:
         start:
-          offset: 7874
+          offset: 8174
           line: 62
           column: 1
         end:
-          offset: 11250
+          offset: 11550
           line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | New uncoated aluminum-alloy blank at fixed-shop custody intake, with customer title, identified lot, confirmed incoming geometry and state and a separately paid milling stage. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | General dimensional machining service for an intermediate. Later product identity and the end-use of the accepted item are outside this service classification. |\n| recursive_input_rule | Treat customer blank production as an upstream owner-material stage. Keep WIP movements, in-shop fluid circulation and attributable correction within this service. Trace uniquely linked carry-in from this same stage without repeating its burdens. |\n| upstream_dataset_requirement | In the owner's product model, link actual blank production, inbound logistics, attributable losses and the purchased milling service once. Supply burdens of purchased utilities and consumed materials and external treatment belong to their identified linked datasets. |\n| disclosure | Declare site, ownership and fee, intake and release, job, revision, lot, alloy and geometry, trace and sampling coverage, fixtures, meter and stock boundaries, held and failed work, and actual residual destinations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_title | order, customer property and handback | Match the executed service order and fee evidence to the lot receipt, intermediate and first authorized release. Establish customer ownership of the blank and the intermediate throughout. Identify the residual's actual owner separately when chips or rejected items are retained, returned or transferred. | unsd-cpc3-2025; hamilton-cnc-terms-2023; ism-job-machining-terms |\n| b_stage | shop_milling | Include receipt, attributable setup and fixturing, milling, pre-release handling and cleaning, inspection, rework and onsite controls, where documented as part of the same milling stage. End at first conforming release to the owner's control, including owner-authorized shop release later corroborated by a linked receipt. Exclude earlier blank manufacture, independent processing and freight or further work beyond the declared site gate. Record in-gate handling and fixture use from actual events. | unsd-cpc3-2025; unsd-isic4-2592; ez-overflow-machining; epa-metal-products-2003 |\n| b_rejects | failed attempts and open job work | Retain all attributable pre-release attempts and terminal rejects in the event history. Trace any later acceptance of the same reworked item back to the earlier work and count the item once. Carry unresolved WIP and its burdens by lot and job until disposition. | ism-job-machining-terms; jrc-ilcd-2010 |\n| b_outlets | milling residuals, water and air | Separate internal circulation, held residuals, in-site capture, offsite transfers and direct environmental releases. Assign each actual destination from site evidence. For air, distinguish recirculated or captured mist, vented emissions and substantiated fugitive releases. For liquids, distinguish returned or recirculated fluid, offsite waste, sewer transfer and direct outfall. Record conditional exchanges only with identified material or substance, route and evidence. | epa-metal-products-2003; niosh-mwf-1998 |\n\n"
@@ -745,11 +745,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7874
+              offset: 8174
               line: 62
               column: 1
             end:
-              offset: 7895
+              offset: 8195
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -765,15 +765,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23874"
+    - unit_id: "normative_24174"
       family: "allocation"
       span:
         start:
-          offset: 23874
+          offset: 24174
           line: 333
           column: 1
         end:
-          offset: 26324
+          offset: 26624
           line: 342
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | shop_milling | Use subdivision and direct records first. Charge identifiable setup, idle, fixture use, trial, failed and reworked effort to the jobs that caused it. Keep each site's job, revision, alloy and geometry families separate. Move open WIP with its burden once to the eventual cohort. Retain terminal rejects and their burdens in a positive cohort when causally attributable to the job. Hold standalone failed jobs at zero delivered service and disclose their burdens and treatment separately. Include a failed job's burden in a positive job only where a documented causal link makes it part of that job's attempt history. | doe-energy-intensity; jrc-ilcd-2010 |\n| a_shared | metered support, fixtures and supplies | Match fixture use by fixture, equipment, job and dated use log. Record consumed fixture materials from actual issues and attribute any modeled shared fixture burden using verified use over the supported life. For each shared meter or stock interval identify all served jobs and use a justified physical driver, such as measured job operating duration with representative observed loads, or validated consumption records. Reconcile direct and shared amounts and report idle, unmatched quantities and uncertainty. Use no tariff, fee or part count as a substitute for measured or justified attribution. | doe-energy-uses; doe-energy-intensity; jrc-ilcd-2010 |\n| a_owner_material | customer blank and intermediate | Treat the blank, accepted intermediate and authorized material returns as physical custody. Separately identify processor-bought consumables and the milling service. Count the owner's upstream blank and associated material losses once in the combined product model. | unsd-cpc3-2025; hamilton-cnc-terms-2023; jrc-ilcd-2010 |\n| a_residual | aluminum chips and rejects | Classify each measured outlet using the documented recipient and management route. Link waste treatment where a waste is transferred, even when materials may later be recovered. Review multifunctionality only for demonstrably useful output with evidence of specifications, recipient and actual use. Apply the study method's documented hierarchy and avoid automatic substitution or recycling credits from a shipment, sale price or transfer receipt. | ism-job-machining-terms; epa-metal-products-2003; jrc-ilcd-2010 |\n\n"
@@ -793,11 +793,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23874
+              offset: 24174
               line: 333
               column: 1
             end:
-              offset: 23914
+              offset: 24214
               line: 333
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -813,15 +813,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37130"
+    - unit_id: "normative_37430"
       family: "validation"
       span:
         start:
-          offset: 37130
+          offset: 37430
           line: 376
           column: 1
         end:
-          offset: 39494
+          offset: 39794
           line: 387
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicability | scope and ownership | Require an executed machining-only order with fee evidence and continuous customer title. Verify the traceable new uncoated blank and the first acceptance of an intermediate. Reject unseparated assembly, coating, repair, finished gear or equipment manufacture and sales. | unsd-cpc3-2025; unsd-isic4-2592; hamilton-cnc-terms-2023; ism-job-machining-terms |\n| v_reference | milling_service | Confirm one service output of 1 item based on a positive Q of unique first-accepted pieces with demonstrated revision, actual dimensional evidence and release. Reject payment counts, replacements as duplicate claims, and unresolved holds from the count. Verify shared lot clearance covers each piece claimed. | ez-overflow-machining; ism-job-machining-terms |\n| v_mass | custody and alloy balance | Reconcile keyed counts and measured comparable net masses by alloy and stage. Verify failed and reworked histories and carryover. Investigate consequential unexplained differences and preserve actual condition, tare, recovery and uncertainty. | hamilton-cnc-terms-2023; epa-metal-products-2003 |\n| v_attribution | electricity, fixtures and shared amounts | Match job and fixture evidence to equipment and the measurement boundary. Verify source intervals and all used denominators, reconcile shared and direct amounts without overlap, and preserve burdens of failed and reworked attempts. Require evidence for any material stock attribution. | doe-energy-uses; doe-energy-intensity; jrc-ilcd-2010 |\n| v_fate | site outlets and reuse | Verify the actual metal, liquid and air fates, supported quantities and their trace to the cohort. Require destination and measurement coverage and distinguish offsite transfers from elementary releases. Treat consequential undocumented releases as incomplete. Reject unsupported recovery credits. | ism-job-machining-terms; epa-metal-products-2003; niosh-mwf-1998; jrc-ilcd-2010 |\n| v_identity | native exchange linkage and comparability | Verify native exchange identity, field and property compatibility before native package reuse. Comparisons require equivalent service stage, gate, acceptance coverage, alloy and geometry, loss accounting, and measured allocation and outlets. | jrc-ilcd-2010 |\n\n"
@@ -841,11 +841,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37130
+              offset: 37430
               line: 376
               column: 1
             end:
-              offset: 37152
+              offset: 37452
               line: 376
               column: 23
           text: "## 9. Validation Rules"
@@ -865,232 +865,232 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_title"
       identity_kind: "explicit"
-      unit_id: "normative_7874"
+      unit_id: "normative_8174"
       source_span:
         start:
-          offset: 9291
+          offset: 9591
           line: 77
           column: 1
         end:
-          offset: 9715
+          offset: 10015
           line: 77
           column: 425
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_stage"
       identity_kind: "explicit"
-      unit_id: "normative_7874"
+      unit_id: "normative_8174"
       source_span:
         start:
-          offset: 9716
+          offset: 10016
           line: 78
           column: 1
         end:
-          offset: 10326
+          offset: 10626
           line: 78
           column: 611
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_7874"
+      unit_id: "normative_8174"
       source_span:
         start:
-          offset: 10327
+          offset: 10627
           line: 79
           column: 1
         end:
-          offset: 10681
+          offset: 10981
           line: 79
           column: 355
     - pointer: "/system_boundary/rules/3"
       rule_id: "b_outlets"
       identity_kind: "explicit"
-      unit_id: "normative_7874"
+      unit_id: "normative_8174"
       source_span:
         start:
-          offset: 10682
+          offset: 10982
           line: 80
           column: 1
         end:
-          offset: 11248
+          offset: 11548
           line: 80
           column: 567
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_23874"
+      unit_id: "normative_24174"
       source_span:
         start:
-          offset: 23987
+          offset: 24287
           line: 337
           column: 1
         end:
-          offset: 24671
+          offset: 24971
           line: 337
           column: 685
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_23874"
+      unit_id: "normative_24174"
       source_span:
         start:
-          offset: 24672
+          offset: 24972
           line: 338
           column: 1
         end:
-          offset: 25382
+          offset: 25682
           line: 338
           column: 711
     - pointer: "/allocation_rules/2"
       rule_id: "a_owner_material"
       identity_kind: "explicit"
-      unit_id: "normative_23874"
+      unit_id: "normative_24174"
       source_span:
         start:
-          offset: 25383
+          offset: 25683
           line: 339
           column: 1
         end:
-          offset: 25762
+          offset: 26062
           line: 339
           column: 380
     - pointer: "/allocation_rules/3"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_23874"
+      unit_id: "normative_24174"
       source_span:
         start:
-          offset: 25763
+          offset: 26063
           line: 340
           column: 1
         end:
-          offset: 26322
+          offset: 26622
           line: 340
           column: 560
     - pointer: "/validation_rules/0"
       rule_id: "v_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_37130"
+      unit_id: "normative_37430"
       source_span:
         start:
-          offset: 37225
+          offset: 37525
           line: 380
           column: 1
         end:
-          offset: 37623
+          offset: 37923
           line: 380
           column: 399
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_37130"
+      unit_id: "normative_37430"
       source_span:
         start:
-          offset: 37624
+          offset: 37924
           line: 381
           column: 1
         end:
-          offset: 38017
+          offset: 38317
           line: 381
           column: 394
     - pointer: "/validation_rules/2"
       rule_id: "v_mass"
       identity_kind: "explicit"
-      unit_id: "normative_37130"
+      unit_id: "normative_37430"
       source_span:
         start:
-          offset: 38018
+          offset: 38318
           line: 382
           column: 1
         end:
-          offset: 38352
+          offset: 38652
           line: 382
           column: 335
     - pointer: "/validation_rules/3"
       rule_id: "v_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_37130"
+      unit_id: "normative_37430"
       source_span:
         start:
-          offset: 38353
+          offset: 38653
           line: 383
           column: 1
         end:
-          offset: 38755
+          offset: 39055
           line: 383
           column: 403
     - pointer: "/validation_rules/4"
       rule_id: "v_fate"
       identity_kind: "explicit"
-      unit_id: "normative_37130"
+      unit_id: "normative_37430"
       source_span:
         start:
-          offset: 38756
+          offset: 39056
           line: 384
           column: 1
         end:
-          offset: 39173
+          offset: 39473
           line: 384
           column: 418
     - pointer: "/validation_rules/5"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37130"
+      unit_id: "normative_37430"
       source_span:
         start:
-          offset: 39174
+          offset: 39474
           line: 385
           column: 1
         end:
-          offset: 39492
+          offset: 39792
           line: 385
           column: 319
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7874"
+      unit_id: "normative_8174"
       source_span:
         start:
-          offset: 7874
+          offset: 8174
           line: 62
           column: 1
         end:
-          offset: 7895
+          offset: 8195
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7874"
+      unit_id: "normative_8174"
       source_span:
         start:
-          offset: 7923
+          offset: 8223
           line: 66
           column: 1
         end:
-          offset: 9218
+          offset: 9518
           line: 73
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23874"
+      unit_id: "normative_24174"
       source_span:
         start:
-          offset: 23874
+          offset: 24174
           line: 333
           column: 1
         end:
-          offset: 23914
+          offset: 24214
           line: 333
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37130"
+      unit_id: "normative_37430"
       source_span:
         start:
-          offset: 37130
+          offset: 37430
           line: 376
           column: 1
         end:
-          offset: 37152
+          offset: 37452
           line: 376
           column: 23
 projection_metadata:
@@ -1100,5 +1100,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:49f0fe8b6341e2b2c8ffffe8bea7b6685b7c1abebe42dd690ceed158d8374cb5"
-  generated_content_sha256: "sha256:7565a22684874ac9df8f62e540d97d71f42f7c8de3f0e3fecd1557df96d450b6"
+    sha256: "sha256:6d3e4743b6f2a0af3bd2103aee8bb1d89d64fe33b0fae44119291cddda5f7cff"
+  generated_content_sha256: "sha256:e4fb4939d24509267df1ae8720d5f42cb04c80df079fcfd719a1091686b4b963"
