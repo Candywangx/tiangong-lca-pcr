@@ -125,6 +125,10 @@ export class SearchLayoutPool implements SearchPackRunner {
     return this.run<string[]>({ type: "build-wires", language, docs: [...docs] });
   }
 
+  planSorted(wires: readonly string[], sourceCommit: string, language: string): Promise<SearchLayout | undefined> {
+    return this.run<SearchLayout | undefined>({type:"plan-sorted",wires:[...wires],sourceCommit,language});
+  }
+
   planVersion(
     wires: readonly string[],
     sourceCommit: string,

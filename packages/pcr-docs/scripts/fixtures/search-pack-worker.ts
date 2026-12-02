@@ -7,15 +7,15 @@ import {createHash} from "node:crypto";
 import {gzipSync} from "node:zlib";
 import {Index} from "flexsearch";
 import {searchTerms} from "../../lib/search-terms.ts";
-import {encodeSearchEntries,createSearchTermDictionary} from "../../lib/search-wire.ts";
+import {encodeSearchEntries,createSearchTermDictionary,normalizeSearchMaps} from "../../lib/search-wire.ts";
 import {packSearchShards,unpackSearchFile,searchUtf8,type SearchPhysicalFile,type SearchManifest} from "../../lib/search-pack.ts";
 import type {SearchResult} from "../../lib/types.ts";
 const output=process.argv[2],scenario=process.argv[3];assert.ok(output&&scenario);
 const language=scenario==="chinese"?"zh-CN":"en-US";
 const root=`/generated/search/${language}/`,sourceCommit="a".repeat(40);
-const requestedVersion=Number(process.argv[4]??6);assert.ok(requestedVersion===5||requestedVersion===6||requestedVersion===7||requestedVersion===8||requestedVersion===9||requestedVersion===10||requestedVersion===11||requestedVersion===12||requestedVersion===13);
-const version:5|6|7|8|9|10|11|12|13=requestedVersion;
-const makePack=(wires:string[])=>{const packed=packSearchShards(wires,sourceCommit,language,0,version===11||version===12||version===13?8:version===10?9:version);return version>=11?encodeBrotliSearchPack(packed,8,true,version>=12,version===13):version===10?encodeBrotliSearchPack(packed,9):packed;};
+const requestedVersion=Number(process.argv[4]??6);assert.ok(requestedVersion===5||requestedVersion===6||requestedVersion===7||requestedVersion===8||requestedVersion===9||requestedVersion===10||requestedVersion===11||requestedVersion===12||requestedVersion===13||requestedVersion===14);
+const version:5|6|7|8|9|10|11|12|13|14=requestedVersion;
+const makePack=(wires:string[])=>{const packed=packSearchShards(wires,sourceCommit,language,0,version===11||version===12||version===13?8:version===10?9:version);return version>=11?encodeBrotliSearchPack(packed,version===14?14:8,true,version>=12,version>=13):version===10?encodeBrotliSearchPack(packed,9):packed;};
 const digest=(bytes:Uint8Array)=>"sha256:"+createHash("sha256").update(bytes).digest("hex");
 let decoderFailures=scenario==="decoder-retry"?1:0;
 const responses=new Map<string,string>(),requests:string[]=[],imported:[string,string][]=[];
@@ -34,8 +34,10 @@ const nativeEntries:[string,string][]=[];
 async function wire(records:SearchResult[]):Promise<string>{
  const index=new Index({tokenize:"strict",resolution:9,encode:(value:unknown)=>searchTerms(value,language)});
  for(const record of records)index.add(Number(record.id),language==="zh-CN"?"运输 仓储 劳务":scenario==="channels"?"wheat "+Array.from({length:200},(_,i)=>"channelterm"+i).join(" "):"wheat");
- const entries:Record<string,unknown[]>={};await index.export((key,payload)=>{nativeEntries.push([key,payload]);entries[key]=JSON.parse(payload) as unknown[];});
- return JSON.stringify({...encodeSearchEntries(entries,4),records});
+ const entries:Record<string,unknown[]>={};await index.export((key,payload)=>{if(version!==14)nativeEntries.push([key,payload]);entries[key]=JSON.parse(payload) as unknown[];});
+ const normalized=version===14?normalizeSearchMaps(entries):entries;
+ if(version===14)for(const [key,value] of Object.entries(normalized))nativeEntries.push([key,JSON.stringify(value)]);
+ return JSON.stringify({...encodeSearchEntries(normalized,4),records});
 }
 async function install(groups:SearchResult[][]){
  nativeEntries.length=0;const wires=await Promise.all(groups.map(wire));
@@ -47,7 +49,8 @@ async function install(groups:SearchResult[][]){
  const file:SearchPhysicalFile={url:root+"pack-000.json",bytes:bytes.length,gzipBytes:gzipSync(bytes,{level:9}).length,sha256:digest(bytes),firstLogicalShard:0,logicalShardCount:wires.length,records:groups.reduce((sum,records)=>sum+records.length,0),logicalShards:wires.map((wire,i)=>({wireBytes:searchUtf8(wire).length,wireSha256:digest(searchUtf8(wire)),records:groups[i]!.length}))};
  const manifest:SearchManifest={schemaVersion:version,sourceCommit,language,logicalShardCount:wires.length,files:[file]};responses.set(file.url,payload);responses.set(root+"manifest.json",JSON.stringify(manifest));return{payload,manifest};
 }
-if(scenario==="chinese")await install([[doc(0,"仓储服务", "/运输/仓储", "完整中文边界😀")],[doc(0,"劳务", "/劳务", "状态、单位和说明保持完整")]]);
+if(scenario==="wide")await install(Array.from({length:88},(_,i)=>[doc(0,"Wheat "+i,"/wide/"+i)]));
+else if(scenario==="chinese")await install([[doc(0,"仓储服务", "/运输/仓储", "完整中文边界😀")],[doc(0,"劳务", "/劳务", "状态、单位和说明保持完整")]]);
 else if(scenario==="cutoff"||scenario==="channels")await install([Array.from({length:30},(_,i)=>doc(i,"Wheat product "+i)),[doc(0,"Wheat","/exact")]]);
 else if(scenario==="duplicates")await install([[doc(0,"Wheat earlier","/same","first full record"),doc(1,"Wheat local","/first")],[doc(0,"Wheat","/same","later exact must not replace"),doc(1,"Wheat second","/second")]]);
 else if(scenario.startsWith("legacy-")){
@@ -80,7 +83,8 @@ if(scenario==="decoder-retry"){
  responses.set(root+"manifest.json",JSON.stringify(manifest));responses.set(root+"pack-000.json",changed);
  const failed=await query();assert.ok(failed.error);assert.equal(failed.results,undefined);assert.equal(imported.length,0);
  responses.set(root+"manifest.json",originalManifest);responses.set(root+"pack-000.json",payload);assert.equal(valid(await query()).length,2);
-}else if(scenario==="chinese"){const result=valid(await query());assert.equal(result.length,2);assert.equal(result.find(record=>record.url==="/运输/仓储")!.description,"完整中文边界😀");assert.deepEqual(imported,nativeEntries);}
+}else if(scenario==="wide"){assert.equal(valid(await query()).length,30);assert.equal(imported.length,nativeEntries.length);assert.deepEqual(imported,nativeEntries);}
+else if(scenario==="chinese"){const result=valid(await query());assert.equal(result.length,2);assert.equal(result.find(record=>record.url==="/运输/仓储")!.description,"完整中文边界😀");assert.deepEqual(imported,nativeEntries);}
 else if(scenario==="cutoff"||scenario==="channels"){const result=valid(await query());assert.equal(result.length,30);assert.equal(result[0]!.url,"/exact");assert.deepEqual(imported,nativeEntries);}
 else if(scenario==="duplicates"){const result=valid(await query());assert.equal(result.length,3);assert.equal(result.find(record=>record.url==="/same")!.description,"first full record");assert.ok(result.some(record=>record.url==="/first"));assert.ok(result.some(record=>record.url==="/second"));assert.deepEqual(imported,nativeEntries);}
 else if(scenario==="late-retry"||scenario==="late-import-retry"||scenario==="identity"){

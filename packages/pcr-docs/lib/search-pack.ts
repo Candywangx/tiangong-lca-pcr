@@ -2,12 +2,14 @@ import {encodeSearchChannel, decodeSearchChannel, SearchChannelCapacityError} fr
 /** Lossless physical transport for existing, independently queried v4 logical indexes. */
 export const SEARCH_PACK_MEMBERS = 16;
 export const SEARCH_COMPACT_PACK_MEMBERS = 56;
+export const SEARCH_SORTED_PACK_MEMBERS = 256;
 export const SEARCH_RAW_LIMIT = 20_000_000;
 export const SEARCH_GZIP_LIMIT = 4_000_000;
 const encoding = "v4-columnar-term-dictionary-delta";
 const numericEncoding = "v4-columnar-term-dictionary-vlq";
 const channelEncoding = "v4-columnar-channels-score-posting-vlq";
 const arithmeticEncoding = "v4-columnar-arithmetic-channels";
+const sortedEncoding = "v4-columnar-sorted-positive-vlq";
 const compactEncoding = "v4-columnar-new-reuse-ranked-split-vlq";
 const digits = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 const integerLimit = 0x3fffffff;
@@ -28,15 +30,16 @@ export interface SearchManifestV10 extends Omit<SearchManifestV5, "schemaVersion
 export interface SearchManifestV11 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 11 }
 export interface SearchManifestV12 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 12 }
 export interface SearchManifestV13 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 13 }
-export type SearchManifest = SearchManifestV5 | SearchManifestV6 | SearchManifestV7 | SearchManifestV8 | SearchManifestV9 | SearchManifestV10 | SearchManifestV11 | SearchManifestV12 | SearchManifestV13;
+export interface SearchManifestV14 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 14 }
+export type SearchManifest = SearchManifestV5 | SearchManifestV6 | SearchManifestV7 | SearchManifestV8 | SearchManifestV9 | SearchManifestV10 | SearchManifestV11 | SearchManifestV12 | SearchManifestV13 | SearchManifestV14;
 export type SearchDigest = (bytes: Uint8Array) => string | Promise<string>;
 export function searchUtf8(text: string): Uint8Array { return utf8.encode(text); }
 export function readSearchManifest(value: unknown, language: string): SearchManifest {
- if (!object(value) || Object.hasOwn(value, "shards") || Object.hasOwn(value, "termDictionary") || (value.schemaVersion !== 5 && value.schemaVersion !== 6 && value.schemaVersion !== 7 && value.schemaVersion !== 8 && value.schemaVersion !== 9 && value.schemaVersion !== 10 && value.schemaVersion !== 11 && value.schemaVersion !== 12 && value.schemaVersion !== 13) || value.language !== language || !commit(value.sourceCommit) || !natural(value.logicalShardCount) || !Array.isArray(value.files)) return fail();
+ if (!object(value) || Object.hasOwn(value, "shards") || Object.hasOwn(value, "termDictionary") || (value.schemaVersion !== 5 && value.schemaVersion !== 6 && value.schemaVersion !== 7 && value.schemaVersion !== 8 && value.schemaVersion !== 9 && value.schemaVersion !== 10 && value.schemaVersion !== 11 && value.schemaVersion !== 12 && value.schemaVersion !== 13 && value.schemaVersion !== 14) || value.language !== language || !commit(value.sourceCommit) || !natural(value.logicalShardCount) || !Array.isArray(value.files)) return fail();
  let next = 0, raw = 0, gzip = 0;
  const urls = new Set<string>();
  for (const file of value.files) {
-  if (!object(file) || typeof file.url !== "string" || !file.url.startsWith(`/generated/search/${encodeURIComponent(language)}/`) || !/^\/generated\/search\/[A-Za-z0-9-]+\/[A-Za-z0-9-]+\.json$/.test(file.url) || urls.has(file.url) || !natural(file.bytes) || file.bytes > SEARCH_RAW_LIMIT || !natural(file.gzipBytes) || !hash(file.sha256) || file.firstLogicalShard !== next || !natural(file.logicalShardCount) || file.logicalShardCount < 1 || file.logicalShardCount > (value.schemaVersion >= 12 ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS) || !Array.isArray(file.logicalShards) || file.logicalShards.length !== file.logicalShardCount || !natural(file.records)) return fail();
+  if (!object(file) || typeof file.url !== "string" || !file.url.startsWith(`/generated/search/${encodeURIComponent(language)}/`) || !/^\/generated\/search\/[A-Za-z0-9-]+\/[A-Za-z0-9-]+\.json$/.test(file.url) || urls.has(file.url) || !natural(file.bytes) || file.bytes > SEARCH_RAW_LIMIT || !natural(file.gzipBytes) || !hash(file.sha256) || file.firstLogicalShard !== next || !natural(file.logicalShardCount) || file.logicalShardCount < 1 || file.logicalShardCount > (value.schemaVersion === 14 ? SEARCH_SORTED_PACK_MEMBERS : value.schemaVersion >= 12 ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS) || !Array.isArray(file.logicalShards) || file.logicalShards.length !== file.logicalShardCount || !natural(file.records)) return fail();
   let records = 0, restoredBytes = 0;
   for (const logical of file.logicalShards) {
    if (!object(logical) || !natural(logical.wireBytes) || logical.wireBytes > SEARCH_RAW_LIMIT || !hash(logical.wireSha256) || !natural(logical.records)) return fail();
@@ -215,17 +218,20 @@ function compactColumns(columns: unknown[], commands: number[], budget: {remaini
  budget.remaining -= expanded;
  return packed;
 }
-function restoreCompactColumns(columns: unknown[], budget: {remaining: number}, termsState: {next: number}, dictionaryLength: number): unknown[] {
+function restoreCompactColumns(columns: unknown[], budget: {remaining: number}, termsState: {next: number}, dictionaryLength: number, sorted = false): unknown[] {
  if (columns.length !== 5 || !columns.every((value): value is string => typeof value === 'string')) return fail();
  const readers = columns.map(text => numericReader(text, budget));
  const terms = readers[0]!.values(false), headers = readers[1]!.values(false), lengths = readers[2]!.values(false), first = readers[3]!.values(true), rest = readers[4]!.values(false);
  readers.forEach(reader => reader.end());
  if (terms.length !== headers.length) return fail();
- let actualPrevious = 0, reusedPrevious = 0;
+ let actualPrevious = 0, reusedPrevious = 0, sortedPrevious = -1;
  for (let i = 0; i < terms.length; i++) {
   const command = terms[i]!;
   let id: number;
-  if (command === 0) { if (termsState.next >= dictionaryLength) return fail(); id = termsState.next++; }
+  if (sorted) {
+   if (command < 1 || sortedPrevious + command >= dictionaryLength) return fail();
+   id = sortedPrevious + command; sortedPrevious = id;
+  } else if (command === 0) { if (termsState.next >= dictionaryLength) return fail(); id = termsState.next++; }
   else {
    const code = command - 1, delta = code % 2 ? -(code + 1) / 2 : code / 2;
    id = reusedPrevious + delta;
@@ -280,7 +286,7 @@ function columnMaps(shard: unknown): { shard: Record<string, unknown>; entries: 
  return { shard, entries: shard.entries, keys };
 }
 /** Copies through JSON so neither transport compression nor restoration mutates its input. */
-export function packSearchShards(wires: readonly string[], sourceCommit: string, language: string, firstLogicalShard: number, version: 5 | 6 | 7 | 8 | 9 = 5, compact = false): string {
+export function packSearchShards(wires: readonly string[], sourceCommit: string, language: string, firstLogicalShard: number, version: 5 | 6 | 7 | 8 | 9 | 14 = 5, compact = false): string {
  if (version === 9) {
   const packed: unknown = JSON.parse(packSearchShards(wires, sourceCommit, language, firstLogicalShard, 8));
   if (!object(packed) || !Array.isArray(packed.numericColumns)) return fail();
@@ -288,25 +294,43 @@ export function packSearchShards(wires: readonly string[], sourceCommit: string,
   if (columns.reduce((size, column) => size + column.length + column.reduce((n, text) => n + text.length, 0), 0) > SEARCH_RAW_LIMIT) throw new SearchChannelCapacityError();
   return JSON.stringify({...packed, schemaVersion: 5, encoding: arithmeticEncoding, numericColumns: columns.map(column => encodeSearchChannel(column))});
  }
- if (!wires.length || wires.length > (compact && version === 8 ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS) || !commit(sourceCommit) || !natural(firstLogicalShard) || (version !== 5 && version !== 6 && version !== 7 && version !== 8)) return fail();
+ if (!wires.length || wires.length > (version === 14 ? SEARCH_SORTED_PACK_MEMBERS : compact && version === 8 ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS) || !commit(sourceCommit) || !natural(firstLogicalShard) || (version !== 5 && version !== 6 && version !== 7 && version !== 8 && version !== 14)) return fail();
  const dictionary: string[] = [], ids = new Map<string, number>(), numericBudget = {remaining: SEARCH_RAW_LIMIT};
- const channels: string[][] = Array.from({length: version === 8 ? 5 : 4}, () => []);
+ if (version === 14) {
+  if (wires.reduce((sum, wire) => sum + utf8.encode(wire).length, 0) > SEARCH_RAW_LIMIT) return fail();
+  const terms = new Set<string>();
+  for (const wire of wires) {
+   const {entries, keys} = columnMaps(JSON.parse(wire));
+   for (const key of keys) {
+    const values = (entries[key] as unknown[][])[0]!;
+    let previous: string | undefined;
+    for (const term of values) {
+     if (typeof term !== 'string' || previous !== undefined && term <= previous) return fail();
+     terms.add(term); previous = term;
+    }
+   }
+  }
+  for (const term of [...terms].sort()) dictionary.push(term);
+  dictionary.forEach((term,id)=>ids.set(term,id));
+ }
+ const channels: string[][] = Array.from({length: version === 8 || version === 14 ? 5 : 4}, () => []);
  const shards: unknown[] = wires.map(wire => {
   const value: unknown = JSON.parse(wire), { shard, entries, keys } = columnMaps(value);
   for (const key of keys) {
    const columns = entries[key] as unknown[], terms = columns[0] as unknown[];
-   let previous = 0, reusedPrevious = 0;
+   let previous = 0, reusedPrevious = 0, sortedPrevious = -1;
    const commands: number[] = [];
    columns[0] = terms.map(term => {
     if (typeof term !== "string") return fail();
     let id = ids.get(term);
+    if (version === 14) { if (id === undefined || id <= sortedPrevious) return fail(); commands.push(id - sortedPrevious); sortedPrevious = id; }
     if (id === undefined) { id = dictionary.length; ids.set(term, id); dictionary.push(term); if (version === 8) commands.push(0); }
     else if (version === 8) { const delta = id - reusedPrevious; commands.push((delta < 0 ? -delta * 2 - 1 : delta * 2) + 1); reusedPrevious = id; }
     const delta = id - previous; previous = id; return delta;
    });
    if (version === 6) entries[key] = numericColumns(columns, numericBudget);
-   if (version === 7 || version === 8) {
-    const packed = version === 8 ? compactColumns(columns, commands, numericBudget) : channelColumns(columns, numericBudget);
+   if (version === 7 || version === 8 || version === 14) {
+    const packed = version === 8 || version === 14 ? compactColumns(columns, commands, numericBudget) : channelColumns(columns, numericBudget);
     if (packed) {
      entries[key] = [channels[0]!.length];
      packed.forEach((text, column) => channels[column]!.push(text));
@@ -315,7 +339,7 @@ export function packSearchShards(wires: readonly string[], sourceCommit: string,
   }
   return shard;
  });
- return JSON.stringify({ schemaVersion: version === 8 ? 4 : version === 7 ? 3 : version === 6 ? 2 : 1, encoding: version === 8 ? compactEncoding : version === 7 ? channelEncoding : version === 6 ? numericEncoding : encoding, sourceCommit, language, firstLogicalShard, dictionary, shards, ...(version === 7 || version === 8 ? {numericColumns: channels} : {}) });
+ return JSON.stringify({ schemaVersion: version === 14 ? 10 : version === 8 ? 4 : version === 7 ? 3 : version === 6 ? 2 : 1, encoding: version === 14 ? sortedEncoding : version === 8 ? compactEncoding : version === 7 ? channelEncoding : version === 6 ? numericEncoding : encoding, sourceCommit, language, firstLogicalShard, dictionary, shards, ...(version === 7 || version === 8 || version === 14 ? {numericColumns: channels} : {}) });
 }
 function verifyChannelOwnership(shards: unknown[], count: number): void {
  const usedChannels = new Set<number>();
@@ -512,18 +536,56 @@ function restoreSearchDisjointTails(shards:unknown[], columns:string[][], tails:
  });
 }
 
+/** Front-code a strictly sorted dictionary using maximal UTF-16 common prefixes. */
+export function encodeSearchFrontDictionary(terms: readonly string[]): [string, string[]] {
+ const prefixes: number[] = [], suffixes: string[] = [];
+ let previous = '';
+ for (const [index, term] of terms.entries()) {
+  if (index && term <= previous) return fail();
+  let prefix = 0;
+  while (prefix < previous.length && prefix < term.length && previous[prefix] === term[prefix]) prefix++;
+  prefixes.push(prefix); suffixes.push(term.slice(prefix)); previous = term;
+ }
+ return [sequence(prefixes, false), suffixes];
+}
+function restoreFrontDictionary(value: unknown, maximum: number): string[] {
+ if (!Array.isArray(value) || value.length !== 2 || typeof value[0] !== 'string' ||
+     !Array.isArray(value[1]) || value[1].length > 1_000_000 || !value[1].every(v=>typeof v==='string')) return fail();
+ const budget={remaining:SEARCH_RAW_LIMIT}, reader=numericReader(value[0],budget), prefixes=reader.values(false);
+ reader.end();
+ if (prefixes.length !== value[1].length) return fail();
+ const terms:string[]=[]; let previous='', size=arraySyntax(prefixes.length);
+ for (const [index,prefix] of prefixes.entries()) {
+  const suffix=value[1][index] as string;
+  // Every UTF-16 unit requires at least one JSON UTF-8 byte. Check before concatenation.
+  if (prefix > previous.length || prefix + suffix.length + 2 > maximum - size) return fail();
+  const term=previous.slice(0,prefix)+suffix;
+  size+=utf8.encode(JSON.stringify(term)).length;
+  if (size > maximum || index > 0 && term <= previous ||
+      prefix < previous.length && prefix < term.length && previous[prefix] === term[prefix]) return fail();
+  terms.push(term);previous=term;
+ }
+ return terms;
+}
+
 /** Restore a canonical v8 pack within its authenticated byte count before passing it to the v8 reader. */
-function restoreContextPack(bytes: Uint8Array, expected: number, compact: boolean, disjoint = false): Uint8Array {
+function restoreContextPack(bytes: Uint8Array, expected: number, compact: boolean, disjoint = false, sorted = false): Uint8Array {
  const packed: unknown = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes));
- if (!object(packed) || packed.schemaVersion !== 4 || packed.encoding !== compactEncoding ||
-     !Array.isArray(packed.shards) || packed.shards.length > (compact ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS) || !Array.isArray(packed.numericColumns) || packed.numericColumns.length !== 5) return fail();
+ if (!object(packed) || packed.schemaVersion !== (sorted ? 10 : 4) || packed.encoding !== (sorted ? sortedEncoding : compactEncoding) ||
+     !Array.isArray(packed.shards) || packed.shards.length > (sorted ? SEARCH_SORTED_PACK_MEMBERS : compact ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS) || !Array.isArray(packed.numericColumns) || packed.numericColumns.length !== 5) return fail();
+ let dictionaryBytes = 0;
+ if (sorted) {
+  const encodedBytes=utf8.encode(JSON.stringify(packed.dictionary)).length;
+  packed.dictionary=restoreFrontDictionary(packed.dictionary,expected);
+  dictionaryBytes=utf8.encode(JSON.stringify(packed.dictionary)).length-encodedBytes;
+ }
  const columns = packed.numericColumns;
  const literal: unknown = columns[4];
  if (!Array.isArray(literal) || !literal.every(text => typeof text === "string" ? /^[A-Za-z0-9+/]*$/u.test(text) : disjoint && disjointTail(text))) return fail();
  verifyChannelOwnership(packed.shards, literal.length);
  // JSON framing outside the channels and each unescaped ASCII string are counted before allocating.
  const channelBytes = utf8.encode(JSON.stringify(columns)).length;
- let restoredBytes = bytes.length - channelBytes + arraySyntax(literal.length) + literal.reduce<number>((sum,text)=>sum+2+(typeof text === "string" ? text.length : (text as DisjointTail).length),0) + arraySyntax(columns.length);
+ let restoredBytes = bytes.length + dictionaryBytes - channelBytes + arraySyntax(literal.length) + literal.reduce<number>((sum,text)=>sum+2+(typeof text === "string" ? text.length : (text as DisjointTail).length),0) + arraySyntax(columns.length);
  if (compact && typeof packed.dictionary === "string") {
   const joined = packed.dictionary;
   let count = joined.length ? 1 : 0;
@@ -553,37 +615,39 @@ function restoreContextPack(bytes: Uint8Array, expected: number, compact: boolea
 }
 /** Validates actual physical bytes and each restored logical wire before a caller imports indexes. */
 export async function unpackSearchFile(manifest: SearchManifest, file: SearchPhysicalFile, bytes: Uint8Array, digest: SearchDigest, decompress?: (bytes:Uint8Array, expected:number)=>Uint8Array|Promise<Uint8Array>): Promise<Record<string, unknown>[]> {
+ if (manifest.schemaVersion === 14 && file.logicalShards.reduce((sum,logical)=>sum+logical.wireBytes,0)>SEARCH_RAW_LIMIT) return fail();
  return unpackSearchPayload(manifest, file, bytes, digest, decompress, false);
 }
-async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysicalFile, bytes: Uint8Array, digest: SearchDigest, decompress: ((bytes:Uint8Array, expected:number)=>Uint8Array|Promise<Uint8Array>) | undefined, compactInner: boolean): Promise<Record<string, unknown>[]> {
+async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysicalFile, bytes: Uint8Array, digest: SearchDigest, decompress: ((bytes:Uint8Array, expected:number)=>Uint8Array|Promise<Uint8Array>) | undefined, compactInner: boolean, sortedInner = false): Promise<Record<string, unknown>[]> {
  if (bytes.byteLength !== file.bytes || bytes.byteLength > SEARCH_RAW_LIMIT || await digest(bytes) !== file.sha256) return fail();
  let value: unknown;
  try { value = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); } catch { return fail(); }
- if(manifest.schemaVersion===10 || manifest.schemaVersion===11 || manifest.schemaVersion===12 || manifest.schemaVersion===13){
+ if(manifest.schemaVersion===10 || manifest.schemaVersion===11 || manifest.schemaVersion===12 || manifest.schemaVersion===13 || manifest.schemaVersion===14 && !sortedInner){
   const compact = manifest.schemaVersion >= 12;
-  const disjoint = manifest.schemaVersion === 13;
+  const sorted = manifest.schemaVersion === 14;
+  const disjoint = manifest.schemaVersion >= 13;
   const context = manifest.schemaVersion >= 11;
   if (!object(value) || Object.keys(value).length !== (context ? 10 : 9) ||
-      value.schemaVersion !== (disjoint ? 9 : compact ? 8 : context ? 7 : 6) ||
-      value.encoding !== (disjoint ? "v8-disjoint-brotli-base64" : compact ? "v8-compact-brotli-base64" : context ? "v8-context-brotli-base64" : "v4-brotli-base64") ||
+      value.schemaVersion !== (sorted ? 11 : disjoint ? 9 : compact ? 8 : context ? 7 : 6) ||
+      value.encoding !== (sorted ? "v14-front-brotli-base64" : disjoint ? "v8-disjoint-brotli-base64" : compact ? "v8-compact-brotli-base64" : context ? "v8-context-brotli-base64" : "v4-brotli-base64") ||
       value.sourceCommit !== manifest.sourceCommit || value.language !== manifest.language ||
       value.firstLogicalShard !== file.firstLogicalShard ||
-      (value.innerVersion !== 7 && value.innerVersion !== 8 && value.innerVersion !== 9) ||
+      (sorted ? value.innerVersion !== 14 : value.innerVersion !== 7 && value.innerVersion !== 8 && value.innerVersion !== 9) ||
       !natural(value.innerBytes) || value.innerBytes < 1 || value.innerBytes > SEARCH_RAW_LIMIT ||
       !hash(value.innerSha256) || typeof value.data !== "string" ||
       value.data.length > Math.ceil(SEARCH_RAW_LIMIT / 3) * 4 || !decompress) return fail();
   const codedBytes = context ? value.codedBytes : value.innerBytes;
-  if ((context && value.innerVersion !== 8) || !natural(codedBytes) || codedBytes < 1 || codedBytes > SEARCH_RAW_LIMIT) return fail();
+  if ((context && value.innerVersion !== (sorted ? 14 : 8)) || !natural(codedBytes) || codedBytes < 1 || codedBytes > SEARCH_RAW_LIMIT) return fail();
   let binary:string;
   try{binary=atob(value.data);}catch{return fail();}
   if(!binary.length||binary.length>SEARCH_RAW_LIMIT||btoa(binary)!==value.data)return fail();
   const compressed=Uint8Array.from(binary,c=>c.charCodeAt(0)),coded=await decompress(compressed,codedBytes);
   if(coded.length!==codedBytes)return fail();
-  const inner=context?restoreContextPack(coded,value.innerBytes,compact,disjoint):coded;
-  return unpackSearchPayload({...manifest,schemaVersion:value.innerVersion},{...file,bytes:value.innerBytes,sha256:value.innerSha256},inner,digest,undefined,compact);
+  const inner=context?restoreContextPack(coded,value.innerBytes,compact,disjoint,sorted):coded;
+  return unpackSearchPayload({...manifest,schemaVersion:value.innerVersion as 7 | 8 | 9 | 14},{...file,bytes:value.innerBytes,sha256:value.innerSha256},inner,digest,undefined,compact,sorted);
  }
- if (!object(value) || value.schemaVersion !== (manifest.schemaVersion === 9 ? 5 : manifest.schemaVersion === 8 ? 4 : manifest.schemaVersion === 7 ? 3 : manifest.schemaVersion === 6 ? 2 : 1) || value.encoding !== (manifest.schemaVersion === 9 ? arithmeticEncoding : manifest.schemaVersion === 8 ? compactEncoding : manifest.schemaVersion === 7 ? channelEncoding : manifest.schemaVersion === 6 ? numericEncoding : encoding) || value.sourceCommit !== manifest.sourceCommit || value.language !== manifest.language || value.firstLogicalShard !== file.firstLogicalShard || !Array.isArray(value.dictionary) || value.dictionary.length > 1_000_000 || !value.dictionary.every((term: unknown): term is string => typeof term === "string") || new Set(value.dictionary).size !== value.dictionary.length || !Array.isArray(value.shards) || value.shards.length !== file.logicalShardCount || value.shards.length > (compactInner ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS)) return fail();
- const version = manifest.schemaVersion === 9 ? 8 : manifest.schemaVersion;
+ if (!object(value) || value.schemaVersion !== (sortedInner ? 10 : manifest.schemaVersion === 9 ? 5 : manifest.schemaVersion === 8 ? 4 : manifest.schemaVersion === 7 ? 3 : manifest.schemaVersion === 6 ? 2 : 1) || value.encoding !== (sortedInner ? sortedEncoding : manifest.schemaVersion === 9 ? arithmeticEncoding : manifest.schemaVersion === 8 ? compactEncoding : manifest.schemaVersion === 7 ? channelEncoding : manifest.schemaVersion === 6 ? numericEncoding : encoding) || value.sourceCommit !== manifest.sourceCommit || value.language !== manifest.language || value.firstLogicalShard !== file.firstLogicalShard || !Array.isArray(value.dictionary) || value.dictionary.length > 1_000_000 || !value.dictionary.every((term: unknown): term is string => typeof term === "string") || new Set(value.dictionary).size !== value.dictionary.length || !Array.isArray(value.shards) || value.shards.length !== file.logicalShardCount || value.shards.length > (sortedInner ? SEARCH_SORTED_PACK_MEMBERS : compactInner ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS)) return fail();
+ const version = sortedInner ? 14 : manifest.schemaVersion === 9 ? 8 : manifest.schemaVersion;
  if (manifest.schemaVersion === 9) {
   if (!Array.isArray(value.numericColumns) || value.numericColumns.length !== 5) return fail();
   const counts = value.numericColumns.map(column => {
@@ -596,17 +660,18 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
   value.numericColumns = value.numericColumns.map(column => decodeSearchChannel(column, budget));
  }
  const channels: unknown = value.numericColumns;
- if (version === 7 || version === 8 ? !Array.isArray(channels) || channels.length !== (version === 8 ? 5 : 4) || !channels.every(column => Array.isArray(column) && column.every(text => typeof text === "string")) || !channels.every(column => column.length === channels[0]!.length) : Object.hasOwn(value, "numericColumns")) return fail();
- if ((version === 7 || version === 8) && Array.isArray(channels)) verifyChannelOwnership(value.shards, channels[0]!.length);
+ if (version === 7 || version === 8 || version === 14 ? !Array.isArray(channels) || channels.length !== (version === 8 || version === 14 ? 5 : 4) || !channels.every(column => Array.isArray(column) && column.every(text => typeof text === "string")) || !channels.every(column => column.length === channels[0]!.length) : Object.hasOwn(value, "numericColumns")) return fail();
+ if ((version === 7 || version === 8 || version === 14) && Array.isArray(channels)) verifyChannelOwnership(value.shards, channels[0]!.length);
  const dictionary: string[] = value.dictionary;
+ if (sortedInner && dictionary.some((term,index)=>index>0 && term<=dictionary[index-1]!)) return fail();
  const termBytes = dictionary.map(term => utf8.encode(JSON.stringify(term)).byteLength);
  const restored: Record<string, unknown>[] = [];
  const numericBudget = {remaining: SEARCH_RAW_LIMIT};
- const termsState = {next: 0};
+ const termsState = {next: 0}, usedSortedTerms = new Set<number>();
  for (const [offset, packed] of value.shards.entries()) {
   const identity = file.logicalShards[offset];
   if (!identity) return fail();
-  if (version === 8 && object(packed) && object(packed.entries) && Array.isArray(packed.columnarMaps)) {
+  if ((version === 8 || version === 14) && object(packed) && object(packed.entries) && Array.isArray(packed.columnarMaps)) {
    for (const key of packed.columnarMaps) {
     if (typeof key !== 'string' || !Object.hasOwn(packed.entries, key)) return fail();
     const columns: unknown = packed.entries[key];
@@ -614,10 +679,10 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
     if (columns.length === 1) {
      const id: unknown = columns[0];
      if (!natural(id) || !Array.isArray(channels) || id >= channels[0]!.length) return fail();
-     packed.entries[key] = restoreCompactColumns(channels.map(column => column[id]), numericBudget, termsState, dictionary.length);
+     packed.entries[key] = restoreCompactColumns(channels.map(column => column[id]), numericBudget, termsState, dictionary.length, sortedInner);
     } else {
      if (columns.length !== 3 || !Array.isArray(columns[0])) return fail();
-     advanceNativeTerms(columns[0], termsState, dictionary.length);
+     if (!sortedInner) advanceNativeTerms(columns[0], termsState, dictionary.length);
     }
    }
   }
@@ -648,10 +713,12 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
   for (const key of keys) {
    const columns = entries[key] as unknown[], deltas = columns[0] as unknown[];
    let previous = 0;
-   for (const delta of deltas) {
+   for (const [position, delta] of deltas.entries()) {
+    if (sortedInner && typeof delta === "number" && (position === 0 ? delta < 0 : delta < 1)) return fail();
     if (typeof delta !== "number" || !Number.isSafeInteger(delta)) return fail();
     const id = previous + delta;
     if (!natural(id) || id >= dictionary.length) return fail();
+    if (sortedInner) usedSortedTerms.add(id);
     size += termBytes[id]! - String(delta).length; previous = id;
     if (!Number.isSafeInteger(size) || size > SEARCH_RAW_LIMIT) return fail();
    }
@@ -666,6 +733,6 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
   if (wire.byteLength !== identity.wireBytes || await digest(wire) !== identity.wireSha256) return fail();
   restored.push(shard);
  }
- if (version === 8 && termsState.next !== dictionary.length) return fail();
+ if (version === 8 && termsState.next !== dictionary.length || sortedInner && usedSortedTerms.size !== dictionary.length) return fail();
  return restored;
 }

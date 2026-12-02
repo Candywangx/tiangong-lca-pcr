@@ -4,10 +4,11 @@ import {SearchChannelCapacityError} from '../lib/search-arithmetic.ts';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {isUnknownRecord} from '../../pcr-core/src/types.ts';
-import {packSearchShards,SEARCH_PACK_MEMBERS,SEARCH_COMPACT_PACK_MEMBERS,SEARCH_RAW_LIMIT,SEARCH_GZIP_LIMIT,type SearchManifestV7,type SearchManifestV8,type SearchManifestV9,type SearchManifestV10,type SearchManifestV11,type SearchManifestV12,type SearchManifestV13,type SearchPhysicalFile} from '../lib/search-pack.ts';
+import {packSearchShards,SEARCH_PACK_MEMBERS,SEARCH_COMPACT_PACK_MEMBERS,SEARCH_RAW_LIMIT,SEARCH_GZIP_LIMIT,type SearchManifestV7,type SearchManifestV8,type SearchManifestV9,type SearchManifestV10,type SearchManifestV11,type SearchManifestV12,type SearchManifestV13,type SearchManifestV14,SEARCH_SORTED_PACK_MEMBERS,type SearchPhysicalFile} from '../lib/search-pack.ts';
 export interface SearchTransport {payload:string;bytes:number;gzipBytes:number;sha256:string}
-export interface SearchLayout {manifest:SearchManifestV7|SearchManifestV8|SearchManifestV9|SearchManifestV10|SearchManifestV11|SearchManifestV12|SearchManifestV13;manifestText:string;files:{descriptor:SearchPhysicalFile;payload:string}[];rawBytes:number;gzipBytes:number}
+export interface SearchLayout {manifest:SearchManifestV7|SearchManifestV8|SearchManifestV9|SearchManifestV10|SearchManifestV11|SearchManifestV12|SearchManifestV13|SearchManifestV14;manifestText:string;files:{descriptor:SearchPhysicalFile;payload:string}[];rawBytes:number;gzipBytes:number}
 export interface SearchPackRunner {
+  planSorted?(wires:readonly string[],sourceCommit:string,language:string):Promise<SearchLayout|undefined>;
   planVersion(wires:readonly string[],sourceCommit:string,language:string,version:7|8|9):Promise<SearchLayout|undefined>;
   encodeBrotli(payload:string,innerVersion:7|8|9,context?:boolean,compact?:boolean,disjoint?:boolean):Promise<SearchTransport|undefined>;
 }
@@ -103,8 +104,51 @@ function contextLayout(wires: readonly string[], baseline: SearchLayout, ends: r
   }
   return envelopeLayout(disjoint ? 13 : compact ? 12 : 11, baseline, files);
 }
+/** A v14 group is bounded by actual restored bytes, not only its member count.
+ * Old unsorted wires remain eligible for the unchanged legacy planners.
+ */
+export function planSortedSearchPacks(wires: readonly string[], sourceCommit: string, language: string): SearchLayout | undefined {
+  if (!wires.length) return;
+  for (const wire of wires) {
+    const shard: unknown = JSON.parse(wire);
+    if (!isUnknownRecord(shard) || !isUnknownRecord(shard.entries) || !Array.isArray(shard.records)) return;
+    const keys:unknown=shard.columnarMaps ?? [];
+    if (!Array.isArray(keys)) return;
+    for (const key of keys) {
+      if (typeof key !== 'string') return;
+      const columns:unknown=shard.entries[key];
+      if (!Array.isArray(columns) || !Array.isArray(columns[0]) || columns[0].some((term:unknown,i:number)=>typeof term!=='string'||i>0&&term<=columns[0][i-1])) return;
+    }
+  }
+  const files:SearchLayout['files']=[];
+  let start=0;
+  while (start<wires.length) {
+    let end=start, restoredBytes=0;
+    while (end<wires.length && end-start<SEARCH_SORTED_PACK_MEMBERS && restoredBytes+Buffer.byteLength(wires[end]!)<=SEARCH_RAW_LIMIT) {
+      restoredBytes+=Buffer.byteLength(wires[end]!);end++;
+    }
+    if (end===start) return;
+    const group=wires.slice(start,end);
+    const inner=packSearchShards(group,sourceCommit,language,start,14);
+    if (Buffer.byteLength(inner)>SEARCH_RAW_LIMIT) return;
+    let packed:SearchTransport;
+    try { packed=transport(encodeBrotliSearchPack(inner,14,true,true,true)); }
+    catch (error) { if (error instanceof SearchChannelCapacityError) return; throw error; }
+    if (packed.bytes>SEARCH_RAW_LIMIT) return;
+    const logicalShards=group.map(wire=>{
+      const shard=JSON.parse(wire) as {records:unknown[]};
+      return {wireBytes:Buffer.byteLength(wire),wireSha256:hash(wire),records:shard.records.length};
+    });
+    const descriptor:SearchPhysicalFile={url:`/generated/search/${encodeURIComponent(language)}/pack-${String(files.length).padStart(3,'0')}.json`,bytes:packed.bytes,gzipBytes:packed.gzipBytes,sha256:packed.sha256,firstLogicalShard:start,logicalShardCount:group.length,records:logicalShards.reduce((sum,s)=>sum+s.records,0),logicalShards};
+    files.push({descriptor,payload:packed.payload});start=end;
+  }
+  const manifest:SearchManifestV14={schemaVersion:14,sourceCommit,language,logicalShardCount:wires.length,files:files.map(f=>f.descriptor)},manifestText=JSON.stringify(manifest);
+  return {manifest,manifestText,files,rawBytes:Buffer.byteLength(manifestText)+files.reduce((sum,f)=>sum+f.descriptor.bytes,0),gzipBytes:gzip(manifestText)+files.reduce((sum,f)=>sum+f.descriptor.gzipBytes,0)};
+}
 /** Compare complete v7/v8/v9 manifests; an eligible original v7 layout remains available. */
 export function planSearchPacks(wires:readonly string[],sourceCommit:string,language:string):SearchLayout{
+  const sorted=planSortedSearchPacks(wires,sourceCommit,language);
+  if(sorted && sorted.rawBytes<=SEARCH_RAW_LIMIT && sorted.gzipBytes<=SEARCH_GZIP_LIMIT)return sorted;
   const candidates=([7,8,9] as const).map(version=>{try{return planVersion(wires,sourceCommit,language,version);}catch(error){if(version===9&&error instanceof SearchChannelCapacityError)return undefined;throw error;}}).filter((candidate):candidate is SearchLayout=>candidate!==undefined);
   if(!candidates.length)throw Error('No search layout satisfies the physical and restored-wire limits');
   candidates.sort((a,b)=>Number(a.rawBytes>SEARCH_RAW_LIMIT)-Number(b.rawBytes>SEARCH_RAW_LIMIT)||a.gzipBytes-b.gzipBytes||a.rawBytes-b.rawBytes||(a.manifestText<b.manifestText?-1:a.manifestText>b.manifestText?1:0));
@@ -143,6 +187,7 @@ export function planSearchPacks(wires:readonly string[],sourceCommit:string,lang
   for (const ends of cuts.filter((ends,index)=>cuts.findIndex(other=>other.join(',')===ends.join(','))===index)) {
     consider(contextLayout(wires, baseline, ends, true, true));
   }
+  if(sorted && sorted.rawBytes<=SEARCH_RAW_LIMIT && sorted.gzipBytes<selected.gzipBytes)return sorted;
   return selected;
 }
 
@@ -198,6 +243,8 @@ export async function planSearchPacksAsync(
   language: string,
   runner: SearchPackRunner,
 ): Promise<SearchLayout> {
+  const sorted=runner.planSorted ? await runner.planSorted(wires,sourceCommit,language) : undefined;
+  if(sorted && sorted.rawBytes<=SEARCH_RAW_LIMIT && sorted.gzipBytes<=SEARCH_GZIP_LIMIT)return sorted;
   const versionResults = await Promise.all(
     ([7, 8, 9] as const).map((version) => runner.planVersion(wires, sourceCommit, language, version)),
   );
@@ -262,5 +309,6 @@ export async function planSearchPacksAsync(
   for (const ends of uniqueCuts) {
     consider(await contextLayoutAsync(wires, baseline, ends, true, runner, true));
   }
+  if(sorted && sorted.rawBytes<=SEARCH_RAW_LIMIT && sorted.gzipBytes<selected.gzipBytes)return sorted;
   return selected;
 }

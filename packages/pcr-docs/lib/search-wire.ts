@@ -50,6 +50,20 @@ function maskMap(value: SparseTerm[]): unknown[][] {
     length * 512 + slots.reduce((mask, [position]) => mask + 2 ** position, 0),
     ...slots.map(([, posting]) => deltaPosting(posting))]);
 }
+/** Canonical UTF-16 term order; postings, score slots and export-key order are untouched.
+ * Only unique, supported native map entries may be reordered. Duplicate/unknown maps
+ * retain their original representation rather than changing import overwrite semantics.
+ */
+export function normalizeSearchMaps(entries: Record<string, unknown[]>): Record<string, unknown[]> {
+  return Object.fromEntries(Object.entries(entries).map(([key, value]) => {
+    const supported = mapKey(key) && sparseMap(value);
+    if (!supported || new Set(supported.map(row => row[0])).size !== supported.length) return [key, value];
+    return [key, [...value].sort((a, b) => {
+      const left = (a as [string, unknown])[0], right = (b as [string, unknown])[0];
+      return left < right ? -1 : left > right ? 1 : 0;
+    })];
+  }));
+}
 /** A shared vocabulary preserves first-encounter order across the logical indexes. */
 export function createSearchTermDictionary(shards: readonly Record<string, unknown[]>[]): string[] {
   const terms = new Set<string>();

@@ -805,6 +805,42 @@ hash are verified before import. All earlier readers and encoders, the 56-logica
 shard physical cap, 20 MB byte limits and 4 MB gzip language limit remain intact.
 No text, token, record, posting order or result behavior is removed or changed.
 
+Manifest version 14 introduces a canonical term-order export and a lossless sorted
+transport. Before generating logical v4 wires, supported native `*.map` arrays
+with unique term keys are sorted by JavaScript UTF-16 code-unit order (never
+locale-sensitive collation). Only the map's key insertion order changes: every
+term, score vector, posting order, export-key order and complete record remains.
+Duplicate-key and unsupported maps retain their original order. The pinned strict
+FlexSearch reader looks up terms by key; ordered-result equivalence tests cover
+single/multiple terms, ties, both languages and the per-shard thirty-hit cutoff.
+The authenticated logical hashes now bind these normalized wires. Exact original
+unsorted JSON bytes are not claimed; every earlier transport reader remains intact.
+
+V14 uses envelope schema 11, `v14-front-brotli-base64`, around inner schema 10,
+`v4-columnar-sorted-positive-vlq`. Each physical group has one lexicographically
+sorted shared dictionary. Its front coding stores a canonical unsigned VLQ sequence
+of maximal UTF-16 prefix lengths plus exact suffix strings, including spaces,
+empty strings and unpaired surrogates. The reader bounds expanded JSON bytes before
+concatenation, rejects invalid/nonmaximal prefixes and non-increasing terms, and
+requires complete dictionary use. Sorted map IDs use positive unsigned deltas from
+an initial ID of -1; no permutation, ZigZag or first-appearance commands are needed.
+Score ranks, posting lengths, first-value prediction, literal/disjoint remainders
+and the existing arithmetic codecs retain their v13 validation and fallback rules.
+The decoded inner bytes and every normalized logical wire are authenticated exactly.
+
+The member-count ceiling is 256 **only for v14**. The planner greedily combines
+consecutive shards while their summed restored wire bytes remain at most 20 MB.
+A language whose full logical wire sum exceeds 20 MB must still use multiple
+physical files: a larger member cap never waives this byte guard. Physical bytes,
+Brotli output, expanded inner bytes, dictionary restoration, arithmetic and numeric
+expansion retain their independent bounds. Brotli quality 11 uses a 22-bit window;
+22/23/24 measurements do not justify doubling/quadrupling the window for negligible
+transfer savings. The complete manifest and all physical files remain subject to
+20,000,000 raw bytes and **4,000,000 level-9 gzip bytes per language**. Worker loading,
+independent logical indexes, URLs, tokenization, ranking, result cutoffs and retry
+behavior are unchanged. Node and emitted Worker/WASM tests, whole-asset verification
+and exact-source complete builds remain required before delivery qualification.
+
 The generator retains the original sixteen-member greedy layout as a candidate
 and compares v7, v8 and v9 over a bounded set of consecutive pack boundaries near balanced cuts.
 At each cut position it retains at most sixteen paths. Physical dictionary strings
