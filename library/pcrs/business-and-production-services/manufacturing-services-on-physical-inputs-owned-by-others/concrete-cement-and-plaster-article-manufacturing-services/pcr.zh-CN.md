@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | accepted_net_mass | reference_product | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 首次养护后验收时用经校准的秤称量路缘石裸件，或采用与该放行批次完全一致且可追溯的净质量称重记录。扣除承载器具、模具和包装皮重。保留放行时的含水状态记录。件数用于核对批次身份及完整性。仅可使用同一配置、同一放行状态下实测的单件净质量换算件数，并记录抽样覆盖和不确定性。 |
-| electric_energy | forming_electricity, curing_electricity, washout_electricity | 能量 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保存各计量时段的原始千瓦时电表证据。按 1 kWh = 3.6 MJ 对相应电量作一次换算。仅将互不重叠的负荷计入对应过程或共享公用工程池。 |
+| electric_energy | forming_electricity, curing_electricity, washout_electricity | 能量 `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | 保存各计量时段的原始千瓦时电表证据。按 1 kWh = 3.6 MJ 对相应电量作一次换算。仅将互不重叠的负荷计入对应过程或共享公用工程池。 |
 | wet_mass_basis | mix_received, kerbs_returned, fresh_concrete_reject, hardened_kerb_reject, washout_sludge | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 记录物料在各实际状态下的质量，包括其中保留的水分，以及污泥按湿重还是干重计量。分别记录加水量、水分蒸发和库存变化。将冲洗废水体积换算为质量时，采用相应状态下有记录的密度。不得凭验收养护后质量倒推湿态来料质量。 |
 
 ## 5. 系统边界
