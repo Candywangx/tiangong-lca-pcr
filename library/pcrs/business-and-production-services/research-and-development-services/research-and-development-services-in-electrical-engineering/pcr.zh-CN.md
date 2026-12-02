@@ -103,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lab_electricity`
 - 来源：`ghgp-product-standard-2011`; `nist-si-energy`
@@ -118,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_asset`
 - 来源：`cec-epc-14-079`; `ghgp-product-standard-2011`
@@ -133,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_asset`
 - 来源：`cec-epc-14-079`; `ghgp-product-standard-2011`
@@ -148,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_asset`
 - 来源：`cec-epc-14-079`; `ghgp-product-standard-2011`
@@ -171,7 +171,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lab_electricity`
 - 来源：`ghgp-product-standard-2011`; `nist-si-energy`
@@ -196,7 +196,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_analysis_electricity`
 - 来源：`ghgp-product-standard-2011`; `nist-si-energy`
@@ -219,7 +219,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance`
 - 来源：`cec-epc-14-079`; `oecd-frascati-2015`
@@ -236,7 +236,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_disposition`
 - 来源：`ghgp-product-standard-2011`
@@ -251,7 +251,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_disposition`
 - 来源：`ghgp-product-standard-2011`

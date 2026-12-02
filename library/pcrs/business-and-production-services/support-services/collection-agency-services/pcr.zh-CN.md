@@ -100,7 +100,7 @@ content_maturity: authored_methodology
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_mail`
 - 来源：`irs-pdc-program`
@@ -115,7 +115,7 @@ content_maturity: authored_methodology
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_mail`
 - 来源：`irs-pdc-program`
@@ -130,7 +130,7 @@ content_maturity: authored_methodology
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路径特定（`route_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_mail`
 - 来源：`irs-pdc-program`；`ghg-product-standard-2011`
@@ -151,7 +151,7 @@ content_maturity: authored_methodology
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路径特定（`route_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_work`
 - 来源：`tigta-pca-2025`；`ghg-product-standard-2011`
@@ -172,7 +172,7 @@ content_maturity: authored_methodology
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`ghg-product-standard-2011`
@@ -187,7 +187,7 @@ content_maturity: authored_methodology
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_systems`
 - 来源：`ghg-product-standard-2011`
@@ -202,7 +202,7 @@ content_maturity: authored_methodology
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_systems`
 - 来源：`ghg-product-standard-2011`
@@ -217,7 +217,7 @@ content_maturity: authored_methodology
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`ghg-product-standard-2011`
@@ -236,7 +236,7 @@ content_maturity: authored_methodology
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_site`
 - 来源：`ghg-product-standard-2011`
@@ -258,7 +258,7 @@ content_maturity: authored_methodology
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路径特定（`route_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_close`
 - 来源：`tas-pdc-roadmap`；`tigta-pca-2025`

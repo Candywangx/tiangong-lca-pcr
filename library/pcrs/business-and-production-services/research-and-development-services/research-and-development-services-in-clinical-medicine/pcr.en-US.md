@@ -105,7 +105,7 @@ The published case records trial-issued long-sleeved silk tops. Track physical a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_garments`
 - Sources: `nihr-clothes-report-2017`; `nihr-clothes-supply-2017`
@@ -120,7 +120,7 @@ The published case also reports trial-issued silk bodysuits as a distinct garmen
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_garments`
 - Sources: `nihr-clothes-report-2017`; `nihr-clothes-supply-2017`
@@ -135,7 +135,7 @@ Trace the separate lower-body garment from the stock ledger. Link the upstream p
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_garments`
 - Sources: `nihr-clothes-report-2017`; `nihr-clothes-supply-2017`
@@ -150,7 +150,7 @@ Include the attributable load from documented study assessment and related site 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_electricity`
 - Sources: `nihr-clothes-results`; `ghgp-product-standard-2011`
@@ -165,7 +165,7 @@ Use this conditional row only for a verified car study leg or incremental detour
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_research_travel`
 - Sources: `nihr-clothes-results`; `ghgp-product-standard-2011`
@@ -180,7 +180,7 @@ Use this conditional row only where aggregate journey evidence shows research-ca
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_research_travel`
 - Sources: `nihr-clothes-results`; `ghgp-product-standard-2011`
@@ -201,7 +201,7 @@ Include electricity attributable to local analysis and reporting at the actual s
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_analysis_electricity`
 - Sources: `ghgp-product-standard-2011`
@@ -220,7 +220,7 @@ Verify the recipient, exact version and handoff route before counting the comple
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery`
 - Sources: `nihr-clothes-award`; `nihr-clothes-report-2017`; `nihr-clothes-review-2017`
@@ -237,7 +237,7 @@ Model only trial leggings documented as discarded with a verified waste route. K
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disposition`
 - Sources: `nihr-clothes-report-2017`; `ghgp-product-standard-2011`

@@ -107,7 +107,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_build_energy`
 - 来源：`ghgp-product-standard-2011`
@@ -122,7 +122,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_mass`
 - 来源：`sbir-saf-phase-ii-award`; `ghgp-product-standard-2011`
@@ -137,7 +137,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_mass`
 - 来源：`va-prosthetic-foot-transfer-2026`; `ghgp-product-standard-2011`
@@ -152,7 +152,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fluid_input`
 - 来源：`sbir-saf-phase-ii-award`; `ghgp-product-standard-2011`
@@ -185,7 +185,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bench_energy`
 - 来源：`sbir-saf-phase-ii-award`; `ghgp-product-standard-2011`
@@ -200,7 +200,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bench_asset`
 - 来源：`sbir-saf-phase-ii-award`; `ghgp-product-standard-2011`
@@ -233,7 +233,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_usability_energy`
 - 来源：`lloyd-saf-pilot-2024`; `dyreson-saf-pilot-2025`; `ghgp-product-standard-2011`
@@ -248,7 +248,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_study_travel`
 - 来源：`lloyd-saf-pilot-2024`; `dyreson-saf-pilot-2025`; `ghgp-product-standard-2011`
@@ -281,7 +281,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_energy`
 - 来源：`ghgp-product-standard-2011`
@@ -304,7 +304,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery`
 - 来源：`sbir-saf-phase-ii-award`; `oecd-frascati-2015`
@@ -319,7 +319,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prototype_disposition`
 - 来源：`va-prosthetic-foot-transfer-2026`; `ghgp-product-standard-2011`
@@ -336,7 +336,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prototype_disposition`
 - 来源：`ghgp-product-standard-2011`
@@ -351,7 +351,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prototype_disposition`
 - 来源：`ghgp-product-standard-2011`
@@ -366,7 +366,7 @@ Fillauer 研发负责人报告称，原型已交付 Hansen 在明尼阿波利斯
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prototype_disposition`
 - 来源：`ghgp-product-standard-2011`

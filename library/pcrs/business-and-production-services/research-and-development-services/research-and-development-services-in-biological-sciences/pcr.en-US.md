@@ -103,7 +103,7 @@ Attribute the electricity of documented catalogue, retrieval and return sessions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_archive_energy`
 - Sources: snh-wildcat-356; eu-pef-2021
@@ -118,7 +118,7 @@ Record the project-received release under its provider and version. This informa
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_comparator`
 - Sources: snh-wildcat-356
@@ -139,7 +139,7 @@ Record actual scoring workstation sessions and electricity attributable to docum
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assessment_energy`
 - Sources: snh-wildcat-356; eu-pef-2021
@@ -154,7 +154,7 @@ Include equipment use for actual contact-based measurement of preserved skulls w
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_digitizer`
 - Sources: snh-wildcat-356; eu-pef-2021
@@ -175,7 +175,7 @@ Attribute actual reconciliation, comparison, review and delivery computation, in
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_delivery_energy`
 - Sources: snh-wildcat-356; eu-pef-2021
@@ -194,7 +194,7 @@ The commissioner receives a versioned report and evidence index covering the agr
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance`
 - Sources: snh-wildcat-356; oecd-frascati-2015

@@ -104,7 +104,7 @@ Track attributable grid electricity used in research and handoff, including mode
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_electricity`
 - Sources: `ghgp-product-standard-2011`; `nist-si-energy`
@@ -119,7 +119,7 @@ Include the attributable upstream provision of laptops used by the research team
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_laptop`
 - Sources: `ghgp-product-standard-2011`
@@ -134,7 +134,7 @@ Use this input only for evidenced gasoline passenger-car trips attributable to r
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_trip`
 - Sources: `cec-regional-water-2023`; `ghgp-product-standard-2011`
@@ -149,7 +149,7 @@ Include separately purchased virtual machine computing when traceable workload h
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_supplier_compute`
 - Sources: `ghgp-product-standard-2011`
@@ -170,7 +170,7 @@ Control the handoff by unique project ID, version and an acceptance record linke
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance`
 - Sources: `oecd-frascati-2015`; `cec-regional-water-2023`
@@ -187,7 +187,7 @@ Record this output only when an actual laptop discard is attributable to the pro
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_discard`
 - Sources: `ghgp-product-standard-2011`

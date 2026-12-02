@@ -103,7 +103,7 @@ Record delivered grid electricity attributable to reading, argument analysis and
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_research_power`
 - Sources: `ghgp-product-standard-2011`
@@ -118,7 +118,7 @@ When a laptop's embodied inventory is material, allocate its actual manufacture 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: `ghgp-product-standard-2011`
@@ -133,7 +133,7 @@ Record actual rail legs specifically needed for the package, for example a visit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rail`
 - Sources: `ghgp-product-standard-2011`
@@ -148,7 +148,7 @@ Record attributable office printing paper if paper copies are made for in-scope 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper`
 - Sources: `ghgp-product-standard-2011`
@@ -169,7 +169,7 @@ Record delivered electricity attributable to preparing the final version, transf
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_transfer_power`
 - Sources: `ghgp-product-standard-2011`
@@ -188,7 +188,7 @@ Record one identifiable completed version. Link the original research objective,
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_transfer`
 - Sources: `oecd-frascati-2015`, `ec-net-final-report`, `ec-net-results`, `langone-ethics-of-place`
@@ -205,7 +205,7 @@ When project paper is discarded, record its attributable mass by documented rece
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_discard`
 - Sources: `ghgp-product-standard-2011`

@@ -108,7 +108,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fiber`
 - 来源：iacmi-project-620-2021
@@ -123,7 +123,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fiber`
 - 来源：iacmi-project-620-2021
@@ -138,7 +138,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fiber`
 - 来源：iacmi-project-620-2021
@@ -153,7 +153,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fiber_power`
 - 来源：eu-pef-2021
@@ -172,7 +172,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fiber`
 - 来源：iacmi-project-620-2021
@@ -193,7 +193,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_specimen`
 - 来源：iacmi-project-620-2021
@@ -208,7 +208,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_specimen`
 - 来源：iacmi-project-620-2021
@@ -223,7 +223,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_specimen`
 - 来源：iacmi-project-620-2021
@@ -238,7 +238,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_specimen_power`
 - 来源：iacmi-project-620-2021; eu-pef-2021
@@ -257,7 +257,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_specimen`
 - 来源：iacmi-project-620-2021
@@ -272,7 +272,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_specimen`
 - 来源：iacmi-project-620-2021
@@ -289,7 +289,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_molding_disposition`
 - 来源：iacmi-project-620-2021; eu-pef-2021
@@ -310,7 +310,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tests`
 - 来源：iacmi-project-620-2021
@@ -325,7 +325,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tests`
 - 来源：iacmi-project-620-2021
@@ -340,7 +340,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_instrument_power`
 - 来源：iacmi-project-620-2021; eu-pef-2021
@@ -355,7 +355,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_equipment`
 - 来源：iacmi-project-620-2021; eu-pef-2021
@@ -374,7 +374,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_disposition`
 - 来源：iacmi-project-620-2021; eu-pef-2021
@@ -395,7 +395,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prototype`
 - 来源：iacmi-project-620-2021
@@ -410,7 +410,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_prototype_power`
 - 来源：iacmi-project-620-2021; eu-pef-2021
@@ -429,7 +429,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prototype_disposition`
 - 来源：iacmi-project-620-2021; eu-pef-2021
@@ -450,7 +450,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_handoff_power`
 - 来源：eu-pef-2021
@@ -469,7 +469,7 @@ CPC 3.0 小类 81126 包含对复合及混杂材料、聚合物和塑料、陶�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance`
 - 来源：iacmi-project-620-2021; iacmi-project-results

@@ -106,7 +106,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_field_energy`
 - 来源：`stone-florence-vri-2020`; `ghgp-product-standard-2011`
@@ -121,7 +121,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_field_energy`
 - 来源：`stone-florence-vri-2020`; `ghgp-product-standard-2011`
@@ -136,7 +136,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_field_energy`
 - 来源：`ghgp-product-standard-2011`
@@ -151,7 +151,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_trial_equipment`
 - 来源：`stone-florence-vri-2020`; `oshaughnessy-isscada-beta-2018`
@@ -166,7 +166,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_trial_equipment`
 - 来源：`stone-florence-vri-2020`
@@ -181,7 +181,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_trial_equipment`
 - 来源：`stone-florence-vri-2020`
@@ -196,7 +196,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_trial_equipment`
 - 来源：`oshaughnessy-isscada-beta-2018`
@@ -211,7 +211,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_trial_equipment`
 - 来源：`usda-ars-florence-2017`; `stone-florence-vri-2020`
@@ -226,7 +226,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_trial_equipment`
 - 来源：`stone-florence-vri-2020`; `ghgp-product-standard-2011`
@@ -241,7 +241,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_trial_equipment`
 - 来源：`ghgp-product-standard-2011`
@@ -258,7 +258,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_water`
 - 来源：`ghgp-product-standard-2011`
@@ -279,7 +279,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_closeout_energy`
 - 来源：`ghgp-product-standard-2011`
@@ -298,7 +298,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance`
 - 来源：`usda-ars-florence-2017`; `stone-florence-vri-2020`; `flc-isscada-transfer-2020`
@@ -315,7 +315,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_disposition`
 - 来源：`ghgp-product-standard-2011`
@@ -330,7 +330,7 @@ USDA 国家计划第 211 项记载了 2018 年的一项 ISSCADA 许可，USDA AR
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_disposition`
 - 来源：`oshaughnessy-isscada-beta-2018`; `ghgp-product-standard-2011`

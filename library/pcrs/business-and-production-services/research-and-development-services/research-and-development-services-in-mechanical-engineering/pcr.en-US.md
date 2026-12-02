@@ -105,7 +105,7 @@ Record actual prototype preparation, setup and trials at the delivered interface
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_energy`
 - Sources: `cec-prototype-report-2025`; `ghgp-product-standard-2011`
@@ -120,7 +120,7 @@ Record tubing received as a distinct product for dedicated original and replacem
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prototype`
 - Sources: `cec-prototype-report-2025`; `ghgp-product-standard-2011`
@@ -135,7 +135,7 @@ Record the compressor when it enters as a distinct purchased or customer-supplie
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prototype`
 - Sources: `cec-prototype-report-2025`; `ghgp-product-standard-2011`
@@ -150,7 +150,7 @@ Record the attributable embodied burden of a reusable power meter when it is a d
 - Value mode: Calculated (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated result (`calculated_from_collection`)
 - Collection protocol: `cp_instrument`
 - Sources: `cec-prototype-report-2025`; `ghgp-product-standard-2011`
@@ -165,7 +165,7 @@ Record attributable ammonia supplied to the commission by weighing records and i
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_refrigerant`
 - Sources: `cec-prototype-report-2025`
@@ -180,7 +180,7 @@ Record attributable carbon dioxide supplied to pre-tests and prototype trials. R
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_refrigerant`
 - Sources: `cec-prototype-report-2025`
@@ -195,7 +195,7 @@ Record water used in an actual trial-related refrigerant handling event when it 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_water`
 - Sources: `cec-prototype-report-2025`
@@ -220,7 +220,7 @@ Record an actual aqueous stream sent for handling or treatment during prototype 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_disposition`
 - Sources: `cec-prototype-report-2025`; `ghgp-product-standard-2011`
@@ -237,7 +237,7 @@ Record a verified release during trial preparation or runs separately from liqui
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_disposition`
 - Sources: `cec-prototype-report-2025`
@@ -258,7 +258,7 @@ Record actual attributable electricity for analysis, report preparation and clos
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_closeout_energy`
 - Sources: `ghgp-product-standard-2011`
@@ -273,7 +273,7 @@ Record delivered water attributable to actual closeout. Verify the measured peri
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_closeout_water`
 - Sources: `cec-prototype-report-2025`
@@ -296,7 +296,7 @@ Record the single package version whose delivery and acceptance are verified aga
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery`
 - Sources: `cec-prototype-report-2025`; `oecd-frascati-2015`
@@ -313,7 +313,7 @@ Record an actual aqueous waste transfer separately from direct ammonia air relea
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_closeout_disposition`
 - Sources: `cec-prototype-report-2025`; `ghgp-product-standard-2011`
@@ -328,7 +328,7 @@ Record only a documented net quantity of spent oil sent to an identified recipie
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_closeout_disposition`
 - Sources: `cec-prototype-report-2025`; `ghgp-product-standard-2011`
@@ -345,7 +345,7 @@ Record actual discharge to air and verify carbon origin and receiving compartmen
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_closeout_disposition`
 - Sources: `cec-prototype-report-2025`
@@ -360,7 +360,7 @@ Create this exchange when distinct direct air release is evidenced. Keep ammonia
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_closeout_disposition`
 - Sources: `cec-prototype-report-2025`; `ghgp-product-standard-2011`

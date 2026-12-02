@@ -430,7 +430,7 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| 来源标识 | 类型 | 参考 | 用途 |
+| source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | un-cpc3-originals | official_guidance | 联合国统计司CPC 3.0解释，81400及83920：https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/81400 ；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/83920 | 经济产品边界、自行开发起始及科研与设计区分；不提供LCA定量因子 |
 | oecd-frascati-2015 | official_guidance | OECD《弗拉斯卡蒂手册2015》，DOI 10.1787/9789264239012-en；§§2.5–2.8、2.32–2.36、2.49–2.54及表2.3；印刷页44–45、51–52、60–62（PDF页46–47、53–54、62–64） | 研发活动、不确定性、原型及中试商业分界；统计定义不是LCA分配因子或实测消耗 |

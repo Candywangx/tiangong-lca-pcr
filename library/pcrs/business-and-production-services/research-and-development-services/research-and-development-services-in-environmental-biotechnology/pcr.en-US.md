@@ -104,7 +104,7 @@ Record actual delivered grid electricity attributable to the package, including 
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity`
 - Sources: `cec-wastewater-rd-2026`; `ghgp-product-standard-2011`; `nist-si-energy`
@@ -119,7 +119,7 @@ Use this row when a laboratory separately supplies TAN determinations and a scop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lab`
 - Sources: `cec-wastewater-rd-2026`; `ghgp-product-standard-2011`
@@ -136,7 +136,7 @@ Apply as a waste input when host records establish that municipal primary clarif
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pilot_feed`
 - Sources: `cec-wastewater-rd-2026`; `ghgp-product-standard-2011`
@@ -155,7 +155,7 @@ Record only an evidenced transfer of experimental liquid effluent from the pilot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pilot_return`
 - Sources: `ghgp-product-standard-2011`
@@ -170,7 +170,7 @@ Record separately removed solids at the actual waste transfer point. Use net wet
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_biomass_residue`
 - Sources: `ghgp-product-standard-2011`
@@ -191,7 +191,7 @@ Match the documented technical scope to one accepted package version, with trace
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance`
 - Sources: `cec-wastewater-rd-2026`; `oecd-frascati-2015`

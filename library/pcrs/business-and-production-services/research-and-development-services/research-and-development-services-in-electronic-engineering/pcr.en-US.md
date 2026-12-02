@@ -104,7 +104,7 @@ Record delivered grid electricity to the bench for actual instruments, powered f
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lab_energy`
 - Sources: `ghgp-product-standard-2011`
@@ -119,7 +119,7 @@ Conditional on receipt as a single populated readout board from an external sour
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prototype`
 - Sources: `saxena-sic-uv-instrumentation-2025`
@@ -134,7 +134,7 @@ Conditional on a packaged array crossing the boundary as a distinct test specime
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prototype`
 - Sources: `nasa-sbir-uv-readout-2023`; `saxena-sic-uv-instrumentation-2025`
@@ -149,7 +149,7 @@ Conditional on an actual digital oscilloscope whose embodied production inventor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_instrument`
 - Sources: `ghgp-product-standard-2011`
@@ -182,7 +182,7 @@ Record delivered grid electricity for attributable workstation analysis, data co
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_closeout_energy`
 - Sources: `ghgp-product-standard-2011`
@@ -205,7 +205,7 @@ The reference product is one uniquely identified version accepted against the co
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery`
 - Sources: `nasa-sbir-uv-readout-2023`; `oecd-frascati-2015`
@@ -222,7 +222,7 @@ Conditional on actual discard. Record populated board mass and receiving route, 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disposition`
 - Sources: `epa-warm-electronics-2023`
@@ -237,7 +237,7 @@ Conditional on a separate discard of the packaged array, identified and weighed 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disposition`
 - Sources: `epa-warm-electronics-2023`

@@ -103,7 +103,7 @@ CPC 3.0 子类 81224 包括哲学、应用伦理学、宗教研究和神学。�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_research_power`
 - 来源：`ghgp-product-standard-2011`
@@ -118,7 +118,7 @@ CPC 3.0 子类 81224 包括哲学、应用伦理学、宗教研究和神学。�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_asset`
 - 来源：`ghgp-product-standard-2011`
@@ -133,7 +133,7 @@ CPC 3.0 子类 81224 包括哲学、应用伦理学、宗教研究和神学。�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rail`
 - 来源：`ghgp-product-standard-2011`
@@ -148,7 +148,7 @@ CPC 3.0 子类 81224 包括哲学、应用伦理学、宗教研究和神学。�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper`
 - 来源：`ghgp-product-standard-2011`
@@ -169,7 +169,7 @@ CPC 3.0 子类 81224 包括哲学、应用伦理学、宗教研究和神学。�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_transfer_power`
 - 来源：`ghgp-product-standard-2011`
@@ -188,7 +188,7 @@ CPC 3.0 子类 81224 包括哲学、应用伦理学、宗教研究和神学。�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_transfer`
 - 来源：`oecd-frascati-2015`、`ec-net-final-report`、`ec-net-results`、`langone-ethics-of-place`
@@ -205,7 +205,7 @@ CPC 3.0 子类 81224 包括哲学、应用伦理学、宗教研究和神学。�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_discard`
 - 来源：`ghgp-product-standard-2011`

@@ -106,7 +106,7 @@ Field drive demand is attributable for trial traversals, including dry sensing t
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_energy`
 - Sources: `stone-florence-vri-2020`; `ghgp-product-standard-2011`
@@ -121,7 +121,7 @@ Conditional on a grid-fed pump serving experimental wet applications. Identify c
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_energy`
 - Sources: `stone-florence-vri-2020`; `ghgp-product-standard-2011`
@@ -136,7 +136,7 @@ Conditional on a grid supply serving the controller, logger or other field elect
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_energy`
 - Sources: `ghgp-product-standard-2011`
@@ -151,7 +151,7 @@ Count a separately supplied or allocated pivot-mounted infrared thermometer used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_equipment`
 - Sources: `stone-florence-vri-2020`; `oshaughnessy-isscada-beta-2018`
@@ -166,7 +166,7 @@ Count a discretely supplied or allocated probe used to determine soil water stat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_equipment`
 - Sources: `stone-florence-vri-2020`
@@ -181,7 +181,7 @@ Count the separately supplied or allocated logger collecting field readings and 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_equipment`
 - Sources: `stone-florence-vri-2020`
@@ -196,7 +196,7 @@ Use for the actual stand-alone fabricated mount supplied for testing. The invest
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_equipment`
 - Sources: `oshaughnessy-isscada-beta-2018`
@@ -211,7 +211,7 @@ Use when the control unit for actuating or coordinating irrigation zones is supp
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_equipment`
 - Sources: `usda-ars-florence-2017`; `stone-florence-vri-2020`
@@ -226,7 +226,7 @@ Record the load attributable to use of an actual dedicated or shared center pivo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_equipment`
 - Sources: `stone-florence-vri-2020`; `ghgp-product-standard-2011`
@@ -241,7 +241,7 @@ Use where a dedicated or shared pump is a separate attributable asset and its em
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_equipment`
 - Sources: `ghgp-product-standard-2011`
@@ -258,7 +258,7 @@ Conditional on documented self-abstraction from groundwater for wet tests. Match
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_water`
 - Sources: `ghgp-product-standard-2011`
@@ -279,7 +279,7 @@ Record office, computing and storage energy attributable to analysis and accepte
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_closeout_energy`
 - Sources: `ghgp-product-standard-2011`
@@ -298,7 +298,7 @@ Record only the accepted version tied to the authorized package, executed config
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance`
 - Sources: `usda-ars-florence-2017`; `stone-florence-vri-2020`; `flc-isscada-transfer-2020`
@@ -315,7 +315,7 @@ Use for a separately handled electronic field sensor only when campaign use caus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disposition`
 - Sources: `ghgp-product-standard-2011`
@@ -330,7 +330,7 @@ Use for the separately sorted steel mount stream actually discarded by the campa
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disposition`
 - Sources: `oshaughnessy-isscada-beta-2018`; `ghgp-product-standard-2011`

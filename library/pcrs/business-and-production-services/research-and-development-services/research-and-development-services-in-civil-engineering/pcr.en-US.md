@@ -107,7 +107,7 @@ Include attributable electricity for experiment design, analysis and handoff at 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_research_energy`
 - Sources: `eu-pef-2021`
@@ -130,7 +130,7 @@ The commissioning party accepts the complete result package identified in cp_acc
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance`
 - Sources: `fdot-fiu-joint-research-2021`
@@ -155,7 +155,7 @@ Include supplied experimental and control precast components at the documented s
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specimen_material`
 - Sources: `fdot-fiu-joint-research-2021`
@@ -170,7 +170,7 @@ Use for purchased conventional ready-mixed concrete cast into the laboratory spe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specimen_material`
 - Sources: `fdot-fiu-joint-research-2021`
@@ -185,7 +185,7 @@ Use only when the joint uses a purchased dry premix and document the supplied fo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specimen_material`
 - Sources: `fdot-fiu-joint-research-2021`
@@ -200,7 +200,7 @@ Use for separately supplied rebar consumed in specimen preparation. Steel alread
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specimen_material`
 - Sources: `fdot-fiu-joint-research-2021`
@@ -215,7 +215,7 @@ Use when metered supplied tap water is used in mixing, wet curing or cleanup. Co
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water`
 - Sources: `fdot-fiu-joint-research-2021`; `eu-pef-2021`
@@ -230,7 +230,7 @@ Include attributed local mixing, lifting and controlled curing electricity when 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_energy`
 - Sources: `eu-pef-2021`
@@ -245,7 +245,7 @@ Use for separately attributable inbound heavy truck transport absent from the li
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specimen_freight`
 - Sources: `eu-pef-2021`
@@ -278,7 +278,7 @@ Meter the test-frame electrical supply and attributable instrumentation and data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_energy`
 - Sources: `fdot-fiu-joint-research-2021`; `eu-pef-2021`
@@ -293,7 +293,7 @@ Count gauges consumed when fitted to trial or control specimens, including faile
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trial_material`
 - Sources: `fdot-fiu-joint-research-2021`
@@ -308,7 +308,7 @@ Use only where one specific test run delivered by an external laboratory is part
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_external_test`
 - Sources: `fdot-fiu-joint-research-2021`; `eu-pef-2021`
@@ -341,7 +341,7 @@ Use for attributable outbound heavy truck transport solely where the linked wast
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_freight`
 - Sources: `eu-pef-2021`
@@ -366,7 +366,7 @@ Use when broken reinforced concrete leaves as one documented mixed-material wast
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `eu-pef-2021`
@@ -381,7 +381,7 @@ Use for separately removed steel offcuts or reinforcing steel recovered from spe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `eu-pef-2021`
@@ -396,7 +396,7 @@ Use only when cleaning generates a segregated concrete-bearing wastewater stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
 - Sources: `eu-pef-2021`

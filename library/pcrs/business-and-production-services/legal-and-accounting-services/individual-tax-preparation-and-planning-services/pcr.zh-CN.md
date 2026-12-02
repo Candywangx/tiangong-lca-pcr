@@ -100,7 +100,7 @@ CPC 3.0 子类 82320 涵盖个人和非法人企业的纳税申报准备与筹�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity`
 - 来源：`ghgp-product-standard-2011`
@@ -115,7 +115,7 @@ CPC 3.0 子类 82320 涵盖个人和非法人企业的纳税申报准备与筹�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assets`
 - 来源：`ghgp-product-standard-2011`
@@ -130,7 +130,7 @@ CPC 3.0 子类 82320 涵盖个人和非法人企业的纳税申报准备与筹�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_hosting`
 - 来源：`ghgp-product-standard-2011`
@@ -145,7 +145,7 @@ CPC 3.0 子类 82320 涵盖个人和非法人企业的纳税申报准备与筹�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gateway`
 - 来源：`irs-pub1345-2026`、`intuit-efiling-status`、`ghgp-product-standard-2011`
@@ -160,7 +160,7 @@ CPC 3.0 子类 82320 涵盖个人和非法人企业的纳税申报准备与筹�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper_input`
 - 来源：`ghgp-product-standard-2011`
@@ -179,7 +179,7 @@ CPC 3.0 子类 82320 涵盖个人和非法人企业的纳税申报准备与筹�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_case`
 - 来源：`irs-pub1345-2026`、`intuit-efiling-status`
@@ -196,7 +196,7 @@ CPC 3.0 子类 82320 涵盖个人和非法人企业的纳税申报准备与筹�
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_paper_waste`
 - 来源：`ghgp-product-standard-2011`

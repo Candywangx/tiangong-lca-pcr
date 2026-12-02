@@ -106,7 +106,7 @@ Applies when a defined NAS formulation is received across the boundary, includin
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -121,7 +121,7 @@ Applies when the EEMPA formulation is received for physical tests. Identify the 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -136,7 +136,7 @@ Applies to a certified premix supplied as one product. Keep the supplier and com
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_gas`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -151,7 +151,7 @@ Applies to separately supplied CO₂ used for blending or testing inside the bou
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_gas`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -166,7 +166,7 @@ Applies to separately supplied nitrogen for blending or purge. Include attributa
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_gas`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -181,7 +181,7 @@ Applies to separately supplied deionized water used for solution preparation, ma
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_consumables`
 - Sources: `ghgp-product-standard-2011`
@@ -196,7 +196,7 @@ When glass vials are separately supplied, record attributable consumption by typ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_vials`
 - Sources: `ghgp-product-standard-2011`
@@ -211,7 +211,7 @@ Record the attributable delivered electricity for electric process heat and auxi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bench_power`
 - Sources: `ghgp-product-standard-2011`
@@ -226,7 +226,7 @@ Applies when a separate steam supply crosses the bench process boundary. Identif
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam`
 - Sources: `ghgp-product-standard-2011`
@@ -245,7 +245,7 @@ Applies when condensate from separately delivered steam actually crosses the ben
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam`
 - Sources: `ghgp-product-standard-2011`
@@ -260,7 +260,7 @@ Applies only when a distinct usable CO₂ output crosses to an identified receiv
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_fate`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -277,7 +277,7 @@ Applies if the depleted exhaust goes to a separately modeled treatment process. 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_fate`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -292,7 +292,7 @@ Applies when the separated gas is transferred for controlled treatment. Track sa
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_fate`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -307,7 +307,7 @@ Applies to NAS discarded in a separately identified waste lot. Identify composit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -322,7 +322,7 @@ Applies to EEMPA discarded in a separately identified waste lot. Record the actu
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -337,7 +337,7 @@ Applies to a separately collected aqueous rinse with process-solvent contaminati
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
 - Sources: `ghgp-product-standard-2011`
@@ -354,7 +354,7 @@ Use the unspecified-air identity when it matches the declared compartment and fo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_fate`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -369,7 +369,7 @@ Use the unspecified-air identity when it matches the declared compartment and bi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_fate`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -390,7 +390,7 @@ Record attributable electricity for actual workstation or compute jobs, includin
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_compute`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -405,7 +405,7 @@ Applies to purchased CPU-node computing when modeled as a provider service with 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_compute`
 - Sources: `rti-dynamic-solvent-2022`; `ghgp-product-standard-2011`
@@ -430,7 +430,7 @@ Record attributable electricity for evidence compilation, transfer and required 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_power`
 - Sources: `ghgp-product-standard-2011`
@@ -449,7 +449,7 @@ The output is the identified version of the paired bench and model package accep
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance`
 - Sources: `rti-dynamic-solvent-2022`; `oecd-frascati-2015`

@@ -105,7 +105,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：stevenson-scattered-2019; eu-pef-2021
@@ -120,7 +120,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_travel`
 - 来源：stevenson-scattered-2019; eu-pef-2021
@@ -135,7 +135,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_travel`
 - 来源：stevenson-scattered-2019; eu-pef-2021
@@ -150,7 +150,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_travel`
 - 来源：eu-pef-2021
@@ -165,7 +165,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_imaging`
 - 来源：stevenson-scattered-2019; eu-pef-2021
@@ -198,7 +198,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：stevenson-aoe-2017; eu-pef-2021
@@ -213,7 +213,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_compute`
 - 来源：eu-pef-2021
@@ -228,7 +228,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage`
 - 来源：eu-pef-2021
@@ -261,7 +261,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：eu-pef-2021
@@ -276,7 +276,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_transfer`
 - 来源：eu-pef-2021
@@ -291,7 +291,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper`
 - 来源：eu-pef-2021
@@ -314,7 +314,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance`
 - 来源：ukri-aoe-output; oxford-aoe-project; oecd-frascati-2015
@@ -349,7 +349,7 @@ CPC 3.0 81222 包含历史、考古、遗产、档案和博物馆研究与开发
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste`
 - 来源：eu-pef-2021

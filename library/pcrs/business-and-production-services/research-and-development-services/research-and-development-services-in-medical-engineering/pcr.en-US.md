@@ -107,7 +107,7 @@ Metered workshop electricity attributable to design, machining and assembly, inc
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_build_energy`
 - Sources: `ghgp-product-standard-2011`
@@ -122,7 +122,7 @@ Include a hydraulic ankle assembly when received as an external product or trans
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
 - Sources: `sbir-saf-phase-ii-award`; `ghgp-product-standard-2011`
@@ -137,7 +137,7 @@ Include when a separately supplied carbon-composite footplate is evidenced in th
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
 - Sources: `va-prosthetic-foot-transfer-2026`; `ghgp-product-standard-2011`
@@ -152,7 +152,7 @@ Include separately received or dispensed hydraulic fluid where the build records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fluid_input`
 - Sources: `sbir-saf-phase-ii-award`; `ghgp-product-standard-2011`
@@ -185,7 +185,7 @@ Include measured attributable bench energy for setup, conditioning, completed ru
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bench_energy`
 - Sources: `sbir-saf-phase-ii-award`; `ghgp-product-standard-2011`
@@ -200,7 +200,7 @@ Include the campaign share of an actual shared cyclic load frame only when asset
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bench_asset`
 - Sources: `sbir-saf-phase-ii-award`; `ghgp-product-standard-2011`
@@ -233,7 +233,7 @@ Include measured or supported electricity for additional research sessions and d
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_usability_energy`
 - Sources: `lloyd-saf-pilot-2024`; `dyreson-saf-pilot-2025`; `ghgp-product-standard-2011`
@@ -248,7 +248,7 @@ Include only actual incremental passenger-car journeys attributable to authorize
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_study_travel`
 - Sources: `lloyd-saf-pilot-2024`; `dyreson-saf-pilot-2025`; `ghgp-product-standard-2011`
@@ -281,7 +281,7 @@ Include electricity attributable to interpreting results, preparing the evidence
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_energy`
 - Sources: `ghgp-product-standard-2011`
@@ -304,7 +304,7 @@ The recipient accepts the documented evidence version under the research authori
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery`
 - Sources: `sbir-saf-phase-ii-award`; `oecd-frascati-2015`
@@ -319,7 +319,7 @@ Report a usable experimental assembly when custody actually passes outside the m
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prototype_disposition`
 - Sources: `va-prosthetic-foot-transfer-2026`; `ghgp-product-standard-2011`
@@ -336,7 +336,7 @@ Use this exchange only for an intact assembly actually routed to waste managemen
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prototype_disposition`
 - Sources: `ghgp-product-standard-2011`
@@ -351,7 +351,7 @@ Record a failed or retired footplate separately when it is actually removed and 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prototype_disposition`
 - Sources: `ghgp-product-standard-2011`
@@ -366,7 +366,7 @@ Include separately drained fluid actually handled as waste. Leave fluid in the a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prototype_disposition`
 - Sources: `ghgp-product-standard-2011`

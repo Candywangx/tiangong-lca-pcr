@@ -103,7 +103,7 @@ Record grid import at the actual lab boundary attributable to bench equipment an
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lab_electricity`
 - Sources: `ghgp-product-standard-2011`; `nist-si-energy`
@@ -118,7 +118,7 @@ Record the physical test inverter by serial number, model and control version. F
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_asset`
 - Sources: `cec-epc-14-079`; `ghgp-product-standard-2011`
@@ -133,7 +133,7 @@ Record the embodied share of a distinct laboratory grid simulator where used, wi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_asset`
 - Sources: `cec-epc-14-079`; `ghgp-product-standard-2011`
@@ -148,7 +148,7 @@ Record the embodied share of a distinct laboratory PV array simulator where used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_asset`
 - Sources: `cec-epc-14-079`; `ghgp-product-standard-2011`
@@ -171,7 +171,7 @@ Conditional on measured physical delivery beyond the foreground system. Do not n
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lab_electricity`
 - Sources: `ghgp-product-standard-2011`; `nist-si-energy`
@@ -196,7 +196,7 @@ Record attributable grid electricity for analysis, reporting and handoff. Keep a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_analysis_electricity`
 - Sources: `ghgp-product-standard-2011`; `nist-si-energy`
@@ -219,7 +219,7 @@ Verify one accepted version against the commissioning record. The evidence packa
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance`
 - Sources: `cec-epc-14-079`; `oecd-frascati-2015`
@@ -236,7 +236,7 @@ Conditional on actual campaign-caused discard. Identify the remaining assembly a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disposition`
 - Sources: `ghgp-product-standard-2011`
@@ -251,7 +251,7 @@ Conditional on an inverter control board actually removed, weighed and sent to t
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_disposition`
 - Sources: `ghgp-product-standard-2011`

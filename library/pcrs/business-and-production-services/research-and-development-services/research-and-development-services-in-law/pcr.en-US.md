@@ -104,7 +104,7 @@ Include attributable electricity for workstations and shared workspaces used to 
 - Value mode: Calculated from foreground (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_scoping_energy`
 - Sources: eu-pef-2021
@@ -125,7 +125,7 @@ Include attributable workstation and workspace electricity for searches, source 
 - Value mode: Calculated from foreground (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_analysis_energy`
 - Sources: eu-pef-2021
@@ -140,7 +140,7 @@ Include the delivered contribution of an outside expert to the study. Record in-
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_expert`
 - Sources: ep-private-law-study-2012; eu-pef-2021
@@ -155,7 +155,7 @@ Include actual attributable hosted legal-database access used in research where 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_database`
 - Sources: ep-private-law-study-2012; eu-pef-2021
@@ -170,7 +170,7 @@ Record actual, attributable rail trips for legal-source consultation or expert w
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rail`
 - Sources: eu-pef-2021
@@ -185,7 +185,7 @@ Record actual, attributable air travel where used for this commission. Record ro
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air`
 - Sources: eu-pef-2021
@@ -200,7 +200,7 @@ Include a separately supplied translation needed to interpret named source mater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_translation`
 - Sources: unsd-cpc3-2025; oecd-frascati-2015; eu-pef-2021
@@ -221,7 +221,7 @@ Include attributable electricity for citation and interpretation review, handlin
 - Value mode: Calculated from foreground (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_handoff_energy`
 - Sources: eu-pef-2021
@@ -236,7 +236,7 @@ Include separately attributable hosted storage used for review and transfer up t
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage`
 - Sources: eu-pef-2021
@@ -251,7 +251,7 @@ Include actual material paper use attributable to reviewing, revising or deliver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_print_paper`
 - Sources: eu-pef-2021
@@ -270,7 +270,7 @@ Count the agreed study report with traceable sources and comparisons after verif
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery`
 - Sources: ep-private-law-study-2012; ep-private-law-workshop-2014
@@ -287,7 +287,7 @@ Include attributable discarded paper from the study and link the actual treatmen
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_paper`
 - Sources: eu-pef-2021

@@ -108,7 +108,7 @@ Use the actual received epoxy prepreg batch when the experimental route recovers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fiber`
 - Sources: iacmi-project-620-2021
@@ -123,7 +123,7 @@ The documented prepreg recovery includes a liquid CO₂ step associated with rec
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fiber`
 - Sources: iacmi-project-620-2021
@@ -138,7 +138,7 @@ Track the sizing preparation as a separately supplied formulation where the stud
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fiber`
 - Sources: iacmi-project-620-2021
@@ -153,7 +153,7 @@ Fiber extraction, cutting and agglomeration require distinct attributable equipm
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fiber_power`
 - Sources: eu-pef-2021
@@ -172,7 +172,7 @@ The recovered sized agglomerate is the prepared batch transferred for experiment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fiber`
 - Sources: iacmi-project-620-2021
@@ -193,7 +193,7 @@ The sized experimental fiber provides the reinforcement phase of the molded expe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specimen`
 - Sources: iacmi-project-620-2021
@@ -208,7 +208,7 @@ Measure the actual as-charged thermoplastic matrix feed separately from any recy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specimen`
 - Sources: iacmi-project-620-2021
@@ -223,7 +223,7 @@ The physical virgin-loaded compound feeds the matched specimen line for the cont
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specimen`
 - Sources: iacmi-project-620-2021
@@ -238,7 +238,7 @@ Use the actual specimen preparation meter and reconcile any shared service acros
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_specimen_power`
 - Sources: iacmi-project-620-2021; eu-pef-2021
@@ -257,7 +257,7 @@ Trace project material and molding conditions through each group of experimental
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specimen`
 - Sources: iacmi-project-620-2021
@@ -272,7 +272,7 @@ An independently molded physical benchmark supports a method-matched comparison.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_specimen`
 - Sources: iacmi-project-620-2021
@@ -289,7 +289,7 @@ Capture the portion of the experimental material that leaves specimen preparatio
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_molding_disposition`
 - Sources: iacmi-project-620-2021; eu-pef-2021
@@ -310,7 +310,7 @@ Track the experimental material received at the specific testing site.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tests`
 - Sources: iacmi-project-620-2021
@@ -325,7 +325,7 @@ Identify the physical controls actually tested and their relationship to the exp
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tests`
 - Sources: iacmi-project-620-2021
@@ -340,7 +340,7 @@ Attribute electricity from actual mechanical testing, composition analyses and i
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_instrument_power`
 - Sources: iacmi-project-620-2021; eu-pef-2021
@@ -355,7 +355,7 @@ Include a material share of this specific capital asset at its compatible lifecy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_equipment`
 - Sources: iacmi-project-620-2021; eu-pef-2021
@@ -374,7 +374,7 @@ Follow the actual custody and material transfer of fragments after destructive e
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_disposition`
 - Sources: iacmi-project-620-2021; eu-pef-2021
@@ -395,7 +395,7 @@ Identify the actual dry-scrap-derived compound used in the scoped molding trial.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prototype`
 - Sources: iacmi-project-620-2021
@@ -410,7 +410,7 @@ Capture attributable power for actual equipment and mold operation at the resear
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prototype_power`
 - Sources: iacmi-project-620-2021; eu-pef-2021
@@ -429,7 +429,7 @@ Separate disposal from in-project regrind and retained evidence when a molded tr
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prototype_disposition`
 - Sources: iacmi-project-620-2021; eu-pef-2021
@@ -450,7 +450,7 @@ Include the separately attributable electricity for experimental design, results
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_handoff_power`
 - Sources: eu-pef-2021
@@ -469,7 +469,7 @@ One item comprises the versioned report, comparative results and traceability re
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance`
 - Sources: iacmi-project-620-2021; iacmi-project-results

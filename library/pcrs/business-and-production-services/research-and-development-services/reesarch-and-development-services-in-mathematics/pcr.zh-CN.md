@@ -104,7 +104,7 @@ Youcef Saad 于 1989 年 10 月撰写的 RIACS 技术报告 89.40（NASA-CR-1889
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程产出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_formulation_power`
 - 来源：eu-pef-2021
@@ -125,7 +125,7 @@ Youcef Saad 于 1989 年 10 月撰写的 RIACS 技术报告 89.40（NASA-CR-1889
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程产出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_trials_power`
 - 来源：eu-pef-2021
@@ -140,7 +140,7 @@ Youcef Saad 于 1989 年 10 月撰写的 RIACS 技术报告 89.40（NASA-CR-1889
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程产出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_workstation`
 - 来源：eu-pef-2021
@@ -155,7 +155,7 @@ Youcef Saad 于 1989 年 10 月撰写的 RIACS 技术报告 89.40（NASA-CR-1889
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程产出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hosted`
 - 来源：eu-pef-2021
@@ -176,7 +176,7 @@ Youcef Saad 于 1989 年 10 月撰写的 RIACS 技术报告 89.40（NASA-CR-1889
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程产出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_handoff_power`
 - 来源：eu-pef-2021
@@ -195,7 +195,7 @@ Youcef Saad 于 1989 年 10 月撰写的 RIACS 技术报告 89.40（NASA-CR-1889
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程产出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance`
 - 来源：oecd-frascati-2015; nasa-saad-projection-1989; nasa-saad-accession

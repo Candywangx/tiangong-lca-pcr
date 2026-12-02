@@ -100,7 +100,7 @@ Use delivered grid electricity at the provider site when it is used for the case
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity`
 - Sources: `ghgp-product-standard-2011`
@@ -115,7 +115,7 @@ Include the attributable share of the actual provider laptop's embodied inventor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assets`
 - Sources: `ghgp-product-standard-2011`
@@ -130,7 +130,7 @@ Use this row when the service actually consumes a separately traceable hosted vi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hosting`
 - Sources: `ghgp-product-standard-2011`
@@ -145,7 +145,7 @@ Use one product input for the contracted gateway transmission activity when an e
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gateway`
 - Sources: `irs-pub1345-2026`, `intuit-efiling-status`, `ghgp-product-standard-2011`
@@ -160,7 +160,7 @@ Use this row when the provider consumes uncoated copy paper for case handling or
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_input`
 - Sources: `ghgp-product-standard-2011`
@@ -179,7 +179,7 @@ Count the completed provider service after acceptance reconciliation, delivery a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_case`
 - Sources: `irs-pub1345-2026`, `intuit-efiling-status`
@@ -196,7 +196,7 @@ Use this waste row for case-attributable uncoated office copy paper sent for doc
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_waste`
 - Sources: `ghgp-product-standard-2011`

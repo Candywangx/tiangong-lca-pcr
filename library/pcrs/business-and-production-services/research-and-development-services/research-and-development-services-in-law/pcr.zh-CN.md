@@ -104,7 +104,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：按前景记录计算（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_scoping_energy`
 - 来源：eu-pef-2021
@@ -125,7 +125,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：按前景记录计算（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_analysis_energy`
 - 来源：eu-pef-2021
@@ -140,7 +140,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_expert`
 - 来源：ep-private-law-study-2012; eu-pef-2021
@@ -155,7 +155,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_database`
 - 来源：ep-private-law-study-2012; eu-pef-2021
@@ -170,7 +170,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rail`
 - 来源：eu-pef-2021
@@ -185,7 +185,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_air`
 - 来源：eu-pef-2021
@@ -200,7 +200,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_translation`
 - 来源：unsd-cpc3-2025; oecd-frascati-2015; eu-pef-2021
@@ -221,7 +221,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：按前景记录计算（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_handoff_energy`
 - 来源：eu-pef-2021
@@ -236,7 +236,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage`
 - 来源：eu-pef-2021
@@ -251,7 +251,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_print_paper`
 - 来源：eu-pef-2021
@@ -270,7 +270,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery`
 - 来源：ep-private-law-study-2012; ep-private-law-workshop-2014
@@ -287,7 +287,7 @@ CPC 3.0 81213 涵盖商法、环境与资源法、国际法与比较法、私法
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程输出（`process_output`）
+- 基准类型：按参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_paper`
 - 来源：eu-pef-2021

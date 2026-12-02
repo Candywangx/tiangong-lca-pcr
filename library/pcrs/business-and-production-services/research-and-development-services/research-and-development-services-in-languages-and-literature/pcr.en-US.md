@@ -105,7 +105,7 @@ Measure project-attributable electricity for source identity and rights review, 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intake_energy`
 - Sources: `ghgp-product-standard-2011`
@@ -138,7 +138,7 @@ Record performer-controlled loads for manual annotation and checking, scripted p
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annotation_energy`
 - Sources: `ucl-dcpse-design`, `ghgp-product-standard-2011`
@@ -153,7 +153,7 @@ Applies when a provider supplies a defined batch of human-annotated segments to 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_supplier_annotation`
 - Sources: `ghgp-product-standard-2011`
@@ -186,7 +186,7 @@ Record attributable electricity for release testing, generation of documentation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_energy`
 - Sources: `ucl-seu-annual-report-2006`, `ghgp-product-standard-2011`
@@ -201,7 +201,7 @@ Applies when an external supplier provides recorded discs specifically to fulfil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_media`
 - Sources: `ucl-seu-annual-report-2006`, `ghgp-product-standard-2011`
@@ -224,7 +224,7 @@ Use the immutable corpus release or its file manifest, its documentation, rights
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery`
 - Sources: `ucl-dcpse-design`, `ucl-seu-annual-report-2006`
