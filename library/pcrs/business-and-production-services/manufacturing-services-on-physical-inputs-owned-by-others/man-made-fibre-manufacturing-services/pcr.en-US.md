@@ -54,7 +54,7 @@ The kilogram of yarn quantifies the service. The conforming spool remains a phys
 | --- | --- | --- | --- | --- |
 | accepted_net_mass | Reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh the accepted spool with a calibrated scale and subtract measured core and any other packaging present at weighing. Record supplied-state finish, applicable conditioning or moisture and timing. Preserve the acceptance result, unique release event and actual tare. |
 | grade_test_basis | Yarn quality and denominator | Linear density and mass | dtex; kg | Retain original linear-density test units and measured values. Use the ordered linear density and filament count as identity and quality evidence. Compute the denominator from net spool weighing. |
-| electricity_basis | Metered electrical energy | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | kWh; MJ | Preserve raw meter kWh, interval and source. Convert using 1 kWh = 3.6 MJ only for a selected MJ flow, after resolving the meter perimeter and any shared assignment. |
+| electricity_basis | Metered electrical energy | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh; MJ | Preserve raw meter kWh, interval and source. Convert using 1 kWh = 3.6 MJ only for a verified native exchange that requires MJ, after resolving the meter perimeter and any shared assignment. |
 | component_balance_basis | Polymer and finish accounts | Mass | kg | Reconcile PP and any added formulation on declared as-weighed and component bases. Keep measured retained finish and water with supplied-state yarn. Report component masses from measured or documented composition when required and keep the whole formulation purchase counted once. |
 
 ## 5. System Boundary
@@ -153,6 +153,8 @@ Use where a paperboard core is supplied for the eligible winding. Record its mat
 ###### Supplied grid electricity (`grid_electricity`)
 
 Where applicable, identify actual grid supply and sum mutually exclusive measured or attributed line and support loads by provider. Enter electricity of another origin as a separate supported exchange.
+
+The property and unit below describe the metered quantity. Before coding the exchange, verify that the native flow matches the site's supply geography and voltage and check its actual property and unit. If the native flow exposes only Net calorific value, retain that native property and require a verified mapping from the metered Energy quantity before using the flow.
 
 - Selected flow: Grid electricity at the factory supply connection
 - Flow property / unit: Energy / kWh

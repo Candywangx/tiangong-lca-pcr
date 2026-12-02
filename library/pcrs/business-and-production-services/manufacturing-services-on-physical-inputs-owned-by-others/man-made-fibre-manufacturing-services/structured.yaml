@@ -98,9 +98,9 @@ measurement_rules:
     applies_to: "Metered electrical energy"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "kWh; MJ"
-    rule: "Preserve raw meter kWh, interval and source. Convert using 1 kWh = 3.6 MJ only for a selected MJ flow, after resolving the meter perimeter and any shared assignment."
+    rule: "Preserve raw meter kWh, interval and source. Convert using 1 kWh = 3.6 MJ only for a verified native exchange that requires MJ, after resolving the meter perimeter and any shared assignment."
   - id: component_balance_basis
     applies_to: "Polymer and finish accounts"
     required_property_ref:
@@ -201,7 +201,7 @@ process_inventory:
           name: "Grid electricity at the factory supply connection"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Where applicable, identify actual grid supply and sum mutually exclusive measured or attributed line and support loads by provider. Enter electricity of another origin as a separate supported exchange."
+          description: "Where applicable, identify actual grid supply and sum mutually exclusive measured or attributed line and support loads by provider. Enter electricity of another origin as a separate supported exchange. The property and unit below describe the metered quantity. Before coding the exchange, verify that the native flow matches the site's supply geography and voltage and check its actual property and unit. If the native flow exposes only Net calorific value, retain that native property and require a verified mapping from the metered Energy quantity before using the flow."
           amount:
             expression: "Net attributable grid electricity from disjoint meter periods and shared-support assignments"
             value_mode: "calculated_value"
@@ -541,18 +541,18 @@ data_sources:
     used_for: "Scale documented raw inventory data to the matched reference flow, preserving unit conversions. The service-specific denominator and all measured quantities are established at the actual site."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b11680e42ab77d7fc209ec82e6e03ae50279300bd8b2d0b070861508717bfe90"
+  source_sha256: "sha256:94159895f1dad070d1bd8f8b021cd7259289060d5dc7a60e5ba231fd8e8585ca"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7787"
+    - unit_id: "normative_7812"
       family: "system_boundary"
       span:
         start:
-          offset: 7787
+          offset: 7812
           line: 60
           column: 1
         end:
-          offset: 11697
+          offset: 11722
           line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer's identified non-waste fibre-grade PP pellets already polymerised and ready for spinning, received into factory custody under a qualifying paid order. |\n| starting_condition_role | Treat principal PP and released yarn as custody-linked materials, measured through the lot genealogy. Carry the principal resin's production burden once in the coupled owner model. |\n| product_classification_scope | Man-made fibre manufacturing service for one specified, flat, untwisted industrial high-tenacity PP continuous multifilament grade made directly from PP melt. |\n| recursive_input_rule | Record internally transferred melt, as-spun filaments and matched rework in lot and stock ledgers. Preserve customer-specific WIP and its burden genealogy. A purchased semi-finished yarn or mill-owned substitute calls for a different model. |\n| upstream_dataset_requirement | Couple to the owner's identified PP supply once. In the service inventory link processor-procured auxiliary, packaging and utility supplies and the evidenced treatment routes. For a customer-supplied auxiliary also identify the owner-side linkage. |\n| disclosure | Declare factory gate and acceptance authority, job and ownership correspondence, grade, period and stock reconciliation, utility perimeters, all external destinations, provider coverage and the link to the corresponding owner model. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| scope_custody | Eligible order and ownership | Match the service agreement, charged conversion line and receiving lot to the plant run, actual grade and first authorised release. Verify the customer's title to the principal feed and resulting yarn continuously. Split independently priced or independently metered excluded operations using actual records. Hold bundled activity for applicability review when no defensible division exists. | unsd-cpc-2025, gotawat-pp-jobwork, minifibers-melt-spun |\n| plant_gate | Covered activity | Include attributable receipt and storage to the extent used for the job, feed issue, extrusion, melt filtration, spinning, quenching, drawing, winding, any applied finish, integrated inspection and packing, startup and shutdown, in-scope rework, utilities and residual handling. End the service at first authorised acceptance and release at the factory. Link off-site treatment caused by the service on its actual route once. | gotawat-pp-jobwork, minifibers-melt-spun, lohia-pp-sdw |\n| electricity_perimeter | Machine and utility support | Reconcile metered line and support consumption against a meter-perimeter diagram. If a line meter already includes quench fans, pumps or compressors, count the included load there. Assign separately metered shared chilled water plant, quench air handling or compressed-air plant electricity only for the uncovered contribution. Treat in-house utility circulation as an internal transfer and meter purchased supplies and external make-up separately. | lohia-pp-sdw, ibu-pp-bcf |\n| destination_evidence | Disposition and emissions | Record a separate fate for unissued pellets, accepted customer yarn, rework stock, rejected yarn, purge, any process water transfers and each characterised direct emission. Contained material and direct release have distinct destinations. Require evidence for every waste, recycling or non-waste transfer and each directly emitted species or particle and its receiving compartment. | ibu-pp-bcf |\n| related_data_limit | Published comparison data | Use the IBU PP bulked continuous filament declaration to identify inventory topics such as energy, auxiliaries, waste, wastewater and packaging. Establish actual boundary, attribution, emission characterisation and all quantities independently for the owner-supplied flat yarn service. | ibu-pp-bcf |\n\n"
@@ -572,11 +572,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7787
+              offset: 7812
               line: 60
               column: 1
             end:
-              offset: 7808
+              offset: 7833
               line: 60
               column: 22
           text: "## 5. System Boundary"
@@ -592,16 +592,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20571"
+    - unit_id: "normative_20968"
       family: "allocation"
       span:
         start:
-          offset: 20571
-          line: 259
+          offset: 20968
+          line: 261
           column: 1
         end:
-          offset: 22646
-          line: 268
+          offset: 23043
+          line: 270
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| prefer_subdivision | Jobs and shared services | Assign directly metered loads, material, retained WIP and residuals to the causal job and stage. Use matched metered demand or justified load-weighted operating time for shared utilities. Include eligible startups, tests, stoppages and support time in the recorded perimeter. Reconcile assignment to measured totals across all jobs, with exclusions itemised. Escalate unsupported shared burdens for review. |  |\n| failures_and_rework | Cohort attribution | Retain the burdens of eligible failed attempts and rework that produce the accepted cohort, including zero-output intervals. Carry unfinished work and corresponding burdens forward by lot. Track stand-alone failed jobs with documented charge and disposition in a separate job account if no causal accepted cohort exists. Disclose their quantities and treatment in the reporting reconciliation, with neither an invented reference output nor omitted residuals. |  |\n| custody_no_allocation | Customer materials and fee | Trace all customer-owned transfers on the custody record. Attribute principal resin's prior supply burden once to the owner chain. Use the fee to demonstrate the service transaction. Use operational causation for attribution among jobs. An accepted yarn handoff creates no additional co-product competing with the service reference. | unsd-cpc-2025 |\n| recovered_stream_review | Residuals and actual co-products | Use actual material state and receiving evidence to distinguish retained rework, non-waste owner return, waste transfer and genuine marketable co-product. Link actual waste treatment once. If eligible activity produces a separate co-product, subdivide shared stages where measured. Document remaining causality and any allocation under a reviewed, explicitly declared method before use. Any separately modelled recycling scenario requires a stated system boundary and consistent treatment by both parties. | ibu-pp-bcf |\n\n"
       headings:
@@ -620,12 +620,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20571
-              line: 259
+              offset: 20968
+              line: 261
               column: 1
             end:
-              offset: 20611
-              line: 259
+              offset: 21008
+              line: 261
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -640,16 +640,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31011"
+    - unit_id: "normative_31408"
       family: "validation"
       span:
         start:
-          offset: 31011
-          line: 298
+          offset: 31408
+          line: 300
           column: 1
         end:
-          offset: 32816
-          line: 308
+          offset: 33213
+          line: 310
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_applicability | Dataset and order | Fail the eligibility check for missing title continuity or actual fee evidence, substituted ownership, incompatible feed or yarn, or first acceptance beyond the declared factory gate. If service charges, PP title or the gate cannot be isolated, disposition remains under review. | unsd-cpc-2025, unsd-cpc-35520, unsd-isic4-2030 |\n| validate_denominator | Reference and first acceptance | Reject a nonpositive or duplicate-containing Q, gross or nominal mass as Q, subtraction of unmatched tare, or any exchange normalized against invoice mass, metres, spool count, dispatch or another grade. The service reference and its property, unit group, unit and named output must agree. |  |\n| validate_mass_and_fates | Cohort inventory | Reconcile raw, WIP, accepted, rejected and transferred masses through the actual release and stock records. Hold unresolved differences beyond the stated uncertainty for review. Disallow inferred waste or emissions from closure differences, and require evidence to mark an expected exchange absent. |  |\n| validate_shared_load | Energy and support | Check parent-meter reconciliation, repeat counting and driver coverage. Hold material unmeasured or unjustified shared load attribution. Check that cooling make-up and any actual blowdown have separate evidence and relevant treatment is linked. |  |\n| validate_identity | Native exchange and completeness | Verify the native service product flow and its mass property link, and verify identity, compatible unit and destination for each coded exchange before encoding or reuse. Missing native identity or unresolved material quantity, fate or coverage requires explicit review. |  |\n\n"
       headings:
@@ -668,12 +668,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31011
-              line: 298
+              offset: 31408
+              line: 300
               column: 1
             end:
-              offset: 31033
-              line: 298
+              offset: 31430
+              line: 300
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -692,233 +692,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "scope_custody"
       identity_kind: "explicit"
-      unit_id: "normative_7787"
+      unit_id: "normative_7812"
       source_span:
         start:
-          offset: 9340
+          offset: 9365
           line: 75
           column: 1
         end:
-          offset: 9840
+          offset: 9865
           line: 75
           column: 501
     - pointer: "/system_boundary/rules/1"
       rule_id: "plant_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7787"
+      unit_id: "normative_7812"
       source_span:
         start:
-          offset: 9841
+          offset: 9866
           line: 76
           column: 1
         end:
-          offset: 10359
+          offset: 10384
           line: 76
           column: 519
     - pointer: "/system_boundary/rules/2"
       rule_id: "electricity_perimeter"
       identity_kind: "explicit"
-      unit_id: "normative_7787"
+      unit_id: "normative_7812"
       source_span:
         start:
-          offset: 10360
+          offset: 10385
           line: 77
           column: 1
         end:
-          offset: 10893
+          offset: 10918
           line: 77
           column: 534
     - pointer: "/system_boundary/rules/3"
       rule_id: "destination_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_7787"
+      unit_id: "normative_7812"
       source_span:
         start:
-          offset: 10894
+          offset: 10919
           line: 78
           column: 1
         end:
-          offset: 11343
+          offset: 11368
           line: 78
           column: 450
     - pointer: "/system_boundary/rules/4"
       rule_id: "related_data_limit"
       identity_kind: "explicit"
-      unit_id: "normative_7787"
+      unit_id: "normative_7812"
       source_span:
         start:
-          offset: 11344
+          offset: 11369
           line: 79
           column: 1
         end:
-          offset: 11695
+          offset: 11720
           line: 79
           column: 352
     - pointer: "/allocation_rules/0"
       rule_id: "prefer_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_20571"
+      unit_id: "normative_20968"
       source_span:
         start:
-          offset: 20684
-          line: 263
+          offset: 21081
+          line: 265
           column: 1
         end:
-          offset: 21145
-          line: 263
+          offset: 21542
+          line: 265
           column: 462
     - pointer: "/allocation_rules/1"
       rule_id: "failures_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_20571"
+      unit_id: "normative_20968"
       source_span:
         start:
-          offset: 21146
-          line: 264
+          offset: 21543
+          line: 266
           column: 1
         end:
-          offset: 21654
-          line: 264
+          offset: 22051
+          line: 266
           column: 509
     - pointer: "/allocation_rules/2"
       rule_id: "custody_no_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_20571"
+      unit_id: "normative_20968"
       source_span:
         start:
-          offset: 21655
-          line: 265
+          offset: 22052
+          line: 267
           column: 1
         end:
-          offset: 22060
-          line: 265
+          offset: 22457
+          line: 267
           column: 406
     - pointer: "/allocation_rules/3"
       rule_id: "recovered_stream_review"
       identity_kind: "explicit"
-      unit_id: "normative_20571"
+      unit_id: "normative_20968"
       source_span:
         start:
-          offset: 22061
-          line: 266
+          offset: 22458
+          line: 268
           column: 1
         end:
-          offset: 22644
-          line: 266
+          offset: 23041
+          line: 268
           column: 584
     - pointer: "/validation_rules/0"
       rule_id: "validate_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_31011"
+      unit_id: "normative_31408"
       source_span:
         start:
-          offset: 31106
-          line: 302
+          offset: 31503
+          line: 304
           column: 1
         end:
-          offset: 31482
-          line: 302
+          offset: 31879
+          line: 304
           column: 377
     - pointer: "/validation_rules/1"
       rule_id: "validate_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_31011"
+      unit_id: "normative_31408"
       source_span:
         start:
-          offset: 31483
-          line: 303
+          offset: 31880
+          line: 305
           column: 1
         end:
-          offset: 31835
-          line: 303
+          offset: 32232
+          line: 305
           column: 353
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_31011"
+      unit_id: "normative_31408"
       source_span:
         start:
-          offset: 31836
-          line: 304
+          offset: 32233
+          line: 306
           column: 1
         end:
-          offset: 32186
-          line: 304
+          offset: 32583
+          line: 306
           column: 351
     - pointer: "/validation_rules/3"
       rule_id: "validate_shared_load"
       identity_kind: "explicit"
-      unit_id: "normative_31011"
+      unit_id: "normative_31408"
       source_span:
         start:
-          offset: 32187
-          line: 305
+          offset: 32584
+          line: 307
           column: 1
         end:
-          offset: 32482
-          line: 305
+          offset: 32879
+          line: 307
           column: 296
     - pointer: "/validation_rules/4"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_31011"
+      unit_id: "normative_31408"
       source_span:
         start:
-          offset: 32483
-          line: 306
+          offset: 32880
+          line: 308
           column: 1
         end:
-          offset: 32814
-          line: 306
+          offset: 33211
+          line: 308
           column: 332
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7787"
+      unit_id: "normative_7812"
       source_span:
         start:
-          offset: 7787
+          offset: 7812
           line: 60
           column: 1
         end:
-          offset: 7808
+          offset: 7833
           line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7787"
+      unit_id: "normative_7812"
       source_span:
         start:
-          offset: 7836
+          offset: 7861
           line: 64
           column: 1
         end:
-          offset: 9267
+          offset: 9292
           line: 71
           column: 250
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20571"
+      unit_id: "normative_20968"
       source_span:
         start:
-          offset: 20571
-          line: 259
+          offset: 20968
+          line: 261
           column: 1
         end:
-          offset: 20611
-          line: 259
+          offset: 21008
+          line: 261
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31011"
+      unit_id: "normative_31408"
       source_span:
         start:
-          offset: 31011
-          line: 298
+          offset: 31408
+          line: 300
           column: 1
         end:
-          offset: 31033
-          line: 298
+          offset: 31430
+          line: 300
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -927,5 +927,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b11680e42ab77d7fc209ec82e6e03ae50279300bd8b2d0b070861508717bfe90"
-  generated_content_sha256: "sha256:5d1a3389083c797f3dfc6622827bed803cac16de28b921e7cdadda6a6f973214"
+    sha256: "sha256:94159895f1dad070d1bd8f8b021cd7259289060d5dc7a60e5ba231fd8e8585ca"
+  generated_content_sha256: "sha256:28a5dea586794cf3fc5e3f779b26b8a94ff823b7ccf55437052339fc311d9c85"
