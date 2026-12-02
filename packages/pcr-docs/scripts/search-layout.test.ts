@@ -147,3 +147,23 @@ test('async planning retains the v13 fallback when earlier transports exceed the
     Buffer.from(layout.files[0]!.payload), hash, decodeBrotliSearchPack);
   assert.deepEqual(restored.map(value => JSON.stringify(value)), wires);
 });
+
+test('async planning selects v14 only after legacy budgets fail and binds normalized wires', async () => {
+  const {normalizeSearchWire} = await import('../lib/search-sorted.ts');
+  const {encodeSearchEntries} = await import('../lib/search-wire.ts');
+  const input = JSON.stringify({...encodeSearchEntries({'1.reg':[0,1], '1.map':[['water',[[0,1]]],['allocation',[[1,0]]]]},4),records:[{id:'0'},{id:'1'}]});
+  const overBudget = 4_000_001;
+  const layout = await planSearchPacksAsync([input], commit, language, {
+    async planVersion(wires, source, locale, version) {
+      return {...planVersion(wires, source, locale, version)!, gzipBytes:overBudget};
+    },
+    async encodeBrotli(payload, version, context, compact, disjoint, sorted) {
+      const result = transport(encodeBrotliSearchPack(payload, version, context, compact, disjoint, sorted));
+      return sorted ? result : {...result,gzipBytes:overBudget};
+    },
+  });
+  assert.equal(layout.manifest.schemaVersion,14);
+  const manifest=readSearchManifest(layout.manifest,language),file=layout.files[0]!;
+  const restored=await unpackSearchFile(manifest,file.descriptor,Buffer.from(file.payload),hash,decodeBrotliSearchPack);
+  assert.deepEqual(restored.map(value=>JSON.stringify(value)),[normalizeSearchWire(input)]);
+});
