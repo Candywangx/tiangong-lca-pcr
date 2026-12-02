@@ -52,7 +52,7 @@ Exclude vehicle sales, commercial buses and trucks, body-only work (including bo
 | --- | --- | --- | --- | --- |
 | accepted_count | assembly_service | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | item | Count each uniquely identified minivan once at its first accepted handback with matching title and a separately settled assembly fee. Reinspection, repeat custody transfers and payment postings add no items. |
 | physical_mass | Consigned arrivals and physical handback | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net measured physical mass by matched verified scale records with tare and removable shipping fixtures excluded. Record the as-received and handback fluid state, including fuel remaining at handback. Keep measured mass independent of the count of paid services. |
-| electrical_energy | Electricity | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | kWh, MJ | Preserve meter kWh for reconciliation and convert once for an MJ flow using 1 kWh = 3.6 MJ. Match the facility supply interface and metering perimeter. |
+| electrical_energy | Electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh, MJ | Preserve meter kWh for reconciliation and convert once for an MJ flow using 1 kWh = 3.6 MJ. Match the facility supply interface and metering perimeter. |
 | fuel_mass | Factory gasoline or diesel | Mass | kg | Keep purchased or issued fuel, fuel consumed inside the gate, fuel drained or returned and fuel retained in the released vehicle separately reconciled by fuel type. If the record is volumetric, use measured or documented lot density at the recorded conditions and retain the conversion evidence. |
 
 ## 5. System Boundary
@@ -152,10 +152,10 @@ Record a consigned prepared transmission only when it is physically received sep
 
 ###### Attributed medium-voltage grid electricity (`mv_electricity_in`)
 
-Use this flow only for a verified compatible medium-voltage supply interface. Attribute final-line readings to that actual supply and reconcile the metering perimeter, including any in-boundary distribution loss once. Use separate matching flows for other supply types.
+Use this flow only for a verified compatible medium-voltage supply interface. Attribute final-line readings to that actual supply and reconcile the metering perimeter, including any in-boundary distribution loss once. Use separate matching flows for other supply types. The selected flow records delivered electricity in MJ using its native reference property Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` (slot 0). For a concrete dataset, use 1 native MJ per 1 MJ of attributed metered electrical energy only after verifying that the target exchange or adapter preserves the delivered-MJ amount at the same supply interface and retains the native property. Document that mapping or leave the native exchange link unresolved.
 
 - Selected flow: Electricity, alternating current (medium voltage, 1-35 kV grid supply) `c07611c7-3863-50ed-9836-29e12103149a`
-- Flow property / unit: Energy / MJ
+- Flow property / unit: Net calorific value / MJ
 - Amount rule: Verified attributed electricity converted once from kWh to MJ, divided by N.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
