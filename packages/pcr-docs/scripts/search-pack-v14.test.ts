@@ -30,7 +30,7 @@ function fixture(wires=[wire()]) {
  const manifest:SearchManifestV14={schemaVersion:14,sourceCommit:source,language,logicalShardCount:wires.length,files:[file]};
  return {wires,inner,bytes,file,manifest};
 }
-async function read(f:ReturnType<typeof fixture>,bytes=f.bytes) {
+async function read(f:ReturnType<typeof fixture>,bytes:Uint8Array=f.bytes) {
  return (await unpackSearchFile(f.manifest,{...f.file,bytes:bytes.length,sha256:hash(bytes)},bytes,hash,decodeBrotliSearchPack)).map(v=>JSON.stringify(v));
 }
 interface Coded {dictionary:[string,string[]];numericColumns:unknown[][];shards:{entries:Record<string,unknown>;columnarMaps:string[]}[]}
