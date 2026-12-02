@@ -13,7 +13,7 @@ sync_with: pcr.en-US.md
 
 联合国统计司注释将减少、消除或转化危险废物的处理纳入该子类，处理可能产生可处置残余物或可回收物。本规则路线属于其中较窄的一种情形。另行分类的收集、暂存、集并、转运、最终处置和场地修复均在本服务之外。本范围也排除以回收为目的的处理、其他危险废物处理、生物处理，以及所有生物源、感染性和放射性废物流（`unsd-cpc-30-notes`）。
 
-美国 EPA 于 2025 年 12 月公布的通知描述了 Grassy Mountain 设施既有的商业处理服务，以及相互区分的验证与填埋阶段。该通知是对一项申请提出的拟议决定。EPA 于 2026 年 6 月另行发布了附条件、仅适用于该场址的最终批准。该案卷仅说明观察到的阶段区分，建模的资格及放行依据须来自实际场址当时有效的许可及工单记录。Clean Harbors 2025 财年年度报告区分了商业废物服务收费及在处理完成或最终处置时确认收入的情形，未提供本规则所涉等级的单独处理发票或可归属清单。本规则不规定废物代码、作业许可、配方、运行条件或合格判据（`epa-grassy-proposal-2025`、`epa-grassy-final-2026`、`clean-harbors-fy2025`）。
+美国 EPA 于 2025 年 12 月公布了对一项无迁移豁免申请的拟议决定，其中描述了 Grassy Mountain 设施既有的商业处理服务，并区分了验证与填埋阶段。EPA 于 2026 年 6 月 23 日公布最终决定，附条件批准 Clean Harbors 的豁免申请，允许其在 Grassy Mountain 设施按《资源保护与回收法》C 分章获许可的第 8 号填埋单元内临时堆放四组指定的已处理危险废物，等待核实是否符合土地处置限制。该最终决定在本规则中仅用于区分该场址的临时堆放及核验与最终填埋处置。建模工单的资格和放行依据须来自适用的场址许可及实际工单记录。Clean Harbors 2025 财年年度报告区分了商业废物服务收费及在处理完成或最终处置时确认收入的情形，未提供本规则所涉等级的单独处理发票或可归属清单。本规则不规定废物代码、作业许可、配方、运行条件或合格判据（`epa-grassy-proposal-2025`、`epa-grassy-final-2026`、`clean-harbors-fy2025`）。
 
 ## 2. 产品类别识别
 
@@ -71,8 +71,8 @@ sync_with: pcr.en-US.md
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| `verify_distinct_service` | 处理范围 | 要求有记录且可归属的付费处理交付事项，并有建模场址为所接收等级实际完成处理的证据。资格由该场址当时适用的许可、废物判定及范围记录确定。区分打包付费服务的各阶段，仅将观察到的处理活动资源归属本服务。 | unsd-cpc-30-notes, epa-grassy-proposal-2025, epa-grassy-final-2026, clean-harbors-fy2025 |
-| `first_release_cutoff` | 处理终点 | 以已识别的固体残余物首次签字合格放行、进入独立处置阶段为终点。用阶段交接或内部转移记录核实终点，并明确经授权的接收方或处置阶段。纳入至此时可归属处理的验证、重复活动、控制和待判资源。排除独立储存、收集运输、填埋放置、处置与后续管理、修复及回收。 | unsd-cpc-30-notes, epa-grassy-proposal-2025 |
+| `verify_distinct_service` | 处理范围 | 要求有记录且可归属的付费处理交付事项，并有建模场址为所接收等级实际完成处理的证据。资格由该场址当时适用的许可、废物判定及范围记录确定。区分打包付费服务的各阶段，仅将观察到的处理活动资源归属本服务。 | unsd-cpc-30-notes, epa-grassy-proposal-2025, clean-harbors-fy2025 |
+| `first_release_cutoff` | 处理终点 | 以已识别的固体残余物首次签字合格放行、进入独立处置阶段为终点。用阶段交接或内部转移记录核实终点，并明确经授权的接收方或处置阶段。纳入至此时可归属处理的验证、重复活动、控制和待判资源。排除独立储存、收集运输、填埋放置、处置与后续管理、修复及回收。 | unsd-cpc-30-notes, epa-grassy-proposal-2025, epa-grassy-final-2026 |
 | `track_unreleased_partitions` | 异常与闭合 | 接收前拒收的进料在已接收批组之外记录。追踪已接收分量的重复活动、未决待判、未合格去向及首次合格放行。每个已接收分量均有有据可查的去向后才闭合批组，包括经另行核实的不合格处置去向。另行保留未闭合批组，闭合批组包含所有可归属尝试的资源。 | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |
 | `separate_waste_transfers` | 残余物和环境去向 | 按各废物流、首个接收方或内部责任阶段、已确认的占有及实测质量状态记录实体废物过界。只有观察到且可归属的环境排放才作为基本交换。计划或预订接收方不能证实已发生的后续处置。 | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |
 
@@ -268,6 +268,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | unsd-cpc-30-notes | official_guidance | [联合国统计司《CPC 3.0 解释性说明》，第 513–516 页](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=515) | 第 515 页规定危险废物处理概念、可能产生的残余物以及独立的处置子类。相邻条目区分收集、预备、储存和其他废物服务。 |
 | epa-grassy-proposal-2025 | official_guidance | [美国 EPA 关于 Grassy Mountain 的已公布提案，90 FR 61356，第 61358–61359 页](https://www.govinfo.gov/content/pkg/FR-2025-12-31/pdf/2025-24134.pdf#page=3) | 说明既有处理、验证、重复处理与独立填埋处置。该通知的内容为一项申请的拟议决定。 |
-| epa-grassy-final-2026 | official_guidance | [美国 EPA 关于 Grassy Mountain 的最终批准，91 FR 37319](https://www.govinfo.gov/content/pkg/FR-2026-06-23/pdf/2026-12544.pdf) | 标明后续附条件、限于特定场址的决定，并与 2025 年提案区分。资格及建模数量须来自对应实际工单的证据。 |
+| epa-grassy-final-2026 | official_guidance | [美国 EPA 对 Grassy Mountain 无迁移豁免申请的最终决定，2026 年 6 月 23 日，91 FR 37319](https://www.govinfo.gov/content/pkg/FR-2026-06-23/pdf/2026-12544.pdf) | 记录附条件豁免的范围：已处理危险废物在最终填埋处置前，可在已获许可的第 8 号填埋单元临时堆放，等待核实是否符合土地处置限制。建模工单须有对应的许可、放行及清单证据。 |
 | clean-harbors-fy2025 | literature | [Clean Harbors 公司 2025 财年 10-K 年度报告，附注 3 技术服务](https://www.sec.gov/Archives/edgar/data/822818/000082281826000009/clh-20251231.htm) | 公开历史披露表明商业废物服务收费及所用采购订单或协议，并区分在完成、处置或转交第三方时确认收入。建模工单自身须证明付费处理归属。 |
 | jrc-ilcd-inventory-2010 | handbook | [欧盟委员会联合研究中心《ILCD 手册：生命周期评价通用指南详解》，2010 年](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157) | 生命周期清单的边界、采集、质量和物理归属原则。 |
