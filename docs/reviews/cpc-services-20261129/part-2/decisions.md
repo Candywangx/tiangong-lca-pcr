@@ -10,11 +10,11 @@ language: zh-CN
 
 # CPC 88 原身份映射审阅
 
-本记录汇集 122 项逐项归类决定。对应版本的四个 PCR 文件与作者提交的 SHA-256 一致。方法和翻译状态以 manifest 为准。
+本记录保留原 122 项逐项归类决定的历史理由。当前为 121 项接受、88909 待裁定；修订后的四文件以 final-verification.json 为准，原哈希保留。见 [本次修订](content-amendments.md) 和 [原生属性记录勘误](native-property-errata.json)。方法和翻译状态以 manifest 为准。
 
 [逐项审阅与作者快照校验值](decisions.json)
 
-[历史追溯、213/210 数量口径及最终文件校验](README.md)。内部分类接受不等于上游维护者或科学批准。
+[历史追溯、213/209 当前数量口径及最终文件校验](README.md)。内部分类接受不等于上游维护者或科学批准。
 
 ## CPC 88110
 
@@ -985,6 +985,8 @@ One environmental service per newly complete same-configuration single-arch hybr
 Direct historic commercially offered completed service supports mapping but no exact job release, independent title proof or factory quantities have been asserted. Native exchange identity, scientific review, independent translation review and study eligibility remain pending.
 
 ## CPC 88909
+
+**以下为已撤回的历史接受理由。** 当前状态 manual_review，正式 mapping 无此边；[撤回决定](../../../adr/2026-12-01-cpc-services-part-2-accepted-mappings.md#cpc-88909)及[当前修订](content-amendments.md#cpc-88909)取代原分类结论。
 
 映射关系为 `narrower`。 Frozen UNSD CPC 3.0 notes PDF pp.473 and 485 apply fee and customer ownership of both principal input and manufactured output to the residual service 88909. CPC 3.0 goods 38922 distinguish a new separately finished umbrella-specific part from the 38921 complete parasol. UNSD CPC 2.1 crosswalks bind both 38922 and 88909 to ISIC4 3290 as contextual continuity. I inspected actual Treasure Garden catalogue source, retained as controller/sources/treasure-garden-ex2021.pdf with SHA-256 53d9f1e7996ceeeaebedb8ddb0b9c87727cc4ccbb97aca4f94b5d0b177afefa6. Exact PDF p.84, printed p.81, pairs independently orderable C809 canopy-only parts for UCP409 with a C/COMO owner-material price separate from frame prices. PDF p.141, printed p.138, provides purchase-order-matched owner material, acceptance and unused fabric return. https://imgdataserver.com/site/docs/EX/EX2021.pdf#page=84 . I independently checked Plia FAQ and the complete-parasol offer. Those corroborate detached cover and owner material options but a bundled new parasol sale does not establish any eligible fee. A separately finished, accepted new parasol part from purchaser-owned principal material is a narrower case, not generic manufactured textile, a restored/restitched old canopy, a separate attachment or installation, or full parasol production.
 

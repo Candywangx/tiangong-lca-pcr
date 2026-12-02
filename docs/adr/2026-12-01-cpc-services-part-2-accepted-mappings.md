@@ -6,12 +6,12 @@ status: accepted
 authoritative: true
 owner: tiangong-lca-pcr
 language: zh-CN
-lastReviewedAt: 2026-12-01
+lastReviewedAt: 2026-12-02
 ---
 
 # CPC 服务原身份映射接受决定
 
-本决定正式记录本批 122 项原 PCR 的分类映射接受结果。决定人为 codex-cpc-services-controller，依据仓库所有者在本任务中的直接调度、独立验收及接受有证据支持的 narrower 映射授权。逐项接受时间保留于正式 mapping。
+本决定正式记录本批当前 121 项原 PCR 的分类映射接受结果（原接受 122 项中的 88909 于 2026-12-02 撤回）。决定人为 codex-cpc-services-controller，依据仓库所有者在本任务中的直接调度、独立验收及接受有证据支持的 narrower 映射授权。逐项接受时间保留于正式 mapping。
 
 原 PCR ID、语义目录与逐项审阅的四文件 SHA-256 绑定。候选方法、翻译、未解决原生流身份、科学审批及正式发布分别以对应记录为准。维护者和专家审查继续保留为独立步骤。
 
@@ -186,6 +186,8 @@ lastReviewedAt: 2026-12-01
 [逐项分类依据与方法审阅](../reviews/cpc-services-20261129/part-2/decisions.md#cpc-88221)。
 
 ## CPC 88222
+
+2026-12-02 范围收紧：掌面与背面均为保留毛被的天然毛皮；排除另配皮革掌面、补强及材质不明组合。款式证据和订单适用性分开核验，见本批修订记录。
 
 接受 CPC 3.0 88222 到 `pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.fur-apparel-manufacturing-services` 的 `narrower` 映射。适用范围遵循该 PCR 当前双语方法中的产品、路线、状态和交付边界。
 
@@ -745,6 +747,8 @@ lastReviewedAt: 2026-12-01
 
 ## CPC 88909
 
-接受 CPC 3.0 88909 到 `pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.other-manufacturing-services-n-e-c` 的 `narrower` 映射。适用范围遵循该 PCR 当前双语方法中的产品、路线、状态和交付边界。
+**2026-12-02 撤回原 narrower 接受决定，状态为 manual_review。** 原 PCR ID 和候选方法保留，正式 mapping 删除该正向边，不自动映射至 88215，也不创建替代身份。WCO HS 第 66 章注 2 排除分体纺织部件和伞面，原 CPC 2.1 38922/HS 66.03 对照及 ISIC 3290 关联不足以支持本方法的 88909 服务归属。
 
-[逐项分类依据与方法审阅](../reviews/cpc-services-20261129/part-2/decisions.md#cpc-88909)。
+恢复条件：取得能直接区分 88909 与 88215 的权威 CPC 3.0 服务分类依据，核实实际订单的客户来料权属、加工范围和分体交付条件，再独立审阅。商品税则裁定不能直接代替服务分类决定。
+
+[原决定与修订记录](../reviews/cpc-services-20261129/part-2/decisions.md#cpc-88909)；[当前四文件审阅](../reviews/cpc-services-20261129/part-2/content-amendments.md#cpc-88909)。当前派生 coverage 对无正向边显示 unmapped；manual_review 依据保留在本决定、manifest 和修订清单中，不手改派生索引。
