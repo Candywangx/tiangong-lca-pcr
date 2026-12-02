@@ -86,9 +86,9 @@ measurement_rules:
     applies_to: "grid_electricity_in"
     required_property_ref:
       name: "Energy"
-      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
     required_unit: "kWh, MJ"
-    rule: "Keep recorded interval electricity and the site supply identity. Where the dataset requires MJ, convert kWh at 3.6 MJ per kWh once and retain original readings."
+    rule: "Record metered electrical energy by interval and retain the site supply identity and original readings. Where the dataset requires MJ, convert once at 1 kWh = 3.6 MJ. Before binding a native exchange, verify that the selected flow’s declared property, supported unit and amount basis can represent the metered quantity. Preserve the verified native property identity in the exchange."
   - id: exchange_basis
     applies_to: "All inventory rows"
     required_property_ref:
@@ -598,18 +598,18 @@ data_sources:
     used_for: "General boundary, subdivision, representative primary data, allocation and uncertainty principles adapted to this service."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1edbfb1b94064443ea5e2871b79d0026f8b93f382f646e7a431a6c30615d5cca"
+  source_sha256: "sha256:042377aae49f8333bc3fd8f9b591d65ddbc5984a8189721503ac7e62c464c782"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7936"
+    - unit_id: "normative_8159"
       family: "system_boundary"
       span:
         start:
-          offset: 7936
+          offset: 8159
           line: 61
           column: 1
         end:
-          offset: 11089
+          offset: 11312
           line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Order-matched separate new, preformed hinge cups and arms, with other customer-owned joining parts received at the assembly site in their specified material and surface state. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower fee-based manufacturing service for new non-locking furniture and cabinet hinges with customer-owned inputs and finished physical output. |\n| recursive_input_rule | Keep issue, bench transfers, internal rework, cross-period WIP and reissues in the job custody ledger. Trace any transfer to a recipient job with its associated burden once. Finished hinge return is a custody movement distinct from the service output. |\n| upstream_dataset_requirement | Keep customer-owned hinge part production, including stamping and surface treatment, upstream in the linked physical hinge model. Include the operator's actual consumed supplies, utility supply and assigned treatment once in the service model. Link the service and customer component burdens to the physical hinge model with the same custody quantities, including losses allocated to that model, and exclude duplicate material production or treatment links. |\n| disclosure | Disclose the start condition, order and title evidence, workshop, configuration and surface state, acceptance period, pre-acceptance rework, shared utility attribution, packing, stock and WIP balances, custody and waste destinations, uncovered measurements and uncertainty. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_title_intake | hinge_assembly | Match an assembly-only fee line and evidence of continuous customer title to warehouse issue, provider receipt and return, using the agreed bill of materials, input state and part lots. If title transfers or eligible work and fee cannot be isolated, the order is outside this method. Include attributable receiving, sorting and staging at provider intake. | unsd-cpc3-2025, xinghui-prospectus-2015 |\n| b_assembly_return | hinge_assembly_service | Include on-site joining, inspection, packing for return and corrective work up to accepted physical handback at the contract-defined gate. For a gate at the customer's receiving dock, require signed actual custody and acceptance records and keep any separately contracted transport outside the service inventory. Include attributable assembly-site handling. If transport to the return gate is bundled, separate its activity and burdens in a linked logistics process and verify the distinct assembly fee. Keep dispatch, held and conditionally received quantities open until accepted. | xinghui-prospectus-2015, blum-clip-top |\n| b_residuals | hinge_assembly | Track accepted hinges, unused parts, rejected assemblies, segregated customer-owned scrap, operator waste and packaging separately. Retain provenance to a documented return, storage balance or assigned treatment route. Record any discharge as its actual flow and receiving compartment using site evidence. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
@@ -629,11 +629,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7936
+              offset: 8159
               line: 61
               column: 1
             end:
-              offset: 7957
+              offset: 8180
               line: 61
               column: 22
           text: "## 5. System Boundary"
@@ -649,15 +649,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22791"
+    - unit_id: "normative_23014"
       family: "allocation"
       span:
         start:
-          offset: 22791
+          offset: 23014
           line: 311
           column: 1
         end:
-          offset: 24478
+          offset: 24701
           line: 319
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_shared_utility | Site resources | Use job-specific readings first. Subdivide common meters where feasible, then attribute only the remainder using measured causal demand by equipment state and matching job intervals, including attributable setup, inspection, waiting and rework. Reconcile direct, shared, unrelated and unresolved amounts to the same measured supply. For a material unresolved share, retain it separately and disclose supported sensitivity cases. | ghg-protocol-product-2011 |\n| a_custody | Service, owner returns and waste | Assign conversion burdens to the service. Keep the completed hinge and usable returns as custody transfers with no additional co-product allocation, and record actual responsibility for treatment once. Record scrap as discarded or recovered according to evidenced fate. Apply no default credit for recycled or returned material. If an independently saleable co-output is documented, test subdivision first and justify any allocation separately. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| a_rework | Losses and acceptance cohort | Link all corrections, repeat inspections and consumed resources to their causal originating order or trace them with the material to a recipient order once. Keep unaccepted open items and their attributable burdens with WIP. Assign irrecoverable failures to directly identified jobs or a declared homogeneous service loss pool with supported causal attribution and report any unreconciled amounts. Exclude unrelated jobs from the cohort and record their shares. | ghg-protocol-product-2011 |\n\n"
@@ -677,11 +677,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22791
+              offset: 23014
               line: 311
               column: 1
             end:
-              offset: 22831
+              offset: 23054
               line: 311
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -697,15 +697,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34065"
+    - unit_id: "normative_34288"
       family: "validation"
       span:
         start:
-          offset: 34065
+          offset: 34288
           line: 349
           column: 1
         end:
-          offset: 35932
+          offset: 36155
           line: 358
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_gate | hinge_assembly_service | Require a documented agreed eligible hinge configuration, separate charge and fee evidence, new preformed customer-owned inputs and continuous title to the completed hinge, and a signed first accepted physical return. Hold units with unresolved evidence out of Q and distinguish them from failed units. | unsd-cpc3-2025, unsd-isic4-2593, xinghui-prospectus-2015 |\n| v_reference_basis | Inventory and reference amount | Require 1 item at the service reference row and consistent matched Q across non-reference exchanges. Check positive Q for a normalized result and reconcile accepted counts against first receipts, package conversions, repeats, holds and fee records. Demand separate physical mass and exact native flow compatibility before interoperable delivery. | xinghui-prospectus-2015, ghg-protocol-product-2011 |\n| v_mass_rework | Custody, yields and residuals | Check that net mass, tare, material state, WIP periods and matched stock and output schedules reconcile. Examine discrepancies against documented weighing uncertainty and investigate unexplained differences. Trace pre-acceptance corrections and failed, returned and scrapped units to a mutually exclusive status and verify assigned treatment. | xinghui-prospectus-2015, ghg-protocol-product-2011 |\n| v_resource_boundary | Site assignment | Check source-specific input and meter coverage and reconcile utility attribution to measured totals. Require concrete and evidenced supply and residual identities and reject double counting with upstream stamping, plating, parts and downstream fitting. Disclose gaps and withhold comparability claims for materially incomplete data. | unsd-cpc3-2025, xinghui-prospectus-2015, blum-clip-top, ghg-protocol-product-2011 |\n\n"
@@ -725,11 +725,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34065
+              offset: 34288
               line: 349
               column: 1
             end:
-              offset: 34087
+              offset: 34310
               line: 349
               column: 23
           text: "## 9. Validation Rules"
@@ -749,180 +749,180 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_title_intake"
       identity_kind: "explicit"
-      unit_id: "normative_7936"
+      unit_id: "normative_8159"
       source_span:
         start:
-          offset: 9594
+          offset: 9817
           line: 76
           column: 1
         end:
-          offset: 10029
+          offset: 10252
           line: 76
           column: 436
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_assembly_return"
       identity_kind: "explicit"
-      unit_id: "normative_7936"
+      unit_id: "normative_8159"
       source_span:
         start:
-          offset: 10030
+          offset: 10253
           line: 77
           column: 1
         end:
-          offset: 10702
+          offset: 10925
           line: 77
           column: 673
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_7936"
+      unit_id: "normative_8159"
       source_span:
         start:
-          offset: 10703
+          offset: 10926
           line: 78
           column: 1
         end:
-          offset: 11087
+          offset: 11310
           line: 78
           column: 385
     - pointer: "/allocation_rules/0"
       rule_id: "a_shared_utility"
       identity_kind: "explicit"
-      unit_id: "normative_22791"
+      unit_id: "normative_23014"
       source_span:
         start:
-          offset: 22904
+          offset: 23127
           line: 315
           column: 1
         end:
-          offset: 23400
+          offset: 23623
           line: 315
           column: 497
     - pointer: "/allocation_rules/1"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_22791"
+      unit_id: "normative_23014"
       source_span:
         start:
-          offset: 23401
+          offset: 23624
           line: 316
           column: 1
         end:
-          offset: 23940
+          offset: 24163
           line: 316
           column: 540
     - pointer: "/allocation_rules/2"
       rule_id: "a_rework"
       identity_kind: "explicit"
-      unit_id: "normative_22791"
+      unit_id: "normative_23014"
       source_span:
         start:
-          offset: 23941
+          offset: 24164
           line: 317
           column: 1
         end:
-          offset: 24476
+          offset: 24699
           line: 317
           column: 536
     - pointer: "/validation_rules/0"
       rule_id: "v_scope_gate"
       identity_kind: "explicit"
-      unit_id: "normative_34065"
+      unit_id: "normative_34288"
       source_span:
         start:
-          offset: 34160
+          offset: 34383
           line: 353
           column: 1
         end:
-          offset: 34565
+          offset: 34788
           line: 353
           column: 406
     - pointer: "/validation_rules/1"
       rule_id: "v_reference_basis"
       identity_kind: "explicit"
-      unit_id: "normative_34065"
+      unit_id: "normative_34288"
       source_span:
         start:
-          offset: 34566
+          offset: 34789
           line: 354
           column: 1
         end:
-          offset: 35021
+          offset: 35244
           line: 354
           column: 456
     - pointer: "/validation_rules/2"
       rule_id: "v_mass_rework"
       identity_kind: "explicit"
-      unit_id: "normative_34065"
+      unit_id: "normative_34288"
       source_span:
         start:
-          offset: 35022
+          offset: 35245
           line: 355
           column: 1
         end:
-          offset: 35469
+          offset: 35692
           line: 355
           column: 448
     - pointer: "/validation_rules/3"
       rule_id: "v_resource_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_34065"
+      unit_id: "normative_34288"
       source_span:
         start:
-          offset: 35470
+          offset: 35693
           line: 356
           column: 1
         end:
-          offset: 35930
+          offset: 36153
           line: 356
           column: 461
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7936"
+      unit_id: "normative_8159"
       source_span:
         start:
-          offset: 7936
+          offset: 8159
           line: 61
           column: 1
         end:
-          offset: 7957
+          offset: 8180
           line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7936"
+      unit_id: "normative_8159"
       source_span:
         start:
-          offset: 7985
+          offset: 8208
           line: 65
           column: 1
         end:
-          offset: 9521
+          offset: 9744
           line: 72
           column: 291
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22791"
+      unit_id: "normative_23014"
       source_span:
         start:
-          offset: 22791
+          offset: 23014
           line: 311
           column: 1
         end:
-          offset: 22831
+          offset: 23054
           line: 311
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34065"
+      unit_id: "normative_34288"
       source_span:
         start:
-          offset: 34065
+          offset: 34288
           line: 349
           column: 1
         end:
-          offset: 34087
+          offset: 34310
           line: 349
           column: 23
 projection_metadata:
@@ -932,5 +932,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1edbfb1b94064443ea5e2871b79d0026f8b93f382f646e7a431a6c30615d5cca"
-  generated_content_sha256: "sha256:271dd21b4f59eacd7cb3f9b185a475f27e8631be40967ac368dfe20fc23bc853"
+    sha256: "sha256:042377aae49f8333bc3fd8f9b591d65ddbc5984a8189721503ac7e62c464c782"
+  generated_content_sha256: "sha256:e110964ee5360b2df963e86fe3a436f7adffaefefa99f0478d6efc3d4a5e0a0e"
