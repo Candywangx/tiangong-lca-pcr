@@ -290,7 +290,7 @@ test("real generator preserves multilingual released snapshots and excludes open
         .every((page) => !page.indexable),
     );
     const searchReport=parseGenerationReport(fs.readFileSync(path.join(output,".generated/report.json"),"utf8"));
-    await verifySearchAssets(path.join(output,"public"),searchReport.sourceCommit,searchReport.search);
+    await verifySearchAssets(path.join(output,"public"),searchReport.sourceCommit,searchReport.search,path.join(output,".generated/search-reference"));
     const report = parseReport(
       fs.readFileSync(path.join(output, ".generated/report.json")),
     );
