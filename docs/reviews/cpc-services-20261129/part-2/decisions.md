@@ -14,6 +14,8 @@ language: zh-CN
 
 [逐项审阅与作者快照校验值](decisions.json)
 
+[历史追溯、213/210 数量口径及最终文件校验](README.md)。内部分类接受不等于上游维护者或科学批准。
+
 ## CPC 88110
 
 映射关系为 `narrower`。 CPC 3.0 第 473 页的 Division 88 规定委托方拥有来料和产物、服务按加工收费，88110 明确包括肉类加工。限定已备妥冷藏牛半胴体在固定工厂分切包裹、同一所有人交回及首次合格厂门放行。排除上游屠宰、仅包装和自营肉品。独立核对 Minnesota 自用委托、California 运输至独立分切厂的路径及联邦分别规定的原料资格。 [UNSD CPC](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=473) [9 CFR 303.1](https://www.ecfr.gov/current/title-9/chapter-III/subchapter-A/part-303/section-303.1) [CDFA](https://www.cdfa.ca.gov/ahfss/MPES/MPES_FAQ.html)

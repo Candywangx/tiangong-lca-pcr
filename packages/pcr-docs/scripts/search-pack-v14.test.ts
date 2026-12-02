@@ -1,4 +1,6 @@
 import test from 'node:test';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -121,4 +123,24 @@ test('v14 serial and process-pool layouts are identical',async()=>{
  const wires=Array.from({length:60},()=>wire(['a','ab','abc']));
  const serial=planSearchPacks(wires,source,language),pool=new SearchLayoutPool(1);
  try{const parallel=await planSearchPacksAsync(wires,source,language,pool);assert.deepEqual(parallel,serial);assert.equal(serial.manifest.schemaVersion,14);}finally{await pool.close();}
+});
+
+test('capacity audit accepts a real v14 pack with 57 logical shards in both languages',()=>{
+ const root=fs.mkdtempSync(path.join(tmpdir(),'pcr-v14-audit-'));
+ try{
+  const f=fixture(Array.from({length:57},()=>wire(['a','ab','abc'])));
+  for(const language of ['en-US','zh-CN']){
+   const inner=JSON.stringify({...JSON.parse(f.inner),language});
+   const payload=encodeBrotliSearchPack(inner,14,true,true,true),bytes=Buffer.from(payload);
+   const file={...f.file,url:`/generated/search/${language}/pack-000.json`,bytes:bytes.length,gzipBytes:gzipSync(bytes,{level:9}).length,sha256:hash(bytes)};
+   const directory=path.join(root,'input',language);fs.mkdirSync(directory,{recursive:true});
+   fs.writeFileSync(path.join(directory,'pack-000.json'),bytes);
+   fs.writeFileSync(path.join(directory,'manifest.json'),JSON.stringify({...f.manifest,language,files:[file]}));
+  }
+  const result=spawnSync(process.execPath,[fileURLToPath(new URL('./search-capacity-audit.ts',import.meta.url)),path.join(root,'input'),path.join(root,'output')],{encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
+  const report=JSON.parse(fs.readFileSync(path.join(root,'output/comparison.json'),'utf8')) as {reports:{logicalShards:number;exactLogicalWireEquality:boolean}[]};
+  assert.equal(report.reports.length,2);
+  for(const row of report.reports){assert.equal(row.logicalShards,57);assert.equal(row.exactLogicalWireEquality,true);}
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
