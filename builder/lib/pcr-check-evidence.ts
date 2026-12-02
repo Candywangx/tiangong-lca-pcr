@@ -47,11 +47,17 @@ export function verifyMaterials(projection: PcrMarkdownProjection, root: string)
     const doi = source.reference.match(/10\.\d{4,9}\/[^\s<>"\])]+/u)?.[0];
     let matched = false;
     for (const request of [...(doi ? [{ doi }] : []), ...urls.map(url => ({ url }))]) {
-      const candidates = queryMaterials({ root, request, limit: 20 });
-      for (const candidate of candidates.candidates) {
-        if (!('source' in candidate)) continue;
-        const identity = 'doi' in request ? candidate.source.doi === request.doi.toLowerCase() : candidate.source.url === new URL(request.url).href;
-        if (identity && readMaterial({ root, id: candidate.id }).reuse_original) matched = true;
+      let offset: number | null = 0;
+      while (offset !== null && !matched) {
+        const candidates = queryMaterials({ root, request, limit: 20, offset });
+        for (const candidate of candidates.candidates) {
+          if (!('source' in candidate)) continue;
+          const url = 'url' in request ? new URL(request.url) : null;
+          if (url) url.hash = '';
+          const identity = 'doi' in request ? candidate.source.doi === request.doi.toLowerCase() : candidate.source.url === url?.href;
+          if (identity && readMaterial({ root, id: candidate.id }).reuse_original) matched = true;
+        }
+        offset = candidates.next_offset;
       }
     }
     if (!matched) throw new Error(`PCR_MATERIAL_UNREGISTERED: ${source.id}; cite an exact registered DOI/public URL with verified original bytes`);

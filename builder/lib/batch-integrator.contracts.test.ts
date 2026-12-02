@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { tmpdir } from 'node:os';
+import { integrateTask } from './batch-integrator.ts';
+import { git } from '../batch/git.ts';
+import type { BatchManifest, BatchTask } from '../batch/types.ts';
+const task: BatchTask = { task_id: 'example', pcr_path: 'library/pcrs/test/group/product', pcr_id: 'test', cpc_codes: ['01111'], action: 'create_new', mapping_type: 'narrower', rationale: 'semantic scope', reuse_search: 'searched existing methods', state: 'queued', reason: '' };
+const manifest: BatchManifest = { schema_version: 1, batch_id: 'test', classification_system: 'cpc', classification_version: '3.0', approved_by: 'controller', approved_at_utc: '2026-12-02T00:00:00.000Z', decision: 'Reviewed', tasks: [task] };
+test('standalone integrator refuses main, dirty branches, moved baseline and missing stamps before writing', t => {
+  const root = mkdtempSync(path.join(tmpdir(), 'batch-integrator-')); t.after(() => rmSync(root, { recursive: true, force: true }));
+  git(root, 'init', '-q', '-b', 'main'); git(root, 'config', 'user.name', 'Fixture'); git(root, 'config', 'user.email', 'fixture@example.invalid');
+  writeFileSync(path.join(root, 'tracked'), 'original'); git(root, 'add', '.'); git(root, 'commit', '-qm', 'baseline');
+  const baseline = git(root, 'rev-parse', 'HEAD');
+  const options = { root, task, manifest, baseline, onQualified: () => { assert.fail('must not qualify'); } };
+  assert.throws(() => integrateTask(options), /BRANCH_REQUIRED/);
+  git(root, 'switch', '-qc', 'codex/integration');
+  assert.throws(() => integrateTask({ ...options, baseline: 'a'.repeat(40) }), /BASELINE_MOVED/);
+  assert.throws(() => integrateTask(options), /DUAL_STAMPS/);
+  writeFileSync(path.join(root, 'tracked'), 'dirty'); assert.throws(() => integrateTask(options), /DIRTY/);
+  assert.equal(git(root, 'rev-parse', 'HEAD'), baseline);
+});

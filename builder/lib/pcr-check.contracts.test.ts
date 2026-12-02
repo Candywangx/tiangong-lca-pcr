@@ -62,4 +62,10 @@ test('materials checks demand exact registered source identity and intact origin
   assert.throws(() => verifyMaterials(en, root), /UNREGISTERED/);
   registerMaterial({ root, input: { source: { title: 'Study', version: '1', url: 'https://example.org/study' }, tags: [], fragments: [] } });
   assert.throws(() => verifyMaterials(en, root), /UNREGISTERED/, 'metadata alone is not original literature');
+  const original = path.join(root, 'original.txt'); writeFileSync(original, 'Published original evidence');
+  const registered = registerMaterial({ root, input: { source: { title: 'Study', version: '1', url: 'https://example.org/study' },
+    original: { path: original, media_type: 'text/plain', acquired_at: '2026-12-02T00:00:00Z' } } });
+  verifyMaterials(en, root);
+  writeFileSync(registered.record.original!.path, 'corrupted original');
+  assert.throws(() => verifyMaterials(en, root), /UNREGISTERED/);
 });

@@ -1,7 +1,7 @@
 import { requireFactualPass } from './factual-review.ts';
 import { readFileSync } from 'node:fs';
 import { parsePcrMarkdownToStructured } from './markdown-projection.ts';
-import { pcrBinding, assertBinding, writeMachineReceipt, type MachineReceipt } from './pcr-check-receipt.ts';
+import { pcrBinding, assertBinding, verifyReceiptCommit, writeMachineReceipt, type MachineReceipt } from './pcr-check-receipt.ts';
 import { cliFlowReader, verifyFlowIdentities, verifyMaterials, type FlowReader } from './pcr-check-evidence.ts';
 import { resolveMaterialsRoot } from './shared-materials.ts';
 export interface PcrCheckOptions {
@@ -28,6 +28,8 @@ export function checkPcr({
     pcr,
     workspace,
   });
+  let initialBinding;
+  try { initialBinding = pcrBinding(root, pcr, workspace); } catch { /* Preserve existing inspection diagnostics for unsafe/missing files. */ }
   const inspection = inspectPcrDirectory({
     root: path.resolve(root),
     pcrDir: paths.workspaceDir,
@@ -55,6 +57,8 @@ export function checkPcr({
     );
   }
   const binding = pcrBinding(root, pcr, workspace);
+  if (!initialBinding) throw new Error("PCR_INPUT_CHANGED_DURING_CHECK");
+  assertBinding(binding, initialBinding);
   if (inspection.projection) {
     if (verifyUuids) verifyFlowIdentities(inspection.projection,
       parsePcrMarkdownToStructured(readFileSync(path.join(paths.workspaceDir, 'pcr.zh-CN.md'), 'utf8')),
@@ -63,6 +67,7 @@ export function checkPcr({
   }
   if (factualReview) requireFactualPass(JSON.parse(readFileSync(factualReview, "utf8")) as unknown, binding);
   assertBinding(pcrBinding(root, pcr, workspace), binding);
+  if (commitSha) verifyReceiptCommit(root, binding, commitSha);
   const receipt: MachineReceipt = { schema_version: 1, kind: 'pcr-machine-check', ...binding,
     options: { strict, verify_uuids: verifyUuids, check_materials: checkMaterials }, ...(commitSha ? { commit_sha: commitSha } : {}) };
   if (receiptOut) writeMachineReceipt(path.resolve(receiptOut), receipt);

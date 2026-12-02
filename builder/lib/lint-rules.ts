@@ -1269,7 +1269,7 @@ export function validateStrictAuthoring(en: PcrMarkdownProjection, zh: PcrMarkdo
   for (const row of translated) {
     for (const [field, value] of [["role", row.role], ["description", row.description], ["amount.expression", row.amount.expression]]) {
       // Numeric/formula-only expressions are language-neutral; English prose is not.
-      if (value && /[A-Za-z]{2,}/u.test(value) && !/\p{Script=Han}/u.test(value))
+      if (value && /[A-Za-z]{2,}/u.test(field === "amount.expression" ? value.replace(/\b(?:kg|mg|g|kWh|MJ|mol|m2|m3)\b/gu, "") : value) && !/\p{Script=Han}/u.test(value))
         problems.push(`ZH_INVENTORY_TEXT_NOT_LOCALIZED: ${row.row_id} ${field}`);
     }
   }

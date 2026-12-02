@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { constants, openSync, closeSync, fstatSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -39,4 +40,16 @@ export function writeMachineReceipt(file: string, receipt: MachineReceipt): void
   assertBuilderContract('pcr-machine-receipt.schema.json', receipt);
   // Evidence is immutable: choose a fresh path for changed inputs, never overwrite source or another receipt.
   writeFileSync(file, JSON.stringify(receipt, null, 2) + '\n', { flag: 'wx' });
+}
+
+export function verifyReceiptCommit(root: string, binding: PcrBinding, commit: string): void {
+  if (!/^[a-f0-9]{40}$/u.test(commit)) throw new Error('PCR_RECEIPT_COMMIT_INVALID');
+  const actual = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  if (actual !== commit) throw new Error('PCR_RECEIPT_COMMIT_MISMATCH');
+  for (const file of PCR_FILES) {
+    const relative = binding.workspace === 'revision'
+      ? `${binding.pcr_path}/revision/${file === 'manifest.yaml' ? 'manifest.next.yaml' : file}` : `${binding.pcr_path}/${file}`;
+    const bytes = execFileSync('git', ['-C', root, 'show', `${commit}:${relative}`], { maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+    if (createHash('sha256').update(bytes).digest('hex') !== binding.files[file]) throw new Error('PCR_RECEIPT_COMMIT_DIRTY');
+  }
 }

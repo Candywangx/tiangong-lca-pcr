@@ -56,7 +56,7 @@ function readRunResult(stdout: string): SuiteRunResult {
 
 test("all/root retain all current root, docs and engineering tests exactly once", () => {
   const inventory = discoverSuites(REPOSITORY_ROOT);
-  const roots = ["builder/cli", "builder/lib", "builder/scripts", "packages/pcr-core", "packages/tiangong-pcr-cli", "packages/pcr-viewer"];
+  const roots = ["builder/cli", "builder/batch", "builder/lib", "builder/scripts", "packages/pcr-core", "packages/tiangong-pcr-cli", "packages/pcr-viewer"];
   const priorRootTests = roots.flatMap(directory =>
     readdirSync(path.join(REPOSITORY_ROOT, directory))
       .filter(name => /\.test\.(?:mjs|ts)$/.test(name))

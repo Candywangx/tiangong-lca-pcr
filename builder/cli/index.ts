@@ -264,7 +264,7 @@ function main(argv: string[]) {
   } catch (error) {
     if (argv[0] === "check" && (argv.includes("--format=json") || argv.some((arg, i) => arg === "--format" && argv[i + 1] === "json"))) {
       process.stderr.write(`${JSON.stringify({ ok: false, error: {
-        code: errorCode(error) ?? "PCR_CHECK_ARGUMENT_INVALID", message: errorMessage(error), details: unknownField(error,"details") ?? null,
+        code: errorCode(error) ?? errorMessage(error).match(/^(PCR_[A-Z_]+)(?::|$)/u)?.[1] ?? "PCR_CHECK_ARGUMENT_INVALID", message: errorMessage(error), details: unknownField(error,"details") ?? null,
       } })}\n`);
     } else process.stderr.write(`${errorMessage(error)}\n`);
     process.exitCode = 1;
