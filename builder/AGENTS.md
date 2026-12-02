@@ -154,7 +154,7 @@ An authored PCR is not acceptable unless:
 - measurement and unit rules constrain only modelling consistency, conversion, or validation behavior
 - reference quantity, inventory denominator, collection aggregation and calculation rules express the same basis in both languages. For per-machine collection and per-kg output, define the measured net machine mass M, its collection method/configuration scope and the explicit conversion. PCR rules may require future measurement of M; never invent a concrete weight.
 - new author tasks and explicitly selected draft/revision work run `pcr:check` after sync. Unknown measurement relationships require review and cannot be declared passing. General lint only reports historical findings; do not batch-edit old PCRs.
-- contract-2 Goal authors finalize their decisions once, keep a draft, run `goal:prepare-report` after the four-file commit and submit the generated reference verbatim. Never rewrite finalized rejection reasons or alter receipt artifacts to satisfy an audit.
+- The chat controller assigns clean author slots from a reviewed semantic wave. Before accepting a task, require `pcr:check --strict` and an independent factual pass on identical four-file hashes. See `builder/README.md` for `batch:*`.
 - process inventory is organized by process, direction, flow type, and individual flow row
 - every inventory flow card represents exactly one atomic exchange that can resolve to one Tiangong flow: write
   electricity, steam or purchased heat, each fuel, each refrigerant, water, every chemical or ingredient, every

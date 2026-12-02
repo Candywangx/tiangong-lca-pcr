@@ -47,8 +47,8 @@ builder/docs/
 
 PCR generation shares literature through `npm run pcr:materials -- query|read|register`.
 See [Shared materials](docs/tools/shared-materials.md) for commands, registration fields, quality constraints and
-shared-directory configuration. Goal Harness performs the initial bounded query before dispatch and passes the
-resolved directory to each author task; this is source preparation, not a new review or release gate.
+shared-directory configuration. The chat controller queries existing materials before assigning each semantic
+family, passes the shared directory to authors and reviewers, and records the reuse search in the Wave Manifest.
 
 ```bash
 npm run init
@@ -61,24 +61,11 @@ npm run catalog:check
 npm run catalog:recover [-- --force-stale-lock]
 npm run cpc-chains:build
 npm run cpc-chains:check
-npm run goal:doctor -- --config <goal.yaml>
-npm run goal:plan -- --config <goal.yaml> --dry-run
-npm run goal:start -- --config <goal.yaml> --slots 1
-npm run goal:status -- --config <goal.yaml>
-npm run goal:resume -- --config <goal.yaml>
-npm run goal:integrate -- --config <goal.yaml>
-npm run goal:land -- --config <goal.yaml>
-npm run goal:stop -- --config <goal.yaml>
-npm run goal:uuid-audit -- --config <goal.yaml> [--apply]
-npm run goal:uuid-search -- query --config <goal.yaml> --task <task-id> --query "<flow>" --flow-type product
-npm run goal:uuid-search -- direct-read --config <goal.yaml> --task <task-id> --receipt <id> --uuid <candidate-uuid>
-npm run goal:uuid-search -- finalize --config <goal.yaml> --task <task-id> --receipt <id> --decisions <absolute-json-file>
 npm run pcr:import:cpc -- --source <cpc-structure.csv> --classification-version 3.0
 npm run pcr:import:cpc -- --source <cpc-structure.csv> --classification-version 3.0 --legacy-scaffolds  # migration compatibility only
 npm run pcr:scaffold:cpc -- --source <cpc-structure.csv> --classification-version 3.0 --legacy-scaffolds  # protected legacy alias
 npm run pcr:sync-structured -- --pcr <library/pcrs/...> [--workspace current|revision]
 npm run pcr:check -- --pcr <library/pcrs/...> [--workspace current|revision] --format json
-npm run goal:prepare-report -- --config <goal.yaml> --task <task-id> --draft <absolute-json-file>
 npm run pcr:lifecycle -- --pcr <library/pcrs/...> [--workspace current|revision] --status active --content-maturity reviewed_methodology --translation zh-CN=reviewed
 npm run pcr:bump -- --pcr <library/pcrs/...> --level patch
 npm run pcr:publish -- --pcr <library/pcrs/...> --workspace current --version <semver>
@@ -117,7 +104,6 @@ npm run validate
 - `pcr:sync-structured` regenerates `structured.yaml` from canonical PCR Markdown, including boundary, allocation, validation, process-inventory rules, and deterministic projection metadata. `--workspace` defaults to `current`; published and deprecated current files are immutable, so an open revision must be synced with `--workspace revision`.
 - Completed-output measurement checking recognizes the native count-unit spelling `Item(s)`, for example `1 Item(s)`. The declared reference, completed-output quantity and exchange unit must still agree exactly; alternatives and mismatches require review or fail the check. This syntax support does not verify a flow UUID or establish publication readiness.
 - `pcr:check` checks one selected current or revision PCR without syncing files or reading shared catalog/mapping indexes. It reuses Builder inspection for lifecycle, bilingual alignment, projection freshness and finite measurement consistency. Exit 0 requires complete measurement coverage with `status: pass`; a conflict fails with `PCR_CHECK_FAILED`, and an unsupported relationship with `PCR_MEASUREMENT_REVIEW_REQUIRED`. Definite Schema, lifecycle or stale-projection errors take precedence when both occur. Use `--format human|json` (default human); JSON failures leave stdout empty and emit `{ok:false,error:{code,message,details}}` on stderr. Details identify rows/rules and checks skipped. General `lint` reports measurement findings as warnings so historical PCRs are not retroactively blocked or rewritten. See [Measurement rules](docs/methods/measurement-unit-rules.md) for supported bilingual forms.
-- `goal:prepare-report` runs in the assigned clean author worktree after the four-file commit. For tasks pinned to authoring contract 2 it reads an absolute draft conforming to `builder/schemas/goal-author-draft.schema.json`, audits finalized receipts and direct UUID identity, runs actual PCR inspection and two deterministic syncs in a review worktree, then preserves draft/report/manifest in ignored Goal state. It fills only rejection fields and receipt membership; explicit UUID/decision/membership conflicts fail. Default JSON output is the submission envelope containing a hash-bound report reference. `--format human` is available for inspection. Identical inputs reuse the same reference; changed content, task/attempt/turn or evidence invalidates it. Independent intake still verifies sources and reruns quality/evidence/commit checks. See [Goal Harness](docs/tools/goal-harness.md#prepared-reports-for-new-authors).
 - `pcr:lifecycle` validates manifest lifecycle transitions and runs a material preflight before a PCR becomes active. Use `--workspace revision` for revision review state. A published current record permits only the one-way transition to `deprecated/deprecated_methodology`; a deprecated record cannot be reopened.
 - `pcr:bump` updates a valid semver only for an unpublished current workspace. It rejects malformed, published, deprecated, or open-revision state because a revision target version is fixed when `pcr:revise` opens it.
 - `pcr:revise` opens one explicit `revision/` workspace from a managed published release, records a greater target semver in `revision.yaml`, preserves the consumer-facing top-level release, and marks the Chinese revision out of sync. It rejects deprecated and already-open records.
@@ -138,10 +124,6 @@ npm run validate
   malformed/foreign lock when no writer is active; malformed journal or contradictory tree evidence still fails
   closed.
 - `lint` rejects stale generated vocabulary artifacts before inspecting repository content; `validate` then runs lint plus tests.
-- `goal:*` commands implement the recoverable local batch-production harness described in
-  `builder/docs/tools/goal-harness.md`. Goal state is hash-chained under the ignored Builder state root; authors use
-  durable visible Codex app-server threads in independent worktrees, and validated integrations land only through an
-  exact-byte compare-and-swap. These commands orchestrate existing Builder contracts and do not replace them.
 
 For the full workspace, release, transaction, and recovery invariants, use
 `builder/docs/contracts/published-revision-contract.md`.
@@ -265,3 +247,88 @@ and represented method facts. `npm run module:export -- --module <leaf> --output
 `--allow-unreviewed` creates diagnostic candidate output only. Read the
 [method module contract](../docs/method-module-contract.md) for review, consumer
 pinning and authority limits. These commands never publish or change a PCR.
+
+## Strict and factual checks
+
+Default `pcr:check` retains its current/revision measurement and projection checks. Opt in to the strict authoring
+contract with `--strict` (alias `--strict-authoring`): atomic/bilingual rows, reference UUID parity, unresolved row
+accounting, defensible range bounds/source attribution, localized Chinese prose, >120 row warnings / >250 errors,
+and exact-byte deterministic reprojection. Formula-only amounts such as `M kg` remain language-neutral.
+
+```bash
+npm run pcr:check -- --pcr library/pcrs/<domain>/<subdomain>/<slug> --strict \
+  --verify-uuids --tiangong-cli /absolute/tiangong-lca \
+  --check-materials --materials-root /absolute/shared/materials \
+  --receipt-out /absolute/evidence/machine-new.json --commit-sha <40-hex-commit>
+npm run pcr:check -- --pcr library/pcrs/<domain>/<subdomain>/<slug> --strict \
+  --factual-review /absolute/evidence/factual.json --format json
+```
+
+`TIANGONG_LCA_CLI` also configures the UUID reader (executable or JS/TS entrypoint). UUID verification performs
+bounded public `flow get --state-code 100 --json` reads and matches returned UUID and EN/ZH official baseName.
+No Chinese baseName uses the verified English fallback. Semantic applicability remains a reviewer responsibility.
+Materials checks reuse `pcr:materials` and require exact DOI/URL identity with intact registered originals;
+title similarity and metadata-only registration do not pass. Ordinary default database UUID evidence does not
+belong in Data Sources. Offline tests inject the reader; real checks never silently substitute fixtures.
+
+The deterministic machine receipt binds the workspace and exact four canonical file hashes, selected check options
+and optional commit. `manifest.yaml` is the logical key for `revision/manifest.next.yaml` in a revision receipt.
+`--receipt-out` requires a new path and never overwrites files; repeat checks without it to inspect results.
+The independent [factual-review checklist](docs/workflows/factual-review-pcr.md) requires a distinct actual reviewer,
+seven complete dimensions and original locators. A valid fail/manual_review is not a release stamp. Receipts are
+local evidence declarations, not cryptographic identity attestations or scientific/translation approval.
+
+## Chat-controller batches
+
+The main chat AI searches for reuse, reviews semantic task boundaries, assigns authors and independent reviewers,
+and runs the explicit commands below. `batch:*` replaces all former Goal commands; no automatic migration of old
+Goal state, scheduler, app-server daemon, session scraping, dirty-main landing or required Viewer preview remains.
+Retain historical Goal worktrees and evidence for manual handoff; do not reset them to reuse slots.
+
+Prepare JSON matching `builder/schemas/batch-manifest.schema.json`. Top-level fields include `schema_version: 1`,
+`batch_id`, `classification_system: cpc`, `classification_version`, `approved_by`, canonical millisecond UTC
+`approved_at_utc`, `decision`, and `tasks`. Each task requires `task_id`, canonical `pcr_path`, retained `pcr_id`,
+`cpc_codes`, `action: create_new | promote_legacy | map_existing`, accepted `mapping_type`, `rationale` and
+`reuse_search`. One semantic method may serve several codes. Never manufacture tasks directly from CPC leaves.
+
+```bash
+npm run batch:init -- --manifest /absolute/wave.json \
+  --ledger /absolute/ignored/batch/ledger.json --baseline <clean-HEAD> --slots 3
+npm run batch:assign -- --ledger /absolute/ignored/batch/ledger.json \
+  --task <task-id> --slot author-1 --author <author-identity>
+# Work in the reported author slot; commit only the assigned four canonical files.
+# Obtain machine and independent factual receipts outside the four-file tree.
+npm run batch:verify -- --ledger /absolute/ignored/batch/ledger.json \
+  --task <task-id> --machine /absolute/machine.json --factual /absolute/factual.json
+npm run batch:hold -- --ledger /absolute/ignored/batch/ledger.json \
+  --task <task-id> --reason 'Boundary or original evidence unresolved'
+npm run batch:status -- --ledger /absolute/ignored/batch/ledger.json
+npm run batch:status -- --ledger /absolute/ignored/batch/ledger.json --format json
+npm run batch:integrate -- --ledger /absolute/ignored/batch/ledger.json [--task <task-id>]
+```
+
+Init requires a configured Git author identity and creates `codex/batch-<id>-integration`; optional fixed slots use `codex/batch-<id>-author-N`.
+Assign creates a missing slot explicitly and resets only a clean, free, owned slot to the latest integrated baseline.
+The controller prepares normal dependencies in each new worktree (`npm ci` and
+`npm --prefix packages/pcr-docs ci` before the full integration gate); the ledger is not a dependency installer.
+Authors using `map_existing` change no PCR content; other actions may change only that PCR's four files.
+Published/deprecated current content is immutable; use the independent revision workflow for subsequent versions.
+State flow is queued → authoring → check_passed → factual_passed → integrated. A hold diverts an unintegrated task
+to manual_review and revokes stamps. Held evidence/worktrees stay reserved; resolution requires a newly reviewed
+batch. Verification failures retain reasons and revoke prior eligibility. Missing factual evidence leaves only
+check_passed. A check receipt must select strict; UUID/material checks are explicit options and independently
+rerun if selected, so a strict-only receipt must not be described as externally verified.
+
+Integration rechecks both stamps, author scope, target baseline, canonical source coverage and accepted-edge Schema.
+Conflicting accepted edges are never replaced. It installs only the four controlled PCR files, writes a durable ADR
+with both stamps, and invokes existing aliases:build, catalog:build and validate before committing. Source publication,
+scientific approval, push and PR creation are separate actions. Status reports task counts, reasons and next commands;
+a changed author tree is visibly stale and is rejected at verify/integrate. JSON status returns `{ledger, summary}`;
+summary includes live eligible count, per-state counts, reasons and copyable next commands.
+
+Failures keep the owned integration worktree for inspection and never reset the caller. Inspect the reported failed
+command; use existing pcr:recover/catalog:recover if their transaction requires it. Preserve diagnostics before any
+manual clean-baseline restoration. A process stopped after commit can be reconciled by repeating integrate for that
+exact task: the ledger must contain the qualified tree and the actual commit must have that tree and recorded parent.
+A retained lock is never stolen automatically; inspect its PID and remove only a proven inactive batch lock before
+retrying. No automatic retries or background polling occur. `--help` works for every command.

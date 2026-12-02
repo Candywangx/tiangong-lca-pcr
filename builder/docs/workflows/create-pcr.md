@@ -27,7 +27,7 @@ The AI produces the current best PCR from available evidence. This workflow writ
    directory, or promote the matching retained legacy scaffold in place after checking its identity.
    Before external evidence preparation, follow `builder/docs/tools/shared-materials.md`: run `pcr:materials query`
    for the product, process and each specific evidence need, then `read` relevant fragments with the intended-use
-   conditions. Goal Harness dispatch already runs a bounded product query; refine it before external searches.
+   conditions. The chat controller records a bounded product/material query; refine it before external searches.
    Reuse valid originals/extractions, assess fragment applicability, and supplement uncovered or conflicting needs
    with the existing tools. Register acquired originals immediately and extracted/verified fragments when ready.
    This loop also applies when a new evidence question arises during steps 6–20; a cache hit never establishes
@@ -86,7 +86,6 @@ The AI produces the current best PCR from available evidence. This workflow writ
 - Foreground production basis: process map, inventory rows, collection protocols, calculation rules, data quality requirements, and source ids.
 - Published dataset profile: role, downstream use as `secondary_dataset` and/or `background_dataset`, allowed use, excluded use, required metadata, required quality disclosure, and update trigger.
 
-For a Goal task pinned to authoring contract 2, finish the four-file commit, write the author draft, then run
-`goal:prepare-report` as described in `builder/docs/tools/goal-harness.md#prepared-reports-for-new-authors`.
-Return its JSON reference verbatim. Program preparation preserves the draft and copies finalized rejection reasons;
-independent acceptance and the existing repair limit still apply. Existing running tasks keep their original protocol.
+For a batch task, finish the authorized four-file commit, obtain a strict machine receipt, and request an
+independent [factual review](factual-review-pcr.md). The controller uses `batch:verify` to recheck both stamps,
+then integrates eligible tasks serially. No local Viewer snapshot is required.

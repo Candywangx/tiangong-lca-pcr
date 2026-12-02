@@ -8,21 +8,14 @@ claims or adopts evidence automatically. Existing readers/search tools handle ga
 
 Default: `<git-common-dir>/pcr-materials/`; `git rev-parse --path-format=absolute --git-common-dir` is the same in all
 linked worktrees. Originals, extracted UTF-8 text and immutable index records stay outside tracked PCR content.
-Set an absolute `TIANGONG_PCR_MATERIALS_DIR` for manual tasks, or `tools.materials_root` in Goal YAML (relative values
-resolve against `project_root`). `--root DIR` overrides the environment. Use one local filesystem with atomic hard
-links; network filesystems/object storage and multi-machine synchronization are outside this minimal version.
+Set an absolute `TIANGONG_PCR_MATERIALS_DIR`; `pcr:materials --root DIR` overrides the environment.
+Use `pcr:check --check-materials --materials-root DIR` to require exact registered DOI/URL identity and intact
+original bytes for each external Data Source. Metadata-only records cannot establish an original citation.
+Use one local filesystem with atomic hard links; network/object storage synchronization is outside this tool.
 
-```yaml
-tools:
-  materials_root: /absolute/shared/pcr-materials
-```
-
-Goal dispatch resolves and creates this directory, queries it by assigned product, saves `materials-query.json`
-beside the existing author prompt in Goal state, and supplies bounded candidates and copyable commands to the
-author. Both app-server thread/start and turn/start receive it in `runtimeWorkspaceRoots`; sandbox and approval
-policy are unchanged. The author may register production material there, but may still commit only its PCR's four
-files. Read-only tasks cannot register. Manual authors use the same CLI/config. Do not relocate a store in place:
-records bind absolute blob paths; register from retained source files into a new store when moving it.
+The chat controller queries by semantic product before assigning an author. Authors and independent reviewers use
+the same shared directory and CLI. Registration never grants scientific adoption. Do not relocate a store in place:
+records bind absolute blob paths; register retained originals into a new store when moving it.
 
 ## Query, read, supplement, register
 
