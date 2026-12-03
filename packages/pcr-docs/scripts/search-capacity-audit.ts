@@ -5,7 +5,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {gzipSync} from "node:zlib";
-import {packSearchShards,unpackSearchFile,readSearchManifest,SEARCH_RAW_LIMIT,SEARCH_GZIP_LIMIT,searchPackMemberLimit,type SearchManifest,type SearchPhysicalFile} from "../lib/search-pack.ts";
+import {packSearchShards,unpackSearchFile,readSearchManifest,SEARCH_RAW_LIMIT,SEARCH_GZIP_LIMIT,SEARCH_PACK_MEMBERS,searchPackMemberLimit,type SearchManifest,type SearchPhysicalFile} from "../lib/search-pack.ts";
 import {decodeSearchEntries} from "../lib/search-wire.ts";
 import {isUnknownRecord} from "../../pcr-core/src/types.ts";
 import {escapeSearchDictionary} from "./search-layout.ts";
