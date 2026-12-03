@@ -98,6 +98,8 @@ const zh: Readonly<Record<string,string>> = {
     "污水和废物的收集、处理和处置及其他环境保护服务",
   "support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7":
     "农业、狩猎、林业、渔业、采矿和公用事业的支持及运营服务",
+  "manufacturing-services-on-physical-inputs-owned-by-others":
+    "使用他人拥有的实物投入提供的制造服务",
 };
 const en: Readonly<Record<string,string>> = {
   "professional-technical-and-business-services-except-research-developmen-146375cf":
@@ -110,6 +112,8 @@ const en: Readonly<Record<string,string>> = {
     "Sewage and waste collection, treatment and disposal and other environmental protection services",
   "support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7":
     "Support and operation services to agriculture, hunting, forestry, fishing, mining and utilities",
+  "manufacturing-services-on-physical-inputs-owned-by-others":
+    "Manufacturing services on physical inputs owned by others",
 };
 export function categoryTitle(slug: string, language: string) {
   if (language === "zh-CN" && zh[slug]) return zh[slug]!;
