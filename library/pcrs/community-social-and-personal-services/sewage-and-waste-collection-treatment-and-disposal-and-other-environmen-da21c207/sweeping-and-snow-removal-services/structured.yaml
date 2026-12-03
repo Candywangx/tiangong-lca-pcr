@@ -1,10 +1,764 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94510"
-  title: "Sweeping and snow removal services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.sweeping-and-snow-removal-services"
+  classification_refs: "CPC 3.0 94510, narrower"
+  covered_products: "Mechanical plowing of declared paved public-road travel lanes in one snow event, to documented mechanical service acceptance"
+  excluded_products: "Sweeping, gritting, separate deicing, runway and roof clearance, separately commissioned off-site snow handling and pavement repair"
+  representative_product: "Accepted mechanical snow plowing service on paved public-road lanes"
+  production_route: "Dispatch and prepare → mobilize → plow and place snow roadside → verify and correct → accept and close the assignment"
+  market_state: "Completed lane service accepted by the road authority or its delegate, with no material sale"
+functional_unit:
+  what: "Delivered mechanical plowing service for a specified paved public-road travel lane within the declared event and route cohort"
+  how_much: "1 km of distinct accepted lane length"
+  how_well: "The agreed lane width or coverage, post-pass snow condition, disposition and any timing or access requirements are checked and accepted against the declared service specification"
+  how_long_or_cycle: "One defined snow event and route cohort, from attributable mobilization through documented acceptance, including corrections and attributable return to close the assignment"
+  reference_flow_link: "reference_product"
+system_boundary:
+  rules:
+    - rule_id: boundary_event
+      applies_to: "route mobilisation and closure"
+      rule: "Link the service order and first attributable preparation to the event. Include preparation, movement to site, plowing, repositioning, attributable idling, corrections, inspection and return or onward travel needed to close the assignment. Document the release time and any closure, suspended work or outstanding segments. Separate other event and route work."
+      source_ids:
+        - iowa-dot-snow-operations
+        - iowa-winter-avl-2020
+    - rule_id: boundary_acceptance
+      applies_to: "lane condition handoff"
+      rule: "Preserve the local criterion in force for the service order and match each accepted extent to evidence of plowing and the required post-pass checks. Obtain a dated authority or delegated decision for the interval. Record rejected and pending extents separately. Establish a new event ID only under the declared event definition."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - iowa-dot-snow-operations
+        - iowa-winter-avl-2020
+    - rule_id: boundary_separate_work
+      applies_to: "combined activity and roadside disposition"
+      rule: "Record roadside snow placement as an operating condition and log any incident, contaminant observation or handoff. Identify separately provided treatment, cleanup or haul at the first actual transfer point and record material quantities only where crossing a defined boundary and supported by measurement. Segregate chemical product, equipment duty and associated releases from plowing on combined passes."
+      source_ids:
+        - unsd-cpc3-notes-2025
+        - iowa-winter-avl-2020
+        - eu-ilcd-general-lca-2010
+boundary_abstraction:
+  declared_starting_condition: "A registered snow event has affected specified paved travel lanes, and the authority issues an assignment with recorded starting snow and lane conditions."
+  starting_condition_role: "The observed snowfall and roadway state qualify the delivered service. Map the extent and document the existing road, snow, and any pre-existing treatment as site conditions."
+  product_classification_scope: "Mechanical plowing to roadside placement and documented mechanical acceptance for this route and event."
+  recursive_input_rule: "Retain vehicle trips, corrective passes, partial fulfilment and linked subcontracted mechanical effort under the originating event and route. Include subcontracted effort once from its disaggregated activity evidence or verified service inventory. Preserve the unique accepted lane intervals across operators."
+  upstream_dataset_requirement: "Identify delivered fuel and attributable depot electricity by actual fuel specification, delivery context, electricity supply and period. Link cutting-edge production and actual residual destinations where within study coverage. Declare vehicle, depot, implement manufacture and maintenance coverage and quantify material attributable contributions or disclose gaps."
+  disclosure: "Record responsibility for inspection and acceptance, disposition of snow, any separate application or onward haul, the assigned and qualified lane extent, and the scope of shared activity, support and emission estimates."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted mechanical snow plowing service on paved public-road lanes"
+    uuid: ""
+  flow_property_ref:
+    uuid: "838aaa23-0117-11db-92e3-0800200c9a66"
+  unit_group_ref:
+    uuid: "838aaa22-0117-11db-92e3-0800200c9a66"
+  reference_unit: "km"
+  required_qualifiers:
+    - "road authority and service provider and acceptance authority"
+    - "route and event ID and time window"
+    - "road and pavement class"
+    - "lane IDs and direction with geometry revision and lane width or coverage"
+    - "initial snow type and depth and road conditions"
+    - "service level and acceptance thresholds and post-pass observations"
+    - "release time and remaining restrictions"
+    - "equipment and propulsion"
+    - "roadside placement"
+    - "shared travel and simultaneous-operation treatment"
+    - "coverage of fuel and energy and blade and environmental release records"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_lane_length
+    applies_to: "reference_product"
+    required_property_ref:
+      name: "Length"
+      uuid: "838aaa23-0117-11db-92e3-0800200c9a66"
+    required_unit: "km"
+    rule: "Match confirmed plowed lane intervals to signed acceptance by event, lane, direction and endpoints. Merge overlaps only within the same directional lane. Use verified geometry, record its version and positional uncertainty, and convert m to km by dividing by 1,000. Use the actually verified cleared lanes when one vehicle pass serves more than one lane."
+  - id: fuel_basis
+    applies_to: "diesel fuel and exhaust calculations"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "L"
+    rule: "Use the calibrated fuel-use counter or a reconciled fuel balance for each assignment. Preserve volume basis and product identity. If a provider or emission calculation requires mass, record the matching measured or supplier-supported density and temperature basis."
+  - id: edge_wear_basis
+    applies_to: "consumed and retired steel cutting edges"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Match edge identity, usable wear, mass and service exposure. Compare repeatable readings from equivalent positions, and use measured mass or a validated geometry and material conversion. Keep the mass of retired pieces distinct from the wear removed during operation."
+process_map:
+  - id: mechanical_plowing
+    name: "Event dispatch, mechanical plowing and lane acceptance"
+    inclusion: "required"
+    inclusion_condition: "Same declared route and snow event, from attributable preparation through assignment closure"
+    role: "foreground"
+    quantitative_reference: "reference_product"
+process_inventory:
+  - id: mechanical_plowing
+    label: "Event dispatch, mechanical plowing and lane acceptance"
+    inputs:
+      product:
+        - row_id: plow_diesel
+          role: "Diesel consumed by the plowing equipment"
+          name: "Automotive diesel fuel for the snowplow"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Use when diesel is consumed. Cover all attributable activities, including failed passes, repositioning and idle or return time. Confirm the fuel grade and actual volume consumed. Reconcile any fuel transferred into or remaining in vehicle tanks."
+          amount:
+            expression: "Attributed diesel consumption in L / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 km reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iowa-winter-avl-2020
+                - eu-ilcd-general-lca-2010
+            ranges: []
+        - row_id: depot_electricity
+          role: "Purchased power used for depot support"
+          name: "Purchased grid electricity delivered to the snowplow depot"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Include applicable event-attributable depot power for equipment preparation or vehicle charging, measured or physically attributed and reconciled to the supply meter. Identify the supply location, voltage and provider. Report absence when verified."
+          amount:
+            expression: "Attributed grid electricity in kWh / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 km reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ilcd-general-lca-2010
+            ranges: []
+        - row_id: steel_cutting_edge
+          role: "Allocated replacement cutting edge"
+          name: "Steel replacement cutting edge for the snowplow blade"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this row for a replaceable steel edge. Use actual part evidence and allocate its provision across supported use. If a part has another material, identify its own product row. Record a documented abnormal damage or replacement against its cause and avoid duplicating wear already apportioned."
+          amount:
+            expression: "Attributed new steel cutting edge supply in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 km reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iowa-winter-avl-2020
+                - eu-ilcd-general-lca-2010
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_product
+          role: "Accepted road-lane snow plowing service"
+          name: "Accepted mechanical snow plowing service on paved public-road lanes"
+          flow_type: "product"
+          property_unit: "Length / km"
+          description: "Delivered as documented acceptance of the eligible length. Record snow placement and any material transfers separately from service quantity."
+          amount:
+            expression: "1 km"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 km reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-notes-2025
+                - iowa-dot-snow-operations
+                - iowa-winter-avl-2020
+            ranges: []
+      waste:
+        - row_id: retired_steel_edge
+          role: "Retired steel edge pieces at the waste handoff"
+          name: "Scrap steel from retired snowplow cutting edges"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record measured steel edge pieces leaving depot custody, and document their actual receiver and disposition. Preserve spent edges held in stock until handoff, with traceability to origin or the same supported use share. Wear missing from the retired part is not scrap shipped or evidence of a particular environmental release."
+          amount:
+            expression: "Attributed transferred steel edge scrap in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 km reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - iowa-winter-avl-2020
+                - eu-ilcd-general-lca-2010
+            ranges: []
+      elementary:
+        - row_id: exhaust_fossil_co2
+          role: "Fossil carbon dioxide in exhaust"
+          name: "Fossil carbon dioxide to air from snowplow combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a measured mass or an applicable, documented calculation for actual fossil fuel consumed. Record factor source, species, fossil fraction, fuel basis and method coverage. Keep the foreground exhaust separate from upstream fuel production and avoid double counting a supply dataset that already includes the same combustion."
+          amount:
+            expression: "Attributed emitted fossil carbon dioxide in kg / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 km reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-ilcd-general-lca-2010
+            ranges: []
+allocation_rules:
+  - rule_id: allocate_shared_activity
+    applies_to: "vehicles, work and depot inputs"
+    rule: "Assign measured dedicated vehicle and depot use directly. For shared work, distinguish event, route and plowing, idle, relocation and other-service intervals. Where splitting a shared interval requires an estimate, document a causal driver such as engine work by task or measured demand and occupied time for comparable duty. Reconcile directly assigned, attributed, other-use and unassigned resources to the original records. Report unassigned resources and sensitivity."
+    source_ids:
+      - iowa-winter-avl-2020
+      - eu-ilcd-general-lca-2010
+  - rule_id: allocate_tool_use
+    applies_to: "cutting edges and end-of-use scrap"
+    rule: "Use traceable part life and wear over actual duties. Assign that life share of the part supply and eventual delivered scrap to covered services, recording in-use and removed stock separately. Assign evidenced incident damage to the responsible activity. Keep unsupported wear or end fate as a coverage gap."
+    source_ids:
+      - iowa-winter-avl-2020
+      - eu-ilcd-general-lca-2010
+  - rule_id: allocate_service_and_fates
+    applies_to: "service, roadside snow and residual handoffs"
+    rule: "Attribute all in-scope effort for the event cohort, including corrections and unsuccessful attempts, to the service. Keep roadside snow placement and spent parts in their physical ledgers. If an independently supplied material function exists, substantiate subdivision outside this profile. Keep application, hauling, treatment and any downstream credits out of the plowing inventory."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - eu-ilcd-general-lca-2010
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_event_lanes
+      process_id: "mechanical_plowing"
+      flow_role: "event, lane and release ledger"
+      record_type: "service order, geometry, weather and inspection records"
+      raw_fields: "event and route IDs, time window, geometry version, direction, lane ID and endpoints, width, snow depth and type, pavement state, local criterion, inspection, accepted extent and time, reviewer, exceptions"
+      collection_method: "Check referenced lane geometry against the dispatch and field records. Match intervals to condition observations and authority or delegate acceptance. Resolve multipart intervals, gaps and overlaps."
+      unit: "m, km, time and condition observations"
+      frequency: "at event start, each inspection and closure"
+      temporal_coverage: "whole event through the final cohort decision"
+      site_scope: "declared route and specified paved travel lanes"
+      aggregation_rule: "Union eligible accepted intervals within each lane and direction; sum their verified lengths"
+      quality_evidence: "Versioned geometry, reconciled plow ledger, inspection record and dated acceptance"
+    - protocol_id: cp_vehicle_duty
+      process_id: "mechanical_plowing"
+      flow_role: "movement and duty ledger"
+      record_type: "dispatch, automatic vehicle location and operator records"
+      raw_fields: "event, route, vehicle, timestamp, location, plow and wing state, duty code, odometer, idle, chemical spreader state, trip endpoints, exceptions and time-source checks"
+      collection_method: "Join timestamped records by vehicle and event. Validate blade sensor and lane assignment against work logs or inspection. Retain unmatched pings and other-service activity."
+      unit: "km, minutes and duty state"
+      frequency: "each captured interval and pass"
+      temporal_coverage: "preparation through attributable assignment return or release"
+      site_scope: "yard, access route and serviced lanes"
+      aggregation_rule: "Sum all attributable actual duty intervals; tag rework, deadhead and combined work without increasing accepted length"
+      quality_evidence: "Synchronized unit records, operator or supervisor confirmations, scoped missing-data log"
+    - protocol_id: cp_energy
+      process_id: "mechanical_plowing"
+      flow_role: "fuel and electricity ledger"
+      record_type: "calibrated counter, tank reconciliation and electricity meter records"
+      raw_fields: "vehicle or meter ID, fuel identity and receipts, tank or counter opening and close, fuel issues and returns, depot readings, supply boundary, correction, shared load and activity driver"
+      collection_method: "Reconcile fuel consumption against independent issue or tank evidence and meter electricity where applicable. Align records to event and duty time and document allocation inputs."
+      unit: "L, kWh and time"
+      frequency: "each duty interval available and each issue or meter window"
+      temporal_coverage: "same event and any enclosing reconciled meter window"
+      site_scope: "vehicles and attributable depot loads"
+      aggregation_rule: "Total direct and evidenced shared energy amounts by each carrier and retain other-use and unknown amounts"
+      quality_evidence: "Meter checks, supplier records, logs and reconciled event totals"
+    - protocol_id: cp_edges_fates
+      process_id: "mechanical_plowing"
+      flow_role: "parts, wear and residual ledger"
+      record_type: "work orders, measurements, stock and transfer records"
+      raw_fields: "edge ID, material, mass or geometry, install and removal times, wear positions, incident, blade engagement by duty, stocks, gross and tare, disposition and receiver, snow placement and any actual boundary transfer"
+      collection_method: "Match inspections and weights across the same part life and distinguish removed steel from observed wear. Trace transferred waste to outlet evidence while retaining held stock."
+      unit: "kg, length readings, time and location"
+      frequency: "at installation, each available inspection and each removal or shipment"
+      temporal_coverage: "event within traceable part life and any later handoff"
+      site_scope: "vehicles, roadside placement and depot storage or outlet"
+      aggregation_rule: "Assign supported part life shares and independently reconcile measured residual stock and outlet. Preserve unquantified losses."
+      quality_evidence: "Part specification, traceable measurement, maintenance and transport or waste records"
+    - protocol_id: cp_releases
+      process_id: "mechanical_plowing"
+      flow_role: "exhaust and other environmental release ledger"
+      record_type: "instrument records or documented site calculation"
+      raw_fields: "event, vehicle, duty, fuel basis, pollutant, compartment, measured quantity or factor and version, coverage, separate applications and existing contamination"
+      collection_method: "Use actual measurement or a documented applicable calculation, and verify source attribution. For other material releases identify the substance, receiving compartment and observed quantity or supported calculation."
+      unit: "kg by substance"
+      frequency: "each measured or modelled episode"
+      temporal_coverage: "same event and attributable activities"
+      site_scope: "exhaust and documented actual release locations"
+      aggregation_rule: "Sum by individual substance and compartment after boundary and overlap checks"
+      quality_evidence: "Instrument QA or traceable factor and activity evidence; separate observed absence and missing coverage"
+  calculation_rules:
+    - id: unique_accepted_length
+      applies_to: "reference_product"
+      rule: "Q equals the sum in km of lengths of the union of eligible accepted intervals for each lane and direction in the declared event and route. Convert metres to km once. Require a positive Q. Remove repeat coverage, voids, rejected and unverified extent from Q while retaining in-scope effort."
+      inputs:
+        - cp_event_lanes
+        - cp_vehicle_duty
+        - "verified geometry and matched acceptance"
+      output: "Positive Q in km of distinct accepted lane length"
+      source_ids:
+        - iowa-dot-snow-operations
+        - iowa-winter-avl-2020
+    - id: resource_reconciliation
+      applies_to: "plow_diesel, depot_electricity"
+      rule: "Reconcile opening vehicle fuel plus receipts less closing fuel and outward transfers to consumption, also checking any counter or idle data. For grid electricity use the net attributed purchased-meter total with no duplicate submeter readings. Add only supported shared shares for the cohort and retain any unresolved difference."
+      inputs:
+        - cp_vehicle_duty
+        - cp_energy
+        - "matched fuel and electricity supply records"
+      output: "Cohort diesel in L and depot electricity in kWh, separately"
+      source_ids:
+        - iowa-winter-avl-2020
+        - eu-ilcd-general-lca-2010
+    - id: edge_reconciliation
+      applies_to: "steel_cutting_edge, retired_steel_edge"
+      rule: "Use evidenced event wear divided by evidenced lifetime wear for a representative portion of the same edge's service life, then apply the share to part supply and measured eventually transferred scrap. A blade-engaged exposure proxy requires observed comparable wear by surface and duty. Assign documented incident loss once and reconcile assigned, other-use and unsupported shares plus in-use and retired stocks."
+      inputs:
+        - cp_edges_fates
+        - cp_vehicle_duty
+        - "calibrated or verified part measurements and outlet weights"
+      output: "Attributed part supply and transferred scrap in kg, plus missing coverage"
+      source_ids:
+        - iowa-winter-avl-2020
+        - eu-ilcd-general-lca-2010
+    - id: fossil_exhaust
+      applies_to: "exhaust_fossil_co2"
+      rule: "Sum assigned measured fossil carbon dioxide mass or multiply the attributed combusted fuel by the applicable supported fossil carbon dioxide factor on the same fuel basis. For a mixed evidence set apply only one method to an interval and reconcile totals to the operation boundary."
+      inputs:
+        - cp_releases
+        - "cp_energy and verified factor basis or direct measurements"
+      output: "Fossil carbon dioxide to air in kg"
+      source_ids:
+        - eu-ilcd-general-lca-2010
+    - id: normalize_event_inventory
+      applies_to: "all foreground inventory rows"
+      rule: "Divide each attributed non-reference exchange total by Q once. Include the numerator effort for repeat passes, repositioning, failed work, idle and attributable support. Keep separately modelled operations and any unidentified contributions in the reconciliation ledger."
+      inputs:
+        - "Positive Q and reconciled exchange and scope evidence"
+      output: "Each exchange per 1 km reference flow"
+      source_ids:
+        - iowa-winter-avl-2020
+        - eu-ilcd-general-lca-2010
+  data_quality_requirements:
+    - id: dq_lane_acceptance
+      applies_to: "route, event and reference length"
+      requirement: "Bind every included lane interval to the service order, documented plowing, the versioned geometry, post-pass observations and authorized acceptance. Record actual local criteria and time stamps. Flag missing or ambiguous lane evidence and document any positional correction."
+      evidence: "Unique interval identifiers, reference geometry, service checks and acceptance with time and authority"
+    - id: dq_activity_coverage
+      applies_to: "activity and numerator"
+      requirement: "Reconcile the entire event activity and comparable measurement windows, including unaccepted effort. Check blade state and clocks, disclose any support or combined-duty allocation, and hold data with material unresolved activity. Record observed conditions and limitations on representativeness."
+      evidence: "Dispatch, operator or inspection corroboration, telemetry QA, meters, shared-use reconciliation and gap log"
+    - id: dq_edge_and_releases
+      applies_to: "wear, scrap, exhaust and any additional release"
+      requirement: "Document the edge measurement basis, related stock and actual transfer. Require supported substance and compartment attribution for releases, with measurement and factor coverage disclosed. Quantify only supported amounts and distinguish verified absence from missing measurements."
+      evidence: "Edge inspections, transfer receipts, pollutant measurement, factor documentation and attribution checks"
+    - id: dq_native_binding
+      applies_to: "study exchange and provider identities"
+      requirement: "Verify the native service flow and Length compatibility, each included atomic exchange and relevant provider or environmental compartment before interoperable dataset release. Keep an unresolved exchange unbound until supported."
+      evidence: "Native flow and unit records, measurement basis, supplier or receiver documentation and LCI evidence"
+validation_rules:
+  - rule_id: validate_scope
+    applies_to: "route and cohort eligibility"
+    rule: "Require a declared snow event, paved public-road travel lanes, mechanical acceptance and roadside placement. Confirm a matching service order and accountable provider and receiver. Review, and exclude from this profile, services with no substantiated independent mechanical acceptance or unresolved material shares of separate treatments."
+    source_ids:
+      - unsd-cpc3-notes-2025
+      - iowa-dot-snow-operations
+  - rule_id: validate_denominator
+    applies_to: "reference length"
+    rule: "Independently reproduce Q from accepted directional lane geometry. Match each accepted extent to the event and authority decision, reconcile the assigned, accepted and excluded extents, and check units and unmerged overlaps. Fail the normalized dataset if Q is absent, nonpositive or untraceable."
+    source_ids:
+      - iowa-dot-snow-operations
+      - iowa-winter-avl-2020
+  - rule_id: validate_numerator
+    applies_to: "fuel, electricity, parts and releases"
+    rule: "Reconcile underlying duty and quantity records against the same event boundaries and confirm non-overlapping allocation. Review unresolved discrepancies against documented instrument and activity uncertainty. Verify transferred residuals and report coverage gaps for any material release, maintenance or separate service that cannot be attributed."
+    source_ids:
+      - iowa-winter-avl-2020
+      - eu-ilcd-general-lca-2010
+  - rule_id: validate_use
+    applies_to: "dataset claims"
+    rule: "Hold interoperable release for missing material activity, acceptance or native binding. Use the profile only with compatible snow conditions, lane definitions and acceptance criteria. Treat it as inventory for plowing and ground further claims about safety, access or environmental outcomes in separate evidence."
+    source_ids:
+      - iowa-dot-snow-operations
+      - iowa-winter-avl-2020
+      - eu-ilcd-general-lca-2010
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Event-specific unit-process inventory for mechanical plowing, quantified per accepted lane km"
+  allowed_use: "Match road surface, service level, starting and accepted snow condition, equipment, placement and evidence coverage to the intended study"
+  excluded_use: "Whole-season winter maintenance, combined treatment lacking separation, unpaved roads, runway or roof snow work, snow-haul inventory and safety or access outcome claims"
+  required_metadata: "Authority, provider, region, route, event, lane geometry and conditions, release criterion and coverage, documented acceptance, equipment, activity and residue boundaries, Q calculation and data period"
+  required_quality_disclosure: "Measurement and factor coverage, separate-operation attribution, unassigned quantities, geographical and event representativeness, infrastructure and provider coverage, verified native links and residual uncertainty"
+  update_trigger: "Change of service criterion, lane network, event attribution, placement, equipment or fuel/energy supply, measurement process, or material inventory coverage"
+data_sources:
+  - id: "unsd-cpc3-notes-2025"
+    type: "official_guidance"
+    reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p. 517](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Scope of the sweeping and snow removal subclass, including ploughing and marked distinctions with other activities in the subclass"
+  - id: "iowa-dot-snow-operations"
+    type: "official_guidance"
+    reference: "[Iowa Department of Transportation, Snow Removal Operations](https://iowadot.gov/modes-travel/roads-highways/maintenance/winter-operations/snow-removal-operations)"
+    used_for: "Operational context for lane length, route assignment, service levels and local conditions"
+  - id: "iowa-winter-avl-2020"
+    type: "literature"
+    reference: "[Hawkins et al., Winter Operations Decision Support Tools for the Iowa DOT Maintenance Bureau, InTrans 17-616, 2020, chapters 2–3](https://rosap.ntl.bts.gov/view/dot/55767)"
+    used_for: "Field evidence on route geometry, automatic vehicle location, plow states, spreader records and limitations of blade-wear and pass data"
+  - id: "eu-ilcd-general-lca-2010"
+    type: "official_guidance"
+    reference: "[European Commission Joint Research Centre, ILCD Handbook, Detailed Guidance, 2010, §§7.4 and 7.9](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf)"
+    used_for: "Inventory boundary and subdivision, physical allocation, attributable flows and separate downstream handling"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:76170daf73bd4c34ccd02afe86e685b01cdbd578a3d4272f9b0018bf7ce90ecf"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6339"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6339
+          line: 60
+          column: 1
+        end:
+          offset: 9518
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A registered snow event has affected specified paved travel lanes, and the authority issues an assignment with recorded starting snow and lane conditions. |\n| starting_condition_role | The observed snowfall and roadway state qualify the delivered service. Map the extent and document the existing road, snow, and any pre-existing treatment as site conditions. |\n| product_classification_scope | Mechanical plowing to roadside placement and documented mechanical acceptance for this route and event. |\n| recursive_input_rule | Retain vehicle trips, corrective passes, partial fulfilment and linked subcontracted mechanical effort under the originating event and route. Include subcontracted effort once from its disaggregated activity evidence or verified service inventory. Preserve the unique accepted lane intervals across operators. |\n| upstream_dataset_requirement | Identify delivered fuel and attributable depot electricity by actual fuel specification, delivery context, electricity supply and period. Link cutting-edge production and actual residual destinations where within study coverage. Declare vehicle, depot, implement manufacture and maintenance coverage and quantify material attributable contributions or disclose gaps. |\n| disclosure | Record responsibility for inspection and acceptance, disposition of snow, any separate application or onward haul, the assigned and qualified lane extent, and the scope of shared activity, support and emission estimates. |\n\n### Operations and handoff\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_event` | route mobilisation and closure | Link the service order and first attributable preparation to the event. Include preparation, movement to site, plowing, repositioning, attributable idling, corrections, inspection and return or onward travel needed to close the assignment. Document the release time and any closure, suspended work or outstanding segments. Separate other event and route work. | `iowa-dot-snow-operations`; `iowa-winter-avl-2020` |\n| `boundary_acceptance` | lane condition handoff | Preserve the local criterion in force for the service order and match each accepted extent to evidence of plowing and the required post-pass checks. Obtain a dated authority or delegated decision for the interval. Record rejected and pending extents separately. Establish a new event ID only under the declared event definition. | `unsd-cpc3-notes-2025`; `iowa-dot-snow-operations`; `iowa-winter-avl-2020` |\n| `boundary_separate_work` | combined activity and roadside disposition | Record roadside snow placement as an operating condition and log any incident, contaminant observation or handoff. Identify separately provided treatment, cleanup or haul at the first actual transfer point and record material quantities only where crossing a defined boundary and supported by measurement. Segregate chemical product, equipment duty and associated releases from plowing on combined passes. | `unsd-cpc3-notes-2025`; `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 53
+          text: "# Mechanical snow plowing on paved public-road lanes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6339
+              line: 60
+              column: 1
+            end:
+              offset: 6360
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15367"
+      family: "allocation"
+      span:
+        start:
+          offset: 15367
+          line: 189
+          column: 1
+        end:
+          offset: 17016
+          line: 197
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_shared_activity` | vehicles, work and depot inputs | Assign measured dedicated vehicle and depot use directly. For shared work, distinguish event, route and plowing, idle, relocation and other-service intervals. Where splitting a shared interval requires an estimate, document a causal driver such as engine work by task or measured demand and occupied time for comparable duty. Reconcile directly assigned, attributed, other-use and unassigned resources to the original records. Report unassigned resources and sensitivity. | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |\n| `allocate_tool_use` | cutting edges and end-of-use scrap | Use traceable part life and wear over actual duties. Assign that life share of the part supply and eventual delivered scrap to covered services, recording in-use and removed stock separately. Assign evidenced incident damage to the responsible activity. Keep unsupported wear or end fate as a coverage gap. | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |\n| `allocate_service_and_fates` | service, roadside snow and residual handoffs | Attribute all in-scope effort for the event cohort, including corrections and unsuccessful attempts, to the service. Keep roadside snow placement and spent parts in their physical ledgers. If an independently supplied material function exists, substantiate subdivision outside this profile. Keep application, hauling, treatment and any downstream credits out of the plowing inventory. | `unsd-cpc3-notes-2025`; `eu-ilcd-general-lca-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 53
+          text: "# Mechanical snow plowing on paved public-road lanes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15367
+              line: 189
+              column: 1
+            end:
+              offset: 15407
+              line: 189
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_26711"
+      family: "validation"
+      span:
+        start:
+          offset: 26711
+          line: 230
+          column: 1
+        end:
+          offset: 28551
+          line: 239
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | route and cohort eligibility | Require a declared snow event, paved public-road travel lanes, mechanical acceptance and roadside placement. Confirm a matching service order and accountable provider and receiver. Review, and exclude from this profile, services with no substantiated independent mechanical acceptance or unresolved material shares of separate treatments. | `unsd-cpc3-notes-2025`; `iowa-dot-snow-operations` |\n| `validate_denominator` | reference length | Independently reproduce Q from accepted directional lane geometry. Match each accepted extent to the event and authority decision, reconcile the assigned, accepted and excluded extents, and check units and unmerged overlaps. Fail the normalized dataset if Q is absent, nonpositive or untraceable. | `iowa-dot-snow-operations`; `iowa-winter-avl-2020` |\n| `validate_numerator` | fuel, electricity, parts and releases | Reconcile underlying duty and quantity records against the same event boundaries and confirm non-overlapping allocation. Review unresolved discrepancies against documented instrument and activity uncertainty. Verify transferred residuals and report coverage gaps for any material release, maintenance or separate service that cannot be attributed. | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |\n| `validate_use` | dataset claims | Hold interoperable release for missing material activity, acceptance or native binding. Use the profile only with compatible snow conditions, lane definitions and acceptance criteria. Treat it as inventory for plowing and ground further claims about safety, access or environmental outcomes in separate evidence. | `iowa-dot-snow-operations`; `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 273
+              line: 9
+              column: 1
+            end:
+              offset: 325
+              line: 9
+              column: 53
+          text: "# Mechanical snow plowing on paved public-road lanes"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 26711
+              line: 230
+              column: 1
+            end:
+              offset: 26733
+              line: 230
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_event"
+      identity_kind: "explicit"
+      unit_id: "normative_6339"
+      source_span:
+        start:
+          offset: 8030
+          line: 77
+          column: 1
+        end:
+          offset: 8498
+          line: 77
+          column: 469
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_6339"
+      source_span:
+        start:
+          offset: 8499
+          line: 78
+          column: 1
+        end:
+          offset: 8957
+          line: 78
+          column: 459
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_separate_work"
+      identity_kind: "explicit"
+      unit_id: "normative_6339"
+      source_span:
+        start:
+          offset: 8958
+          line: 79
+          column: 1
+        end:
+          offset: 9516
+          line: 79
+          column: 559
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocate_shared_activity"
+      identity_kind: "explicit"
+      unit_id: "normative_15367"
+      source_span:
+        start:
+          offset: 15480
+          line: 193
+          column: 1
+        end:
+          offset: 16071
+          line: 193
+          column: 592
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocate_tool_use"
+      identity_kind: "explicit"
+      unit_id: "normative_15367"
+      source_span:
+        start:
+          offset: 16072
+          line: 194
+          column: 1
+        end:
+          offset: 16494
+          line: 194
+          column: 423
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocate_service_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_15367"
+      source_span:
+        start:
+          offset: 16495
+          line: 195
+          column: 1
+        end:
+          offset: 17014
+          line: 195
+          column: 520
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_26711"
+      source_span:
+        start:
+          offset: 26806
+          line: 234
+          column: 1
+        end:
+          offset: 27251
+          line: 234
+          column: 446
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_denominator"
+      identity_kind: "explicit"
+      unit_id: "normative_26711"
+      source_span:
+        start:
+          offset: 27252
+          line: 235
+          column: 1
+        end:
+          offset: 27649
+          line: 235
+          column: 398
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_numerator"
+      identity_kind: "explicit"
+      unit_id: "normative_26711"
+      source_span:
+        start:
+          offset: 27650
+          line: 236
+          column: 1
+        end:
+          offset: 28117
+          line: 236
+          column: 468
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_use"
+      identity_kind: "explicit"
+      unit_id: "normative_26711"
+      source_span:
+        start:
+          offset: 28118
+          line: 237
+          column: 1
+        end:
+          offset: 28549
+          line: 237
+          column: 432
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6339"
+      source_span:
+        start:
+          offset: 6339
+          line: 60
+          column: 1
+        end:
+          offset: 6360
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6339"
+      source_span:
+        start:
+          offset: 6388
+          line: 64
+          column: 1
+        end:
+          offset: 7929
+          line: 71
+          column: 238
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15367"
+      source_span:
+        start:
+          offset: 15367
+          line: 189
+          column: 1
+        end:
+          offset: 15407
+          line: 189
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_26711"
+      source_span:
+        start:
+          offset: 26711
+          line: 230
+          column: 1
+        end:
+          offset: 26733
+          line: 230
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:76170daf73bd4c34ccd02afe86e685b01cdbd578a3d4272f9b0018bf7ce90ecf"
+  generated_content_sha256: "sha256:6a04cac64dd5d0b1ff12857e827a95df5834a14bba4e0033384f66a2f3cc36ee"

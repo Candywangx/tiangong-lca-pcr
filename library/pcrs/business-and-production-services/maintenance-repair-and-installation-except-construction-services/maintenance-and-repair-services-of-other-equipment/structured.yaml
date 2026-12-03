@@ -1,10 +1,905 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "87159"
-  title: "Maintenance and repair services of other equipment"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.maintenance-repair-and-installation-except-construction-services.maintenance-and-repair-services-of-other-equipment"
+  classification_refs: "CPC 3.0 87159, Maintenance and repair services of other equipment, narrower"
+  covered_products: "separately charged fixed-site single-deck-board repair and return of an existing customer-owned reusable solid-wood distribution pallet of one declared construction, size and return grade"
+  excluded_products: "inspection only, other repair routes, mobile repair, pooling and substitutes, own-stock resale, new or remanufactured pallets, independent haulage, independent treatment, certification, testing and grading"
+  representative_product: "one accepted repair service for an individually traceable original pallet"
+  production_route: "owner-stock intake and triage, one-board replacement with steel nails, return grading, documented accepted handover at the repair-site gate"
+  market_state: "completed business-to-business repair service with customer ownership unchanged"
+functional_unit:
+  what: "single-deck-board repair and return service for one existing customer-owned reusable solid-wood distribution pallet"
+  how_much: "one completed and accepted repair service"
+  how_well: "one damaged deck board replaced, declared configuration and agreed return grade documented as met, original unit matched to its intake identifier and customer"
+  how_long_or_cycle: "one service episode from physical custody acceptance to the first accepted same-unit handover at the repair-site gate"
+  reference_flow_link: "accepted_pallet_repair"
+system_boundary:
+  rules:
+    - rule_id: intake_and_handover
+      applies_to: "service gate"
+      rule: "Include reception, segregation, on-site handling, assessment, single-board work, grading, relevant rework, staging and handover to the owner at the service-site gate. Require the accepted grade and traceable acceptance of the original tagged unit, reconciled to the paid service line. Keep customer movement before intake and after the site handover, and separate treatment, grading and certification out of scope."
+      source_ids:
+        - unsd-cpc-3-2025
+        - sd-re-pallet-repair
+        - mobile-pallet-repair-return
+        - pallet-supply-usa-repair
+    - rule_id: closed_intake_cohort
+      applies_to: "included work and closure"
+      rule: "All in-scope attempts in the declared intake cohort follow the same single-board service decision and grade. A job remains in that cohort until first accepted same-unit return or a documented terminal failure. Report any pending jobs and withhold a complete result until the intake cohort is closed. A finding of other damage during intake or work does not authorize another repair under this PCR."
+      source_ids:
+        - sd-re-pallet-repair
+        - mobile-pallet-repair-return
+    - rule_id: retained_custody
+      applies_to: "existing pallet and refused return"
+      rule: "Carry the existing asset in the custody ledger. Do not model a new pallet supply or add the past manufacture to the service. An unrepaired original unit returned to its owner is a custody return. Include residuals handled by the provider only with documented destination and recipient responsibility."
+      source_ids:
+        - mobile-pallet-repair-return
+        - pallet-supply-usa-repair
+    - rule_id: linked_activities
+      applies_to: "supplies and treatment"
+      rule: "Include actual board and nail production, electricity and any eligible handling fuel supply, supplier freight not already in the supply model and management of attributable residuals. Confirm linked units, material condition, geography and coverage. Keep material dispatch to treatment distinguishable from separately purchased customer pallet haulage."
+      source_ids:
+        - usda-fpl-pallet-repair-2022
+    - rule_id: onsite_releases
+      applies_to: "LPG and other attributable site releases"
+      rule: "Document measured releases or a verified compatible integrated equipment inventory for actual LPG handling. A supply-only LPG model covers upstream fuel only. Separate direct elementary exchanges by substance and compartment when the integrated inventory does not cover them. If the integrated model already includes fuel supply, retain the measured LPG amount in the activity ledger and omit the duplicate standalone supply exchange. Keep the consumption and release bases matched, reconcile coverage once and disclose unresolved material releases as incomplete."
+      source_ids:
+        - usda-fpl-pallet-repair-2022
+boundary_abstraction:
+  declared_starting_condition: "intake at a fixed repair site of an existing empty customer-owned solid-wood pallet, tagged or equivalently identifiable within segregated customer stock, with the reported damage, treatment state and intended return condition documented"
+  starting_condition_role: "customer asset in temporary custody for a separately ordered service"
+  product_classification_scope: "fixed-site repair consisting of replacement of a single damaged deck board and accepted handover of the original pallet"
+  recursive_input_rule: "track the incoming and returned customer pallet as a custody link, with no recursive charge of its past fabrication into the repair service"
+  upstream_dataset_requirement: "compatible supply for pre-sized solid-wood boards, steel nails, site electricity and applicable LPG, including actual supplier freight when absent from the supply link; actual residual recipient and treatment link"
+  disclosure: "site, cohort and accepted state; unchanged ownership and unit trace; actual material/energy basis; nonaccepted jobs, residual destinations, shared activity and direct-emission coverage; separate customer movement and treatment scope"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Accepted single-deck-board repair and return service for a customer-owned wooden pallet"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "one fixed site and intake cohort window"
+    - "owner account and original-unit identifier scheme"
+    - "pallet construction and dimensions with incoming condition and damaged board position"
+    - "repair-order line and declared charge basis"
+    - "replacement wood and nail specifications with sources and wood moisture basis"
+    - "agreed return grade and grading evidence"
+    - "matched handover and actual acceptance dates"
+    - "coverage of rework and failed returns and their residual dispositions"
+    - "previous treatment or marking status and absence of a new treatment or certification claim"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_item_basis
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "item"
+    rule: "Use 1 item per accepted single-board repair service. The numerator records the closed intake cohort's in-scope activity and the denominator is the positive unique accepted item count. Preserve the native count basis, with one item equal to one observed accepted completion."
+  - id: material_mass_basis
+    applies_to: "wood, nails and residuals"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Weigh net issues and residual streams with tare removed. Declare wood moisture on a stated wet or dry basis. Compare masses only on matched bases and retain the original measurements and any evidenced conversion. Count of boards, boxes of nails and whole pallet mass are reconciliation evidence."
+  - id: electric_energy_basis
+    applies_to: "site electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
+    required_unit: "MJ"
+    rule: "Meter electrical work in kWh and convert using 1 kWh = 3.6 MJ when the linked model requires MJ. Record meter position, supply location, voltage and the load boundary."
+  - id: handling_fuel_basis
+    applies_to: "LPG handling when used"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Measure attributable LPG mass. If a compatible linked model uses energy, convert using the fuel lot's stated lower heating value and document units and source. Keep the fuel issue log and release coverage on the same amount."
+process_map:
+  - id: pallet_repair_return
+    name: "Fixed-site single-deck-board repair and accepted return"
+    inclusion: "required"
+    inclusion_condition: "customer retains title and the unit, repair route and return grade are verified"
+    role: "foreground service, with custody, task and site records by stage"
+    quantitative_reference: "1 item"
+process_inventory:
+  - id: pallet_repair_return
+    label: "Fixed-site single-deck-board repair and accepted return"
+    inputs:
+      product:
+        - row_id: replacement_deck_board
+          role: "Replacement solid-wood deck board"
+          name: "Solid-wood pallet deck board"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record a purchased pre-sized solid-wood deck board and its actual material state and moisture. Reconcile issues and unused returns including repeat work on the same damaged board position."
+          amount:
+            expression: "Net mass of issued boards attributable to the cohort, divided by the accepted count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - sd-re-pallet-repair
+                - usda-fpl-pallet-repair-2022
+            ranges: []
+        - row_id: repair_nails
+          role: "Steel pallet nails"
+          name: "Steel fasteners"
+          flow_type: "product"
+          flow_ref:
+            uuid: "ebfe08f5-42c8-484e-b39a-684a35981c24"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use the native steel fastener identity for one declared purchased steel pallet nail specification per exchange. Record the nail material, type and coating and weigh net use. Keep other fastener types outside this route."
+          amount:
+            expression: "Net issued nail mass attributable to the cohort, including installed and discarded new nails, divided by the accepted count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_repair_material
+              source_ids:
+                - mobile-pallet-repair-return
+                - usda-fpl-pallet-repair-2022
+            ranges: []
+        - row_id: repair_electricity
+          role: "Site electricity"
+          name: "Low-voltage grid electricity at the repair site"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter electricity attributable to repair tools, supplied on-site compressed air, grading, staging and electric handling where used. Attribute shared meters, including attributable idle demand, using measured workload at the equivalent duty."
+          amount:
+            expression: "Attributable kWh × 3.6 divided by the accepted count on the MJ basis."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-fpl-pallet-repair-2022
+            ranges: []
+        - row_id: handling_lpg
+          role: "LPG for on-site handling"
+          name: "Liquefied petroleum gas"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual LPG used by a forklift or equivalent on-site handler when applicable. The route covers electric handling and documented LPG handling. Other material fuel routes require a separate applicability review."
+          amount:
+            expression: "Net issued LPG mass attributable to the cohort, or the matching input to a verified integrated equipment inventory, divided by the accepted count. Substantiate any zero."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-fpl-pallet-repair-2022
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_pallet_repair
+          role: "Accepted pallet repair service"
+          name: "Accepted single-deck-board repair and return service for a customer-owned wooden pallet"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Count the first accepted handover of the repaired original unit to the same owner. A grade decision, a bill, a trial or a pallet moved into dispatch on its own does not establish acceptance."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-2025
+                - sd-re-pallet-repair
+                - mobile-pallet-repair-return
+                - pallet-supply-usa-repair
+            ranges: []
+      waste:
+        - row_id: deck_board_waste
+          role: "Discarded solid-wood deck board"
+          name: "Discarded solid-wood pallet deck board"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the wood board removed at repair and discarded replacement boards from retries. Document embedded metal and other relevant condition at dispatch. Any metal still embedded belongs to the recorded board waste state and is excluded from the separate nail waste mass."
+          amount:
+            expression: "Actual net board-waste mass transferred, with retained amounts reconciled in waste stocks, divided by the accepted count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-fpl-pallet-repair-2022
+            ranges: []
+        - row_id: steel_nail_waste
+          role: "Segregated discarded nails"
+          name: "Discarded steel pallet nails"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separately collected loose old nails and discarded new nails. Link the actual scrap recipient and downstream treatment."
+          amount:
+            expression: "Net mass of separately weighed nails leaving to the documented recipient, with stock reconciliation, divided by the accepted count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-fpl-pallet-repair-2022
+            ranges: []
+        - row_id: failed_pallet_waste
+          role: "Intact failed pallet sent to waste"
+          name: "Discarded solid-wood distribution pallet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record an intact failed unit as waste only when the owner authorizes disposal and the provider handles it as a waste shipment. Use its actual condition and exclude any board or metal already recorded in separate waste streams."
+          amount:
+            expression: "Net mass of attributable intact failed units dispatched as waste, with stock reconciliation, divided by the accepted count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-fpl-pallet-repair-2022
+                - pallet-supply-usa-repair
+            ranges: []
+      elementary:
+        - row_id: handling_fossil_co2
+          role: "Fossil carbon dioxide from LPG handling"
+          name: "Carbon dioxide, fossil"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record fossil carbon dioxide released to air when direct releases are modeled explicitly for on-site LPG use. Include other evidenced relevant releases as separate compatible substance and compartment exchanges. If integrated equipment use supplies the same releases, retain the coverage evidence in the dataset and avoid a duplicate elementary exchange."
+          amount:
+            expression: "Attributable measured or equipment-factor-calculated fossil carbon dioxide divided by the accepted count when expressly modeled."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - usda-fpl-pallet-repair-2022
+            ranges: []
+allocation_rules:
+  - rule_id: separate_attribution
+    applies_to: "burden and physical quantities"
+    rule: "Keep physical inventory and environmental attribution separate. When separating the route from other operations, use measurements from the same site and activity, including work and attributable idle loads."
+    source_ids:
+      - usda-fpl-pallet-repair-2022
+  - rule_id: retain_rework_and_failure
+    applies_to: "in-scope attempted work"
+    rule: "Keep resources and waste from qualifying retries and terminal failures in the cohort numerator. Count no extra output for retries, unsuccessful attempts, unsettled returns, or rejected units. Where the unit switches to an excluded route, retain the in-scope work through the documented switch and separate all later work."
+    source_ids:
+      - sd-re-pallet-repair
+      - mobile-pallet-repair-return
+  - rule_id: attribute_shared_work
+    applies_to: "electricity, fuel and handling"
+    rule: "Prefer dedicated measurements or verified directly attributable issue records. For a shared equipment pool, subtract separately measured other uses first and assign the remainder only with a documented physical driver calibrated against actual loads, such as metered work cycles for comparable duties. Reconcile the attribution to the shared total and disclose unresolved shares as incomplete. Prices are for service identification."
+    source_ids:
+      - usda-fpl-pallet-repair-2022
+  - rule_id: residue_and_asset
+    applies_to: "returns and residuals"
+    rule: "Model the service as the single product. Customer assets remain custody transfers and discarded boards, nails and intact rejected units with authorized disposal retain their actual waste treatment burdens. Do not subtract avoided new pallet production, hypothetical service life, recycling substitution or energy recovery from foreground burdens. A genuine sale of residual products or conversion into repair stock changes this selected route and requires review."
+    source_ids:
+      - mobile-pallet-repair-return
+      - pallet-supply-usa-repair
+      - usda-fpl-pallet-repair-2022
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_custody
+      process_id: "pallet_repair_return"
+      flow_role: "custody; acceptance; terminal outcome"
+      record_type: "intake, job, grading and release ledger"
+      raw_fields: "owner key; durable unit ID; lot; order line and charge basis; title retention; configuration; board position; intake time and damage; prior treatment or mark; attempt ID and status; grade required and achieved; return time and signed/electronic acceptance or failed disposition"
+      collection_method: "Join actual receipt, work, grade and accepted handover records by owner, unit and job. Keep failed and switched jobs and verify chain of custody."
+      unit: "item"
+      frequency: "each receipt, attempt and exit"
+      temporal_coverage: "stated intake dates through terminal closure of all entries"
+      site_scope: "single declared site, same route and grade"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "count reconciliation, no duplicates, evidence matched to owner, order and physical unit"
+    - protocol_id: cp_repair_material
+      process_id: "pallet_repair_return"
+      flow_role: "board and nail issues"
+      record_type: "receipts, lot inventory and issue records"
+      raw_fields: "job and attempt; board species or mix, condition and dimensions; moisture and basis; nail type, coating and mass; issued/unused returned amounts; opening and closing stock; supplier and freight boundary"
+      collection_method: "Weigh net material by lot and reconcile stores with job and attempt records. Record board position and assigned nail specification."
+      unit: "kg"
+      frequency: "each issue, return and stock close"
+      temporal_coverage: "same closed intake cohort, all attempted work"
+      site_scope: "same site and relevant supply lots"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "scale checks, stock reconciliation, material specifications and supply receipts"
+    - protocol_id: cp_electricity
+      process_id: "pallet_repair_return"
+      flow_role: "imported site electricity"
+      record_type: "meter readings and operating logs"
+      raw_fields: "meter position and timestamps; work and standby loads; supply voltage and location; equipment and actual use; shared-pool total and calibrated driver evidence"
+      collection_method: "Read site meters or bounded submeters for tools, compressor and on-site handling as applicable. Attribute and reconcile shared load and verify conversion and background boundaries."
+      unit: "kWh; MJ"
+      frequency: "each shift or recorded pulse, reconcile at cohort close"
+      temporal_coverage: "hours serving the closed intake cohort"
+      site_scope: "same site and attributable equipment"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "meter calibration, invoice or meter totals, load observations, no overlapping charge"
+    - protocol_id: cp_handling
+      process_id: "pallet_repair_return"
+      flow_role: "LPG and direct releases"
+      record_type: "net fuel and equipment inventory"
+      raw_fields: "fuel and equipment ID; fuel stock and fills; duty and measured workload; factor or integrated-model version; supply, equipment operation, substances and compartments covered"
+      collection_method: "Reconcile LPG fill and stock change or metered fuel with logged equipment duty. Verify measurement factors or integrated use against actual fuel, equipment, duty and emission coverage."
+      unit: "kg; MJ when justified"
+      frequency: "each fill and work shift, reconcile at cohort close"
+      temporal_coverage: "loads and operating intervals serving the same cohort"
+      site_scope: "same site and applicable handler"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "physical attribution reconciles to fuel mass; dataset boundary or measurement evidence supports release coverage"
+    - protocol_id: cp_residuals
+      process_id: "pallet_repair_return"
+      flow_role: "board waste; nail waste; failed pallet waste"
+      record_type: "waste segregation, weigh and destination ledger"
+      raw_fields: "job or attributable bin; origin; residual type and condition; embedded metal; wet mass/tare and wood moisture; opening/closing stock; receiver, transfer time and responsibility; treatment; owner disposal approval where needed"
+      collection_method: "Weigh segregated streams and match inventory to transfer documents. Use custody return records for intact units returned to the owner."
+      unit: "kg"
+      frequency: "each bin weighing and dispatch, reconcile at cohort close"
+      temporal_coverage: "waste issued by all in-scope attempts in the cohort"
+      site_scope: "declared site and actual handlers"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "calibrated scales, waste transfer receipts, destination and stock reconciliation"
+  calculation_rules:
+    - id: closed_accepted_count
+      applies_to: "reference output"
+      rule: "N is the number of distinct original physical pallets with a first accepted return on a qualifying closed job from the declared intake cohort. N = count of unique owner and unit keys with validated grade, repair service line and accepted handover. A subsequent new failure after accepted return can enter a separate intake cohort with traceable episode linkage."
+      inputs:
+        - cp_custody
+      output: "positive N in item and one reference output per accepted item"
+      source_ids:
+        - sd-re-pallet-repair
+        - pallet-supply-usa-repair
+    - id: normalize_repair_cohort
+      applies_to: "each attributable exchange"
+      rule: "Exchange per 1 item = attributable quantity over all in-scope work of the closed intake cohort divided by N. Require N > 0 and retain raw totals. With unmatched work or an open cohort, disclose the gap and withhold a complete normalized result."
+      inputs:
+        - cp_custody
+        - cp_repair_material
+        - cp_electricity
+        - cp_handling
+        - cp_residuals
+      output: "quantity per 1 item"
+      source_ids:
+        - usda-fpl-pallet-repair-2022
+    - id: reconcile_material_issues
+      applies_to: "board and nail masses"
+      rule: "Net cohort issue = attributable issues minus unused returns. Reconcile issues, return amounts and stock movement to purchases. Compare new material against installed, recovered, discarded and in-process material on compatible mass and moisture bases. Track removed original material as a separate contribution to residuals."
+      inputs:
+        - cp_repair_material
+        - cp_residuals
+      output: "cohort wood and nail mass in kg"
+      source_ids:
+        - sd-re-pallet-repair
+        - usda-fpl-pallet-repair-2022
+    - id: convert_and_attribute_energy
+      applies_to: "electricity and LPG"
+      rule: "Attributable electricity in MJ = attributable kWh × 3.6. Fuel attributable to the cohort is actual consumed kg, using additions and opening minus closing stock for the measured pool and the verified physical attribution. Multiply kg by evidenced lower heating value only if an energy input is needed. Reconcile direct releases to that same fuel consumption or to the verified integrated use model."
+      inputs:
+        - cp_electricity
+        - cp_handling
+      output: "cohort electricity in MJ, fuel in kg and basis for any direct releases"
+      source_ids:
+        - usda-fpl-pallet-repair-2022
+    - id: reconcile_residuals
+      applies_to: "physical wastes"
+      rule: "Reconcile generated mass and opening stock to actual dispatch and closing stock by stream. Track remaining or unresolved amounts separately with their status and intended treatment. Link evidenced disposal only once and distinguish wood waste with embedded metal from segregated loose nail waste."
+      inputs:
+        - cp_residuals
+        - cp_custody
+      output: "kg by measured stream, recipient and fate"
+      source_ids:
+        - usda-fpl-pallet-repair-2022
+  data_quality_requirements:
+    - id: dq_unique_original
+      applies_to: "reference product"
+      requirement: "Confirm that the successful job used the original physical pallet from the same customer's intake stock, met the agreed grade and was accepted at handover. Reject aggregate evidence based only on a lot count or grade."
+      evidence: "repair ticket and charge line, owner and unit join, grading record and acknowledged return"
+    - id: dq_closed_cohort
+      applies_to: "coverage"
+      requirement: "Declare intake window and closure date, reconcile all eligible intakes to first accepted return or documented failed closure, and preserve all in-scope work and resource data through closure."
+      evidence: "intake, attempted work, rejection, custody exit and utility records"
+    - id: dq_site_quantities
+      applies_to: "power, fuel and materials"
+      requirement: "Retain measured quantities, basis, scope and allocation evidence. Report unknown consumption, shared coefficients or releases as incomplete; an evidenced absence can be zero. This route has no transferable default quantity ranges."
+      evidence: "readings, stock and weighing records, condition and location qualifiers, release factors and integrated model boundaries"
+    - id: dq_fates
+      applies_to: "residuals"
+      requirement: "Document separately measured discard streams, any retained or returned material, actual destination and waste responsibility. Document why any apparent balance difference remains, using the stated mass and moisture basis and instrument uncertainty."
+      evidence: "transfer and treatment records, scale/tare logs, owner disposal authorization and residual balance"
+validation_rules:
+  - rule_id: val_coverage_precondition
+    applies_to: "complete result"
+    rule: "Apply the checks to actual foreground records and the declared end state. Flag the affected finding when evidence is missing. A complete result requires positive matched output, quantified material exchanges and resolved coverage of applicable categories."
+    source_ids: []
+  - rule_id: val_reference_service
+    applies_to: "declaration"
+    rule: "Require exactly one 1 item reference product for the accepted repair service. Confirm that job, owner, original unit, single-board work, grade and acceptance evidence agree and that no replacement pallet product, failed job or duplicate denominator item was counted."
+    source_ids:
+      - unsd-cpc-3-2025
+      - sd-re-pallet-repair
+      - pallet-supply-usa-repair
+  - rule_id: val_gate_cohort
+    applies_to: "context and period"
+    rule: "Require one fixed site, one declared construction, dimensions and grade, and a single closed intake cohort. Verify the service line, handover point, recorded terminal outcomes and inclusion of all attributable cohort work including retries. A pooled substitution, switch to major repair presented as accepted, or untraceable same-unit return fails this reference check."
+    source_ids:
+      - sd-re-pallet-repair
+      - mobile-pallet-repair-return
+      - pallet-supply-usa-repair
+  - rule_id: val_balance_and_coverage
+    applies_to: "inventory and linked models"
+    rule: "Cross-check actual wood and nail issues, power, conditional LPG and wastes against the site ledgers on the same accepted denominator. Check all fuel release and waste destination links, stock changes and actual compatible units, prevent duplicate release or transport coverage and flag unknown values as incomplete. Suitability of a native identity or background model requires independent evidence."
+    source_ids:
+      - usda-fpl-pallet-repair-2022
+  - rule_id: val_no_transferred_benefits
+    applies_to: "comparisons and claims"
+    rule: "Require boundary-consistent comparisons with matched service, grade and closure. Forbid transferring provider cost, load or lifetime claims, or the broader repair/remanufacturing study's numerical values, to this route as foreground inputs or benefits."
+    source_ids:
+      - sd-re-pallet-repair
+      - pallet-supply-usa-repair
+      - usda-fpl-pallet-repair-2022
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the declared fixed-site single-board service where an accepted, supported foreground dataset exists"
+  downstream_use: "model an observed repair service event in a separate pallet-use study using the accepted service count and matched gate"
+  allowed_use: "same solid-wood pallet construction, dimensions, damage and return grade, original-unit custody and geographic/temporal supply representativeness assessed"
+  excluded_use: "new or remanufactured pallet production, fleet or pool exchange, multi-board or structural routes, transport, certification, additional trips, avoided products or cradle-to-grave pallet results"
+  required_metadata: "site, intake and closure dates, configuration, return grade, stock trace, actual repairs and outcome records, installed material state, allocation drivers, outside activities and linked supply, release and waste coverage"
+  required_quality_disclosure: "counts for intake, accepted, nonaccepted and rework, measured data coverage, residual routing and outstanding evidence, uncertainty and material exclusions"
+  update_trigger: "change in owner-stock arrangement, damage or repair route, return grade, charging terms, site or gate, handling fuel or residual treatment"
+data_sources:
+  - id: "unsd-cpc-3-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, [p. 470, subclass 87159](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=470)"
+    used_for: "Official inclusion of wooden pallet repair or reconditioning; classification basis for the narrower service."
+  - id: "sd-re-pallet-repair"
+    type: "extension_guidance"
+    reference: "SD Re Pallet, [Pallet Repair](https://www.sdrepallet.com/services/repair), single-board price line, board replacement, service return and quality sections"
+    used_for: "First-party evidence of a separately priced single-board service, material replacement and post-repair grading."
+  - id: "mobile-pallet-repair-return"
+    type: "extension_guidance"
+    reference: "Mobile Pallet Service, [Pallet Repair & Return](https://www.mobilepalletservice.com/pallet-repair-return/)"
+    used_for: "First-party distinction between service-centre intake, minor repair, grading and owner return, and remanufacturing or sale."
+  - id: "pallet-supply-usa-repair"
+    type: "extension_guidance"
+    reference: "Pallet Supply USA, [Pallet Repair and Refurbishing](https://palletsupplyusa.com/services/pallet-repair), fleet repair programmes and ownership FAQ"
+    used_for: "First-party evidence that the tracked original customer stock is returned in its repair-and-return programme; distinguishes stock swaps."
+  - id: "millwood-fixed-site-repair-case"
+    type: "extension_guidance"
+    reference: "Millwood, [Pallet Recycling Program](https://www.millwoodinc.com/case-studies/pallet-recycling-program/), dedicated repair-and-return facility for a building materials customer"
+    used_for: "First-party report of a completed facility implementation and ongoing repairs, with a broader intervention than the selected single-board gate."
+  - id: "usda-fpl-pallet-repair-2022"
+    type: "literature"
+    reference: "Alanya-Rosenbaum et al., 2022, [Life cycle assessment of the wood pallet repair and remanufacturing sector in the United States](https://doi.org/10.1002/bbb.2379), 16:1342–1352, primary 2018 industry survey, modelling section and inventory tables"
+    used_for: "Identifies actual material, electricity, equipment fuel and residual exchange categories. The combined US sector cohort and modelling boundaries do not supply quantitative constraints for this selected service."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3f19cc0ce506c177d48df54169bf55e70042315ba83a6d580aadb1a7350763ba"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7287"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7287
+          line: 60
+          column: 1
+        end:
+          offset: 11195
+          line: 81
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | intake at a fixed repair site of an existing empty customer-owned solid-wood pallet, tagged or equivalently identifiable within segregated customer stock, with the reported damage, treatment state and intended return condition documented |\n| starting_condition_role | customer asset in temporary custody for a separately ordered service |\n| product_classification_scope | fixed-site repair consisting of replacement of a single damaged deck board and accepted handover of the original pallet |\n| recursive_input_rule | track the incoming and returned customer pallet as a custody link, with no recursive charge of its past fabrication into the repair service |\n| upstream_dataset_requirement | compatible supply for pre-sized solid-wood boards, steel nails, site electricity and applicable LPG, including actual supplier freight when absent from the supply link; actual residual recipient and treatment link |\n| disclosure | site, cohort and accepted state; unchanged ownership and unit trace; actual material/energy basis; nonaccepted jobs, residual destinations, shared activity and direct-emission coverage; separate customer movement and treatment scope |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| intake_and_handover | service gate | Include reception, segregation, on-site handling, assessment, single-board work, grading, relevant rework, staging and handover to the owner at the service-site gate. Require the accepted grade and traceable acceptance of the original tagged unit, reconciled to the paid service line. Keep customer movement before intake and after the site handover, and separate treatment, grading and certification out of scope. | unsd-cpc-3-2025, sd-re-pallet-repair, mobile-pallet-repair-return, pallet-supply-usa-repair |\n| closed_intake_cohort | included work and closure | All in-scope attempts in the declared intake cohort follow the same single-board service decision and grade. A job remains in that cohort until first accepted same-unit return or a documented terminal failure. Report any pending jobs and withhold a complete result until the intake cohort is closed. A finding of other damage during intake or work does not authorize another repair under this PCR. | sd-re-pallet-repair, mobile-pallet-repair-return |\n| retained_custody | existing pallet and refused return | Carry the existing asset in the custody ledger. Do not model a new pallet supply or add the past manufacture to the service. An unrepaired original unit returned to its owner is a custody return. Include residuals handled by the provider only with documented destination and recipient responsibility. | mobile-pallet-repair-return, pallet-supply-usa-repair |\n| linked_activities | supplies and treatment | Include actual board and nail production, electricity and any eligible handling fuel supply, supplier freight not already in the supply model and management of attributable residuals. Confirm linked units, material condition, geography and coverage. Keep material dispatch to treatment distinguishable from separately purchased customer pallet haulage. | usda-fpl-pallet-repair-2022 |\n| onsite_releases | LPG and other attributable site releases | Document measured releases or a verified compatible integrated equipment inventory for actual LPG handling. A supply-only LPG model covers upstream fuel only. Separate direct elementary exchanges by substance and compartment when the integrated inventory does not cover them. If the integrated model already includes fuel supply, retain the measured LPG amount in the activity ledger and omit the duplicate standalone supply exchange. Keep the consumption and release bases matched, reconcile coverage once and disclose unresolved material releases as incomplete. | usda-fpl-pallet-repair-2022 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 69
+          text: "# Single-deck-board repair and return of customer-owned wood pallets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7287
+              line: 60
+              column: 1
+            end:
+              offset: 7308
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_19503"
+      family: "allocation"
+      span:
+        start:
+          offset: 19503
+          line: 232
+          column: 1
+        end:
+          offset: 21466
+          line: 241
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| separate_attribution | burden and physical quantities | Keep physical inventory and environmental attribution separate. When separating the route from other operations, use measurements from the same site and activity, including work and attributable idle loads. | usda-fpl-pallet-repair-2022 |\n| retain_rework_and_failure | in-scope attempted work | Keep resources and waste from qualifying retries and terminal failures in the cohort numerator. Count no extra output for retries, unsuccessful attempts, unsettled returns, or rejected units. Where the unit switches to an excluded route, retain the in-scope work through the documented switch and separate all later work. | sd-re-pallet-repair, mobile-pallet-repair-return |\n| attribute_shared_work | electricity, fuel and handling | Prefer dedicated measurements or verified directly attributable issue records. For a shared equipment pool, subtract separately measured other uses first and assign the remainder only with a documented physical driver calibrated against actual loads, such as metered work cycles for comparable duties. Reconcile the attribution to the shared total and disclose unresolved shares as incomplete. Prices are for service identification. | usda-fpl-pallet-repair-2022 |\n| residue_and_asset | returns and residuals | Model the service as the single product. Customer assets remain custody transfers and discarded boards, nails and intact rejected units with authorized disposal retain their actual waste treatment burdens. Do not subtract avoided new pallet production, hypothetical service life, recycling substitution or energy recovery from foreground burdens. A genuine sale of residual products or conversion into repair stock changes this selected route and requires review. | mobile-pallet-repair-return, pallet-supply-usa-repair, usda-fpl-pallet-repair-2022 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 69
+          text: "# Single-deck-board repair and return of customer-owned wood pallets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 19503
+              line: 232
+              column: 1
+            end:
+              offset: 19543
+              line: 232
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_29768"
+      family: "validation"
+      span:
+        start:
+          offset: 29768
+          line: 272
+          column: 1
+        end:
+          offset: 31917
+          line: 282
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| val_coverage_precondition | complete result | Apply the checks to actual foreground records and the declared end state. Flag the affected finding when evidence is missing. A complete result requires positive matched output, quantified material exchanges and resolved coverage of applicable categories. |  |\n| val_reference_service | declaration | Require exactly one 1 item reference product for the accepted repair service. Confirm that job, owner, original unit, single-board work, grade and acceptance evidence agree and that no replacement pallet product, failed job or duplicate denominator item was counted. | unsd-cpc-3-2025, sd-re-pallet-repair, pallet-supply-usa-repair |\n| val_gate_cohort | context and period | Require one fixed site, one declared construction, dimensions and grade, and a single closed intake cohort. Verify the service line, handover point, recorded terminal outcomes and inclusion of all attributable cohort work including retries. A pooled substitution, switch to major repair presented as accepted, or untraceable same-unit return fails this reference check. | sd-re-pallet-repair, mobile-pallet-repair-return, pallet-supply-usa-repair |\n| val_balance_and_coverage | inventory and linked models | Cross-check actual wood and nail issues, power, conditional LPG and wastes against the site ledgers on the same accepted denominator. Check all fuel release and waste destination links, stock changes and actual compatible units, prevent duplicate release or transport coverage and flag unknown values as incomplete. Suitability of a native identity or background model requires independent evidence. | usda-fpl-pallet-repair-2022 |\n| val_no_transferred_benefits | comparisons and claims | Require boundary-consistent comparisons with matched service, grade and closure. Forbid transferring provider cost, load or lifetime claims, or the broader repair/remanufacturing study's numerical values, to this route as foreground inputs or benefits. | sd-re-pallet-repair, pallet-supply-usa-repair, usda-fpl-pallet-repair-2022 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 228
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 69
+          text: "# Single-deck-board repair and return of customer-owned wood pallets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 29768
+              line: 272
+              column: 1
+            end:
+              offset: 29790
+              line: 272
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "intake_and_handover"
+      identity_kind: "explicit"
+      unit_id: "normative_7287"
+      source_span:
+        start:
+          offset: 8632
+          line: 75
+          column: 1
+        end:
+          offset: 9181
+          line: 75
+          column: 550
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "closed_intake_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_7287"
+      source_span:
+        start:
+          offset: 9182
+          line: 76
+          column: 1
+        end:
+          offset: 9685
+          line: 76
+          column: 504
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "retained_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7287"
+      source_span:
+        start:
+          offset: 9686
+          line: 77
+          column: 1
+        end:
+          offset: 10102
+          line: 77
+          column: 417
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "linked_activities"
+      identity_kind: "explicit"
+      unit_id: "normative_7287"
+      source_span:
+        start:
+          offset: 10103
+          line: 78
+          column: 1
+        end:
+          offset: 10534
+          line: 78
+          column: 432
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "onsite_releases"
+      identity_kind: "explicit"
+      unit_id: "normative_7287"
+      source_span:
+        start:
+          offset: 10535
+          line: 79
+          column: 1
+        end:
+          offset: 11193
+          line: 79
+          column: 659
+    - pointer: "/allocation_rules/0"
+      rule_id: "separate_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_19503"
+      source_span:
+        start:
+          offset: 19616
+          line: 236
+          column: 1
+        end:
+          offset: 19912
+          line: 236
+          column: 297
+    - pointer: "/allocation_rules/1"
+      rule_id: "retain_rework_and_failure"
+      identity_kind: "explicit"
+      unit_id: "normative_19503"
+      source_span:
+        start:
+          offset: 19913
+          line: 237
+          column: 1
+        end:
+          offset: 20343
+          line: 237
+          column: 431
+    - pointer: "/allocation_rules/2"
+      rule_id: "attribute_shared_work"
+      identity_kind: "explicit"
+      unit_id: "normative_19503"
+      source_span:
+        start:
+          offset: 20344
+          line: 238
+          column: 1
+        end:
+          offset: 20867
+          line: 238
+          column: 524
+    - pointer: "/allocation_rules/3"
+      rule_id: "residue_and_asset"
+      identity_kind: "explicit"
+      unit_id: "normative_19503"
+      source_span:
+        start:
+          offset: 20868
+          line: 239
+          column: 1
+        end:
+          offset: 21464
+          line: 239
+          column: 597
+    - pointer: "/validation_rules/0"
+      rule_id: "val_coverage_precondition"
+      identity_kind: "explicit"
+      unit_id: "normative_29768"
+      source_span:
+        start:
+          offset: 29863
+          line: 276
+          column: 1
+        end:
+          offset: 30171
+          line: 276
+          column: 309
+    - pointer: "/validation_rules/1"
+      rule_id: "val_reference_service"
+      identity_kind: "explicit"
+      unit_id: "normative_29768"
+      source_span:
+        start:
+          offset: 30172
+          line: 277
+          column: 1
+        end:
+          offset: 30545
+          line: 277
+          column: 374
+    - pointer: "/validation_rules/2"
+      rule_id: "val_gate_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_29768"
+      source_span:
+        start:
+          offset: 30546
+          line: 278
+          column: 1
+        end:
+          offset: 31035
+          line: 278
+          column: 490
+    - pointer: "/validation_rules/3"
+      rule_id: "val_balance_and_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_29768"
+      source_span:
+        start:
+          offset: 31036
+          line: 279
+          column: 1
+        end:
+          offset: 31526
+          line: 279
+          column: 491
+    - pointer: "/validation_rules/4"
+      rule_id: "val_no_transferred_benefits"
+      identity_kind: "explicit"
+      unit_id: "normative_29768"
+      source_span:
+        start:
+          offset: 31527
+          line: 280
+          column: 1
+        end:
+          offset: 31915
+          line: 280
+          column: 389
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7287"
+      source_span:
+        start:
+          offset: 7287
+          line: 60
+          column: 1
+        end:
+          offset: 7308
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7287"
+      source_span:
+        start:
+          offset: 7336
+          line: 64
+          column: 1
+        end:
+          offset: 8559
+          line: 71
+          column: 250
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_19503"
+      source_span:
+        start:
+          offset: 19503
+          line: 232
+          column: 1
+        end:
+          offset: 19543
+          line: 232
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_29768"
+      source_span:
+        start:
+          offset: 29768
+          line: 272
+          column: 1
+        end:
+          offset: 29790
+          line: 272
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3f19cc0ce506c177d48df54169bf55e70042315ba83a6d580aadb1a7350763ba"
+  generated_content_sha256: "sha256:b4d2f2f3568605a29f681a83e513c59f56abfeedfd13e7613f3e030320fada36"
