@@ -14,9 +14,9 @@ language: zh-CN
 - 官方冻结解释说明第 387 页同时在 71410 和 71420 写入年金再保险。尚无选择某一代码作为年金再保险软件默认归属的决策。71410 采用团体寿险基础死亡风险的比例再保，71420 采用团体意外身故与伤残的超额损失再保。两项范围均排除尚未裁定的年金产品。 [UNSD CPC 3.0](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=387)
 
 - 81229 的博物馆研究路线已排除。冻结解释说明第 409 页明确将遗产、档案和博物馆研究列入 81222。英国研究资助分类不能改变 CPC 归属。当前仍核对独立文化符号学研究能否满足 81229 的剩余范围，需绑定实际成果与资助编号并排除邻近类别。[UNSD CPC 3.0](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=409)
-  首轮审阅将 81229 暂列阻塞。民俗调查已核实完成采集，现有成果以统计摘要为主。文化符号学候选的资助记录涵盖多个领域，已发表成果涉及语言、传播与媒介，尚缺可单列交付的 81229 研究。原四文件哈希和恢复条件见 81229-hold.json。
+  首轮审阅将 81229 暂列阻塞。民俗调查已核实完成采集，现有成果以统计摘要为主。文化符号学候选的资助记录涵盖多个领域，已发表成果涉及语言、传播与媒介，尚缺可单列交付的 81229 研究。原四文件哈希和恢复条件见 [81229 挂起原始记录](81229-hold.json)。
 
-- 81229 已依据新证据恢复审阅。UKRI 将独立理论研究《Cultural value as meaning-making》的准确 DOI 列为 AH/W009579/1 的研究成果，期刊记录了独立接收和发表日期。审阅对象是文化研究中关于意义形成的理论成果。项目整体的 2022 年跨学科报告另有交付日期和边界。尚待复核哲学、社会科学及 81300 的邻近范围。首轮阻塞证据继续保存在台账中。 [UKRI 成果记录](https://gtr.ukri.org/publication/overview?outcomeid=66a03588b61ee&projectref=AH%2FW009579%2F1) · [作者发表版本](https://ualresearchonline.arts.ac.uk/id/eprint/22373/) · [DCMS 原项目](https://www.gov.uk/government/publications/scoping-culture-and-heritage-capital-report)
+- 81229 已依据[恢复审阅的原始证据](81229-recovery-cultural-theory.json)恢复审阅。UKRI 将独立理论研究《Cultural value as meaning-making》的准确 DOI 列为 AH/W009579/1 的研究成果，期刊记录了独立接收和发表日期。审阅对象是文化研究中关于意义形成的理论成果。项目整体的 2022 年跨学科报告另有交付日期和边界。尚待复核哲学、社会科学及 81300 的邻近范围。首轮阻塞证据继续保存在台账中。 [UKRI 成果记录](https://gtr.ukri.org/publication/overview?outcomeid=66a03588b61ee&projectref=AH%2FW009579%2F1) · [作者发表版本](https://ualresearchonline.arts.ac.uk/id/eprint/22373/) · [DCMS 原项目](https://www.gov.uk/government/publications/scoping-culture-and-heritage-capital-report)
 
 - 81229 已完成限定范围的本地验收。将上述理论文化研究单列为保留原 PCR 的较窄映射。作者提交 b8102004bafe57896c76f124a0c37f9f66443c58 通过 38 项严格检查，完整验证通过的独立分支整合提交 b4200ff9c9431284302c2ac69d3b85c5810cae1e。原暂缓证据及恢复过程仍保留。科学审阅待完成。
 
