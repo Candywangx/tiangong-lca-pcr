@@ -1,7 +1,8 @@
 import published from '../compatibility/published-chapters.json' with { type: 'json' };
 
 export interface ChapterAlias { readonly from: string; readonly to: string; readonly anchor: string }
-export const CHAPTER_ALIASES: readonly ChapterAlias[] = Object.freeze(published.entries.map(row => Object.freeze(row)));
+export const PUBLISHED_CHAPTER_ALIASES: readonly ChapterAlias[] = Object.freeze(published.entries.map(row => Object.freeze(row)));
+export const CHAPTER_ALIASES = PUBLISHED_CHAPTER_ALIASES;
 const bySource = new Map(CHAPTER_ALIASES.map(row => [row.from, row]));
 const byTarget = new Map<string, readonly ChapterAlias[]>();
 for (const row of CHAPTER_ALIASES) byTarget.set(row.to, Object.freeze([...(byTarget.get(row.to) ?? []), row]));

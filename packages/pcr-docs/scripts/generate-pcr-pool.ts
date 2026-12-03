@@ -3,6 +3,7 @@ import { createPcrReadContext, withPcrReadContextSession } from "../../pcr-core/
 import { isUnknownRecord } from "../../pcr-core/src/types.ts";
 import { buildNodeOptions } from "./build-storage.ts";
 import { generatePcrEntry, type PcrEntryResult, type PcrWorkItem } from "./generate-pcr-entry.ts";
+import type { ProviderRuntime } from "./provider-runtime.ts";
 
 export interface GeneratePcrPoolContext {
   readonly root: string;
@@ -11,6 +12,7 @@ export interface GeneratePcrPoolContext {
   readonly sourceDate: string;
   readonly modified: ReadonlyMap<string, string>;
   readonly tracked: ReadonlyMap<string, string>;
+  readonly providerRuntime?: ProviderRuntime | undefined;
   readonly readingAliases?: readonly {from: string; to: string; anchor: string}[];
   readonly rawBlob?: boolean;
   readonly pcrs: readonly PcrWorkItem[];
@@ -193,6 +195,7 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
           sourceDate: context.sourceDate,
           modified: modifiedEntries,
           tracked: trackedEntries,
+          providerRuntime: context.providerRuntime,
           ...(context.readingAliases === undefined ? {} : {readingAliases: context.readingAliases}),
           ...(context.rawBlob===undefined?{}:{rawBlob:context.rawBlob}),
         },

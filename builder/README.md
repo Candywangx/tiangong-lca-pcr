@@ -1,6 +1,7 @@
 ---
-lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "f6dd7a7646eee6b7b1f94bea871fa875fa36244e"
+lastReviewedAt: "2026-12-03"
+lastReviewedCommit: "c854936e3be7d0e36427d567c9f9b9415aaf1541"
+lastReviewedNote: "Merge review reconciles fork origin/main c854936e3be7d0e36427d567c9f9b9415aaf1541 and Harness ddb26e1006a7fcd1976b29a7faebca56fa136b3b, retaining both effective bodies and review evidence. Prior reviews: fork 2026-10-19 at 090cd1b192151c924de6651a8b0e39d5e3975121; Harness 2026-12-02 at f6dd7a7646eee6b7b1f94bea871fa875fa36244e."
 ---
 
 # PCR Library Builder

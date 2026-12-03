@@ -57,4 +57,3 @@ export function materialFixture(t: TestContext, { workspace = "current" } = {}) 
   syncProjection(directory);
   return { root, pcrDir, directory, workspace };
 }
-

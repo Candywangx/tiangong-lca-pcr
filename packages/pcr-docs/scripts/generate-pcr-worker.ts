@@ -2,6 +2,7 @@ import v8 from "node:v8";
 import { createPcrReadContext, withPcrReadContextSession } from "../../pcr-core/src/index.ts";
 import { isUnknownRecord } from "../../pcr-core/src/types.ts";
 import { generatePcrEntry, type PcrEntryContext, type PcrWorkItem } from "./generate-pcr-entry.ts";
+import { parseProviderRuntime, type ProviderRuntime } from "./provider-runtime.ts";
 
 if (!process.send) throw new Error("PCR generation worker requires IPC");
 let context: PcrEntryContext | undefined;
@@ -32,11 +33,18 @@ process.on("message", (message: unknown) => {
     ) {
       throw new Error("Invalid PCR generation initialization");
     }
+    let providerRuntime: ProviderRuntime | undefined;
+    if (raw.providerRuntime !== undefined) {
+      if (!isUnknownRecord(raw.providerRuntime) || typeof raw.providerRuntime.sourceCommit !== "string")
+        throw new Error("Invalid PCR generation provider runtime");
+      providerRuntime = parseProviderRuntime(raw.providerRuntime, raw.providerRuntime.sourceCommit);
+    }
     context = {
       root: raw.root,
       stage: raw.stage,
       origin: raw.origin,
       sourceDate: raw.sourceDate,
+      providerRuntime,
       modified: new Map(raw.modified as Array<[string, string]>),
       tracked: new Map(raw.tracked as Array<[string, string]>),
       readContext: createPcrReadContext({ root: raw.root }),
