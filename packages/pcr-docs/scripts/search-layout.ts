@@ -5,9 +5,9 @@ import {SearchChannelCapacityError} from '../lib/search-arithmetic.ts';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {isUnknownRecord} from '../../pcr-core/src/types.ts';
-import {packSearchShards,SEARCH_PACK_MEMBERS,SEARCH_COMPACT_PACK_MEMBERS,SEARCH_SORTED_PACK_MEMBERS,SEARCH_RAW_LIMIT,SEARCH_GZIP_LIMIT,type SearchManifestV7,type SearchManifestV8,type SearchManifestV9,type SearchManifestV10,type SearchManifestV11,type SearchManifestV12,type SearchManifestV13,type SearchManifestV14,type SearchManifestV15,type SearchPhysicalFile} from '../lib/search-pack.ts';
+import {packSearchShards,SEARCH_PACK_MEMBERS,SEARCH_COMPACT_PACK_MEMBERS,SEARCH_SORTED_PACK_MEMBERS,SEARCH_RAW_LIMIT,SEARCH_GZIP_LIMIT,type SearchManifestV7,type SearchManifestV8,type SearchManifestV9,type SearchManifestV10,type SearchManifestV11,type SearchManifestV12,type SearchManifestV13,type SearchManifestV14,type SearchManifestV16,type SearchPhysicalFile} from '../lib/search-pack.ts';
 export interface SearchTransport {payload:string;bytes:number;gzipBytes:number;sha256:string}
-export interface SearchLayout {manifest:SearchManifestV7|SearchManifestV8|SearchManifestV9|SearchManifestV10|SearchManifestV11|SearchManifestV12|SearchManifestV13|SearchManifestV14|SearchManifestV15;manifestText:string;files:{descriptor:SearchPhysicalFile;payload:string}[];rawBytes:number;gzipBytes:number}
+export interface SearchLayout {manifest:SearchManifestV7|SearchManifestV8|SearchManifestV9|SearchManifestV10|SearchManifestV11|SearchManifestV12|SearchManifestV13|SearchManifestV14|SearchManifestV16;manifestText:string;files:{descriptor:SearchPhysicalFile;payload:string}[];rawBytes:number;gzipBytes:number}
 export interface SearchPackRunner {
   planVersion(wires:readonly string[],sourceCommit:string,language:string,version:7|8|9):Promise<SearchLayout|undefined>;
   encodeBrotli(payload:string,innerVersion:7|8|9,context?:boolean,compact?:boolean,disjoint?:boolean,sorted?:boolean,joint?:boolean):Promise<SearchTransport|undefined>;
@@ -70,7 +70,7 @@ export function planVersion(wires:readonly string[],sourceCommit:string,language
   bounded.sort((a,b)=>Number(a.rawBytes>SEARCH_RAW_LIMIT)-Number(b.rawBytes>SEARCH_RAW_LIMIT)||a.gzipBytes-b.gzipBytes||a.rawBytes-b.rawBytes||(a.manifestText<b.manifestText?-1:a.manifestText>b.manifestText?1:0));
   return bounded[0];
 }
-function envelopeLayout(version: 10 | 11 | 12 | 13 | 14 | 15, baseline: SearchLayout, files: SearchLayout['files']): SearchLayout {
+function envelopeLayout(version: 10 | 11 | 12 | 13 | 14 | 16, baseline: SearchLayout, files: SearchLayout['files']): SearchLayout {
   const manifest = {...baseline.manifest, schemaVersion: version, files: files.map(file => file.descriptor)};
   const manifestText = JSON.stringify(manifest);
   return {manifest, manifestText, files,
@@ -102,7 +102,7 @@ function contextLayout(wires: readonly string[], baseline: SearchLayout, ends: r
     }});
     start = end;
   }
-  return envelopeLayout(joint ? 15 : sorted ? 14 : disjoint ? 13 : compact ? 12 : 11, baseline, files);
+  return envelopeLayout(joint ? 16 : sorted ? 14 : disjoint ? 13 : compact ? 12 : 11, baseline, files);
 }
 /** Candidate v14 cuts retain the old layout and charge every restored byte before expanding groups. */
 function sortedSearchCuts(wires:readonly string[]):number[][] {
@@ -218,7 +218,7 @@ async function contextLayoutAsync(
       },
     });
   }
-  return envelopeLayout(joint ? 15 : sorted ? 14 : disjoint ? 13 : compact ? 12 : 11, baseline, files);
+  return envelopeLayout(joint ? 16 : sorted ? 14 : disjoint ? 13 : compact ? 12 : 11, baseline, files);
 }
 
 /** Asynchronous equivalent of planSearchPacks using a bounded worker runner with identical byte-for-byte selection. */

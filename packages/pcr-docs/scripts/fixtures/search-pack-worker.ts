@@ -14,9 +14,9 @@ import type {SearchResult} from "../../lib/types.ts";
 const output=process.argv[2],scenario=process.argv[3];assert.ok(output&&scenario);
 const language=scenario==="chinese"?"zh-CN":"en-US";
 const root=`/generated/search/${language}/`,sourceCommit="a".repeat(40);
-const requestedVersion=Number(process.argv[4]??6);assert.ok(requestedVersion===5||requestedVersion===6||requestedVersion===7||requestedVersion===8||requestedVersion===9||requestedVersion===10||requestedVersion===11||requestedVersion===12||requestedVersion===13||requestedVersion===14||requestedVersion===15);
-const version:5|6|7|8|9|10|11|12|13|14|15=requestedVersion;
-const makePack=(wires:string[])=>{const packed=packSearchShards(wires,sourceCommit,language,0,version===11||version===12||version===13||version===14||version===15?8:version===10?9:version);return version>=11?encodeBrotliSearchPack(packed,8,true,version>=12,version>=13,version>=14,version===15):version===10?encodeBrotliSearchPack(packed,9):packed;};
+const requestedVersion=Number(process.argv[4]??6);assert.ok(requestedVersion===5||requestedVersion===6||requestedVersion===7||requestedVersion===8||requestedVersion===9||requestedVersion===10||requestedVersion===11||requestedVersion===12||requestedVersion===13||requestedVersion===14||requestedVersion===16);
+const version:5|6|7|8|9|10|11|12|13|14|16=requestedVersion;
+const makePack=(wires:string[])=>{const packed=packSearchShards(wires,sourceCommit,language,0,version===11||version===12||version===13||version===14||version===16?8:version===10?9:version);return version>=11?encodeBrotliSearchPack(packed,8,true,version>=12,version>=13,version>=14,version===16):version===10?encodeBrotliSearchPack(packed,9):packed;};
 const digest=(bytes:Uint8Array)=>"sha256:"+createHash("sha256").update(bytes).digest("hex");
 let decoderFailures=scenario==="decoder-retry"?1:0;
 const responses=new Map<string,string>(),requests:string[]=[],imported:[string,string][]=[];
@@ -54,7 +54,7 @@ async function install(groups:SearchResult[][]){
  if(scenario==="large-subsets"){
   const envelope=JSON.parse(payload) as {data:string;codedBytes:number};
   const decoded=JSON.parse(Buffer.from(decodeBrotliSearchPack(Buffer.from(envelope.data,"base64"),envelope.codedBytes)).toString()) as {numericColumns:[unknown,unknown,unknown,unknown,(string|{bits:number})[]]};
-  assert.ok((version===15?decoded.numericColumns[3] as (string|{bits:number})[]:decoded.numericColumns[4]).some(tail=>typeof tail!=="string"&&tail!==null&&tail.bits>53),"exercise encoded tails for the 128-record shard in the emitted Worker");
+  assert.ok((version===16?decoded.numericColumns[3] as (string|{bits:number})[]:decoded.numericColumns[4]).some(tail=>typeof tail!=="string"&&tail!==null&&tail.bits>53),"exercise encoded tails for the 128-record shard in the emitted Worker");
  }
  if((version===7||version===8)&&scenario==="channels"){
   const packed:unknown=JSON.parse(payload);assert.ok(packed&&typeof packed==="object"&&"numericColumns"in packed&&Array.isArray(packed.numericColumns)&&Array.isArray(packed.numericColumns[0])&&packed.numericColumns[0].length>0,"real FlexSearch cutoff corpus must exercise numeric channels");

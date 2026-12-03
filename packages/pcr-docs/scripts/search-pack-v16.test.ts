@@ -7,10 +7,11 @@ import {createHash} from 'node:crypto';
 import {brotliCompressSync,gzipSync} from 'node:zlib';
 import {Index} from 'flexsearch';
 import {execFileSync} from 'node:child_process';
-import {packSearchShards,unpackSearchFile,readSearchManifest,SEARCH_RAW_LIMIT,type SearchManifestV15,type SearchPhysicalFile} from '../lib/search-pack.ts';
+import {packSearchShards,unpackSearchFile,readSearchManifest,SEARCH_RAW_LIMIT,type SearchManifestV16,type SearchPhysicalFile} from '../lib/search-pack.ts';
 import {normalizeSearchWire,restoreSortedSearchContext} from '../lib/search-sorted.ts';
 import {encodeSearchEntries,decodeSearchEntries,SEARCH_SCORE_SLOTS} from '../lib/search-wire.ts';
 import {searchTerms} from '../lib/search-terms.ts';
+import {readDemandManifest} from '../lib/search-demand.ts';
 import {encodeSearchChannel} from '../lib/search-arithmetic.ts';
 import {encodeBrotliSearchPack,decodeBrotliSearchPack} from './search-brotli.ts';
 import {verifySearchAssets} from './search-assets.ts';
@@ -30,7 +31,7 @@ function fixture(original:string[],language='en-US') {
  const inner=packSearchShards(wires,commit,language,0,8,true,true);
  const payload=encodeBrotliSearchPack(inner,8,true,true,true,true,true),bytes=Buffer.from(payload);
  const file:SearchPhysicalFile={url:`/generated/search/${language}/pack-000.json`,bytes:bytes.length,gzipBytes:gzipSync(bytes,{level:9}).length,sha256:hash(bytes),firstLogicalShard:0,logicalShardCount:wires.length,records:wires.reduce((n,w)=>n+(JSON.parse(w) as Wire).records.length,0),logicalShards:wires.map(w=>({wireBytes:Buffer.byteLength(w),wireSha256:hash(w),records:(JSON.parse(w) as Wire).records.length}))};
- const manifest:SearchManifestV15={schemaVersion:15,sourceCommit:commit,language,logicalShardCount:wires.length,files:[file]};
+ const manifest:SearchManifestV16={schemaVersion:16,sourceCommit:commit,language,logicalShardCount:wires.length,files:[file]};
  return {original,wires,inner,payload,bytes,file,manifest};
 }
 async function restore(f:ReturnType<typeof fixture>,bytes:Uint8Array=f.bytes) {
@@ -73,7 +74,18 @@ function query(wires:string[],language:string,query:string):SearchResult[] {
  return results.sort((a,b)=>rank(b.content)-rank(a.content)||a.content.localeCompare(b.content,language)).slice(0,30);
 }
 
-test('v15 normalizes only top-level term keys and restores exact normalized wires',async()=>{
+test('query-scoped v15 and whole-language v16 reject each other without format fallback',()=>{
+ const demand={schemaVersion:15,sourceCommit:commit,language:'en-US',logicalShardCount:0,records:0,files:[]};
+ readDemandManifest(demand,'en-US');
+ assert.throws(()=>readSearchManifest(demand,'en-US'));
+ const packed=fixture([manualWire(0)]).manifest;
+ readSearchManifest(packed,'en-US');
+ assert.throws(()=>readDemandManifest(packed,'en-US'));
+ assert.throws(()=>readSearchManifest({...packed,schemaVersion:15},'en-US'));
+ assert.throws(()=>readDemandManifest({...packed,schemaVersion:15},'en-US'));
+});
+
+test('v16 normalizes only top-level term keys and restores exact normalized wires',async()=>{
  const f=fixture([manualWire(0),manualWire(1)]),restored=await restore(f);
  assert.deepEqual(restored,f.wires);assert.notEqual(f.original[0],f.wires[0]);
  assert.equal(normalizeSearchWire(f.wires[0]!),f.wires[0]);
@@ -91,7 +103,7 @@ test('v15 normalizes only top-level term keys and restores exact normalized wire
  await assert.rejects(unpackSearchFile({...f.manifest,schemaVersion:13},f.file,f.bytes,hash,decodeBrotliSearchPack));
 });
 
-for(const language of ['en-US','zh-CN'])test(`v15 ${language} preserves ordered native search results, cutoff and URL deduplication`,async()=>{
+for(const language of ['en-US','zh-CN'])test(`v16 ${language} preserves ordered native search results, cutoff and URL deduplication`,async()=>{
  const wires:string[]=[];
  for(let shard=0;shard<3;shard++){
   const index=engine(language),records=Array.from({length:80},(_,i)=>record(i,shard));
@@ -105,7 +117,7 @@ for(const language of ['en-US','zh-CN'])test(`v15 ${language} preserves ordered 
  }
 });
 
-test('v15 rejects invalid LCP, noncanonical VLQs, reordered dictionaries and term references',async()=>{
+test('v16 rejects invalid LCP, noncanonical VLQs, reordered dictionaries and term references',async()=>{
  const f=fixture([manualWire(0),manualWire(1)]);
  const mutations:((pack:Coded)=>void)[]=[
   p=>{p.dictionary.codec='unknown';},
@@ -131,8 +143,8 @@ test('v15 rejects invalid LCP, noncanonical VLQs, reordered dictionaries and ter
  assert.equal(decompressed,false);
 });
 
-test('v15 static verification checks complete source, receipt and manifest-inclusive accounting',async()=>{
- const f=fixture([manualWire(0),manualWire(1)]),root=fs.mkdtempSync(path.join(tmpdir(),'search-v15-'));
+test('v16 static verification checks complete source, receipt and manifest-inclusive accounting',async()=>{
+ const f=fixture([manualWire(0),manualWire(1)]),root=fs.mkdtempSync(path.join(tmpdir(),'search-v16-'));
  const manifestText=JSON.stringify(f.manifest),manifestBytes=Buffer.from(manifestText);
  const manifest={url:'/generated/search/en-US/manifest.json',bytes:manifestBytes.length,gzipBytes:gzipSync(manifestBytes,{level:9}).length,records:0,sha256:hash(manifestBytes)};
  const report={language:'en-US',records:f.file.records,rawBytes:manifest.bytes+f.file.bytes,gzipBytes:manifest.gzipBytes+f.file.gzipBytes,shards:[f.file],manifest,logicalShardCount:f.manifest.logicalShardCount};
@@ -148,8 +160,8 @@ test('v15 static verification checks complete source, receipt and manifest-inclu
 });
 
 
-test('v15 accepts 57 to 256 members across the reader and actual bilingual capacity audit',async()=>{
- const root=fs.mkdtempSync(path.join(tmpdir(),'search-v15-audit-')),input=path.join(root,'input'),output=path.join(root,'output');
+test('v16 accepts 57 to 256 members across the reader and actual bilingual capacity audit',async()=>{
+ const root=fs.mkdtempSync(path.join(tmpdir(),'search-v16-audit-')),input=path.join(root,'input'),output=path.join(root,'output');
  const wire=JSON.stringify({...encodeSearchEntries({'1.reg':[0],'1.map':[['water',[[0]]]]},4),records:[record(0,0)]});
  try{
   for(const language of ['en-US','zh-CN']){
@@ -165,7 +177,7 @@ test('v15 accepts 57 to 256 members across the reader and actual bilingual capac
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
 
-test('v15 joint postings reject expansion, rank padding, owner substitution and mismatched fallbacks',async()=>{
+test('v16 joint postings reject expansion, rank padding, owner substitution and mismatched fallbacks',async()=>{
  const f=fixture([manualWire(0)]);
  function joint(p:Coded):Record<string,unknown>{const rows=p.numericColumns[3];assert.ok(Array.isArray(rows));const value:unknown=rows[0];assert.ok(value&&typeof value==='object'&&!Array.isArray(value));return value as Record<string,unknown>;}
  const mutations:((p:Coded)=>void)[]=[
@@ -180,7 +192,7 @@ test('v15 joint postings reject expansion, rank padding, owner substitution and 
  await assert.rejects(unpackSearchFile({...f.manifest,schemaVersion:14},f.file,f.bytes,hash,decodeBrotliSearchPack));
 });
 
-test('v15 preserves unsupported non-disjoint native postings through literal fallback',async()=>{
+test('v16 preserves unsupported non-disjoint native postings through literal fallback',async()=>{
  const original=JSON.parse(manualWire(0)) as Wire,native=entries(JSON.stringify(original));
  const rows=native['1.map'] as [string,unknown[]][];rows[0]![1]=[null,[0],null,[0,1]];
  const f=fixture([JSON.stringify({...encodeSearchEntries(native,4),records:original.records})]);
@@ -188,7 +200,7 @@ test('v15 preserves unsupported non-disjoint native postings through literal fal
  const firsts=coded(f).pack.numericColumns[3];assert.ok(Array.isArray(firsts));assert.equal(typeof firsts[0],'string');
 });
 
-test('v15 bounds 256-record joint ranks and exactly restores repeated contexts and sparse original IDs',async()=>{
+test('v16 bounds 256-record joint ranks and exactly restores repeated contexts and sparse original IDs',async()=>{
  const records=Array.from({length:256},(_,i)=>record(13+i*17,0)),ids=records.map(r=>Number(r.id));
  const groups=[ids.filter((_,i)=>i%3===0),ids.filter((_,i)=>i%3===1),ids.filter((_,i)=>i%3===2)];
  const map=Array.from({length:320},(_,i)=>[`term_${String(i).padStart(3,'0')}`,[groups[0],null,groups[1],null,groups[2]]]);
