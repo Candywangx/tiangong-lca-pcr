@@ -1,7 +1,7 @@
 ---
 lastReviewedAt: 2026-11-30
-lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion."
-lastReviewedCommit: 37768735da9c4e6ee306500c5d5204cf42f0a974
+lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion. Fork reconciliation preserves files-v13 lossless search transport, exact logical identities, legacy readers and existing budgets without publication or methodology promotion."
+lastReviewedCommit: ba59f26b6bc1b73905bc27122f6b36a921d7aa4f
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
@@ -222,11 +222,28 @@ complete list and renders the same native download anchors on each reading page.
 Module and guide page metadata keeps its existing download fields. This removes
 redundant worker input without changing source bytes, reading routes or downloads.
 
-After a complete export, `node packages/pcr-docs/scripts/search-v5-corpus-audit.ts`
-checks shipped bytes, exact native/record restoration, same-corpus v4/v5/v6/v7 sizes and
-ordered query comparisons. An explicit assets-root argument permits the same
-search-only audit after generation, without claiming complete static-export or
-browser qualification. Historical audits do not qualify a new corpus or commit.
+After a complete v15 export, run
+`node packages/pcr-docs/scripts/search-demand-browser.ts <export> <reference-root> <new-report.json>`.
+Generation retains gzip-compressed original logical wires under
+`.generated/search-reference/` for independent full-record and ordered-result
+comparisons. Generation and final export verification both compare **every** term,
+logical bucket, score-slot/posting ID order and complete record with these original
+wires; missing, extra, reordered or changed content fails the full CI web build even
+when all derived hashes have been recomputed. Final verification requires a matching
+source/language reference and fails if it is absent. These audit inputs are never public assets and a relocated build may
+discard them with its scratch checkout. The audit exercises actual emitted Workers
+in Chromium, Firefox and WebKit, including cold/warm byte counts and elapsed times.
+`search-demand-baseline.ts <reference-root> <export> <new-output-root>` runs the
+retained old planner on those exact same wires for comparison. Baseline evidence is
+diagnostic and does not qualify an over-budget legacy transport. The historical
+`search-v5-corpus-audit.ts [assets-root]` continues to audit captured v5–13 artifacts;
+it is not the v15 audit entry point. No historical audit qualifies a new source.
+`node packages/pcr-docs/scripts/search-release-browser.ts <export> <report.json>`
+also exercises the actual built dialog/client and emitted Worker in all three
+browsers: keep the page open, switch synthetic search releases, remove old shards,
+and require recovery without navigation or reload. CI regression tests use fresh
+Worker realms and the emitted modules for stalled headers/bodies, concurrent
+release recovery, bounded retry and legacy directory compatibility.
 
 ### Page summaries
 
@@ -559,11 +576,95 @@ previous output. Provider output is excluded from source copying and Git. The
 actual provider still owns packaging, configured routing/headers and final publish;
 live checks are required after its processing.
 
-Search is loaded only on reader intent, in a dedicated Worker. Per-language raw
-indexes must stay under 20 MB and the gzip transfer for each language under 4 MB. The
-Worker and tokenization module are compiled TypeScript browser modules shipped with the pinned
-FlexSearch browser bundle, preserving its license header. Static exports must
-not ship an uncompiled TypeScript Worker. No search backend is needed at this size.
+Search is loaded only on reader intent, in a dedicated Worker. New generation uses
+**query-scoped manifest v15**, described below. Historical v1–14 readers and their
+whole-language budgets remain available for compatibility tests and captured
+artifacts; they are no longer selected by production generation. Version 15 is a
+separate contract, not a larger allowance for the old all-at-once loader.
+
+### Query-scoped inverted shards (v15)
+
+The generator retains `searchTerms`, NFKC normalization, Han word/single-character/
+bigram tokens, complete machine identifiers, strict FlexSearch nine-slot scores,
+2 MB source-text logical buckets, thirty candidates per logical bucket, original
+bucket order, first-record URL deduplication, title ranking and final thirty hits.
+The dialog still displays twenty-four results. Classification is never a routing
+filter: a term locates postings across every logical bucket.
+
+Lexicographically ordered term ranges point to content-addressed gzip `.bin`
+files. Ranges may share a boundary when a frequent term spans files; the planner
+selects **all** matching ranges. Complete posting vectors retain their logical
+bucket and numeric IDs. Only queried terms are imported into a fresh engine for
+each relevant bucket. Unrelated terms cannot affect strict query scores. Native
+export shapes other than the reviewed `1.reg`/`1.map` pair fail generation.
+`1.reg` is mutation bookkeeping; query imports require only the original map.
+Records are separately partitioned by `(logical bucket, ID)`, preserving all fields.
+All candidate records needed for the existing deduplication/ranking are retrieved
+before final ranking; no posting, description or result is silently truncated.
+
+The source-owned `search-roots.mjs` binds each language's exact manifest SHA-256,
+byte length and source commit. The manifest binds both compressed and expanded
+lengths and SHA-256 for every shard. Filenames are compressed SHA-256 addresses
+under the exact language namespace. The Worker checks the compressed bytes before
+streaming gzip decompression, bounds each decompressed chunk stream before JSON
+parsing, then verifies the expanded hash and shape before caching/import. Export
+verification independently uses Node gzip decoding and checks posting ownership,
+record references, complete record counts, roots, source/report identities and
+actual static byte totals. A mixed release fails closed and remains retryable.
+A directory/root mismatch has a distinct version-conflict code. The client replaces
+the Worker (including its module cache) and retries each active query at most once.
+Concurrent callers share the replacement; canceled queries do not retry. A removed
+content-addressed shard (404/410) triggers a fresh directory check before classifying
+a release conflict. Ordinary network, query-budget and shard-integrity errors do
+not bypass validation or cause unbounded retries.
+
+`lib/search-budget.ts` is shared with `scripts/resource-budget.ts` and defines:
+
+| Metric | Limit |
+| --- | ---: |
+| Initial language directory, raw / level-9 gzip | 512,000 / 96,000 B |
+| One gzip shard / expanded JSON | 192,000 / 768,000 B |
+| One query, unique data files | 128 |
+| One query, gzip shard bytes / expanded JSON | 4,000,000 / 20,000,000 B |
+| Query input / distinct token count | 1,024 UTF-16 units / 48 |
+| Session LRU, retained expanded JSON bytes | 24,000,000 B |
+
+The query budget counts both posting and result-record files, even on cache hits.
+The initial directory and small executable modules are reported separately.
+Gzip is an explicit file representation, so the query-byte bound does not depend
+on provider HTTP compression. The browser fetches the gzip bytes without an HTTP
+`Content-Encoding` contract, then decompresses explicitly. Fetches are bounded in
+time: the shared directory request has its own 15-second deadline through response
+body consumption, independent of individual query cancellation. A rejected shared
+load clears itself so subsequent queries can retry. Before format identification,
+reads retain the legacy 20 MB raw ceiling; v15 directories then enforce their
+512 KB raw limit before root validation, while legacy v1–14 retain their existing
+format-specific budgets (including the v5 global dictionary). Queries are serialized in each language session and cancellation stops
+queued/active query work. A broad/long query exceeding a bound returns an explicit
+localized refinement prompt, never a partial success. Frequent terms are retained,
+not stop-word filtered; ordinary common-term queries must pass the corpus probes.
+
+`rawBytes`/`gzipBytes` in generation reports remain complete static-asset accounting
+(including the manifest; gzipBytes means HTTP level-9 gzip of each artifact, including
+already compressed blobs). They are monitored independently of the query contract.
+The site-wide physical file, total export and build-memory gates remain unchanged.
+There is no all-language or per-language 4 MB total ceiling for v15. Additional
+methodologies can add cold shards without increasing an unrelated query's downloads.
+A single indivisible posting or record exceeding the safe file bound fails the
+build rather than losing scientific context.
+
+Pagefind was considered because it provides static on-demand indexing. Its
+[language segmentation](https://pagefind.app/docs/multilingual/) and
+[ranking](https://pagefind.app/docs/ranking/) are different contracts; adopting it
+would require a separate retrieval-quality migration. This change retains the
+existing tokenizer and engine to permit exact old/new query comparisons, and uses
+ordinary gzip plus native browser decompression without another WASM dependency.
+Old codecs remain for compatibility; the v15 query path does not fetch their
+Brotli WASM assets. No backend, provider mutation or production publication is added.
+
+The following sections describe **historical whole-language transports**, including
+the retained v14 sorted-key reader and planner. Their unchanged limits apply only
+to those versions, not to v15 generation.
 
 Search manifest version 2 uses `schemaVersion: 2`: each shard's `entries` object stores
 the pinned FlexSearch export as native JSON arrays. Generation requires every
@@ -671,14 +772,222 @@ versions 1–6 remain available. The 16-member pack limit, 2 MB source-text buck
 complete record fields, query cutoff/ranking and 20 MB raw / 4 MB gzip limits,
 including the manifest, remain unchanged.
 
+Search manifest version 8 uses envelope `schemaVersion: 4` and
+`encoding: "v4-columnar-new-reuse-ranked-split-vlq"`. It retains the original
+first-appearance term dictionary and every ordered logical v4 wire. Its five
+numeric channels contain term commands, ranked score headers, posting lengths,
+signed predicted first values and unsigned remaining posting deltas. A map with
+negative remaining deltas, unsupported shapes, oversized integers or insufficient
+shared expansion budget retains its original native numeric columns.
+
+Term command zero introduces the next dictionary ID. A positive command is one
+plus the zigzag delta from the previous reused ID in that map; new terms do not
+change that predictor. Reuse state resets per map, while the next new ID advances
+through every map in original shard/key order, including native fallbacks. Reuse
+cannot name an unintroduced term, native columns cannot skip a new ID, and all
+dictionary entries must be introduced. The restored original term-ID deltas,
+not the command stream, enter the existing logical-wire checks.
+
+The 1,023 legal score headers have a fixed corpus-independent rank: headers whose
+declared length equals the mask's bit length come first, then mask popcount and
+the original numeric header break ties. This bijection preserves trailing empty
+slots. Nonempty postings retain v7's previous-first-value predictor independently
+for each of the nine score slots; first and remaining values occupy separate
+channels without reordering the restored postings. Empty lists consume neither.
+
+V8 retains complete unique channel ownership, canonical bounded VLQs, header and
+posting-count checks, finite predictor arithmetic and the same shared 20 MB numeric
+expansion budget. The budget accounts for the original term/header digit lengths,
+slot vectors, posting arrays and restored first values as well as decoded channels;
+short term commands and small header ranks cannot conceal larger restoration.
+Physical bytes, summed restored-wire bytes, final logical hashes and record counts
+remain independently checked. Readers and canonical writer bytes for v1-7 remain
+compatible; older Workers reject the v8 manifest. A new transport does not alter
+source text, independent logical indexes, engine exports, record fields or ranking.
+
+Search manifest version 9 uses envelope `schemaVersion: 5` and
+`encoding: "v4-columnar-arithmetic-channels"`. It preserves the complete v8
+term dictionary, shards and five ordered numeric channels. Only the ASCII VLQ
+channel strings are transported with an adaptive binary arithmetic code; original
+string lengths, valid bit count and canonical base64 bytes are explicit. Each
+six-bit alphabet symbol uses the preceding symbol and current binary prefix as
+context; the initial predecessor is 64 at each original string boundary. Counts
+start at one and rescale by rounded-up halving at a combined count of 256.
+The 32-bit interval uses exact integer-valued arithmetic and canonical final bits.
+
+Before arithmetic expansion, the reader verifies complete, unique map-to-channel
+ownership and equal channel counts. All five channels share a separate 20 MB
+restored-ASCII/count budget, charged before allocation. Noncanonical base64,
+padding, termination, truncated streams and unbounded lengths are rejected;
+re-encoding checks the canonical bitstream. Restored strings then pass every
+existing v8 VLQ, predictor, numeric-expansion, dictionary, logical-wire hash and
+record-count check. The original numeric expansion budget is not replaced or
+increased. The emitted Worker includes the compiled arithmetic module explicitly;
+older Workers fail closed on v9. No original record, token, posting, score slot,
+logical shard order, query cutoff or ranking is changed. V1–8 readers and V5–8
+writer behavior remain available. An unavailable arithmetic candidate cannot
+suppress an eligible earlier transport.
+
+Search manifest version 10 adds a lossless Brotli envelope around a selected
+v7, v8 or v9 physical pack. The envelope binds its original transport version,
+exact inner UTF-8 length and SHA-256, source commit, language and first logical
+shard. Its canonical base64 holds Brotli quality-11 bytes with a 22-bit window.
+Selection compares the complete manifest and actual level-9 gzip file sizes; the
+older layout remains available when the envelope does not improve transfer size.
+The sixteen-member limit, 20 MB physical and restored-byte bounds, 4 MB language
+transfer limit, logical identities and all inner decoder checks remain unchanged.
+
+The Worker lazily loads the pinned `brotli-dec-wasm` decoder and its WASM only
+when a v10 pack is requested. The emitter copies these locked dependency bytes
+and the MIT license; it does not rely on a CDN or native browser Brotli support.
+Decompression runs in the existing Worker, uses at most 64 KiB per output step,
+requires exact input consumption and the authenticated inner output length, and
+frees streaming allocations on success or failure. Truncated, oversized and
+trailing-byte streams fail without publishing partial indexes. Node verification
+uses its independently implemented bounded Brotli decoder. Both paths authenticate
+the outer bytes, then the restored inner bytes and every logical wire before
+import. Old transport readers, full records, tokenization, query limits, ranking
+and retry behavior remain available. The additional decoder assets are included
+in the static export and resource counts; measured transfer savings must be
+reported alongside their download cost.
+
+If the earlier transports exceed a language budget, the generator also measures
+manifest version 11 over consecutive groups of at most sixteen logical shards.
+Its Brotli envelope (schema 7, `v8-context-brotli-base64`) binds the coded byte
+length and the exact canonical v8 inner length and hash. Within the v8 numeric
+columns, term commands and score ranks use two-symbol context, posting lengths
+and first values use the v9 one-symbol model, and posting remainders retain
+their VLQ strings. The two-symbol model blends the observed bit counts for the
+previous two symbols and current bit prefix with six observations from the
+one-symbol prior. At 255 observations both pair counts are halved, rounding
+down. Both predecessors reset at each string boundary.
+
+The reader checks map ownership, channel counts and the exact expanded UTF-8
+length before arithmetic decoding. It authenticates the reconstructed v8 bytes
+and then every logical wire. The existing Worker Brotli decoder handles both
+envelopes. Full manifests and physical files count toward the same budgets.
+
+When v11 still exceeds either per-language budget, v12 measures a bounded
+set of wider physical groups. Their dictionaries use a space-delimited string
+when every term is nonempty and contains no space. The original dictionary order
+and values are restored exactly. A dictionary that contains a literal space uses
+the array representation. The reader charges the recovered array framing against
+the authenticated inner length before splitting the string.
+
+V12 uses at most 56 consecutive logical shards per physical group and retains
+the existing 20 MB bound on the physical file, decoded bytes and summed logical
+bytes of a group. Existing formats retain their 16-member cap. The 20 MB raw and
+4 MB gzip per-language budgets still include the manifest. The larger physical
+groups share a dictionary across more original shards. Logical boundaries,
+record fields, native exports, search cutoffs and ranking remain unchanged.
+The worker uses its existing Brotli decoder and verifies the restored v8 pack
+and each logical wire before importing the index.
+
+When v12 still exceeds a language budget, v13 measures the same bounded group
+layouts. Its schema-9 `v8-disjoint-brotli-base64` envelope keeps the v12 dictionary
+and arithmetic channels. Supported posting-remainder rows use a combinatorial
+rank instead of literal VLQs. For each term, the original first document of every
+nonempty score list is reserved before ranking the remaining documents in score
+order; each earlier list also removes its selected documents from later choices.
+This applies only to canonical, ascending numeric record IDs, at most 256 records
+per logical shard, and disjoint, ascending score lists. Unsupported rows retain
+their complete literal v12 strings. This optimization does not assert that all
+engine exports have disjoint lists.
+
+Ranks use canonical truncated binary, with zero bits for a forced selection.
+At most 255 unreserved documents remain. Binomial coefficients, combinatorial
+ranks and truncated-binary arithmetic use exact `BigInt` values, including ranks
+beyond `Number.MAX_SAFE_INTEGER`. The binomial table grows lazily and is bounded
+by the 256-record cap; bit widths are derived from integer bit lengths. Record
+IDs, positions and byte counts retain their existing bounded Number rules. Rows
+above the cap retain literal strings. The prior smaller-JSON row selection and
+fixed quality-11 / 22-bit Brotli window remain unchanged. Each encoded row binds its original VLQ character
+length, exact bit count and canonical base64 with zero padding. The reader checks
+ownership and the original expanded byte count before arithmetic decoding, then
+checks record identities, score masks, list counts, first predictors, subset
+bounds, full bit consumption and restored VLQ length. Numeric restoration retains
+the shared 20 MB expansion guard. The canonical v8 hash and every logical wire
+hash are verified before import. All earlier readers and encoders, the 56-logical-
+shard physical cap, 20 MB byte limits and 4 MB gzip language limit remain intact.
+No text, token, record, posting order or result behavior is removed or changed.
+The expanded reader retains the original v13 bit spelling for the former domain.
+Older readers reject encoded rows beyond their 57-record cap; the source-bound
+Worker and packs must be delivered together. This does not relax any byte or
+expansion bound, and larger-shard CPU/memory costs remain subject to CI gates.
+
+### Sorted-key search transport (v14)
+
+When the retained v7–13 layouts exceed a language budget, the planner may compare
+v14 over the same logical source-text buckets and bounded physical groups. This
+is a versioned normalization exception to the original-export-order guarantees
+of v1–13, not permission to weaken their readers or rewrite historical artifacts.
+The generator decodes each v4 wire and sorts only the outer `[term, slots]` pairs
+of each supported FlexSearch `*.map` by deterministic UTF-16 lexicographic order.
+Every unique term keeps its complete score vector, null slots and posting IDs in
+their original order. Export-key order, non-map exports, complete records,
+logical bucket membership/order, tokenizer, per-bucket thirty-candidate cutoff,
+URL deduplication and final result ranking remain unchanged. Changing posting
+order or merging logical indexes is outside this exception.
+
+The normalization step checks the complete term-to-ordered-slots mapping against
+the original export. Old unsorted export/wire bytes and hashes are **not** claimed
+to be recoverable without their permutation; v14 receipts instead authenticate
+the canonical normalized wire. Exact compression roundtrip of that normalized
+wire and equivalence to the original search semantics are separate requirements.
+The tests compare old native-engine and decoded-normalized query results,
+including ordered common/multiword, CJK, identifier and absent-term queries.
+A replacement golden or newly computed hash alone does not establish equivalence.
+
+The schema-10 `v8-sorted-disjoint-brotli-base64` physical envelope uses the existing
+v13 score/posting channels and a per-pack sorted dictionary. Its front coding
+stores each term's longest common prefix length and remaining suffix. Lengths
+use UTF-16 code units; JSON preserves suffix surrogate code units exactly. The
+reader rejects malformed/noncanonical VLQs, invalid prefix lengths, duplicates,
+out-of-order terms, invalid references and inconsistent channel ownership before
+accepting restoration. Each map uses increasing sorted dictionary IDs, encoded
+as nonnegative gaps with an initial previous ID of minus one. Native column
+fallbacks participate in the same numbering and restoration rules. No old-order
+permutation table is stored. Restoration reconstructs the canonical first-appearance
+v8 representation and then reuses the existing authenticated score/posting and
+logical-wire verifier before engine import.
+
+V14 retains quality 11 / LGWIN 22 Brotli and at most 56 logical members per physical
+pack. The complete manifest plus all physical files remain subject to the existing
+20,000,000-byte raw and 4,000,000-byte gzip per-language budgets. Each pack also
+retains all physical, coded, canonical-inner, summed restored-wire and numeric
+expansion limits. It does not introduce a per-query budget, single unbounded
+physical pack, on-demand query routing or a search backend. Existing formats remain
+readable; the source-bound Worker, codec closure and selected artifacts must be
+delivered together. Local size experiments do not establish full browser, build,
+performance or publication qualification; the exact-source CI checks remain required.
+
+The legacy v7–13 planner retains the original sixteen-member greedy layout as a candidate
+and compares v7, v8 and v9 over a bounded set of consecutive pack boundaries near balanced cuts.
+At each cut position it retains at most sixteen paths. Physical dictionary strings
+may use equivalent lowercase JSON Unicode escapes when that pack's actual level-9
+gzip is smaller; dictionary values and first-appearance order remain exact. The
+complete manifest and physical files determine the selected gzip cost within the
+unchanged raw budget. Candidates must also retain the existing per-pack physical
+and summed restored-wire byte limits before selection. This does not change
+logical text buckets, engine exports,
+record fields, logical order, ranking, decoder versions or any size/expansion guard.
+
+Corpus auditing accepts only the exact canonical physical pack spelling or its
+exact dictionary-only Unicode-escape variant for v7/v8/v9. It still verifies physical hashes,
+every restored logical wire, native engine exports, complete records, ordered
+query results and the full existing raw/gzip budgets. This compatibility does not
+permit arbitrary JSON rewrites or changes to non-dictionary fields.
+
 `node packages/pcr-docs/scripts/search-capacity-audit.ts <search-root> <new-output-root>`
-compares captured physical assets with repacked v7 files over the exact same
+compares captured physical assets with repacked v8 files over the exact same
 logical wires, source identity, language and pack membership. It retains physical,
 logical, native-export and complete-record hashes and both full manifest costs.
 A baseline may be over budget; that diagnostic does not qualify it for browser
 use. Generation measures every language before failing a search-budget violation,
 retains `search-budget-diagnostics.json` in its unpromoted stage, and preserves the
-previous generated artifact set. Final combined-source generation, complete
+previous generated artifact set. The v10 corpus audit additionally verifies the canonical Brotli envelope and its
+exact inner v7/v8/v9 bytes before the same export and query comparisons.
+Final combined-source generation, complete
 export/browser verification and product resource gates remain mandatory.
 
 ### Historical bounded native downloads
@@ -718,7 +1027,21 @@ whole and must satisfy the unchanged 25 MB file limit. No PCR field, scalar type
 array position, object-key order or empty value is removed. Generation requires
 each decoded record to serialize exactly as its original generated data; export
 verification repeats that comparison against the shipped pack for every record.
-The reader retains support for older unkeyed single-record payloads, rejects
+Version 2 may dictionary-code repeated strings and object keys when its complete
+UTF-8 serialization is smaller than version 1. Nonbeneficial strings remain
+literals. Explicit number/array/object tags preserve every scalar type, empty
+value and object-key order; deterministic dictionary pruning does not claim a
+globally optimal encoding. The physical target remains 1,000,000 bytes and 32
+records. Before materializing any decoded record, the reader validates the whole
+pack, including distinct dictionary/record/decoded object keys, exact tags and
+references. It charges every restored occurrence, JSON escape, punctuation and
+the version-1 envelope against a strict 25,000,000-byte restored-pack bound.
+Dictionary nesting is bounded at 128; older valid deeper records retain version
+1 transport. The writer measures the restored size before encoding a candidate,
+flushes an existing group before that limit and recomputes the singleton. A
+record that cannot satisfy the existing single-file limit fails closed.
+
+The reader retains support for version 1 and older unkeyed single-record payloads, rejects
 unknown versions, duplicate or missing keys and malformed records, and preserves
 the inspector's visible retry behavior. Browser qualification exercises the actual
 inspector in both languages and for available historical releases.
@@ -1232,3 +1555,31 @@ previous generated artifact set. The v10 corpus audit additionally verifies the 
 exact inner v7/v8/v9 bytes before the same export and query comparisons.
 Final combined-source generation, complete
 export/browser verification and product resource gates remain mandatory.
+
+## Fork synchronization: retained packed chapters and restored identities
+
+The combined source preserves the fork's 199 packed chapter routes and the
+upstream identity restoration. Twenty-eight retained language documents moved
+under the audited CPC section 3 restoration ledger. Their source paths and
+exact-byte hashes bind the restored files; all 31 historical chapter URLs and
+their anchor ledgers remain, with explicit same-language destination moves.
+Twenty-eight root routes complete those declared moves. The combined inventory
+also retains the 31 corresponding logical chapter URLs under the restored
+identities. A complete 3,914-document scan also binds one newly packed kitchen-furniture
+chapter from the upstream restoration, giving 306 identity moves and 879 routes.
+Identity declarations are bounded at
+400 (previously 300); the existing 2,000-route bound, source-file byte limits,
+website file count, search-transfer and build-resource budgets remain unchanged.
+All 879 routes use the upstream-style `published-chapters.json` registry in this
+fork. Consolidation retained its 847 entries unchanged and added the 32 missing
+routes from the former 231-entry `packed-chapters.json`; the other 199 routes and
+their full anchor requirements were already covered. The duplicate runtime registry
+and its import were removed. `published-chapter-anchors.json` covers every route.
+The unchanged `packed-chapter-anchors.json` remains build/test evidence only: its
+source hashes, exact destinations and complete historical anchors are checked
+against the unified routes and generated HTML. It does not supply runtime routes.
+The provider closure retains identity moves, navigation binding and the upstream
+v4 inline-navigation proof. Historical CPC54 qualification retains its original
+278-move hash, scoped by its immutable prior-route inventory; the complete 306-move
+fork inventory has a separate pinned regression check. Source downloads and PCR
+methodology are unchanged by this routing reconciliation.

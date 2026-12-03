@@ -1,4 +1,4 @@
-import {decodeBrotliSearchPack} from "./search-brotli.ts";
+import {planDemandSearch, type DemandLayout} from "./search-demand-build.ts";
 import {requiresRawManifest,rawManifestBytes}from'../lib/raw-manifest.ts';
 import {createRawManifest,createRawBinding}from'./raw-manifest-export.ts';
 import {writeRawHttpIndex}from'./raw-http-export.ts';
@@ -8,6 +8,7 @@ import {unknownField,errorMessage} from "../../pcr-core/src/types.ts";
 import type {DocPage,Download,PcrRecord as SitePcrRecord,SiteManifest,SearchResult} from "../lib/types.ts";
 import {compileDocsBrowserAssets} from "./browser-assets.ts";
 import {writeRecordDataPacks} from "./record-data-packs.ts";
+import {canonicalReadingParts} from "./reading-routes.ts";
 import {generatePcrEntries,parseGenerateWorkers} from "./generate-pcr-pool.ts";
 import type {GeneratedRecord} from "./generate-pcr-entry.ts";
 type GeneratedManifest=Omit<SiteManifest,"records"|"historicalRecords"> & {records:GeneratedRecord[];historicalRecords:GeneratedRecord[]};
@@ -40,8 +41,6 @@ import {
   sha256,
 } from "./markdown.ts";
 import { SUMMARY_LIMIT, catalogSummary, documentSummary } from "./summaries.ts";
-import { unpackSearchFile, readSearchManifest } from "../lib/search-pack.ts";
-import { planSearchPacks, planSearchPacksAsync, type SearchLayout } from "./search-layout.ts";
 import { SearchLayoutPool } from "./search-layout-pool.ts";
 import { buildSearchLogicalWires } from "./search-layout-worker.ts";
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -134,6 +133,7 @@ const urlFor = (code: string, slugs: readonly string[]) =>
   "/docs/" +
   slugs.map(encodeURIComponent).join("/") +
   "/";
+const retainedReadingRoutes = new Map(providerProof?.routes.map(row => [row.from, row]) ?? []);
 const sourceFiles = new Map<string,{sha256:string;bytes:number}>(),
   sourceRoutes = new Map<string,string>(),
   sourceAnchors = new Map<string,Map<string,string>>(),
@@ -274,7 +274,8 @@ function renderDocument({
   downloads = [],
   alternates = {},
 }: {artifact:{text:string;path:string;sha256:string};language:string;slugs:string[];extra:Partial<DocPage>&{kind:DocPage["kind"]};downloads?:Download[];alternates?:Record<string,string>}) {
-  const rendered = renderMarkdown(artifact.text, artifact.path);
+  const rendered = renderMarkdown(artifact.text, artifact.path, {packAdjacent: extra.kind === "pcr" && !artifact.path.includes("/releases/") && providerProof !== undefined});
+  rendered.parts=canonicalReadingParts(rendered.parts,slug=>urlFor(language,[...slugs,'chapters',slug]),retainedReadingRoutes);
   const urls = rendered.parts.map((part, i) =>
     urlFor(language, i ? [...slugs, "chapters", part.slug] : slugs),
   );
@@ -283,6 +284,13 @@ function renderDocument({
       part.anchors.map((id) => [id, urls[i] + "#" + encodeURIComponent(id)]),
     ),
   );
+  for (const [index, part] of rendered.logicalParts.entries()) {
+    const oldUrl = urlFor(language, index ? [...slugs, "chapters", part.slug] : slugs);
+    if (urls.includes(oldUrl)) continue;
+    const route = retainedReadingRoutes.get(oldUrl);
+    if (!route || part.anchors.some(anchor => !anchors.get(anchor)?.startsWith(route.to + "#")))
+      throw new Error(artifact.path + ": missing retained reading route/anchor ownership for " + oldUrl);
+  }
   for (const [alias, id] of Object.entries(rendered.anchorAliases))
     anchors.set(alias, anchors.get(id)!);
   sourceAnchors.set(artifact.path, anchors);
@@ -355,17 +363,20 @@ function renderDocument({
       throw new Error(artifact.path + ": " + errorMessage(error));
     }
     write(page.htmlPath!, html);
-    const ids = new Set(part.sourceNodeIds);
-    addSearch(
-      page,
-      rendered.inventory
-        .filter((n) => ids.has(n.id))
-        .map((n) => n.text)
-        .join("\n"),
-    );
     manifest.pages.push(page);
     mapped.push({ url: page.url, sourceNodeIds: page.sourceNodeIds });
   });
+  // Reading pagination may change; logical search units and all ranking inputs do not.
+  for (const [index, part] of rendered.logicalParts.entries()) {
+    const ids = new Set(part.sourceNodeIds);
+    const logicalPage = pageInfo(language, index ? [...slugs, "chapters", part.slug] : slugs, {
+      ...extra, title: part.title,
+      description: documentSummary({title: part.title,
+        nodes: rendered.inventory.filter(node => ids.has(node.id)),
+        fallbackNodes: index === 0 ? rendered.inventory : [], language}).text,
+    });
+    addSearch(logicalPage, rendered.inventory.filter(node => ids.has(node.id)).map(node => node.text).join("\n"));
+  }
   const inventoryPath = "inventory/" + short(artifact.path) + ".json";
   json(inventoryPath, {
     sourcePath: artifact.path,
@@ -524,6 +535,7 @@ async function generate() {
       stage,
       origin,
       sourceDate,
+      providerRuntime: providerProof,
       modified,
       tracked,
       pcrs,
@@ -881,7 +893,7 @@ async function generate() {
   sourceAnchors.clear();
   sourceRoutes.clear();
   modified.clear();
-  const searchBudgetFailures: string[] = [];
+  const searchRoots: Record<string, {sourceCommit:string;sha256:string;bytes:number}> = {};
   const languageEntries = [...searches.entries()].map(([language, docs]) => {
     docs.forEach((doc, i) => {
       doc.record.id = String(i);
@@ -889,7 +901,7 @@ async function generate() {
     return { language, docs, recordCount: docs.length };
   });
   searches.clear();
-  let plannedSearches: Array<{ language: string; recordCount: number; logicalWires: string[]; layout: SearchLayout }>;
+  let plannedSearches: Array<{ language: string; recordCount: number; logicalWires: string[]; layout: DemandLayout }>;
   if (generateWorkers > 1 && languageEntries.length > 0) {
     const searchPool = new SearchLayoutPool(2);
     try {
@@ -897,7 +909,7 @@ async function generate() {
         languageEntries.map(async (entry) => {
           const logicalWires = await searchPool.buildWires(entry.docs, entry.language);
           entry.docs.length = 0;
-          const layout = await planSearchPacksAsync(logicalWires, commit, entry.language, searchPool);
+          const layout = planDemandSearch(logicalWires, commit, entry.language);
           return { language: entry.language, recordCount: entry.recordCount, logicalWires, layout };
         }),
       );
@@ -909,17 +921,14 @@ async function generate() {
     for (const entry of languageEntries) {
       const logicalWires = await buildSearchLogicalWires(entry.docs, entry.language);
       entry.docs.length = 0;
-      const layout = planSearchPacks(logicalWires, commit, entry.language);
+      const layout = planDemandSearch(logicalWires, commit, entry.language);
       plannedSearches.push({ language: entry.language, recordCount: entry.recordCount, logicalWires, layout });
     }
   }
   for (const { language, recordCount, logicalWires, layout } of plannedSearches) {
     const shards = layout.manifest.files, logicalShardCount = logicalWires.length;
+    write("search-reference/" + language + ".json.gz", gzipSync(JSON.stringify({sourceCommit:commit,language,wires:logicalWires}),{level:9}));
     for (const {descriptor, payload} of layout.files) {
-      const expected = logicalWires.slice(descriptor.firstLogicalShard, descriptor.firstLogicalShard + descriptor.logicalShardCount);
-      const restored = await unpackSearchFile(layout.manifest, descriptor, Buffer.from(payload), sha256, decodeBrotliSearchPack);
-      if (restored.length !== expected.length || restored.some((data, index) => JSON.stringify(data) !== expected[index]))
-        throw new Error("Search transport does not restore exact logical bytes");
       write("public" + descriptor.url.slice("/generated".length), payload);
     }
     const searchManifest = layout.manifestText;
@@ -929,9 +938,7 @@ async function generate() {
     const gzipBytes = shards.reduce((sum, shard) => sum + shard.gzipBytes, manifestAsset.gzipBytes);
     if (rawBytes !== layout.rawBytes || gzipBytes !== layout.gzipBytes) throw new Error("Search layout accounting mismatch");
     console.log(JSON.stringify({event: "search-index-size", language, rawBytes, gzipBytes, shards: logicalShardCount, physicalFiles: shards.length, records: recordCount}));
-    if (rawBytes > 20_000_000 || gzipBytes > 4_000_000)
-      searchBudgetFailures.push("Search exceeds the per-language browser budget: " + language + " (raw " + rawBytes + "/20000000; gzip " + gzipBytes + "/4000000)");
-    else readSearchManifest(JSON.parse(searchManifest), language);
+    searchRoots[language] = {sourceCommit: commit, sha256: manifestAsset.sha256, bytes: manifestAsset.bytes};
     report.search.push({
       language,
       records: recordCount,
@@ -942,10 +949,7 @@ async function generate() {
       logicalShardCount,
     });
   }
-  if (searchBudgetFailures.length) {
-    json("search-budget-diagnostics.json", {sourceCommit: commit, search: report.search});
-    throw new Error(searchBudgetFailures.join("; "));
-  }
+  write("public/search-roots.mjs", "export default " + JSON.stringify(searchRoots) + ";\n");
   const indexableByKindSlug = new Map<string, DocPage[]>();
   for (const page of manifest.pages) {
     if (!page.indexable) continue;

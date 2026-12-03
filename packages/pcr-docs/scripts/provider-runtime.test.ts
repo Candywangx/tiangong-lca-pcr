@@ -1,13 +1,13 @@
+import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { htmlAnchors, verifyPublishedChapterAnchors, providerRuntimeSourceRoot, createProviderRuntime, parseProviderRuntime, verifyProviderRuntimeSource, verifyProviderRuntimeExport, verifyProviderRuntimeInventory, PROVIDER_RUNTIME_FILE, PROVIDER_RUNTIME_PATHS, NAVIGATION_RUNTIME_PATHS, INLINE_NAVIGATION_RUNTIME_PATHS } from './provider-runtime.ts';
+import {  htmlAnchors, verifyPublishedChapterAnchors, providerRuntimeSourceRoot, createProviderRuntime, parseProviderRuntime, verifyProviderRuntimeSource, verifyProviderRuntimeExport, verifyProviderRuntimeInventory, PROVIDER_RUNTIME_FILE, PROVIDER_RUNTIME_PATHS, NAVIGATION_RUNTIME_PATHS, INLINE_NAVIGATION_RUNTIME_PATHS } from './provider-runtime.ts';
 import {prepareStaticRouteAliases} from './static-route-aliases.ts';
 import {navigationFiles} from './navigation-tree-export.ts';
-import {createHash} from 'node:crypto';
 const source='a'.repeat(40);
 function fixture(){const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'pcr-provider-proof-')));const out=path.join(root,'out');fs.mkdirSync(out);return{root,out,cleanup:()=>fs.rmSync(root,{recursive:true,force:true})};}
 function write(root:string,file:string,value:string){const target=path.join(root,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,value);}
@@ -49,6 +49,16 @@ test('identity restoration permits only source-bound same-language roots and pre
   (p:typeof proof)=>{p.routes[1]!.to=to+'chapters/extra/nested/';},
  ]){const changed=structuredClone(proof);mutate(changed);assert.throws(()=>parseProviderRuntime(changed,source));}
  const legacy=structuredClone(proof);legacy.schemaVersion=1;delete legacy.identityMoves;assert.throws(()=>parseProviderRuntime(legacy,source),/explicit identity move/);
+}finally{f.cleanup();}});
+
+test('combined identity inventory remains bounded and cannot omit a retained root route',()=>{const f=fixture();try{
+ install(f.root);
+ const identityMoves=Array.from({length:306},(_,index)=>({from:'/en/docs/pcr/a/b/old-'+String(index).padStart(3,'0')+'/',to:'/en/docs/pcr/a/b/current-'+String(index).padStart(3,'0')+'/'}));
+ write(f.root,PROVIDER_RUNTIME_PATHS[2],JSON.stringify({schemaVersion:2,entries:identityMoves.map(move=>({...move,anchor:'scope'})),identityMoves}));
+ const proof=createProviderRuntime(f.root,source)!;assert.equal(proof.identityMoves?.length,306);verifyProviderRuntimeSource(f.root,proof,source);
+ const missing=structuredClone(proof);missing.routes.pop();assert.throws(()=>parseProviderRuntime(missing,source),/lacks its exact root route/);
+ const excessive=structuredClone(proof);excessive.identityMoves=Array.from({length:401},(_,index)=>({from:'/en/docs/pcr/a/b/old-'+String(index).padStart(3,'0')+'/',to:'/en/docs/pcr/a/b/current-'+String(index).padStart(3,'0')+'/'}));
+ excessive.routes=excessive.identityMoves.map(move=>({...move,anchor:'scope'}));assert.throws(()=>parseProviderRuntime(excessive,source),/Invalid identity move count/);
 }finally{f.cleanup();}});
 
 test('published anchor verification cannot mistake a data-id attribute for a real HTML id',()=>{const f=fixture();try{
@@ -117,6 +127,42 @@ test('source lookup handles emitted paths and stops at the nearest checkout boun
  const nested=path.join(f.root,'nested');write(nested,'.git','gitdir: nested-fixture\n');write(nested,emitted,'export {};\n');assert.equal(providerRuntimeSourceRoot(pathToFileURL(path.join(nested,emitted))),nested);
  fs.unlinkSync(path.join(f.root,'.git'));assert.throws(()=>providerRuntimeSourceRoot(pathToFileURL(path.join(f.root,emitted))),/Cannot locate authored provider source repository/);
 }finally{f.cleanup();}});
+
+test('only real document anchors qualify; raw, inert, foreign and consumed shadow targets fail',()=>{
+ const real='<h2 id="section">Body</h2>';
+ assert(htmlAnchors(real).has('section'));
+ for(const html of ['<!-- '+real+' -->','<script>'+JSON.stringify(real)+'</script>',"<div title='"+real+"'></div>",'<template>'+real+'</template>','<svg><foreignObject>'+real+'</foreignObject></svg>'])assert(!htmlAnchors(html).has('section'));
+ for(const mode of ['open','closed','unsupported'])assert.throws(()=>htmlAnchors('<div><template shadowrootmode="'+mode+'" id="section">'+real+'</template></div>'),/declarative shadow root/);
+ assert.deepEqual([...htmlAnchors('<h2 id="first" ID="second">Text</h2>')],['first']);
+ assert.throws(()=>htmlAnchors('<h2 id="section"></h3>'));
+});
+
+test('retained source evidence qualifies unified routes without adding a runtime import',()=>{const f=fixture();try{
+ install(f.root);
+ const sourcePath='library/pcrs/a/b/c/pcr.en-US.md';write(f.root,sourcePath,'# Original\n');
+ const sourceSha256='sha256:'+createHash('sha256').update('# Original\n').digest('hex');
+ const entry={from:'/en/docs/pcr/a/b/c/chapters/packed/',to:'/en/docs/pcr/a/b/c/',anchor:'section'};
+ const publishedFile=PROVIDER_RUNTIME_PATHS[2];
+ const published=JSON.parse(fs.readFileSync(path.join(f.root,publishedFile),'utf8'));
+ const unified={...published,entries:[...published.entries,entry]};write(f.root,publishedFile,JSON.stringify(unified));
+ const ledger={schemaVersion:1,baselineCommit:source,documents:[{sourcePath,sourceSha256,entries:[{...entry,anchors:['section','second']}]}]};
+ const evidencePath='packages/pcr-docs/compatibility/packed-chapter-anchors.json';write(f.root,evidencePath,JSON.stringify(ledger));
+ write(f.root,'packages/pcr-docs/compatibility/published-chapter-anchors.json',JSON.stringify({schemaVersion:1,baseline:'published fixture',requirements:[{from:published.entries[0].from,anchors:['section']},{from:entry.from,anchors:['section','second']}]}));
+ const proof=createProviderRuntime(f.root,source)!;assert.equal(proof.files.length,3);assert.equal(proof.routes.length,2);
+ assert.deepEqual(proof.files.map(row=>row.path),[...PROVIDER_RUNTIME_PATHS]);
+ write(f.root,publishedFile,JSON.stringify({...unified,entries:[...unified.entries,entry]}));
+ assert.throws(()=>createProviderRuntime(f.root,source));
+ write(f.root,publishedFile,JSON.stringify({...published,entries:[...published.entries,{...entry,anchor:'conflict'}]}));
+ assert.throws(()=>createProviderRuntime(f.root,source),/Retained reading route differs/);
+ write(f.root,publishedFile,JSON.stringify(published));
+ assert.throws(()=>createProviderRuntime(f.root,source),/Retained reading route differs/);
+ write(f.root,publishedFile,JSON.stringify(unified));
+ write(f.out,PROVIDER_RUNTIME_FILE,JSON.stringify(proof));write(f.out,'en/docs/pcr/a/b/c/index.html','<main><h2 id="section">Body</h2><p id="second">Second</p></main>');
+ verifyProviderRuntimeExport(f.out,source,proof);verifyPublishedChapterAnchors(f.root,f.out,proof);
+ write(f.out,'en/docs/pcr/a/b/c/index.html','<h2 id="section">Body</h2><!-- <p id="second"></p> -->');
+ assert.throws(()=>verifyPublishedChapterAnchors(f.root,f.out,proof),/Published chapter anchor missing/);
+ write(f.root,sourcePath,'# Changed\n');assert.throws(()=>createProviderRuntime(f.root,source),/Retained chapter source changed/);
+ }finally{f.cleanup();}});
 
 test('combined identity and navigation profile binds both capabilities with version three',()=>{const f=fixture();try{
  install(f.root);const from='/en/docs/pcr/a/b/redundant/',to='/en/docs/pcr/a/b/original/';

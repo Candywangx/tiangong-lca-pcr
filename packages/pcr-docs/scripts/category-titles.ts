@@ -1,11 +1,13 @@
 /** Presentation labels only; canonical PCR identities and source text remain unchanged. */
 const zh: Readonly<Record<string,string>> = {
+  "construction-services": "施工服务",
   "electricity-gas-and-water-distribution-on-own-account": "电力、燃气和水的自营分配服务",
   "postal-and-courier-services": "邮政和快递服务",
   "supporting-transport-services": "运输支持服务",
 
   "distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a": "批发零售、住宿餐饮、运输及公用事业配送服务",
   "wholesale-trade-services-not-on-a-fee-or-contract-basis": "非按收费或合同提供的批发贸易服务",
+  "retail-trade-services": "零售贸易服务",
   "accommodation-food-and-beverage-services": "住宿和餐饮服务",
   "passenger-transport-services": "旅客运输服务",
   "freight-transport-services": "货物运输服务",
@@ -25,7 +27,6 @@ const zh: Readonly<Record<string,string>> = {
   "community-social-and-personal-services": "社区、社会和个人服务",
   constructions: "建筑物和工程结构",
   "constructions-and-construction-services": "建筑工程和施工服务",
-  "construction-services": "施工服务",
   "creative-original-assets": "创作原作资产",
   "crude-petroleum-and-natural-gas": "原油和天然气",
   "data-products": "数据产品",

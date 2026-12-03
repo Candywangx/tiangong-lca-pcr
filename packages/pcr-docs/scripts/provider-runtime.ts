@@ -7,6 +7,7 @@ import {NAVIGATION_BINDING_FILE,NAVIGATION_INLINE_FILE,NAVIGATION_INLINE_FILE_LI
 import {verifyNavigationTrees} from './navigation-tree-export.ts';
 export const PROVIDER_RUNTIME_FILE='generated/provider-runtime.json';
 export const PROVIDER_RUNTIME_PATHS=['middleware.ts','packages/pcr-docs/lib/chapter-compatibility.ts','packages/pcr-docs/compatibility/published-chapters.json'] as const;
+const RETAINED_CHAPTER_EVIDENCE_PATH='packages/pcr-docs/compatibility/packed-chapter-anchors.json';
 export const NAVIGATION_RUNTIME_PATHS=['packages/pcr-docs/lib/navigation-trees.ts','packages/pcr-docs/lib/navigation-binding.d.ts'] as const;
 export const INLINE_NAVIGATION_RUNTIME_PATHS=['packages/pcr-docs/lib/navigation-inline.ts'] as const;
 export interface IdentityMove {from:string;to:string}
@@ -20,7 +21,7 @@ function regular(root:string,relative:string,limit=Number.MAX_SAFE_INTEGER):Buff
  const fd=fs.openSync(file,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW??0));try{const bytes=fs.readFileSync(fd),after=fs.fstatSync(fd);assert.equal(after.ino,before.ino);assert.equal(after.dev,before.dev);assert.equal(after.size,before.size);assert.equal(after.mtimeMs,before.mtimeMs);return bytes;}finally{fs.closeSync(fd);}
 }
 function identityMoveRows(value:unknown):IdentityMove[]{
- assert(Array.isArray(value)&&value.length>0&&value.length<=300,'Invalid identity move count');
+ assert(Array.isArray(value)&&value.length>0&&value.length<=400,'Invalid identity move count');
  const rows=value.map(raw=>{const row=record(raw);exact(row,['from','to']);
   assert(typeof row.from==='string'&&typeof row.to==='string'&&row.from!==row.to,'Invalid identity move');
   for(const url of [row.from,row.to])assert(/^\/(?:en|zh)\/docs\/pcr\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/$/u.test(url),'Invalid identity document root');
@@ -76,7 +77,10 @@ export function createProviderRuntime(root:string,sourceCommit:string):ProviderR
  const files=sourcePaths.map(file=>{const bytes=regular(root,file);return{path:file,bytes:bytes.length,sha256:hash(bytes)};});
  const mapping=record(JSON.parse(regular(root,PROVIDER_RUNTIME_PATHS[2]).toString('utf8')) as unknown);assert(mapping.schemaVersion===1||mapping.schemaVersion===2);exact(mapping,mapping.schemaVersion===1?['schemaVersion','entries']:['schemaVersion','entries','identityMoves']);
  const hasIdentity=mapping.schemaVersion===2;
- return parseProviderRuntime({schemaVersion:hasInline?4:hasNavigation&&hasIdentity?3:hasNavigation||hasIdentity?2:1,sourceCommit,files,routes:mapping.entries,...(hasNavigation?{navigationBinding:null}:{}),...(hasIdentity?{identityMoves:mapping.identityMoves}:{}),...(hasInline?{navigationInline:null}:{})},sourceCommit);
+ const moves=hasIdentity?identityMoveRows(mapping.identityMoves):[];
+ const routes=[...routeRows(mapping.entries,moves)];
+ retainedChapterEvidence(root,routes);
+ return parseProviderRuntime({schemaVersion:hasInline?4:hasNavigation&&hasIdentity?3:hasNavigation||hasIdentity?2:1,sourceCommit,files,routes,...(hasNavigation?{navigationBinding:null}:{}),...(hasIdentity?{identityMoves:mapping.identityMoves}:{}),...(hasInline?{navigationInline:null}:{})},sourceCommit);
 }
 function sourceProof(proof:ProviderRuntime|undefined):ProviderRuntime|undefined{
  return proof?{...proof,...(Object.hasOwn(proof,'navigationBinding')?{navigationBinding:null}:{}),...(Object.hasOwn(proof,'navigationInline')?{navigationInline:null}:{})}:proof;
@@ -208,12 +212,39 @@ export function verifyProviderRuntimeInventory(value:unknown,sourceCommit:string
  return proof;
 }
 
+/** Retained source evidence qualifies routes; it never supplies runtime routes or imports. */
+function retainedChapterEvidence(root:string,routes:ProviderRuntime['routes']):{entries:(ProviderRuntime['routes'][number]&{anchors:string[]})[]}[]{
+ if(!fs.existsSync(path.join(root,RETAINED_CHAPTER_EVIDENCE_PATH)))return [];
+ const ledger=record(JSON.parse(regular(root,RETAINED_CHAPTER_EVIDENCE_PATH).toString('utf8')) as unknown);
+ exact(ledger,['schemaVersion','baselineCommit','documents']);assert.equal(ledger.schemaVersion,1);
+ assert(typeof ledger.baselineCommit==='string'&&/^[a-f0-9]{40}$/u.test(ledger.baselineCommit)&&Array.isArray(ledger.documents));
+ const bySource=new Map(routes.map(row=>[row.from,row])),sources=new Set<string>(),seen=new Set<string>();
+ return ledger.documents.map(raw=>{
+  const document=record(raw);exact(document,['sourcePath','sourceSha256','entries']);
+  assert(typeof document.sourcePath==='string'&&/^library\/pcrs\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/pcr\.(?:en-US|zh-CN)\.md$/u.test(document.sourcePath)&&!sources.has(document.sourcePath));sources.add(document.sourcePath);
+  assert.equal(hash(regular(root,document.sourcePath)),document.sourceSha256,'Retained chapter source changed; review evidence before regeneration');
+  assert(Array.isArray(document.entries));
+  const entries=document.entries.map(raw=>{
+   const row=record(raw);exact(row,['from','to','anchor','anchors']);
+   assert(typeof row.from==='string'&&!seen.has(row.from)&&Array.isArray(row.anchors)&&row.anchors.length>0);seen.add(row.from);
+   const route=bySource.get(row.from);assert(route&&route.to===row.to&&route.anchor===row.anchor,'Retained reading route differs');
+   const anchors=row.anchors.map(anchor=>{assert(typeof anchor==='string'&&anchor.length>0);return anchor;});
+   return {...route,anchors};
+  });return {entries};
+ });
+}
+
 /** The published anchor ledger is source evidence, not runtime routing data. */
 export function verifyPublishedChapterAnchors(root:string,out:string,proof:ProviderRuntime|undefined):void {
  if(!proof)return;
- const raw=record(JSON.parse(regular(root,'packages/pcr-docs/compatibility/published-chapter-anchors.json').toString('utf8')) as unknown);exact(raw,['schemaVersion','baseline','requirements']);assert.equal(raw.schemaVersion,1);assert(typeof raw.baseline==='string'&&Array.isArray(raw.requirements));assert.equal(raw.requirements.length,proof.routes.length);
+ const raw=record(JSON.parse(regular(root,'packages/pcr-docs/compatibility/published-chapter-anchors.json').toString('utf8')) as unknown);exact(raw,['schemaVersion','baseline','requirements']);assert.equal(raw.schemaVersion,1);assert(typeof raw.baseline==='string'&&Array.isArray(raw.requirements));const published=record(JSON.parse(regular(root,PROVIDER_RUNTIME_PATHS[2]).toString('utf8')) as unknown);const publishedRoutes=routeRows(published.entries,published.schemaVersion===2?identityMoveRows(published.identityMoves):[]);assert.equal(raw.requirements.length,publishedRoutes.length);const publishedSources=new Set(publishedRoutes.map(row=>row.from));
  const routes=new Map(proof.routes.map(row=>[row.from,row])),seen=new Set<string>(),targets=new Map<string,Set<string>>();
- for(const item of raw.requirements){const row=record(item);exact(row,['from','anchors']);assert(typeof row.from==='string'&&!seen.has(row.from)&&Array.isArray(row.anchors)&&row.anchors.length>0);seen.add(row.from);const route=routes.get(row.from);assert(route,'Published anchor route lacks compatibility');let anchors=targets.get(route.to);if(!anchors){anchors=htmlAnchors(regular(out,decodeURIComponent(route.to.slice(1))+'index.html').toString('utf8'));targets.set(route.to,anchors);}for(const anchor of row.anchors)assert(typeof anchor==='string'&&anchors.has(anchor),'Published chapter anchor missing: '+row.from+'#'+String(anchor));}
+ for(const item of raw.requirements){const row=record(item);exact(row,['from','anchors']);assert(typeof row.from==='string'&&publishedSources.has(row.from)&&!seen.has(row.from)&&Array.isArray(row.anchors)&&row.anchors.length>0);seen.add(row.from);const route=routes.get(row.from);assert(route,'Published anchor route lacks compatibility');let anchors=targets.get(route.to);if(!anchors){anchors=htmlAnchors(regular(out,decodeURIComponent(route.to.slice(1))+'index.html').toString('utf8'));targets.set(route.to,anchors);}for(const anchor of row.anchors)assert(typeof anchor==='string'&&anchors.has(anchor),'Published chapter anchor missing: '+row.from+'#'+String(anchor));}
+ for(const document of retainedChapterEvidence(root,proof.routes))for(const row of document.entries){
+  let anchors=targets.get(row.to);if(!anchors){anchors=htmlAnchors(regular(out,decodeURIComponent(row.to.slice(1))+'index.html').toString('utf8'));targets.set(row.to,anchors);}
+  for(const anchor of row.anchors)assert(anchors.has(anchor),'Retained reading anchor missing: '+row.from+'#'+anchor);
+ }
+
 }
 
 /** Resolve the authored checkout from either source modules or repository-owned compiled tests. */
