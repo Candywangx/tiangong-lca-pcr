@@ -30,8 +30,8 @@ checkPaths:
   - library/modules/**
   - docs/**
 lastReviewedAt: "2026-12-03"
-lastReviewedCommit: "382bc293707cbc0a11ed4e1cde52a2928230a649"
-lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged. Reviewed fork PR #46 corrections: pinned detached docs candidates and interruption recovery, recorded author-slot HEAD protection, optional historical Viewer v1 fields without new generation, and action-specific strict/UUID/material receipt gates. Existing PCR identity, source bytes and publication authority are unchanged."
+lastReviewedCommit: "21abb7463c54238e685dd7640a883effe2014541"
+lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged. Reviewed fork PR #46 corrections: pinned detached docs candidates and interruption recovery, recorded author-slot HEAD protection, optional historical Viewer v1 fields without new generation, and action-specific strict/UUID/material receipt gates. Existing PCR identity, source bytes and publication authority are unchanged. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged."
 ---
 
 # AGENTS.md - TianGong LCA PCR Library

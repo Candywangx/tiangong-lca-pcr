@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: "2026-12-02"
-lastReviewedCommit: "585fffeeeb117f15ba7d39de300bdc1df2b491bf"
-lastReviewedNote: "Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate."
+lastReviewedAt: "2026-12-03"
+lastReviewedCommit: "21abb7463c54238e685dd7640a883effe2014541"
+lastReviewedNote: "Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -84,6 +84,9 @@ declarations; `build:tests` emits both source and tests for compiled-output chec
 The emitted engineering runner selects only the current authored test inventory,
 requires each compiled file and disables type stripping. Stale emitted tests are
 never discovered by glob, and the schema staging helper is not a test entrypoint.
+Builder schemas loaded through filesystem URLs must be staged in the same complete order as the authored
+`BUILDER_SCHEMA_FILES` registry. A regression compares that registry with the emitted-asset inventory even when
+running compiled tests, so a newly registered schema cannot silently be omitted from the test artifact.
 Relative imports retain `.ts` in source and are rewritten by the compiler. Public-package qualification must test the actual compiled tarballs, including bins,
 schemas, workers, relocation and asset paths. Consumers do not need a compiler.
 

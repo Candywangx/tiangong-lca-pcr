@@ -59,11 +59,21 @@ test('source and destination aliases cannot redirect schema staging', t => {
   assert.throws(() => stageTestRuntimeAssets(f.root), /aliases/u); assert.equal(existsSync(path.join(elsewhere, TEST_RUNTIME_SCHEMAS[0])), false);
 });
 
+test('emitted Builder assets match the authored registry in order and reference existing schema files', () => {
+  // Read the checkout's registry even when this test runs from dist: the staged list must not verify itself.
+  const source = readFileSync(path.join(process.cwd(), 'builder/lib/schema-contracts.ts'), 'utf8');
+  const declaration = source.match(/const BUILDER_SCHEMA_FILES = \[([\s\S]*?)\];/u);
+  assert.ok(declaration, 'Builder schema registry must expose its explicit file inventory');
+  const registered = [...declaration[1]!.matchAll(/"([^"\n]+\.schema\.json)"/gu)].map(match => match[1]!);
+  assert.deepEqual(TEST_BUILDER_SCHEMAS, registered, 'Stage every registered Builder schema in registry order');
+  for (const name of TEST_BUILDER_SCHEMAS) assert.doesNotThrow(() => JSON.parse(readFileSync(path.join(process.cwd(), 'builder/schemas', name), 'utf8')) as unknown);
+});
+
 test('compiled content checks receive the exact Builder schema closure in its own owned directory', t => {
   const f=fixture(t),source=path.join(f.root,'builder/schemas');mkdirSync(source,{recursive:true});
   for(const name of TEST_BUILDER_SCHEMAS)writeFileSync(path.join(source,name),JSON.stringify({id:name}));
   const core=stageTestRuntimeAssets(f.root),builder=stageTestRuntimeAssets(f.root,'builder');
-  assert.equal(builder.files,8);assert.notEqual(core.output,builder.output);
+  assert.equal(builder.files,TEST_BUILDER_SCHEMAS.length);assert.notEqual(core.output,builder.output);
   for(const name of TEST_BUILDER_SCHEMAS)assert.deepEqual(readFileSync(path.join(builder.output,name)),readFileSync(path.join(source,name)));
   writeFileSync(path.join(builder.output,TEST_BUILDER_SCHEMAS[0]),'foreign');
   assert.throws(()=>stageTestRuntimeAssets(f.root,'builder'),/modified/u);
