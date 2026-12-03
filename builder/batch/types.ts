@@ -17,6 +17,7 @@ export interface BatchTask extends WaveTask {
 }
 export interface BatchLedger {
   schema_version: 1; root: string; manifest: BatchManifest; baseline: string; integration_worktree: string;
-  slots: Record<string, string>; tasks: BatchTask[];
-  pending?: { task_ids: string[]; base: string; tree: string; checks: string[] };
+  slots: Record<string, string>; slot_heads?: Record<string, string>; tasks: BatchTask[];
+  pending?: { task_ids: string[]; base: string; tree: string; checks: string[]; candidate?: IntegrationCandidate };
 }
+export interface IntegrationCandidate { commit: string; worktree: string }

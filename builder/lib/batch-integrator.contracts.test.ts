@@ -65,3 +65,15 @@ test('ledger contract binds pending task_ids and the exact ordered integration c
   for (const change of [{ task_ids: [] }, { task_ids: ['task-1', 'task-1'] }, { checks: ['validate'] }, { checks: ['aliases:build', 'catalog:build', 'docs:build', 'validate'] }, { task_id: 'task-1' }])
     assert.throws(() => assertBuilderContract('batch-ledger.schema.json', { ...ledger, pending: { ...ledger.pending, ...change } }));
 });
+test('ledger permits legacy slots and validates safe slot HEADs and pinned docs candidates', () => {
+  const ledger = wave();
+  assertBuilderContract('batch-ledger.schema.json', ledger);
+  ledger.slot_heads = { 'author-1': 'c'.repeat(40) };
+  ledger.pending = { task_ids: ['task-1'], base: ledger.baseline, tree: 'b'.repeat(40), checks: ['aliases:build', 'catalog:build', 'validate'],
+    candidate: { commit: 'd'.repeat(40), worktree: '/fixture/candidate' } };
+  assertBuilderContract('batch-ledger.schema.json', ledger);
+  for (const slot_heads of [{ 'author-1': 'unknown' }, { other: 'a'.repeat(40) }])
+    assert.throws(() => assertBuilderContract('batch-ledger.schema.json', { ...ledger, slot_heads }));
+  for (const candidate of [{ commit: 'bad', worktree: '/fixture' }, { commit: 'd'.repeat(40) }, { ...ledger.pending.candidate, extra: true }])
+    assert.throws(() => assertBuilderContract('batch-ledger.schema.json', { ...ledger, pending: { ...ledger.pending, candidate } }));
+});

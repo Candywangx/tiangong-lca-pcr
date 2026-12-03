@@ -27,8 +27,8 @@ checkPaths:
   - classifications/**
   - library/modules/**
 lastReviewedAt: "2026-12-03"
-lastReviewedCommit: "04768a4cf45911603798f4f88112d117ea58ffe4"
-lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged."
+lastReviewedCommit: "382bc293707cbc0a11ed4e1cde52a2928230a649"
+lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged. Reviewed fork PR #46 corrections: pinned detached docs candidates and interruption recovery, recorded author-slot HEAD protection, optional historical Viewer v1 fields without new generation, and action-specific strict/UUID/material receipt gates. Existing PCR identity, source bytes and publication authority are unchanged."
 ---
 
 # PCR 资料库架构
@@ -347,12 +347,15 @@ Builder 的通用检查层复用参考数量、清单基准、采集协议和计
 不抓会话、不轮询、不合成脏基线、不发布 Viewer。新建工位会在真实的 node_modules 目录内逐项
 软链来源工位已安装的根依赖和 packages/pcr-docs/node_modules，保持 Git 干净。整合前先核对
 实际 npm 主版本与 packageManager，环境不符在写文件前立即退出。Mapping 增量插入仅渲染
-新边，保留已有条目的字节和顺序，避免全表重排。`pcr:check --strict` 与独立事实审稿单绑定同一组
-四文件 SHA-256；`batch:verify` 独立重跑检查后才可进入 factual_passed。干净分支合稿器在
+新边，保留已有条目的字节和顺序，避免全表重排。新建和升级任务硬性要求
+`pcr:check --strict --verify-uuids --check-materials`，只有不改四文件的 map_existing 可复用 strict-only 章。
+机器章与独立事实审稿单绑定同一组四文件 SHA-256；verify、status 的 eligible 与 integrate 使用同一规则。
+复用工位前核对账本预期 HEAD，额外作者提交会阻止重置。干净分支合稿器在
 `builder/lib/batch-integrator.ts`，复用 accepted-edge Schema、coverage 来源验证、aliases/catalog 构建
 及完整 validate。多个待合入任务按审定清单顺序组成一包，整包预检后逐篇安装、严格检查并生成
-authoritative ADR；每包只跑一次 aliases/catalog/validate，可用 `--with-docs` 追加 docs:build。
-一个提交统一推进账本，pending 绑定整包 task_ids 和实际检查序列，恢复不可拆包。ADR 内嵌双章与
+authoritative ADR；每包只跑一次 aliases/catalog/validate。`--with-docs` 先创建独立 detached 候选提交，
+让 docs:build 核对磁盘与 HEAD；通过且树不变后才安全推进集成分支。失败保留候选现场和旧 baseline。
+一个提交统一推进账本，pending 绑定整包 task_ids、候选提交和实际已完成的检查序列，恢复不可拆包。ADR 内嵌双章与
 四文件指纹，并说明作者 commit 是不单独推送的本地来源，公开复核使用合入字节与内嵌证据。
 status 用固定 Wave 总数对账已入库、可入库、进行中、待开始、暂缓，单列暂缓 CPC/原因和失效证据。
 失败保留现场，缺章、改字和越界提交不能放行。
@@ -433,6 +436,8 @@ npm run viewer:build -- <accepted source identity and passed validation evidence
 ```
 
 viewer 是只读预览界面。它可以帮助浏览、搜索和检查 Markdown/guidance/source，但不能编辑 PCR。
+历史 v1 snapshot manifest 可含只读兼容字段 `goal_id` / `harness_snapshot_id`；读取和历史链验证保留兼容，
+新快照不生成这两个字段，Viewer 不依赖批次或退役 Harness。
 split Viewer 部署只接受 `material` scope；底层兼容数据读取接口仍可显式选择 `legacy` 或 `all`。
 Classification coverage 作为独立 read model 展示，不把 legacy scaffold 重新包装成方法学。
 bootstrap 的来源元数据只携带明确的 snapshot、commit、tree、时间及验证证据字段；它不能

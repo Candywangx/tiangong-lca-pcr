@@ -36,6 +36,14 @@ export function verifyMachineReceipt(value: unknown, binding: PcrBinding, requir
   if (requireStrict && !receipt.options.strict) throw new Error('PCR_STRICT_RECEIPT_REQUIRED');
   return receipt;
 }
+/** Production authoring requires both external checks; unchanged mappings may reuse strict evidence. */
+export function verifyTaskMachineReceipt(value: unknown, binding: PcrBinding,
+  action: 'create_new' | 'promote_legacy' | 'map_existing'): MachineReceipt {
+  const receipt = verifyMachineReceipt(value, binding, true);
+  if (action !== 'map_existing' && (!receipt.options.verify_uuids || !receipt.options.check_materials))
+    throw new Error(`PCR_EXTERNAL_EVIDENCE_CHECKS_REQUIRED: ${action} requires --strict --verify-uuids --check-materials`);
+  return receipt;
+}
 export function writeMachineReceipt(file: string, receipt: MachineReceipt): void {
   assertBuilderContract('pcr-machine-receipt.schema.json', receipt);
   // Evidence is immutable: choose a fresh path for changed inputs, never overwrite source or another receipt.

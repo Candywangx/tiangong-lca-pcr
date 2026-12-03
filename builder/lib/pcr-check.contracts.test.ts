@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { parsePcrMarkdownToStructured } from './markdown-projection.ts';
 import { validateStrictAuthoring } from './lint-rules.ts';
 import { parseYaml } from '../../packages/pcr-core/src/yaml-lite.ts';
-import { pcrBinding, verifyMachineReceipt, writeMachineReceipt, type MachineReceipt } from './pcr-check-receipt.ts';
+import { pcrBinding, verifyMachineReceipt, verifyTaskMachineReceipt, writeMachineReceipt, type MachineReceipt } from './pcr-check-receipt.ts';
 import { verifyFlowIdentities, verifyMaterials, cliFlowReader } from './pcr-check-evidence.ts';
 import { registerMaterial } from './shared-materials.ts';
 const fixture = new URL('../fixtures/measurement-44125/', import.meta.url);
@@ -37,6 +37,15 @@ test('machine receipts bind exact bytes and refuse overwriting evidence', t => {
   const binding = pcrBinding(root, pcr);
   const receipt: MachineReceipt = { schema_version: 1, kind: 'pcr-machine-check', ...binding, options: { strict: true, verify_uuids: true, check_materials: true } };
   verifyMachineReceipt(receipt, binding, true);
+  for (const action of ['create_new', 'promote_legacy', 'map_existing'] as const) {
+    verifyTaskMachineReceipt(receipt, binding, action);
+    assert.throws(() => verifyTaskMachineReceipt({ ...receipt, options: { ...receipt.options, strict: false } }, binding, action), /STRICT_RECEIPT_REQUIRED/);
+    for (const missing of ['verify_uuids', 'check_materials'] as const) {
+      const reduced = { ...receipt, options: { ...receipt.options, [missing]: false } };
+      if (action === 'map_existing') verifyTaskMachineReceipt(reduced, binding, action);
+      else assert.throws(() => verifyTaskMachineReceipt(reduced, binding, action), /PCR_EXTERNAL_EVIDENCE_CHECKS_REQUIRED/);
+    }
+  }
   const file = path.join(root, 'receipt.json'); writeMachineReceipt(file, receipt); assert.throws(() => writeMachineReceipt(file, receipt), /EEXIST/);
   writeFileSync(path.join(root, pcr, 'pcr.zh-CN.md'), 'changed one byte');
   assert.throws(() => verifyMachineReceipt(receipt, pcrBinding(root, pcr)), /STALE/);

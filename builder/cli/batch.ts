@@ -16,11 +16,14 @@ integrate: [--task <id> | --tasks <id1,id2,...> | --max-tasks <N>] [--with-docs]
            --max-tasks takes up to N eligible tasks, including a smaller final pack.
 
 Init creates an owned clean integration branch; assign uses owned clean author worktrees.
-New worktrees attach installed root dependencies inside a real ignored node_modules directory.
-Verify requires strict machine checks plus independent factual pass on the same exact four files.
-Integration runs aliases:build, catalog:build and validate once per pack; --with-docs appends docs:build.
+Assign also requires the recorded slot HEAD; untracked author commits are preserved and block reuse.
+New worktrees attach root and docs dependencies inside real ignored node_modules directories.
+Create/promote tasks require --strict --verify-uuids --check-materials receipts; map_existing requires strict.
+Verify reruns the selected checks and requires independent factual pass on the same exact four files.
+Integration runs aliases:build, catalog:build and validate once per pack.
+--with-docs builds a pinned detached candidate; only passing unchanged bytes advance the integration branch.
 Status reports the frozen wave total, delivered/eligible/in-progress/queued/held balance and held CPC reasons.
-Failure retains its tree and reason. Pending recovery reconciles the entire recorded pack and checks.
+Failure retains its tree and reason. Pending recovery finishes candidate docs checks before advancing the whole pack.
 No command publishes, pushes, opens a PR, changes methodology status or resumes a held task.
 `;
 try {

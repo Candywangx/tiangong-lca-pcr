@@ -17,6 +17,8 @@ export interface SnapshotValidationSummary { status: "passed"; checks: number }
 export type SnapshotCatalogScope = "material" | "all" | "legacy";
 export interface BackendSnapshotManifest {
   schema_version: 1; kind: "viewer-snapshot-manifest"; snapshot_id: string;
+  /** Historical v1 read compatibility only; publishers never populate these fields. */
+  readonly goal_id?: string; readonly harness_snapshot_id?: string;
   captured_at: string; validated_at: string;
   validation_summary: SnapshotValidationSummary; catalog_scope: SnapshotCatalogScope;
   previous_snapshot_id: string | null; previous_manifest_ref: SnapshotRef | null;

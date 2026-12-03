@@ -30,8 +30,8 @@ checkPaths:
   - library/modules/**
   - docs/**
 lastReviewedAt: "2026-12-03"
-lastReviewedCommit: "04768a4cf45911603798f4f88112d117ea58ffe4"
-lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged."
+lastReviewedCommit: "382bc293707cbc0a11ed4e1cde52a2928230a649"
+lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged. Reviewed fork PR #46 corrections: pinned detached docs candidates and interruption recovery, recorded author-slot HEAD protection, optional historical Viewer v1 fields without new generation, and action-specific strict/UUID/material receipt gates. Existing PCR identity, source bytes and publication authority are unchanged."
 ---
 
 # AGENTS.md - TianGong LCA PCR Library
@@ -221,13 +221,17 @@ attaches installed root dependencies through child symlinks inside a real ignore
 never captures dirty source, scrapes sessions, starts an app-server, or publishes Viewer snapshots. Historical
 Goal state is retained as evidence only and is not resumed or migrated automatically.
 
-`batch:verify` independently reruns `pcr:check --strict` and the receipt's selected UUID/material checks, then requires
-an independent factual-review pass on the same four exact-byte hashes. Missing/stale stamps block integration.
+For `create_new` and `promote_legacy`, `batch:verify` requires and independently reruns
+`pcr:check --strict --verify-uuids --check-materials`, then requires an independent factual-review pass on the same four
+exact-byte hashes. Status eligibility and integration enforce that same policy. Only unchanged `map_existing` tasks
+may reuse strict-only machine evidence. Missing/stale stamps block integration. Slot reuse additionally requires HEAD
+to match the ledger's recorded safe commit; extra committed author revisions must never be reset away.
 `batch:integrate` packs eligible tasks in manifest order on a clean owned branch, preserves existing accepted edges,
 writes an authoritative ADR per task and runs alias/catalog builders and the complete validate gate once per pack.
 Mapping insertion preserves the exact bytes and order of existing edges; only new edges are rendered and ordered.
-Optional `--with-docs` adds the website gate. One commit advances the whole pack; pending recovery binds all task IDs
-and the actual checks. ADRs identify author commits as local source records and embed both stamps and exact-byte hashes
+Optional `--with-docs` builds a pinned candidate commit in a detached worktree, leaving the integration branch at its
+baseline until docs passes with unchanged tree bytes. One commit advances the whole pack; pending recovery binds all
+task IDs, the candidate and the actual completed checks. ADRs identify author commits as local source records and embed both stamps and exact-byte hashes
 for public review. Status reconciles the frozen manifest total with delivered, eligible, in-progress, queued and held
 tasks, explicitly listing held CPCs/reasons and stale evidence. Failures preserve the integration tree. Published current
 records cannot be edited by a batch; use the established revision workflow. See `builder/README.md`.

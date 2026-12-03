@@ -25,8 +25,8 @@ checkPaths:
   - library/pcrs/**
   - library/modules/**
 lastReviewedAt: "2026-12-03"
-lastReviewedCommit: "04768a4cf45911603798f4f88112d117ea58ffe4"
-lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged."
+lastReviewedCommit: "382bc293707cbc0a11ed4e1cde52a2928230a649"
+lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged. Reviewed fork PR #46 corrections: pinned detached docs candidates and interruption recovery, recorded author-slot HEAD protection, optional historical Viewer v1 fields without new generation, and action-specific strict/UUID/material receipt gates. Existing PCR identity, source bytes and publication authority are unchanged."
 ---
 
 # Authoring Guide
@@ -223,12 +223,16 @@ recovery state.
 For new authors and explicitly selected draft/revision updates, sync the target then run `npm run pcr:check -- --pcr
 <library/pcrs/...> --workspace <current|revision> --format json` before full validation. Builder checks the declared
 measurement relationship using finite rules; missing conversion is an error and unsupported prose requires review.
-Symbolic machine mass M is a collection requirement, not a fabricated numeric input. Batch tasks additionally require `pcr:check --strict` and an independent factual review on the exact same four-file
-snapshot. Follow `builder/docs/workflows/factual-review-pcr.md` and `builder/README.md`; these checks also work
+Symbolic machine mass M is a collection requirement, not a fabricated numeric input. New/promoted batch PCRs additionally
+require `pcr:check --strict --verify-uuids --check-materials` and an independent factual review on the exact same four-file
+snapshot. Unchanged `map_existing` tasks may reuse strict-only machine evidence. Follow
+`builder/docs/workflows/factual-review-pcr.md` and `builder/README.md`; these checks also work
 for individual PCR review without a batch.
 
 The controller may integrate multiple eligible tasks as one manifest-ordered pack (`--tasks` or `--max-tasks`),
-running one full validation and recording one commit for the pack. `--with-docs` additionally checks the website.
+running one full validation and recording one commit for the pack. `--with-docs` checks the website against a pinned
+detached candidate commit before advancing the integration branch. Extra author commits block slot reuse; preserve them
+for review even when the worktree is clean.
 Use `batch:status` to reconcile the frozen wave total and list held CPCs/reasons. Generated authoritative ADRs embed
 both stamps and exact file hashes; author commits are local isolated source records, while public review uses the
 integrated bytes and embedded evidence. See the builder guide for complete-pack interruption recovery.

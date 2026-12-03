@@ -350,6 +350,38 @@ test("store creates immutable entry objects and deterministic prefix shards", ()
   }
 });
 
+test("historical v1 goal metadata remains readable through history and a new uncoupled publication", () => {
+  const { root, store } = fixtureStore();
+  try {
+    const first = store.publish(snapshotInput());
+    // Construct a retained v1 fixture, rebinding its immutable manifest, route and history page.
+    const legacy = { ...store.readManifest(first.manifestRef), goal_id: "legacy-goal", harness_snapshot_id: "legacy-capture" };
+    const bytes = canonicalJson(legacy), ref = sha256Ref(bytes);
+    const manifestFile = path.join(root, "manifests", `${ref.slice(7)}.json`);
+    writeFileSync(manifestFile, bytes);
+    writeFileSync(path.join(root, "routes", `${ref.slice(7)}.json`), canonicalJson({ ...store.readRoute(first.manifestRef), manifest_ref: ref }));
+    const history = store.readHistory().head; assert.ok(history);
+    const page = store.readObject(history.page_ref);
+    const pageRef = store.writeObject({ ...page, entry: { entries: [{ sequence: 1, manifest_ref: ref }], previous_page_ref: null } });
+    const active = store.readActive();
+    writeFileSync(path.join(root, "history-head.json"), canonicalJson({ ...history, page_ref: pageRef }));
+    writeFileSync(path.join(root, "active.json"), canonicalJson({ ...active, manifest_ref: ref, snapshot_hash: ref, snapshot_url: `routes/${ref.slice(7)}.json` }));
+    assert.equal(store.readManifest(ref).goal_id, "legacy-goal");
+    assert.equal(store.readManifest(ref).harness_snapshot_id, "legacy-capture");
+    assert.equal(store.readActive().manifest_ref, ref);
+    const next = store.publish(snapshotInput({ snapshotId: "snapshot-002", sequence: 2 }));
+    const current = store.readManifest(next.manifestRef);
+    assert.equal(current.predecessor, ref);
+    assert.deepEqual(store.readHistory().entries.map(entry => entry.manifest_ref), [ref, next.manifestRef]);
+    const raw = object(json(readFileSync(path.join(root, "manifests", `${next.manifestRef.slice(7)}.json`))));
+    for (const field of ["goal_id", "harness_snapshot_id"]) {
+      assert.equal(Object.hasOwn(raw, field), false);
+      assert.equal(store.schemas.validate("viewer-snapshot-manifest", { ...legacy, [field]: "" }).valid, false);
+    }
+    assert.equal(readFileSync(manifestFile, "utf8"), bytes, "historical bytes remain immutable");
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("new manifests remove lifecycle-deleted entries and preserve rename lineage without mutating history", () => {
   const { root, store } = fixtureStore();
   try {

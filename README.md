@@ -27,8 +27,8 @@ checkPaths:
   - library/modules/**
   - docs/**
 lastReviewedAt: "2026-12-03"
-lastReviewedCommit: "04768a4cf45911603798f4f88112d117ea58ffe4"
-lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged."
+lastReviewedCommit: "382bc293707cbc0a11ed4e1cde52a2928230a649"
+lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged. Reviewed fork PR #46 corrections: pinned detached docs candidates and interruption recovery, recorded author-slot HEAD protection, optional historical Viewer v1 fields without new generation, and action-specific strict/UUID/material receipt gates. Existing PCR identity, source bytes and publication authority are unchanged."
 ---
 
 # TianGong LCA PCR Library
@@ -164,7 +164,8 @@ see [Complete lint diagnostics](builder/README.md#complete-lint-diagnostics) for
 report paths, failure behavior and CI artifacts.
 
 Batch production is driven by the main chat AI using reviewed semantic tasks, clean author worktrees and a
-small `batch:*` ledger. `pcr:check --strict` provides the machine stamp; an independent reviewer follows the
+small `batch:*` ledger. New/promoted PCRs require `pcr:check --strict --verify-uuids --check-materials` for the machine
+stamp; unchanged `map_existing` tasks may reuse strict-only evidence. An independent reviewer follows the
 [factual challenge](builder/docs/workflows/factual-review-pcr.md). Both stamps bind the same four exact-byte
 hashes before serial integration, accepted-edge ADR generation and full validation. Run `batch:status` for counts,
 blockers and next commands. See [Builder usage](builder/README.md#chat-controller-batches). Viewer builds remain

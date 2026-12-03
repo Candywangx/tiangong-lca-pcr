@@ -5,12 +5,13 @@ import { readClassificationCoverage } from '../../packages/pcr-core/src/classifi
 import { parseYaml, renderYaml } from '../../packages/pcr-core/src/yaml-lite.ts';
 import { isUnknownRecord, unknownField } from '../../packages/pcr-core/src/types.ts';
 import { assertClassificationMapping } from './schema-contracts.ts';
-import { assertBinding, pcrBinding, verifyMachineReceipt } from './pcr-check-receipt.ts';
+import { assertBinding, pcrBinding, verifyTaskMachineReceipt } from './pcr-check-receipt.ts';
 import { requireFactualPass } from './factual-review.ts';
 import { checkPcr } from './pcr-check.ts';
 import { insertAcceptedMappingEdges } from './mapping-yaml.ts';
-import { assertDraftTarget, clean, controlledPaths, fileTree, git, head, requireTaskIdentity, verifyCommitScope, commitBinding } from '../batch/git.ts';
-import type { BatchManifest, BatchTask } from '../batch/types.ts';
+import { assertDraftTarget, clean, controlledPaths, fileTree, git, head, ownedWorktree, requireTaskIdentity, verifyCommitScope, commitBinding } from '../batch/git.ts';
+import { attachWorktreeDependencies } from '../batch/dependencies.ts';
+import type { BatchManifest, BatchTask, IntegrationCandidate } from '../batch/types.ts';
 
 export const INTEGRATION_CHECKS = ['aliases:build', 'catalog:build', 'validate'] as const;
 export function integrationChecks(withDocs = false): string[] {
@@ -19,9 +20,65 @@ export function integrationChecks(withDocs = false): string[] {
 export interface IntegrateOptions {
   root: string; task: BatchTask; manifest: BatchManifest; baseline: string; withDocs?: boolean;
   onQualified: (tree: string, checks: string[]) => void;
+  onCandidate?: (tree: string, candidate: IntegrationCandidate) => void;
   beforeCommit?: () => void;
 }
 export interface IntegrateTasksOptions extends Omit<IntegrateOptions, 'task'> { tasks: readonly BatchTask[] }
+
+function runIntegrationCheck(root: string, command: string): void {
+  const result = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', command],
+    { cwd: root, stdio: ['ignore', 2, 2], timeout: 60 * 60 * 1000 });
+  if (result.error || result.status !== 0) throw new Error(`BATCH_QUALIFICATION_FAILED: ${command}; inspect retained tree at ${root}`);
+}
+function candidatePath(root: string, commit: string): string { return path.join(path.dirname(root), `candidate-${commit}`); }
+
+/** The integration branch stays at baseline until a clean, pinned candidate passes docs:build. */
+export function resumeIntegrationCandidate({ root, baseline, tree, candidate, checks, beforeCommit, onQualified }: {
+  root: string; baseline: string; tree: string; candidate: IntegrationCandidate; checks: string[];
+} & Pick<IntegrateOptions, 'beforeCommit' | 'onQualified'>): string {
+  root = path.resolve(root);
+  const branch = git(root, 'branch', '--show-current');
+  if (!branch || branch === 'main' || branch === 'master') throw new Error('BATCH_INTEGRATION_BRANCH_REQUIRED');
+  const qualified = checks.includes('docs:build');
+  if (JSON.stringify(checks) !== JSON.stringify(integrationChecks(qualified)) ||
+    candidate.worktree !== candidatePath(root, candidate.commit) ||
+    git(root, 'rev-parse', `${candidate.commit}^`) !== baseline ||
+    git(root, 'rev-parse', `${candidate.commit}^{tree}`) !== tree) throw new Error('BATCH_PENDING_TREE: invalid candidate binding');
+  const inspectCandidate = () => {
+    ownedWorktree(candidate.worktree, ''); clean(candidate.worktree);
+    if (head(candidate.worktree) !== candidate.commit ||
+      git(candidate.worktree, 'rev-parse', '--path-format=absolute', '--git-common-dir') !==
+      git(root, 'rev-parse', '--path-format=absolute', '--git-common-dir')) throw new Error('BATCH_PENDING_TREE: candidate ownership changed');
+  };
+  const inspectIntegration = () => {
+    if (head(root) !== baseline || git(root, 'branch', '--show-current') !== branch ||
+      git(root, 'write-tree') !== tree || git(root, 'diff', '--name-only') || git(root, 'ls-files', '--others', '--exclude-standard'))
+      throw new Error('BATCH_PENDING_TREE: retained integration tree changed');
+  };
+  if (head(root) === candidate.commit) {
+    // A crash after the compare-and-swap may leave only the ledger update outstanding.
+    if (!qualified) throw new Error('BATCH_PENDING_CHECKS: candidate advanced without docs qualification');
+    clean(root);
+  } else {
+    inspectIntegration(); checkIntegrationEnvironment(root);
+    if (!existsSync(candidate.worktree)) {
+      git(root, 'worktree', 'add', '--detach', candidate.worktree, candidate.commit);
+    }
+    inspectCandidate();
+    attachWorktreeDependencies(root, candidate.worktree); inspectCandidate();
+    if (!qualified) runIntegrationCheck(candidate.worktree, 'docs:build');
+    inspectCandidate(); inspectIntegration(); beforeCommit?.();
+    onQualified(tree, integrationChecks(true));
+    inspectCandidate(); inspectIntegration();
+    git(root, 'update-ref', `refs/heads/${branch}`, candidate.commit, baseline);
+    clean(root);
+  }
+  // Never force removal: modified candidate bytes are evidence and must be retained.
+  if (existsSync(candidate.worktree)) { inspectCandidate(); git(root, 'worktree', 'remove', candidate.worktree); }
+  if (head(root) !== candidate.commit || git(root, 'branch', '--show-current') !== branch)
+    throw new Error('BATCH_BASELINE_MOVED');
+  return candidate.commit;
+}
 
 /** Inspect the actual executable used by the build commands, not npm's inherited user-agent. */
 function checkIntegrationEnvironment(root: string): void {
@@ -73,7 +130,7 @@ function mappingAdr(manifest: BatchManifest, task: BatchTask): string {
 }
 
 /** Independent clean-branch pack assembler. Failure retains the whole dirty tree for inspection. */
-export function integrateTasks({ root, tasks: requested, manifest, baseline, withDocs = false, onQualified, beforeCommit }: IntegrateTasksOptions): string {
+export function integrateTasks({ root, tasks: requested, manifest, baseline, withDocs = false, onQualified, onCandidate, beforeCommit }: IntegrateTasksOptions): string {
   root = path.resolve(root);
   clean(root);
   if (head(root) !== baseline) throw new Error('BATCH_BASELINE_MOVED');
@@ -89,7 +146,7 @@ export function integrateTasks({ root, tasks: requested, manifest, baseline, wit
     if (fileTree(root, baseline, task) !== fileTree(root, task.base_commit, task)) throw new Error('BATCH_TARGET_CHANGED_SINCE_ASSIGNMENT');
     verifyCommitScope(root, task, task.author_commit);
     const binding = commitBinding(root, task, task.author_commit);
-    verifyMachineReceipt(task.machine, binding, true);
+    verifyTaskMachineReceipt(task.machine, binding, task.action);
     if (task.machine.commit_sha && task.machine.commit_sha !== task.author_commit) throw new Error('BATCH_RECEIPT_COMMIT_MISMATCH');
     requireFactualPass(task.factual, binding, task.author_id);
     assertDraftTarget(root, task);
@@ -124,7 +181,7 @@ export function integrateTasks({ root, tasks: requested, manifest, baseline, wit
   for (const { task, authorCommit, binding, adrPath, paths } of prepared) {
     if (task.action !== 'map_existing') git(root, 'restore', '--source', authorCommit, '--staged', '--worktree', '--', ...paths);
     const actual = pcrBinding(root, task.pcr_path); assertBinding(actual, binding);
-    verifyMachineReceipt(task.machine, actual, true); requireFactualPass(task.factual, actual, task.author_id);
+    verifyTaskMachineReceipt(task.machine, actual, task.action); requireFactualPass(task.factual, actual, task.author_id);
     requireTaskIdentity(root, task);
     checkPcr({ root, pcr: task.pcr_path, strict: true });
     mkdirSync(path.join(root, 'docs/adr'), { recursive: true });
@@ -143,17 +200,26 @@ export function integrateTasks({ root, tasks: requested, manifest, baseline, wit
     git(root, 'add', '--', ...changed, ...untracked);
     return git(root, 'write-tree');
   };
-  const checks = integrationChecks(withDocs);
+  const checks = integrationChecks();
   for (const command of checks) {
     // Builders may update controlled derivatives; qualification must inspect a stable whole tree.
-    const before = command === 'validate' || command === 'docs:build' ? snapshotTree() : null;
-    const result = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', command], { cwd: root, stdio: ['ignore', 2, 2], timeout: 60 * 60 * 1000 });
-    if (result.error || result.status !== 0) throw new Error(`BATCH_QUALIFICATION_FAILED: ${command}; inspect retained integration tree`);
+    const before = command === 'validate' ? snapshotTree() : null;
+    runIntegrationCheck(root, command);
     if (before && snapshotTree() !== before) throw new Error('BATCH_QUALIFIED_TREE_CHANGED');
   }
-  const tree = snapshotTree(); beforeCommit?.(); onQualified(tree, checks);
+  const tree = snapshotTree(); beforeCommit?.();
+  const message = `Integrate PCR batch ${manifest.batch_id}: ${tasks.map(t => t.task_id).join(', ')}`;
+  if (withDocs) {
+    const commit = git(root, 'commit-tree', tree, '-p', baseline, '-m', message);
+    const candidate = { commit, worktree: candidatePath(root, commit) };
+    // Persist before worktree creation or docs execution, so interruption can always resume.
+    onCandidate?.(tree, candidate);
+    if (snapshotTree() !== tree) throw new Error('BATCH_QUALIFIED_TREE_CHANGED');
+    return resumeIntegrationCandidate({ root, baseline, tree, candidate, checks, ...(beforeCommit ? { beforeCommit } : {}), onQualified });
+  }
+  onQualified(tree, checks);
   if (snapshotTree() !== tree) throw new Error('BATCH_QUALIFIED_TREE_CHANGED');
-  git(root, 'commit', '-m', `Integrate PCR batch ${manifest.batch_id}: ${tasks.map(t => t.task_id).join(', ')}`);
+  git(root, 'commit', '-m', message);
   clean(root);
   if (git(root, 'rev-parse', 'HEAD^{tree}') !== tree || git(root, 'rev-parse', 'HEAD^') !== baseline) throw new Error('BATCH_COMMIT_TREE_MISMATCH');
   return head(root);

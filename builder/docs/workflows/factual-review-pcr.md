@@ -10,6 +10,9 @@
    分类叶子不是新增方法的理由。准备完整的四文件成稿和明确的 current/revision 工作区。
 2. 作者提交后，执行 `pcr:check --strict --verify-uuids --check-materials --receipt-out <new.json>`。
    机器章里的 `files` 是四文件 exact-byte SHA-256；任何改字、翻译或重新 sync 都需要重做双章。
+   批次的 `create_new` / `promote_legacy` 硬性要求三项全开，verify、status 的 eligible 和 integrate
+   使用相同规则；缺 UUID 或原文库检查报 `PCR_EXTERNAL_EVIDENCE_CHECKS_REQUIRED`。
+   只有完全不改四文件的 `map_existing` 可复用同字节的 strict-only 机器章，独立事实章仍不可缺。
 3. 独立审稿人读完整双语方法、核对原文，不接受作者摘要代替原文。
    用 `pcr:materials query/read` 寻找和逐段检查已登记原文、提取片段、版本及适用范围。
    参考 [CPC3 59 篇实审](../../../docs/reviews/cpc3-factual59-20261103/README.md) 的真实缺陷，

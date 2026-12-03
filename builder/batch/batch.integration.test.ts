@@ -3,13 +3,17 @@ import { buildCoverageIndex } from '../scripts/build-catalog.ts';
 import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { materialFixture, syncProjection } from '../lib/fixtures/checked-pcr.ts';
 import { parseYaml } from '../../packages/pcr-core/src/yaml-lite.ts';
 import { unknownField } from '../../packages/pcr-core/src/types.ts';
 import { checkPcr } from '../lib/pcr-check.ts';
+import { parsePcrMarkdownToStructured } from '../lib/markdown-projection.ts';
+import { inventoryRows } from '../lib/lint-rules.ts';
+import { registerMaterial } from '../lib/shared-materials.ts';
+import { integrateTasks } from '../lib/batch-integrator.ts';
 import { PCR_FILES, pcrBinding } from '../lib/pcr-check-receipt.ts';
 import { FACTUAL_DIMENSIONS } from '../lib/factual-review.ts';
 import { runBatch, batchStatus, batchStatusReport } from './commands.ts';
@@ -22,6 +26,38 @@ function commit(root: string) { git(root, 'add', '.'); git(root, 'commit', '-qm'
 const cli = fileURLToPath(new URL('../cli/batch.ts', import.meta.url));
 const checks = ['aliases:build', 'catalog:build', 'validate'];
 function nodeCommand(source: string) { return `node --input-type=module -e '${source.replaceAll("'", "'\\''")}'`; }
+function externalEvidence(root: string, pcrDir: string) {
+  const translations: Record<string, Record<string, string>> = {};
+  for (const [language, file] of [['en', 'en-US'], ['zh', 'zh-CN']]) {
+    const projection = parsePcrMarkdownToStructured(readFileSync(path.join(pcrDir, `pcr.${file}.md`), 'utf8'));
+    for (const flow of [...(projection.referenceFlowDefinition ? [projection.referenceFlowDefinition.product_flow] : projection.referenceFlows),
+      ...inventoryRows(projection.processInventory).map(entry => entry.row)]) {
+      if (flow.uuid) (translations[flow.uuid] ??= {})[language!] = flow.name;
+    }
+  }
+  assert.ok(Object.keys(translations).length, 'UUID verification must execute actual offline CLI reads');
+  const tiangongCli = path.join(root, 'state/flow-cli.ts'), materialsRoot = path.join(root, 'state/materials');
+  put(root, 'state/flow-cli.ts', `import {appendFileSync} from 'node:fs';
+    const args=process.argv.slice(2), id=args[args.indexOf('--id')+1], names=${JSON.stringify(translations)}[id];
+    if(!names)throw new Error('Unexpected fixture UUID');
+    appendFileSync(${JSON.stringify(path.join(root, 'state/uuid-reads.log'))},id+'\\n');
+    const version='01.00.000', subject={id,type:'flow',version,stateCode:100};
+    const versions=args.slice(0,3).join(' ')==='dataset flow versions';
+    if(!versions && args.slice(0,3).join(' ')!=='dataset flow get')throw new Error('Unexpected fixture command');
+    const content={flowDataSet:{flowInformation:{dataSetInformation:{'common:UUID':id,
+      name:{baseName:Object.entries(names).map(([lang,text])=>({'@xml:lang':lang,'#text':text}))}}}}};
+    console.log(JSON.stringify({schemaVersion:1,status:'completed',operation:versions?'dataset flow versions':'dataset flow get',
+      completeness:{truncated:false,hasMore:false,nextCursor:null},data:versions?{items:[subject]}:{subject,content}}));`);
+  const original = path.join(root, 'state/original.txt'); put(root, 'state/original.txt', 'Offline test evidence; not production literature.');
+  const projection = parsePcrMarkdownToStructured(readFileSync(path.join(pcrDir, 'pcr.en-US.md'), 'utf8'));
+  assert.ok(projection.dataSources.length, 'materials checks must inspect registered originals');
+  for (const source of projection.dataSources) {
+    const url = source.reference.match(/https?:\/\/[^\s<>"\])]+/u)?.[0]; assert.ok(url);
+    registerMaterial({ root: materialsRoot, input: { source: { title: source.id, version: 'fixture', url },
+      original: { path: original, media_type: 'text/plain', acquired_at: '2026-12-03T00:00:00Z' } } });
+  }
+  return { tiangongCli, materialsRoot };
+}
 function setup(t: TestContext, count = 1, overrides: Record<string, string> = {}) {
   const f = materialFixture(t);
   const pcr = path.relative(f.root, f.pcrDir);
@@ -47,9 +83,14 @@ function setup(t: TestContext, count = 1, overrides: Record<string, string> = {}
     const result=buildCoverageIndex({leavesDocument:JSON.parse(leaf),mappingDocument:parseYaml(mapping),manifests,sourceHashes:{normalizedLeaves:digest(leaf),mapping:digest(mapping)}});
     if(result.issues.length)throw new Error(result.issues.join(';'));
     fs.writeFileSync('classifications/indexes/cpc-3.0-coverage.json',JSON.stringify(result.index));`;
+  // Match the real docs exporter: canonical PCR and mapping bytes must already belong to HEAD.
+  const docs = `const {execFileSync}=await import('node:child_process');
+    const files=execFileSync('git',['ls-files','--','library/pcrs','classifications/mappings/cpc-3.0-to-pcr.yaml'],{encoding:'utf8'}).trim().split('\\n');
+    for(const file of files)if(!fs.readFileSync(file).equals(execFileSync('git',['show','HEAD:'+file])))throw new Error('Source differs from pinned Git commit');`;
+  const checkLogFile = path.join(f.root, 'state/checks.log');
   const scripts = Object.fromEntries([...checks, 'docs:build'].map(command => [command, nodeCommand(
-    `import * as fs from 'node:fs';fs.mkdirSync('state',{recursive:true});fs.appendFileSync('state/checks.log',${JSON.stringify(command + '\n')});` +
-    (command === 'catalog:build' ? catalog : '') + (overrides[command] ?? ''))]));
+    `import * as fs from 'node:fs';fs.appendFileSync(${JSON.stringify(checkLogFile)},${JSON.stringify(command + '\n')});` +
+    (command === 'catalog:build' ? catalog : command === 'docs:build' ? docs : '') + (overrides[command] ?? ''))]));
   put(f.root, 'package.json', JSON.stringify({ scripts }));
   put(f.root, 'classifications/mappings/cpc-3.0-to-pcr.yaml', 'schema_version: 2\nclassification_system: CPC\nclassification_version: "3.0"\nstatus: current\nmappings: []\n');
   const leaves = { classification_system: 'CPC', classification_version: '3.0', leaves: tasks.map(task => ({ code: task.cpc_codes[0]!, title: 'Balers', path_codes: ['4', '44', '441', '4412', task.cpc_codes[0]!], path_titles: ['Machines', 'Special', 'Farm', 'Harvest', 'Balers'] })) };
@@ -63,7 +104,7 @@ function setup(t: TestContext, count = 1, overrides: Record<string, string> = {}
   const manifest = path.join(f.root, 'state/wave.json');
   put(f.root, 'state/wave.json', JSON.stringify({ schema_version: 1, batch_id: 'test-wave', classification_system: 'cpc', classification_version: '3.0',
     approved_by: 'controller', approved_at_utc: '2026-12-02T00:00:00.000Z', decision: 'Reviewed semantic baler family', tasks }));
-  const options = { root: f.root, ledger: path.join(f.root, 'state/ledger.json'), manifest, slots: count };
+  const options = { root: f.root, ledger: path.join(f.root, 'state/ledger.json'), manifest, slots: count, ...externalEvidence(f.root, f.pcrDir) };
   return { ...f, pcr, options, tasks };
 }
 function authorTask(f: ReturnType<typeof setup>, index = 0) {
@@ -74,9 +115,10 @@ function authorTask(f: ReturnType<typeof setup>, index = 0) {
   return { ...f, author, task: task.task_id, pcr: task.pcr_path };
 }
 function authored(t: TestContext) { const f = setup(t); runBatch('init', f.options); return authorTask(f); }
-function stamps(f: ReturnType<typeof authorTask>) {
+function stamps(f: ReturnType<typeof authorTask>, evidence = { verifyUuids: true, checkMaterials: true }) {
   const machine = path.join(f.root, `state/${f.task}-machine.json`), factual = path.join(f.root, `state/${f.task}-factual.json`);
-  checkPcr({ root: f.author, pcr: f.pcr, strict: true, receiptOut: machine });
+  checkPcr({ root: f.author, pcr: f.pcr, strict: true, receiptOut: machine, ...evidence,
+    tiangongCli: f.options.tiangongCli, materialsRoot: f.options.materialsRoot });
   writeFileSync(factual, JSON.stringify({ ...pcrBinding(f.author, f.pcr), schema_version: 1, kind: 'pcr-factual-review', author_id: 'writer', reviewer_id: 'peer', conclusion: 'pass',
     dimensions: FACTUAL_DIMENSIONS.map(id => ({ id, conclusion: 'pass', finding: 'Fixture reviewed scope', evidence: [{ pcr_pointer: 'measurement', source_ref: 'original', locator: 'page 4', observation: 'Same measured net mass basis' }] })) }));
   return { ...f.options, task: f.task, machine, factual };
@@ -86,7 +128,7 @@ function verifiedPack(t: TestContext, count = 2, overrides: Record<string, strin
   for (let i = 0; i < count; i++) runBatch('verify', stamps(authorTask(f, i)));
   return f;
 }
-function checkLog(ledger: BatchLedger) { return readFileSync(path.join(ledger.integration_worktree, 'state/checks.log'), 'utf8').trim().split('\n'); }
+function checkLog(ledger: BatchLedger) { return readFileSync(path.join(ledger.root, 'state/checks.log'), 'utf8').trim().split('\n'); }
 test('clean slot assignment, missing dual stamps, independent verify and serial real Git integration', t => {
   const f = authored(t), options = stamps(f);
   assert.throws(() => runBatch('integrate', { ...f.options, task: 'baler' }), /DUAL_STAMPS/);
@@ -182,7 +224,8 @@ test('default pack qualifies once, commits once and embeds authoritative public 
 test('new integration, fixed and lazy author worktrees attach loadable dependencies and stay Git-clean through integration', t => {
   const probe = `const {default:Ajv}=await import('ajv');const {parse}=await import('yaml');
     if(!new Ajv().validate({type:'object'},parse('fixture: true')))throw new Error('dependency probe failed');`;
-  const f = setup(t, 2, { 'aliases:build': probe });
+  const f = setup(t, 2, { 'aliases:build': probe, 'docs:build': probe +
+    "const {createRequire}=await import('node:module');const require=createRequire(process.cwd()+'/packages/pcr-docs/package.json');require('next/package.json');require('react/package.json');" });
   attachWorktreeDependencies(path.resolve('.'), f.root);
   const initialized = runBatch('init', { ...f.options, slots: 1 });
   const first = authorTask(f, 0), lazy = authorTask(f, 1);
@@ -202,10 +245,10 @@ test('new integration, fixed and lazy author worktrees attach loadable dependenc
     assert.equal(git(root, 'status', '--porcelain', '--untracked-files=all'), '');
   }
   runBatch('verify', stamps(first)); runBatch('verify', stamps(lazy));
-  const done = runBatch('integrate', f.options);
+  const done = runBatch('integrate', { ...f.options, withDocs: true });
   assert.ok(done.tasks.every(task => task.state === 'integrated'));
   assert.equal(git(done.integration_worktree, 'status', '--porcelain', '--untracked-files=all'), '');
-  assert.deepEqual(checkLog(done), checks);
+  assert.deepEqual(checkLog(done), [...checks, 'docs:build']);
 });
 
 test('dependency attachment is optional, idempotent and never replaces existing entries or top-level symlinks', t => {
@@ -339,19 +382,27 @@ test('all source stamps and commits are preflighted before any pack file is inst
     assert.throws(() => runBatch('integrate', f.options));
     assert.equal(git(ledger.integration_worktree, 'status', '--porcelain'), '');
     assert.equal(git(ledger.integration_worktree, 'rev-parse', 'HEAD'), ledger.baseline);
-    assert.equal(existsSync(path.join(ledger.integration_worktree, 'state/checks.log')), false);
+    assert.equal(existsSync(path.join(ledger.root, 'state/checks.log')), false);
   }
 });
 
-test('packed qualification failure preserves every task and dirty tree without committing', t => {
-  const f = verifiedPack(t, 2, { 'docs:build': 'process.exit(7);' }), before = readLedger(f.options.ledger);
+test('failed docs retains its candidate and baseline, then retries only docs for the complete pack', t => {
+  const f = verifiedPack(t, 2, { 'docs:build': "if(!fs.existsSync('../../docs-ready'))process.exit(7);" }), before = readLedger(f.options.ledger);
   assert.throws(() => runBatch('integrate', { ...f.options, withDocs: true }), /QUALIFICATION_FAILED: docs:build/);
   const failed = readLedger(f.options.ledger);
   assert.ok(failed.tasks.every(task => task.state === 'factual_passed' && !task.integration_commit && task.reason.includes('docs:build')));
-  assert.equal(failed.pending, undefined); assert.equal(failed.baseline, before.baseline);
+  assert.ok(failed.pending?.candidate); assert.deepEqual(failed.pending.checks, checks); assert.equal(failed.baseline, before.baseline);
+  assert.equal(git(failed.pending.candidate.worktree, 'rev-parse', 'HEAD'), failed.pending.candidate.commit);
+  assert.equal(git(failed.pending.candidate.worktree, 'rev-parse', 'HEAD^{tree}'), failed.pending.tree);
+  assert.match(batchStatus(failed, f.options.ledger), /candidate awaiting docs:build/);
   assert.equal(git(failed.integration_worktree, 'rev-parse', 'HEAD'), before.baseline);
   assert.ok(git(failed.integration_worktree, 'status', '--porcelain')); assert.deepEqual(checkLog(failed), [...checks, 'docs:build']);
   for (const task of failed.tasks) assert.ok(existsSync(path.join(failed.integration_worktree, `docs/adr/batch-test-wave-${task.task_id}.md`)));
+  put(f.root, 'state/docs-ready', 'external build issue resolved');
+  const recovered = runBatch('integrate', f.options);
+  assert.equal(recovered.baseline, failed.pending.candidate.commit);
+  assert.ok(recovered.tasks.every(task => task.state === 'integrated'));
+  assert.deepEqual(checkLog(recovered), [...checks, 'docs:build', 'docs:build']);
 });
 
 test('source drift during qualification revokes the changed task and never advances the pack', t => {
@@ -400,4 +451,137 @@ test('status reconciles the frozen total and held CPC reasons in human and JSON 
   assert.equal(stale.delivery.frozen_total, 6); assert.equal(stale.delivery.eligible, 0);
   assert.equal(stale.delivery.balanced, false); assert.equal(stale.delivery.unreconciled, 1);
   assert.equal(stale.stale[0]!.task_id, 'baler-2'); assert.match(batchStatus(held, f.options.ledger), /UNBALANCED/);
+});
+
+test('slot reuse refuses extra committed revisions and legacy ledgers retain the same protection', t => {
+  for (const legacy of [false, true]) {
+    const f = setup(t, 2); const initial = runBatch('init', f.options);
+    assert.equal(initial.slot_heads?.['author-1'], initial.baseline);
+    const author = authorTask(f); const verified = runBatch('verify', stamps(author));
+    assert.equal(verified.slot_heads?.['author-1'], verified.tasks[0]!.author_commit);
+    const done = runBatch('integrate', { ...f.options, task: 'baler' });
+    if (legacy) { delete done.slot_heads; saveLedger(f.options.ledger, done); }
+    const relative = `${f.pcr}/pcr.en-US.md`, bytes = readFileSync(path.join(author.author, relative), 'utf8') + '\nExtra author correction.\n';
+    put(author.author, relative, bytes); commit(author.author);
+    const extra = git(author.author, 'rev-parse', 'HEAD');
+    assert.throws(() => runBatch('assign', { ...f.options, task: 'baler-2', slot: 'author-1', author: 'next-writer' }), /BATCH_SLOT_UNTRACKED_COMMITS/);
+    assert.equal(git(author.author, 'rev-parse', 'HEAD'), extra);
+    assert.equal(readFileSync(path.join(author.author, relative), 'utf8'), bytes);
+    assert.equal(readLedger(f.options.ledger).tasks[1]!.state, 'queued');
+    assert.equal(git(author.author, 'status', '--porcelain'), '');
+  }
+});
+
+test('unchanged slots reset to the latest baseline, including legacy ledgers without slot_heads', t => {
+  const f = setup(t, 3); runBatch('init', f.options);
+  // Deliberately integrate out of manifest order to exercise the historical fallback.
+  const author = authorTask(f, 1); runBatch('verify', stamps(author));
+  const done = runBatch('integrate', { ...f.options, task: 'baler-2' });
+  delete done.slot_heads; saveLedger(f.options.ledger, done);
+  const assigned = runBatch('assign', { ...f.options, task: 'baler', slot: 'author-2', author: 'writer' });
+  assert.equal(git(author.author, 'rev-parse', 'HEAD'), done.baseline);
+  assert.equal(assigned.slot_heads?.['author-2'], done.baseline);
+  const file = path.join(author.author, f.pcr, 'pcr.en-US.md'); writeFileSync(file, readFileSync(file, 'utf8') + '\n');
+  syncProjection(path.dirname(file)); commit(author.author);
+  runBatch('verify', stamps({ ...f, author: author.author, task: 'baler' }));
+  const next = runBatch('integrate', { ...f.options, task: 'baler' });
+  delete next.slot_heads; saveLedger(f.options.ledger, next);
+  const last = runBatch('assign', { ...f.options, task: 'baler-3', slot: 'author-2', author: 'writer' });
+  assert.equal(last.slot_heads?.['author-2'], next.baseline);
+  assert.equal(git(author.author, 'rev-parse', 'HEAD'), next.baseline);
+});
+
+test('candidate recovery resumes before docs, before branch promotion and after branch promotion for the complete pack', t => {
+  for (const phase of ['candidate', 'qualified', 'advanced']) {
+    const f = verifiedPack(t), ledger = readLedger(f.options.ledger), baseline = ledger.baseline;
+    const integrate = () => integrateTasks({ root: ledger.integration_worktree, baseline, manifest: ledger.manifest, tasks: ledger.tasks, withDocs: true,
+      onCandidate: (tree, candidate) => {
+        ledger.pending = { task_ids: ledger.tasks.map(task => task.task_id), base: baseline, tree, checks: [...checks], candidate };
+        saveLedger(f.options.ledger, ledger);
+        if (phase === 'candidate') throw new Error('fixture-interrupted');
+      },
+      onQualified: (_tree, checks) => {
+        ledger.pending!.checks = checks; saveLedger(f.options.ledger, ledger);
+        if (phase === 'qualified') throw new Error('fixture-interrupted');
+      } });
+    if (phase === 'advanced') integrate(); else assert.throws(integrate, /fixture-interrupted/);
+    const pending = readLedger(f.options.ledger).pending!;
+    assert.equal(git(ledger.integration_worktree, 'rev-parse', 'HEAD'), phase === 'advanced' ? pending.candidate!.commit : baseline);
+    assert.equal(readLedger(f.options.ledger).baseline, baseline);
+    const recovered = runBatch('integrate', f.options); // No --with-docs needed to finish recorded candidate checks.
+    assert.equal(recovered.baseline, pending.candidate!.commit); assert.equal(recovered.pending, undefined);
+    assert.ok(recovered.tasks.every(task => task.state === 'integrated' && task.integration_commit === recovered.baseline));
+    assert.deepEqual(checkLog(recovered), [...checks, 'docs:build']);
+    assert.equal(git(recovered.integration_worktree, 'status', '--porcelain'), '');
+    assert.equal(existsSync(pending.candidate!.worktree), false);
+  }
+});
+
+test('docs cannot qualify a changed candidate tree and recovery never erases diagnostic edits', t => {
+  const f = verifiedPack(t, 1, { 'docs:build': "fs.appendFileSync('docs/adr/batch-test-wave-baler.md','unexpected docs mutation');" });
+  const before = readLedger(f.options.ledger);
+  assert.throws(() => runBatch('integrate', { ...f.options, withDocs: true }), /DIRTY_WORKTREE/);
+  const pending = readLedger(f.options.ledger).pending!;
+  assert.deepEqual(pending.checks, checks);
+  assert.equal(git(before.integration_worktree, 'rev-parse', 'HEAD'), before.baseline);
+  assert.throws(() => runBatch('integrate', f.options), /DIRTY_WORKTREE/);
+  assert.match(readFileSync(path.join(pending.candidate!.worktree, 'docs/adr/batch-test-wave-baler.md'), 'utf8'), /unexpected docs mutation$/);
+  assert.equal(readLedger(f.options.ledger).baseline, before.baseline);
+});
+
+function authoredAction(t: TestContext, action: WaveTask['action']) {
+  const f = setup(t); f.tasks[0]!.action = action;
+  const wave = JSON.parse(readFileSync(f.options.manifest, 'utf8')) as Record<string, unknown>;
+  writeFileSync(f.options.manifest, JSON.stringify({ ...wave, tasks: f.tasks }));
+  const originals = PCR_FILES.map(file => [file, readFileSync(path.join(f.pcrDir, file), 'utf8')] as const);
+  if (action === 'create_new') { rmSync(f.pcrDir, { recursive: true }); commit(f.root); }
+  runBatch('init', f.options);
+  if (action === 'promote_legacy') return authorTask(f);
+  const assigned = runBatch('assign', { ...f.options, task: 'baler', slot: 'author-1', author: 'writer' });
+  const author = assigned.slots['author-1']!;
+  if (action === 'create_new') { for (const [file, bytes] of originals) put(author, `${f.pcr}/${file}`, bytes); commit(author); }
+  return { ...f, author, task: 'baler' };
+}
+
+test('create and promote require all evidence options through CLI verify, status and standalone integration', t => {
+  for (const action of ['create_new', 'promote_legacy'] as const) {
+    const f = authoredAction(t, action), options = stamps(f);
+    for (const missing of ['verify_uuids', 'check_materials']) {
+      const machine = path.join(f.root, `state/missing-${missing}.json`);
+      checkPcr({ root: f.author, pcr: f.pcr, strict: true, verifyUuids: missing !== 'verify_uuids', checkMaterials: missing !== 'check_materials',
+        tiangongCli: options.tiangongCli, materialsRoot: options.materialsRoot, receiptOut: machine });
+      assert.throws(() => runBatch('verify', { ...options, machine }), /PCR_EXTERNAL_EVIDENCE_CHECKS_REQUIRED/);
+      assert.equal(readLedger(options.ledger).tasks[0]!.state, 'authoring');
+    }
+    const result = spawnSync(process.execPath, [cli, 'verify', '--ledger', options.ledger, '--task', f.task,
+      '--machine', options.machine, '--factual', options.factual, '--tiangong-cli', options.tiangongCli, '--materials-root', options.materialsRoot], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    const verified = readLedger(options.ledger);
+    assert.equal(batchStatusReport(verified, options.ledger).delivery.eligible, 1);
+    assert.ok(readFileSync(path.join(f.root, 'state/uuid-reads.log'), 'utf8').trim());
+    for (const missing of ['verify_uuids', 'check_materials'] as const) {
+      const invalid = structuredClone(verified); invalid.tasks[0]!.machine!.options[missing] = false;
+      assert.equal(batchStatusReport(invalid, options.ledger).delivery.eligible, 0);
+      assert.match(batchStatus(invalid, options.ledger), /PCR_EXTERNAL_EVIDENCE_CHECKS_REQUIRED/);
+      assert.throws(() => integrateTasks({ root: invalid.integration_worktree, manifest: invalid.manifest, baseline: invalid.baseline,
+        tasks: invalid.tasks, onQualified: () => assert.fail('must reject before mutation') }), /PCR_EXTERNAL_EVIDENCE_CHECKS_REQUIRED/);
+      saveLedger(options.ledger, invalid);
+      assert.throws(() => runBatch('integrate', options), /PCR_EXTERNAL_EVIDENCE_CHECKS_REQUIRED/);
+      assert.equal(git(invalid.integration_worktree, 'status', '--porcelain'), '');
+    }
+    saveLedger(options.ledger, verified);
+    const done = runBatch('integrate', options);
+    assert.equal(done.tasks[0]!.state, 'integrated');
+    assert.deepEqual(done.tasks[0]!.machine!.options, { strict: true, verify_uuids: true, check_materials: true });
+  }
+});
+
+test('map_existing may reuse strict-only evidence bound to identical four-file bytes', t => {
+  const f = authoredAction(t, 'map_existing'), options = stamps(f, { verifyUuids: false, checkMaterials: false });
+  const verified = runBatch('verify', options), before = pcrBinding(f.author, f.pcr);
+  assert.equal(batchStatusReport(verified, options.ledger).delivery.eligible, 1);
+  const done = runBatch('integrate', options);
+  assert.equal(done.tasks[0]!.state, 'integrated');
+  assert.deepEqual(pcrBinding(done.integration_worktree, f.pcr), before);
+  assert.equal(existsSync(path.join(f.root, 'state/uuid-reads.log')), false);
 });

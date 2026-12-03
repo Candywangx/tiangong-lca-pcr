@@ -2,9 +2,9 @@ import { existsSync, mkdirSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { errorMessage } from '../../packages/pcr-core/src/types.ts';
 import { checkPcr } from '../lib/pcr-check.ts';
-import { assertBinding, pcrBinding, verifyMachineReceipt } from '../lib/pcr-check-receipt.ts';
+import { assertBinding, pcrBinding, verifyTaskMachineReceipt } from '../lib/pcr-check-receipt.ts';
 import { requireFactualPass } from '../lib/factual-review.ts';
-import { integrateTasks, integrationChecks, orderedIntegrationTasks } from '../lib/batch-integrator.ts';
+import { integrateTasks, integrationChecks, orderedIntegrationTasks, resumeIntegrationCandidate } from '../lib/batch-integrator.ts';
 import { assertDraftTarget, clean, git, head, requireTaskIdentity, verifyAuthorScope, ownedWorktree } from './git.ts';
 import { readJson, readLedger, readManifest, saveLedger, withLedger } from './store.ts';
 import { attachWorktreeDependencies } from './dependencies.ts';
@@ -33,7 +33,15 @@ function ensureSlot(ledger: BatchLedger, file: string, name: string): string {
   mkdirSync(path.dirname(root), { recursive: true });
   git(ledger.root, 'worktree', 'add', '-b', `codex/batch-${ledger.manifest.batch_id}-${name}`, root, ledger.baseline);
   attachWorktreeDependencies(ledger.root, root); clean(root);
-  ledger.slots[name] = root; return root;
+  ledger.slots[name] = root; (ledger.slot_heads ??= {})[name] = ledger.baseline; return root;
+}
+function expectedSlotHead(ledger: BatchLedger, name: string): string {
+  if (ledger.slot_heads?.[name]) return ledger.slot_heads[name];
+  // Older ledgers have no slot_heads. Integration ancestry, not manifest order, identifies the last user.
+  const previous = ledger.tasks.filter(task => task.slot === name && task.author_commit);
+  const latest = git(ledger.root, 'rev-list', '--first-parent', ledger.baseline).split('\n')
+    .map(commit => previous.find(task => task.integration_commit === commit)).find(Boolean);
+  return latest?.author_commit ?? previous.at(-1)?.author_commit ?? ledger.baseline;
 }
 function revoke(task: BatchTask, reason: string): void {
   delete task.machine; delete task.factual; delete task.author_commit;
@@ -58,7 +66,7 @@ function initialize(options: BatchOptions): BatchLedger {
   git(root, 'worktree', 'add', '-b', `codex/batch-${manifest.batch_id}-integration`, integration, baseline);
   attachWorktreeDependencies(root, integration); clean(integration);
   const ledger: BatchLedger = { schema_version: 1, root, manifest, baseline, integration_worktree: integration,
-    slots: {}, tasks: manifest.tasks.map(task => ({ ...task, state: 'queued', reason: '' })) };
+    slots: {}, slot_heads: {}, tasks: manifest.tasks.map(task => ({ ...task, state: 'queued', reason: '' })) };
   saveLedger(options.ledger, ledger);
   // Persist each completed allocation; interruptions never require deleting an existing worktree.
   for (let i = 1; i <= (options.slots ?? 0); i++) {
@@ -74,7 +82,7 @@ function verify(ledger: BatchLedger, file: string, task: BatchTask, options: Bat
   try {
     const commit = verifyAuthorScope(root, task);
     const binding = pcrBinding(root, task.pcr_path);
-    const receipt = verifyMachineReceipt(readJson(required(options.machine, 'machine')), binding, true);
+    const receipt = verifyTaskMachineReceipt(readJson(required(options.machine, 'machine')), binding, task.action);
     if (receipt.commit_sha && receipt.commit_sha !== commit) throw new Error('BATCH_RECEIPT_COMMIT_MISMATCH');
     checkPcr({ root, pcr: task.pcr_path, strict: true, verifyUuids: receipt.options.verify_uuids,
       checkMaterials: receipt.options.check_materials,
@@ -84,6 +92,7 @@ function verify(ledger: BatchLedger, file: string, task: BatchTask, options: Bat
     clean(root); assertBinding(pcrBinding(root, task.pcr_path), binding);
     git(root, 'update-ref', `refs/pcr-batches/${ledger.manifest.batch_id}/${task.task_id}`, commit);
     task.author_commit = commit; task.machine = receipt; task.state = 'check_passed'; task.reason = 'Independent factual stamp required';
+    (ledger.slot_heads ??= {})[task.slot] = commit;
     saveLedger(file, ledger);
     task.factual = requireFactualPass(readJson(required(options.factual, 'factual')), binding, task.author_id);
     assertBinding(pcrBinding(root, task.pcr_path), binding);
@@ -114,7 +123,7 @@ function finishIntegration(ledger: BatchLedger, tasks: BatchTask[], commit: stri
   // Collect and verify every binding before advancing any task or the shared baseline.
   const bindings = tasks.map(task => {
     const binding = pcrBinding(ledger.integration_worktree, task.pcr_path);
-    verifyMachineReceipt(task.machine, binding, true); requireFactualPass(task.factual, binding, task.author_id);
+    verifyTaskMachineReceipt(task.machine, binding, task.action); requireFactualPass(task.factual, binding, task.author_id);
     return binding;
   });
   tasks.forEach((task, index) => {
@@ -125,18 +134,8 @@ function finishIntegration(ledger: BatchLedger, tasks: BatchTask[], commit: stri
 }
 function integrate(ledger: BatchLedger, file: string, tasks: BatchTask[], options: BatchOptions): void {
   ownedWorktree(ledger.integration_worktree, `codex/batch-${ledger.manifest.batch_id}-integration`);
-  if (ledger.pending) {
-    const pending = ledger.pending;
-    if (options.withDocs && !pending.checks.includes('docs:build')) throw new Error('BATCH_PENDING_CHECKS: recorded pack did not run docs:build');
-    clean(ledger.integration_worktree);
-    const commit = head(ledger.integration_worktree);
-    if (ledger.baseline !== pending.base || tasks.some(task => task.state !== 'factual_passed') ||
-      git(ledger.integration_worktree, 'rev-parse', 'HEAD^') !== pending.base ||
-      git(ledger.integration_worktree, 'rev-parse', 'HEAD^{tree}') !== pending.tree ||
-      JSON.stringify(pending.checks) !== JSON.stringify(integrationChecks(pending.checks.includes('docs:build'))))
-      throw new Error('BATCH_PENDING_TREE: inspect retained qualified tree before manual recovery');
-    finishIntegration(ledger, tasks, commit, pending.checks); return;
-  }
+  if (ledger.pending && !ledger.pending.candidate && options.withDocs && !ledger.pending.checks.includes('docs:build'))
+    throw new Error('BATCH_PENDING_CHECKS: recorded pack did not run docs:build');
   if (tasks.some(task => task.state !== 'factual_passed')) throw new Error('BATCH_DUAL_STAMPS_REQUIRED');
   const verifyAuthors = () => {
     for (const task of tasks) {
@@ -144,17 +143,34 @@ function integrate(ledger: BatchLedger, file: string, tasks: BatchTask[], option
       try {
         if (!authorRoot || verifyAuthorScope(authorRoot, task) !== task.author_commit) throw new Error('BATCH_AUTHOR_HEAD_CHANGED');
         const binding = pcrBinding(authorRoot, task.pcr_path);
-        verifyMachineReceipt(task.machine, binding, true); requireFactualPass(task.factual, binding, task.author_id);
+        verifyTaskMachineReceipt(task.machine, binding, task.action); requireFactualPass(task.factual, binding, task.author_id);
         if (task.machine?.commit_sha && task.machine.commit_sha !== task.author_commit) throw new Error('BATCH_RECEIPT_COMMIT_MISMATCH');
       } catch (error) { revoke(task, errorMessage(error)); throw error; }
     }
   };
   try {
     verifyAuthors();
+    if (ledger.pending) {
+      const pending = ledger.pending;
+      if (ledger.baseline !== pending.base) throw new Error('BATCH_PENDING_TREE: ledger baseline changed');
+      if (pending.candidate) {
+        const commit = resumeIntegrationCandidate({ root: ledger.integration_worktree, baseline: pending.base,
+          tree: pending.tree, checks: pending.checks, candidate: pending.candidate, beforeCommit: verifyAuthors,
+          onQualified: (_tree, checks) => { pending.checks = checks; saveLedger(file, ledger); } });
+        finishIntegration(ledger, tasks, commit, pending.checks); return;
+      }
+      clean(ledger.integration_worktree);
+      if (git(ledger.integration_worktree, 'rev-parse', 'HEAD^') !== pending.base ||
+        git(ledger.integration_worktree, 'rev-parse', 'HEAD^{tree}') !== pending.tree ||
+        JSON.stringify(pending.checks) !== JSON.stringify(integrationChecks(pending.checks.includes('docs:build'))))
+        throw new Error('BATCH_PENDING_TREE: inspect retained qualified tree before manual recovery');
+      finishIntegration(ledger, tasks, head(ledger.integration_worktree), pending.checks); return;
+    }
     const checks = integrationChecks(options.withDocs);
     const commit = integrateTasks({ root: ledger.integration_worktree, tasks, manifest: ledger.manifest, baseline: ledger.baseline,
       withDocs: options.withDocs ?? false, beforeCommit: verifyAuthors,
-      onQualified: (tree, checks) => { ledger.pending = { task_ids: tasks.map(task => task.task_id), base: ledger.baseline, tree, checks }; saveLedger(file, ledger); } });
+      onCandidate: (tree, candidate) => { ledger.pending = { task_ids: tasks.map(task => task.task_id), base: ledger.baseline, tree, checks: integrationChecks(), candidate }; saveLedger(file, ledger); },
+      onQualified: (tree, checks) => { ledger.pending = { ...ledger.pending, task_ids: tasks.map(task => task.task_id), base: ledger.baseline, tree, checks }; saveLedger(file, ledger); } });
     finishIntegration(ledger, tasks, commit, checks);
   } catch (error) { for (const task of tasks) task.reason = errorMessage(error); saveLedger(file, ledger); throw error; }
 }
@@ -176,8 +192,10 @@ export function runBatch(command: string, options: BatchOptions): BatchLedger {
       if (head(ledger.integration_worktree) !== ledger.baseline) throw new Error('BATCH_BASELINE_MOVED');
       const root = ensureSlot(ledger, options.ledger, name);
       ownedWorktree(root, `codex/batch-${ledger.manifest.batch_id}-${name}`); clean(root);
-      // Only a clean, ledger-owned slot may be reset; prior accepted commits have durable task refs.
+      if (head(root) !== expectedSlotHead(ledger, name))
+        throw new Error(`BATCH_SLOT_UNTRACKED_COMMITS: ${name} HEAD differs from its recorded safe commit; preserve and review the extra commits before reuse`);
       git(root, 'reset', '--hard', ledger.baseline);
+      (ledger.slot_heads ??= {})[name] = ledger.baseline;
       task.author_id = author; task.slot = name; task.base_commit = ledger.baseline; task.state = 'authoring'; task.reason = '';
     } else if (command === 'verify') verify(ledger, options.ledger, taskFor(ledger, options.task), options);
     else if (command === 'hold') {
@@ -205,7 +223,7 @@ export function batchStatusReport(ledger: BatchLedger, file: string) {
         const root = ledger.slots[task.slot ?? '']; if (!root) throw new Error('Missing slot');
         const binding = pcrBinding(root, task.pcr_path); clean(root);
         if (head(root) !== task.author_commit) throw new Error('Author head changed');
-        verifyMachineReceipt(task.machine, binding, true); requireFactualPass(task.factual, binding, task.author_id);
+        verifyTaskMachineReceipt(task.machine, binding, task.action); requireFactualPass(task.factual, binding, task.author_id);
         if (task.machine?.commit_sha && task.machine.commit_sha !== task.author_commit) throw new Error('Receipt commit changed');
         next = ledger.pending ? 'integrate' : `integrate --task ${task.task_id}`; eligible = true;
       } catch (error) { reason = `STALE: ${errorMessage(error)}; reverify required`; }
@@ -237,6 +255,6 @@ export function batchStatus(ledger: BatchLedger, file: string): string {
     'Held / manual_review (task_id | cpc_codes | reason):',
     ...(report.held.length ? report.held.map(t => `${t.task_id} | ${t.cpc_codes.join(', ')} | ${t.reason}`) : ['None']),
     ...report.tasks.filter(t => t.integration_checks).map(t => `Checks ${t.task_id}: ${t.integration_checks!.join(' -> ')}`),
-    ...(report.pending ? [`Pending qualified pack: ${report.pending.task_ids.join(', ')}; checks=${report.pending.checks.join(' -> ')}; retry integrate with no selector to reconcile the complete recorded tree.`] : []),
+    ...(report.pending ? [`Pending ${report.pending.candidate && !report.pending.checks.includes('docs:build') ? 'candidate awaiting docs:build' : 'qualified pack'}: ${report.pending.task_ids.join(', ')}; checks=${report.pending.checks.join(' -> ')}; retry integrate with no selector to reconcile the complete recorded tree.`] : []),
   ].join('\n');
 }

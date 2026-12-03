@@ -41,6 +41,11 @@
         "pattern": "\\S"
       }
     },
+    "slot_heads": {
+      "type": "object",
+      "propertyNames": { "pattern": "^author-[1-9][0-9]*$" },
+      "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{40}$" }
+    },
     "tasks": {
       "type": "array",
       "items": {
@@ -241,6 +246,15 @@
               "docs:build"
             ]
           ]
+        },
+        "candidate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commit", "worktree"],
+          "properties": {
+            "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+            "worktree": { "type": "string", "pattern": "\\S" }
+          }
         },
         "task_ids": {
           "type": "array",
