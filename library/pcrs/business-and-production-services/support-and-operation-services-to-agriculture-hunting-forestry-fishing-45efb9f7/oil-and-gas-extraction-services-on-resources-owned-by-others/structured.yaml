@@ -1,10 +1,1165 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "86221"
-  title: "Oil and gas extraction services on resources owned by others"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7.oil-and-gas-extraction-services-on-resources-owned-by-others"
+  classification_refs: "See the CPC 3.0 narrower relation in the manifest and any accepted decision in the canonical mapping."
+  covered_products: "Full paid normal-period operation of existing conventional onshore oil wells on behalf of the working-interest owners, through first accepted measured crude custody transfer."
+  excluded_products: "Own-account crude or gas sales; royalties, mineral or surface rents and other owner compensation; exploration, drilling, completion, workover, well closure, standalone pumping or monitoring assignments, and stand-alone rental; offshore, unconventional and separately commissioned enhanced recovery; separate gathering, gas sales or transport services, and downstream refining."
+  representative_product: "Completed operation service for a declared well cohort with owner-entitled conventional crude accepted at the first custody gate."
+  production_route: "Existing well operation, in-boundary separation and stock accounting, and measured first crude handover."
+  market_state: "Paid operation under an owner mandate, measured on the contract-accepted crude basis."
+functional_unit:
+  what: "Deliver paid whole-well operating service through the first accepted measured handover of owner-entitled conventional crude."
+  how_much: "Service attributable to 1 kg of accepted net conventional crude at that gate."
+  how_well: "Documented execution and owner acceptance of the contract scope and receiver acceptance of the declared crude state, lot quality and measurement basis."
+  how_long_or_cycle: "One declared normal operating period with a closed, matched production, stock and first-receipt cohort. Disclose the dates and covered well activity."
+  reference_flow_link: "service_output"
+system_boundary:
+  rules:
+    - rule_id: boundary_mandate
+      applies_to: "operating service"
+      rule: "Include normal continuous well operation under the executed mandate, actual in-boundary handling through the first crude handover and environmental exchanges from those activities. Where one agreement also covers drilling, workovers, sales, standalone transportation or closure, separate their work orders, activity and burdens. Hold the study where separation cannot be demonstrated."
+      source_ids:
+        - unsd-cpc-3-notes
+        - sec-south-texas-sonterra-2007
+        - sec-arete-2011
+    - rule_id: boundary_gate
+      applies_to: "custody and inventory"
+      rule: "The crude gate is the first measured and accepted physical handover to the owner or its authorized receiver. Account separately for actual gas and produced-water fates and their first documented receivers, including movements that remain inside the site. Stop separate upstream or downstream datasets at their matching interfaces. Owner product receipts can corroborate the physical boundary and do not constitute service charges."
+      source_ids:
+        - ecfr-oil-measurement
+        - ifc-onshore-oil-gas
+        - epa-produced-water
+    - rule_id: boundary_exchange
+      applies_to: "operating site"
+      rule: "Compare the site flow diagram and ledger against the cards. Add a separate row for every applicable additional purchased material, air or water emission, waste or product of the site, and assign it to the normal-period operation or document its exclusion. Record the actual management of solid or liquid residuals and the receiving compartment for any measured direct discharge."
+      source_ids:
+        - ifc-onshore-oil-gas
+        - epa-oil-gas-sources
+        - epa-produced-water
+boundary_abstraction:
+  declared_starting_condition: "Existing producing conventional onshore wells, eligible rights and a paid whole-unit operating mandate in force at the start of the declared period. Identify associated assets, meters and opening stock."
+  starting_condition_role: "Period and custody condition for the commissioned operation, with in-scope material withdrawal, owner stock and background supply links identified separately."
+  product_classification_scope: "The reference is fee-based operation on others' resources. Customer crude and any documented useful associated gas or produced water have separate physical handover records."
+  recursive_input_rule: "Link compatible purchased supplies once. Keep internal phase transfers, recycled gas, return to inventory and commingled stock movements traceable without treating them as repeated external supply or first handover."
+  upstream_dataset_requirement: "Link actual supplied electricity, fuel, water, other material and separately modelled in-boundary management where needed. Record excluded legacy well development, infrastructure and closure as life-cycle scope metadata for the owner model."
+  disclosure: "Disclose the rights and service perimeter, covered wells, dates, normal operation and exceptions, first gates, excluded downstream activities, conditional fates, data gaps and upstream links."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Contract operation service for existing conventional onshore crude oil wells"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "mandate and operating responsibilities"
+    - "operator and working-interest owners with production entitlement"
+    - "accepted service charge and completion evidence"
+    - site
+    - "covered wells and dates"
+    - "crude grade and actual acceptance criteria"
+    - "gate and first receiver"
+    - "production and receipt cohort and stock reconciliation"
+    - "ticket basis with tare and non-crude deductions where relevant"
+    - "volume base conditions and matched crude density if converted"
+    - "gas and water fates"
+    - "applicable shared-burden treatment"
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use the accepted net crude mass of the matched production and receipt cohort. Require a positive total and link the acceptance tickets to the completed service."
+  - id: custody_mass
+    applies_to: "crude_handover"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Retain reported net crude mass after checking its basis. For gross weighing, reconcile matched gross and tare and the measured non-crude mass. For volume conversion, pair net standard crude volume and crude density at the same base conditions. Apply corrections once."
+  - id: associated_gas_basis
+    applies_to: "gas_handover"
+    required_property_ref:
+      name: "Standard volume"
+      uuid: ""
+    required_unit: "m3"
+    rule: "Retain original unit, temperature, pressure, dry or wet basis and sampled composition. Convert only with a documented common basis. This quantity is independent of the reference mass."
+  - id: auxiliary_energy_basis
+    applies_to: "electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Record measured electrical energy at the supply interface. If required, 1 kWh equals 3.6 MJ; distinguish this unit conversion from fuel heat content."
+process_map:
+  - id: well_operations
+    name: "Normal well operation and on-site separation"
+    inclusion: "required"
+    inclusion_condition: "Active contract and recorded eligible operation in the declared period"
+    role: "Environmental inventory for well operation, on-site separation, gas and water handling, and associated site exchanges"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: custody_closeout
+    name: "Crude custody transfer and service acceptance"
+    inclusion: "required"
+    inclusion_condition: "Matched gate receipt and accepted service performance"
+    role: "Measured crude handover and distinct quantitative reference service output"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: well_operations
+    label: "Normal well operation and on-site separation"
+    inputs:
+      product:
+        - row_id: electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record attributable metered purchases at the actual supply interface. Identify the grid, voltage and original billing interval. Split a shared meter by auxiliary meter records or a demonstrated causal driver."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ifc-onshore-oil-gas
+            ranges: []
+        - row_id: diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include diesel consumed in eligible on-site operation where evidenced. Reconcile receipts, inventory change and matched equipment use. Preserve actual purchase units and batch density if a volume is converted."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ifc-onshore-oil-gas
+            ranges: []
+        - row_id: purchased_fuel_gas
+          role: "Purchased natural gas for on-site fuel"
+          name: "Purchased natural gas for on-site fuel"
+          flow_type: "product"
+          property_unit: "Standard volume / m3"
+          description: "Include evidenced external purchases used by the cohort. Distinguish purchased gas from internally routed associated gas. Keep delivered state and any conversion basis with the gas record."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ifc-onshore-oil-gas
+            ranges: []
+        - row_id: potable_water
+          role: "Purchased potable water"
+          name: "Purchased potable water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Include observed purchased potable water used in field operations. Keep the source and connection identifiable. Account for other types of water on separate rows."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ifc-onshore-oil-gas
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: crude_resource
+          role: "Conventional crude petroleum in situ"
+          name: "Conventional crude petroleum in situ"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Account for evidenced conventional oil resource withdrawal on the cohort boundary. Use the assigned phase data and reconciled oil ledger including inventory change and observed losses. Retain the derivation and uncertainty. The service reference quantity alone cannot establish resource withdrawal."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ifc-onshore-oil-gas
+            ranges: []
+        - row_id: gas_resource
+          role: "Associated natural gas in situ"
+          name: "Associated natural gas in situ"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "For evidenced associated gas withdrawal, reconcile distinct measured or traceably modelled gas quantities and the gas ledger. Document the oil and gas phase split at a common basis so that dissolved gas and separated gas are not counted twice."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ifc-onshore-oil-gas
+                - epa-oil-gas-sources
+            ranges: []
+    outputs:
+      product:
+        - row_id: gas_handover
+          role: "Separated associated natural gas"
+          name: "Separated associated natural gas"
+          flow_type: "product"
+          property_unit: "Standard volume / m3"
+          description: "Record only the quantity demonstrably accepted as useful gas by the first documented receiver, with condition and end use. Its receipt remains separate from any downstream gas sale or transport service."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ifc-onshore-oil-gas
+                - epa-oil-gas-sources
+            ranges: []
+        - row_id: water_for_use
+          role: "Produced water accepted for beneficial use"
+          name: "Produced water accepted for beneficial use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this row only when a compatible recipient accepts the declared water quality for an identified actual authorized use. Keep measured mass, acceptance and beneficial use evidence. Record any rejected amount in its actual separate residual fate."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-produced-water
+            ranges: []
+      waste:
+        - row_id: water_for_management
+          role: "Produced water transferred for waste management"
+          name: "Produced water transferred for waste management"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record measured produced water crossing to an identified management receiver with actual fate and custody proof. Reconcile the retained stock and on-site internal management separately. Any actual direct discharge must be inventoried by evidenced species and compartment."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-produced-water
+                - ifc-onshore-oil-gas
+            ranges: []
+      elementary:
+        - row_id: fossil_co2_air
+          role: "Fossil carbon dioxide to outdoor air"
+          name: "Fossil carbon dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include verified in-scope fossil carbon dioxide released to air. Tag combustion, flaring or other evidenced sources separately in the ledger and reconcile their species totals."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-oil-gas-sources
+                - ifc-onshore-oil-gas
+            ranges: []
+        - row_id: fossil_ch4_air
+          role: "Fossil methane to outdoor air"
+          name: "Fossil methane to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include evidenced methane released to air. Keep unburned methane from combustion or flare events separate in the ledger from venting, equipment leaks and other verified air sources. Do not enter the entire routed gas mass as methane."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-oil-gas-sources
+            ranges: []
+        - row_id: nox_air
+          role: "Nitrogen oxides as nitrogen dioxide to outdoor air"
+          name: "Nitrogen oxides as nitrogen dioxide to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include only source-specific nitrogen oxides measured or estimated from admissible actual activity data, with the reporting species convention retained. Keep reported nitrous oxide as a distinct exchange if it occurs."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ifc-onshore-oil-gas
+            ranges: []
+  - id: custody_closeout
+    label: "Crude custody transfer and service acceptance"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: crude_handover
+          role: "Owner-entitled conventional crude oil at first custody transfer"
+          name: "Owner-entitled conventional crude oil at first custody transfer"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record accepted net oil owned by the working-interest holders up to the documented gate. Link the physical ticket and title chain to the service ledger. The separate oil exchange reports physical custody and must not duplicate the owner’s product inventory burden."
+          amount:
+            expression: "Use the reconciled amount for the matched cohort per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ecfr-oil-measurement
+                - sec-arete-2011
+            ranges: []
+        - row_id: service_output
+          role: "Contract operation service for existing conventional onshore crude oil wells"
+          name: "Contract operation service for existing conventional onshore crude oil wells"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Represent the completed commissioned operation on the qualified accepted net-crude mass basis. Its acceptance evidence is the owner-approved service record with a reconciled fee or operating charge, plus the physical first-gate receipt."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - unsd-cpc-3-notes
+                - ecfr-oil-measurement
+                - sec-south-texas-sonterra-2007
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_rule_1
+    applies_to: "foreground_burden_allocation"
+    rule: "Keep the operator service and the owner material accounts reconciled in one unallocated foreground ledger. A service charge, royalty, rent or product-sale value establishes neither a physical split nor an additional quantity of crude. If useful products leave the site, map burden assignments across the service and upstream/owner model so that the same extraction or custody activity is included once."
+    source_ids: []
+  - rule_id: allocation_direct
+    applies_to: "shared meters and useful cooutputs"
+    rule: "First subdivide traced activity into directly attributable crude operation, gas use or delivery, produced-water management or useful delivery, and services or wells outside the cohort. In a fully evidenced useful co-output case, allocate residual shared burdens using a justified causal driver specific to each burden, such as independently measured auxiliary energy used for the two output paths. Check that assignments sum to the measured shared total."
+    source_ids:
+      - ec-pef-multifunctionality
+  - rule_id: allocation_fallback
+    applies_to: "inseparable useful cooutputs"
+    rule: "Document why subdivision and a relevant physical relationship are unavailable before adopting another defensible study-specific relationship. Show the unallocated ledger, selected factors and resulting changes under a plausible alternative. Keep unsupported shared assignments open for review. kg, gas volume, service invoices, ownership percentages and crude revenue alone are not causal drivers."
+    source_ids:
+      - ec-pef-multifunctionality
+  - rule_id: allocation_fates
+    applies_to: "associated gas and produced water"
+    rule: "An accepted gas or produced-water handover qualifies as a cooutput only with receiver acceptance and documented actual useful use. In-boundary reuse is an internal transfer. Disposal and unutilized gas have their evidenced management burdens or species releases. Give no avoided product credit for venting, flaring, disposal or proposed reuse."
+    source_ids:
+      - ifc-onshore-oil-gas
+      - epa-oil-gas-sources
+      - epa-produced-water
+      - ec-pef-multifunctionality
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_contract
+      process_id: "custody_closeout"
+      flow_role: "Service and custody evidence"
+      record_type: "service_record"
+      raw_fields: "Executed agreement and amendments, rights and entitlement schedules, well list, start and end, scope and exclusions, owner approval, invoice or accepted charge ID, receiver mandate"
+      collection_method: "Join the operative mandate and title evidence to dated operating reports and actual owner acceptance or its auditable equivalent. Reconcile charges and receipts in separate ledgers."
+      unit: "records and kg"
+      frequency: "agreement changes and period close"
+      temporal_coverage: "full declared period"
+      site_scope: "named contract wells and first gate"
+      aggregation_rule: "one completed service record and matched first receipts per cohort"
+      quality_evidence: "signed mandate, entitlement records, accepted operating statement, fee billing and receiver authorization"
+    - protocol_id: cp_custody
+      process_id: "custody_closeout"
+      flow_role: "Accepted net crude"
+      record_type: "measurement_record"
+      raw_fields: "source cohort, ticket and replacement IDs, gate and receiver, date, quality and acceptance, accepted part, net mass or source readings, tare, deductions, standard volume, base conditions, density, water/sediment, permitted non-crude additions, uncertainty"
+      collection_method: "Use audited first-transfer tickets and linked calibrated scale or meter and same-ticket or demonstrably representative sample results. Preserve gross and net statuses. Cross-check acceptance, where relevant against owner settlement."
+      unit: "kg; preserve source units"
+      frequency: "each transfer and ticket correction"
+      temporal_coverage: "all linked first receipts at declared cutoff"
+      site_scope: "fixed measured gate and entitled cohort"
+      aggregation_rule: "sum unique final accepted net kilograms"
+      quality_evidence: "calibration or proving records, receiver tickets, quantity and quality records, rejection and revision history"
+    - protocol_id: cp_oil_stock
+      process_id: "custody_closeout"
+      flow_role: "Crude stock and movement"
+      record_type: "balance_record"
+      raw_fields: "well and tank lot tags, cutoff, opening and closing quantities by eligible cohort, incoming phase records, tank transfers, return, rejection, loss, dispatch ID and measured basis"
+      collection_method: "Read stock and throughput records at both actual cutoffs. Join transfer chains to the receipt log with owner and batch provenance. Resolve commingled attribution with documented origin-specific records and reconcile period movement in a common net-crude mass basis."
+      unit: "kg; preserve source units"
+      frequency: "period opening and closing and each movement or exception"
+      temporal_coverage: "same cutoffs as operating ledger and traced receipt window"
+      site_scope: "cohort wells, in-boundary tanks and first gate"
+      aggregation_rule: "closing stock minus opening stock by cohort; reconcile movements before normalizing"
+      quality_evidence: "both stock readings, meter or gauge reconciliation, origin and evidence of return or loss"
+    - protocol_id: cp_inputs
+      process_id: "well_operations"
+      flow_role: "Attributable utility and material use"
+      record_type: "measurement_record"
+      raw_fields: "meter or stock ID, site and asset, source and delivery state, raw reading and unit, opening and closing stocks, invoice, occupancy or causal driver, process and dates"
+      collection_method: "Match submeters and material or fuel ledgers to covered activities. Reconcile owner-provided and operator-purchased supplies once. Subdivide mixed meter readings and retain the corresponding equipment evidence."
+      unit: "original units; kWh, m3 or kg by exchange"
+      frequency: "per metered interval or delivery with period reconciliation"
+      temporal_coverage: "same production and receipt cohort"
+      site_scope: "eligible facility, well and supplier interfaces"
+      aggregation_rule: "matched amount by each atomic exchange per 1 kg reference flow"
+      quality_evidence: "meter calibration, invoice, stock, activity and attribution reconciliation"
+    - protocol_id: cp_gas
+      process_id: "well_operations"
+      flow_role: "Associated gas fate"
+      record_type: "balance_record"
+      raw_fields: "phase source, dates, gas meter, condition and composition, initial and ending stock if applicable, first receiver, evidenced beneficial use, internal consumption or return, flared and vented quantities, attributable fugitive estimate, uncertainty"
+      collection_method: "Reconcile each independently observed or documented gas fate on a common phase basis. Use first receiver confirmation for useful delivery. Link any release to separate species evidence and reconcile transfer ledger with source records."
+      unit: "m3 at stated base conditions; kg only with compatible measured conversion data"
+      frequency: "per metered interval, event or receipt"
+      temporal_coverage: "same attributable cohort and declared dates"
+      site_scope: "covered separators, observed site gas paths and first receiver"
+      aggregation_rule: "close gas fate ledger before allocation; include recognized external output once"
+      quality_evidence: "meter records, representative sample, receiver confirmation, source and fate uncertainty"
+    - protocol_id: cp_water
+      process_id: "well_operations"
+      flow_role: "Produced-water fate"
+      record_type: "balance_record"
+      raw_fields: "stream ID, quantity and basis, matched density if needed, source, initial and ending stock, internal transfers, management destination, receipt and actual useful end use if declared, discharge data if applicable"
+      collection_method: "Compare site logs, matching measurements and signed transfer or receiving records. Reconcile stock and internal management. For any claimed direct discharge, verify monitored species and receiving compartment separately."
+      unit: "kg; retain m3 and density if converted"
+      frequency: "each metered or receipt interval and end-of-period inventory"
+      temporal_coverage: "same attributable cohort, including closing inventory"
+      site_scope: "covered water system and first receiver"
+      aggregation_rule: "close by fate before allocation; count only true boundary crossings as outputs"
+      quality_evidence: "site meters or weight records, receiver records, waste status and observed end use or discharge evidence"
+    - protocol_id: cp_emissions
+      process_id: "well_operations"
+      flow_role: "Species-resolved direct releases"
+      record_type: "measurement_record"
+      raw_fields: "source, category, interval or event ID, species and compartment, observed amount or measured activity, gas assay, method and assumptions, overlapping sources, error and detection coverage"
+      collection_method: "Use traceable direct measurements or a documented source-specific calculation fed by applicable measured activity and site composition. Map overlapping source records to one ledger entry and differentiate combustion, flaring, intentional venting and equipment leaks."
+      unit: "kg per identified species"
+      frequency: "per measured interval, survey or evidenced event"
+      temporal_coverage: "all covered dates with coverage and gaps stated"
+      site_scope: "eligible assets and actual receiving compartments"
+      aggregation_rule: "deduplicate by source, event, interval, species and compartment before normalizing"
+      quality_evidence: "test and survey records, raw activity, method provenance, overlap check and uncertainty"
+    - protocol_id: cp_allocation
+      process_id: "well_operations"
+      flow_role: "Shared burden assignment"
+      record_type: "allocation_record"
+      raw_fields: "direct and shared source records, output ownership and fates, meter IDs and intervals, causal measure, factors and sensitivity case"
+      collection_method: "Reconcile subdivision and residual factors to original data and disclose the alternative case. Reconcile owner and operator inventories by source ID."
+      unit: "original units and dimensionless shares"
+      frequency: "period close and each allocation basis change"
+      temporal_coverage: "same closed cohort"
+      site_scope: "all affected in-boundary facilities and uses"
+      aggregation_rule: "sum direct and shared assignments back to the unallocated ledger"
+      quality_evidence: "submeter or other causal data, totals before split, factors, and alternate result"
+  calculation_rules:
+    - id: net_custody_ticket
+      applies_to: "crude_handover"
+      rule: "Use a validated ticket net mass where supplied. For weighing, derive net oil as matched gross loaded mass minus tare and independently measured non-crude mass on that basis. For metered volume, derive net oil as net standard crude volume times measured oil density at the same reference temperature and pressure. If the record starts from gross standard volume, apply evidenced water/sediment and applicable non-crude deductions once on the recorded basis before multiplying. Preserve any measured correction for admixed diluent when it falls outside the declared crude basis. A gross emulsion mass, API gravity alone, a nominal barrel-to-kg factor or a generic water-cut is insufficient."
+      inputs:
+        - cp_custody
+      output: "accepted net crude kg by ticket"
+      source_ids:
+        - ecfr-oil-measurement
+    - id: cohort_and_stock
+      applies_to: "crude_handover, service_output"
+      rule: "Before normalization, reconcile opening net crude stock plus new eligible net oil and evidenced returns against closing net stock plus external net oil dispatch and observed removals or losses on the same basis. Offset a rescinded receipt using its linked revision. Merge duplicate or replacement tickets and use only accepted parts. Keep rejected, reprocessed and returned quantities in the stock and fate ledger. Count the first valid accepted transfer once. Carry independently attributable stock and its burdens to the matched receipt cohort. Exclude unrelated opening lots and defer closing lots without qualifying receipt. Hold unresolved commingled attribution or stock imbalance."
+      inputs:
+        - cp_contract
+        - cp_custody
+        - cp_oil_stock
+      output: "closed stock and receipt cohort"
+      source_ids:
+        - ecfr-oil-measurement
+        - sec-arete-2011
+    - id: cohort_normalization
+      applies_to: "all inventory rows"
+      rule: "Sum the accepted net crude kilograms over the unique matched first receipts as the denominator. The denominator must be positive and finite. Divide each evidenced, attributable exchange total for the same matched cohort by that denominator after any justified allocation. Include eligible burdens from routine delays, failed acceptance and rechecking in the matched ledger or trace them to deferred stock. Reconcile the separate crude handover total to the underlying denominator."
+      inputs:
+        - cp_custody
+        - cp_oil_stock
+        - cp_inputs
+        - cp_gas
+        - cp_water
+        - cp_emissions
+        - cp_allocation
+      output: "exchange amount per 1 kg reference flow"
+      source_ids:
+        - ecfr-oil-measurement
+        - ec-pef-multifunctionality
+    - id: gas_and_water_reconcile
+      applies_to: "gas_resource, gas_handover, water_for_use, water_for_management"
+      rule: "Balance each phase independently before allocation. Reconcile measured inflows and stock change against evidenced useful delivery, internal consumption or return, waste management, vented or flared quantities, or other measured loss as applicable. Normalize gas records to one measured or documented phase basis and water to compatible mass using sample-specific density where needed. Do not substitute an administrative disposition code for a measured fate."
+      inputs:
+        - cp_gas
+        - cp_water
+      output: "separate gas and water fate balances"
+      source_ids:
+        - ifc-onshore-oil-gas
+        - epa-oil-gas-sources
+        - epa-produced-water
+    - id: direct_emission_totals
+      applies_to: "fossil_co2_air, fossil_ch4_air, nox_air"
+      rule: "Sum distinct evidenced source contributions separately for each species and compartment. Use measured releases or source-specific results supported by measured activity and applicable method evidence. Reconcile gas routed to management with actual species released. Record coverage and uncertainty, including method gaps, rather than assuming unobserved emissions equal zero."
+      inputs:
+        - cp_gas
+        - cp_emissions
+      output: "nonoverlapping period mass by species and compartment"
+      source_ids:
+        - epa-oil-gas-sources
+        - ifc-onshore-oil-gas
+  data_quality_requirements:
+    - id: dq_service_chain
+      applies_to: "service_output"
+      requirement: "Verify an executed operating mandate, retained owner entitlement, service performance acceptance and service fee or charge distinct from hydrocarbon settlements. The receiver must be the owner or have its documented authorization."
+      evidence: "agreement, owner schedule, operating-period approval, invoice and accepted first ticket"
+    - id: dq_comparable_mass
+      applies_to: "crude_handover"
+      requirement: "Use calibrated measurement and documented, compatible reference conditions and quality deductions. Retain original and converted quantities plus sampling, vehicle or container tare if used and computed uncertainty. Use the actual contract specification and applicable measurement rule for the site."
+      evidence: "calibration, samples, readings, tare, rule version and receiver receipt"
+    - id: dq_temporal_match
+      applies_to: "all inventory rows"
+      requirement: "Keep well, period, stock, gate and recipient identifiers joinable. Document attributed meter coverage, genuine absence, measurements, computed estimates and missing coverage separately. Use representative operating dates for the stated study claim, including observed interruptions."
+      evidence: "dated records, exceptions, coverage and exclusion register"
+    - id: dq_environment
+      applies_to: "site exchanges"
+      requirement: "Reconcile site pathways, stocks, meter readings, direct emissions and receipts. Disclose pairwise evidence for any proposed empirical range. Generic venting, flaring, fugitive or water yields are not assigned. Where causal burdens are split, retain original totals and sensitivity."
+      evidence: "site diagram, source and fate registers, tolerances, original sources and allocation workbook"
+validation_rules:
+  - rule_id: validation_rule_1
+    applies_to: "foreground_dataset_conformance"
+    rule: "Use these checks before relying on an authored dataset. Retain the underlying signed, measured or versioned evidence in the study records and state which checks remain open."
+    source_ids: []
+  - rule_id: validate_service
+    applies_to: "service_output"
+    rule: "Accept applicability only with evidenced full contracted normal-period operation, owner title up to first gate, actual service receipt and matching first physical receipt. Escalate if operating compensation, royalty or sale, or any own-account share cannot be distinguished."
+    source_ids:
+      - unsd-cpc-3-notes
+      - sec-south-texas-sonterra-2007
+      - sec-arete-2011
+  - rule_id: validate_net_receipt
+    applies_to: "crude_handover and service_output"
+    rule: "Check that the reference is 1 kg service on the accepted net oil basis. Recalculate original ticket corrections using their actual basis, remove duplicates and unresolved or rejected portions, and verify a finite positive cohort total, same-period stock and burden reconciliation. Require an origin-specific recorded split when lots are commingled. Hold unresolved differences beyond the evidence-backed meter or method uncertainty."
+    source_ids:
+      - ecfr-oil-measurement
+  - rule_id: validate_fates
+    applies_to: "field gas, water and emissions"
+    rule: "Reconcile gas and water fate ledgers. Confirm useful deliveries and record unmanaged or unknown fates as incomplete. Check species, compartment, evidence, coverage and source overlap for direct emissions. Treat gas sent to a flare as a routed amount and compare its actual species releases separately."
+    source_ids:
+      - ifc-onshore-oil-gas
+      - epa-oil-gas-sources
+      - epa-produced-water
+  - rule_id: validate_burdens
+    applies_to: "attributed exchanges and linked owner inventory"
+    rule: "Check that direct and shared assignments recover the original foreground totals, and the owner and operator views do not duplicate shared physical activity. Validate sensitive shared allocations and report remaining uncertainty."
+    source_ids:
+      - ec-pef-multifunctionality
+  - rule_id: validate_native_identity
+    applies_to: "reference product and inventory exchanges"
+    rule: "Resolve actual exchange identity, flow type, state, compartment when relevant, and property/unit support before claiming dataset completeness. An absent UUID remains open. The mass property and unit group do not identify a service product flow."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "foreground_dataset"
+  downstream_use: "An input to the working-interest owner's compatible crude life cycle model, or site-level service analysis with equivalent boundaries."
+  allowed_use: "Model the actual contracted operating service and measured first-site-custody gate with disclosed shared burden accounting."
+  excluded_use: "Commodity crude or gas sales dataset, well development or closure service, independent transport, refining, other field routes, or comparisons with unmatched gates or mixed owner-service scopes."
+  required_metadata: "Role and title chain, well cohort and period, meter and acceptance cuts, quality state, gas and water paths, linked supplier datasets and shared-burden basis."
+  required_quality_disclosure: "Data coverage, calibration and uncertainty, repeated or failed receipts, held stock, estimates and unresolved identity or missing data, allocation sensitivity and excluded asset life-cycle stages."
+  update_trigger: "Change in operating mandate, title, well cohort or production route, gate, accepted quality or metering basis, environmental flow paths or cooutput assignment."
+data_sources:
+  - id: "unsd-cpc-3-notes"
+    type: "official_guidance"
+    reference: "[UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 465](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
+    used_for: "Separate full fee or contract operation of others’ extraction unit from separately supplied support services."
+  - id: "sec-south-texas-sonterra-2007"
+    type: "literature"
+    reference: "[South Texas Oil Company and Sonterra, Contract Operating Agreement, SEC Exhibit 10.38, recitals and §§2, 6 and 12](https://www.sec.gov/Archives/edgar/data/1288946/000122752808000064/ex_10-38.txt)"
+    used_for: "Operator carries out day-to-day production operations for the owners’ account. Monthly invoiced fee and reimbursements are distinct from production proceeds."
+  - id: "sec-arete-2011"
+    type: "literature"
+    reference: "[Arête Industries, response to SEC, 2012, Attachment 1, 2011 Amended and Restated Contract Operator Agreement, recitals and §§1 and 4](https://www.sec.gov/Archives/edgar/data/820901/000119312512407230/filename1.htm)"
+    used_for: "Independent agreement corroborates continuing physical operation of existing owner assets, owner production proceeds, joint-interest statements and a fee separate from reimbursements."
+  - id: "ecfr-oil-measurement"
+    type: "standard"
+    reference: "[US Bureau of Land Management, 43 CFR 3174, §§3174.1, 3174.5–6 and 3174.12](https://www.ecfr.gov/current/title-43/subtitle-B/chapter-II/subchapter-C/part-3170/subpart-3174)"
+    used_for: "Primary custody measurement example for definitions, base conditions, water/sediment adjustment and measurement tickets. Apply the modelled site’s governing measurement method and contract."
+  - id: "ifc-onshore-oil-gas"
+    type: "official_guidance"
+    reference: "[World Bank Group/IFC, Environmental, Health, and Safety Guidelines for Onshore Oil and Gas Development, 2007, pp. 2–5 and 27](https://www.ifc.org/content/dam/ifc/doc/2000/2007-onshore-oil-gas-development-ehs-guidelines-en.pdf)"
+    used_for: "Independent technical evidence of existing onshore production stages, combustion and releases, associated gas, and produced-water source and potential fates."
+  - id: "epa-oil-gas-sources"
+    type: "official_guidance"
+    reference: "[US EPA, GHGRP Petroleum and Natural Gas Systems: Emission Sources, reporting categories](https://www.epa.gov/ghgreporting/ghgrp-petroleum-and-natural-gas-systems-emission-sources)"
+    used_for: "Classifies relevant direct emissions for source identification and overlap review. Site evidence determines occurrence and quantities."
+  - id: "epa-produced-water"
+    type: "official_guidance"
+    reference: "[US EPA, Oil and Gas Extraction Effluent Guidelines, covered waste streams and produced-water study](https://www.epa.gov/eg/oil-and-gas-extraction-effluent-guidelines)"
+    used_for: "Defines produced water and distinguishes managed waste, documented beneficial use and actual discharge. Local applicability and receipt must be checked."
+  - id: "ec-pef-multifunctionality"
+    type: "official_guidance"
+    reference: "[European Commission Recommendation (EU) 2021/2279, Annex I §4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
+    used_for: "Evidence for subdivision, underlying physical relationships and justification of alternative allocation for remaining shared burdens."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:375732e3f5715533bb9abed015195e57939002e9f6797b357fe9536aeb0053aa"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6584"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6584
+          line: 59
+          column: 1
+        end:
+          offset: 9617
+          line: 78
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing producing conventional onshore wells, eligible rights and a paid whole-unit operating mandate in force at the start of the declared period. Identify associated assets, meters and opening stock. |\n| starting_condition_role | Period and custody condition for the commissioned operation, with in-scope material withdrawal, owner stock and background supply links identified separately. |\n| product_classification_scope | The reference is fee-based operation on others' resources. Customer crude and any documented useful associated gas or produced water have separate physical handover records. |\n| recursive_input_rule | Link compatible purchased supplies once. Keep internal phase transfers, recycled gas, return to inventory and commingled stock movements traceable without treating them as repeated external supply or first handover. |\n| upstream_dataset_requirement | Link actual supplied electricity, fuel, water, other material and separately modelled in-boundary management where needed. Record excluded legacy well development, infrastructure and closure as life-cycle scope metadata for the owner model. |\n| disclosure | Disclose the rights and service perimeter, covered wells, dates, normal operation and exceptions, first gates, excluded downstream activities, conditional fates, data gaps and upstream links. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_mandate | operating service | Include normal continuous well operation under the executed mandate, actual in-boundary handling through the first crude handover and environmental exchanges from those activities. Where one agreement also covers drilling, workovers, sales, standalone transportation or closure, separate their work orders, activity and burdens. Hold the study where separation cannot be demonstrated. | unsd-cpc-3-notes; sec-south-texas-sonterra-2007; sec-arete-2011 |\n| boundary_gate | custody and inventory | The crude gate is the first measured and accepted physical handover to the owner or its authorized receiver. Account separately for actual gas and produced-water fates and their first documented receivers, including movements that remain inside the site. Stop separate upstream or downstream datasets at their matching interfaces. Owner product receipts can corroborate the physical boundary and do not constitute service charges. | ecfr-oil-measurement; ifc-onshore-oil-gas; epa-produced-water |\n| boundary_exchange | operating site | Compare the site flow diagram and ledger against the cards. Add a separate row for every applicable additional purchased material, air or water emission, waste or product of the site, and assign it to the normal-period operation or document its exclusion. Record the actual management of solid or liquid residuals and the receiving compartment for any measured direct discharge. | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 292
+              line: 9
+              column: 1
+            end:
+              offset: 361
+              line: 9
+              column: 70
+          text: "# Contract operation of existing conventional onshore crude oil wells"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6584
+              line: 59
+              column: 1
+            end:
+              offset: 6605
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_20791"
+      family: "allocation"
+      span:
+        start:
+          offset: 20791
+          line: 308
+          column: 1
+        end:
+          offset: 22829
+          line: 318
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\nKeep the operator service and the owner material accounts reconciled in one unallocated foreground ledger. A service charge, royalty, rent or product-sale value establishes neither a physical split nor an additional quantity of crude. If useful products leave the site, map burden assignments across the service and upstream/owner model so that the same extraction or custody activity is included once.\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | shared meters and useful cooutputs | First subdivide traced activity into directly attributable crude operation, gas use or delivery, produced-water management or useful delivery, and services or wells outside the cohort. In a fully evidenced useful co-output case, allocate residual shared burdens using a justified causal driver specific to each burden, such as independently measured auxiliary energy used for the two output paths. Check that assignments sum to the measured shared total. | ec-pef-multifunctionality |\n| allocation_fallback | inseparable useful cooutputs | Document why subdivision and a relevant physical relationship are unavailable before adopting another defensible study-specific relationship. Show the unallocated ledger, selected factors and resulting changes under a plausible alternative. Keep unsupported shared assignments open for review. kg, gas volume, service invoices, ownership percentages and crude revenue alone are not causal drivers. | ec-pef-multifunctionality |\n| allocation_fates | associated gas and produced water | An accepted gas or produced-water handover qualifies as a cooutput only with receiver acceptance and documented actual useful use. In-boundary reuse is an internal transfer. Disposal and unutilized gas have their evidenced management burdens or species releases. Give no avoided product credit for venting, flaring, disposal or proposed reuse. | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water; ec-pef-multifunctionality |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 292
+              line: 9
+              column: 1
+            end:
+              offset: 361
+              line: 9
+              column: 70
+          text: "# Contract operation of existing conventional onshore crude oil wells"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 20791
+              line: 308
+              column: 1
+            end:
+              offset: 20831
+              line: 308
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35399"
+      family: "validation"
+      span:
+        start:
+          offset: 35399
+          line: 352
+          column: 1
+        end:
+          offset: 37642
+          line: 364
+          column: 1
+      markdown: "## 9. Validation Rules\n\nUse these checks before relying on an authored dataset. Retain the underlying signed, measured or versioned evidence in the study records and state which checks remain open.\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_service | service_output | Accept applicability only with evidenced full contracted normal-period operation, owner title up to first gate, actual service receipt and matching first physical receipt. Escalate if operating compensation, royalty or sale, or any own-account share cannot be distinguished. | unsd-cpc-3-notes; sec-south-texas-sonterra-2007; sec-arete-2011 |\n| validate_net_receipt | crude_handover and service_output | Check that the reference is 1 kg service on the accepted net oil basis. Recalculate original ticket corrections using their actual basis, remove duplicates and unresolved or rejected portions, and verify a finite positive cohort total, same-period stock and burden reconciliation. Require an origin-specific recorded split when lots are commingled. Hold unresolved differences beyond the evidence-backed meter or method uncertainty. | ecfr-oil-measurement |\n| validate_fates | field gas, water and emissions | Reconcile gas and water fate ledgers. Confirm useful deliveries and record unmanaged or unknown fates as incomplete. Check species, compartment, evidence, coverage and source overlap for direct emissions. Treat gas sent to a flare as a routed amount and compare its actual species releases separately. | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water |\n| validate_burdens | attributed exchanges and linked owner inventory | Check that direct and shared assignments recover the original foreground totals, and the owner and operator views do not duplicate shared physical activity. Validate sensitive shared allocations and report remaining uncertainty. | ec-pef-multifunctionality |\n| validate_native_identity | reference product and inventory exchanges | Resolve actual exchange identity, flow type, state, compartment when relevant, and property/unit support before claiming dataset completeness. An absent UUID remains open. The mass property and unit group do not identify a service product flow. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 292
+              line: 9
+              column: 1
+            end:
+              offset: 361
+              line: 9
+              column: 70
+          text: "# Contract operation of existing conventional onshore crude oil wells"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35399
+              line: 352
+              column: 1
+            end:
+              offset: 35421
+              line: 352
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_mandate"
+      identity_kind: "explicit"
+      unit_id: "normative_6584"
+      source_span:
+        start:
+          offset: 8100
+          line: 74
+          column: 1
+        end:
+          offset: 8593
+          line: 74
+          column: 494
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_6584"
+      source_span:
+        start:
+          offset: 8594
+          line: 75
+          column: 1
+        end:
+          offset: 9132
+          line: 75
+          column: 539
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_exchange"
+      identity_kind: "explicit"
+      unit_id: "normative_6584"
+      source_span:
+        start:
+          offset: 9133
+          line: 76
+          column: 1
+        end:
+          offset: 9615
+          line: 76
+          column: 483
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_20791"
+      source_span:
+        start:
+          offset: 20833
+          line: 310
+          column: 1
+        end:
+          offset: 21235
+          line: 310
+          column: 403
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_20791"
+      source_span:
+        start:
+          offset: 21308
+          line: 314
+          column: 1
+        end:
+          offset: 21851
+          line: 314
+          column: 544
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_fallback"
+      identity_kind: "explicit"
+      unit_id: "normative_20791"
+      source_span:
+        start:
+          offset: 21852
+          line: 315
+          column: 1
+        end:
+          offset: 22334
+          line: 315
+          column: 483
+    - pointer: "/allocation_rules/3"
+      rule_id: "allocation_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_20791"
+      source_span:
+        start:
+          offset: 22335
+          line: 316
+          column: 1
+        end:
+          offset: 22827
+          line: 316
+          column: 493
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_rule_1"
+      identity_kind: "snapshot_local"
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 35423
+          line: 354
+          column: 1
+        end:
+          offset: 35596
+          line: 354
+          column: 174
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_service"
+      identity_kind: "explicit"
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 35669
+          line: 358
+          column: 1
+        end:
+          offset: 36049
+          line: 358
+          column: 381
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_net_receipt"
+      identity_kind: "explicit"
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 36050
+          line: 359
+          column: 1
+        end:
+          offset: 36568
+          line: 359
+          column: 519
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 36569
+          line: 360
+          column: 1
+        end:
+          offset: 36987
+          line: 360
+          column: 419
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_burdens"
+      identity_kind: "explicit"
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 36988
+          line: 361
+          column: 1
+        end:
+          offset: 37317
+          line: 361
+          column: 330
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_native_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 37318
+          line: 362
+          column: 1
+        end:
+          offset: 37640
+          line: 362
+          column: 323
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6584"
+      source_span:
+        start:
+          offset: 6584
+          line: 59
+          column: 1
+        end:
+          offset: 6605
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6584"
+      source_span:
+        start:
+          offset: 6633
+          line: 63
+          column: 1
+        end:
+          offset: 8027
+          line: 70
+          column: 209
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_20791"
+      source_span:
+        start:
+          offset: 20791
+          line: 308
+          column: 1
+        end:
+          offset: 20831
+          line: 308
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_20791"
+      source_span:
+        start:
+          offset: 20833
+          line: 310
+          column: 1
+        end:
+          offset: 21235
+          line: 310
+          column: 403
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_20791"
+      source_span:
+        start:
+          offset: 21308
+          line: 314
+          column: 1
+        end:
+          offset: 21851
+          line: 314
+          column: 544
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_20791"
+      source_span:
+        start:
+          offset: 21852
+          line: 315
+          column: 1
+        end:
+          offset: 22334
+          line: 315
+          column: 483
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_20791"
+      source_span:
+        start:
+          offset: 22335
+          line: 316
+          column: 1
+        end:
+          offset: 22827
+          line: 316
+          column: 493
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 35399
+          line: 352
+          column: 1
+        end:
+          offset: 35421
+          line: 352
+          column: 23
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 35423
+          line: 354
+          column: 1
+        end:
+          offset: 35596
+          line: 354
+          column: 174
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 35669
+          line: 358
+          column: 1
+        end:
+          offset: 36049
+          line: 358
+          column: 381
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 36050
+          line: 359
+          column: 1
+        end:
+          offset: 36568
+          line: 359
+          column: 519
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 36569
+          line: 360
+          column: 1
+        end:
+          offset: 36987
+          line: 360
+          column: 419
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 36988
+          line: 361
+          column: 1
+        end:
+          offset: 37317
+          line: 361
+          column: 330
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_35399"
+      source_span:
+        start:
+          offset: 37318
+          line: 362
+          column: 1
+        end:
+          offset: 37640
+          line: 362
+          column: 323
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:375732e3f5715533bb9abed015195e57939002e9f6797b357fe9536aeb0053aa"
+  generated_content_sha256: "sha256:633e57a4d28e204ec940852625a5a26f4e8883251e9c6c330c7f4478b3a683f6"
