@@ -31,8 +31,8 @@ export interface SearchManifestV11 extends Omit<SearchManifestV5, "schemaVersion
 export interface SearchManifestV12 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 12 }
 export interface SearchManifestV13 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 13 }
 export interface SearchManifestV14 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 14 }
-export interface SearchManifestV15 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 15 }
-export type SearchManifest = SearchManifestV5 | SearchManifestV6 | SearchManifestV7 | SearchManifestV8 | SearchManifestV9 | SearchManifestV10 | SearchManifestV11 | SearchManifestV12 | SearchManifestV13 | SearchManifestV14 | SearchManifestV15;
+export interface SearchManifestV16 extends Omit<SearchManifestV5, "schemaVersion"> { schemaVersion: 16 }
+export type SearchManifest = SearchManifestV5 | SearchManifestV6 | SearchManifestV7 | SearchManifestV8 | SearchManifestV9 | SearchManifestV10 | SearchManifestV11 | SearchManifestV12 | SearchManifestV13 | SearchManifestV14 | SearchManifestV16;
 /** Shared bound for validated physical transport versions, including offline audits. */
 export function searchPackMemberLimit(schemaVersion: SearchManifest["schemaVersion"]): number {
  return schemaVersion >= 14 ? SEARCH_SORTED_PACK_MEMBERS : schemaVersion >= 12 ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS;
@@ -40,7 +40,7 @@ export function searchPackMemberLimit(schemaVersion: SearchManifest["schemaVersi
 export type SearchDigest = (bytes: Uint8Array) => string | Promise<string>;
 export function searchUtf8(text: string): Uint8Array { return utf8.encode(text); }
 export function readSearchManifest(value: unknown, language: string): SearchManifest {
- if (!object(value) || Object.hasOwn(value, "shards") || Object.hasOwn(value, "termDictionary") || (value.schemaVersion !== 5 && value.schemaVersion !== 6 && value.schemaVersion !== 7 && value.schemaVersion !== 8 && value.schemaVersion !== 9 && value.schemaVersion !== 10 && value.schemaVersion !== 11 && value.schemaVersion !== 12 && value.schemaVersion !== 13 && value.schemaVersion !== 14 && value.schemaVersion !== 15) || value.language !== language || !commit(value.sourceCommit) || !natural(value.logicalShardCount) || !Array.isArray(value.files)) return fail();
+ if (!object(value) || Object.hasOwn(value, "shards") || Object.hasOwn(value, "termDictionary") || (value.schemaVersion !== 5 && value.schemaVersion !== 6 && value.schemaVersion !== 7 && value.schemaVersion !== 8 && value.schemaVersion !== 9 && value.schemaVersion !== 10 && value.schemaVersion !== 11 && value.schemaVersion !== 12 && value.schemaVersion !== 13 && value.schemaVersion !== 14 && value.schemaVersion !== 16) || value.language !== language || !commit(value.sourceCommit) || !natural(value.logicalShardCount) || !Array.isArray(value.files)) return fail();
  let next = 0, raw = 0, gzip = 0;
  const urls = new Set<string>();
  for (const file of value.files) {
@@ -521,7 +521,7 @@ function jointPostings(value:unknown):value is JointPostings {
   natural(value.tailLength) && value.tailLength>=1 && value.tailLength<=SEARCH_RAW_LIMIT && natural(value.bits) && value.bits<=SEARCH_RAW_LIMIT*8 &&
   typeof value.data==='string' && value.data.length<=Math.ceil(SEARCH_RAW_LIMIT/3)*4;
 }
-/** V15 ranks complete, disjoint score lists; original first predictors and tail spelling are restored exactly. */
+/** V16 ranks complete, disjoint score lists; original first predictors and tail spelling are restored exactly. */
 function jointRow(columns:readonly string[],ids:number[],budget:{remaining:number},encoded?:JointPostings,useCache=false):JointPostings | [string,string] | undefined {
  const parse=(text:string,signed=false)=>{const reader=numericReader(text,budget),values=reader.values(signed);reader.end();return values;};
  const ranks=parse(columns[1]!),lengths=parse(columns[2]!);
@@ -694,10 +694,10 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
  if (bytes.byteLength !== file.bytes || bytes.byteLength > SEARCH_RAW_LIMIT || await digest(bytes) !== file.sha256) return fail();
  let value: unknown;
  try { value = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); } catch { return fail(); }
- if(manifest.schemaVersion===10 || manifest.schemaVersion===11 || manifest.schemaVersion===12 || manifest.schemaVersion===13 || manifest.schemaVersion===14 || manifest.schemaVersion===15){
+ if(manifest.schemaVersion===10 || manifest.schemaVersion===11 || manifest.schemaVersion===12 || manifest.schemaVersion===13 || manifest.schemaVersion===14 || manifest.schemaVersion===16){
   const compact = manifest.schemaVersion >= 12;
   const sorted = manifest.schemaVersion >= 14;
-  const joint = manifest.schemaVersion === 15;
+  const joint = manifest.schemaVersion === 16;
   const disjoint = manifest.schemaVersion >= 13;
   const context = manifest.schemaVersion >= 11;
   if (!object(value) || Object.keys(value).length !== (context ? 10 : 9) ||

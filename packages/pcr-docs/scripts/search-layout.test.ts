@@ -170,7 +170,7 @@ test('async planning selects v14 only after legacy budgets fail and binds normal
   assert.deepEqual(restored.map(value=>JSON.stringify(value)),[normalizeSearchWire(input)]);
 });
 
-test('async planning selects v15 only after v14 exceeds budget and restores the same normalized wires', async () => {
+test('async planning selects v16 only after v14 exceeds budget and restores the same normalized wires', async () => {
   const {normalizeSearchWire} = await import('../lib/search-sorted.ts');
   const {encodeSearchEntries} = await import('../lib/search-wire.ts');
   const input = JSON.stringify({...encodeSearchEntries({'1.reg':[0,1], '1.map':[['water',[[0,1]]],['allocation',[[1,0]]]]},4),records:[{id:'0'},{id:'1'}]});
@@ -184,7 +184,7 @@ test('async planning selects v15 only after v14 exceeds budget and restores the 
       return joint ? result : {...result,gzipBytes:overBudget};
     },
   });
-  assert.equal(layout.manifest.schemaVersion,15);
+  assert.equal(layout.manifest.schemaVersion,16);
   const manifest=readSearchManifest(layout.manifest,language),file=layout.files[0]!;
   const restored=await unpackSearchFile(manifest,file.descriptor,Buffer.from(file.payload),hash,decodeBrotliSearchPack);
   assert.deepEqual(restored.map(value=>JSON.stringify(value)),[normalizeSearchWire(input)]);
