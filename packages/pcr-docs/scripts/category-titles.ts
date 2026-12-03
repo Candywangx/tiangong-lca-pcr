@@ -90,10 +90,14 @@ const zh: Readonly<Record<string,string>> = {
   "tobacco-products": "烟草制品",
   "wastes-or-scraps": "废物或废料",
   "yarn-and-thread-woven-and-tufted-textile-fabrics": "纱线、机织和簇绒织物",
+  "manufacturing-services-on-physical-inputs-owned-by-others":
+    "使用他人拥有的实物投入提供的制造服务",
 };
 const en: Readonly<Record<string,string>> = {
   "professional-technical-and-business-services-except-research-developmen-146375cf":
     "Professional, technical and business services (except research, development, legal and accounting services)",
+  "manufacturing-services-on-physical-inputs-owned-by-others":
+    "Manufacturing services on physical inputs owned by others",
 };
 export function categoryTitle(slug: string, language: string) {
   if (language === "zh-CN" && zh[slug]) return zh[slug]!;

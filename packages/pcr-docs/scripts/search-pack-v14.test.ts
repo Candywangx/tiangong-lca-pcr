@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {brotliCompressSync,gzipSync} from 'node:zlib';
 import {Index} from 'flexsearch';
+import {execFileSync} from 'node:child_process';
 import {packSearchShards,unpackSearchFile,readSearchManifest,SEARCH_RAW_LIMIT,type SearchManifestV14,type SearchPhysicalFile} from '../lib/search-pack.ts';
 import {normalizeSearchWire,restoreSortedSearchContext} from '../lib/search-sorted.ts';
 import {encodeSearchEntries,decodeSearchEntries,SEARCH_SCORE_SLOTS} from '../lib/search-wire.ts';
@@ -26,7 +27,7 @@ function entries(wire:string):Record<string,unknown[]> {
 }
 function fixture(original:string[],language='en-US') {
  const wires=original.map(normalizeSearchWire);
- const inner=packSearchShards(wires,commit,language,0,8,true);
+ const inner=packSearchShards(wires,commit,language,0,8,true,true);
  const payload=encodeBrotliSearchPack(inner,8,true,true,true,true),bytes=Buffer.from(payload);
  const file:SearchPhysicalFile={url:`/generated/search/${language}/pack-000.json`,bytes:bytes.length,gzipBytes:gzipSync(bytes,{level:9}).length,sha256:hash(bytes),firstLogicalShard:0,logicalShardCount:wires.length,records:wires.reduce((n,w)=>n+(JSON.parse(w) as Wire).records.length,0),logicalShards:wires.map(w=>({wireBytes:Buffer.byteLength(w),wireSha256:hash(w),records:(JSON.parse(w) as Wire).records.length}))};
  const manifest:SearchManifestV14={schemaVersion:14,sourceCommit:commit,language,logicalShardCount:wires.length,files:[file]};
@@ -143,5 +144,23 @@ test('v14 static verification checks complete source, receipt and manifest-inclu
   await assert.rejects(verifySearchAssets(root,commit,[{...report,gzipBytes:report.gzipBytes-1}]),/accounting/);
   fs.appendFileSync(path.join(root,f.file.url),' ');
   await assert.rejects(verifySearchAssets(root,commit,[report]));
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+
+for(const members of [57,88]) test(`v14 accepts ${members} members through the actual bilingual capacity audit and enforces the 256 cap`,async()=>{
+ const root=fs.mkdtempSync(path.join(tmpdir(),'search-v14-audit-')),input=path.join(root,'input'),output=path.join(root,'output');
+ const wire=JSON.stringify({...encodeSearchEntries({'1.reg':[0],'1.map':[['water',[[0]]]]},4),records:[record(0,0)]});
+ try{
+  for(const language of ['en-US','zh-CN']){
+   const f=fixture(Array.from({length:members},()=>wire),language);readSearchManifest(f.manifest,language);assert.deepEqual(await restore(f),f.wires);
+   const dir=path.join(input,language);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify(f.manifest));fs.writeFileSync(path.join(dir,'pack-000.json'),f.bytes);
+  }
+  execFileSync(process.execPath,['packages/pcr-docs/scripts/search-capacity-audit.ts',input,output],{cwd:process.cwd(),stdio:'pipe'});
+  const report=JSON.parse(fs.readFileSync(path.join(output,'comparison.json'),'utf8')) as {reports:{language:string;logicalShards:number;exactLogicalWireEquality:boolean}[]};
+  assert.deepEqual(report.reports.map(row=>[row.language,row.logicalShards,row.exactLogicalWireEquality]),[['en-US',members,true],['zh-CN',members,true]]);
+  const maximum=fixture(Array.from({length:256},()=>wire));readSearchManifest(maximum.manifest,'en-US');assert.deepEqual(await restore(maximum),maximum.wires);
+  assert.throws(()=>fixture(Array.from({length:257},()=>wire)));
+  assert.throws(()=>readSearchManifest({...maximum.manifest,schemaVersion:13},'en-US'));
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

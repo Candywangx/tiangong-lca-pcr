@@ -147,6 +147,7 @@ export class SearchLayoutPool implements SearchPackRunner {
     compact = false,
     disjoint = false,
     sorted = false,
+    joint = false,
   ): Promise<SearchTransport | undefined> {
     return this.run<SearchTransport | undefined>({
       type: "encode-brotli",
@@ -156,6 +157,7 @@ export class SearchLayoutPool implements SearchPackRunner {
       compact,
       disjoint,
       sorted,
+      joint,
     });
   }
 
