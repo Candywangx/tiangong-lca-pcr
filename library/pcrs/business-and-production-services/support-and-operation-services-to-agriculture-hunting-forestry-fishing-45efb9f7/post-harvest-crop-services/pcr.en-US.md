@@ -225,11 +225,11 @@ Water removed from grain leaves the dryer as vapour in the exhaust stream.
 
 ###### Escaped grain particulate (`maize_fugitive_particulate`)
 
-Grain particles that pass controls or bypass capture cross the service boundary as air emissions.
+Use for evidenced fugitive grain particles that reach outdoor air during the in-scope handling, cleaning, cooling, drying or bulk dispatch. Map actual escape points. Count ducted grain particulate through its separate measured route and leave captured material on its actual stock or waste account.
 
-- Selected flow: Filterable maize grain particulate matter, to air
+- Selected flow: Fugitive maize grain particulate matter to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use the escaped grain fraction after actual controls and include relevant handling and dryer release points. Use mutually exclusive particle-size fractions if the assessment needs size resolution.
+- Amount rule: Use the attributable fraction that escapes at independently identified outdoor fugitive points. If using size fractions, model only mutually exclusive fractions.
 - Value mode: Modelled estimate (`modelled_estimate`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -326,6 +326,51 @@ Sulfur in the burner fuel can give rise to sulfur dioxide in the exhaust.
 - Collection protocol: `cp_air_release`
 - Sources: `epa-ap42-natural-gas`
 
+###### Ducted maize grain particulate to air (`maize_ducted_particulate`)
+
+Use only for the filterable grain-origin fraction attributable to an actual external duct or dryer outlet after any installed capture and control. Identify the source and tested fraction. Where mixed with combustion particulate, use a supported source-resolved grain fraction. Captured solids stay on their recorded stock or waste fate.
+
+- Selected flow: Ducted maize grain particulate to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_air_release`
+- Sources: epa-ap42-grain-elevators, us-epa-method-5
+
+###### Filterable particulate from dryer fuel combustion to air (`dryer_burner_filterable_pm`)
+
+Use only for a supported, separately identifiable filterable combustion particulate fraction actually released by the direct-fired dryer. Quantify the attributed burner fraction at the atmospheric crossing. Exclude grain solids, condensable particulate and captured mass from this row.
+
+- Selected flow: Filterable particulate from dryer fuel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_air_release`
+- Sources: epa-ap42-natural-gas, us-epa-method-5
+
+###### Condensable particulate from dryer fuel combustion to air (`dryer_burner_condensable_pm`)
+
+Use only where the condensable particulate release has been determined for the actual source under a compatible method and is separably attributable to fuel combustion. Keep it distinct from filterable particles, condensed moisture and any separately quantified organic species with overlapping coverage.
+
+- Selected flow: Condensable particulate from dryer fuel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_air_release`
+- Sources: epa-ap42-natural-gas, us-epa-method-202
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -345,7 +390,7 @@ These protocols collect physical events and operational evidence. Assignment to 
 | `cp_lot_custody` | `maize_conditioning` | process cohort and release data | scale tickets, custody log, sampling and lab records | lot_id, job_id, owner, intended use, timestamp, gross and tare, test method, intake and dispatch moisture, broken corn and foreign material results and thresholds, acceptance, rerun identifiers, inventory reconciliation | Match receipt and bulk load-out to a single customer lot, using calibrated net weighing and representative wet-basis moisture sampling. Record moisture and impurity sample definitions and release acceptance. Link rework to the first receipt. | kg, kg/kg | Each delivery and dispatch or disposal, with any rework linked | Ongoing over the whole declared service season or complete declared campaign | Same site and equipment route | Sum unique accepted dispatch net weights from closed jobs to obtain the reference denominator. Reconcile corresponding intake and all dispositions. | Signed job and acceptance record, scale and moisture calibration, sample and test documentation |
 | `cp_utility_reconciliation` | `maize_conditioning` | operational and meter evidence | meter exports, supplier records, dryer log and equipment load record | meter identifier, interval, readings, fuel basis, heating value and conditions, voltage and grid region, dryer and motor operating periods and loads, starts, downtime, work order, other users | Submeter when possible and align meter intervals with work orders. Reconcile shared loads and meter totals with supplier bills and disclose residuals and exclusions. | kWh, MJ, volume at stated conditions, h, kW | Meter intervals and each service run; reconcile each billing interval | Same interval as the closed job cohort, with justified reconciliation for crossing intervals | Eligible equipment and all users of shared meters | Sum and attribute same-cohort quantities, then normalize per 1 kg reference flow. | Meter calibration, supplier bills and factors, driver justification and reconciliation |
 | `cp_material_disposition` | `maize_conditioning` | material balance evidence | waste transfer notes, collector and screening records, reject log | lot and disposition identifier, separate quantity, moisture or justified estimate, weighed residues, collector assignment, stock status, event date, treatment destination | Weigh separate residue streams, trace any merged streams to one final transfer, document spills and rejects, and resolve rework or hold inventory before closing the cohort. | kg, kg/kg | Each physical transfer and stock close | Same full campaign | Receipt, drying, screening, dust collection and load-out areas | Sum net losses and dispositions by distinct pathway over the same closed cohort and normalize per 1 kg reference flow. | Scale records, moisture basis, transfer receipts, stock reconciliation |
-| `cp_air_release` | `maize_conditioning` | direct emissions evidence | source-test records, meter and control records, emission calculations | burner configuration, fuel activity and basis, emission point, species, particle size definition, captured or emitted status, period, throughput, test conditions, factor revision and applicability | Prefer representative measurements. For each modelled release document activity and factor basis, equipment, controls and uncertainty. Reconcile handled grain throughput across source points and distinguish released material from captured dust. | kg, activity units matching the factor | Each applicable measurement and calculation interval | Same full campaign, with operating representativeness documented | Covered burner, dryer, handling, screen and load-out release points | per 1 kg reference flow | Stack or fugitive measurement records, capture and control evidence, factor rationale and conversion record |
+| `cp_air_release` | `maize_conditioning` | Actual grain, burner and combined release paths | Equipment and gas-path diagram, firing and grain-handling logs, source tests and control records | Facility and lot, direct-fired configuration and equipment ID, fuel grade and actual firing activity and basis, dry and wet gas conditions, duct or fugitive location, control and bypass state, compound identity, filterable or condensable fraction and size basis, measured concentration and discharge volume or mass, test interval, detection limit, factor revision and captured quantity | Verify the burner heats drying air directly and map grain, combustion and combined ducts or fugitive paths to their actual exterior exit. Use suitable source measurements and keep capture records. Use only a documented representative equipment and control factor where justified. Logs distinguish startup, restart, failed runs and ordinary load for the matched campaign. | kg, MJ, m3 of gas and h as recorded | Per source, matched operating interval and test | Same declared campaign with applicable startup, normal, rework and failure intervals | Actual dryer, grain handling, control and environmental crossing points | per 1 kg reference flow | Source test, method fraction and species, representative equipment and operating state, calibrated basis and control evidence, coverage and non-detects |
 
 ### Calculation Rules
 
@@ -353,8 +398,8 @@ These protocols collect physical events and operational evidence. Assignment to 
 | --- | --- | --- | --- | --- | --- |
 | dispatch_denominator | maize_conditioning_service | D = sum of net accepted dispatch weights for unique, closed lots on the declared route. D must be positive. Keep failed in-scope runs in the matched numerators and count an accepted quantity only at final dispatch. Treat a wholly failed campaign with no accepted dispatch as ineligible for normalization. | Weigh-out and release records, tare, lot genealogy | D in kg | `usda-fgis-corn-grading`, `ec-pef-method-2021` |
 | grain_components | intake, return and solids leaving the site | For each matched stream s, dry matter = m_s × (1 − w_s) and water = m_s × w_s, where m_s is net as-weighed mass and w_s is its wet-basis water mass fraction. Use the sum of each stream's component masses for composites. | Same-stream masses, water mass fractions, lot membership | kg dry matter and kg water by stream | `nch-61-maize-shrink`, `usda-fgis-corn-grading` |
-| dry_and_water_closure | completed lot and campaign | From the input dry matter subtract dry matter in accepted dispatch, discarded grain, screenings, collected dust and other documented grain-derived solid outputs, including escaped grain particulates. Compare this residual to the declared uncertainty of weighing, moisture and dust estimates. Estimate grain water removed as input water minus water in all corresponding material outputs and corroborate against drying-stage measurements or operational drying evidence. Use completed jobs with no unmatched grain stock, or resolve stock and its water and dry matter before including the jobs. Keep combustion water and inlet air humidity outside grain water removal. | Receipt, release, waste and dust records, stock and dryer evidence | Grain dry-matter residual, grain-derived water to air, water-balance uncertainty in kg | `nch-61-maize-shrink`, `epa-ap42-grain-elevators` |
-| emission_basis | controlled dust sources and gas combustion | For each modelled release multiply verified activity by the compatible factor and apply documented control only when the factor represents uncontrolled emissions. For gas factors preserve their stated volume or heat basis and convert to that basis before multiplication. Use a single electricity supply dataset and a single gas supply dataset appropriate to the geography and date, with direct burner emissions added once. | Equipment and controls, attributable throughput or gas, matched factor and conditions | Attributed kg per substance, or documented missing evidence | `epa-ap42-grain-elevators`, `epa-ap42-natural-gas`, `ec-pef-method-2021` |
+| dry_and_water_closure | completed lot and campaign | From the input dry matter subtract dry matter in accepted dispatch, discarded grain, screenings, collected dust and other documented grain-derived solid outputs, including verified nonoverlapping ducted and fugitive grain particles. Exclude combustion particulate and any unattributed fraction of combined exhaust. Compare this residual to the declared uncertainty of weighing, moisture and dust estimates. Estimate grain water removed as input water minus water in all corresponding material outputs and corroborate against drying-stage measurements or operational drying evidence. Use completed jobs with no unmatched grain stock, or resolve stock and its water and dry matter before including the jobs. Keep combustion water and inlet air humidity outside grain water removal. | Receipt, release, waste and dust records, stock and dryer evidence | Grain dry-matter residual, grain-derived water to air, water-balance uncertainty in kg | `nch-61-maize-shrink`, `epa-ap42-grain-elevators` |
+| emission_basis | Grain and direct-fired burner releases | Use actual emitted mass or, for a matched interval, multiply measured concentration in mg/m3 by the actual discharged volume in m3 at the same conditions and multiply by 10^-6 for kg. For a justified matched factor use actual grain handling or fired-fuel activity for its own basis and apply control only when not already represented. Preserve fuel volume and calorific bases. Quantify each separately identified organic compound only with suitable actual outlet or fugitive measurement. Retain a measured mixed dryer total as evidence where grain and combustion shares are unresolved. Keep filterable and condensable fractions distinct and retain overlapping total or constituent observations without adding them twice. Use only attributable grain-origin particles in dry-matter closure. Use one representative electricity supply for the metered coverage. Link upstream fuel and attributable combustion once and reconcile any gas-use background already representing that combustion. | cp_air_release, cp_utility_reconciliation, cp_material_disposition, dispatch_denominator | Assigned dryer gas and particulate masses by species and fraction before normalization | epa-ap42-grain-elevators, epa-ap42-natural-gas, us-epa-method-5, us-epa-method-202, us-epa-method-18 |
 | service_normalization | all inventory rows | Divide each applicable, attributed campaign total by D. Calculate a ratio of totals across matched lots. Preserve split cohorts with different quality specifications or material site configurations. Report kg of water removed per reference kg as supplementary context with intake and dispatch moisture and appropriate uncertainty. | D and inventory totals from the same closed cohort | Exchanges per 1 kg reference flow and contextual moisture duty | `nch-61-maize-shrink`, `ec-pef-method-2021` |
 
 ### Data Quality Requirements
@@ -373,7 +418,7 @@ These protocols collect physical events and operational evidence. Assignment to 
 | check_acceptance | release and denominator | Require representative moisture and cleanliness tests and recorded approval under the declared specification. Verify that only conforming net dispatch mass contributes to the denominator and that internal rework never contributes a second time. | `codex-cxc-51-cereals`, `usda-fgis-corn-grading` |
 | check_balance | grain material and outputs | Require matching intake, dispatch, waste and emitted grain material, and declared uncertainty for wet and dry balance evidence. Hold the record for review if material residuals exceed the justified tolerance, water removal is unexplained, or an affected lot remains open. Posted shrink coefficients and invoice discounts cannot close the balance. | `nch-61-maize-shrink`, `epa-ap42-grain-elevators` |
 | check_utility_coverage | gas and electricity | Verify activity periods, physical attribution, site and energy units. Confirm the recorded heating-value and volume bases match any gas conversion or factor. Resolve unexplained material gaps before release. | `epa-ap42-natural-gas`, `ec-pef-method-2021` |
-| check_emissions_and_treatment | elementary and waste outputs | Check capture versus escape, particle-size basis, burner factor applicability, dispositions and any additional material exchange. Disclose missing evidence and retain it as unresolved when a defensible value cannot be obtained. Require compatible identities before binding any semantic candidate to a native exchange. | `epa-ap42-grain-elevators`, `epa-ap42-natural-gas`, `ec-pef-method-2021` |
+| check_emissions_and_treatment | Elementary and waste outputs | Verify actual direct firing, source and operating coverage, grain versus combustion contribution, ducted and fugitive paths, control and destination. Require a test or applicable basis for each measured particulate fraction and independent chemistry and mass evidence for each reported organic species. Boiler, grain processing or other configuration factors cannot transfer without evidence. Mark unresolved mixed release, unknown material species and any incomplete after-control or captured fate evidence explicitly. Require compatible native identity before linking a measured quantity. | epa-ap42-grain-elevators, epa-ap42-natural-gas, us-epa-method-5, us-epa-method-202, us-epa-method-18 |
 | check_external_links | composition with customer crop study | Confirm upstream crop and off-site logistics are linked once in the customer model on the measured intake basis. Include the direct burner emission and the upstream gas supply only at their respective boundaries. | `un-cpc-3-0-86111`, `ec-pef-method-2021` |
 
 ## 10. Published Dataset Profile
@@ -398,4 +443,7 @@ These protocols collect physical events and operational evidence. Assignment to 
 | `nch-61-maize-shrink` | Extension guidance (`extension_guidance`) | National Corn Handbook NCH-61, Calculating Grain Weight Shrinkage in Corn Due to Mechanical Drying, Purdue University Cooperative Extension, https://www.extension.purdue.edu/extmedia/nch/nch-61.html | Distinction between grain water and solids, and between physical measurement and commercial shrink |
 | `epa-ap42-grain-elevators` | Official guidance (`official_guidance`) | US EPA, AP-42 §9.9.1 Grain Elevators and Processes, May 2003, sections 9.9.1.1–9.9.1.3 and Table 9.9.1-1, https://www.epa.gov/sites/default/files/2020-10/documents/c9s0909-1.pdf | Grain receiving, handling, drying, cleaning and particulate source and control context |
 | `epa-ap42-natural-gas` | Official guidance (`official_guidance`) | US EPA, AP-42 §1.4 Natural Gas Combustion, 1998 with October 2026 corrections, https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf | Combustion species and factor applicability checks, with no general boiler factor assigned to this dryer route |
+| us-epa-method-5 | official_guidance | [US EPA, Method 5, §§1–2, filterable PM](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf) | Example of filterable particulate measurement for an appropriate stationary outlet. Source assignment and size-class identity require separate evidence. |
+| us-epa-method-202 | official_guidance | [US EPA, Method 202, §§1–2, condensable PM](https://www.epa.gov/sites/default/files/2017-08/documents/method_202.pdf) | Distinguishes condensable from filterable material and requires an applicable sampling basis. Document actual dryer moisture conditions and method suitability. |
+| us-epa-method-18 | official_guidance | [US EPA, Method 18, §§1–2, gaseous organic compounds](https://www.epa.gov/system/files/documents/2025-04/m-18-04012025_0.pdf) | Example of compound-specific stationary outlet testing where the analyte, matrix and method limits are compatible. |
 | `ec-pef-method-2021` | Official guidance (`official_guidance`) | European Commission, Recommendation (EU) 2021/2279, Annex I §4.5, https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng | Background overlap, process subdivision, physical allocation and data-quality principles |
