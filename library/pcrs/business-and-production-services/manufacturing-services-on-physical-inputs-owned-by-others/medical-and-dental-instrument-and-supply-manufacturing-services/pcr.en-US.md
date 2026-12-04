@@ -268,7 +268,7 @@ Use when an in-scope dry finishing activity produces separately captured PMMA du
 
 ###### Polymethyl methacrylate particulate released to ambient air (`pmma_particulate_air`)
 
-Use only for independently identified PMMA particulate at an actual outdoor outlet after control. Separate that emitted fraction from capture, storage, internal air recirculation and waste disposal. Record the measured particle-size coverage. Indoor sample results and generic particulate mass cannot establish this flow or its amount.
+Use only for independently identified PMMA particulate at an actual outdoor outlet, after any controls in use. Separate that emitted fraction from capture, storage, internal air recirculation and waste disposal. Record the measured particle-size coverage. Indoor sample results and generic particulate mass cannot establish this flow or its amount.
 
 - Selected flow: Polymethyl methacrylate particulate to air
 - Flow property / unit: Mass / kg
