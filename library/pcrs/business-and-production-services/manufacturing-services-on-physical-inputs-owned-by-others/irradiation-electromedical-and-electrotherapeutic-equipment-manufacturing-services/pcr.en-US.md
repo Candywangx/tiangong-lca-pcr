@@ -129,6 +129,21 @@ Where this enclosure is separately received, measure net mass by actual polymer 
 - Evidence kind: Method formula (`method_formula`)
 - Sources: unsd-cpc3-notes; tasc-box-build
 
+###### Separately issued sealed CR1220 primary lithium coin cell (`issued_cr1220_cell`)
+
+Use for a separate CR1220 sealed cell issued to an eligible apparatus under the approved bill of materials. Verify lot, supplied form, unit mass and ownership. A cell already incorporated in a purchased or received electrical module remains in that module's inventory. Another size or chemistry requires its own identity.
+
+- Selected flow: Separately issued sealed CR1220 primary lithium coin cell
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed verified net quantity divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cr1220`
+- Sources: fda-den180057-battery; panasonic-cr1220-cell; jrc-ilcd-2010
+
 ###### Electricity at the factory meter (`factory_electricity`)
 
 Identify the actual site supply and assign meter intervals to the order according to recorded factory and shared-support activity. Retain the raw kWh split and match measured supply to a compatible electricity dataset.
@@ -231,6 +246,21 @@ Record signed whole-article custody return for disposition by its owner. Exclude
 - Evidence kind: Method formula (`method_formula`)
 - Sources: unsd-cpc3-notes; jrc-ilcd-2010
 
+###### Unused sealed CR1220 primary lithium coin cell returned to owner (`returned_cr1220_cell`)
+
+Use only for unused intact cells actually returned as usable property and traceable to the separate intake. Storage or internal put-back remains in the stock ledger.
+
+- Selected flow: Unused sealed CR1220 primary lithium coin cell returned to owner
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed verified net quantity divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cr1220`
+- Sources: fda-den180057-battery; panasonic-cr1220-cell; jrc-ilcd-2010
+
 ##### Waste flows
 
 ###### Segregated waste electronic module (`rejected_electronic_module_waste`)
@@ -277,6 +307,21 @@ Apply to net board scrap assigned to the eligible route with documented waste re
 
 No public evidence establishes transferable material, energy or waste ranges for the qualifying service. Use matched site measurements for the stated lot and disclose unmeasured applicable quantities.
 
+###### Discarded intact CR1220 primary lithium coin cell (`discarded_cr1220_cell`)
+
+Use for separately removed, identified intact cells already dispatched as waste. Record net cell mass and documented receiver. A cell still in a discarded module or rejected whole device is part of that one physical waste and is not measured again as separate waste.
+
+- Selected flow: Discarded intact CR1220 primary lithium coin cell
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed verified net quantity divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cr1220`
+- Sources: fda-den180057-battery; panasonic-cr1220-cell; jrc-ilcd-2010
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | rule | source_ids |
@@ -300,6 +345,7 @@ Keep the collection records below in a controlled site ledger. Limit the working
 | cp_meter | contract_factory | Electricity and shared site support | Facility bill, submeter records and attributable activity log | Supply interface, meter hierarchy and log quality, intervals, actual kWh, site activity, lot, driver quantity across users and unassigned remainder | Reconcile parent meter and submeters. Use measured activity intervals for direct attribution. Document the causal driver and all users for any assigned shared measured remainder. | kWh | Meter intervals covering active work, checks, repeats and shared site support | Same attributable production and release cohort, including earlier-period activity | Performing factory and documented in-boundary supply | Sum disjoint attributable kWh, preserving stage, period, directly measured, allocated and unassigned subtotals. Convert before normalization. | Raw reads and timestamps, meter status, bills, activity totals and driver rationale |
 | cp_carton | contract_factory | Contractor-applied protective carton | Packaging issue and weigh records | Article lot, packaging type, actual net carton mass, issue, handback, return and scrap references | Reconcile physically issued pre-handoff cartons using weighing or same-lot measured net mass with a documented count. | kg | Each applicable issue and return | Same production and release cohort | Factory handback preparation area | Sum attributable carton mass by actual material and report waste separately. | Verified issue, mass and gate scope records |
 | cp_waste | contract_factory | Waste and direct releases | Segregated weighing, treatment receipts and site monitoring ledger | Physical identity, net mass, source lot, transfer date, recipient and evidence of intended or confirmed treatment, emissions by substance and compartment when measured, missing monitoring | Link site records to each waste handoff and match destination confirmations. Keep waste transfers and direct measured releases as distinct physical exchanges. | kg | Each applicable transfer or monitoring interval | Same production and release cohort including attributable losses | Factory boundary and evidenced treatment handoff | Sum each attributable waste material and destination or each substance and receiving compartment separately. Carry missing measurements explicitly. | Waste tickets, treatment route evidence, monitoring records and authorized reconciliations |
+| cp_cr1220 | contract_factory | Separately handled CR1220 cells | Approved bill of materials, receiving, stock and waste ledger | Work order and lot, cell grade and supplied form, owner, count and calibrated net mass or independently verified mass per same-lot cell, installation, rework, stock changes, returns and actual receiver | Join issue and transfer records to the apparatus cohort and trace each distinct fate. Identify module-integrated cells and intact rejected appliances to avoid duplication. | item and kg | Per issue, transfer and stock cut | Same accepted closed cohort, including retained stocks and related failures | Factory custody and confirmed waste gate | per reference flow | Storage, calibrated mass/count, actual physical receipt and recipient records |
 
 ### Calculation Rules
 
@@ -307,6 +353,7 @@ Keep the collection records below in a controlled site ledger. Limit the working
 | --- | --- | --- | --- | --- | --- |
 | calc_count | factory_conversion_service, accepted_external_apparatus | Count unique complete articles after qualifying first release and actual accepted factory handback under verified title and fee terms. Require N greater than zero and reconcile the service event to the custody handback once for each ID. | cp_title_fee; cp_first_handback | N eligible completed services and N distinct physical custody returns for the cohort | unsd-cpc3-notes; neuraxis-2025 |
 | calc_stock | physical mass movements | For each custody lot, reconcile opening stock plus receipts plus any recorded eligible additions against closing stock plus the mass of accepted handbacks, intact returns, terminal rejects, waste and verified losses. Reconcile the declared balance boundary, tare and incorporated contractor inputs where applicable. Record residual difference and a site-justified measurement tolerance and resolve discrepancies instead of treating them automatically as emissions. | cp_custody_mass; cp_carton; cp_waste | Signed lot-level mass reconciliation and unresolved difference, if any | jrc-ilcd-2010 |
+| calc_cr1220 | issued_cr1220_cell, returned_cr1220_cell, discarded_cr1220_cell | Reconcile each eligible separately issued cell lot by count: opening stock plus net receipts equals closing stock plus installed cells, distinct non-waste handbacks, separate waste and other verified exits. Track internal reissue and still-embedded cells only once. Convert to mass using calibrated weights or independently weighed matching-lot unit mass times count. Normalize disjoint gate exchanges by N. Retain unexplained differences without inventing electrolyte release. | cp_cr1220; cp_first_handback | Attributed kg of each disjoint exchange per accepted apparatus and a signed stock difference | fda-den180057-battery; panasonic-cr1220-cell; jrc-ilcd-2010 |
 | calc_utilities | factory_electricity | For each shared pool assign the metered remainder using the evidenced physical driver share of the matched interval after subtracting disjoint direct loads. Require positive total eligible driver coverage across all users. Keep the unassigned balance visible. Convert attributable measured plus assigned kWh to MJ using the factor 3.6, then divide by N. | cp_meter; calc_count | MJ per reference flow at the declared factory supply interface | jrc-ilcd-2010 |
 | calc_mass_per_service | all measured mass exchanges | Sum each attributable exchange on its own custody, material and treatment interface. Divide the resulting cohort total in kg by N. Keep each raw quantity and its matched denominator for reproduction. | cp_custody_mass; cp_carton; cp_waste; calc_count; calc_stock | kg per reference flow for each mass exchange | jrc-ilcd-2010 |
 
@@ -355,3 +402,5 @@ Keep the collection records below in a controlled site ledger. Limit the working
 | nevro-vention | literature | [Nevro and Vention signed manufacturing and supply agreement, §§ 2.6(d), 3, 4 and appendices A, B and F](https://www.sec.gov/Archives/edgar/data/1444380/000119312516485541/d102615dex1025.htm) | Contrast between optional direct consignment, supplier procurement and product pricing and delivery terms in another device route. |
 | dynatronics-2024 | literature | [Dynatronics fiscal 2024 Form 10-K, Ascentron manufacturing relationship](https://www.sec.gov/Archives/edgar/data/720875/000106299324017942/formars.pdf) | Actual finished electrotherapy product purchase excluded by the paid customer-owned conversion boundary. |
 | jrc-ilcd-2010 | official_guidance | [European Commission JRC ILCD Handbook, General Guide for Life Cycle Assessment, 2010, §§ 7.4, 7.8 and 7.9](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf) | Foreground inventory boundaries, data quality and subdivision or physical allocation. |
+| fda-den180057-battery | official_guidance | [U.S. FDA IB-Stim De Novo summary DEN180057](https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN180057.pdf#page=3), Table 1. | Identifies a CR1220 cell in the original described device configuration. Verify the actual approved model and supply at the factory. |
+| panasonic-cr1220-cell | handbook | [Panasonic Energy CR1220 product specification](https://energy.panasonic.com/na/business/products/lithium/coin-cr-standard/models/CR1220). | Identifies the sealed primary lithium coin-cell format. Catalogue quantities and supplier assignment are not adopted. |
