@@ -226,6 +226,44 @@ process_inventory:
               source_ids:
                 - enclosure-company-assembly
             ranges: []
+        - row_id: polyamide_cable_gland_in
+          role: "Polyamide-bodied cable gland assembly"
+          name: "Polyamide-bodied cable gland assembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use an actually independently issued article with documented matching material and configuration. Count it as supplied, including components of the same supplied article. Prefitted owner parts stay in the incoming body BOM."
+          amount:
+            expression: "Actual attributable new use, including rework and separately confirmed scrap, divided by first accepted box count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nvent-junction-box-gland
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: pa6_blanking_plug_in
+          role: "Polyamide 6 cable-entry blanking plug"
+          name: "Polyamide 6 cable-entry blanking plug"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use an actually independently issued article with documented matching material and configuration. Count it as supplied, including components of the same supplied article. Prefitted owner parts stay in the incoming body BOM."
+          amount:
+            expression: "Actual attributable new use, including rework and separately confirmed scrap, divided by first accepted box count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - te-pa6-round-plug
+                - enclosure-company-assembly
+            ranges: []
         - row_id: steel_terminal_rail_in
           role: "Steel terminal mounting rail"
           name: "Steel terminal mounting rail"
@@ -500,6 +538,44 @@ process_inventory:
               source_ids:
                 - ilcd-lca-guide-2010
             ranges: []
+        - row_id: discarded_polyamide_cable_gland
+          role: "Discarded polyamide-bodied cable gland assembly"
+          name: "Discarded polyamide-bodied cable gland assembly"
+          flow_type: "waste"
+          property_unit: "Number of items / item"
+          description: "Use only for separately discarded, identified fittings with verified receipt. Anything remaining in an intact discarded box stays within the whole-box waste exchange."
+          amount:
+            expression: "Actual verified separate fitting waste count divided by first accepted box count. Measure kg per item when needed to link treatment data."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - nvent-junction-box-gland
+                - enclosure-company-assembly
+            ranges: []
+        - row_id: discarded_pa6_blanking_plug
+          role: "Discarded polyamide 6 cable-entry blanking plug"
+          name: "Discarded polyamide 6 cable-entry blanking plug"
+          flow_type: "waste"
+          property_unit: "Number of items / item"
+          description: "Use only for separately discarded, identified fittings with verified receipt. Anything remaining in an intact discarded box stays within the whole-box waste exchange."
+          amount:
+            expression: "Actual verified separate fitting waste count divided by first accepted box count. Measure kg per item when needed to link treatment data."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - te-pa6-round-plug
+                - enclosure-company-assembly
+            ranges: []
         - row_id: discarded_box_out
           role: "Discarded intact passive junction box"
           name: "Discarded intact passive junction box"
@@ -600,7 +676,7 @@ dataset_production:
       process_id: "box_release"
       flow_role: "Ancillaries and packaging"
       record_type: "Consumption and packaging ledger"
-      raw_fields: "order, item or packaging material, owner, stock ID, quantity, weight, tare, reuse and cycles, packing and fate"
+      raw_fields: "order, item or packaging material, owner, stock ID, quantity, weight, tare, reuse and cycles, packing and fate; entrance position, part and revision, actual body material, separate issue or preassembly, fitted and rework counts, serviceable returns or waste receiver"
       collection_method: "Record actual withdrawals and returns for factory assembly and gate packing. Trace reusable packaging and service cycles."
       unit: "item, kg, cycle"
       frequency: "Every issue, return and packing lot"
@@ -667,6 +743,17 @@ dataset_production:
       source_ids:
         - vandt-outsourcing-prospectus
         - ilcd-lca-guide-2010
+    - id: calc_entry_fittings
+      applies_to: "polyamide_cable_gland_in; pa6_blanking_plug_in; discarded_polyamide_cable_gland; discarded_pa6_blanking_plug"
+      rule: "Check alternate gland or plug by aperture and revision. Reconcile independent issue against inventory, unused serviceable returns, installed units and actual fates. Keep integral components in their body and intact scrap in its whole-box waste. Divide documented new use and separately received waste by the same positive accepted box count. Keep returns in custody, and use measured item mass only when a treatment record requires kg."
+      inputs:
+        - cp_ancillary_packaging
+        - cp_correction_fate
+        - calc_accepted_count
+      output: "item per accepted box"
+      source_ids:
+        - nvent-junction-box-gland
+        - te-pa6-round-plug
     - id: calc_power_per_service
       applies_to: "grid_electricity_in"
       rule: "Multiply each net shared pool’s measured energy by the qualifying cohort’s justified driver divided by the driver sum for all measured users. Add dedicated energy and assigned shares and divide by N. Multiply kWh by 3.6 for MJ when required."
@@ -768,6 +855,14 @@ data_sources:
     type: "literature"
     reference: "[The Enclosure Company, Enclosure Assembly and Wiring](https://www.enclosurecompany.com/services/assembly-wiring)"
     used_for: "Complete workshop junction boxes, customer-supplied enclosure and parts, quotation and checks"
+  - id: "nvent-junction-box-gland"
+    type: "literature"
+    reference: "[nVent JB-82](https://www.nvent.com/sites/default/files/acquiadam/assets/Raychem-DS-DOC2210-JB82-EN.pdf#page=2)"
+    used_for: "One confirmed polyamide gland option; verify actual configuration."
+  - id: "te-pa6-round-plug"
+    type: "literature"
+    reference: "[TE Connectivity CAT-AB0-E1620](https://www.te.com/en/product-CAT-AB0-E1620.html)"
+    used_for: "PA6 plug closes an opening without a gland."
   - id: "pro-panel-build-workflow"
     type: "literature"
     reference: "[Pro Panel Build, How We Work, steps 1–6](https://www.propanelbuild.com/how-we-work)"
@@ -786,7 +881,7 @@ data_sources:
     used_for: "Physical subdivision, causal allocation, representative site data and quality"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1fda52a2223c644f3a473760ab7ac175034e88089ff4ba6b21ed65c9b2cbdf1b"
+  source_sha256: "sha256:7aa84b83ad0bb254a327099931d48ab0bcf32dd640dbcfcb0dc0530e77a9273d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7276"
@@ -847,16 +942,16 @@ normative_context:
               line: 12
               column: 1
           markdown: "# Toll assembly of new passive electrical wiring junction boxes\n\nQualify the new article, the paid factory service and the chain of title on the same order before counting a service item.\n\n"
-    - unit_id: "normative_25942"
+    - unit_id: "normative_29246"
       family: "allocation"
       span:
         start:
-          offset: 25942
-          line: 419
+          offset: 29246
+          line: 475
           column: 1
         end:
-          offset: 27623
-          line: 427
+          offset: 30927
+          line: 483
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_individually_and_physically` | dedicated activity and shared site resources | Trace dedicated amounts first and subdivide shared pools by meter or activity. Allocate remaining shared use with a physical driver matched to the load, such as measured power times active duration, or runtime where loads are shown comparable. Justify idle and support shares, reconcile to the measured pool across all users and disclose the unresolved share and uncertainty. Fee or box mass alone does not measure electricity demand. | `ilcd-lca-guide-2010` |\n| `retain_failed_attempts` | attributable correction and replacements | Include activity, testing, consumables and wastes from attributable failures and pre-release replacements in the cohort numerator. Count a corrected or replacement box once on first qualifying handback. Resolve holds and replacement linkage by source lot. Exclude separately ordered post-release work. | `enclosure-company-assembly`, `pro-panel-build-workflow`, `ilcd-lca-guide-2010` |\n| `assign_real_fates` | material outputs and treatment | Keep one service reference. Reconcile the actual box and unused parts through customer custody with no co-product burden solely for their transfer. Keep continued-use returns, recovered scrap, treatment-bound waste and unknown destination distinct. Link attributable handling and treatment once. A credit requires evidenced recovery and a compatible declared whole-study method that prevents duplicate credit. | `unsd-cpc3-wiring-service-2025`, `vandt-outsourcing-prospectus`, `ilcd-lca-guide-2010` |\n\n"
       headings:
@@ -875,12 +970,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25942
-              line: 419
+              offset: 29246
+              line: 475
               column: 1
             end:
-              offset: 25982
-              line: 419
+              offset: 29286
+              line: 475
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -905,16 +1000,16 @@ normative_context:
               line: 12
               column: 1
           markdown: "# Toll assembly of new passive electrical wiring junction boxes\n\nQualify the new article, the paid factory service and the chain of title on the same order before counting a service item.\n\n"
-    - unit_id: "normative_36036"
+    - unit_id: "normative_40211"
       family: "validation"
       span:
         start:
-          offset: 36036
-          line: 459
+          offset: 40211
+          line: 516
           column: 1
         end:
-          offset: 37901
-          line: 468
+          offset: 42076
+          line: 525
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_article_and_contract` | product and order | Check complete passive standalone box function, voltage and fitted terminal specification at first acceptance, continuous customer property, separate paid fee and corresponding physical handback. An excluded article fails. Missing or conflicting title, fee and gate records leave applicability inconclusive. | `unsd-cpc3-wiring-service-2025`, `unsd-isic4-wiring-devices`, `enclosure-company-assembly` |\n| `validate_reference_population` | reference count and numerators | Verify one 1 item service reference linked to the unique service row. Reproduce positive N from unique eligible boxes with release and handback. Reconcile that count to physical receipts, cohort cutoffs and numerator records. Trace failures, holds, corrections and duplicates. | `unsd-cpc3-wiring-service-2025`, `pro-panel-build-workflow`, `ilcd-lca-guide-2010` |\n| `validate_inventory_and_fates` | measured exchanges | Reconcile part and ownership balances, metered and allocated shares and mutually exclusive fates. Flag unexplained variance, material omissions, negative physical amounts, incompatible credits and duplicate treatment, packaging or upstream links. Unresolved material exchanges make the inventory incomplete. | `vandt-outsourcing-prospectus`, `ilcd-lca-guide-2010` |\n| `validate_native_and_claims` | exchange identities and downstream claims | Require a verified compatible native service flow and exchange identities before creating native links. Report each check performed, skipped or lacking evidence and the resulting completeness. Disclose remaining gaps and restrict claims to the measured service scope. Document the physical custody article separately. | `unsd-cpc3-connection-apparatus`, `ilcd-lca-guide-2010` |\n\n"
       headings:
@@ -933,12 +1028,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36036
-              line: 459
+              offset: 40211
+              line: 516
               column: 1
             end:
-              offset: 36058
-              line: 459
+              offset: 40233
+              line: 516
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1019,93 +1114,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_individually_and_physically"
       identity_kind: "explicit"
-      unit_id: "normative_25942"
+      unit_id: "normative_29246"
       source_span:
         start:
-          offset: 26055
-          line: 423
+          offset: 29359
+          line: 479
           column: 1
         end:
-          offset: 26605
-          line: 423
+          offset: 29909
+          line: 479
           column: 551
     - pointer: "/allocation_rules/1"
       rule_id: "retain_failed_attempts"
       identity_kind: "explicit"
-      unit_id: "normative_25942"
+      unit_id: "normative_29246"
       source_span:
         start:
-          offset: 26606
-          line: 424
+          offset: 29910
+          line: 480
           column: 1
         end:
-          offset: 27063
-          line: 424
+          offset: 30367
+          line: 480
           column: 458
     - pointer: "/allocation_rules/2"
       rule_id: "assign_real_fates"
       identity_kind: "explicit"
-      unit_id: "normative_25942"
+      unit_id: "normative_29246"
       source_span:
         start:
-          offset: 27064
-          line: 425
+          offset: 30368
+          line: 481
           column: 1
         end:
-          offset: 27621
-          line: 425
+          offset: 30925
+          line: 481
           column: 558
     - pointer: "/validation_rules/0"
       rule_id: "validate_article_and_contract"
       identity_kind: "explicit"
-      unit_id: "normative_36036"
+      unit_id: "normative_40211"
       source_span:
         start:
-          offset: 36131
-          line: 463
+          offset: 40306
+          line: 520
           column: 1
         end:
-          offset: 36589
-          line: 463
+          offset: 40764
+          line: 520
           column: 459
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_population"
       identity_kind: "explicit"
-      unit_id: "normative_36036"
+      unit_id: "normative_40211"
       source_span:
         start:
-          offset: 36590
-          line: 464
+          offset: 40765
+          line: 521
           column: 1
         end:
-          offset: 37022
-          line: 464
+          offset: 41197
+          line: 521
           column: 433
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_36036"
+      unit_id: "normative_40211"
       source_span:
         start:
-          offset: 37023
-          line: 465
+          offset: 41198
+          line: 522
           column: 1
         end:
-          offset: 37444
-          line: 465
+          offset: 41619
+          line: 522
           column: 422
     - pointer: "/validation_rules/3"
       rule_id: "validate_native_and_claims"
       identity_kind: "explicit"
-      unit_id: "normative_36036"
+      unit_id: "normative_40211"
       source_span:
         start:
-          offset: 37445
-          line: 466
+          offset: 41620
+          line: 523
           column: 1
         end:
-          offset: 37899
-          line: 466
+          offset: 42074
+          line: 523
           column: 455
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1134,27 +1229,27 @@ normative_context:
           column: 211
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25942"
+      unit_id: "normative_29246"
       source_span:
         start:
-          offset: 25942
-          line: 419
+          offset: 29246
+          line: 475
           column: 1
         end:
-          offset: 25982
-          line: 419
+          offset: 29286
+          line: 475
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36036"
+      unit_id: "normative_40211"
       source_span:
         start:
-          offset: 36036
-          line: 459
+          offset: 40211
+          line: 516
           column: 1
         end:
-          offset: 36058
-          line: 459
+          offset: 40233
+          line: 516
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1163,5 +1258,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1fda52a2223c644f3a473760ab7ac175034e88089ff4ba6b21ed65c9b2cbdf1b"
-  generated_content_sha256: "sha256:49d6a0bcb2f9529cc65325b2d7716c63f9e812e3662cd67d774f33e0063fbcc9"
+    sha256: "sha256:7aa84b83ad0bb254a327099931d48ab0bcf32dd640dbcfcb0dc0530e77a9273d"
+  generated_content_sha256: "sha256:cba7e55b9e1f574b3d4acbc113adbc85896742be9a17063b7ec39a928e5ffe4e"
