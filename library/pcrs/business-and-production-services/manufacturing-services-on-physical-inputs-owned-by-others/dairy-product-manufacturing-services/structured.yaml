@@ -159,6 +159,44 @@ process_inventory:
                 - jrc-fdm-bref-2019
                 - eu-fdm-bat-2019
             ranges: []
+        - row_id: htst_cooling_water_makeup
+          role: "Fresh municipal water for HTST cooling makeup"
+          name: "Treated municipal supply water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Apply when fresh municipal water is actually added to the indirect chilled-water circuit. Use verified supply geography, meter and boundary for the upstream link. Internal ice-water circulation, recovered water and separate CIP water contribute no new fresh-water makeup."
+          amount:
+            expression: "Actual attributable fresh volume m3 added to the chilled-water circuit divided by accepted bulk milk mass kg."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
+        - row_id: htst_ammonia_makeup
+          role: "Anhydrous ammonia for HTST refrigeration makeup"
+          name: "Anhydrous ammonia refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for documented fresh R717 charged to an actual in-scope refrigeration circuit. Link the purchased grade's upstream supply once. Separate new charge from recovered charge reused internally, remaining inventory and evidenced environmental loss."
+          amount:
+            expression: "Actual attributable kg of new anhydrous ammonia charged divided by accepted bulk milk mass kg."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-fdm-bref-2019
+                - eu-fdm-bat-2019
+            ranges: []
       waste:
         []
       elementary:
@@ -439,9 +477,9 @@ dataset_production:
       process_id: "bulk_htst"
       flow_role: "Process energy, chilling and refrigerant balance"
       record_type: "Utility meter and refrigeration records"
-      raw_fields: "Meter start and finish values, voltage, steam supply and condensate conditions, refrigeration electricity, refrigerant balance and relevant downtime"
+      raw_fields: "Meter start and finish values, voltage, steam supply and condensate conditions, refrigeration electricity, refrigerant balance and relevant downtime. Record circuit or meter IDs and period, fresh makeup m3, water meter balance and documented actual coolant fate. For R717, record supplier grade, stock and installed charge, new and reused additions, recovered and returned kg, and verified medium. Record total served loads and the supplier's covered stages."
       collection_method: "Read run and reporting-period meters and the site's refrigeration records. Match each reading to the covered operation."
-      unit: "kWh for electricity, MJ for delivered heat and kg for refrigerant balance, retaining original readings"
+      unit: "kWh for electricity, MJ for delivered heat and kg for refrigerant balance, retaining original readings, m3 for fresh cooling makeup"
       frequency: "Each run and the matching reporting-period meter totals"
       temporal_coverage: "Same reporting period as the service inventory, including attributable downtime"
       site_scope: "Covered receipt, pasteurization and chilled handoff equipment and its attributed shares of shared utilities"
@@ -515,6 +553,16 @@ dataset_production:
       source_ids:
         - jrc-fdm-bref-2019
         - eu-fdm-bat-2019
+    - id: reconcile_htst_cooling_makeup
+      applies_to: "htst_cooling_water_makeup; htst_ammonia_makeup; refrigeration_ammonia_to_air"
+      rule: "For municipal water reconcile the dedicated makeup meter and period with stock, documented exits and losses. Exclude internal ice-water and CIP water; assign discharge only to its evidenced receiver and applicable compartment. For R717, reconcile opening stores and new receipts against closing stores, returns and new assigned charge. Reconcile installed opening charge, plus new and reused charge, against closing charge, recovery and verified fates. Count measured or independently evidenced air release once. Never infer discharge from an unexplained deficit. Allocate each source by measured in-scope load over total supported load and divide the attributable quantity by the matched accepted milk mass. Exclude production, delivery or operation already represented by purchased cooling coverage."
+      inputs:
+        - collect_htst_utilities
+        - collect_milk_custody
+      output: "m3 fresh makeup, kg R717 makeup and kg verified ammonia emitted to air per kg accepted bulk milk"
+      source_ids:
+        - jrc-fdm-bref-2019
+        - eu-fdm-bat-2019
     - id: calc_effluent_load
       applies_to: "direct wastewater discharge"
       rule: "Multiply flow and representative concentration for the same monitoring interval, with compatible units, and sum the interval loads. Keep COD as an aggregate water-quality indicator and model only verified substance identities as constituent elementary flows."
@@ -580,7 +628,7 @@ data_sources:
     used_for: "Utility and discharge monitoring, water stream separation, CIP inputs, refrigerants and dairy energy context"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1e278195a20a67cc9242c1bb9ca598153397b151a56226e4bddefebe081153f1"
+  source_sha256: "sha256:697db5bc1ed237b43aa12ccee6029995e249c59139683c8771555396839c8ecb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4924"
@@ -631,16 +679,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18032"
+    - unit_id: "normative_19709"
       family: "allocation"
       span:
         start:
-          offset: 18032
-          line: 307
+          offset: 19709
+          line: 335
           column: 1
         end:
-          offset: 19352
-          line: 315
+          offset: 21029
+          line: 343
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct_first` | shared utility and CIP equipment | Submeter or subdivide first. When a utility meter or CIP circuit serves other lines, use recorded thermal duty, measured water draw or cycle-specific pump runtime at known load, as appropriate for that utility. Reconcile allocated shares to the meter total and record why the chosen driver reflects demand. | `jrc-fdm-bref-2019`, `eu-fdm-bat-2019` |\n| `allocation_service` | accepted service and physical milk return | Attribute the line's processing burdens, including failed runs and their treatment, to the accepted service of the same scope. The customer receives the milk as a custody return. Avoid a split based on milk value, a second service output, or credit for returned milk. | `unsd-cpc-3-2025`, `jrc-fdm-bref-2019` |\n| `allocation_residuals` | milk loss and wastewater | Use the actual destination and treatment for every residual stream. Return of a segregation stream to the customer requires documented custody and destination. If the provider manufactures a separately marketed or intended co-product, assess a different methodology or service boundary before reusing this result. | `unsd-cpc-3-2025`, `jrc-fdm-bref-2019` |\n\n"
       headings:
@@ -659,12 +707,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18032
-              line: 307
+              offset: 19709
+              line: 335
               column: 1
             end:
-              offset: 18072
-              line: 307
+              offset: 19749
+              line: 335
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -679,16 +727,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29064"
+    - unit_id: "normative_32186"
       family: "validation"
       span:
         start:
-          offset: 29064
-          line: 344
+          offset: 32186
+          line: 373
           column: 1
         end:
-          offset: 30174
-          line: 352
+          offset: 33296
+          line: 381
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | service eligibility | Verify that the provider processes customer-owned raw whole cow milk for a fee and returns released chilled bulk milk to the owner. Confirm continuous HTST and exclude retail packaging and out-of-scope operations. | `unsd-cpc-3-2025`, `codex-cxc57-milk-hygiene` |\n| `validate_reference` | one kg service denominator | Match accepted net mass, lot qualifiers and thermal verification to the reporting period. Check volume-to-mass conversions and report missing or unreconciled rejects, rework and stock change. Do not count returned milk a second time as service output. | `jrc-fdm-bref-2019`, `codex-cxc57-milk-hygiene` |\n| `validate_utilities` | energy and CIP | Reconcile shared meter and CIP allocations. Check electricity and steam independently, with refrigeration losses included as applicable, and distinguish fresh makeup, recirculation and wastewater. A missing municipality or site treatment route is an evidence gap. | `jrc-fdm-bref-2019`, `eu-fdm-bat-2019` |\n\n"
       headings:
@@ -707,12 +755,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29064
-              line: 344
+              offset: 32186
+              line: 373
               column: 1
             end:
-              offset: 29086
-              line: 344
+              offset: 32208
+              line: 373
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -770,80 +818,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct_first"
       identity_kind: "explicit"
-      unit_id: "normative_18032"
+      unit_id: "normative_19709"
       source_span:
         start:
-          offset: 18145
-          line: 311
+          offset: 19822
+          line: 339
           column: 1
         end:
-          offset: 18559
-          line: 311
+          offset: 20236
+          line: 339
           column: 415
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_service"
       identity_kind: "explicit"
-      unit_id: "normative_18032"
+      unit_id: "normative_19709"
       source_span:
         start:
-          offset: 18560
-          line: 312
+          offset: 20237
+          line: 340
           column: 1
         end:
-          offset: 18939
-          line: 312
+          offset: 20616
+          line: 340
           column: 380
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_18032"
+      unit_id: "normative_19709"
       source_span:
         start:
-          offset: 18940
-          line: 313
+          offset: 20617
+          line: 341
           column: 1
         end:
-          offset: 19350
-          line: 313
+          offset: 21027
+          line: 341
           column: 411
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_29064"
+      unit_id: "normative_32186"
       source_span:
         start:
-          offset: 29159
-          line: 348
+          offset: 32281
+          line: 377
           column: 1
         end:
-          offset: 29465
-          line: 348
+          offset: 32587
+          line: 377
           column: 307
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_29064"
+      unit_id: "normative_32186"
       source_span:
         start:
-          offset: 29466
-          line: 349
+          offset: 32588
+          line: 378
           column: 1
         end:
-          offset: 29823
-          line: 349
+          offset: 32945
+          line: 378
           column: 358
     - pointer: "/validation_rules/2"
       rule_id: "validate_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_29064"
+      unit_id: "normative_32186"
       source_span:
         start:
-          offset: 29824
-          line: 350
+          offset: 32946
+          line: 379
           column: 1
         end:
-          offset: 30172
-          line: 350
+          offset: 33294
+          line: 379
           column: 349
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -872,27 +920,27 @@ normative_context:
           column: 250
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18032"
+      unit_id: "normative_19709"
       source_span:
         start:
-          offset: 18032
-          line: 307
+          offset: 19709
+          line: 335
           column: 1
         end:
-          offset: 18072
-          line: 307
+          offset: 19749
+          line: 335
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29064"
+      unit_id: "normative_32186"
       source_span:
         start:
-          offset: 29064
-          line: 344
+          offset: 32186
+          line: 373
           column: 1
         end:
-          offset: 29086
-          line: 344
+          offset: 32208
+          line: 373
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -901,5 +949,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1e278195a20a67cc9242c1bb9ca598153397b151a56226e4bddefebe081153f1"
-  generated_content_sha256: "sha256:0d029c77edfb2ceffce006487bf694b0a3a64777c72e3a094df518dc9e3bdc2b"
+    sha256: "sha256:697db5bc1ed237b43aa12ccee6029995e249c59139683c8771555396839c8ecb"
+  generated_content_sha256: "sha256:a91e1a76962c876400cf9cd3300940e0a2e94de148dbe6f116810cb70f95971e"
