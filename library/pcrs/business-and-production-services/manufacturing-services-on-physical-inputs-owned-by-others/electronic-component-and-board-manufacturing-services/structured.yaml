@@ -260,7 +260,7 @@ process_inventory:
           name: "Tin–silver–copper solder paste"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Measure net consumption of the actual paste formulation and lot after unused usable stock is reconciled. Distinguish the paste input from metal incorporated in the boards and paste sent to waste."
+          description: "Reconcile net as-supplied paste by actual formulation and lot, including the formulated flux vehicle. Trace actual application, installed solder and board-retained flux, spent paste and independently captured residue by actual fate."
           amount:
             expression: "Attributable recorded quantity per reference flow."
             value_mode: "foreground_record"
@@ -272,6 +272,24 @@ process_inventory:
               kind: "source_rule"
               source_ids:
                 - us-epa-solder-lca-2005
+            ranges: []
+        - row_id: separate_reflow_flux_in
+          role: "Separately issued surface-mount flux"
+          name: "Separately issued surface-mount flux"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the actual separately issued flux grade and lot only when the covered SMT or authorized same-order rework applies it. The integral vehicle of a purchased paste remains counted with that paste."
+          amount:
+            expression: "Divide the attributable measured net mass by the matched positive first accepted board count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - itw-reflow-flux-application
             ranges: []
         - row_id: tap_water_in
           role: "Industrial tap water"
@@ -316,6 +334,42 @@ process_inventory:
               kind: "source_rule"
               source_ids:
                 - us-epa-solder-lca-2005
+            ranges: []
+        - row_id: reflow_flux_condensate_out
+          role: "Captured reflow flux residue sent to treatment"
+          name: "Captured reflow flux residue sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for actual removed and separately transferred condensate or collected solid flux deposits. Select each documented material state and receiving path independently. Distinguish retained deposits, carried carrier media, spent paste and wastewater."
+          amount:
+            expression: "Divide the attributable measured net mass by the matched positive first accepted board count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - reflow-flux-management-epo
+            ranges: []
+        - row_id: reflow_spent_capture_media_out
+          role: "Spent reflow capture media sent to treatment"
+          name: "Spent reflow capture media sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for an identifiable used filter or other capture media actually removed and transferred. Weigh the transferred used media net of transfer container tare. If the captured loading remains on that media, keep it in the same managed waste quantity."
+          amount:
+            expression: "Divide the attributable measured net mass by the matched positive first accepted board count."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - reflow-flux-management-epo
             ranges: []
         - row_id: panel_rail_scrap_out
           role: "Discarded bare circuit-board panel rails"
@@ -543,6 +597,18 @@ dataset_production:
       site_scope: "named line, quality station and defined factory gate"
       aggregation_rule: "Count distinct eligible first releases once. Retain nonconforming, held, scrapped, failed and retested positions in the same cohort ledger."
       quality_evidence: "signed release, cohort closure, matched custody and linked record of inspection outcomes"
+    - protocol_id: cp_reflow_flux
+      process_id: "surface_mount_assembly"
+      flow_role: "Actual flux application, reflow residue and environmental release"
+      record_type: "Lot specifications, run and rework records, weights, ventilation, maintenance and monitoring records"
+      raw_fields: "line, order and board positions, paste lot and flux system, separate flux, issues or net weighings, application, actual thermal profile and atmosphere, rework event, installed and retained material, condensate or deposits, capture media, cleanup or replacement and destination, recirculation and net exhaust, sampled species or particle fraction, concentration, matched volume, detection and coverage"
+      collection_method: "Match material, application, reflow and authorized repair to the order and actual interval. Verify solder and board-retained residues, equipment deposits, capture transfer and wastewater destinations, and actual final exhaust and fugitive coverage. Reconcile capture service and estimates across all covered jobs."
+      unit: "kg, original issue unit, mg/m3 or m3"
+      frequency: "Each material lot, reflow or rework interval and associated removal or release"
+      temporal_coverage: "Matched cohort with attributable setup, permitted rework and capture interval"
+      site_scope: "In-gate assembly and reflow and authorized correction, with actual serving ventilation and capture paths"
+      aggregation_rule: "Reconciled use and removed or discharged amounts by formulation, state, source and fate"
+      quality_evidence: "Product specification, thermal record, weights and capture logs, waste receiver, sampling and coverage"
     - protocol_id: cp_residuals
       process_id: "quality_release"
       flow_role: "scrap, off-site residual transfer and direct emissions"
@@ -586,6 +652,30 @@ dataset_production:
       source_ids:
         - us-epa-solder-lca-2005
         - eu-pef-method-2021
+    - id: calculate_reflow_flux_fates
+      applies_to: "Actual paste, separately supplied flux and reflow residues"
+      rule: "Reconcile as-supplied usage by lot from opening usable stock plus issues less closing usable stock, unused returns or retransfers. Match application and approved rework to installed solder, solid or other flux residues retained on boards, spent unreflowed paste, deposits held in the oven or ductwork, actually removed condensate and media, cleaning wastewater and evidenced atmospheric discharge. Use compatible material or species bases and retain unclosed amounts. Recirculated exhaust stays internal. Captured residue still held in spent media or mixed waste belongs to the same manifested stream. Reconcile shared capture and support across every actual job in the applicable service or maintenance interval. Use a demonstrated physical driver for that source and retain unresolved shares."
+      inputs:
+        - cp_consumables
+        - cp_reflow_flux
+        - cp_residuals
+      output: "Raw material usage and disjoint documented fates, including unresolved amounts"
+      source_ids:
+        - reflow-flux-management-epo
+        - itw-reflow-flux-application
+        - infineon-smt-reflow-residue
+    - id: calculate_reflow_outlet
+      applies_to: "Environmental releases from reflow or actual approved rework"
+      rule: "Use verified final-outlet species mass or compatible concentration times actual net discharged volume excluding recirculation, for the same outlet and interval. Convert to kg on matched conditions and distinguish ducted and independently evidenced fugitive paths. An estimate needs compatible actual formulation, cycle, equipment, controls, identified species, activity and final scope. Match composition to demonstrated environmental fate. Match each reflow, distinct rework or cleaning method to its own evidence and use post-control measurement without a second capture deduction. Record named species only with confirmed identity, chemical or particle basis and release evidence. Aggregate VOC or alloy composition cannot establish any specific vapour, solder-metal or aerosol release. Preserve detection limits and uncovered periods."
+      inputs:
+        - cp_reflow_flux
+        - cp_residuals
+        - calculate_reflow_flux_fates
+      output: "Attributable mass by actual species, final outlet and interval coverage"
+      source_ids:
+        - reflow-flux-management-epo
+        - itw-reflow-flux-application
+        - eu-pef-method-2021
     - id: calculate_exchange_per_service
       applies_to: "attributable amounts other than the fixed service output"
       rule: "Divide each documented attributable cohort exchange quantity by the unique accepted service count for the same cohort. Maintain numerator unit and separate exchange identity. Include setup, retries, rejects and residuals. Withhold normalization if the count is zero or the relevant physical quantity has a material unclosed gap."
@@ -595,6 +685,9 @@ dataset_production:
         - cp_consumables
         - cp_energy_plant
         - cp_residuals
+        - cp_reflow_flux
+        - calculate_reflow_flux_fates
+        - calculate_reflow_outlet
       output: "Inventory amount per reference service and list of unresolved or excluded quantities"
       source_ids:
         - eu-pef-method-2021
@@ -685,13 +778,25 @@ data_sources:
     type: "literature"
     reference: "[U.S. EPA, Solders in Electronics LCA, EPA-744-R-05-001, §2.4.1](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20017IVC.TXT)"
     used_for: "Distinct solder paste, physical assembly electricity and application stage inventory categories"
+  - id: "reflow-flux-management-epo"
+    type: "literature"
+    reference: "[Vitronics Soltec, Flux management system for a solder reflow oven, EP 0999007 A1](https://data.epo.org/publication-server/rest/v1.2/publication-dates/20000510/patents/EP0999007NWA1/document.pdf#page=4), paragraphs [0002]–[0005] and [0034]–[0037]"
+    used_for: "Potential vapour generation, migration, condensation and capture. The design provides no installed configuration, efficiencies or site rates."
+  - id: "itw-reflow-flux-application"
+    type: "extension_guidance"
+    reference: "[ITW EAE, Flux application and collection](https://www.itweae.com/applications/electronic-assembly-materials/flux)"
+    used_for: "Equipment maker documents separately applied or paste-formulated flux and reflow collection and exhaust. Match actual application and formulation to the order."
+  - id: "infineon-smt-reflow-residue"
+    type: "extension_guidance"
+    reference: "[Infineon, SON Package Soldering Guidelines](https://www.infineon.com/assets/row/public/documents/24/42/infineon-additional-product-information-son-packages-applicationnotes-en.pdf#page=18), §§3.2 and 5"
+    used_for: "Distinguishes paste, solder joints and board-retained flux residues in relevant SMT reflow. The example does not set this site's composition or profile."
   - id: "eu-pef-method-2021"
     type: "official_guidance"
     reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
     used_for: "General inventory coverage, subdivision, physically supported allocation and waste disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:33c6325a94f93ace6d0cc7dc007c7cef2da4a235809e9b7acea306f2fd5ad0d5"
+  source_sha256: "sha256:0e792209941b1960d33472c6f33f8de70b41fd121045ea59e8f3f4946e3abb49"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7736"
@@ -742,16 +847,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25229"
+    - unit_id: "normative_27661"
       family: "allocation"
       span:
         start:
-          offset: 25229
-          line: 360
+          offset: 27661
+          line: 402
           column: 1
         end:
-          offset: 27227
-          line: 368
+          offset: 29659
+          line: 410
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_first` | single-order loading and plant utilities | Assign directly measured order or line activity first. For each shared pool, isolate the nonoverlapping meter interval and sites of use, substantiate the relevant physical driver for that pool, and reconcile allocated quantities and noncovered loads to that pool total. Examples are paired logged operating-state durations and measured power for shared line equipment, metered flow for plant air, and documented zoned load for ventilation. Report driver measurements, residual load, uncertainty and shares. Hold a materially shared pool with no defensible driver for review. | `eu-pef-method-2021`; `us-epa-solder-lca-2005` |\n| `allocate_rework_cohort` | set-up, holds, failed attempts, rework and rejection | Assign measurable setup, rework and rejected production to the responsible order. Include process resources for every attempted item within its cohort, including unsuccessful rework, and divide by unique accepted units from that same closed cohort. Link any completely failed order to its own signed closure and disclose its resources separately. A zero accepted count leaves its unit result undefined. | `eu-pef-method-2021`; `hansphere-consigned-pcba` |\n| `allocate_property_and_fates` | custody, unused material and residuals | Treat accepted customer boards and unused returns as property transfers. Carry their physical quantities and the ownership evidence. Apply the documented route for nonconforming customer property and waste. Claim a distinct co-product only with evidence of separate specifications, intended function and actual exchange. Require a declared treatment and recycling convention and documented applicable fate for any modelled recovery. No avoided virgin production is included by default. | `unsd-cpc3-board-services-2025`; `hansphere-consigned-pcba`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -770,12 +875,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25229
-              line: 360
+              offset: 27661
+              line: 402
               column: 1
             end:
-              offset: 25269
-              line: 360
+              offset: 27701
+              line: 402
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -790,16 +895,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38308"
+    - unit_id: "normative_44515"
       family: "validation"
       span:
         start:
-          offset: 38308
-          line: 401
+          offset: 44515
+          line: 446
           column: 1
         end:
-          offset: 40462
-          line: 410
+          offset: 46669
+          line: 455
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope_and_gate` | eligibility and reference qualifiers | Reject an unmatched fee or title record, mixed revision or line, partially consigned principal inputs, missing actual custody handoff or a job whose delivered object is a complete device or separately purchased test. Verify the actual invoked physical acceptance criterion and revision. | `unsd-cpc3-board-services-2025`; `hansphere-consigned-pcba`; `ipc-electronic-assembly-acceptance-j` |\n| `validate_count_and_stock` | units, lot joins and balance | Verify 1 Item(s) per uniquely accepted first-release board, equal to the custody ledger count for the declared cohort. Check gross panels versus valid positions, duplicate IDs, rework and retest status, disjoint reject, return and waste routes, and closing stock. Require a reconciliation for every material balance with measured uncertainty or a documented discrepancy. Treat unresolved material differences as incomplete. | `aivon-consigned-intake`; `hansphere-consigned-pcba`; `ipc-electronic-assembly-acceptance-j` |\n| `validate_utilities_and_residuals` | meter hierarchy, quantities, fates and data gaps | Verify nonnegative physical quantities, valid units, matching time and site boundaries and a traceable driver with a positive pool denominator. Reconcile duplicate meters and require attributable waste, emissions and treatment evidence where relevant. Review material missing data, unknown fate and unsupported credits explicitly. | `us-epa-solder-lca-2005`; `eu-pef-method-2021` |\n| `validate_scope_limits` | verification outcome and reuse | Report the examined order, record sources, checks performed and skipped, findings, evidence gaps and completeness. Review an incompatible service or physical flow identity, unverified UUID support or unresolved site coverage before external deployment of a native model. A mechanical dataset check does not establish eligibility, scientific approval or an assembly performance claim. | `unsd-cpc3-board-services-2025`; `ipc-electronic-assembly-acceptance-j`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -818,12 +923,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38308
-              line: 401
+              offset: 44515
+              line: 446
               column: 1
             end:
-              offset: 38330
-              line: 401
+              offset: 44537
+              line: 446
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -881,93 +986,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_direct_first"
       identity_kind: "explicit"
-      unit_id: "normative_25229"
+      unit_id: "normative_27661"
       source_span:
         start:
-          offset: 25342
-          line: 364
+          offset: 27774
+          line: 406
           column: 1
         end:
-          offset: 26038
-          line: 364
+          offset: 28470
+          line: 406
           column: 697
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_rework_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_25229"
+      unit_id: "normative_27661"
       source_span:
         start:
-          offset: 26039
-          line: 365
+          offset: 28471
+          line: 407
           column: 1
         end:
-          offset: 26578
-          line: 365
+          offset: 29010
+          line: 407
           column: 540
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_property_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_25229"
+      unit_id: "normative_27661"
       source_span:
         start:
-          offset: 26579
-          line: 366
+          offset: 29011
+          line: 408
           column: 1
         end:
-          offset: 27225
-          line: 366
+          offset: 29657
+          line: 408
           column: 647
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope_and_gate"
       identity_kind: "explicit"
-      unit_id: "normative_38308"
+      unit_id: "normative_44515"
       source_span:
         start:
-          offset: 38403
-          line: 405
+          offset: 44610
+          line: 450
           column: 1
         end:
-          offset: 38862
-          line: 405
+          offset: 45069
+          line: 450
           column: 460
     - pointer: "/validation_rules/1"
       rule_id: "validate_count_and_stock"
       identity_kind: "explicit"
-      unit_id: "normative_38308"
+      unit_id: "normative_44515"
       source_span:
         start:
-          offset: 38863
-          line: 406
+          offset: 45070
+          line: 451
           column: 1
         end:
-          offset: 39445
-          line: 406
+          offset: 45652
+          line: 451
           column: 583
     - pointer: "/validation_rules/2"
       rule_id: "validate_utilities_and_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_38308"
+      unit_id: "normative_44515"
       source_span:
         start:
-          offset: 39446
-          line: 407
+          offset: 45653
+          line: 452
           column: 1
         end:
-          offset: 39917
-          line: 407
+          offset: 46124
+          line: 452
           column: 472
     - pointer: "/validation_rules/3"
       rule_id: "validate_scope_limits"
       identity_kind: "explicit"
-      unit_id: "normative_38308"
+      unit_id: "normative_44515"
       source_span:
         start:
-          offset: 39918
-          line: 408
+          offset: 46125
+          line: 453
           column: 1
         end:
-          offset: 40460
-          line: 408
+          offset: 46667
+          line: 453
           column: 543
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -996,27 +1101,27 @@ normative_context:
           column: 259
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25229"
+      unit_id: "normative_27661"
       source_span:
         start:
-          offset: 25229
-          line: 360
+          offset: 27661
+          line: 402
           column: 1
         end:
-          offset: 25269
-          line: 360
+          offset: 27701
+          line: 402
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38308"
+      unit_id: "normative_44515"
       source_span:
         start:
-          offset: 38308
-          line: 401
+          offset: 44515
+          line: 446
           column: 1
         end:
-          offset: 38330
-          line: 401
+          offset: 44537
+          line: 446
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1025,5 +1130,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:33c6325a94f93ace6d0cc7dc007c7cef2da4a235809e9b7acea306f2fd5ad0d5"
-  generated_content_sha256: "sha256:5e28bd04fcdd56d39282631d90b6fd0f6f311c8cb4d1516fbc5143e7af27359f"
+    sha256: "sha256:0e792209941b1960d33472c6f33f8de70b41fd121045ea59e8f3f4946e3abb49"
+  generated_content_sha256: "sha256:f82f008cfb7c57b8fa59874a8d8a381262296a2e0b7d7726b5a4c8c50cc5b05b"
