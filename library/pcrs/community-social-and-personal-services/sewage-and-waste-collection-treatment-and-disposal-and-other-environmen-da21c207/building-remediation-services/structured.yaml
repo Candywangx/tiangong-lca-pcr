@@ -51,6 +51,14 @@ system_boundary:
         - park-hill-renner-2024
         - flint-floor-awards-2024
         - us-asbestos-custody-record
+    - rule_id: control_media_and_outdoor_release_boundary
+      applies_to: "Control material and verified external release"
+      rule: "Include confirmed filtration or capture duties assigned to the paid combined school-floor intervention, with their originally matched room group and verified closeout. Include supplied or retired materials only within their actual allocation and transfer boundaries. Record internal filtration or retained mass, the first authorized waste handoff and any independently quantified outdoor release as physically distinct events. Keep separate downstream transportation and treatment and unrelated trades outside the cohort."
+      source_ids:
+        - us-school-response-record
+        - us-asbestos-floor-hepa
+        - us-asbestos-custody-record
+        - jrc-ilcd-inventory-2010
 boundary_abstraction:
   declared_starting_condition: "One existing indoor school room group, vacant during the authorized intervention, with already confirmed asbestos-containing resilient floor tile and associated adhesive and a dated measured map of the affected original floor and material condition."
   starting_condition_role: "Customer-owned existing building stock. The stock confirmation and initial independent survey are eligibility evidence. Historical stock production, use and preceding survey are assigned outside this service."
@@ -188,6 +196,27 @@ process_inventory:
               source_ids:
                 - mass-independent-clearance
             ranges: []
+        - row_id: replacement_hepa_filter_elements
+          role: "Replacement HEPA filter elements for the remediation"
+          name: "Replacement HEPA filter element for school-floor remediation equipment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when verified dry replacement filter elements are actually put into service for documented HEPA vacuum or compatible filtration equipment in the declared room group. Identify separately replaceable types and parts by the actual product, mass and equipment service. Count an integral disposable frame only when it is part of the matched replacement. Keep unused returns, reusable housings and elements already covered by a full-use contractor or rental supply separate. Record continued use across rooms or periods with the actual physical use allocation."
+          amount:
+            expression: "Reconciled attributed dry replacement element kg divided by verified accepted original floor area"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              collection_protocol_id: cp_hepa_media_and_custody
+              source_ids:
+                - us-asbestos-floor-hepa
+                - us-school-response-record
+                - us-asbestos-custody-record
+            ranges: []
       waste:
         []
       elementary:
@@ -267,13 +296,55 @@ process_inventory:
               source_ids:
                 - us-asbestos-custody-record
             ranges: []
+        - row_id: asbestos_contaminated_spent_hepa_element
+          role: "Separately transferred asbestos-contaminated HEPA filter elements"
+          name: "Asbestos-contaminated spent HEPA filter elements"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only where actual removed HEPA elements from the in-scope work are documented as asbestos-contaminated and weighed as a separate lot or measured fraction of a lot accepted at first authorized school-site custody. Use verified net as-handed-over mass after independent exterior container tare. Keep dust retained on the element in that material transfer. An element still installed, held under the foreground custodian or retained in reusable equipment belongs in stock. Do not allocate an unmeasured part of a combined package solely from its gross weight or nominal replacement mass."
+          amount:
+            expression: "Attributed verified net spent element kg at first custody divided by verified accepted original floor area"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              collection_protocol_id: cp_hepa_media_and_custody
+              source_ids:
+                - us-asbestos-floor-hepa
+                - us-school-response-record
+                - us-asbestos-custody-record
+            ranges: []
+        - row_id: separate_asbestos_hepa_captured_debris
+          role: "Separately transferred asbestos-contaminated HEPA vacuum debris"
+          name: "Separately collected asbestos-contaminated HEPA vacuum debris"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when asbestos-contaminated cleanup debris captured by actual HEPA vacuum equipment is separately identified, weighed and received at first authorized school-site custody. Report its documented as-transferred mass and composition including the disposable collector only if inseparable under the actual waste identity. Exclude the independently tared outer packaging and any independently represented spent filter element, bonded floor tile, residual adhesive or contaminated water. If a common container's quantities cannot be split, use one verified whole-waste identity and do not estimate a second waste from the same net mass."
+          amount:
+            expression: "Attributed verified net captured debris kg at first custody divided by verified accepted original floor area"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              collection_protocol_id: cp_hepa_media_and_custody
+              source_ids:
+                - us-asbestos-floor-hepa
+                - us-school-response-record
+                - us-asbestos-custody-record
+            ranges: []
       elementary:
         - row_id: asbestos_fibres_ambient_air
           role: "Substantiated asbestos fibre release to ambient air"
           name: "Asbestos fibres to ambient air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Use this conditional exchange only when separate evidence quantifies mass of asbestos fibres attributable to the cohort entering ambient air beyond the foreground boundary. Captured material belongs in its actual waste record. Clearance observations alone do not determine releases to the environment."
+          description: "Use only for an actual verified external release of asbestos fibres attributed to the declared work and quantified on a valid mass basis. Confirm the outdoor pathway and actual receiving compartment. Optical or electron microscopy clearance and occupational counts stay on the recorded analytical basis. Captured material follows its actual waste or stock record. Keep any unresolved mass or attribution as an explicit gap."
           amount:
             expression: "Divide independently substantiated released mass in the stated receiving compartment by accepted cohort area. Disclose unavailable mass as a gap."
             value_mode: "foreground_record"
@@ -283,8 +354,11 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "source_rule"
+              collection_protocol_id: cp_releases
               source_ids:
                 - jrc-ilcd-inventory-2010
+                - us-school-response-record
+                - us-asbestos-custody-record
             ranges: []
 allocation_rules:
   - rule_id: direct_causation
@@ -366,14 +440,26 @@ dataset_production:
       process_id: "school_floor_remediation"
       flow_role: "Direct environmental release evidence"
       record_type: "Incident and substantiated emissions evidence"
-      raw_fields: "event, substance and receiving compartment; time and site; measured or independently substantiated mass and basis; evidence of absence, missingness and uncertainty; record owner"
-      collection_method: "Review distinct site records of environmental releases and record attributable quantities by substance and actual receiving compartment where evidence permits. Record any missing or inconclusive evidence."
+      raw_fields: "event, substance and actual external receiving compartment; source and pathway, controls and period; measured mass or matched concentration and carrier flow or net field flux; method, count or fibre basis, background and overlap; documented absence, detection limits, missingness and uncertainty"
+      collection_method: "Match diagnostic indoor observations to clearance evidence only. Establish physical environmental exits and representatively timed measurements or validated source attribution for actual attributable outdoor mass. Preserve count and mass bases and record missing or inconclusive coverage and actual assessed controls."
       unit: "kg per specified substance and compartment"
       frequency: "Each evidenced release or discrepancy review"
       temporal_coverage: "Full work and correction period of the cohort"
       site_scope: "Covered service and receiving environmental compartments at its boundary"
-      aggregation_rule: "Keep distinct physical releases separate. Reconcile to outgoing material without duplication and preserve unresolved gaps."
+      aggregation_rule: "per reference flow"
       quality_evidence: "Traceable mass evidence and associated uncertainty, independent of closeout sign-off"
+    - protocol_id: cp_hepa_media_and_custody
+      process_id: "school_floor_remediation"
+      flow_role: "Verified HEPA element supply, captured debris and controlled waste fates"
+      record_type: "Equipment usage, supplier/stock records and independently signed movement/receipt data"
+      raw_fields: "device, room and cohort, actual HEPA element and integral components, new issue and weighed or verified dry supplier mass, spare stock and unused returns, actual installation and retirement, use or provider coverage, spent capture property and waste identity, source and lot, gross and measured tare, independent fraction weight, actual custodian and first handoff, stock or managed fate, uncertainty"
+      collection_method: "Trace distinct replacement identities and equipment duty to the room-group records. Reconcile used and retained stock, match measured net spent quantities to each independently identified waste lot, and cancel repeated transport or empty-package entries. Link later disposal or treatment evidence without including it in the purchased work gate."
+      unit: "kg and item on documented supplier or custody basis"
+      frequency: "each stock, installation and removal or handoff event"
+      temporal_coverage: "actual work including repetitions through the existing independent closeout and first custody gate"
+      site_scope: "declared room group and documented school site first custody"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "matched part and installation evidence, dry product evidence, custody and tare and shared-use reconciliation and provider scope"
   calculation_rules:
     - id: area_denominator
       applies_to: "accepted_remediation"
@@ -388,6 +474,47 @@ dataset_production:
         - us-school-response-record
         - mass-independent-clearance
         - us-asbestos-custody-record
+    - id: reconcile_hepa_supplies_and_captured_fates
+      applies_to: "school_floor_remediation"
+      rule: "HEPA element supply, held capture and managed wastes"
+      inputs:
+        - "Track dry replacement supplies by verified compatible product and use. Attribute net use from documented installations"
+        - parts
+        - "returns and stock"
+        - "using matched supplier mass for counted identical elements only where verified. For genuinely common installed elements"
+        - "use a documented activity share over the represented use interval and exclude already included provider scope. Retain spent elements or other capture in stock until actually handed over. For an independently weighed transfer use gross minus external packaging or container tare verified for the same consignment and material state"
+        - "and keep incorporated captured material within that net waste. Where contents are co-managed and fractions are unmeasured"
+        - "preserve one verified combined measured waste identity only. Separate reused gear"
+        - "intact remaining stock"
+        - "managed wastes and actual environmental quantities. Pass unnormalized dry input kg and actual net waste kg to area normalization once."
+      output: "Supply and installation/retirement ledger, compatible part measurements, stock, actual shared duty and provider coverage, tare and first custody evidence"
+      source_ids:
+        - "Unnormalized attributable dry supply and separate or single combined net managed waste masses with unresolved fates"
+    - id: quantify_supported_ambient_asbestos_mass
+      applies_to: "school_floor_remediation"
+      rule: "Actual attributable outdoor asbestos release"
+      inputs:
+        - "Confirm an actual outdoor receptor compartment and physically attributable release pathway. For channelled release"
+        - "use an attributable net mass measured after actual controls or a representative asbestos mass concentration measured at that final discharge"
+        - "multiplied by the compatible actual discharged air volume over the same period. For mg/m3 times m3"
+        - "divide by 1"
+        - 000
+        - "000 for kg and document compatible reference conditions. For a diffuse pathway"
+        - "use source-attributed net release mass or an independently validated site-specific flux or other mass estimation method integrated over the covered source and period"
+        - "with unrelated sources and background resolved. Measurements of clearance filter loading"
+        - "PCM fibre count"
+        - "TEM structure count"
+        - "sampled air volume"
+        - "and a no-visible-emission assessment retain their reported bases"
+        - "none supplies a direct outdoor mass. A count-based result obtained for the verified external pathway may support a mass estimate only when an independently verified method establishes the mineral identification"
+        - "relevant size and shape distribution"
+        - "material density basis"
+        - "method detection and coverage"
+        - "and physically attributable actual carrier flux or release amount. Exclude captured fibres"
+        - "indoor recirculation and managed waste. Unknown or below-detection status remains explicit. Use the confirmed actual nonoverlapping outdoor quantity only once and pass the mass without dividing by area here."
+      output: "Actual release source map, outdoor mass or compatible representative concentration/flow or validated flux, matched periods and controls, documented count-mass validation if used, background, custody and quality records"
+      source_ids:
+        - "Unnormalized actual attributable asbestos fibre kg by outdoor pathway or explicit missing mass and compartment coverage"
     - id: normalize_area_totals
       applies_to: "school_floor_remediation"
       rule: "For each individual exchange, I = Q / A. Q is the reconciled attributable quantity in its native unit across that same paid cohort and period including failed or repeated attempts. Retain raw quantities and units. Aggregate like quantities over distinct compatible cohorts by summing numerators and accepted areas before division."
@@ -398,6 +525,7 @@ dataset_production:
         - cp_verification
         - cp_fate
         - cp_releases
+        - "cp_hepa_media_and_custody and unnormalized release and control-media quantities"
       output: "Individual exchange I per 1 m2 of verified accepted original affected floor"
       source_ids:
         - jrc-ilcd-inventory-2010
@@ -500,23 +628,27 @@ data_sources:
     used_for: "Distinct school program responsibilities and evidence of weaknesses in records and oversight"
   - id: "us-school-response-record"
     type: "standard"
-    reference: "[U.S. Environmental Protection Agency, 40 CFR 763.90(i) and 763.94, school response completion and records](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol34/xhtml/CFR-2025-title40-vol34-part763.html)"
-    used_for: "Example of distinct school closeout evidence and record responsibility, with applicability verified at the actual site"
+    reference: "[U.S. Environmental Protection Agency, 40 CFR 763.90(i), 763.91, 763.94 and Appendix A to Subpart E](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol34/xhtml/CFR-2025-title40-vol34-part763.html)"
+    used_for: "Distinguishes school closeout count bases, documented cleaning residues and operator records. Check the applicable requirement and measurements for the actual site"
   - id: "mass-independent-clearance"
     type: "standard"
     reference: "[Massachusetts Department of Labor Standards, 454 CMR 28.00, contractor and project monitor roles](https://www.mass.gov/doc/454-cmr-28-the-removal-containment-maintenance-or-encapsulation-of-asbestos/download)"
     used_for: "Jurisdiction-specific evidence for independent closeout roles, used to frame documentation of independence in this PCR"
   - id: "us-asbestos-custody-record"
     type: "standard"
-    reference: "[U.S. Environmental Protection Agency, 40 CFR 61.150(d), Figure 4 waste shipment record](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol10/pdf/CFR-2025-title40-vol10-sec61-150.pdf)"
-    used_for: "Example of separate signed first-transporter custody and downstream receiver records, including how to distinguish actual receipt and discrepancies"
+    reference: "[U.S. Environmental Protection Agency, 40 CFR 61.150(a) and (d), Figure 4 waste shipment record](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol10/pdf/CFR-2025-title40-vol10-sec61-150.pdf)"
+    used_for: "Documents distinct waste controls, signed transporter custody and downstream receiver records for covered work. A regulatory observation of no visible emissions does not establish outdoor release mass"
   - id: "jrc-ilcd-inventory-2010"
     type: "handbook"
     reference: "[European Commission Joint Research Centre, ILCD Handbook general LCA guide, §§6.9.3 and 7.3](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157)"
     used_for: "Primary process measurements, background consistency and bounded accounting of products, wastes and releases. The guide supplies no school-job amounts."
+  - id: "us-asbestos-floor-hepa"
+    type: "standard"
+    reference: "[OSHA 29 CFR 1926.1101 (g)(1)(i), (g)(8)(i)(B), and (l)(2), asbestos floor-work and housekeeping controls](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1101)"
+    used_for: "Describes floor-work HEPA vacuum and discrete capture media, and separately managed waste in covered US examples. It establishes no adopted control configuration, waste amount or environmental emission for the modeled room group."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:925923fb5b694572a5af8cddadddc0a8c7508e3a53957f10b9b77a90facc27b0"
+  source_sha256: "sha256:39eb74403e306d2d046e2c433f41a84a300064ce5d21af2ed59b476043f93f3a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6452"
@@ -527,10 +659,10 @@ normative_context:
           line: 57
           column: 1
         end:
-          offset: 10648
-          line: 80
+          offset: 11375
+          line: 81
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One existing indoor school room group, vacant during the authorized intervention, with already confirmed asbestos-containing resilient floor tile and associated adhesive and a dated measured map of the affected original floor and material condition. |\n| starting_condition_role | Customer-owned existing building stock. The stock confirmation and initial independent survey are eligibility evidence. Historical stock production, use and preceding survey are assigned outside this service. |\n| product_classification_scope | Distinct paid building-remediation plan and implementation, through signed clearance, acceptance and actual first authorized on-site waste transfer; excludes overlapping renovation and waste services. |\n| recursive_input_rule | For subcontracted work on the same room group, assign each activity and quantity to one owner. Where a bounded purchased service covers a task, use its supported upstream dataset or the disaggregated resources for that task once. |\n| upstream_dataset_requirement | Link actual supplied utility and material products to compatible upstream datasets for the same identity, unit, route and geography. Record separately purchased verification once with its actual provider boundary and reference unit. Assign each waste movement and treatment after first custody to a separately declared downstream owner. |\n| disclosure | Declare plan, work and evidence dates; occupied-building interface and room vacancy; stock condition; exact accepted polygons; boundaries of other trades and provider contracts; actual waste transfer and onward record including unresolved differences; and excluded or unmeasured burdens. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_gate` | school_floor_remediation | Require the paid scope or work order to make the provider responsible for developing the approved plan and implementing it. Link confirmed starting material, school authorization, approved plan and applicable permit or notice evidence to the same scope before the intervention. Scope changes require a documented approval and mapped boundary. | unsd-cpc-30-notes; park-hill-renner-2024; flint-floor-awards-2024; nyc-school-asbestos-audit |\n| `closeout_gate` | school_floor_remediation | Require dated post-work clearance for the exact affected segments from a verifier independent of the implementing contractor and a signed school-owner acceptance schedule. Also require actual signed first authorized custody for the job's waste. Count the service only once all three gates are met. | us-school-response-record; mass-independent-clearance; us-asbestos-custody-record |\n| `site_activities` | school_floor_remediation | Include attributable plan preparation, authorized site intervention, job-specific closeout and resource use up to first waste custody. Include failed work, repeat verification and corrective work on the same cohort. Exclude nonaffected areas from the reference and unrelated cleaning, demolition and reinstatement activity from the numerator. | park-hill-renner-2024; flint-floor-awards-2024; nyc-school-asbestos-audit |\n| `existing_stock_and_fate` | school_floor_remediation | Keep the customer stock in a starting and closing condition ledger. Record actual residuals, retained stock and signed outbound transfers, with destination and responsible downstream dataset owner. A transfer signature establishes first custody. Use subsequent records to identify actual onward fate and flag open discrepancies. Account for separately measured environmental releases at their actual receiving compartment. | us-asbestos-custody-record |\n| `no_duplicate_service` | school_floor_remediation | Reconcile owner and subcontract ledgers by work-order, invoice and verification record scope. Prevent duplicate verification and duplicate burden at the custody interface. Future transport or treatment and other trades have separately declared dataset owners even if invoiced by the same contractor. | park-hill-renner-2024; flint-floor-awards-2024; us-asbestos-custody-record |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One existing indoor school room group, vacant during the authorized intervention, with already confirmed asbestos-containing resilient floor tile and associated adhesive and a dated measured map of the affected original floor and material condition. |\n| starting_condition_role | Customer-owned existing building stock. The stock confirmation and initial independent survey are eligibility evidence. Historical stock production, use and preceding survey are assigned outside this service. |\n| product_classification_scope | Distinct paid building-remediation plan and implementation, through signed clearance, acceptance and actual first authorized on-site waste transfer; excludes overlapping renovation and waste services. |\n| recursive_input_rule | For subcontracted work on the same room group, assign each activity and quantity to one owner. Where a bounded purchased service covers a task, use its supported upstream dataset or the disaggregated resources for that task once. |\n| upstream_dataset_requirement | Link actual supplied utility and material products to compatible upstream datasets for the same identity, unit, route and geography. Record separately purchased verification once with its actual provider boundary and reference unit. Assign each waste movement and treatment after first custody to a separately declared downstream owner. |\n| disclosure | Declare plan, work and evidence dates; occupied-building interface and room vacancy; stock condition; exact accepted polygons; boundaries of other trades and provider contracts; actual waste transfer and onward record including unresolved differences; and excluded or unmeasured burdens. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_gate` | school_floor_remediation | Require the paid scope or work order to make the provider responsible for developing the approved plan and implementing it. Link confirmed starting material, school authorization, approved plan and applicable permit or notice evidence to the same scope before the intervention. Scope changes require a documented approval and mapped boundary. | unsd-cpc-30-notes; park-hill-renner-2024; flint-floor-awards-2024; nyc-school-asbestos-audit |\n| `closeout_gate` | school_floor_remediation | Require dated post-work clearance for the exact affected segments from a verifier independent of the implementing contractor and a signed school-owner acceptance schedule. Also require actual signed first authorized custody for the job's waste. Count the service only once all three gates are met. | us-school-response-record; mass-independent-clearance; us-asbestos-custody-record |\n| `site_activities` | school_floor_remediation | Include attributable plan preparation, authorized site intervention, job-specific closeout and resource use up to first waste custody. Include failed work, repeat verification and corrective work on the same cohort. Exclude nonaffected areas from the reference and unrelated cleaning, demolition and reinstatement activity from the numerator. | park-hill-renner-2024; flint-floor-awards-2024; nyc-school-asbestos-audit |\n| `existing_stock_and_fate` | school_floor_remediation | Keep the customer stock in a starting and closing condition ledger. Record actual residuals, retained stock and signed outbound transfers, with destination and responsible downstream dataset owner. A transfer signature establishes first custody. Use subsequent records to identify actual onward fate and flag open discrepancies. Account for separately measured environmental releases at their actual receiving compartment. | us-asbestos-custody-record |\n| `no_duplicate_service` | school_floor_remediation | Reconcile owner and subcontract ledgers by work-order, invoice and verification record scope. Prevent duplicate verification and duplicate burden at the custody interface. Future transport or treatment and other trades have separately declared dataset owners even if invoiced by the same contractor. | park-hill-renner-2024; flint-floor-awards-2024; us-asbestos-custody-record |\n| `control_media_and_outdoor_release_boundary` | Control material and verified external release | Include confirmed filtration or capture duties assigned to the paid combined school-floor intervention, with their originally matched room group and verified closeout. Include supplied or retired materials only within their actual allocation and transfer boundaries. Record internal filtration or retained mass, the first authorized waste handoff and any independently quantified outdoor release as physically distinct events. Keep separate downstream transportation and treatment and unrelated trades outside the cohort. | us-school-response-record; us-asbestos-floor-hepa; us-asbestos-custody-record; jrc-ilcd-inventory-2010 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -567,16 +699,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18464"
+    - unit_id: "normative_23171"
       family: "allocation"
       span:
         start:
-          offset: 18464
-          line: 230
+          offset: 23171
+          line: 277
           column: 1
         end:
-          offset: 19614
-          line: 238
+          offset: 24321
+          line: 285
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_causation` | foreground_burden_allocation | Assign measured resource use and job-specific provider records directly to the scope first. Subdivide by job, site, activity and period before attributing a genuinely shared remainder. | |\n| `shared_burden` | foreground_burden_allocation | Where direct subdivision leaves a shared residual, use a measured driver with a documented causal relationship to the resource, the same time window and all beneficiaries. Show raw totals, weighting, residual and sensitivity. Leave a material unresolved share open. Floor area or payment is insufficient on its own to allocate shared burdens. | |\n| `one_service_output` | waste_and_service | Assign all in-scope interventions including failed and repeated work to the same cohort. The sole product output is the verified service area. Maintain custody of retained floor stock and actual outgoing wastes without co-product value, avoided virgin-material credit or duplicate credit for separately treated wastes. | us-asbestos-custody-record |\n\n"
       headings:
@@ -595,12 +727,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18464
-              line: 230
+              offset: 23171
+              line: 277
               column: 1
             end:
-              offset: 18504
-              line: 230
+              offset: 23211
+              line: 277
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -615,16 +747,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30652"
+    - unit_id: "normative_40455"
       family: "validation"
       span:
         start:
-          offset: 30652
-          line: 270
+          offset: 40455
+          line: 320
           column: 1
         end:
-          offset: 32730
-          line: 280
+          offset: 42533
+          line: 330
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_paid_scope` | applicability | Reject scope eligibility when the paid plan-plus-implementation responsibility, approved plan and authorization, confirmed affected material, or declared unoccupied indoor room group are missing or fail to match. Do not merge unrelated building trades. | unsd-cpc-30-notes; park-hill-renner-2024; flint-floor-awards-2024; nyc-school-asbestos-audit |\n| `validate_reference_area` | reference flow | Require a single 1 m2 service output and a finite, positive denominator from the matched original affected plan area with independent clearance, school-owner acceptance and authorized first waste custody. Reject duplicate footprint and mismatched segment, reporting-period or cohort joins. | us-school-response-record; mass-independent-clearance; us-asbestos-custody-record |\n| `validate_measured_inventory` | inventory | Reconcile native units, observed resources and all rework to the same cohort. Verify source-specific identities and preserved property/unit compatibility before using database rows. Flag unsupported quantities and avoid reporting an absent amount as zero without supporting records. | |\n| `validate_custody_and_overlap` | waste and upstream links | Reconcile every actual waste lot to signed first authorized custody, and retain actual onward destination evidence or an explicit gap. Reject duplicated materials, double-counted clearance, and double-counted custody or upstream and subcontractor resources. Incomplete material evidence bars a complete foreground dataset. | us-asbestos-custody-record |\n| `validate_document_limits` | validation report | Report performed checks, skipped checks, findings and completeness, with retained evidence identifiers. Candidate data, site permission, safety decisions and technical clearance belong to their responsible authorities and providers. LCA checks establish inventory consistency only. | nyc-school-asbestos-audit; us-school-response-record; mass-independent-clearance |\n\n"
       headings:
@@ -643,12 +775,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30652
-              line: 270
+              offset: 40455
+              line: 320
               column: 1
             end:
-              offset: 30674
-              line: 270
+              offset: 40477
+              line: 320
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -729,109 +861,122 @@ normative_context:
           offset: 10646
           line: 78
           column: 433
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "control_media_and_outdoor_release_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_6452"
+      source_span:
+        start:
+          offset: 10647
+          line: 79
+          column: 1
+        end:
+          offset: 11373
+          line: 79
+          column: 727
     - pointer: "/allocation_rules/0"
       rule_id: "direct_causation"
       identity_kind: "explicit"
-      unit_id: "normative_18464"
+      unit_id: "normative_23171"
       source_span:
         start:
-          offset: 18577
-          line: 234
+          offset: 23284
+          line: 281
           column: 1
         end:
-          offset: 18819
-          line: 234
+          offset: 23526
+          line: 281
           column: 243
     - pointer: "/allocation_rules/1"
       rule_id: "shared_burden"
       identity_kind: "explicit"
-      unit_id: "normative_18464"
+      unit_id: "normative_23171"
       source_span:
         start:
-          offset: 18820
-          line: 235
+          offset: 23527
+          line: 282
           column: 1
         end:
-          offset: 19217
-          line: 235
+          offset: 23924
+          line: 282
           column: 398
     - pointer: "/allocation_rules/2"
       rule_id: "one_service_output"
       identity_kind: "explicit"
-      unit_id: "normative_18464"
+      unit_id: "normative_23171"
       source_span:
         start:
-          offset: 19218
-          line: 236
+          offset: 23925
+          line: 283
           column: 1
         end:
-          offset: 19612
-          line: 236
+          offset: 24319
+          line: 283
           column: 395
     - pointer: "/validation_rules/0"
       rule_id: "validate_paid_scope"
       identity_kind: "explicit"
-      unit_id: "normative_30652"
+      unit_id: "normative_40455"
       source_span:
         start:
-          offset: 30747
-          line: 274
+          offset: 40550
+          line: 324
           column: 1
         end:
-          offset: 31138
-          line: 274
+          offset: 40941
+          line: 324
           column: 392
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_area"
       identity_kind: "explicit"
-      unit_id: "normative_30652"
+      unit_id: "normative_40455"
       source_span:
         start:
-          offset: 31139
-          line: 275
+          offset: 40942
+          line: 325
           column: 1
         end:
-          offset: 31561
-          line: 275
+          offset: 41364
+          line: 325
           column: 423
     - pointer: "/validation_rules/2"
       rule_id: "validate_measured_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_30652"
+      unit_id: "normative_40455"
       source_span:
         start:
-          offset: 31562
-          line: 276
+          offset: 41365
+          line: 326
           column: 1
         end:
-          offset: 31894
-          line: 276
+          offset: 41697
+          line: 326
           column: 333
     - pointer: "/validation_rules/3"
       rule_id: "validate_custody_and_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_30652"
+      unit_id: "normative_40455"
       source_span:
         start:
-          offset: 31895
-          line: 277
+          offset: 41698
+          line: 327
           column: 1
         end:
-          offset: 32310
-          line: 277
+          offset: 42113
+          line: 327
           column: 416
     - pointer: "/validation_rules/4"
       rule_id: "validate_document_limits"
       identity_kind: "explicit"
-      unit_id: "normative_30652"
+      unit_id: "normative_40455"
       source_span:
         start:
-          offset: 32311
-          line: 278
+          offset: 42114
+          line: 328
           column: 1
         end:
-          offset: 32728
-          line: 278
+          offset: 42531
+          line: 328
           column: 418
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -860,27 +1005,27 @@ normative_context:
           column: 305
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18464"
+      unit_id: "normative_23171"
       source_span:
         start:
-          offset: 18464
-          line: 230
+          offset: 23171
+          line: 277
           column: 1
         end:
-          offset: 18504
-          line: 230
+          offset: 23211
+          line: 277
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30652"
+      unit_id: "normative_40455"
       source_span:
         start:
-          offset: 30652
-          line: 270
+          offset: 40455
+          line: 320
           column: 1
         end:
-          offset: 30674
-          line: 270
+          offset: 40477
+          line: 320
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -889,5 +1034,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:925923fb5b694572a5af8cddadddc0a8c7508e3a53957f10b9b77a90facc27b0"
-  generated_content_sha256: "sha256:96dd1434596d832e101de3c747ece8b61078122393afc2562995bc3f6709123e"
+    sha256: "sha256:39eb74403e306d2d046e2c433f41a84a300064ce5d21af2ed59b476043f93f3a"
+  generated_content_sha256: "sha256:21326231f9d068be020deb1f01e4aece2221eafc09eb65b61d1f1025d183a943"
