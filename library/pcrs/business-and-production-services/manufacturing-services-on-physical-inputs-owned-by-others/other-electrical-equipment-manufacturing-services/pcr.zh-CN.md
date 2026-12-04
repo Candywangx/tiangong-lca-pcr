@@ -322,7 +322,7 @@ CPC 第 88 部规定，按主要加工投入、制成品的所有权及实际加
 - 归一化基准：每一参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：epa-power-supply-assessment
+- 来源：alpha-sac305-disposal
 
 ###### 报废的已装元件适配器电路板（`board_scrap`）
 
@@ -394,7 +394,7 @@ CPC 第 88 部规定，按主要加工投入、制成品的所有权及实际加
 | calc_first_count | 参考流分母 | N 为已结案组内同时具备实际实物交还和首次所有方验收合格记录的唯一适用件数量。N 必须大于零。 | 适用工单、单件或经稽核批次标识、实物交还和首次所有方验收 | 以 item 表示的验收合格装配服务件数 | unsd-cpc3-notes-2025; honor-prospectus-2020 |
 | calc_exchange | 每件清单及保管交接 | 各项交换 i 的归属总量 A_i 只除以 N 一次。保留源数据单位。仅在需要时以系数 3.6 将 kWh 转为 MJ。缺失值保留未知。 | 不重叠的可归属观测量、匹配的 N 及原单位 | 每项实体交换相对参考流的用量 | eu-ilcd-general-lca |
 | calc_component_balance | 耗用、交还件数及质量 | 将每批首次领收量与实际装入、退回所有方或未用返库、获准报废、适用时的有据排放以及结案留存量核对。按计量不确定度解释差额。核算组起始有合格期初结转时须单独识别。内部移动和更换去重。 | 批次领料、分状态观测的完整制品、未用退料、拒收物、废物、暂存库存 | 披露差额的部件及制品平衡 | honor-prospectus-2020; eu-ilcd-general-lca |
-| reconcile_flux_residue_and_air | ethanol_soldering_flux; spent_ethanol_flux; discarded_sac305_paste; ethanol_to_air | 将现场批次与有凭证的进厂板装配状态关联。采用可靠的供应组成和实测领用、退回量，将实际进入工序的乙醇净质量与确认留存、独立残余物和收集或销毁量核对。采用代表性室外排放实测质量，或经验证的闭合组分平衡，覆盖控制后管道和有证据的无组织路径。用实测质量浓度计算时须对应气量及时段。未解释的残余量或库存差不能推定为乙醇排放。外购已装配板负荷不进入现场板件作业，其已有焊膏、助焊剂及废物不重复计入。归属原始量交由通用归一化计算。 | cp_parts_stock; cp_residuals; calc_first_count | 有独立去向依据的原始可归属 kg | epa-power-supply-assessment; sdapcd-soldering-operations |
+| reconcile_flux_residue_and_air | ethanol_soldering_flux; spent_ethanol_flux; discarded_sac305_paste; ethanol_to_air | 将现场批次与有凭证的进厂板装配状态关联。采用可靠的供应组成和实测领用、退回量，将实际进入工序的乙醇净质量与确认留存、独立残余物和收集或销毁量核对。采用代表性室外排放实测质量，或经验证的闭合组分平衡，覆盖控制后管道和有证据的无组织路径。用实测质量浓度计算时须对应气量及时段。未解释的残余量或库存差不能推定为乙醇排放。外购已装配板负荷不进入现场板件作业，其已有焊膏、助焊剂及废物不重复计入。归属原始量交由通用归一化计算。 | cp_parts_stock; cp_residuals; calc_first_count | 有独立去向依据的原始可归属 kg | epa-power-supply-assessment; sdapcd-soldering-operations; alpha-sac305-disposal |
 
 ### 数据质量要求
 
@@ -436,4 +436,5 @@ CPC 第 88 部规定，按主要加工投入、制成品的所有权及实际加
 | honor-prospectus-2020 | literature | [深圳欧陆通电子股份有限公司 2020 年招股意向书，第六节，印刷页 1-1-91 至 93、1-1-97 至 100、1-1-108 至 111](https://static.cninfo.com.cn/finalpage/2020-08-03/1208116497.PDF) | 实际客供印制电路板、电子元件和结构件，加工费，与仅加工板件区分的成品装配，库存核算、检验和验收。 |
 | eu-ilcd-general-lca | official_guidance | [欧盟委员会联合研究中心，ILCD 手册，生命周期评价通用指南详细版，2010 年](https://op.europa.eu/en/publication-detail/-/publication/325e9630-8447-4b96-b668-5291d913898e) | 前景边界、取舍、单元过程核算、分配及代表性证据。 |
 | epa-power-supply-assessment | official_guidance | [U.S. EPA EPA/600/S-95/025](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30003VL4.TXT), Manufacturing Process and Table 1 | 电源工厂实地观察到乙醇型助焊剂及废物移交。只在现场工序实际对应时采用。 |
+| alpha-sac305-disposal | literature | MacDermid Alpha，ALPHA OM355 SAC305 安全数据表第 13 节及焊膏回收. https://www.macdermidalpha.com/sites/default/files/sds_pdfs/NA/248334_ALPHA%20ASSEMBLY%20SDS%20GHS%20UN_ENGLISH%20%28US%29.PDF#page=9; https://www.macdermidalpha.com/products/circuit-board-assembly/solder-recycling | 支持将有凭证的 SAC305 剩余焊膏单独纳入废物管理，实际具资质接收方及转移另行核实。 |
 | sdapcd-soldering-operations | official_guidance | [San Diego County APCD, Soldering Operations](https://www.sdapcd.org/content/dam/sdapcd/documents/permits/emissions-calculation/soldering/APCD-Soldering-Operations.pdf#page=1), pp. 1–2 | 采用组分衡算并核实适用性；分别验证收集效率和去除效率。 |
