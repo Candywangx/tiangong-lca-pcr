@@ -239,19 +239,65 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ipcc-2006-mobile-combustion`
 
-###### 有证据的直接地表水排放中的铵（`ammonium_to_surface_water`）
+###### 填埋气火炬排入空气的氮氧化物，以 NO2 计（`landfill_flare_nox_as_no2`）
 
-仅对某个已经观测、可归属且具有相容水量和分析证据的地表水排放使用本交换。保留实验室以氮计的铵计量口径及实际受纳环境隔室。
+适用于界内运行火炬出口有据的 NOx 排放质量，按 NO2 计。追踪实际运行时段、测量基准、治理状态及有日期的废物批组。避免对同一 NOx 汇总量再建模其中已包括的组分。
 
-- 选定流：排入地表水的铵，以氮计
-- 流属性/单位：质量 / kg（以氮计）
-- 数量规则：按流量加权求得的可归属铵质量（以氮计）除以批次接收并填埋的质量，均以千克计
+- 选定流：填埋气火炬排入空气的氮氧化物，以 NO2 计
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 kg 参考流的可归属记录质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：`ea-landfill-leachate-monitoring`; `ea-landfill-performance-monitoring`
+- 采集协议：`cp_flare_pollutants`
+- 来源：ea-lftgn05-flare
+
+###### 填埋气火炬排入空气的一氧化碳（`landfill_flare_co`）
+
+适用于界内火炬实际出口有据的一氧化碳释放。将释放关联至实际燃烧及相关时段。填埋气收集、放空及输送至发电或有用热量系统属于不同路径。
+
+- 选定流：填埋气火炬排入空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 kg 参考流的可归属记录质量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_flare_pollutants`
+- 来源：ea-lftgn05-flare
+
+###### 有证据的直接地表水排放中的铵离子（`ammonium_to_surface_water`）
+
+仅在实际实验室方法或独立支持的形态鉴定识别出铵离子 NH4+，且有证据证明直接排入地表水时，采用此交换。保留原始质量基准。采用记录的 NH4+ 物种质量，或将已确认专属于 NH4+ 的以氮计负荷换算为 NH4+ 质量。外送处理移交与环境监测分别记录。
+
+- 选定流：排入地表水的铵离子
+- 流属性/单位：质量 / kg
+- 数量规则：匹配的直接排放中归属的 NH4+ 质量 kg 除以批组验收质量 kg。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_leachate_species`
+- 来源：ea-landfill-leachate-monitoring, ea-landfill-performance-monitoring
+
+###### 排入地表水的总氨氮，以 N 计（`total_ammoniacal_n_to_surface_water`）
+
+仅在实际可归属直接排放口测得分析定义明确的总氨氮负荷时采用，并按 N 质量报告。核对汇总分析定义与所选清单身份一致。同一排放时段内同一部分氮仅保留一项模型覆盖。汇总身份或排放量不明时，保留证据并标记缺口。
+
+- 选定流：排入地表水的总氨氮，以 N 计
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 kg 参考流的可归属记录质量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_leachate_species`
+- 来源：ea-landfill-leachate-monitoring, ea-landfill-performance-monitoring
 
 ###### 有证据的直接地表水排放中的氯化物（`chloride_to_surface_water`）
 
@@ -287,6 +333,8 @@ sync_with: pcr.en-US.md
 | `cp_site_resources` | sanitary_cell_disposal | 可归属的运营、共享资源和封场后维护 | 表计、领用、库存、作业和资产记录 | 表计和设备标识、日期和任务、电力、燃料牌号和用量、覆盖材料用量、活动驱动因素、维护或封场作业及资产覆盖 | 将表计读数、燃料领用和材料与相应的物理活动及范围核对。区分直接使用量、共享量和估算量。 | kWh, L, kg | 每个计量时段、库存周期或作业事件 | 填埋作业以及清单时间范围内的可归属后续活动 | 声明的单元和已识别的共用设施 | 分别归属直接量和有依据的共享量，再按参考流归一化 | 校准、库存平衡、承包商记录和共享量对账 |
 | `cp_leachate_register` | sanitary_cell_disposal | 收集的渗滤液及水体排放 | 计量、运输、实验室、储存及接收记录 | 单元及表计标识、分流路径、储存和交接的日期与数量、接收方签收、排放途径、排放量、组分浓度、采样时段、检出限和单位 | 核对储量变化和有计量的接收方交接。匹配排放水量、采样覆盖、分析口径及受纳环境隔室。 | m3, kg, mg/L | 每次交接及相关计量时段或采样事件 | 实测期和单独建模的剩余清单时间范围 | 单元渗滤液、有记录的储存和交接点，以及已识别的受纳环境隔室 | 对账储存和交接，按参考流加总经核实且不重叠的排放负荷 | 表计核验、接收方记录、排放证据和实验室质控 |
 | `cp_gas_register` | sanitary_cell_disposal | 甲烷途径和火炬排放 | 捕集计量、火炬记录、排放数据和批次模型输入 | 时段及单元或表计覆盖、使用统一口径的气体体积和甲烷比例、捕集、火炬进气、出口证据、停运和放空时段、表面监测、填埋历史、组分及缺失时段 | 核验时间和空间范围的匹配。按实际时段的证据记录销毁或未燃排放。分别保留实测和建模来源并记录重叠。 | m3, kg, fraction | 每个可用计量时段、测试、监测或停运事件 | 带日期的观测期和单独建模至时间范围终点的时段 | 声明的单元、有对应关系的共用填埋气系统及相应排放区域 | 按时段和批次以甲烷质量对账各途径，再按参考流归一化 | 表计与组分质控、代表性、停运记录及模型敏感性 |
+| cp_leachate_species | sanitary_cell_disposal | 直接水排放及氮的分析形态 | 排放流量计及匹配的实验室记录 | 实际排放点和地表水区室、时段或事件、体积、实验室方法及范围、物种或分析定义的汇总量、以物种计或以元素计的单位、质量保证及检出限 | 将实际排放口体积与有代表性的采样匹配。记录实测分析物能否识别 NH4+ 或仅报告总氨氮。换算前确认有据的身份和原始基准。液体外送或留存与环境监测分别记录。 | m3、mg/L、kg 以物种计或以 N 计 | 每次实际释放事件或有代表性的匹配时段 | 归属于申报有日期批组的实际排放时段 | 实际对外水环境交界、计量及取样点 | 每 1 kg 参考流 | 可追溯的排放口及接收介质依据、体积和采样匹配、实验室分析范围及不确定性 |
+| cp_flare_pollutants | sanitary_cell_disposal | 实际火炬出口分析物与排放质量 | 火炬工况、排气监测及填埋气系统台账 | 火炬及排放点编号、批组及气源份额、测试及时段、实际燃烧和启停状态、实际附加燃料、治理条件、分析物及报告基准、浓度与同步体积或流量及时长、温度、压力、湿度和 O2、检出限及不确定性 | 核实实际火炬燃烧、真实排口和代表性运行状态。将各污染物浓度与实测气量匹配，或采用可归属的实测质量。统一读数计量基准后，将共用作业归入同一有日期的批组。 | kg、mg/m3、m3、h | 各火炬受测或有代表性的运行时段 | 与申报放置批组及其时间范围匹配的火炬运行 | 真实火炬出口及源点和治理点，排除收集系统放空点及能源利用设备 | 每 1 kg 参考流 | 经校准的气量及浓度依据、相容的参比条件、工况日志、批组归属依据和检出限 |
 | `cp_aftercare_register` | sanitary_cell_disposal | 封场、封场后维护和资本覆盖 | 作业文件、资产台账和模型记录 | 服务期间、已填埋废物的年龄与组分、覆盖的作业、实测或估算量、时间范围、数据覆盖、退化或变化假设及归属权重 | 将有日期的场址记录与填埋批次匹配，并说明未观测时段预测及其不确定性的依据。 | years, kg, kWh, m3 | 每次变更、报告期或实际作业 | 至声明的填埋后清单时间范围终点 | 声明的单元及可识别的共用资产 | 分别保留实测和预测贡献，再按参考流汇总 | 可追溯的情景、覆盖声明、活动确认及敏感性 |
 
 ### 计算规则
@@ -297,6 +345,8 @@ sync_with: pcr.en-US.md
 | `normalize_cell_exchanges` | 所有清单行 | 对每个适用的交换，在声明的核算时段内加总同一合格填埋批次的可归属数量并除以 A。纳入可归属的零接收处理和时间范围内建模的后续活动。服务参考量为 1 kg。区分实际观测时间和填埋时间，并对相同的接收质量预测至声明终点的封场后维护。 | 接收并填埋的批次质量、可归属作业、排放记录及后续活动情景 | 每参考流的交换强度 | `ea-landfill-waste-acceptance`; `ipcc-2019-solid-waste-disposal`; `ea-landfill-performance-monitoring` |
 | `reconcile_leachate` | 收集的渗滤液和直接水体排放 | 使用相容单位，将期初储量和计量净流入同结束储量、有计量的场外交接及其他有证据的去向对账。内部回流使用净值。对每个经确认的直接排放时段，逐项以相容的排放体积乘以有证据组分的代表性浓度，按记录的物质计量口径换算为 kg，汇总互不重叠的时段。采用有记录的方法及敏感性分析处理缺失数据和未检出值。地表水和地下水监测浓度本身不能确定可归属的排放负荷。 | 收集表计、储存、接收方记录、排放水量、实验室及监测证据 | 归一化前的转移废物体积和按环境隔室记录的排放组分质量 | `ea-landfill-leachate-monitoring`; `ea-landfill-performance-monitoring` |
 | `reconcile_methane` | 填埋甲烷和火炬未燃甲烷 | 按带日期的填埋批次、废物组分和已声明的参数来源采用 IPCC 一阶衰减方法，并使用具有代表性的单元或场址实测证据。对各相容时段，将生成甲烷与捕集量及未捕集量对账，同时考虑有证据的存量变化或其他去向。将捕集甲烷与火炬进气、捕集系统的泄漏或放空以及有记录的存量变化对账。对未捕集途径，仅对相应甲烷采用经论证的覆盖层氧化处理。在不重复的前提下，将到达空气的逸散甲烷、捕集系统排放及火炬进气甲烷减去经证实的已销毁甲烷后的量求和。仅在有证据覆盖的区域与时段，以实测排放估计替代相应模型分项。调查不相容或负的平衡值，并剔除重复途径。 | 记录日期的批次质量和组分、模型参数、气体体积及甲烷比例、实际火炬记录、销毁量或出口证据、旁路和逸散证据 | 归一化前各途径和时段的甲烷质量，单位 kg | `ipcc-2019-solid-waste-disposal`; `ea-landfill-surface-gas-monitoring`; `ea-landfill-performance-monitoring` |
+| reconcile_flare_pollutants | 火炬以 NO2 计的 NOx、CO 及有据实测分析物 | 采用实测物种质量，或将各匹配时段以 mg/m3 表示的浓度乘以以 m3 表示的排气体积求和，再乘以 10^-6 得 kg。统一湿度、温度、压力和氧基准。将按参比氧修正的浓度还原为实测体积对应的氧基准，或采用经证明等效的匹配气量。采用有代表性的工况，保留受测及未测覆盖，并按有据气源贡献将共用火炬负荷只归入有关有日期批组一次。收集泄漏与放空、发电或有用热量设备排气以及独立的甲烷和二氧化碳路径台账分别保留。达标限值不能用于计算排放质量。 | cp_flare_pollutants, cp_gas_register, accepted_cohort_denominator | 归一化前按火炬、分析物和匹配时段记录 kg | ea-lftgn05-flare, ipcc-2019-solid-waste-disposal |
+| reconcile_ammonium_basis | ammonium_to_surface_water, total_ammoniacal_n_to_surface_water | 对同一实际排口时段，将以 mg/L 表示的代表性浓度乘以相容的实测体积 m3，再乘 10^-3 得按原分析基准表示的 kg。已确认的物种采用 kg NH4+。仅当方法识别 NH4+ 而数值以 N 质量表示时，将 kg N 乘摩尔质量比 M(NH4+)/M(N)，约为 18.039/14.007。相容的总氨氮保留为 kg N，不换算为 NH4+。两种分析均存在时保留原始数据，每一部分氮仅建模一次。将可归属数量除以正数 A。 | cp_leachate_species, cp_leachate_register, accepted_cohort_denominator | 每参考流的 kg NH4+ 或相容汇总量的 kg N | ea-landfill-leachate-monitoring, ea-landfill-performance-monitoring |
 | `estimate_combustion_co2` | 柴油产生的化石源二氧化碳 | 使用可归属的实际燃料量和相容的化石碳基准或有记录的非道路排放因子，使单位与实际燃料相符。直接尾气只连接一次。具有独立证据的填埋和火炬或其他生物源燃烧产生的二氧化碳与化石排放分开记录，并披露未知的碳来源或覆盖范围。 | 柴油用量、燃料性质、适用因子或直接清单证据 | 归一化前的直接化石源二氧化碳质量，单位 kg | `ipcc-2006-mobile-combustion`; `ipcc-2019-solid-waste-disposal` |
 
 ### 数据质量要求
@@ -316,6 +366,7 @@ sync_with: pcr.en-US.md
 | `verify_service_and_basis` | 要求一项 1 kg 服务输出，并另列普通剩余垃圾交换。核验场址卫生填埋类别、接收资格、衡器称重方法及所有计入质量对应的唯一凭证与填埋关联。检查时间窗口、单元与分母一致性，标记闭合缺口和保管异常。 | `unsd-cpc3-notes-2025`; `ea-landfill-waste-acceptance` |
 | `verify_route_and_release_fates` | 核验接收方和转移、实际的直接排放及其环境隔室，以及仅采用火炬燃烧的填埋气路线。标记声称的能源或其他共产品产出、以设备能力为依据的抵扣、仅凭转移或监测浓度推断的水体排放，以及对同一时段和途径同时使用模型及直接观测所造成的甲烷双计。 | `ipcc-2019-solid-waste-disposal`; `ea-landfill-leachate-monitoring`; `ea-landfill-performance-monitoring` |
 | `verify_gas_and_horizon` | 要求生成、捕集、氧化、销毁、旁路和排放采用一致的甲烷质量基准。标记超出观测的物理范围或声明的模型边界的流、无证据的零值、不相容的覆盖范围，以及缺少观测期、清单时间范围或不确定性披露的数据集。 | `ipcc-2019-solid-waste-disposal`; `ea-landfill-surface-gas-monitoring`; `ea-landfill-performance-monitoring` |
+| verify_flare_and_nitrogen_basis | 核查有据的火炬运行、排口计量基准、归属质量和互不重叠的路径。核查实际直接水排放、实测分析物和兼容的原生质量基准。总氨氮结果不能单独确立 NH4+ 排放，空气或水监测浓度也不能单独给出排放质量。适用排放证据缺失或路径重叠标记为不完整。 | ea-lftgn05-flare, ea-landfill-leachate-monitoring |
 | `verify_study_use_and_coverage` | 核实归属、资产和封场后维护覆盖、转移连接以及各组分的单独身份，并披露校验限制。未解决的重要排放、缺失路线、资产或封场后维护负荷会实质影响预定比较时，暂缓比较。 | `ipcc-2019-solid-waste-disposal`; `ea-landfill-leachate-monitoring`; `ea-landfill-performance-monitoring` |
 
 ## 10. 发布数据集画像
@@ -338,6 +389,7 @@ sync_with: pcr.en-US.md
 | ea-landfill-waste-acceptance | official_guidance | 英国环境署，[《接收符合要求的废物》](https://www.gov.uk/guidance/landfill-operators-environmental-permits/accept-the-right-waste) | 当地接收资格、已接收载荷及异常处理的证据实例。 |
 | ipcc-2019-solid-waste-disposal | method_factor | 政府间气候变化专门委员会，[《2019 年修订版》第 5 卷第 3 章《固体废物处置》](https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_3_Ch03_SWDS.pdf)，第 3.2.1 至 3.2.3 节及第 3.7 节 | 一阶衰减、废物组分、延迟产生甲烷、捕集与氧化以及不确定性。本前景研究将国家清单方法用于有日期的场址批次。 |
 | ea-landfill-performance-monitoring | official_guidance | 英国环境署，[《监测并报告填埋场环境绩效》](https://www.gov.uk/guidance/landfill-operators-environmental-permits/monitor-and-report-your-performance) | 场址渗滤液、火炬与填埋气监测证据，以及环境监测、运营和封场后维护的区分。 |
-| ea-landfill-leachate-monitoring | official_guidance | 英国环境署，[LFTGN 02《填埋场渗滤液、地下水和地表水监测》](https://www.gov.uk/government/publications/monitoring-of-landfill-leachate-groundwater-and-surface-water-lftgn-02) | 区分监测点，以及保持水量观测和分析物证据一致。 |
+| ea-lftgn05-flare | official_guidance | [英国环境署，LFTGN 05 封闭式填埋气火炬监测指南，表 2.1、第 5.1–5.4 节和附录 1](https://assets.publishing.service.gov.uk/media/5a7e4e21e5274a2e8ab47286/LFTGN05.pdf) | 列明火炬 CO 和以 NO2 计的 NOx，说明排放质量计算中浓度和体积基准的相容要求。采用实际场址适用数据。 |
+| ea-landfill-leachate-monitoring | official_guidance | [英国环境署，LFTGN 02 填埋场渗滤液、地下水和地表水监测，表 7.4 和附录 13](https://assets.publishing.service.gov.uk/media/5a7ece0840f0b62305b8349c/LFTGN02.pdf) | 区分直接排放口和环境监测点，记录以 N 计的氨氮。可采用的物种或汇总量取决于有据的分析范围。 |
 | ea-landfill-surface-gas-monitoring | official_guidance | 英国环境署，[LFTGN 07《填埋气表面排放监测》](https://www.gov.uk/government/publications/monitoring-landfill-gas-surface-emissions-lftgn-07) | 填埋场表面甲烷实测的面积和时间覆盖证据。 |
 | ipcc-2006-mobile-combustion | method_factor | 政府间气候变化专门委员会，[《2006 年指南》第 2 卷第 3 章《移动源燃烧》](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)，第 3.3 节 | 非道路机械耗油和二氧化碳核算以及因子的适用性核验。 |
