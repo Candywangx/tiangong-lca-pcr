@@ -249,6 +249,38 @@ Include documented final disposal of a rejected composite article only with evid
 - Evidence kind: Method formula (`method_formula`)
 - Sources: eu-pef-2021
 
+###### Separately discarded polymethyl methacrylate machining dust (`pmma_machining_dust_waste`)
+
+Use when an in-scope dry finishing activity produces separately captured PMMA dust that crosses the gate as waste. Confirm material, net dust mass and actual receiver. Keep coarse offcuts separate. For inseparable filter media and dust sent together, describe and weigh that combined material once at the waste gate. Identify the PMMA fraction separately for physical balance only when independently supported.
+
+- Selected flow: Separately discarded polymethyl methacrylate machining dust
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net dust mass actually transferred for treatment / N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_pmma_particles`
+- Sources: avadent-fixed-hybrids; dental-particle-study-2025; eu-pef-2021
+
+##### Elementary flows
+
+###### Polymethyl methacrylate particulate released to ambient air (`pmma_particulate_air`)
+
+Use only for independently identified PMMA particulate at an actual outdoor outlet, after any controls in use. Separate that emitted fraction from capture, storage, internal air recirculation and waste disposal. Record the measured particle-size coverage. Indoor sample results and generic particulate mass cannot establish this flow or its amount.
+
+- Selected flow: Polymethyl methacrylate particulate to air
+- Flow property / unit: Mass / kg
+- Amount rule: Independently identified, measured PMMA particulate mass attributed to the cohort / N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_pmma_particles`
+- Sources: dental-particle-study-2025; eu-pef-2021
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -269,14 +301,16 @@ Use a declared, closed cohort of otherwise eligible ordered arch units at one si
 | cp_material | hybrid_denture_lab | custody and physical materials | calibrated weighing and stock ledger | material and component keys; gross, actual tare and net mass; issue, return and carryover dates; incorporated mass evidence; accepted article mass; reusable or scrap disposition; scale resolution | Weigh actual items and issued material or use traceable calibrated weighing records. Maintain separate physical ledgers by material and stock state, and separately record the accepted article's net mass from gross mass less actual tare. | kg | each transfer, disposition and stock close | opening to closing count across attributed work periods | declared shop and stock locations | reconcile by material, then report cohort quantity per reference flow | calibrated scale, uncertainty and lot-to-job trace, stock and mass closure |
 | cp_power | hybrid_denture_lab | purchased electricity | meter and equipment-time ledger | meter and circuit IDs; timestamp and interval kWh; direct reads; relevant operating state and hours; charged shop areas; parent meter totals | Read calibrated interval meters and verify which circuits serve the measured work. Join equipment-time logs and contemporaneous energy intensity measurements where a shared pool must be attributed. | kWh | at metered interval resolution, reviewed at each reporting close | periods containing all attributable work and reconciled meter totals | identified workshop circuits and supported shared loads | sum attributed cohort kWh per reference flow | meter coverage and calibration, all served activity drivers and utility reconciliation |
 | cp_outlet | hybrid_denture_lab | workshop waste and direct releases | destination, scale and site monitoring records | material or specific substance; amount and unit; outlet or receiving medium; waste transfer and destination IDs; open stocks; measurement or factor basis and coverage | Pair each site record with the material, period and route. Separate internal capture, offsite transfer and verified environmental release. Retain the paperwork for stocks awaiting transfer. | kg | by exchange event or recorded monitoring interval | work periods and documented closing disposition or waste stock | declared shop and physical boundary | aggregate each physical outlet quantity per reference flow | transfer receipt or documented monitoring basis, custody records and reconciled closing stock |
+| cp_pmma_particles | hybrid_denture_lab | PMMA dust destinations and verified outdoor releases | Matched production, filter, scale and outlet records | Non-identifying job and machine keys, PMMA grade and operation, capture and recirculation state, dust net mass and destination, exhaust identity, exact analyte and size basis, measured mass or concentration and compatible gas volume, sampling intervals and detection limit | Join lot and operation logs to dust stock, consignment and actual outlet records. Do not transfer an indoor measurement to an environmental outlet. | kg or mg/m3 and m3 | Each waste movement and compatible outlet interval | Matched eligible production and documented removal periods | Actual collector and environmental outlet | per reference flow | Material-specific identification, calibration, controls, receiver record and sampling coverage |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | c_count | hybrid_denture_service | N is the number of distinct arch-unit keys with an eligible actual order, workshop release, completed handback and first accepted event. Require N greater than zero. Report 1 item for one service reference. | cp_job_release | N, reference amount | unsd-cpc3-2025; avadent-pricelist-2023 |
-| c_mass | bar_in, pmma_blank, accepted_article_return, unused_bar_return, rejected_article_return, pmma_offcut, rejected_article_waste | Net mass is measured gross mass less the measured tare. Reconcile each material before normalization. Opening stock plus external receipts equals closing stock plus material in the accepted articles, unused material returned, material in non-waste rejected returns, material transferred as waste and measured direct losses. Count each physical quantity once. Use documented constituent amounts for a material-specific balance on a composite stream. If constituent amounts are unavailable, retain the measured composite total and disclose the unresolved material-specific balance. Disclose residuals against measurement uncertainty. Use the whole article mass as a separate cross-check, without adding it to the component mass balance. | cp_material; cp_outlet | reconciled attributable exchange quantities in kg | eu-pef-2021 |
+| c_mass | bar_in, pmma_blank, accepted_article_return, unused_bar_return, rejected_article_return, pmma_offcut, rejected_article_waste, pmma_machining_dust_waste, pmma_particulate_air | Net mass is measured gross mass less the measured tare. Reconcile each material before normalization. Opening stock plus external receipts equals closing stock plus material in the accepted articles, unused material returned, material in non-waste rejected returns, material transferred as waste and measured direct losses. Count each physical quantity once. Use documented constituent amounts for a material-specific balance on a composite stream. If constituent amounts are unavailable, retain the measured composite total and disclose the unresolved material-specific balance. Disclose residuals against measurement uncertainty. Use the whole article mass as a separate cross-check, without adding it to the component mass balance. | cp_material; cp_outlet | reconciled attributable exchange quantities in kg | eu-pef-2021 |
 | c_electricity | grid_power | Attributed kWh equals the sum of directly assigned kWh and shared-pool kWh multiplied by the cohort's fraction of the measured physical driver. Scope the denominator of each fraction to all activities served by that pool in the period. Reconcile the pools with the parent meter without overlap. | cp_power | cohort electricity in kWh | eu-pef-2021 |
+| c_pmma_particles | pmma_machining_dust_waste, pmma_particulate_air | Use verified net PMMA dust mass actually handed over as waste. For an outdoor outlet, use validated measured mass or PMMA-specific concentration multiplied by discharged air volume for the matched interval and consistent reference conditions. Convert mg to kg. Allocate shared measurements only with a representative physical basis. Reconcile PMMA constituents with offcuts, stock and other documented exits without using the balance difference as an emission. Treat particulate size aggregates and nested fractions on a disjoint basis. | cp_pmma_particles; cp_material | Separate attributed PMMA waste and emitted mass in kg before normalization | dental-particle-study-2025; eu-pef-2021 |
 | c_normalize | all inventory rows | Divide each separately reconciled attributed cohort exchange amount by N once, preserving its measured physical unit. Keep unverified exchanges unresolved. | cp_job_release; cp_material; cp_power; cp_outlet; N | amount per reference flow | eu-pef-2021 |
 
 ### Data Quality Requirements
@@ -295,6 +329,7 @@ Use a declared, closed cohort of otherwise eligible ordered arch units at one si
 | v_commercial | job eligibility | Reject the case if it lacks a documented physically supplied structural titanium bar, continuous principal title to input and completed article, an actual separate workshop fee, or matching completion, handback and acceptance. | unsd-cpc3-2025; avadent-pricelist-2023 |
 | v_count | hybrid_denture_service | Require one item per uniquely identified first-accepted completed arch and one positive cohort count. If an event records rejection, an intermediate try-in, rework within the original gate or a duplicate of acceptance, retain its job and disposition and exclude that event from the count. | avadent-pricelist-2023; avadent-hybrid-dispatch |
 | v_reconcile | material, status and electricity ledgers | Require traceable receipts and releases, stock and residual reconciliation, and measured energy attribution on the same cohort. If unmeasured quantities or unjustified residuals prevent material or energy closure, report incompleteness and withhold the foreground result. | eu-pef-2021 |
+| v_pmma_particles | PMMA particulate quantity and fate | Confirm cohort, material identity, documented capture and actual destination. Require a compatible measured exhaust basis for a release and distinguish verified absence, non-detect and missing measurements. Do not duplicate a single physical mass in offcuts, collected dust, composite waste and outdoor release. | dental-particle-study-2025; eu-pef-2021 |
 | v_export | identified study package | Require compatible flow identity, count support, unit links and source coverage. Omit any patient or clinical data. Apply to the environmental service inventory only. | eu-pef-2021 |
 
 ## 10. Published Dataset Profile
@@ -320,3 +355,4 @@ Use a declared, closed cohort of otherwise eligible ordered arch units at one si
 | avadent-hybrid-dispatch | extension_guidance | [AvaDent FAQ, Turnaround & delivery](https://www.avadent.com/faq/). | Distinguishes approval of design, hybrid completion and dispatch in the manufacturer's general service. It does not evidence a particular bar, paid job or accepted handback. |
 | avadent-fixed-hybrids | extension_guidance | [AvaDent Fixed Hybrids, Solid Bar and Material](https://www.avadent.com/products/fixed-hybrids/). | Corroborates the structural bar and PMMA in adjacent hybrid configurations. Require actual material and site records for the specific commissioned case. |
 | eu-pef-2021 | official_guidance | [European Commission Recommendation (EU) 2021/2279, Annex I, sections 3.2.1, 4.3, 4.4.2, 4.5 and 4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng). | General unit, inventory, site data and multifunctionality principles. No category-specific amounts are adopted. |
+| dental-particle-study-2025 | literature | [Airborne Dental Material Particulates and Occupational Exposure: Computational and Field Insights into Airflow Dynamics and Control Strategies, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12656123/), material scope and indoor experiment. | Supports the mechanical particle generation and capture screening. Occupational measurements and simulated indoor concentrations provide no outdoor mass, quantitative range or process default. |
