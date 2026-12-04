@@ -343,6 +343,26 @@ process_inventory:
               source_ids:
                 - dell-prodeploy-client-2026
             ranges: []
+        - row_id: closeout_molded_pulp_cushion
+          role: "Discarded molded paper pulp cushion"
+          name: "Molded paper pulp packaging cushion waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for identified molded paper pulp cushions removed from monitor packaging during the job and actually handed over for waste management. Record cushions retained by the customer, returned, reused or held in storage by their actual fate. Cushions arriving with customer equipment are custody material."
+          amount:
+            expression: "Sum net cushion mass from verified transfers attributable to the closed job cohort and divide by its accepted installation count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_molded_pulp_transfer
+              source_ids:
+                - dell-monitor-s2721dgf-unpacking
+                - dell-prodeploy-client-2026
+            ranges: []
         - row_id: closeout_ldpe_film
           role: "Discarded low-density polyethylene film"
           name: "Low-density polyethylene packaging film waste"
@@ -437,6 +457,18 @@ dataset_production:
       site_scope: "Declared customer site staging, installation point and waste or custody transfer point"
       aggregation_rule: "Sum net quantities by material and fate using the same cohort, keeping returns, retention and waste transfer separate."
       quality_evidence: "Stock records, scale checks, material identification and receiving or treatment record"
+    - protocol_id: cp_molded_pulp_transfer
+      process_id: "installation_closeout"
+      flow_role: "Molded paper pulp cushion identity and fate"
+      record_type: "Job record, packaging specification or marking, scale record and receiving ticket"
+      raw_fields: "job and monitor or package IDs, cushion material, lot, gross and tare or direct net mass, custody status, reuse or return, opening and closing retention, transfer date and recipient"
+      collection_method: "Match cushions to the monitor actually unpacked. Identify and weigh molded pulp separately from cartons and film and verify the transfer and responsibility from records."
+      unit: "kg"
+      frequency: "Each actual transfer or stock change"
+      temporal_coverage: "Attributable closeout and retention across periods"
+      site_scope: "Customer unpacking, staging and handoff points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Actual packaging material, traceable net weight and signed receiving record"
   calculation_rules:
     - id: calc_accepted_count
       applies_to: "accepted_installation"
@@ -490,6 +522,17 @@ dataset_production:
       output: "Reconciled net packaging quantities by fate"
       source_ids:
         - dell-prodeploy-client-2026
+        - ghgp-product-standard-2011
+    - id: calc_molded_pulp_waste
+      applies_to: "closeout_molded_pulp_cushion"
+      rule: "Reconcile identified cushions by net mass across receipts, opening stock, returns, reuse, closing stock and verified external waste transfers. Attribute each cushion once, separately from corrugated board and film. Normalize net actual waste transfers using positive N for the same cohort under calc_reference_inventory."
+      inputs:
+        - cp_molded_pulp_transfer
+        - "job attribution"
+        - N
+      output: "kg of molded paper pulp cushion waste per reference flow"
+      source_ids:
+        - dell-monitor-s2721dgf-unpacking
         - ghgp-product-standard-2011
   data_quality_requirements:
     - id: dq_service_gate
@@ -552,13 +595,17 @@ data_sources:
     type: "literature"
     reference: "[Dell On-site Hardware Installation Service v2.3, service overview and project closeout](https://i.dell.com/sites/content/shared-content/services/de/Documents/onsite-hardware-installation_de.pdf)"
     used_for: "Evidence for labour-only service, readiness and functional verification of peripherals, packing handoff, customer checklist and acceptance."
+  - id: "dell-monitor-s2721dgf-unpacking"
+    type: "literature"
+    reference: "[Dell, S2721DGF monitor disassembly instructions, p. 1 steps S1–S4](https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitor/dell-s2721dgfa-monitor_Users-Guide3_en-us.pdf#page=1)"
+    used_for: "Example of monitor packaging with a molded pulp cushion identified at S3 and a separate EPE bag at S4. Use the actual job for material and fate."
   - id: "ghgp-product-standard-2011"
     type: "standard"
     reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 8–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
     used_for: "Traceable activity and site records, subdivision before allocating common resources, and consistent inventory accounting."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bf051f3ea6bb5aba5f73470e030642baf21202a3fbaf0e56f8bcd371bae1bf21"
+  source_sha256: "sha256:856d04f53657693ed24be9bff1c0cafe599c2c81d284e77a0504f6f606035ed6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6529"
@@ -609,16 +656,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20983"
+    - unit_id: "normative_21993"
       family: "allocation"
       span:
         start:
-          offset: 20983
-          line: 283
+          offset: 21993
+          line: 298
           column: 1
         end:
-          offset: 23169
-          line: 292
+          offset: 24179
+          line: 307
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| split_service_resources | shared meters, bundled activities and consumables | Subdivide by work-order time window, a dedicated meter or separately tracked stock first. For a remaining causal shared load use validated measured consumption or observed activity duration with representative measured draw, reconcile all shares to the common total and disclose residual and uncertainty. An invoice price or the building's full meter total cannot justify allocation to the installed set. | `ghgp-product-standard-2011` |\n| share_route_by_cause | service travel | Directly assign a dedicated trip and any leg demonstrably caused by one order. For inseparable shared route segments, document a causal allocation using observed attributable distances or time on comparable legs, match vehicle, stops, return and empty legs, and reconcile allocated and unallocated shares to the logged route total. Equal allocation requires evidence of comparable demand. If allocation cannot be supported, report incomplete coverage. | `ghgp-product-standard-2011` |\n| retain_failed_attempts | cohort and retry accounting | Link previously failed or cancelled attempts, rework, and follow-up visits to their order and activity records. Include eligible consumed resources once in the appropriate closed cohort. Unaccepted orders generate zero reference units. Carry open jobs and their resource records into the cohort upon closure, without counting them in more than one denominator. A cohort with zero acceptances cannot produce a per-unit result. | `ghgp-product-standard-2011`, `dell-onsite-hardware-2007` |\n| separate_custody_and_waste | retained hardware, returns and recycling | Physical assets, retained and returned packing and waste transfers do not represent service coproducts. Reconcile each custody change and link the accountable treatment process once. No avoided device production, extended useful life, substituted operation or assumed recycling credit enters this service inventory. | `dell-prodeploy-client-2026`, `dell-onsite-hardware-2007`, `ghgp-product-standard-2011` |\n\n"
       headings:
@@ -637,12 +684,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20983
-              line: 283
+              offset: 21993
+              line: 298
               column: 1
             end:
-              offset: 21023
-              line: 283
+              offset: 22033
+              line: 298
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -657,16 +704,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31454"
+    - unit_id: "normative_33801"
       family: "validation"
       span:
         start:
-          offset: 31454
-          line: 322
+          offset: 33801
+          line: 339
           column: 1
         end:
-          offset: 33124
-          line: 331
+          offset: 35471
+          line: 348
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | service eligibility | Flag work outside the desktop, monitor, wired keyboard and wired mouse scope, loss of ownership evidence, a different asset set at handoff, or unresolved separation of separately supplied work. Require documented existing power and identified customer location. | `unsd-cpc3-pc-installation-2025`, `dell-prodeploy-client-2026` |\n| validate_acceptance_count | reference integrity | Require exactly one product service reference of 1 item per unique first accepted installation. Reconcile failed and cancelled attempts, all repeats and open jobs. A payment, visit completion or check of one peripheral alone cannot support acceptance. | `dell-onsite-hardware-2007` |\n| validate_matched_cohort | physical completeness | Verify that metered onsite intervals, all attributable route legs, material and packaging records, failure and rework activity, and transfers use the same closed cohort and allocation basis. Flag unknown material data as incomplete and reject normalization when the accepted cohort count is zero. | `dell-prodeploy-client-2026`, `ghgp-product-standard-2011` |\n| validate_units_and_links | source linkage and coverage | Confirm the native reference property, unit group and service flow support exactly the declared unit. Check additive shares, energy conversion, material tare, recorded treatment and compatible outputs, without adding fuel or direct release already in a purchased transport process. Report missing or unverified links and avoid claiming a completed native dataset. | `ghgp-product-standard-2011` |\n\n"
       headings:
@@ -685,12 +732,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31454
-              line: 322
+              offset: 33801
+              line: 339
               column: 1
             end:
-              offset: 31476
-              line: 322
+              offset: 33823
+              line: 339
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -761,106 +808,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "split_service_resources"
       identity_kind: "explicit"
-      unit_id: "normative_20983"
+      unit_id: "normative_21993"
       source_span:
         start:
-          offset: 21096
-          line: 287
+          offset: 22106
+          line: 302
           column: 1
         end:
-          offset: 21613
-          line: 287
+          offset: 22623
+          line: 302
           column: 518
     - pointer: "/allocation_rules/1"
       rule_id: "share_route_by_cause"
       identity_kind: "explicit"
-      unit_id: "normative_20983"
+      unit_id: "normative_21993"
       source_span:
         start:
-          offset: 21614
-          line: 288
+          offset: 22624
+          line: 303
           column: 1
         end:
-          offset: 22140
-          line: 288
+          offset: 23150
+          line: 303
           column: 527
     - pointer: "/allocation_rules/2"
       rule_id: "retain_failed_attempts"
       identity_kind: "explicit"
-      unit_id: "normative_20983"
+      unit_id: "normative_21993"
       source_span:
         start:
-          offset: 22141
-          line: 289
+          offset: 23151
+          line: 304
           column: 1
         end:
-          offset: 22685
-          line: 289
+          offset: 23695
+          line: 304
           column: 545
     - pointer: "/allocation_rules/3"
       rule_id: "separate_custody_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_20983"
+      unit_id: "normative_21993"
       source_span:
         start:
-          offset: 22686
-          line: 290
+          offset: 23696
+          line: 305
           column: 1
         end:
-          offset: 23167
-          line: 290
+          offset: 24177
+          line: 305
           column: 482
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_31454"
+      unit_id: "normative_33801"
       source_span:
         start:
-          offset: 31549
-          line: 326
+          offset: 33896
+          line: 343
           column: 1
         end:
-          offset: 31918
-          line: 326
+          offset: 34265
+          line: 343
           column: 370
     - pointer: "/validation_rules/1"
       rule_id: "validate_acceptance_count"
       identity_kind: "explicit"
-      unit_id: "normative_31454"
+      unit_id: "normative_33801"
       source_span:
         start:
-          offset: 31919
-          line: 327
+          offset: 34266
+          line: 344
           column: 1
         end:
-          offset: 32254
-          line: 327
+          offset: 34601
+          line: 344
           column: 336
     - pointer: "/validation_rules/2"
       rule_id: "validate_matched_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_31454"
+      unit_id: "normative_33801"
       source_span:
         start:
-          offset: 32255
-          line: 328
+          offset: 34602
+          line: 345
           column: 1
         end:
-          offset: 32666
-          line: 328
+          offset: 35013
+          line: 345
           column: 412
     - pointer: "/validation_rules/3"
       rule_id: "validate_units_and_links"
       identity_kind: "explicit"
-      unit_id: "normative_31454"
+      unit_id: "normative_33801"
       source_span:
         start:
-          offset: 32667
-          line: 329
+          offset: 35014
+          line: 346
           column: 1
         end:
-          offset: 33122
-          line: 329
+          offset: 35469
+          line: 346
           column: 456
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -889,27 +936,27 @@ normative_context:
           column: 243
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20983"
+      unit_id: "normative_21993"
       source_span:
         start:
-          offset: 20983
-          line: 283
+          offset: 21993
+          line: 298
           column: 1
         end:
-          offset: 21023
-          line: 283
+          offset: 22033
+          line: 298
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31454"
+      unit_id: "normative_33801"
       source_span:
         start:
-          offset: 31454
-          line: 322
+          offset: 33801
+          line: 339
           column: 1
         end:
-          offset: 31476
-          line: 322
+          offset: 33823
+          line: 339
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -918,5 +965,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bf051f3ea6bb5aba5f73470e030642baf21202a3fbaf0e56f8bcd371bae1bf21"
-  generated_content_sha256: "sha256:408dda0846b990214c64af4e64f498b9bab766937cacdcec2d1f61f2336479c3"
+    sha256: "sha256:856d04f53657693ed24be9bff1c0cafe599c2c81d284e77a0504f6f606035ed6"
+  generated_content_sha256: "sha256:3cded00312805c26d5964a88b7cf30b9b9c048832229533963871d85bec707a9"
