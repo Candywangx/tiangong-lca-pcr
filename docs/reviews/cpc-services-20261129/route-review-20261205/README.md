@@ -25,3 +25,5 @@ The controller checks the original and amended four-file hashes and records auth
 ## Final content verification
 
 The follow-up completed 148 scoped amendments. The original dispositions and the one evidence-backed reassessment remain recorded. The [final individual check report](individual-checks-b0e8db88b6.json) binds all 210 checked methods to their current 840 exact-byte digests, including the nine retained fixes. The checked content remains at the candidate lifecycle stage.
+
+[Source coverage recovery](ci-source-coverage-recovery.json) records the empty V8 test fixture artifact, verified bytes and the scoped fixture correction used for the fresh full run.
