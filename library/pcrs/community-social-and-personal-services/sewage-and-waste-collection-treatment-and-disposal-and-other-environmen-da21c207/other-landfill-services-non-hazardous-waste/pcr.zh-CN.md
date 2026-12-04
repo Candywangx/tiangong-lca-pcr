@@ -76,6 +76,7 @@ sync_with: pcr.en-US.md
 | `first_permanent_placement` | 填埋及异常记录 | 在首次确认永久填埋时确认原预约服务完成。场内移运、暂存和重新搬运保留为内部活动。纳入可归属的拒收、后续退回和重试作业耗用，按实际作业时间关联实物耗用，未填埋部分不计服务量。 | `tarmac-quarrington-hydrogeology`；`ea-waste-acceptance` |
 | `attribute_aftercare` | 填埋、设施、封场和后期维护 | 确定当地责任主体、有日期的封场及后期维护计划和实物消耗。将可归属的填埋设施、封场作业及后续活动纳入申报时间范围。分开记录运营期观测、后续观测和其余估算区间，披露剩余义务或未建模的重要后续负荷。资金保障用于识别责任，不能直接确定实物交换量。 | `ea-inert-landfills`；`ea-landfill-financial-provision`；`ea-aftercare-surrender` |
 | `trace_outgoing_pathway` | 空气和水体路径及废物移交 | 将每项外流物质追溯至实际接收方或环境介质。外运接触水按废物移交处理。区分内部滞留、存储、监测与基本流排放。记录运营、封场及后期维护阶段的空气及水体路径的场址证据。 | `ea-inert-landfills`；`ea-monitor-performance`；`ea-aftercare-surrender` |
+| `assign_disposal_machinery_and_dust` | 场内机械与抑尘作业及外部清单 | 机械、用水和排放覆盖限于授权处置区、可归属的共用道路或设备工况，以及声明时间范围内有关的封场和后期维护。按照实际作业和发动机类别核算。排除同期采石、资源回收、独立施工及场外运输。全使用设备数据集如已涵盖相容的燃料及尾气区段，则相应替代。实测与预测作业分属不重叠的时段。 | `ipcc-mobile-combustion-2006`; `epa-mobile-ghg` |
 
 ## 6. 过程清单结构
 
@@ -107,17 +108,18 @@ sync_with: pcr.en-US.md
 
 ###### 场内设备消耗的柴油（`placement_diesel`）
 
-用库存和设备领用记录核算处置边界内的消耗。保留燃料等级和掺混信息，区分其他作业和场外运输。
+采用实际燃料品级及掺混和有记录的合格填埋、封场及后期维护非道路机械。仅核算供给可归属燃烧及有证据未燃烧损失的上游燃料，排除未用结转或退回燃料及其他作业。披露已由全使用设备数据集涵盖的燃料供应。
 
 - 选定流：非道路用柴油
 - 流属性/单位：体积 / 升
-- 数量规则：分配后的柴油消耗量（升）除以完成处置批次质量（千克）
+- 数量规则：仅上游的归属供应量（升）除以完成处置批次质量（千克）
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：`ipcc-mobile-combustion-2006`
+- 采集协议：`cp_disposal_engine_activity`
+- 来源：`ipcc-mobile-combustion-2006`；`epa-mobile-ghg`
 
 ###### 用于最终覆盖的外购矿质土（`closure_cover_soil`）
 
@@ -132,6 +134,21 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ea-aftercare-surrender`；`ea-landfill-financial-provision`
+
+###### 填埋处置抑尘用自来水（`mains_water_dust_suppression`）
+
+仅用于实测的新供自来水及有记录的合格处置作业或区域的抑尘活动。记录实际供水，排除归属场址其他作业的水。外部供给的其他水按实际来源、处理及交付分别记录。分列收集雨水、留存接触水及内部回用。内部输送或再次喷洒不增加供水。
+
+- 选定流：用于填埋处置抑尘的自来水
+- 流属性/单位：体积 / m3
+- 数量规则：归属的实测自来水立方米数除以完成处置批次的千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_disposal_dust_and_water`
+- 来源：`ea-inert-landfills`；`ea-landfill-management-plans`
 
 ##### 废物流
 
@@ -201,7 +218,7 @@ sync_with: pcr.en-US.md
 
 ###### 场内柴油燃烧直接排放的二氧化碳（`diesel_fossil_co2`）
 
-采用可归属的实际燃料消耗与有证据支持的化石碳基准。区分上游燃料生产和非化石碳。
+采用实际归属燃烧量及相容的化石源尾气实测或燃料含碳基准。通过相容碳基准分列有证据的生物源碳，并与全使用设备清单核对直接尾气覆盖。
 
 - 选定流：排入空气的化石二氧化碳
 - 流属性/单位：质量 / 千克
@@ -211,11 +228,12 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：`ipcc-mobile-combustion-2006`
+- 采集协议：`cp_disposal_engine_activity`
+- 来源：`ipcc-mobile-combustion-2006`；`epa-mobile-ghg`
 
 ###### 处置活动排入空气的 PM10（`placement_pm10`）
 
-有代表性的排放计量或经论证的场址模型时才量化该颗粒物粒级。将环境监测作为支持证据，区分其他扬尘来源。
+仅在有代表性的排放计量或匹配实际控制的场址模型支持下，量化可归属的非尾气 PM10。按实际源项及时段区分搬运、铺装和未铺装道路再悬浮及风蚀。环境监测及沉降积尘不能用来量化排放质量。重叠粒径和尾气不得重计。
 
 - 选定流：排入空气的粒径小于 10 微米的颗粒物
 - 流属性/单位：质量 / 千克
@@ -225,7 +243,8 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：`ea-inert-landfills`；`ea-monitor-performance`
+- 采集协议：`cp_disposal_dust_and_water`
+- 来源：`ea-inert-landfills`；`ea-monitor-performance`；`ea-landfill-management-plans`；`epa-ap42-fugitive-dust`
 
 ###### 可归属的甲烷释放（`landfill_methane_to_air`）
 
@@ -255,6 +274,111 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ea-inert-landfills`；`ea-monitor-performance`
 
+###### 处置设备排放的生物源二氧化碳（`diesel_biogenic_co2`）
+
+仅用于有证据的生物源尾气部分。核实实际燃料混合比例及生物源碳基准。采用互不重叠的碳量，将化石源与生物源部分同一总二氧化碳量核对。
+
+- 选定流：排入空气的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气生物源二氧化碳千克数除以完成处置批次的千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_disposal_engine_activity`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`
+
+###### 处置设备排放的甲烷（`diesel_ch4`）
+
+采用源项专项甲烷测量数据，或采用与实际发动机、燃料和工况匹配的活动量及因子。尾气与非燃烧释放分开。
+
+- 选定流：排入空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气甲烷千克数除以完成处置批次的千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_disposal_engine_activity`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`
+
+###### 处置设备排放的氧化亚氮（`diesel_n2o`）
+
+采用源项专项氧化亚氮测量数据，或采用明确覆盖该发动机和工况的相容因子及活动量。MOVES 非道路结果不包含氧化亚氮。未覆盖的量保持待核。
+
+- 选定流：排入空气的氧化亚氮
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气氧化亚氮千克数除以完成处置批次的千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_disposal_engine_activity`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`；`epa-moves6-overview-2026`
+
+###### 处置设备排放的一氧化碳（`diesel_co`）
+
+采用涵盖实际发动机控制装置、冷态或暖态及负载的物种专项尾气证据。其他一氧化碳来源另计。
+
+- 选定流：排入空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气一氧化碳千克数除以完成处置批次的千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_disposal_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
+###### 处置设备排放的以二氧化氮计的氮氧化物（`diesel_nox`）
+
+仅用于有明确相容的二氧化氮当量质量基准的尾气氮氧化物合计值。不得据此代替单独的二氧化氮排放，也不得与同一尾气覆盖范围内的一氧化氮或二氧化氮相加。采用组分报告时，按实测或经核实的单独物种及互不重叠的范围列示。
+
+- 选定流：排入空气的以二氧化氮计的氮氧化物
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气以二氧化氮计的氮氧化物千克数除以完成处置批次的千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_disposal_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
+###### 处置设备排放的二氧化硫（`diesel_so2`）
+
+采用二氧化硫实测值，或采用实际燃料硫含量及具有证据的硫转化和控制覆盖相匹配的方法。燃料购入量或限值不能确定二氧化硫排放量。
+
+- 选定流：排入空气的二氧化硫
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气二氧化硫千克数除以完成处置批次的千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_disposal_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
+###### 处置设备排放的粒径不大于 2.5 微米的尾气颗粒物（`diesel_pm25`）
+
+仅采用具有相容空气动力学粒径截点及可过滤或可凝结基准的实测或建模尾气 PM2.5。记录相关的后处理与再生，排除磨损和再悬浮。粒径重叠部分及已经分列的组分不得重计。
+
+- 选定流：排入空气的粒径不大于 2.5 微米的尾气颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气粒径不大于 2.5 微米的尾气颗粒物千克数除以完成处置批次的千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_disposal_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
 ## 7. 分配与联产品处理
 
 | rule_id | 适用对象 | 规则 | source_ids |
@@ -275,15 +399,20 @@ sync_with: pcr.en-US.md
 | `cp_site_resources` | inert_quarry_disposal | 运行资源与因果分配依据 | 电表、燃料库存及领用、采购及作业记录 | 仪表、设备及任务标识、时段及区域、电力、燃料等级及数量、材料等级及数量、库存和领用记录、承包方资源及共用活动分配依据 | 核对公用设施和库存总量、直接场址作业及记录的共用负荷池。区分同期采石、资源化活动及场外运输。 | 千瓦时、升、千克 | 每个计量区间、库存期间或作业事件 | 观测到的运行、封场和后期维护时段，分别编码 | 申报处置区域及可识别的共用设备或服务 | 将直接测得和有依据的共用实物数量分配至相应批次和时段，再按参考流归一化 | 仪表覆盖范围、燃料等级和掺混证据、库存平衡、承包记录和分配池核对 |
 | `cp_releases_and_residuals` | inert_quarry_disposal | 残余物移交、直接排放和证据状态 | 接收凭据、水、空气及监测记录、实验室结果和场址模型 | 时间、路线、区域、接收方、储水量、移交及排放体积、来源及接收介质、组分及报告基准、浓度和检出限、排放观测、模型参数、释放状态和不确定性 | 将释放和移交与实际物理路径对应。核对相容的液体数量，并将排放体积与有代表性的组分结果配对。空气排放保留相容的场址排放证据。明确背景监测和互不重叠的时段。 | 立方米、毫克/升、千克 | 每次移交、排放观测、采样区间或确定的建模时段 | 在声明的清单时间范围内分别覆盖运营、封场和后期维护 | 申报影响范围、移交点及有证据支持的接收环境 | 分别核对内部留存和移交；归一化前按组分和环境介质汇总不重叠的可归属直接排放 | 经核实的接收方、仪表和实验室记录、代表性与模型来源；区分证实不存在、未检出和缺失证据 |
 | `cp_closure_and_aftercare` | inert_quarry_disposal | 场址责任、资产覆盖及后续活动时段 | 许可和交回记录、作业记录、资产清册和实物估算 | 责任主体、范围及日期、适用义务、服务区域和批次、观测结束日期及清单时间范围、任务、资产及实物量、预测假设、因果分配依据、覆盖范围及不确定性 | 根据场址记录确定责任及阶段边界。关联有日期的实际及计划作业，再用可获取的观测与适用义务核对建模时段。识别超出时间范围的义务，并避免重复计入已记录的承包方资源。 | 年、千瓦时、升、千克、立方米 | 每项相关作业事件、报告期或变更 | 服务期间及之后的封场或后期维护，直至清单时间范围结束 | 申报处置区及可识别的共用设施 | 将每项实体作业或资产消耗贡献分配给受益批次，归一化前保持实测和预测时段互不重叠 | 许可或合同、资产及承包方记录、有日期的实物作业估算、依据核对、清单覆盖及敏感性 |
+| `cp_disposal_engine_activity` | inert_quarry_disposal | 柴油核对、发动机工况和尾气 | 燃料库存、领用和退回记录、设备表计、工单、物种测试或模型 | 设备及发动机类别、额定功率、型号年份、控制及再生状态、燃料品级与掺混、适用的硫含量、期初和期末库存、领用及退回、损失与去向、发动机耗油量、按工况划分的做功量或工时、任务、区域、阶段、受益批次、源项及因子或方法、已链接的全使用覆盖 | 将设备工况、燃料与源项证据与授权区域及时段对应。核对库存与共用池份额，分开其他用途，仅采用相容因子。 | L、kg、h、kWh | 各库存期间及不同工况区间 | 分别记录实测或预测的处置、封场及后期维护区间 | 授权处置区域和有证据的可归属共用设备 | 每 1 kg 参考流 | 经校准表计和台账、供应商规格、处置作业记录及源测试或因子来源 |
+| `cp_disposal_dust_and_water` | inert_quarry_disposal | 扬尘源活动量、抑尘供水及其去向 | 表计或已确认交付凭证、抑尘和排放记录、场址图和监测、场址模型 | 水源、表计和交付、罐存及回用、施用地、时间和数量、排水或接收路径及不确定性、扬尘作业及暴露表面、空气动力学粒径、场址和气象、物料水分与表面细料或其他方法参数、实际控制及源项覆盖 | 新增水源仅计一次，使用实测或因果分摊得到实际抑尘用水量。追踪排水、收集接触水、留存水分、转交或排放。描述并计量实际搬运、道路车辆及风蚀源，将区域和时段与处置匹配。 | m3、kg、h | 每次交付、计量和控制区间及代表性排放区间 | 同一批次互不重叠的运行、封场和后期护理区间 | 合格区域及处置边界内有记录的共用道路区段 | 每 1 kg 参考流 | 水源及表计覆盖、喷洒和排水记录、代表性场址输入与源项归属、相容的测试或模型 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `completed_cohort_mass` | 服务输出与废物平衡核对 | 在一个填埋窗口内，汇总同时关联保管接收、有偿处置路线和实际首次永久填埋的唯一合格分量的接收态净质量。纳入在本窗口首次填埋的合格期初结转量。每一对账区间内，核对保管期初存量加验收并接管的净质量，是否等于填埋量、经称重的退回或转出量、期末存量和经独立证据支持的质量差异之和。各项采用相同的接收态基准。保管交接前的场门拒收排除在质量平衡之外，可归属的耗用仍记入资源台账。总量为零、无法核实，或有未解释的重要差异时，暂不出具单位服务数据。 | 校准称重及库存记录; 收费与验收证据; 匹配的处置日志及终结异常 | 正值的完成处置批次净质量（千克）及分时段核对后的载荷平衡 | `ea-waste-acceptance`；`tarmac-quarrington-hydrogeology`；`hills-waste-acceptance-guide` |
+| `disposal_fuel_supply_and_burn` | 燃料供应与燃烧活动 | 按实际燃料品级将期初可用库存、收货和转入量，与期末库存、未用退回和转出、计量或有证据支持的实际燃烧及非燃烧损失核对。发动机燃烧量排除在计量后退回的燃料、旁通或回流及其他未燃烧的取出量。仅在证实领用量与因子基准下的实际燃烧量等同时才采用领用量作为燃烧量。仅上游供油量为归属的燃烧量加归属的未燃烧损失，损失只计一次。单列损失及实际围护、废物转交或环境去向。按适用工况、区域和区间与批次核对，排除其他用途及无证据差额。 | 燃料库存及发动机数据、实际品级与工况台账、未燃烧燃料损失去向及处置因果分摊 | 未归一化的归属上游供油量，及按源项和工况单列的实际燃烧或其他相容活动量 | `ipcc-mobile-combustion-2006`; `epa-mobile-ghg` |
+| `disposal_equipment_exhaust_mass` | 设备尾气物种 | 采用源项实测质量，或按适用因子要求，将因子与归属的实际燃烧量、发动机做功量或相应工时相乘。匹配非道路设备与发动机类别、功率、型号年份、燃料组成、控制装置及适用的负载作业、怠速和启动。实测排放速率仅用于所代表的工况，并保持活动量换算基准相符。后期维护预测与监测分期，互不重叠。采用相容碳收支分列化石和生物源碳。尾气甲烷与填埋表面排气分开。按相容方法基准核算各物种与粒径。去除全使用数据集的重复覆盖，尾气或混合来源仍无法归属时保留缺口。 | 燃料或作业证据、测试或源项专用因子、阶段和实测或估算覆盖、设备及控制装置标识 | 按相容物种或粒径定义列示的未归一化归属排放千克数 | `ipcc-mobile-combustion-2006`; `epa-mobile-ghg`; `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust` |
+| `disposal_dust_and_control_water` | 新增供水、接触水去向和无组织 PM10 | 按水源将计量供水与实测或因果分摊的处置用水及记录的库存变化核对。将回用水、收集径流与新增供水分开。有证据时追踪已用水的存留水分、蒸发、收集接触水或实际排口。出场液体继续采用现有移交与排放规则，保留去向缺口。按互不重叠的废物搬运、铺装及未铺装道路再悬浮与风蚀源区间，汇总相容的无组织 PM10 排放质量。使用有代表性的实测排放质量，或结合场址表面、作业及气象资料，采用适用的场址因子乘覆盖的活动量或采用有证据的事件方法，并计及实际控制。排除尾气及场址其他作业。采用不重复的粒径表征，单列实际去向与模型不确定性。 | 水源表计、抑尘作业和库存及排放记录、区域与作业台账、相容的颗粒物方法与实测或具有代表性的现场输入 | 按来源分列的未归一化新增供水立方米数、水量去向台账及未归一化归属无组织 PM10 千克数 | `ea-inert-landfills`; `ea-landfill-management-plans`; `epa-ap42-fugitive-dust` |
 | `normalize_disposal_exchanges` | 所有清单行 | 对每个适用交换，按申报清单单位汇总同一批次在互不重叠的运营、封场及后期维护时段的可归属数量，再除以正值的完成处置批次净质量。服务输出固定为 1 千克。对跨填埋窗口的共用资源保留源活动时段和受益批次，仅计入一次可归属的未成功处理耗用及有据可查的未来负荷。 | 完成处置批次净质量; 活动及排放台账; 共用池分配依据和有日期的后期维护估算 | 每参考流的交换强度及分阶段披露的覆盖范围 | `ea-monitor-performance`；`ea-landfill-financial-provision`；`ea-aftercare-surrender` |
-| `reconcile_release_and_handoff` | 接触水移交和直接排放 | 采用相容单位核对有据可查的液体流入量与期初存量，以及期末存量、场外移交量和其他有据可查的去向。确认直接排放时，将该时段可归属的排放体积（立方米）乘以匹配的代表性浓度（毫克/升）和 0.001，得到组分质量（千克）。按接收介质汇总相容且不重叠的时段。空气排放采用有空间和时间证据的场址直接通量或适用的场址模型。单凭背景浓度或钻孔浓度无法求得排放负荷。采用有记录的方法处理未检出值，归属或覆盖仍不明时保留缺口。 | 实测体积; 存量和接收证据; 实验室单位及覆盖范围; 场址排放测量或模型及排放台账 | 归一化前按路径得到液体废物移交体积与组分排放质量 | `ea-inert-landfills`；`ea-monitor-performance`；`ea-aftercare-surrender` |
-| `estimate_diesel_co2` | 直接排放的化石二氧化碳 | 以可归属的燃料消耗乘以与实际等级、化石比例及单位相符且有证据的非道路排放因子，或采用相容的直接排放记录。记录所用密度或热值换算。与上游燃料供应清单核对，直接尾气仅计一次。 | 燃料消耗; 等级和掺混情况; 适用因子及单位换算或实际尾气证据 | 归一化前直接排放的化石二氧化碳质量（千克） | `ipcc-mobile-combustion-2006` |
+| `reconcile_release_and_handoff` | 接触水移交和直接排放 | 采用相容单位核对有据可查的液体流入量与期初存量，以及期末存量、场外移交量和其他有据可查的去向。确认直接排放时，将该时段可归属的排放体积（立方米）乘以匹配的代表性浓度（毫克/升）和 0.001，得到组分质量（千克）。按接收介质汇总相容且不重叠的时段。空气排放采用有空间和时间证据的场址直接通量或适用的场址模型。空气监测如同时涵盖填埋释放和发动机尾气，须核实后分开核算。单凭背景浓度或钻孔浓度无法求得排放负荷。采用有记录的方法处理未检出值，归属或覆盖仍不明时保留缺口。 | 实测体积; 存量和接收证据; 实验室单位及覆盖范围; 场址排放测量或模型及排放台账 | 归一化前按路径得到液体废物移交体积与组分排放质量 | `ea-inert-landfills`；`ea-monitor-performance`；`ea-aftercare-surrender` |
+| `estimate_diesel_co2` | 直接排放的化石二氧化碳 | 采用相容的直接排放记录，或将上述核对的归属燃烧量乘以与实际等级、化石碳份额及单位相符的非道路因子。记录密度或热值换算。与生物源碳核对及直接尾气通用规则共享同一覆盖，所得化石二氧化碳量仅记一次。 | 燃料实际燃烧量; 等级和掺混情况; 适用因子及单位换算或实际尾气证据 | 归一化前直接排放的化石二氧化碳质量（千克） | `ipcc-mobile-combustion-2006` |
 
 ### 数据质量要求
 
@@ -337,3 +466,8 @@ sync_with: pcr.en-US.md
 | ea-aftercare-surrender | official_guidance | 英国环境署，[填埋和资源化填置的后期维护与交回许可](https://www.gov.uk/government/publications/landfill-epr-502-and-other-permanent-deposits-of-waste-how-to-surrender-your-environmental-permit/landfill-and-deposit-for-recovery-aftercare-and-permit-surrender)，第 1 节及第 12–14 节 | 惰性填埋的实际封场、后期维护义务和场址特定完成证据。 |
 | ea-monitor-performance | official_guidance | 英国环境署，[监测和报告场址运行表现](https://www.gov.uk/guidance/landfill-operators-environmental-permits/monitor-and-report-your-performance) | 记录过程观测并解释背景、运营和后期维护记录。 |
 | ipcc-mobile-combustion-2006 | method_factor | IPCC，[2006 年指南，第 2 卷第 3 章《移动燃烧》](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)，第 3.3 节 | 采用相容的燃料数据核算非道路燃料及直接二氧化碳排放。 |
+| epa-mobile-ghg | official_guidance | [美国环保署，《移动燃烧源直接排放》，第 2.1–2.4 节及第 4 节](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | 道路及非道路二氧化碳、甲烷和氧化亚氮方法、生物源碳与实测活动，以及燃料购入与燃烧量对账。 |
+| epa-moves6-overview-2026 | method_factor | [美国环保署，《MOVES6 概述》，EPA-420-R-26-005，表 1-1、第 3.1–3.3 和 4.1 节](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | 说明各模型的污染物与排放源覆盖，区分行驶、启动和怠速。非道路氧化亚氮须采用其他相容证据。不移用示例地区或车队的排放率。 |
+| epa-nonroad-ci-exhaust | method_factor | [美国环保署，《MOVES3.0.2 非道路压燃式发动机尾气和曲轴箱排放因子》，第 2 节及第 4–6 节](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | 说明非道路发动机功率、年份、控制装置、适用污染物及活动基准。须证实因子适用性及版本方可使用。 |
+| ea-landfill-management-plans | official_guidance | [英国环境署《制定和维护填埋场管理计划》，“粉尘管理”](https://www.gov.uk/guidance/landfill-operators-environmental-permits/develop-and-maintain-management-plans#manage-dust) | 区分场内道路车辆、填埋及风吹扬尘，说明用水抑尘与有条件的接触水回用。此处的适用性由实际场址证据判定。 |
+| epa-ap42-fugitive-dust | method_factor | [美国环保署《AP-42》第 13 章第 13.2.1、13.2.2、13.2.4 及 13.2.5 节](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-13-miscellaneous-0) | 区分铺装和未铺装道路、相容物料搬运及风蚀。方法使用须核实源项条件、粒径基准及本地输入。本 PCR 不选定排放率。 |
