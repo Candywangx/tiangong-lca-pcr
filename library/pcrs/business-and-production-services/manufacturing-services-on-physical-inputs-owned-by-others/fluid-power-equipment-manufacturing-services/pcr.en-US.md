@@ -164,6 +164,48 @@ Use when the rear end cap is separately supplied and distinct in the bill of mat
 - Evidence kind: Method formula (`method_formula`)
 - Sources: american-cylinder-faq; american-cylinder-special
 
+###### Principal-supplied molded polyurethane pneumatic piston seal (`owner_polyurethane_piston_seal`)
+
+Use only for a separately issued actual polyurethane piston seal with material and part revision documented. Keep integral piston or seal kit components inside their parent stock item.
+
+- Selected flow: Principal-supplied molded polyurethane pneumatic piston seal
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable net mass in kg divided by Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: parker-p1d-seal-options
+
+###### Principal-supplied nitrile rubber pneumatic body-joint O-ring (`owner_nbr_body_joint_o_ring`)
+
+Use only when a separately received O-ring actually fitted at the body joint is verified as nitrile rubber (NBR) for the eligible cylinder revision. Keep it distinct from the rod seal, piston seal and seals already supplied with the cylinder body.
+
+- Selected flow: Principal-supplied nitrile rubber pneumatic body-joint O-ring
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable net mass in kg divided by Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: parker-p1d-seal-options
+
+###### Klübersynth AR 34-402 synthetic pneumatic assembly grease (`ar_34_402_assembly_grease`)
+
+Use only where the assembly order independently records this supplied formulation and actual usage. Manufacturer suitability is not evidence of approval or use for a particular order. Pre-lubricated bodies use their documented supplied scope.
+
+- Selected flow: Klübersynth AR 34-402 synthetic pneumatic assembly grease
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable net mass in kg divided by Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: klueber-synthetic-pneumatic-grease
+
 ###### Principal-supplied pneumatic cylinder rod seal (`owner_rod_seal`)
 
 Record each actual rod seal material and variant using verified part identity and net mass. Record separately any other specific seal that crosses custody independently.
@@ -325,6 +367,20 @@ Record separately segregated corrugated board, its net mass and actual handover 
 - Evidence kind: Method formula (`method_formula`)
 - Sources: ec-pef-2021
 
+###### Separately discarded Klübersynth AR 34-402 grease (`discarded_ar_34_402_grease`)
+
+Count only separately weighed identified grease received by a verified waste outlet. Keep unused returned grease, embodied amount and grease already in a separately recorded mixed waste or rejected cylinder disjoint.
+
+- Selected flow: Separately discarded Klübersynth AR 34-402 grease
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable net mass in kg divided by Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: klueber-synthetic-pneumatic-grease
+
 ###### Oily compressed-air condensate sent for treatment (`oily_condensate`)
 
 Use only when records identify oily condensate from the in-scope air supply and an actual separate treatment transfer. Attribute the evidenced shop share and record receiver and disposition. Keep any observed direct release on its own substance and compartment basis.
@@ -357,7 +413,7 @@ Add a separate atomic row for each other observed part, consumable, utility, was
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_gate | cylinder_assembly | Qualifying work and handback | Order, title, inspection and release records | Site, order, title, fee line and currency, part revision, civil application, component receipt, unique item or sublot, acceptance criteria reference and outcome, signature, authorized recipient and custody handoff date | Join original title, fee, acceptance and acknowledged custody records. Resolve partial handbacks and duplicates using the article identifier and original event key. Keep retries on the same item record. | item | Each receipt, attempt, acceptance and handback | Each contributing job history through the handback window or terminal verified disposition | Declared workshop and shop handoff point | Count each eligible first acceptance plus matched physical handback once as Q | Specific title terms, fee record, recorded functional result and authorized recipient's handback record |
-| cp_parts | cylinder_assembly | Principal-owned component custody | Bill of materials, stock and weighing records | Part and revision, verified material, quantity, supplier lot, actual net mass, tare, scale, movements, authorized substitutions and ownership | Retrieve calibrated weigh records or weigh on a matched basis; join each received part and substitution to its actual issue, stock movement or fate. Keep reusable packaging outside component mass. | kg | Each receipt, issue, return and stock reconciliation | Full cohort history and corresponding opening and closing stocks | Declared workshop receipt, storage and assembly | Per reference flow | Lot and title chain, calibrated readings and reconciled movement identifiers |
+| cp_parts | cylinder_assembly | Principal-owned component custody | Bill of materials, stock and weighing records | Part and revision, verified material, quantity, supplier lot, actual net mass, tare, scale, movements, authorized substitutions and ownership; separate seal position, source and configured part revision, nested kit boundary, lubricant grade, opening and closing stock, independently issued mass, unused returns and measured retained or received residue | Retrieve calibrated weigh records or weigh on a matched basis; join each received part and substitution to its actual issue, stock movement or fate. Keep reusable packaging outside component mass. | kg | Each receipt, issue, return and stock reconciliation | Full cohort history and corresponding opening and closing stocks | Declared workshop receipt, storage and assembly | Per reference flow | Lot and title chain, calibrated readings and reconciled movement identifiers |
 | cp_handback_mass | cylinder_assembly | Custody of complete cylinders | Handback weight and exception ledger | Item, order, accepted or nonconforming status, net mass, tare, scale, custody document and receiving entity | Join net cylinder weight to each signed accepted or other authorized physical return; segregate accepted, rejected and pending units. Reconcile physical movements with the separate service count. | kg | Each physical return or verified change in disposition | Full cohort history including earlier work and the handback window | Declared shop handback | Per reference flow | Calibrated net weights, custody evidence and exception record |
 | cp_electricity | cylinder_assembly | Actual dedicated and shared electricity | Meter and allocation ledger | Supply interface, meter hierarchy, disjoint reading intervals, job, bench and compressor loads, driver, beneficiary and coverage | Reconcile interval readings and parent-child meters. Join exclusive and shared use to production and intake of compressed air, retain the driver and unmatched amount, then convert kWh to MJ. | kWh, converted to MJ | Each recorded operating interval | Same histories as Q with open work and losses distinguished | Workshop feeders, shop and test equipment and local air plant | Per reference flow | Verified meter, source boundary, time match, coverage and driver evidence |
 | cp_air | cylinder_assembly | In-house or externally supplied compressed air | Supply record and air meter ledger | Supplier or internal source, metering interface, read dates, volume and original meter basis, shared demand, measured supply loss, concurrent jobs and linked electricity | Reconcile metering to attributable workshop demand and time. Preserve original volume basis and verify any conversion before combining records. Distinguish purchased air exchange from internal distribution and document incomplete coverage. | m3 | Each metered interval or supplier record | Same histories and documented coverage as Q | Workshop point of use and supplying plant or external custody interface | Per reference flow | Meter calibration or supplier delivery record, reference basis, loss and double-count reconciliation |
@@ -370,6 +426,7 @@ Add a separate atomic row for each other observed part, consumable, utility, was
 | count_eligible | cylinder_assembly_service | Q equals the count of unique conforming cylinders with first authorized acceptance and matched physical handback after that acceptance in the declared cohort. Require Q greater than zero before normalizing. | cp_gate | Q, and 1 item as the reference exchange | unsd-cpc3-2025; parker-express-2014; ec-pef-2021 |
 | normalize_exchanges | all inventory rows | Divide each attributable cohort exchange by Q once after title, stock, metering and residue reconciliation. Keep raw values, units and precision in the evidence ledger. | Q, cp_parts, cp_handback_mass, cp_electricity, cp_air, cp_residuals | Per reference flow quantities in their declared row units | ec-pef-2021 |
 | reconcile_custody | owner components and actual output mass | Opening stock plus received mass and documented additions equals accepted and unaccepted custody returns plus unchanged part returns, closing stock, verified waste and direct releases on a consistent basis, within documented measurement tolerance. Separate lubricants or other added material and do not silently absorb the unexplained balance. | cp_parts, cp_handback_mass, cp_residuals | Reconciled custody and material ledger, with unexplained difference if present | ec-pef-2021 |
+| reconcile_cylinder_grease_and_seals | owner_polyurethane_piston_seal; owner_nbr_body_joint_o_ring; ar_34_402_assembly_grease; discarded_ar_34_402_grease | By BOM position and revision, reconcile independently issued seals with stock, assembly, returns and verified fates. Reconcile attributable net lubricant consumption as actual issued kg less unused returned kg and less any increase in workbench inventory. Add back any measured decrease in workbench inventory. Link supplier data once for the verified grade and known supplier stages. Reconcile applied lubricant between embodied material, documented separate waste and other actual tracked fates. Leave unexplained differences unresolved. Do not infer an airborne release from application or from an end-use leak. Pass amounts to the existing normalization after reconciliation. | cp_parts; cp_residuals; count_eligible | verified distinct attributable kg before normalization | parker-p1d-seal-options; klueber-synthetic-pneumatic-grease |
 | reconcile_utilities | electricity and compressed air | Multiply attributable kWh by 3.6 to report MJ. Attribute dedicated readings directly and split remaining shared amounts by each documented beneficiary driver divided by the total of the same nonzero driver in the interval. Reconcile both pools to supply with an explicit loss and unresolved remainder and apply only the actual air supply case to the inventory. | cp_electricity, cp_air | Attributable electricity, qualifying externally supplied air and separate internal activity volumes | usdoe-compressed-air-2016; ec-pef-2021 |
 
 ### Data Quality Requirements
@@ -412,6 +469,8 @@ Add a separate atomic row for each other observed part, consumable, utility, was
 | american-cylinder-faq | literature | [American Cylinder, FAQ question 5](https://www.americancylinder.com/faq.html) | Primary evidence for a customer-supplied-component assembly service option, distinguished from provider sourcing. |
 | american-cylinder-special | literature | [American Cylinder, Special Design Cylinders](https://www.americancylinder.com/special-design-cylinders.html) | Pneumatic cylinder manufacturing context and value-added subassembly offering; exact customer-owned complete-cylinder orders remain unconfirmed. |
 | parker-express-2014 | literature | [Parker, Express Cylinder Service, bulletin PDE2570LLUK-Service, June 2014](https://www.jjairsystems.co.uk/wp-content/uploads/2015/06/express-parker-cylinder-service.pdf) | Standard complete pneumatic cylinder assembly and testing by certified distribution partners; no inference of fee or title. |
+| parker-p1d-seal-options | literature | [Parker P1D Series, PDE2570TCUK](https://www.parker.com/content/dam/Parker-com/Literature/Pneumatics-Division-Europe/PDE-Documents/Cylinders/Pneumatic-Cylinder---P1D-ISO-Series---Catalogue-PDE2570TCUK.pdf), pp. 16 and 53 | P1D distinguishes polyurethane piston seals from nitrile O-rings; a separate BOM record establishes actual joint location, material and issue. |
+| klueber-synthetic-pneumatic-grease | literature | [Klüber Lubrication, AR 34-402](https://www.klueber.com/de/en/products-service/products/kluebersynth-ar-34-402/9909/) | Confirms one synthetic calcium-soap-thickened pneumatic grade. No site lot, dose or fate established. |
 | nason-pneumatic | literature | [Nason, ISO pneumatic cylinders](https://www.nasonptc.com/products/cylinders/pneumatic/iso-15552/) | Independent manufacturer confirms factory assembly and testing of complete pneumatic cylinders. |
 | camozzi-cylinder-case | literature | [Camozzi Automation UK, new custom pneumatic cylinder case](https://www.camozzi.co.uk/case-studies/custom-pneumatic-cylinder-prevents-ps4-3-million-downtime-at-pharmaceutical-manufacturer) | Actual new cylinder assembly and dispatch for a civilian production line; commercial title and fee remain case-specific. |
 | hoehn-component-assembly | literature | [HÖHN, Component Assembly](https://www.hoehn-praezision.de/en/areas-of-expertise/processes/component-assembly/) | Complete assembly on supplied parts and pneumatic assembly capability, including testing, without an identified standalone cylinder order. |
