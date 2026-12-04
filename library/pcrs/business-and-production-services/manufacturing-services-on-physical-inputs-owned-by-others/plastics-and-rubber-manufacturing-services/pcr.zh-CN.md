@@ -109,7 +109,7 @@ Green Plast 记录了聚丙烯受托配混造粒、重力计量配料、批次�
 
 ###### 碳酸钙矿物填料（`calcium_carbonate_in`）
 
-当牌号要求使用本项客户提供的矿物填料时记录。采用供料状态的质量，并按实际身份区分经表面处理的制剂或含载体的制剂。
+对声明聚丙烯牌号所需、经核实由客户供应的碳酸钙，采用供货状态下的净质量。识别其未处理或表面处理状态，并确认是否以粉体独立投料。含载体浓缩料以单一物料供应时，只按实际物料身份及质量计一次，内含填料保留在配方台账。
 
 - 选定流：碳酸钙矿物填料
 - 流属性/单位：质量 / 千克
@@ -119,7 +119,7 @@ Green Plast 记录了聚丙烯受托配混造粒、重力计量配料、批次�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：green-plast-pp-compounding
+- 来源：green-plast-pp-compounding; omya-pp-mineral-filler
 
 ###### 聚丙烯载体着色母粒（`colour_masterbatch_in`）
 
@@ -255,7 +255,7 @@ Green Plast 记录了聚丙烯受托配混造粒、重力计量配料、批次�
 
 ###### 捕集的聚丙烯配混细粉废物（`captured_fines_waste`）
 
-仅记录已捕集并送废物处理的聚丙烯配混细粉，采用实际收集净质量和有证据的去向。不同组分或环境介质另建交换。
+适用于实际送废物管理的捕集聚丙烯混配细料，采用收集净质量和记录的去向。重复使用的细料保留在库存台账。经独立定量且实际排入室外空气的颗粒物作为单独排放。其他捕集物料按实际流身份及去向记录。
 
 - 选定流：捕集的聚丙烯配混细粉废物
 - 流属性/单位：质量 / 千克
@@ -311,6 +311,36 @@ Green Plast 记录了聚丙烯受托配混造粒、重力计量配料、批次�
 - 证据类型：方法公式（`method_formula`）
 - 来源：lyb-jackson-pp; ec-environmental-footprint-2021
 
+###### 聚丙烯混配排入空气的碳酸钙颗粒物（`calcium_carbonate_particulate_to_air`）
+
+适用于经独立测量或化学表征、可归属于领用碳酸钙填料，并在适用治理后实际排入室外空气的颗粒物。核实实际干粉投料或其他已观察的释放源。载体结合填料、原产品粒径、总粉尘值或除尘器收集质量均不能单独确立该排放物种及分级。
+
+- 选定流：聚丙烯混配排入空气的碳酸钙颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：匹配放行批组的可归属实测质量 A_i / Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_pp_air_release`
+- 来源：omya-pp-mineral-filler, us-epa-filterable-pm-method-5
+
+###### 排入空气的颗粒物中的聚丙烯聚合物（`pp_polymer_particulate_to_air`）
+
+适用于实际排口或单独定量的无组织释放中，存在经独立鉴定并定量的固态聚丙烯颗粒物。采用实际排放基准下实测聚丙烯聚合物分级的质量。保留复合颗粒和颗粒物总量检测的可追溯性。捕集细料、投料配方或进入水中的粒料不能给出该空气排放量。
+
+- 选定流：排入空气的颗粒物中的聚丙烯聚合物
+- 流属性/单位：质量 / kg
+- 数量规则：匹配放行批组的可归属实测质量 A_i / Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_pp_air_release`
+- 来源：us-epa-filterable-pm-method-5, airborne-polymer-analytical-pyrolysis
+
 ## 7. 分配与共产品处理
 
 | rule_id | applies_to | rule | source_ids |
@@ -332,6 +362,7 @@ Green Plast 记录了聚丙烯受托配混造粒、重力计量配料、批次�
 | cp_solids | pp_compounding | 外部投入、期初期末库存和内部返工 | 批次物料及返工台账 | 品项和批号、所有人、实际状态净质量、适用时有文件支持的固体修正、位置、移动状态、来源及接收批号、不合格量或退回量 | 将经校准的收料、喂料领用和库存计量同回称、清线排料、获准返工和盘点关联；区分外部交换和内部移动 | kg | 每次移动及生产批次组或报告期间的起止 | 全部匹配批次组，含追溯的期初库存及期末待判库存 | 指定产线、边界内库位及实际库存位置 | 按品项和批次核对，再以一致固体基准汇总；内部移动在转出和转入记录各记一次，在外部合计中相互抵消 | 衡器和喂料机检查、库存盘点及来源到接收的批次关联 |
 | cp_power | pp_compounding | 电力和共用辅助设备 | 电表及运行状态台账 | 仪表及供电编号、时间戳、累计读数及单位、负荷、运行状态、共用设备及受益作业、分配驱动量和缺口 | 采用经核对的产线分表，或同步实测负荷曲线和运行状态；测定共用分支需求或论证其物理驱动量 | 千瓦时或兆焦 | 每个计量区间及运行状态 | 准备至放行，含停机、试产、返工状态及可归属跨期负荷 | 场址供电、指定产线、相关共用设备和非生产计量范围 | 汇总同一批次组各分时的直计和分配电量，与供应总表核对 | 仪表校准和重置日志、核对及不确定性检查 |
 | cp_water | pp_compounding | 冷却回路和出水 | 水表及废水台账 | 供水及回路编号、外部进水或补水、排污水、接收方、观测时段、适用时的冷却水水质实测量 | 核对进水和出水仪表或有记录的实测体积及交接文件；区分回路存水和闭路循环水量 | 立方米 | 计量区间及每项处置或排放事件 | 将生产、清理以及跨期保有水量与匹配批次组关联 | 边界内产线、共用冷却边界及已知废水出口 | 汇总外部用水，并按去向分别汇总出水净量；共用水量按实测负荷或其他有证据的物理关系归属 | 经核实的仪表记录、废水接收单或排放监测及存量调整 |
+| cp_pp_air_release | pp_compounding | 实际排放固体和独立鉴定的气态物种 | 产线、抽排及治理记录、采样及检测报告 | 场址、产线与配方批次、干粉或含载体投料、转运及造粒作业、熔融或脱挥排口、实际对外空气排口或核实的无组织路径、作业及旁路状态、气量及气体条件、分析物和采样分级、相容浓度或实测质量、检出限、捕集或回收物及接收方 | 将各纳入工序与实际抽排及治理匹配。采用同一工单和工况的代表性治理后排口监测或有据的无组织测量。识别实际样品中的各物种或聚合物，记录不相容、未测及未检出情形。捕集或回收固体单独计量追踪。 | kg、mg/m3、m3、h | 各适用源、检测及匹配工况 | 匹配批次作业和首次合格放行批组，包括可归属的开车及返工 | 实际对外空气边界、抽排、治理及相关库存点 | 每 1 kg 参考流 | 实际批次和物料形态、有代表性的工况及治理、有效的物种和分级方法、校准气量、空白核查和检出限 |
 | cp_residual | pp_compounding | 不合格粒料、清线排料、细粉及实物粒料损失 | 残余物、洒落及去向台账 | 来源批次和事件、物料身份及状态、实测净质量、截留或逸散状态、接收方或环境介质、事件及采样依据、去向、不确定性和未核对质量 | 将事件追溯至库存或交接，称量隔离的残余物，据事件及监测证据追踪实际逸散 | kg | 每次残余物移动、废物交接或洒落事件 | 批次组所有可归属的加工、放行和残余物交接事件 | 指定产线、收集点、围控及第一个有记录的接收方或环境介质 | 分开回用、保管交还、废物处理及环境损失；截留与逸散质量避免重叠 | 废物或回收接收单、事件记载、校准称量或有依据的现场计量及平衡核对 |
 
 ### 计算规则
@@ -341,6 +372,7 @@ Green Plast 记录了聚丙烯受托配混造粒、重力计量配料、批次�
 | calc_accepted_q | pp_compounding_service; accepted_pellets_return | Q 等于声明牌号首次获准合格放行的唯一份额净千克数之和。采用经核实的净重读数，或以同一放行状态的毛重扣除对应皮重。排除游离水、弃料、待判库存和重复事件。归一化时 Q 必须为正。 | cp_contract_lot; cp_release | 验收放行净质量 Q | green-plast-pp-compounding; unsd-cpc3-2025 |
 | calc_solids_close | 固体物料和残余物 | 在同一声明的固体基准下，以外部投入加期初存量，扣除验收粒料、外部交还、移交管理的固体、已观测直接释放及期末存量，计算差额。固体总量排除服务记录和循环水，内部移动相互抵消。记录差额及不确定性，有证据识别去向前保持未解决状态。 | cp_solids; cp_release; cp_residual; cp_water | 批次组物料平衡、完整性和未解决差额 | green-plast-pp-compounding; lyb-jackson-pp; ec-environmental-footprint-2021 |
 | calc_energy_share | grid_electricity | 将实测产线电能与各同步区间的共用电能乘以有据可查的工单份额后相加。所有用能方的分摊含明确的待机归属，并与计量总量核对。仅在声明的输出基准上转换千瓦时与兆焦。 | cp_contract_lot; cp_power | 可归属电能 A_i | green-plast-pp-compounding; ec-environmental-footprint-2021 |
+| calc_pp_air_releases | 实际排放固体及独立确立的熔融排口物种 | 采用独立实测排放质量，或将匹配作业时段以 mg/m3 表示的代表性实测浓度乘以同一气体基准下的实际排气体积 m3 后求和。乘以 10^-6 折算为 kg。用实际排口测试核实颗粒物组成及采样分级。对每种有独立证据的气态化合物采用各自经验证的方法和排放质量。捕集或回收固体与进入淡水的粒料独立核算。保留重叠总量及成分观测值作为依据，并避免同一排放分级重复相加。各适用归属质量除以正数 Q。 | cp_pp_air_release, cp_solids, cp_residual, calc_accepted_q | 各有据空气排放的 kg 每参考流 | us-epa-filterable-pm-method-5, airborne-polymer-analytical-pyrolysis, us-epa-organic-compounds-method-18, pp-copolymer-extrusion-experiment |
 | calc_exchange_basis | 所有清单行 | 同一匹配批次组内，各项可归属分子 A_i 按其自身计量单位以 A_i / Q 归一化。关联的结转负荷只计一次，未放行期末库存负荷归入后续相关批次组。按分别可追溯的验收、交还、废弃和释放量计算，不采用设备吞吐量。合格粒料实物量为 Q / Q，与单位服务另行记录。 | cp_release; cp_contract_lot; cp_solids; cp_power; cp_water; cp_residual | 每 1 kg 参考流的各项交换及独立追踪的库存负荷 | unsd-cpc3-2025; green-plast-pp-compounding; lyb-jackson-pp; ec-environmental-footprint-2021 |
 
 ### 数据质量要求
@@ -360,6 +392,7 @@ Green Plast 记录了聚丙烯受托配混造粒、重力计量配料、批次�
 | v_scope_order | 范围与收费 | 检查声明的客户所有权和服务费、已备妥聚丙烯原料及已识别添加剂，以及单一牌号初级形态散装粒料产出。自营交易、树脂合成、废物再加工或粒料放行边界以外的流量另行研究。 | unsd-cpc3-2025; unsd-isic4-resin; unsd-isic4-articles; ccc-toll-compounding |
 | v_reference_reconciliation | pp_compounding_service; accepted_pellets_return | 核实 1 kg 参考流及唯一正值的匹配 Q。将验收质量与签署放行和实测净重核对。标记 Q 中的不合格产出、重复放行及验收证据不完整项。固体总量排除服务交换。 | green-plast-pp-compounding; ec-environmental-footprint-2021 |
 | v_loss_and_rework | 库存及残余物 | 将净投入和期初存量与验收及其他离场固体和期末存量核对，核实实际称量基准和固体基准。按相应移动和去向核查返工及捕集粒料。差额保留未解决状态，直至有佐证；仅凭未核对的差额不能确认环境释放。 | lyb-jackson-pp; green-plast-pp-compounding; ec-environmental-footprint-2021 |
+| v_pp_air_and_fate | 聚丙烯混配颗粒物及熔融排口释放 | 核实各适用物种或物料的实际配方和源工况、治理后出口或独立定量的无组织出口、采样分级及排放质量。确认干粉或载体结合填料状态。在证据中分别记录回收和捕集固体库存、排放环境介质及重叠空气分级。标记不匹配或未定量的适用排放。总挥发性有机物读数、试验挥发信号或上游树脂合成因子不能确立特定排放。 | omya-pp-mineral-filler, pp-copolymer-extrusion-experiment, us-epa-filterable-pm-method-5 |
 | v_utility_and_identity | 能源、水及交换记录 | 核查实测覆盖、同步、分摊及单位转换、匹配分母为正，以及声称可用的原生数据集的流身份完整。标记缺乏依据的补值、不可追溯的库存负荷、批次组不匹配和推断的零值。 | green-plast-pp-compounding; ec-environmental-footprint-2021 |
 
 ## 10. 发布数据集画像
@@ -384,4 +417,9 @@ Green Plast 记录了聚丙烯受托配混造粒、重力计量配料、批次�
 | green-plast-pp-compounding | literature | [Green Plast《聚乙烯与聚丙烯配混》，工艺概述及第 02–05 阶段](https://www.greenplastsrl.com/en/produzione/compoundazione-di-polietilene-o-polipropilene) | 原生料委托造粒、进料追溯和称量以及批次质检放行的企业一手实例。 |
 | ccc-toll-compounding | literature | [CCC Plastics《委托配混与定制混合》](https://www.ccc-group.com/plastics/services/toll-compounding-and-custom-blending/) | 企业一手证据，说明包括聚丙烯在内的委托配混中，客户提供配方、规格及原料。 |
 | lyb-jackson-pp | literature | [利安德巴赛尔杰克逊工厂](https://www.lyondellbasell.com/en/locations/north-america/united-states/jackson-site/) | 聚丙烯树脂配混工业实例和防止粒料损失的现场背景。工厂目标不提供损失观测量。 |
+| omya-pp-mineral-filler | literature | [Omya，聚烯烃母粒及 Omyafiber 800 粉体说明](https://www.omya.com/Documents/POL%20Microsites/POL_Article_IndustryEurope_Omyafiber.pdf#page=1) | 制造商区分供货状态为粉体的矿物与已进入聚丙烯载体粒料的碳酸钙。用于判断物料形态，无排放数量。 |
+| pp-copolymer-extrusion-experiment | literature | [Cáceres、Zborowski 和 Canevarolo（2011），聚丙烯共聚物多次挤出热机械降解及有机物释放，第 2.2 和 3.2.1 节](https://www.scielo.br/j/mr/a/p8TkWytHhNSfMhkSMn7q8nq/?lang=en) | 聚丙烯共聚物挤出仪器试验显示可能存在脱挥路径。试验捕集的挥发物信号不能给出本服务实际场址的排放量。 |
+| us-epa-filterable-pm-method-5 | official_guidance | [美国环保署，方法 5，第 1–2 节](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf) | 排口可过滤颗粒物检测示例，实测成分仍需相容的另行鉴定。 |
+| airborne-polymer-analytical-pyrolysis | literature | [大气气溶胶中微塑料聚合物的分析热解检测方法开发与验证，摘要及方法验证](https://doi.org/10.1016/j.jaap.2025.107423) | 大气气溶胶基质的一手方法验证表明可以专门测定 PP。实际工艺排口及采样分级的基质、回收率及适用性须另行核实。 |
+| us-epa-organic-compounds-method-18 | official_guidance | [美国环保署，方法 18，第 1–2 节](https://www.epa.gov/system/files/documents/2025-04/m-18-04012025_0.pdf) | 适用时作为气态化合物分物种定量的示例，要求核实物种层面的适用性及灵敏度。 |
 | ec-environmental-footprint-2021 | method_factor | [欧盟委员会建议（EU）2021/2279，附件 I 第 4.5 和 4.6 节](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | 清单细分、有依据分配以及实测数据质量和覆盖的一般原则。 |
