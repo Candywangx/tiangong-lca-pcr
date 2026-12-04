@@ -136,6 +136,34 @@ This article is distinct from the coated tape wound onto it.
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `etchells-splices-2018`; `jrc-ilcd-2010`
 
+###### Uncoated polyester open-reel leader tape (`polyester_open_reel_leader`)
+
+Include when the ordered configuration has documented uncoated polyester leader fitted to the eligible finished reel. Verify actual suitable width, grade and mass independently of coated tape.
+
+- Selected flow: Uncoated polyester open-reel leader tape
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable verified net kg issued for the matched cohort and consumed, including the corresponding separately documented losses, divided by L.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `american-recorder-polyester-leader`; `etchells-splices-2018`
+
+###### Polyester-backed pressure-sensitive open-reel splicing tape (`polyester_adhesive_splicing_tape`)
+
+Include when the assembly uses a documented separately issued polyester-backed pressure-sensitive splice. Inventory the whole adhesive article on the observed supplied basis. Do not add an assumed adhesive or record a splice falsely as coated tape.
+
+- Selected flow: Polyester-backed pressure-sensitive open-reel splicing tape
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable verified net kg issued for the matched cohort and consumed, including the corresponding separately documented losses, divided by L.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `smith-kettlewell-reel-splice`; `etchells-splices-2018`
+
 ###### Empty open reel issued to finish the tape (`finishing_reel`)
 
 The order specifies the finished reel configuration independently of tape net length.
@@ -254,6 +282,20 @@ The physical reel transfer accompanies the tape without adding service length.
 
 ##### Waste flows
 
+###### Separately discarded uncoated polyester leader offcuts (`discarded_polyester_leader`)
+
+Record the confirmed actual waste transfer of separately weighed uncoated leader. Leader retained on a fitting, returned, or already represented in a mixed discard is excluded from this transfer.
+
+- Selected flow: Discarded uncoated polyester open-reel leader tape
+- Flow property / unit: Mass / kg
+- Amount rule: Net kg of the verified separate leader waste transfer attributable to the cohort divided by L.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `american-recorder-polyester-leader`; `etchells-splices-2018`
+
 ###### Discarded magnetic tape offcuts (`discarded_tape_trimmings`)
 
 Record offcuts by their measured material and actual waste destination.
@@ -304,7 +346,7 @@ Maintain site evidence ledgers even while native exchange links are unresolved. 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_order_accept | tape_conversion | title, fee, blank status, length and acceptance | Executed order, issue, reel measurement, release and handback ledger | Site, order and charged line, owner, lot and provenance, unrecorded-status evidence, parent and finished widths, grade and thickness, reel ID and format, raw counter readings, leader adjustment, release, receipt, acceptance and hold status | Join issue and title evidence to the order and payment record. Check counter and release records against final reel identities and authenticated handback and acceptance | m, mm and source units | Each intake lot, finished reel and handback event | Custody receipt through cohort closure, including earlier attributable attempts | Intake, workshop and owner-authorized handback points | Deduplicate reel and segment lineage, sum first-accepted net lengths and retain noneligible dispositions separately | Executed pricing and payment evidence, material chain, counter verification, reel-linked release and authenticated handback |
 | cp_stock | tape_conversion | coated tape receipts, accepted tape, returns, stocks and residuals | Custody, tare and net mass ledger | Order, lot and reel, gross mass, current tare, width, net length, measured mass per area if used, opening and closing stocks, sample, offcut, reject, return, destination and uncertainty | Reconcile mutually exclusive states using verified weighing and actual tare or documented lot geometry and measured mass per coated area. Track reused and held stock by its actual state | kg, m, mm or kg/m2 as recorded | Each stock change, transfer or closure | Same order cohort with opening and closing carryover | Stores, workshop and custody exits | Close net coated stock by lot and final state. Keep reusable returns and downstream destinations visible | Scale and counter verification, tare register, lot trace, signed returns, treatment or sample storage evidence |
-| cp_supplies | tape_conversion | reel and packaging supplies | Issue, stock and transfer ledger | Order or shared-store key, input identity, count, actual tare or unit mass, opening, receipts, closing, in-use status, returns and destinations | Trace issues and actual net usage by distinct article or material. Reconcile reel supplies and temporary packaging separately | item or kg as recorded | Each issue, transfer and stock close | Same order and observable carryover | Workshop, packing station and exits | Normalize distinct attributable exchange totals after matching actual issue, reuse and return records | Issue and tare records, supplier evidence, and receipt or handback records |
+| cp_supplies | tape_conversion | reel and packaging supplies | Issue, stock and transfer ledger | Order or shared-store key, input identity, count, actual tare or unit mass, opening, receipts, closing, in-use status, returns and destinations Record whether each fitted leader and splice was actually supplied under the order, supplier and backing/adhesive article, width, fitted or cut length, measured mass basis, unused returns, retained inventory and separate terminal trim or mixed scrap. | Trace issues and actual net usage by distinct article or material. Reconcile reel supplies and temporary packaging separately | item or kg as recorded | Each issue, transfer and stock close | Same order and observable carryover | Workshop, packing station and exits | Normalize distinct attributable exchange totals after matching actual issue, reuse and return records | Issue and tare records, supplier evidence, and receipt or handback records |
 | cp_energy | tape_conversion | purchased electricity and verified shared utilities | Meter, activity and shared-use ledger | Supply location and type, meter IDs and boundaries, readings, equipment status, date, matched job intervals, all relevant users, load evidence and unit | Reconcile meter tree and source invoice. Identify direct usage first and fit the remainder to measured or demonstrably representative activity and load records | kWh or MJ for electricity, source unit for other utilities | Each compatible metered and activity interval | Covered order and shared operating intervals including attributable pre-acceptance work | Workshop source meters and identifiable users | Attribute measured direct use plus eligible share of the remaining quantity. Retain unassigned consumption | Source meter map, calibration, invoice, time and measured load evidence, balance and uncertainty |
 | cp_outlets | tape_conversion | waste transfer and potential direct release | Disposition and outlet inventory | Lot, source, event, sample or waste identity, substance, quantity, recipient, treatment, compartment, draw period, detection status and data completeness | Trace real waste movements to the recorded route. Inventory observed potential outlets and record any release only through evidence matching substance, source, compartment and applicable period | kg or source monitoring unit | Each transfer and relevant outlet interval | Same cohort or demonstrably representative matched monitoring interval | Shop boundary, collection and evidenced outlet | Assign mutually exclusive fates. Preserve quantified, below detection, evidenced absent and missing states separately | Waste transfer and receiver records, monitoring and calibration, detection limit and coverage evidence |
 
@@ -314,6 +356,7 @@ Maintain site evidence ledgers even while native exchange links are unresolved. 
 | --- | --- | --- | --- | --- | --- |
 | c_length | audio_tape_conversion_service | Sum individual measured net coated tape lengths in m for unique eligible first-accepted reels to obtain L. Reconcile split strips through lineage and leave leaders and excluded lengths out of L. No qualifying inventory can be normalized when L is zero or unknown. | cp_order_accept | Positive L and reel-specific audit trail | metlon-toll-case; etchells-splices-2018 |
 | c_stock | coated tape mass balance | Opening net tape stock plus received net tape equals accepted net tape, sound stock returned, discarded offcuts, terminal rejected tape on its evidenced route, other independently measured tape loss, and closing net tape stock including retained samples or work in progress, plus the unresolved difference. Count each quantity by its actual fate once and trace any recorded test specimen outside accepted tape. | cp_order_accept; cp_stock; cp_outlets | Net kg by mutually exclusive disposition and balance difference compared with measurement uncertainty | etchells-splices-2018; jrc-ilcd-2010 |
+| c_leader_splice | polyester_open_reel_leader; polyester_adhesive_splicing_tape; discarded_polyester_leader | For each confirmed distinct article reconcile beginning stock and receipts against ending stock, unused returns, fitted amounts and documented rework, trim or other losses. Determine kg by direct net weighing or matching length times width times verified areal mass for that article. Match separate waste to the receiving record and count mixed coated/leader scrap once at the linked receiver. Do not add leader or splice mass or length to the coated balance or L. Divide each actual study-specific total by positive L once. | cp_supplies; cp_outlets; c_length | kg per accepted coated metre | american-recorder-polyester-leader; smith-kettlewell-reel-splice; etchells-splices-2018 |
 | c_supplies | reel and packaging inputs and transfers | Use actual issues into order custody plus opening attributable stock, less closing stock and unused returns, for attributable consumption. Retain gross inputs, returns, reusable movements and identifiable waste separately where they cross the boundary. Reconcile counted articles with actual article-specific masses when changing units. | cp_supplies; cp_stock; cp_outlets | Separate article and packaging quantities and recorded fates | jrc-ilcd-2010 |
 | c_shared | utilities and shared inputs | Sum attributable direct quantities and the eligible shared remainder multiplied by the documented job share across all users in each compatible source interval. Keep unassigned quantities visible. | cp_energy; cp_supplies; cp_order_accept | Attributable numerator in each exchange unit, source reconciliation and coverage | jrc-ilcd-2010 |
 | c_normalize | all foreground inventory rows | For each same-cohort attributable exchange other than the service, divide the total once by the numerical value of the positive accepted length L expressed in metres. Retain unscaled quantities and report each normalized exchange in its own numerator unit per 1 m, including mass, item count and electricity. The service row is exactly 1 m in the normalized inventory. | cp_order_accept; cp_stock; cp_supplies; cp_energy; cp_outlets | Inventory per 1 m reference flow and matched unscaled records | jrc-ilcd-2010 |
@@ -358,6 +401,8 @@ Maintain site evidence ledgers even while native exchange links are unresolved. 
 | metlon-toll-case | literature | [Metlon, Custom Slitting & Converting, magnetic tape case](https://metlon.com/custom-slitting-converting/) | Marketed toll service and reported physical conversion of two manufacturers' wide stock into narrower audio reels. Historical stock had failed digital formatting. |
 | boyle-extreme-slitting | literature | [Edward Boyle, Extreme Slitting, interview reproduced by Metlon](https://metlon.com/extreme-slitting/) | Reports actual delivery of slit magnetic rolls, based on the converter's account. |
 | etchells-splices-2018 | literature | [Wayne Etchells, Converting Quarterly, Q2 2018, pp. 54–56](https://metlon.com/wp-content/uploads/2021/06/material-splices-1.pdf) | Converter-authored trade article on customer or third-party parent rolls, order and lot documentation and quality records. |
+| american-recorder-polyester-leader | literature | [American Recorder Technologies, REC-1004 product specification](https://www.americanrecorder.com/products/1-4-x-1000-ft-white-leader-tape) | Identifies one polyester leader article. Verify actual supply, width and grade for the matched order. |
+| smith-kettlewell-reel-splice | literature | [Smith-Kettlewell Eye Research Institute, Splicing and Editing Open-Reel Audio Tape](https://www.ski.org/sktf-spring-1982/) | Identifies open-reel splice tape with a polyester backing. Does not establish application width, adhesive formulation or quantities for the studied job. |
 | metlon-custody | literature | [Metlon, About](https://metlon.com/about/) | Service descriptions for quoting, custody and dispatch for a customer. |
 | us-epa-tape-1977 | official_guidance | [US EPA, EPA-600/2-77-160, 1977, magnetic-tape manufacturing description](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100PHTX.TXT) | Physical distinction between upstream coating, slitting and winding, and later recording. The illustrated historical route supplies no inventory factors for this service. |
 | jrc-ilcd-2010 | official_guidance | [European Commission JRC, ILCD Handbook, Detailed Guidance, 2010, §§7.4 and 7.9](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf) | Foreground inventory subdivision, shared burdens, data quality and documentation. |
