@@ -9,6 +9,7 @@ Use this index to choose the smallest relevant builder context.
 - `workflows/update-pcr.md`: update an existing PCR from a user request, source file, reviewer note, dataset, or database alignment change.
 - `workflows/translate-pcr.md`: keep bilingual PCR renderings aligned.
 - `workflows/review-pcr.md`: review PCR methodology quality.
+- `workflows/factual-review-pcr.md`: independent seven-dimension factual challenge and exact-byte review stamp.
 - `workflows/publish-pcr.md`: publish or version a PCR.
 - `workflows/intake-feedback-issue.md`: triage external PCR feedback or missing-PCR issues.
 - `workflows/update-pcr-from-feedback.md`: apply accepted feedback to PCR content, mappings, translations, or public CLI behavior.
@@ -27,8 +28,8 @@ Use this index to choose the smallest relevant builder context.
 
 - `tools/tiangong-lca-cli.md`: Tiangong CLI lookup use and fallback behavior.
 - `tools/data-sources-and-tools.md`: source roles, evidence priority, and tool selection.
-- `tools/goal-harness.md`: persistent local batch scheduling, synthetic dirty baselines, visible Codex worktree
-  authors, machine quality gates, serial integration, recovery, and CAS landing.
+- `../README.md#chat-controller-batches`: explicit `batch:*` ledger, clean worktrees, dual-stamp packed integration, optional website gate and frozen-total delivery reconciliation.
+- `tools/shared-materials.md`: query and verify shared original literature before further acquisition.
 
 ## Planning Artifacts
 

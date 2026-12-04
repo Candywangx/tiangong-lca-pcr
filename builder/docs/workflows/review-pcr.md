@@ -7,6 +7,9 @@ PCR, open or reuse its explicit revision and review `revision/manifest.next.yaml
 projection. Never record review changes in the published top-level current release. A deprecated PCR cannot be
 reopened through this workflow.
 
+Run the independent [factual challenge](factual-review-pcr.md) before claiming a reviewed result.
+The author cannot self-certify. Machine and factual receipts do not grant scientific approval.
+
 ## Review Checks
 
 1. Reference flow is one declared object, not competing free-text alternatives.

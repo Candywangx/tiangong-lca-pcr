@@ -26,9 +26,9 @@ checkPaths:
   - classifications/**
   - library/modules/**
   - docs/**
-lastReviewedAt: 2026-11-30
-lastReviewedCommit: 37768735da9c4e6ee306500c5d5204cf42f0a974
-lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion."
+lastReviewedAt: "2026-12-03"
+lastReviewedCommit: "21abb7463c54238e685dd7640a883effe2014541"
+lastReviewedNote: "Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged. Reviewed fork PR #46 corrections: pinned detached docs candidates and interruption recovery, recorded author-slot HEAD protection, optional historical Viewer v1 fields without new generation, and action-specific strict/UUID/material receipt gates. Existing PCR identity, source bytes and publication authority are unchanged. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged."
 ---
 
 # TianGong LCA PCR Library
@@ -117,7 +117,7 @@ Use `nvm install && nvm use` for the exact Node 24 version in `.nvmrc`, select
 `npm install --global npm@12.2.0`, then install both locked graphs with
 `npm ci && npm --prefix packages/pcr-docs ci`. `npm run validate` checks the runtime,
 reviewed migration inventory, all scoped TypeScript projects, library contracts and all
-source tests, including documentation tests. Full validation currently runs on Linux because the Goal Harness requires descriptor-anchored `/proc` access; portable suites remain available separately. `npm run test:list` shows suite
+source tests, including documentation tests. Local validation runs on the pinned supported development runtime; browser tests require the pinned Playwright engines. `npm run test:list` shows suite
 membership; `npm run test:coverage` collects the full test/build sources and enforces
 the complete coverage targets from fresh report paths.
 CI retains the stable `validate` aggregate check and separates full source tests
@@ -155,14 +155,6 @@ npm run pcr:publish -- --pcr <library/pcrs/...> --workspace current --version <s
 npm run pcr:revise -- --pcr <library/pcrs/...> --version <target-semver>
 npm run pcr:publish -- --pcr <library/pcrs/...> --workspace revision
 npm run pcr:recover -- --pcr <library/pcrs/...> [--force-stale-lock]
-npm run goal:doctor -- --config <goal.yaml>
-npm run goal:plan -- --config <goal.yaml> --dry-run
-npm run goal:start -- --config <goal.yaml> --slots 1
-npm run goal:status -- --config <goal.yaml>
-npm run goal:resume -- --config <goal.yaml>
-npm run goal:integrate -- --config <goal.yaml>
-npm run goal:land -- --config <goal.yaml>
-npm run goal:stop -- --config <goal.yaml>
 npm run validate
 ```
 
@@ -171,14 +163,13 @@ printing a bounded summary. Warning/error semantics and every check are unchange
 see [Complete lint diagnostics](builder/README.md#complete-lint-diagnostics) for
 report paths, failure behavior and CI artifacts.
 
-The local `goal:*` Harness turns a bounded classification/category objective into a persistent, hash-chained queue.
-It captures an allowlisted synthetic commit without changing the user's index or branch, gives each author a durable
-Codex-visible task in its own Git worktree through one Goal-owned loopback app-server daemon, verifies the exact four-file
-author commit, and serializes accepted mapping,
-catalog, coverage, viewer, validation, and consumer checks in integration snapshots. Landing uses exact-byte
-compare-and-swap and keeps author/integration worktrees after `stop` or a failed recovery. See
-`builder/docs/tools/goal-harness.md` for the configuration schema, state paths, recovery behavior, JSON output, and
-stable error codes.
+Batch production is driven by the main chat AI using reviewed semantic tasks, clean author worktrees and a
+small `batch:*` ledger. New/promoted PCRs require `pcr:check --strict --verify-uuids --check-materials` for the machine
+stamp; unchanged `map_existing` tasks may reuse strict-only evidence. An independent reviewer follows the
+[factual challenge](builder/docs/workflows/factual-review-pcr.md). Both stamps bind the same four exact-byte
+hashes before serial integration, accepted-edge ADR generation and full validation. Run `batch:status` for counts,
+blockers and next commands. See [Builder usage](builder/README.md#chat-controller-batches). Viewer builds remain
+optional standalone tools; batches do not publish preview snapshots. Retired Goal state remains historical evidence.
 
 `pcr:import:cpc` is the canonical CPC import entry point, and every invocation must pass `--source` explicitly. It
 stores the raw source and metadata and regenerates the normalized hierarchy, leaves, and paths. The default mode

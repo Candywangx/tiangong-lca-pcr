@@ -12,7 +12,20 @@ export const TEST_RUNTIME_SCHEMAS = [
   'model-validation-input.schema.json', 'pcr-id-aliases.schema.json',
   'readiness.schema.json', 'structured-projection.schema.json', 'validation-output.schema.json',
 ] as const;
-export const TEST_BUILDER_SCHEMAS = ['catalog.schema.json','classification-mapping.schema.json','cpc-product-chain.schema.json','pcr-manifest.schema.json','pcr-markdown-frontmatter.schema.json','pcr-release-history.schema.json','pcr-release.schema.json','pcr-revision.schema.json'] as const;
+export const TEST_BUILDER_SCHEMAS = [
+  'catalog.schema.json',
+  'batch-manifest.schema.json',
+  'batch-ledger.schema.json',
+  'pcr-machine-receipt.schema.json',
+  'pcr-factual-review.schema.json',
+  'classification-mapping.schema.json',
+  'cpc-product-chain.schema.json',
+  'pcr-manifest.schema.json',
+  'pcr-markdown-frontmatter.schema.json',
+  'pcr-release-history.schema.json',
+  'pcr-release.schema.json',
+  'pcr-revision.schema.json',
+] as const;
 const MARKER = '.pcr-test-assets.json';
 const digest = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 function object(value: unknown): value is Record<string, unknown> { return value !== null && typeof value === 'object' && !Array.isArray(value); }

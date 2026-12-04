@@ -8,7 +8,7 @@ import type {BackendSnapshotManifest,SnapshotSourceVerifier as SourceVerifier,Sn
 interface Entry extends UnknownRecord {id:string;path:string}
 interface CoverageInput extends CoverageEntry {coordinate:{system:string;version:string};pcr_id:string|null}
 type BodyObserver=(event:{pcr_id:string;kind:"guidance"|"markdown";language?:string})=>void;
-export interface ViewerPublishOptions {root?:string|undefined;artifactStore?:unknown;snapshotId?:unknown;goalId?:unknown;harnessSnapshotId?:unknown;sequence?:unknown;sourceRef?:unknown;integrationCommit?:unknown;baseCommit?:unknown;treeHash?:unknown;capturedAt?:unknown;validatedAt?:unknown;validationSummary?:unknown;bootstrap?:boolean;changedPcrIds?:readonly unknown[]|undefined;renamedFrom?:Readonly<Record<string,unknown>>;generatorContractSha256?:string|null;generatorContractRoot?:string;sourceVerifier?:SourceVerifier|null;onPcrBodyRead?:BodyObserver|null;onPcrArtifactRead?:PcrReadContextOptions["onPcrArtifactRead"];onAliasValidation?:PcrReadContextOptions["onAliasValidation"];forceStaleLock?:boolean;failurePhase?:unknown;onPublicationPhase?:((phase:string,store:ViewerSnapshotStore)=>void)|null;uiBundleRef?:string|null;uiBundleUrl?:string|null}
+export interface ViewerPublishOptions {root?:string|undefined;artifactStore?:unknown;snapshotId?:unknown;sequence?:unknown;sourceRef?:unknown;integrationCommit?:unknown;baseCommit?:unknown;treeHash?:unknown;capturedAt?:unknown;validatedAt?:unknown;validationSummary?:unknown;bootstrap?:boolean;changedPcrIds?:readonly unknown[]|undefined;renamedFrom?:Readonly<Record<string,unknown>>;generatorContractSha256?:string|null;generatorContractRoot?:string;sourceVerifier?:SourceVerifier|null;onPcrBodyRead?:BodyObserver|null;onPcrArtifactRead?:PcrReadContextOptions["onPcrArtifactRead"];onAliasValidation?:PcrReadContextOptions["onAliasValidation"];forceStaleLock?:boolean;failurePhase?:unknown;onPublicationPhase?:((phase:string,store:ViewerSnapshotStore)=>void)|null;uiBundleRef?:string|null;uiBundleUrl?:string|null}
 interface ViewerCommandOptions extends ViewerPublishOptions {changedPcrIds?:unknown[];outDir?:string;scope?:PcrCatalogScope;format?:string;forceStaleDeploymentLock?:boolean}
 interface ViewerBuildOptions {root?:string|undefined;outDir?:string;scope?:unknown;acceptedIntegrationHead?:unknown;sourceVerifier?:SourceVerifier|null;deploymentFailurePhase?:unknown;forceStaleDeploymentLock?:boolean;deploymentStaleLockMs?:number}
 interface ViewerMirrorOptions {artifactStore?:unknown;outDir?:string;sourceVerifier?:SourceVerifier|null;deploymentFailurePhase?:unknown;forceStaleDeploymentLock?:boolean;deploymentStaleLockMs?:number}
@@ -401,8 +401,6 @@ export function publishViewerSnapshot({
   root = repoRoot,
   artifactStore,
   snapshotId,
-  goalId,
-  harnessSnapshotId,
   sequence,
   sourceRef,
   integrationCommit,
@@ -462,8 +460,6 @@ export function publishViewerSnapshot({
   if (previousManifest && sequence === previousManifest.sequence) {
     const sameIdentity =
       previousManifest.snapshot_id === snapshotId &&
-      previousManifest.goal_id === goalId &&
-      previousManifest.harness_snapshot_id === harnessSnapshotId &&
       previousManifest.generator_contract_sha256 === generatorRef &&
       previousManifest.capture.source_ref === sourceRef &&
       previousManifest.capture.integration_commit === integrationCommit &&
@@ -499,8 +495,6 @@ export function publishViewerSnapshot({
   });
   const result = store.publish({
     snapshotId,
-    goalId,
-    harnessSnapshotId,
     capturedAt,
     validatedAt,
     validationSummary,
@@ -648,7 +642,7 @@ function requireAcceptedIntegrationHead(value: unknown) {
     );
   }
   const required = [
-    "snapshotId", "goalId", "harnessSnapshotId", "sequence", "sourceRef",
+    "snapshotId", "sequence", "sourceRef",
     "integrationCommit", "baseCommit", "treeHash", "capturedAt", "validatedAt",
   ];
   if (required.some((key) => value[key] === undefined || value[key] === null || value[key] === "")) {
@@ -1639,12 +1633,8 @@ function cliOptions(argv: string[]) {
     } else if (token === "--snapshot-id") {
       options.snapshotId = requiredOptionValue(argv, index, token);
       index += 1;
-    } else if (token === "--goal-id") {
-      options.goalId = requiredOptionValue(argv, index, token);
-      index += 1;
-    } else if (token === "--harness-snapshot-id") {
-      options.harnessSnapshotId = requiredOptionValue(argv, index, token);
-      index += 1;
+
+
     } else if (token === "--sequence") {
       options.sequence = Number(requiredOptionValue(argv, index, token));
       index += 1;
@@ -1784,7 +1774,7 @@ function renderViewerCommandHelp(command: string) {
 Build a split Viewer deployment for one explicitly accepted validated integration snapshot.
 
 Required source and validation options:
-  --snapshot-id <id> --goal-id <id> --harness-snapshot-id <id>
+  --snapshot-id <id>
   --sequence <number> --source-ref <ref>
   --integration-commit <hash> --base-commit <hash> --tree-hash <hash>
   --captured-at <UTC> --validated-at <UTC> --checks <positive-number>
@@ -1797,8 +1787,6 @@ Output options:
 function acceptedHeadFromCliOptions(options: ViewerCommandOptions) {
   const candidate = {
     snapshotId: options.snapshotId,
-    goalId: options.goalId,
-    harnessSnapshotId: options.harnessSnapshotId,
     sequence: options.sequence,
     sourceRef: options.sourceRef,
     integrationCommit: options.integrationCommit,
@@ -1814,8 +1802,6 @@ function acceptedHeadFromCliOptions(options: ViewerCommandOptions) {
 function assertUpdateCliOptions(options: ViewerCommandOptions) {
   const required: readonly (readonly [keyof ViewerCommandOptions,string])[] = [
     ["snapshotId", "--snapshot-id"],
-    ["goalId", "--goal-id"],
-    ["harnessSnapshotId", "--harness-snapshot-id"],
     ["sequence", "--sequence"],
     ["sourceRef", "--source-ref"],
     ["integrationCommit", "--integration-commit"],

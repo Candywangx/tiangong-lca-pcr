@@ -32,7 +32,7 @@ interface ReadCache {objects:Map<string,StoredObject>;manifests:Map<string,Backe
 interface StoredObject extends BackendViewerObject {entry:UnknownRecord}
 interface SnapshotEntry extends UnknownRecord {id:string}
 interface CoverageEntry extends UnknownRecord {coordinate:SnapshotCoordinate;code:string}
-interface NormalizedInput {snapshotId:string;goalId:string;harnessSnapshotId:string;capturedAt:string;validatedAt:string;validationSummary:SnapshotValidationSummary;catalogScope:SnapshotCatalogScope;sequence:number;generatorContractSha256:string;source:SnapshotSource;capture:SnapshotCapture;uiBundleUrl:string;pcrEntries:SnapshotEntry[];aliasEntries:SnapshotEntry[];coverageEntries:CoverageEntry[];pinnedSources:unknown;failurePhase:unknown;forceStaleLock:boolean;onPhase:((phase:string,store:ViewerSnapshotStore)=>unknown)|null}
+interface NormalizedInput {snapshotId:string;capturedAt:string;validatedAt:string;validationSummary:SnapshotValidationSummary;catalogScope:SnapshotCatalogScope;sequence:number;generatorContractSha256:string;source:SnapshotSource;capture:SnapshotCapture;uiBundleUrl:string;pcrEntries:SnapshotEntry[];aliasEntries:SnapshotEntry[];coverageEntries:CoverageEntry[];pinnedSources:unknown;failurePhase:unknown;forceStaleLock:boolean;onPhase:((phase:string,store:ViewerSnapshotStore)=>unknown)|null}
 const SHA256_PREFIX = "sha256:";
 const OBJECT_KINDS = new Set([
   "ui_bundle",
@@ -388,8 +388,6 @@ export class ViewerSnapshotStore {
       schema_version: 1,
       kind: "viewer-snapshot-manifest",
       snapshot_id: normalized.snapshotId,
-      goal_id: normalized.goalId,
-      harness_snapshot_id: normalized.harnessSnapshotId,
       captured_at: normalized.capturedAt,
       validated_at: normalized.validatedAt,
       validation_summary: normalized.validationSummary,
@@ -536,8 +534,6 @@ export class ViewerSnapshotStore {
     const phaseCallback=input.onPhase;
     const normalized:NormalizedInput = {
       snapshotId: requireText(input.snapshotId, "snapshot id"),
-      goalId: requireText(input.goalId, "goal id"),
-      harnessSnapshotId: requireText(input.harnessSnapshotId, "harness snapshot id"),
       capturedAt: requireUtc(input.capturedAt, "capture timestamp"),
       validatedAt: requireUtc(input.validatedAt, "validation timestamp"),
       validationSummary: requireValidationSummary(input.validationSummary),
@@ -1340,8 +1336,6 @@ function assertExpectedAbandonment({expected,journal,manifest}:{expected:unknown
   const actual = {
     snapshot_id: manifest.snapshot_id,
     sequence: manifest.sequence,
-    goal_id: manifest.goal_id,
-    harness_snapshot_id: manifest.harness_snapshot_id,
     captured_at: manifest.captured_at,
     validated_at: manifest.validated_at,
     source_ref: manifest.capture.source_ref,

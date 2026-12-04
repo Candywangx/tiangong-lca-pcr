@@ -30,15 +30,23 @@ Use CLI lookup for:
 - unit or unit group UUIDs when the CLI exposes them
 - process or dataset references when a PCR needs database-backed identity
 
-Typical lookup shape:
+Current CLI (`dataset` command family) lookup shape:
 
 ```bash
-tiangong-lca search flow --input ./search-flow.request.json --json
-tiangong-lca flow get --id <flow-id> --json
-tiangong-lca search process --input ./search-process.request.json --json
+tiangong-lca dataset flow search --query "<flow description>" --scope public --json
+tiangong-lca dataset flow versions --id <flow-id> --json
+tiangong-lca dataset flow get --id <flow-id> --version <published-version> --json
 ```
 
-Use `search flow` to find candidates, then use `flow get` or the most specific available command to confirm the selected row before copying UUIDs into PCR content.
+Search finds candidates; exact-version reads confirm the selected row before copying UUIDs into PCR content.
+The get envelope exposes the database state through `data.subject.stateCode` and the original flow through
+`data.content.flowDataSet`. Require state 100 and matching subject/content UUIDs; use the original bilingual `baseName`.
+Versions discovery is paginated: inspect completeness and follow `nextCursor` before choosing a published version.
+
+`pcr:check --verify-uuids` performs these reads automatically and uses legacy `flow get --state-code 100 --json` only
+when the installed CLI reports an unsupported command/capability. Authentication, argument and service errors retain
+their CLI codes; an OAuth login requirement must be resolved in the CLI before verification can pass. Consult the
+installed `--help --json` for its authentication commands; never put credentials or version numbers into PCR content.
 
 ## Storage Rules
 

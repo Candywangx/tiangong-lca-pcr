@@ -37,7 +37,7 @@ function fixture(t: TestContext) {
   git(f.root, 'init', '-q'); git(f.root, 'add', '.'); git(f.root, '-c', 'user.name=Owned Viewer edge fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'Pinned Viewer fixture');
   const commit = git(f.root, 'rev-parse', 'HEAD'), tree = git(f.root, 'rev-parse', 'HEAD^{tree}');
   git(f.root, 'update-ref', 'refs/viewer-tests/pinned', commit);
-  const options = { root: f.root, artifactStore: path.join(output, 'store'), snapshotId: 'viewer-edge-snapshot', goalId: 'viewer-edge-goal', harnessSnapshotId: 'viewer-edge-harness', sequence: 1,
+  const options = { root: f.root, artifactStore: path.join(output, 'store'), snapshotId: 'viewer-edge-snapshot', sequence: 1,
     sourceRef: 'refs/viewer-tests/pinned', integrationCommit: commit, baseCommit: commit, treeHash: tree,
     capturedAt: '2026-10-04T00:00:00Z', validatedAt: '2026-10-04T00:01:00Z', validationSummary: { status: 'passed', checks: 1 },
     generatorContractSha256: 'sha256:' + 'a'.repeat(64), bootstrap: true };
@@ -127,7 +127,7 @@ function treeInventory(root:string):Record<string,string> {
   return result;
 }
 function acceptedHead(options: ReturnType<typeof fixture>['options']): Record<string,unknown> {
-  return Object.fromEntries(['snapshotId','goalId','harnessSnapshotId','sequence','sourceRef','integrationCommit','baseCommit','treeHash','capturedAt','validatedAt','validationSummary'].map(key=>[key,options[key as keyof typeof options]]));
+  return Object.fromEntries(['snapshotId','sequence','sourceRef','integrationCommit','baseCommit','treeHash','capturedAt','validatedAt','validationSummary'].map(key=>[key,options[key as keyof typeof options]]));
 }
 test('unknown classification reference fields remain literal metadata and unavailable translations remain explicit', t => {
   const f = fixture(t), filename = path.join(f.root, f.relative, 'manifest.yaml');
