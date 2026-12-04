@@ -21,3 +21,7 @@ Each numbered JSON file records a review of those codes at the frozen source. Th
 The controller checks the original and amended four-file hashes and records author, verification and integration separately. The review uses the existing candidate lifecycle. Scientific and translation approval require their own evidence.
 
 [Review coverage and local validation](review-and-validation.json) records the exact 201 reviews, their batch hashes, and the scope of each passing engineering check. [The individual check report](individual-checks-0a37e1cc72.json) records the result and performed checks for each PCR on the named snapshot. A passing snapshot covers only the amendments in its Git tree.
+
+## Final content verification
+
+The follow-up completed 148 scoped amendments. The original dispositions and the one evidence-backed reassessment remain recorded. The [final individual check report](individual-checks-b0e8db88b6.json) binds all 210 checked methods to their current 840 exact-byte digests, including the nine retained fixes. The checked content remains at the candidate lifecycle stage.
