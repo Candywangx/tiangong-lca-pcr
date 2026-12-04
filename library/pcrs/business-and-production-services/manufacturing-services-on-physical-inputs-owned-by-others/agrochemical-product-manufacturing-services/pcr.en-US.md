@@ -14,6 +14,8 @@ This PCR covers retrospective factory environmental accounting for paid physical
 
 The historical Formulation Agreement in Scotts' public filing establishes an actual paid service to produce a commercial lawn and garden article for the order holder's account. Sections 2.1, 9.1.6, 9.3.1 and 10.1 support the contracted conversion, separate compensation and customer title to inputs and finished article, subject to the agreement's exceptions. Exclude separately sold articles and orders with a title exception. Grotech's provider account distinguishes customer-owned toll work from manufacturer-sourced contract supply. ECHA describes the general toll arrangement. Each study requires its own evidence of lawful market status at the time, continuous ownership, separate payment and first acceptance. [scotts-formulation-agreement; grotech-agrochemical-toll; echa-toll-manufacturer]
 
+The U.S. EPA PFPR manual describes industrial formulation and packing records, distinct aqueous and base-solvent cleaning streams, and links from stream origin to reuse or treatment. Use these as inventory and recordkeeping evidence. Determine legal eligibility for the actual article, market, site and historical period from the applicable records, including any restrictions on disposition. Public sources do not establish the material list, route or stream destinations for the same eligible order. [epa-pfpr-p2-1998]
+
 CPC 3.0 subclass 88424 and the Division 88 note support the service classification. ISIC Rev. 4 class 2021 corroborates the manufacturing activity and distinguishes it from fertilizer manufacture. Own-account supply of the herbicide is goods production under CPC 34663. Packing-only work, fertilizer manufacture and agricultural application are outside this PCR. The PCR also excludes biological products, separately commissioned product development, primary chemical manufacture and downstream activities. [unsd-cpc3-2025; unsd-isic4-agrochemical]
 
 ## 2. Product Category Identity
@@ -45,7 +47,7 @@ CPC 3.0 subclass 88424 and the Division 88 note support the service classificati
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | order and separate conversion charge; continuous customer title; declared market and historical lawful market status; site and reporting period; accepted article designation in controlled records; first acceptance date and authorizing role; unique accepted portion keys and calibrated net wet mass; opening and closing custody stock and accepted-storage account; utility attribution and environmental destinations |
+| Required qualifiers | order and separate conversion charge; continuous customer title; declared market and historical lawful market status; site and reporting period; material identity, lot and event-share joins; accepted article designation in controlled records; first acceptance date and authorizing role; unique accepted portion keys and calibrated net wet mass; opening and closing custody stock and accepted-storage account; utility attribution and environmental destinations |
 
 ## 4. Measurement and Unit Rules
 
@@ -53,6 +55,7 @@ CPC 3.0 subclass 88424 and the Division 88 note support the service classificati
 | --- | --- | --- | --- | --- |
 | accepted_net_mass | lawn_herbicide_toll_service; accepted_article_return | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Sum the measured net wet masses of unique first-accepted portions to obtain Q. Use a calibrated net reading or matched measured gross and actual tare for the same portion. Exclude packaging and containers, held and refused portions and repeat authorizations. |
 | meter_basis | grid_electricity_lv; tap_water | Exchange's native property | MJ or m3, respectively | Retain original meter units and boundary. Where electricity is recorded in kWh, convert once using 1 kWh = 3.6 MJ. Use metered m3 for tap water. Keep separately recorded utility quantities and mass ledger balances on compatible bases. |
+| stock_mass_basis | Material-level stock, packing and cleaning ledgers | Mass | kg | Retain the observed unit, measured quantity and conversions for each lot and event. Convert volumes to kg only with matching documented density and measurement state, and piece counts only with measured component mass. Keep packaging and content balances separate. Preserve volume, energy and direct release reporting bases on their own exchange rows. |
 | cohort_basis | all inventory rows | Declared exchange property | row unit | Match each quantity to the same eligible site, article and release cohort, including attributed cross-period records. Divide each cohort total by positive Q once. Invoice units, incoming mass and dry-equivalent mass use different bases. |
 
 ## 5. System Boundary
@@ -65,7 +68,7 @@ CPC 3.0 subclass 88424 and the Division 88 note support the service classificati
 | starting_condition_role | foreground_boundary |
 | product_classification_scope | Narrower CPC 3.0 agrochemical manufacturing service on customer-owned inputs, limited to one complete conventional nonbiological lawn herbicide. |
 | recursive_input_rule | Retain internal or cross-period movement in the custody ledger, carry previously assigned burdens once and record newly incurred burdens where they occur. Separately supplied products keep their own upstream records. |
-| upstream_dataset_requirement | Account for custody quantities separately from the converter's service. The customer product system links upstream inputs and the conversion service once each and links downstream treatment only where treatment is outside the service boundary. |
+| upstream_dataset_requirement | Customer-owned upstream inputs, including the attributable shares that later leave as waste or release, stay in the customer product system and are linked once by the modeled cohort’s material-use records. Link the matched conversion service once. The service accounts for attributed converter-provided inputs, conversion activity and environmental management within its boundary. An external treatment link belongs to the model that covers that treatment event. |
 | disclosure | Retain order and charge, title and custody records, historical market evidence, acceptance and mass basis, the service and after-gate stock accounts, allocation evidence, measured environmental destinations and documented gaps. |
 
 | rule_id | applies_to | rule | source_ids |
@@ -73,6 +76,8 @@ CPC 3.0 subclass 88424 and the Division 88 note support the service classificati
 | b_order_and_title | lawn_herbicide_toll_order | Include only same-order physical conversion with separate compensation, continual customer title and historical lawful market evidence for the complete declared article. Retain matched intake and custody records and proof of first acceptance. Exclude merchant sales and title exceptions. | unsd-cpc3-2025; scotts-formulation-agreement; grotech-agrochemical-toll; echa-toll-manufacturer |
 | b_gate_and_packaging | lawn_herbicide_toll_order; accepted_article_return | End conversion accounting at the first authorized factory acceptance of the complete article by measured net wet mass. If the accepted portion stays onsite, document its transfer to the separate after-gate custody account with the same portion key and mass on both sides. Keep physical movement separately evidenced. Keep packaging tare and separately incurred packaging burdens distinct. Separate packing-only contracts and post-gate activities. Withhold a conversion-only result where bundled burdens cannot be resolved. | unsd-cpc3-2025; scotts-formulation-agreement; eu-env-footprint-2021 |
 | b_environmental_fate | lawn_herbicide_toll_order | Include attributable utilities and onsite environmental management for the cohort. Link later records to the event that incurred the burden. Distinguish internal retention, customer returns, offsite waste or wastewater transfers and documented releases to the environment. Retain each observed destination, its reported basis and uncertainty. A ledger difference remains unresolved until supported by destination evidence. | eu-env-footprint-2021 |
+| b_material_custody | Customer-supplied material lots and internal stock | Keep material-specific receipt, stock issue, production-use, return and close records for the same order. Trace unused returns, work in progress, material split or merged into new lots, rejected stock, rework, captured spills and retained rinsate to their originating lots and receiving accounts. Track custody changes separately from legal title. Use one event key for paired legs. The product system uses the ledger to link upstream customer materials without adding the upstream links to the toll service. | scotts-formulation-agreement; epa-pfpr-p2-1998; eu-env-footprint-2021 |
+| b_rinsate_route | Aqueous rinsate and base-solvent rinsate | Use the actual source equipment, carrier identity, dated container or tank and originating order to separate aqueous streams, each named base-solvent stream and any documented mixed stream with its own waste profile. Track rinsate retained for permitted, documented reuse as stock, with a reissue link to the receiving lot and order. Keep customer return, onsite treatment, transfer to an external treatment receiver and direct release distinct. Use the applicable historical site and market evidence to verify disposition. | epa-pfpr-p2-1998; eu-env-footprint-2021 |
 
 ## 6. Process Inventory Structure
 
@@ -84,7 +89,9 @@ CPC 3.0 subclass 88424 and the Division 88 note support the service classificati
 
 ### Process: Toll conversion and factory acceptance (`lawn_herbicide_toll_order`)
 
-Record the factory as one foreground process. Keep incoming customer custody, unused returns, packaging tare and opening and closing stock as separately reconciled whole-lot accounting records. The public PCR provides whole-article and utility exchange identities where applicable. Retain unresolved native exchange identities and separately recorded environmental fates in controlled reviewer-accessible records. When an official site record identifies a direct release, preserve the reported receiving compartment and uncertainty separately from transfers to a waste receiver or sewer. Use documented absence, missing quantity and unknown fate as distinct states. Public sources supply commercial scope and accounting methods. No transferable site quantities or ranges are established. [scotts-formulation-agreement; eu-env-footprint-2021]
+Record the converter as one foreground process and keep the customer material ledger tied to the same order. Identify each received material on a separate controlled line by a specific substance name and CAS identifier where applicable, supplier grade or mixture specification, or component design and material for packaging. Record its physical state, lot, owner and mass basis. A generic description such as active ingredient, solvent, auxiliary or packaging is insufficient to reconcile a stock line or establish a native exchange. A reviewer may use controlled evidence for confidential grades and lot identities. [scotts-formulation-agreement; epa-pfpr-p2-1998; eu-env-footprint-2021]
+
+Distinguish purchased converter supplies from customer custody, and distinguish fresh external intake from internal recirculation. The cards identify conditional individual exchanges. Inspect the actual intake, utility, packing, waste and release records before selecting them. If the records show a different applicable exchange, identify it separately by material or substance and destination and document it before claiming a complete result. Record verified absence, missing quantity and uncertain fate separately. None of the technical examples establishes usage or quantities for the modeled order. [epa-pfpr-p2-1998; eu-env-footprint-2021]
 
 #### Inputs
 
@@ -119,6 +126,63 @@ Use this exchange only for metered municipal piped supply treated to drinking-wa
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_tap_water`
 - Sources: eu-env-footprint-2021
+
+###### Isopropyl alcohol (`isopropanol_cleaner`)
+
+Apply only to externally sourced isopropyl alcohol (2-propanol) owned by the converter, issued to cleaning for this cohort and identified by the supplier specification and issue ledger. Record the purchased material grade and as-issued mass. Keep a premixed cleaner with a different documented specification as a distinct identity. A recovered rinsate issued internally is a stock movement.
+
+- Selected flow: Isopropyl alcohol
+- Flow property / unit: Mass / kg
+- Amount rule: Converter-owned fresh isopropyl alcohol issued to cleaning for the cohort divided by Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-pfpr-p2-1998
+
+###### Kaolin (`kaolin_carrier`)
+
+Apply only where the converter purchases kaolin and the actual order records identify that grade as a fresh dry cleaning carrier used inside the service boundary. Verify grade and as-issued mass against the supplier and issue records. Track any contaminated carrier that is retained, reused or discarded by its own linked lot and destination.
+
+- Selected flow: Kaolin
+- Flow property / unit: Mass / kg
+- Amount rule: Converter-owned fresh kaolin issued to cleaning for the cohort divided by Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-pfpr-p2-1998
+
+###### High-density polyethylene bottle body (`hdpe_container_body`)
+
+Apply only to converter-owned HDPE bottle bodies issued for packing within the eligible conversion order before first acceptance. Verify the part and resin grade, including any documented surface treatment, against purchasing and packing records. Use body-only mass and account for closures, labels and other components separately. Distinguish applied bodies from scrapped bodies and return unused bodies to stock.
+
+- Selected flow: High-density polyethylene bottle body
+- Flow property / unit: Mass / kg
+- Amount rule: Net converter-owned HDPE bottle body mass issued and attributable to the cohort, including attributable scrap, divided by Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-pfpr-p2-1998; epa-pesticide-hdpe
+
+###### Purchased steam (`purchased_steam`)
+
+Apply only where a supply invoice or meter confirms purchased steam delivered across the declared site boundary for cohort-attributable pre-gate operations or included treatment. Document delivery boundary, original meter property and the provider's energy basis. Where only steam mass is recorded, use the documented supply-state enthalpy basis, including any condensate return required by that boundary. Record fuel and electricity for onsite steam generation at their own input boundaries.
+
+- Selected flow: Purchased steam
+- Flow property / unit: Energy / MJ
+- Amount rule: Attributable external steam energy delivered on the declared basis divided by Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-pfpr-p2-1998
+
 
 #### Outputs
 
@@ -168,11 +232,11 @@ Use for a rejected whole finished-article lot documented as transferred to an au
 - Evidence kind: Method formula (`method_formula`)
 - Sources: eu-env-footprint-2021
 
-###### Wastewater transferred to external treatment (`offsite_wastewater`)
+###### Aqueous process wastewater transferred to external treatment (`offsite_wastewater`)
 
-Use for a single separately documented wastewater outlet to an external treatment receiver. Preserve the measured transfer volume, destination and receipt. A direct release to the environment has a separate record.
+Use for a single separately documented wastewater outlet to an external treatment receiver. Preserve the measured transfer volume, destination and receipt. Include the aqueous stream actually sent to external treatment. Organic solvent rinsate, internal reuse and direct release have separate records.
 
-- Selected flow: Wastewater transferred to external treatment
+- Selected flow: Aqueous process wastewater transferred to external treatment
 - Flow property / unit: Volume / m3
 - Amount rule: Attributable documented external wastewater transfer for the cohort divided by Q
 - Value mode: Calculated value (`calculated_value`)
@@ -181,6 +245,63 @@ Use for a single separately documented wastewater outlet to an external treatmen
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: eu-env-footprint-2021
+###### Spent isopropyl alcohol equipment rinsate (`spent_isopropanol_rinsate`)
+
+Apply only to a segregated organic equipment rinsate whose base-solvent identity is verified as isopropyl alcohol and whose transfer to a specified external treatment receiver is documented. Use net mass of the entire spent liquid and retain its waste profile and receiver record. Held or reissued rinsate remains stock. Keep this transfer separate from aqueous wastewater and from a measured environmental release.
+
+- Selected flow: Spent isopropyl alcohol equipment rinsate
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable consignment net mass for this rinsate and receiver divided by Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-pfpr-p2-1998
+
+###### Spent kaolin cleaning carrier (`discarded_kaolin_carrier`)
+
+Apply only when records identify the spent solid cleaning carrier as kaolin and document consignment of that segregated stream to a specified treatment receiver. Record its actual waste profile and net mass. Material held for recovery or issued back to eligible production remains a tracked inventory movement.
+
+- Selected flow: Spent kaolin cleaning carrier
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable consignment net mass for this spent carrier and receiver divided by Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-pfpr-p2-1998
+
+###### Discarded high-density polyethylene bottle body (`discarded_hdpe_body`)
+
+Apply to a documented separately consigned stream of discarded HDPE bottle bodies from pre-gate packing. Confirm resin, contamination state and destination on the waste record. Use net body mass for this stream. An intact discarded package with contents follows its documented waste identity and cannot also be booked here for the same amount.
+
+- Selected flow: Discarded high-density polyethylene bottle body
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net mass of separately consigned discarded HDPE bottle bodies divided by Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-pfpr-p2-1998; epa-pesticide-hdpe
+
+##### Elementary flows
+
+###### Isopropyl alcohol to air (`isopropanol_air`)
+
+Apply only to a cohort-attributable direct atmospheric release of isopropyl alcohol identified by compound-specific monitoring or an officially reported site estimate with a disclosed source and basis. Preserve the source point, release period and air compartment. A total volatile organic compound value, a transfer to treatment or an unexplained solvent difference does not identify the release.
+
+- Selected flow: Isopropyl alcohol to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable reported mass of isopropyl alcohol emitted directly to air divided by Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-pfpr-p2-1998; eu-env-footprint-2021
 
 ## 7. Allocation and Co-product Handling
 
@@ -201,6 +322,9 @@ Use for a single separately documented wastewater outlet to an external treatmen
 | cp_electricity | lawn_herbicide_toll_order | Grid electricity | Utility meter and attribution ledger | Meter and tariff boundary, provider and site, delivered voltage, transformer and terminal distribution loss boundary, interval, readings, original units, order links and attribution records | Verify the matching end-use supply and included losses against provider and site records. Reconcile actual metered supply to the attributable order records and preserve the boundary, exclusions and original units. Sum attributable electricity, reconcile all shares to the observed supply total and convert kWh to MJ once when required. | kWh or MJ | Each recorded interval and reconciliation | Intervals supporting the matched order cohort and traceable later attributable loads | Declared end-use electrical supply boundary | per 1 kg reference flow | Provider and site supply records, meter readings, allocation reconciliation and unit records |
 | cp_tap_water | lawn_herbicide_toll_order | Tap water | Utility meter and attribution ledger | Provider, location, treated municipal piped supply evidence, delivery boundary, meter, interval, volume, order links and attribution records | Verify compatibility with the actual provider, location and supply boundary. Reconcile actual metered external intake to attributable records and preserve source and boundary. Sum attributable metered intake and reconcile all shares to the external meter. | m3 | Each recorded interval and reconciliation | Intervals supporting the matched order cohort and traceable later attributable loads | Declared municipal piped delivery boundary | per 1 kg reference flow | Provider and delivery records, meter readings and attribution reconciliation |
 | cp_environmental_fate | lawn_herbicide_toll_order | Residual fate and reporting coverage | Stock disposition, transfer, treatment and official environmental records | Linked order or cohort, record date, disposition category, reported amount and basis, receiving entity or environmental compartment, receipt or official report and uncertainty | Match each recorded fate to the originating cohort and measured or officially reported amount. Verify the receiving record, separate external treatment from direct release and preserve gaps. | kg or m3 as recorded | Each attributable event and closing reconciliation | Cohort period with later destinations linked back to their origin | Factory environmental perimeter and first recorded receiving destination | Sum compatible quantities by distinct fate and normalize attributable amounts per 1 kg reference flow. Preserve missing amounts and unknown fates separately. | Linked records, measured amount, receiver documentation and uncertainty assessment |
+| cp_material_stock | lawn_herbicide_toll_order | Per-material custody and use | Material master, supplier record and dated lot ledger | Site, order and cohort keys, exact material identifier and specification, physical state, owner, supplier lot and internal lot, event key, date, source and destination accounts, quantity and original unit, tare or conversion basis, related receipt, issue, return, rework, transfer, treatment or loss record, parent and child lot keys | Measure external receipts and returns, stock issues to production or cleaning, returns to stock, opening and closing stock and each physical disposition. Link production issues to resulting batches, retained rework, rinsate or identified dispositions by event and lot lineage. Verify matched legs on splits, merges and cross-period handovers. | kg with original unit retained | Each event and dated inventory close | From opening or receipt through closing stock or disposition, including carryover | Factory custody and service accounts with matching external counterpart records | Reconcile each stable material, lot, owner and account on compatible units. Subtract unconsumed returns from issued quantity as supported by the ledger. Trace remaining issued mass into production and documented fates before cohort attribution. | Supplier or controlled material identity, signed receipt or return, scale or meter record, lot genealogy and physical stock close |
+| cp_cleaning_stream | lawn_herbicide_toll_order | Cleaning source, carryover and fate | Equipment cleaning log and paired stock, treatment or release records | Cleaned equipment or container, cleaning event and origin lot, fresh water or named solvent or dry cleaning material and amount, rinsate lot, carrier and waste profile, quantity, unit and state, retained tank, receiving event, date, permitted destination or treatment record and measurement uncertainty | Pair recorded fresh inputs, residues recovered and each rinsate lot with storage, authorized receiving lot, customer return or actual treatment or discharge evidence. Separate aqueous and organic streams and retain records of any documented mixed stream. Keep internal treatment transfers linked to final treatment outputs and receiving compartment or receiver. | kg or m3 as recorded | Each cleaning, transfer, reissue or disposition event | Origin event and later stock or destination including later periods | Equipment and storage, onward to the observed receiving lot or first external receiver or environmental compartment | Reconcile opening, generated, reissued, returned, treated, externally transferred, directly released and closing stock by stream and lot. Link fresh input once and attach newly incurred cleaning and treatment burdens to the responsible order. | Cleaning and storage log, meter or weighed quantity, reuse authorization, consignment or release record and matching event keys |
+| cp_converter_consumables | lawn_herbicide_toll_order | Converter-owned consumables and additional utilities | Supplier specifications, purchase and issue ledger, package and metering records | Supplier and source boundary, material specification or utility property, actual order and event, quantity, unit, grade or delivery state, converter ownership and use or return, packaging component and net weight, allocation evidence | Identify fresh external supply against issue and return, packing or delivery records. Verify unit and attributable inventory movement or delivered energy. Trace packaging issued before acceptance and its attributable scrap, including closure and body records. Reconcile with invoice and intake totals. | kg or MJ as appropriate | Each issue or metering interval and stock close | Eligible cohort and later attributable activities inside boundary | Converter intake, packing and utility delivery boundaries | Normalize attributable net material issues and external utility energy per 1 kg reference flow. Book each external supply and internal movement separately. | Supplier specification, invoice or meter, stock reconciliation, package records and unit conversion evidence |
 
 ### Calculation Rules
 
@@ -208,7 +332,9 @@ Use for a single separately documented wastewater outlet to an external treatmen
 | --- | --- | --- | --- | --- | --- |
 | calc_first_acceptance | lawn_herbicide_toll_service; accepted_article_return | Q is the sum of measured net wet masses in kg of eligible, unique first-accepted portions. Confirm continuous title and a separate charge for that cohort and require positive Q before normalization. | cp_order_custody; cp_first_acceptance | Accepted net wet mass Q | unsd-cpc3-2025; scotts-formulation-agreement |
 | calc_custody_reconcile | Physical custody ledger and environmental destinations | Using compatible mass and state, reconcile service opening stock and external arrivals against accepted transfers, other documented outgoing mass and service closing stock. Match each accepted transfer to a physical custody handover or a separate after-gate accepted-stock entry. Match the portion key and net wet mass and exclude that amount from service closing stock. In the whole-site physical ledger, record internal account transfers separately from actual movements and retain any accepted stock still onsite. Avoid duplicating waste transfers or reported direct releases. Resolve timing and uncertainty before assigning a discrepancy to a fate. | cp_order_custody; cp_first_acceptance; cp_environmental_fate | Reconciled physical stock totals and explicit unresolved difference | eu-env-footprint-2021 |
-| calc_attribution_normalize | all inventory rows | Divide each attributable cohort exchange quantity by the same positive Q. Retain each numerator's measured property and unit. The accepted whole article is Q divided by Q and the paired service is 1 kg. Only the article is entered in the physical balance. | cp_order_custody; cp_first_acceptance; cp_electricity; cp_tap_water; cp_environmental_fate | Each exchange per 1 kg reference flow | unsd-cpc3-2025; eu-env-footprint-2021 |
+| calc_material_stock | Per-material custody and rinsate ledgers | For each unchanged material identity, lot and account, opening stock plus receipts and transfers in equals closing stock plus issues, unused returns to customers, transfers out and documented stock losses. Use paired source and destination legs for internal movements. For issued material incorporated or transformed in production, link each issued lot to resulting lots or documented residual streams and close the overall physical balance on compatible as-is mass, without treating the original material and derived stock as two external inputs. Where constituent quantities are separately reported, require a compatible assay or specification and avoid adding constituent mass to the same whole-stream mass. Reconcile documented carryover and report any remaining stock or mass difference with its uncertainty. | cp_material_stock; cp_cleaning_stream; cp_first_acceptance; cp_environmental_fate | Per-material stock balances, derived lot lineage and unresolved differences | epa-pfpr-p2-1998; eu-env-footprint-2021 |
+| calc_burden_join | Customer product model and converter service model | Use the same order and acceptance cohort to identify the service link. Give each supplier-lot consumption share and each metered or documented service activity or treatment share a unique event-and-share key. Retain the link from each share to the originating record. A customer material share links to product-system upstream data once. A converter supply, process activity, release or in-boundary treatment share links to the service once. Identify any treatment outside that boundary by its actual destination and link its burden once in the model that includes it. Match shares back to source-event totals, including documented retained and returned amounts where applicable. Reject duplicate ownership of a burden or overlapping shares of the same recorded event. | cp_order_custody; cp_material_stock; cp_cleaning_stream; cp_converter_consumables; cp_environmental_fate | One attributable inventory and dataset link per burden share | scotts-formulation-agreement; eu-env-footprint-2021 |
+| calc_attribution_normalize | all inventory rows | Divide each attributable cohort exchange quantity by the same positive Q. Retain each numerator's measured property and unit. The accepted whole article is Q divided by Q and the paired service is 1 kg. Only the article is entered in the physical balance. | cp_order_custody; cp_first_acceptance; cp_material_stock; cp_cleaning_stream; cp_converter_consumables; cp_electricity; cp_tap_water; cp_environmental_fate | Each exchange per 1 kg reference flow | unsd-cpc3-2025; eu-env-footprint-2021 |
 
 ### Data Quality Requirements
 
@@ -217,6 +343,7 @@ Use for a single separately documented wastewater outlet to an external treatmen
 | dq_eligible_order | Order, lawful status and title | Demonstrate actual paid conversion, historical lawful market status and continuous customer title for the same modeled order and complete finished article. | Executed terms, fee settlement, market status record and matched custody ledger |
 | dq_first_mass | Acceptance and denominator | Verify first authorization and unique accepted portions, corresponding calibrated net wet mass and actual tare or direct net record. Match the release cohort to its inbound custody, accepted transfer and attributed records. | Acceptance record, scale data, calibration and reconciliation |
 | dq_environmental_coverage | Meter, stock and environmental records | Report actual meter, stock and destination coverage. Reconcile shared quantities, preserve measured uncertainty and treat unexplained losses, missing quantities and unknown fates as open findings. | Meter ledger, stock and destination reconciliation, evidence of actual fate and uncertainty record |
+| dq_material_traceability | Customer stock, converter supplies and cleaning streams | Review per-material backing evidence and match lot identity, physical state, quantity basis and ownership for every applicable stock line. Require traceable links from source lots and utility or disposition events to cohort shares. Retained material or unknown fate requires an explicit inventory status. | Controlled specifications, supplier and custody records, physical reconciliation, stream and receiver records, and event-share register |
 | dq_native_identity | Reference, custody and environmental exchanges | Verify a distinct service product-flow identity with compatible native mass property and unit before claiming a usable native dataset. Verify each applicable physical or environmental exchange's native identity and keep unresolved exchanges and site evidence explicit. | Native records and access-controlled site support |
 
 ## 9. Validation Rules
@@ -226,6 +353,8 @@ Use for a single separately documented wastewater outlet to an external treatmen
 | v_order_eligibility | Order, fee and title | Require matched proof of distinct paid conversion, continual customer ownership and a complete lawfully marketed nonbiological finished article in the historical order. Reject merchant sale, title exceptions, packing-only records and ineligible article classes or services. | unsd-cpc3-2025; unsd-isic4-agrochemical; scotts-formulation-agreement; grotech-agrochemical-toll |
 | v_measured_reference | lawn_herbicide_toll_service; accepted_article_return | Require exactly one reference service of 1 kg, based on first authorized unique portions with observed net wet mass. Flag gross or packaged weights, duplicate acceptances, absent authorization and incomplete cohort matching. Withhold normalization for a nonpositive denominator. | scotts-formulation-agreement; eu-env-footprint-2021 |
 | v_boundary_reconcile | Custody, utilities, waste and direct release | Verify reconciliation of opening and closing stock, documented interperiod burdens and attributable shared loads. Check that each accepted portion entering the after-gate account has paired ledger entries and is absent from service closing stock. Require separate custody evidence for any physical movement. Keep external treatment, direct release and unresolved difference distinct. Prevent double counting of the service, physical custody and offsite treatment. | unsd-cpc3-2025; eu-env-footprint-2021 |
+| v_material_and_burden_joins | Per-material balances and product/service link | Reject stock lines lacking concrete identity or a compatible unit basis. Test required opening and closing stock, receipt, issue and return records, paired rework and rinsate movements, and documented loss or disposition. Find duplicate upstream, supply, treatment and service links by event and share. Flag unexplained differences and missing identities. Withhold a comparable result for material unresolved evidence. | scotts-formulation-agreement; epa-pfpr-p2-1998; eu-env-footprint-2021 |
+| v_stream_classification | Cleaning stocks, transfers and releases | Verify aqueous versus named organic carrier and identify each applicable route from actual stock and disposition records. Keep reissued material, external treatment and direct release separate. For any release, verify the reported substance, compartment and evidence. Apply each conditional inventory card only when its identity and boundary match the verified order records. | epa-pfpr-p2-1998; eu-env-footprint-2021 |
 | v_native_and_coverage | Exchange identities and published profile | Verify the documented electricity delivery voltage and loss boundary and the municipal tap water provider, location and delivery boundary before applying the two native utility bindings. Flag incompatible or missing native bindings, missing transfer or release evidence and incomplete observation coverage. Report the coverage separately from verified absence. Withhold a usable native foreground dataset claim until identities, amounts and required documentation are verified. | eu-env-footprint-2021 |
 
 ## 10. Published Dataset Profile
@@ -233,10 +362,10 @@ Use for a single separately documented wastewater outlet to an external treatmen
 | Field | Value |
 | --- | --- |
 | dataset_role | Gate-to-gate retrospective foreground service inventory per 1 kg of accepted net wet finished lawn herbicide. |
-| downstream_use | Use as a `secondary_dataset` after site and native identity verification. Link the service once to the matching customer's product model, alongside separately recorded physical custody, upstream inputs and observed external treatment. |
+| downstream_use | Use as a `secondary_dataset` after site and native identity verification. Join the conversion service once by the matched order and first-acceptance cohort. Use the material ledger to join each customer upstream share once and keep an identifiable, nonoverlapping link for any treatment outside the service. |
 | allowed_use | Historical environmental accounting for the documented same article, legal market, ownership and fee model, site, gate and cohort. |
 | excluded_use | Site operation, own-account goods supply, packing-only, other article or market states, agricultural services and substitution of this foreground result for a generic or unverified site. |
-| required_metadata | Order and charge, title, historical lawful market status, site, period, unique first acceptance, measured mass basis, custody reconciliation, attributable utility records, residual destinations and native exchange bindings. |
+| required_metadata | Order and charge, title, historical lawful market status, site, period, unique first acceptance, measured mass basis, per-material reconciliation and burden joins, attributable converter supplies and utilities, packing and cleaning records, residual destinations and native exchange bindings. |
 | required_quality_disclosure | Measurement and shared attribution uncertainty, observed and unknown fates, coverage gaps, unresolved native identities and confidentiality limitations. Public route evidence supplies no site amounts or transferable ranges. |
 | update_trigger | Change to title or fee terms, historical eligibility evidence, reference gate or weighing basis, cohort attribution, utility scope, environmental destinations or native bindings. |
 
@@ -250,3 +379,5 @@ Use for a single separately documented wastewater outlet to an external treatmen
 | grotech-agrochemical-toll | literature | [Grotech Production, Contract vs Toll Manufacturing for Agrochemicals](https://www.grotechproduction.co.uk/general-chemicals/contract-vs-toll-manufacturing-for-agrochemicals/) | Provider distinction between customer-owned tolling and manufacturer-sourced contract supply. |
 | echa-toll-manufacturer | official_guidance | [European Chemicals Agency, Toll manufacturer under the REACH Regulation](https://echa.europa.eu/documents/10162/17226/factsheet_toll_manufacturer_en.pdf) | General context for customer ownership and the distinct toll manufacturing relationship. |
 | eu-env-footprint-2021 | method_factor | [European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | Multifunctionality, physical attribution, inventory evidence and data quality principles. |
+| epa-pfpr-p2-1998 | official_guidance | [U.S. EPA, Pollution Prevention (P2) Guidance Manual for the Pesticide Formulating, Packaging, and Repackaging Industry, EPA-821-B-98-017, June 1998](https://www.epa.gov/system/files/documents/2021-07/pretreatment_pollution_prevention_manual.pdf) | Chapter 2, pp. 7–11, covers liquid and dry formulation and packing. Chapter 3, pp. 17–22, covers segregation, rinsate reuse and inventory, dry carrier cleaning, air releases and steam cleaning. Chapter 4, Figures 4-1–4-3 and 4-5–4-6, pp. 26–29 and 32–33, illustrates stream origins, amounts, destinations and reuse records. Technical evidence for record structure and conditional exchanges within the documented order boundary. |
+| epa-pesticide-hdpe | official_guidance | [U.S. EPA, Per- and Polyfluoroalkyl Substances (PFAS) in Pesticide and Other Packaging](https://www.epa.gov/pesticides/pfas-packaging) | Sections on container type and EPA investigation corroborate HDPE as a pesticide container material and document distinctions in surface treatment. Actual container grade and applicability come from the site's order and supplier records. |
