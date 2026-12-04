@@ -151,7 +151,7 @@ Include grid electricity attributable to the task, inspection and field support 
 
 ###### Road travel by the mobile hatch repair service van (`service_van_travel`)
 
-Use this exchange when a compatible provider represents the vehicle-operation service by aggregate distance for the actual vehicle type. For any activity already represented by that provider, leave fuel and direct vehicle releases inside its boundary.
+For recorded mobile hatch repair van travel, record aggregate distance using a compatible complete van operation dataset for the actual vehicle and included phases. When separate operational inputs and direct releases represent a segment, use the applicable rows below for that segment. Close the matching covered activity and dataset boundary once.
 
 - Selected flow: Road travel by the mobile hatch repair service van
 - Flow property / unit: Length `838aaa23-0117-11db-92e3-0800200c9a66` (unit group `838aaa22-0117-11db-92e3-0800200c9a66`) / km
@@ -162,6 +162,62 @@ Use this exchange when a compatible provider represents the vehicle-operation se
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `arr-mobile-hopper-hatches`; `ghgp-product-allocation`
+
+###### Diesel fuel for mobile repair service van travel (`van_diesel`)
+
+Use the reconciled actual diesel grade or blend supplied for the portion of van operation modelled at the foreground. Retain supplier and physical grade records and include the supplied blend or its evidenced constituents once.
+
+- Selected flow: Diesel fuel for mobile repair service van travel
+- Flow property / unit: Volume / L
+- Amount rule: Attributable litres burned plus documented attributable unburned losses, divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Motor gasoline for mobile repair service van travel (`van_petrol`)
+
+Use the reconciled gasoline grade or blend supplied for the separately modelled portion of van operation. Verify the actual grade, supplier and contents. Account for the supplied blend or its evidenced constituents once.
+
+- Selected flow: Motor gasoline for mobile repair service van travel
+- Flow property / unit: Volume / L
+- Amount rule: Attributable litres burned plus documented attributable unburned losses, divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Supply electricity for mobile repair service van charging (`van_charging_electricity`)
+
+Use verified electricity at the charging supply point for the attributable electric duty, with charging losses included once. Match the supply to the actual grid region and voltage. Account for storage changes or unmatched charging intervals separately.
+
+- Selected flow: Supply electricity for mobile repair service van charging
+- Flow property / unit: Energy / kWh
+- Amount rule: Attributable kWh at the supply-side charging boundary divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `doe-epa-ev-charging`
+
+###### Separately accounted corrugated fibreboard hatch-cover carton (`cover_carton_supply`)
+
+Use only for an actual corrugated carton received with the replacement cover and excluded from the linked cover supply. Verify supplier scope and attributable carton net mass with documented tare or a matched weighed carton. Keep return, staged stock and actual waste custody evidence distinct. Use the existing waste row only for documented discard.
+
+- Selected flow: Separately accounted corrugated fibreboard hatch-cover carton
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable net kg of the separately represented carton supply divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `ghgp-product-allocation`
 
 ###### Cellulose work wipe consumed on the hatch repair (`cellulose_wipe`)
 
@@ -267,6 +323,120 @@ Record only where the supplier actually uses a corrugated carton and it becomes 
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghgp-product-allocation`
 
+##### Elementary flows
+
+###### Fossil carbon dioxide from road tailpipe to air (`van_fossil_co2`)
+
+Use the fossil share of the actual fuel carbon or a compatible origin-resolved measurement. Preserve supported total CO2 and disclose any unresolved origin split.
+
+- Selected flow: Fossil carbon dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Methane from road tailpipe to air (`van_methane`)
+
+Use a compatible measured or calculated tailpipe CH4 mass. Account for evaporative releases separately where identified and supported.
+
+- Selected flow: Methane from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Nitrous oxide from road tailpipe to air (`van_nitrous_oxide`)
+
+Use a compatible measured or calculated tailpipe N2O mass. Track separately from NOx.
+
+- Selected flow: Nitrous oxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Biogenic carbon dioxide from road tailpipe to air (`van_biogenic_co2`)
+
+Use the documented biogenic carbon content of the actual burned fuel blend, such as bioethanol in gasoline or biodiesel in diesel, or a compatible origin-resolved measurement. Keep the fossil share separate.
+
+- Selected flow: Biogenic carbon dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Carbon monoxide from road tailpipe to air (`van_carbon_monoxide`)
+
+Use measured or calculated CO mass matched to the attributable vehicle and operating phases.
+
+- Selected flow: Carbon monoxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Nitrogen oxides from road tailpipe to air (`van_nox`)
+
+Match the supported mass convention, such as mass as NO2, to the actual factor, result and selected flow. Use an aggregate or identified constituents only once for their common coverage.
+
+- Selected flow: Nitrogen oxides from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Primary road tailpipe particulate matter ≤ 2.5 µm to air (`van_exhaust_pm25`)
+
+Use a compatible primary exhaust PM2.5 mass and size cut. Separate brake and tyre wear and resuspended dust. Do not add overlapping particulate size fractions or totals.
+
+- Selected flow: Primary road tailpipe particulate matter ≤ 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Sulfur dioxide from road tailpipe to air (`van_sulfur_dioxide`)
+
+Use measured SO2 mass or a compatible source-specific estimate. For a fuel sulfur balance verify sulfur content in actual burned fuel, the emitted gaseous share and S-to-SO2 basis. Exclude sulfur counted as particulate sulfate.
+
+- Selected flow: Sulfur dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-road-fuel-sulfur`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -284,9 +454,9 @@ Record only where the supplier actually uses a corrugated carton and it becomes 
 | cp_job | hatch_field_repair | Eligibility and count ledger | Work order, itemized billing and payment records, condition and custody records | car key, assembly key, event key, payer and authority, authorized site, service class and condition, line scope, fee and settlement evidence, attempt and result, release authority and time | Join intake, contract, itemized billing and settlement evidence to inspection and release by persistent event and asset keys. Record each attempt and outcome. | item | Each intake, status change and release | Follow the defined intake cohort to disposition and disclose cutoff | One authorized field site and segregated work line | Count distinct accepted event keys once after first authorized release. Reconcile unresolved and terminal outcomes separately. | Join coverage, duplicate check, evidenced title and custody, accepted inspection and authorization |
 | cp_material | hatch_field_repair | Part and consumable custody ledger | Stock issue, supplier and owner handover, install and return notes | job key, observed part and source, units issued, unused returns, installation, failed attempt, existing state, retained or removed status, net mass and fate | Reconcile job draw against install, retries, returns, in-process stock and waste recording. Measure net mass directly or from observed same-part unit mass. | kg and item retained separately | Each observed issue, removal, installation and return | Entire job to material reconciliation, including retries | Assigned repair work only | Group by specific part, supplier and condition. Preserve quantities entering, remaining installed, returned and transferred. | Tares or weighed part sample, supplier or owner documentation and unresolved differences |
 | cp_energy | hatch_field_repair | Meter and residual-load ledger | Interval readings and pool activity | meter and device boundary, start and end time, meter readings and unit, site, job scope, pool total, driver evidence and records for all jobs | Reconcile submetered or dedicated loads against the parent meter. Attribute only the documented residual share. Verify supplier geography and period. | kWh | Each interval that supports reconciliation and attribution | Same site and window for meter, driver, jobs and parent-meter totals | Authorized field and load zones identified in ledger | Deduct already assigned loads first. Sum direct quantities and nonoverlapping justified shared shares. | Calibrated readings, meter crosswalk, gaps and balance of remaining load |
-| cp_travel | hatch_field_repair | Mobile service logistics ledger | Aggregated provider travel and carrier evidence | observed job keys, service provider and travel mode, attribution window, quantity and unit, supported orders, empty return share, provider stages and overlap | Join deidentified aggregate travel attributable to the covered service, including repeat visits and any return leg caused by the work. Preserve a physical allocation basis for shared travel. | vehicle-km for a compatible distance-based provider, or actual activity units for separately inventoried transport | Each service logistics interval or provider statement | Same service cohort, including attributable retries and linked logistics | Field service supply boundary at reported regional granularity | Separate dedicated travel and allocated shared travel. Count each physical activity once, and disclose separately any logistics already in another provider. | Carrier or measured aggregate record, scope and provider crosswalk, matched positive allocation base and no duplicated vehicle operation |
+| cp_travel | hatch_field_repair | Mobile service logistics ledger | Aggregated provider travel and carrier evidence | observed job keys, service provider and travel mode, attribution window, quantity and unit, supported orders, empty return share, provider stages and overlap | Join deidentified aggregate travel attributable to the covered service, including repeat visits and any return leg caused by the work. Preserve a physical allocation basis for shared travel. Reconcile the matched fuel stock opening, deliveries, transfers and closing balance, verifying separately actual burned quantity and attributable documented unburned losses and their fates. Exclude unused returned or carried-forward fuel. Disclose unexplained differences. Match measurements or factors to actual vehicle class and model year, powertrain and fitted controls, fuel grade and blend, activity phase and local conditions. Use time, distance, starts, burned fuel or other units only where required by the applicable factor. Convert a volume or energy basis using verified fuel properties as needed. For on-road transport retain vehicle and duty categories for evidence, while reporting only deidentified aggregate attributed activity. | vehicle-km for a compatible distance-based provider, or actual activity units for separately inventoried transport | Each service logistics interval or provider statement | Same service cohort, including attributable retries and linked logistics | Field service supply boundary at reported regional granularity | Separate dedicated travel and allocated shared travel. Count each physical activity once, and disclose separately any logistics already in another provider. | Carrier or measured aggregate record, scope and provider crosswalk, matched positive allocation base and no duplicated vehicle operation |
 | cp_fate | hatch_field_repair | Residual mass and custody ledger | Tared mass, transfer and receiver evidence | job key, stream, quantity and state, tare, owner-return or waste status, handoff date and recipient, transport and treatment coverage and destination | Trace each removed or discarded component and packaging stream through onsite holding and first transfer. Reconcile pooled transfers by stream and time if used. | kg | Each recorded generation and transfer | From job through traced handoff, retaining separately any later treatment evidence | Authorized worksite plus linked recipient record | Group by actual stream and fate. Keep intact returns, waste and open custody distinct. | Net weight and custody record, receiver and downstream trace, unresolved or pending fate |
-| cp_actual_flows | hatch_field_repair | Other actual exchanges ledger | Net input receipts, onsite activity or emission records | event key, exchange and direction, actual amount and unit, identity and compartment where applicable, measurement or factor basis, observation period and coverage | Capture physically distinct observed supplies, energy and direct emissions that are not already covered by the named exchanges or a linked provider. | Actual exchange unit | Per attributable activity or supported pooled interval | Same cohort and observation window as the input or release | Declared field work boundary | Reconcile by separate exchange and record observed occurrence, verified absence or unresolved quantity, including inputs and releases during retries. | Observed activity or measurement records, any matching emission method and documented gaps |
+| cp_actual_flows | hatch_field_repair | Other actual exchanges ledger | Net input receipts, onsite activity or emission records | event key, exchange and direction, actual amount and unit, identity and compartment where applicable, measurement or factor basis, observation period and coverage | Capture physically distinct observed supplies, energy and direct emissions that are not already covered by the named exchanges or a linked provider. Where on-site combustion is evidenced, record the actual power source and job duty, fuel grade, actual burn, controls, measurement or matched equipment-specific factor, and supplier coverage. Distinguish a fixed combustion source or non-road engine from the road van and record each actual substance and air compartment separately. Verify any stock loss and its fate. Include attributed fuel and released mass once, or a verified complete supplier activity for its actual coverage. Power generated on-site can support allocation without appearing as purchased grid power. | Actual exchange unit | Per attributable activity or supported pooled interval | Same cohort and observation window as the input or release | Declared field work boundary | Reconcile by separate exchange and record observed occurrence, verified absence or unresolved quantity, including inputs and releases during retries. | Observed activity or measurement records, any matching emission method and documented gaps |
 | cp_provider | hatch_field_repair | Provider and overlap ledger | Provider declarations and exchange links | exchange ID, supplier identity and basis, geography and period, represented stages, allocation, duplicate stage check, data gap | Compare providers against consumption, residual links and onsite totals before linking. | Each flow's physical unit | At link creation and scope change | Cohort and documented provider period | Site to actual supply and receiving interfaces | Partition foreground and linked providers and keep unique coverage of each stage. | Provider provenance and boundary crosswalk |
 
 ### Calculation Rules
@@ -297,6 +467,7 @@ Record only where the supplier actually uses a corrugated carton and it becomes 
 | net_component | Specific input and output mass | For each component type, new mass consumed equals net issued mass minus unused returns and documented unused inventory still held. Reconcile it to new material installed, discarded in attempts, or transferred. Independently reconcile pre-existing removals to intact returns, waste or open custody on measured-condition bases. | cp_material, cp_fate | Reconciled attributable mass by exchange in kg | sec-acf-ari-repair-2015; ghgp-product-allocation |
 | attributed_electricity | Direct and shared field electricity | For each nonoverlapping interval, deduct direct assignments and documented other loads from the matching pool. Multiply the remaining eligible kWh by the covered driver value divided by the driver total for all jobs supported by that residual. Sum the direct covered kWh and attributed residual shares. Require positive driver totals, nonnegative residuals, and conservation of the complete meter balance. | cp_energy, cp_job | Attributed cohort electricity in kWh | ghgp-product-allocation |
 | attributed_travel | Mobile service logistics | Assign dedicated aggregate travel to the causative events. For a shared aggregate quantity, multiply by the covered share of a positive, physically justified driver across all supported jobs and check the shares sum to the pool. Use one compatible transport service representation or its separate inputs and direct emissions for each disjoint activity. | cp_job, cp_travel, cp_provider | Eligible nonoverlapping mobile support by actual activity unit | arr-mobile-hopper-hatches; ghgp-product-allocation |
+| account_van_road | van_diesel, van_petrol, van_charging_electricity, van_fossil_co2, van_methane, van_nitrous_oxide, van_biogenic_co2, van_carbon_monoxide, van_nox, van_exhaust_pm25, van_sulfur_dioxide | For each actual combustion segment, use compatible measured released mass or sum each disjoint supported activity × species-specific factor. Use actual burned fuel alone for fuel-based factors. Separate start, running and applicable idle coverage to avoid overlap. Record each amount by species and receiving compartment. A battery-electric leg has no fuel tailpipe, and mixed powertrains use the actual source mode. Use a complete vehicle operation dataset covering fuel and use once per covered segment, or combine supply-only data with attributed foreground use. Track material quantities and unsupported emissions as gaps. Record zero only with supporting evidence. | cp_travel, cp_provider, actual aggregate activity and supported measured emission or factor evidence | Attributable quantity before normalization by N, in declared unit for each exchange | epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur; doe-epa-ev-charging |
 | normalize_matched_cohort | All actual exchanges | For each stream separately, divide the sum of disjoint cohort quantities for direct successful work, allocated shared loads, retries and attributable terminal losses by N. Keep the same scope, cohort, site and allocation windows. Link separate provider stages without adding the same physical burden twice. | cp_job, cp_material, cp_energy, cp_travel, cp_fate, cp_actual_flows, cp_provider | Physical exchange quantity per accepted item | ghgp-product-allocation |
 
 ### Data Quality Requirements
@@ -314,6 +485,7 @@ Record only where the supplier actually uses a corrugated carton and it becomes 
 | reject_ineligible | Eligibility and functional unit | Reject a profile claim without an eligible existing empty covered hopper, declared nonpressure and nonhazardous dry-bulk service, authorized field site, identifiable paid hatch work line, owner or authorized custodian, linked passing assembly result, and authorized release of the same car. A quote, aggregate invoice or a different car's completion cannot substantiate the gate. | unsd-cpc3-87149; ksd-grain-hopper-repairs-2017 |
 | check_event_basis | Reference and all normalized rows | Verify amount 1 item, distinct accepted event keys, complete rework assignment, and numerator and denominator membership by site and period. Flag duplicates, unreconciled outcomes and zero accepted units before division. | ghgp-product-allocation |
 | check_material_and_load | Exchanges and allocation | Recompute every material and energy balance, confirm nonnegative measured amounts on declared units, and compare direct and shared receipts to the measured totals. Investigate missing, conflicting or overlapping data rather than imputing zero. | ghgp-product-allocation |
+| check_van_and_field_sources | Match van operation and included field supplies | Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. Check any separate cover carton supply against the component dataset and actual retained, returned or waste quantity. Establish actual field power before linking any on-site fuel and exhaust. | epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur; doe-epa-ev-charging; ghgp-product-allocation; ipcc-stationary-combustion; ipcc-mobile-combustion |
 | check_residual_and_links | Custody and providers | Verify separate discarded cover and seal streams when present, actual first recipient and any retained or returned parts, provider overlap and unresolved final fate. Report missing UUIDs, unlinked material data or gaps as unresolved and do not characterize incomplete coverage as a verified complete dataset. | ghgp-product-allocation |
 
 ## 10. Published Dataset Profile
@@ -338,3 +510,9 @@ Record only where the supplier actually uses a corrugated carton and it becomes 
 | cypress-covered-hatch-work-2025 | literature | [Cypress Rail Solutions work examples, New Prague Planning Commission packet, PDF pp. 30–34](https://mccmeetingspublic.blob.core.usgovcloudapi.net/nwpraguemn-meet-bf1ec09d35bd42a5912fa5debed53ba6/ITEM-Attachment-001-4544ae5989ea46cb85e95e0f21d88cfd.pdf#page=30) | Commercial covered-hopper hatch cover work and commodity relationship, separately from proof of a qualifying release or payment |
 | sec-acf-ari-repair-2015 | literature | [ACF/ARI Repair Services and Support Agreement, SEC exhibit 10.2, §§ 2–3](https://www.sec.gov/Archives/edgar/data/1344596/000134459615000032/ex-102acfrepairservicesagr.htm) | Independent commercial evidence of contracted railcar repairs, fee separation and the materials ledgers |
 | ghgp-product-allocation | standard | [GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | Attributable boundary, representative data, subdivision, physical allocation and separate treatment coverage |
+| epa-mobile-combustion-2023 | method_factor | [US EPA, Direct Emissions from Mobile Combustion Sources, December 2023, §§1–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O. |
+| epa-moves6-road | method_factor | [US EPA, Overview of the Motor Vehicle Emission Simulator (MOVES6), §§1.1 and 3.1–3.4](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear. |
+| epa-road-fuel-sulfur | method_factor | [US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9, continued in MOVES6](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112) | On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources. |
+| doe-epa-ev-charging | official_guidance | [U.S. DOE and EPA, Where the Energy Goes: Electric Cars, Charging Losses](https://fueleconomy.gov/feg/atv-ev.shtml) | Charging energy at the supply point includes losses that vary with the vehicle, charging equipment and observation conditions. Use actual measurements. |
+| ipcc-stationary-combustion | method_factor | [IPCC 2006 Guidelines, Vol. 2, Ch. 2, §2.3](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | Conditional source-matched stationary fuel combustion methods where the actual installed equipment qualifies. |
+| ipcc-mobile-combustion | method_factor | [IPCC 2006 Guidelines, Vol. 2, Ch. 3, section 3.3](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=32) | Nonroad mobile machinery eligibility and documented activity basis. |
