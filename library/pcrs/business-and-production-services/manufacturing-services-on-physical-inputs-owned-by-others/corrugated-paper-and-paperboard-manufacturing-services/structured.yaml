@@ -133,7 +133,7 @@ process_inventory:
           name: "Inner linerboard reel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Track customer-owned inner facing by reel ID, grade and net weight at accepted intake. Retain moisture and stock records for the lots in scope."
+          description: "Track customer-owned inner facing by reel ID, grade and paper-only net weight at accepted intake. Retain moisture and stock records for the lots in scope."
           amount:
             expression: "Attributable recorded amount per 1 kg reference flow."
             value_mode: "foreground_record"
@@ -181,6 +181,26 @@ process_inventory:
               kind: "source_rule"
               source_ids:
                 - fefco-corrugator-process
+            ranges: []
+        - row_id: customer_paperboard_reel_core_in
+          role: "Customer-owned paperboard core on an incoming reel"
+          name: "Customer-owned paperboard core on an incoming reel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the core of an accepted inner liner, outer liner or fluting reel when its paperboard material and customer ownership are confirmed. Record the net core-only mass as a custody input and reconcile it with the original reel tare. Do not include it in the net incoming paper mass or link it as converter-purchased material."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_reel_cores
+              source_ids:
+                - sonoco-paperboard-mill-core
+                - fefco-reel-finishing-2017
             ranges: []
       waste:
         []
@@ -242,6 +262,25 @@ process_inventory:
               source_ids:
                 - unsd-cpc3-corrugated-services-2025
             ranges: []
+        - row_id: returned_paperboard_reel_core
+          role: "Paperboard reel core returned to the owner"
+          name: "Paperboard reel core returned to the owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the core-only mass on documented handback, whether the core is returned bare or still supports a usable partial reel. In the latter case assign the paper-only mass to the original paper grade return. Keep each core out of any separate waste or return total already recorded for that same movement."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_reel_cores
+              source_ids:
+                - fefco-reel-finishing-2017
+            ranges: []
       waste:
         []
       elementary:
@@ -276,6 +315,63 @@ process_inventory:
       product:
         []
       waste:
+        - row_id: discarded_paperboard_reel_core
+          role: "Discarded paperboard reel core"
+          name: "Discarded paperboard reel core"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record separately discarded paperboard cores net of separately collected paper tails or other material, using site weights and the confirmed waste receiver. Keep usable cores returned or retained on site out of this total."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_reel_core_waste
+              source_ids:
+                - fefco-reel-finishing-2017
+            ranges: []
+        - row_id: discarded_corrugating_base_paper_tail
+          role: "Discarded corrugating base paper from a reel tail"
+          name: "Discarded corrugating base paper from a reel tail"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record source-identified paper tails removed from cores and collected separately. Keep grade, layer, net mass and moisture traceable. A tail already included in a weighed combined waste must not also be entered as separate paper waste. Where separated grades or destinations have different waste identities, use a distinct row for each actual identity."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_reel_core_waste
+              source_ids:
+                - fefco-reel-finishing-2017
+            ranges: []
+        - row_id: discarded_paperboard_core_with_adhered_tail
+          role: "Discarded paperboard reel core with inseparable paper tail"
+          name: "Discarded paperboard reel core with inseparable paper tail"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when the paperboard core and its adhered tail cross the gate together as one waste stream. Weigh that stream once and verify the receiver. Record a separately supported paper fraction for the paper-solids ledger and a separately supported core fraction for core reconciliation. If a constituent share cannot be verified, retain the measured combined quantity and flag the unresolved partition instead of posting component wastes or assigning the entire mass to either constituent."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_reel_core_waste
+              source_ids:
+                - fefco-reel-finishing-2017
+            ranges: []
         - row_id: corrugator_edge_trim
           role: "Corrugated paperboard edge trim"
           name: "Corrugated paperboard edge trim"
@@ -534,6 +630,30 @@ dataset_production:
       site_scope: "defined reel receiving and stores"
       aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "contract, custody tickets, calibration, stock reconciliation and sample trace"
+    - protocol_id: record_reel_cores
+      process_id: "reel_intake"
+      flow_role: "Reel-core custody and returns"
+      record_type: "Reel ticket, stock and owner transfer records"
+      raw_fields: "Order, reel ID, paper layer and grade, core ID or traceable reel link, material, owner, verified core mass, reel gross and tare by item, return status and receipt, opening and closing stock"
+      collection_method: "Weigh or verify tare for cores of the same documented specification. Tie each core to the actual reel, matched stock and handback. Record paper-only mass separately at receipt and on partial reel return."
+      unit: "kg and item"
+      frequency: "Per reel receipt, handback and inventory cut"
+      temporal_coverage: "Matched closed cohort and linked opening or closing stock"
+      site_scope: "Intake, stores and actual custody handoff"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibrated scale, same-specification tare, lot genealogy and receiving record"
+    - protocol_id: record_reel_core_waste
+      process_id: "corrugation"
+      flow_role: "Core and paper tail waste from unwinding"
+      record_type: "Reel traveler, waste weights and receiving records"
+      raw_fields: "Reel ID, material, layer and grade, measured net mass, moisture where used, separation status, supported component masses for combined waste, actual disposition and receiver"
+      collection_method: "Link identified waste at take-off to calibrated net weights and receiver evidence. Weigh segregated components separately. Where inseparable, record the measured combined waste and use supported component amounts only in the material balances."
+      unit: "kg and wet-basis moisture fraction as applicable"
+      frequency: "Each relevant reel change or waste movement"
+      temporal_coverage: "Matched campaign including staged waste and later disposition"
+      site_scope: "Unwinder, waste containers and actual waste handoff"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibrated weighing, representative moisture where used, tare and waste receiver records"
     - protocol_id: record_adhesive
       process_id: "corrugation"
       flow_role: "ready-to-use starch adhesive"
@@ -613,6 +733,17 @@ dataset_production:
       output: "exchange per 1 kg reference flow"
       source_ids:
         - eu-pef-method-2021
+    - id: reconcile_reel_cores
+      applies_to: "Incoming cores, owner returns, stocks and waste"
+      rule: "Match opening core stock and incoming core custody to closing stock, distinct owner returns, verified core waste and other evidenced exits. Count each original receipt and each return by reel or core ID and movement, including cores on returned partial reels. Carry stock and its linked receipts across open campaigns without recounting them as fresh supply. Cancel internal moves and reuse. Add converter-supplied new cores only as a separately evidenced material input. Reconcile core and paper tail by the same stock cuts. Include only supported paper fractions in paper water and dry-solids calculations. Record inseparable waste once by its measured combined mass and flag any unresolved allocation by material. Retain the signed balance difference."
+      inputs:
+        - record_reel_cores
+        - record_reel_core_waste
+        - record_reels
+      output: "Net core and paper tail quantities by actual route and balance differences"
+      source_ids:
+        - fefco-reel-finishing-2017
+        - sonoco-paperboard-mill-core
     - id: reconcile_yield
       applies_to: "paper and adhesive-solids balance"
       rule: "For each paper stream calculate dry solids as wet net mass multiplied by one minus its wet-basis moisture fraction. For adhesive use wet mass times measured solids fraction. Reconcile dry inflows plus opening stock against dry outflows plus closing stock, including customer returns, accepted sheets, trim, rejects and dry solids in measured wastewater or other releases. Cancel internal rework from the gate sum. Divide accepted dry sheet mass by net dry solids consumed (dry inflows plus opening stock less unused returns and closing stock) for dry yield when that denominator is positive. Keep the signed unexplained residual and check it against a site tolerance justified by scale, sampling and attribution uncertainty."
@@ -669,6 +800,12 @@ validation_rules:
       - iso-287-2017
       - fefco-lci-2024-boundaries
       - eu-pef-method-2021
+  - rule_id: validate_reel_core_fates
+    applies_to: "Reel core custody, waste and paper-only basis"
+    rule: "Verify tare and stock by reel ID and confirm actual handbacks and waste destinations. Check that core is excluded from net paper mass at intake and return and from the accepted flat-sheet amount. Prevent duplicate waste for the same combined and constituent masses, and flag unresolved material identity or component amounts."
+    source_ids:
+      - fefco-reel-finishing-2017
+      - sonoco-paperboard-mill-core
   - rule_id: validate_utilities
     applies_to: "metered utilities and air or sewer transfers"
     rule: "Reconcile attributable utility quantities to their parent totals. Check purchased steam and return conventions, the observed basis of any energy conversion and supplier linkage, and actual wastewater or air destinations. Check that overlapping meters or aggregate reports have not been added twice."
@@ -698,6 +835,14 @@ data_sources:
     type: "extension_guidance"
     reference: "[FEFCO, Production process, The Corrugator and Converting of the corrugated board](https://www.fefco.org/technical-information/production-process)"
     used_for: "Three-web single-wall construction, heat, starch bonding, cutting, flat sheet gate and subsequent conversion"
+  - id: "fefco-reel-finishing-2017"
+    type: "extension_guidance"
+    reference: "[FEFCO and Cepi ContainerBoard, Reel Identification and Finishing Guidelines, December 2017, §§3.2 and 4.2](https://www.fefco.org/sites/default/files/documents/GuidelinesReelIdentificationFinishing%282017%29.pdf#page=10)"
+    used_for: "Supports core-to-reel traceability and the paper attachment interface. Core composition, residual paper and fate follow actual records."
+  - id: "sonoco-paperboard-mill-core"
+    type: "extension_guidance"
+    reference: "[Sonoco Europe, M-Core paper mill cores](https://sonocoeurope.com/industrial-solutions/paper-tubes-and-cores/paper-mill-cores/m-core/)"
+    used_for: "Manufacturer evidence of paperboard cores as distinct reel carriers. Establishes no site quantity or universal composition."
   - id: "fefco-lci-2024-boundaries"
     type: "dataset"
     reference: "[FEFCO and Containerboard Europe, European Database for Corrugated Board Life Cycle Studies, 2024 data, Boundaries and declared unit, Fig. 10 and accompanying scope](https://www.fefco.org/lca/methodology-questions/boundaries)"
@@ -716,7 +861,7 @@ data_sources:
     used_for: "Functional unit, electricity attribution, subdivision, physical drivers and foreground data quality"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6d06f3b714573cc42849f2661d2170de155fe48d574772de0359274631577b54"
+  source_sha256: "sha256:caec3184bce22a04c1176b9c854225f6a919d5663d0a954af0a565011a003cc4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6933"
@@ -767,16 +912,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23816"
+    - unit_id: "normative_28540"
       family: "allocation"
       span:
         start:
-          offset: 23816
-          line: 384
+          offset: 28540
+          line: 459
           column: 1
         end:
-          offset: 25634
-          line: 392
+          offset: 30358
+          line: 467
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_shared_utilities` | same-line orders and shared plant energy | Submeter or subdivide the time interval first. Allocate the remaining shared electricity using comparable measured operating power and duty time, and remaining shared steam using measured steam demand or a demonstrated energy-demand relationship for each line. Attribute startup, idle and cleanup to the driving lots, then reconcile allocations with the parent meters for the same interval. Disclose uncertainty and investigate an unsupported material share. | `eu-pef-method-2021` |\n| `retain_service_burden` | service and flat-sheet custody transfer | Keep the covered conversion burden on the single service result. Maintain the physical board handover in the customer ledger. Link this service once and the customer's upstream liner and medium once in the goods model. The fee identifies the service transaction. Use the matched physical activity basis to attribute shared loads. | `unsd-cpc3-corrugated-services-2025`; `eu-pef-method-2021` |\n| `classify_residuals` | dry trim, rejected sheets and cleanup residues | Preserve separate quantities and document actual custody, treatment and operator. Internal rework remains in the lot. External recycling receives a distinct transfer and treatment link; any recycling or multifunctionality rule belongs in the applicable wider study with its assumptions declared. Keep the service inventory free of substitution credits and route each treatment burden once. If a residual is independently sold as a useful product, document that fact and check applicability and multifunctionality before using this single-service result. | `fefco-lci-2024-boundaries`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -795,12 +940,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23816
-              line: 384
+              offset: 28540
+              line: 459
               column: 1
             end:
-              offset: 23856
-              line: 384
+              offset: 28580
+              line: 459
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -815,18 +960,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34206"
+    - unit_id: "normative_41650"
       family: "validation"
       span:
         start:
-          offset: 34206
-          line: 424
+          offset: 41650
+          line: 502
           column: 1
         end:
-          offset: 36044
-          line: 433
+          offset: 43956
+          line: 512
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_handoff` | applicability and reference | Require retained customer title, fee-based work, single-wall unprinted sheet configuration, an accepted flat-sheet handoff and one completed-service reference. Require positive net measured handoff mass with tare excluded and moisture basis recorded. Keep rejects, packaging and work in progress out of the denominator. | `unsd-cpc3-corrugated-services-2025`; `fefco-corrugator-process`; `iso-287-2017` |\n| `validate_closure` | paper, adhesive, water, stocks and residuals | Check the same completed lot set in numerator and denominator. Verify moisture fractions, traceable dry solids, positive dry consumption where yield is reported, disposition of each reject or trim stream, and separate dry-solids and water closure. Investigate residuals beyond the documented measurement tolerance and mark material unresolved balances incomplete. | `iso-287-2017`; `fefco-lci-2024-boundaries`; `eu-pef-method-2021` |\n| `validate_utilities` | metered utilities and air or sewer transfers | Reconcile attributable utility quantities to their parent totals. Check purchased steam and return conventions, the observed basis of any energy conversion and supplier linkage, and actual wastewater or air destinations. Check that overlapping meters or aggregate reports have not been added twice. | `fefco-lci-2024-boundaries`; `eu-pef-method-2021` |\n| `validate_linkage` | dataset handoff | Require a single service link in the customer model and trace customer material and any treatment links with a clear allocation and responsibility register. Keep unresolved flow identities and significant evidence gaps explicit in the dataset status. | `unsd-cpc3-corrugated-services-2025`; `eu-pef-method-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_handoff` | applicability and reference | Require retained customer title, fee-based work, single-wall unprinted sheet configuration, an accepted flat-sheet handoff and one completed-service reference. Require positive net measured handoff mass with tare excluded and moisture basis recorded. Keep rejects, packaging and work in progress out of the denominator. | `unsd-cpc3-corrugated-services-2025`; `fefco-corrugator-process`; `iso-287-2017` |\n| `validate_closure` | paper, adhesive, water, stocks and residuals | Check the same completed lot set in numerator and denominator. Verify moisture fractions, traceable dry solids, positive dry consumption where yield is reported, disposition of each reject or trim stream, and separate dry-solids and water closure. Investigate residuals beyond the documented measurement tolerance and mark material unresolved balances incomplete. | `iso-287-2017`; `fefco-lci-2024-boundaries`; `eu-pef-method-2021` |\n| `validate_reel_core_fates` | Reel core custody, waste and paper-only basis | Verify tare and stock by reel ID and confirm actual handbacks and waste destinations. Check that core is excluded from net paper mass at intake and return and from the accepted flat-sheet amount. Prevent duplicate waste for the same combined and constituent masses, and flag unresolved material identity or component amounts. | `fefco-reel-finishing-2017`; `sonoco-paperboard-mill-core` |\n| `validate_utilities` | metered utilities and air or sewer transfers | Reconcile attributable utility quantities to their parent totals. Check purchased steam and return conventions, the observed basis of any energy conversion and supplier linkage, and actual wastewater or air destinations. Check that overlapping meters or aggregate reports have not been added twice. | `fefco-lci-2024-boundaries`; `eu-pef-method-2021` |\n| `validate_linkage` | dataset handoff | Require a single service link in the customer model and trace customer material and any treatment links with a clear allocation and responsibility register. Keep unresolved flow identities and significant evidence gaps explicit in the dataset status. | `unsd-cpc3-corrugated-services-2025`; `eu-pef-method-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -843,12 +988,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34206
-              line: 424
+              offset: 41650
+              line: 502
               column: 1
             end:
-              offset: 34228
-              line: 424
+              offset: 41672
+              line: 502
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -906,93 +1051,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_23816"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 23929
-          line: 388
+          offset: 28653
+          line: 463
           column: 1
         end:
-          offset: 24487
-          line: 388
+          offset: 29211
+          line: 463
           column: 559
     - pointer: "/allocation_rules/1"
       rule_id: "retain_service_burden"
       identity_kind: "explicit"
-      unit_id: "normative_23816"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 24488
-          line: 389
+          offset: 29212
+          line: 464
           column: 1
         end:
-          offset: 24950
-          line: 389
+          offset: 29674
+          line: 464
           column: 463
     - pointer: "/allocation_rules/2"
       rule_id: "classify_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_23816"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 24951
-          line: 390
+          offset: 29675
+          line: 465
           column: 1
         end:
-          offset: 25632
-          line: 390
+          offset: 30356
+          line: 465
           column: 682
     - pointer: "/validation_rules/0"
       rule_id: "validate_handoff"
       identity_kind: "explicit"
-      unit_id: "normative_34206"
+      unit_id: "normative_41650"
       source_span:
         start:
-          offset: 34301
-          line: 428
+          offset: 41745
+          line: 506
           column: 1
         end:
-          offset: 34758
-          line: 428
+          offset: 42202
+          line: 506
           column: 458
     - pointer: "/validation_rules/1"
       rule_id: "validate_closure"
       identity_kind: "explicit"
-      unit_id: "normative_34206"
+      unit_id: "normative_41650"
       source_span:
         start:
-          offset: 34759
-          line: 429
+          offset: 42203
+          line: 507
           column: 1
         end:
-          offset: 35262
-          line: 429
+          offset: 42706
+          line: 507
           column: 504
     - pointer: "/validation_rules/2"
+      rule_id: "validate_reel_core_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_41650"
+      source_span:
+        start:
+          offset: 42707
+          line: 508
+          column: 1
+        end:
+          offset: 43174
+          line: 508
+          column: 468
+    - pointer: "/validation_rules/3"
       rule_id: "validate_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_34206"
+      unit_id: "normative_41650"
       source_span:
         start:
-          offset: 35263
-          line: 430
+          offset: 43175
+          line: 509
           column: 1
         end:
-          offset: 35687
-          line: 430
+          offset: 43599
+          line: 509
           column: 425
-    - pointer: "/validation_rules/3"
+    - pointer: "/validation_rules/4"
       rule_id: "validate_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_34206"
+      unit_id: "normative_41650"
       source_span:
         start:
-          offset: 35688
-          line: 431
+          offset: 43600
+          line: 510
           column: 1
         end:
-          offset: 36042
-          line: 431
+          offset: 43954
+          line: 510
           column: 355
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1021,27 +1179,27 @@ normative_context:
           column: 222
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23816"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 23816
-          line: 384
+          offset: 28540
+          line: 459
           column: 1
         end:
-          offset: 23856
-          line: 384
+          offset: 28580
+          line: 459
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34206"
+      unit_id: "normative_41650"
       source_span:
         start:
-          offset: 34206
-          line: 424
+          offset: 41650
+          line: 502
           column: 1
         end:
-          offset: 34228
-          line: 424
+          offset: 41672
+          line: 502
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1050,5 +1208,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6d06f3b714573cc42849f2661d2170de155fe48d574772de0359274631577b54"
-  generated_content_sha256: "sha256:e57ab70eae5fc8026a2fb8e58bc5bab5237b631089fda61f87db73a78c6631dc"
+    sha256: "sha256:caec3184bce22a04c1176b9c854225f6a919d5663d0a954af0a565011a003cc4"
+  generated_content_sha256: "sha256:bff78079dd1a5b0355ea7bf641aae54edd3b5efe80b3ca9bc7dd30172284f0c2"
