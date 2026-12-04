@@ -19,3 +19,5 @@ Each numbered JSON file records a review of those codes at the frozen source. Th
 - **Evidence gap** identifies what must be obtained before making or accepting a further content change.
 
 The controller checks the original and amended four-file hashes and records author, verification and integration separately. The review uses the existing candidate lifecycle. Scientific and translation approval require their own evidence.
+
+[Review coverage and local validation](review-and-validation.json) records the exact 201 reviews, their batch hashes, and the scope of each passing engineering check. [The individual check report](individual-checks-0a37e1cc72.json) records the result and performed checks for each PCR on the named snapshot. A passing snapshot covers only the amendments in its Git tree.
