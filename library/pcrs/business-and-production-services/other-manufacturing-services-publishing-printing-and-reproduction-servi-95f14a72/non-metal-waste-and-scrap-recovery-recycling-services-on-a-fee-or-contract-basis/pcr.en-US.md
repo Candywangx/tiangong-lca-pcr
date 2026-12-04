@@ -137,7 +137,7 @@ Record metered net heat at a purchased hot-water connection when present. Includ
 
 ###### Pipeline natural gas (`boiler_natural_gas`)
 
-Record attributable gas where the process uses on-site gas equipment. Retain meter reference conditions and supplier records, and account for its direct emissions if quantified.
+Record attributable natural gas supply for actual onsite burn and documented attributable nonburn losses. Under c_fuel_supply_vs_burn reconcile returns, stocks and loss fates and retain meter reference conditions.
 
 - Selected flow: Pipeline natural gas
 - Flow property / unit: Volume / m3
@@ -151,7 +151,7 @@ Record attributable gas where the process uses on-site gas equipment. Retain met
 
 ###### Diesel fuel (`handling_diesel`)
 
-Record actual fuel for diesel-powered handling inside the declared operation when present. Convert volumes to mass only with a documented density and temperature basis.
+For actual in-boundary diesel handling include fuel burned and documented attributable nonburn losses. Reconcile equipment quantities and loss fates under c_fuel_supply_vs_burn. Convert volume to mass on a documented density and temperature basis.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
@@ -204,6 +204,51 @@ Record when used as an on-site wastewater treatment coagulant. Retain the as-sup
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: primus-rpet-gate-2025
+
+###### Polyaluminium chloride solution (`polyaluminium_chloride_solution`)
+
+Include actual, separately documented issue when the plant uses the verified solution for in-boundary PET washwater coagulation. Record supplier grade, concentration and any separate iron(III) chloride issue.
+
+- Selected flow: Polyaluminium chloride solution
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable net mass on the as-supplied basis by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_stage_chemical_issue`
+- Sources: `primus-rpet-gate-2025`; `faerber-schmid-pet-wash-treatment`
+
+###### Polyacrylamide flocculant (`polyacrylamide_flocculant`)
+
+Include separately verified polyacrylamide issued for attributable onsite washwater flocculation. Identify actual grade and form and document the active fraction of any supplied formulation.
+
+- Selected flow: Polyacrylamide flocculant
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable net mass on the as-supplied basis by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_stage_chemical_issue`
+- Sources: `primus-rpet-gate-2025`; `faerber-schmid-pet-wash-treatment`
+
+###### Hydrochloric acid solution (`hydrochloric_acid_solution`)
+
+Include when the site actually issues a separately identified hydrochloric acid solution for eligible onsite washwater pretreatment. Preserve the supplied concentration and actual stage.
+
+- Selected flow: Hydrochloric acid solution
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable net mass on the as-supplied basis by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_stage_chemical_issue`
+- Sources: `primus-rpet-gate-2025`; `faerber-schmid-pet-wash-treatment`
 
 ##### Waste flows
 
@@ -399,7 +444,7 @@ When this route is used, measure the quantity physically accepted by the named t
 
 ###### Phosphate to fresh water (`phosphate_to_freshwater`)
 
-When actual site effluent reaches fresh water directly, record the load if sampled phosphate and matched outfall volumes establish it. Document authorization and compliance status separately. Preserve the analytical reporting basis and convert on the documented chemical basis when results are reported as phosphorus.
+When actual site effluent reaches fresh water directly, record the load if sampled phosphate and matched outfall volumes establish it. Document authorization and compliance status separately. Preserve the analytical reporting basis. Convert on the matching chemical basis only when the result identifies phosphate reported as P.
 
 - Selected flow: Phosphate to fresh water
 - Flow property / unit: Mass / kg
@@ -411,9 +456,129 @@ When actual site effluent reaches fresh water directly, record the load if sampl
 - Evidence kind: Method formula (`method_formula`)
 - Sources: primus-rpet-gate-2025; uslci-pet-flake-reclaimer
 
+###### Total suspended solids to fresh water (`tss_to_freshwater`)
+
+Use for measured total suspended solids at an actual direct fresh-water outfall. Retain the analytical solids convention. Keep captured solids and solids transferred to external treatment outside this elementary load.
+
+- Selected flow: Total suspended solids to fresh water
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the actual direct load on a compatible reporting basis by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_freshwater_indicators`
+- Sources: `franklin-recycled-resin-2011`
+
+###### Biochemical oxygen demand discharged to fresh water (`bod_to_freshwater`)
+
+Record measured biochemical oxygen demand in kg O2 for a confirmed direct fresh-water outfall. Retain the incubation duration and method. Bind only to a matching native indicator.
+
+- Selected flow: Biochemical oxygen demand to fresh water
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the actual direct load on a compatible reporting basis by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_freshwater_indicators`
+- Sources: `franklin-recycled-resin-2011`
+
+###### Chemical oxygen demand discharged to fresh water (`cod_to_freshwater`)
+
+Record measured chemical oxygen demand in kg O2 for a confirmed direct fresh-water outfall. Preserve the analytical method. Use the reported COD independently of measured BOD.
+
+- Selected flow: Chemical oxygen demand to fresh water
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the actual direct load on a compatible reporting basis by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_freshwater_indicators`
+- Sources: `franklin-recycled-resin-2011`
+
+###### Methane from onsite gas boiler (`boiler_methane_to_air`)
+
+Use for actual gas firing when boiler-specific measured methane or a factor compatible with the documented firing states supports it. Keep evidenced nonburn gas losses in a separate fate ledger.
+
+- Selected flow: Methane to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable measured or otherwise evidenced release load by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_stationary_and_mobile_fuels`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitrous oxide from onsite gas boiler (`boiler_nitrous_oxide_to_air`)
+
+Use for actual gas firing and representative measured N2O or a factor matched to the boiler type, duty and control. Keep the species separate from nitrogen oxides as NO2.
+
+- Selected flow: Nitrous oxide to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable measured or otherwise evidenced release load by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_stationary_and_mobile_fuels`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Methane from onsite diesel handling equipment (`handling_methane_to_air`)
+
+Use for actual outdoor exhaust from attributable in-boundary diesel handling, with representative species measurements or an applicable nonroad equipment basis. Keep inbound and outbound transport separate.
+
+- Selected flow: Methane to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable measured or otherwise evidenced release load by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_stationary_and_mobile_fuels`
+- Sources: `ipcc-2006-off-road-combustion`
+
+###### Nitrous oxide from onsite diesel handling equipment (`handling_nitrous_oxide_to_air`)
+
+Use for actual outdoor exhaust and equipment-specific evidence that matches the engine, fuel, duty and aftertreatment. Preserve the N2O mass basis.
+
+- Selected flow: Nitrous oxide to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable measured or otherwise evidenced release load by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_stationary_and_mobile_fuels`
+- Sources: `ipcc-2006-off-road-combustion`
+
+###### Filterable grinding particulate matter to outdoor air (`filterable_grinding_pm_to_air`)
+
+Include a representative mass measurement for an actual outdoor grinding release after any installed controls, with its size or filter fraction. Use a PET-specific identity only if composition is established independently.
+
+- Selected flow: Filterable particulate matter to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable measured or otherwise evidenced release load by positive first-released net pellet mass Q for the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_grinding_air_release`
+- Sources: `pet-shredding-airborne-particles-2024`; `franklin-recycled-resin-2011`
+
 ###### Fossil carbon dioxide to outdoor air (`co2_fossil_to_air`)
 
-Record direct fossil combustion within the plant boundary if it occurs. Use measured load or documented site fuel and attributable emission factors; ensure the upstream fuel supply link does not represent the same combustion again.
+Under c_combustion_species use measured loads or compatible factors for actual onsite fossil combustion. Preserve source-specific stationary and mobile loads and verified fuel carbon origin. Keep onsite combustion separate from upstream supply.
 
 - Selected flow: Fossil carbon dioxide to outdoor air
 - Flow property / unit: Mass / kg
@@ -447,6 +612,10 @@ These are site ledgers for collecting and reconciling evidence. A formal exchang
 | cp_utilities | pet_reprocessing | Utilities and consumables | Meter, supplier and operating ledger | Asset and stage, run and time identifiers, electricity readings, actual heat and steam supply, gas conditions, stock issue and return by specific fuel and chemical, concentrations, shared usage and duty states, idle and start-up | Use time-aligned meters and invoices, weigh net issues and capture duty states for all shared users. Retain original units and measurement basis. | kWh; MJ; m3; kg; h; % | Each run, metering interval or issue | Matching processing and rework time, including carried burdens | Receiving equipment, washing, drying, extrusion, ancillary and treatment equipment serving the route | Sum directly attributable and evidenced shared quantities by exchange; reconcile to supply and stock changes | Calibrations, meter map, demand log, supplier and material records, quantified coverage gaps |
 | cp_water | pet_reprocessing | Water intake, treatment and outlets | Water and wastewater monitoring ledger | Sources, withdrawals and recirculation, inlet-water composition, stock, entrained water, drying losses, outlet identifier and destination, direct or indirect route, volumes, concentrations and reporting basis | Read calibrated source and outlet meters, reconcile tanks and use representative matched samples with analytical methods and detection limits. Observe or document drying and carry-out estimates. | m3; kg; mg/L | Each relevant charge or discharge and matched sampling interval | Same operations and wastewater residence or stock window | Plant supply at inlet through last on-site treatment to receiving outlet | Sum fresh inputs and outlet volumes by actual route; preserve internal circulation and net stored and entrained water in the balance | Supply, permit and sewer or tanker records, outlet diagram, meter calibration, sample timing and lab results |
 | cp_residues | pet_reprocessing | Segregated solid outputs and air releases | Residue, recovery and emissions ledger | Lot, origin, composition and moisture, net and tare, legal status, stock, receiver and fate; emission source, substance, compartment and measured or estimated load | Weigh transfers and stock by stream and confirm fate with receiver; identify separately sold material. Associate emissions monitoring or fuel-based calculation with its source and operating period. | kg; %; applicable method units | Each transfer or inventory event; representative monitored or quantified operating periods | Matching lot cohort, stocks and actual release intervals | Waste handling, treatment, capture and direct release points | Reconcile each fate and net amount; track retained capture separately from environmental releases | Weigh tickets, receiver documentation, characterization, permit and monitoring or factor evidence |
+| cp_stage_chemical_issue | pet_reprocessing | Stage-specific chemical identity and net issue | Supplier specification, dose and stock records | formulation and lot, supplied form and active fraction, treatment stage and dosing record, opening and closing stock, receipts and returns, other use and attributable losses | Match separate issue to actual onsite dosing. Distinguish chemical product, formulation constituents, dilution water and offsite services. | kg as supplied and original concentration or purity basis | Each issue, dose, return and stock change | Production, washwater treatment and stocks matched to first release | Actual eligible washing, pretreatment and onsite washwater treatment | per 1 kg reference flow | Product specification or composition, weighing and issue, dose and return records |
+| cp_stationary_and_mobile_fuels | pet_reprocessing | Stationary gas and mobile diesel supply, burn and release | Purchase and meter records, burner or equipment logs, emissions records or factor documentation | fuel grade and carbon origin, stocks and transfers, gas conditions, liquid temperature and density or heating basis, device and cohort IDs, active firing, nonroad engine and aftertreatment, duty and exhaust coverage, nonburn fates, measurements or factors | Reconcile meters to equipment, operating time, losses and returns. Match measurement or applicable factors separately for stationary and nonroad sources. | Documented standard m³, kg, MJ or other measured activity matching the factor, and kg emitted | Each attributable operating and monitoring interval | Matched production, rework and carryover | Actual site equipment and associated discharge or exhaust point | per 1 kg reference flow | Equipment and meter records, burn and loss evidence, representative speciation or traceable applicable factor |
+| cp_direct_freshwater_indicators | pet_reprocessing | Measured direct fresh-water indicators | Outfall log, laboratory analysis, flow meter and destination records | final outlet, receiving water, actual routing, paired sample and effluent volume, analytical basis, detection limits, TSS method, BOD duration, COD method and oxygen basis | Match representative samples and calibrated flow to actual final release intervals. Reconcile distinct sewer, tanker and captured solids fates. | Sample concentration in mg/L, discharged volume in m³, TSS in kg and oxygen demand in kg O2 | Each representative outfall monitoring and flow interval | Representative discharge intervals matched to accepted cohort | Actual final site outfall discharging directly to fresh water | per 1 kg reference flow | Receiving body and destination, sampling and calibration, analytical method and coverage evidence |
+| cp_grinding_air_release | pet_reprocessing | Actual grinding particulate releases to outdoor air | Equipment, capture and monitoring logs | grinding stage and outlet, operation and control state, sampled fraction, representativeness, wet or dry and reference conditions, paired flow or volume, concentration or measured mass, captured quantities and coverage of other sources | Match monitoring of actual outdoor release to grinding and control state. Reconcile common outlets and captured fates. | Documented concentration and gas volume or kg released | Each representative release interval and particulate fraction | Operating intervals matched to the accepted cohort | Actual grinding equipment and outdoor outlet or evidenced fugitive point | per 1 kg reference flow | Representative release, mass and fraction basis, disjoint capture and emission evidence |
 
 ### Calculation Rules
 
@@ -454,9 +623,14 @@ These are site ledgers for collecting and reconciling evidence. A formal exchang
 | --- | --- | --- | --- | --- | --- |
 | c_acceptance | pet_reprocessing_service; accepted_pet_transfer | Q is the sum of unique first-release net pellet masses weighed at the recorded release moisture. Match accepted receipts, tests, handoffs and WIP burdens by lot. For an order or cohort with no positive Q, preserve the attributable inputs and losses in its records and disclose it separately, or assign to a linked positive cohort only with documented causal attribution. Report no standalone per-kg result for zero Q. | cp_intake; cp_release; cp_residues | Q in kg and linked release identities | primus-rpet-gate-2025 |
 | c_pet_balance | physical PET | Compute dry PET for each PET-bearing stream as net mass times dry-solids fraction times PET fraction of those dry solids. Reconcile opening PET stocks plus newly accepted feed against closing PET stocks, accepted pellets, unused returns, each waste and recovered material, and quantified losses. Trace WIP and internal rework without duplicating feed or outputs. Calculate dry PET recovery as accepted dry PET divided by opening plus intake minus closing and unused-return dry PET, provided the net processed denominator is positive. Disclose the residual and investigate against site measurement uncertainty. | cp_intake; cp_release; cp_residues; cp_water | Dry PET in kg, dry PET recovery fraction, reconciliation residual | primus-rpet-gate-2025; franklin-recycled-resin-2011 |
-| c_water_balance | water inputs and outputs | Match beginning and ending water stocks. Reconcile external sources plus water carried in feed and other inputs against site outlets, entrained water leaving in product and solids, and evaporation and other evidenced losses, accounting for the stock change. Keep recirculating water internal. For a directly discharged compound with concentration C in mg/L and matched volume V in m3, its load in kg is C × V / 1000 for each interval, summed across intervals. Preserve reporting basis and qualify results below detection. A residual alone establishes neither evaporation nor direct pollutant release. | cp_intake; cp_release; cp_water; cp_residues | Water balance, outlet-specific volumes and eligible measured loads | primus-rpet-gate-2025; uslci-pet-flake-reclaimer |
+| c_water_balance | water inputs and outputs | Match beginning and ending water stocks. Reconcile external sources plus water carried in feed and other inputs against site outlets, entrained water leaving in product and solids, and evaporation and other evidenced losses, accounting for the stock change. Keep recirculating water internal. For a directly discharged substance or aggregate indicator with concentration C in mg/L and matched volume V in m3, load in kg on the specified reporting basis is C × V / 1000 for each interval, summed across intervals. Preserve reporting basis and qualify results below detection. A residual alone establishes neither evaporation nor direct pollutant release. | cp_intake; cp_release; cp_water; cp_residues | Water balance, outlet-specific volumes and eligible measured loads | primus-rpet-gate-2025; uslci-pet-flake-reclaimer |
 | c_attribute | utilities and attributable wastes | Sum direct measured quantities and the demonstrably attributable share of pooled quantities over matched intervals. Calculate each pooled share using the cohort's measured driver divided by the total driver across all users for that interval. Treat zero-driver periods by evidenced causal assignment or disclose unresolved shared demand. Reconcile all users to supply and separately disclose adjustments and sensitivity. | cp_intake; cp_release; cp_utilities; cp_water; cp_residues | A_i in original exchange units and attribution records |  |
 | c_normalize | all inventory rows | After reconciliation, divide each attributable exchange numerator A_i once by positive Q. Retain A_i, Q, raw units, coverage and uncertainty. The accepted physical PET transfer is numerically 1 kg per reference flow, linked as customer material with the same first acceptance and without duplicating the service burden. | cp_intake; cp_release; cp_utilities; cp_water; cp_residues | Inventory per 1 kg reference flow |  |
+| c_stage_chemical_issue | Separately supplied washing and treatment chemicals | By formulation lot and on one supplied basis, reconcile opening stock and receipts with actual dose, documented attributable losses, other uses, returns and ending stock. Include attributable dosing and losses in supply and trace loss fate. Retain the active fraction or verified conversion and bind one mass basis. Distinguish shared and offsite treatment use and avoid duplicating premix constituents. Attribute under c_attribute and normalize under c_normalize. | cp_stage_chemical_issue; cp_release | Attributable kg of distinct chemicals as supplied | primus-rpet-gate-2025; faerber-schmid-pet-wash-treatment |
+| c_fuel_supply_vs_burn | boiler_natural_gas; handling_diesel | By fuel and device, reconcile supply and opening stocks on a common basis with actual burn, other uses, documented nonburn losses, returns and ending stocks. Use equipment meter readings as burn only during evidenced firing or engine operation after reconciling downstream purge, bypass, returns or other nonburn paths. Attribute supply for burn and documented attributable losses and trace loss fate. | cp_stationary_and_mobile_fuels; cp_utilities | Attributable fuel supply on the stated basis and actual burn by device and duty | epa-ap42-natural-gas-combustion; ipcc-2006-off-road-combustion |
+| c_combustion_species | Onsite stationary and mobile combustion releases | Prefer representative environmental loads by species, device and duty. For gaps multiply fuel actually burned, or compatible measured engine activity, by a factor matching the fuel, equipment, load and controls. Align units and standard gas volume, higher or lower heating value, or engine work. Check coverage of common outlets and purchased heat, steam or transport datasets, counting each species and period once. Use supply-only background when onsite firing is inventoried separately. Record uncertainties and normalize under c_normalize. | cp_stationary_and_mobile_fuels; cp_residues; c_fuel_supply_vs_burn | Emission kg by fuel, equipment, duty and species | epa-ap42-natural-gas-combustion; ipcc-2006-off-road-combustion |
+| c_direct_water_indicators | Suspended solids and oxygen demand of direct fresh-water releases | For verified final outfalls discharging directly to fresh water, apply c_water_balance to measured concentration and matched discharge volume on compatible bases. Report TSS in kg and BOD and COD separately in kg O2 on their own analytical bases. Never sum the oxygen-demand indicators, identify them as compounds or duplicate sewer and tanker transfers as direct releases. Report nondetects and coverage gaps separately. Normalize under c_normalize. | cp_direct_freshwater_indicators; cp_water; c_water_balance | Measured TSS in kg, BOD and COD separately in kg O2 | franklin-recycled-resin-2011 |
+| c_grinding_air_release | filterable_grinding_pm_to_air | Use measured outdoor mass by fraction or multiply representative mass concentration by paired outdoor discharge volume at compatible reference conditions and convert to kg. Include actual uncaptured environmental release only. Exclude overlap with the same measured total and exclude captured residue, indoor concentrations, particle counts and research values from outdoor mass. Normalize under c_normalize. | cp_grinding_air_release; cp_residues | Nonoverlapping grinding particulate mass to outdoor air in kg | pet-shredding-airborne-particles-2024; franklin-recycled-resin-2011 |
 
 ### Data Quality Requirements
 
@@ -496,4 +670,8 @@ These are site ledgers for collecting and reconciling evidence. A formal exchang
 | primus-rpet-gate-2025 | literature | [Hoffmann, Bringmann and Ciroth, PRIMUS EcoProfile of recycled PET pellets, EU27+3, gate-to-gate, post-consumer, May 2025](https://nexus.openlca.org/ws/files/38601), §§ 1–3 and Fig. 1 | Primary industry survey supporting the mechanical route and pellet gate, measured wash, energy and separate outlet contexts. Uses aggregated European product data and its own physical allocation. |
 | primus-rpet-cradle-2025 | literature | [Hoffmann, Bringmann and Ciroth, PRIMUS EcoProfile of recycled PET pellets, EU27+3, cradle-to-gate, post-consumer, May 2025](https://nexus.openlca.org/ws/files/38600), §§ 1–3 and Fig. 1 | Comparison with the broader pellet product boundary that includes collection and sorting. |
 | uslci-pet-flake-reclaimer | dataset | [USLCI, recycled postconsumer PET flake, version 00.01.000](https://lcacommons.gov/lca-collaboration/National_Renewable_Energy_Laboratory/USLCI_Database_Public/dataset/PROCESS/f7b7280d-f372-3a4b-86cf-caa588ca67ea?commitId=7d7143983462ce7c48bf8d64bccbe5cafda11c45), process scope and documentation | Collection-linked flows, reclaimer processing, washing and water carry-out, rejection and transport boundary. Flake is the reference; pelletizing is a separate process. |
+| faerber-schmid-pet-wash-treatment | literature | [Faerber & Schmid, wastewater treatment from PET bottle recycling processes](https://www.faerber-schmid.ch/en/unternehmen/news/wastewater-treatment-from-pet-bottles-recycling-processes/) | PAC or ferric chloride and polymer flocculants in prior treatment, and optional hydrochloric acid in pretreatment. Require actual plant product and stage. |
+| epa-ap42-natural-gas-combustion | official_guidance | [US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §1.4.3 and Table 1.4-2 | Stationary gas combustion species and factors. Verify device, fuel and operating basis before using a factor. |
+| ipcc-2006-off-road-combustion | official_guidance | [IPCC 2006 Guidelines, Vol. 2 Ch. 3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=36), §3.3.1 and Table 3.3.1 | Off-road industrial diesel combustion, actual activity and compatible emission factors. |
+| pet-shredding-airborne-particles-2024 | literature | [Airborne particles from mechanical recycling of plastics via shredding, 2024](https://stacks.cdc.gov/view/cdc/208573/cdc_208573_DS1.pdf), sampling at the shredder mouth and PET waste results | Experimental evidence of particulate generation. Does not establish outdoor mass or an emitted fraction. |
 | franklin-recycled-resin-2011 | literature | [Franklin Associates, Life Cycle Inventory of 100% Postconsumer HDPE and PET Recycled Resin from Postconsumer Containers and Packaging, revised report, 19 January 2011](https://petresin.org/wp-content/uploads/2023/03/Franklin-LCI-Recycled-HDPE-and-PET-Resin-2010-rev-2011.pdf), Ch. 2 reclaimer operations and Ch. 3 recycling model comparisons | Primary evidence distinguishing collection, sorting, reclaimer-to-flake and pellet conversion; recovery outlet responsibility and separate recycling modelling conventions. The report also underlies the USLCI reclaimer record. |

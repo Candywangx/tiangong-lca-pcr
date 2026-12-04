@@ -137,7 +137,7 @@ CPC 89420 涵盖将非金属废料经工业加工转化为适合进一步加工�
 
 ###### 管输天然气（`boiler_natural_gas`）
 
-使用厂内燃气设备时记录可归属的燃气量。保留计量参比条件和供应商记录，并核算已量化的直接排放。
+记录实际厂内燃气供应，计入实燃及有记录的可归属未燃损失。按 c_fuel_supply_vs_burn 单列退回、结存及损失去向，并保留气量参比条件。
 
 - 选定流：管输天然气
 - 流属性/单位：体积 / m3
@@ -151,7 +151,7 @@ CPC 89420 涵盖将非金属废料经工业加工转化为适合进一步加工�
 
 ###### 柴油（`handling_diesel`）
 
-厂内边界使用柴油动力搬运时记录实际油耗。用有凭证的密度与温度口径将体积换算为质量。
+厂内柴油搬运实际发生时计入实燃及有记录的可归属未燃损失。按 c_fuel_supply_vs_burn 核对该设备的归属量及损失去向，按有凭证的密度与温度换算体积和质量。
 
 - 选定流：柴油
 - 流属性/单位：质量 / kg
@@ -204,6 +204,51 @@ CPC 89420 涵盖将非金属废料经工业加工转化为适合进一步加工�
 - 基准类型：过程输出（`process_output`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：primus-rpet-gate-2025
+
+###### 聚合氯化铝溶液（`polyaluminium_chloride_solution`）
+
+厂内 PET 洗涤废水混凝实际使用经确认的聚合氯化铝溶液，并有单独领用记录时纳入。记录供应等级、浓度及任何单独领用的氯化铁。
+
+- 选定流：聚合氯化铝溶液
+- 流属性/单位：质量 / kg
+- 数量规则：匹配批组的可归属供货形态净质量除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_stage_chemical_issue`
+- 来源：`primus-rpet-gate-2025`；`faerber-schmid-pet-wash-treatment`
+
+###### 聚丙烯酰胺絮凝剂（`polyacrylamide_flocculant`）
+
+实际领用且单独证实聚丙烯酰胺用于可归属厂内洗涤废水絮凝时纳入。注明实际等级、商品形态和供货配方的有效组分比例。
+
+- 选定流：聚丙烯酰胺絮凝剂
+- 流属性/单位：质量 / kg
+- 数量规则：匹配批组的可归属供货形态净质量除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_stage_chemical_issue`
+- 来源：`primus-rpet-gate-2025`；`faerber-schmid-pet-wash-treatment`
+
+###### 盐酸溶液（`hydrochloric_acid_solution`）
+
+厂内合格的洗涤废水预处理确实单独领用已识别盐酸溶液时纳入。保留实际供货浓度与投加工序。
+
+- 选定流：盐酸溶液
+- 流属性/单位：质量 / kg
+- 数量规则：匹配批组的可归属供货形态净质量除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_stage_chemical_issue`
+- 来源：`primus-rpet-gate-2025`；`faerber-schmid-pet-wash-treatment`
 
 ##### 废物流
 
@@ -399,7 +444,7 @@ PET 细屑作为单股固体捕集后弃置时单独记录。留在清洗污泥�
 
 ###### 排入淡水的磷酸盐（`phosphate_to_freshwater`）
 
-厂内废水实际直接排入淡水，且磷酸盐实测浓度及匹配的排口体积支持负荷时记录。单独记录许可与合规状态。保存分析报告口径，如结果按磷计，则按有凭证的化学计量口径换算。
+厂内废水实际直接排入淡水，且磷酸盐实测浓度及匹配的排口体积支持负荷时记录。单独记录许可与合规状态。保存分析报告口径。仅在结果明确为磷酸盐以 P 计时按对应化学计量基准换算。
 
 - 选定流：排入淡水的磷酸盐
 - 流属性/单位：质量 / kg
@@ -411,9 +456,129 @@ PET 细屑作为单股固体捕集后弃置时单独记录。留在清洗污泥�
 - 证据类型：方法公式（`method_formula`）
 - 来源：primus-rpet-gate-2025; uslci-pet-flake-reclaimer
 
+###### 排入淡水的总悬浮固体（`tss_to_freshwater`）
+
+实际排口直接排入淡水且有总悬浮固体实测时纳入。保留固体测定口径；捕集固体和移交外部处理的流股另记。
+
+- 选定流：排入淡水的总悬浮固体
+- 流属性/单位：质量 / kg
+- 数量规则：以兼容报告基准计算实际直接排放的负荷，再除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_direct_freshwater_indicators`
+- 来源：`franklin-recycled-resin-2011`
+
+###### 排入淡水的生化需氧量（`bod_to_freshwater`）
+
+在确认直接排入淡水的排口按 kg O2 记录生化需氧量实测负荷，保留培养时长及分析方法，并仅绑定相应口径的原生指标。
+
+- 选定流：排入淡水的生化需氧量
+- 流属性/单位：质量 / kg
+- 数量规则：以兼容报告基准计算实际直接排放的负荷，再除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_direct_freshwater_indicators`
+- 来源：`franklin-recycled-resin-2011`
+
+###### 排入淡水的化学需氧量（`cod_to_freshwater`）
+
+在确认直接排入淡水的排口按 kg O2 记录化学需氧量实测负荷，保留分析方法，并与实测生化需氧量分别使用。
+
+- 选定流：排入淡水的化学需氧量
+- 流属性/单位：质量 / kg
+- 数量规则：以兼容报告基准计算实际直接排放的负荷，再除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_direct_freshwater_indicators`
+- 来源：`franklin-recycled-resin-2011`
+
+###### 厂内燃气锅炉排入室外空气的甲烷（`boiler_methane_to_air`）
+
+锅炉实际燃气且具有该锅炉甲烷实测值，或有符合其工况的适用因子时纳入。经证实的未燃气体损失另记去向。
+
+- 选定流：排入室外空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：匹配批组中可归属的实测或有证据的物种释放负荷除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_stationary_and_mobile_fuels`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 厂内燃气锅炉排入室外空气的一氧化二氮（`boiler_nitrous_oxide_to_air`）
+
+实际燃气且有代表性的一氧化二氮实测值，或有匹配锅炉类型、运行负荷和控制的因子时纳入。与以 NO2 计的氮氧化物分开。
+
+- 选定流：排入室外空气的一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：匹配批组中可归属的实测或有证据的物种释放负荷除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_stationary_and_mobile_fuels`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 厂内柴油搬运设备排入室外空气的甲烷（`handling_methane_to_air`）
+
+可归属边界内柴油搬运实际排气到室外，且具有代表性物种实测或适用非道路设备基准时纳入。与进出厂运输分开。
+
+- 选定流：排入室外空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：匹配批组中可归属的实测或有证据的物种释放负荷除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_stationary_and_mobile_fuels`
+- 来源：`ipcc-2006-off-road-combustion`
+
+###### 厂内柴油搬运设备排入室外空气的一氧化二氮（`handling_nitrous_oxide_to_air`）
+
+实际排气到室外，且证据与设备发动机、燃料、运行负荷及后处理匹配时纳入。保留一氧化二氮质量基准。
+
+- 选定流：排入室外空气的一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：匹配批组中可归属的实测或有证据的物种释放负荷除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_stationary_and_mobile_fuels`
+- 来源：`ipcc-2006-off-road-combustion`
+
+###### 破碎工序排入室外空气的可过滤颗粒物（`filterable_grinding_pm_to_air`）
+
+实际破碎排放在所装控制设施之后进入室外且有代表性质量实测值和粒径或过滤粒级时纳入。仅当独立确认组成时才采用 PET 专属标识。
+
+- 选定流：排入室外空气的可过滤颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：匹配批组中可归属的实测或有证据的物种释放负荷除以同批正的首次放行净粒料质量 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_grinding_air_release`
+- 来源：`pet-shredding-airborne-particles-2024`；`franklin-recycled-resin-2011`
+
 ###### 排入室外空气的化石二氧化碳（`co2_fossil_to_air`）
 
-厂内边界发生直接化石燃料燃烧时记录。采用实测排放负荷，或用有凭证的现场燃料量和可归属排放因子，并确保上游燃料供应链接不重复包含同一项燃烧。
+按 c_combustion_species 用实测排放负荷或适用因子核算厂内实际燃烧中可归属的化石二氧化碳，分别识别固定和移动源及燃料碳来源。上游燃料供应不重复计入现场燃烧。
 
 - 选定流：排入室外空气的化石二氧化碳
 - 流属性/单位：质量 / kg
@@ -447,6 +612,10 @@ PET 细屑作为单股固体捕集后弃置时单独记录。留在清洗污泥�
 | cp_utilities | pet_reprocessing | 公用工程和消耗品 | 计量、供应及运行台账 | 设备和工段、运行和时段标识、电量读数、实际热量和蒸汽供应、燃气条件、按具体燃料和化学品记录库存领退、浓度、共用设备和工况、待机和启动 | 使用同期表计及发票，称量净领用并记录共用设施各使用方的工况。保存原单位和测量口径。 | kWh; MJ; m3; kg; h; % | 每次运行、计量时段或领用 | 匹配的加工和返工时段，包括结转负担 | 服务于本路线的接收、清洗、干燥、挤出、辅助及处理设备 | 按交换汇总直接可归属量和有证据的共用份额，与供应和库存变动核对 | 校准、计量边界图、需求日志、供应和物料记录、量化的覆盖缺口 |
 | cp_water | pet_reprocessing | 水输入、处理及排口 | 水和废水监测台账 | 来源、取水和循环、进水组成、库存、夹带水、干燥损失、排口标识及去向、直接或间接排放路线、体积、浓度及报告口径 | 读取经校准的进水和排口计量值，核对储罐，使用同期代表性样本并记录分析方法和检出限。记录干燥和夹带水的观察值或估算依据。 | m3; kg; mg/L | 各相关补水或排放及匹配抽样时段 | 同一运行范围以及匹配的废水停留或库存时间窗 | 由进水口经末端厂内处理至各实际接收排口 | 按实际路线汇总新水投入及各排口量，在平衡中保留内部循环和库存净水量及夹带水 | 供水、许可、污水管网或罐车记录、排口图、计量校准、采样时间和化验结果 |
 | cp_residues | pet_reprocessing | 分离固体产出与空气排放 | 残余物、回收与排放台账 | 批次、成因、组成与含水率、净质量与皮重、法律状态、库存、接收方及去向；排放源、物质、受纳环境和实测或估算负荷 | 按物流称量交接和库存并向接收方确认去向，识别单独销售材料。将排放监测或燃料核算与实际排放源和运行期关联。 | kg; %; 适用方法单位 | 各交接或库存事件，及有代表性的监测或量化运行时段 | 匹配批群、库存及实际排放时段 | 废物管理、处理、捕集和直接排放点 | 核对各去向和净量，将捕集保留量与向环境排放量分开 | 称重单、接收方单据、表征、许可及监测或排放因子证据 |
+| cp_stage_chemical_issue | pet_reprocessing | 分工序材料识别和净领用 | 供货规格、配料和库存记录 | 配方及批号、供货形态和有效含量、工序标识与投加记录、期初及期末库存、接收和退回、其他用途及归属损失 | 核对单独领用和实际厂内投加。分辨药剂、配方组分、稀释水与场外服务。 | 供货形态 kg，原始浓度或纯度基准 | 每次领用、投加、退回及库存变化 | 与首次合格放行匹配的生产、废水处理及库存结转 | 实际清洗、预处理及厂内废水处理作业 | 每 1 kg 参考流 | 产品规格或成分记录、称量记录、投加和退回凭证 |
+| cp_stationary_and_mobile_fuels | pet_reprocessing | 厂内固定燃气和移动柴油供应、实燃及排放 | 采购及计量记录、燃烧器或设备运行记录、排放监测或因子文件 | 燃料等级及碳来源、储量及进出、气体温压、液体温度及密度或热值基准、设备与批组标识、锅炉点火、非道路发动机及后处理、运行工况与排放覆盖、未燃去向、实测或因子 | 按设备和时段把计量与运行、损失和退回相核对。分别匹配固定和非道路移动源的测量或适用因子。 | 有基准的标准 m³、kg、MJ 或因子要求的实测活动量，排放量 kg | 每个可归属运行及监测时段 | 含返工和结转的匹配生产期 | 场内实际设备及排口或排气点 | 每 1 kg 参考流 | 设备和计量记录、实燃及损失依据、代表性物种监测或可追溯因子 |
+| cp_direct_freshwater_indicators | pet_reprocessing | 直接淡水排放的实测指标 | 排口记录、实验室分析、流量计及流股去向记录 | 最终排口、受纳水体、实际路径、时间匹配的出水量及样本、温度或分析条件、检出限、TSS 测定法、BOD 培养时长、COD 方法及氧当量报告基准 | 将代表性样本与实际最终排放时段及经校准流量配对，核对排入下水道、槽车外运及捕集残余物的独立去向。 | 样本浓度 mg/L、排放体积 m³、TSS kg 及需氧量 kg O2 | 每个代表性排口监测和流量时段 | 与放行批组相匹配的有代表性排放周期 | 现场处理之后直接排入淡水的最终排放点 | 每 1 kg 参考流 | 受纳水体与实际去向、采样和校准、分析方法和覆盖证据 |
+| cp_grinding_air_release | pet_reprocessing | 破碎实际对外颗粒物排放 | 设备、捕集与监测记录 | 破碎工序与排口、运行及控制状态、采样粒级、代表性证据、适用干湿及参比状态、匹配流量或体积、颗粒物浓度或实测质量、捕集量和其他来源覆盖 | 将实际对外源监测与破碎活动及控制状态对应，核对共同排口和已捕集去向。 | 有基准的浓度和排气量，或排放 kg | 每个有代表性的排放时段和粒级 | 匹配放行批组及其运行时段 | 实际破碎设备与对外排放点或已验证的无组织源 | 每 1 kg 参考流 | 代表性排放证据、质量和粒级口径、捕集与排放区分 |
 
 ### 计算规则
 
@@ -454,9 +623,14 @@ PET 细屑作为单股固体捕集后弃置时单独记录。留在清洗污泥�
 | --- | --- | --- | --- | --- | --- |
 | c_acceptance | pet_reprocessing_service; accepted_pet_transfer | Q 为放行时实测含水状态下，各不重复的首次合格粒料净质量之和。按批次匹配合格收货、检验、交接和在制品负担。订单或批群无正值 Q 时，在对应台账中保留可归属的投入和损失并单独披露；只有具备因果凭证才可归属至有关联且 Q 为正值的批群。Q 为零时不单独报告每千克结果。 | cp_intake; cp_release; cp_residues | Q，单位 kg，并关联放行标识 | primus-rpet-gate-2025 |
 | c_pet_balance | PET 实物 | 各含 PET 物流的干 PET 质量等于净质量乘以干固体分数，再乘以干固体中 PET 分数。将期初 PET 库存加新接收进料，与期末 PET 库存、合格粒料、未用退回、各股废物及回收物和量化损失核对。在制品和内部返工保持可追溯，进出量不得重复计入。以合格干 PET 除以期初库存加进料再减期末库存及未加工退回中的干 PET，计算干 PET 回收率，前提是已净加工的分母为正值。披露并依照场址测量不确定性调查差额。 | cp_intake; cp_release; cp_residues; cp_water | 干 PET 质量（kg）、干 PET 回收率及平衡差额 | primus-rpet-gate-2025; franklin-recycled-resin-2011 |
-| c_water_balance | 水投入与产出 | 对齐期初和期末水量库存。考虑库存变化，将外部水源和进料及其他投入的附带水，与厂内各外排水、随粒料和固体离开边界的夹带水、蒸发和有证据的其他损失核对。循环水留在内部。直接排放的物质浓度 C 的单位为 mg/L，匹配体积 V 的单位为 m3，每时段负荷（kg）为 C × V / 1000，再按时段求和。保留报告口径，说明低于检出限的结果。不能仅凭平衡差额认定蒸发或污染物直接排放。 | cp_intake; cp_release; cp_water; cp_residues | 水量平衡、各排口体积和满足条件的实测负荷 | primus-rpet-gate-2025; uslci-pet-flake-reclaimer |
+| c_water_balance | 水投入与产出 | 对齐期初和期末水量库存。考虑库存变化，将外部水源和进料及其他投入的附带水，与厂内各外排水、随粒料和固体离开边界的夹带水、蒸发和有证据的其他损失核对。循环水留在内部。对于直接排放的物质或综合指标，浓度 C 的单位为 mg/L，匹配体积 V 的单位为 m3，按各自报告基准的每时段负荷（kg）为 C × V / 1000，再按时段求和。保留报告口径，说明低于检出限的结果。不能仅凭平衡差额认定蒸发或污染物直接排放。 | cp_intake; cp_release; cp_water; cp_residues | 水量平衡、各排口体积和满足条件的实测负荷 | primus-rpet-gate-2025; uslci-pet-flake-reclaimer |
 | c_attribute | 公用工程及可归属废物 | 在匹配时段汇总直接实测量和有证据可归属的共用量份额。以本批群实测的分配指标除以该时段所有使用方指标总量，求得各共用份额。分配指标为零的时段按有证据的因果关系归属，或披露未解决的共用用量。将全部使用方的用量与总供应量核对，单独披露调整及敏感性。 | cp_intake; cp_release; cp_utilities; cp_water; cp_residues | 各原交换单位的 A_i 及归属记录 |  |
 | c_normalize | 所有清单行 | 核对后，各可归属交换分子 A_i 除以正值 Q，仅除一次。保留 A_i、Q、原单位、覆盖范围和不确定性。合格 PET 实物移交数值为每参考流 1 kg，作为关联同一首次验收的客户物料，不重复计入服务负担。 | cp_intake; cp_release; cp_utilities; cp_water; cp_residues | 每 1 kg 参考流的清单 |  |
+| c_stage_chemical_issue | 单独供应的洗涤及处理药剂 | 按具体批次在同一供货形态基准上核对期初库存、接收、实际投加、可归属且有凭据的损失、其他用途、退回及期末库存。只将可归属的实际投加和损失计入供应量；追踪损失的实际去向。保留有效组分比例或经核实的换算，仅绑定一项质量基准。区分共用设施或场外处理剂和重复的预配混合物。按 c_attribute 归属并按 c_normalize 归一化。 | cp_stage_chemical_issue; cp_release | 归属的单列药剂供货形态 kg | primus-rpet-gate-2025; faerber-schmid-pet-wash-treatment |
+| c_fuel_supply_vs_burn | boiler_natural_gas; handling_diesel | 按燃料和设备将期初库存及供应，与实燃、其他用途、可归属且有凭据的未燃损失、退回和期末库存同基准核对。只有确认点火或发动机实际运行且核对计量下游的吹扫、旁路、退回或其他非燃去向后，才把设备计量作为实燃量。归属供应计入实燃和记录的可归属损失并追踪后者去向。 | cp_stationary_and_mobile_fuels; cp_utilities | 供货基准的归属燃料量以及分设备及工况的实际燃烧量 | epa-ap42-natural-gas-combustion; ipcc-2006-off-road-combustion |
+| c_combustion_species | 厂内固定式和移动式燃烧释放 | 按物种、设备及工况优先采用有代表性的对外实测负荷。未覆盖时段仅以实际可归属燃烧量或与因子相容的实测发动机活动量，乘以符合燃料、设备、负荷与控制状态的因子。核对标准气体体积、高位或低位热值，或发动机功输出的单位。有共同排口或购入热力、蒸汽或运输数据时核查覆盖，按物种及期间只计一次。现场实燃单列时采用仅供应的背景。留存不确定性，按 c_normalize 归一化。 | cp_stationary_and_mobile_fuels; cp_residues; c_fuel_supply_vs_burn | 分燃料、装置、工况及物种的排放 kg | epa-ap42-natural-gas-combustion; ipcc-2006-off-road-combustion |
+| c_direct_water_indicators | 直接淡水排放的悬浮固体和需氧量 | 仅对实证直接排入淡水的最终排口，按 c_water_balance 用实测浓度乘同基准匹配的排放体积并换算。TSS 单列 kg，生化与化学需氧量按各自测定法分别记 kg O2。不得加总两种需氧指标或归为化合物，不为下水道或槽车移交重复建直接排放。单列低于检出限和覆盖缺口，按 c_normalize 归一化。 | cp_direct_freshwater_indicators; cp_water; c_water_balance | 实测 TSS kg 及分别报告的 BOD 和 COD kg O2 | franklin-recycled-resin-2011 |
+| c_grinding_air_release | filterable_grinding_pm_to_air | 按粒级采用实测净对外释放质量，或用参比状态一致的代表性质量浓度乘同期间对外排气量并换算为 kg。仅纳入实际未捕集且排至环境的质量。扣除已在同一总量中计入的其他重叠记录，不把捕集废物、室内浓度、粒子数或研究数据作对外质量。按 c_normalize 归一化。 | cp_grinding_air_release; cp_residues | 不重叠的破碎颗粒物对外排放 kg | pet-shredding-airborne-particles-2024; franklin-recycled-resin-2011 |
 
 ### 数据质量要求
 
@@ -496,4 +670,8 @@ PET 细屑作为单股固体捕集后弃置时单独记录。留在清洗污泥�
 | primus-rpet-gate-2025 | literature | [Hoffmann、Bringmann 和 Ciroth，PRIMUS《再生 PET 粒料生态画像》，EU27+3，工厂大门到大门，消费后来源，2025 年 5 月](https://nexus.openlca.org/ws/files/38601)，第 1–3 节及图 1 | 行业初级调查支持机械加工路线和粒料关口，以及实测清洗、能源和不同排口的背景。采用汇总的欧洲产品数据，使用其自身的实物分配。 |
 | primus-rpet-cradle-2025 | literature | [Hoffmann、Bringmann 和 Ciroth，PRIMUS《再生 PET 粒料生态画像》，EU27+3，摇篮到工厂大门，消费后来源，2025 年 5 月](https://nexus.openlca.org/ws/files/38600)，第 1–3 节及图 1 | 比较纳入收集和分选的较宽粒料产品边界。 |
 | uslci-pet-flake-reclaimer | dataset | [USLCI，消费后再生 PET 片料，版本 00.01.000](https://lcacommons.gov/lca-collaboration/National_Renewable_Energy_Laboratory/USLCI_Database_Public/dataset/PROCESS/f7b7280d-f372-3a4b-86cf-caa588ca67ea?commitId=7d7143983462ce7c48bf8d64bccbe5cafda11c45)，过程范围及说明 | 与收集关联的各物流、再生加工、清洗与夹带水、废物和运输边界。参考产品为片料，造粒属独立过程。 |
+| faerber-schmid-pet-wash-treatment | literature | [Faerber & Schmid，PET 瓶回收工艺废水处理案例](https://www.faerber-schmid.ch/en/unternehmen/news/wastewater-treatment-from-pet-bottles-recycling-processes/) | 常规工序的聚合氯化铝或氯化铁及高分子絮凝剂，以及预处理可采用或取消的盐酸。品种与工序以实际现场为准。 |
+| epa-ap42-natural-gas-combustion | official_guidance | [美国环保署 AP-42，天然气燃烧第 1.4 节](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf)，第 1.4.3 节及表 1.4-2 | 固定式燃气设备的燃烧物种和因素。采用因子前核实设备、燃料及工况。 |
+| ipcc-2006-off-road-combustion | official_guidance | [IPCC 2006 指南，第 2 卷第 3 章](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=36)，第 3.3.1 节及表 3.3.1 | 非道路工业柴油和实燃活动及匹配的排放因子。 |
+| pet-shredding-airborne-particles-2024 | literature | [PET 等塑料机械破碎产生的空气颗粒研究，2024](https://stacks.cdc.gov/view/cdc/208573/cdc_208573_DS1.pdf)，破碎机开口采样及废 PET 结果 | 实验支持识别破碎颗粒物机制，不提供厂外排放质量或逸散比例。 |
 | franklin-recycled-resin-2011 | literature | [Franklin Associates，《消费后容器和包装制备 100% 消费后再生 HDPE 和 PET 树脂的生命周期清单》，2011 年 1 月 19 日修订版](https://petresin.org/wp-content/uploads/2023/03/Franklin-LCI-Recycled-HDPE-and-PET-Resin-2010-rev-2011.pdf)，第 2 章再生工厂操作和第 3 章回收模型比较 | 初级调查区分收集、分选、加工为片料及粒料转化，支持区分回收物流去向责任和不同回收建模约定。该报告也是 USLCI 再生加工记录的依据。 |
