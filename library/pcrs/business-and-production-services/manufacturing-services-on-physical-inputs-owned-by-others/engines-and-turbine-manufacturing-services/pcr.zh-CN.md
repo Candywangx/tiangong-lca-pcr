@@ -121,6 +121,20 @@ BHEL 的采购公告把采用客户材料的蒸汽轮机转子加工列为单独
 - 证据类型：方法公式（`method_formula`）
 - 来源：`jrc-ilcd-2010`
 
+###### 唐纳森 Synteq XP 聚酯与玻璃纤维油雾滤芯（`mist_filter_synteq_xp`）
+
+用于经核实单独供给并安装、服务于合格作业的 Synteq XP 油雾滤芯。按实际供货配置的单件质量核算。核对留用寿命、清理回用及共用工况，采购不重复计入。
+
+- 选定流：唐纳森 Synteq XP 聚酯与玻璃纤维油雾滤芯
+- 流属性/单位：质量 / kg
+- 数量规则：将匹配的可归属净质量 kg 除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程产出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`donal-wso-mist-filter`
+
 ###### 实际消耗的矿物型切削油（`neat_cutting_oil`）
 
 仅在该种产品确实领用于本服务时使用。扣除退料并结合库存变化追踪净消耗。其他实际配方另列。
@@ -215,6 +229,34 @@ BHEL 的采购公告把采用客户材料的蒸汽轮机转子加工列为单独
 - 证据类型：方法公式（`method_formula`）
 - 来源：`jrc-ilcd-2010`
 
+###### 废弃的沾油 Synteq XP 聚酯与玻璃纤维油雾滤芯（`discarded_synteq_xp`）
+
+仅计经识别且实际被独立接收的滤芯废物。残油随滤芯离开时只计一次负载质量。只有残油已从滤芯排出并单独移交时才单列废液。
+
+- 选定流：废弃的沾油 Synteq XP 聚酯与玻璃纤维油雾滤芯
+- 流属性/单位：质量 / kg
+- 数量规则：将匹配的可归属净质量 kg 除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程产出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`donal-wso-mist-filter`
+
+###### 单独收集的废矿物切削油聚结排液（`collected_mineral_oil_liquid`）
+
+仅计实际收集且有处理接收凭证的矿物切削油聚结液。回到机床集液槽的油液仍在内部循环台账。排液已并入称量的废槽油或滤芯时，混合转移量只计一次。
+
+- 选定流：单独收集的废矿物切削油聚结排液
+- 流属性/单位：质量 / kg
+- 数量规则：将匹配的可归属净质量 kg 除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程产出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`nederman-oil-mist-recovery`
+
 ###### 移交处理的废矿物型切削油（`spent_cutting_oil`）
 
 该种废液确实移交给有记录的接收方时使用。将钢屑分列，保存对应实际废液的供应商及接收记录。
@@ -266,7 +308,7 @@ BHEL 的采购公告把采用客户材料的蒸汽轮机转子加工列为单独
 | cp_order_release | workshop_finishing | 服务计数、所有权及收费 | 订单、客户领料和验收台账 | 订单行、实际单列费用凭证、材料所有者、锻件批次、新制状态、配套设备类别和用途、零件配置标识、轴标识、处置状态、工厂门放行事件、验收确认及日期 | 将已执行合同、费用、收料、轴履历及验收对应至同一完整的新制转子轴。将延后签字与所记录的工厂门状态关联。 | item | 每次收料、单件状态变化及放行 | 已结算批组从收料至首次验收放行的完整记录，包含可归属的早期生产尝试 | 车间收料及放行，并连接客户验收 | 每根合格轴只计一次，并记录返工、暂扣或报废件的归因及去向。 | 已执行订单、费用凭证、领料与实物交接追溯及经确认的验收记录 |
 | cp_net_mass | workshop_finishing | 客户锻件、验收轴及物料去向 | 称重与实物交接台账 | 批次和轴标识、原始毛重及实测皮重、秤记录、统一称重状态、收料、期初及期末库存、在制品、返还和验收轴净质量 | 用同一实物交接记录的经校准净重进行核对。废物中含其他材料时区分裸钢质量与实际移交质量。 | kg | 每次记录的实物移交及库存结算 | 匹配批组及其跨报告区间的前后交接记录 | 车间接收、仓储及工厂门移交 | 每笔物料移动只汇总一次，并将主要钢材与非钢成分分开核对。 | 计量器具校验、皮重、库存变动、移交证据及对应轴标识 |
 | cp_site_inputs | workshop_finishing | 电力与实际使用的耗材 | 场址计量和领用台账 | 来源、单位、地点及供电层级、时间戳、上级及共用计量、所有使用方及可证实的份额、存货领用、退回、库存变化及工单标识 | 保留原始读数及领料记录。将时间区间及物料与覆盖订单匹配，并依据有记录的驱动量分摊共用消耗。 | 记录所用的 kWh、MJ 或 kg | 每个计量区间、领用、退回及库存结算时点 | 所有合格活动、可归属的失败尝试及同一覆盖的共用区间 | 车间及能源或物料交付点 | 优先直接归属，并核对共用剩余负荷、库存变化和不可归属的量。 | 计量点示意与校准、关联的供应票据、库存及归属记录 |
-| cp_fates | workshop_finishing | 废物移交和环境排放 | 移交及排放台账 | 源头、物料状态、实际接收方及处理路径、净质量、观测的物质及环境介质、观测期间、定量限和不确定性 | 将物料对应至接收或处理凭证。对直接排放采用可归属的场址记录，明确物质、质量和实际环境排放口。 | 原始清单中的 kg，保留监测所用原单位 | 每次移交和观测区间 | 同一批组或有记录的兼容可归属区间 | 车间收集点、厂门移交及实际环境排放口 | 按相互独立的去向归集实测或有证据支持的量，区分暂存、证实不存在、低于定量限和未知。 | 接收记录、排放口识别、校准、日期匹配和覆盖证据 |
+| cp_fates | workshop_finishing | 废物移交和环境排放 | 移交及排放台账 | 源头、物料状态、实际接收方及处理路径、净质量、观测的物质及环境介质、观测期间、定量限和不确定性；滤芯料号及库存、安装日期、实际所服务工况、捕集回流、独立接收方、实测污染物浓度、兼容气量及采样时段、管道回送或实际环境排口 | 将物料对应至接收或处理凭证。对直接排放采用可归属的场址记录，明确物质、质量和实际环境排放口。 | 原始清单中的 kg，保留监测所用原单位 | 每次移交和观测区间 | 同一批组或有记录的兼容可归属区间 | 车间收集点、厂门移交及实际环境排放口 | 按相互独立的去向归集实测或有证据支持的量，区分暂存、证实不存在、低于定量限和未知。 | 接收记录、排放口识别、校准、日期匹配和覆盖证据 |
 
 ### 计算规则
 
@@ -275,6 +317,7 @@ BHEL 的采购公告把采用客户材料的蒸汽轮机转子加工列为单独
 | c_count | rotor_shaft_service | 统计首次完整验收并合格放行的不同轴标识。同一配置和场址须有正数 N。重复签认、未完成工单及终态处置不计入件数，同时保留可归属的失败尝试与已结算批组的联系。 | cp_order_release | 正数 N 和与首次验收对应的转子轴清单 | unsd-cpc3-2025; bhel-rotor-job-2026 |
 | c_steel_balance | 客户钢材交接 | 核对期初追溯钢量加净收料钢量，与已验收轴净钢量、非废物返还钢量、已移交废物中钢量、有凭据的钢损失及期末追溯钢量之和。最终报废、回收部分和保管库存按实际且互斥的去向记录。记录实测平衡差及不确定性。 | cp_order_release; cp_net_mass; cp_fates | 钢材净质量平衡、独立实物交接量及未解释差额 | jrc-ilcd-2010 |
 | c_attribution | 电力、耗材及排放相关数量 | 对每个兼容的源时段，将可追溯的直接量，加上以批组在全部相关使用方中有证据的份额乘以共同来源剩余量的乘积。保留原始总量并识别不可归属活动和显著差异。 | cp_order_release; cp_site_inputs; cp_fates | 批组分子及来源总量核对结果 | jrc-ilcd-2010 |
+| c_mist_fates | mist_filter_synteq_xp; discarded_synteq_xp; collected_mineral_oil_liquid; mineral_oil_mist_air | 将实装滤芯物品净质量与库存及未用退回核对。按有凭证的全服务周期工况份额分摊耐用或共用滤芯。重新安装的回用滤芯和循环切削液保留为内部库存。按实测称量及接收凭证核对废滤芯和单独转移的废液。实际排入环境的油雾采用相符实测 kg，或以代表性同一监测期的质量浓度乘以对应气量并转换单位。不得以采购、捕集量或室内暴露监测推定环境排放。区分上游物料与可归属的捕集、实际释放去向；归属原始质量仅用 N 归一化一次。 | cp_site_inputs; cp_fates; c_attribution | 各独立来源与去向的可归属 kg | donal-wso-mist-filter; nederman-oil-mist-recovery; osha-metalworking-fluids-manual |
 | c_normalize | 所有前景交换行 | 将同一已结算批组的各项可归属分子除以正数 N 一次。报告一件服务，独立实物数量按各自记录单位报告。保留可审计的来源总量和含时间关联的库存台账。 | cp_order_release; cp_net_mass; cp_site_inputs; cp_fates | 每件服务的前景清单及可追溯来源总量 | jrc-ilcd-2010 |
 
 ### 数据质量要求
@@ -316,6 +359,9 @@ BHEL 的采购公告把采用客户材料的蒸汽轮机转子加工列为单独
 | unsd-cpc3-steam-parts | official_guidance | 联合国统计司《中央产品分类》第 3.0 版 43153 子类及其指向的 43141。 https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/43153 | 确定合格转子轴所属实体零件类别，区分实物与服务交付。 |
 | bhel-rotor-job-2026 | literature | 印度重型电气有限公司的服务采购公告 NIT_97851，2026 年 2 月 17 日。 https://tenders.bhel.com/machining-ip-turbine-rotor-bhel-material-4 | 客户使用自有材料单独采购转子加工的直接证据。实际费用、所有权及验收由建模订单确认。 |
 | hfw-new-shafts | literature | HFW Industries 电力设备维修与制造页面中的新制件选项和常见问题。 https://hfwindustries.com/industries/power-energy/ | 证明新制轮机轴可作为独立商业活动，且有客户供料选项。 |
+| donal-wso-mist-filter | literature | [Donaldson WSO Oil Mist Collector Filter](https://www.donaldson.com/en/products/oil-mist-filters/wso-filters/) | 说明一种用于机床雾滴治理的 WSO 聚酯与玻璃纤维混合介质滤芯。 |
+| nederman-oil-mist-recovery | literature | [Nederman FibreDrain Oil Mist Collection](https://www.nederman.com/en-us/industry-solutions/metalworking/fibredrain-oil-mist-collection) | 说明回收液可排入贮存容器或回到机床，须核实实际去向。 |
+| osha-metalworking-fluids-manual | official_guidance | [OSHA Metalworking Fluids, Mist Collectors](https://www.osha.gov/metalworking-fluids/manual) | 区分捕集后回风与实际环境排口。职业暴露采样不能单独确定排入环境的质量。 |
 | baoding-steam-shaft-observation | literature | 《德州日报》对山东宝鼎重工蒸汽轮机转子主轴生产的现场报道。 https://m.dezhoudaily.com/dzjj/p/1698495.html | 独立现场观察证实蒸汽轮机转子主轴精加工完成的状态，报道该厂向电站装备制造商供货。同一订单的所有权、费用或配套工厂门放行须另有证据。 |
 | dongfang-rotor-production-2023 | literature | 东方电气股份有限公司发行注册反馈材料的转子加工条目，上海证券交易所披露，2023 年 7 月。 https://static.sse.com.cn/stock/disclosure/announcement/c/202307/600875_20230726_OEX1.pdf | 证明多种发电设备产品中存在实际转子加工。本方法不使用其中的统计数值和其他产品类别。 |
 | genyuan-steam-shafts | literature | 浙江亘元机械有限公司企业与产品资料。 https://www.zjgenyuan.com/ | 佐证蒸汽轮机转子制造活动及其主轴转子产品。订单级所有权、费用及具体范围须另有记录。 |

@@ -152,6 +152,24 @@ process_inventory:
               source_ids:
                 - jrc-ilcd-2010
             ranges: []
+        - row_id: mist_filter_synteq_xp
+          role: "Donaldson Synteq XP polyester-and-glass-fiber mist filter"
+          name: "Donaldson Synteq XP polyester-and-glass-fiber mist filter"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a separately acquired, documented Synteq XP filter installed for mist control serving eligible work. Count the actual as-supplied unit mass. Reconcile its retained service life, cleaned/reused units and shared duty without counting purchase twice."
+          amount:
+            expression: "Matched attributable net kg divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - donal-wso-mist-filter
+            ranges: []
         - row_id: neat_cutting_oil
           role: "Mineral cutting oil when consumed"
           name: "Neat mineral cutting oil"
@@ -271,6 +289,42 @@ process_inventory:
               source_ids:
                 - jrc-ilcd-2010
             ranges: []
+        - row_id: discarded_synteq_xp
+          role: "Discarded oil-loaded Synteq XP polyester-and-glass-fiber mist filter"
+          name: "Discarded oil-loaded Synteq XP polyester-and-glass-fiber mist filter"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for an actual independently identified and received used filter waste. Count loaded mass once if the oil leaves within the filter. Count drained liquid separately only if taken off the filter and transferred apart."
+          amount:
+            expression: "Matched attributable net kg divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - donal-wso-mist-filter
+            ranges: []
+        - row_id: collected_mineral_oil_liquid
+          role: "Separately collected spent mineral cutting-oil coalescer drainage"
+          name: "Separately collected spent mineral cutting-oil coalescer drainage"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for confirmed mineral cutting-oil condensate physically collected and received for treatment. Return to the tool sump stays within the circulation ledger. If the drainage is already in the weighed spent sump-oil flow or used filter, count the combined transfer once."
+          amount:
+            expression: "Matched attributable net kg divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - nederman-oil-mist-recovery
+            ranges: []
         - row_id: spent_cutting_oil
           role: "Spent mineral cutting oil sent for treatment"
           name: "Spent neat mineral cutting oil"
@@ -367,7 +421,7 @@ dataset_production:
       process_id: "workshop_finishing"
       flow_role: "waste transfers and environmental releases"
       record_type: "transfer and discharge ledger"
-      raw_fields: "Origin, material condition, actual recipient and treatment route, net mass, observed substance and compartment, observation period, quantification limit and uncertainty"
+      raw_fields: "Origin, material condition, actual recipient and treatment route, net mass, observed substance and compartment, observation period, quantification limit and uncertainty; collector SKU and stock/installation dates, served duty, capture return, separate receiver, measured pollutant concentration, compatible gas volume and sampling interval, duct return or actual environmental outlet"
       collection_method: "Match materials to receipt or treatment evidence. For direct releases use attributable site records identifying substance, mass and actual environmental outlet."
       unit: "kg as recorded, with original monitoring units retained"
       frequency: "Each transfer and observation interval"
@@ -405,6 +459,18 @@ dataset_production:
       output: "Cohort numerators and reconciled source totals"
       source_ids:
         - jrc-ilcd-2010
+    - id: c_mist_fates
+      applies_to: "mist_filter_synteq_xp; discarded_synteq_xp; collected_mineral_oil_liquid; mineral_oil_mist_air"
+      rule: "Reconcile actual installed filter article net mass against stock and unused return. Allocate durable and shared filter use against documented total service-period duty. Keep reinstalled reusable filter and recirculated coolant as internal stocks. Reconcile weighed spent filter and collected liquid with receiving fates. For actual ambient oil aerosol use compatible measured kg, or multiply matching mass concentration by gas volume over the same representative period and convert units. Do not infer release from purchase, captured mass or indoor exposure monitoring. Distinguish upstream material and legitimate captured and ambient fates; normalize raw attributed masses once by N."
+      inputs:
+        - cp_site_inputs
+        - cp_fates
+        - c_attribution
+      output: "attributable source and fate kg"
+      source_ids:
+        - donal-wso-mist-filter
+        - nederman-oil-mist-recovery
+        - osha-metalworking-fluids-manual
     - id: c_normalize
       applies_to: "all foreground exchange rows"
       rule: "Divide each attributable numerator for the closed cohort by positive N once. Report one service item with independent physical quantities in their recorded units. Keep the source totals and time-linked stock ledger available for audit."
@@ -489,6 +555,18 @@ data_sources:
     type: "literature"
     reference: "HFW Industries, Power Generation Rebuild & Manufacturing, Manufacture New and FAQ. https://hfwindustries.com/industries/power-energy/"
     used_for: "Direct commercial evidence for manufacture of new turbine shafts with a separate customer-supplied material option."
+  - id: "donal-wso-mist-filter"
+    type: "literature"
+    reference: "[Donaldson WSO Oil Mist Collector Filter](https://www.donaldson.com/en/products/oil-mist-filters/wso-filters/)"
+    used_for: "Documents polyester and glass fiber mixed media for WSO as one possible tool mist-control article."
+  - id: "nederman-oil-mist-recovery"
+    type: "literature"
+    reference: "[Nederman FibreDrain Oil Mist Collection](https://www.nederman.com/en-us/industry-solutions/metalworking/fibredrain-oil-mist-collection)"
+    used_for: "Describes separate recovered fluid draining into storage or being returned to the machine, requiring actual destination evidence."
+  - id: "osha-metalworking-fluids-manual"
+    type: "official_guidance"
+    reference: "[OSHA Metalworking Fluids, Mist Collectors](https://www.osha.gov/metalworking-fluids/manual)"
+    used_for: "Separates capturing return ventilation from true environmental exhaust. Occupational sampling alone does not establish a mass release."
   - id: "baoding-steam-shaft-observation"
     type: "literature"
     reference: "Dezhou Daily, on-site report on Shandong Baoding Heavy Industry's steam-turbine main rotor shafts. https://m.dezhoudaily.com/dzjj/p/1698495.html"
@@ -507,7 +585,7 @@ data_sources:
     used_for: "Attributional boundary, primary foreground evidence, subdivision before allocation, data quality and release disclosure."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:50a734f6638fad5bdd9cb8418694e2904d0a148af1dd409da574d1ac6452b8d1"
+  source_sha256: "sha256:aacf3a44e0e0c90be1d99af9c247d25961ec3155cf33af38186b284b466e81a6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6604"
@@ -558,16 +636,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_17355"
+    - unit_id: "normative_19764"
       family: "allocation"
       span:
         start:
-          offset: 17355
-          line: 250
+          offset: 19764
+          line: 292
           column: 1
         end:
-          offset: 19044
-          line: 258
+          offset: 21453
+          line: 300
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | workshop_finishing | Subdivide by order, shaft and activity where the records allow it. Assign attributable setup, acceptance work, repeated attempts and pre-acceptance rework to their causal cohort. Retain the burden of terminal rejects attributable to a closed cohort with positive accepted output. Keep open work and a standalone zero-output failed order on separate records until their fate and attribution are resolved. | jrc-ilcd-2010 |\n| a_shared | pooled meters, supplies and outlets | Remove directly assigned or nested quantities from the applicable source total before sharing the residual. Use a measured causal physical driver for the same interval, such as recorded integrated electrical demand for shared electricity. Include all relevant users and reconcile standby, unmatched and unassigned quantities. A material unexplained remainder limits completeness. | jrc-ilcd-2010 |\n| a_material | retained title and residual fates | Record owner property and scrap destinations independently from fee records. Treat the accepted shaft handback as physical custody for allocation. In the wider study, link the owner forging and any treatment once and attach the service burden once to the matched shaft chain. Accept a separate useful co-output only where quality and destination records substantiate it. Apply the declared study allocation method to that evidenced co-output, with sensitivity where material. Avoid automatic allocation by invoice value, scrap receipts or custody mass and automatic recycling credits. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
       headings:
@@ -586,12 +664,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 17355
-              line: 250
+              offset: 19764
+              line: 292
               column: 1
             end:
-              offset: 17395
-              line: 250
+              offset: 19804
+              line: 292
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -606,16 +684,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26636"
+    - unit_id: "normative_30223"
       family: "validation"
       span:
         start:
-          offset: 26636
-          line: 289
+          offset: 30223
+          line: 332
           column: 1
         end:
-          offset: 28332
-          line: 298
+          offset: 31919
+          line: 341
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | commercial and physical boundary | Require one order with new dedicated conventional civil steam-turbine shaft, retained customer title, separate conversion charge, completed part and traceable first valid gate release. Treat unknown use, inseparable outside work, incomplete parts and unsupported acceptance as failing qualification for this scope. | unsd-cpc3-2025; unsd-isic4-2811; unsd-cpc3-steam-parts; bhel-rotor-job-2026; hfw-new-shafts |\n| v_count | rotor_shaft_service | Validate one declared item reference, one unique linked service row and positive unduplicated cohort count. Verify the same key across issue, conversion, acceptance and release. Deduplicate repeated sign-offs and account for attributable rework and rejects without counting a second service item. | bhel-rotor-job-2026; jrc-ilcd-2010 |\n| v_balance | measured custody, attribution and fate | Confirm finite, compatible measured quantities and common-period attribution. Reconcile net steel by exclusive fate, source meter totals and unmatched shares. Report completeness as unresolved for a material unexplained difference or missing material destination. Never infer a direct release from captured mass alone. | jrc-ilcd-2010 |\n| v_native | native identity and downstream interpretation | Require a verified count-based service flow, matching exchange identities and destination or provider conditions before declaring a complete linked dataset. Keep unverified rows explicit. Apply comparisons only to compatible stage, configuration, title, gate, allocation and coverage. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
       headings:
@@ -634,12 +712,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26636
-              line: 289
+              offset: 30223
+              line: 332
               column: 1
             end:
-              offset: 26658
-              line: 289
+              offset: 30245
+              line: 332
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -710,93 +788,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_17355"
+      unit_id: "normative_19764"
       source_span:
         start:
-          offset: 17468
-          line: 254
+          offset: 19877
+          line: 296
           column: 1
         end:
-          offset: 17923
-          line: 254
+          offset: 20332
+          line: 296
           column: 456
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_17355"
+      unit_id: "normative_19764"
       source_span:
         start:
-          offset: 17924
-          line: 255
+          offset: 20333
+          line: 297
           column: 1
         end:
-          offset: 18372
-          line: 255
+          offset: 20781
+          line: 297
           column: 449
     - pointer: "/allocation_rules/2"
       rule_id: "a_material"
       identity_kind: "explicit"
-      unit_id: "normative_17355"
+      unit_id: "normative_19764"
       source_span:
         start:
-          offset: 18373
-          line: 256
+          offset: 20782
+          line: 298
           column: 1
         end:
-          offset: 19042
-          line: 256
+          offset: 21451
+          line: 298
           column: 670
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_26636"
+      unit_id: "normative_30223"
       source_span:
         start:
-          offset: 26731
-          line: 293
+          offset: 30318
+          line: 336
           column: 1
         end:
-          offset: 27188
-          line: 293
+          offset: 30775
+          line: 336
           column: 458
     - pointer: "/validation_rules/1"
       rule_id: "v_count"
       identity_kind: "explicit"
-      unit_id: "normative_26636"
+      unit_id: "normative_30223"
       source_span:
         start:
-          offset: 27189
-          line: 294
+          offset: 30776
+          line: 337
           column: 1
         end:
-          offset: 27558
-          line: 294
+          offset: 31145
+          line: 337
           column: 370
     - pointer: "/validation_rules/2"
       rule_id: "v_balance"
       identity_kind: "explicit"
-      unit_id: "normative_26636"
+      unit_id: "normative_30223"
       source_span:
         start:
-          offset: 27559
-          line: 295
+          offset: 31146
+          line: 338
           column: 1
         end:
-          offset: 27950
-          line: 295
+          offset: 31537
+          line: 338
           column: 392
     - pointer: "/validation_rules/3"
       rule_id: "v_native"
       identity_kind: "explicit"
-      unit_id: "normative_26636"
+      unit_id: "normative_30223"
       source_span:
         start:
-          offset: 27951
-          line: 296
+          offset: 31538
+          line: 339
           column: 1
         end:
-          offset: 28330
-          line: 296
+          offset: 31917
+          line: 339
           column: 380
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -825,27 +903,27 @@ normative_context:
           column: 198
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_17355"
+      unit_id: "normative_19764"
       source_span:
         start:
-          offset: 17355
-          line: 250
+          offset: 19764
+          line: 292
           column: 1
         end:
-          offset: 17395
-          line: 250
+          offset: 19804
+          line: 292
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26636"
+      unit_id: "normative_30223"
       source_span:
         start:
-          offset: 26636
-          line: 289
+          offset: 30223
+          line: 332
           column: 1
         end:
-          offset: 26658
-          line: 289
+          offset: 30245
+          line: 332
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -854,5 +932,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:50a734f6638fad5bdd9cb8418694e2904d0a148af1dd409da574d1ac6452b8d1"
-  generated_content_sha256: "sha256:80c2036c4a86c2813aa0704f6c0a80285044df8cc4286846c18632d1311ae947"
+    sha256: "sha256:aacf3a44e0e0c90be1d99af9c247d25961ec3155cf33af38186b284b466e81a6"
+  generated_content_sha256: "sha256:254a2704fa46f6ec1c3a2017f1c1426caab134295c1d14b891d43817bd6ce430"
