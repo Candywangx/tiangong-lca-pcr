@@ -43,6 +43,13 @@ system_boundary:
       source_ids:
         - epa-transfer-stations-2002
         - minnesota-transfer-rule-7035-2870
+    - rule_id: separate_station_engine_and_outlet_coverage
+      applies_to: "station duties, contractor coverage and outdoor outlets"
+      rule: "Assign each loader, yard vehicle or other combustion source to the operation it performs. Include only documented station duty in scope, including attributable start, working and idle periods. For each segment either use foreground direct releases plus upstream-only fuel supply, or use a compatible full-use station equipment dataset that already represents both. Carrier pickup, queueing without station duty, onward haul and their equipment burdens remain outside. Attribute any actual discharge or captured residue to its station operation and its documented exit or handoff."
+      source_ids:
+        - epa-transfer-stations-2002
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
 boundary_abstraction:
   declared_starting_condition: "The declared mixed municipal residual waste stream is presented by an inbound carrier to the fixed site's acceptance gate under the actual service order."
   starting_condition_role: "Facility-controlled gate receipt and eligibility checks are foreground. Physical waste enters the inventory when facility custody of the measured accepted portion starts. Waste generation and inbound pickup and route travel are external."
@@ -130,9 +137,9 @@ process_inventory:
           name: "Diesel fuel for on-site transfer equipment"
           flow_type: "product"
           property_unit: "Volume / L"
-          description: "Include the recorded diesel grade burned by facility-controlled handling and yard equipment when present. Attribute fuel from actual meters or stock reconciliation and separate the carrier fleet."
+          description: "Include the actual diesel grade used by documented station-controlled handling and yard equipment. Reconcile attributable burned fuel and documented unburned losses, retaining each actual fate. For a linked full-use equipment operation, exclude fuel supply or direct emissions already included by that dataset. Keep carrier and other duties outside this exchange."
           amount:
-            expression: "Attributed consumed litres divided by qualifying released kg"
+            expression: "Attributed upstream-only supplied litres divided by qualifying released kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -140,18 +147,21 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
+              collection_protocol_id: cp_station_engine_exhaust
               source_ids:
                 - epa-transfer-stations-2002
                 - olathe-transfer-contract-2020
+                - ipcc-mobile-combustion-2006
+                - epa-mobile-ghg
             ranges: []
         - row_id: cleaning_mains_water
-          role: "Mains water for station cleaning"
-          name: "Mains water supplied to station cleaning"
+          role: "Mains water for station cleaning and dust suppression"
+          name: "Mains water supplied to station cleaning or dust suppression"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Use this exchange only for documented mains supply. Identify distinct actual supplies separately and trace used water to the measured fate or report the gap."
+          description: "Use this exchange only for documented mains supply for station cleaning or dust suppression. Track each end use with actual meters or a justified causal split, with each quantity recorded once. Identify other actual water supplies separately, and trace used water to its recorded fate or report the gap. Internal recirculation adds no supply. When a cleaning or odor-control product is actually used, identify its commercial formulation and metered or issued attributable amount separately. Use the documented constituent basis for any actual release."
           amount:
-            expression: "Attributed metered cleaning water volume divided by qualifying released kg"
+            expression: "Attributed metered mains water volume divided by qualifying released kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -270,7 +280,7 @@ process_inventory:
           name: "Nonhazardous tipping-floor wash wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Use for the nonhazardous floor wash wastewater stream transferred to an authorized sewer or receiver by actual invoice, meter or manifest. Keep separately collected leachate and uncontaminated stormwater distinct."
+          description: "Use for the nonhazardous floor wash wastewater stream transferred to an authorized sewer or receiver by actual invoice, meter or manifest. Keep independently transferred leachate and clean stormwater distinct. When leachate and wash water are already mixed at transfer, use the combined transfer row for that volume."
           amount:
             expression: "Verified transferred floor wash wastewater volume divided by qualifying released kg"
             value_mode: "calculated_value"
@@ -288,7 +298,7 @@ process_inventory:
           name: "Nonhazardous leachate from mixed residual waste at the tipping floor"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Use only when a distinct nonhazardous drainage stream from the waste itself is collected and separately released to an authorized recipient. Keep the withdrawn mass trace in the wet-waste ledger and record the actual receiving pathway. Exclude liquids already counted in the floor wash wastewater exchange."
+          description: "Use only when a distinct nonhazardous drainage stream from the waste itself is collected and separately released to an authorized recipient. Keep the withdrawn mass trace in the wet-waste ledger and record the actual receiving pathway. Exclude liquids already counted in the floor wash wastewater or combined contact-water exchange."
           amount:
             expression: "Verified separately transferred leachate volume divided by qualifying released kg"
             value_mode: "calculated_value"
@@ -301,13 +311,92 @@ process_inventory:
               source_ids:
                 - minnesota-transfer-rule-7035-2870
             ranges: []
+        - row_id: combined_tipping_contact_water
+          role: "Mixed floor wash wastewater and leachate transferred for treatment"
+          name: "Combined nonhazardous tipping-floor wash wastewater and leachate sent for treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use when nonhazardous floor wash water and waste leachate are already commingled in the transferred stream. Record the actual sewer or authorized receiver and the net volume once, including tanker transfers. Do not also report the component volumes for the same transfer or use them as ambient releases."
+          amount:
+            expression: "Verified combined transferred m3 divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tipping_drainage
+              source_ids:
+                - minnesota-transfer-rule-7035-2870
+                - epa-transfer-stations-2002
+            ranges: []
+        - row_id: trapped_tipping_floor_solids
+          role: "Separately removed tipping-floor drainage solids"
+          name: "Nonhazardous solids removed from contact-water drainage"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for documented nonhazardous solids taken from a tipping-floor drain, trap or sump and separately transferred. Record wet net mass at removal to the recipient. Solids returned to the waste are tracked in stock until release. Exclude any mass accounted in separately released sweepings or manifested as part of the whole liquid transfer."
+          amount:
+            expression: "Verified separately transferred wet kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tipping_drainage
+              source_ids:
+                - minnesota-transfer-rule-7035-2870
+                - epa-transfer-stations-2002
+            ranges: []
+        - row_id: separate_drain_separator_oily_residue
+          role: "Separately removed drain separator oily residue"
+          name: "Nonhazardous oily residue from a tipping-floor contact-water separator"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only where an actual station contact-water separator produces nonhazardous oily residue and it leaves in a distinct documented consignment. Record the residue as received, including entrained water in that consignment. Keep mixed liquid manifests, returned material and separately removed solids disjoint, and document actual classification and management."
+          amount:
+            expression: "Verified separately transferred wet kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tipping_drainage
+              source_ids:
+                - epa-transfer-stations-2002
+            ranges: []
+        - row_id: captured_tipping_extraction_fines
+          role: "Separately transferred solids captured from tipping-floor extraction"
+          name: "Nonhazardous tipping-floor solids captured from extraction"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only where documented tipping-floor extraction captures solids and the nonhazardous residue actually leaves the site as a separate waste. Record net consignment mass and actual receiver. Keep retained material in stock and record blended consignments once under their actual waste identity."
+          amount:
+            expression: "Verified separately transferred net kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tipping_dust
+              source_ids:
+                - epa-transfer-stations-2002
+                - ea-waste-emissions-control
+            ranges: []
       elementary:
         - row_id: handling_fossil_co2
           role: "Fossil carbon dioxide from station equipment"
           name: "Fossil carbon dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report direct fossil carbon dioxide from in-scope diesel equipment where evidenced by measurement or a compatible fuel-grade carbon factor. Distinguish stage and prevent double counting with an equipment operation dataset."
+          description: "Report direct fossil carbon dioxide for documented station-controlled diesel duty from matched source measurement or a compatible factor and actual fuel burned. Verify the fossil carbon basis for the grade or blend and share the same carbon reconciliation with the biogenic row where applicable. Apply consistent foreground and full-use coverage."
           amount:
             expression: "Evidenced direct fossil carbon dioxide kg divided by qualifying released kg"
             value_mode: "calculated_value"
@@ -317,8 +406,194 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
+              collection_protocol_id: cp_station_engine_exhaust
               source_ids:
                 - epa-transfer-stations-2002
+                - ipcc-mobile-combustion-2006
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: handling_biogenic_co2
+          role: "Biogenic carbon dioxide from station equipment"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts."
+          amount:
+            expression: "Evidenced direct exhaust biogenic carbon dioxide kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_engine_exhaust
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: handling_ch4
+          role: "Methane from station equipment"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release."
+          amount:
+            expression: "Evidenced direct exhaust methane kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_engine_exhaust
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: handling_n2o
+          role: "Nitrous oxide from station equipment"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific N2O measurement or a matched factor and activity explicitly covering this engine and duty. MOVES nonroad results do not include N2O. Keep an uncovered amount unresolved."
+          amount:
+            expression: "Evidenced direct exhaust nitrous oxide kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_engine_exhaust
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: handling_co
+          role: "Carbon monoxide from station equipment"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate."
+          amount:
+            expression: "Evidenced direct exhaust carbon monoxide kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_engine_exhaust
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: handling_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from station equipment"
+          name: "Nitrogen oxides expressed as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage."
+          amount:
+            expression: "Evidenced direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_engine_exhaust
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: handling_so2
+          role: "Sulfur dioxide from station equipment"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released."
+          amount:
+            expression: "Evidenced direct exhaust sulfur dioxide kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_engine_exhaust
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: handling_pm25
+          role: "Exhaust particulate matter no larger than 2.5 micrometres from station equipment"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice."
+          amount:
+            expression: "Evidenced direct exhaust PM2.5 kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_engine_exhaust
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-nonroad-ci-exhaust
+            ranges: []
+        - row_id: tipping_floor_filterable_pm10
+          role: "Filterable PM10 from tipping-floor handling released to outdoor air"
+          name: "Filterable non-exhaust particulate matter no larger than 10 micrometres to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for evidenced outdoor release of non-exhaust filterable PM10 from indoor tipping, floor rehandling or release loading. Establish outdoor exits and actual controls. Keep point and fugitive sources separate, include only the station handling share, and exclude captured fines, floor sweepings and engine exhaust. A building or receptor concentration does not establish released mass. Resolve coverage of condensable and other size fractions separately when relevant. Verify the applicability of the test to wet or misted exhaust. EPA Method 201A does not apply to wet gas containing water droplets."
+          amount:
+            expression: "Verified outdoor filterable handling PM10 kg divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tipping_dust
+              source_ids:
+                - epa-transfer-stations-2002
+                - ea-waste-emissions-control
+                - epa-method-201a
+            ranges: []
+        - row_id: tipping_drain_tss_freshwater
+          role: "Total suspended solids discharged directly to freshwater"
+          name: "Total suspended solids to freshwater on the documented analytical basis"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only when site records confirm a service-attributable tipping-floor contact-water discharge to freshwater and total suspended solids are determined on a compatible nonfilterable residue basis at the final outfall. Use a representative sample paired to the actual discharge volume. Exclude sewer or tanker transfers and separately captured solids. Do not substitute total solids, dissolved solids or turbidity, or sum an overlapping suspended-solids measurement."
+          amount:
+            expression: "Verified suspended solids kg discharged directly to freshwater divided by qualifying released kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_tipping_drainage
+              source_ids:
+                - epa-transfer-stations-2002
+                - ea-waste-emissions-control
+                - epa-method-1602
             ranges: []
 allocation_rules:
   - rule_id: no_waste_coproduct
@@ -381,7 +656,7 @@ dataset_production:
       process_id: "residual_transfer"
       flow_role: "resources and causal allocation"
       record_type: "utility and fuel meters, invoices, stock, duty and asset records"
-      raw_fields: "meter or fuel-store ID; period; tariff region and fuel grade; beginning and ending stock, receipts, issues and returns; water source, metered quantity; loader and yard task, engine-on time and shares; occupancy area and duration; repairs and service life"
+      raw_fields: "meter or fuel-store ID; period; tariff region and fuel grade; beginning and ending stock, receipts, issues and returns; water source, metered quantity and cleaning or dust control task; actually used chemical product, formulation and issue and return quantity; loader and yard task, engine-on time and shares; occupancy area and duration; repairs and service life"
       collection_method: "Match readings and deliveries to the site and time of service. Reconcile fuel stocks and operator duty, isolate all non-cohort work and record shared-pool drivers and maintenance or asset scope."
       unit: "kWh, L, m3, h, m2"
       frequency: "each shift, meter period, delivery and relevant stock boundary"
@@ -401,6 +676,42 @@ dataset_production:
       site_scope: "indoor transfer operation, site environmental records and receiving evidence"
       aggregation_rule: "Total separate nonhazardous residual, liquid and species records by destination and period, keeping unrelated runoff separate. Keep unknown quantities explicit."
       quality_evidence: "linked incident and recipient logs, wastewater acceptance or authorized discharge evidence, monitoring or factor documentation"
+    - protocol_id: cp_station_engine_exhaust
+      process_id: "residual_transfer"
+      flow_role: "diesel supply, engine duty and exhaust"
+      record_type: "fuel receipts, stock and calibrated meters, duty logs, supplier fuel specification, emissions tests or model run"
+      raw_fields: "equipment ID, function and owner, station work orders and cohort, actual equipment and engine class, power, model year and controls, fuel grade and blend, sulfur where applicable, stores and engine meters, measured duty or load, start and idle, ambient conditions and control state, emission source and method or dataset coverage, measured or factor units"
+      collection_method: "Match logs and supporting source data to operated segments. Verify which onsite assets actually use diesel and whether the engine falls under nonroad or road source coverage. Separate other duties, carryover fuel, unused returns, noncombustion losses and shared operation. Reconcile allocations to the actual pool."
+      unit: "L, kg, h, kWh"
+      frequency: "per operation or duty interval and fuel stock boundary"
+      temporal_coverage: "complete fleet or equipment coverage for the selected cohort including carry-in and shared use"
+      site_scope: "station-controlled equipment and fuel supplies servicing the eligible tipping-floor route"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "meter calibration, stock and work reconciliation, split of activity by engine and mode, fuel specifications, versioned factor or tests, and dataset coverage where linked"
+    - protocol_id: cp_tipping_drainage
+      process_id: "residual_transfer"
+      flow_role: "contact-water transfers, captured residues and aqueous discharge"
+      record_type: "drainage map and control records, water and waste meters, tank stock ledger, consignments and outfall sampling"
+      raw_fields: "source, receiver or actual outfall and compartment, timing and cohort, mixing and routing, clean runoff segregation, tank levels, recirculation and transfer volumes, net residue mass and classification, method-defined species or analyte, sample type, concentration and detection status, matched discharge volume and controls"
+      collection_method: "Trace each portion from collection to hold, return, actual receiving transfer or direct outfall. Reconcile shared liquid systems with documented disjoint attributable quantities. Collect flow-proportional composite samples or representative event evidence for the discharge window as appropriate and preserve method, quantities and nontarget coverage."
+      unit: "m3, kg, mg/L"
+      frequency: "each waste handoff or stock boundary and representative discharge interval"
+      temporal_coverage: "capture and disposition over the selected cohort including carryover and matched discharge intervals"
+      site_scope: "tipping floor drainage, applicable site controls and actual receiving boundary"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "routing diagram and documented operation, independent receipt and sampling or flow trace, analytical QA, detection limits and uncertainty"
+    - protocol_id: cp_tipping_dust
+      process_id: "residual_transfer"
+      flow_role: "captured extraction residues and outdoor handling particulate release"
+      record_type: "waste consignments, source tests and validated fugitive assessment if applicable"
+      raw_fields: "dust generating task, cohort and timestamps, capture and discharge pathways, actual controls and door state, capture residue consignment and net weight, aerodynamic and filterable basis, source conditions and qualified releases, sample and gas flow reference conditions, method detection status, unrelated and exhaust-source coverage"
+      collection_method: "Identify physical outdoor exits and use source-specific measurement for channelled release or independently validated site-specific fugitive quantification. Test housing, capture and exhaust coverage. Retain capture evidence separately."
+      unit: "kg, mg/m3, m3, h"
+      frequency: "each separate handoff and representative emitting interval"
+      temporal_coverage: "complete relevant operating and control modes for the selected cohort"
+      site_scope: "indoor tipping and rehandling, subsequent release loading and documented outdoor exits"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "receipt or compatible test data with matched gas flow and operation, or site-specific fugitive validation, method uncertainty and disjoint source map"
   calculation_rules:
     - id: paired_net_mass
       applies_to: "station intake and output"
@@ -440,7 +751,7 @@ dataset_production:
         - minnesota-transfer-rule-7035-2870
     - id: attribute_station_resources
       applies_to: "inventory numerators"
-      rule: "Use intake, handling history and stock shares to assign directly observed burden and caused shares of each matched utility, equipment and incident interval to the released cohort, including traced work before the outbound period. Reconcile and carry forward the burden assigned to other open lots or service cohorts. Include zero-output work belonging to the declared service within the matching service or readiness pool. For a shared pool multiply its reconciled total by the cohort's compatible driver divided by the total driver, with direct quantities outside the pool. For fuel, reconcile receipts and net stock movement with use and separately evidenced losses."
+      rule: "Use intake, handling history and stock shares to assign directly observed burden and caused shares of each matched utility, equipment and incident interval to the released cohort, including traced work before the outbound period. Reconcile and carry forward the burden assigned to other open lots or service cohorts. Include zero-output work belonging to the declared service within the matching service or readiness pool. For a shared pool multiply its reconciled total by the cohort's compatible driver divided by the total driver, with direct quantities outside the pool. Use the separate station fuel supply and burn reconciliation for the fuel and engine pools."
       inputs:
         - "stock and release trace"
         - "submeter and fuel logs"
@@ -451,6 +762,62 @@ dataset_production:
       source_ids:
         - epa-transfer-stations-2002
         - olathe-transfer-contract-2020
+    - id: station_fuel_supply_and_burn
+      applies_to: "attributed station diesel and combustion activity"
+      rule: "For each documented fuel grade, reconcile beginning usable stock plus receipts and transfers in to closing stock, unused returns and transfers out, evidenced combustion and evidenced noncombustion losses. Use actual engine measurements or compatible operating evidence for fuel burned. Dispensed fuel can establish burn only if shown equivalent on that basis after excluding unused internal returns, drainage, bypass or recirculation and other losses. Attribute burn and losses separately to the selected station duty and cohort. Upstream-only supplied litres are attributable litres burned plus evidenced attributable unburned losses once. Record each loss and its recovered, transferred or environmental fate separately. Keep unsupported stock differences, other-cohort uses and unassigned fuel distinct."
+      inputs:
+        - "metered or reconciled fuel"
+        - stock
+        - "loss and return records"
+        - "engine and task tracking"
+        - "causal allocation and supplier dataset boundary"
+      output: "raw attributable litres of fuel supply, separately attributable actual burn or applicable activity by source and mode, and a separate unburned fate ledger"
+      source_ids:
+        - epa-transfer-stations-2002
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+    - id: station_engine_exhaust_mass
+      applies_to: "station engine exhaust species"
+      rule: "For compatible measured source mass, attribute matched operating segments directly. Otherwise multiply each fractional or disjoint segment's attributable activity by its matching species-factor. Fuel-based factors use actual burn. Time-based factors use recorded covered source hours and power-based factors use evidenced engine work, with equivalent load and modes. Qualify equipment and engine class, model year, fuel, controls, loaded operation, start and idle as applicable. Apply a tested mass rate only over the represented operating segment. Keep fossil and biogenic carbon fractions disjoint on the same carbon basis. Omit component coverage already provided by a linked full-use dataset. Preserve units and sum matched mass in kg by source and species or documented analytical aggregate. Report unknown values, below-detection status or unsupported attribution as gaps."
+      inputs:
+        - "source measurements or matched species factors"
+        - "actual covered activity and fuel basis"
+        - "controls and operator records"
+        - "applicable segment shares and linked dataset coverage"
+      output: "raw attributable kg per species or nonoverlapping analytical aggregate"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+        - epa-moves6-overview-2026
+        - epa-nonroad-ci-exhaust
+    - id: trace_contact_water_and_outfall
+      applies_to: "tipping-floor liquid and captured solid fates"
+      rule: "Reconcile separate and mixed flows against drains, tank carryover, internal returns and actual handoffs. Sum each net transfer volume once as separated wash water, separated leachate or combined drainage. Sum separately handed-off net wet solid and oily residue masses by their actual identities, leaving returned or undelivered stocks in the ledger. For each verified direct environmental outfall and representative interval, multiply the final discharge concentration by the matching discharged volume and the attributable fraction if shared. Convert mg/L multiplied by m3 to kg by dividing by 1,000. Use only a justified representative sampling basis to pair with interval volumes. Report direct releases per analytical identity and compartment. Separate captured contaminants, sewer or tanker deliveries and unknown drainage. If only a permit limit, intake quantity, unmatched sample or unresolved compartment is available, keep that outlet amount unresolved."
+      inputs:
+        - "actual routing"
+        - "matched outlet samples and volume"
+        - "confirmed compartment"
+        - "time and causal sharing record"
+        - "held stock and transfer receipts"
+      output: "raw attributable m3 by liquid transfer type and kg by captured waste or aqueous release identity"
+      source_ids:
+        - epa-transfer-stations-2002
+        - minnesota-transfer-rule-7035-2870
+        - ea-waste-emissions-control
+        - epa-method-1602
+    - id: tipping_handling_outdoor_pm_mass
+      applies_to: "filterable tipping-floor PM10 to outdoor air"
+      rule: "At an identified discharge point after any actual controls, use measured handling-only filterable PM10 mass or multiply representative source concentration by discharged gas volume on the same reference conditions. Convert mg to kg and sum source and duty intervals. Add only separately quantified validated fugitive mass on the same size and filterability basis and exclusive source coverage. Assign compatible attributable shares if common. Exclude dust held or captured and remove the verified engine exhaust share from any mixed result before applying the handling row. If the result cannot be separated or the discharge quantity or physical pathway is unsupported, preserve the gap. Retain separately transferred extracted solids as confirmed net waste handoffs."
+      inputs:
+        - "outdoor source maps"
+        - "site tests and gas volumes or validated fugitive mass"
+        - "task and control coverage"
+        - "filter basis and records for capture or other source separation"
+      output: "raw attributable kg of nonoverlapping filterable outdoor handling PM10 and separate captured waste kg"
+      source_ids:
+        - epa-transfer-stations-2002
+        - ea-waste-emissions-control
+        - epa-method-201a
     - id: normalize_transfer_exchanges
       applies_to: "all included exchanges"
       rule: "Divide each summed attributed cohort numerator by Q. The qualified physical waste output is Q divided by Q alongside the separate product exchange for one reference flow. Report any omitted or unknown exchange individually instead of substituting zero. Use kg for each separately evidenced elementary species and factor record, and disclose monitored but unquantified effects separately."
@@ -522,8 +889,8 @@ data_sources:
     used_for: "Classifies this route under nonhazardous waste transfer, separately from general collection, recyclable preparation and final disposal."
   - id: "epa-transfer-stations-2002"
     type: "handbook"
-    reference: "[US EPA, Waste Transfer Stations, A Manual for Decision-Making, EPA530-R-02-002, 2002, introduction and chapter 4, figure 4A](https://www.epa.gov/sites/default/files/2016-03/documents/r02002.pdf)"
-    used_for: "Supports distinct receiving, tipping-floor storage, reloading and onward movement, as well as facility resource and incident inventory scope."
+    reference: "[US EPA, Waste Transfer Stations, A Manual for Decision-Making, EPA530-R-02-002, 2002, introduction and Transfer Station Design and Operation, figure 4A and pp. 41–43](https://www.epa.gov/sites/default/files/2016-03/documents/r02002.pdf)"
+    used_for: "Describes noncompacting front-end-loader handling and reloading, potential dust and building filtration, and management of contact water, solids and separated oil. Use actual station records for presence, fate and amount."
   - id: "epa-collection-transfer-1995"
     type: "handbook"
     reference: "[US EPA, Decision Maker's Guide to Solid Waste Management, Volume II, chapter 4, pp. 4-16 to 4-18, 1995](https://archive.epa.gov/epawaste/nonhaz/municipal/web/pdf/chapter4.pdf)"
@@ -534,11 +901,39 @@ data_sources:
     used_for: "Documents paid operation, on-site loading and consolidation, scope distinct from hauling and disposal activities, and a bundled fee supported by outgoing transfer trailer scale tickets."
   - id: "minnesota-transfer-rule-7035-2870"
     type: "standard"
-    reference: "[Minnesota Rules 7035.2870, Solid Waste Transfer Facilities, subparts 2, 4 and 5](https://www.revisor.mn.gov/rules/7035.2870/)"
+    reference: "[Minnesota Rules 7035.2870, Solid Waste Transfer Facilities, subparts 2, 4 H(6)–(8) and 5 H, K and O](https://www.revisor.mn.gov/rules/7035.2870/)"
     used_for: "Jurisdiction-specific example of authorized receivers, containment and maintenance records, and separate waste-contact liquid management. Use the applicable authorization for the modeled site."
+  - id: "ipcc-mobile-combustion-2006"
+    type: "official_guidance"
+    reference: "[2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR."
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+  - id: "epa-moves6-overview-2026"
+    type: "method_factor"
+    reference: "[U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred."
+  - id: "epa-nonroad-ci-exhaust"
+    type: "method_factor"
+    reference: "[U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated."
+  - id: "ea-waste-emissions-control"
+    type: "official_guidance"
+    reference: "[Environment Agency, Emissions control at non-hazardous and inert waste facilities, §§6.2–6.5](https://www.gov.uk/guidance/non-hazardous-and-inert-waste-appropriate-measures-for-permitted-facilities/6-emissions-control)"
+    used_for: "Documents examples of waste-handling extraction, distinct point and fugitive releases, and separate contained contact drainage. Follow the actual site configuration and authorization."
+  - id: "epa-method-201a"
+    type: "method_factor"
+    reference: "[US EPA Method 201A, Determination of PM10 and PM2.5 Emissions from Stationary Sources, §§1–3](https://www.epa.gov/emc/method-201a-pm10-and-pm25-constant-sampling-rate-procedure)"
+    used_for: "Defines the filterable size basis and applicability to a suitable channelled source. It does not quantify a fugitive mass flow."
+  - id: "epa-method-1602"
+    type: "method_factor"
+    reference: "[US EPA, Methods for Chemical Analysis of Water and Wastes, Method 160.2, §§1–4 and 8](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30000Q10.TXT)"
+    used_for: "Defines nonfilterable residue determined gravimetrically and its concentration basis. Actual outfall, discharge volume and coverage are independent evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9036fd8edc4316179732148e13ebc31081752002523a101126f78c7e3acf267e"
+  source_sha256: "sha256:9d5ac83287290935ac02e9a59779a50e9c73e8ad8fdc80e3beb1c8b3daa14fc4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6678"
@@ -549,10 +944,10 @@ normative_context:
           line: 58
           column: 1
         end:
-          offset: 10532
-          line: 78
+          offset: 11302
+          line: 79
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The declared mixed municipal residual waste stream is presented by an inbound carrier to the fixed site's acceptance gate under the actual service order. |\n| starting_condition_role | Facility-controlled gate receipt and eligibility checks are foreground. Physical waste enters the inventory when facility custody of the measured accepted portion starts. Waste generation and inbound pickup and route travel are external. |\n| product_classification_scope | Paid operation of an indoor noncompacting tipping-floor transfer service for one nonhazardous mixed municipal residual waste stream. |\n| recursive_input_rule | Keep retained loads, temporary stock, rehandled or returned portions, and recovered spills under original movement and cohort IDs. A same-facility internal movement creates no extra waste receipt or service. |\n| upstream_dataset_requirement | Link compatible supplies by electricity geography and period, fuel grade, water source and any evidenced material or asset coverage. Link waste through its physical exchanges without attributing prior waste generation or pickup to the facility service. |\n| disclosure | Declare provider and site, eligible load and route, authorization, service boundary by activity, responsibility and custody, actual downstream outlets, recovery or exception disposition, and periods and quantities covered. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `include_facility_work` | facility inventory | Include attributable gate checks and scales, unloading assistance performed by the station, indoor temporary storage, rehandling, loading, station-controlled yard moves, outbound weighing and release. Include attributable lighting, ventilation, cleaning, maintenance and incident work. Carrier driving or stand-by is accounted by the carrier unless directly controlled and explicitly assigned to facility operations, with each duty assigned once. | `epa-transfer-stations-2002`; `olathe-transfer-contract-2020` |\n| `outbound_release_gate` | custody and denominator | Count a released portion only after verified outbound net weighing and authorized release: record the receiving carrier, destination, authority and transfer event. Where the same provider hauls the waste, use the signed or logged operational change from station control to haul dispatch. Confirm actual receipt or alternate end fate independently when available and reconcile rejected, returned or redirected loads to the original event. Exclude line haul and final treatment even under a bundled fee. | `unsd-cpc3-notes-2025`; `epa-collection-transfer-1995`; `olathe-transfer-contract-2020`; `minnesota-transfer-rule-7035-2870` |\n| `separate_nonqualifying_movements` | gate, stocks and exceptions | Keep refused loads that remain with the inbound carrier outside the physical intake. Track measured nonhazardous portions removed after acceptance, recorded holds and their disposition in the originating cohort. Keep attributable checks and corrective work. Preserve a rejected or returned shipment's history and count its final qualifying release at most once. | `epa-transfer-stations-2002`; `olathe-transfer-contract-2020` |\n| `record_residual_and_liquid_fates` | station by-products and releases | Track recoverable spills and retained floor residues, cleaning supply, waste-contact liquid, external transfers and actual receiving pathway. Internal returns remain in stock or in the reloaded waste once. Separate isolated clean runoff from contact water. A wastewater transfer, a measured direct release by constituent and compartment, and unverified fate require distinct records. Never balance using an assumed emission. | `epa-transfer-stations-2002`; `minnesota-transfer-rule-7035-2870` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The declared mixed municipal residual waste stream is presented by an inbound carrier to the fixed site's acceptance gate under the actual service order. |\n| starting_condition_role | Facility-controlled gate receipt and eligibility checks are foreground. Physical waste enters the inventory when facility custody of the measured accepted portion starts. Waste generation and inbound pickup and route travel are external. |\n| product_classification_scope | Paid operation of an indoor noncompacting tipping-floor transfer service for one nonhazardous mixed municipal residual waste stream. |\n| recursive_input_rule | Keep retained loads, temporary stock, rehandled or returned portions, and recovered spills under original movement and cohort IDs. A same-facility internal movement creates no extra waste receipt or service. |\n| upstream_dataset_requirement | Link compatible supplies by electricity geography and period, fuel grade, water source and any evidenced material or asset coverage. Link waste through its physical exchanges without attributing prior waste generation or pickup to the facility service. |\n| disclosure | Declare provider and site, eligible load and route, authorization, service boundary by activity, responsibility and custody, actual downstream outlets, recovery or exception disposition, and periods and quantities covered. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `include_facility_work` | facility inventory | Include attributable gate checks and scales, unloading assistance performed by the station, indoor temporary storage, rehandling, loading, station-controlled yard moves, outbound weighing and release. Include attributable lighting, ventilation, cleaning, maintenance and incident work. Carrier driving or stand-by is accounted by the carrier unless directly controlled and explicitly assigned to facility operations, with each duty assigned once. | `epa-transfer-stations-2002`; `olathe-transfer-contract-2020` |\n| `outbound_release_gate` | custody and denominator | Count a released portion only after verified outbound net weighing and authorized release: record the receiving carrier, destination, authority and transfer event. Where the same provider hauls the waste, use the signed or logged operational change from station control to haul dispatch. Confirm actual receipt or alternate end fate independently when available and reconcile rejected, returned or redirected loads to the original event. Exclude line haul and final treatment even under a bundled fee. | `unsd-cpc3-notes-2025`; `epa-collection-transfer-1995`; `olathe-transfer-contract-2020`; `minnesota-transfer-rule-7035-2870` |\n| `separate_nonqualifying_movements` | gate, stocks and exceptions | Keep refused loads that remain with the inbound carrier outside the physical intake. Track measured nonhazardous portions removed after acceptance, recorded holds and their disposition in the originating cohort. Keep attributable checks and corrective work. Preserve a rejected or returned shipment's history and count its final qualifying release at most once. | `epa-transfer-stations-2002`; `olathe-transfer-contract-2020` |\n| `record_residual_and_liquid_fates` | station by-products and releases | Track recoverable spills and retained floor residues, cleaning supply, waste-contact liquid, external transfers and actual receiving pathway. Internal returns remain in stock or in the reloaded waste once. Separate isolated clean runoff from contact water. A wastewater transfer, a measured direct release by constituent and compartment, and unverified fate require distinct records. Never balance using an assumed emission. | `epa-transfer-stations-2002`; `minnesota-transfer-rule-7035-2870` |\n| `separate_station_engine_and_outlet_coverage` | station duties, contractor coverage and outdoor outlets | Assign each loader, yard vehicle or other combustion source to the operation it performs. Include only documented station duty in scope, including attributable start, working and idle periods. For each segment either use foreground direct releases plus upstream-only fuel supply, or use a compatible full-use station equipment dataset that already represents both. Carrier pickup, queueing without station duty, onward haul and their equipment burdens remain outside. Attribute any actual discharge or captured residue to its station operation and its documented exit or handoff. | `epa-transfer-stations-2002`; `ipcc-mobile-combustion-2006`; `epa-mobile-ghg` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -589,16 +984,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19659"
+    - unit_id: "normative_33744"
       family: "allocation"
       span:
         start:
-          offset: 19659
-          line: 256
+          offset: 33744
+          line: 454
           column: 1
         end:
-          offset: 21603
-          line: 264
+          offset: 35688
+          line: 462
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `no_waste_coproduct` | service and physical waste | The service is the only reference product. Consolidated waste, separate floor sweepings and contact water crossing the gate retain their real waste identities and downstream routes. Custody, title, tipping fees and the landfill destination do not confer a saleable co-product or substitution credit. A separately contracted recovery route requires a separate inventory. | `unsd-cpc3-notes-2025`; `olathe-transfer-contract-2020` |\n| `separate_and_trace_resources` | dedicated and shared resources | Assign dedicated loads, submetered utilities, fuel and task-specific cleanup and maintenance directly. Subdivide shared pools by equipment, area, task and time. For measured but shared pools, allocate handling energy by comparable recorded duty or equipment time and storage-related space and ventilation by recorded occupied area-time when those drivers explain use. Document which activities and customers fall in each pool. Use a mass share only for a demonstrated common load-related pool with comparable route and handling intensity. Reconcile shares to the pool total and test sensitivity where the driver matters. | `epa-transfer-stations-2002`; `olathe-transfer-contract-2020` |\n| `exceptions_and_assets` | exception costs and capacity | Assign facility work on refused deliveries, hold, reloading and correctable return to the originating service or contract pool, including work with no qualifying output. Assign ongoing readiness needed for this service by the documented service-time or capacity demand if it cannot be traced directly. Disclose included equipment and building capital and upkeep and their supported use or lifetime attribution, or quantify or justify a study-specific exclusion. | `epa-transfer-stations-2002`; `minnesota-transfer-rule-7035-2870` |\n\n"
       headings:
@@ -617,12 +1012,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19659
-              line: 256
+              offset: 33744
+              line: 454
               column: 1
             end:
-              offset: 19699
-              line: 256
+              offset: 33784
+              line: 454
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -637,16 +1032,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33945"
+    - unit_id: "normative_57207"
       family: "validation"
       span:
         start:
-          offset: 33945
-          line: 297
+          offset: 57207
+          line: 502
           column: 1
         end:
-          offset: 35972
-          line: 306
+          offset: 59234
+          line: 511
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_transfer_scope` | applicability | Verify one stated nonhazardous residual stream, evidence of a paid fixed indoor noncompaction route and distinct start and end roles. Require defensible separation of hauling and disposal in a bundled service, and disallow reuse as a collection, distinct recyclables or treatment dataset. | `unsd-cpc3-notes-2025`; `epa-transfer-stations-2002`; `olathe-transfer-contract-2020` |\n| `verify_reference_release` | reference and measurement | Require one product output, a finite positive qualifying mass from compatible verified paired weights, downstream authorization and unique recorded handoff. Check corrections, partly accepted loads and terminal status. Missing traces, unresolved reversals, unknown tare or generic load conversions fail qualification for the affected portions. | `epa-collection-transfer-1995`; `olathe-transfer-contract-2020`; `minnesota-transfer-rule-7035-2870` |\n| `verify_open_stock_and_allocation` | cohort and quantities | Verify arrival, stocks, departures and attributable resource intervals through the cohort, and reconcile mass using actual evidence and uncertainty. Require opening and closing stock records, a trace for returns and rehandling, and conserved resource assignment. A material unexplained imbalance or inability to assign material shares or costs leaves the dataset incomplete. | `epa-transfer-stations-2002`; `minnesota-transfer-rule-7035-2870` |\n| `verify_inventory_and_fate` | exchange identity and downstream use | Require atomic native identity and compatible unit linkage before binding any dataset exchange. Retain custody and actual outlet evidence, indicate unknown final fate and report identified residuals, contact water and elementary releases separately. Explicitly report coverage gaps, in particular any omission affecting downstream or comparative use. | `epa-transfer-stations-2002`; `minnesota-transfer-rule-7035-2870` |\n\n"
       headings:
@@ -665,12 +1060,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33945
-              line: 297
+              offset: 57207
+              line: 502
               column: 1
             end:
-              offset: 33967
-              line: 297
+              offset: 57229
+              line: 502
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -738,96 +1133,109 @@ normative_context:
           offset: 10530
           line: 76
           column: 569
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "separate_station_engine_and_outlet_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_6678"
+      source_span:
+        start:
+          offset: 10531
+          line: 77
+          column: 1
+        end:
+          offset: 11300
+          line: 77
+          column: 770
     - pointer: "/allocation_rules/0"
       rule_id: "no_waste_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_19659"
+      unit_id: "normative_33744"
       source_span:
         start:
-          offset: 19772
-          line: 260
+          offset: 33857
+          line: 458
           column: 1
         end:
-          offset: 20255
-          line: 260
+          offset: 34340
+          line: 458
           column: 484
     - pointer: "/allocation_rules/1"
       rule_id: "separate_and_trace_resources"
       identity_kind: "explicit"
-      unit_id: "normative_19659"
+      unit_id: "normative_33744"
       source_span:
         start:
-          offset: 20256
-          line: 261
+          offset: 34341
+          line: 459
           column: 1
         end:
-          offset: 21010
-          line: 261
+          offset: 35095
+          line: 459
           column: 755
     - pointer: "/allocation_rules/2"
       rule_id: "exceptions_and_assets"
       identity_kind: "explicit"
-      unit_id: "normative_19659"
+      unit_id: "normative_33744"
       source_span:
         start:
-          offset: 21011
-          line: 262
+          offset: 35096
+          line: 460
           column: 1
         end:
-          offset: 21601
-          line: 262
+          offset: 35686
+          line: 460
           column: 591
     - pointer: "/validation_rules/0"
       rule_id: "verify_transfer_scope"
       identity_kind: "explicit"
-      unit_id: "normative_33945"
+      unit_id: "normative_57207"
       source_span:
         start:
-          offset: 34040
-          line: 301
+          offset: 57302
+          line: 506
           column: 1
         end:
-          offset: 34462
-          line: 301
+          offset: 57724
+          line: 506
           column: 423
     - pointer: "/validation_rules/1"
       rule_id: "verify_reference_release"
       identity_kind: "explicit"
-      unit_id: "normative_33945"
+      unit_id: "normative_57207"
       source_span:
         start:
-          offset: 34463
-          line: 302
+          offset: 57725
+          line: 507
           column: 1
         end:
-          offset: 34970
-          line: 302
+          offset: 58232
+          line: 507
           column: 508
     - pointer: "/validation_rules/2"
       rule_id: "verify_open_stock_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_33945"
+      unit_id: "normative_57207"
       source_span:
         start:
-          offset: 34971
-          line: 303
+          offset: 58233
+          line: 508
           column: 1
         end:
-          offset: 35478
-          line: 303
+          offset: 58740
+          line: 508
           column: 508
     - pointer: "/validation_rules/3"
       rule_id: "verify_inventory_and_fate"
       identity_kind: "explicit"
-      unit_id: "normative_33945"
+      unit_id: "normative_57207"
       source_span:
         start:
-          offset: 35479
-          line: 304
+          offset: 58741
+          line: 509
           column: 1
         end:
-          offset: 35970
-          line: 304
+          offset: 59232
+          line: 509
           column: 492
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -856,27 +1264,27 @@ normative_context:
           column: 240
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19659"
+      unit_id: "normative_33744"
       source_span:
         start:
-          offset: 19659
-          line: 256
+          offset: 33744
+          line: 454
           column: 1
         end:
-          offset: 19699
-          line: 256
+          offset: 33784
+          line: 454
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33945"
+      unit_id: "normative_57207"
       source_span:
         start:
-          offset: 33945
-          line: 297
+          offset: 57207
+          line: 502
           column: 1
         end:
-          offset: 33967
-          line: 297
+          offset: 57229
+          line: 502
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -885,5 +1293,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9036fd8edc4316179732148e13ebc31081752002523a101126f78c7e3acf267e"
-  generated_content_sha256: "sha256:32f24be879d11a8bbedf7ddc649c53c38c882ce3b16e31299829bd630fd2301b"
+    sha256: "sha256:9d5ac83287290935ac02e9a59779a50e9c73e8ad8fdc80e3beb1c8b3daa14fc4"
+  generated_content_sha256: "sha256:852f099ad91c950ce7fe6a94700d851bacb9597429b511054f12a136f72b511a"
