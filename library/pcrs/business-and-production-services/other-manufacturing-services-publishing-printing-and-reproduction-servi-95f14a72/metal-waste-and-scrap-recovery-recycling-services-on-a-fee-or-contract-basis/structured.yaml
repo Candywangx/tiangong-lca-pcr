@@ -154,7 +154,7 @@ process_inventory:
           name: "Polyester dust filter bag"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include if installed filter bags are polyester and their consumption is material. Track any other medium as a distinct exchange and keep the bag substrate separate from captured dust in residue accounting."
+          description: "Include if installed filter bags are polyester and their consumption is material. Track any other medium as a distinct exchange and record the masses and fates of bag substrate and captured dust separately under filter_substrate_fate."
           amount:
             expression: "Attributable consumed mass over the audited filter replacement interval divided by accepted net feed mass for that interval."
             value_mode: "calculated_value"
@@ -287,6 +287,27 @@ process_inventory:
                 - jrc-waste-treatment-2018
                 - eu-waste-treatment-bat-2018
             ranges: []
+        - row_id: spent_polyester_filter_bag
+          role: "Spent polyester dust-filter bag substrate"
+          name: "Spent polyester dust-filter bag substrate"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include when a verified polyester bag previously served this route's dry dust collector and is actually dispatched to waste treatment. Track reinstallation after cleaning, returns, storage and reusable components separately. Verify substrate mass independently of adhering dust and supports."
+          amount:
+            expression: "Divide the attributable net spent substrate dispatched, based on measured data for the matched service interval, by the cohort's accepted net feed mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: filter_substrate_fate
+              source_ids:
+                - cpe-metal-recycling-filter-media
+                - epa-fabric-filter-bag-cake
+                - eu-waste-treatment-bat-2018
+            ranges: []
         - row_id: offspec_ferrous
           role: "Post-process rejected scrap"
           name: "Off-spec shredded ferrous scrap for treatment"
@@ -394,6 +415,18 @@ dataset_production:
       site_scope: "The recovery line, its discharge points and fugitive releases, and the actual receiving compartment."
       aggregation_rule: "Combine nonoverlapping stack and fugitive estimates for the matched cohort. Record captured filter dust separately from what reaches the environment."
       quality_evidence: "Retain dated monitoring or estimation evidence and detection bounds. Disclose material gaps without setting them to zero."
+    - protocol_id: filter_substrate_fate
+      process_id: "contract_recovery"
+      flow_role: "Removed bag material, service interval and fate"
+      record_type: "Part specification, installation and replacement log, net-weight evidence and treatment receipt"
+      raw_fields: "collector and bag IDs, polyester identity, installation and removal, lines and cohorts served, disposition and dispatch status, gross and tare, dust and support mass, receiver and treatment"
+      collection_method: "Confirm part specification and use. Determine net substrate mass from safe weighing or traceable composition records, verify fate and document attribution for shared collectors."
+      unit: "kg"
+      frequency: "Each replacement, storage change and dispatch"
+      temporal_coverage: "Verified bag service interval and associated waste transfer"
+      site_scope: "Dry dust collector serving this route and corresponding waste gate"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Actual material and use records, substrate mass evidence, scale calibration and treatment receipt"
   calculation_rules:
     - id: completed_service_mass
       applies_to: "Service denominator"
@@ -427,6 +460,18 @@ dataset_production:
         - jrc-waste-treatment-2018
         - eu-waste-treatment-bat-2018
         - ec-environmental-footprint-2021
+    - id: net_spent_polyester_filter
+      applies_to: "spent_polyester_filter_bag"
+      rule: "Use measured net substrate mass or verified loaded gross mass less tare, dust and support mass. Attribute documented dispatches to cohorts over the service interval using a measured physical driver for shared collectors, then divide by matched accepted net feed mass under normalized_inventory. Treat bag substrate as operator-derived. Count adhering dust once. If the split cannot be substantiated, retain the actual mixed waste transfer and its fate and leave substrate mass unresolved."
+      inputs:
+        - filter_substrate_fate
+        - production_and_energy
+        - product_release_and_residue
+      output: "Attributable kg spent polyester filter substrate per 1 kg reference flow"
+      source_ids:
+        - eu-waste-treatment-bat-2018
+        - cpe-metal-recycling-filter-media
+        - epa-fabric-filter-bag-cake
   data_quality_requirements:
     - id: dq_custody
       applies_to: "Each cohort"
@@ -498,13 +543,21 @@ data_sources:
     type: "official_guidance"
     reference: "[Commission Implementing Decision (EU) 2018/1147, Annex BAT 8, 25 and 26](https://eur-lex.europa.eu/eli/dec_impl/2018/1147/oj/eng)"
     used_for: "Waste acceptance, emissions-to-air monitoring and controlled mechanical treatment."
+  - id: "cpe-metal-recycling-filter-media"
+    type: "literature"
+    reference: "[CPE Filter Systems, central dust collection for metal recycling, bag wear and As Built](https://cpef.com/multiple-ageing-collectors-replaced-by-one-central-system/)"
+    used_for: "Bag wear and alternative polyester or aramid media in mixed metal recovery. Verify actual route configuration and fate."
+  - id: "epa-fabric-filter-bag-cake"
+    type: "official_guidance"
+    reference: "[US EPA, Fabric Filter Bag Leak Detection Guidance, §2.1](https://www.epa.gov/sites/default/files/2021-01/documents/bagleakddetectionguidance.pdf#page=8)"
+    used_for: "Distinguishes fabric substrate from the dust collected on it."
   - id: "ec-environmental-footprint-2021"
     type: "method_factor"
     reference: "[Commission Recommendation (EU) 2021/2279, Annex I §§3.2.1, 4.4.8 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng)"
     used_for: "Functional unit, physical subdivision and separating a process inventory from separate study-level recycling accounting. No default circular-footprint factor or credit is supplied."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:04dccf26d7d034d661a07479019bc241f21e4558d674f3f6210b51fd86817c6c"
+  source_sha256: "sha256:15a78ffedb3c68870bf1bd54c8cbe5ee0e0785bd38918d1c615c7b78dca15c36"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6123"
@@ -555,16 +608,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18646"
+    - unit_id: "normative_19734"
       family: "allocation"
       span:
         start:
-          offset: 18646
-          line: 257
+          offset: 19734
+          line: 272
           column: 1
         end:
-          offset: 20246
-          line: 265
+          offset: 21334
+          line: 280
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| one_contract_function | Service and returned scrap | Apply this method to a single purchased transformation function, evidenced by customer ownership, one accepted grade and one contracted processing fee. Attribute the operation and its residue obligations to that service. Record the return of the ferrous material separately in the same customer's material account. When linking the material downstream, carry the same service inventory once. | unsd-cpc3-notes-2025, ec-environmental-footprint-2021 |\n| multioutput_limit | Shared equipment and additional functions | Subdivide independent lines or cohorts using measured inputs or physical drivers before attributing shared burdens. A second independently specified recovery service, separate marketable co-product or operator retention or sale of recovered material requires a separate multifunctionality decision. Hold an inseparable operation with any such additional output outside this PCR rather than inferring a product share from mass or fees. | ec-environmental-footprint-2021, jrc-waste-treatment-2018 |\n| no_credit | Accepted scrap and waste streams | Record actual material destinations. Do not subtract avoided primary steel, avoided landfill or electricity recovery, or use undocumented substitution, price or yield to credit the service. Apply any additional recycling accounting only in a separate study that states its method and reconciles the service and material inventories. | ec-environmental-footprint-2021 |\n\n"
       headings:
@@ -583,12 +636,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18646
-              line: 257
+              offset: 19734
+              line: 272
               column: 1
             end:
-              offset: 18686
-              line: 257
+              offset: 19774
+              line: 272
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -603,16 +656,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28258"
+    - unit_id: "normative_31016"
       family: "validation"
       span:
         start:
-          offset: 28258
-          line: 292
+          offset: 31016
+          line: 309
           column: 1
         end:
-          offset: 30134
-          line: 302
+          offset: 32892
+          line: 319
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | Eligibility | Reject cases missing the contract and customer title, in-scope feed evidence, documented direct-use failure or actual transformation and magnetic separation. | unsd-cpc3-notes-2025, jrc-waste-treatment-2018 |\n| validate_gate | Accepted output and residue routing | Require a traced dated grade specification, evidence of inlet and finished condition, receiver acceptance and separate destinations for residues. Treat an unverified or wholly failed grade as incomplete service evidence. | unsd-cpc3-notes-2025, eu-iron-steel-scrap-2011, eu-waste-treatment-bat-2018 |\n| validate_quantity | Reference and matched mass balance | Require one 1 kg service output and separately accounted physical exchanges. Verify positive matched denominator, consistent opening and closing stock, unique loads, and reconciliation within the documented tolerance based on uncertainty. Flag unexplained gaps or aggregation across mismatched meter, stock, weight or release windows. | jrc-waste-treatment-2018, ec-environmental-footprint-2021 |\n| validate_burdens | Attribution and direct releases | Require metered or justified physical attribution of operator inputs and auditable air and residue routing. Check whether downstream use duplicates service burdens or includes unsubstantiated credits. | jrc-waste-treatment-2018, eu-waste-treatment-bat-2018, ec-environmental-footprint-2021 |\n| validate_multifunction | Scope of return and other outputs | Require evidence of one contracted processing function, the ferrous return in the customer's material chain and no separately marketable inseparable co-product. Escalate separately specified services or commercially retained outputs for independent review. | ec-environmental-footprint-2021, unsd-cpc3-notes-2025 |\n\n"
       headings:
@@ -631,12 +684,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28258
-              line: 292
+              offset: 31016
+              line: 309
               column: 1
             end:
-              offset: 28280
-              line: 292
+              offset: 31038
+              line: 309
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -720,106 +773,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "one_contract_function"
       identity_kind: "explicit"
-      unit_id: "normative_18646"
+      unit_id: "normative_19734"
       source_span:
         start:
-          offset: 18759
-          line: 261
+          offset: 19847
+          line: 276
           column: 1
         end:
-          offset: 19263
-          line: 261
+          offset: 20351
+          line: 276
           column: 505
     - pointer: "/allocation_rules/1"
       rule_id: "multioutput_limit"
       identity_kind: "explicit"
-      unit_id: "normative_18646"
+      unit_id: "normative_19734"
       source_span:
         start:
-          offset: 19264
-          line: 262
+          offset: 20352
+          line: 277
           column: 1
         end:
-          offset: 19826
-          line: 262
+          offset: 20914
+          line: 277
           column: 563
     - pointer: "/allocation_rules/2"
       rule_id: "no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_18646"
+      unit_id: "normative_19734"
       source_span:
         start:
-          offset: 19827
-          line: 263
+          offset: 20915
+          line: 278
           column: 1
         end:
-          offset: 20244
-          line: 263
+          offset: 21332
+          line: 278
           column: 418
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_28258"
+      unit_id: "normative_31016"
       source_span:
         start:
-          offset: 28353
-          line: 296
+          offset: 31111
+          line: 313
           column: 1
         end:
-          offset: 28594
-          line: 296
+          offset: 31352
+          line: 313
           column: 242
     - pointer: "/validation_rules/1"
       rule_id: "validate_gate"
       identity_kind: "explicit"
-      unit_id: "normative_28258"
+      unit_id: "normative_31016"
       source_span:
         start:
-          offset: 28595
-          line: 297
+          offset: 31353
+          line: 314
           column: 1
         end:
-          offset: 28951
-          line: 297
+          offset: 31709
+          line: 314
           column: 357
     - pointer: "/validation_rules/2"
       rule_id: "validate_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_28258"
+      unit_id: "normative_31016"
       source_span:
         start:
-          offset: 28952
-          line: 298
+          offset: 31710
+          line: 315
           column: 1
         end:
-          offset: 29407
-          line: 298
+          offset: 32165
+          line: 315
           column: 456
     - pointer: "/validation_rules/3"
       rule_id: "validate_burdens"
       identity_kind: "explicit"
-      unit_id: "normative_28258"
+      unit_id: "normative_31016"
       source_span:
         start:
-          offset: 29408
-          line: 299
+          offset: 32166
+          line: 316
           column: 1
         end:
-          offset: 29754
-          line: 299
+          offset: 32512
+          line: 316
           column: 347
     - pointer: "/validation_rules/4"
       rule_id: "validate_multifunction"
       identity_kind: "explicit"
-      unit_id: "normative_28258"
+      unit_id: "normative_31016"
       source_span:
         start:
-          offset: 29755
-          line: 300
+          offset: 32513
+          line: 317
           column: 1
         end:
-          offset: 30132
-          line: 300
+          offset: 32890
+          line: 317
           column: 378
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -848,27 +901,27 @@ normative_context:
           column: 252
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18646"
+      unit_id: "normative_19734"
       source_span:
         start:
-          offset: 18646
-          line: 257
+          offset: 19734
+          line: 272
           column: 1
         end:
-          offset: 18686
-          line: 257
+          offset: 19774
+          line: 272
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28258"
+      unit_id: "normative_31016"
       source_span:
         start:
-          offset: 28258
-          line: 292
+          offset: 31016
+          line: 309
           column: 1
         end:
-          offset: 28280
-          line: 292
+          offset: 31038
+          line: 309
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -877,5 +930,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:04dccf26d7d034d661a07479019bc241f21e4558d674f3f6210b51fd86817c6c"
-  generated_content_sha256: "sha256:f8deaf5959fea48409930ac66fbe62e8b97e5c9531ca5113993749d66b5affc4"
+    sha256: "sha256:15a78ffedb3c68870bf1bd54c8cbe5ee0e0785bd38918d1c615c7b78dca15c36"
+  generated_content_sha256: "sha256:0949a34916d6a7ecfaadf9ad2d966e3ccc8b4b0fb5fd8ca030d0ceed8050f815"
