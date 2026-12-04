@@ -175,6 +175,20 @@ This is the designated floor nozzle supplied with the appliance.
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `philips-performer-specification`
 
+###### Owner-issued washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67 (`owner_washable_exhaust_filter`)
+
+Use only for the separately received, BOM-matched original washable HEPA 13 exhaust-filter assembly installed or consumed during eligible first factory assembly. The actual grade and compatibility must be backed by the build record. A filter already included in the owner body is accounted in its BOM without a second input. A separately marketed spare is outside the service.
+
+- Selected flow: Owner-issued washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67
+- Flow property / unit: Mass / kg
+- Amount rule: Verified kg of filter assemblies actually issued and consumed within the closed cohort divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `philips-performer-specification`
+
 ###### Customer-owned vacuum cleaner dust bag (`owner_dust_bag`)
 
 This flow applies to the installed original bag of an eligible bagged model.
@@ -297,6 +311,20 @@ This is a documented outward return of customer property in reusable condition.
 
 ##### Waste flows
 
+###### Discarded washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67 (`rejected_washable_exhaust_filter`)
+
+Count only a separately taken-out filter identified to the actual eligible assembly and independently accepted into waste. A filter left inside a discarded complete vacuum remains in the whole-appliance waste exchange.
+
+- Selected flow: Discarded washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67
+- Flow property / unit: Mass / kg
+- Amount rule: Confirmed net kg of the independently transferred filter waste divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `philips-performer-specification`
+
 ###### Rejected complete canister vacuum cleaner sent to waste treatment (`rejected_appliance_waste`)
 
 A pre-acceptance reject belongs here after an actual waste handoff.
@@ -343,7 +371,7 @@ Use a separate row for actually discarded corrugated cartons.
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_order_gate | vacuum_factory_assembly | Eligibility and first accepted service | Service order, title records, release and physical transfer | site; cohort; order; principal lot IDs; title at receipt, WIP and release; fee document reference; configuration; unit ID; inspection disposition; authorized acceptance and handback event; date; recipient | Join independent order and fee records to lot custody, production history, signed acceptance or equivalent authorization, and physical handback proof by traceable IDs | item | Every order, candidate appliance and event | Verified intake through first qualifying handback or documented final disposition | Declared factory and eligible model revision | Count only first eligible accepted handbacks as N. Keep reworked, held, rejected and repeat records in the cohort reconciliation | Redacted traceable title, fee, quality release, recipient and receipt records with versioned acceptance specification |
-| cp_custody_stock | vacuum_factory_assembly | Owner kit, provider issues, appliance handback and material returns | Inventory ledger, goods receipt, calibrated weighing and lot mass records | order; stock item; lot; owner; unit or lot ID; opening stock; receipt; issue; return; final disposition; closing stock; net mass; tare or item mass basis; accessory scope | Reconcile transaction histories to physical stock and calibrated net weights or verified lot-specific weights. Join consumption and replacements to unit, order and final disposition | kg | Each stock movement or documented weighable lot, plus opening and closing stock checks | Same cohort and attributed opening and closing stocks | Receiving, line stock, rework, quarantine and release gate at the declared site | Aggregate by item identity and ownership. Remove internal returns and count crossings once. Resolve recorded open stock before assigning to completed units | Calibrated scale or weight records, cut-off stock reconciliation, item lineage and stock discrepancy explanation |
+| cp_custody_stock | vacuum_factory_assembly | Owner kit, provider issues, appliance handback and material returns | Inventory ledger, goods receipt, calibrated weighing and lot mass records | order; stock item; lot; owner; unit or lot ID; opening stock; receipt; issue; return; final disposition; closing stock; net mass; tare or item mass basis; accessory scope; filter part number and maker data, BOM revision, separate issue or preassembly, actual installed, net mass or count and matched unit weight, retentions and unused returns or separately received waste | Reconcile transaction histories to physical stock and calibrated net weights or verified lot-specific weights. Join consumption and replacements to unit, order and final disposition | kg | Each stock movement or documented weighable lot, plus opening and closing stock checks | Same cohort and attributed opening and closing stocks | Receiving, line stock, rework, quarantine and release gate at the declared site | Aggregate by item identity and ownership. Remove internal returns and count crossings once. Resolve recorded open stock before assigning to completed units | Calibrated scale or weight records, cut-off stock reconciliation, item lineage and stock discrepancy explanation |
 | cp_factory_energy | vacuum_factory_assembly | Attributable active factory electricity | Meter extracts and equipment occupation records | meter and feeder; period; start and end readings; unit; operations; model and order; measured load; runtime or occupancy; standby; meter gaps; pool shares | Join dedicated meter or submeter readings with order timestamps and equipment logs. For mixed windows, retain measured pool and measured physical allocation drivers | kWh | By job or metering interval and shift reconciliation | Matched intake, manufacture, testing, rework and release windows | Factory equipment, test benches and relevant shared site services within the disclosed perimeter | Sum dedicated readings and justified shared pool shares attributable to the closed cohort. Reconcile all shared loads and divide attributed kWh by N | Meter register and calibration or plausibility check, intervals, weights, coverage, idle treatment and sum of allocated shares |
 | cp_material_fates | vacuum_factory_assembly | Pre-acceptance rejects, packaging and residuals | Stock and quality disposition plus treatment and recovery records | unit or lot ID; material and condition; owning party; net mass; returned, reused, held or removed status; receiver; collection date and treatment evidence | Join rejection and return records to the weighed outbound material and treatment receipt. Retain open stock or unknown treatment until it is resolved | kg | Each return, reject disposition, waste shipment or count close | Same cohort with treatment lag and open stock disclosed | Factory gate and identifiable downstream receivers | Separate actual owner returns and internal reuse from documented waste shipments. Assign each physical quantity once and normalize attributable flows by N | Verified stock entries, handback or disposal record, manifests or receiver confirmation and treatment linkage |
 
@@ -353,6 +381,7 @@ Use a separate row for actually discarded corrugated cartons.
 | --- | --- | --- | --- | --- | --- |
 | derive_service_count | vacuum_assembly_service | N equals the count of distinct eligible unit IDs with evidence of first accepted factory handback. Retain the complete cohort with attributable rejected attempts. Report no per-service amounts when N is zero. | `cp_order_gate` | Completed assembly services and matched denominator | `unsd-cpc3-notes-2025`, `biazet-assembly-service` |
 | reconcile_physical_flows | Custody inventory | For each individual stock balance, opening stock plus receipts equals closing stock plus net issues, outward returns and recorded losses. Deduct unused internal returns from gross issues. For the whole-gate material balance, reconcile opening material stock and WIP plus physical receipts with closing material stock and WIP plus actual outward mass. Include appliances, packaging, owner returns, treatment shipments and other documented outward mass when applicable. Eliminate internal recirculation and reissue from the whole-gate balance. For an eligible physical exchange use its reconciled cohort amount divided by N. | `cp_custody_stock`, `cp_material_fates`, N | Reconciled observed exchange amounts per service | `eu-ilcd-general-lca` |
+| reconcile_exhaust_filter | owner_washable_exhaust_filter; rejected_washable_exhaust_filter | For the verified separately issued washable exhaust filter, reconcile inventory change and new issues to fitted quantities, distinct serviceable returns and evidenced rejects by part and revision. Measure net filter mass directly or multiply verified item count by net mass per item of the same lot. Use the actual receiver and remove no estimated amount from a mixed whole-appliance reject. Normalize the two eligible filter exchanges once against the same first accepted count. | cp_custody_stock; cp_material_fates; derive_service_count | kg per first accepted complete unit | `philips-performer-specification` |
 | attribute_and_normalize_energy | factory_electricity | Sum dedicated attributable energy and each measured shared pool multiplied by the cohort's justified driver share. Driver share equals the measured eligible driver divided by the measured driver total for every benefiting job or activity in the window. Divide cohort energy by N, with MJ conversion only if required. | `cp_factory_energy`, N | Attributed factory electricity per service | `eu-ilcd-general-lca` |
 | assign_observed_dispositions | Custody returns and waste outputs | Sum the net mass of each actual, atomically identified outbound transfer or waste stream using its final disposition. Use the linked outbound mass divided by N. Retain held and internally recovered material in the stock reconciliation until an actual external crossing. | `cp_custody_stock`, `cp_material_fates`, N | Recorded outgoing physical masses per service by fate | `eu-ilcd-general-lca` |
 
