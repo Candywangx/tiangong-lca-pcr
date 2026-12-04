@@ -122,7 +122,7 @@ Include line drives, infeed and grading equipment, collector fans and attributab
 
 ###### Hydraulic oil for stationary equipment (`stationary_hydraulic_oil`)
 
-Where used, measure billed stock adjusted to actual issue and return for stationary equipment. Retain a product-specific measured density and temperature if converting a recorded liquid volume to mass.
+Where used, use planer_hydraulic_stock_fate to distinguish fresh stores, retained charge, net additions, returns and waste fates. Retain a product-specific measured density and temperature if converting a recorded liquid volume to mass.
 
 - Selected flow: Hydraulic oil
 - Flow property / unit: Mass / kg
@@ -266,6 +266,21 @@ Record weighed test pieces and end offcuts sent to waste treatment by lot and de
 - Evidence kind: Method formula (`method_formula`)
 - Sources: corrim-pnw-lumber-2020
 
+###### Used stationary planer hydraulic oil sent for treatment (`used_stationary_hydraulic_oil`)
+
+Use only for actual used hydraulic oil drained or demonstrably collected from covered stationary circuits and separately dispatched for treatment or recovery. Record in-machine retention, continued reuse, returns and separately managed mixtures by actual fate.
+
+- Selected flow: Used stationary equipment hydraulic oil sent for treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net used fluid dispatched by positive first-accepted net solid-wood volume of the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m3 reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_planer_hydraulic_fate`
+- Sources: `corrim-pnw-lumber-2020`; `epa-used-industrial-hydraulic-oil`
+
 ##### Elementary flows
 
 ###### Wood dust released to outdoor air (`wood_dust_to_air`)
@@ -302,6 +317,7 @@ These standalone ledgers support site data collection, physical reconciliation a
 | cp_release | planing | acceptance and volume | finished board inspection and release ledger | Lot, board or homogeneous stratum, actual dimension readings, accepted piece count, faced surfaces, defects and acceptance disposition, first release timestamp, acceptance limits, sampling, moisture, net mass and tare | Measure actual finished dimensions with calibrated instruments; record sampling frame and tests. Link release, reinspection, rejection and dispatch without duplicating the first acceptance. | m; m3; kg; % | Each release and contract sampling event | All positively released stock for the study cohort | Planer line inspection and release gate | Sum measured conforming board volumes for Q; retain finished mass and moisture for reconciliation | Instrument ID and calibration, sizing and moisture method, tolerances, raw dimensions and counts, first-release proof |
 | cp_operations | planing | energy and purchased inputs | metering and issue ledger | Equipment, line, run, timestamps, load/idle states, electrical readings, relevant branch airflows and pressure conditions, stock issues and returns, supplier inputs, revenue-grade supply total | Integrate synchronized meter intervals and stocks; record equipment-specific load tests where needed for attribution. Check against supply and purchase records. | kWh; h; m3/h; kg | Each run, metered interval or input issue | Setup, runs, rework and idle intervals associated with matched orders including WIP carry-in | Planer, extraction system and in-bound auxiliaries; shared meters with all users identified | Attribute raw quantities to the matched release cohort; identify dedicated and shared load and reconcile to supply | Meter schematic, coverage, calibration, inventory/audit trail and shared-load residual |
 | cp_residues | planing | wood balance, residues and air discharge | residue and emissions ledger | Source, materials, owner, container and lot IDs, net weights, moisture, retained and exiting stocks, date, disposition and recipient; discharge location, particle definition, concentration or estimate basis, air volume and operating time | Weigh at collection and handoff with tare and stock reconciliation. Match direct air measurements or source calculations to operating and extraction states; track captured and released quantities. | kg; %; mg/m3; m3; h | Each movement and period close; representative emissions intervals by operating state | Whole matched cohort including stock changes | Planer and dust system to external air, custody or treatment handoff | Sum attributable net quantities by material and actual fate; match discharge intervals without reusing captured dust | Weigh evidence, custody/treatment receipts, monitored coverage and uncertainty, balance residual |
+| cp_planer_hydraulic_fate | planing | Stationary hydraulic circuit charge and fluid fate | Equipment and service records, fluid specification, stores, weighing and receiving receipts | circuit, oil grade and batch, volume temperature and density, opening and closing supply and circuit charge, additions, returns, reuse, drains, collected losses, net mass, receiver and fate, jobs and allocation driver | Reconcile stores and circuit charge on a consistent basis. Verify each fate, conversion, period carryover and any residual. | kg with original volume, temperature and density | Each top-up, service, actual transfer and stock close | Equipment service interval matched to accepted cohort | Fixed hydraulic equipment used in this planing route and actual waste interface | per 1 m3 reference flow | Verified fluid and circuit, measurement basis and receiving evidence |
 
 ### Calculation Rules
 
@@ -311,6 +327,7 @@ These standalone ledgers support site data collection, physical reconciliation a
 | dry_wood_balance | physical wood transfers and residues | Reconcile opening stock plus receipts against closing stock plus accepted wood, unused and off-grade returns, recovered outputs, wastes and separately quantified wood loss. Convert each mass to oven-dry equivalent on its own supported moisture basis and maintain raw values. Attribute prepared wood and associated burdens of opening/closing WIP once; exclude any internal recirculation. Treat moisture change separately from missing dry wood. Investigate the dry-wood residual against justified site measurement uncertainty and disclose unresolved differences. | cp_custody; cp_release; cp_residues | Dry-mass balance, accounted yield and residual in kg | usda-fpl-wood-moisture-2021; corrim-pnw-lumber-2020 |
 | attribute_utilities | grid_electricity and measured operating inputs | Sum dedicated use and the documented share of unmetered asset totals for matched operating and idle intervals. If allocating a shared meter interval, sum compatible measured demand indicators for all served users and apply the cohort's fraction only to that measured total. Resolve zero-demand intervals by causal tracing or documented common overhead so no energy disappears. Reconcile demand and total consumption. | cp_custody; cp_operations | Attributable original-unit totals and reconciliation | corrim-pnw-lumber-2020 |
 | normalize_once | all inventory rows | After stock and meter reconciliation, divide each attributable numerator A_i by Q exactly once. Keep numerator, Q, units, coverage and uncertainty. Accepted board volume transfer is numerically 1 m3 per reference flow at the same gate. The service reference is still one distinct exchange. | cp_custody; cp_release; cp_operations; cp_residues | Inventory amount per 1 m3 reference flow | |
+| planer_hydraulic_stock_fate | stationary_hydraulic_oil; used_stationary_hydraulic_oil | Reconcile fresh stocks separately from circuit opening and closing charge, actual net additions, recovery and reuse, returns and drains. Record documented captured leaks or other fates and unresolved residuals. Convert liquid volume using density for the actual product and temperature. Carry retained fluid and assigned burden across periods, and use an evidenced physical driver for shared service. Record verified actual used oil transfer once and keep mixed waste separately. Do not infer environmental releases from additions or a balance residual. Normalize by positive accepted net solid-wood volume for the same cohort. | cp_planer_hydraulic_fate; cp_operations; cp_residues; cp_release | Attributable net fluid supply and waste kg by fate | corrim-pnw-lumber-2020; epa-used-industrial-hydraulic-oil |
 
 ### Data Quality Requirements
 
@@ -348,5 +365,6 @@ These standalone ledgers support site data collection, physical reconciliation a
 | --- | --- | --- | --- |
 | unsd-cpc3-2025 | official_guidance | [UNSD, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 473 and 477; [wood manufacturing services subclass](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88311) | Division 88 fee and ownership basis, applicable wood service subclass, and separate veneer, panel and carpentry service subclasses. |
 | unsd-isic4-wood-planing | official_guidance | [UNSD, ISIC Rev. 4, Sawmilling and planing of wood](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/1610), explanatory note | Planing as a wood manufacturing activity and distinction from panel manufacture. The activity class also includes drying; the applicable service scope follows the CPC and the declared gate. |
+| epa-used-industrial-hydraulic-oil | official_guidance | [US EPA, what is used oil, reference table](https://www.epa.gov/hw/reference-table-question-what-used-oil) | Managed used industrial hydraulic fluid example. Verify actual site classification and receiver. |
 | corrim-pnw-lumber-2020 | literature | [Milota, revised by Puettmann, CORRIM/AWC, Life cycle assessment for the production of Pacific Northwest softwood lumber, March 2020](https://corrim.org/wp-content/uploads/2020/06/CORRIM-AWC-PNW-Lumber.pdf), § 5.3.7, planing inventory on p. 36 (Table 10 in the list of tables; Table 11 on the page) | Separating the planing stage, first-quality route operations, actual dimensions, wood balance and moisture conventions, extraction and residue categories. The reported integrated mill quantities and wider packaging/dispatch gate are contextual. |
 | usda-fpl-wood-moisture-2021 | handbook | [Bergman, USDA Forest Products Laboratory, Wood Handbook, FPL-GTR-282, chapter 13](https://research.fs.usda.gov/treesearch/62261), 2021, Determination of Moisture Content | Interpreting dry and wet moisture bases, oven-dry measurement, and electrical meter species and temperature corrections. |
