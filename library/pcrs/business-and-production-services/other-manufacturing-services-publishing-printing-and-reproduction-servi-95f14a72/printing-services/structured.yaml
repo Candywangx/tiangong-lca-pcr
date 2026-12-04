@@ -37,6 +37,15 @@ system_boundary:
       source_ids:
         - epa-offset-1996
         - ec-pef-2021
+    - rule_id: setoff_powder_scope
+      applies_to: "foreground_system_boundary"
+      rule: "Include actually used anti-set-off spray powder for the in-scope sheet pile and attributable setup, repeats and cleanup. Identify the supplied grade and lot. Separate material remaining on accepted sheets or spoilage, internal capture and deposits, discard transfers and actual releases to environmental air. Evidence of no powder use makes these powder exchanges inapplicable. Missing issue or fate evidence leaves coverage incomplete."
+      source_ids:
+        - epa-offset-powder-1973
+        - kb-sheetfed-consumables
+        - archem-starch-1500s
+        - ksl-calcium-carbonate-powder
+        - epa-method-201a-2020
 boundary_abstraction:
   declared_starting_condition: "Accepted job ticket, released customer paper stock and ready imaged customer plates at the printer's stock/plate interface"
   starting_condition_role: "foreground_start"
@@ -268,6 +277,45 @@ process_inventory:
                 - epa-offset-1996
                 - hse-litho-manual-cleaning
             ranges: []
+        - row_id: setoff_starch_powder
+          role: "Uncoated native vegetable starch anti-set-off powder"
+          name: "Uncoated native vegetable starch anti-set-off powder"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for the documented uncoated native vegetable starch grade actually used on the job. Record its product, lot, source, grade and measured issue and stock changes."
+          amount:
+            expression: "Attributable net as-supplied powder mass per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_setoff_powder
+              source_ids:
+                - kb-sheetfed-consumables
+                - archem-starch-1500s
+            ranges: []
+        - row_id: setoff_calcium_carbonate_powder
+          role: "Uncoated mineral calcium carbonate anti-set-off powder"
+          name: "Uncoated mineral calcium carbonate anti-set-off powder"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when the job and supplier records establish an actual uncoated mineral calcium carbonate grade approved for the declared press, stock and conventional ink. Keep coated grades and other materials distinct."
+          amount:
+            expression: "Attributable net as-supplied powder mass per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_setoff_powder
+              source_ids:
+                - ksl-calcium-carbonate-powder
+            ranges: []
       waste:
         []
       elementary:
@@ -404,6 +452,45 @@ process_inventory:
                 - epa-offset-1996
                 - hse-litho-conventional-ink
             ranges: []
+        - row_id: spent_setoff_starch_powder
+          role: "Discarded native vegetable starch anti-set-off powder"
+          name: "Discarded native vegetable starch anti-set-off powder"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only where discarded powder is segregated and confirmed as waste native starch powder at handoff. Record capture in the stock ledger and count the waste flow at the evidenced transfer. Use a separate actual waste identity for mixed press dust or contaminated filters."
+          amount:
+            expression: "Attributable net waste mass transferred to the documented receiver per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_setoff_powder
+              source_ids:
+                - kb-sheetfed-consumables
+                - archem-starch-1500s
+            ranges: []
+        - row_id: spent_setoff_calcium_carbonate_powder
+          role: "Discarded mineral calcium carbonate anti-set-off powder"
+          name: "Discarded mineral calcium carbonate anti-set-off powder"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only where discarded powder is segregated and confirmed as waste mineral calcium carbonate powder at handoff. Record capture in the stock ledger and count the waste flow at the evidenced transfer. Use a separate actual waste identity for mixed press dust or contaminated filters."
+          amount:
+            expression: "Attributable net waste mass transferred to the documented receiver per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_setoff_powder
+              source_ids:
+                - ksl-calcium-carbonate-powder
+            ranges: []
       elementary:
         - row_id: ipa_air
           role: "Isopropanol released to air"
@@ -423,6 +510,49 @@ process_inventory:
               source_ids:
                 - epa-offset-1996
                 - hse-litho-conventional-ink
+            ranges: []
+        - row_id: setoff_starch_air
+          role: "Vegetable starch particles emitted to air"
+          name: "Vegetable starch particles emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only with evidence of starch particles attributable to the spray powder crossing to environmental air at an identified outlet or fugitive pathway. Establish the material identity and measured particle fraction. Exclude indoor-only deposition and collected dust."
+          amount:
+            expression: "Attributable measured or otherwise substantiated emitted particulate starch mass on its documented size basis per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_setoff_powder
+              source_ids:
+                - epa-offset-powder-1973
+                - kb-sheetfed-consumables
+                - archem-starch-1500s
+                - epa-method-201a-2020
+            ranges: []
+        - row_id: setoff_calcium_carbonate_air
+          role: "Calcium carbonate particles emitted to air"
+          name: "Calcium carbonate particles emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only with evidence of calcium carbonate particles attributable to the spray powder crossing to environmental air at an identified outlet or fugitive pathway. Separate powder emissions from other mineral sources such as paper dust. Exclude indoor-only deposition and collected dust."
+          amount:
+            expression: "Attributable measured or otherwise substantiated emitted particulate calcium carbonate mass on its documented size basis per reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_setoff_powder
+              source_ids:
+                - epa-offset-powder-1973
+                - ksl-calcium-carbonate-powder
+                - epa-method-201a-2020
             ranges: []
 allocation_rules:
   - rule_id: assign_job
@@ -491,6 +621,18 @@ dataset_production:
       site_scope: "Same site, task and treatment route"
       aggregation_rule: "Record reconciled job totals; per reference flow after accepted-count normalization"
       quality_evidence: "Supplier technical data or SDS, calibrated scale, receipt and waste manifest"
+    - protocol_id: cp_setoff_powder
+      process_id: "print_job"
+      flow_role: "Anti-set-off powder supply, fates and environmental release"
+      record_type: "Lot issue and stock, press delivery, collection, residue and ventilation records"
+      raw_fields: "Job and pass, powder product, lot, material, surface treatment and grade, contemporaneous label or SDS, opening and closing unused stock, weighed issues and unused returns, deposit and capture stock at period boundaries, quantities going to accepted or spoiled sheets, measured disposal or recovery and receiving record, outlet or fugitive path, test method, size basis, background or co-sources, measured concentration, discharged volume and coverage"
+      collection_method: "Weigh actual issues and reconcile hopper and supply stock. Link on-sheet retention, deposits, capture and downstream transfers by job and lot. Verify post-control outlet or evidenced fugitive crossing to environmental air, source attribution and measured fraction. Preserve indoor measurements for diagnostics and distinguish them from environmental release evidence."
+      unit: "kg of supplied powder, waste or emitted constituent on declared mass basis, with mg/m³ and m³ for compatible outlet records"
+      frequency: "Each supply and return, dispense or press interval, cleanup or transfer, and representative release interval"
+      temporal_coverage: "Both printed faces, attributable setup, reprints and cleanup, with later waste handoff traced back once"
+      site_scope: "Press and delivery stack, affected storage and collectors, actual receiving party and environmental release path"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated weighing, tagged material and job ledger, applicable supplier specification, documented custody and control, sampling and sizing basis and uncertainty"
     - protocol_id: cp_air
       process_id: "print_job"
       flow_role: "Attributable air release"
@@ -539,6 +681,30 @@ dataset_production:
       output: "Mass of each attributable constituent emitted to the stated air compartment, with uncertainty"
       source_ids:
         - epa-offset-1996
+    - id: close_setoff_powder
+      applies_to: "Applied powder and separate powder fates"
+      rule: "For each attributable lot, add opening unused stock at the job boundary and issues into that stock, then subtract unused returns and closing unused stock to determine net powder input. Keep recovered powder used internally as an internal movement. On a documented common mass basis reconcile net input and opening retained deposits or capture stock to closing deposits or capture stock, verified powder on accepted and spoiled sheets, measured waste or recovery transfers, and separately evidenced releases or other fates. Attribute each fraction once. Powder already attached to discarded sheets stays in their matched waste exchange. Record any unresolved difference without converting it to an air release. Normalize attributable quantities using N_accepted."
+      inputs:
+        - cp_setoff_powder
+        - cp_materials
+        - cp_job
+      output: "Net supplied mass, separate evidenced fates and unresolved balance"
+      source_ids:
+        - epa-offset-powder-1973
+        - kb-sheetfed-consumables
+        - archem-starch-1500s
+        - ksl-calcium-carbonate-powder
+    - id: quantify_setoff_powder_air
+      applies_to: "Actual powder-derived particulate reaching environmental air"
+      rule: "Use released species mass or combine representative constituent concentration with matching discharged air volume by interval. When mg/m³ and m³ have the same reference conditions, multiply them and divide by 1,000,000 to obtain kg. For other measurement or estimation methods require the actual route, representative coverage and documented attribution to the powder rather than other pressroom dust. Sum disjoint verified releases and divide by N_accepted. Report any aerodynamic size fraction only from suitable emission evidence. Product granule size, dust in indoor air, particulate collected by filters and unclosed stock differences each provide insufficient evidence of environmental release. Keep totals and overlapping size fractions from being counted together."
+      inputs:
+        - cp_setoff_powder
+        - cp_air
+        - cp_job
+      output: "Supported kg of each powder-derived particulate release by source, receiving air and reported size basis per reference flow"
+      source_ids:
+        - epa-offset-powder-1973
+        - epa-method-201a-2020
   data_quality_requirements:
     - id: dq_scope
       applies_to: "Reference"
@@ -576,6 +742,15 @@ validation_rules:
       - epa-offset-1996
       - hse-litho-conventional-ink
       - hse-litho-manual-cleaning
+  - rule_id: validate_setoff_powder
+    applies_to: "foreground_dataset_conformance"
+    rule: "For actual powder use check formulation, grade, lot, matched net issue and distinct observed fates. Verify each separately identified waste against actual handoff and account for retention on sheets or in closed stock. Require outlet or fugitive boundary evidence plus constituent, quantity, applicable particle fraction and sampling coverage for air exchanges. Withhold complete release coverage if evidence is missing. A product grain specification or occupational exposure reading supplies no environmental emission factor or fraction."
+    source_ids:
+      - epa-offset-powder-1973
+      - kb-sheetfed-consumables
+      - archem-starch-1500s
+      - ksl-calcium-carbonate-powder
+      - epa-method-201a-2020
 published_dataset_profile:
   dataset_role: "Foreground printing-service unit process at the printer's unbound sheet handoff"
   downstream_use: "Combine with customer paper and attributable ready-plate supplies once, then separately model subsequent finishing, distribution and product life stages as applicable"
@@ -605,9 +780,29 @@ data_sources:
     type: "official_guidance"
     reference: "European Commission Recommendation (EU) 2021/2279, Annex I section 4.5, Handling multi-functional processes. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
     used_for: "Subdivision and causal physical allocation basis for separately measured job and shared burdens"
+  - id: "epa-offset-powder-1973"
+    type: "official_guidance"
+    reference: "[U.S. EPA, APTD-1463, May 1973, §1.12, printed p. 18](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100522M.TXT)"
+    used_for: "Sheet-fed anti-set-off powder use on setting conventional inks and the possibility of in-plant dust. Gives no environmental release factor."
+  - id: "kb-sheetfed-consumables"
+    type: "handbook"
+    reference: "[Koenig & Bauer, Consumables, PDF p. 5, printed pp. 8–9](https://www.koenig-bauer.com/assets/site/koenig-bauer/service/services-by-category/parts-consumables/product-info-consumables-sf-en.pdf#page=5)"
+    used_for: "Native vegetable starch spray powder for sheet-fed offset without dispersion coating. Product grades provide no emission size fractions."
+  - id: "archem-starch-1500s"
+    type: "handbook"
+    reference: "[Archem PRS, Grade 1500S Uncoated technical data sheet, p. 1](https://archemprs.com/wp-content/uploads/2021/01/Archem-PRS-1500S.pdf#page=1)"
+    used_for: "Uncoated vegetable starch identity, lot moisture and separate product-granule reporting basis. No use or release amount per sheet."
+  - id: "ksl-calcium-carbonate-powder"
+    type: "handbook"
+    reference: "[KSL Staubtechnik, K4 and K4plus product sheet, p. 1](https://www.ksl-staubtechnik.de/wp-content/uploads/2022/04/Produktbla%CC%88tter_K4K4PLUS_EN.pdf)"
+    used_for: "Regular mineral calcium carbonate anti-set-off powder and a separately surface-treated grade. Require evidence of the actual uncoated grade and compatibility with this press job."
+  - id: "epa-method-201a-2020"
+    type: "official_guidance"
+    reference: "[U.S. EPA Method 201A, 7 October 2020, §§1, 3 and 12](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1)"
+    used_for: "Actual outlet sampling and aerodynamic size fraction reporting for filterable particulate. The method does not itself identify the powder constituent."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c71118895943bbea6cf13d03e3f412dc85e4caedf4e8ff7265c134e91885b9f7"
+  source_sha256: "sha256:88dcf665e65ed7d55f3b871b8ced69dd1e8a54640644096cdc3f359eac4d1785"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5256"
@@ -618,10 +813,10 @@ normative_context:
           line: 57
           column: 1
         end:
-          offset: 7751
-          line: 76
+          offset: 8339
+          line: 77
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted job ticket, released customer paper stock and ready imaged customer plates at the printer's stock/plate interface |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Fee-or-contract offset book interior printing under the declared sheet-fed black route |\n| recursive_input_rule | If production is outsourced, use the supplier inventory for the same accepted sheet specification after reconciling customer-supplied inputs; replace the outsourced press inventory rather than duplicating it |\n| upstream_dataset_requirement | Link the attributable utility and consumable supplies and actual handling or treatment of outgoing wastes. For a complete printed-paper system, link net customer paper supply and the attributable ready-plate burden at the documented customer interface |\n| disclosure | Gate, substrate title and plate custody; gross issued and net used paper; included cleanup, accepted handoff, upstream responsibility and waste treatment; disclosed shared loads and data gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `printing_gate` | Include on-press preparation, both-sided production including all loss and rework, attributable handling/inspection, cleanup, ventilation and the signed or electronically released unbound handoff. Exclude offsite prepress, separately contracted finishing and outward transport; a plate being ready is a starting condition. | un-cpc3-2025; epa-offset-1996; hse-litho-conventional-ink; hse-litho-manual-cleaning |\n| `customer_materials` | Track paper and plates physically regardless of who paid. In a complete linked product model, account for the customer's paper supply once, including net stock used for spoiled sheets, and the attributable ready-plate supply once. Record custodial receipt and return without creating negative credits, and document actual return or treatment responsibility. | un-cpc3-2025; ec-pef-2021 |\n| `specific_crossings` | Add an individual exchange for each other actual attributable material, utility, waste, equipment or maintenance share when relevant to the declared model scope, and each air or water release with a suitable flow identity. Include foreground waste treatment interfaces even when materials belong to the customer. Document actual absence or report unsupported quantities and identities as unresolved. | epa-offset-1996; ec-pef-2021 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted job ticket, released customer paper stock and ready imaged customer plates at the printer's stock/plate interface |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Fee-or-contract offset book interior printing under the declared sheet-fed black route |\n| recursive_input_rule | If production is outsourced, use the supplier inventory for the same accepted sheet specification after reconciling customer-supplied inputs; replace the outsourced press inventory rather than duplicating it |\n| upstream_dataset_requirement | Link the attributable utility and consumable supplies and actual handling or treatment of outgoing wastes. For a complete printed-paper system, link net customer paper supply and the attributable ready-plate burden at the documented customer interface |\n| disclosure | Gate, substrate title and plate custody; gross issued and net used paper; included cleanup, accepted handoff, upstream responsibility and waste treatment; disclosed shared loads and data gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `printing_gate` | Include on-press preparation, both-sided production including all loss and rework, attributable handling/inspection, cleanup, ventilation and the signed or electronically released unbound handoff. Exclude offsite prepress, separately contracted finishing and outward transport; a plate being ready is a starting condition. | un-cpc3-2025; epa-offset-1996; hse-litho-conventional-ink; hse-litho-manual-cleaning |\n| `customer_materials` | Track paper and plates physically regardless of who paid. In a complete linked product model, account for the customer's paper supply once, including net stock used for spoiled sheets, and the attributable ready-plate supply once. Record custodial receipt and return without creating negative credits, and document actual return or treatment responsibility. | un-cpc3-2025; ec-pef-2021 |\n| `specific_crossings` | Add an individual exchange for each other actual attributable material, utility, waste, equipment or maintenance share when relevant to the declared model scope, and each air or water release with a suitable flow identity. Include foreground waste treatment interfaces even when materials belong to the customer. Document actual absence or report unsupported quantities and identities as unresolved. | epa-offset-1996; ec-pef-2021 |\n| `setoff_powder_scope` | Include actually used anti-set-off spray powder for the in-scope sheet pile and attributable setup, repeats and cleanup. Identify the supplied grade and lot. Separate material remaining on accepted sheets or spoilage, internal capture and deposits, discard transfers and actual releases to environmental air. Evidence of no powder use makes these powder exchanges inapplicable. Missing issue or fate evidence leaves coverage incomplete. | epa-offset-powder-1973; kb-sheetfed-consumables; archem-starch-1500s; ksl-calcium-carbonate-powder; epa-method-201a-2020 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -658,16 +853,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19055"
+    - unit_id: "normative_24687"
       family: "allocation"
       span:
         start:
-          offset: 19055
-          line: 338
+          offset: 24687
+          line: 429
           column: 1
         end:
-          offset: 20651
-          line: 346
+          offset: 26283
+          line: 437
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `assign_job` | Subdivide by job before normalization. Assign identifiable makeready, reject/reprint stages and post-job wash to the job that caused them. Use logged press runtime by state with measured state loads for inseparable shared energy, or a documented measured driver that reflects the actual source of consumption. Treat a setup shared across jobs as a separately recorded shared event. Reconcile allocated amounts across all jobs and explicitly unassigned site use with source records. | ec-pef-2021 |\n| `custody_disposition` | The accepted print service is the only reference output. Record the customer-owned printed carrier in the handoff ledger. Returned unused paper remains custody and is excluded from net paper use. Returned plates are a custody transfer. Spoil and contaminated residues remain waste at actual treatment routes; show transfer and treatment, with no recovery or avoided-production credit assigned solely because the shipment is recyclable or sold. | epa-offset-1996; ec-pef-2021 |\n| `no_unqualified_pooling` | Pool jobs only if stock, sheet format, sides, imposition/coverage specification, acceptance criteria and process route are comparable and the lot-size interval and attribution method are disclosed. Use the total attributable amounts divided by the sum of accepted sheet counts, keeping failed/reprint efforts attributed to their parent jobs. An unrelated failed job with no accepted units cannot silently enter another job's denominator. | ec-pef-2021 |\n\n"
       headings:
@@ -686,12 +881,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19055
-              line: 338
+              offset: 24687
+              line: 429
               column: 1
             end:
-              offset: 19095
-              line: 338
+              offset: 24727
+              line: 429
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -706,18 +901,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28268"
+    - unit_id: "normative_37668"
       family: "validation"
       span:
         start:
-          offset: 28268
-          line: 375
+          offset: 37668
+          line: 469
           column: 1
         end:
-          offset: 29673
-          line: 384
+          offset: 39766
+          line: 479
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_acceptance` | Require one accepted physical sheet as the reference link, all mandatory stock, coverage, process and handoff qualifiers and a positive matched accepted-sheet count. Reject face counts, page totals, machine counter increments or orders substituted for acceptance. | un-cpc3-2025 |\n| `validate_closure` | Verify nonnegative count categories, matched job/lot boundaries, the full stock equation and traceable treatment. Count one spoiled sheet once across its passes. Prevent overlap among accepted output, closing stock, blank returns and spoilage. Exclude linked customer stock and plate production already accounted for at the same upstream interface. | epa-offset-1996; ec-pef-2021 |\n| `validate_power` | Require a source for direct or shared electricity and a reconciled shared-load attribution across the same site and time window. Preserve setup, standby, reprints and cleanup where attributable. | ec-pef-2021 |\n| `validate_releases` | Require evidence for constituent identity, release compartment, matched period and measured or balanced mass. Keep verified recovered or externally treated material out of direct air releases. Unresolved measurement or composition evidence makes the relevant release check incomplete. | epa-offset-1996; hse-litho-conventional-ink; hse-litho-manual-cleaning |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_acceptance` | Require one accepted physical sheet as the reference link, all mandatory stock, coverage, process and handoff qualifiers and a positive matched accepted-sheet count. Reject face counts, page totals, machine counter increments or orders substituted for acceptance. | un-cpc3-2025 |\n| `validate_closure` | Verify nonnegative count categories, matched job/lot boundaries, the full stock equation and traceable treatment. Count one spoiled sheet once across its passes. Prevent overlap among accepted output, closing stock, blank returns and spoilage. Exclude linked customer stock and plate production already accounted for at the same upstream interface. | epa-offset-1996; ec-pef-2021 |\n| `validate_power` | Require a source for direct or shared electricity and a reconciled shared-load attribution across the same site and time window. Preserve setup, standby, reprints and cleanup where attributable. | ec-pef-2021 |\n| `validate_releases` | Require evidence for constituent identity, release compartment, matched period and measured or balanced mass. Keep verified recovered or externally treated material out of direct air releases. Unresolved measurement or composition evidence makes the relevant release check incomplete. | epa-offset-1996; hse-litho-conventional-ink; hse-litho-manual-cleaning |\n| `validate_setoff_powder` | For actual powder use check formulation, grade, lot, matched net issue and distinct observed fates. Verify each separately identified waste against actual handoff and account for retention on sheets or in closed stock. Require outlet or fugitive boundary evidence plus constituent, quantity, applicable particle fraction and sampling coverage for air exchanges. Withhold complete release coverage if evidence is missing. A product grain specification or occupational exposure reading supplies no environmental emission factor or fraction. | epa-offset-powder-1973; kb-sheetfed-consumables; archem-starch-1500s; ksl-calcium-carbonate-powder; epa-method-201a-2020 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -734,12 +929,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28268
-              line: 375
+              offset: 37668
+              line: 469
               column: 1
             end:
-              offset: 28290
-              line: 375
+              offset: 37690
+              line: 469
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -794,97 +989,123 @@ normative_context:
           offset: 7749
           line: 74
           column: 458
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "setoff_powder_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_5256"
+      source_span:
+        start:
+          offset: 7750
+          line: 75
+          column: 1
+        end:
+          offset: 8337
+          line: 75
+          column: 588
     - pointer: "/allocation_rules/0"
       rule_id: "assign_job"
       identity_kind: "explicit"
-      unit_id: "normative_19055"
+      unit_id: "normative_24687"
       source_span:
         start:
-          offset: 19149
-          line: 342
+          offset: 24781
+          line: 433
           column: 1
         end:
-          offset: 19663
-          line: 342
+          offset: 25295
+          line: 433
           column: 515
     - pointer: "/allocation_rules/1"
       rule_id: "custody_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_19055"
+      unit_id: "normative_24687"
       source_span:
         start:
-          offset: 19664
-          line: 343
+          offset: 25296
+          line: 434
           column: 1
         end:
-          offset: 20166
-          line: 343
+          offset: 25798
+          line: 434
           column: 503
     - pointer: "/allocation_rules/2"
       rule_id: "no_unqualified_pooling"
       identity_kind: "explicit"
-      unit_id: "normative_19055"
+      unit_id: "normative_24687"
       source_span:
         start:
-          offset: 20167
-          line: 344
+          offset: 25799
+          line: 435
           column: 1
         end:
-          offset: 20649
-          line: 344
+          offset: 26281
+          line: 435
           column: 483
     - pointer: "/validation_rules/0"
       rule_id: "validate_acceptance"
       identity_kind: "explicit"
-      unit_id: "normative_28268"
+      unit_id: "normative_37668"
       source_span:
         start:
-          offset: 28344
-          line: 379
+          offset: 37744
+          line: 473
           column: 1
         end:
-          offset: 28650
-          line: 379
+          offset: 38050
+          line: 473
           column: 307
     - pointer: "/validation_rules/1"
       rule_id: "validate_closure"
       identity_kind: "explicit"
-      unit_id: "normative_28268"
+      unit_id: "normative_37668"
       source_span:
         start:
-          offset: 28651
-          line: 380
+          offset: 38051
+          line: 474
           column: 1
         end:
-          offset: 29055
-          line: 380
+          offset: 38455
+          line: 474
           column: 405
     - pointer: "/validation_rules/2"
       rule_id: "validate_power"
       identity_kind: "explicit"
-      unit_id: "normative_28268"
+      unit_id: "normative_37668"
       source_span:
         start:
-          offset: 29056
-          line: 381
+          offset: 38456
+          line: 475
           column: 1
         end:
-          offset: 29287
-          line: 381
+          offset: 38687
+          line: 475
           column: 232
     - pointer: "/validation_rules/3"
       rule_id: "validate_releases"
       identity_kind: "explicit"
-      unit_id: "normative_28268"
+      unit_id: "normative_37668"
       source_span:
         start:
-          offset: 29288
-          line: 382
+          offset: 38688
+          line: 476
           column: 1
         end:
-          offset: 29671
-          line: 382
+          offset: 39071
+          line: 476
           column: 384
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_setoff_powder"
+      identity_kind: "explicit"
+      unit_id: "normative_37668"
+      source_span:
+        start:
+          offset: 39072
+          line: 477
+          column: 1
+        end:
+          offset: 39764
+          line: 477
+          column: 693
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -912,27 +1133,27 @@ normative_context:
           column: 209
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19055"
+      unit_id: "normative_24687"
       source_span:
         start:
-          offset: 19055
-          line: 338
+          offset: 24687
+          line: 429
           column: 1
         end:
-          offset: 19095
-          line: 338
+          offset: 24727
+          line: 429
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28268"
+      unit_id: "normative_37668"
       source_span:
         start:
-          offset: 28268
-          line: 375
+          offset: 37668
+          line: 469
           column: 1
         end:
-          offset: 28290
-          line: 375
+          offset: 37690
+          line: 469
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -941,5 +1162,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c71118895943bbea6cf13d03e3f412dc85e4caedf4e8ff7265c134e91885b9f7"
-  generated_content_sha256: "sha256:8488f771b220ee0bd7db54bbf3f74688025e29b44cf42a9bd205f2428c9e6718"
+    sha256: "sha256:88dcf665e65ed7d55f3b871b8ced69dd1e8a54640644096cdc3f359eac4d1785"
+  generated_content_sha256: "sha256:1ec0711bb05ab8a8446bfffbb39ef802221227b35fecf3009ba5735c7430f457"
