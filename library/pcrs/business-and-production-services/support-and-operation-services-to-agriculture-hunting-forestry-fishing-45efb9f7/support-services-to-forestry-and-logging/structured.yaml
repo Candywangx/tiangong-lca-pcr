@@ -118,15 +118,18 @@ process_inventory:
           property_unit: "Volume / L"
           description: "This row covers fuel for dedicated or causally attributed diesel vehicle operation."
           amount:
-            expression: "Record reconciled diesel volume assigned to provider-operated field route legs, travel to checks and return. Use only where diesel is observed."
-            value_mode: "foreground_record"
+            expression: "Attributed diesel actually burned plus independently evidenced attributable unburned losses in L, divided by N"
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
               text: "per reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "source_rule"
-              source_ids: []
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
             ranges: []
         - row_id: field_motor_gasoline
           role: "Motor gasoline for survey vehicles"
@@ -135,15 +138,18 @@ process_inventory:
           property_unit: "Volume / L"
           description: "Use this row only on applicable journeys controlled by the survey provider."
           amount:
-            expression: "Record reconciled gasoline volume for actual provider-operated gasoline legs, including scope-matched checks and return."
-            value_mode: "foreground_record"
+            expression: "Attributed motor gasoline actually burned plus independently evidenced attributable unburned losses in L, divided by N"
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
               text: "per reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "source_rule"
-              source_ids: []
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
             ranges: []
         - row_id: purchased_field_road_transport
           role: "Purchased light-vehicle travel"
@@ -347,15 +353,78 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "This row accounts for a direct combustion emission from actual field travel."
           amount:
-            expression: "For foreground vehicle combustion, use a verified fuel-specific factor covering direct fossil CO₂ only, matched to actual fuel quantity and units. Record factor version and fuel blend. Do not duplicate emissions covered by a linked vehicle-use dataset."
-            value_mode: "foreground_record"
+            expression: "Attributed direct fossil fuel CO2 kg divided by N"
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
               text: "per reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "source_rule"
-              source_ids: []
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
+            ranges: []
+        - row_id: field_biogenic_co2_air
+          role: "Biogenic carbon dioxide from survey vehicle combustion"
+          name: "Biogenic carbon dioxide from survey vehicle combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use origin-resolved measurements or the verified biogenic component of the blend actually burned with matching CO2 factors. Keep fossil fuel CO2 separate, and use disjoint component masses or a combined total for the common coverage. Leave unverified origin unresolved."
+          amount:
+            expression: "Attributed direct biogenic fuel CO2 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
+            ranges: []
+        - row_id: field_ch4_air
+          role: "Methane from survey vehicle combustion"
+          name: "Methane from survey vehicle combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a result matched to the actual vehicle or engine, temperature, fuel, controls and duty. Preserve measured or factor carbon-origin coverage and bind a native fossil or biogenic flow only with appropriate evidence. Do not apportion CH4 based on blend volume alone."
+          amount:
+            expression: "Attributed direct combustion CH4 kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
+            ranges: []
+        - row_id: field_n2o_air
+          role: "Nitrous oxide from survey vehicle combustion"
+          name: "Nitrous oxide from survey vehicle combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use compatible measured emission or a vehicle or engine, fuel, controls and duty-matched N2O factor. Account for applicable starts and other operational effects without overlapping a cycle that already covers them."
+          amount:
+            expression: "Attributed direct combustion N2O kg divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_field_travel
+              source_ids:
+                - epa-field-mobile-ghg
+                - ipcc-field-mobile-combustion
             ranges: []
 allocation_rules:
   - rule_id: assign_before_allocating
@@ -388,16 +457,16 @@ dataset_production:
       quality_evidence: "Contract, versioned design, spatial records, field forms, exception ledger, QA check results and authorized receipt"
     - protocol_id: cp_field_travel
       process_id: "field_inventory"
-      flow_role: "Attributable mobilization and vehicle use"
-      record_type: "Dispatch, trip, fuel and provider ledger"
-      raw_fields: "date; vehicle ID; job; case or route-leg ID; outbound, between-plot and return distances; start and end tank or metered readings; fuel type and volume; covered provider legs"
-      collection_method: "Read odometer or position logs. Reconcile refueling with fuel use or tank stock and link carrier receipts by leg. Record aborted and QA visits and any shared routes."
-      unit: "km; L"
-      frequency: "Each route leg and fuel event"
-      temporal_coverage: "Preparation travel through last in-scope return"
-      site_scope: "Dispatch base, access points and actual itinerary"
-      aggregation_rule: "Sum dedicated legs and causal shared-activity fractions. Check coverage against depot totals without overlapping purchased service."
-      quality_evidence: "Dispatch sheets, fuel records, gauge or telematics evidence, carrier invoice and route reconciliation"
+      flow_role: "Attributable survey travel and direct combustion"
+      record_type: "Dispatch, vehicle, fuel, factor and provider records"
+      raw_fields: "Job, case and leg, vehicle or engine ID and verified road class, model year, local fuel grade or blend and carbon origin, controls, distance, starts, time and load, stocks, receipts, actual burn, unused losses and covered provider legs and exchanges"
+      collection_method: "Link travel records and meters, direct measurement or match documented factor source, version, unit and covered duty, and verify provider coverage by leg. Record actual fuel transactions and vehicle return legs for the matched survey."
+      unit: "km, time, starts, L and kg by species"
+      frequency: "By leg, engine interval and fuel event"
+      temporal_coverage: "Preparation through last attributable return"
+      site_scope: "Dispatch base, authorized access and survey travel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Confirm coverage of closed failed and repeat visits, shared resources and separate provider duties. Keep unresolved measurements and activity explicit."
     - protocol_id: cp_devices_and_data
       process_id: "field_inventory"
       flow_role: "Field equipment, charging and processing loads"
@@ -450,6 +519,30 @@ dataset_production:
         - cp_material_fates
       output: "Site-specific attributable exchange totals, allocation and closure record"
       source_ids: []
+    - id: reconcile_field_fuel
+      applies_to: "field_diesel, field_motor_gasoline"
+      rule: "By actual grade and metered boundary, reconcile opening stock plus receipts to closing stock, unused returns or transfers, actual burn and evidenced unburned losses on compatible volume bases. For upstream supply count attributed burn plus independently evidenced attributable unburned loss once. Document loss fate separately and leave unexplained differences unresolved. Exclude unrelated duties and unused carryover. Link verified grade supply or mutually exclusive constituent supplies with blending coverage."
+      inputs:
+        - cp_field_travel
+        - "fuel supply and stock records"
+        - "actual burn"
+        - "documented losses and purchased coverage"
+      output: "Attributed litres supplied and burned before normalization by N"
+      source_ids:
+        - epa-field-mobile-ghg
+    - id: calculate_field_exhaust
+      applies_to: "field_fossil_co2_air, field_biogenic_co2_air, field_ch4_air, field_n2o_air"
+      rule: "Sum attributable measured species mass or disjoint activity × matched rate. For carbon dioxide use actual fuel burned and verified fossil or biogenic component and carbon basis. For CH4 and N2O match the documented factor basis to vehicle or engine class, age, fuel, controls and actual mode. For road-class vehicles use matched vehicle-km or other supported process activity. An unsealed access route does not by itself change the vehicle's class. For eligible, separately verified non-road-class survey travel use equipment-specific actual fuel at the factor basis or supported engine time and load. Match starts, idle and running distinctly or use one validated cycle. Include attributable closed failures, repeat visits and returns, and avoid duplicating purchased full-service coverage by leg and exchange. Leave unsupported coverage unresolved and pass raw attributable species mass to normalization by N."
+      inputs:
+        - cp_field_travel
+        - "actual burn"
+        - "carbon origin"
+        - "measurements or applicable source factors"
+        - "and provider scope"
+      output: "Attributable direct species kg before normalization by N"
+      source_ids:
+        - epa-field-mobile-ghg
+        - ipcc-field-mobile-combustion
     - id: normalize_accepted_plot
       applies_to: "material exchanges other than the reference"
       rule: "Divide each attributable exchange total by N once, including preparation, completed work, closed failures, necessary repeat work and closeout in the same service cohort. Combine comparable non-overlapping cohorts using summed exchange quantities divided by summed unique accepted counts; retain design strata and report materially different service profiles separately."
@@ -471,7 +564,7 @@ dataset_production:
       evidence: "Fuel and route reconciliation, meter calibration and logs, actual electrical provision, asset use, invoices and allocation worksheets"
     - id: verify_receivers_and_releases
       applies_to: "material fate and direct emissions"
-      requirement: "Verify the receiver and material state for each material waste transfer. Include observed material direct emissions individually using the named substance, compartment, quantities and method. Record handling of other material exhaust substances if the actual foreground route requires them. Mark unsupported quantities or fates as missing."
+      requirement: "Verify the receiver and material state for each material waste transfer. Include observed material direct emissions individually using the named substance, compartment, quantities and method. Report fuel CO2 by verified carbon origin and CH4 and N2O on source-matched bases. Assess other evidenced material species and document unsupported coverage. Mark unsupported quantities or fates as missing."
       evidence: "Receipts, material ledger, direct measurement or applicable factor, and transport dataset coverage"
     - id: establish_claim_limits
       applies_to: "external sources and site ranges"
@@ -523,9 +616,17 @@ data_sources:
     type: "official_guidance"
     reference: "[FAO quality assurance and quality control in a national forest inventory](https://www.fao.org/sustainable-forest-management/toolbox/tools/tool-detail/en/c/1661587/)"
     used_for: "Quality procedures and documented independent checks in field collection and data management"
+  - id: "epa-field-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, Biofuels and §§2–4, Eqs. 1–5](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Distinguishes fuel actually burned, carbon origin, applicable road distance or other source-specific activity and upstream fuel from direct combustion."
+  - id: "ipcc-field-mobile-combustion"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 3, §§3.2.1.1–3.2.1.2 and 3.3.1.1–3.3.1.4](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Provides separate road and non-road combustion activity methods. National factors do not establish actual survey duty or unit ranges."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:19812dda1d7cdbc97150d963df5904c9486bde6423a8528c263d8f6a96a944e1"
+  source_sha256: "sha256:0cce572a9b21e17f7b8cf9bec078e428dd779a708d1358b036ac793ece23afa8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7116"
@@ -576,16 +677,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18980"
+    - unit_id: "normative_21653"
       family: "allocation"
       span:
         start:
-          offset: 18980
-          line: 286
+          offset: 21653
+          line: 337
           column: 1
         end:
-          offset: 20522
-          line: 294
+          offset: 23195
+          line: 345
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| assign_before_allocating | `field_inventory` | Assign directly measured resources to the actual job, including its rejected, aborted and repeated work. Subdivide mixed jobs and trips by observed task and leg before apportioning genuinely common burdens. Use logged distance for comparable shared motoring legs where direct fuel is unavailable. For shared kit and computer or circuit loads use compatible attributable duty or metered load. Record driver, totals and remaining unresolved share. |  |\n| share_durable_provision | durable equipment provision | For each actual durable asset, apply a fraction equal to the job's attributable device-use time divided by evidence-backed lifetime usable time on the same basis. Keep procurement and service use distinct. Check whether linked equipment inventories already include maintenance or end of life. Publish any material provision gap separately. |  |\n| one_service_no_credit | `accepted_plot_inventory` | Stand data, quality files and contractual handoff together form a single service. Retained trees, estimated biomass and any derived stocks or credits are outside the service exchange inventory. Separate optional services and independently traded outputs by physical subdivision or causal attribution first. Report incomplete coverage where their material shared burdens cannot be separated. | `unsd-cpc-3-0-explanatory-notes-2025`; `usfs-fia-national-field-guide-2025` |\n\n"
       headings:
@@ -604,12 +705,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18980
-              line: 286
+              offset: 21653
+              line: 337
               column: 1
             end:
-              offset: 19020
-              line: 286
+              offset: 21693
+              line: 337
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -624,16 +725,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29163"
+    - unit_id: "normative_34053"
       family: "validation"
       span:
         start:
-          offset: 29163
-          line: 323
+          offset: 34053
+          line: 377
           column: 1
         end:
-          offset: 30810
-          line: 332
+          offset: 35700
+          line: 386
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_route | `field_inventory` | Require a documented authorized survey with a named stand, declared fixed-area design and archived acceptance evidence. Flag mixed services or absent actual geometry and observation coverage. | `unsd-cpc-3-0-explanatory-notes-2025`; `usfs-fia-national-field-guide-2025` |\n| check_unique_count_and_area | `accepted_plot_inventory` | Reconcile case dispositions against the full roster, test one accepted record per design unit or linked replacement slot, and check N is positive for a closed cohort. Confirm the declared reference is exactly one service item. Confirm plot footprint by variable group and represented area are separate, with differential coverage explained. | `usfs-fia-national-field-guide-2025`; `fao-forest-inventory-qa-qc` |\n| check_match_and_overlap | field resources and releases | Check matched site, process and time coverage, including failed and repeated work, causal shares, provider coverage and no overlapping fuel, energy, asset, treatment or emission totals. Report unresolved material loads or denominator uncertainty as incomplete. |  |\n| check_linked_flows_and_fates | all material exchanges | Require actual native flow and compatible property and unit evidence for each linked exchange, and a source-bounded coverage or gap statement. Distinguish material lost at a site, authorized markers remaining in place, returned stock and receiver-documented waste. Flag unsupported zero values and any unsubstantiated carbon-credit, timber product or broader stand footprint claims. |  |\n\n"
       headings:
@@ -652,12 +753,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29163
-              line: 323
+              offset: 34053
+              line: 377
               column: 1
             end:
-              offset: 29185
-              line: 323
+              offset: 34075
+              line: 377
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -715,93 +816,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "assign_before_allocating"
       identity_kind: "explicit"
-      unit_id: "normative_18980"
+      unit_id: "normative_21653"
       source_span:
         start:
-          offset: 19093
-          line: 290
+          offset: 21766
+          line: 341
           column: 1
         end:
-          offset: 19592
-          line: 290
+          offset: 22265
+          line: 341
           column: 500
     - pointer: "/allocation_rules/1"
       rule_id: "share_durable_provision"
       identity_kind: "explicit"
-      unit_id: "normative_18980"
+      unit_id: "normative_21653"
       source_span:
         start:
-          offset: 19593
-          line: 291
+          offset: 22266
+          line: 342
           column: 1
         end:
-          offset: 19995
-          line: 291
+          offset: 22668
+          line: 342
           column: 403
     - pointer: "/allocation_rules/2"
       rule_id: "one_service_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_18980"
+      unit_id: "normative_21653"
       source_span:
         start:
-          offset: 19996
-          line: 292
+          offset: 22669
+          line: 343
           column: 1
         end:
-          offset: 20520
-          line: 292
+          offset: 23193
+          line: 343
           column: 525
     - pointer: "/validation_rules/0"
       rule_id: "check_route"
       identity_kind: "explicit"
-      unit_id: "normative_29163"
+      unit_id: "normative_34053"
       source_span:
         start:
-          offset: 29258
-          line: 327
+          offset: 34148
+          line: 381
           column: 1
         end:
-          offset: 29565
-          line: 327
+          offset: 34455
+          line: 381
           column: 308
     - pointer: "/validation_rules/1"
       rule_id: "check_unique_count_and_area"
       identity_kind: "explicit"
-      unit_id: "normative_29163"
+      unit_id: "normative_34053"
       source_span:
         start:
-          offset: 29566
-          line: 328
+          offset: 34456
+          line: 382
           column: 1
         end:
-          offset: 30037
-          line: 328
+          offset: 34927
+          line: 382
           column: 472
     - pointer: "/validation_rules/2"
       rule_id: "check_match_and_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_29163"
+      unit_id: "normative_34053"
       source_span:
         start:
-          offset: 30038
-          line: 329
+          offset: 34928
+          line: 383
           column: 1
         end:
-          offset: 30362
-          line: 329
+          offset: 35252
+          line: 383
           column: 325
     - pointer: "/validation_rules/3"
       rule_id: "check_linked_flows_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_29163"
+      unit_id: "normative_34053"
       source_span:
         start:
-          offset: 30363
-          line: 330
+          offset: 35253
+          line: 384
           column: 1
         end:
-          offset: 30808
-          line: 330
+          offset: 35698
+          line: 384
           column: 446
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -830,27 +931,27 @@ normative_context:
           column: 252
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18980"
+      unit_id: "normative_21653"
       source_span:
         start:
-          offset: 18980
-          line: 286
+          offset: 21653
+          line: 337
           column: 1
         end:
-          offset: 19020
-          line: 286
+          offset: 21693
+          line: 337
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29163"
+      unit_id: "normative_34053"
       source_span:
         start:
-          offset: 29163
-          line: 323
+          offset: 34053
+          line: 377
           column: 1
         end:
-          offset: 29185
-          line: 323
+          offset: 34075
+          line: 377
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -859,5 +960,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:19812dda1d7cdbc97150d963df5904c9486bde6423a8528c263d8f6a96a944e1"
-  generated_content_sha256: "sha256:7946344620213ce68bb61783fc06f6e17efdace263a56434bd3f7a6fc3352582"
+    sha256: "sha256:0cce572a9b21e17f7b8cf9bec078e428dd779a708d1358b036ac793ece23afa8"
+  generated_content_sha256: "sha256:3ff3f5582cc7ff3336d6850e337ff86b8adb8608b88b06da2e8271b3b82ee8c5"
