@@ -324,6 +324,21 @@ Measure separate discarded HDPE caps using waste weighing or count and measured 
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019`
 
+###### Discarded polypropylene bottle labels (`discarded_pp_labels`)
+
+Record identified polypropylene labels separately dispatched for waste treatment, including verified loose setup or cut rejects. Track retained, reused or returned material separately. Keep labels on intact rejects in their existing disposition.
+
+- Selected flow: Discarded polypropylene bottle labels
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net kg by positive accepted net beverage volume for the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `label_discard_records`
+- Sources: `lebal-beverage-opp-labeling`
+
 ###### Bottle-rinse wastewater for treatment (`bottle_rinse_effluent`)
 
 Record the volume and receiver where discharged separately; when combined, preserve the branch evidence and book only the final treatment transfer.
@@ -418,7 +433,7 @@ Use pump, controls and electric heating attributable to the cleaning cycle when 
 
 ###### Delivered steam for CIP heating (`cip_delivered_steam`)
 
-Include externally delivered steam when used. Record actual delivered energy from metering or documented steam and condensate conditions. For onsite heat record attributable energy supply and avoid booking the internally generated steam as a purchased exchange.
+Include externally delivered steam when used. Record actual delivered energy from metering or documented steam and condensate conditions. For actual onsite gas heat use cip_gas_supply_balance and retain internally generated steam as an internal transfer.
 
 - Selected flow: Delivered steam for CIP heating
 - Flow property / unit: Energy / MJ
@@ -429,6 +444,21 @@ Include externally delivered steam when used. Record actual delivered energy fro
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019`
+
+###### Pipeline natural gas for onsite CIP heat (`cip_pipeline_natural_gas`)
+
+Include when actual pipeline gas supplies in-scope CIP heat, directly or through onsite steam. Include documented attributable nonburn losses in supply. Verify the actual device, gas grade and heating-value basis.
+
+- Selected flow: Pipeline natural gas
+- Flow property / unit: Energy / MJ
+- Amount rule: Divide attributable gas supply MJ by positive accepted net beverage volume for the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cip_actual_gas_firing`
+- Sources: `epa-ap42-natural-gas-combustion`; `ec-jrc-fdm-bref-2019`
 
 #### Outputs
 
@@ -462,6 +492,53 @@ Use the actual measured discharge to sewer or treatment with its routing and mea
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019`
 
+##### Elementary flows
+
+###### Fossil carbon dioxide from onsite CIP gas firing (`cip_gas_fossil_co2`)
+
+Use actual monitored or source-matched combustion emissions with evidenced fossil origin. Keep carbonation releases in the separate gas account.
+
+- Selected flow: Fossil carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net kg by positive accepted net beverage volume for the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cip_actual_gas_firing`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Methane from onsite CIP gas firing (`cip_gas_methane`)
+
+Use actual firing exhaust measurements or a compatible source factor. Track evidenced unburned gas losses and fate separately.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net kg by positive accepted net beverage volume for the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cip_actual_gas_firing`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitrous oxide from onsite CIP gas firing (`cip_gas_nitrous_oxide`)
+
+Use actual representative N2O measurement or a factor matched to the device, fuel, duty and controls. Keep this species separate from nitrogen oxides.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net kg by positive accepted net beverage volume for the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cip_actual_gas_firing`
+- Sources: `epa-ap42-natural-gas-combustion`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -483,6 +560,8 @@ Maintain these standalone ledgers for the same cohort. Attach original records o
 | `material_balance` | `blend_fill_release` | Ingredients, packaging, carbonation gas, returns and rework | Formula, issue, stock, return, reject and rework records | Formula identifier, ingredient masses or traceable volumes, gas delivered and inventoried, packaging issued, PET bottle and closure counts, labels used, opening and closing stocks, return tickets, reject quantities and measured rework transfers. | Match issues, returns and measured transfers to the ingredient or component and batch. Track CO2 from receipt and inventory through use and documented fate. | kg or m3 as applicable for measured material quantity, kg CO2, and component counts where recorded | Each issued recipe or packaging lot and each charge, return or exit | Matched cohort, including opening and closing stocks for the reporting period | Declared provider and assigned line, including customer material stock and issue records | Reconcile quantities by ingredient or packaging component and batch. Retain a separate CO2 balance showing gas in product, vent, inventory and unresolved remainder. | Traceable formula and inventory records, return tickets, reject and rework measurements, and documented balance differences |
 | `utilities_and_cleaning` | `line_cleaning` | Line and cleaning utilities, cleaning supplies and effluent routing | Line, chiller, compressor, water and CIP logs | Timestamped line, chiller and compressor readings, meter bounds, energy carrier and units, run and idle times, water circuit totals, CIP cycle and phases, fresh water, reuse, each chemical's supply identity, solution mass and active concentration, and effluent routing. | Take time-linked readings at the identified meters and record supplies, reuse and routing by water circuit and CIP stage. Record purchased or internally generated utility supply. | m3 water or compressed air, kWh electricity, MJ cooling or steam, kg cleaning solution, and recorded concentration and time units | Each line shift, cleaning cycle and attributable shared utility period | Matched reporting period covering operation, attributable idle time and cleaning | Assigned line and cleaning circuits, with attributable shared utility meters and physical meter bounds | Separate ingredient, rinser and CIP water. Reconcile submeters to parent meters, assign shared quantities on the documented attribution basis, and account for purchased and internally generated utilities once. | Timestamped readings, meter bounds and calibration, CIP stage records, chemical supply identity and submeter reconciliation |
 | `residue_and_release` | `line_cleaning` | Rejects, wastewater transfers and measured releases from the production line and cleaning circuits | Reject and transfer logs, outlet metering and discharge or vent evidence | Root lot and reason, separated beverage and packaging weights, destination and treatment evidence, measurement and composition of product-rich first rinse, later CIP effluent and rinser drainage, sewer or outfall metering, and actual discharge analyses or vent evidence. | Trace each reject or transfer to its originating lot and documented destination. Tag branches, measure the outlet and retain analyses or vent evidence for actual releases. | kg for weighed residues and vented CO2, m3 for wastewater, and reported concentration units for analyses | Each reject event or transfer and each monitored outfall measurement | Matched reporting interval for the cohort and its attributable transfers and releases | Declared line and cleaning circuits through their documented sewer, treatment, outfall or vent interfaces | Reconcile labelled branches to the final outlet for mixed streams and count the combined outlet once. Keep measured release linked to its documented destination. | Lot and reason records, weights and meter readings, destination and treatment records, and matching analyses or vent evidence |
+| label_discard_records | blend_fill_release | Separately discarded polypropylene labels | Specification, issue, weighing and receiving records | label lot and verified substrate, issues, fitted use, returns, stock, attachment to whole rejects, separate waste, receiver and date, distinct core or liner | Reconcile and weigh net labels or use a matched lot count and measured unit mass. Verify discard state and handoff. | kg or verified count and unit mass | Each issue, return and dispatch | Accepted cohort and carryover | Labelling operation, stores and waste exit | per 1 m3 reference flow | Lot, material specification, net mass and actual fate |
+| cip_actual_gas_firing | line_cleaning | Actual CIP gas supply, firing and release | Supply, meter, equipment and CIP logs and measured release or factor documentation | heating device and outlet, gas grade, composition and carbon origin, meter conditions and heating basis, active firing, duty, controls, nonburn fates, CIP cohort and coverage, measured species or factor class | Reconcile heat attribution, actual burn and nonburn fates. Separate onsite and purchased steam and match actual release evidence. | MJ or documented reference m³ and kg emitted | Each actual operating and monitoring interval | Matched production, CIP and traceable carryover | Actual heat equipment and outlet serving CIP | per 1 m3 reference flow | Supply and firing, meter and coverage evidence and applicable measurements or factors |
 
 ### Calculation Rules
 
@@ -491,6 +570,9 @@ Maintain these standalone ledgers for the same cohort. Attach original records o
 | `accepted_volume_total` | accepted liquid denominator | Sum accepted bottle counts by lot stratum multiplied by their representative calibrated net liquid fill on a common declared temperature and carbonation basis; convert to m3. Where net fill derives from mass, use matching liquid density and retain measurement and sampling uncertainty. | accepted bottle counts; measured mean liquid fill; declared temperature and carbonation state; matched density where needed | accepted net beverage volume in m3 | `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019`, `nist-hb133-2026` |
 | `service_intensity` | all inventory rows | For each exchange divide its attributable cohort amount by the strictly positive accepted net beverage volume in m3, after lot reconciliation and any supported sharing of measured utility or cleanout. Keep each exchange's numerator unit. | attributable exchange totals; accepted net beverage volume in m3 | exchange amount per 1 m3 reference flow | `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019` |
 | `effluent_load` | measured direct discharge | Derive a constituent mass only when a representative concentration and a matching measured discharge volume support it. Preserve time matching, units, destination and the uncertainty of the concentration and flow measurements. | discharge volume; representative constituent concentration; routing and measurement evidence | constituent mass at the documented outlet | `ec-jrc-fdm-bref-2019` |
+| label_waste_fate | discarded_pp_labels | Reconcile matched label issues to fitted use, returns, ending stock, separately discarded labels and labels attached to whole rejects. For separate physical dispatch use measured net mass or verified lot count times measured net unit mass, excluding distinct cores and liners. Keep the measured whole-reject treatment amount intact when its labels already follow that route. Normalize under service_intensity by positive accepted net beverage volume for the same cohort. | label_discard_records; material_balance; residue_and_release | Net kg of polypropylene labels separately sent to waste treatment | lebal-beverage-opp-labeling; ec-jrc-fdm-bref-2019 |
+| cip_gas_supply_balance | cip_pipeline_natural_gas; cip_delivered_steam | Reconcile opening amounts and receipts with actual burn, other uses, documented nonburn losses, returns and ending amounts on a common basis by device. Use equipment readings as burn only during evidenced firing with downstream purge, bypass, return and other nonburn paths reconciled. Supply covers attributable burn and documented attributable losses. Trace loss fates separately. Keep purchased heat at its external interface and site steam internal. | cip_actual_gas_firing; utilities_and_cleaning | Attributable gas supply MJ and actual firing activity by device and interval | epa-ap42-natural-gas-combustion; ec-jrc-fdm-bref-2019 |
+| cip_combustion_load | Actual onsite CIP heat combustion releases | Prefer representative measured species mass by outlet and period, or integrate compatible concentration and flow on the same reference, wet or dry and applicable oxygen bases. For uncovered actual combustion multiply burned fuel by a factor matching device, fuel, load and controls. Align gas standard volume or heating value and count covered species at common outlets once. Use a supply-only background when recording direct onsite firing. Keep purchased heat coverage and carbonation vents separate. Report uncertainty and gaps and normalize under service_intensity. | cip_actual_gas_firing; cip_gas_supply_balance; residue_and_release | Attributable released kg by species and outlet | epa-ap42-natural-gas-combustion; ec-jrc-fdm-bref-2019 |
 
 ### Data Quality Requirements
 
@@ -527,5 +609,7 @@ Maintain these standalone ledgers for the same cohort. Attach original records o
 | --- | --- | --- | --- |
 | unsd-cpc-3-2025 | official_guidance | [United Nations Statistics Division, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), PDF pp. 450, 473 and 475, subclass 85400, Division 88 and subclass 88184. | Ownership and fee conditions, soft drink service classification and the express packing-only distinction. |
 | ec-jrc-food-emas-2018 | official_guidance | [European Commission Joint Research Centre, Best Environmental Management Practice for the Food and Beverage Manufacturing Sector, JRC113418, 2018](https://publications.jrc.ec.europa.eu/repository/handle/JRC113418), sections 3.5 and 6.1–6.4, especially Figure 6.1, Table 6.1 and section 6.4.1. | Blending and carbonation, purchased finished PET bottle preparation and filling, environmental pressures and monitoring for cleaning, water, energy, compressed air and waste. |
+| lebal-beverage-opp-labeling | literature | [LEBAL, round-bottle OPP/BOPP roll-fed labeller, selection and specifications](https://lebal.com.tw/en/products/roll-fed-800r-round-bottle-labeler/) | Applicable material and equipment options for some PET carbonated beverage bottles. Verify actual job material, discards and fate. |
+| epa-ap42-natural-gas-combustion | official_guidance | [US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §1.4.3 and Tables 1.4-1 and 1.4-2 | Stationary species and factor selection. Match actual CIP equipment, duty and controls. |
 | ec-jrc-fdm-bref-2019 | official_guidance | [European Commission Joint Research Centre, Best Available Techniques Reference Document for the Food, Drink and Milk Industries, JRC118627, 2019](https://publications.jrc.ec.europa.eu/repository/handle/JRC118627), sections 2.1.3.1–2.1.3.2, 2.2.3 and 13.2–13.4. | Water and CIP stream separation, blending and carbonation technologies, integrated site evidence limitations, utility and wastewater monitoring, and separation of residues. |
 | nist-hb133-2026 | handbook | [National Institute of Standards and Technology, Handbook 133, Checking the Net Contents of Packaged Goods, 2026 edition](https://doi.org/10.6028/NIST.HB.133-2026), sections 3.1–3.3. | Sampling, tare, temperature and density principles for packaged net content. The PCR requires evidence for the declared carbonated liquid state and assigns no legal label tolerance. |
