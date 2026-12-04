@@ -135,6 +135,34 @@ Where confirmed by the supplier, record the actual formulation and lot and measu
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghgp-product-allocation`
 
+###### Vibram 07170 LISK outsole repair rubber sheet (`vibram_lisk_rubber_sheet`)
+
+Use for verified Vibram 07170 LISK sheet actually issued to an eligible workshop job authorized to replace both whole outsoles. Match the supplier article, lot, approved part and tared issue. Retain stock and usable returns, the actual number of installations and separately evidenced cuttings. Match both replacements on the original pair before counting a service, and keep the attributable consumption of unsuccessful work in the cohort. Account for the sheet input once.
+
+- Selected flow: Vibram 07170 LISK outsole repair rubber sheet
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the accepted original-pair count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `vibram-repair-rubber-sheet`
+
+###### Barge All Purpose TF DA071/DA081 contact adhesive (`barge_tf_contact_adhesive`)
+
+Use only for an actual as-supplied net issue of this verified adhesive product for a covered pair, linked to the matching lot SDS and order. Keep one physical formulation input and exclude duplicate component purchases or a second generic adhesive row for that same issue.
+
+- Selected flow: Barge All Purpose TF DA071/DA081 contact adhesive
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the accepted original-pair count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `barge-tf-formulation`
+
 ###### Ethyl acetate purchased for surface preparation (`ethyl_acetate_cleaner`)
 
 Measure net consumption when ethyl acetate is supplied separately for preparation. Ethyl acetate within a purchased formulation remains within that formulation's purchase mass.
@@ -313,6 +341,34 @@ Weigh the separately collected residue actually routed as waste. Preserve the re
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghgp-product-allocation`
 
+###### Separately captured leather outsole dust sent to waste (`captured_leather_outsole_dust`)
+
+Use only on independently identified leather outsole dust collected in the covered task and sent to a verified receiver. Measure tared net mass and keep separate held stock, mixed capture and confirmed receipt.
+
+- Selected flow: Separately captured leather outsole dust sent to waste
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the accepted original-pair count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `ghgp-product-allocation`
+
+###### Discarded identifiable Barge All Purpose TF adhesive residue (`discarded_barge_tf_residue`)
+
+Use only when the same actual product is separately verifiable in a weighed residue that physically reaches its documented waste recipient. Record residue state and keep any material on a mixed wipe or held stock recorded under its actual fate.
+
+- Selected flow: Discarded identifiable Barge All Purpose TF adhesive residue
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the accepted original-pair count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `barge-tf-formulation`
+
 ###### Discarded corrugated fibreboard outsole supply carton (`discarded_outsole_carton`)
 
 Measure attributable carton discard even if carton supply is within the upstream provider. Record returns for reuse separately.
@@ -343,6 +399,76 @@ Record actual measured mass by substance and release interval. Track captured or
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghgp-product-allocation`
 
+###### n-Propyl acetate released to air (`n_propyl_acetate_air`)
+
+Use only for independently supported released mass of n-propyl acetate (CAS 109-60-4) from an actual covered job and matched receiving environment. A disclosed ingredient alone supplies applicability evidence, without quantifying any release.
+
+- Selected flow: n-Propyl acetate released to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the accepted original-pair count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `barge-tf-formulation`
+
+###### n-Heptane released to air (`n_heptane_air`)
+
+Use only for an actual verified release of n-heptane (CAS 142-82-5) with independently supported mass and receiving environment. Keep material captured or sent to treatment on its actual fate path.
+
+- Selected flow: n-Heptane released to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the accepted original-pair count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `barge-tf-formulation`
+
+###### Methyl acetate released to air (`methyl_acetate_air`)
+
+Use only for an actual verified methyl acetate release (CAS 79-20-9). Verify the matched substance amount and receiving environment and exclude duplicate capture and treatment coverage.
+
+- Selected flow: Methyl acetate released to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the accepted original-pair count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `barge-tf-formulation`
+
+###### Filterable PM10 from rubber outsole dust released to air (`rubber_outsole_pm10_air`)
+
+Record actual residual released mass from independently evidenced rubber outsole finishing, with a compatible filterable nominal aerodynamic size cut of 10 µm or less and a documented actual outlet. Keep captured dust and wider or overlapping particulate size groups separate.
+
+- Selected flow: Filterable PM10 from rubber outsole dust released to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the accepted original-pair count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-pm-size-201a`
+
+###### Filterable PM10 from leather outsole dust released to air (`leather_outsole_pm10_air`)
+
+Record actual residual released mass from identified leather outsole dust with a compatible filterable nominal aerodynamic size cut of 10 µm or less. Use separately measured or independently apportioned leather dust only when actual receiving air and source coverage are documented.
+
+- Selected flow: Filterable PM10 from leather outsole dust released to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the accepted original-pair count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-pm-size-201a`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -358,18 +484,19 @@ Record actual measured mass by substance and release interval. Track captured or
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `job_ledger` | workshop_resole | Pair custody, work scope and qualifying delivery | Intake, attempt, check and handback ledger | Anonymized order and original left and right boot tags, customer authorization and fee, style, size, construction, condition, approved specification, actual route, attempt and ancillary task IDs, check outcome and timestamp, receiver, disposition and handback timestamp | Bind shop tags or equivalent paired identity evidence to intake images and work order. Match both boots at each attempt, final check and handback. Verify unsuccessful dispositions and distinguish open cases. | Item(s) and elapsed time | At intake, each attempt, check, and final disposition | Consecutive declared intake cohort and follow-up through disposition | Declared workshop and documented authorized handback point | Count unique accepted handed-back episodes in the same cohort. Track all attempts and all failed, declined and open cases separately. | Matched intake, work record, dated check and pickup or dispatch receipt |
-| `parts_ledger` | workshop_resole | Sole supply, installation and rejected material | Paired part and stock ledger | Old and new material evidence, construction, side, size, lot, part number, issue and return quantity, new installed and trimmed mass, net stock and removed original mass | Verify supplier specifications and work-order match. Weigh with tare or derive issued mass from verified lot-specific mass and count. Keep original removed mass separate from new residues and never infer old material from new part identity. | pieces and kg | At issue, return, fitting, removal, discard and endpoint stock checks | Match all cohort attempts, including later rework | Workshop repair bench, segregated residue stores and declared sole supply stock | Reconcile by part and lot across issues, intact returns, installation, discards and stock. Track failed episodes. | Supplier specification, calibrated weighing records, photos or equivalent job records and reconciled issues |
-| `chemical_ledger` | workshop_resole | Bonding and preparation products, on-boot retention and measured releases | Chemical issue, consumption and fate ledger | Formulation and lot, supplier sheet, issue and return, tare and volume or mass, documented density where used, opening and closing stock, residue mass, capture or treatment and measured plant releases by substance | Record quantities by formulation using weighed issues with taring and stock checks or a supported density conversion. Collect independently supported retained, captured, transferred and released fractions. | kg of formulation and kg of evidenced constituent | At issue and stock checks, residue transfer and each monitored operation | Match the actual route and measurement period including cleanup and later attempts | Declared preparation, application and finishing areas and their capture systems | Reconcile each formulation stock. Partition known constituent fate by separately substantiated paths and disclose the remainder. | Supplier technical or safety sheet, instrument checks, inventory, waste receipts and applicable release measurements |
+| `parts_ledger` | workshop_resole | Sole supply, installation and rejected material | Paired part and stock ledger | Old and new material evidence, construction, side, size, lot, part number, issue and return quantity, new installed and trimmed mass, net stock and removed original mass | Verify supplier specifications and work-order match. Weigh with tare or derive issued mass from verified lot-specific mass and count. Keep original removed mass separate from new residues and never infer old material from new part identity. For verified issued rubber sheets record article, lot, tared issued or consumed mass, installed pair, cuttings and usable returned or staged stock on the same basis. A separately received finished outsole and the raw sheet used for it have one physical supply representation. | pieces and kg | At issue, return, fitting, removal, discard and endpoint stock checks | Match all cohort attempts, including later rework | Workshop repair bench, segregated residue stores and declared sole supply stock | Reconcile by part and lot across issues, intact returns, installation, discards and stock. Track failed episodes. | Supplier specification, calibrated weighing records, photos or equivalent job records and reconciled issues |
+| `chemical_ledger` | workshop_resole | Bonding and preparation products, on-boot retention and measured releases | Chemical issue, consumption and fate ledger | Formulation and lot, supplier sheet, issue and return, tare and volume or mass, documented density where used, opening and closing stock, residue mass, capture or treatment and measured plant releases by substance | Record quantities by formulation using weighed issues with taring and stock checks or a supported density conversion. Collect independently supported retained, captured, transferred and released fractions. Retain the actual product-specific SDS revision and batch, constituent identities and mass basis, measurement or validated fate balance by species and interval, capture or transfer and actual air receiving compartment. Preserve unresolved identities and quantities. | kg of formulation and kg of evidenced constituent | At issue and stock checks, residue transfer and each monitored operation | Match the actual route and measurement period including cleanup and later attempts | Declared preparation, application and finishing areas and their capture systems | Reconcile each formulation stock. Partition known constituent fate by separately substantiated paths and disclose the remainder. | Supplier technical or safety sheet, instrument checks, inventory, waste receipts and applicable release measurements |
 | `power_ledger` | workshop_resole | Direct and shared shop electricity | Meter and equipment activity ledger | Meter boundaries, interval readings, voltage and supply, bench and machine use, measured loads, timing, occupancy or served area and all users | Collect direct and shared meter data with matched duty or occupancy records. Record attributable setup, extraction, standby and cleanup. | kWh | Each metered interval and applicable task or duty change | All activity periods attributable to the cohort including pre-handoff rework | Site circuits and all users served by each shared load | Use direct readings once and partition the residual shared total using a measured causal driver. | Meter records and checks, driver observations and energy reconciliation |
-| `residual_ledger` | workshop_resole | Consumable use, residue storage and transfers | Issue, weighing and receiving ledger | Consumable identity and tare, retained reusable stock, waste identity and origin, net mass, opening and closing stock, separated capture, pickup, first receiver and destination, customer returns | Segregate and weigh actual streams. Reconcile issues and stock and retain the receiver receipt or custody evidence for each route. | kg | At issue or retirement, stock checks, transfer or handback | All cohort activity and later custody movements needed to close the balance | Workshop supply and residue stocks, handback and first receivers | Attribute direct or measured shares by stream and close the balances without counting transfers twice. | Product specifications, calibration, stock checks, waste manifests and signed or digital receipts |
+| `residual_ledger` | workshop_resole | Consumable use, residue storage and transfers | Issue, weighing and receiving ledger | Consumable identity and tare, retained reusable stock, waste identity and origin, net mass, opening and closing stock, separated capture, pickup, first receiver and destination, customer returns | Segregate and weigh actual streams. Reconcile issues and stock and retain the receiver receipt or custody evidence for each route. For actual abrasion keep source material and stage, capture or collection stock, involved abrasive identity and condition, actual receiver, and any independently observed released mass and size basis. Keep retired belts as their actual supplied article and actual disposal record, separate from captured dust. | kg | At issue or retirement, stock checks, transfer or handback | All cohort activity and later custody movements needed to close the balance | Workshop supply and residue stocks, handback and first receivers | Attribute direct or measured shares by stream and close the balances without counting transfers twice. | Product specifications, calibration, stock checks, waste manifests and signed or digital receipts |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `divide_by_accepted_pairs` | all inventory rows | Divide each attributable exchange total for the matched cohort by the positive count of uniquely accepted first original-pair handbacks. Keep the resources of eligible failed or cancelled episodes and each rework attempt in the numerator. Exclude ineligible intake-only jobs from this numerator and disclose them separately. Report open or unmatched cases as incomplete until closed. Apply normalization once. | job_ledger; matched attributable exchange totals | exchange amount per reference flow | danner-work-order; red-wing-repair-form; ghgp-product-allocation |
-| `reconcile_outsoles` | new_rubber_outsole, new_leather_outsole, removed_rubber_outsole, removed_leather_outsole, rejected_rubber_outsole, rejected_leather_outsole | Net new material used is documented issue less intact return, adjusted for net stock still held at the bench. Reconcile it to new material installed on accepted and unsuccessful jobs, new discards and other documented losses. Tally old removed parts independently including parts returned with the customer boots. Disclose unexplained differences and never net old mass against new purchases. | parts_ledger; job_ledger; residual_ledger | matched cohort mass by physical stream in kg before normalization | danner-resole-service; ghgp-product-allocation |
-| `reconcile_chemical_fate` | polychloroprene_cement, ethyl_acetate_cleaner, discarded_cement, ethyl_acetate_air | Use measured net issues excluding intact returns and unused stock. A product purchase enters as formulation mass. Use ingredient fractions only when supported for the actual formulation and keep them for the constituent fate balance. Quantify measured substance-specific releases to air with elapsed time and capture or treatment records as applicable. Keep measured residues and unresolved mass separate. Do not treat all formulation loss as emission or add the same ingredient as a separate purchase. | chemical_ledger; residual_ledger | matched input and measured waste or emission amounts in kg before normalization with any coverage gaps | ghgp-product-allocation |
+| `reconcile_outsoles` | new_rubber_outsole, new_leather_outsole, removed_rubber_outsole, removed_leather_outsole, rejected_rubber_outsole, rejected_leather_outsole, vibram_lisk_rubber_sheet | Net new material used is documented issue less intact return, adjusted for net stock still held at the bench. Reconcile it to new material installed on accepted and unsuccessful jobs, new discards and other documented losses. Tally old removed parts independently including parts returned with the customer boots. Disclose unexplained differences and never net old mass against new purchases. | parts_ledger; job_ledger; residual_ledger | matched cohort mass by physical stream in kg before normalization | danner-resole-service; ghgp-product-allocation; vibram-repair-rubber-sheet |
+| `reconcile_chemical_fate` | polychloroprene_cement, ethyl_acetate_cleaner, discarded_cement, ethyl_acetate_air, barge_tf_contact_adhesive, discarded_barge_tf_residue, n_propyl_acetate_air, n_heptane_air, methyl_acetate_air | Use measured net issues excluding intact returns and unused stock, and enter the actual supplied formulation once. Use a lot-specific verified mass fraction or bounded constituent evidence, preserving any uncertainty and unsupported composition. For each applicable emitted species use measured released mass or a substantiated same-constituent balance that independently accounts for held, on-boot, captured, recovered, transferred or treated quantities. Verify the actual receiving compartment and retain the effect of the declared cutoff. A supplier formulation, a missing stock balance or a bulk solvent loss alone supplies no emitted amount. Count each monitored release, retained amount and treatment route once. | chemical_ledger; residual_ledger | matched input and measured waste or emission amounts in kg before normalization with any coverage gaps | ghgp-product-allocation; barge-tf-formulation |
+| `calculate_outsole_dust` | captured_rubber_dust, captured_leather_outsole_dust, rubber_outsole_pm10_air, leather_outsole_pm10_air | Where eligible work actually abrades identified material, group observations by source material and attributable task. Weigh separately captured material with tare and verify actual recipient or held stock. For release to air require actual source and receiving compartment and measured or otherwise substantiated size-selective emitted mass, accounting for capture exactly once. Use an applicable outlet method with compatible source size, dry/wet basis and sampling coverage. A mixed sample remains a mixed result unless material contributions are independently evidenced. Removed outsole mass, abrasive loss, work-area concentration and captured weight alone cannot establish released particulate mass. Unmeasured releases remain gaps. | parts_ledger; residual_ledger; source identity and task, capture and receiving records, actual emitted-mass evidence | Separate material-specific capture and released mass in declared units before normalization | epa-pm-size-201a; ghgp-product-allocation |
 | `reconcile_shop_power` | workshop_electricity | For each interval add directly metered cohort use to residual shared electricity multiplied by the cohort driver's fraction of the sum across all served users. Reconcile allocated amounts and any uncovered share to each interval's total and sum the cohort contribution across intervals. | power_ledger; job_ledger | matched cohort electricity in kWh before normalization | ghgp-product-allocation |
 | `close_residual_stock` | workshop_resole | For each stream reconcile generation to transfers to receivers or the owner plus closing stock less opening stock, with separate documented adjustments for other lots and internal transfers. Reconcile reused material to actual internal reuse or a separate receiver without counting it as discarded. Keep quantities with unconfirmed destination visible. | residual_ledger; parts_ledger; chemical_ledger; job_ledger | matched net residual mass by physical stream in kg before normalization | ghgp-product-allocation |
 
@@ -388,6 +515,7 @@ Record actual measured mass by substance and release interval. Track captured or
 | `validate_pair_release` | accepted_resole | Require a paid authorized order, evidence of two matching eligible original customer-owned boots with retainable structure, both agreed outsoles installed, route-specific recorded checks and first qualified handback. Require 1 Item(s) service output per accepted pair episode. Flag absent handback, swapped boots, single-boot work and wider rebuilds. | unsd-cpc3-87210; danner-resole-service; danner-work-order; red-wing-repair-form |
 | `validate_matched_cohort` | workshop_resole | Reconcile intake, eligible cases, closed failures, open cases, each rework attempt and unique accepted handbacks. Require the same cohort for the numerator and denominator and a positive denominator for release. Flag unexplained omissions and duplicate service episodes. | danner-work-order; ghgp-product-allocation |
 | `validate_balances_and_links` | workshop_resole | Check independent new and old outsole balances, measured chemical input and evidenced fate, and no duplicated electricity. Verify each material identity and its provider, each evidenced receiver and whether any part was returned to the owner. Assess completeness and qualify outputs with explicit gaps. | ghgp-product-allocation |
+| `validate_formulation_and_abrasion` | Actual formulation, issued outsole and abrasion fates | Check the exact actual supplied article and the installed, retained and transferred mass balance. Keep any SDS constituent evidence distinct from an independently supported release. Check measurement size, material and air receiving basis and avoid duplicate capture, transfer, treatment or overlapping particulate coverage. Require disclosure of unresolved quantities, identities and actual fates. | vibram-repair-rubber-sheet; barge-tf-formulation; epa-pm-size-201a; ghgp-product-allocation |
 | `validate_use_limit` | workshop_resole | Confirm disclosure of comparability strata and the handback-only quality gate. Keep any service-life extension, avoided manufacture or safety performance claim outside this dataset. | unsd-cpc3-87210; danner-resole-service; ghgp-product-allocation |
 
 ## 10. Published Dataset Profile
@@ -411,3 +539,6 @@ Record actual measured mass by substance and release interval. Track captured or
 | danner-work-order | handbook | Danner Recrafting Department, Recrafting Order Form, p. 1. https://global.danner.com/media/forms/recrafting_form.pdf | Boot style and size, authorized separate resole or rebuild, paid service and the owner's collection or return dispatch |
 | red-wing-repair-form | handbook | Red Wing Shoe Company Repair Shop, Repair Form, 2024, p. 1. https://www.redwingshoes.com/on/demandware.static/-/Library-Sites-UnifiedRedWingSharedLibrary/default/RWRH_RepairForm_0924.pdf | Fee-based intake and return, distinct resoling and heel-only options, additional services and construction-based eligibility |
 | ghgp-product-allocation | standard | WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 8 and 9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | Data quality, process subdivision and causal physical allocation principles |
+| vibram-repair-rubber-sheet | handbook | [Vibram Repair Catalogue, art. 07170 LISK, printed p. 118 (PDF p. 120)](https://eu.vibram.com/on/demandware.static/-/Sites-VibramEU-Library/default/dw8760b92c/pdfs/RepairCatalogue_EN.pdf#page=120) | Identifies a rubber sheet supplied for repair soles. The site still needs an actual approved full-outsole specification and a matched supply lot. |
+| barge-tf-formulation | handbook | [Barge Cements, All Purpose TF DA071/DA081 SDS, §§1 and 3, PDF pp. 1–2](https://www.bargeadhesive.com/uploads/6/4/8/2/6482595/da071_da081.pdf#page=2) | Identifies the adhesive article and disclosed n-propyl acetate, n-heptane and methyl acetate for a verified matching lot. The sheet does not report workshop release amounts. |
+| epa-pm-size-201a | method_factor | [US EPA, Method 201A, §§1–3 (2020), stationary source size-selective particulate measurement](https://www.epa.gov/sites/default/files/2019-08/documents/method_201a_0.pdf#page=1) | Supports an applicable outlet's documented filterable PM size basis. Does not establish a condition, size distribution, or emission rate at the repair site. |
