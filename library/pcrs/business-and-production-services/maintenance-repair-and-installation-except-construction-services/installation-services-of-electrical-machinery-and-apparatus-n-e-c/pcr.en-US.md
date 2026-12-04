@@ -97,11 +97,11 @@ The count token `item` denotes the native count unit Item(s). A repeat visit, ch
 
 ###### Motor gasoline (`road_gasoline`)
 
-Installer-operated gasoline van or service vehicle on an attributable trip leg.
+Use separately inventoried gasoline only for an actual attributable contractor trip and verified supplied grade and blend. Preserve the observed phase and visit boundary.
 
 - Selected flow: Motor gasoline
 - Flow property / unit: Volume / L
-- Amount rule: Attribute recorded litres of actual fuel use by vehicle and trip leg.
+- Amount rule: Attributable actual litres burned plus documented attributable unburned losses before normalization.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -111,11 +111,11 @@ Installer-operated gasoline van or service vehicle on an attributable trip leg.
 
 ###### Road diesel (`road_diesel`)
 
-Installer-operated diesel van or service vehicle on an attributable trip leg.
+Use separately inventoried road diesel only for an actual attributable contractor trip and its verified supplied grade and blend. Preserve the observed phase and visit boundary.
 
 - Selected flow: Road diesel
 - Flow property / unit: Volume / L
-- Amount rule: Attribute recorded litres of actual fuel use by vehicle and trip leg.
+- Amount rule: Attributable actual litres burned plus documented attributable unburned losses before normalization.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -157,7 +157,7 @@ Purchased van legs with a verified transport inventory per vehicle distance. Use
 
 ###### Fossil carbon dioxide to air from road travel (`road_co2`)
 
-Direct emissions from fossil fuel burned on attributable road legs where the linked inventory does not already cover combustion.
+Report measured or compatibly calculated fossil CO2 from actual attributable combustion. Match fuel grade and verified fossil carbon share for the burned fuel. Report verified biogenic CO2 separately and disclose an unresolved split with any supported total.
 
 - Selected flow: Fossil carbon dioxide to air from road travel
 - Flow property / unit: Mass / kg
@@ -197,6 +197,76 @@ Direct nitrous oxide from attributable road combustion not covered by a linked d
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ipcc-mobile-combustion-2006`
 
+###### Biogenic carbon dioxide from road tailpipe to air (`road_biogenic_co2`)
+
+Use the documented biogenic carbon content of the actual burned fuel blend, such as bioethanol in gasoline or biodiesel in diesel, or a compatible origin-resolved measurement. Keep the fossil share separate.
+
+- Selected flow: Biogenic carbon dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Carbon monoxide from road tailpipe to air (`road_carbon_monoxide`)
+
+Use measured or calculated CO mass matched to the attributable vehicle and operating phases.
+
+- Selected flow: Carbon monoxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Nitrogen oxides from road tailpipe to air (`road_nox`)
+
+Match the supported mass convention, such as mass as NO2, to the actual factor, result and selected flow. Use an aggregate or identified constituents only once for their common coverage.
+
+- Selected flow: Nitrogen oxides from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Primary road tailpipe particulate matter ≤ 2.5 µm to air (`road_exhaust_pm25`)
+
+Use a compatible primary exhaust PM2.5 mass and size cut. Separate brake and tyre wear and resuspended dust. Do not add overlapping particulate size fractions or totals.
+
+- Selected flow: Primary road tailpipe particulate matter ≤ 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Sulfur dioxide from road tailpipe to air (`road_sulfur_dioxide`)
+
+Use measured SO2 mass or a compatible source-specific estimate. For a fuel sulfur balance verify sulfur content in actual burned fuel, the emitted gaseous share and S-to-SO2 basis. Exclude sulfur counted as particulate sulfate.
+
+- Selected flow: Sulfur dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-road-fuel-sulfur`
+
 ### Process: Onsite motor handling, fit-up and acceptance (`motor_installation`)
 
 #### Inputs
@@ -233,11 +303,11 @@ Documented site grid load consumed exclusively for a local check integral to phy
 
 ###### Diesel for mobile onsite handling equipment (`site_lift_diesel`)
 
-Own or rented mobile handling equipment where job fuel is evidenced and separate from the purchased rental inventory.
+Use the separately inventoried fuel for actual included diesel-powered mobile handling with documented make/class, operation and supplier coverage. Reconcile matching net issues, verified burn and documented attributable unburned losses. Keep unused returns and carried stock out of supply.
 
 - Selected flow: Diesel for mobile onsite handling equipment
 - Flow property / unit: Volume / L
-- Amount rule: Use job-attributed actual consumption and keep it distinct from road diesel and any supplier-covered fuel.
+- Amount rule: Attributable actual litres burned plus documented attributable unburned losses before normalization.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -309,7 +379,7 @@ First authorized physical acceptance tied to the same motor and pump as the elig
 
 ###### Fossil carbon dioxide to air from mobile handling equipment (`site_co2`)
 
-Separate onsite mobile combustion of fossil diesel attributable to the job.
+Use an actual origin-resolved exhaust measurement or the verified fossil share of documented burned fuel and matching off-road factor. Keep supported biogenic emissions separate. Preserve a supported total and disclose missing origin evidence.
 
 - Selected flow: Fossil carbon dioxide to air from mobile handling equipment
 - Flow property / unit: Mass / kg
@@ -347,6 +417,76 @@ Direct nitrous oxide from separately attributed onsite mobile combustion not cov
 - Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
+- Sources: `ipcc-mobile-combustion-2006`
+
+###### Carbon monoxide from diesel combustion to air (`site_diesel_co_air`)
+
+Record direct exhaust CO by applicable source duty and interval. Use an actual measurement or a factor compatible with the equipment and the documented activity basis.
+
+- Selected flow: Carbon monoxide from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the positive accepted installation count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves-nonroad`
+
+###### Nitrogen oxides from diesel combustion to air (`site_diesel_nox_air`)
+
+Record direct exhaust NOx using the mass convention supported by the observation or factor, such as NO2-equivalent mass. Confirm the convention of the selected flow. Keep the covered NOx aggregate and its components mutually exclusive.
+
+- Selected flow: Nitrogen oxides from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the positive accepted installation count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves-nonroad`
+
+###### Primary diesel exhaust particulate matter ≤ 2.5 µm to air (`site_diesel_exhaust_pm25_air`)
+
+Use the PM2.5 exhaust mass on a size-cut basis compatible with the measurement or factor. Keep non-exhaust dust separate and avoid adding the same particulate mass via another size fraction or total.
+
+- Selected flow: Primary diesel exhaust particulate matter ≤ 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the positive accepted installation count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves-nonroad`
+
+###### Sulfur dioxide from diesel combustion to air (`site_diesel_so2_air`)
+
+Use a matched exhaust measurement, a compatible SO2 factor, or a fuel-sulfur balance with an evidenced gaseous sulfur fraction and conversion from S to SO2. For factor or balance estimates verify the actual fuel sulfur basis and separate any sulfur retained or already represented in particulate matter.
+
+- Selected flow: Sulfur dioxide from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the positive accepted installation count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves-nonroad`
+
+###### Biogenic carbon dioxide from blended diesel combustion to air (`site_diesel_biogenic_co2_air`)
+
+If the burned fuel contains evidenced biogenic carbon, report the matching biogenic share of direct carbon dioxide. Use documented carbon content and origin or a compatible origin-resolved exhaust result. Preserve total CO2 and the origin gap where the split lacks evidence.
+
+- Selected flow: Biogenic carbon dioxide from blended diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable kg divided by the positive accepted installation count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-mobile-combustion-2006`
 
 ### Process: Installation closeout and residual transfer (`motor_closeout`)
@@ -433,8 +573,8 @@ The ledgers below specify site evidence to collect. Formal exchange protocol bin
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_motor_gate | motor_installation | service identity and count | work order, billing and acceptance | job and attempt IDs, separate scope and charge terms, payment evidence, motor identifier, owner title and delivery, pump asset, ready interface, nonhazardous setting, installed condition, required local check outcome, authorized signoff and date | Reconcile purchase and billing records with asset custody, dispatch history and acceptance. Flag repeats, substitutions, rejects and unresolved items. | item | each job and attempt | first mobilization to acceptance, cancellation or closure | declared customer sites and designated pump assets | count one first accepted handoff per eligible job | matched scope, charge, title, same-asset readiness and dated authorized acceptance |
-| cp_travel_log | motor_mobilization | installer and supplier travel | trip, fuel, charging and supplier records | trip and segment IDs, job and other served jobs, vehicle and carrier, fuel or electricity, consumption, distance and basis, origin and destination, inclusions, factors and activity units | Match trip logs and fuel or charger readings and carrier activity to actual order legs. Reconcile outbound, return and repeat travel and supplier coverage. | km, L, kWh as applicable | each attributable trip and leg | attributable dispatch through return and closeout | declared legs serving the job | aggregate each separate attributable quantity and divide by accepted count | dispatch record, odometer or route record, energy or fuel evidence, supplier boundary |
-| cp_site_energy | motor_installation | handling, fit-up and handoff check energy | meter, task log and equipment or hire record | meter ID and boundaries, task intervals, kWh, fuel use where applicable, operating or rental hours, equipment and supply type, other loads, supplier inclusions | Match interval readings to site work and the acceptance log. Use source-supported incremental estimation only where separately metered data are unavailable. Check the hire scope for electricity or fuel overlaps. | kWh, L, h as applicable | each work interval and equipment use | first attributable onsite work through physical handoff and closeout | prepared pump position and attributable equipment or metering extent | sum nonoverlapping attributed quantities and divide by accepted count | readings, interval log, increment rationale and uncertainty, equipment record, hire documentation |
+| cp_travel_log | motor_mobilization | installer and supplier travel | trip, fuel, charging and supplier records | trip and segment IDs, job and other served jobs, vehicle and carrier, fuel or electricity, consumption, distance and basis, origin and destination, inclusions, factors and activity units | Match trip logs and fuel or charger readings and carrier activity to actual order legs. Reconcile outbound, return and repeat travel and supplier coverage. Reconcile the matched fuel stock opening, deliveries, transfers and closing balance, verifying separately actual burned quantity and attributable documented unburned losses and their fates. Exclude unused returned or carried-forward fuel. Disclose unexplained differences. Match measurements or factors to actual vehicle class and model year, powertrain and fitted controls, fuel grade and blend, activity phase and local conditions. Use time, distance, starts, burned fuel or other units only where required by the applicable factor. Convert a volume or energy basis using verified fuel properties as needed. | km, L, kWh as applicable | each attributable trip and leg | attributable dispatch through return and closeout | declared legs serving the job | aggregate each separate attributable quantity and divide by accepted count | dispatch record, odometer or route record, energy or fuel evidence, supplier boundary |
+| cp_site_energy | motor_installation | handling, fit-up and handoff check energy | meter, task log and equipment or hire record | meter ID and boundaries, task intervals, kWh, fuel use where applicable, operating or rental hours, equipment and supply type, other loads, supplier inclusions | Match interval readings to site work and the acceptance log. Use source-supported incremental estimation only where separately metered data are unavailable. Check the hire scope for electricity or fuel overlaps. Record the actual lift or other handler ID, measured engine use, work or duty, engine class, grade, blend, controls, actual fuel burn and returned stock and loss fate where applicable. Distinguish field electricity or operator/rental coverage. Match the short handoff check to its own measured interval without assuming routine pump operation. | kWh, L, h as applicable | each work interval and equipment use | first attributable onsite work through physical handoff and closeout | prepared pump position and attributable equipment or metering extent | sum nonoverlapping attributed quantities and divide by accepted count | readings, interval log, increment rationale and uncertainty, equipment record, hire documentation |
 | cp_material_issue | motor_installation | installation materials and retained items | material issue and stock ledger | job ID, material identity and origin, net mass, installed portions, rework, returns and discards | Match issue and return records to work order and compare actual quantities with material balances. Use measured net mass or traceable item count times verified unit mass. | kg | each issue, return and rework | attributable work order period | work area and stock location | aggregate net issued amounts separately by material and divide by accepted count | traceable weighing or unit masses, issue and return balance |
 | cp_residual_fate | motor_closeout | packaging and consumable residuals | closeout and transfer ledger | job ID, material, owner, gross and tare masses where measured, carried stock, returned and discarded portions, receiver, destination and treatment | Match starting custody, observed transfers and final destinations. Record unused returns and reuse alongside wastes and link the responsible treatment route. | kg | each transfer and closure | unpacking through attributable waste transfer or documented handover | worksite, custody point and receiving party | aggregate attributable net waste separately by material and fate and divide by accepted count | weigh ticket or measured material basis, dated transfer and receiver or confirmed custody return |
 
@@ -444,7 +584,8 @@ The ledgers below specify site evidence to collect. Formal exchange protocol bin
 | --- | --- | --- | --- | --- | --- |
 | normalize_completed_jobs | all inventory rows | Divide the sum of each attributable exchange for the same defined closed eligible cohort by the strictly positive count of first accepted installations in that cohort. Include attributable attempts and rework with no separate output. | cp_motor_gate, cp_travel_log, cp_site_energy, cp_material_issue, cp_residual_fate | exchange amount per reference flow | ghgp-product-standard-2011 |
 | convert_net_electricity | road_charge, site_handling_grid, site_check_grid | Multiply distinct attributable kWh by 3.6 for energy in MJ. Apply only once and retain the original unit. | cp_travel_log, cp_site_energy | attributable electricity in MJ for normalization | ghgp-product-standard-2011 |
-| calculate_uncovered_combustion | road_co2, road_ch4, road_n2o, site_co2, site_ch4, site_n2o | For each leg or onsite mobile source, multiply attributable activity by the compatible factor for each uncovered pollutant. Preserve factors' fuel, vehicle or equipment class, geography, dates, operating scope and units. Convert activity where needed using documented fuel properties. Keep road and off-road distinct and normalize the resulting masses. Add separate rows for other relevant direct pollutants when substantively present. Record verified linked coverage and disclose any emissions or upstream fuel supply still unresolved. | cp_travel_log, cp_site_energy, matched factor units and references | separate uncovered emissions by species and source in kg per reference flow | ipcc-mobile-combustion-2006, ghgp-product-standard-2011 |
+| reconcile_combustion_fuel | road_gasoline, road_diesel, site_lift_diesel | Reconcile accountable fuel by source, grade and interval from verified opening/closing stock, inflows, unused returns, transfers, actual burn and documented handling losses. For a separate supply model include attributable burn plus documented attributable unburned losses once. Keep unexplained differences and actual loss fates explicit. Sum or allocate only to the actual cohorts and each source's activity scope. | cp_travel_log; cp_site_energy | Attributed supply, actual burn and documented fate separately | ipcc-mobile-combustion-2006, epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur, epa-moves-nonroad |
+| calculate_uncovered_combustion | road_co2, road_ch4, road_n2o, site_co2, site_ch4, site_n2o, road_biogenic_co2, road_carbon_monoxide, road_nox, road_exhaust_pm25, road_sulfur_dioxide, site_diesel_co_air, site_diesel_nox_air, site_diesel_exhaust_pm25_air, site_diesel_so2_air, site_diesel_biogenic_co2_air | For each actual road leg or site handling source separately sum compatible measured released mass or applicable activity multiplied by a species-specific factor over disjoint intervals. Use burn alone for fuel-based factors. Match actual road mode and phases including starts, running and idle, and match actual lift work, engine duty and controls for non-road sources. Retain original activity units, conversion basis, actual compartments and verified carbon origin. Apply a complete vehicle or handler activity dataset once when its fuel, operation and pollutant scope is verified. When modelled separately use supply-only background and the attributable foreground releases, resolving any hire or provider overlap. An unresolved species or source does not establish zero. | cp_travel_log; cp_site_energy; actual source/activity, applicable measured mass or factor and verified provider coverage | Attributable air mass in kg for each species and source before normalization | ipcc-mobile-combustion-2006, epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur, epa-moves-nonroad |
 | reconcile_material_transfer | material and waste rows | Reconcile issued amounts by material to installed, returned and discarded amounts with separately documented stock changes. For weighed waste use gross minus tare. Reconcile packaging custody and fate separately from consumption. Link transfer and treatment once. | cp_material_issue, cp_residual_fate | traceable attributable net mass by material and destination | ghgp-product-standard-2011 |
 
 ### Data Quality Requirements
@@ -463,6 +604,7 @@ The ledgers below specify site evidence to collect. Formal exchange protocol bin
 | validate_eligibility_gate | service applicability and acceptance | Review the evidence ledger for applicability. Return the record as out of scope or pending if it lacks a separable paid physical scope, customer title, already delivered standard motor, existing pump with prepared interface in a nonhazardous setting, or first authorized acceptance of the same motor on that pump. A repair invoice, bundled payment, unsigned checklist or operation record alone cannot qualify it. | unsd-cpc3-motor-2025, deer-run-paid-irrigation-2024, abb-motor-installation-2018, gibbons-witham-handback-2026 |
 | validate_reference_and_cohort | denominator and covered jobs | Verify the counted installation is the sole reference product at 1 item. Confirm unique accepted output events, excluded duplicates and a positive accepted count, and reconcile all reported exchanges and attributable failed or cancelled work with the same closed cohort. | ghgp-product-standard-2011 |
 | validate_transport_combustion_coverage | trip resources, lifting and direct releases | For each actual road and onsite combustion source check distinct fuel and service coverage, applicable direct fossil carbon dioxide, methane and nitrous oxide and other relevant releases within the intended LCI scope. Confirm factor identity and compatible unit and no double counting with a linked transport or lift dataset. Report missing pollutant or upstream coverage explicitly and withhold complete status while material gaps persist. | ipcc-mobile-combustion-2006, ghgp-product-standard-2011 |
+| validate_actual_fuel_and_source_origins | Actual road and onsite handler origin, burn and provider boundaries | Reconcile fuel supply, actual burn and evidenced losses separately for road transport and site handling. Confirm an origin-resolved and source-compatible basis for each recorded species. Keep operator, rental, grid and transport boundaries disjoint. Preserve unresolved amounts and actual loss fate. | ipcc-mobile-combustion-2006, epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur, epa-moves-nonroad |
 | validate_energy_and_material_fate | onsite energy, materials and waste | Confirm the job's onsite meter coverage and check interval end at physical handoff, except attributable closeout loads documented separately. Reconcile purchased energy, installed input, retained or returned owner property, and specific waste transfers without double counting. Report missing or unresolved exchange identity or custody evidence as incomplete. Distinguish evidenced absence from missing measurements and keep incomplete exchanges visible. | ghgp-product-standard-2011 |
 
 ## 10. Published Dataset Profile
@@ -487,3 +629,7 @@ The ledgers below specify site evidence to collect. Formal exchange protocol bin
 | gibbons-witham-handback-2026 | literature | [Gibbons Engineering Group, Reactive and fast response by Gibbons, August 6, 2026](https://gibbonsgroup.co.uk/case-studies/reactive-and-fast-response-by-gibbons/) | Observed motor fit-up and handback within a broader supplier-sourced repair and commissioning job. |
 | ipcc-mobile-combustion-2006 | official_guidance | [2006 IPCC Guidelines, Volume 2, Chapter 3, Mobile Combustion, sections 3.2 and 3.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Direct combustion coverage, separate road and mobile off-road factors, and matching factor and activity units. No fixed factor is assigned here. |
 | ghgp-product-standard-2011 | standard | [GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 7–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | Accounting boundary, primary activity data, shared-resource allocation, treatment modelling and uncertainty disclosure. |
+| epa-mobile-combustion-2023 | method_factor | [US EPA, Direct Emissions from Mobile Combustion Sources, December 2023, §§1–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O. |
+| epa-moves6-road | method_factor | [US EPA, Overview of the Motor Vehicle Emission Simulator (MOVES6), §§1.1 and 3.1–3.4](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear. |
+| epa-road-fuel-sulfur | method_factor | [US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9, continued in MOVES6](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112) | On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources. |
+| epa-moves-nonroad | method_factor | [US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, EPA-420-R-21-021, §§2–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Scope, duty and pollutant bases for actual non-road compression-ignition engines, including exhaust PM2.5 and sulfur partition. |
