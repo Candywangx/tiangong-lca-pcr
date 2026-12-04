@@ -247,6 +247,26 @@ process_inventory:
               source_ids:
                 - ghg-protocol-product-2011
             ranges: []
+        - row_id: tamiya_53042_ball_diff_grease_in
+          role: "Tamiya 53042 ball differential grease"
+          name: "Tamiya 53042 ball differential grease"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply when the workshop issues verified Tamiya item 53042 for a compatible ball differential specified in a qualifying complete first build. Measure attributable net grease consumed, including application and separately documented losses on matched attempts. Keep owner kit grease in the kit custody and coverage account. Account for replacement stock or reissued grease only once."
+          amount:
+            expression: "Attributable mass A_i / Q for the matched acceptance cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_ball_diff_grease
+              source_ids:
+                - tamiya-ball-diff-grease-53042
+                - ghg-protocol-product-2011
+            ranges: []
         - row_id: new_corrugated_box_in
           role: "New corrugated fibreboard box"
           name: "New corrugated fibreboard box"
@@ -385,6 +405,26 @@ process_inventory:
                 - wpl-build-check
                 - ghg-protocol-product-2011
             ranges: []
+        - row_id: discarded_tamiya_53042_ball_diff_grease
+          role: "Separately discarded Tamiya 53042 grease"
+          name: "Separately discarded Tamiya 53042 grease"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply to identifiable item 53042 excess or rework residue segregated as grease waste from matched work. Record measured mass, holding inventory and documented receiving route. Attribute grease in mixed waste to the actual mixed stream with evidence, without recording that grease mass again in this row."
+          amount:
+            expression: "Attributable mass A_i / Q for the matched acceptance cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_ball_diff_grease
+              source_ids:
+                - tamiya-ball-diff-grease-53042
+                - ghg-protocol-product-2011
+            ranges: []
         - row_id: discarded_owner_test_battery
           role: "Discarded owner test battery pack"
           name: "Discarded owner test battery pack"
@@ -484,6 +524,18 @@ dataset_production:
       site_scope: "Workshop stores, benches and in-boundary packing"
       aggregation_rule: "Sum each material by article, job and actual disposition. Count only the amount attributable to the cohort."
       quality_evidence: "Supplier evidence, traceable weights or stock records, documented source and disposition"
+    - protocol_id: cp_ball_diff_grease
+      process_id: "toy_assembly"
+      flow_role: "Compatible manufacturer-specified Tamiya 53042 grease"
+      record_type: "Build specification, supplier and issue ledger, tared weighing and residue register"
+      raw_fields: "Work order, compatible differential and specification revision, supplier item and lot, owner or workshop source, tared mass issued and usable returns, grease retained on the car, remaining stock or work in progress, segregated residue, other documented fate and receiver"
+      collection_method: "Verify item 53042 against the actual issue and accepted build. Use tared issue or before-and-after weighing and follow the retained and residual amounts. Distinguish shop issue from grease supplied with the owner kit. Link actual waste to the first documented disposition."
+      unit: "kg"
+      frequency: "Each issue, application, usable return, residue transfer and stock reconciliation"
+      temporal_coverage: "Matched first assembly and attributable rework through each verified fate"
+      site_scope: "Workshop stores, assembly bench and identified waste handling points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Manufacturer specification, job-linked lot and issue evidence, suitable verified scale and tare, stock and confirmed disposition records"
     - protocol_id: cp_fates
       process_id: "toy_assembly"
       flow_role: "Unused returns, failed goods, wastes and observed releases"
@@ -542,6 +594,17 @@ dataset_production:
       source_ids:
         - wpl-build-check
         - ghg-protocol-product-2011
+    - id: ball_diff_grease_balance
+      applies_to: "tamiya_53042_ball_diff_grease_in, discarded_tamiya_53042_ball_diff_grease"
+      rule: "For the matched cohort subtract usable returns and unused closing stock from attributable shop issue, including any associated issue carried into the cohort. Reconcile net consumed grease to retained grease, separately discarded grease and other documented fates. Track pending work separately through its eventual cohort and report unexplained differences. Use the reconciled input and measured separately discarded output in A_i / Q."
+      inputs:
+        - cp_ball_diff_grease
+        - cp_fates
+        - accepted_jobs
+      output: "Attributable input and separate waste in kg per reference flow"
+      source_ids:
+        - tamiya-ball-diff-grease-53042
+        - ghg-protocol-product-2011
     - id: normalize_exchange
       applies_to: "All non-reference inventory rows"
       rule: "For each atomic exchange, reconcile the attributable amount A_i in its original numerator unit for the selected workshop, route and release cohort. Report A_i / Q once when Q is positive. Include matched rework and defensibly assigned failures, and preserve open jobs and incompletely attributed amounts in their separate accounts."
@@ -595,6 +658,12 @@ validation_rules:
     rule: "Recalculate selected normalized rows, reconcile electricity once, and trace incorporated battery, returned test battery and check-energy accounts separately. Reconcile custody, work in progress, failures and actual first disposition. Material unknown masses, statuses, identities, unresolved attribution or treatment require an incomplete result."
     source_ids:
       - ghg-protocol-product-2011
+  - rule_id: v_ball_diff_grease
+    applies_to: "tamiya_53042_ball_diff_grease_in, discarded_tamiya_53042_ball_diff_grease"
+    rule: "For an applicable job verify compatibility, actual issue, ownership and the measured balance. Confirm the waste is separately segregated and trace pending stock. Count kit coverage and mixed waste only on their documented bases. Identify any material unexplained difference as incomplete evidence."
+    source_ids:
+      - tamiya-ball-diff-grease-53042
+      - ghg-protocol-product-2011
   - rule_id: v_claim
     applies_to: "Downstream interpretation"
     rule: "Limit interpretation to measured assembly and associated checks through handback. Keep full toy LCA, operating use, regulatory product certification and numerical estimates for unmeasured jobs outside the dataset claim."
@@ -634,13 +703,17 @@ data_sources:
     type: "literature"
     reference: "[WPL RC Official Store, Build For You Service](https://www.wpl-rc.com/products/build-for-you-service)"
     used_for: "Separate per-car service charge and production checks before packing within a combined purchase offer. Supports physical checking context only."
+  - id: "tamiya-ball-diff-grease-53042"
+    type: "literature"
+    reference: "[Tamiya, Ball Diff Grease, item 53042 and compatibility list](https://www.tamiya.com/english/products/53042/index.html)"
+    used_for: "Manufacturer product identity, purpose and chassis compatibility, including F103GT. Use the actual full build specification to establish applicability and workshop measurements for quantities."
   - id: "ghg-protocol-product-2011"
     type: "standard"
     reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–10](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
     used_for: "Boundary, site data quality, subdivision, causal allocation and uncertainty principles adapted to the workshop service."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c82fd14c7a5904b2821a224c2fd276d432bcfa8fd6d82c6628938643361e46b1"
+  source_sha256: "sha256:84e768b5250e7f2994b65710fa76310745c5c64f12a4bec5b9c40402466e2cab"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8195"
@@ -691,16 +764,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24301"
+    - unit_id: "normative_26206"
       family: "allocation"
       span:
         start:
-          offset: 24301
-          line: 315
+          offset: 26206
+          line: 345
           column: 1
         end:
-          offset: 26147
-          line: 323
+          offset: 28052
+          line: 353
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_shared | Electricity, supplies and shared operations | Use direct job measurements and subdivide the workshop account first. For the residual shared meter in each matched interval, allocate only the attributable share using an observed physical demand driver such as metered loads and linked occupation intervals. Document setup, shared lighting and idle use as attributable, unrelated or unassigned. Reconcile those shares with the supply total. Disclose any material unresolved remainder and the sensitivity to defensible alternative assignments. | ghg-protocol-product-2011 |\n| a_custody | Completed toy, returns, reuse and wastes | Assign attributable conversion burdens to the fee service. Treat the complete toy, incorporated owner material and usable returns as custody records. Apply no co-product allocation or substitution credit to a custody transfer, reissued part or assumed future recovery. Track actual ownership and fate. If a distinct saleable co-product is demonstrated, first subdivide its process and justify any remaining allocation in a separate documented case. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| a_failures | Acceptance cohort and unsuccessful production | Include all attempts and pre-release checks of ultimately accepted cars once. Link attributable failed work and consumed amounts to causal work orders or a documented homogeneous loss pool. Track open work in progress to its own eventual cohort, carrying previously measured burdens only once. Keep cancellations, unrelated jobs and failures that cannot be assigned in separate disclosed accounts. Exclude their counts from Q and disclose material unattributed burdens before publishing a result. | ghg-protocol-product-2011 |\n\n"
       headings:
@@ -719,12 +792,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24301
-              line: 315
+              offset: 26206
+              line: 345
               column: 1
             end:
-              offset: 24341
-              line: 315
+              offset: 26246
+              line: 345
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -739,18 +812,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37378"
+    - unit_id: "normative_41122"
       family: "validation"
       span:
         start:
-          offset: 37378
-          line: 355
+          offset: 41122
+          line: 387
           column: 1
         end:
-          offset: 38995
-          line: 364
+          offset: 43197
+          line: 397
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligibility | Work order, ownership and fee | Require a new unassembled customer-owned kit, the same owner's principal components and completed article, an actual separate manufacturing fee, and an eligible conventional electric toy configuration. Check every link against the same job evidence and exclude unsupported jobs. | unsd-cpc3-2025, unsd-isic4-3240, res-new-build, mindock-builds, sho-room-builds |\n| v_gate_count | toy_assembly_service | Reproduce the count from unique car IDs, the independent pass, closed exceptions and actual owner or authorized acceptance and handback. Verify the payment link and original gate date. Require positive Q and a 1 item service reference. Retain a separate physical custody register. | unsd-cpc3-2025, sho-room-builds, wpl-build-check |\n| v_inventory | Matched quantities and batteries | Recalculate selected normalized rows, reconcile electricity once, and trace incorporated battery, returned test battery and check-energy accounts separately. Reconcile custody, work in progress, failures and actual first disposition. Material unknown masses, statuses, identities, unresolved attribution or treatment require an incomplete result. | ghg-protocol-product-2011 |\n| v_claim | Downstream interpretation | Limit interpretation to measured assembly and associated checks through handback. Keep full toy LCA, operating use, regulatory product certification and numerical estimates for unmeasured jobs outside the dataset claim. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligibility | Work order, ownership and fee | Require a new unassembled customer-owned kit, the same owner's principal components and completed article, an actual separate manufacturing fee, and an eligible conventional electric toy configuration. Check every link against the same job evidence and exclude unsupported jobs. | unsd-cpc3-2025, unsd-isic4-3240, res-new-build, mindock-builds, sho-room-builds |\n| v_gate_count | toy_assembly_service | Reproduce the count from unique car IDs, the independent pass, closed exceptions and actual owner or authorized acceptance and handback. Verify the payment link and original gate date. Require positive Q and a 1 item service reference. Retain a separate physical custody register. | unsd-cpc3-2025, sho-room-builds, wpl-build-check |\n| v_inventory | Matched quantities and batteries | Recalculate selected normalized rows, reconcile electricity once, and trace incorporated battery, returned test battery and check-energy accounts separately. Reconcile custody, work in progress, failures and actual first disposition. Material unknown masses, statuses, identities, unresolved attribution or treatment require an incomplete result. | ghg-protocol-product-2011 |\n| v_ball_diff_grease | tamiya_53042_ball_diff_grease_in, discarded_tamiya_53042_ball_diff_grease | For an applicable job verify compatibility, actual issue, ownership and the measured balance. Confirm the waste is separately segregated and trace pending stock. Count kit coverage and mixed waste only on their documented bases. Identify any material unexplained difference as incomplete evidence. | tamiya-ball-diff-grease-53042, ghg-protocol-product-2011 |\n| v_claim | Downstream interpretation | Limit interpretation to measured assembly and associated checks through handback. Keep full toy LCA, operating use, regulatory product certification and numerical estimates for unmeasured jobs outside the dataset claim. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -767,12 +840,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37378
-              line: 355
+              offset: 41122
+              line: 387
               column: 1
             end:
-              offset: 37400
-              line: 355
+              offset: 41144
+              line: 387
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -843,93 +916,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_shared"
       identity_kind: "explicit"
-      unit_id: "normative_24301"
+      unit_id: "normative_26206"
       source_span:
         start:
-          offset: 24414
-          line: 319
+          offset: 26319
+          line: 349
           column: 1
         end:
-          offset: 25003
-          line: 319
+          offset: 26908
+          line: 349
           column: 590
     - pointer: "/allocation_rules/1"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_24301"
+      unit_id: "normative_26206"
       source_span:
         start:
-          offset: 25004
-          line: 320
+          offset: 26909
+          line: 350
           column: 1
         end:
-          offset: 25555
-          line: 320
+          offset: 27460
+          line: 350
           column: 552
     - pointer: "/allocation_rules/2"
       rule_id: "a_failures"
       identity_kind: "explicit"
-      unit_id: "normative_24301"
+      unit_id: "normative_26206"
       source_span:
         start:
-          offset: 25556
-          line: 321
+          offset: 27461
+          line: 351
           column: 1
         end:
-          offset: 26145
-          line: 321
+          offset: 28050
+          line: 351
           column: 590
     - pointer: "/validation_rules/0"
       rule_id: "v_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_37378"
+      unit_id: "normative_41122"
       source_span:
         start:
-          offset: 37473
-          line: 359
+          offset: 41217
+          line: 391
           column: 1
         end:
-          offset: 37885
-          line: 359
+          offset: 41629
+          line: 391
           column: 413
     - pointer: "/validation_rules/1"
       rule_id: "v_gate_count"
       identity_kind: "explicit"
-      unit_id: "normative_37378"
+      unit_id: "normative_41122"
       source_span:
         start:
-          offset: 37886
-          line: 360
+          offset: 41630
+          line: 392
           column: 1
         end:
-          offset: 38259
-          line: 360
+          offset: 42003
+          line: 392
           column: 374
     - pointer: "/validation_rules/2"
       rule_id: "v_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_37378"
+      unit_id: "normative_41122"
       source_span:
         start:
-          offset: 38260
-          line: 361
+          offset: 42004
+          line: 393
           column: 1
         end:
-          offset: 38687
-          line: 361
+          offset: 42431
+          line: 393
           column: 428
     - pointer: "/validation_rules/3"
-      rule_id: "v_claim"
+      rule_id: "v_ball_diff_grease"
       identity_kind: "explicit"
-      unit_id: "normative_37378"
+      unit_id: "normative_41122"
       source_span:
         start:
-          offset: 38688
-          line: 362
+          offset: 42432
+          line: 394
           column: 1
         end:
-          offset: 38993
-          line: 362
+          offset: 42889
+          line: 394
+          column: 458
+    - pointer: "/validation_rules/4"
+      rule_id: "v_claim"
+      identity_kind: "explicit"
+      unit_id: "normative_41122"
+      source_span:
+        start:
+          offset: 42890
+          line: 395
+          column: 1
+        end:
+          offset: 43195
+          line: 395
           column: 306
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -958,27 +1044,27 @@ normative_context:
           column: 243
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24301"
+      unit_id: "normative_26206"
       source_span:
         start:
-          offset: 24301
-          line: 315
+          offset: 26206
+          line: 345
           column: 1
         end:
-          offset: 24341
-          line: 315
+          offset: 26246
+          line: 345
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37378"
+      unit_id: "normative_41122"
       source_span:
         start:
-          offset: 37378
-          line: 355
+          offset: 41122
+          line: 387
           column: 1
         end:
-          offset: 37400
-          line: 355
+          offset: 41144
+          line: 387
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -987,5 +1073,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c82fd14c7a5904b2821a224c2fd276d432bcfa8fd6d82c6628938643361e46b1"
-  generated_content_sha256: "sha256:77cef534651f5bf2dc26282b342a86e58617457feba5096e6c8c063310d4a36c"
+    sha256: "sha256:84e768b5250e7f2994b65710fa76310745c5c64f12a4bec5b9c40402466e2cab"
+  generated_content_sha256: "sha256:18e64ed56e9548aa22055f7a19d786a6f17d5632661a75b3125471f46793eff0"
