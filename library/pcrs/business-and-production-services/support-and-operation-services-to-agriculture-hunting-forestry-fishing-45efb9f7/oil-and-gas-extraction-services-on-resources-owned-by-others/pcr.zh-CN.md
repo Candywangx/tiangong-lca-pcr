@@ -73,7 +73,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | boundary_mandate | 运营服务 | 纳入已签委托下的正常持续井运营、直至首道原油交接的实际边界内处理及其环境交换。若同一合同兼有钻井、修井、产品销售、独立运输或关闭，应分离各自工单、活动及负荷。无法证实可分离时，暂缓研究。 | unsd-cpc-3-notes; sec-south-texas-sonterra-2007; sec-arete-2011 |
 | boundary_gate | 实物交接和清单 | 原油交接点为业主或获授权接收方首次完成计量并验收实物之处。单独记录伴生气和采出水的实际去向及首个有记录的接收方，包括仍留于场内的转移。独立的上游或下游数据集止于对应接口。业主的产品签收可佐证实物边界，服务收费仍须单独证明。 | ecfr-oil-measurement; ifc-onshore-oil-gas; epa-produced-water |
-| boundary_exchange | 运营场址 | 将场址流程图和台账与流卡逐项核对。新增每一项实际适用的外购材料、空气或水体排放、废物或产品，归入正常运营期或记录排除理由。记录固体或液体残余物的实际管理去向，以及经计量的直接排放受纳环境。 | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water |
+| boundary_exchange | 运营场址 | 将场址流程图和台账与流卡逐项核对。新增每一项实际适用的外购材料、空气或水体排放、废物或产品，归入正常运营期或记录排除理由。记录固体或液体残余物的实际管理去向，以及经计量的直接排放受纳环境。仅在实际管理路径与边界移交均可区分时，才将油泥和废水分别列作废物流。单独收集后接入采出水管理系统的罐底水，只在该水系统的最终边界计一次。另有证据支持的直接外排与受管理液体分开核算。 | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water |
 
 ## 6. 过程清单结构
 
@@ -108,7 +108,7 @@ sync_with: pcr.en-US.md
 
 ###### 柴油（`diesel`）
 
-有证据时纳入符合范围的场内运营所耗柴油，核对收货、库存变化与对应设备用量。如将体积换算为质量，保留原始采购单位和同批密度。
+有证据时纳入范围内场内设备使用的柴油。按设备核对库存、采购及使用。上游供应量包含可归属的燃料使用量以及有记录的可归属未燃烧损失量，各计一次。保留原采购单位，体积换算时保留密度。有记录证实柴油掺混燃料的等级、供应和在范围内设备中的实际使用时，可纳入本方法。上游供应关联对应的实际掺混燃料，按核实的燃料碳来源拆分排放。
 
 - 选定流： 柴油
 - 流属性/单位： 质量 / kg
@@ -122,7 +122,7 @@ sync_with: pcr.en-US.md
 
 ###### 场内燃料用外购天然气（`purchased_fuel_gas`）
 
-纳入有证据且由本批组使用的外购天然气，与场内调配的伴生气分开，随记录保留交付状态及任何换算基准。
+将有证据的批组外购燃料气使用量及该供应中有记录的可归属损失各计一次。区分外购燃料和场内调配的伴生气，包括送入设备或火炬的气体。保留化验结果、标准状态和干湿基准供换算。
 
 - 选定流： 场内燃料用外购天然气
 - 流属性/单位： 标准体积 / m3
@@ -214,7 +214,7 @@ sync_with: pcr.en-US.md
 
 ###### 移交废物管理的采出水（`water_for_management`）
 
-记录移交至具名管理接收方的采出水实测量、实际去向及交接凭证。另行核对保留库存和场内管理。实际直接外排按有证据的物质种类和受纳环境逐项入账。
+记录移交至具名管理接收方的采出水实测量、实际去向及交接凭证。接入该管理系统的可归属罐底排水，在最终实测管理流中只计一次。单独核对内部流转与保留库存。实际直接外排按有证据的物种和受纳环境逐项入账。
 
 - 选定流： 移交废物管理的采出水
 - 流属性/单位： 质量 / kg
@@ -226,11 +226,41 @@ sync_with: pcr.en-US.md
 - 证据类型： `source_rule`
 - 来源： `epa-produced-water`; `ifc-onshore-oil-gas`
 
+###### 移交废物管理的原油罐底油泥（`crude_tank_bottom_sludge`）
+
+用于正常运营期间从边界内原油储罐清出的罐底油泥，且有接收方废物管理凭证。保留实物状态和已测的油、水、固体计量基准。回收油按实际去向保留在原油库存台账。
+
+- 选定流： 原油罐底油泥
+- 流属性/单位： 质量 / kg
+- 数量规则： 采用单独管理油泥的净移交质量，并与实际接收记录核对。
+- 数值来源模式： `foreground_record`
+- 适用范围： `site_specific`
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： `reference_flow`
+- 证据类型： `collected_record`
+- 采集协议： `cp_tank_residuals`
+- 来源： `ifc-onshore-oil-gas`
+
+###### 移交废物管理的单独收集含油废水（`segregated_oily_wastewater`）
+
+用于罐底排水、范围内设备清洗或含油排水产生且单独收集、以独立废水流移交的液体废物。接入采出水管理路径的液体保留于该系统，直至实际跨越边界。
+
+- 选定流： 单独收集的含油废水
+- 流属性/单位： 质量 / kg
+- 数量规则： 采用该单独接收路径的净移交质量。如有体积记录，按匹配的实测密度核对。
+- 数值来源模式： `foreground_record`
+- 适用范围： `site_specific`
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： `reference_flow`
+- 证据类型： `collected_record`
+- 采集协议： `cp_tank_residuals`
+- 来源： `ifc-onshore-oil-gas`; `epa-produced-water`
+
 ##### 基本流
 
 ###### 排入室外大气的化石源二氧化碳（`fossil_co2_air`）
 
-纳入已核实在范围内排入大气的化石源二氧化碳。在台账中分别标记燃烧、火炬或其他有据来源，并核对该物种的总量。
+纳入已核实在范围内排入大气的化石源二氧化碳。区分由氧化生成的 CO₂ 与原本存在于气体中且实际排放的 CO₂。按有记录的碳来源区分掺混柴油的化石部分。范围内油井采出的伴生气属于化石来源，其有证据的释放量与掺混柴油的生物源部分分开核算。
 
 - 选定流： 排入室外大气的化石源二氧化碳
 - 流属性/单位： 质量 / kg
@@ -240,11 +270,26 @@ sync_with: pcr.en-US.md
 - 归一化基准： 每 1 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `source_rule`
-- 来源： `epa-oil-gas-sources`; `ifc-onshore-oil-gas`
+- 来源： `epa-oil-gas-sources`; `ifc-onshore-oil-gas`; `ipcc-stationary-combustion-2006`; `ecfr-oil-gas-release-methods`
+
+###### 排入室外大气的生物源二氧化碳（`biogenic_co2_air`）
+
+仅纳入范围内设备在场内实际燃烧掺混柴油而产生且有证据的生物源 CO₂。按实际供应批次及设备运行时段核实掺混燃料的碳来源。
+
+- 选定流： 排入室外大气的生物源二氧化碳
+- 流属性/单位： 质量 / kg
+- 数量规则： 采用按碳来源区分的生物源 CO₂ 实测量，或匹配燃料组分及相容的含碳量方法或因子。与化石源 CO₂ 采用同一批组基准。
+- 数值来源模式： `calculated_value`
+- 适用范围： `site_specific`
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： `reference_flow`
+- 证据类型： `calculated_from_collection`
+- 采集协议： `cp_emissions`
+- 来源： `ipcc-stationary-combustion-2006`
 
 ###### 排入室外大气的化石源甲烷（`fossil_ch4_air`）
 
-纳入有证据排入大气的甲烷。在台账中将燃烧或火炬事件产生的未燃甲烷与放空、设备逸散及其他已核实的大气源分别记录。禁止将全部调配气体质量填为甲烷。
+纳入有证据排入大气的化石源甲烷。将发动机或火炬的未燃甲烷、直接放空、设备泄漏和实际储罐排放记录为互不重叠的来源。送入放空口或火炬的气体总量不能确定其中的甲烷质量。
 
 - 选定流： 排入室外大气的化石源甲烷
 - 流属性/单位： 质量 / kg
@@ -254,11 +299,11 @@ sync_with: pcr.en-US.md
 - 归一化基准： 每 1 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `source_rule`
-- 来源： `epa-oil-gas-sources`
+- 来源： `epa-oil-gas-sources`; `ecfr-oil-gas-release-methods`
 
 ###### 排入室外大气的氮氧化物（以二氧化氮计）（`nox_air`）
 
-仅纳入经源特定计量，或由可接受的实际活动数据估算的氮氧化物，保留报告采用的物种基准。如发生一氧化二氮排放，应作为独立交换。
+在相容的以 NO₂ 计的质量基准下，采用特定来源的氮氧化物数据。适用时将氧化亚氮作为独立交换报告。
 
 - 选定流： 排入室外大气的氮氧化物（以二氧化氮计）
 - 流属性/单位： 质量 / kg
@@ -268,8 +313,82 @@ sync_with: pcr.en-US.md
 - 归一化基准： 每 1 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `source_rule`
-- 来源： `ifc-onshore-oil-gas`
+- 来源： `ifc-onshore-oil-gas`; `epa-ap42-stationary-engines`
 
+###### 排入室外大气的氧化亚氮（`n2o_air`）
+
+在适用的燃烧或火炬方法或代表性实测覆盖实际来源与运行工况时，核算氧化亚氮。
+
+- 选定流： 排入室外大气的氧化亚氮
+- 流属性/单位： 质量 / kg
+- 数量规则： 使用特定来源 N₂O 实测质量或匹配的活动量及 N₂O 因子。保留 N₂O 质量基准。
+- 数值来源模式： `calculated_value`
+- 适用范围： `site_specific`
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： `reference_flow`
+- 证据类型： `calculated_from_collection`
+- 采集协议： `cp_emissions`
+- 来源： `ipcc-stationary-combustion-2006`; `ipcc-offroad-combustion-2006`; `ecfr-oil-gas-release-methods`
+
+###### 排入室外大气的一氧化碳（`co_air`）
+
+适用证据支持时，纳入范围内发动机、加热设备或单独评估火炬的一氧化碳排放。记录运行及控制条件。
+
+- 选定流： 排入室外大气的一氧化碳
+- 流属性/单位： 质量 / kg
+- 数量规则： 使用 CO 实测质量，或特定来源 CO 因子及匹配活动量。
+- 数值来源模式： `calculated_value`
+- 适用范围： `site_specific`
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： `reference_flow`
+- 证据类型： `calculated_from_collection`
+- 采集协议： `cp_emissions`
+- 来源： `ifc-onshore-oil-gas`; `epa-ap42-stationary-engines`
+
+###### 排入室外大气的二氧化硫（`so2_air`）
+
+用于尾气实测证实的直接 SO₂，或采用适用硫排放方法并以实际燃料或火炬进气组分为依据的直接 SO₂。
+
+- 选定流： 排入室外大气的二氧化硫
+- 流属性/单位： 质量 / kg
+- 数量规则： 采用实测 SO₂、相容因子，或以实际燃烧燃料或火炬进气中的硫质量乘有证据的以 SO₂ 形式排放的比例，再乘 SO₂ 与硫的摩尔质量比。
+- 数值来源模式： `calculated_value`
+- 适用范围： `site_specific`
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： `reference_flow`
+- 证据类型： `calculated_from_collection`
+- 采集协议： `cp_emissions`
+- 来源： `ifc-onshore-oil-gas`; `epa-ap42-stationary-engines`
+
+###### 排入室外大气的燃烧细颗粒物（`combustion_pm25_air`）
+
+记录直接排放的燃烧 PM₂.₅，粉尘或夹带液滴另行识别。方法仅覆盖可过滤部分时，披露 PM₂.₅ 总量覆盖不完整。
+
+- 选定流： 排入室外大气的空气动力学直径不超过 2.5 µm 的颗粒物
+- 流属性/单位： 质量 / kg
+- 数量规则： 采用粒径和组分口径经核实的 PM₂.₅ 实测量或因子估算量。求和前核对可能重叠的组分或颗粒物总量。
+- 数值来源模式： `calculated_value`
+- 适用范围： `site_specific`
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： `reference_flow`
+- 证据类型： `calculated_from_collection`
+- 采集协议： `cp_emissions`
+- 来源： `ifc-onshore-oil-gas`; `epa-ap42-stationary-engines`
+
+###### 原油储罐释放至室外大气的苯（`tank_benzene_air`）
+
+仅在场址采样、释放实测或相容的物种解析模型支持边界内原油储罐释放苯时采用。核对蒸气回收和燃烧路径。
+
+- 选定流： 排入室外大气的苯
+- 流属性/单位： 质量 / kg
+- 数量规则： 使用苯排放质量实测值，或将匹配的蒸气损失量乘以有依据的排放蒸气中苯的质量分数。明确闪蒸、静置和作业损失的覆盖情况。
+- 数值来源模式： `calculated_value`
+- 适用范围： `site_specific`
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： `reference_flow`
+- 证据类型： `calculated_from_collection`
+- 采集协议： `cp_emissions`
+- 来源： `ifc-onshore-oil-gas`; `epa-ap42-organic-tanks-2026`
 
 ### 过程：原油交接和服务验收（`custody_closeout`）
 
@@ -325,9 +444,11 @@ sync_with: pcr.en-US.md
 | cp_custody | custody_closeout | 验收净原油 | measurement_record | 来源批组、单据及替代单据编号、交接点及接收方、日期、质量和验收、认可部分、净质量或源读数、皮重、扣除量、标准体积、基准状态、密度、水与沉积物、获准的非原油添加物、不确定性 | 采用经审计的首道计量单和有关校准秤或流量计记录，以及同一单据采样或可证实具有代表性的样品结果。保留毛量和净量状态。适用时将验收情况与业主结算交叉核对。 | kg；保留原始单位 | 每次交接及单据更正 | 申报截止点前所有有关首道签收 | 固定计量交接点与应享权益的批组 | 加总唯一最终验收净千克数 | 校准或检定记录、接收方计量单、计量与质量记录、拒收和修订历史 |
 | cp_oil_stock | custody_closeout | 原油库存与流转 | balance_record | 井和储罐批次标记、截止时间、按合格批组的期初与期末数量、输入相态记录、罐间调拨、退回、拒收、损失、发运编号及计量基准 | 读取两个实际截止时点的库存和流量记录。按业主及批次来源将转运链与签收台账关联。混储时以有来源证明的记录确认归属，并按统一净原油质量基准核对期间流转。 | kg；保留原始单位 | 期初和期末，以及每次流转或异常 | 与运营台账及可追溯签收窗口采用同一截止规则 | 批组对应井、边界内储罐及首道交接点 | 分批组计算期末库存减期初库存，核对流转后再归一 | 两次库存读数、计量或检尺核对、来源及退回或损失凭证 |
 | cp_inputs | well_operations | 可归属的公用工程和材料使用 | measurement_record | 计量仪表或库存编号、场址与资产、来源与交付状态、原读数和单位、期初期末库存、账单、活动占用或因果驱动量、过程和日期 | 将分表及材料或燃料台账与覆盖活动核对。业主供应与运营商外购均仅计一次。拆分混用表读数并保留对应设备凭证。 | 原单位；按交换采用 kWh、m3 或 kg | 每计量时段或每次交付，并进行期间核对 | 同一生产与签收批组 | 符合范围的设施、井及供应接口 | 按每一原子交换分别核算匹配数量，归一至每 1 kg 参考流 | 校准记录、账单、库存、活动和归属核对 |
+| cp_fuel_sources | well_operations | 外购燃料、内部使用气体与实际源活动量 | 燃料、设备及库存台账 | 批组及资产标识、场址、日期、供应来源、燃料等级和掺混比例、批次碳来源及各组分份额、密度、气体状态及组分、适用的硫含量及热值基准、库存、接收、调拨、未用退回、计量点及设备供给燃料量、燃烧状态及实际燃烧时段、计量后回流、旁路、排液、吹扫、未点燃时的供给量及其他未燃烧量及去向、时长、负荷或功及控制 | 将实际燃料记录与设备及时段匹配。核对库存和流转，将计量的燃料供给按所选因子边界与实际源活动量匹配。单独追踪计量后未燃烧路径及损失去向。识别场内调配气并核实提供方数据集覆盖。 | kg、规定状态下 m3、MJ、h 或实测功 | 每次交付、计量时段或损失事件，期末核对 | 匹配生产、库存和签收的批组 | 纳入的燃料供给接口及排放源设备 | 每 1 kg 参考流 | 计量、规格或代表性化验、库存核对、设备负荷及提供方边界 |
 | cp_gas | well_operations | 伴生气去向 | balance_record | 相态来源、日期、气体流量计、状态与组分、适用时的期初期末库存、首道接收方、有益利用证据、场内消耗或回流、火炬及放空量、可归属的逸散估算、不确定性 | 将各项独立观测或有记录的气体去向换算至共同相态基准后核对。可用气交付须有首道接收确认。排放关联独立的物种依据，并将转移台账与来源记录核对。 | 申报基准状态下的 m3；仅凭兼容的实测换算资料采用 kg | 每计量时段、事件或签收 | 同一可归属批组及申报日期 | 纳入的分离设施、已观测场内气体路径及首道接收方 | 分配前闭合气体去向账，确认的外部产出仅计一次 | 计量记录、代表性样品、接收确认、来源及去向不确定性 |
 | cp_water | well_operations | 采出水去向 | balance_record | 流标识、数量及基准、必要时的匹配密度、来源、期初及期末库存、内部转移、管理去向、签收及申报时的实际有益利用、适用时的排放数据 | 核对场址台账、匹配的计量值及签署的转移或接收记录。核对库存和内部管理。申报直接排放时，另行核实监测物种和受纳环境。 | kg；如有换算，保留 m3 及密度 | 每一计量或签收时段及期末库存 | 同一可归属批组，含期末库存 | 纳入的采出水系统及首道接收方 | 分配前按去向闭合，只将真正跨界的数量记录为输出 | 场址计量或称重记录、接收资料、废物状态和实际用途或排放凭证 |
-| cp_emissions | well_operations | 分物种直接排放 | measurement_record | 来源、类别、时段或事件编号、物种和受纳环境、实测值或实测活动量、气样化验、方法及假设、来源重叠、误差与监测覆盖率 | 采用可追溯直接测量，或使用适用实测活动量和场址组分数据的源特定计算。重叠的来源记录合并为唯一台账项，分别识别燃烧、火炬燃烧、有意放空及设备逸散。 | 按每个识别物种分别以 kg 计 | 每个实测时段、检测调查或已证实事件 | 全部涵盖日期，说明覆盖和缺口 | 符合范围的资产及实际受纳环境 | 按来源、事件、时段、物种和受纳环境去重后归一 | 测试及调查记录、原始活动量、方法出处、重叠核查和不确定性 |
+| cp_tank_residuals | well_operations | 油泥与单独管理的含油废水 | 储罐、排水、库存及托运台账 | 源井或储罐及批次、日期、废物身份与状态、库存及转移、毛重皮重及净重或实测体积和匹配密度、内部路径、回收油、首道接收方、实际接收处理或处置 | 将实测量与交接凭证匹配。核对各独立废物路径、接入采出水管理的液体、回收油及待处置废物库存。 | kg，使用体积换算时保留原体积和密度 | 每次清出、转移、签收及截止库存盘点 | 按来源及库存期间匹配已闭合签收批组 | 边界内储罐、独立排水及有记录的废物接收方 | 每 1 kg 参考流 | 称重或相容换算依据、储罐与排水台账、转移及接收凭证 |
+| cp_emissions | well_operations | 分物种直接排放 | 源测试、调查、运行及计算台账 | 井及批组、排放源、排口、事件或时段、物种及受纳环境、实测质量或活动量及单位、设备类型和负荷、燃料等级及组分、控制及覆盖、火炬进气组分与流量及点燃状态、放空及泄漏观测、储罐类型、周转量、压力和温度、蒸气或液相化验、回收路径、方法和版本、误差与检出覆盖 | 使用代表性实测或按来源与工况匹配活动量和因子或模型。核对捕集、回收、放空、泄漏及燃烧路径，避免重叠。未检出与未覆盖来源分别记录。 | 按物种计 kg，保留匹配因子的活动单位 | 每个测量时段、调查或有证据事件 | 同一匹配批组并标明覆盖及缺口 | 纳入的资产及实际受纳环境 | 每 1 kg 参考流 | 已核验测试、化验、原始活动量、模型及因子出处、控制及不确定性 |
 | cp_allocation | well_operations | 共用负荷归属 | allocation_record | 直接与共用源记录、产出权属及去向、计量仪表编号和时段、因果计量、因子和敏感性情景 | 将拆分与剩余分配因子核对至原始数据，并披露替代情景。按源编号核对业主与运营商的清单。 | 原始单位及无量纲份额 | 期末及每次分配基准变更时 | 同一闭合批组 | 受影响的全部边界内设施及用途 | 直接及共用归属合计与未分配台账相符 | 分表或其他因果数据、拆分前总量、因子及替代结果 |
 
 ### 计算规则
@@ -336,9 +457,14 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | net_custody_ticket | crude_handover | 采用已核验的单据净质量。称量时，以匹配的装载毛重减去皮重和同一基准下独立实测的非原油质量得出净原油质量。体积法以标准净原油体积乘同一参考温度、压力下的实测油密度求净原油质量。若起始记录为标准毛体积，先按记录的基准仅扣除一次经证实的水与沉积物及适用的非原油部分，再乘以密度。若混入的稀释剂超出所申报的原油基准，保留相应实测扣除证据。乳状液毛质量、仅有 API 度、名义桶至千克换算或通用含水率均不足以确定净原油质量。 | cp_custody | 按单据计算的验收净原油 kg | ecfr-oil-measurement |
 | cohort_and_stock | crude_handover, service_output | 归一前以同一基准核对期初净原油库存加新增符合范围的净油及有据回流，等于期末净库存加对外交接的净油及已观测移出或损失。撤销签收以关联的修订单冲销。合并重复单据或替代单据，仅采用已验收部分。拒收、返工和退回量保留在库存和去向台账，首次有效验收交接仅计一次。将可独立归属的库存及其负荷转入相匹配的签收批组。排除无关期初批次，未取得合格签收的期末批次递延。混储归属或库存不平衡尚未解决时暂缓归一。 | cp_contract; cp_custody; cp_oil_stock | 已闭合库存与签收批组 | ecfr-oil-measurement; sec-arete-2011 |
-| cohort_normalization | 所有清单行 | 将匹配的唯一首道签收验收净原油千克数相加作为分母。分母须为有限正值。完成有依据的分配后，将同一匹配批组每一项有证据且可归属交换总量除以该分母。正常延误、未通过验收及复验的合格范围内负荷纳入匹配台账，或追溯至递延库存。另行核对原油实物交接总量与原始分母一致。 | cp_custody; cp_oil_stock; cp_inputs; cp_gas; cp_water; cp_emissions; cp_allocation | 每 1 kg 参考流的交换量 | ecfr-oil-measurement; ec-pef-multifunctionality |
+| cohort_normalization | 所有清单行 | 将匹配的唯一首道签收验收净原油千克数相加作为分母。分母须为有限正值。完成有依据的分配后，将同一匹配批组每一项有证据且可归属交换总量除以该分母。正常延误、未通过验收及复验的合格范围内负荷纳入匹配台账，或追溯至递延库存。另行核对原油实物交接总量与原始分母一致。 | cp_custody; cp_oil_stock; cp_inputs; cp_fuel_sources; cp_gas; cp_water; cp_tank_residuals; cp_emissions; cp_allocation | 每 1 kg 参考流的交换量 | ecfr-oil-measurement; ec-pef-multifunctionality |
 | gas_and_water_reconcile | gas_resource, gas_handover, water_for_use, water_for_management | 分配前独立核对各相。将计量入流和库存变化与有证据的可用交付、内部消耗或回流、废物管理、放空量或火炬气量以及其他适用实测损失核对。各气体记录换算至统一的实测或已记录相态基准，必要时采用特定样品对应密度将水量换为可比质量。不得以行政处置代码替代实测去向。 | cp_gas; cp_water | 独立气体与水去向平衡 | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water |
-| direct_emission_totals | fossil_co2_air, fossil_ch4_air, nox_air | 按物种和受纳环境分别加总不重复且有证据的源贡献。采用实测排放，或用实测活动量与适用方法证据支持的来源特定结果。核对送入管理路径的气量和实际释放的各物种量。记录覆盖和不确定性，包括方法缺口；不得将未观测排放默认为零。 | cp_gas; cp_emissions | 按物种和受纳环境计的不重叠期间质量 | epa-oil-gas-sources; ifc-onshore-oil-gas |
+| fuel_supply_and_activity | diesel、purchased_fuel_gas 和内部使用的伴生气 | 按范围内每个设备源及时段采用实测或核对后的实际进入燃烧的燃料量。只有在计量点、下游平衡和运行记录能证实供给量与因子口径上的燃烧活动量相符时，才直接使用供给计量量。适用时从供给量中扣除下游旁路、未燃烧的排液或吹扫、计量后的内部回流，以及未点燃时供给且未燃烧的燃料。将这些数量分别记入互不重叠的库存、转移、处置或排放路径。采用燃料平衡时，以期初存量加接收和转入量，再扣除期末存量、未用退回及单列的非燃烧去向或外部转出。各项扣除只计一次，无法归属的差额保留为未解决。按方法处理实际燃烧尾气中的未燃物种，适用的按燃料投入计的因子已计入同一影响时不再扣减。单独核对火炬进气和放空。上游供应计入可归属外部供应燃料的使用量及有记录的可归属非燃烧损失，剔除未用退回、结转和其他批组。记录独立的损失去向，按排放方法所需的确切燃料投入或功基准采用实际燃烧活动量。直接建模燃烧时，关联仅含上游供应的数据集。提供方已覆盖特定源及时段的燃料供应和使用时，披露范围并仅计一次。场内调配伴生气记入气体平衡，不再作为外购供应。 | cp_fuel_sources; cp_gas | 按可归属资产和燃料分列的供应量和实际燃烧活动量及损失去向 | ifc-onshore-oil-gas; ipcc-stationary-combustion-2006; ipcc-offroad-combustion-2006 |
+| tank_residual_fates | crude_tank_bottom_sludge、segregated_oily_wastewater、water_for_management | 各单独移交废物的质量采用净读数、毛重减皮重，或实测体积乘同一流及条件下的密度。按来源核对期初库存与产生量，以及移交量与期末库存。最终外运液体只归类一次：与采出水一并移交的罐底水计入受管理采出水流，单独接收的含油液体单列。回收油及清出物中油的份额按匹配净原油基准保留在原油平衡中。接收方按一个混合废物流接收时，按有证据的混合流计一次，实测子流仅保留在台账。 | cp_tank_residuals; cp_water; cp_oil_stock | 按实际路径区分的废物移交质量、保留库存及未核实差额 | ifc-onshore-oil-gas; epa-produced-water |
+| flare_and_gas_releases | 火炬、直接放空、泄漏及回收来源 | 放空和泄漏采用实际排放实测量，或用有依据的释放气体质量乘各有证据的物种质量分数。火炬保留规定状态下的实测或可追溯估算进气量、实际进气组分、点燃与未点燃时段以及适用的破坏或燃烧效率和方法。采用匹配火炬方程或测试计算各物种实际排放量。直接旁路排放及未点燃时的排放与点燃时的火炬尾气分开。按方法边界核对进气所含 CO₂、由碳转化成的 CO₂、未燃甲烷及 N₂O。回收气作为内部转移跟踪至实际去向。各物种只在实际排口计一次。 | cp_gas; cp_emissions | 按物种及受纳环境区分、互不重叠的火炬尾气、放空及泄漏质量 | epa-oil-gas-sources; ecfr-oil-gas-release-methods |
+| tank_air_releases | tank_benzene_air 及其他有证据的储罐排放物种 | 使用实际储罐类型、液体性质、条件、活动量与蒸气控制覆盖。将静置及作业损失与降压时可能发生的闪蒸分开。需要时采用单独且相容的闪蒸估算或实测。采用物种排放实测质量，或以排放蒸气总质量乘场址和工况匹配的采样或适用模型得出的物种质量分数。仅凭液相化验不能确定蒸气分数。捕集蒸气沿实际路径记录，合计排放前核对实测和模型分别覆盖的范围。记录未解析总量及其覆盖，披露物种依据缺口。 | cp_oil_stock; cp_emissions; cp_gas | 按可信物种及实际排口记录的储罐排放 | ifc-onshore-oil-gas; epa-ap42-organic-tanks-2026; ecfr-oil-gas-release-methods |
+| combustion_co2_by_origin | fossil_co2_air、biogenic_co2_air | 对经核实的柴油掺混燃料，采用有记录的组分份额、含碳量及碳来源，保留部分生物源组分中的化石碳。按要求的基准，将各组分的实际燃烧活动量乘相容且按碳来源区分的 CO₂ 因子，或按有记录的碳平衡和氧化基准分别计算。模型以 kg C 表示燃料碳时，将氧化为 CO₂ 的碳质量乘以 44/12。采用有碳来源区分的实测，或依据实际燃料碳证据拆分尾气 CO₂ 实测量。碳来源份额仅拆分一次，无依据部分保留为未解决。伴生气中原有的 CO₂ 和伴生气燃烧生成的 CO₂ 均为化石来源。 | cp_fuel_sources; cp_emissions; cp_gas | 分别计算的可归属化石与生物源燃烧 CO₂ 质量 | ipcc-stationary-combustion-2006; ipcc-offroad-combustion-2006; ecfr-oil-gas-release-methods |
+| direct_emission_totals | fossil_co2_air, biogenic_co2_air, fossil_ch4_air, nox_air, n2o_air, co_air, so2_air, combustion_pm25_air, tank_benzene_air | 对每个独立燃烧来源，采用有代表性的排放实测质量，或用实际活动量乘特定来源及物种的因子。匹配固定式或非道路类别、燃料、功率或工况、控制、运行模式及时段。按要求采用燃料质量、相容气体体积、与因子净热值或毛热值基准一致的热量，或功。只有所用方法要求且因子尚未包含控制影响时，才做控制修正。火炬、放空、泄漏与储罐分别采用适用于实际排口的方法。核对重叠后按物种、适用时的碳来源及受纳环境合计相容的 kg 数，以匹配批组归一一次。适用性未知或实测不完整时保留证据缺口。 | cp_fuel_sources; cp_gas; cp_emissions | 按物种和受纳环境计的不重叠期间质量及覆盖依据 | ifc-onshore-oil-gas; ipcc-stationary-combustion-2006; ipcc-offroad-combustion-2006; epa-ap42-stationary-engines; ecfr-oil-gas-release-methods; epa-ap42-organic-tanks-2026 |
 
 ### 数据质量要求
 
@@ -357,7 +483,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | validate_service | service_output | 仅在具备完整的正常期受托运营、首道交接前的业主产权、实际服务验收及对应首道实物签收证据时确认适用性。无法区分运营报酬、权利金或销售收入，或无法分离自营份额时，应提交复核。 | unsd-cpc-3-notes; sec-south-texas-sonterra-2007; sec-arete-2011 |
 | validate_net_receipt | crude_handover 和 service_output | 核对参考对象是按验收净原油衡量的 1 千克服务。以实际基准复算原始单据扣除项，排除重复及未解决或拒收部分，并核验有限正值的批组总量与同期库存和负荷核对。混储时须有区分来源的记录。未解决差异超过有证据支持的计量或方法不确定性时，暂缓建模。 | ecfr-oil-measurement |
-| validate_fates | 场址伴生气、采出水及排放 | 核对气体及水的去向台账。确认可用交付，未管理或未知去向记录为不完整。检查直接排放的物种、受纳环境、证据、覆盖及源重叠。气体送入火炬属于路径流量，实际释放物种另行对照。 | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water |
+| validate_fates | 场址伴生气、采出水及排放 | 核对气体、采出水和储罐废物台账，包括合并接收路径与保留库存。审核来源特定的燃料供应与燃烧活动区分、单位、物种、粒径及组分基准、受纳环境、控制及提供方范围。核实计量点位置、实际燃烧时段、可追踪的非燃烧路径及任何有证据柴油掺混燃料的碳来源仅拆分一次。将调配至火炬、放空和回收的气体与互不重叠的实际排放核对。认定路径未发生须有证据，并披露尚未核实的生产、库存、排放或接收覆盖。 | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water; ecfr-oil-gas-release-methods; epa-ap42-organic-tanks-2026 |
 | validate_burdens | 已归属交换及关联的业主清单 | 检查直接与共用归属合计能复原前景总量，并确认业主和运营商视图中的共用实物活动没有重复。校验敏感的共用分配并报告仍存的不确定性。 | ec-pef-multifunctionality |
 | validate_native_identity | 参考产品和清单交换 | 确认数据集完整性前，应核实实际交换身份、流类型、状态、适用的受纳环境及属性与单位支持。缺失的 UUID 保持待解决。质量属性和单位组不能确定服务产品流的身份。 |  |
 
@@ -381,7 +507,12 @@ sync_with: pcr.en-US.md
 | sec-south-texas-sonterra-2007 | literature | [South Texas Oil Company 与 Sonterra 合同运营协议，美国证交会附件 10.38，序言及第 2、6、12 条](https://www.sec.gov/Archives/edgar/data/1288946/000122752808000064/ex_10-38.txt) | 运营商为业主实施日常生产运营。按月开票的费用及报销与产出销售款分开。 |
 | sec-arete-2011 | literature | [Arête Industries 2012 年向美国证交会提交的回复，附件 1，2011 年修订和重述的合同运营协议，序言及第 1、4 条](https://www.sec.gov/Archives/edgar/data/820901/000119312512407230/filename1.htm) | 独立合同佐证对业主既有资产持续开展实物运营、业主取得产出收益、联合作业结算及独立于报销的服务费。 |
 | ecfr-oil-measurement | standard | [美国土地管理局，43 CFR 3174，第 3174.1、3174.5–6、3174.12 条](https://www.ecfr.gov/current/title-43/subtitle-B/chapter-II/subchapter-C/part-3170/subpart-3174) | 交接计量一手示例，支持定义、基准状态、水与沉积物调整及计量单据。采用建模场址适用的计量方法及合同。 |
-| ifc-onshore-oil-gas | official_guidance | [世界银行集团及国际金融公司，《陆上石油和天然气开发环境、健康与安全指南》，2007 年，第 2–5、27 页](https://www.ifc.org/content/dam/ifc/doc/2000/2007-onshore-oil-gas-development-ehs-guidelines-en.pdf) | 既有陆上生产阶段、燃烧与排放、伴生气及采出水来源和可能去向的独立技术证据。 |
+| ifc-onshore-oil-gas | official_guidance | [世界银行集团及国际金融公司，《陆上石油和天然气开发环境、健康与安全指南》，2007 年，第 1.1 节，第 2–5、7–8 页及第 27 页](https://www.ifc.org/content/dam/ifc/doc/2000/2007-onshore-oil-gas-development-ehs-guidelines-en.pdf) | 陆上生产、燃烧与排放、伴生气及采出水路径，以及罐底油泥和含油废水的分开管理。 |
 | epa-oil-gas-sources | official_guidance | [美国环保署，温室气体报告计划《石油与天然气系统：排放源》，报告类别](https://www.epa.gov/ghgreporting/ghgrp-petroleum-and-natural-gas-systems-emission-sources) | 支持相关直接排放的来源识别及重叠核查。具体是否发生及其数量以场址证据确定。 |
 | epa-produced-water | official_guidance | [美国环保署，《油气开采排放指南》，涵盖废物流和采出水研究](https://www.epa.gov/eg/oil-and-gas-extraction-effluent-guidelines) | 定义采出水并区分受管理废物、有据有益利用和实际排放。须核实当地适用性及实物签收。 |
 | ec-pef-multifunctionality | official_guidance | [欧盟委员会建议 (EU) 2021/2279，附件 I 第 4.5 节](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | 支持过程拆分、采用基础物理关系，以及对剩余共用负荷说明替代分配方法的依据。 |
+| ipcc-stationary-combustion-2006 | method_factor | [2006 年 IPCC 指南，第 2 卷第 2 章](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), 第 2.3.1.1–2.3.1.2 节及公式 2.1–2.2、第 2.3.3.4 节 | 固定源 CO₂、CH₄ 和 N₂O 的燃料与来源匹配活动量及因子基准，以及混合燃料的化石及生物源碳分列。 |
+| ipcc-offroad-combustion-2006 | method_factor | [2006 年 IPCC 指南，第 2 卷第 3 章](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf), 第 3.3.1.1–3.3.1.2 节 | 在适用时按实际设备及燃料选择独立的非道路燃烧方法。 |
+| epa-ap42-stationary-engines | method_factor | [美国环保署，AP-42 第 3 章，固定式内燃源](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0), 第 3.2.3 节及表 3.2-1 至 3.2-3，第 3.3.3 节及表 3.3-1 | 适用固定发动机类别的 CO、NOₓ、SO₂ 及颗粒物核算。使用前核实设备功率等级、控制、燃料及粒径和组分口径。 |
+| ecfr-oil-gas-release-methods | method_factor | [美国环保署，石油与天然气系统，40 CFR 98.233](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-W/section-98.233), (j)、(m)、(n) 及 (z) 款 | 储罐及伴生气路径、火炬性能与 CO₂、CH₄ 和 N₂O，以及燃料燃烧的特定来源方法示例。仅采用相容的方法依据。 |
+| epa-ap42-organic-tanks-2026 | method_factor | [美国环保署，AP-42 第 7.1 章，有机液体储罐，2026 年 6 月](https://www.epa.gov/system/files/documents/2026-08/c7s1_2026.pdf), 第 7.1.3.1、7.1.3.5 及 7.1.4 节 | 区分静置、作业及闪蒸损失，并规定单独物种的相容蒸气相核算方法。 |

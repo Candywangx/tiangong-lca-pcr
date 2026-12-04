@@ -73,7 +73,7 @@ The kg measures the amount of service by the net owner crude associated with the
 | --- | --- | --- | --- |
 | boundary_mandate | operating service | Include normal continuous well operation under the executed mandate, actual in-boundary handling through the first crude handover and environmental exchanges from those activities. Where one agreement also covers drilling, workovers, sales, standalone transportation or closure, separate their work orders, activity and burdens. Hold the study where separation cannot be demonstrated. | unsd-cpc-3-notes; sec-south-texas-sonterra-2007; sec-arete-2011 |
 | boundary_gate | custody and inventory | The crude gate is the first measured and accepted physical handover to the owner or its authorized receiver. Account separately for actual gas and produced-water fates and their first documented receivers, including movements that remain inside the site. Stop separate upstream or downstream datasets at their matching interfaces. Owner product receipts can corroborate the physical boundary and do not constitute service charges. | ecfr-oil-measurement; ifc-onshore-oil-gas; epa-produced-water |
-| boundary_exchange | operating site | Compare the site flow diagram and ledger against the cards. Add a separate row for every applicable additional purchased material, air or water emission, waste or product of the site, and assign it to the normal-period operation or document its exclusion. Record the actual management of solid or liquid residuals and the receiving compartment for any measured direct discharge. | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water |
+| boundary_exchange | operating site | Compare the site flow diagram and ledger against the cards. Add a separate row for every applicable additional purchased material, air or water emission, waste or product of the site, and assign it to the normal-period operation or document its exclusion. Record the actual management of solid or liquid residuals and the receiving compartment for any measured direct discharge. Treat sludge and wastewater as separate waste exchanges only when their actual management routes and boundary transfers are distinct. Account for separately collected tank water that joins produced-water management once at the final water-system boundary. Keep separately evidenced direct discharges distinct from managed liquids. | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water |
 
 ## 6. Process Inventory Structure
 
@@ -108,7 +108,7 @@ Record attributable metered purchases at the actual supply interface. Identify t
 
 ###### Diesel fuel (`diesel`)
 
-Include diesel consumed in eligible on-site operation where evidenced. Reconcile receipts, inventory change and matched equipment use. Preserve actual purchase units and batch density if a volume is converted.
+Include diesel for eligible on-site equipment where evidenced. Reconcile stock, purchase and use by equipment. The upstream supply quantity covers attributable fuel used and documented attributable unburned losses once. Retain actual purchase units and density if converting volume. A diesel blend is within this profile when records verify its grade, supply and actual use in eligible equipment. Match the supply link to the actual blend and use verified fuel carbon origin for the emissions split.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
@@ -122,7 +122,7 @@ Include diesel consumed in eligible on-site operation where evidenced. Reconcile
 
 ###### Purchased natural gas for on-site fuel (`purchased_fuel_gas`)
 
-Include evidenced external purchases used by the cohort. Distinguish purchased gas from internally routed associated gas. Keep delivered state and any conversion basis with the gas record.
+Include evidenced external purchases used by the cohort and documented attributable losses on that supply, once. Distinguish purchased fuel from internally routed associated gas, including gas consumed in equipment or sent to the flare. Retain assay, standard conditions and wet or dry basis for conversions.
 
 - Selected flow: Purchased natural gas for on-site fuel
 - Flow property / unit: Standard volume / m3
@@ -214,7 +214,7 @@ Use this row only when a compatible recipient accepts the declared water quality
 
 ###### Produced water transferred for waste management (`water_for_management`)
 
-Record measured produced water crossing to an identified management receiver with actual fate and custody proof. Reconcile the retained stock and on-site internal management separately. Any actual direct discharge must be inventoried by evidenced species and compartment.
+Record measured produced water crossing to an identified management receiver with actual fate and custody proof. Include any attributable tank drainage routed into that management system once in the measured final managed stream. Reconcile internal transfers and retained stock separately. Record actual direct discharges by evidenced species and receiving compartment.
 
 - Selected flow: Produced water transferred for waste management
 - Flow property / unit: Mass / kg
@@ -226,11 +226,41 @@ Record measured produced water crossing to an identified management receiver wit
 - Evidence kind: `source_rule`
 - Sources: `epa-produced-water`; `ifc-onshore-oil-gas`
 
+###### Crude oil tank-bottom sludge sent to waste management (`crude_tank_bottom_sludge`)
+
+Use for sludge removed from in-boundary crude storage during normal operation and received for documented waste management. Preserve actual physical state and any measured oil, water and solids basis. Recovered oil stays in the crude stock ledger at its evidenced fate.
+
+- Selected flow: Crude oil tank-bottom sludge
+- Flow property / unit: Mass / kg
+- Amount rule: Use the net transferred mass of the separately managed sludge with the actual receiver record.
+- Value mode: `foreground_record`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `collected_record`
+- Collection protocol: `cp_tank_residuals`
+- Sources: `ifc-onshore-oil-gas`
+
+###### Segregated oily wastewater sent to waste management (`segregated_oily_wastewater`)
+
+Use for a separately collected liquid waste from tank drains, in-scope equipment washing or oily drainage when transferred as a distinct wastewater stream. Liquid routed into produced-water management remains in that water system until its actual boundary crossing.
+
+- Selected flow: Segregated oily wastewater
+- Flow property / unit: Mass / kg
+- Amount rule: Use the net transferred mass for this separate receiving route. Reconcile any recorded volume at a matching measured density.
+- Value mode: `foreground_record`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `collected_record`
+- Collection protocol: `cp_tank_residuals`
+- Sources: `ifc-onshore-oil-gas`; `epa-produced-water`
+
 ##### Elementary flows
 
 ###### Fossil carbon dioxide to outdoor air (`fossil_co2_air`)
 
-Include verified in-scope fossil carbon dioxide released to air. Tag combustion, flaring or other evidenced sources separately in the ledger and reconcile their species totals.
+Include verified in-scope fossil carbon dioxide released to air. Distinguish CO₂ formed by oxidation from CO₂ already present in a gas stream and actually emitted. Use documented carbon origin to keep the fossil portion of a diesel blend distinct. Treat associated gas extracted from the covered wells as fossil and account for its evidenced releases separately from any biogenic diesel fraction.
 
 - Selected flow: Fossil carbon dioxide to outdoor air
 - Flow property / unit: Mass / kg
@@ -240,11 +270,26 @@ Include verified in-scope fossil carbon dioxide released to air. Tag combustion,
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `source_rule`
-- Sources: `epa-oil-gas-sources`; `ifc-onshore-oil-gas`
+- Sources: `epa-oil-gas-sources`; `ifc-onshore-oil-gas`; `ipcc-stationary-combustion-2006`; `ecfr-oil-gas-release-methods`
+
+###### Biogenic carbon dioxide to outdoor air (`biogenic_co2_air`)
+
+Include only evidenced biogenic CO₂ from eligible diesel blend actually burned on site. Verify the blend's carbon origin for the actual supplier batch and device interval.
+
+- Selected flow: Biogenic carbon dioxide to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Use measured origin-resolved biogenic CO₂ or a matched fuel component and compatible carbon method or factor. Record on the same cohort basis as fossil CO₂.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_emissions`
+- Sources: `ipcc-stationary-combustion-2006`
 
 ###### Fossil methane to outdoor air (`fossil_ch4_air`)
 
-Include evidenced methane released to air. Keep unburned methane from combustion or flare events separate in the ledger from venting, equipment leaks and other verified air sources. Do not enter the entire routed gas mass as methane.
+Include evidenced fossil methane released to air. Record methane slip from engines or flares, direct venting, equipment leaks and actual tank contributions as separate, nonoverlapping sources. The total gas routed to a vent or flare does not establish its methane mass.
 
 - Selected flow: Fossil methane to outdoor air
 - Flow property / unit: Mass / kg
@@ -254,11 +299,11 @@ Include evidenced methane released to air. Keep unburned methane from combustion
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `source_rule`
-- Sources: `epa-oil-gas-sources`
+- Sources: `epa-oil-gas-sources`; `ecfr-oil-gas-release-methods`
 
 ###### Nitrogen oxides as nitrogen dioxide to outdoor air (`nox_air`)
 
-Include only source-specific nitrogen oxides measured or estimated from admissible actual activity data, with the reporting species convention retained. Keep reported nitrous oxide as a distinct exchange if it occurs.
+Use source-specific nitrogen oxides data on a compatible NO₂-equivalent mass basis. Report nitrous oxide as a distinct exchange where applicable.
 
 - Selected flow: Nitrogen oxides as nitrogen dioxide to outdoor air
 - Flow property / unit: Mass / kg
@@ -268,8 +313,82 @@ Include only source-specific nitrogen oxides measured or estimated from admissib
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `source_rule`
-- Sources: `ifc-onshore-oil-gas`
+- Sources: `ifc-onshore-oil-gas`; `epa-ap42-stationary-engines`
 
+###### Nitrous oxide to outdoor air (`n2o_air`)
+
+Account for nitrous oxide where a compatible combustion or flare method or representative test covers the actual source and operating regime.
+
+- Selected flow: Nitrous oxide to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Use source-specific measured N₂O mass or matching activity and N₂O factor. Preserve the N₂O mass basis.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_emissions`
+- Sources: `ipcc-stationary-combustion-2006`; `ipcc-offroad-combustion-2006`; `ecfr-oil-gas-release-methods`
+
+###### Carbon monoxide to outdoor air (`co_air`)
+
+Include carbon monoxide where supported for eligible engines, heaters or a separately evaluated flare. Record operating and control conditions.
+
+- Selected flow: Carbon monoxide to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Use measured CO mass or a source-specific CO factor and matching activity.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_emissions`
+- Sources: `ifc-onshore-oil-gas`; `epa-ap42-stationary-engines`
+
+###### Sulfur dioxide to outdoor air (`so2_air`)
+
+Use for direct SO₂ supported by exhaust measurement or an applicable sulfur method using actual fuel or flare feed composition.
+
+- Selected flow: Sulfur dioxide to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Use measured SO₂, a compatible factor or actual burned fuel or flare-feed sulfur multiplied by the documented fraction emitted as SO₂ and the SO₂-to-sulfur molar mass ratio.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_emissions`
+- Sources: `ifc-onshore-oil-gas`; `epa-ap42-stationary-engines`
+
+###### Fine combustion particulate matter to outdoor air (`combustion_pm25_air`)
+
+Record primary combustion PM₂.₅ apart from dust or liquid carryover. If a method covers only the filterable fraction, disclose incomplete coverage for total PM₂.₅.
+
+- Selected flow: Particulate matter with aerodynamic diameter at most 2.5 µm to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Use the source's measured or factor-derived PM₂.₅ on a verified size and fraction basis. Reconcile overlapping fractions or aggregate PM before summing.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_emissions`
+- Sources: `ifc-onshore-oil-gas`; `epa-ap42-stationary-engines`
+
+###### Benzene released from crude storage to outdoor air (`tank_benzene_air`)
+
+Use only when a site-specific sample, release test or compatible speciation model supports a benzene release from in-boundary crude storage. Check vapor recovery and combustion routing.
+
+- Selected flow: Benzene to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Use measured emitted benzene mass or a matched vapor loss multiplied by the supported emitted-vapor benzene mass fraction. Keep coverage of flashing, standing and working losses explicit.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_emissions`
+- Sources: `ifc-onshore-oil-gas`; `epa-ap42-organic-tanks-2026`
 
 ### Process: Crude custody transfer and service acceptance (`custody_closeout`)
 
@@ -325,9 +444,11 @@ Keep the operator service and the owner material accounts reconciled in one unal
 | cp_custody | custody_closeout | Accepted net crude | measurement_record | source cohort, ticket and replacement IDs, gate and receiver, date, quality and acceptance, accepted part, net mass or source readings, tare, deductions, standard volume, base conditions, density, water/sediment, permitted non-crude additions, uncertainty | Use audited first-transfer tickets and linked calibrated scale or meter and same-ticket or demonstrably representative sample results. Preserve gross and net statuses. Cross-check acceptance, where relevant against owner settlement. | kg; preserve source units | each transfer and ticket correction | all linked first receipts at declared cutoff | fixed measured gate and entitled cohort | sum unique final accepted net kilograms | calibration or proving records, receiver tickets, quantity and quality records, rejection and revision history |
 | cp_oil_stock | custody_closeout | Crude stock and movement | balance_record | well and tank lot tags, cutoff, opening and closing quantities by eligible cohort, incoming phase records, tank transfers, return, rejection, loss, dispatch ID and measured basis | Read stock and throughput records at both actual cutoffs. Join transfer chains to the receipt log with owner and batch provenance. Resolve commingled attribution with documented origin-specific records and reconcile period movement in a common net-crude mass basis. | kg; preserve source units | period opening and closing and each movement or exception | same cutoffs as operating ledger and traced receipt window | cohort wells, in-boundary tanks and first gate | closing stock minus opening stock by cohort; reconcile movements before normalizing | both stock readings, meter or gauge reconciliation, origin and evidence of return or loss |
 | cp_inputs | well_operations | Attributable utility and material use | measurement_record | meter or stock ID, site and asset, source and delivery state, raw reading and unit, opening and closing stocks, invoice, occupancy or causal driver, process and dates | Match submeters and material or fuel ledgers to covered activities. Reconcile owner-provided and operator-purchased supplies once. Subdivide mixed meter readings and retain the corresponding equipment evidence. | original units; kWh, m3 or kg by exchange | per metered interval or delivery with period reconciliation | same production and receipt cohort | eligible facility, well and supplier interfaces | matched amount by each atomic exchange per 1 kg reference flow | meter calibration, invoice, stock, activity and attribution reconciliation |
+| cp_fuel_sources | well_operations | Purchased fuel, internally used gas and actual source activity | fuel, equipment and stock ledger | cohort and asset ID, site, dates, supply origin, fuel grade and blend, batch-specific carbon origin and component fractions, density, gas conditions and composition, sulfur and heating-value basis as applicable, stock, receipts, transfers, unused returns, meter location and delivered fuel, combustion status and active firing intervals, post-meter return, bypass, drainage, purge, unlit flow and other unburned amounts and fates, hours, load or work and control | Match actual fuel records to equipment and period. Reconcile stock and transfers and match metered deliveries to actual source activity on the chosen factor boundary. Trace post-meter nonburn pathways and loss fates separately. Identify internally routed gas and verify coverage of any provider dataset. | kg, m3 at stated conditions, MJ, h or measured work | per delivery, metered interval or loss event with period closure | matched production, stock and receipt cohort | eligible fuel supply interfaces and source equipment | per 1 kg reference flow | metering, specification or representative assays, stock reconciliation, equipment load and provider boundary |
 | cp_gas | well_operations | Associated gas fate | balance_record | phase source, dates, gas meter, condition and composition, initial and ending stock if applicable, first receiver, evidenced beneficial use, internal consumption or return, flared and vented quantities, attributable fugitive estimate, uncertainty | Reconcile each independently observed or documented gas fate on a common phase basis. Use first receiver confirmation for useful delivery. Link any release to separate species evidence and reconcile transfer ledger with source records. | m3 at stated base conditions; kg only with compatible measured conversion data | per metered interval, event or receipt | same attributable cohort and declared dates | covered separators, observed site gas paths and first receiver | close gas fate ledger before allocation; include recognized external output once | meter records, representative sample, receiver confirmation, source and fate uncertainty |
 | cp_water | well_operations | Produced-water fate | balance_record | stream ID, quantity and basis, matched density if needed, source, initial and ending stock, internal transfers, management destination, receipt and actual useful end use if declared, discharge data if applicable | Compare site logs, matching measurements and signed transfer or receiving records. Reconcile stock and internal management. For any claimed direct discharge, verify monitored species and receiving compartment separately. | kg; retain m3 and density if converted | each metered or receipt interval and end-of-period inventory | same attributable cohort, including closing inventory | covered water system and first receiver | close by fate before allocation; count only true boundary crossings as outputs | site meters or weight records, receiver records, waste status and observed end use or discharge evidence |
-| cp_emissions | well_operations | Species-resolved direct releases | measurement_record | source, category, interval or event ID, species and compartment, observed amount or measured activity, gas assay, method and assumptions, overlapping sources, error and detection coverage | Use traceable direct measurements or a documented source-specific calculation fed by applicable measured activity and site composition. Map overlapping source records to one ledger entry and differentiate combustion, flaring, intentional venting and equipment leaks. | kg per identified species | per measured interval, survey or evidenced event | all covered dates with coverage and gaps stated | eligible assets and actual receiving compartments | deduplicate by source, event, interval, species and compartment before normalizing | test and survey records, raw activity, method provenance, overlap check and uncertainty |
+| cp_tank_residuals | well_operations | Sludge and separately managed oily wastewater | tank, drainage, stock and consignment ledger | source well/tank and lot, date, waste identity and state, stock and transfers, gross, tare and net mass or measured volume and matched density, internal routing, recovered oil, first receiver, actual receiving treatment or disposal | Match measured quantities and custody receipts. Reconcile separate waste paths, liquid routed to produced-water management, recovered oil and pending waste stock. | kg, with original volume and density when used | each removal, transfer, receipt and cutoff inventory | origin and stock periods matched to the closed receipt cohort | in-boundary tanks, segregated drains and documented waste receiver | per 1 kg reference flow | weighing or compatible conversion evidence, tank and drainage ledger, transfer and receiver evidence |
+| cp_emissions | well_operations | Species-resolved direct releases | source test, survey, operation and calculation ledger | well/cohort, source, emitting point, event/interval, species and compartment, measured mass or activity and units, equipment type and load, fuel grade and composition, control and coverage, flare feed composition, flow and lit status, vent and leak observations, tank type, throughput, pressure and temperature, vapor or liquid assay, recovery routing, method and version, error and detection coverage | Use representative measurements or match the activity and factor/model to each source and operating condition. Reconcile captured, recovered, vented, leaked and combusted routes without overlap. Record non-detects and uncovered sources separately. | kg per species, with factor-compatible activity units | per measured interval, survey or evidenced event | matched cohort with coverage and gaps stated | eligible assets and actual receiving compartments | per 1 kg reference flow | validated tests, assays, raw activity, model and factor provenance, controls and uncertainty |
 | cp_allocation | well_operations | Shared burden assignment | allocation_record | direct and shared source records, output ownership and fates, meter IDs and intervals, causal measure, factors and sensitivity case | Reconcile subdivision and residual factors to original data and disclose the alternative case. Reconcile owner and operator inventories by source ID. | original units and dimensionless shares | period close and each allocation basis change | same closed cohort | all affected in-boundary facilities and uses | sum direct and shared assignments back to the unallocated ledger | submeter or other causal data, totals before split, factors, and alternate result |
 
 ### Calculation Rules
@@ -336,9 +457,14 @@ Keep the operator service and the owner material accounts reconciled in one unal
 | --- | --- | --- | --- | --- | --- |
 | net_custody_ticket | crude_handover | Use a validated ticket net mass where supplied. For weighing, derive net oil as matched gross loaded mass minus tare and independently measured non-crude mass on that basis. For metered volume, derive net oil as net standard crude volume times measured oil density at the same reference temperature and pressure. If the record starts from gross standard volume, apply evidenced water/sediment and applicable non-crude deductions once on the recorded basis before multiplying. Preserve any measured correction for admixed diluent when it falls outside the declared crude basis. A gross emulsion mass, API gravity alone, a nominal barrel-to-kg factor or a generic water-cut is insufficient. | cp_custody | accepted net crude kg by ticket | ecfr-oil-measurement |
 | cohort_and_stock | crude_handover, service_output | Before normalization, reconcile opening net crude stock plus new eligible net oil and evidenced returns against closing net stock plus external net oil dispatch and observed removals or losses on the same basis. Offset a rescinded receipt using its linked revision. Merge duplicate or replacement tickets and use only accepted parts. Keep rejected, reprocessed and returned quantities in the stock and fate ledger. Count the first valid accepted transfer once. Carry independently attributable stock and its burdens to the matched receipt cohort. Exclude unrelated opening lots and defer closing lots without qualifying receipt. Hold unresolved commingled attribution or stock imbalance. | cp_contract; cp_custody; cp_oil_stock | closed stock and receipt cohort | ecfr-oil-measurement; sec-arete-2011 |
-| cohort_normalization | all inventory rows | Sum the accepted net crude kilograms over the unique matched first receipts as the denominator. The denominator must be positive and finite. Divide each evidenced, attributable exchange total for the same matched cohort by that denominator after any justified allocation. Include eligible burdens from routine delays, failed acceptance and rechecking in the matched ledger or trace them to deferred stock. Reconcile the separate crude handover total to the underlying denominator. | cp_custody; cp_oil_stock; cp_inputs; cp_gas; cp_water; cp_emissions; cp_allocation | exchange amount per 1 kg reference flow | ecfr-oil-measurement; ec-pef-multifunctionality |
+| cohort_normalization | all inventory rows | Sum the accepted net crude kilograms over the unique matched first receipts as the denominator. The denominator must be positive and finite. Divide each evidenced, attributable exchange total for the same matched cohort by that denominator after any justified allocation. Include eligible burdens from routine delays, failed acceptance and rechecking in the matched ledger or trace them to deferred stock. Reconcile the separate crude handover total to the underlying denominator. | cp_custody; cp_oil_stock; cp_inputs; cp_fuel_sources; cp_gas; cp_water; cp_tank_residuals; cp_emissions; cp_allocation | exchange amount per 1 kg reference flow | ecfr-oil-measurement; ec-pef-multifunctionality |
 | gas_and_water_reconcile | gas_resource, gas_handover, water_for_use, water_for_management | Balance each phase independently before allocation. Reconcile measured inflows and stock change against evidenced useful delivery, internal consumption or return, waste management, vented or flared quantities, or other measured loss as applicable. Normalize gas records to one measured or documented phase basis and water to compatible mass using sample-specific density where needed. Do not substitute an administrative disposition code for a measured fate. | cp_gas; cp_water | separate gas and water fate balances | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water |
-| direct_emission_totals | fossil_co2_air, fossil_ch4_air, nox_air | Sum distinct evidenced source contributions separately for each species and compartment. Use measured releases or source-specific results supported by measured activity and applicable method evidence. Reconcile gas routed to management with actual species released. Record coverage and uncertainty, including method gaps, rather than assuming unobserved emissions equal zero. | cp_gas; cp_emissions | nonoverlapping period mass by species and compartment | epa-oil-gas-sources; ifc-onshore-oil-gas |
+| fuel_supply_and_activity | diesel, purchased_fuel_gas and internal associated gas | Use the measured or reconciled fuel entering active combustion for each covered equipment source and interval. Use a delivered-fuel meter directly only when its location, downstream balance and operating records demonstrate equivalence to that activity on the factor's basis. From delivered fuel, remove any downstream bypass, unburned drainage or purge, post-meter internal returns, and fuel delivered during unlit intervals that did not combust, as applicable. Keep those quantities in nonoverlapping stock, transfer, disposal or release paths. For a fuel balance use opening stock plus receipts and inward transfers minus closing stock, unused returns and separate nonburn or external transfer paths. Count any deduction once and leave unassigned differences unresolved. Use the method's specified treatment of unburned species in active exhaust without subtracting the same effect from a compatible fuel-input factor. Reconcile flare feed and vents independently. Include attributable externally supplied fuel use plus documented attributable non-combustion losses in upstream supply, excluding unused returns, carryover and other cohorts. Count the documented loss fate separately, and use combustion activity on the exact fuel-input or work basis required by the emissions method. Use a supply-only dataset where direct combustion is modelled. Where provider coverage includes use and supply for a specific source and interval, report that coverage and count those exchanges once. Track internally routed associated gas in the gas balance with no second purchase. | cp_fuel_sources; cp_gas | Supply amount and actual combustion activity by attributable asset and fuel, with loss fate | ifc-onshore-oil-gas; ipcc-stationary-combustion-2006; ipcc-offroad-combustion-2006 |
+| tank_residual_fates | crude_tank_bottom_sludge, segregated_oily_wastewater, water_for_management | Calculate each separately transferred waste mass from a net reading, gross less tare, or measured volume times density of the same stream and condition. Reconcile opening stock and generation with transfers and closing stock by origin. Classify the final outward liquid only once: routed tank water leaving with produced water belongs in the managed water stream, while a separately received oily liquid belongs on its own row. Keep recovered oil and the oil fraction in removals traceable in the crude balance on a matched net-crude basis. Where a receiver accepts a combined waste, use one evidenced combined exchange and retain any measured substream contributions only in the ledger. | cp_tank_residuals; cp_water; cp_oil_stock | Distinct waste transfer masses by actual route, retained stock and unresolved differences | ifc-onshore-oil-gas; epa-produced-water |
+| flare_and_gas_releases | Flare, direct vent, leakage and recovery sources | For venting and leakage use actual release measurements or supported released gas mass times each evidenced species mass fraction. For a flare retain the measured or traceably estimated feed at stated conditions, actual feed composition, lit and unlit intervals and the applicable destruction or combustion performance and method. Calculate net emitted species with matched flare equations or tests. Keep direct bypass releases and unlit releases distinct from lit-flare exhaust. Reconcile feed CO₂ and carbon converted to CO₂, methane slip and N₂O with the method's boundaries. Record recovered gas as a transfer until its actual fate. Count released species once at the actual outlet. | cp_gas; cp_emissions | Nonoverlapping flare exhaust and vent/leak masses by substance and compartment | epa-oil-gas-sources; ecfr-oil-gas-release-methods |
+| tank_air_releases | tank_benzene_air and other evidenced storage species | Use actual tank type, liquid properties, conditions, activity and vapor-control coverage. Distinguish standing and working losses from any flashing on pressure reduction. Use a separate compatible flashing estimate or measurements when needed. Use measured emitted species or multiply total emitted vapor mass by its site- and condition-matched species mass fraction from a sample or suitable model. A liquid assay alone does not establish a vapor fraction. Route captured vapor to its actual fate and reconcile respective measurement and model coverage before summing any release. Record unspeciated totals for coverage and disclose the missing species basis. | cp_oil_stock; cp_emissions; cp_gas | Actual tank releases by supported species and outlet | ifc-onshore-oil-gas; epa-ap42-organic-tanks-2026; ecfr-oil-gas-release-methods |
+| combustion_co2_by_origin | fossil_co2_air, biogenic_co2_air | For a verified diesel blend, use documented component proportions, carbon content and carbon origin, including fossil carbon in any partly biogenic component. Multiply the actual combustion activity for each component on the required basis by its compatible origin-specific CO₂ factor, or apply the documented carbon balance and oxidation basis to each origin. Where a model uses fuel carbon expressed in kg C, multiply the mass oxidized to CO₂ by 44/12. Use origin-resolved measurements or a documented allocation of measured exhaust CO₂ based on actual fuel-carbon evidence. Apply the origin split once and report unsupported fractions as unresolved. Carbon already present as CO₂ in associated gas and CO₂ from its combustion remain fossil. | cp_fuel_sources; cp_emissions; cp_gas | Separate attributable fossil and biogenic combustion CO₂ masses | ipcc-stationary-combustion-2006; ipcc-offroad-combustion-2006; ecfr-oil-gas-release-methods |
+| direct_emission_totals | fossil_co2_air, biogenic_co2_air, fossil_ch4_air, nox_air, n2o_air, co_air, so2_air, combustion_pm25_air, tank_benzene_air | For each distinct combustion source, use representative measured emitted mass or multiply actual activity by a source- and species-specific factor. Match stationary or nonroad class, fuel, power or duty, controls, mode and time. Use fuel mass, common gas volume, heat on the factor's net or gross basis, or work as required. Apply a control correction only if the source method requires it and the factor excludes it. Use distinct flare, vent, leak and tank methods for their actual outlets. Sum compatible kg by species, carbon origin where applicable, and compartment after overlap checks. Normalize once with the matched cohort. Unknown applicability or incomplete measurement remains an evidence gap. | cp_fuel_sources; cp_gas; cp_emissions | Nonoverlapping period mass by species and compartment with coverage evidence | ifc-onshore-oil-gas; ipcc-stationary-combustion-2006; ipcc-offroad-combustion-2006; epa-ap42-stationary-engines; ecfr-oil-gas-release-methods; epa-ap42-organic-tanks-2026 |
 
 ### Data Quality Requirements
 
@@ -357,7 +483,7 @@ Use these checks before relying on an authored dataset. Retain the underlying si
 | --- | --- | --- | --- |
 | validate_service | service_output | Accept applicability only with evidenced full contracted normal-period operation, owner title up to first gate, actual service receipt and matching first physical receipt. Escalate if operating compensation, royalty or sale, or any own-account share cannot be distinguished. | unsd-cpc-3-notes; sec-south-texas-sonterra-2007; sec-arete-2011 |
 | validate_net_receipt | crude_handover and service_output | Check that the reference is 1 kg service on the accepted net oil basis. Recalculate original ticket corrections using their actual basis, remove duplicates and unresolved or rejected portions, and verify a finite positive cohort total, same-period stock and burden reconciliation. Require an origin-specific recorded split when lots are commingled. Hold unresolved differences beyond the evidence-backed meter or method uncertainty. | ecfr-oil-measurement |
-| validate_fates | field gas, water and emissions | Reconcile gas and water fate ledgers. Confirm useful deliveries and record unmanaged or unknown fates as incomplete. Check species, compartment, evidence, coverage and source overlap for direct emissions. Treat gas sent to a flare as a routed amount and compare its actual species releases separately. | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water |
+| validate_fates | field gas, water and emissions | Reconcile the gas, produced-water and tank-waste ledgers, including combined receiving routes and retained stocks. Verify source-specific fuel supply versus burn, units, species, size/fraction, compartment, controls and provider scope. Confirm meter placement, actual firing periods, traced nonburn paths and a single carbon-origin split for any verified diesel blend. Reconcile gas routed to flare, vent or recovery against the actual nonoverlapping releases. Require evidence for an absent pathway and disclose unresolved production, stock, release or receiver coverage. | ifc-onshore-oil-gas; epa-oil-gas-sources; epa-produced-water; ecfr-oil-gas-release-methods; epa-ap42-organic-tanks-2026 |
 | validate_burdens | attributed exchanges and linked owner inventory | Check that direct and shared assignments recover the original foreground totals, and the owner and operator views do not duplicate shared physical activity. Validate sensitive shared allocations and report remaining uncertainty. | ec-pef-multifunctionality |
 | validate_native_identity | reference product and inventory exchanges | Resolve actual exchange identity, flow type, state, compartment when relevant, and property/unit support before claiming dataset completeness. An absent UUID remains open. The mass property and unit group do not identify a service product flow. |  |
 
@@ -381,7 +507,12 @@ Use these checks before relying on an authored dataset. Retain the underlying si
 | sec-south-texas-sonterra-2007 | literature | [South Texas Oil Company and Sonterra, Contract Operating Agreement, SEC Exhibit 10.38, recitals and §§2, 6 and 12](https://www.sec.gov/Archives/edgar/data/1288946/000122752808000064/ex_10-38.txt) | Operator carries out day-to-day production operations for the owners’ account. Monthly invoiced fee and reimbursements are distinct from production proceeds. |
 | sec-arete-2011 | literature | [Arête Industries, response to SEC, 2012, Attachment 1, 2011 Amended and Restated Contract Operator Agreement, recitals and §§1 and 4](https://www.sec.gov/Archives/edgar/data/820901/000119312512407230/filename1.htm) | Independent agreement corroborates continuing physical operation of existing owner assets, owner production proceeds, joint-interest statements and a fee separate from reimbursements. |
 | ecfr-oil-measurement | standard | [US Bureau of Land Management, 43 CFR 3174, §§3174.1, 3174.5–6 and 3174.12](https://www.ecfr.gov/current/title-43/subtitle-B/chapter-II/subchapter-C/part-3170/subpart-3174) | Primary custody measurement example for definitions, base conditions, water/sediment adjustment and measurement tickets. Apply the modelled site’s governing measurement method and contract. |
-| ifc-onshore-oil-gas | official_guidance | [World Bank Group/IFC, Environmental, Health, and Safety Guidelines for Onshore Oil and Gas Development, 2007, pp. 2–5 and 27](https://www.ifc.org/content/dam/ifc/doc/2000/2007-onshore-oil-gas-development-ehs-guidelines-en.pdf) | Independent technical evidence of existing onshore production stages, combustion and releases, associated gas, and produced-water source and potential fates. |
+| ifc-onshore-oil-gas | official_guidance | [World Bank Group/IFC, Environmental, Health, and Safety Guidelines for Onshore Oil and Gas Development, 2007, §1.1, pp. 2–5, 7–8, and p. 27](https://www.ifc.org/content/dam/ifc/doc/2000/2007-onshore-oil-gas-development-ehs-guidelines-en.pdf) | Onshore production, combustion and releases, associated gas and produced-water routes, and separate handling of tank-bottom sludge and oily wastewater. |
 | epa-oil-gas-sources | official_guidance | [US EPA, GHGRP Petroleum and Natural Gas Systems: Emission Sources, reporting categories](https://www.epa.gov/ghgreporting/ghgrp-petroleum-and-natural-gas-systems-emission-sources) | Classifies relevant direct emissions for source identification and overlap review. Site evidence determines occurrence and quantities. |
 | epa-produced-water | official_guidance | [US EPA, Oil and Gas Extraction Effluent Guidelines, covered waste streams and produced-water study](https://www.epa.gov/eg/oil-and-gas-extraction-effluent-guidelines) | Defines produced water and distinguishes managed waste, documented beneficial use and actual discharge. Local applicability and receipt must be checked. |
 | ec-pef-multifunctionality | official_guidance | [European Commission Recommendation (EU) 2021/2279, Annex I §4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | Evidence for subdivision, underlying physical relationships and justification of alternative allocation for remaining shared burdens. |
+| ipcc-stationary-combustion-2006 | method_factor | [2006 IPCC Guidelines, Volume 2 Chapter 2](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §§2.3.1.1–2.3.1.2, Eqs. 2.1–2.2, and §2.3.3.4 | Fuel- and source-matched stationary CO₂, CH₄ and N₂O activity and factor basis, with separate fossil and biogenic carbon accounting for mixed fuels. |
+| ipcc-offroad-combustion-2006 | method_factor | [2006 IPCC Guidelines, Volume 2 Chapter 3](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf), §§3.3.1.1–3.3.1.2 | Separate off-road combustion method for the actual equipment and fuel where applicable. |
+| epa-ap42-stationary-engines | method_factor | [US EPA, AP-42 Chapter 3, Stationary Internal Combustion Sources](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0), §3.2.3 and Tables 3.2-1 to 3.2-3; §3.3.3 and Table 3.3-1 | CO, NOₓ, SO₂ and particulate methods for applicable stationary engine classes. Verify source rating, controls, fuel and particle size/fraction before use. |
+| ecfr-oil-gas-release-methods | method_factor | [US EPA, Petroleum and Natural Gas Systems, 40 CFR 98.233](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-W/section-98.233), paragraphs (j), (m), (n) and (z) | Source-specific method examples for tank and associated gas pathways, flare performance and CO₂, CH₄ and N₂O, and fuel combustion. Apply only the compatible methodological evidence. |
+| epa-ap42-organic-tanks-2026 | method_factor | [US EPA, AP-42 Chapter 7.1, Organic Liquid Storage Tanks, June 2026](https://www.epa.gov/system/files/documents/2026-08/c7s1_2026.pdf), §§7.1.3.1, 7.1.3.5 and 7.1.4 | Separates standing/working and flashing losses and specifies compatible vapor-phase methods for individual chemical species. |
