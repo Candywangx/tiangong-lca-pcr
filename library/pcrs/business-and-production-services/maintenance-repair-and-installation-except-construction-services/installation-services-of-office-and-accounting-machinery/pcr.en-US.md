@@ -230,7 +230,7 @@ Record paper consumed for eligible nontransaction output checks, including retri
 
 - Selected flow: Thermal receipt paper
 - Flow property / unit: Mass / kg
-- Amount rule: Attributed net mass of thermal paper consumed, divided by the accepted installation count of the same closed cohort.
+- Amount rule: Attributed net mass of thermal paper consumed, excluding core mass, divided by the accepted installation count of the same closed cohort.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -294,6 +294,21 @@ Use for thermal test paper discarded during qualifying work. Record retained evi
 - Collection protocol:
 - Sources: `ghgp-product-standard-2011`
 
+###### Discarded paperboard receipt-roll core (`closeout_paperboard_roll_core`)
+
+Use only for an identified paperboard core actually transferred to waste management after a roll dedicated to eligible local physical checks is exhausted. Record cores still in the printer, returned, reused or awaiting transfer by their actual fate. Exclude cores from prior work and cores with unverified material.
+
+- Selected flow: Paperboard receipt-roll core waste
+- Flow property / unit: Mass / kg
+- Amount rule: Divide verified net paperboard core waste transfers attributable to the closed cohort by its accepted installation count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_register_roll_core`
+- Sources: `kroonpak-cash-register-roll-cores`; `ghgp-product-standard-2011`
+
 ###### Discarded nylon cable tie (`closeout_nylon_tie`)
 
 Use for identified discarded nylon ties from covered installation, including separately tracked offcuts when present.
@@ -330,6 +345,7 @@ These cards apply only to evidenced supplies, materials and travel modes. Add ot
 | cp_installer_trips | installer_mobilization | Attributable installer travel | Dispatch and trip log, fuel or charging record and carrier statement | order, trip and leg IDs, stop and mode, date, dispatch origin and return, km, actual fuel or charging, unrelated stops and provider coverage | Reconcile driver or carrier trip evidence, odometer or telemetry and applicable fuel or charging quantities. Document purchased trip boundaries and share drivers. | km, L, kWh | Each dedicated or shared attributable leg | Outbound, returns, revisits and shared trips of the same closed cohort | Dispatch origin, retail site and recorded intermediate stops | Assign dedicated legs and measured causal shares by mode and reconcile all fractions to the whole route. | Trip, supplier and power records with dispatch linkage and allocation reconciliation |
 | cp_fitup_activity | physical_register_fitup | Check and auxiliary activity energy | Time-tagged activity log, meter or submeter readings and tool use record | attempt ID, phase, meter or tool ID, start and end times and readings, achieved check status, actual supply, concurrent load, tool and shared usage | Read isolated attributable energy for the fitting and authorized local check windows where feasible. Use documented differences or supported physical attribution for a shared load. Link tool records to actual activity without retaining operating instructions. | kWh, min | Each fitting and check window including retries and incomplete attempts | All in-scope onsite work belonging to the closed cohort | Prepared counter, test outlet and identifiable onsite auxiliary supply | Reconcile metered tool and test loads and overlapping readings before summing attributable amounts. | Meter check, regional supply evidence, verified activity windows, observed tool usage and residual |
 | cp_material_fate | register_closeout | Supplies, retained assets, packing and residual handoff | Stock ledger, material weighing log, custody record and receiving ticket | work order, stock and material IDs, supplier, quantity, raw mass and tare, installed use, opening and closing stock, reused or returned goods, condition and fate, recipient and responsibility, receipt date | Match stock issue and return and measure net consumed amounts by material. Reconcile identified equipment and packaging at handback. Verify actual waste transfers with dated receiving records and identify retained or stored material. | kg, custody event | Each issue, use, return, storage change or transfer | Through attributable closeout, with opening and closing stocks reconciled across periods | Staging point, equipped counter, storage location and actual receiving point | Balance material by stock, attached, returned, retained and discarded fate and resolve duplicate internal movements before summing external transfers. | Traceable scale and stock records, material identity, receiving evidence and separation of custody from waste |
+| cp_register_roll_core | register_closeout | Receipt-roll paperboard core identity and fate | Roll specification or marking, dedicated issue and check log, scale and waste receipt | job and check attempt IDs, roll lot, core material, dedicated issue and exhaustion, core net mass or gross and tare, storage and transfer fate, recipient and transfer date | Reconcile consumption and core fate for the dedicated roll. Identify and weigh paperboard core, thermal paper and corrugated board separately and verify actual handoff. | kg | Each relevant issue, exhaustion and transfer | Eligible local physical check and its attributable closeout | Installed counter, attributable staging and handoff points | per reference flow | Roll lot and material record, traceable measured mass and dated waste receipt |
 
 ### Calculation Rules
 
@@ -340,6 +356,7 @@ These cards apply only to evidenced supplies, materials and travel modes. Add ot
 | calc_electricity | site and charging meters | Aggregate traceable attributable nonoverlapping kWh readings or time-aligned differences after baseline or shared-load reconciliation. Multiply by 3.6 once for MJ. | cp_fitup_activity, cp_installer_trips | Attributable energy by process in MJ | `ghgp-product-standard-2011` |
 | calc_trip_resources | travel and direct releases | Sum dedicated amounts and supported segment shares by mode. Where provider-operated combustion is modeled separately, apply verified factors for the actual fuels, vehicle and release boundary. When using an integrated travel process, keep its covered fuel, energy and releases counted once. | cp_installer_trips, applicable factors and verified transport process boundary | Travel activities and independently supported direct releases | `ghgp-product-standard-2011` |
 | calc_net_material_fate | installation consumables, packaging and waste | Measure net quantity using gross less tare or a traceable measured lot basis. Reconcile opening stock and eligible receipts to use, returns, documented closing stock and external transfers. Link consumables and resulting identifiable residues without relabeling equipment or reused packaging as waste. | cp_material_fate, traceable net weights, classification and receipt evidence | Material-specific net supply, retained quantities and externally transferred waste | `vista-clinkard-installation-case`, `ghgp-product-standard-2011` |
+| calc_register_roll_core_waste | `closeout_paperboard_roll_core` | Sum net paperboard core mass on verified attributable external waste transfers and divide by positive N for the same cohort under calc_matched_inventory. Keep thermal paper and corrugated board mass separate. Check whether the roll supply dataset includes the core and count covered upstream supply once. | cp_register_roll_core, job attribution, N | kg of paperboard receipt-roll core waste per reference flow | `kroonpak-cash-register-roll-cores`, `ghgp-product-standard-2011` |
 
 ### Data Quality Requirements
 
@@ -381,4 +398,5 @@ These cards apply only to evidenced supplies, materials and travel modes. Add ot
 | epos-systems-installation-faq | literature | [EPoS Systems, FAQ, questions 1 and 3](https://www.epossystems.com/faq.php) | Provider's onsite physical component work, and separation of premises wiring and other trades. The onsite offer can include training. |
 | nwbm-esthwaite-register-dispatch | literature | [North West Business Machines, Case Studies, Esthwaite Water, Hawkshead](https://www.nwbm.co.uk/case-studies) | Actual onsite fitting of one register, receipt printer and cash drawer after separate offsite work. The case describes a wider engagement and omits stand-alone charge, ownership, local signature and measured inventory. |
 | vista-clinkard-installation-case | literature | [Vista Technology Support, Charles Clinkard’s Nationwide EPoS Systems Upgrade](https://vistasupport.com/case-studies/charles-clinkard-nationwide-epos-systems-upgrade/) | Field verification and handling of actual packaging in a broader rollout. The reported wider project and its duration provide no model inventory for this route. |
+| kroonpak-cash-register-roll-cores | literature | [Kroonpak, Cash register rolls, core options under Customised for performance](https://kroonpak.com/cash-register-rolls-high-quality-and-sustainable-solutions-from-kroonpak/) | Manufacturer identifies thermal paper rolls with paperboard cores and a coreless option. Job applicability, material, quantity and fate require actual records. |
 | ghgp-product-standard-2011 | standard | [GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 8–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | Boundary-specific activity collection, data quality, subdivision before allocation and transparent inventory reconciliation. |

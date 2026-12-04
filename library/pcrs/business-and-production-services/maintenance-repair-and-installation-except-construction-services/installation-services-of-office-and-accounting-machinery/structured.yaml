@@ -285,7 +285,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Record paper consumed for eligible nontransaction output checks, including retries. Record who supplied it and distinguish usable stock or remainder retained by the customer."
           amount:
-            expression: "Attributed net mass of thermal paper consumed, divided by the accepted installation count of the same closed cohort."
+            expression: "Attributed net mass of thermal paper consumed, excluding core mass, divided by the accepted installation count of the same closed cohort."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -374,6 +374,26 @@ process_inventory:
             evidence:
               kind: "source_rule"
               source_ids:
+                - ghgp-product-standard-2011
+            ranges: []
+        - row_id: closeout_paperboard_roll_core
+          role: "Discarded paperboard receipt-roll core"
+          name: "Paperboard receipt-roll core waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for an identified paperboard core actually transferred to waste management after a roll dedicated to eligible local physical checks is exhausted. Record cores still in the printer, returned, reused or awaiting transfer by their actual fate. Exclude cores from prior work and cores with unverified material."
+          amount:
+            expression: "Divide verified net paperboard core waste transfers attributable to the closed cohort by its accepted installation count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_register_roll_core
+              source_ids:
+                - kroonpak-cash-register-roll-cores
                 - ghgp-product-standard-2011
             ranges: []
         - row_id: closeout_nylon_tie
@@ -471,6 +491,18 @@ dataset_production:
       site_scope: "Staging point, equipped counter, storage location and actual receiving point"
       aggregation_rule: "Balance material by stock, attached, returned, retained and discarded fate and resolve duplicate internal movements before summing external transfers."
       quality_evidence: "Traceable scale and stock records, material identity, receiving evidence and separation of custody from waste"
+    - protocol_id: cp_register_roll_core
+      process_id: "register_closeout"
+      flow_role: "Receipt-roll paperboard core identity and fate"
+      record_type: "Roll specification or marking, dedicated issue and check log, scale and waste receipt"
+      raw_fields: "job and check attempt IDs, roll lot, core material, dedicated issue and exhaustion, core net mass or gross and tare, storage and transfer fate, recipient and transfer date"
+      collection_method: "Reconcile consumption and core fate for the dedicated roll. Identify and weigh paperboard core, thermal paper and corrugated board separately and verify actual handoff."
+      unit: "kg"
+      frequency: "Each relevant issue, exhaustion and transfer"
+      temporal_coverage: "Eligible local physical check and its attributable closeout"
+      site_scope: "Installed counter, attributable staging and handoff points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Roll lot and material record, traceable measured mass and dated waste receipt"
   calculation_rules:
     - id: calc_signed_acceptance
       applies_to: "accepted_register_installation"
@@ -521,6 +553,17 @@ dataset_production:
       output: "Material-specific net supply, retained quantities and externally transferred waste"
       source_ids:
         - vista-clinkard-installation-case
+        - ghgp-product-standard-2011
+    - id: calc_register_roll_core_waste
+      applies_to: "closeout_paperboard_roll_core"
+      rule: "Sum net paperboard core mass on verified attributable external waste transfers and divide by positive N for the same cohort under calc_matched_inventory. Keep thermal paper and corrugated board mass separate. Check whether the roll supply dataset includes the core and count covered upstream supply once."
+      inputs:
+        - cp_register_roll_core
+        - "job attribution"
+        - N
+      output: "kg of paperboard receipt-roll core waste per reference flow"
+      source_ids:
+        - kroonpak-cash-register-roll-cores
         - ghgp-product-standard-2011
   data_quality_requirements:
     - id: dq_order_and_gate
@@ -599,13 +642,17 @@ data_sources:
     type: "literature"
     reference: "[Vista Technology Support, Charles Clinkard’s Nationwide EPoS Systems Upgrade](https://vistasupport.com/case-studies/charles-clinkard-nationwide-epos-systems-upgrade/)"
     used_for: "Field verification and handling of actual packaging in a broader rollout. The reported wider project and its duration provide no model inventory for this route."
+  - id: "kroonpak-cash-register-roll-cores"
+    type: "literature"
+    reference: "[Kroonpak, Cash register rolls, core options under Customised for performance](https://kroonpak.com/cash-register-rolls-high-quality-and-sustainable-solutions-from-kroonpak/)"
+    used_for: "Manufacturer identifies thermal paper rolls with paperboard cores and a coreless option. Job applicability, material, quantity and fate require actual records."
   - id: "ghgp-product-standard-2011"
     type: "standard"
     reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 8–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
     used_for: "Boundary-specific activity collection, data quality, subdivision before allocation and transparent inventory reconciliation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7199958cd8b9dac3dfdc244954b7c2eeae5fad237202c0bce8ff56b49400c338"
+  source_sha256: "sha256:75fa89afe2ba72f967f4a5cc2d14235b84f247837f6a32dd6cea6b2ea72851d7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7772"
@@ -656,16 +703,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22956"
+    - unit_id: "normative_23989"
       family: "allocation"
       span:
         start:
-          offset: 22956
-          line: 314
+          offset: 23989
+          line: 329
           column: 1
         end:
-          offset: 25208
-          line: 323
+          offset: 26241
+          line: 338
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| subdivide_service_work | measured electricity, materials, auxiliary use and mixed scopes | Assign dedicated readings, stock withdrawals and documented activity to the actual jobs. Subdivide by activity window before allocation. For inseparable measured loads use a defensible physical driver such as verified power and duration, reconcile all shares and residuals to the whole, and disclose uncertainty. Reject shares based solely on invoice value. Treat a bundled job without traceable scope, acceptance and resource separation as ineligible. | `solmio-till-installation-2026`, `metropolitan-installation-terms`, `ghgp-product-standard-2011` |\n| apportion_shared_routes | shared dispatch and return legs | Directly assign causally dedicated travel. For an inseparable shared route allocate using supported distance or time drivers for comparable vehicle activity. Reconcile allocated and excluded fractions to route totals with logged return and revisit legs. Equal allocation requires evidence of comparable demand. Report incomplete coverage if causality cannot be substantiated. | `metropolitan-installation-terms`, `ghgp-product-standard-2011` |\n| retain_nonpassing_work | rework and failed or cancelled jobs | Keep failed attempts and repeats linked to the same original order. Include eligible resources consumed in the closed cohort, with zero accepted output for unsuccessful closures. Carry open work and associated quantities forward together. A closed cohort with zero accepted units yields no normalized dataset. | `ghgp-product-standard-2011` |\n| transfer_without_coproduct | customer property, installed supplies, waste and retained materials | Record customer assets, reusable packaging, samples and actual transfers by party and outcome. Physical custody and waste transfers yield no coproduct. Count purchased consumables once and record attached consumables in the handback record. Count verified waste treatment once according to responsibility. Assign no avoided equipment supply or recycling credit on the basis of acceptance or transfer alone. | `vista-clinkard-installation-case`, `ghgp-product-standard-2011` |\n\n"
       headings:
@@ -684,12 +731,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22956
-              line: 314
+              offset: 23989
+              line: 329
               column: 1
             end:
-              offset: 22996
-              line: 314
+              offset: 24029
+              line: 329
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -704,16 +751,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33584"
+    - unit_id: "normative_35970"
       family: "validation"
       span:
         start:
-          offset: 33584
-          line: 353
+          offset: 35970
+          line: 370
           column: 1
         end:
-          offset: 35593
-          line: 362
+          offset: 37979
+          line: 379
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope_and_custody | eligibility and physical boundary | Verify a separable paid scope, eligible register and prepared counter, evidence of prior delivery and title and same-set handback. Reject unresolved bundles and require the agreed local physical check to remain separate from transactions, equipment provision, software, premises works and other excluded activities. | `unsd-cpc3-office-installation-2025`, `solmio-till-installation-2026`, `metropolitan-installation-terms`, `epos-systems-installation-faq` |\n| validate_reference_and_cohort | one output and matching numerator | Verify exactly one reference product row of 1 item per signed first qualifying acceptance. Confirm matched job and counter, traceable pre-acceptance and closeout resources, all attempts and deduplication. Verify denominator and numerator closure together and reject a normalized result when N is zero. | `nwbm-esthwaite-register-dispatch`, `ghgp-product-standard-2011` |\n| validate_material_and_load_balances | custody, energy, travel and treatment | Reconcile direct and shared resources, meter overlap and unit conversion, stock and tare, final fate and accountable recipient. Confirm the chosen transport process and any direct releases cover each leg only once. Flag unknown treatment, unsupported allocation and missing material measurements as coverage gaps. | `vista-clinkard-installation-case`, `ghgp-product-standard-2011` |\n| validate_native_release_claim | native data and qualification | Verify declared flow UUIDs, properties, units, treatment links and every material completeness claim. An unavailable flow identity or essential activity quantity leaves native packaging or the affected model incomplete. Do not infer transaction or payment acceptance, certification or broader lifecycle coverage from this physical service record. | `unsd-cpc3-office-installation-2025`, `ghgp-product-standard-2011` |\n\n"
       headings:
@@ -732,12 +779,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33584
-              line: 353
+              offset: 35970
+              line: 370
               column: 1
             end:
-              offset: 33606
-              line: 353
+              offset: 35992
+              line: 370
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -795,106 +842,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_service_work"
       identity_kind: "explicit"
-      unit_id: "normative_22956"
+      unit_id: "normative_23989"
       source_span:
         start:
-          offset: 23069
-          line: 318
+          offset: 24102
+          line: 333
           column: 1
         end:
-          offset: 23715
-          line: 318
+          offset: 24748
+          line: 333
           column: 647
     - pointer: "/allocation_rules/1"
       rule_id: "apportion_shared_routes"
       identity_kind: "explicit"
-      unit_id: "normative_22956"
+      unit_id: "normative_23989"
       source_span:
         start:
-          offset: 23716
-          line: 319
+          offset: 24749
+          line: 334
           column: 1
         end:
-          offset: 24221
-          line: 319
+          offset: 25254
+          line: 334
           column: 506
     - pointer: "/allocation_rules/2"
       rule_id: "retain_nonpassing_work"
       identity_kind: "explicit"
-      unit_id: "normative_22956"
+      unit_id: "normative_23989"
       source_span:
         start:
-          offset: 24222
-          line: 320
+          offset: 25255
+          line: 335
           column: 1
         end:
-          offset: 24629
-          line: 320
+          offset: 25662
+          line: 335
           column: 408
     - pointer: "/allocation_rules/3"
       rule_id: "transfer_without_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_22956"
+      unit_id: "normative_23989"
       source_span:
         start:
-          offset: 24630
-          line: 321
+          offset: 25663
+          line: 336
           column: 1
         end:
-          offset: 25206
-          line: 321
+          offset: 26239
+          line: 336
           column: 577
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope_and_custody"
       identity_kind: "explicit"
-      unit_id: "normative_33584"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 33679
-          line: 357
+          offset: 36065
+          line: 374
           column: 1
         end:
-          offset: 34203
-          line: 357
+          offset: 36589
+          line: 374
           column: 525
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_and_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_33584"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 34204
-          line: 358
+          offset: 36590
+          line: 375
           column: 1
         end:
-          offset: 34644
-          line: 358
+          offset: 37030
+          line: 375
           column: 441
     - pointer: "/validation_rules/2"
       rule_id: "validate_material_and_load_balances"
       identity_kind: "explicit"
-      unit_id: "normative_33584"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 34645
-          line: 359
+          offset: 37031
+          line: 376
           column: 1
         end:
-          offset: 35107
-          line: 359
+          offset: 37493
+          line: 376
           column: 463
     - pointer: "/validation_rules/3"
       rule_id: "validate_native_release_claim"
       identity_kind: "explicit"
-      unit_id: "normative_33584"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 35108
-          line: 360
+          offset: 37494
+          line: 377
           column: 1
         end:
-          offset: 35591
-          line: 360
+          offset: 37977
+          line: 377
           column: 484
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -923,27 +970,27 @@ normative_context:
           column: 213
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22956"
+      unit_id: "normative_23989"
       source_span:
         start:
-          offset: 22956
-          line: 314
+          offset: 23989
+          line: 329
           column: 1
         end:
-          offset: 22996
-          line: 314
+          offset: 24029
+          line: 329
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33584"
+      unit_id: "normative_35970"
       source_span:
         start:
-          offset: 33584
-          line: 353
+          offset: 35970
+          line: 370
           column: 1
         end:
-          offset: 33606
-          line: 353
+          offset: 35992
+          line: 370
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -952,5 +999,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7199958cd8b9dac3dfdc244954b7c2eeae5fad237202c0bce8ff56b49400c338"
-  generated_content_sha256: "sha256:9a3c1644df2da2d66280117e3f9d83a0ee0aebdf09706cec2879bf4562560b67"
+    sha256: "sha256:75fa89afe2ba72f967f4a5cc2d14235b84f247837f6a32dd6cea6b2ea72851d7"
+  generated_content_sha256: "sha256:746a29556872048f35dc0158e0c818350df134491eaf0aa1264096e63cc4419a"
