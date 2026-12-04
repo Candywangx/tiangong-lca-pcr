@@ -136,6 +136,96 @@ Include this exchange where the received product is recorded as wool carpet. Use
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ec-pef-2021`
 
+###### Separately supplied complete passenger seat assembly (`passenger_seat_assembly_in`)
+
+Use for a new documented seat assembly physically issued for the eligible new-airframe cabin job. Match the seat model or revision, part identifier, owner, source and installed location. Count upholstery and attachments within the received seat once. Keep inherited aircraft items and separately issued components in their own ledgers.
+
+- Selected flow: Complete passenger aircraft seat assembly
+- Flow property / unit: Mass / kg
+- Amount rule: Net job-attributed mass of separately supplied articles reconciled to actual issue and disposition, per one accepted job.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_install_inputs`
+- Sources: `comlux-bbj-cabin`; `ec-pef-2021`
+
+###### Separately supplied pull-out passenger cabin table assembly (`cabin_pullout_table_in`)
+
+Use for a new pull-out table assembly separately supplied for installation in the declared cabin. Link the actual part and location to the cabin bill of materials. If made in the hangar, report its actual externally supplied materials and carry the resulting table internally. Do not report an additional supply for finishes included in a transferred finished table.
+
+- Selected flow: Pull-out passenger cabin table assembly
+- Flow property / unit: Mass / kg
+- Amount rule: Net job-attributed mass of separately supplied articles reconciled to actual issue and disposition, per one accepted job.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_install_inputs`
+- Sources: `comlux-bbj-cabin`; `ec-pef-2021`
+
+###### Separately issued decorative cabin wood veneer (`cabin_decorative_wood_veneer_in`)
+
+Use only for new decorative wood veneer itself issued within the covered hangar. Verify the actual wood designation, supplied form, lot and mass. Veneer already applied to a received panel, table or other finished article stays with that article. A publicly described cabin finish does not establish the species or form supplied for another job.
+
+- Selected flow: Decorative wood veneer for aircraft cabin
+- Flow property / unit: Mass / kg
+- Amount rule: Net stock-reconciled mass drawn into the eligible job, per one accepted job.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_install_inputs`
+- Sources: `comlux-bbj-cabin`; `ec-pef-2021`
+
+###### Separately applied nonstructural carpet adhesive (`cabin_carpet_wet_adhesive_in`)
+
+Use only for actual wet-applied adhesive issued for nonstructural carpet bonding in the eligible initial cabin. Verify exact formulation and issued batch. Keep mounting tape or adhesive already included in a supplied flooring article with its actual supplied identity.
+
+- Selected flow: Wet-applied nonstructural aircraft carpet adhesive
+- Flow property / unit: Mass / kg
+- Amount rule: Net stock-reconciled mass drawn into the eligible job, per one accepted job.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_install_inputs`
+- Sources: `epa-aerospace-sector-notebook`; `epa-aerospace-voc-1997`
+
+###### Separately issued double-sided cabin carpet mounting tape (`cabin_carpet_mounting_tape_in`)
+
+Use only for separately issued double-sided tape used to install carpet in the eligible cabin. Verify the actual supplied tape form, including its as-issued liner if integral. Tape already in a preassembled flooring part stays with that part. This card does not establish a brand or formulation.
+
+- Selected flow: Double-sided aircraft carpet mounting tape
+- Flow property / unit: Mass / kg
+- Amount rule: Net stock-reconciled mass drawn into the eligible job, per one accepted job.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_install_inputs`
+- Sources: `nitto-cabin-carpet-tape-2025`; `ec-pef-2021`
+
+###### Cleaner issued for hand-wiping cabin carpet bond area (`cabin_bond_area_cleaner_in`)
+
+Use for the actual separately supplied cleaner issued to documented preparation or integral cleanup of the carpet bond area during eligible first completion. Match the formulation and supply form. Keep separately supplied wipes identifiable and treat a received premoistened wipe as its actual article without adding contained cleaner again. Exclude wider maintenance and aircraft cleaning.
+
+- Selected flow: Hand-wipe cleaner for aircraft carpet bond area
+- Flow property / unit: Mass / kg
+- Amount rule: Net stock-reconciled mass drawn into the eligible job, per one accepted job.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_install_inputs`
+- Sources: `epa-aerospace-voc-1997`; `ecfr-aerospace-cleaning`
+
 ###### Grid electricity (`hangar_grid_electricity`)
 
 Include grid electricity where the hangar's purchase and meter records show it. Attribute only the observed job share and retain the raw meter hierarchy and time intervals.
@@ -234,6 +324,83 @@ Use the quantity of wool carpet offcuts actually transferred as waste. Record th
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ec-pef-2021`
 
+###### Separately discarded uncured aircraft carpet adhesive residue (`cabin_carpet_adhesive_residue_waste`)
+
+Use only where the actual withdrawn uncured adhesive residue from covered nonstructural carpet work is separately weighed and handed to a documented receiver. Keep usable stock, applied or cured adhesive, and residue transferred with wipes or cleaner on their own actual pathways.
+
+- Selected flow: Uncured nonstructural aircraft carpet adhesive waste
+- Flow property / unit: Mass / kg
+- Amount rule: Net measured transfer separately attributed to the accepted job, per one reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_finish_fates`
+- Sources: `epa-aerospace-sector-notebook`; `ec-pef-2021`
+
+###### Separately discarded carpet tape release liner (`cabin_carpet_tape_liner_waste`)
+
+Use if the actual supplied carpet tape has an identified liner that is physically separated and documented as its own measured waste transfer. Verify the substrate and receiving path. Material carried within another weighed shipment is counted with that shipment.
+
+- Selected flow: Aircraft carpet tape release liner waste
+- Flow property / unit: Mass / kg
+- Amount rule: Net measured transfer separately attributed to the accepted job, per one reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_finish_fates`
+- Sources: `nitto-cabin-carpet-tape-2025`; `ec-pef-2021`
+
+###### Separately managed spent cabin bond-area cleaning liquid (`cabin_spent_cleaner_liquid_waste`)
+
+Use for an identifiable spent liquid from the covered hand-wipe activity actually collected, independently weighed and transferred for documented treatment. Determine its observed composition or formulation and condition. Keep liquid retained in wipes or other transferred material within that measured waste identity.
+
+- Selected flow: Spent aircraft carpet bond-area cleaning liquid waste
+- Flow property / unit: Mass / kg
+- Amount rule: Net measured transfer separately attributed to the accepted job, per one reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_finish_fates`
+- Sources: `epa-aerospace-voc-1997`; `ecfr-aerospace-cleaning`
+
+###### Separately discarded contaminated cabin cleaning wipes (`cabin_contaminated_wipe_waste`)
+
+Use for actual spent hand-wipe material from the declared bond-area work, separately weighed and documented as waste at handoff. Measure net wet waste as transferred, identify wipe material and retained contaminant where evidenced, and exclude the same retained quantity from any separate liquid output. Reusable wipe transfers or mixed shipments retain their actual identity and fate.
+
+- Selected flow: Discarded contaminated aircraft cabin cleaning wipes
+- Flow property / unit: Mass / kg
+- Amount rule: Net measured transfer separately attributed to the accepted job, per one reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_finish_fates`
+- Sources: `ecfr-aerospace-cleaning`; `ec-pef-2021`
+
+##### Elementary flows
+
+###### Measured 2-butanone from cabin bond-area cleaning released outdoors (`cabin_cleaning_mek_air`)
+
+Use only where the actual cleaner for the covered operation has independently verified 2-butanone (methyl ethyl ketone) content and substance-specific evidence measures a release at the actual outdoor hangar outlet. Match the operating interval, controls and sample coverage. Indoor or workplace concentration, product chemistry alone and total VOC mass cannot substantiate this exchange.
+
+- Selected flow: 2-Butanone to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable 2-butanone mass discharged outdoors, per one accepted job.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cabin_finish_fates`
+- Sources: `epa-aerospace-voc-1997`; `epa-aerospace-sector-notebook`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -250,9 +417,11 @@ Use the quantity of wool carpet offcuts actually transferred as waste. Record th
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_custody_scope | hangar_completion | input custody, title and paid service scope | contract, OEM delivery, receiving and settlement records | job and airframe IDs, parties and roles, new green state, incoming owner, title continuity, charge line and payment evidence, scope/exclusion split, gate and date | Match signed order and amendments to custody receipt, ownership documentation and paid job charge. Retain traceable redacted references in the dataset. | event and item | per job and change | receipt, all amendments and settlement evidence for the same job | one provider hangar | One verified incoming custody event for the airframe associated with the accepted job. | Same owner and identified aircraft through contract, receipt, first acceptance and hand-back. |
 | cp_material_ledger | hangar_completion | actual material use and stock reconciliation | receiving, issue, return, supplier mass and weigh records | job and lot IDs, material identity, source and purchaser, net mass basis, opening and closing job stock, issue, incorporation, reuse, return and residual | Trace each physical material by lot or article and verify net mass using inventory and supplier mass or weighing records. Keep internal movements and actual boundary transfers distinct. | kg | each stock or material event | actual job, including any carried balance across reporting dates | attributable work and stock at one hangar | Reconcile each observed material identity in the accepted job to incorporated mass, owner or stock return, waste and evidenced losses. | Matching lots, inventory balance, traceable measurement method and disclosed residual differences. |
+| cp_cabin_install_inputs | hangar_completion | Actual cabin articles and nonstructural installation supplies | Bill of materials, issue, stock and completion ledger | Job and airframe ID, zone, installed location, part revision and actual supplied state, owner, lot, material and formulation proof, as-supplied net mass, recorded receipt, issue, opening and closing stocks, returns, incorporation, rework and discard | Match the received and installed article to job scope and retain assembly identity. Reconcile actual net masses by material and count contained parts and backing once. Link actual bonded substrate and separately issued cleaner to original job records. | kg | Each issue, return and installed-item reconciliation | Matched eligible hangar receipt through first accepted hand-back | Declared civilian passenger cabin work area and stores | per reference flow | Approved job material record, BOM and supply trace, verified mass, formulation evidence and stock/rework ledger |
 | cp_utility_ledger | hangar_completion | job-attributed aggregate utilities | hangar meter, invoice and allocation records | carrier, meter and parent IDs, zone, interval, raw reading and unit, direct job reading or documented share, excluded and unassigned quantities, allocation evidence | Match interval records and bills to the job window. Record a measured or physically supported share and reconcile parent and child meters before summing. | kWh, or the observed native unit for each separately evidenced utility | each reading or billing interval | custody receipt through accepted hand-back including attributable holding | utility perimeter of the stated hangar and shared measurement areas | Sum attributable intervals separately by carrier and report the excluded and unassigned parts of each source total. | Meter hierarchy, interval coverage, source totals, closing reconciliation and uncertainty. |
 | cp_accepted_handover | accepted_return | observed service count and output custody | signed acceptance, open-item disposition and hand-back records | job and airframe IDs, accepted scope, owner or authorized recipient, first acceptance and hand-back timestamps, gate and unresolved holds | Join actual first whole-cabin acceptance and subsequent or simultaneous hand-back to intake using both IDs. Deduplicate event copies and reconcile outstanding cabin items. | item | each acceptance and actual hand-back | complete corresponding custody cycle with hand-back date | agreed boundary at the same fixed hangar | Record one accepted job only after both events are observed and the outgoing aircraft matches the incoming airframe. | Traceable signatures and aligned parties, IDs, date sequence and gate. |
 | cp_residual_fate | residual_handoff | usable returns, waste and evidenced losses | job cleanup, stock return, waste weight and destination records | job and material IDs, quantity and basis, reuse or return record, waste transfer, destination and verified fate, documented observation for any release | Trace handover or measured release to the job and avoid counting the same internally circulated quantity twice. Use destination confirmation where available and mark unresolved fates. | kg | each transfer or documented release | all attributable job residuals up to the recorded transfer and related treatment evidence | hangar and identified first external destination | Reconcile each material and destination separately, including residue held pending transfer. | Signed receipts, mass basis and documented assignment of downstream transport and treatment. |
+| cp_cabin_finish_fates | residual_handoff | Distinct adhesive, liner, liquid and wipe wastes and evidenced 2-butanone release | Job, composition, segregation, waste transfer and outlet records | Job and operation, issue batch and verified substance, material state, separate residue net weight and recipient, collector or control status, uptake or captured quantity where measured, outlet and receiving medium, concentration and discharge volume, sampling and detection limits | Match observed residue and outlet records to the actual covered zone and activity. Distinguish generated, captured, stored, separately treated and released quantities. Separate monitored final exhaust from worker or internal samples. | kg, mg/m3 and compatible m3 | Each material transfer and monitored interval | Eligible job and traceable corresponding treatment record and outlet observation coverage | Defined hangar, first waste recipient and documented final outdoor outlet | per reference flow | Matching records for supply, source and mass, measurement basis, recipient and disjoint fates |
 
 ### Calculation Rules
 
@@ -261,7 +430,8 @@ Use the quantity of wool carpet offcuts actually transferred as waste. Record th
 | closed_job_count | reference_product | N is 1 for the unique scoped job and airframe with qualifying documented first complete cabin acceptance and documented same-owner hand-back. N is 0 for an incomplete or ineligible job. A reference result requires N = 1. | cp_custody_scope and cp_accepted_handover | Accepted job count N | `unsd-cpc-3-0-2025`, `comlux-first-delivery-2020` |
 | material_balance | actual distinct material exchanges | By material identity and job, opening stock plus attributable inward material equals closing stock plus incorporated quantity, boundary returns, recorded waste and evidenced losses. Reused internal material stays inside this balance. Record remaining differences as unresolved. | cp_material_ledger and cp_residual_fate | Mass balance and observed exchange quantities in kg | `ec-pef-2021` |
 | reconcile_utility | aggregate hangar utility exchanges | For each source interval, direct partitions plus supported shared partitions plus excluded and unassigned quantities sum to the measured source total without overlap. Sum the included job's parts over its actual cycle. Multiply attributable grid kWh by 3.6 for MJ. | cp_utility_ledger and the job gate dates | Job-attributed quantity by utility and disclosed remainder | `ec-pef-2021` |
-| job_inventory | all inventory rows | For N = 1, report each observed, reconciled job quantity per 1 item reference flow. Carry actual attributable earlier-period work on that job until closeout. Preserve both custody observations and the one service output. Withhold a completed normalized inventory if N = 0 or material scope or quantities remain unverified. | Reconciled ledgers and accepted job count | One retrospectively quantified job inventory with custody and gap evidence | `unsd-cpc-3-0-2025`, `ec-pef-2021` |
+| calculate_cabin_installation_fates | Installed cabin articles, separately supplied bonding and cleanup materials, distinct waste and measured outdoor 2-butanone | Reconcile actual separately supplied article issues and consumable draw as attributed opening stock plus additions less closing stock and usable returns. Account for incorporated materials, recovered stock and physically measured waste transfers separately. Reconcile waste net mass using tare and avoid duplicating liquid retained in wipes or a measured mixed stream. If 2-butanone release is verified, use measured mass or multiply correctly matched outlet concentration by discharged air volume over the same interval and convert mg to kg. Retain consistent constituent balances across installed or retained material, collected liquid and wipes, capture and directly evidenced releases. Report any unresolved differences and overlapping total VOC coverage. Do not assign a balance residual or unobserved interval to outdoor emissions. | cp_cabin_install_inputs, cp_cabin_finish_fates, cp_material_ledger, cp_residual_fate, cp_accepted_handover | Deduplicated actual job quantities in kg, outgoing fates, and uncovered measures | `comlux-bbj-cabin`, `epa-aerospace-sector-notebook`, `epa-aerospace-voc-1997`, `ecfr-aerospace-cleaning`, `ec-pef-2021` |
+| job_inventory | all inventory rows | For N = 1, report each observed, reconciled job quantity per 1 item reference flow. Carry actual attributable earlier-period work on that job until closeout. Preserve both custody observations and the one service output. Withhold a completed normalized inventory if N = 0 or material scope or quantities remain unverified. | Reconciled ledgers including calculate_cabin_installation_fates and accepted job count | One retrospectively quantified job inventory with custody and gap evidence | `unsd-cpc-3-0-2025`, `ec-pef-2021` |
 
 ### Data Quality Requirements
 
@@ -303,4 +473,9 @@ Use the quantity of wool carpet offcuts actually transferred as waste. Record th
 | comlux-dc-contract-2019 | literature | [Comlux, announcement of DC Aviation Group cabin contract, 26 August 2019](https://comlux.com/comlux-gets-4th-acj320neo-completion-order-with-new-cabin-contract-awarded-by-dc-aviation-group/) | Named separate original manufacturer, customer-owned green aircraft and separately awarded cabin work. |
 | comlux-first-delivery-2020 | literature | [Comlux, first ACJ320neo cabin completion, 1 September 2020](https://comlux.com/comlux-completes-its-first-acj320neo-cabin-interior/) | Reports a completed handover on a first aircraft and separately identifies the DC customer's then-incomplete job. |
 | sec-bombardier-purchase-2007 | literature | [Bombardier–MicroStrategy aircraft purchase agreement, SEC Exhibit 10.1, 2007, Articles 2 and 3](https://www.sec.gov/Archives/edgar/data/1050446/000119312507017616/dex101.htm) | Contrasting goods sale with completion included in the purchase price and a conditional earlier title option. |
+| comlux-bbj-cabin | literature | [Comlux, Eleventh BBJ VIP Cabin Completion](https://comlux.com/comlux-completes-its-11th-vip-cabin-completion-on-a-bbj/) | Completed configuration reports passenger seats, installed pull-out table and wood veneer. The case does not establish supply form, quantities or title for the study job. |
+| epa-aerospace-sector-notebook | official_guidance | [US EPA, Profile of the Aerospace Industry](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=50000HO7.TXT) | Printed p. 32 describes nonstructural carpet bonding and pp. 34–35 separate surface preparation, residuals and releases. |
+| epa-aerospace-voc-1997 | official_guidance | [US EPA, Control of VOC Emissions from Aerospace Coating Operations](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000NWUK.TXT) | §§2.2.1–2.2.2.1 distinguish nonstructural bonding from hand-wipe cleaning. 2-Butanone is a reported cleaner example whose actual use and release require verification. |
+| nitto-cabin-carpet-tape-2025 | handbook | [Nitto Aircraft Carpet Tape Product Data, February 2025](https://www.nitto.com/us/en/others/products/file/datasheet/NA_P-55_P55B_022025_EN%20%28002%29.pdf#page=1) | Product construction and application document an example of separately supplied double-sided tape and liner. Neither product brand nor formulation is adopted. |
+| ecfr-aerospace-cleaning | official_guidance | [US eCFR, 40 CFR 63.744(a)(1)–(3)](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-GG/section-63.744) | Distinguishes spent cleaning liquids and used contaminated wiping media. Used for physical fate distinction without importing regulatory limits. |
 | ec-pef-2021 | method_factor | [Commission Recommendation (EU) 2021/2279, Annex I, sections 4.5 and 4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/oj) | Inventory quality, subdivision and physical attribution principles. |

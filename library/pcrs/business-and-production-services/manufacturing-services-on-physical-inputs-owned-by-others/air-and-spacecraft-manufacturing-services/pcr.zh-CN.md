@@ -136,6 +136,96 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ec-pef-2021`
 
+###### 单独供货的完整客舱乘客座椅总成（`passenger_seat_assembly_in`）
+
+用于全新待完工飞机的合格客舱工单所实际领用、有凭证的新座椅总成。核对座椅型号或版本、部件标识、所有者、供应来源及装入位置。收货座椅所含软包及附件随总成计一次。飞机原有物项和单独发放的部件分设台账。
+
+- 选定流：民用载客飞机乘客座椅总成
+- 流属性/单位：质量 / kg
+- 数量规则：经核对实际领用及去向、属于单独供应制品的工单归属净质量，按每项已验收工单计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_install_inputs`
+- 来源：`comlux-bbj-cabin`；`ec-pef-2021`
+
+###### 单独供货的客舱抽拉式桌台总成（`cabin_pullout_table_in`）
+
+用于为声明客舱安装而单独供应的新制抽拉式桌台总成。将实际部件和位置与客舱物料清单相匹配。机库内制作时记录实际外部供料，制成桌台为内部中间件。成品桌台已包含的装饰面材不再作为新增供料。
+
+- 选定流：客舱抽拉式桌台总成
+- 流属性/单位：质量 / kg
+- 数量规则：经核对实际领用及去向、属于单独供应制品的工单归属净质量，按每项已验收工单计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_install_inputs`
+- 来源：`comlux-bbj-cabin`；`ec-pef-2021`
+
+###### 单独领用的客舱装饰木饰面薄片（`cabin_decorative_wood_veneer_in`）
+
+仅用于本机库边界内实际单独领用的新装饰木饰面薄片。核实实际树种或木材名称、供应形态、批次及质量。已贴合在收货板件、桌台或其他成品中的饰面随该制品核算。公开案例中的饰面不能确定其他工单的实际木材及供应形态。
+
+- 选定流：飞机客舱装饰木饰面薄片
+- 流属性/单位：质量 / kg
+- 数量规则：库存核对后实际归属合格工单的净领用质量，按每项已验收工单计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_install_inputs`
+- 来源：`comlux-bbj-cabin`；`ec-pef-2021`
+
+###### 单独施用的非结构地毯胶粘剂（`cabin_carpet_wet_adhesive_in`）
+
+仅用于实际领用并施用、用于合格首次客舱地毯非结构粘接的湿涂胶粘剂。核实确切配方及领用批次。安装胶带或供货地面材料内已含胶粘剂按实际供应身份核算。
+
+- 选定流：湿涂型飞机地毯非结构胶粘剂
+- 流属性/单位：质量 / kg
+- 数量规则：库存核对后实际归属合格工单的净领用质量，按每项已验收工单计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_install_inputs`
+- 来源：`epa-aerospace-sector-notebook`；`epa-aerospace-voc-1997`
+
+###### 单独领用的双面客舱地毯安装胶带（`cabin_carpet_mounting_tape_in`）
+
+仅用于在合格客舱内安装地毯时独立领用的双面胶带。核实实际供应形态，包括以一件供货的离型衬材。预制地面部件已包含的胶带随部件记录。本卡不确定品牌或配方。
+
+- 选定流：双面飞机地毯安装胶带
+- 流属性/单位：质量 / kg
+- 数量规则：库存核对后实际归属合格工单的净领用质量，按每项已验收工单计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_install_inputs`
+- 来源：`nitto-cabin-carpet-tape-2025`；`ec-pef-2021`
+
+###### 客舱地毯粘接区域擦拭用清洁剂（`cabin_bond_area_cleaner_in`）
+
+用于合格首次完工中有记录的地毯粘接区域准备或配套清理，且实际单独供给的清洁剂。核实配方和供应形态。独立供给的擦拭材料单列，预浸擦拭材料按实际制品记录，内含清洁剂不重复计入。排除更广泛的维修或飞机清洗。
+
+- 选定流：飞机地毯粘接区域擦拭用清洁剂
+- 流属性/单位：质量 / kg
+- 数量规则：库存核对后实际归属合格工单的净领用质量，按每项已验收工单计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_install_inputs`
+- 来源：`epa-aerospace-voc-1997`；`ecfr-aerospace-cleaning`
+
 ###### 电网电力（`hangar_grid_electricity`）
 
 机库购电与表计记录证实用电来自电网时记录。仅归集实际有据的工单份额，保留原始表计层级及计量时段。
@@ -234,6 +324,83 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ec-pef-2021`
 
+###### 单独弃置的未固化飞机地毯胶粘剂残余（`cabin_carpet_adhesive_residue_waste`）
+
+仅用于已领用、来自本边界内非结构地毯作业且实际未固化的胶粘剂残余物单独称量并移交有凭证接收方的情形。可用库存、已施用或已固化胶粘剂及随擦拭材或清洁剂转出的残余分别核算。
+
+- 选定流：未固化飞机地毯非结构胶粘剂废物
+- 流属性/单位：质量 / kg
+- 数量规则：单独归属已验收工单的移交净实测质量，按每参考流计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_finish_fates`
+- 来源：`epa-aerospace-sector-notebook`；`ec-pef-2021`
+
+###### 单独弃置的地毯胶带离型衬材（`cabin_carpet_tape_liner_waste`）
+
+用于实际供应胶带带有已识别的衬材，且衬材已分离并作为独立废物实测移交的情形。核实基材及接收去向。已计入另一称量批次的衬材随该实际转出批次记录。
+
+- 选定流：飞机地毯胶带离型衬材废物
+- 流属性/单位：质量 / kg
+- 数量规则：单独归属已验收工单的移交净实测质量，按每参考流计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_finish_fates`
+- 来源：`nitto-cabin-carpet-tape-2025`；`ec-pef-2021`
+
+###### 单独管理的客舱粘接区域废清洁液（`cabin_spent_cleaner_liquid_waste`）
+
+用于本边界内手工擦拭后实际收集、独立称量并有处理凭证的可识别废液。核实实际组成或配方及状态。滞留在擦拭材料或随其他废物移交的液体随对应实际废物核算。
+
+- 选定流：飞机地毯粘接区域废清洁液
+- 流属性/单位：质量 / kg
+- 数量规则：单独归属已验收工单的移交净实测质量，按每参考流计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_finish_fates`
+- 来源：`epa-aerospace-voc-1997`；`ecfr-aerospace-cleaning`
+
+###### 单独弃置的受污染客舱清洁擦拭材料（`cabin_contaminated_wipe_waste`）
+
+适用于来自声明粘接区域作业的实际废擦拭材料，且在移交时作为废物独立称量并留有凭证。按移交时湿态测定净量，有证据时识别擦拭基材及所含污染物，不将同一滞留量再计入独立液体流。可用擦拭材料或混合批次按实际身份及去向记录。
+
+- 选定流：弃置的受污染飞机客舱清洁擦拭材料
+- 流属性/单位：质量 / kg
+- 数量规则：单独归属已验收工单的移交净实测质量，按每参考流计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_finish_fates`
+- 来源：`ecfr-aerospace-cleaning`；`ec-pef-2021`
+
+##### 基本流
+
+###### 客舱粘接区域清洁实测排至室外的 2-丁酮（`cabin_cleaning_mek_air`）
+
+仅在本边界内作业的实际清洁剂独立核实含有 2-丁酮（甲乙酮），且组分实测证据核实在实际室外机库排口排放时采用。核对运行时段、控制状态及采样覆盖。室内或职业接触浓度、仅有产品配方和 VOC 总质量均不能证明本流。
+
+- 选定流：排至空气的 2-丁酮
+- 流属性/单位：质量 / kg
+- 数量规则：经核实的归属室外 2-丁酮排放质量，按每项已验收工单计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_cabin_finish_fates`
+- 来源：`epa-aerospace-voc-1997`；`epa-aerospace-sector-notebook`
+
 ## 7. 分配与共产品处理
 
 | rule_id | applies_to | rule | source_ids |
@@ -250,9 +417,11 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_custody_scope | hangar_completion | 接收保管、所有权与有偿服务范围 | 合同、原始设备制造商交付、收货与结算记录 | 工单和飞机标识、合同各方及角色、全新待完工状态、进场机主、所有权连续性、收费条目和付款凭证、纳入与排除范围、交接点及日期 | 将签署的订单与变更单同保管接收、权属证明及工单付款核对。在数据集中保存可追溯的脱敏凭证索引。 | 事件及 item | 每个工单及每次变更 | 同一工单的接收、所有变更及结算证据 | 承制方的一处机库 | 已验收工单对应飞机有一项经核实的进场保管事件。 | 同一机主和飞机能贯通合同、接收、首次验收和交还。 |
 | cp_material_ledger | hangar_completion | 实际材料使用与库存核对 | 接收、领用、退回、供应商质量数据及称量记录 | 工单和批次标识、材料身份、来源与采购主体、净质量依据、工单期初期末库存、领用、装入、回用、退回和残余物 | 按批次或物品追溯各实际材料，以库存和供应商质量记录或称量记录核实净质量。区分内部移动与真实边界转移。 | kg | 每次库存或材料事件 | 实际工单，含跨报告日期结转的余额 | 单一机库内的可归属作业与库存 | 按材料身份将在验收工单中的投入与装入量、退回机主或入库量、废物及有证据的损失逐项核平。 | 匹配批次、库存平衡、可追溯计量及披露的未平差额。 |
+| cp_cabin_install_inputs | hangar_completion | 实际客舱制品及非结构安装供料 | 物料清单、领料库存及完工台账 | 工单和飞机标识、分区与装入位置、部件版本和实际供货状态、所有权人、批号、材质及配方凭证、供应净质量、收货、领用、期初期末库存、退料、装入、返工及弃置 | 将收货和安装制品与工单范围匹配并保留总成身份。按物料核对实际净质量，总成所含部件及背衬只计一次。将实际粘接基材及独立发放的清洁剂与原工单关联。 | kg | 每次发放、退回及安装用料结算 | 匹配的合格工单，从机库收货至首次验收交还 | 声明的民用载客飞机客舱实施区及库位 | 每参考流 | 工单物料记录、物料清单和供给追溯、核实质量、配方证据及库存返工台账 |
 | cp_utility_ledger | hangar_completion | 可归因的机库公用工程总量 | 机库表计、账单与分配记录 | 载能介质、表计和上级表计、区域、时段、原始读数及单位、工单直接实测或有据份额、排除和未分配用量、分配凭证 | 将分时记录与账单匹配至工单期，记录实测或有物理证据的份额，并核对总表和分表再汇总。 | kWh 或已分别证实的各公用工程的原始单位 | 每次读数或账单时段 | 接收保管至验收交还，含可归因的保管 | 所声明的机库公用工程范围与共用计量分区 | 按载能介质分别汇总可归属时段，并披露各来源总量的排除和未分配部分。 | 表计层级、时间覆盖、测量总量、期末核对与不确定性。 |
 | cp_accepted_handover | accepted_return | 实测服务计数与出场保管转移 | 已签署的验收、待办事项处置及交还记录 | 工单和飞机标识、已验收范围、机主或授权接收者、首次验收与交还时间、交接点和未解除的暂缓事项 | 采用两个标识将实际首次完整客舱验收及随后或同时的交还匹配至接收记录。去除重复事件凭证并核对未结客舱事项。 | item | 每次验收和实际交还 | 同一保管周期全程及交还日期 | 同一固定机库的约定边界 | 两事件均已观察且进出为同一架飞机时，记录一项已验收工单。 | 可追溯的签字，吻合的各方、标识、时间顺序与交接点。 |
 | cp_residual_fate | residual_handoff | 可用余料退回、废物和有证据的损失 | 工单清理、库存退料、废物称量及去向记录 | 工单和材料标识、数量及依据、回用或退回记录、废物交接及核实去向、任何有记录的排放观测 | 将交接或实测排放追溯至工单，避免重复计入内部循环的同一数量。有去向证明时予以采用，标记未知去向。 | kg | 每次转移或有记录的排放 | 截至记录交接时的全部可归属残余物及相关处理凭证 | 机库及可确认的首个外部目的地 | 各材料和去向分别核对，包括待移交的场内留存量。 | 签署的收据、质量计量依据及下游运输和处理归属证明。 |
+| cp_cabin_finish_fates | residual_handoff | 分项胶粘剂、离型衬材、废液、擦拭材料及已证实的 2-丁酮排放 | 工单、组成、分流、废物接收及排口记录 | 工单及工序、领用批号及核实物质、物料状态、残余物分别称量净质量及接收方、捕集或控制状态、已实测的吸附或捕集量、排口及环境介质、浓度和排气体积、采样及检出限 | 将实际残余物和排口记录关联至本边界内实际区域与活动。区分产生、捕集、留存、单独送处理及实排量。将最终排口监测与职业接触或车间内部样品分开。 | kg、mg/m3 及相容的 m3 | 每次物料转移及监测时段 | 合格工单及可追溯对应处理和排口观测覆盖 | 声明机库、首个废物接收方及有凭证的最终室外排口 | 每参考流 | 匹配的供给、来源和质量记录、实测基准、接收方及不重叠去向 |
 
 ### 计算规则
 
@@ -261,7 +430,8 @@ sync_with: pcr.en-US.md
 | closed_job_count | reference_product | 符合范围的唯一工单与飞机有完整客舱首次验收和向同一机主交还记录时，N 为 1。未完成或不符合条件的工单 N 为 0。形成参考结果须满足 N = 1。 | cp_custody_scope 和 cp_accepted_handover | 验收工单数 N | `unsd-cpc-3-0-2025`, `comlux-first-delivery-2020` |
 | material_balance | 实际发生的各项材料交换 | 按工单和材料身份核对，期初库存加可归属的进入量等于期末库存、装入量、跨边界退回、已记录废物及有证据损失的合计。内部回用在本平衡内流转。其余差异列作未解决。 | cp_material_ledger 和 cp_residual_fate | 质量平衡与实际交换量，单位 kg | `ec-pef-2021` |
 | reconcile_utility | 机库公用工程总量交换 | 对各来源时段，直接归属量、有物理证据的共用分配量、排除量及未分配量之和等于实测总量，各部分互不重叠。将纳入工单实际周期内的份额相加。可归属电网用电量以 kWh 乘以 3.6 换算为 MJ。 | cp_utility_ledger 和工单进出场日期 | 各种公用工程的归属用量及已披露的余量 | `ec-pef-2021` |
-| job_inventory | 所有清单行 | 当 N = 1 时，按每 1 item 参考流报告实际观察且核对的工单数量。将该工单较早期间实际可归因的活动结转至结项。保留两项保管观测与一项服务产出。N = 0 或重要范围或数量尚未核实时，暂缓给出完整的归一化清单。 | 已核对台账和已验收工单数 | 单项回溯定量工单清单，含保管及缺口凭证 | `unsd-cpc-3-0-2025`, `ec-pef-2021` |
+| calculate_cabin_installation_fates | 安装的客舱制品、独立供应的粘接及清理物料、废物及实测室外 2-丁酮 | 按可归属期初量加上新增量，减期末存量及可用退料，核对实际单独供应制品的领用及耗材净领用。分别核算装入物料、回收入库及实测废物转出。扣皮核对废物净质量，避免重复计入擦拭材料滞留的液体或实测混合批次。证实有 2-丁酮排放时，采用实测质量，或按相同监测时段将正确匹配的排口浓度乘以排气量并将 mg 换为 kg。按相容组分基准核对装入或留存、收集废液和擦拭材料、捕集及有直接证据的排放。报告未闭合差额及 VOC 总量的重叠覆盖。不以平衡差额或未观测时段推算室外排放。 | cp_cabin_install_inputs, cp_cabin_finish_fates, cp_material_ledger, cp_residual_fate, cp_accepted_handover | 去重后的实际工单质量 kg、输出去向及未覆盖量 | `comlux-bbj-cabin`、`epa-aerospace-sector-notebook`、`epa-aerospace-voc-1997`、`ecfr-aerospace-cleaning`、`ec-pef-2021` |
+| job_inventory | 所有清单行 | 当 N = 1 时，按每 1 item 参考流报告实际观察且核对的工单数量。将该工单较早期间实际可归因的活动结转至结项。保留两项保管观测与一项服务产出。N = 0 或重要范围或数量尚未核实时，暂缓给出完整的归一化清单。 | 已核对台账（含 calculate_cabin_installation_fates）和已验收工单数 | 单项回溯定量工单清单，含保管及缺口凭证 | `unsd-cpc-3-0-2025`, `ec-pef-2021` |
 
 ### 数据质量要求
 
@@ -303,4 +473,9 @@ sync_with: pcr.en-US.md
 | comlux-dc-contract-2019 | literature | [Comlux，DC Aviation Group 客舱合同公告，2019 年 8 月 26 日](https://comlux.com/comlux-gets-4th-acj320neo-completion-order-with-new-cabin-contract-awarded-by-dc-aviation-group/) | 识别独立的原始设备制造商、客户所有的待完工飞机及独立签约的客舱工作。 |
 | comlux-first-delivery-2020 | literature | [Comlux，首架 ACJ320neo 客舱完工，2020 年 9 月 1 日](https://comlux.com/comlux-completes-its-first-acj320neo-cabin-interior/) | 记录首架完工飞机的交还，同时将当时尚在施工的 DC 客户工单单独列出。 |
 | sec-bombardier-purchase-2007 | literature | [庞巴迪与 MicroStrategy 的飞机购买协议，SEC 附件 10.1，2007 年，第 2 和 3 条](https://www.sec.gov/Archives/edgar/data/1050446/000119312507017616/dex101.htm) | 核实将客舱完工计入整机购价并附条件允许提前转让权属的货物销售实例。 |
+| comlux-bbj-cabin | literature | [Comlux，第 11 项 BBJ 客舱完工案例](https://comlux.com/comlux-completes-its-11th-vip-cabin-completion-on-a-bbj/) | 完工配置中的乘客座椅、已装抽拉式桌台与装饰木饰面实例。该案例不提供具体工单的供应状态、用量或权属。 |
+| epa-aerospace-sector-notebook | official_guidance | [美国环保署《航空航天行业概况》](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=50000HO7.TXT) | 第 32 页说明地毯非结构粘接；第 34–35 页区分表面准备、残余物与实际排放。 |
+| epa-aerospace-voc-1997 | official_guidance | [美国环保署《航空航天制造与返工涂装挥发性有机物控制指南》](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000NWUK.TXT) | 第 2.2.1–2.2.2.1 节区分非结构粘接与手工擦拭。列出的溶剂示例包括 2-丁酮，具体工单仍须核实实际成分及排放。 |
+| nitto-cabin-carpet-tape-2025 | handbook | [Nitto 双面航空地毯安装胶带产品资料，2025 年 2 月](https://www.nitto.com/us/en/others/products/file/datasheet/NA_P-55_P55B_022025_EN%20%28002%29.pdf#page=1) | 产品结构及用途证明实际独立胶带和离型衬材的一种做法，不据此为工单指定配方或品牌。 |
+| ecfr-aerospace-cleaning | official_guidance | [美国《联邦法规电子版》40 CFR 63.744(a)(1)–(3)](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-GG/section-63.744) | 区分使用后擦拭材料和废清洁液的供给与收集状态。用于说明实物去向区别，不转用法规条件或限值。 |
 | ec-pef-2021 | method_factor | [欧盟委员会建议 (EU) 2021/2279，附件一第 4.5 和 4.6 节](https://eur-lex.europa.eu/eli/reco/2021/2279/oj) | 清单质量、过程细分与物理归属原则。 |
