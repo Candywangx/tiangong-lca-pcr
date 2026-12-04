@@ -75,6 +75,7 @@ Supply these qualifiers in dataset metadata, process documentation or a linked r
 | `boundary_treatment` | Treatment and storage | Include attributable compost processing, maturation, screening, handling and storage up to first accepted disposition, with onsite emissions, water management and measured controls. Keep any wholly separate route and merchant finishing after this point outside the foreground. | `ea-hightown-permit`, `ea-iron-house-permit`, `ea-biowaste-treatment`, `ea-biowaste-efficiency` |
 | `boundary_closure` | Endpoint | Require completion and release records plus first receiver acceptance or a dated, authorized internal-use handoff with custody and destination. End at first accepted disposition, exclude further product distribution/use, and identify onward treatment and third-party transport separately. Dispatch without verified acceptance and material held in unfinished or unreleased stock stay open. | `ea-biowaste-outputs`, `ea-compost-resource-framework` |
 | `boundary_exits` | Off-specification material and contaminants | Record off-specification compost under its legal waste status where an authorized receiving recovery route is evidenced. Attach authorized transfer records for residuals and reject quantities. Routing untreated feed or sending the principal material to stand-alone disposal cannot close a qualifying cohort. | `ea-biowaste-outputs`, `ea-biowaste-acceptance` |
+| `boundary_controls_and_releases` | Actual equipment, emissions controls and liquid pathways | Apply each inventory to the declared open or enclosed treatment route only. Identify actual handling, air treatment and drainage conditions and maintain original cohort attribution through first accepted disposition. Exclude unrelated site activities, off-site haulage and onward use. Using full-use equipment coverage replaces the compatible fuel supply and tailpipe segments it includes. Retain each captured, transferred or direct ambient pathway according to actual operation. | `ea-biowaste-emissions`, `ea-biowaste-efficiency`, `sepa-composting-bat` |
 
 ## 6. Process Inventory Structure
 
@@ -108,21 +109,22 @@ Record purchased grid electricity attributable to treatment, handling, storage a
 
 ###### Diesel fuel for onsite equipment (`site_diesel`)
 
-Use recorded diesel consumed at the facility, excluding separately accounted haulage. Use verified density only if converting measured litres to kg.
+Record upstream-only diesel attributable to actual eligible equipment burn and evidenced noncombustion losses. Keep unused carryover and returns, other site duties and separate haulage outside this quantity. Use compatible verified density when converting litres to kg and reconcile any full-use equipment link.
 
 - Selected flow: Diesel fuel for onsite equipment
 - Flow property / unit: Mass / kg
-- Amount rule: Attributed kg of diesel consumed divided by qualifying incoming cohort kilograms.
+- Amount rule: Attributed kg of upstream-only diesel supply divided by qualifying incoming cohort kilograms.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `ea-biowaste-efficiency`, `andersen-2010-garden-inventory`
+- Collection protocol: `cp_compost_engine_activity`
+- Sources: `ea-biowaste-efficiency`, `andersen-2010-garden-inventory`, `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`
 
 ###### Purchased mains water (`mains_water`)
 
-Record attributable metered mains water if supplied. Keep recirculated liquor and separately sourced water out of this exchange.
+Record attributable metered mains water if supplied to compost treatment, cleaning or documented controls, including actual wash or humidification. Reconcile the quantity to each use once. Keep recirculated liquor, collected precipitation and distinct imported water sources separate.
 
 - Selected flow: Purchased mains water
 - Flow property / unit: Volume / m3
@@ -132,7 +134,23 @@ Record attributable metered mains water if supplied. Keep recirculated liquor an
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_water_exits`
 - Sources: `ea-biowaste-efficiency`, `ea-hightown-permit`
+
+###### Fresh bark filter media for compost air control (`fresh_bark_biofilter_media`)
+
+Only for documented bark media newly supplied to a biofilter processing air from the qualifying route. Record medium type, moisture and compatible supply. Inventory any different media or actual scrubber reagents separately by grade and composition. Allocate media consumption across its evidenced service coverage using causal treated-air volumes or equivalent verified duty. Exclude unused returned material and internal remobilization.
+
+- Selected flow: Bark media for compost ventilation biofilter
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed newly supplied bark-media kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_control_media_and_air`
+- Sources: `ea-biowaste-emissions`; `sepa-composting-bat`
 
 ##### Waste flows
 
@@ -228,7 +246,7 @@ Record identifiable film removed from qualifying loads when it transfers out; en
 
 ###### Composting leachate tankered for external treatment (`exported_leachate`)
 
-Count tracked leachate actually sent to an authorized receiver. Keep internal reuse, permitted sewer transfers and direct releases distinct.
+Count tracked leachate actually sent to an authorized receiver. Keep internal reuse, permitted sewer transfers and direct releases distinct. Count any combined consignment once by its verified identity, and exclude separately transferred scrubber liquor.
 
 - Selected flow: Composting leachate tankered for external treatment
 - Flow property / unit: Volume / m3
@@ -238,11 +256,12 @@ Count tracked leachate actually sent to an authorized receiver. Keep internal re
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_water_exits`
 - Sources: `ea-hightown-permit`, `ea-biowaste-emissions`
 
 ###### Compost process effluent transferred to sewer treatment (`sewered_process_effluent`)
 
-Record only when the site has an evidenced sewer route; use the actual volume, consent and receiving treatment. Track the applicable composition in its site record.
+Record only when the site has an evidenced sewer route; use the actual volume, consent and receiving treatment. Track the actual composition and keep the complete sewer handoff separate from direct freshwater releases. Do not add separately transferred portions or independently re-report constituent masses as a direct site release.
 
 - Selected flow: Compost process effluent transferred to sewer treatment
 - Flow property / unit: Volume / m3
@@ -252,13 +271,44 @@ Record only when the site has an evidenced sewer route; use the actual volume, c
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_water_exits`
 - Sources: `ea-biowaste-emissions`, `ea-biowaste-efficiency`
+
+###### Spent bark filter media transferred separately as waste (`spent_bark_biofilter_media`)
+
+Use only for documented spent bark media actually removed from an in-scope biofilter and accepted in a separate waste consignment. Use wet net mass received and the actual management route. Keep any reused, retained or internally returned material in the stock ledger. For mixed filter media use the actual verified waste identity without duplicating the blended quantity.
+
+- Selected flow: Spent bark biofilter media from compost ventilation
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed separately received wet kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_control_media_and_air`
+- Sources: `ea-biowaste-emissions`; `sepa-composting-bat`
+
+###### Spent aqueous air-scrubber liquor transferred separately (`exported_spent_air_scrubber_liquor`)
+
+Use when aqueous spent liquor from actual air abatement is received as a separate external waste transfer. Record the real liquid identity and receiver including reagent and composition evidence. A separate consignment quantity excludes sewer transfers, which are recorded at the actual sewer exit, and liquor already counted in any combined liquid consignment. Internal reuse or a treated-air sample cannot establish a liquid handoff.
+
+- Selected flow: Separately transferred spent aqueous liquor from compost air scrubbing
+- Flow property / unit: Volume / m3
+- Amount rule: Attributed accepted separate scrubber-liquor m3 divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_water_exits`
+- Sources: `ea-biowaste-emissions`; `sepa-composting-bat`
 
 ##### Elementary flows
 
 ###### Biogenic methane to air (`biogenic_methane_air`)
 
-Use site evidence of final air emissions from treatment, maturation and storage; cover material point and fugitive sources with disjoint estimates.
+Use site evidence of final biological air releases during treatment, maturation and storage, including actual control outlets, any bypass and separate diffuse pathways. Keep engine methane and internally captured gas outside this card. Use disjoint estimates.
 
 - Selected flow: Biogenic methane to air
 - Flow property / unit: Mass / kg
@@ -268,11 +318,12 @@ Use site evidence of final air emissions from treatment, maturation and storage;
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_control_media_and_air`
 - Sources: `fredenslund-2026-garden-emissions`, `ea-biowaste-emissions`
 
 ###### Nitrous oxide to air from compost treatment (`nitrous_oxide_air`)
 
-Report the compound mass and record how measured or modelled coverage matches actual treatment and storage phases.
+Report compound mass for the biological source or evidenced air-treatment release. Match measured or modeled coverage to actual treatment and storage phases and keep engine nitrous oxide separate.
 
 - Selected flow: Nitrous oxide to air from compost treatment
 - Flow property / unit: Mass / kg
@@ -282,11 +333,12 @@ Report the compound mass and record how measured or modelled coverage matches ac
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_control_media_and_air`
 - Sources: `fredenslund-2026-garden-emissions`, `andersen-2010-garden-inventory`
 
 ###### Biogenic carbon dioxide to air (`biogenic_carbon_dioxide_air`)
 
-Use defensible site emission or validated carbon-accounting evidence; record biogenic origin and include uncertainty. Preserve the physical exchange independently of the study's characterization.
+Use defensible biological-process site emissions or validated carbon-accounting evidence. Record biogenic origin and uncertainty. Keep biogenic carbon released by diesel combustion outside this card. Preserve the physical exchange independently of the study's characterization.
 
 - Selected flow: Biogenic carbon dioxide to air
 - Flow property / unit: Mass / kg
@@ -296,6 +348,7 @@ Use defensible site emission or validated carbon-accounting evidence; record bio
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_control_media_and_air`
 - Sources: `andersen-2010-garden-inventory`, `ea-biowaste-emissions`
 
 ###### Ammonia to air (`ammonia_air`)
@@ -310,11 +363,12 @@ Record measured or justified site-specific ammonia leaving the process boundary 
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_control_media_and_air`
 - Sources: `ea-biowaste-emissions`, `andersen-2010-garden-inventory`
 
 ###### Fossil carbon dioxide to air from onsite diesel combustion (`fossil_carbon_dioxide_air`)
 
-Account for actual onsite combustion when it is outside the linked fuel dataset; reconcile with consumed fuel and document emission evidence without repeating combustion across foreground and background.
+Account for actual attributable onsite diesel combustion using compatible measured exhaust or actual burned fuel and its documented fossil-carbon basis. Reconcile common windows with biogenic carbon and linked full-use coverage.
 
 - Selected flow: Fossil carbon dioxide to air from onsite diesel combustion
 - Flow property / unit: Mass / kg
@@ -324,21 +378,203 @@ Account for actual onsite combustion when it is outside the linked fuel dataset;
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `ea-biowaste-efficiency`, `ea-biowaste-emissions`, `andersen-2010-garden-inventory`
+- Collection protocol: `cp_compost_engine_activity`
+- Sources: `ea-biowaste-efficiency`, `ea-biowaste-emissions`, `andersen-2010-garden-inventory`, `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`
 
 ###### Nitrate to freshwater from direct discharge (`nitrate_surface_water`)
 
-Record where site evidence identifies nitrate discharged directly to freshwater. Use actual discharge and matched samples. Keep estimates and uncertainty distinct from transfers to external treatment.
+Use only for a verified direct freshwater outlet and separately identified nitrate. Pair representative concentration and actual discharged volume. Convert nitrate-N by the nitrate-to-nitrogen molar mass ratio where needed. Do not treat combined nitrate-plus-nitrite or total nitrogen as nitrate, or duplicate coverage already reported elsewhere.
 
 - Selected flow: Nitrate to freshwater from direct discharge
 - Flow property / unit: Mass / kg
-- Amount rule: Net nitrate compound mass at the direct discharge divided by qualifying incoming cohort kilograms.
+- Amount rule: Net nitrate ion mass at the direct discharge divided by qualifying incoming cohort kilograms.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `ea-biowaste-emissions`, `andersen-2010-garden-inventory`
+- Collection protocol: `cp_compost_water_exits`
+- Sources: `ea-biowaste-emissions`, `andersen-2010-garden-inventory`, `epa-method-3000`
+
+###### Biogenic carbon dioxide from onsite diesel equipment (`diesel_biogenic_co2_air`)
+
+Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts. Use only for documented engines and segments attributable to the qualifying treatment route.
+
+- Selected flow: Biogenic carbon dioxide from onsite diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust biogenic carbon dioxide kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_engine_activity`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Methane from onsite diesel equipment (`diesel_ch4_air`)
+
+Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release. Use only for documented engines and segments attributable to the qualifying treatment route.
+
+- Selected flow: Methane from onsite diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust methane kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_engine_activity`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Nitrous oxide from onsite diesel equipment (`diesel_n2o_air`)
+
+Use source-specific N2O measurement or a matched factor and activity explicitly covering this engine and duty. MOVES nonroad results do not include N2O. Keep an uncovered amount unresolved. Use only for documented engines and segments attributable to the qualifying treatment route.
+
+- Selected flow: Nitrous oxide from onsite diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust nitrous oxide kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_engine_activity`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`; `epa-moves6-overview-2026`
+
+###### Carbon monoxide from onsite diesel equipment (`diesel_co_air`)
+
+Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate. Use only for documented engines and segments attributable to the qualifying treatment route.
+
+- Selected flow: Carbon monoxide from onsite diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust carbon monoxide kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from onsite diesel equipment (`diesel_nox_air`)
+
+Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage. Use only for documented engines and segments attributable to the qualifying treatment route.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide from onsite diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Sulfur dioxide from onsite diesel equipment (`diesel_so2_air`)
+
+Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released. Use only for documented engines and segments attributable to the qualifying treatment route.
+
+- Selected flow: Sulfur dioxide from onsite diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust sulfur dioxide kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Exhaust particulate matter no larger than 2.5 micrometres from onsite diesel equipment (`diesel_pm25_air`)
+
+Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice. Use only for documented engines and segments attributable to the qualifying treatment route.
+
+- Selected flow: Exhaust particulate matter no larger than 2.5 micrometres from onsite diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust PM2.5 kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Filterable PM10 from compost handling to outdoor air (`compost_handling_filterable_pm10`)
+
+Use a documented mass for the non-exhaust filterable PM10 from applicable shredding, turning or screening reaching outdoor air after actual controls. Resolve any overlapping biological-process, fugitive, channelled and exhaust monitoring before reporting. Separate retained dust and actual waste transfers, and preserve a gap when dust measurements cover only worker exposure, odour or ambient bioaerosol counts. Do not substitute total particulate matter or add nested particulate fractions.
+
+- Selected flow: Non-exhaust filterable compost-handling PM10 to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed outdoor filterable handling PM10 kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_control_media_and_air`
+- Sources: `ea-biowaste-emissions`; `sepa-composting-bat`; `epa-method-201a`
+
+###### Hydrogen sulfide from compost treatment or air control (`compost_process_hydrogen_sulfide_air`)
+
+Record species-resolved mass only where an actual process outlet or separately evidenced diffuse release is identified. Cover final post-control air, any quantified bypass and disjoint fugitive sources. An inlet-control sample, odor reading or total sulfur measurement does not show emitted hydrogen sulfide.
+
+- Selected flow: Hydrogen sulfide from compost treatment and air controls to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed hydrogen sulfide actually released to air in kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_control_media_and_air`
+- Sources: `ea-biowaste-emissions`; `sepa-composting-bat`
+
+###### Dissolved ammonium in direct freshwater discharge (`ammonium_surface_water`)
+
+Use only when an actual attributable direct freshwater outfall and a representative matched sample and water volume are verified. Report dissolved NH4+ only on an ion-specific analytical basis backed by the laboratory. If the ion is specifically reported as NH4-N, convert its nitrogen basis to ion mass. A bulk ammonia-nitrogen or total ammoniacal nitrogen result may cover both NH3 and NH4+ and does not establish the ammonium quantity. Keep received sewer and tankered liquids outside this exchange.
+
+- Selected flow: Dissolved ammonium to freshwater
+- Flow property / unit: Mass / kg
+- Amount rule: Verified directly discharged dissolved ammonium kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_water_exits`
+- Sources: `ea-biowaste-emissions`; `iso-14911-dissolved-cations`
+
+###### Nitrite in direct freshwater discharge (`nitrite_surface_water`)
+
+Use only when an actual attributable direct freshwater outfall and a representative matched sample and water volume are verified. Use laboratory-resolved nitrite on its compound or reported nitrite-as-N basis. Combined nitrate-plus-nitrite and total nitrogen data do not by themselves identify nitrite. Exclude separately accounted dissolved nitrogen coverage from any overlapping aggregate exchange. Keep received sewer and tankered liquids outside this exchange.
+
+- Selected flow: Nitrite to freshwater
+- Flow property / unit: Mass / kg
+- Amount rule: Verified directly discharged nitrite kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_water_exits`
+- Sources: `ea-biowaste-emissions`; `epa-method-3000`
+
+###### Dissolved orthophosphate expressed as PO4 in direct freshwater discharge (`orthophosphate_surface_water`)
+
+Use only when an actual attributable direct freshwater outfall and a representative matched sample and water volume are verified. Use dissolved orthophosphate identified by a compatible analytical method, retaining the filter and assay basis. Convert P to PO4-equivalent mass only for that identified quantity. Do not use total P or a non-matching dissolved-reactive-P method as an equivalent. PO4 is the analytical reporting basis and does not assert aqueous ionic speciation. Keep received sewer and tankered liquids outside this exchange.
+
+- Selected flow: Dissolved orthophosphate expressed as PO4 to freshwater
+- Flow property / unit: Mass / kg
+- Amount rule: Verified directly discharged dissolved orthophosphate expressed as po4 kg divided by qualifying incoming cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_compost_water_exits`
+- Sources: `ea-biowaste-emissions`; `epa-method-3000`
 
 ## 7. Allocation and Co-product Handling
 
@@ -359,13 +595,19 @@ Record where site evidence identifies nitrate discharged directly to freshwater.
 | cp_disposition | garden_compost_service | Compost acceptance and all managed outputs | Weighed release, actual use or transfer record | lineage; material identity; mass or volume and basis; completion record; product/waste decision; first receiver, destination, acceptance date and evidence; authorized party; ownership | Reconcile each released shipment or authorized internal-use handoff to receiver acknowledgment, legal eligibility evidence and waste transfer records. | kg or m3 by exchange | Each disposition, rejection or return | Through first accepted disposition and residual transfers for the matched cohort | Facility dispatch or actual authorized internal-use handoff | Track accepted compost product, released waste compost, rejects and wastewater by status, quantity and destination. Reopen a reversed acceptance when closure evidence changes. | Signed release and receiver records; permit or product-status documentation; stock and quantity reconciliation. |
 | cp_resources | garden_compost_service | Attributable resources and shared operations | Meter, stock, supplier and equipment-use records | meter ID and readings; billing period; purchased volumes; fuel use or returned fuel; stock changes; equipment activity; drivers and shares | Reconcile measured and billed quantities with logs for treatment, handling, storage and controls. Split purchased, recirculated and discharged water paths. | kWh; kg; m3 by exchange | Each metered interval, refuelling or accountable movement | Through the entire matched cohort with dated shared-period attribution | Applicable assets, including common equipment and controls | Subdivide direct uses first and apply audited shares only to the remaining site totals. | Meter and invoice tie-out; diesel grade and density record if converted; documented driver and residual. |
 | cp_emissions | garden_compost_service | Direct releases and measurement coverage | Site emission inventory and monitoring record | species and origin; point or diffuse source; phase; exposed time and area or gas/liquid flow; background; concentration or flux; boundary discharge route; detection/quantification limits; coverage and uncertainty | Reconcile process, storage and control monitoring to actual exits; use representative measured activity and documented extrapolation with coverage and uncertainty. Separate direct discharge, sewer, tankered liquor and internal recycle. | kg per named substance; m3 for carrier flows | Each monitoring period, discharge, material event or representative campaign | All relevant stages and periods including covered and unmeasured intervals | Identified source, air compartment or liquid exit | Use non-overlapping source windows; reconcile point and diffuse or whole-site estimates before adding. Keep absent, below detection, estimated and unmeasured status distinct. | Calibration and blanks; background comparison; detection limits; integration method, sampling scope and deviation log. |
+| cp_compost_engine_activity | garden_compost_service | Engine activity, fuel supply and exhaust | Equipment logs, stock and issue records, fuel and control specifications, source tests or model evidence | source and engine class, power and model year, operating work or time and start, idle or loaded modes, controls and regeneration where relevant, grade, blend and sulfur, receipts and usable stock, tank or engine readings, unburned loss and actual fate, cohort and task, applied factors and full-use coverage | Assign actual operation to eligible treatments. Record meter boundaries and reconcile stock and engine burn. Match actual engine category and duty to the characterised source, including control and fuel effects. Reconcile common equipment pools and preserve other duties separately. | L, kg, h, kWh | each duty, fuel receipt and stock interval | entire relevant cycle for the closed cohort | foreground plant and documented shared equipment | per 1 kg reference flow | identified engine and controls, calibrated meters and factor version or source tests, loss or return evidence, common-pool attribution |
+| cp_control_media_and_air | garden_compost_service | Air control materials, biological and non-exhaust releases | Control work orders and media records, sampling and whole-site campaign records, waste receipts | route, phase, cohort, media and chemical identity, grade and metered or net issued quantities, lifetime and replacements, authorized receiver, equipment and controls, operating or bypass status, air flow and reference conditions, source and species basis, suitable mass, concentration or flux, exposed area and periods, uncertainty | Track actual routine and abnormal control modes. Reconcile fresh supply and replacement, distinguish final outlet and post-control and bypass releases from captured or treated streams, and attribute shared equipment by measured coverage. | kg, mg/m3, m3, h and compatible flux units | each issued or retired material and representative emissions interval | comparable source coverage through all relevant stages of closed treatment cohort | process area, treatment exhaust and actual identified outdoor paths | per 1 kg reference flow | documented media and actual fate, contemporaneous control and source measurements, tracer or other valid dispersion method where used, method limits and classified co-source coverage |
+| cp_compost_water_exits | garden_compost_service | Water and liquid controls, transfers and direct discharges | Source meters, process and stormwater diagrams, stock measurements, pond and control logs, transfer and outfall records | new source quantities, feed and compost water content where measured, collected or clean precipitation runoff, liquid stocks, internal recirculation, dosing and condensate or leachate pathways, receiver identity and parcel, confirmed outfall and receiving medium, actual discharged volume, analytical basis and sample intervals | Reconcile water by source, physical pathway, cohort and phase. Distinguish control liquor, leachate, separate clean runoff and other facility wastewater. Pair representative samples with the same actual discharge intervals. Use calibration, sampling coverage and density only where appropriate. | m3, kg, mg/L | each routing or stock interval and actual handoff, discharge or sampling period | full closed cohort with overlapping water and analytical coverage recorded | facility controls, drainage, receiver or discharge interface, assigned physically to the covered route | per 1 kg reference flow | meter and quantity verification, valid receiver/compartment evidence, source isolation and analytical QA with detection limits and uncertainty |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | eligible_closed_mass | garden_compost_service | For each load use gross less verified tare and exclude rejected loads. Deduct measured nonqualifying input quantities only once. Sum the remaining original as-received mass attributable to the closed cohort. Use documented split weights or validated traceable shares. Leave unresolved splits and unfinished or unaccepted stocks outside the denominator. | cp_intake; cp_cohort; cp_disposition | Positive original qualifying incoming mass for the closed cohort in kg | `ea-biowaste-acceptance`, `ea-biowaste-outputs` |
-| align_exchange_amounts | garden_compost_service | Divide each matched attributed exchange quantity by the same positive closed-cohort qualifying incoming mass. Keep the numerator's original exchange unit. Retain in-scope handling and reject burdens attributable to the qualifying cohort without adding excluded material to its denominator. | cp_intake; cp_cohort; cp_disposition; cp_resources; cp_emissions | One normalized inventory per 1 kg reference flow | `ea-biowaste-efficiency`, `andersen-2010-garden-inventory` |
+| compost_fuel_supply_exhaust_basis | garden_compost_service | Reconcile opening usable fuel stock plus receipts and transfers in with closing stock, unused returns and transfers out, actual burn and separately evidenced unburned losses. Use a compatible grade-specific density if volume must be converted to kg. Metered fuel delivered or issued represents burn only where known equivalent on that basis after excluding unburned drainage, internal return, bypass or recirculation. Attributable upstream-only supply is attributable actual burn plus evidenced attributable noncombustion loss once. Record loss fate distinctly and keep other-cohort and unmanaged differences separate. For each species use attributed measured exhaust mass, or convert matched activity and multiply by its compatible factor. Use actual burn for fuel-based factors, recorded covered service hours for time-based factors and evidenced engine work for power-based factors. Match the real equipment and source class, fuel and controls including startup, loaded and idle modes as applicable. Document density or heating-value conversion, reconcile fossil and biogenic CO2 on the same exhaust carbon basis, and exclude exhaust or fuel coverage already represented by full-use equipment datasets. | Reconciled fuel, phase and equipment logs, emission measurements or applicable engine and species factors, grade and controls, linked dataset scope | Raw attributable upstream fuel kg, separately actual burn or other matched activity, and direct exhaust kg by species or compatible aggregate | `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `epa-moves6-overview-2026`, `epa-nonroad-ci-exhaust` |
+| resolve_compost_air_and_control_material | garden_compost_service | Track actual materials installed or used, excluding stock, internal moves and unused returns. Allocate documented fresh provision and accepted spent mass across evidenced treatment duty in the dated media life. Document installed or held stock awaiting replacement. Count a purchase or waste consignment once and include actual measured accepted outputs only. For process CH4, N2O, biogenic CO2, NH3 and evidenced H2S, use matched net flux over emitting area and operating time, or final measured outlet concentration multiplied by compatible discharged gas volume, with conversion to kg. Include controls that generate or convert compounds and any measured bypass. Add only separate validated diffuse mass; a whole-site result can replace its fully represented pathways once, or be split if source attribution is evidenced. Keep engine emissions, captures and biological releases disjoint. For handling PM10 use the compatible aerodynamic and filterable basis after controls and the same measured discharge conditions, or a separately validated fugitive method. Do not apply Method 201A to gas containing water droplets. Document measured and estimated windows, censored results and unresolved source attribution. | Operating phase and capture/control matrix, representative source tests and calibrated volumes or validated net flux, compatible analytical and particle basis, media, chemical and waste-transfer records | Raw attributable airborne kg by species, path and coverage, and separate fresh material and accepted waste masses | `ea-biowaste-emissions`, `sepa-composting-bat`, `fredenslund-2026-garden-emissions`, `epa-method-201a` |
+| reconcile_compost_liquid_paths | garden_compost_service | In each matched time and stock compartment reconcile opening free water plus imports, collected contact runoff and net liquid released from feed or controls with closing stock, application, transfers and evidenced evaporation, moisture retention or direct discharge. Reverse internal moves when combining compartments. Separate segregated clean runoff and water that is unrelated to the eligible route. Use an actual measured or evidenced attributable share when a drain or control treats both eligible and other streams. Sum accepted tanker volumes, sewer handoffs and direct discharges as disjoint physical paths. Keep mixed consignments once under their verified identity. For an actual final direct freshwater release, multiply a representative flow-weighted concentration or a validated event concentration by matched discharge volume in m3 and divide by 1,000 for mg/L to kg. Apply a mass-ratio conversion only for a resolved analyte reported as N or P. Preserve the reported basis and do not infer species from combined nitrogen, bulk ammonia, total phosphorus or a permit limit. Use one accounting representation for overlapping analytical totals and their component species and retain aggregates as evidence where separately reported species already contribute. Preserve censored and unmeasured coverage. | Physical drainage and retention diagrams, metered waters and tank stocks, cohort and control duties, actual transfer quantities, actual receiving compartment and time-matched species analysis | Raw attributable m3 by managed liquid route, separately raw kg of each compatible direct constituent and receiving compartment, with stock and unresolved residual ledger | `ea-biowaste-emissions`, `ea-biowaste-efficiency`, `sepa-composting-bat`, `epa-method-3000`, `iso-14911-dissolved-cations` |
+| align_exchange_amounts | garden_compost_service | Divide each matched attributed exchange quantity by the same positive closed-cohort qualifying incoming mass. Keep the numerator's original exchange unit. Retain in-scope handling and reject burdens attributable to the qualifying cohort without adding excluded material to its denominator. | cp_intake; cp_cohort; cp_disposition; cp_resources; cp_emissions and raw attributed quantities from the source-specific calculations | One normalized inventory per 1 kg reference flow | `ea-biowaste-efficiency`, `andersen-2010-garden-inventory` |
 | reconcile_stock_and_water | garden_compost_service | Join opening stocks, receipts, treatment transfers and releases with closing measured stocks by cohort and state. For paired measurements multiply wet mass by one minus measured wet-basis moisture fraction to obtain dry solids. Record added water, recirculation, evaporation evidence and exported or discharged liquid separately. Report unresolved mass or elemental balance residuals and uncertainty without booking them as emissions or credited storage. | cp_cohort; cp_disposition; cp_resources; cp_emissions | Wet mass ledger; available dry solids or elemental balances; closure residual and uncertainty | `ea-biowaste-efficiency`, `andersen-2010-garden-inventory` |
 | integrate_direct_emissions | garden_compost_service | Integrate measured net species flux over attributable area and observed time, or concentration with compatible measured carrier flow over an overlapping period. Propagate sampling, coverage and extrapolation uncertainty. Use a validated compatible method for any estimated intervals and disclose those inputs separately. When a method reports mass as carbon or nitrogen convert to compound mass on the documented stoichiometric basis. | cp_cohort; cp_emissions | Per-substance mass by release path, plus coverage and uncertainty | `ea-biowaste-emissions`, `fredenslund-2026-garden-emissions`, `andersen-2010-garden-inventory` |
 
@@ -415,7 +657,15 @@ The field studies identify actual methane and nitrous oxide emissions from open 
 | ea-biowaste-treatment | official_guidance | https://www.gov.uk/guidance/biological-waste-treatment-appropriate-measures-for-permitted-facilities/8-waste-treatment | Environment Agency guidance on identifying the permitted aerobic treatment route and demonstrating completion. |
 | ea-biowaste-outputs | official_guidance | https://www.gov.uk/guidance/biological-waste-treatment-appropriate-measures-for-permitted-facilities/9-outputs | Environment Agency guidance on output tracking, product status and off-specification material. |
 | ea-compost-resource-framework | official_guidance | https://www.gov.uk/guidance/compost-from-waste-resource-framework | Environment Agency framework for verifying when compost from segregated waste can have product status in England. |
-| ea-biowaste-emissions | official_guidance | https://www.gov.uk/guidance/biological-waste-treatment-appropriate-measures-for-permitted-facilities/11-emissions-control | Environment Agency guidance for air and water pathways, inventories, controls and monitoring. |
+| ea-biowaste-emissions | official_guidance | https://www.gov.uk/guidance/biological-waste-treatment-appropriate-measures-for-permitted-facilities/11-emissions-control | Environment Agency guidance §§11.1–11.2, 11.6–11.8 and 11.12, covering pathway inventories, biofilters, control materials, and actual channelled, diffuse, transfer and ambient discharge monitoring. |
 | ea-biowaste-efficiency | official_guidance | https://www.gov.uk/guidance/biological-waste-treatment-appropriate-measures-for-permitted-facilities/12-process-efficiency | Environment Agency guidance on observed water, energy, material and residue quantities and balancing. |
-| andersen-2010-garden-inventory | literature | https://doi.org/10.1177/0734242X09360216 | Aarhus garden-waste facility foreground LCI; supports measurement of diesel, electricity and mass and substance balances; single-site applicability. |
-| fredenslund-2026-garden-emissions | literature | https://doi.org/10.1177/0734242X261424609 | Field measurements of methane and nitrous oxide at Danish garden-waste sites; supports species, monitoring coverage and uncertainty checks. |
+| andersen-2010-garden-inventory | literature | https://journals.sagepub.com/doi/10.1177/0734242X09360216 | Aarhus garden-waste facility foreground LCI; supports measurement of diesel, electricity and mass and substance balances; single-site applicability. |
+| fredenslund-2026-garden-emissions | literature | https://orbit.dtu.dk/en/publications/methane-and-nitrous-oxide-emission-factors-from-full-scale-garden/ | Study abstract for DOI 10.1177/0734242X261424609. Documents tracer-based whole-site methane and nitrous oxide derived using measured chamber ratios. Use for method coverage, with site-specific emission amounts required. |
+| ipcc-mobile-combustion-2006 | official_guidance | [2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR. |
+| epa-mobile-ghg | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion. |
+| epa-moves6-overview-2026 | method_factor | [U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred. |
+| epa-nonroad-ci-exhaust | method_factor | [U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated. |
+| sepa-composting-bat | official_guidance | [SEPA, Guidance on Best Available Techniques for Composting, §§3.6.1–3.6.2, 4.7–4.8](https://www.sepa.gov.uk/media/163328/bat_for_composting.pdf) | Describes compost biofilter media, including bark, gas conditioning, dust control, maintenance and drainage. Supplies no qualifying site amounts or mandatory configuration. |
+| epa-method-201a | method_factor | [US EPA Method 201A, Determination of PM10 and PM2.5 Emissions from Stationary Sources, §§1–3](https://www.epa.gov/sites/default/files/2019-08/documents/method_201a_0.pdf) | Defines filterable particle size fractions and limitations for source tests, including gas containing water droplets. The method does not quantify fugitive sources. |
+| epa-method-3000 | method_factor | [US EPA Method 300.0, Revision 2.1, Determination of Inorganic Anions by Ion Chromatography, §§1 and 7](https://www.epa.gov/sites/production/files/2015-08/documents/method_300-0_rev_2-1_1993.pdf) | Separates nitrate, nitrite and orthophosphate with explicit N or P reporting standards. Verify actual method and matrix applicability and no inferred release. |
+| iso-14911-dissolved-cations | standard | [ISO 14911:1998, water quality by ion chromatography, public scope](https://www.iso.org/standard/25591.html) | The public description identifies dissolved NH4+ as an analyte for water and wastewater. Verify the analytical method and coverage in site records. |
