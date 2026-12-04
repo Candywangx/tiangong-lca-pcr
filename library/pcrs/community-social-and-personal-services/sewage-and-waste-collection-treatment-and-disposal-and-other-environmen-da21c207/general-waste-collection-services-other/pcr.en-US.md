@@ -95,11 +95,11 @@ The kilogram measures the delivered collection function. Record the customer's s
 
 ###### Road diesel fuel (`road_diesel`)
 
-Include measured tank consumption for route movement, idling, and engine-powered lifting and compaction on the attributable legs.
+Include supplied grade-matched diesel attributable to directly modelled route movement, idling, and engine-powered lifting and compaction. Account for actual burn and documented attributable unburned losses separately, with compatible supply-only fuel background.
 
 - Selected flow: Road diesel fuel
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable diesel consumed from vehicle balances and duty records divided by eligible accepted net kilograms.
+- Amount rule: Reconciled attributable supplied diesel from matched balances and duty records divided by eligible accepted net kilograms.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -259,6 +259,66 @@ Record nitrous oxide from the attributable vehicle duty, taking account of the a
 
 Represent foreground inventory for the reference service at the as-received basis. Report any other material site-specific input, direct emission or residual as a separate verified exchange. These records provide no transferable numerical ranges for fuel, consumables, collection density, rejection rates or emissions.
 
+###### Carbon monoxide from collection vehicle exhaust to air (`collection_exhaust_co`)
+
+Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by eligible accepted net kilograms.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_emissions`
+- Sources: `epa-moves6-overview-2026`; `epa-refuse-vehicle-duty`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust to air (`collection_exhaust_nox`)
+
+Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by eligible accepted net kilograms.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_emissions`
+- Sources: `epa-moves6-overview-2026`; `epa-refuse-vehicle-duty`
+
+###### Sulfur dioxide from collection vehicle exhaust to air (`collection_exhaust_so2`)
+
+Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released.
+
+- Selected flow: Sulfur dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by eligible accepted net kilograms.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_emissions`
+- Sources: `epa-moves6-overview-2026`; `epa-mobile-ghg`
+
+###### Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust to air (`collection_exhaust_pm25`)
+
+Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice.
+
+- Selected flow: Exhaust particulate matter no larger than 2.5 micrometres to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by eligible accepted net kilograms.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_emissions`
+- Sources: `epa-moves6-overview-2026`; `epa-refuse-vehicle-duty`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -277,10 +337,11 @@ Represent foreground inventory for the reference service at the as-received basi
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_roster` | `collection_delivery` | Eligible pickup and attempt register | Contract, bin register and dispatch log | Contract and service schedule, coded premises type and bin ID, residual stream, planned and actual event IDs, dates, status, vehicle, load and custody references | Cross-check signed schedule with driver pickup, failed-stop, retry and change records. Preserve non-residential membership and identify excluded bins at mixed-use addresses. | event | Each scheduled and actual event | Full reporting window with late gate closures reconciled | Enrolled shops and offices and mixed route exclusion records | Join each attempt to its scheduled event and actual load and deduplicate retries. | Contract, roster, dispatch records and signed transfer information |
 | `cp_gate` | `collection_delivery` | Accepted and excluded waste mass | Receiver ticket and acceptance ledger | Receiver and authorization, ticket ID, vehicle and load ID, gross and tare or direct net, original unit, scale ID and calibration, time, stream, custody state, rejections and weighed segment shares | Match each signed acceptance and calibrated weight to the load and route roster. For partial acceptance or a shared load, record independent weighed split and reconcile all portions to the receiver net. | kg | Each load and each revised or rejected ticket | Same reporting window and traced pending receipts | First authorized receiver and calibrated pickup or compartment scales where used | Sum net eligible accepted kilograms for unique accepted loads with documented split. | Scale inspection and tolerance, receipt trail, measured split records and rejection log |
-| `cp_vehicle` | `collection_delivery` | Diesel and operating activity | Vehicle telemetry and tank and meter balance | Vehicle and duty, leg ID, payload, distance, event time, engine and lift/compactor duty, opening and closing fuel, issues or metered use, grade and density | Reconcile route telemetry or metered consumption to fleet fuel balances. Tag shared and failed movements, haul and closing legs. Identify accessory/PTO fuel already in the vehicle meter. | kg, km, min | Each dispatch and leg, reconciled by vehicle and reporting period | Same routes, vehicles and service window as gate ledger | Fleet, contractor segments where used and relevant dispatch depot | Assign direct and shared attributable consumption from matched resource evidence per 1 kg reference flow. | Fuel receipts, stock/tank logs, calibrated meter or telematics coverage and allocation worksheet |
+| `cp_vehicle` | `collection_delivery` | Diesel and operating activity | Vehicle telemetry and tank and meter balance | Vehicle/engine and model year, leg and route ID, load and payload mass, distance and speed, stop and work timestamps, starts, idling, engine load, lift and compactor cycle and PTO, actual independent drive where evidenced, opening and closing fuel, issue and return, measured burn and loss fate, grade, sulfur, blend and applicable density | Reconcile route telemetry or net fuel measurements to fleet fuel balances. Tag shared stops and failed pickups, haul to first gate and covered closing legs. Distinguish travel and engine off, ordinary idle and loaded lift/compactor operation. Document what truck meter and route modes already cover before adding any independent auxiliary use. | kg, km, min | Each dispatch and leg, reconciled by vehicle and reporting period | Same routes, vehicles and service window as gate ledger | Fleet, contractor segments where used and relevant dispatch depot | per 1 kg reference flow | Fuel receipts, stock/tank logs, calibrated meter or telematics coverage and allocation worksheet |
 | `cp_consumables` | `collection_delivery` | Operator polyethylene sacks and recorded fate | Stock issue and residue transfer record | Material and batch, issue and return weights, route ID, unused stock, disposed mass, accepted or other destination and transfer ID | Weigh or derive mass from verified actual count and batch unit mass. Reconcile issue minus return to consumption, including operator material added to a gate load or sent separately. | kg | Each issue or discard, reconciled over the window | Matched collection routes and linked disposal records | Dispatch depot, route and recorded receiving point | Assign actual consumption and destination per 1 kg reference flow. | Stock evidence, batch weight, waste transfer records and recipient acceptance |
-| `cp_emissions` | `collection_delivery` | Route exhaust by species | Direct measurement or calculated operating record | Matched fuel/activity, fuel grade and biogenic share, vehicle and controls, duty, factor version, units, source and scope, measured emission species when available | Apply compatible diesel combustion factors or verified direct measurement by duty. Confirm whether aftertreatment and any biogenic exhaust require their own rows and check pollutant coverage. | kg | Each homogeneous vehicle and duty cohort | Same cohort and eligible resource allocation as fuel | Collection, haul, gate approach and attributable closing duty | Apply factors or direct measurement to attributable activity per 1 kg reference flow. | Factor tables and version, duty data, conversion workbook or calibrated measurement |
+| `cp_emissions` | `collection_delivery` | Route exhaust by species | Direct measurement or calculated operating record | Matched fuel burn/activity, grade and biogenic and sulfur basis, vehicle/engine family and year, actual controls including regeneration where relevant, duty and load, factor version, units and scope, species and size basis, measured post-control exhaust and matched gas flow, detection limits and receiving compartment | Pair each included duty with verified actual tailpipe measurements or an applicable factor. Document relevant sampling paths and coverage downstream of any controls. Distinguish observed absence, measurements below detection limits and missing results. Document outlet and basis for each reported constituent or allowed aggregate. | kg | Each homogeneous vehicle and duty cohort | Same cohort and eligible resource allocation as fuel | Collection, haul, gate approach and attributable closing duty | per 1 kg reference flow | Factor tables and version, duty data, conversion workbook or calibrated measurement |
 | `cp_exceptions` | `collection_delivery` | Misses, diversions, material losses and refusals | Manifest reconciliation and incident records | Event, load and ticket links, exception and date, resulting measured mass or unresolved amount, extra journey and energy, custody and actual fate | Reconcile unmatched attempts, refusals, duplicate and corrected tickets, authorized rerouting, carry-over, spills and material retained after tipping to their measured outcome. | event, kg | Each exception and close-out | Same cohort including traced late outcomes | Service stops, collection vehicle and first gate or exception destination | Classify mass accepted on the first qualifying handoff and separately reconcile amounts returned, diverted or unresolved, with associated burdens retained. | Dispatch and operator logs, receiver exception records and destination evidence |
+
 
 ### Calculation Rules
 
@@ -288,8 +349,9 @@ Represent foreground inventory for the reference service at the as-received basi
 | --- | --- | --- | --- | --- | --- |
 | `gate_net` | Customer waste measured at receiver | Gate net equals matched gross less actual tare or traceable measured direct net. If the ticket still includes rejected, ineligible or operator-added mass, deduct each independently weighed non-overlapping portion once. | `cp_roster`, `cp_gate`, `cp_consumables`, `cp_exceptions` | Eligible accepted kg by unique gate receipt and matched cohort | `ea-waste-intake-2023`, `defra-waste-duty` |
 | `route_normalization` | Resource exchanges, waste transfers and direct emissions | Sum attributable resource amounts, material transfer masses and direct releases first, then divide each total by the sum of positive eligible accepted net kg for the same cohort. Include attributable resource amounts from failed events. With zero or unverified denominator, hold the result. | `cp_gate`, `cp_vehicle`, `cp_consumables`, `cp_emissions`, `cp_exceptions` | Exchange amount per 1 kg reference flow | `uk-cma-ci-collection-2022`, `ea-waste-intake-2023` |
-| `material_reconciliation` | Collected customer waste and consumed operator sacks | Reconcile measured loads or portions accepted, returned, diverted, spilled, retained or still unresolved. Apply the predeclared balance tolerance from meter and scale evidence. Document actual operator sack destination and ensure sack mass is counted once in the physical total. | `cp_roster`, `cp_gate`, `cp_consumables`, `cp_exceptions` | Matched material ledger, discrepancies and actual destination by status | `ea-waste-intake-2023`, `defra-waste-duty` |
-| `direct_exhaust` | Route exhaust | Calculate each species using an applicable documented factor times matching attributable fuel or vehicle activity in compatible units, or use verified directly measured release. If required by the factor, convert fuel mass to energy with reported net calorific value. Separate fossil and biogenic carbon. Use factors that either represent accessory and idle loads or allow those loads to be accounted once. | `cp_vehicle`, `cp_emissions` | Direct exhaust mass by species and route with reproducible factor provenance | `ipcc-mobile-combustion-2006` |
+| `material_reconciliation` | Collected customer waste and consumed operator sacks | Reconcile measured loads or portions accepted, returned, diverted, spilled, retained or still unresolved. Apply the predeclared balance tolerance from meter and scale evidence. Document actual operator sack destination and count sack mass once. Record captured spill solids, collected leachate or wash liquid when actually transferred and separately identified. Use an elementary exchange only where the actual released substance, mass and compartment are independently supported. Gross spill or refuse mass cannot specify emissions. Keep receiving-site and landfill releases outside the collection boundary. | `cp_roster`, `cp_gate`, `cp_consumables`, `cp_exceptions` | Matched material ledger, discrepancies and actual destination by status | `ea-waste-intake-2023`, `defra-waste-duty` |
+| `route_fuel_supply_and_burn` | road_diesel and vehicle fuel balance | For each vehicle, grade and matched route window reconcile opening stock and receipts against closing usable stock, returns and other external transfers, actual burn, separately documented attributable unburned losses and unresolved differences. Net internal transfers out of the consolidated ledger. Use attributable burn plus evidenced attributable unburned loss for supplied fuel once, excluding unused returned or carried-over stock. Treat actual unburned loss fate separately and keep it out of exhaust activity. Use net consumed fuel only when the meter excludes unburned return, circulation and bypass. Partition the total across eligible and other work on the verified duty basis; fuel delivery, billed charges or a loaded waste mass alone are insufficient. | `cp_vehicle`, `cp_emissions`, `cp_exceptions` | Attributed supplied fuel mass in kg, actually burned fuel by grade and duty, and separately recorded loss fates before normalization | `epa-mobile-ghg`, `ipcc-mobile-combustion-2006` |
+| `direct_exhaust` | Route exhaust | Use measured emitted mass, representative concentration times compatible exhaust volume, or a documented relevant factor times matching activity by engine, mode, period and pollutant. Use the factor's required unit and convert only actual burn using the documented net calorific value if needed. Match vehicle category/year, fuel, payload, duty and actual controls. Use loaded truck-engine PTO evidence or a supported loaded mode for lift and compactor where the running or idle estimate does not cover them. Do not add an accessory increment on top of an estimate that already covers it. An actual electrical or independent lift or compactor drive requires separate compatible data and allocation. Do not infer a commercial stop-and-go cycle from residential or roll-off truck tests. Distinguish fossil and bio CO2 fractions, match NOx and PM reporting bases, and keep tyre/brake/road dust external to the exhaust estimate. Assign data to the qualifying cohort once before route normalization. | `cp_vehicle`, `cp_emissions`, `route_fuel_supply_and_burn` | Direct exhaust mass by species and route before normalization with reproducible source provenance | `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `epa-moves6-overview-2026`, `epa-refuse-vehicle-duty`, `epa-refuse-field-pto`, `sandhu-refuse-emissions-2015` |
 
 ### Data Quality Requirements
 
@@ -339,3 +401,8 @@ Represent foreground inventory for the reference service at the as-received basi
 | `defra-waste-duty` | official_guidance | [Waste duty of care code of practice for England and Wales, §§ 3.4–3.6](https://www.gov.uk/government/publications/waste-duty-of-care-code-of-practice/waste-duty-of-care-code-of-practice) | Example of carrier and receiver authorization, waste description, schedule and transfer evidence. Use the study jurisdiction's equivalent requirements. |
 | `ea-waste-intake-2023` | official_guidance | [Environment Agency guidance for non-hazardous and inert waste, § 3](https://www.gov.uk/guidance/non-hazardous-and-inert-waste-appropriate-measures-for-permitted-facilities/3-waste-pre-acceptance-acceptance-and-tracking) | Verified receiving weighbridge, pre-acceptance and acceptance, waste tracking and rejection evidence. |
 | `ipcc-mobile-combustion-2006` | method_factor | [2006 IPCC Guidelines, Volume 2, Chapter 3, § 3.2](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Mobile combustion methods and emission factor selection. The PCR adopts no numerical factor from this guide. |
+| epa-mobile-ghg | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion. |
+| epa-moves6-overview-2026 | method_factor | [U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred. |
+| epa-refuse-vehicle-duty | method_factor | [U.S. EPA, Population and Activity of Onroad Vehicles in MOVES6, EPA-420-R-26-010, refuse truck drive cycles, PDF p. 87](https://www.epa.gov/system/files/documents/2026-09/420r26010.pdf#page=87) | Shows separate refuse stop-and-go, creeping and haul road modes and their limited source coverage. Local commercial stop and loading pattern requires independent fit; no U.S. default is transferred. |
+| epa-refuse-field-pto | dataset | [U.S. EPA and NHTSA, Heavy-Duty GHG and Fuel Efficiency Draft Regulatory Impact Analysis, discussion before table 3-14](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1008V2A.TXT) | Field evidence reported in the draft documents distinct lifting and compaction hydraulic traces on one measured refuse truck. No proposed test cycle, duty fractions or legal provisions are adopted. |
+| sandhu-refuse-emissions-2015 | literature | [Sandhu et al., In-use activity, fuel use, and emissions of heavy-duty diesel roll-off refuse trucks, 2015, methods and results by duty and payload](https://www.tandfonline.com/doi/full/10.1080/10962247.2014.990587) | Primary on-vehicle measurements distinguish payload and aftertreatment effects. Roll-off results do not serve as factors for commercial compacting trucks. |
