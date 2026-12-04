@@ -37,6 +37,13 @@ system_boundary:
       source_ids:
         - defra-litter-refuse-code
         - fwc-beach-cleaning-guidance
+    - rule_id: boundary_mobilization_exhaust
+      applies_to: "Attributable road support"
+      rule: "Include actual on-duty road support attributable to the manual event and its qualifying corrections. Identify leg purposes and endpoints. Exclude private commuting, mechanical beach cleaning and off-site transport after first local custody. For each shared or hired leg reconcile full-use transport coverage against the underlying fuel supply and exhaust; on the directly modelled leg link only fuel supply upstream. Walking and hand pickup do not create vehicle exhaust."
+      source_ids:
+        - alcudia-manual-beach-contract-2017
+        - epa-mobile-ghg
+        - epa-moves6-overview-2026
 boundary_abstraction:
   declared_starting_condition: "Existing designated visitor beach sector, released for manual work by the commissioner, with surveyed working limits, actual baseline surface condition and access or habitat exclusions"
   starting_condition_role: "Physical site and initial litter condition at work-order entry"
@@ -139,9 +146,9 @@ process_inventory:
           name: "Road diesel fuel"
           flow_type: "product"
           property_unit: "Volume / L"
-          description: "Include fuel for a diesel support vehicle only where the event uses attributable on-duty travel inside the boundary."
+          description: "Use for the actual grade-matched diesel supply for attributable on-duty mobilization. Verify the supply specification and distinguish usable remainder from actual burn and documented noncombustion loss. Represent another fuel or nonmatching blend with its own identity."
           amount:
-            expression: "Record directly metered fuel or reconcile measured opening fuel, refuelling and closing fuel for the portion of documented on-duty mobilization charged to this event. Separate waste haul and any trips for excluded duties."
+            expression: "Attributable reconciled road diesel supply in L divided by A. Exclude waste haul and other out-of-scope duties."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -150,7 +157,8 @@ process_inventory:
             evidence:
               kind: "source_rule"
               source_ids:
-                - mcgm-girgaon-beach-tender-2020
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
             ranges: []
         - row_id: grid_electricity_in
           role: "Electricity for equipment support"
@@ -275,7 +283,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "This elementary exchange represents direct fossil combustion emissions to air from attributable operator mobilization."
           amount:
-            expression: "When an in-boundary vehicle consumes fuel, use attributable verified exhaust data or a documented matching combustion factor applied to measured fuel on the same quantity basis. Distinguish fossil from biogenic carbon and avoid duplicating exhaust already in a linked transport dataset."
+            expression: "Attributable measured or appropriately calculated fossil carbon dioxide emitted on qualifying road legs divided by A."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -284,7 +292,145 @@ process_inventory:
             evidence:
               kind: "source_rule"
               source_ids:
-                - mcgm-girgaon-beach-tender-2020
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: mobilization_exhaust_biogenic_co2
+          role: "Biogenic carbon dioxide from road mobilization to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts."
+          amount:
+            expression: "Attributable emitted mass from verified in-boundary road legs divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: record_vehicle_emissions
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: mobilization_exhaust_ch4
+          role: "Methane from road mobilization to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release."
+          amount:
+            expression: "Attributable emitted mass from verified in-boundary road legs divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: record_vehicle_emissions
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: mobilization_exhaust_n2o
+          role: "Nitrous oxide from road mobilization to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use source-specific N2O measurement or a factor on the supported road-vehicle and duty basis. Verify the vehicle, fuel and control scope. Keep an uncovered amount unresolved."
+          amount:
+            expression: "Attributable emitted mass from verified in-boundary road legs divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: record_vehicle_emissions
+              source_ids:
+                - epa-mobile-ghg
+                - ipcc-mobile-combustion-2006
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: mobilization_exhaust_co
+          role: "Carbon monoxide from road mobilization to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate."
+          amount:
+            expression: "Attributable emitted mass from verified in-boundary road legs divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: record_vehicle_emissions
+              source_ids:
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: mobilization_exhaust_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from road mobilization to air"
+          name: "Nitrogen oxides expressed as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage."
+          amount:
+            expression: "Attributable emitted mass from verified in-boundary road legs divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: record_vehicle_emissions
+              source_ids:
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: mobilization_exhaust_so2
+          role: "Sulfur dioxide from road mobilization to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released."
+          amount:
+            expression: "Attributable emitted mass from verified in-boundary road legs divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: record_vehicle_emissions
+              source_ids:
+                - epa-moves6-overview-2026
+            ranges: []
+        - row_id: mobilization_exhaust_pm25
+          role: "Exhaust particulate matter no larger than 2.5 micrometres from road mobilization to air"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice."
+          amount:
+            expression: "Attributable emitted mass from verified in-boundary road legs divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: record_vehicle_emissions
+              source_ids:
+                - epa-moves6-overview-2026
             ranges: []
 allocation_rules:
   - rule_id: allocate_direct_then_shared
@@ -359,13 +505,13 @@ dataset_production:
       process_id: "manual_beach_collection"
       flow_role: "Direct vehicle emissions"
       record_type: "Fuel and exhaust evidence ledger"
-      raw_fields: "Vehicle class and fuel blend, trip ID, actual fuel, measurement units and basis, data source and period, compartment and pollutant, matching factor basis or measured exhaust, background dataset scope"
-      collection_method: "Match observed operating activity to direct measurements or an applicable method for each actual pollutant. Document which foreground tailpipe flows are represented and how duplicate counting is avoided."
+      raw_fields: "Trip and event IDs, vehicle and engine class and model year, actual fuel and biofraction/sulfur, tank and supply records, technology and aftertreatment, payload and road grade where relevant, distance, starts, running or idle and temperature, measured exhaust or factor version and basis, net burned basis, actual receiving compartment and transport dataset coverage"
+      collection_method: "Match actual on-duty road legs and rework to representative tailpipe sampling or a supported local or transferable source-specific method. Verify distinct coverage by mode and actual workload, with no overlap with linked transport or excluded travel. Record detection limits and unsupported outlets or duty separately."
       unit: "L fuel, kg pollutant"
       frequency: "Each used vehicle and applicable factor stratum"
       temporal_coverage: "Same attributed vehicle legs as the resource ledger"
       site_scope: "In-boundary contractor mobilization"
-      aggregation_rule: "Use directly attributable pollutant totals per reference flow"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Fuel and duty records, factor provenance and applicability or measurement QA, review of linked background coverage"
   calculation_rules:
     - id: calculate_accepted_area
@@ -407,9 +553,20 @@ dataset_production:
       source_ids:
         - mcgm-girgaon-beach-tender-2020
         - defra-litter-refuse-code
+    - id: mobilization_fuel_and_burn
+      applies_to: "Verified road support fuel"
+      rule: "Reconcile opening usable fuel and deliveries to closing usable fuel, returns or outward transfer, measured burn, documented noncombustion losses and any unresolved difference. Attribute only covered legs and corrections. Supply equals attributable actual burn plus evidenced attributable unburned loss once, excluding usable stocks carried or returned. Use burn only for fuel-based exhaust factors. Record actual destinations of unburned losses independently. Report an elementary release only for an identified substance and actual receiving compartment, with evidence of released quantity."
+      inputs:
+        - record_operator_resources
+        - record_vehicle_emissions
+        - "matched stock and trip records"
+      output: "Event-attributed supply and burn in L by grade, losses and actual fates"
+      source_ids:
+        - epa-mobile-ghg
+        - ipcc-mobile-combustion-2006
     - id: calculate_attributed_resources
       applies_to: "Shared resources and direct emissions"
-      rule: "Reconcile all measured resource totals to direct and shared loads over the same interval. Allocate only measured common use with documented driver shares that together account for the full common load. Use attributable measured exhaust or measured attributed fuel multiplied by a compatible documented site or jurisdiction-specific combustion factor if available."
+      rule: "Reconcile all measured resource totals to direct and shared loads over the same interval. Allocate only measured common use with documented driver shares that together account for the full common load. Sum exhaust by actual source, species and disjoint interval. Use measured mass, representative concentration times compatible discharged gas volume, or matched road activity times a supported factor. Use actual burn for fuel-based factors, verified starts for start factors and distance or run/idle time only with a compatible operating mode. Match engine class/year, fuel and controls, relevant temperature and load. Split fossil and biogenic carbon on measured blend or fuel-origin evidence. Keep NOx and particle fraction bases distinct and do not add any full-use linked transport for the same activity. Pass raw attributed quantities to normalization."
       inputs:
         - "Site resource totals"
         - "joint duty records"
@@ -417,8 +574,9 @@ dataset_production:
         - "background boundary"
       output: "Cohort resource and pollutant totals for normalization and explicit unmeasured coverage"
       source_ids:
-        - alcudia-manual-beach-contract-2017
-        - mcgm-girgaon-beach-tender-2020
+        - epa-mobile-ghg
+        - ipcc-mobile-combustion-2006
+        - epa-moves6-overview-2026
   data_quality_requirements:
     - id: quality_signed_area
       applies_to: "Reference denominator"
@@ -483,9 +641,21 @@ data_sources:
     type: "official_guidance"
     reference: "[Florida Fish and Wildlife Conservation Commission, Mechanical Beach Cleaning Guidelines, Beach Cleaning section](https://myfwc.com/wildlifehabitats/wildlife/sea-turtle/beach-activities/beach-cleaning-guidelines/)"
     used_for: "Evidence for natural material retention, restrictions in sensitive areas and distinction between hand and machine routes"
+  - id: "ipcc-mobile-combustion-2006"
+    type: "official_guidance"
+    reference: "[2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR."
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+  - id: "epa-moves6-overview-2026"
+    type: "method_factor"
+    reference: "[U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0173fb2152f102cc74107a856dc8976a484cc34f84e5671afe5f74c6334a1913"
+  source_sha256: "sha256:20171024f25df5868a031f0787b610d3b2ae503570f630b236cc1846c99e4513"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6416"
@@ -496,10 +666,10 @@ normative_context:
           line: 55
           column: 1
         end:
-          offset: 9437
-          line: 74
+          offset: 10060
+          line: 75
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing designated visitor beach sector, released for manual work by the commissioner, with surveyed working limits, actual baseline surface condition and access or habitat exclusions |\n| starting_condition_role | Physical site and initial litter condition at work-order entry |\n| product_classification_scope | Contracted manual pickup of eligible anthropogenic surface litter through signed inspection and first on-site custody gate |\n| recursive_input_rule | Same-event repeat passes, failed inspection and corrective pickup remain within the original service event. Keep collected material held on site in stock until first transfer and preserve its original identification. |\n| upstream_dataset_requirement | Connect matched background supply for actual operator inputs and attributable support. Place downstream hauling and treatment at the verified receiving boundary once, under the responsible party, outside the beach service foreground. |\n| disclosure | Declare map and timing, work and acceptance status, exclusions, staffing and attributable support, resource coverage, litter amounts and wet basis, custody, pending stocks and uncertainty. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_map_and_route` | Site, operating route and exclusions | Use the baseline inspection and a dated polygon for the designated visitor sector. Exclude open water, inundated or inaccessible patches, mapped restricted habitat, and natural beach material. Distinguish eligible hand collection from mechanized cleaning, promenade sweeping and separate bin services on mixed contracts. | `unsd-cpc3-other-sanitation-2025`, `alcudia-manual-beach-contract-2017`, `defra-litter-refuse-code`, `fwc-beach-cleaning-guidance` |\n| `boundary_work_and_acceptance` | Operational activities and first gate | Include contracted inspection, attributable operator mobilization and support, walking and hand pickup, in-sector transfer to the first collection point, segregating and weighing collected streams, verification and attributable corrections. Close only after authorized sign-off and documented first custody transfer of the event's released streams. Record any remaining stock or unresolved exit explicitly; an incomplete gate cannot establish a qualified service area. Ordinary commuting, subsequent off-site hauling and treatment are outside this foreground. | `alcudia-manual-beach-contract-2017`, `mcgm-girgaon-beach-tender-2020` |\n| `boundary_natural_material` | Natural and out-of-scope material | Leave natural wrack, driftwood, shells and sand in place. Record incidental entrainment, measured separation and final disposition separately when they occur. Exclude hazardous or restricted discoveries from ordinary litter grades and quantities and document separately any barrier, referral or resulting closure. | `defra-litter-refuse-code`, `fwc-beach-cleaning-guidance` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Existing designated visitor beach sector, released for manual work by the commissioner, with surveyed working limits, actual baseline surface condition and access or habitat exclusions |\n| starting_condition_role | Physical site and initial litter condition at work-order entry |\n| product_classification_scope | Contracted manual pickup of eligible anthropogenic surface litter through signed inspection and first on-site custody gate |\n| recursive_input_rule | Same-event repeat passes, failed inspection and corrective pickup remain within the original service event. Keep collected material held on site in stock until first transfer and preserve its original identification. |\n| upstream_dataset_requirement | Connect matched background supply for actual operator inputs and attributable support. Place downstream hauling and treatment at the verified receiving boundary once, under the responsible party, outside the beach service foreground. |\n| disclosure | Declare map and timing, work and acceptance status, exclusions, staffing and attributable support, resource coverage, litter amounts and wet basis, custody, pending stocks and uncertainty. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_map_and_route` | Site, operating route and exclusions | Use the baseline inspection and a dated polygon for the designated visitor sector. Exclude open water, inundated or inaccessible patches, mapped restricted habitat, and natural beach material. Distinguish eligible hand collection from mechanized cleaning, promenade sweeping and separate bin services on mixed contracts. | `unsd-cpc3-other-sanitation-2025`, `alcudia-manual-beach-contract-2017`, `defra-litter-refuse-code`, `fwc-beach-cleaning-guidance` |\n| `boundary_work_and_acceptance` | Operational activities and first gate | Include contracted inspection, attributable operator mobilization and support, walking and hand pickup, in-sector transfer to the first collection point, segregating and weighing collected streams, verification and attributable corrections. Close only after authorized sign-off and documented first custody transfer of the event's released streams. Record any remaining stock or unresolved exit explicitly; an incomplete gate cannot establish a qualified service area. Ordinary commuting, subsequent off-site hauling and treatment are outside this foreground. | `alcudia-manual-beach-contract-2017`, `mcgm-girgaon-beach-tender-2020` |\n| `boundary_natural_material` | Natural and out-of-scope material | Leave natural wrack, driftwood, shells and sand in place. Record incidental entrainment, measured separation and final disposition separately when they occur. Exclude hazardous or restricted discoveries from ordinary litter grades and quantities and document separately any barrier, referral or resulting closure. | `defra-litter-refuse-code`, `fwc-beach-cleaning-guidance` |\n| `boundary_mobilization_exhaust` | Attributable road support | Include actual on-duty road support attributable to the manual event and its qualifying corrections. Identify leg purposes and endpoints. Exclude private commuting, mechanical beach cleaning and off-site transport after first local custody. For each shared or hired leg reconcile full-use transport coverage against the underlying fuel supply and exhaust; on the directly modelled leg link only fuel supply upstream. Walking and hand pickup do not create vehicle exhaust. | `alcudia-manual-beach-contract-2017`, `epa-mobile-ghg`, `epa-moves6-overview-2026` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -536,16 +706,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18532"
+    - unit_id: "normative_24819"
       family: "allocation"
       span:
         start:
-          offset: 18532
-          line: 238
+          offset: 24819
+          line: 344
           column: 1
         end:
-          offset: 20356
-          line: 246
+          offset: 26643
+          line: 352
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_then_shared` | Labor-linked travel, equipment support and common supplies | Trace material, fuel and metered electricity directly by work and shift logs. For shared support, subdivide by meter, vehicle leg and batch issue first. Attribute remaining measured resource totals using a physical driver tied to consumption, such as equivalent fuel-use states and verified operating time for the same vehicle duty. Declare the competing functions, driver, measured shares, reconciliation and uncertainty. Flag a material unsupported allocation as incomplete. | `alcudia-manual-beach-contract-2017`, `mcgm-girgaon-beach-tender-2020` |\n| `retain_rework_in_cohort` | Repeat passes, rejected patches and failed inspection | Keep original-event travel, failed work, repeat passes and corrections attributable to the declared event in exchange totals. Count a place only once when it passes acceptance within the event. A wholly failed or open event contributes no qualified service output. Retain its actual loads in the declared performance cohort or disclose their separately reported results and coverage. | `mcgm-girgaon-beach-tender-2020`, `defra-litter-refuse-code` |\n| `keep_first_transfer_and_service_distinct` | Service output and litter custody | Treat waste transfers as tracked material exits. Reconcile the actual residual and segregated streams to the documented recipient, including tare and any incidental foreign matter or service consumables. Add no service area or avoided burden from collected mass, sale, recycling intent or a custodian change. Link downstream waste management once under the receiving arrangement. | `mcgm-girgaon-beach-tender-2020`, `defra-litter-refuse-code` |\n\n"
       headings:
@@ -564,12 +734,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18532
-              line: 238
+              offset: 24819
+              line: 344
               column: 1
             end:
-              offset: 18572
-              line: 238
+              offset: 24859
+              line: 344
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -584,16 +754,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30659"
+    - unit_id: "normative_38552"
       family: "validation"
       span:
         start:
-          offset: 30659
-          line: 278
+          offset: 38552
+          line: 386
           column: 1
         end:
-          offset: 32098
-          line: 286
+          offset: 39991
+          line: 394
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_qualified_geometry` | Reference flow and cohort | Reject a claimed reference area with no signed acceptance, eligible and walked mapped overlap, documented area method, or positive unique accepted area. Reject repeat counts within an event and claimed outputs with unresolved first custody or missing no-litter sign-off. | `mcgm-girgaon-beach-tender-2020`, `defra-litter-refuse-code` |\n| `validate_matched_measurement` | Foreground inventory | Require all quantified amounts to use the same disclosed event cohort and normalization per reference flow. Reject net masses below zero, contradictory cross-boundary double counting, or totals which cannot be reconciled to documented meter, mass or stock evidence within justified uncertainty. | `mcgm-girgaon-beach-tender-2020` |\n| `validate_claim_coverage` | Dataset interpretation | Report undocumented inventory gaps separately from evidenced absences, and disclose unsupported comparisons when beach condition, access, timing or acceptance differs. Verify native identity, property and unit support for the reference service and used inventory exchanges before linking. Withhold qualified results when a material input, outgoing flow or service gate is unresolved. Restrict claims to the measured service and boundary. | `defra-litter-refuse-code`, `fwc-beach-cleaning-guidance` |\n\n"
       headings:
@@ -612,12 +782,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30659
-              line: 278
+              offset: 38552
+              line: 386
               column: 1
             end:
-              offset: 30681
-              line: 278
+              offset: 38574
+              line: 386
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -672,83 +842,96 @@ normative_context:
           offset: 9435
           line: 72
           column: 444
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_mobilization_exhaust"
+      identity_kind: "explicit"
+      unit_id: "normative_6416"
+      source_span:
+        start:
+          offset: 9436
+          line: 73
+          column: 1
+        end:
+          offset: 10058
+          line: 73
+          column: 623
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_direct_then_shared"
       identity_kind: "explicit"
-      unit_id: "normative_18532"
+      unit_id: "normative_24819"
       source_span:
         start:
-          offset: 18645
-          line: 242
+          offset: 24932
+          line: 348
           column: 1
         end:
-          offset: 19291
-          line: 242
+          offset: 25578
+          line: 348
           column: 647
     - pointer: "/allocation_rules/1"
       rule_id: "retain_rework_in_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_18532"
+      unit_id: "normative_24819"
       source_span:
         start:
-          offset: 19292
-          line: 243
+          offset: 25579
+          line: 349
           column: 1
         end:
-          offset: 19826
-          line: 243
+          offset: 26113
+          line: 349
           column: 535
     - pointer: "/allocation_rules/2"
       rule_id: "keep_first_transfer_and_service_distinct"
       identity_kind: "explicit"
-      unit_id: "normative_18532"
+      unit_id: "normative_24819"
       source_span:
         start:
-          offset: 19827
-          line: 244
+          offset: 26114
+          line: 350
           column: 1
         end:
-          offset: 20354
-          line: 244
+          offset: 26641
+          line: 350
           column: 528
     - pointer: "/validation_rules/0"
       rule_id: "validate_qualified_geometry"
       identity_kind: "explicit"
-      unit_id: "normative_30659"
+      unit_id: "normative_38552"
       source_span:
         start:
-          offset: 30754
-          line: 282
+          offset: 38647
+          line: 390
           column: 1
         end:
-          offset: 31151
-          line: 282
+          offset: 39044
+          line: 390
           column: 398
     - pointer: "/validation_rules/1"
       rule_id: "validate_matched_measurement"
       identity_kind: "explicit"
-      unit_id: "normative_30659"
+      unit_id: "normative_38552"
       source_span:
         start:
-          offset: 31152
-          line: 283
+          offset: 39045
+          line: 391
           column: 1
         end:
-          offset: 31541
-          line: 283
+          offset: 39434
+          line: 391
           column: 390
     - pointer: "/validation_rules/2"
       rule_id: "validate_claim_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_30659"
+      unit_id: "normative_38552"
       source_span:
         start:
-          offset: 31542
-          line: 284
+          offset: 39435
+          line: 392
           column: 1
         end:
-          offset: 32096
-          line: 284
+          offset: 39989
+          line: 392
           column: 555
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -777,27 +960,27 @@ normative_context:
           column: 206
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18532"
+      unit_id: "normative_24819"
       source_span:
         start:
-          offset: 18532
-          line: 238
+          offset: 24819
+          line: 344
           column: 1
         end:
-          offset: 18572
-          line: 238
+          offset: 24859
+          line: 344
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30659"
+      unit_id: "normative_38552"
       source_span:
         start:
-          offset: 30659
-          line: 278
+          offset: 38552
+          line: 386
           column: 1
         end:
-          offset: 30681
-          line: 278
+          offset: 38574
+          line: 386
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -806,5 +989,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0173fb2152f102cc74107a856dc8976a484cc34f84e5671afe5f74c6334a1913"
-  generated_content_sha256: "sha256:f8a7799ea53608d7d2f60a615d44050464c692b7f85b735b78b7300f69fba8f2"
+    sha256: "sha256:20171024f25df5868a031f0787b610d3b2ae503570f630b236cc1846c99e4513"
+  generated_content_sha256: "sha256:da9a6dd1fb0eac2e869cdbaa93605a02e2304cc572afa7c4e068339a1b06b519"
