@@ -55,7 +55,7 @@ boundary_abstraction:
   starting_condition_role: "foreground_boundary"
   product_classification_scope: "Narrower CPC 3.0 agrochemical manufacturing service on customer-owned inputs, limited to one complete conventional nonbiological lawn herbicide."
   recursive_input_rule: "Retain internal or cross-period movement in the custody ledger, carry previously assigned burdens once and record newly incurred burdens where they occur. Separately supplied products keep their own upstream records."
-  upstream_dataset_requirement: "Customer-owned upstream inputs, including the attributable shares that later leave as waste or release, stay in the customer product system and are linked once by the modeled cohort’s material-use records. Link the matched conversion service once. The service accounts for attributed converter-provided inputs, conversion activity and environmental management within its boundary. An external treatment link belongs to the model that covers that treatment event."
+  upstream_dataset_requirement: "Customer-owned upstream inputs stay in the customer product system. Use the material ledger to link each cohort-attributable net issue and evidenced pre-issue handling or stock loss once, including the attributable material that later leaves as waste or release. Link the matched conversion service once. The service accounts for attributed converter-provided inputs, conversion activity and environmental management within its boundary. An external treatment link belongs to the model that covers that treatment event."
   disclosure: "Retain order and charge, title and custody records, historical market evidence, acceptance and mass basis, the service and after-gate stock accounts, allocation evidence, measured environmental destinations and documented gaps."
 reference_flow_definition:
   reference_amount: "1"
@@ -169,9 +169,9 @@ process_inventory:
           name: "Isopropyl alcohol"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Apply only to externally sourced isopropyl alcohol (2-propanol) owned by the converter, issued to cleaning for this cohort and identified by the supplier specification and issue ledger. Record the purchased material grade and as-issued mass. Keep a premixed cleaner with a different documented specification as a distinct identity. A recovered rinsate issued internally is a stock movement."
+          description: "Apply only to externally sourced isopropyl alcohol (2-propanol) owned by the converter and documented for this cohort’s cleaning by the supplier specification and stock and issue ledger. Record the purchased material grade and as-issued mass. Keep a premixed cleaner with a different documented specification as a distinct identity. A recovered rinsate issued internally is a stock movement."
           amount:
-            expression: "Converter-owned fresh isopropyl alcohol issued to cleaning for the cohort divided by Q"
+            expression: "Cohort-attributable net issues of fresh converter-owned isopropyl alcohol plus its documented attributable pre-issue stock and handling losses, divided by Q"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -187,9 +187,9 @@ process_inventory:
           name: "Kaolin"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Apply only where the converter purchases kaolin and the actual order records identify that grade as a fresh dry cleaning carrier used inside the service boundary. Verify grade and as-issued mass against the supplier and issue records. Track any contaminated carrier that is retained, reused or discarded by its own linked lot and destination."
+          description: "Apply only where the converter purchases kaolin and the actual order records identify that grade as a fresh dry cleaning carrier for activities inside the service boundary. Verify grade and as-issued mass against the supplier and issue records. Track any contaminated carrier that is retained, reused or discarded by its own linked lot and destination."
           amount:
-            expression: "Converter-owned fresh kaolin issued to cleaning for the cohort divided by Q"
+            expression: "Cohort-attributable net issues of fresh converter-owned kaolin plus its documented attributable pre-issue stock and handling losses, divided by Q"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -205,9 +205,9 @@ process_inventory:
           name: "High-density polyethylene bottle body"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Apply only to converter-owned HDPE bottle bodies issued for packing within the eligible conversion order before first acceptance. Verify the part and resin grade, including any documented surface treatment, against purchasing and packing records. Use body-only mass and account for closures, labels and other components separately. Distinguish applied bodies from scrapped bodies and return unused bodies to stock."
+          description: "Apply only to converter-owned HDPE bottle bodies for packing within the eligible conversion order before first acceptance. Verify the part and resin grade, including any documented surface treatment, against purchasing and packing records. Use body-only mass and account for closures, labels and other components separately. Distinguish applied bodies from scrapped bodies and return unused bodies to stock."
           amount:
-            expression: "Net converter-owned HDPE bottle body mass issued and attributable to the cohort, including attributable scrap, divided by Q"
+            expression: "Cohort-attributable net issues of converter-owned HDPE bottle body mass plus documented attributable pre-issue stock and handling losses, divided by Q"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -478,12 +478,12 @@ dataset_production:
       flow_role: "Per-material custody and use"
       record_type: "Material master, supplier record and dated lot ledger"
       raw_fields: "Site, order and cohort keys, exact material identifier and specification, physical state, owner, supplier lot and internal lot, event key, date, source and destination accounts, quantity and original unit, tare or conversion basis, related receipt, issue, return, rework, transfer, treatment or loss record, parent and child lot keys"
-      collection_method: "Measure external receipts and returns, stock issues to production or cleaning, returns to stock, opening and closing stock and each physical disposition. Link production issues to resulting batches, retained rework, rinsate or identified dispositions by event and lot lineage. Verify matched legs on splits, merges and cross-period handovers."
+      collection_method: "Measure external receipts, unused external returns, gross issues to production or cleaning, paired unconsumed returns to stock, opening and closing stock, and physical dispositions. Identify observed pre-issue stock and handling losses by event, origin lot, attributable share and fate. Link production issues to resulting batches, retained rework, rinsate or identified dispositions by event and lot lineage. Verify matched legs on splits, merges and cross-period handovers."
       unit: "kg with original unit retained"
       frequency: "Each event and dated inventory close"
       temporal_coverage: "From opening or receipt through closing stock or disposition, including carryover"
       site_scope: "Factory custody and service accounts with matching external counterpart records"
-      aggregation_rule: "Reconcile each stable material, lot, owner and account on compatible units. Subtract unconsumed returns from issued quantity as supported by the ledger. Trace remaining issued mass into production and documented fates before cohort attribution."
+      aggregation_rule: "Use gross issues and paired unconsumed returns as separate movements in each stock account. For the burden calculation, subtract the matched unconsumed returns from the gross issues and trace the remaining mass to the receiving production lot or documented fate before attribution."
       quality_evidence: "Supplier or controlled material identity, signed receipt or return, scale or meter record, lot genealogy and physical stock close"
     - protocol_id: cp_cleaning_stream
       process_id: "lawn_herbicide_toll_order"
@@ -502,12 +502,12 @@ dataset_production:
       flow_role: "Converter-owned consumables and additional utilities"
       record_type: "Supplier specifications, purchase and issue ledger, package and metering records"
       raw_fields: "Supplier and source boundary, material specification or utility property, actual order and event, quantity, unit, grade or delivery state, converter ownership and use or return, packaging component and net weight, allocation evidence"
-      collection_method: "Identify fresh external supply against issue and return, packing or delivery records. Verify unit and attributable inventory movement or delivered energy. Trace packaging issued before acceptance and its attributable scrap, including closure and body records. Reconcile with invoice and intake totals."
+      collection_method: "Identify fresh external supply against issue and return, packing or delivery records. Verify unit and attributable inventory movement or delivered energy. Trace packaging issued before acceptance, including closure and body records. Identify each pre-issue loss and actual fate and separate it from scrap arising after issue. Reconcile with invoice and intake totals."
       unit: "kg or MJ as appropriate"
       frequency: "Each issue or metering interval and stock close"
       temporal_coverage: "Eligible cohort and later attributable activities inside boundary"
       site_scope: "Converter intake, packing and utility delivery boundaries"
-      aggregation_rule: "Normalize attributable net material issues and external utility energy per 1 kg reference flow. Book each external supply and internal movement separately."
+      aggregation_rule: "For each mass-based consumable, add documented cohort-attributable pre-issue stock and handling losses to attributable net issues, then normalize per 1 kg reference flow. Net issues already cover any attributable post-issue losses. Record the fate separately and maintain distinct accounts for external supply and internal movements. Normalize external utility energy on its own basis."
       quality_evidence: "Supplier specification, invoice or meter, stock reconciliation, package records and unit conversion evidence"
   calculation_rules:
     - id: calc_first_acceptance
@@ -532,7 +532,7 @@ dataset_production:
         - eu-env-footprint-2021
     - id: calc_material_stock
       applies_to: "Per-material custody and rinsate ledgers"
-      rule: "For each unchanged material identity, lot and account, opening stock plus receipts and transfers in equals closing stock plus issues, unused returns to customers, transfers out and documented stock losses. Use paired source and destination legs for internal movements. For issued material incorporated or transformed in production, link each issued lot to resulting lots or documented residual streams and close the overall physical balance on compatible as-is mass, without treating the original material and derived stock as two external inputs. Where constituent quantities are separately reported, require a compatible assay or specification and avoid adding constituent mass to the same whole-stream mass. Reconcile documented carryover and report any remaining stock or mass difference with its uncertainty."
+      rule: "For each unchanged material identity, lot and stock account, opening stock plus external receipts, paired unconsumed returns to that stock and other transfers in equals closing stock plus gross issues, unused returns sent from that stock to customers, other transfers out and documented pre-issue stock losses. Classify each movement once on each side of the account. Pair internal source and destination legs and document the actual loss fate separately from the stock movement. For issued material incorporated or transformed in production, link each issued lot to resulting lots or documented residual streams and close the overall physical balance on compatible as-is mass, without treating the original material and derived stock as two external inputs. Where constituent quantities are separately reported, require a compatible assay or specification and avoid adding constituent mass to the same whole-stream mass. Reconcile documented carryover and report any remaining stock or mass difference with its uncertainty."
       inputs:
         - cp_material_stock
         - cp_cleaning_stream
@@ -544,7 +544,7 @@ dataset_production:
         - eu-env-footprint-2021
     - id: calc_burden_join
       applies_to: "Customer product model and converter service model"
-      rule: "Use the same order and acceptance cohort to identify the service link. Give each supplier-lot consumption share and each metered or documented service activity or treatment share a unique event-and-share key. Retain the link from each share to the originating record. A customer material share links to product-system upstream data once. A converter supply, process activity, release or in-boundary treatment share links to the service once. Identify any treatment outside that boundary by its actual destination and link its burden once in the model that includes it. Match shares back to source-event totals, including documented retained and returned amounts where applicable. Reject duplicate ownership of a burden or overlapping shares of the same recorded event."
+      rule: "Use the same order and acceptance cohort to identify the service link. Give each supplier-lot consumption share and each metered or documented service activity or treatment share a unique event-and-share key. Retain the link from each share to the originating record. For each material, use the cohort-attributable share of net issues (gross issues less their matched unconsumed returns), then add separately documented cohort-attributable pre-issue stock and handling losses. The net issued share includes its post-issue losses. Link the customer-owned share to product-system upstream data once and the converter-owned share to the service once. Exclude other orders’ losses, unassigned losses and unprocessed closing stock from the accepted cohort numerator. Keep loss quantity and actual fate linked by event, with any attributable process activity, release or in-boundary treatment booked once in the service. Identify any treatment outside that boundary by its actual destination and link its burden once in the model that includes it. Match shares back to source-event totals, including documented retained and returned amounts where applicable. Reject duplicate ownership of a burden or overlapping shares of the same recorded event."
       inputs:
         - cp_order_custody
         - cp_material_stock
@@ -615,7 +615,7 @@ validation_rules:
       - eu-env-footprint-2021
   - rule_id: v_material_and_burden_joins
     applies_to: "Per-material balances and product/service link"
-    rule: "Reject stock lines lacking concrete identity or a compatible unit basis. Test required opening and closing stock, receipt, issue and return records, paired rework and rinsate movements, and documented loss or disposition. Find duplicate upstream, supply, treatment and service links by event and share. Flag unexplained differences and missing identities. Withhold a comparable result for material unresolved evidence."
+    rule: "Reject stock lines lacking concrete identity or a compatible unit basis. Test opening and closing stock and verify gross issues and matched unconsumed returns as separate stock movements. Verify paired rework and rinsate movements and documented pre-issue loss and fate by order, including that post-issue loss is already part of net issues and unprocessed closing stock is excluded from the accepted numerator. Find duplicate upstream, supply, treatment and service links by event and share. Flag unexplained differences and missing identities. Withhold a comparable result for material unresolved evidence."
     source_ids:
       - scotts-formulation-agreement
       - epa-pfpr-p2-1998
@@ -674,7 +674,7 @@ data_sources:
     used_for: "Sections on container type and EPA investigation corroborate HDPE as a pesticide container material and document distinctions in surface treatment. Actual container grade and applicability come from the site's order and supplier records."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b4c1ce9c9f980a272f86e34506ecb280027c5d59dc4a715790943778953df965"
+  source_sha256: "sha256:8802311c6196ebb22c6c5644669d280327bea5460a5aca9453cdbec22f68e6af"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7397"
@@ -685,10 +685,10 @@ normative_context:
           line: 61
           column: 1
         end:
-          offset: 11851
+          offset: 11908
           line: 82
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned physical inputs enter recorded factory custody for a separately charged, legally eligible order for the declared finished article. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower CPC 3.0 agrochemical manufacturing service on customer-owned inputs, limited to one complete conventional nonbiological lawn herbicide. |\n| recursive_input_rule | Retain internal or cross-period movement in the custody ledger, carry previously assigned burdens once and record newly incurred burdens where they occur. Separately supplied products keep their own upstream records. |\n| upstream_dataset_requirement | Customer-owned upstream inputs, including the attributable shares that later leave as waste or release, stay in the customer product system and are linked once by the modeled cohort’s material-use records. Link the matched conversion service once. The service accounts for attributed converter-provided inputs, conversion activity and environmental management within its boundary. An external treatment link belongs to the model that covers that treatment event. |\n| disclosure | Retain order and charge, title and custody records, historical market evidence, acceptance and mass basis, the service and after-gate stock accounts, allocation evidence, measured environmental destinations and documented gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_order_and_title | lawn_herbicide_toll_order | Include only same-order physical conversion with separate compensation, continual customer title and historical lawful market evidence for the complete declared article. Retain matched intake and custody records and proof of first acceptance. Exclude merchant sales and title exceptions. | unsd-cpc3-2025; scotts-formulation-agreement; grotech-agrochemical-toll; echa-toll-manufacturer |\n| b_gate_and_packaging | lawn_herbicide_toll_order; accepted_article_return | End conversion accounting at the first authorized factory acceptance of the complete article by measured net wet mass. If the accepted portion stays onsite, document its transfer to the separate after-gate custody account with the same portion key and mass on both sides. Keep physical movement separately evidenced. Keep packaging tare and separately incurred packaging burdens distinct. Separate packing-only contracts and post-gate activities. Withhold a conversion-only result where bundled burdens cannot be resolved. | unsd-cpc3-2025; scotts-formulation-agreement; eu-env-footprint-2021 |\n| b_environmental_fate | lawn_herbicide_toll_order | Include attributable utilities and onsite environmental management for the cohort. Link later records to the event that incurred the burden. Distinguish internal retention, customer returns, offsite waste or wastewater transfers and documented releases to the environment. Retain each observed destination, its reported basis and uncertainty. A ledger difference remains unresolved until supported by destination evidence. | eu-env-footprint-2021 |\n| b_material_custody | Customer-supplied material lots and internal stock | Keep material-specific receipt, stock issue, production-use, return and close records for the same order. Trace unused returns, work in progress, material split or merged into new lots, rejected stock, rework, captured spills and retained rinsate to their originating lots and receiving accounts. Track custody changes separately from legal title. Use one event key for paired legs. The product system uses the ledger to link upstream customer materials without adding the upstream links to the toll service. | scotts-formulation-agreement; epa-pfpr-p2-1998; eu-env-footprint-2021 |\n| b_rinsate_route | Aqueous rinsate and base-solvent rinsate | Use the actual source equipment, carrier identity, dated container or tank and originating order to separate aqueous streams, each named base-solvent stream and any documented mixed stream with its own waste profile. Track rinsate retained for permitted, documented reuse as stock, with a reissue link to the receiving lot and order. Keep customer return, onsite treatment, transfer to an external treatment receiver and direct release distinct. Use the applicable historical site and market evidence to verify disposition. | epa-pfpr-p2-1998; eu-env-footprint-2021 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned physical inputs enter recorded factory custody for a separately charged, legally eligible order for the declared finished article. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Narrower CPC 3.0 agrochemical manufacturing service on customer-owned inputs, limited to one complete conventional nonbiological lawn herbicide. |\n| recursive_input_rule | Retain internal or cross-period movement in the custody ledger, carry previously assigned burdens once and record newly incurred burdens where they occur. Separately supplied products keep their own upstream records. |\n| upstream_dataset_requirement | Customer-owned upstream inputs stay in the customer product system. Use the material ledger to link each cohort-attributable net issue and evidenced pre-issue handling or stock loss once, including the attributable material that later leaves as waste or release. Link the matched conversion service once. The service accounts for attributed converter-provided inputs, conversion activity and environmental management within its boundary. An external treatment link belongs to the model that covers that treatment event. |\n| disclosure | Retain order and charge, title and custody records, historical market evidence, acceptance and mass basis, the service and after-gate stock accounts, allocation evidence, measured environmental destinations and documented gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_order_and_title | lawn_herbicide_toll_order | Include only same-order physical conversion with separate compensation, continual customer title and historical lawful market evidence for the complete declared article. Retain matched intake and custody records and proof of first acceptance. Exclude merchant sales and title exceptions. | unsd-cpc3-2025; scotts-formulation-agreement; grotech-agrochemical-toll; echa-toll-manufacturer |\n| b_gate_and_packaging | lawn_herbicide_toll_order; accepted_article_return | End conversion accounting at the first authorized factory acceptance of the complete article by measured net wet mass. If the accepted portion stays onsite, document its transfer to the separate after-gate custody account with the same portion key and mass on both sides. Keep physical movement separately evidenced. Keep packaging tare and separately incurred packaging burdens distinct. Separate packing-only contracts and post-gate activities. Withhold a conversion-only result where bundled burdens cannot be resolved. | unsd-cpc3-2025; scotts-formulation-agreement; eu-env-footprint-2021 |\n| b_environmental_fate | lawn_herbicide_toll_order | Include attributable utilities and onsite environmental management for the cohort. Link later records to the event that incurred the burden. Distinguish internal retention, customer returns, offsite waste or wastewater transfers and documented releases to the environment. Retain each observed destination, its reported basis and uncertainty. A ledger difference remains unresolved until supported by destination evidence. | eu-env-footprint-2021 |\n| b_material_custody | Customer-supplied material lots and internal stock | Keep material-specific receipt, stock issue, production-use, return and close records for the same order. Trace unused returns, work in progress, material split or merged into new lots, rejected stock, rework, captured spills and retained rinsate to their originating lots and receiving accounts. Track custody changes separately from legal title. Use one event key for paired legs. The product system uses the ledger to link upstream customer materials without adding the upstream links to the toll service. | scotts-formulation-agreement; epa-pfpr-p2-1998; eu-env-footprint-2021 |\n| b_rinsate_route | Aqueous rinsate and base-solvent rinsate | Use the actual source equipment, carrier identity, dated container or tank and originating order to separate aqueous streams, each named base-solvent stream and any documented mixed stream with its own waste profile. Track rinsate retained for permitted, documented reuse as stock, with a reissue link to the receiving lot and order. Keep customer return, onsite treatment, transfer to an external treatment receiver and direct release distinct. Use the applicable historical site and market evidence to verify disposition. | epa-pfpr-p2-1998; eu-env-footprint-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -725,15 +725,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26891"
+    - unit_id: "normative_27119"
       family: "allocation"
       span:
         start:
-          offset: 26891
+          offset: 27119
           line: 306
           column: 1
         end:
-          offset: 28475
+          offset: 28703
           line: 314
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_shared_site_loads | Site utilities and environmental management | Assign directly observed loads to their responsible order. For a shared load, subdivide by recorded meter or custody boundary first. Allocate the remaining common burden by a substantiated causal measure, reconcile all shares including idle or ineligible users to the recorded total and disclose uncertainty. Withhold a comparable result when a significant common burden lacks attribution evidence. | eu-env-footprint-2021 |\n| a_stock_and_rework | Held portions, rework and unsuccessful orders | Retain stock and its burdens with the originating or receiving order as documented. Internal movements cancel in the external balance. Count each incurred burden once and each first accepted portion once. Keep unsuccessful order burdens with their documented cause. A cohort with zero accepted mass has no per-kg result. | eu-env-footprint-2021 |\n| a_service_and_article | Conversion service, physical article and residuals | Assign order-attributable conversion burdens to the service. Keep the accepted article and other returns as physical custody transfers, with no second allocation to the same output or credit for transferring existing customer stock. Document separate beneficial outputs if present and resolve their boundary before comparing datasets. Enter waste treatment by actual destination and count its burden once. | unsd-cpc3-2025; scotts-formulation-agreement; eu-env-footprint-2021 |\n\n"
@@ -753,11 +753,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26891
+              offset: 27119
               line: 306
               column: 1
             end:
-              offset: 26931
+              offset: 27159
               line: 306
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -773,18 +773,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43736"
+    - unit_id: "normative_45114"
       family: "validation"
       span:
         start:
-          offset: 43736
+          offset: 45114
           line: 349
           column: 1
         end:
-          offset: 46885
+          offset: 48453
           line: 360
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_order_eligibility | Order, fee and title | Require matched proof of distinct paid conversion, continual customer ownership and a complete lawfully marketed nonbiological finished article in the historical order. Reject merchant sale, title exceptions, packing-only records and ineligible article classes or services. | unsd-cpc3-2025; unsd-isic4-agrochemical; scotts-formulation-agreement; grotech-agrochemical-toll |\n| v_measured_reference | lawn_herbicide_toll_service; accepted_article_return | Require exactly one reference service of 1 kg, based on first authorized unique portions with observed net wet mass. Flag gross or packaged weights, duplicate acceptances, absent authorization and incomplete cohort matching. Withhold normalization for a nonpositive denominator. | scotts-formulation-agreement; eu-env-footprint-2021 |\n| v_boundary_reconcile | Custody, utilities, waste and direct release | Verify reconciliation of opening and closing stock, documented interperiod burdens and attributable shared loads. Check that each accepted portion entering the after-gate account has paired ledger entries and is absent from service closing stock. Require separate custody evidence for any physical movement. Keep external treatment, direct release and unresolved difference distinct. Prevent double counting of the service, physical custody and offsite treatment. | unsd-cpc3-2025; eu-env-footprint-2021 |\n| v_material_and_burden_joins | Per-material balances and product/service link | Reject stock lines lacking concrete identity or a compatible unit basis. Test required opening and closing stock, receipt, issue and return records, paired rework and rinsate movements, and documented loss or disposition. Find duplicate upstream, supply, treatment and service links by event and share. Flag unexplained differences and missing identities. Withhold a comparable result for material unresolved evidence. | scotts-formulation-agreement; epa-pfpr-p2-1998; eu-env-footprint-2021 |\n| v_stream_classification | Cleaning stocks, transfers and releases | Verify aqueous versus named organic carrier and identify each applicable route from actual stock and disposition records. Keep reissued material, external treatment and direct release separate. For any release, verify the reported substance, compartment and evidence. Apply each conditional inventory card only when its identity and boundary match the verified order records. | epa-pfpr-p2-1998; eu-env-footprint-2021 |\n| v_native_and_coverage | Exchange identities and published profile | Verify the documented electricity delivery voltage and loss boundary and the municipal tap water provider, location and delivery boundary before applying the two native utility bindings. Flag incompatible or missing native bindings, missing transfer or release evidence and incomplete observation coverage. Report the coverage separately from verified absence. Withhold a usable native foreground dataset claim until identities, amounts and required documentation are verified. | eu-env-footprint-2021 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_order_eligibility | Order, fee and title | Require matched proof of distinct paid conversion, continual customer ownership and a complete lawfully marketed nonbiological finished article in the historical order. Reject merchant sale, title exceptions, packing-only records and ineligible article classes or services. | unsd-cpc3-2025; unsd-isic4-agrochemical; scotts-formulation-agreement; grotech-agrochemical-toll |\n| v_measured_reference | lawn_herbicide_toll_service; accepted_article_return | Require exactly one reference service of 1 kg, based on first authorized unique portions with observed net wet mass. Flag gross or packaged weights, duplicate acceptances, absent authorization and incomplete cohort matching. Withhold normalization for a nonpositive denominator. | scotts-formulation-agreement; eu-env-footprint-2021 |\n| v_boundary_reconcile | Custody, utilities, waste and direct release | Verify reconciliation of opening and closing stock, documented interperiod burdens and attributable shared loads. Check that each accepted portion entering the after-gate account has paired ledger entries and is absent from service closing stock. Require separate custody evidence for any physical movement. Keep external treatment, direct release and unresolved difference distinct. Prevent double counting of the service, physical custody and offsite treatment. | unsd-cpc3-2025; eu-env-footprint-2021 |\n| v_material_and_burden_joins | Per-material balances and product/service link | Reject stock lines lacking concrete identity or a compatible unit basis. Test opening and closing stock and verify gross issues and matched unconsumed returns as separate stock movements. Verify paired rework and rinsate movements and documented pre-issue loss and fate by order, including that post-issue loss is already part of net issues and unprocessed closing stock is excluded from the accepted numerator. Find duplicate upstream, supply, treatment and service links by event and share. Flag unexplained differences and missing identities. Withhold a comparable result for material unresolved evidence. | scotts-formulation-agreement; epa-pfpr-p2-1998; eu-env-footprint-2021 |\n| v_stream_classification | Cleaning stocks, transfers and releases | Verify aqueous versus named organic carrier and identify each applicable route from actual stock and disposition records. Keep reissued material, external treatment and direct release separate. For any release, verify the reported substance, compartment and evidence. Apply each conditional inventory card only when its identity and boundary match the verified order records. | epa-pfpr-p2-1998; eu-env-footprint-2021 |\n| v_native_and_coverage | Exchange identities and published profile | Verify the documented electricity delivery voltage and loss boundary and the municipal tap water provider, location and delivery boundary before applying the two native utility bindings. Flag incompatible or missing native bindings, missing transfer or release evidence and incomplete observation coverage. Report the coverage separately from verified absence. Withhold a usable native foreground dataset claim until identities, amounts and required documentation are verified. | eu-env-footprint-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -801,11 +801,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43736
+              offset: 45114
               line: 349
               column: 1
             end:
-              offset: 43758
+              offset: 45136
               line: 349
               column: 23
           text: "## 9. Validation Rules"
@@ -828,11 +828,11 @@ normative_context:
       unit_id: "normative_7397"
       source_span:
         start:
-          offset: 8947
+          offset: 9004
           line: 76
           column: 1
         end:
-          offset: 9384
+          offset: 9441
           line: 76
           column: 438
     - pointer: "/system_boundary/rules/1"
@@ -841,11 +841,11 @@ normative_context:
       unit_id: "normative_7397"
       source_span:
         start:
-          offset: 9385
+          offset: 9442
           line: 77
           column: 1
         end:
-          offset: 10057
+          offset: 10114
           line: 77
           column: 673
     - pointer: "/system_boundary/rules/2"
@@ -854,11 +854,11 @@ normative_context:
       unit_id: "normative_7397"
       source_span:
         start:
-          offset: 10058
+          offset: 10115
           line: 78
           column: 1
         end:
-          offset: 10559
+          offset: 10616
           line: 78
           column: 502
     - pointer: "/system_boundary/rules/3"
@@ -867,11 +867,11 @@ normative_context:
       unit_id: "normative_7397"
       source_span:
         start:
-          offset: 10560
+          offset: 10617
           line: 79
           column: 1
         end:
-          offset: 11218
+          offset: 11275
           line: 79
           column: 659
     - pointer: "/system_boundary/rules/4"
@@ -880,128 +880,128 @@ normative_context:
       unit_id: "normative_7397"
       source_span:
         start:
-          offset: 11219
+          offset: 11276
           line: 80
           column: 1
         end:
-          offset: 11849
+          offset: 11906
           line: 80
           column: 631
     - pointer: "/allocation_rules/0"
       rule_id: "a_shared_site_loads"
       identity_kind: "explicit"
-      unit_id: "normative_26891"
+      unit_id: "normative_27119"
       source_span:
         start:
-          offset: 27004
+          offset: 27232
           line: 310
           column: 1
         end:
-          offset: 27498
+          offset: 27726
           line: 310
           column: 495
     - pointer: "/allocation_rules/1"
       rule_id: "a_stock_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_26891"
+      unit_id: "normative_27119"
       source_span:
         start:
-          offset: 27499
+          offset: 27727
           line: 311
           column: 1
         end:
-          offset: 27916
+          offset: 28144
           line: 311
           column: 418
     - pointer: "/allocation_rules/2"
       rule_id: "a_service_and_article"
       identity_kind: "explicit"
-      unit_id: "normative_26891"
+      unit_id: "normative_27119"
       source_span:
         start:
-          offset: 27917
+          offset: 28145
           line: 312
           column: 1
         end:
-          offset: 28473
+          offset: 28701
           line: 312
           column: 557
     - pointer: "/validation_rules/0"
       rule_id: "v_order_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_43736"
+      unit_id: "normative_45114"
       source_span:
         start:
-          offset: 43831
+          offset: 45209
           line: 353
           column: 1
         end:
-          offset: 44252
+          offset: 45630
           line: 353
           column: 422
     - pointer: "/validation_rules/1"
       rule_id: "v_measured_reference"
       identity_kind: "explicit"
-      unit_id: "normative_43736"
+      unit_id: "normative_45114"
       source_span:
         start:
-          offset: 44253
+          offset: 45631
           line: 354
           column: 1
         end:
-          offset: 44667
+          offset: 46045
           line: 354
           column: 415
     - pointer: "/validation_rules/2"
       rule_id: "v_boundary_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_43736"
+      unit_id: "normative_45114"
       source_span:
         start:
-          offset: 44668
+          offset: 46046
           line: 355
           column: 1
         end:
-          offset: 45245
+          offset: 46623
           line: 355
           column: 578
     - pointer: "/validation_rules/3"
       rule_id: "v_material_and_burden_joins"
       identity_kind: "explicit"
-      unit_id: "normative_43736"
+      unit_id: "normative_45114"
       source_span:
         start:
-          offset: 45246
+          offset: 46624
           line: 356
           column: 1
         end:
-          offset: 45819
+          offset: 47387
           line: 356
-          column: 574
+          column: 764
     - pointer: "/validation_rules/4"
       rule_id: "v_stream_classification"
       identity_kind: "explicit"
-      unit_id: "normative_43736"
+      unit_id: "normative_45114"
       source_span:
         start:
-          offset: 45820
+          offset: 47388
           line: 357
           column: 1
         end:
-          offset: 46309
+          offset: 47877
           line: 357
           column: 490
     - pointer: "/validation_rules/5"
       rule_id: "v_native_and_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_43736"
+      unit_id: "normative_45114"
       source_span:
         start:
-          offset: 46310
+          offset: 47878
           line: 358
           column: 1
         end:
-          offset: 46883
+          offset: 48451
           line: 358
           column: 574
   diagnostics:
@@ -1026,31 +1026,31 @@ normative_context:
           line: 65
           column: 1
         end:
-          offset: 8874
+          offset: 8931
           line: 72
           column: 245
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26891"
+      unit_id: "normative_27119"
       source_span:
         start:
-          offset: 26891
+          offset: 27119
           line: 306
           column: 1
         end:
-          offset: 26931
+          offset: 27159
           line: 306
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43736"
+      unit_id: "normative_45114"
       source_span:
         start:
-          offset: 43736
+          offset: 45114
           line: 349
           column: 1
         end:
-          offset: 43758
+          offset: 45136
           line: 349
           column: 23
 projection_metadata:
@@ -1060,5 +1060,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b4c1ce9c9f980a272f86e34506ecb280027c5d59dc4a715790943778953df965"
-  generated_content_sha256: "sha256:3a2f3837c922fc68f724aedb469efeaf76d47c5b136d53395c9c037baadba1d3"
+    sha256: "sha256:8802311c6196ebb22c6c5644669d280327bea5460a5aca9453cdbec22f68e6af"
+  generated_content_sha256: "sha256:d40440117518fb4fd8224830dd682c35d556636d304d4c8b9ba7813f5b1f4e9f"
