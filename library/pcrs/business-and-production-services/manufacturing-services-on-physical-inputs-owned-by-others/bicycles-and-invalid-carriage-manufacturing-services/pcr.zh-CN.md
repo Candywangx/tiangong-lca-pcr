@@ -76,6 +76,7 @@ Laneway Cyclery 与 LABikeWrench 分别提供使用客户自有车架和零件�
 | b_intake_title | bicycle_assembly | 将签署的合同或等效工单及产权凭据关联收到的部件编号和单列工费。纳入从登记入场开始的活动，包括为装配而执行的核验、暂存及拆包。入场时已装成整车，或工坊拥有主要零件或产出整车时，均不符合条件。 | unsd-cpc3-2025, laneway-builds, labikewrench-builds |
 | b_first_release | bicycle_assembly_service | 纳入对所供零件的工坊装配、可归属的公用工程和耗材、已记录的检查及放行前必要纠正。责任技师应按约定版本记录符合情况并关闭所有暂缓事项。首次完整获批产出须同时有时间戳、车主或获授权接收人的验收记录，以及工坊现场移交或可取车的凭据。有条件交付但尚无合格验收的工单保持暂停。后续使用、免费复调以及另行委托的人体适配、运输、维修或配送均在边界之外。 | labikewrench-builds, bikeclinique-builds, surrey-builds |
 | b_waste_custody | bicycle_assembly | 分开记录完整自行车、未用或不合格的客户零件、可重复使用的包装及残余物。记录移出、存放、退还、回收或处置至首次核实去向。可归属的处理操作和已分配的废物处理只计一次。仍在存放或去向无据的项目保持未结状态。根据相关现场证据，分别编制公用工程、自购用品、废水及基本流清单。 | unsd-cpc3-2025, ghg-protocol-product-2011 |
+| b_assembly_fluids | bicycle_assembly | 纳入验收合格的客供部件新车工单内有独立记录的首次液压系统加注或排气和实际无内胎配置作业。区分机械制动、进场时已加注的组件及使用内胎的车轮。根据工单描述每种实际配置和单独领用液料。排除后续维护和更换。 | labikewrench-builds, shimano-brake-oil, sram-hydraulic-brake-fluids, schwalbe-tubeless-latex |
 
 ## 6. 过程清单结构
 
@@ -331,6 +332,66 @@ Laneway Cyclery 与 LABikeWrench 分别提供使用客户自有车架和零件�
 - 证据类型：方法公式（`method_formula`）
 - 来源：ghg-protocol-product-2011
 
+###### 矿物油型自行车液压制动液（`brake_fluid_mineral_in`）
+
+仅用于实际新车制动系统在有记录的首次加注、排气或可归属的放行前纠正中单独领用矿物油型的情形。以工单核实所供产品和制动型号。进场制动组件内原有的制动液保留在组件交接质量内。
+
+- 选定流：矿物油型自行车液压制动液
+- 流属性/单位：质量 / kg
+- 数量规则：经库存调节、可归属验收批组的供应产品质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_assembly_fluids`
+- 来源：`shimano-brake-oil`；`labikewrench-builds`
+
+###### DOT 4 自行车液压制动液（`brake_fluid_dot4_in`）
+
+仅用于实际新车制动系统在有记录的首次加注、排气或可归属的放行前纠正中单独领用DOT 4 制动液的情形。以工单核实所供产品和制动型号。进场制动组件内原有的制动液保留在组件交接质量内。
+
+- 选定流：DOT 4 自行车液压制动液
+- 流属性/单位：质量 / kg
+- 数量规则：经库存调节、可归属验收批组的供应产品质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_assembly_fluids`
+- 来源：`sram-hydraulic-brake-fluids`；`labikewrench-builds`
+
+###### DOT 5.1 自行车液压制动液（`brake_fluid_dot51_in`）
+
+仅用于实际新车制动系统在有记录的首次加注、排气或可归属的放行前纠正中单独领用DOT 5.1 制动液的情形。以工单核实所供产品和制动型号。进场制动组件内原有的制动液保留在组件交接质量内。
+
+- 选定流：DOT 5.1 自行车液压制动液
+- 流属性/单位：质量 / kg
+- 数量规则：经库存调节、可归属验收批组的供应产品质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_assembly_fluids`
+- 来源：`sram-hydraulic-brake-fluids`；`labikewrench-builds`
+
+###### 天然乳胶型自行车无内胎轮胎密封液（`tubeless_natural_latex_sealant_in`）
+
+仅当合格工单实际对新轮胎进行无内胎安装且已核实产品为天然乳胶型时，记录实际领用的密封液。包括有单独证据且可归属的初装及返工。其他配方逐一识别，进场车轮内已有的密封液另作区分。
+
+- 选定流：天然乳胶型自行车无内胎轮胎密封液
+- 流属性/单位：质量 / kg
+- 数量规则：经库存调节、可归属验收批组的供应密封液质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_assembly_fluids`
+- 来源：`schwalbe-tubeless-latex`；`labikewrench-builds`
+
 #### 输出
 
 ##### 产品流
@@ -407,6 +468,66 @@ Laneway Cyclery 与 LABikeWrench 分别提供使用客户自有车架和零件�
 - 证据类型：方法公式（`method_formula`）
 - 来源：ghg-protocol-product-2011
 
+###### 废矿物油型自行车液压制动液（`spent_brake_fluid_mineral`）
+
+仅用于首次装配、制动排气或有记录且可归属的返工中收集并单独管理的矿物油型。排出的进场预填液仍与进场组件平衡关联。记录实际移交及混入物。有证据的混合废物流只计一次，各组分另在台账内记录。
+
+- 选定流：废矿物油型自行车液压制动液
+- 流属性/单位：质量 / kg
+- 数量规则：为验收批组实际移交、经核实的单独收集废制动液质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_assembly_fluids`
+- 来源：`shimano-brake-oil`；`labikewrench-builds`
+
+###### 废DOT 4 自行车液压制动液（`spent_brake_fluid_dot4`）
+
+仅用于首次装配、制动排气或有记录且可归属的返工中收集并单独管理的DOT 4 制动液。排出的进场预填液仍与进场组件平衡关联。记录实际移交及混入物。有证据的混合废物流只计一次，各组分另在台账内记录。
+
+- 选定流：废DOT 4 自行车液压制动液
+- 流属性/单位：质量 / kg
+- 数量规则：为验收批组实际移交、经核实的单独收集废制动液质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_assembly_fluids`
+- 来源：`sram-hydraulic-brake-fluids`；`labikewrench-builds`
+
+###### 废DOT 5.1 自行车液压制动液（`spent_brake_fluid_dot51`）
+
+仅用于首次装配、制动排气或有记录且可归属的返工中收集并单独管理的DOT 5.1 制动液。排出的进场预填液仍与进场组件平衡关联。记录实际移交及混入物。有证据的混合废物流只计一次，各组分另在台账内记录。
+
+- 选定流：废DOT 5.1 自行车液压制动液
+- 流属性/单位：质量 / kg
+- 数量规则：为验收批组实际移交、经核实的单独收集废制动液质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_assembly_fluids`
+- 来源：`sram-hydraulic-brake-fluids`；`labikewrench-builds`
+
+###### 废天然乳胶型自行车无内胎轮胎密封液（`spent_tubeless_natural_latex_sealant`）
+
+仅用于初装或可归属返工中单独收集且实际作为废物移交的剩余或废天然乳胶型密封液。区分车轮内留存量、退回库存的可用液、液态废物和单独处置的沾污固体。
+
+- 选定流：废天然乳胶型自行车无内胎轮胎密封液
+- 流属性/单位：质量 / kg
+- 数量规则：为验收批组实际移交、经核实的单独收集废密封液质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_assembly_fluids`
+- 来源：`schwalbe-tubeless-latex`；`labikewrench-builds`
+
 ## 7. 分配与共产品处理
 
 | rule_id | applies_to | rule | source_ids |
@@ -426,6 +547,7 @@ Laneway Cyclery 与 LABikeWrench 分别提供使用客户自有车架和零件�
 | cp_electricity | bicycle_assembly | 直接及共用用电 | 电表及工位占用记录 | 场址和支路编号、电表起止读数、供电来源、时间戳和工单、运行或空闲状态、实测归属负荷及占用时间 | 使用工单或支路读数，以状态及时间实测剩余用电的因果负荷。分配前扣除可单独识别的子表量，并与总供电核对。 | kWh, h | 各作业与计量时段，包括准备与返工 | 匹配作业，包括之前可归属的时段 | 工坊及可识别的工坊供电支路 | 汇总批组中的工单实测用电和基于因果关系的份额。 | 时间同步的电表及工单记录、校准或核查、对账及不确定性 |
 | cp_consumables | bicycle_assembly | 工坊耗材和包装 | 供应、材料及库存台账 | 工单、供应商产品、库存与批号、领用与可用退库数量、净质量和皮重、期初期末库存、包装材料、所有权和废物事件 | 根据供应商记录核实实际材料。称量或核对可追溯的库存领用和可用退库。按测量结果分别记录实际残留和废弃量。 | kg | 每次领用、退库及库存结算 | 匹配作业及关联库存变化 | 工坊料库、工位和现场包装 | 按有据可查的材料汇总净消耗，每一项损失或结转数量只归属一次。 | 可追溯的产品和批次凭据、秤读数和库存记录、已核对的材料和残余物量 |
 | cp_residue | bicycle_assembly | 退还、拒收、废物、排放及去向 | 退还、废物移交及处理台账 | 标识与所有权、材料、净质量和皮重、容器存量、分类、产生和移出日期、接收方、去向、处理凭据及适用时实测物种和介质 | 将测量量与实际退还或接收证据关联。核查存量变化，区分重复使用、退还、受管废物和直接排放。 | item, kg | 各事件及批组关闭时，适用时包括有据可查的排放采样 | 同批组的产生、存放及移出后的下游记录 | 工位、现场废物收集点及首个有记录的接收方 | 按材料、所有人和实际去向汇总，核对产生与移出量。存放中的废物不记为已回收。 | 秤读数和皮重、废物或退还签收、接收及处理证据、已核对的保管或排放记录 |
+| cp_assembly_fluids | bicycle_assembly | 首次装配的制动液及无内胎密封液 | 配置和库存台账及废物去向记录 | 工单、车轮和制动组件标识、配置、产品批号和已核实配方、已知的进场组件预填液、皮重、领用量、可用退回、工作区和工具内滞留变化、安装留存量、收集残余、泄漏、沾污固体、实际接收方及证据 | 区分进场客供组件已含液料与车间或客户单独供应的液料，按产品和批号称量或核对可追溯的数量。体积记录采用与计量基准匹配的经核实密度。按实际去向记录回收、已收集残余、暂存和移交。具有证据的排放另按 cp_residue 记录配方和实际受纳介质。 | 按实际配制液料或废物计 kg | 每次范围内初装、返工、库存变化、泄漏或移交 | 匹配验收批组、结转与有记录的后续去向 | 范围内车间工位、库存和实际接收点 | 每参考流 | 工单、供应商配方记录、校准的库存及废物数量、接收证据与不确定性 |
 
 ### 计算规则
 
@@ -434,7 +556,8 @@ Laneway Cyclery 与 LABikeWrench 分别提供使用客户自有车架和零件�
 | accepted_jobs | bicycle_assembly_service | Q 为首次达到工坊验收要求且具有匹配工单、连续所有权及单列工费结清证明的自行车去重数量。放行后结清仅追溯确认原验收的资格，不改变门点日期。欠款单列。Q 为零时，报告各事件平衡和可归属或暂未归属的负担，无按参考流计算的结果。 | cp_custody, cp_release | Q，单位 item，以及实物移交台账 | unsd-cpc3-2025, laneway-builds, labikewrench-builds, bikeclinique-builds |
 | custody_balance | 实物投入及产出去向 | 将期初库存、在制品与外部收料之和，同实测成品移交、未用及拒收退还、废物、已证实的排放以及期末库存和在制品核对。纳入已记录的保留耗材，并单列包装。内部再领用和跨期移动分别只追踪一次。报告未解释差额和测量不确定性。 | cp_custody, cp_release, cp_consumables, cp_residue | 匹配的材料总量和未解释差额，单位 kg | unsd-cpc3-2025, ghg-protocol-product-2011 |
 | shared_electricity | grid_electricity_in | 在各计量时段，将直接计量与共用剩余用电乘以有依据的工单需求份额所得的结果相加。适用时使用各状态下的实测需求以及匹配的工位占用时间。核对份额与实测供电，单独保留无关及无法确定的份额。 | cp_electricity, cp_custody, cp_release | 批组用电量，单位 kWh，以及未解决份额 | ghg-protocol-product-2011 |
-| normalize_exchange | 所有非参考清单行 | 按选定场址、作业路径及验收批组，汇总各原子交换对账后的可归属数量 A_i。按实际分子单位计算一次 A_i / Q。已分配的因果失败作业与放行前返工只计一次。未完工工单结转至自身批组。 | accepted_jobs, custody_balance, shared_electricity, cp_consumables, cp_residue | 每项验收服务对应的各交换量 | unsd-cpc3-2025, ghg-protocol-product-2011 |
+| calc_assembly_fluid_fates | 分配方核算制动液及无内胎密封液 | 按各配方以工单期初可用库存加新领料，减去可用退回和工单期末可用库存，求单独供应的净用量。同一供应跨工单只计一次。将该净用量加已证实的进场预填液及结转用过液料，与随验收或单独退回组件移出的液料、实际移交的废物、期末残余物和在制库存，以及有证据的排放或其他去向进行核对。进场预填液仅计入组件侧，库存结转对账时不重复计入供应。混合废物移交只计一次。应用 normalize_exchange 一次前单列未核实路径和待解释差额。 | cp_assembly_fluids, cp_custody, cp_residue, cp_release | 按物料计的匹配供应、留存、暂存、移交及排放量，单位 kg | labikewrench-builds, shimano-brake-oil, sram-hydraulic-brake-fluids, schwalbe-tubeless-latex |
+| normalize_exchange | 所有非参考清单行 | 按选定场址、作业路径及验收批组，汇总各原子交换对账后的可归属数量 A_i。按实际分子单位计算一次 A_i / Q。已分配的因果失败作业与放行前返工只计一次。未完工工单结转至自身批组。 | accepted_jobs, custody_balance, shared_electricity, calc_assembly_fluid_fates, cp_consumables, cp_residue | 每项验收服务对应的各交换量 | unsd-cpc3-2025, ghg-protocol-product-2011 |
 
 ### 数据质量要求
 
@@ -478,3 +601,6 @@ Laneway Cyclery 与 LABikeWrench 分别提供使用客户自有车架和零件�
 | bikeclinique-builds | literature | [Bike Clinique 伦敦定制自行车装配](https://bikeclinique.com/pages/custom-bike-build-london) | 工坊披露的确认、兼容性评估、组装、检查和交接流程，区分客户供件和工坊采购选项。 |
 | surrey-builds | literature | [Surrey Bike Repair Co. 已完成的定制碳纤维山地自行车案例](https://www.surreybikerepair.co.uk/specialist-services/custom-bike-builds) | 采用电子变速的全新整车装配及工坊检查实例，用于识别实物作业和门点。公开实例未披露工单结清与所有权。 |
 | ghg-protocol-product-2011 | standard | [世界资源研究所和世界可持续发展工商理事会，产品生命周期核算与报告标准，第 7 至 10 章](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | 边界设定、代表性一手数据、过程细分、因果分配及不确定性，用于制定工坊服务清单。 |
+| shimano-brake-oil | handbook | [禧玛诺，经销商手册 DM-GN0001-27，第 78–79 页及第 115 页液压碟刹](https://si.shimano.com/en/pdfs/dm/GN0001/DM-GN0001.pdf#page=78) | 说明指定的矿物油型制动液、排气及单独排出的液体。适用于具体设备，不移用油量或后续维护作业。 |
+| sram-hydraulic-brake-fluids | handbook | [SRAM，《公路液压碟刹油管缩短与排气手册》，安全说明与液压制动液](https://docs.sram.com/en-US/publications/2wamQedjkGP8QebD5HQiiC) | 区分使用 DOT 4、DOT 5.1 与矿物油型制动液的系统及其排气作业。按实际型号和批次核实相容性及供货组成。 |
+| schwalbe-tubeless-latex | handbook | [世文，无内胎技术常见问题，密封液与密封不良原因章节](https://www.schwalbe.com/en/technology-faq/tubeless/) | 说明无内胎密封液的一种天然乳胶型配方，并区分合成乳胶型产品。不能证明建模工单采用该配置、用量或废物量。 |
