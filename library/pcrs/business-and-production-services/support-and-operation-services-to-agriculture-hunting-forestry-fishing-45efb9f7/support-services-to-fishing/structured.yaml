@@ -164,6 +164,26 @@ process_inventory:
               kind: "source_rule"
               source_ids: []
             ranges: []
+        - row_id: station_sodium_hypochlorite_solution
+          role: "Sodium hypochlorite solution for station sanitation"
+          name: "Sodium hypochlorite solution for station sanitation"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only the documented actual grade and concentration of solution issued for cleaning or sanitation of the included job's equipment and surfaces. Verify supplier identity and supplied solution basis. Exclude unused stock, unrelated areas and supplier burdens already covered. Record any other confirmed formulation by its actual identity and evidence."
+          amount:
+            expression: "Attributed supplied solution kg divided by positive accepted net fish kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_sanitation
+              source_ids:
+                - codex-fish-cleaning-cxc52
+                - fao-fish-sodium-hypochlorite
+            ranges: []
       waste:
         []
       elementary:
@@ -240,7 +260,66 @@ process_inventory:
               source_ids: []
             ranges: []
       elementary:
-        []
+        - row_id: station_direct_tss
+          role: "Total suspended solids from a verified station water outlet"
+          name: "Total suspended solids from a verified station water outlet"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only the documented ambient outlet and a representative direct-outlet TSS test on its filtration and dry mass basis. Separate screened solids and sewer or waste transfers. Verify the actual freshwater or marine receiving compartment."
+          amount:
+            expression: "Attributed direct discharge total suspended solids kg divided by positive accepted net fish kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_direct_outlet
+              source_ids:
+                - fao-fishing-harbour-washwater
+                - epa-station-water-method-bases
+            ranges: []
+        - row_id: station_direct_bod5
+          role: "Five-day biochemical oxygen demand from a verified station water outlet"
+          name: "Five-day biochemical oxygen demand from a verified station water outlet"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only representative matched actual direct-outfall BOD5 in oxygen-equivalent terms with recorded protocol and inhibition basis. Distinguish treatment transfers, other duration tests and overlapping COD. Do not infer oxygen demand from washed fish mass."
+          amount:
+            expression: "Attributed direct outlet BOD5 kg as O2 divided by positive accepted net fish kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_direct_outlet
+              source_ids:
+                - fao-fishing-harbour-washwater
+                - epa-station-water-method-bases
+            ranges: []
+        - row_id: station_direct_total_residual_chlorine
+          role: "Total residual chlorine expressed as chlorine from a verified station water outlet"
+          name: "Total residual chlorine expressed as chlorine from a verified station water outlet"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only a time- and matrix-compatible direct-outlet total residual chlorine assay reported as Cl2 and a matching native indicator. Keep free residual chlorine, total residual oxidants and individual molecular substances distinct. Assign no residual concentration from sodium hypochlorite purchased or issued."
+          amount:
+            expression: "Attributed direct outlet total residual chlorine kg as Cl2 divided by positive accepted net fish kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_station_direct_outlet
+              source_ids:
+                - epa-residual-chlorine-method
+                - fao-fishing-harbour-washwater
+            ranges: []
 allocation_rules:
   - rule_id: assign_attributable_loads
     applies_to: "landing_grading"
@@ -342,6 +421,30 @@ dataset_production:
       site_scope: "Named station and verified receiving point"
       aggregation_rule: "Sum job-attributable volumes by destination and divide by matched accepted net kg"
       quality_evidence: "Drainage record and receiving evidence with metering or reproducible water-balance data"
+    - protocol_id: cp_station_sanitation
+      process_id: "landing_grading"
+      flow_role: "Attributable cleaning product and fixture use"
+      record_type: "Supply, stock, service and shared work logs"
+      raw_fields: "Product identity, grade and concentration, mass or volume and density, open and closed stock, actual issue or return, event, area and equipment served, supplier scope and station/lot use"
+      collection_method: "Record supplier formulation and weigh net issues or use compatible volume and density. Attribute dedicated wash work directly; use a validated causal driver for shared intervals. Document verified fixture or tote shares only where within scope and separately covered."
+      unit: "kg product, equipment use and stock records"
+      frequency: "Per issue, job and shared interval"
+      temporal_coverage: "Matched jobs and closeout, including rework"
+      site_scope: "Actual sorting/grade station only"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Confirm actual product and measured attribution, retained or returned stock and covered contractor burdens."
+    - protocol_id: cp_station_direct_outlet
+      process_id: "landing_grading"
+      flow_role: "Direct station releases with actual receiving and measured basis"
+      record_type: "Drainage, verified endpoint, discharge meter and lab records"
+      raw_fields: "Outlet ID, job and time, routing, upstream solids/controls, actual freshwater or marine compartment, volume and discrete discharges, analyte and method, range, report limit and sample timing"
+      collection_method: "Match actual outlet proof and representative analyte test to documented discharge intervals, and segregate externally routed wastewater and retained solids."
+      unit: "m3, mg/L and kg by compatible analytical reporting basis"
+      frequency: "Each documented outfall interval and corresponding representative sample"
+      temporal_coverage: "Same accepted/rework cohort and attributable station duty"
+      site_scope: "Verified direct ambient endpoint only"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Confirm compatible unit, medium and endpoint, and separate missing, non-detect and verified inapplicable cases."
   calculation_rules:
     - id: net_accepted_mass
       applies_to: "accepted_grading_service"
@@ -361,9 +464,32 @@ dataset_production:
         - cp_sewer_disposition
       output: "Attributable pool share per job and utility with a reconciled remainder"
       source_ids: []
+    - id: calc_station_cleaning
+      applies_to: "station_sodium_hypochlorite_solution and verified cleaning provision"
+      rule: "Reconcile opening stock and receipts with closing, unused returns, actual issued product, independently evidenced losses and unrelated use. Use product mass as supplied or measured volume times compatible grade density. Assign measured dedicated work first, then evidenced shares across coincident uses. Keep independently measured purchased water and ice separate, and count wash carrier water only once. Track losses by fate, with no chemical discharge inferred from dosage."
+      inputs:
+        - cp_station_sanitation
+        - "supplier and stock records"
+        - "actual usage and service scope"
+      output: "Attributed raw supplied product kg before normalization"
+      source_ids:
+        - codex-fish-cleaning-cxc52
+        - fao-fish-sodium-hypochlorite
+    - id: calc_station_direct_outlet
+      applies_to: "actual direct station water releases"
+      rule: "Link compatible measured or defensibly reconciled volume V in m3 and representative discharge concentration C in mg/L from the same outlet and interval. Sum V × C × 0.001 as raw kg by analyte and exact analytical basis. Keep direct, sewer, retained, screened and separately transferred parcels disjoint. Preserve QA, sampling representativeness, reporting limits, method coverage and any compatible non-detect convention. Leave unobserved or unsupported discharge unresolved. Record combustion as inapplicable only where actual equipment and duty demonstrate no included fuel burning."
+      inputs:
+        - cp_station_direct_outlet
+        - "matched water routing"
+        - meter
+        - "analytical results and equipment evidence"
+      output: "Direct raw constituent load on compatible measured basis before normalization"
+      source_ids:
+        - fao-fishing-harbour-washwater
+        - epa-residual-chlorine-method
     - id: cohort_intensity
-      applies_to: "purchased_grid_electricity, piped_potable_water, purchased_water_ice, rejected_whole_fish_waste, screened_fish_solids, grading_washdown_wastewater"
-      rule: "For each exchange divide the sum of actual in-scope quantities over the cohort by the same cohort's accepted net fish kg from net_accepted_mass. Both totals cover the same jobs, including the attributable resources and residuals from failed work and rework. Where the denominator is zero or unknown, withhold the normalized result."
+      applies_to: "All evidenced in-scope inventory rows"
+      rule: "Divide each raw attributable amount by matched positive accepted net fish kg from net_accepted_mass. Match captured and directly released amounts to the same cohort, including attributable failed work and rework. Count each independently established event and constituent once, and withhold normalized output where the denominator is zero or unknown."
       inputs:
         - net_accepted_mass
         - allocate_common_pool
@@ -372,7 +498,9 @@ dataset_production:
         - cp_ice_issue
         - cp_solid_disposition
         - cp_sewer_disposition
-      output: "Each covered exchange quantity per 1 kg reference flow with coverage disclosed"
+        - calc_station_cleaning
+        - calc_station_direct_outlet
+      output: "Each compatible exchange quantity per 1 kg reference flow with coverage disclosed"
       source_ids: []
   data_quality_requirements:
     - id: dq_route
@@ -437,9 +565,29 @@ data_sources:
     type: "literature"
     reference: "[Cefas, Final Report: The English Discard Ban Trial, 2014, § 2.3 and § 3.4, Table 7](https://assets.publishing.service.gov.uk/media/5a7de62aed915d74e6222c97/Discard_Ban_Trial_Report_v11.pdf#page=32)"
     used_for: "Separately charged onshore handling and distinct custody and transport stages in an observed government-funded trial"
+  - id: "codex-fish-cleaning-cxc52"
+    type: "official_guidance"
+    reference: "[Codex Alimentarius CXC 52-2003, §§3.2.2 and 3.4.1](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXC+52-2003%2FCXC_052e.pdf#page=58)"
+    used_for: "Supports job-attributable cleaning, rinse and disinfection material evidence. Does not determine actual station chemistry or amount."
+  - id: "fao-fish-sodium-hypochlorite"
+    type: "official_guidance"
+    reference: "[FAO, Assessment and Management of Seafood Safety and Quality, Chapter 7, cleaning chemicals and disinfectants](https://www.fao.org/4/y4743e/y4743e0h.htm)"
+    used_for: "Documents a specific sodium hypochlorite supply option. Verify actual product from procurement and service records; do not use source examples as a dose or release."
+  - id: "fao-fishing-harbour-washwater"
+    type: "official_guidance"
+    reference: "[FAO Bay of Bengal Programme, Cleaner Fishery Harbours, Chapter 4, Table 4-1 and Fish Handling Areas](https://www.fao.org/4/x5624e/x5624e07.htm)"
+    used_for: "Identifies separately managed harbour wash water and material in fish handling floor washes. Does not establish this station's endpoint or actual pollutant mass."
+  - id: "epa-residual-chlorine-method"
+    type: "method_factor"
+    reference: "[U.S. EPA, Methods for Aquatic Toxicity Identification Evaluations, Phase II, total residual chlorine discussion](https://www.epa.gov/sites/default/files/2015-09/documents/owm0343.pdf#page=55)"
+    used_for: "Method reference for separately measured total residual chlorine in effluent, distinct from solution use. Method and matrix compatibility and actual native contrast remain project evidence."
+  - id: "epa-station-water-method-bases"
+    type: "method_factor"
+    reference: "[U.S. EPA, 40 CFR 136.3, Table IB, BOD5, CBOD5 and total suspended solids analytical distinctions](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-136/section-136.3)"
+    used_for: "Method definitions distinguish five-day and inhibited oxygen-demand assays and measured suspended solids. Verify the actual recorded method and water matrix."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3bc830c85518a6a5c4f0834afd76463254b1d5936c20f51ad05b4e6168acd220"
+  source_sha256: "sha256:547708494a230bc07a225c41bc9a14dcdfade3f3e56ce3e5c0e402b95e044be6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6218"
@@ -490,16 +638,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_15492"
+    - unit_id: "normative_19443"
       family: "allocation"
       span:
         start:
-          offset: 15492
-          line: 193
+          offset: 19443
+          line: 255
           column: 1
         end:
-          offset: 17140
-          line: 201
+          offset: 21091
+          line: 263
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| assign_attributable_loads | `landing_grading` | Assign separately measured station resources and waste to the work that incurred them, regardless of payer. For an inseparable measured common pool use a causal documented driver. Use monitored circuit demand and energized time for shared power, or measured event volumes for shared water. Reconcile the allocated amounts and any remainder to the original pool. An unsupported allocation leaves the inventory incomplete. | |\n| reconcile_matched_cohort | `landing_grading` | Close the declared set of job IDs and date range before dividing. Include eligible lots with zero accepted output and their attributable resources, rejects and rework. Credit positive accepted net kg once per uniquely released sublot. Reopen the cohort if a hold later changes accepted output, and update both numerator and denominator together. Keep periods or grade routes separate when attribution or acceptance conditions differ materially. | |\n| retain_title_separation | `accepted_grading_service` | Assign the covered operating inventory to the service. Owner-retained accepted fish and usable rejects are custody transfers throughout this service. Their grade, mass and sales values do not cause co-product allocation. Report verified treatment burdens for actual service waste and apply no credits for a return or presumed reuse. A linked fish study accounts for the common service once across its fish product routes under its own allocation rules. | `id-oss-kbli03133`; `cefas-discard-trial-2014` |\n\n"
       headings:
@@ -518,12 +666,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 15492
-              line: 193
+              offset: 19443
+              line: 255
               column: 1
             end:
-              offset: 15532
-              line: 193
+              offset: 19483
+              line: 255
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -538,16 +686,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26592"
+    - unit_id: "normative_33983"
       family: "validation"
       span:
         start:
-          offset: 26592
-          line: 232
+          offset: 33983
+          line: 298
           column: 1
         end:
-          offset: 28065
-          line: 241
+          offset: 35456
+          line: 307
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_route | landing_grading | Check paid sorting and grading scope, continuous owner title, identified raw whole wild marine fish and authorized accepted physical handback. A job outside the boundary is ineligible. An unauthenticated fee, grade or handback leaves qualification incomplete. | `unsd-cpc3-2025`; `id-oss-kbli03133`; `id-kkp-marine-postharvest` |\n| validate_denominator | accepted_grading_service | Verify 1 kg reference amount, signed net kg and a positive cohort total. Match every counted sublot to a single release and reconcile the numerator cohort to the same job set. Flag received, estimated or multiply counted mass used as accepted output. | |\n| validate_utilities | landing_grading | Trace measured purchased electricity and water across actual site periods and duties. Check units, allocation closure and separately evidenced exclusions. A missing reading, unverified allocation or inseparable non-service load leaves material inventory incomplete. | |\n| validate_streams | landing_grading | Check that owner custody movements are separate from waste and that actual transfers, stock and any direct releases are characterized at their appropriate gates without duplication. Verify each native flow and unit compatibility before claiming a linked dataset. Record unverified fate and exchange identities explicitly. | `cefas-discard-trial-2014` |\n\n"
       headings:
@@ -566,12 +714,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26592
-              line: 232
+              offset: 33983
+              line: 298
               column: 1
             end:
-              offset: 26614
-              line: 232
+              offset: 34005
+              line: 298
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -642,93 +790,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "assign_attributable_loads"
       identity_kind: "explicit"
-      unit_id: "normative_15492"
+      unit_id: "normative_19443"
       source_span:
         start:
-          offset: 15605
-          line: 197
+          offset: 19556
+          line: 259
           column: 1
         end:
-          offset: 16079
-          line: 197
+          offset: 20030
+          line: 259
           column: 475
     - pointer: "/allocation_rules/1"
       rule_id: "reconcile_matched_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_15492"
+      unit_id: "normative_19443"
       source_span:
         start:
-          offset: 16080
-          line: 198
+          offset: 20031
+          line: 260
           column: 1
         end:
-          offset: 16577
-          line: 198
+          offset: 20528
+          line: 260
           column: 498
     - pointer: "/allocation_rules/2"
       rule_id: "retain_title_separation"
       identity_kind: "explicit"
-      unit_id: "normative_15492"
+      unit_id: "normative_19443"
       source_span:
         start:
-          offset: 16578
-          line: 199
+          offset: 20529
+          line: 261
           column: 1
         end:
-          offset: 17138
-          line: 199
+          offset: 21089
+          line: 261
           column: 561
     - pointer: "/validation_rules/0"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_26592"
+      unit_id: "normative_33983"
       source_span:
         start:
-          offset: 26687
-          line: 236
+          offset: 34078
+          line: 302
           column: 1
         end:
-          offset: 27053
-          line: 236
+          offset: 34444
+          line: 302
           column: 367
     - pointer: "/validation_rules/1"
       rule_id: "validate_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_26592"
+      unit_id: "normative_33983"
       source_span:
         start:
-          offset: 27054
-          line: 237
+          offset: 34445
+          line: 303
           column: 1
         end:
-          offset: 27360
-          line: 237
+          offset: 34751
+          line: 303
           column: 307
     - pointer: "/validation_rules/2"
       rule_id: "validate_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_26592"
+      unit_id: "normative_33983"
       source_span:
         start:
-          offset: 27361
-          line: 238
+          offset: 34752
+          line: 304
           column: 1
         end:
-          offset: 27671
-          line: 238
+          offset: 35062
+          line: 304
           column: 311
     - pointer: "/validation_rules/3"
       rule_id: "validate_streams"
       identity_kind: "explicit"
-      unit_id: "normative_26592"
+      unit_id: "normative_33983"
       source_span:
         start:
-          offset: 27672
-          line: 239
+          offset: 35063
+          line: 305
           column: 1
         end:
-          offset: 28063
-          line: 239
+          offset: 35454
+          line: 305
           column: 392
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -757,27 +905,27 @@ normative_context:
           column: 261
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_15492"
+      unit_id: "normative_19443"
       source_span:
         start:
-          offset: 15492
-          line: 193
+          offset: 19443
+          line: 255
           column: 1
         end:
-          offset: 15532
-          line: 193
+          offset: 19483
+          line: 255
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26592"
+      unit_id: "normative_33983"
       source_span:
         start:
-          offset: 26592
-          line: 232
+          offset: 33983
+          line: 298
           column: 1
         end:
-          offset: 26614
-          line: 232
+          offset: 34005
+          line: 298
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -786,5 +934,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3bc830c85518a6a5c4f0834afd76463254b1d5936c20f51ad05b4e6168acd220"
-  generated_content_sha256: "sha256:daeab82756c6b07b22215fe3baede7f0c74cb80f1763af26deadd67ad3c4368a"
+    sha256: "sha256:547708494a230bc07a225c41bc9a14dcdfade3f3e56ce3e5c0e402b95e044be6"
+  generated_content_sha256: "sha256:432a9d63ff91705bf0130333c59c5dd4f3814076b6d688c782d490cbcc0734cc"
