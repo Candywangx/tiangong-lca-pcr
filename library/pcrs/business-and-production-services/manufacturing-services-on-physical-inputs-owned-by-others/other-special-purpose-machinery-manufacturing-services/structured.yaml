@@ -133,11 +133,11 @@ process_inventory:
                 - cbp-ny-859559
             ranges: []
         - row_id: resin_cover_compound_in
-          role: "Synthetic-resin press-roll cover compound"
-          name: "Synthetic-resin press-roll cover compound"
+          role: "Polyurethane press-roll cover compound"
+          name: "Polyurethane press-roll cover compound"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Required. Record the stock classification, owner and actual issue to the order. For a second principal input verify the customer's acquisition and physical issue for the start of conversion and record it as a custody input. Reconcile consumed stock against issues and unconsumed stock returns. Record a supplied compound once. Track separately received constituents as their own inputs."
+          description: "Use for an independently identified whole supplied polyurethane press-roll cover compound actually issued to the job. Preserve actual grade, stock form and title. A second principal cover input must have been acquired and physically issued by the customer for the start of conversion. Deduct unused returns and carry opening and closing stock by lot. Do not count an as-supplied compound again by its components. A separately received hardener, uncured component or preformed cover article needs its own verified identity. Document a specific supply flow for any other eligible cover chemistry."
           amount:
             expression: "Divide the attributable quantity in the matched cohort by positive N."
             value_mode: "calculated_value"
@@ -150,6 +150,7 @@ process_inventory:
               source_ids:
                 - cbp-ny-859559
                 - ghg-protocol-product-2011
+                - valmet-polyurethane-press-cover
             ranges: []
         - row_id: bonding_adhesive_in
           role: "Press-roll cover bonding adhesive"
@@ -290,11 +291,11 @@ process_inventory:
             ranges: []
       waste:
         - row_id: resin_cover_scrap_out
-          role: "Synthetic-resin press-roll cover scrap"
-          name: "Synthetic-resin press-roll cover scrap"
+          role: "Cured polyurethane press-roll cover scrap"
+          name: "Cured polyurethane press-roll cover scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Conditional on segregated cover scrap leaving as waste. Record net mass, first recipient and responsibility. Split distinct waste identities or destinations."
+          description: "Use when separately identified cured polyurethane cover offcuts or other segregated cured cover scrap actually leaves as waste. Record net mass, first recipient and responsibility. Keep uncured residues, grit, intact rejected rolls and other segregated physical streams outside this amount. Use distinct identities for other actual materials and fates."
           amount:
             expression: "Divide the attributable quantity in the matched cohort by positive N."
             value_mode: "calculated_value"
@@ -306,6 +307,7 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - ghg-protocol-product-2011
+                - valmet-polyurethane-press-cover
             ranges: []
         - row_id: steel_core_scrap_out
           role: "Segregated steel press-roll core scrap"
@@ -569,9 +571,13 @@ data_sources:
     type: "method_factor"
     reference: "GHG Protocol, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–10, https://ghgprotocol.org/product-standard"
     used_for: "Inventory scope, data quality, subdivision and allocation, and disclosure"
+  - id: "valmet-polyurethane-press-cover"
+    type: "extension_guidance"
+    reference: "[Valmet Press Roll Cover PL, 2022](https://www.valmet.com/news/press-releases/2022/the-new-valmet-press-roll-cover-pl-leads-to-energy-savings-in-tissue-production/)."
+    used_for: "Confirms an industrial polyurethane material for the press-roll cover function. It supplies no proof of a particular order, use of a preformed article versus compound, adhesive selection, or transferable quantity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d0f8d458ead546844a703dac3e19561a29e81e6897d95fd1899f62585fc99a68"
+  source_sha256: "sha256:870a4a5c5d9c70b52d2ca0179fc7d63d073e976de62fc84c6b2fc8e54445dad8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8430"
@@ -622,15 +628,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22713"
+    - unit_id: "normative_23182"
       family: "allocation"
       span:
         start:
-          offset: 22713
+          offset: 23182
           line: 272
           column: 1
         end:
-          offset: 24604
+          offset: 25073
           line: 280
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_first | press_roll_completion | Assign recorded resources and residuals directly by job before sharing common loads. Where subdivision leaves a measured shared balance, assign it by an evidenced causal driver such as measured equipment electricity or documented active equipment time at comparable load. Reconcile assigned and unassigned quantities to the site total. Hold a result if a material shared load lacks a defensible driver. Fee, revenue and the customer's roll value are excluded as allocation keys. | ghg-protocol-product-2011, unsd-cpc3-2025 |\n| custody_and_treatment | Returned roll, returns and wastes | The returned article is customer property, with no burden split between the service and its physical handback. Separate unused returns, internal reuse, waste sent out, treatment and verified recovered material. Record first destination, status and responsibility. Include attributable site handling in the service. If off-site treatment is in the wider model boundary, link it once as a separate process at the recorded transfer. Use a separately justified recycling method for any claimed benefit, and show unresolved fate or treatment separately. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| failed_jobs | press_roll_completion | Retain pre-release correction under the same accepted job. Include losses of closed failed attempts demonstrably tied to supplying the eligible cohort without adding a service count. Keep independent failed, abandoned, unrelated and still-open jobs and their resources separately traceable. Use opening and closing work in progress to assign attributable activity to the eventual cohort once. Disclose any material unassigned loads and withhold a definitive result while they remain. | ghg-protocol-product-2011 |\n\n"
@@ -650,11 +656,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22713
+              offset: 23182
               line: 272
               column: 1
             end:
-              offset: 22753
+              offset: 23222
               line: 272
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -670,15 +676,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34302"
+    - unit_id: "normative_34771"
       family: "validation"
       span:
         start:
-          offset: 34302
+          offset: 34771
           line: 313
           column: 1
         end:
-          offset: 36089
+          offset: 36558
           line: 322
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | All counted services | Reject counted orders unless the same unique roll has a documented qualifying physical state, enduring customer ownership, separately paid conversion and first accepted complete handback. Reject solely coating an already functional article, intermediate services, other roll families, sales of provider-owned finished rolls, and bundled sales of principal material. Require evidence of customer acquisition and issue at conversion start when cover stock is principal. | unsd-cpc3-2025, unsd-isic4-2829, cbp-ny-874472, cbp-ny-859559, zhangqiu-roll-work-2016 |\n| v_count | completion_service | Require positive distinct accepted count for normalized results, exact service item reference, matching site and cohort across exchange numerators, and a separate finished-roll custody output. Reject repeat counts and conversion of roll mass or fee into service units. | unsd-cpc3-2025, zhangqiu-roll-work-2016 |\n| v_balances | Materials, releases, resources and fates | Check matched article identities, material and waste balances, carryover and every included shared load against the relevant original record. Fail on unexplained material differences beyond established measurement uncertainty, unclosed material dispositions, or double counting. Mark unknown coverage as unresolved. | ghg-protocol-product-2011 |\n| v_readiness | Foreground inventory | Require scope and measurement evidence and verified compatible native identities before claiming a definitive foreground dataset. List exclusions and unverified or absent data and preserve the distinction between a completeness check and environmental or product qualification. | ghg-protocol-product-2011 |\n\n"
@@ -698,11 +704,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34302
+              offset: 34771
               line: 313
               column: 1
             end:
-              offset: 34324
+              offset: 34793
               line: 313
               column: 23
           text: "## 9. Validation Rules"
@@ -761,92 +767,92 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_first"
       identity_kind: "explicit"
-      unit_id: "normative_22713"
+      unit_id: "normative_23182"
       source_span:
         start:
-          offset: 22826
+          offset: 23295
           line: 276
           column: 1
         end:
-          offset: 23391
+          offset: 23860
           line: 276
           column: 566
     - pointer: "/allocation_rules/1"
       rule_id: "custody_and_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_22713"
+      unit_id: "normative_23182"
       source_span:
         start:
-          offset: 23392
+          offset: 23861
           line: 277
           column: 1
         end:
-          offset: 24048
+          offset: 24517
           line: 277
           column: 657
     - pointer: "/allocation_rules/2"
       rule_id: "failed_jobs"
       identity_kind: "explicit"
-      unit_id: "normative_22713"
+      unit_id: "normative_23182"
       source_span:
         start:
-          offset: 24049
+          offset: 24518
           line: 278
           column: 1
         end:
-          offset: 24602
+          offset: 25071
           line: 278
           column: 554
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_34302"
+      unit_id: "normative_34771"
       source_span:
         start:
-          offset: 34397
+          offset: 34866
           line: 317
           column: 1
         end:
-          offset: 34990
+          offset: 35459
           line: 317
           column: 594
     - pointer: "/validation_rules/1"
       rule_id: "v_count"
       identity_kind: "explicit"
-      unit_id: "normative_34302"
+      unit_id: "normative_34771"
       source_span:
         start:
-          offset: 34991
+          offset: 35460
           line: 318
           column: 1
         end:
-          offset: 35336
+          offset: 35805
           line: 318
           column: 346
     - pointer: "/validation_rules/2"
       rule_id: "v_balances"
       identity_kind: "explicit"
-      unit_id: "normative_34302"
+      unit_id: "normative_34771"
       source_span:
         start:
-          offset: 35337
+          offset: 35806
           line: 319
           column: 1
         end:
-          offset: 35740
+          offset: 36209
           line: 319
           column: 404
     - pointer: "/validation_rules/3"
       rule_id: "v_readiness"
       identity_kind: "explicit"
-      unit_id: "normative_34302"
+      unit_id: "normative_34771"
       source_span:
         start:
-          offset: 35741
+          offset: 36210
           line: 320
           column: 1
         end:
-          offset: 36087
+          offset: 36556
           line: 320
           column: 347
   diagnostics:
@@ -876,26 +882,26 @@ normative_context:
           column: 374
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22713"
+      unit_id: "normative_23182"
       source_span:
         start:
-          offset: 22713
+          offset: 23182
           line: 272
           column: 1
         end:
-          offset: 22753
+          offset: 23222
           line: 272
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34302"
+      unit_id: "normative_34771"
       source_span:
         start:
-          offset: 34302
+          offset: 34771
           line: 313
           column: 1
         end:
-          offset: 34324
+          offset: 34793
           line: 313
           column: 23
 projection_metadata:
@@ -905,5 +911,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d0f8d458ead546844a703dac3e19561a29e81e6897d95fd1899f62585fc99a68"
-  generated_content_sha256: "sha256:6465b2609e2971820c666d1a54d1174fd4a6593571d0f8940bfb020ed2704450"
+    sha256: "sha256:870a4a5c5d9c70b52d2ca0179fc7d63d073e976de62fc84c6b2fc8e54445dad8"
+  generated_content_sha256: "sha256:5c565afe53929391b8fb75b075c3befd6cb5321d7c5a55c8f02a25b2c9b903d1"

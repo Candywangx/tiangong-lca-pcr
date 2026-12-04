@@ -109,11 +109,11 @@ Required. Record the principal structural core's identity and net receipt mass a
 - Evidence kind: Method formula (`method_formula`)
 - Sources: cbp-ny-874472, cbp-ny-859559
 
-###### Synthetic-resin press-roll cover compound (`resin_cover_compound_in`)
+###### Polyurethane press-roll cover compound (`resin_cover_compound_in`)
 
-Required. Record the stock classification, owner and actual issue to the order. For a second principal input verify the customer's acquisition and physical issue for the start of conversion and record it as a custody input. Reconcile consumed stock against issues and unconsumed stock returns. Record a supplied compound once. Track separately received constituents as their own inputs.
+Use for an independently identified whole supplied polyurethane press-roll cover compound actually issued to the job. Preserve actual grade, stock form and title. A second principal cover input must have been acquired and physically issued by the customer for the start of conversion. Deduct unused returns and carry opening and closing stock by lot. Do not count an as-supplied compound again by its components. A separately received hardener, uncured component or preformed cover article needs its own verified identity. Document a specific supply flow for any other eligible cover chemistry.
 
-- Selected flow: Synthetic-resin press-roll cover compound
+- Selected flow: Polyurethane press-roll cover compound
 - Flow property / unit: Mass / kg
 - Amount rule: Divide the attributable quantity in the matched cohort by positive N.
 - Value mode: Calculated value (`calculated_value`)
@@ -121,7 +121,7 @@ Required. Record the stock classification, owner and actual issue to the order. 
 - Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: cbp-ny-859559, ghg-protocol-product-2011
+- Sources: cbp-ny-859559, ghg-protocol-product-2011, valmet-polyurethane-press-cover
 
 ###### Press-roll cover bonding adhesive (`bonding_adhesive_in`)
 
@@ -227,11 +227,11 @@ Conditional on a covered rejected article actually returned to the owner. Preser
 
 ##### Waste flows
 
-###### Synthetic-resin press-roll cover scrap (`resin_cover_scrap_out`)
+###### Cured polyurethane press-roll cover scrap (`resin_cover_scrap_out`)
 
-Conditional on segregated cover scrap leaving as waste. Record net mass, first recipient and responsibility. Split distinct waste identities or destinations.
+Use when separately identified cured polyurethane cover offcuts or other segregated cured cover scrap actually leaves as waste. Record net mass, first recipient and responsibility. Keep uncured residues, grit, intact rejected rolls and other segregated physical streams outside this amount. Use distinct identities for other actual materials and fates.
 
-- Selected flow: Synthetic-resin press-roll cover scrap
+- Selected flow: Cured polyurethane press-roll cover scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Divide the attributable quantity in the matched cohort by positive N.
 - Value mode: Calculated value (`calculated_value`)
@@ -239,7 +239,7 @@ Conditional on segregated cover scrap leaving as waste. Record net mass, first r
 - Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: ghg-protocol-product-2011
+- Sources: ghg-protocol-product-2011, valmet-polyurethane-press-cover
 
 ###### Segregated steel press-roll core scrap (`steel_core_scrap_out`)
 
@@ -344,3 +344,4 @@ Define the cohort by one workshop, one handback reporting period and compatible 
 | manville-covered-rollers | extension_guidance | Manville Rubber Products, Rubber Covered Rollers, https://manvillerubber.com/covered-rollers/ | Independent supplied-new-core offer and distinction from used recovery |
 | triosim-new-rolls | extension_guidance | Triosim, New Rolls, Components, Reverse Engineering, and Roll Engineering Services, https://triosim.com/products-services/new-rolls-components-reverse-engineering-and-roll-engineering-services/ | New-roll workshop completion and documented release inspection |
 | ghg-protocol-product-2011 | method_factor | GHG Protocol, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–10, https://ghgprotocol.org/product-standard | Inventory scope, data quality, subdivision and allocation, and disclosure |
+| valmet-polyurethane-press-cover | extension_guidance | [Valmet Press Roll Cover PL, 2022](https://www.valmet.com/news/press-releases/2022/the-new-valmet-press-roll-cover-pl-leads-to-energy-savings-in-tissue-production/). | Confirms an industrial polyurethane material for the press-roll cover function. It supplies no proof of a particular order, use of a preformed article versus compound, adhesive selection, or transferable quantity. |
