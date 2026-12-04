@@ -205,7 +205,7 @@ Bottlehead 产品资料表明存在尚未组装的家用电子管耳机放大器
 
 ###### 锡银铜焊丝（`tin_silver_copper_solder_wire`）
 
-仅在实际领用记录确认该合金及形态时采用。扣除未使用并退库的材料，保留可归属于首次交还前纠正的领用量。
+仅在实际领用记录确认该锡银铜合金和焊丝供应形态时采用。按供应整体记录药芯焊丝。其他实际合金或焊料形态以各自核实的身份计入。扣除未用退料，保留符合首次交还前纠正的实际领用。
 
 - 选定流：锡银铜焊丝
 - 流属性/单位：质量 / kg
@@ -220,6 +220,20 @@ Bottlehead 产品资料表明存在尚未组装的家用电子管耳机放大器
 #### 输出
 
 ##### 废物流
+
+###### 放大器手工焊接单独领用的助焊剂（`amplifier_hand_flux_in`）
+
+仅用于范围内实际手工焊接或放行前批准纠正时单独施用的已识别助焊剂。焊丝芯或整体供应材料中的助焊剂随经核实材料净量计一次。实际独立领用时才记录对应形态及身份。
+
+- 选定流：放大器手工焊接单独领用的助焊剂
+- 流属性/单位：质量 / kg
+- 数量规则：同一工单组可归属的实测净质量除以首次验收交还的正值 N。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：来源规则（`source_rule`）
+- 来源：`bottlehead-hand-assembly-consumables`；`rosin-solder-primary-aldehyde-experiment`
 
 ###### 废弃绝缘铜导线边角料（`discarded_insulated_copper_wire`）
 
@@ -248,6 +262,34 @@ Bottlehead 产品资料表明存在尚未组装的家用电子管耳机放大器
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`eu-pef-method-2021`
+
+###### 放大器手工焊接已移除的捕集残余物（`amplifier_solder_capture_residue_out`）
+
+仅在抽排设备沉积物或冷凝物实际移除并单独转移处理时计入，保留实物状态和接收去向。完整设备、用过过滤介质或其他移交载体仍承载的焊料残余或污染物随该实物流归属。
+
+- 选定流：放大器手工焊接已移除的捕集残余物
+- 流属性/单位：质量 / kg
+- 数量规则：同一工单组可归属的实测净质量除以首次验收交还的正值 N。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：来源规则（`source_rule`）
+- 来源：`dguv-solder-fume-capture`
+
+###### 放大器手工焊接已移除的捕集介质（`amplifier_spent_solder_filter_out`）
+
+仅计入实际移除且已向有证据的接收方移交的废捕集介质。采用扣容器皮重后移交状态的净质量。仍附其上的烟气捕集物归属同一材料转移。
+
+- 选定流：放大器手工焊接已移除的捕集介质
+- 流属性/单位：质量 / kg
+- 数量规则：同一工单组可归属的实测净质量除以首次验收交还的正值 N。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：来源规则（`source_rule`）
+- 来源：`dguv-solder-fume-capture`
 
 ### 过程：包装、首次验收交还与去向核对（`gate_handback`）
 
@@ -333,7 +375,7 @@ Bottlehead 产品资料表明存在尚未组装的家用电子管耳机放大器
 
 ###### 废弃组装电子管耳机放大器（`discarded_amplifier`）
 
-完整拒收设备进入明确的废物流向时，计量不含包装的净质量。保留其既往保管记录和台件标识，避免去向或服务量重复计入。
+完整拒收设备进入明确的废物流向时，计量不含包装的实际净质量。保留既往保管记录、台件标识及其所带的部件、板件和焊料边界。单独移除的部件按自身去向核算，整台处置质量仅包含实际移交设备的剩余部分。
 
 - 选定流：废弃组装电子管耳机放大器
 - 流属性/单位：质量 / kg
@@ -376,6 +418,7 @@ Bottlehead 产品资料表明存在尚未组装的家用电子管耳机放大器
 | `cp_owner_intake` | `owner_kit_intake` | 客户所有财产的转移及适用性 | 工单、取得凭证与部件保管台账 | 工单和台件标识、带日期的取得凭证、权属条款、费用记录、套件标识与未开工接收状态、部件、批号、计量对象、数量、来源、领用、装入、期末库存及去向 | 将服务工单及权属凭证与签字的实物收件记录匹配，按部件、批号和来源分别核对计件或称重的移动。 | item, kg | 每次接收、领用、去向事件及闭合时点 | 工单组接收至库存与去向闭合 | 固定工坊与所有者交接边界 | 按部件、批号、来源和原计量单位核对，再按参考流报告。 | 签字接收和移动记录、质量计量所用校准秤及皮重、可追溯的权属和费用凭证 |
 | `cp_bench_energy` | `amplifier_workshop` | 直接及可归属的共享用电 | 时段电表记录和工单活动记录 | 场址、供电区域、电表标识及拓扑、时段起止读数、台位和工单标识、准备、制造、检查、复验、共享电量池使用与因果驱动量 | 匹配时段实测电量和工单日志。各自独立计量时，分列工作台和验收电量。剔除重复上级电表覆盖并保留匹配的共享负荷记录。 | kWh | 每次计量的工单活动及每个共享计量时段 | 匹配工单时段及有关共享支持时段 | 固定工坊工作台电源及适用的工坊支持电表 | 汇总工单组直接归属电量和可归属共享余量，并按参考流报告。 | 电表日志、校验凭证或可核验电表标识、拓扑、供电记录和有凭证的驱动量 |
 | `cp_material_fates` | `amplifier_workshop` | 辅料、拒收品、排放及废物 | 材料领用单和处置台账 | 工单、部件批号或材料标识、收料和领用量、返工替件、废物流、毛重及皮重、日期、去向、任何测得的排放物质及进入的环境介质 | 将实际领用、纠正和处置匹配到工单。采用净重或可追溯原始数量及接收方凭证。适用时逐项按相应单位记录实际基本流。废物交换使用质量时，另保留离散部件处置的件数，用于保管台账平衡。 | item, kg | 每次领用、纠正和去向事件 | 匹配工单组至闭合和有记录的废物移交 | 工坊内库存、工作台和场内废物移交 | 每项流标识和实际去向分别核对，再按参考流报告。 | 原始领用或事件记录、称量和皮重凭证、处理移交或可解释的排放证据 |
+| `cp_amplifier_hand_solder` | `amplifier_workshop` | 实际手工焊接、抽排、捕集和最终排放 | 领用、台位和纠正记录、抽排监测及废物转移 | 台件、工单及焊接时段、焊丝供应形态和合金及药芯、独立助焊剂批次及配方、领退及库存、端子或引线等实际接合部位、已含焊料的来料组件、纠正和移除及台件去向、工位抽排状态、过滤介质及循环路线、终端外排及逸散条件、浓度和配对流量、物种和检出限 | 以实际合格工单和物理作业作为归属键。将焊料耗用及留存与台件及废物记录对接，并核查抽排是否净外排、内部回流或实际捕集。结合监测时段和装置维护。 | kg、h、mg/m3、m3 | 每个作业、捕集与移交或代表性监测时段 | 同工单组至首次验收前相关纠正和闭结时段 | 固定工坊的实际手工焊接、抽排和终端出口 | 分批、焊接事件及去向核对实际用料和终端排放 | 实际工单及批次、称量与装置覆盖、采样和检出限、接收凭证 |
 | `cp_acceptance` | `gate_handback` | 首次验收服务产出及向所有者交还 | 验收、待处理和签字放行记录 | 工单与台件标识、验收依据、结果、验收时间、纠正、待处理和拒收状态、处置、交还时间及授权接收人 | 将同一可识别设备的验收与交还证据关联。异地交付采用已批准的放行记录和授权承运人接收凭证。 | item | 每次验收事件以及交还或其他离场事件 | 同组接收至声明的闭合时点 | 固定工坊场址边界 | 对首次合格并交还的台件标识去重计数。其余工单逐个核对并单列状态。 | 签字放行、所有者确认或授权承运人记录，以及与工单的核对 |
 | `cp_packaging` | `gate_handback` | 新领用、复用和废弃包装 | 装箱、库存领用和退回记录 | 工单与台件标识、材料、新领用或复用状态、来源、净重、转移及废弃途径 | 读取装箱记录，按材料扣除皮重后称量，或采用有记录的代表性净样本重量。将收到或复用的包装件对照实际交还或废弃去向。 | kg | 每次包装领用、复用、放行及废弃 | 同一工单组及其闭合时点 | 工坊接收、暂存和放行边界 | 按实际材料和来源各核算一次。按参考流分别报告新耗用包装、作为实物交还的包装及废物。 | 装箱单、称量和皮重或实测样本依据，以及去向记录 |
 
@@ -386,7 +429,9 @@ Bottlehead 产品资料表明存在尚未组装的家用电子管耳机放大器
 | `calc_service_count` | `completed_amplifier_assembly`, `accepted_amplifier_handback` | N = 截至闭合时点具有相互匹配的首次合格验收和工坊交还记录的合格台件标识去重数量。合格实物交接数量等于 N。 | `cp_owner_intake`, `cp_acceptance`, 闭合时点 | 分属不同记录的 N 项服务与 N 台合格实物交还 | `unsd-cpc3-amplifier-services-2025`；`headampbuilder-completed-service` |
 | `calc_component_balance` | 实物财产, 工坊材料, 包装和残余物 | 对每种可识别材料或部件，以同一单位核对期初库存加接收量，是否等于装入或耗用量加有凭证的未用转交量、废物量和期末库存。抵销内部移动。客户与工坊各自所有的库存分别核对，并披露剩余差异。 | `cp_owner_intake`, `cp_material_fates`, `cp_packaging`, 记录的闭合时点 | 匹配的部件和材料平衡及未解决差异列表 | `bottlehead-crack-kit`；`eu-pef-method-2021` |
 | `calc_workshop_energy` | `workshop_grid_electricity` | 工单组 kWh 等于直接归属 kWh，加上各互不重叠的共享余量池 kWh 乘以该组有凭证的驱动量份额后的合计。用该组驱动量除以同时段全部用户驱动量的正值合计求得份额。kWh 乘以 3.6 转为 MJ。 | `cp_bench_energy`, 时段对应的电量池和驱动量合计 | 工单组可归属用电量 | `eu-pef-method-2021` |
-| `calc_per_service` | 所有清单行 | 每项可归属且已核对的工单组总量除以正值 N 得到每参考流的数量。保留原分子单位并在结果中区分客户所有财产交接。报告工单组原始合计、覆盖范围及原计量单位。 | `calc_service_count`, `calc_component_balance`, `calc_workshop_energy`, 各项实测量与去向 | 每项服务的交换量 | `eu-pef-method-2021` |
+| `calc_hand_solder_fate` | 端子、引线及实际配置的其他手工连接 | 按工单、原供应形态和批号，以期初留存和新增领用减可用退料及期末存货核对实际耗用。分别记录附着焊料或助焊残留、单独拆除的零件及残余、废捕集介质和真实废弃或退回台件。仅将实际移出的材料计入各自废物去向。捕集物若仍附于转移介质则两者按同一废物流归属。购入的已组装部件及其中原有焊料或助焊残余保留为原来料，不将上游焊接或回流归于本工单。记录实际未闭合差额及不确定性。 | `cp_amplifier_hand_solder`, `cp_material_fates`, `calc_component_balance` | 工单原单位用量、互斥的保管及废物去向和差异 | `bottlehead-hand-assembly-consumables`；`dguv-solder-fume-capture` |
+| `calc_hand_solder_outlet` | 实际门内手工焊接及放行前纠正的直接排放 | 依据实际焊料及助焊配方、工况、时段及控制核对终端排放。采用代表性的终端物种质量，或以同出口及时段相容浓度乘实际净外排体积并换算 kg。仅以适用于实际手工工艺、配方、活动量和控制且能代表终端环境排放的证据作估算。室内循环单列，只有后续实际外排得到证实时计入，并核对与抽排共用覆盖。采样不得将工位职业浓度、以甲醛计合计或实验室物种发现转化为实际外排量。只有实际排放的物种、质量及受纳区室获证时，才列各自基本流。保留缺测、检出限和物种存疑。 | `cp_amplifier_hand_solder`, `cp_material_fates`, `calc_hand_solder_fate` | 独立核实的终端物种质量及覆盖 | `rosin-solder-primary-aldehyde-experiment`；`niosh-rosin-solder`；`dguv-solder-fume-capture` |
+| `calc_per_service` | 所有清单行 | 每项可归属且已核对的工单组总量除以正值 N 得到每参考流的数量。保留原分子单位并在结果中区分客户所有财产交接。报告工单组原始合计、覆盖范围及原计量单位。 | `calc_service_count`, `calc_component_balance`, `calc_workshop_energy`, `calc_hand_solder_fate`, `calc_hand_solder_outlet`, 各项实测量与去向 | 每项服务的交换量 | `eu-pef-method-2021` |
 
 ### 数据质量要求
 
@@ -429,4 +474,8 @@ Bottlehead 产品资料表明存在尚未组装的家用电子管耳机放大器
 | `bottlehead-build-gallery` | handbook | [Paul Birkeland 套件组装作品，第 7 和第 13 条](https://forums.bottlehead.com/threads/kit-assembly-gallery.11205/) | 第一手记录已为客户制成的耳机放大器 |
 | `headampbuilder-completed-service` | handbook | [TheHeadAmpBuilder 店铺，2021 年 8 月 Bottlehead 顾客评论及关联页面标题](https://www.etsy.com/shop/TheHeadAmpBuilder) | 当事人记录收到完工放大器，与声明配置的仅列服务价标题关联。公开评论标识了该页面，原商品页面已无法访问。 |
 | `secret-chord-build-service` | handbook | [Secret Chord Analogue 电子管放大器组装服务及已交付实例评价](https://secretchordanalogue.au/products/kit-build-service) | 与套件同时出售的其他型号的实体完工、随工符合性确认与单列服务费和运费。匹配工单的所有权条款需单独证明。 |
+| `bottlehead-hand-assembly-consumables` | extension_guidance | [Bottlehead，套件组装所用工装及耗材](https://bottlehead.com/blogs/bottleblog/what-do-i-need-to-build-my-own-bottlehead-kit) | 制造商的手工焊接及实际可用焊料形态说明。各订单的材料身份、用量及工况须另证。 |
+| `rosin-solder-primary-aldehyde-experiment` | literature | [Smith 等，松香芯焊料及液态松香助焊剂加热产生的气态醛](https://pubmed.ncbi.nlm.nih.gov/10772621/)，2000 年 | 原始实验显示配方及分析基准影响物种，不能决定实际车间的室外排放。 |
+| `niosh-rosin-solder` | official_guidance | [美国 NIOSH，松香芯焊料热解物报告基准](https://www.cdc.gov/niosh/npg/npgd0547.html) | 职业监测中的合计“以甲醛计”与经验证的单一甲醛环境负荷有别。 |
+| `dguv-solder-fume-capture` | literature | [DGUV，手工焊接烟气研究，BIA 3060](https://www.dguv.de/ifa/forschung/projektverzeichnis/bia_3060-2.jsp) | 标准化手工焊接工位的捕集、过滤及实测覆盖区分，场所实际系统和终端排放量须另证。 |
 | `eu-pef-method-2021` | official_guidance | [欧盟委员会建议（EU）2021/2279 附件一](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021H2279) | 一般生命周期清单、过程拆分、基于实物关系的分配及废物证据 |
