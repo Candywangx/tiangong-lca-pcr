@@ -263,7 +263,7 @@ Count the appropriate imports once, including the verified attributable electric
 
 ###### Natural gas at plant inlet (`natural_gas_input`)
 
-This entry covers the site inlet. Assign separately supported elementary emissions at the combustion boundary.
+This entry covers actual gas supplied at the site inlet. Reconcile attributable burn and documented nonburn losses and fate under calc_process_gas_supply and assign supported combustion emissions separately.
 
 - Selected flow: Natural gas at plant inlet
 - Flow property / unit: Volume / m3
@@ -411,7 +411,7 @@ Identify the receiving treatment plant or facility outlet and retain a confirmed
 
 ###### Carbon dioxide, fossil, to air (`fossil_carbon_dioxide`)
 
-Bind the air compartment and inventory evidence for each attributable fossil source.
+Bind the air compartment and inventory evidence for each attributable fossil source. Verify equipment, carbon origin and any common-outlet coverage under calc_process_gas_release.
 
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
@@ -422,6 +422,66 @@ Bind the air compartment and inventory evidence for each attributable fossil sou
 - Basis kind: `reference_flow`
 - Evidence kind: `method_formula`
 - Sources: eu-jrc-fdm-2019
+
+###### Methane from onsite process gas firing (`gas_methane_to_air`)
+
+Use measured or source-matched exhaust from actual firing. Track evidenced losses of unburned gas and their fate separately.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the net released mass in kg by the matched cohort's positive first-accepted net food mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_actual_process_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitrous oxide from onsite process gas firing (`gas_nitrous_oxide_to_air`)
+
+Use representative measured N2O or a factor matched to actual device, duty and control. Keep this species distinct from NOx.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the net released mass in kg by the matched cohort's positive first-accepted net food mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_actual_process_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Carbon monoxide from onsite process gas firing (`gas_carbon_monoxide_to_air`)
+
+Include material actual burner release where representative outlet measurements or a compatible factor establish it. Keep cooking and combustion measurements distinct before checking outlet overlap.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the net released mass in kg by the matched cohort's positive first-accepted net food mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_actual_process_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitrogen oxides from onsite process gas firing (`gas_nox_to_air`)
+
+Include material actual burner releases with a verified NO2 reporting basis and actual device and control fit.
+
+- Selected flow: Nitrogen oxides as nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the net released mass in kg by the matched cohort's positive first-accepted net food mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_actual_process_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
 
 ## 7. Allocation and Co-product Handling
 
@@ -443,6 +503,7 @@ Bind the air compartment and inventory evidence for each attributable fossil sou
 | `cp_packaging` | `canning_order` | Primary package | Stock, issue and reject ledger | material; article class; tare and counted pieces; beginning and ending stock; returns; rejects; receiving fate | Match packaging article and tare to accepted and rejected batches, and record actual empty spares separately. | kg | per lot and period close | Issue through reconciliation | Production and packing site | Reconcile each article separately and include attributable losses with recorded mass and fate. | Stock sheet, calibrated tare and waste transfer records |
 | `cp_metering` | `canning_order` | Utilities and shared pools | Original meter export, equipment and cleanup log | meter ID; source; interval; opening and closing readings; unit; linked operations, shared services and all jobs; driver readings | Match inlet and submeter positions, thermal loads, cooling and electrical uses, and allocate comparable cleaning by measured drivers. | native meter unit | by meter interval and run | Same cohort and shared meter period | Metered facility boundary or documented shared service area | Retain direct readings, allocate remaining disjoint pools and reconcile to parent totals. | Site meter diagram, bills, allocation driver and calibration |
 | `cp_fates` | `canning_order` | Water and residual destinations | Meter records, treatment receipts and transfer manifests | inlet and outlet source and quantity; reuse, retained water, loss; named waste stream; receiving site and process; receiving environmental compartment; measured data source | Match the source, meter and fate for each separately identified flow and reconcile with stock and disposition records. | kg or m3 | per event or matched meter interval | Run, cleanup and associated disposal | Site gate and evidenced treatment interfaces | Apply the same covered cohort and avoid adding internal transfers, treated outflows or offsite emissions twice. | Discharge and transfer records, treatment receipt, stated gaps |
+| cp_actual_process_gas | canning_order | Actual gas supply, firing and emissions | Supply, meter, equipment and order logs, outlet monitoring or factor record | fuel grade, composition and carbon origin, device and outlet, heat role and cohort, reference gas volume or heating value, actual firing and duty, controls, nonburn fate, species and coverage or factor | Separate direct onsite heat, onsite steam generation and purchased heat. Reconcile burn and nonburn fates by device and interval and match release evidence. | Documented m³ or MJ and released kg | Actual operating and monitoring intervals | Matched accepted cohort, including attributable rework and carryover | Actual heating device and final outlet | per 1 kg reference flow | Gas and firing records, outlet and meter coverage, representative measured release or compatible factor |
 
 ### Calculation Rules
 
@@ -452,6 +513,8 @@ Bind the air compartment and inventory evidence for each attributable fossil sou
 | `calc_normalize` | Verified foreground exchanges | Report q / M per 1 kg reference flow, where q is the attributable exchange quantity in its documented numerator unit and M is the net accepted output of the same source cohort. | Matched source quantities including failed attempts; disjoint pool shares; accepted output M | One amount per matched exchange per 1 kg reference flow | eu-jrc-fdm-2019 |
 | `calc_stock_closure` | Food and packaging | For each identified stock, reconcile opening stock plus receipts against closing stock, net issues and unused outward returns. For manufacture, reconcile net food issues plus separately evidenced water entering the food-side account and opening work in progress against accepted and otherwise released food, held closing work in progress, weighed residues and verified outgoing food-side water or vapour. Separate wash and cooling circuits that do not enter that account. Track each release fate and internal rework once. | Origin-labelled food lots; stock changes; net issues; accepted and other dispositions; independently evidenced water and vapour; losses | Separate stock and wet mass balances and uncertainty, with unexplained residual reported independently | eu-jrc-fdm-2019 |
 | `calc_shared_pools` | Shared site meters | For each remaining disjoint shared pool multiply its measured total by job driver divided by the sum of measured drivers for all jobs served. Add separately metered quantities once, on a matched time basis. | Metered total; exclusive direct observations; all contemporaneous driver readings; cohort window; meter boundaries | Attributable actual utility or cleaning pool quantity with evidence | eu-jrc-fdm-2019 |
+| calc_process_gas_supply | natural_gas_input; steam_input | On common conditions reconcile opening stock and receipts with actual burn, nonburn paths, other use, returns and ending stock by device. Use burner readings as burned fuel only during evidenced firing with downstream purge, bypass, return and other nonburn fates resolved. Include actual burn and documented attributable losses in gas supply and trace loss fate. Distinguish onsite direct heat and onsite steam generation from purchased steam. Keep onsite steam internal. Attribute under calc_shared_pools. | cp_actual_process_gas; cp_metering; calc_shared_pools | Attributable gas supply volume and actual burn by device | epa-ap42-natural-gas-combustion; eu-jrc-fdm-2019 |
+| calc_process_gas_release | Species from actual gas firing | Prefer representative measured mass by species, outlet and interval, or integrate concentration and flow at compatible volume conditions, wet or dry basis and any oxygen correction. For uncovered burning multiply actual fuel burned by the factor applicable to fuel, equipment, duty and controls. Convert to the required standard volume or higher/lower heating value and retain uncertainty. Verify fossil carbon origin and record other evidenced fractions separately. Count common-outlet species once. Use supply-only natural gas background when onsite exhaust is inventoried separately, and keep combustion covered by purchased steam separate. Exclude nonburn losses from combustion estimates. Normalize through calc_normalize with positive M. | cp_actual_process_gas; calc_process_gas_supply; calc_net_food | Attributable kg by actual outlet and substance | epa-ap42-natural-gas-combustion; eu-jrc-fdm-2019 |
 
 ### Data Quality Requirements
 
@@ -491,4 +554,5 @@ Bind the air compartment and inventory evidence for each attributable fossil sou
 | bateleur-toll-canning | handbook | [Le Bateleur, Travail à façon](https://www.le-bateleur.org/nos-services/travail-a-facon) | First-party vegetable ratatouille route, supplied raw inputs, separately quoted service, return of lot-marked jars and customer commercialization. |
 | laforet-grower-processing | handbook | [Conserverie de la Forêt, Transformation à façon](https://conserveriedelaforet.com/offre-maraichers/) | Independent primary provider offer for conversion of growers’ own vegetables and return of finished jars. |
 | agreste-eapc-2021 | official_guidance | [Agreste EAPC 2021 IAA questionnaire, p. 2](https://agreste.agriculture.gouv.fr/agreste-web/download/methode/S-EAPC-2021/EAPC_2021_questionnaire_20220201.pdf#page=2) | Definition of physically supplied raw materials and separate remuneration in subcontract manufacture. |
+| epa-ap42-natural-gas-combustion | official_guidance | [US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §1.4.3 and Tables 1.4-1 and 1.4-2 | Stationary combustion species and factor bases. Applicability depends on actual heat equipment, duty and controls. |
 | eu-jrc-fdm-2019 | official_guidance | [European Commission JRC, Food, Drink and Milk Industries BREF, 2019](https://eippcb.jrc.ec.europa.eu/reference/food-drink-and-milk-industries) | Food manufacture resource accounting, separate energy and water systems and waste and wastewater inventory context. |
