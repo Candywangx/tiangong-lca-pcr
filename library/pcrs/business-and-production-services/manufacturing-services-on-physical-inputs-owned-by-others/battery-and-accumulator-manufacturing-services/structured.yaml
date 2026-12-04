@@ -147,6 +147,46 @@ process_inventory:
               source_ids:
                 - taimatsu-backup-pack
             ranges: []
+        - row_id: issued_pack_bms
+          role: "Separately issued pack-level battery management system assembly"
+          name: "Separately issued pack-level battery management system assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the customer-owned BMS hardware assembly issued separately for the declared pack model. Match the actual part, revision and lot to the pack bill of materials and installation or other disposition. Hardware embedded in another recorded incoming assembly stays in that parent item. Track any delivered external controller outside the pack inventory."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_pack_electronics_and_busbar
+              source_ids:
+                - prime-backup-architecture
+                - ul-pack-test
+            ranges: []
+        - row_id: issued_bare_cu_etp_busbar
+          role: "Separately issued bare Cu-ETP copper pack busbar"
+          name: "Separately issued bare Cu-ETP copper pack busbar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply to a customer-owned battery pack interconnect verified by the drawing and received lot to be a bare Cu-ETP copper busbar and issued as its own article. Record the actual conductor grade and finish. Give busbars with another identified material or plating their own article identity. Keep embedded interconnects on the source assembly's account."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_pack_electronics_and_busbar
+              source_ids:
+                - prime-backup-architecture
+                - ems-battery-busbars
+            ranges: []
         - row_id: purchased_electricity
           role: "Purchased factory electricity"
           name: "Purchased electricity attributed to factory assembly"
@@ -243,6 +283,46 @@ process_inventory:
               source_ids:
                 - taimatsu-backup-pack
             ranges: []
+        - row_id: returned_pack_bms
+          role: "Separately returned usable pack-level BMS assembly"
+          name: "Separately returned usable pack-level BMS assembly"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an identified BMS assembly actually transferred to authorized customer custody as usable stock. Link the issued and returned serial or lot, condition and owner. An internally held item stays in stock, and a BMS still present in a returned pack stays on that pack's custody record."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_pack_electronics_and_busbar
+              source_ids:
+                - prime-backup-architecture
+                - ghg-inventory-method
+            ranges: []
+        - row_id: returned_bare_cu_etp_busbar
+          role: "Separately returned usable bare Cu-ETP copper busbar"
+          name: "Separately returned usable bare Cu-ETP copper busbar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for the mass of an issued bare Cu-ETP busbar actually returned as usable stock, with material and finish identity, condition and signed custody. Count the transfer once independently of intact pack handoffs."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_pack_electronics_and_busbar
+              source_ids:
+                - ems-battery-busbars
+                - ghg-inventory-method
+            ranges: []
         - row_id: returned_rejected_pack
           role: "Rejected assembled pack transferred as retained customer material"
           name: "Rejected assembled stationary backup pack returned to customer custody as material"
@@ -297,6 +377,46 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - taimatsu-backup-pack
+            ranges: []
+        - row_id: discarded_pack_bms
+          role: "Separately discarded pack-level BMS assembly"
+          name: "Separately discarded pack-level BMS assembly"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for physically separate pack BMS hardware that actually leaves as an identified waste with documented receiver and route. Record state, net mass and held inventory. A board or assembly still inside an intact pack remains part of that reject's terminal waste or custody transfer."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_pack_electronics_and_busbar
+              source_ids:
+                - prime-backup-architecture
+                - ghg-inventory-method
+            ranges: []
+        - row_id: discarded_bare_cu_etp_busbar
+          role: "Segregated bare Cu-ETP copper busbar waste"
+          name: "Segregated bare Cu-ETP copper busbar waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for identifiable bare Cu-ETP busbar rejects or attributable offcuts actually segregated and transferred as waste. Verify the conductor grade, condition, net mass and receipt. Preserve contaminated or mixed material on the actual identified waste stream and leave embedded mass on the intact pack's account."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "product_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_pack_electronics_and_busbar
+              source_ids:
+                - ems-battery-busbars
+                - ghg-inventory-method
             ranges: []
         - row_id: discarded_rejected_pack
           role: "Discarded assembled pack reject"
@@ -390,6 +510,18 @@ dataset_production:
       site_scope: "converter and relevant meters"
       aggregation_rule: "Subdivide or allocate each measured resource, reconcile allocated and unassigned amounts, and retain source units."
       quality_evidence: "Meter calibration or verification, interval coverage and documented physical attribution."
+    - protocol_id: cp_pack_electronics_and_busbar
+      process_id: "contract_stationary_pack_assembly"
+      flow_role: "Separately issued pack BMS and conductor interconnects"
+      record_type: "Approved bill of materials, inventory, weighing, release and disposition records"
+      raw_fields: "Order and pack ID, approved model and revision, part and lot, grade and finish, owner, parent assembly, actual issue and usable return, stock and work in progress, installed or removed parts, rejected-state and receiver records"
+      collection_method: "Match actual issue and any installation to the approved pack bill of materials. Tare weights or convert recorded counts with a verified same-lot mass. Verify physically separate returns and waste. For applicable damaged lithium-ion packs, capture documented condition and authorized disposition in the actual pack record."
+      unit: "kg"
+      frequency: "Each physical issue, installation or removal, stock checkpoint, return and waste transfer"
+      temporal_coverage: "Matched factory cohort and first verified disposition"
+      site_scope: "Converter stock, assembly and acceptance areas, customer or waste receiver"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Approved bill of materials and release, part label or material certificate, source and weight evidence, ownership and actual recipient"
     - protocol_id: cp_inventory_screen
       process_id: "contract_stationary_pack_assembly"
       flow_role: "coverage"
@@ -423,6 +555,18 @@ dataset_production:
       output: "kg by material and destination, and reconciled cohort mass difference"
       source_ids:
         - taimatsu-backup-pack
+        - ghg-inventory-method
+    - id: calc_pack_electronics_and_busbar
+      applies_to: "Separately identified BMS and busbar interfaces"
+      rule: "For the matched closed cohort, reconcile opening stock and external issues by part and owner to closing stock, installed mass on accepted or intact rejected packs, documented separate returns and waste, and any supported other fate. Use gross minus tare or verified same-lot unit mass times count. Record a physical return as its own output on the same gross issue basis. Internal reissues and parent assembly constituents stay in the subsidiary ledger. Divide attributable exchange quantities by positive N."
+      inputs:
+        - cp_pack_electronics_and_busbar
+        - cp_first_release
+        - calc_accepted_count
+      output: "kg per item by identified exchange and actual fate"
+      source_ids:
+        - prime-backup-architecture
+        - ems-battery-busbars
         - ghg-inventory-method
     - id: calc_assigned_electricity
       applies_to: "electricity"
@@ -485,6 +629,14 @@ validation_rules:
     source_ids:
       - taimatsu-backup-pack
       - ghg-inventory-method
+  - rule_id: val_pack_electronics_and_busbar
+    applies_to: "Pack-level BMS, specified busbar and actual dispositions"
+    rule: "Verify the model, classification of the part within the pack, material certificate or label, owner, part-level issue and matched acceptance record. Where a component physically leaves separately, verify the documented condition and custody or waste receipt. Prevent duplicate reporting of BMS or busbars within the parent input or intact pack reject. Keep sealed cells unbreached within the declared operations and use the actual pack condition and authorized receiver for waste cases."
+    source_ids:
+      - prime-backup-architecture
+      - ems-battery-busbars
+      - ul-pack-test
+      - us-epa-li-ion-recycling-faq
   - rule_id: val_resources_and_interfaces
     applies_to: "allocation and wider model"
     rule: "Reconcile allocated utility quantities against meters and the physical driver totals. Verify separate material custody, service and waste interfaces and prevent duplicate upstream or treatment burdens. Require evidence of absence before reporting an inactive flow as zero."
@@ -536,13 +688,29 @@ data_sources:
     type: "literature"
     reference: "Jiangsu Tongrun Equipment, offering prospectus, 31 July 2024, printed p. 1-1-70. https://static.cninfo.com.cn/finalpage/2024-07-31/1220755507.PDF"
     used_for: "Corroborates a named actual pack processing contract and a processing payment claim. It supplies no accepted cohort or title proof."
+  - id: "prime-backup-architecture"
+    type: "literature"
+    reference: "[Prime Energy Contract Services, Battery Architecture & Pack Design, BMS & System Integration and Power Distribution & Busbars](https://primeenergycs.com/engineering/battery-architecture-pack-design/)"
+    used_for: "Contractor describes BMS and conductive interconnects within pack architectures based on sealed cells."
+  - id: "ems-battery-busbars"
+    type: "literature"
+    reference: "[EMS, Battery Busbars for Accumulator Packs, and Conductor Material & Insulation](https://ems-power.com/en/battery-busbars)"
+    used_for: "Manufacturer identifies bare Cu-ETP and distinct plated or alternate busbar materials as actual interconnect product types."
+  - id: "ul-pack-test"
+    type: "literature"
+    reference: "[UL Solutions, Battery Module and Pack Testing for Manufacturers, BMS functional safety and stationary applications](https://www.ul.com/services/battery-module-and-pack-testing-manufacturers)"
+    used_for: "Safety and functional check context for pack-level BMS in stationary applications. The job's own release documentation establishes its actual checks."
+  - id: "us-epa-li-ion-recycling-faq"
+    type: "official_guidance"
+    reference: "[US EPA, Lithium-Ion Battery Recycling FAQ, damaged, defective or recalled batteries](https://www.epa.gov/hw/lithium-ion-battery-recycling-frequently-asked-questions)"
+    used_for: "Distinguishes intact from breached cells and applicable observed condition as waste-handling evidence for lithium-ion packs. Apply the job's actual local documentation and receiver."
   - id: "ghg-inventory-method"
     type: "standard"
     reference: "WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, Chapters 8 and 9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
     used_for: "General principles for primary site activity data, physical allocation and data-quality disclosure."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7b11c8ef339b8ad6f7c7a0630c3e5d11a330da0bd4995b5d25dca8fb97b5592b"
+  source_sha256: "sha256:19d2bf2f31dbf1c84d5c2c5a087a695467672890c59f2ff9896672bb4a0da07a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7144"
@@ -593,16 +761,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19266"
+    - unit_id: "normative_24804"
       family: "allocation"
       span:
         start:
-          offset: 19266
-          line: 259
+          offset: 24804
+          line: 349
           column: 1
         end:
-          offset: 21204
-          line: 271
+          offset: 26742
+          line: 361
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n### Attribution to each accepted service cohort\n\nUse a matched closed order or cohort for each converter site and pack model. A service order with no qualifying acceptance retains its measured totals and failure status. It supplies no per-item dataset and contributes no undisclosed burden to another order.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_direct` | resources shared across jobs | Prefer direct job records or subdivision. Use a supported physical driver for each remaining shared resource. For electricity, use time-matched submeter shares or recorded duration only when job loads are demonstrably comparable. Divide by the sum of that driver over all jobs sharing the meter and reconcile allocated and unallocated amounts to the total. A fee or pack count is insufficient as a default driver. | `ghg-inventory-method` |\n| `alloc_attempts` | rework and carry-over | Attribute documented new-pack attempts, integral acceptance checks, failed checks and pre-release rework to the initiating job and one lineage. Record consumed replacements as new issue events and internal reuse as an internal movement. Carry work and its burdens across periods once. Leave partly open orders outside the normalized cohort unless their completed portions and all attributed quantities can be independently isolated and reconciled. | `taimatsu-backup-pack`, `ghg-inventory-method` |\n| `alloc_single_reference` | transfer and closed residuals | Assign the conversion burdens to the accepted service. Report returned stock, accepted pack custody and documented waste separately. Record actual residual custody and treatment. Sale, collection or recycling of residuals alone earns no credit. Escalate a documented separate co-product or a scope conflict for explicit review before applying the single-service rule. | `unsd-cpc3-division88`, `ghg-inventory-method` |\n\n"
       headings:
@@ -621,12 +789,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19266
-              line: 259
+              offset: 24804
+              line: 349
               column: 1
             end:
-              offset: 19306
-              line: 259
+              offset: 24844
+              line: 349
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -641,18 +809,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28962"
+    - unit_id: "normative_36454"
       family: "validation"
       span:
         start:
-          offset: 28962
-          line: 302
+          offset: 36454
+          line: 394
           column: 1
         end:
-          offset: 30909
-          line: 315
+          offset: 39076
+          line: 408
           column: 1
-      markdown: "## 9. Validation Rules\n\n### Qualification and evidence checks\n\nReview the signed commercial, stock, release and environmental evidence behind each declared result.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_paid_complete_pack` | scope | Reject absent or inconsistent fee, ownership, new sealed commercial input status, stationary civil backup application, completed pack state or first authorized factory gate release. A shipment record, goods invoice, catalog description or separately commissioned test alone is insufficient. | `unsd-cpc3-division88`, `unsd-cpc3-service-88752`, `unsd-cpc3-accumulator-goods`, `unsd-isic-2720`, `prime-customer-cells`, `taimatsu-backup-pack`, `tongrun-pack-pricing` |\n| `val_count_and_basis` | service denominator and scope match | Require a positive unique first accepted count and consistent item, kg and MJ bases. Exclude later releases and rejected or unfinished units. Confirm the counted cohort matches every normalized numerator. A count derived solely from stock or invoices fails. | `taimatsu-backup-pack`, `ghg-inventory-method` |\n| `val_material_fate` | custody and completeness | Check measured net mass and cohort balance, trace stock, returns and authorized waste destination, and review open holds, reported missing amounts and uncertainty. Reject overlapping terminal fates or repeat counting of the completed pack and its constituents. Unexplained material residuals and unknown disposition preclude a complete result. | `taimatsu-backup-pack`, `ghg-inventory-method` |\n| `val_resources_and_interfaces` | allocation and wider model | Reconcile allocated utility quantities against meters and the physical driver totals. Verify separate material custody, service and waste interfaces and prevent duplicate upstream or treatment burdens. Require evidence of absence before reporting an inactive flow as zero. | `unsd-cpc3-division88`, `ghg-inventory-method` |\n\n"
+      markdown: "## 9. Validation Rules\n\n### Qualification and evidence checks\n\nReview the signed commercial, stock, release and environmental evidence behind each declared result.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_paid_complete_pack` | scope | Reject absent or inconsistent fee, ownership, new sealed commercial input status, stationary civil backup application, completed pack state or first authorized factory gate release. A shipment record, goods invoice, catalog description or separately commissioned test alone is insufficient. | `unsd-cpc3-division88`, `unsd-cpc3-service-88752`, `unsd-cpc3-accumulator-goods`, `unsd-isic-2720`, `prime-customer-cells`, `taimatsu-backup-pack`, `tongrun-pack-pricing` |\n| `val_count_and_basis` | service denominator and scope match | Require a positive unique first accepted count and consistent item, kg and MJ bases. Exclude later releases and rejected or unfinished units. Confirm the counted cohort matches every normalized numerator. A count derived solely from stock or invoices fails. | `taimatsu-backup-pack`, `ghg-inventory-method` |\n| `val_material_fate` | custody and completeness | Check measured net mass and cohort balance, trace stock, returns and authorized waste destination, and review open holds, reported missing amounts and uncertainty. Reject overlapping terminal fates or repeat counting of the completed pack and its constituents. Unexplained material residuals and unknown disposition preclude a complete result. | `taimatsu-backup-pack`, `ghg-inventory-method` |\n| val_pack_electronics_and_busbar | Pack-level BMS, specified busbar and actual dispositions | Verify the model, classification of the part within the pack, material certificate or label, owner, part-level issue and matched acceptance record. Where a component physically leaves separately, verify the documented condition and custody or waste receipt. Prevent duplicate reporting of BMS or busbars within the parent input or intact pack reject. Keep sealed cells unbreached within the declared operations and use the actual pack condition and authorized receiver for waste cases. | prime-backup-architecture, ems-battery-busbars, ul-pack-test, us-epa-li-ion-recycling-faq |\n| `val_resources_and_interfaces` | allocation and wider model | Reconcile allocated utility quantities against meters and the physical driver totals. Verify separate material custody, service and waste interfaces and prevent duplicate upstream or treatment burdens. Require evidence of absence before reporting an inactive flow as zero. | `unsd-cpc3-division88`, `ghg-inventory-method` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -669,12 +837,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28962
-              line: 302
+              offset: 36454
+              line: 394
               column: 1
             end:
-              offset: 28984
-              line: 302
+              offset: 36476
+              line: 394
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -758,119 +926,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_19266"
+      unit_id: "normative_24804"
       source_span:
         start:
-          offset: 19357
-          line: 263
+          offset: 24895
+          line: 353
           column: 1
         end:
-          offset: 19615
-          line: 263
+          offset: 25153
+          line: 353
           column: 259
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_direct"
       identity_kind: "explicit"
-      unit_id: "normative_19266"
+      unit_id: "normative_24804"
       source_span:
         start:
-          offset: 19688
-          line: 267
+          offset: 25226
+          line: 357
           column: 1
         end:
-          offset: 20178
-          line: 267
+          offset: 25716
+          line: 357
           column: 491
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_attempts"
       identity_kind: "explicit"
-      unit_id: "normative_19266"
+      unit_id: "normative_24804"
       source_span:
         start:
-          offset: 20179
-          line: 268
+          offset: 25717
+          line: 358
           column: 1
         end:
-          offset: 20722
-          line: 268
+          offset: 26260
+          line: 358
           column: 544
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_single_reference"
       identity_kind: "explicit"
-      unit_id: "normative_19266"
+      unit_id: "normative_24804"
       source_span:
         start:
-          offset: 20723
-          line: 269
+          offset: 26261
+          line: 359
           column: 1
         end:
-          offset: 21202
-          line: 269
+          offset: 26740
+          line: 359
           column: 480
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 29025
-          line: 306
+          offset: 36517
+          line: 398
           column: 1
         end:
-          offset: 29125
-          line: 306
+          offset: 36617
+          line: 398
           column: 101
     - pointer: "/validation_rules/1"
       rule_id: "val_paid_complete_pack"
       identity_kind: "explicit"
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 29198
-          line: 310
+          offset: 36690
+          line: 402
           column: 1
         end:
-          offset: 29700
-          line: 310
+          offset: 37192
+          line: 402
           column: 503
     - pointer: "/validation_rules/2"
       rule_id: "val_count_and_basis"
       identity_kind: "explicit"
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 29701
-          line: 311
+          offset: 37193
+          line: 403
           column: 1
         end:
-          offset: 30073
-          line: 311
+          offset: 37565
+          line: 403
           column: 373
     - pointer: "/validation_rules/3"
       rule_id: "val_material_fate"
       identity_kind: "explicit"
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 30074
-          line: 312
+          offset: 37566
+          line: 404
           column: 1
         end:
-          offset: 30519
-          line: 312
+          offset: 38011
+          line: 404
           column: 446
     - pointer: "/validation_rules/4"
-      rule_id: "val_resources_and_interfaces"
+      rule_id: "val_pack_electronics_and_busbar"
       identity_kind: "explicit"
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 30520
-          line: 313
+          offset: 38012
+          line: 405
           column: 1
         end:
-          offset: 30907
-          line: 313
+          offset: 38686
+          line: 405
+          column: 675
+    - pointer: "/validation_rules/5"
+      rule_id: "val_resources_and_interfaces"
+      identity_kind: "explicit"
+      unit_id: "normative_36454"
+      source_span:
+        start:
+          offset: 38687
+          line: 406
+          column: 1
+        end:
+          offset: 39074
+          line: 406
           column: 388
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -959,135 +1140,147 @@ normative_context:
           column: 351
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19266"
+      unit_id: "normative_24804"
       source_span:
         start:
-          offset: 19266
-          line: 259
+          offset: 24804
+          line: 349
           column: 1
         end:
-          offset: 19306
-          line: 259
+          offset: 24844
+          line: 349
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_19266"
+      unit_id: "normative_24804"
       source_span:
         start:
-          offset: 19357
-          line: 263
+          offset: 24895
+          line: 353
           column: 1
         end:
-          offset: 19615
-          line: 263
+          offset: 25153
+          line: 353
           column: 259
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_19266"
+      unit_id: "normative_24804"
       source_span:
         start:
-          offset: 19688
-          line: 267
+          offset: 25226
+          line: 357
           column: 1
         end:
-          offset: 20178
-          line: 267
+          offset: 25716
+          line: 357
           column: 491
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_19266"
+      unit_id: "normative_24804"
       source_span:
         start:
-          offset: 20179
-          line: 268
+          offset: 25717
+          line: 358
           column: 1
         end:
-          offset: 20722
-          line: 268
+          offset: 26260
+          line: 358
           column: 544
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_19266"
+      unit_id: "normative_24804"
       source_span:
         start:
-          offset: 20723
-          line: 269
+          offset: 26261
+          line: 359
           column: 1
         end:
-          offset: 21202
-          line: 269
+          offset: 26740
+          line: 359
           column: 480
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 28962
-          line: 302
+          offset: 36454
+          line: 394
           column: 1
         end:
-          offset: 28984
-          line: 302
+          offset: 36476
+          line: 394
           column: 23
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 29025
-          line: 306
+          offset: 36517
+          line: 398
           column: 1
         end:
-          offset: 29125
-          line: 306
+          offset: 36617
+          line: 398
           column: 101
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 29198
-          line: 310
+          offset: 36690
+          line: 402
           column: 1
         end:
-          offset: 29700
-          line: 310
+          offset: 37192
+          line: 402
           column: 503
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 29701
-          line: 311
+          offset: 37193
+          line: 403
           column: 1
         end:
-          offset: 30073
-          line: 311
+          offset: 37565
+          line: 403
           column: 373
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 30074
-          line: 312
+          offset: 37566
+          line: 404
           column: 1
         end:
-          offset: 30519
-          line: 312
+          offset: 38011
+          line: 404
           column: 446
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_28962"
+      unit_id: "normative_36454"
       source_span:
         start:
-          offset: 30520
-          line: 313
+          offset: 38012
+          line: 405
           column: 1
         end:
-          offset: 30907
-          line: 313
+          offset: 38686
+          line: 405
+          column: 675
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_36454"
+      source_span:
+        start:
+          offset: 38687
+          line: 406
+          column: 1
+        end:
+          offset: 39074
+          line: 406
           column: 388
 projection_metadata:
   contract_version: "2"
@@ -1096,5 +1289,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7b11c8ef339b8ad6f7c7a0630c3e5d11a330da0bd4995b5d25dca8fb97b5592b"
-  generated_content_sha256: "sha256:b435f30a9250c58c911ed7d3ebc9c596bd8b4a82e8b2e23c9b0af2c281f70e43"
+    sha256: "sha256:19d2bf2f31dbf1c84d5c2c5a087a695467672890c59f2ff9896672bb4a0da07a"
+  generated_content_sha256: "sha256:e2574c24e760bff4fe5699d4fdc620568e953d3996f7ce2c77946aec2591846d"
