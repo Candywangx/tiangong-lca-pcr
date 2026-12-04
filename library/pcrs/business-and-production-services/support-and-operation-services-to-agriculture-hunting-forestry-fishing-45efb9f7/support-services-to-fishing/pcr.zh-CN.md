@@ -132,6 +132,21 @@ CPC 3.0 的捕捞支持服务子类涵盖与渔业有关的支持服务。印度
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 
+###### 分级工位清洁用次氯酸钠溶液（`station_sodium_hypochlorite_solution`）
+
+仅用于按实际记录品级和浓度发放至纳入作业设备及作业面清洁或消毒的溶液。核实供应方身份及所供溶液基准。排除未使用库存、无关区域和已覆盖的供应负荷。其他经证实配制品按实际身份和证据记录。
+
+- 选定流：分级工位清洁用次氯酸钠溶液
+- 流属性/单位：质量 / kg
+- 数量规则：归属供应溶液 kg 除以正的验收鱼货净 kg
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_station_sanitation`
+- 来源：`codex-fish-cleaning-cxc52`；`fao-fish-sodium-hypochlorite`
+
 #### 输出
 
 ##### 产品流
@@ -190,6 +205,53 @@ CPC 3.0 的捕捞支持服务子类涵盖与渔业有关的支持服务。印度
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 
+##### 基本流
+
+###### 经核实工位排口的总悬浮固体（`station_direct_tss`）
+
+仅用于有记录的环境排口及具有代表性的直接排口总悬浮固体检测，并保留其过滤和干基。分开筛出固体及移交废物或下水道。核实实际淡水或海洋受纳介质。
+
+- 选定流：经核实工位排口的总悬浮固体
+- 流属性/单位：质量 / kg
+- 数量规则：归属直接排放的总悬浮固体 kg 除以正的验收鱼货净 kg
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_station_direct_outlet`
+- 来源：`fao-fishing-harbour-washwater`；`epa-station-water-method-bases`
+
+###### 经核实工位排口的五日生化需氧量（`station_direct_bod5`）
+
+仅采用匹配实际直接排口的代表性五日生化需氧量，按氧当量及有记录的规程和抑制基准。分开处理移交、其他检测时长及重叠化学需氧量。不由清洗鱼货质量推定需氧量。
+
+- 选定流：经核实工位排口的五日生化需氧量
+- 流属性/单位：质量 / kg
+- 数量规则：归属直接排口按 O2 计的 BOD5 kg 除以正的验收鱼货净 kg
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_station_direct_outlet`
+- 来源：`fao-fishing-harbour-washwater`；`epa-station-water-method-bases`
+
+###### 经核实工位排口的总余氯（以氯计）（`station_direct_total_residual_chlorine`）
+
+仅采用采样时间及基质相容、以 Cl2 报告的直接排口总余氯化验及匹配原生指标。分开游离余氯、总剩余氧化剂及单列化学物质。不由次氯酸钠采购或发放量推定余氯浓度。
+
+- 选定流：经核实工位排口的总余氯（以氯计）
+- 流属性/单位：质量 / kg
+- 数量规则：归属直接排口按 Cl2 计的总余氯 kg 除以正的验收鱼货净 kg
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_station_direct_outlet`
+- 来源：`epa-residual-chlorine-method`；`fao-fishing-harbour-washwater`
+
 ## 7. 分配与共产品处理
 
 | rule_id | Applies to | Rule | source_ids |
@@ -211,6 +273,8 @@ CPC 3.0 的捕捞支持服务子类涵盖与渔业有关的支持服务。印度
 | cp_ice_issue | landing_grading | 实际投入的作业用冰 | 冰供应及出库登记 | 批次及时间；冰供应商或库存编号；实测领用和退回量；皮重和未结库存 | 独立于鱼货称重单核对领用、退回及库存。存在场内制冰时，其实测投入另行连接。 | kg | 每笔领用和退回 | 批次组及对应库存结账 | 仅限向服务工位发放的库存 | 汇总已核实的范围内外购冰消耗量并除以匹配组验收净质量 | 支持用冰净额并区分货主物料的库存和称重记录 |
 | cp_solid_disposition | landing_grading | 拒收鱼货和分离固体 | 去向、库存及接收记录 | 作业、批次及事件；废物流及状态；实际净质量；交还货主或废物状态；接收方、处理和日期；库存变化 | 将已称量的转移及货主收回同相应接收证据匹配。分别核对先前产生量及暂存库存。 | kg | 每次处置及库存结账 | 匹配批次组，包括其残余物的后续已举证转移 | 服务工位保管交接点及实际接收去向 | 各已核实废物流按本身计量口径汇总，再除以匹配组验收净质量 | 皮重和称重记录、签署的接收凭证或转移单及留存数量 |
 | cp_sewer_disposition | landing_grading | 可归属清洗废水 | 排放记录或水平衡记录 | 作业或可归属时段；接收去向；仪表或已核实的平衡计算输入；实际下水道接入关系；其他已知损失或转移；体积 | 追踪接收去向并采用废水实测体积或成文的水平衡推导。披露缺乏依据的体积或处理情况。 | m3 | 每次可归属清洗或经核实的共用区间 | 匹配批次组及收尾 | 指定工位及经核实的接收点 | 按去向汇总可归属体积并除以匹配组验收净质量 | 排水线路记录和接收证据，以及计量数据或可复算的水平衡资料 |
+| cp_station_sanitation | landing_grading | 归属清洁产品和器具使用 | 供应、存量、服务及共用作业台账 | 产品身份、品级和浓度、质量或体积与密度、期初期末存量、实发或退回、事件、服务区及设备、供应方范围和工位及批次用途 | 记录供应方配方，称量净发放量或用相容体积和密度。优先归属专用清洗，对共用区间采用经核验的因果动因。仅在边界内且另有覆盖时记录经核实的器具或周转箱份额。 | 产品 kg、设备使用及存量记录 | 按发放、作业及共用时段 | 匹配作业及收尾，含返工 | 仅实际分拣分级工位 | 每 1 kg 参考流 | 核实实际产品、实测归属、保留或退回存量及承包方已覆盖负荷。 |
+| cp_station_direct_outlet | landing_grading | 有实际受纳环境及实测基准的工位直接排放 | 排水、经核实的终点、排放计量及实验室记录 | 排口标识、作业及时段、路径、上游固体或控制、实际淡水或海洋受纳介质、体积和间歇排放、分析物与方法、范围、报告限及采样时间 | 将实际排口证明及代表性分析检测配对有记录的排放时段，区分转往外部废水和所留存固体。 | 按相容分析报告基准的 m3、mg/L 及 kg | 各有记录排放时段及对应代表性样品 | 同一验收或返工批次及归属工位工况 | 仅经核实的直接环境终点 | 每 1 kg 参考流 | 核实相容单位、介质和终点，区分缺失、未检出及经核实不适用情形。 |
 
 ### 计算规则
 
@@ -218,7 +282,9 @@ CPC 3.0 的捕捞支持服务子类涵盖与渔业有关的支持服务。印度
 | --- | --- | --- | --- | --- | --- |
 | net_accepted_mass | accepted_grading_service | 对兼具签署等级验收和已核实交还的唯一子批次汇总纯鱼净质量。纯鱼净质量为毛重扣除皮重，以及毛重中尚未随皮重扣除且已单独测得的冰或游离水。核对实测接收鱼货净质量与验收、退还拒收品、核实废物及暂留鱼货净质量，再计入经签署的实测差异。鱼类固体只有在有记录的可比鱼货质量口径下才纳入该平衡，湿废物及废水仍各用自身清单口径。 | cp_order_and_custody; cp_grade_mass; cp_solid_disposition | 已结案批次组的正值验收净质量，单位 kg。未解决结案差异时不给出强度。 | |
 | allocate_common_pool | 共用工位公用设施 | 将无重复的实测共用总量乘以符合条件作业占同一期间所有用途驱动量的份额。专用计量已经计入共用总量的，先扣除再对其余量分配。保留未分配量可见，重要的归属缺口作为证据缺口。 | cp_station_electricity; cp_station_water; cp_sewer_disposition | 各作业和公用设施的可归属共用份额及核对后的余量 | |
-| cohort_intensity | purchased_grid_electricity, piped_potable_water, purchased_water_ice, rejected_whole_fish_waste, screened_fish_solids, grading_washdown_wastewater | 分别将批次组内每类实际范围内交换量总和除以同组通过 net_accepted_mass 得到的验收鱼货净质量，单位 kg。两个总量涵盖同一作业集，包括失败作业和返工的可归属资源及残余物。分母为零或未知时暂不报告归一结果。 | net_accepted_mass; allocate_common_pool; cp_station_electricity; cp_station_water; cp_ice_issue; cp_solid_disposition; cp_sewer_disposition | 每 1 kg 参考流的各项交换量，附覆盖范围披露 | |
+| calc_station_cleaning | station_sodium_hypochlorite_solution 及经核实的清洁供应 | 对账期初库存及收货与期末、未使用退回、实际发放产品、独立证实损失及无关用途。采用供应时产品质量，或实测体积乘相容品级密度。先归属实测专用作业，再按同期共用活动的有据份额分配。与外购水和冰分开核查，清洗用水只计一次。分别记录损失实际去向，不凭投加量推定化学排放。 | cp_station_sanitation、供应方和存量记录、实际用量和作业范围 | 归一化前归属供应产品原始 kg | codex-fish-cleaning-cxc52, fao-fish-sodium-hypochlorite |
+| calc_station_direct_outlet | 实际工位直接排水 | 配对同一排口及时段相容实测或有据对账体积 V（m3）与代表性排放浓度 C（mg/L）。按分析物及确切分析基准汇总 V × C × 0.001 作为原始 kg。直接排放、下水道、留存、筛出和单独转移物流互斥。保留质量控制、采样代表性、报告限、方法覆盖及相容未检出处理。未观测或无证据排放保留未解决。仅在实际设备和工况证实纳入范围无燃烧时，将燃烧记为不适用。 | cp_station_direct_outlet、匹配排水路线、计量、分析结果和设备证据 | 归一化前相容实测基准的直接排放组分原始负荷 | fao-fishing-harbour-washwater, epa-residual-chlorine-method |
+| cohort_intensity | 有证据的全部边界内清单行 | 将各可归属的原始数量除以通过 net_accepted_mass 得到的匹配正值验收鱼货净 kg。捕集和直接排放量对应同一批次，包括可归属失败作业及返工。每个独立确立的事件及组分仅计一次，分母为零或未知时暂不报告归一结果。 | net_accepted_mass; allocate_common_pool; cp_station_electricity; cp_station_water; cp_ice_issue; cp_solid_disposition; cp_sewer_disposition; calc_station_cleaning; calc_station_direct_outlet | 每 1 kg 参考流的各相容交换量，附覆盖范围披露 | |
 
 ### 数据质量要求
 
@@ -258,5 +324,11 @@ CPC 3.0 的捕捞支持服务子类涵盖与渔业有关的支持服务。印度
 | id-oss-kbli03133 | official_guidance | [印度尼西亚统一线上申报系统，KBLI 2020 第 03133 类，海洋捕捞后服务](https://oss.go.id/en/kbli/detail/875802ed-c576-4bd8-a4ea-be5f05b3e975) | 印度尼西亚活动分类明确包括海洋捕捞后的收费或合同分拣与分级 |
 | id-kkp-marine-postharvest | official_guidance | [印度尼西亚海洋和渔业部，海洋捕捞后经营服务标准，KBLI 03133，第 608 页](https://ppid.kkp.go.id/media/uploads/document_information_public/Persyaratan_perizinan._1xCPibA.pdf) | 将分拣和称量与其他上市前准备、检测、存储及分销活动区分 |
 | cefas-discard-trial-2014 | literature | [英国环境、渔业和水产养殖科学中心，英格兰禁弃渔获试验最终报告，2014 年，第 2.3、3.4 节及表 7](https://assets.publishing.service.gov.uk/media/5a7de62aed915d74e6222c97/Discard_Ban_Trial_Report_v11.pdf#page=32) | 政府资助的现场试验中分别收费的岸上装卸以及独立的保管和运输阶段 |
+| codex-fish-cleaning-cxc52 | official_guidance | [食品法典 CXC 52-2003，第 3.2.2 及 3.4.1 节](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXC+52-2003%2FCXC_052e.pdf#page=58) | 支持作业可归属清洁、冲洗及消毒物料证据。不决定实际工位用剂或数量。 |
+| fao-fish-sodium-hypochlorite | official_guidance | [粮农组织《海产品安全和质量评估与管理》，第 7 章，清洁剂和消毒剂](https://www.fao.org/4/y4743e/y4743e0h.htm) | 记载次氯酸钠的特定供应形态，从采购及服务记录核实实际产品；不将实例作为投加量或排放指标。 |
+| fao-fishing-harbour-washwater | official_guidance | [粮农组织孟加拉湾计划《清洁渔港》，第 4 章、表 4-1 及鱼类操作区](https://www.fao.org/4/x5624e/x5624e07.htm) | 识别渔港分开管理的清洗水及鱼类操作地面清洗物流。不确定本工位实际排口或污染物质量。 |
+| epa-residual-chlorine-method | method_factor | [美国环保署《水生毒性鉴别评价方法》第二阶段，总余氯讨论](https://www.epa.gov/sites/default/files/2015-09/documents/owm0343.pdf#page=55) | 为废水另行实测的总余氯提供方法依据，区别于溶液使用量。方法与基质相容性和实际原生匹配需要项目证据。 |
+| epa-station-water-method-bases | method_factor | [美国环保署 40 CFR 136.3，表 IB，BOD5、CBOD5 和总悬浮固体分析区别](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-136/section-136.3) | 方法定义区分五日及抑制性需氧量检测与实测悬浮固体。核实实际记录的方法及水基质。 |
+
 
 上述来源提供分类和活动背景。本服务缺少可直接采用的每千克电力、用水、废物、废水、得率和收费区间。依据符合条件的场址记录得到实际数量。试验的支出及物料量仅适用于该试验的作业、交接点和去向。
