@@ -96,11 +96,11 @@ The cards name individual potential exchanges for the observed job. Expand the f
 
 ###### Diesel fuel (`diesel_fuel`)
 
-Count actual job consumption by metered equipment or a reconciled job tank. Separate on-site use from each attributable journey or subcontracted haul.
+Record attributable delivered fuel for supply separately from actual burned fuel and documented unburned loss. Match them through metered equipment or a reconciled job tank. Separate onsite equipment, actual travel and subcontracted haul coverage.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Volume / m3
-- Amount rule: Job-attributable metered m3 of diesel consumed, including attributable corrections.
+- Amount rule: Job-attributable actual diesel burned plus independently evidenced attributable unburned losses in m3 divided by N.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -135,6 +135,36 @@ Use this product flow for actual delivered freshwater, recording supplier and ro
 - Basis kind: `reference_flow`
 - Evidence kind: `source_rule`
 - Sources: `us-cfr-3171-25-2025`
+
+###### Separately supplied water-based well fluid (`supplied_water_based_well_fluid`)
+
+Use only for a separately procured water-based fluid product actually introduced for the included plugging work. Record supplied state and formulation for native linking. Exclude fluid already in the well, idle stock, on-site mixing water already covered by constituent inputs and any fluid already included in a supplier service.
+
+- Selected flow: Separately supplied water-based well fluid
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net supplied product kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_materials`
+- Sources: `epa-well-plugging-materials`
+
+###### Polypropylene sorbent for attributable immediate cleanup (`job_polypropylene_sorbent`)
+
+Use only documented polypropylene sorbent issued to included immediate plugging-related cleanup. Exclude unused returns, unrelated legacy contamination and material already counted in a cleanup contractor's inventory.
+
+- Selected flow: Polypropylene sorbent for attributable immediate cleanup
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed dry sorbent supplied kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_materials`
+- Sources: `epa-job-sorbent-identity`
 
 #### Outputs
 
@@ -198,6 +228,21 @@ Use only for separately observed set cement discarded by the job. Keep this wast
 - Evidence kind: `source_rule`
 - Sources: `us-cfr-3171-25-2025`, `epa-oil-gas-production-wastes-2019`
 
+###### Spent polypropylene sorbent transferred to a waste receiver (`job_spent_polypropylene_sorbent`)
+
+Include actual separately weighed used sorbent with verified waste classification and receiving evidence. Record its measured as-transferred state and retained liquid. Avoid counting the same captured liquid in separately transferred well fluid or as an ambient release.
+
+- Selected flow: Spent polypropylene sorbent transferred to a waste receiver
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net as-transferred spent media kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_custody_and_waste`
+- Sources: `epa-job-sorbent-identity`; `epa-well-plugging-materials`
+
 ##### Elementary flows
 
 ###### Fossil carbon dioxide to air from diesel combustion (`fossil_co2_to_air`)
@@ -228,6 +273,111 @@ Use only attributable methane observed from the identified well within the servi
 - Evidence kind: `source_rule`
 - Sources: `netl-conventional-well-methane-2024`
 
+###### Biogenic carbon dioxide from documented blend combustion (`diesel_biogenic_co2_to_air`)
+
+Use only for verified biogenic carbon in the actual fueled job combustion, with origin-resolved measurement or applicable component factors. Keep measured combined, fossil and individual parts disjoint. If the origin is unknown, keep it unresolved.
+
+- Selected flow: Biogenic carbon dioxide from documented blend combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct biogenic CO2 kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_air`
+- Sources: `epa-well-job-mobile-ghg`; `epa-ghg-emission-factors-2025`
+
+###### Methane from included equipment combustion (`equipment_combustion_methane_to_air`)
+
+Use a documented fuel-, equipment-, control- and duty-matched measurement or factor. Record any verified carbon-origin coverage. Keep engine methane separate from unburned well-origin methane and do not assign blend methane origin by a fuel volume fraction alone.
+
+- Selected flow: Methane from included equipment combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed combustion CH4 kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_air`
+- Sources: `epa-ghg-emission-factors-2025`; `epa-well-job-mobile-ghg`
+
+###### Nitrous oxide from included equipment combustion (`equipment_combustion_n2o_to_air`)
+
+Match documented road, non-road or stationary engine activity, source controls, vintage and fuel to a verified compatible N2O factor or measured exhaust mass. Preserve actual cold start, loaded operation and idle coverage where the evidence separates them.
+
+- Selected flow: Nitrous oxide from included equipment combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed combustion N2O kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_air`
+- Sources: `epa-ghg-emission-factors-2025`; `epa-well-job-mobile-ghg`
+
+###### Carbon monoxide from included equipment exhaust (`equipment_exhaust_co_to_air`)
+
+Use documented load and controls with an applicable source-matched CO measurement or factor. Keep unrelated combustion sources separate.
+
+- Selected flow: Carbon monoxide from included equipment exhaust
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct CO kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_air`
+- Sources: `epa-well-job-stationary-diesel`; `epa-well-job-road-exhaust`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from included equipment exhaust (`equipment_exhaust_nox_to_air`)
+
+Use only a documented NO2-equivalent aggregate and compatible native coverage. Keep single species disjoint from the same covered aggregate.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide from included equipment exhaust
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct NOx as NO2 kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_air`
+- Sources: `epa-well-job-stationary-diesel`; `epa-well-job-road-exhaust`
+
+###### PM2.5 from included equipment exhaust (`equipment_exhaust_pm25_to_air`)
+
+Use compatible aerodynamic exhaust PM2.5 with actual control, filterable or condensable coverage. Keep traffic abrasion, resuspended dust and overlapping particle fractions separate.
+
+- Selected flow: PM2.5 from included equipment exhaust
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust PM2.5 kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_air`
+- Sources: `epa-well-job-stationary-diesel`; `epa-well-job-road-exhaust`
+
+###### Sulfur dioxide from included equipment exhaust (`equipment_exhaust_so2_to_air`)
+
+Use matched gaseous SO2 measurement or actual burned fuel, verified sulfur and a method-compatible gaseous conversion or control basis. Separate particulate sulfate and do not infer sulfur from fuel limits.
+
+- Selected flow: Sulfur dioxide from included equipment exhaust
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed gaseous combustion SO2 kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_air`
+- Sources: `epa-well-job-stationary-diesel`; `epa-well-job-fuel-sulfur`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -246,19 +396,21 @@ The ledgers below document site evidence before native flow identities are avail
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_closure | well_plugging | Well eligibility and completion acceptance | Work order, completion report, agency decision and exception ledger | well_id, site, jurisdiction, well_type, status_at_entry, operator, commissioning_party, contractor, work_order, report_id, completion_date, authority, acceptance_id, effective_date, decision_scope, attempt_id, status, related_work_orders | Cross-match the work package and completion report with the competent authority's verified decision or official status. Record the separate reclamation or monitoring package and audit the chain across corrections. | Item(s) | Each job authorization, acceptance decision, status change and rework | Job intake through accepted decision and attributable closeout, including bridged periods | Same eligible well and work package identified in every ledger | per reference flow | Source copies or verified document references, matching well identifier and decision date, and reconciliation of attempts |
-| cp_fuel_and_haul | well_plugging | Equipment consumption and job travel or haul | Meter, inventory and movement log | well_id, equipment_id, task, shift, meter_id, opening_reading, closing_reading, multiplier, fuel_grade, volume_unit, tank_stock, deliveries, returns, trip_id, distance, payload, shared_loads, allocation_driver | Meter fuel consumed by equipment or reconcile verified tank balances and transfers for the declared work. Match journey records and subcontract activity to the actual job without counting the same fuel twice. Record the uncovered portions. | m3, km, kg as recorded | Each meter window, fuel movement and applicable trip | Mobilization through demobilization, including verification and rework | Equipment, road legs and receiving routes actually attributable to the work | per reference flow | Device verification, meter readings, fuel and transport tickets, task records and documented pool reconciliation |
+| cp_fuel_and_haul | well_plugging | Equipment consumption and job travel or haul | Meter, inventory and movement log | well_id, equipment_id, task, shift, meter_id, opening_reading, closing_reading, multiplier, fuel grade and blend, volume unit, tank stocks, deliveries, unused returns or transfers, evidence of actual burn, unburned loss and fate, trip ID, distance, payload, shared_loads, allocation_driver | Meter fuel actually burned or verify tank balances against unused returns, transfers, evidenced unburned losses and independent engine activity. Record what the meter measures before using delivered amounts as burned fuel. Match journey records and subcontract activity to the actual job without counting the same fuel twice. Record the uncovered portions. | m3, km, kg as recorded | Each meter window, fuel movement and applicable trip | Mobilization through demobilization, including verification and rework | Equipment, road legs and receiving routes actually attributable to the work | per reference flow | Device verification, meter readings, fuel and transport tickets, task records and documented pool reconciliation |
 | cp_materials | well_plugging | Well work inputs | Delivery, issue, stock and use ledger | well_id, task, supplier, supplied_by, product_grade, water_source, lot_id, as_supplied_state, delivered_quantity, stock_open, returned_unused, stock_close, quantity_unit, density, measurement_reference | Reconcile supplier tickets, scale or meter observations, actual use, remaining stock and transfers for every material. Keep each constituent distinct where supplied independently. | kg or m3 by material | Each delivery, in-scope use, stock transfer, return and closeout | Job set-up through attributable work, rework and closeout | Actual job storage, use point and material contractor or operator | per reference flow | Lot and supplier records, witnessed meter or scale evidence and stock reconciliation |
 | cp_custody_and_waste | well_plugging | Removed material, waste and receiving fate | Stock, dispatch and receiving ledger | well_id, stream_id, source_activity, state, quantity_unit, gross, tare, net, opening_stock, closing_stock, custody_party, dispatch_id, receiver, receiving_ticket, disposition, downstream_evidence | Observe generated material in its measured state. Cross-match movements, receiver receipts, stock and subsequent treatment evidence. Describe the first transfer and keep unknown later treatment explicit. Distinguish owner-retained items from discarded materials. | kg, or m3 with a supported density conversion where used | Each generation record, movement, stock change and receipt | Formation during the job and traceable later clearance of job-attributed residual stock | Identified well, temporary storage and actual receiving or treatment locations | per reference flow | Matched scale tickets or liquid quantity records, signed handback, receiver documentation and storage balances |
-| cp_air | well_plugging | Direct releases and measurement coverage | Source-resolved release and evidence log | well_id, activity_id, source_id, substance, compartment, interval, observation_time, instrument, calibration, method, detection_limit, rate_unit, mass, duration_basis, fuel_record, factor_reference, uncertainty, data_status | Record measured emissions and supported calculation inputs separately. Check boundaries of fuel, transport and equipment datasets before booking direct combustion. Use well methane data only when the observed source and documented time coverage are attributable to the work. | kg by substance, plus observed rate units and time | Each monitored interval or material incident and each factor calculation | Declared service windows with before, during, in-scope acceptance verification and later records identified separately | Identified well, work equipment and documented receiving compartment | per reference flow | Observation records, calibration, source/time attribution, compatible factor pedigree, fuel coverage and uncertainty |
+| cp_air | well_plugging | Direct releases and measurement coverage | Source-resolved release and evidence log | well_id, activity_id, source_id, substance, compartment, interval, observation_time, instrument, calibration, method, detection_limit, rate_unit, mass, duration_basis, engine or well source class, equipment date, grade and blend origin, controls and load, actual burn, compatible activity and fuel_record, factor_reference and native reporting basis, uncertainty, data_status | Record measured emissions and supported calculation inputs separately. Check boundaries of fuel, transport and equipment datasets before booking direct combustion. Use well methane data only when the observed source and documented time coverage are attributable to the work. | kg by substance, plus observed rate units and time | Each monitored interval or material incident and each factor calculation | Declared service windows with before, during, in-scope acceptance verification and later records identified separately | Identified well, work equipment and documented receiving compartment | per reference flow | Observation records, calibration, source/time attribution, compatible factor pedigree, fuel coverage and uncertainty |
+| cp_noncombustion_fate | well_plugging | Actual noncombustion liquid and material losses | Job incident, stock, sampling and receiving records | Well ID, service interval, source task, documented fluid formulation and original state, verified source and reached medium, measured quantity and constituent basis, collected or retained quantity, receiver and date, process and release coverage | Cross-check independent observations, actual receiving tickets and stock transitions. Identify new supplied fluids and existing removed contents separately; preserve in-scope noncombustion spills or residuals by documented path. | kg or supported unit and documented conversion | Each attributable event and documented clearance | Included well work and matched immediate cleanup, with historical contamination and independent later monitoring separate | Identified in-scope well and actual environmental or waste receiver | per reference flow | Verify disjoint contained and actual released parcels. Hold unmatched quantity, compartment or affected material unsupported. |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | recognize_one_closure | accepted_plugging_service | Reconcile the same well identifier and closure cycle across the commissioned work, completed report and competent authority decision. Use N = 1 for one evidenced accepted closure. For open, rejected or cancelled work, N = 0 and no normalized dataset is produced. Each repeat attempt stays under the same closure identifier. | cp_closure | Accepted count N and matched job/activity window | `blm-pim-2018-014`, `us-cfr-3171-25-2025` |
-| reconcile_material_and_fuel | measured inputs | Calculate metered use as the closing reading minus the opening reading, multiplied by the verified meter multiplier, with a documented reset correction if needed. A stock-based estimate uses opening stock plus verified receipts minus closing stock, unused returns and other transfers, with losses separated from consumption where evidenced. Subdivide first and attribute a measured common pool using the well's verified driver divided by the corresponding total driver for that pool. | cp_fuel_and_haul, cp_materials | Job-attributable net fuel and material amounts in recorded units and reconciliation statements | `epa-ghg-emission-factors-2025`, `us-cfr-3171-25-2025` |
+| reconcile_material_and_fuel | measured inputs and actual burn | Compute metered amounts as closing minus opening reading times the verified multiplier, correcting resets only with records. Close each fuel grade: opening stock plus receipts equals closing stock, unused returns/transfers, actual fuel burned and separately evidenced unburned losses. Off-engine inventory, bypass and unburned drainage stay separate from burn. For upstream supply include attributed burned fuel plus attributable independently evidenced unburned losses once. Record actual fate separately, exclude unrelated quantities and leave unknown stock differences unresolved. Subdivide distinct drivers and sources before allocating common pools and reconcile measured, attributed and remaining shares. | cp_fuel_and_haul, cp_materials and cp_noncombustion_fate | Attributable raw supplied and burned fuel and job material amounts on recorded units | `epa-ghg-emission-factors-2025`, `epa-well-job-mobile-ghg` |
 | reconcile_waste_fates | waste and custody ledgers | For each stream and measurement basis, reconcile opening stock plus generated quantity to dispatched quantity, authorized on-site disposition and closing stock. Compute weighed net mass as gross minus tare. Bridge delayed receipts back to the original job and report unresolved mass, identity or fate. The original well's removed stock, moisture changes and additions prevent using dry cement input as a proxy for total waste. | cp_materials, cp_custody_and_waste | Verified amounts and destinations by stream, on its measured basis | `epa-oil-gas-production-wastes-2019` |
-| quantify_direct_air | fossil_co2_to_air, well_methane_to_air | Sum verified nonoverlapping mass observations by substance or integrate a supported rate over its documented observation interval. A verified combustion factor may be multiplied by its matched fuel activity if units, fuel, equipment and boundary agree. Keep combustion and well-origin sources separate, record unknown coverage and preserve non-detection limits. | cp_air, cp_fuel_and_haul | Supported, evidence-bounded kilograms by substance and source | `netl-conventional-well-methane-2024`, `epa-ghg-emission-factors-2025` |
+| quantify_job_material_fates | separately supplied well fluid, consumed cleanup sorbent and documented noncombustion release or handoff | Close each actual stock on its measured basis. Count net new supply as an input only when independently delivered and used for the well job. Match a premixed fluid product or separately purchased constituents without duplicating them. Distinguish removed legacy contents and separately weighed residues. Record consumed sourced dry sorbent and actual as-transferred wet mass independently. For a job-specific environmental loss use only identified substance and amount in the verified reached compartment, with an independently supported source estimate or measurement. Keep retained stocks, captured fluid and verified dispatch disjoint from ambient losses. A stock residual, sorbent capacity, observed stain or waste ticket alone does not establish direct emission. | cp_materials, cp_custody_and_waste, cp_noncombustion_fate, actual mass measurements, composition and receiver support | Raw attributable compatible supply, waste and actual separate release masses before normalization | `epa-well-plugging-materials`, `epa-job-sorbent-identity` |
+| quantify_direct_air | fossil_co2_to_air, well_methane_to_air, diesel_biogenic_co2_to_air, equipment_combustion_methane_to_air, equipment_combustion_n2o_to_air, equipment_exhaust_co_to_air, equipment_exhaust_nox_to_air, equipment_exhaust_pm25_to_air, equipment_exhaust_so2_to_air | Sum compatible nonoverlapping direct species mass or integrate supported rate observations over their documented same-source service intervals. Record well-origin methane separately, including only job-attributable measured or defensibly integrated intervals through acceptance verification. Exclude non-service before/after comparisons from the numerator. For combustion select measured exhaust mass or a matching species factor times actual burn, net fuel energy, work or source-specific operation on its original units. Distinguish verified road, non-road and stationary categories by actual installation or equipment use. Match fuel, vintage, load, controls and start, idle or running coverage. Use verified carbon origin for CO2 and preserve methane origin where known. Exclude covered exchanges from matching purchased haul or full-use equipment components. Keep unsupported modes, detection limits, non-overlap and unresolved coverage documented. | cp_air, cp_fuel_and_haul and actual job/source boundaries | Attributable raw air species kg by source before normalization | `netl-conventional-well-methane-2024`, `epa-ghg-emission-factors-2025`, `epa-well-job-mobile-ghg`, `epa-well-job-stationary-diesel` |
 | normalize_service | observed job inventory | For the accepted well, divide each attributable exchange total by N once, using the same well and service-cycle population for numerator and denominator. Include corrections and evidenced closeout associated with that cycle. Preserve both the measured totals and the attribution before normalization. | cp_closure, cp_fuel_and_haul, cp_materials, cp_custody_and_waste, cp_air | Job-specific exchange amounts per authority-accepted plugging service | `blm-pim-2018-014`, `us-cfr-3171-25-2025` |
 
 ### Data Quality Requirements
@@ -302,3 +454,9 @@ The ledgers below document site evidence before native flow identities are avail
 | epa-oil-gas-production-wastes-2019 | official_guidance | [US EPA Management of Oil and Gas Exploration and Production Waste and 2019 review](https://www.epa.gov/hw/management-oil-and-gas-exploration-and-production-waste) | Traceable waste identity, variable composition and route evidence, with applicable local classification and receiving data required |
 | netl-conventional-well-methane-2024 | official_guidance | [US DOE NETL Methane Measurement Guidelines for Marginal Conventional Wells, version 1.0, 17 April 2024](https://netl.doe.gov/sites/default/files/2024-06/DOE-NETL%20Methane%20Measurement%20Guidelines%20for%20Marginal%20Conventional%20Wells%20April%202024.pdf) | Evidence context for time-bounded, site-specific pre- and post-plugging methane observations |
 | epa-ghg-emission-factors-2025 | official_guidance | [US EPA Emission Factors for Greenhouse Gas Inventories, 15 January 2025, combustion and transport tables](https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf) | Fuel activity units and boundary distinctions when checking an applicable combustion factor or transport inventory, with no adopted default per well |
+| epa-well-plugging-materials | official_guidance | [U.S. EPA, Management of Exploration, Development and Production Wastes, 2019, Chapter 2, plugging and abandonment](https://www.epa.gov/sites/default/files/2019-04/documents/management_of_exploration_development_and_production_wastes_4-23-19.pdf#page=30) | Documents circumstances where separate well fluids and residual streams may be present. Use only the actual job's procurement and composition evidence. |
+| epa-job-sorbent-identity | official_guidance | [U.S. EPA, Guidance for Listing Products on the NCP Product Schedule and NCP Sorbent Product List, 2024, §5.1](https://www.epa.gov/system/files/documents/2024-06/ncpsubpartj_listing_guidance-_6-11-2024_partial508.pdf#page=31) | Identifies polypropylene as a distinct sorbent material. Verify the actual immediate job cleanup, contamination and receiver; no material mandate or waste status is inferred. |
+| epa-well-job-mobile-ghg | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, Biofuels and §§2–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Distinguishes source-specific road and non-road GHG factors, actual burned fuel versus purchases, and separate carbon-origin reporting for supported blends. |
+| epa-well-job-stationary-diesel | method_factor | [U.S. EPA, AP-42 §3.3 Gasoline and Diesel Industrial Engines and §3.4 Large Stationary Diesel Engines, technical source categories](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0) | Provides source-specific stationary categories for actual engine, fuel and load evidence. A heading or engine label alone cannot establish a valid factor. |
+| epa-well-job-road-exhaust | method_factor | [U.S. EPA, MOVES6 Heavy-Duty Onroad Exhaust Emission Rates, Table 1-1 and §§2–5](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf) | Distinguishes model year, control and operating categories for certain heavy road vehicles. Use only exact class and duty match, never for a well-site non-road engine by analogy. |
+| epa-well-job-fuel-sulfur | method_factor | [U.S. EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §§9.4 and 9.7](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf) | Identifies distinct gaseous sulfur and sulfate terms. Verify applicability to actual fuel and source or use separate direct measurement. |
