@@ -143,6 +143,70 @@ sync_with: pcr.en-US.md
 - 证据类型：来源规则（`source_rule`）
 - 来源：`corrim-western-plywood-2025`
 
+###### 湿单板生产设备用液压油（`green_peeling_hydraulic_oil`）
+
+为合格旋切或剪裁服务的实际液压回路使用新领用油时纳入。核实实际油品配方、等级、机内存量及净用量。其他现场设备（如调质、干燥和板材生产）不计入此项。
+
+- 选定流：湿单板设备用液压油
+- 流属性/单位：质量 / kg
+- 数量规则：将批组归属净质量除以同批正的首次验收湿态单板净体积。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`record_green_end_maintenance`
+- 来源：`raute-r7-hybrid-veneer-machinery`；`corrim-western-plywood-2025`
+
+###### 替换的单板旋切刀片（`replacement_rotary_peeling_knife`）
+
+合格单板旋切设备实际领用并使用的已识别可替换刀片适用。核实刀片件、等级、实测部件质量及使用寿命。重新刃磨后返回的刀片仍按原部件追踪。
+
+- 选定流：替换的单板旋切刀片
+- 流属性/单位：质量 / kg
+- 数量规则：将批组归属净质量除以同批正的首次验收湿态单板净体积。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`record_green_end_maintenance`
+- 来源：`raute-r7-hybrid-veneer-machinery`
+
+#### 输出
+
+##### 废物流
+
+###### 外送处理的湿单板设备废液压油（`green_peeling_used_hydraulic_oil`）
+
+单独移交给有凭据的处理或回收接收方的排出或实际收集的废油适用。机内留存和继续回用的油、未用退回和另行处理的混合物流分开。
+
+- 选定流：送处理的湿单板设备废液压油
+- 流属性/单位：质量 / kg
+- 数量规则：将批组归属净质量除以同批正的首次验收湿态单板净体积。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`record_green_end_maintenance`
+- 来源：`raute-r7-hybrid-veneer-machinery`；`epa-used-industrial-hydraulic-oil`
+
+###### 作为废物外送的退役单板旋切刀片（`discarded_rotary_peeling_knife`）
+
+实际退役并单独外送处理或回收的旋切刀片适用。核实部件净质量及接收路径。返磨或返还复用作为非最终去向记录。
+
+- 选定流：废弃单板旋切刀片
+- 流属性/单位：质量 / kg
+- 数量规则：将批组归属净质量除以同批正的首次验收湿态单板净体积。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`record_green_end_maintenance`
+- 来源：`raute-r7-hybrid-veneer-machinery`
+
 ### 过程：首次湿单板交接及残余物去向（`green_veneer_release`）
 
 #### 输出
@@ -269,6 +333,7 @@ sync_with: pcr.en-US.md
 | `record_green_end_electricity` | `green_veneer_peeling` | 服务内产线和辅助用电 | 分时段电表和设备活动记录 | 上下级电表编号、倍率、时间和 kWh、各订单工况功率和占用时长、供电地理区域及电压 | 同步取数并追溯电表层级。实测各工况功率用于共用负荷分摊。记录清理、待机及返工时段。 | kWh、kW、h | 每个运行或分摊区间 | 同一批组，截点与放行记录核对 | 收料区、产线、堆垛、交接与辅助用电 | 每参考流 | 表计校准、分时段合计、分摊依据和供电证明 |
 | `record_green_acceptance` | `green_veneer_release` | 验收净材积、等级、含水率及交接 | 检验记录及签署交接单 | 订单和批号、唯一单板或互不重叠的堆垛编号、验收张数、逐片或抽样净尺寸与面积、等级、缺陷、含水率基准及读数、质量与皮重、时间戳和接收人 | 用经校准的器具在湿态测量净尺寸。成组计量采用有记录的抽样方案，保留变异。采样获取实际含水率，把唯一验收结果与实物交接匹配。 | m、m2、m3、kg、干基含水质量分数 | 每次放行及相应抽样 | 适用批组首次交接 | 干燥前湿单板检验和交接点 | 每参考流 | 签署检验及交接、量具和含水率验证以及来料批次可追溯性 |
 | `record_rework_wood_fates` | `green_veneer_release` | 木材核对、返工与残余物 | 批次流转单、称量单、库存台账和接收凭证 | 原批号及工序、返工措施及所得等级、期初及期末在制品、出界类型、去皮重质量、含水率基准、权属、去向与处理责任 | 逐次关联返工与原批号，按一致截点盘点。分离后的残余物称量并采样，注明实际去向。跨期留存物料对应库存或之后移交。 | kg 和干基含水质量分数 | 每次返工或流转及库存截点 | 同一生产和放行批组 | 湿单板产线、残余物库位及交接点 | 每参考流 | 返工历史、称量和含水率凭证、接收方凭据及核对记录 |
+| record_green_end_maintenance | green_veneer_peeling | 液压油使用与刀片寿命和末端去向 | 油品和部件规格、领用和维护、称量与接收记录 | 合格设备和回路、工单和服务时间、油品等级和批号、温度密度、期初期末库存及回路存量、补油、排出、回用、已捕集损失、刀片标识及净重、安装及刃磨退役、记录的接收方与去向 | 将实际领用、在机使用、回收再用和移交与设备及工单关联，核对油量及刀片净量和寿命。 | kg，保留原始油量、温度和密度及刀片寿命活动量 | 每次领用、维护、刀片更换、移交及期末 | 匹配合格服务批组及部件与油品结转 | 实际湿态旋切和剪裁设备及废物交接点 | 每参考流 | 油品等级、部件规格及寿命记录、存量与接收证据 |
 
 ### 计算规则
 
@@ -277,6 +342,8 @@ sync_with: pcr.en-US.md
 | `normalize_green_release` | 参考流分母及全部前景交换 | 汇总声明分组内唯一合格交接的湿单板净材积 V，要求 V 大于零。匹配批组的每种交换可归属总量均除以 V。纳入设定、可归属待机、失败加工与纠正，核对批组库存。超出验收规格的剪裁部分、不合格件和待放行堆垛均不得计入 V。 | 批组批号对应关系、验收净尺寸或面积和厚度、数量、放行、库存、返工和可归属交换总量 | 每 1 m3 参考流的界内清单 | `corrim-western-plywood-2025`；`usda-fpl-plymap-1990` |
 | `close_dry_wood_balance` | 木材来料、输出及库存 | 按含水率分组，将有代表性的去皮重湿净质量换算为木材干质量。比较期初木材库存、在制品与收料之和，以及期末库存、合格实物、未用返还、可用物料交接、废弃物及其他实际损失和出界量之和。留存物料结转一次。抵消内部移转，披露带符号的差额、容差和不确定性。 | 实测湿质量、配对含水率、期初与期末库存、去向和放行记录 | 按批组汇总的木材干质量带符号差额 | `corrim-western-plywood-2025`；`usda-wood-moisture-2021` |
 | `close_line_electricity` | 直接及共用电量 | 汇总批组互不重叠的可归属分表电量及各上级表剩余负荷的有据份额。将排除的工序和其他订单用电一并与上级总表核对，对界内服务按同一 V 归一化。 | 同步表计记录、各工况功率、占用情况与合格净材积 | 批组电量及每 1 m3 参考流的 kWh | `corrim-western-plywood-2025`；`usda-fpl-plymap-1990` |
+| reconcile_green_hydraulic_oil | green_peeling_hydraulic_oil; green_peeling_used_hydraulic_oil | 分别核对新油库存及回路期初期末存量、净补加、排出、回用、退回和有证据的泄漏去向。体积采用该油品对应温度下的密度转为 kg。实证共同设备服务的驱动量用于归属；留存工质与归属负荷跨期结转。废油仅在单独实际移交有凭据时计入，混合废物按实际去向另记。未解差额与独立证实的环境排放分开。按 normalize_green_release 除以同批正的 V。 | record_green_end_maintenance; record_green_acceptance | 归属油投入及有接收凭证废油 kg | raute-r7-hybrid-veneer-machinery; epa-used-industrial-hydraulic-oil |
+| attribute_rotary_knife_life | replacement_rotary_peeling_knife; discarded_rotary_peeling_knife | 将实际领用的刀片按标识与库存、安装、返磨、复用及最终移交核对。按该刀片有凭据的整个使用期间各工单实际旋切活动归属实际部件净质量，跨期追踪仍服役的刀片和分配量。返磨不构成新部件或废物。仅按实际净质量登记单独退役外送量并关联接收方。资本设备和刃磨服务不得重复计入刀片物料。按 normalize_green_release 对同批正的 V 归一化。 | record_green_end_maintenance; record_green_acceptance | 归属刀片物料及实际退役移交净 kg | raute-r7-hybrid-veneer-machinery; corrim-western-plywood-2025 |
 
 ### 数据质量要求
 
@@ -313,6 +380,8 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | unsd-cpc3-veneer-services-2025 | official_guidance | [联合国统计司《CPC 3.0 解释说明》，2025 年 6 月 30 日，PDF 第 473、477 页](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | 第 88 部门的客户权属及加工费条件、单板加工子类及其与木材加工的区分 |
 | unsd-isic4-veneer-panels | official_guidance | [联合国统计司 ISIC 第四版第 1621 类](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1621) | 单板及木基板制造类中单板制造活动的单独界定 |
+| raute-r7-hybrid-veneer-machinery | handbook | [Raute，R7-Hybrid 湿单板旋切生产线，说明书第 2 页](https://www.raute.com/en/lines-and-machines/lines/veneer-peeling/veneer-peeling-line-r7-hybrid/?pdf=brochure#page=2) | 制造商说明液压、电气与更换刀片选项。实际现场装置、物料和去向须另核实。 |
+| epa-used-industrial-hydraulic-oil | official_guidance | [美国环保署，废油类别参考表](https://www.epa.gov/hw/reference-table-question-what-used-oil) | 工业废液压流体作为管理实例。实际分类及接收路径取自现场。 |
 | corrim-western-plywood-2025 | literature | [Puettmann，CORRIM《美国西部针叶材胶合板生产生命周期评价》，2025 年，第 5.4.1–5.4.4 节及表 9–10](https://corrim.org/wp-content/uploads/2025/05/LCA-Report-Western-Plywood-Report-Final.pdf) | 木段调质、湿材旋切与剪裁、干燥及板材工序的划分，以及木材与电力流的识别 |
 | usda-fpl-plymap-1990 | literature | [Spelter，美国农业部林产品实验室《PLYMAP》，FPL-GTR-65，引言及第 9–12 页](https://research.fs.usda.gov/download/treesearch/9658.pdf) | 湿单板工段的划分、剪裁与堆垛记录及与干燥的区分 |
 | usda-wood-moisture-2021 | handbook | [Bergman，美国农业部林产品实验室《木材手册》，FPL-GTR-282，第 13 章](https://research.fs.usda.gov/treesearch/62261) | 含水率基准、抽样、绝干测定及仪表适用性限制 |
