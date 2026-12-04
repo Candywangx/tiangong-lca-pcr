@@ -687,8 +687,8 @@ dataset_production:
       process_id: "cocoa_conversion"
       flow_role: "Actual stationary gas supply, firing and losses"
       record_type: "Burner meter and operating log, fuel specification, invoice, loss and outlet records"
-      raw_fields: "burner and outlet ID, direct or indirect firing, boiler or oxidizer service, controls including bypass, fuel grade and composition, carbon origin, meter and interval, volume temperature and pressure or energy basis, higher or lower heating value, stock and transfers where applicable, burned quantity, evidenced loss quantity and fate, lot and run IDs, shared-service driver"
-      collection_method: "Reconcile supply to burner activity and actual losses for the matched cohort. Compare site monitoring to applicable stationary factors by unit, fuel, technology, duty and control. Track service allocations between users and map gas-fired equipment to its actual exhaust outlets."
+      raw_fields: "burner and outlet ID, direct or indirect firing, boiler or oxidizer service, controls including bypass, fuel grade and composition, carbon origin, meter ID, meter location and interval, evidenced active firing time or state, downstream unburned purge, fuel bypass and unused return quantities and destinations, volume temperature and pressure or energy basis, higher or lower heating value, stock and transfers where applicable, burned quantity, evidenced loss quantity and fate, lot and run IDs, shared-service driver"
+      collection_method: "Reconcile supply to evidenced active firing and actual losses for the matched cohort. Match meter intervals to burner operating records and verify downstream gas paths. Compare site monitoring to applicable stationary factors by unit, fuel, technology, duty and control. Track service allocations between users and map gas-fired equipment to its actual exhaust outlets."
       unit: "MJ, standard m3, kg by substance"
       frequency: "Each meter interval and associated operating state"
       temporal_coverage: "Same processing cohort including attributable startup, idle, shutdown and prior carried work"
@@ -742,7 +742,7 @@ dataset_production:
         - jrc-fdm-bref-2019
     - id: calc_gas_supply
       applies_to: "Attributed gas energy and fuel burned"
-      rule: "Use burner meter or documented fuel reconciliation on a consistent quantity basis. If using receipts, add relevant opening stock and subtract closing stock, returns, unrelated uses and separately evidenced leaks, vents and unburned purges to establish the burned amount. For supply add documented attributable non-combustion losses to the burned amount and resolve each loss fate separately. Convert gas mass or standard volume using the actual compatible heating value and reference conditions. Investigate unexplained meter differences."
+      rule: "Use burner-meter quantities as burned gas only for intervals with evidenced active firing and after reconciling downstream unburned paths. Exclude metered gas purged without combustion, diverted through a fuel bypass, returned unused or otherwise unburned. If direct metering cannot isolate firing, use a documented fuel reconciliation on a consistent quantity basis. Add relevant opening stock to receipts and subtract closing stock, unused returns, unrelated uses and all other separately evidenced unburned diversions and losses to establish the burned amount. For supply add documented attributable non-combustion losses to the burned amount and resolve each loss fate separately. Convert gas mass or standard volume using the actual compatible heating value and reference conditions. Investigate unexplained meter differences."
       inputs:
         - cp_gas_combustion
         - cp_utilities
@@ -832,7 +832,7 @@ validation_rules:
       - jrc-fdm-bref-2019
   - rule_id: validate_air_inventory
     applies_to: "Gas supply, combustion and roast releases"
-    rule: "Verify actual gas consumption and attributable losses separately. Require the fuel and outlet coverage claimed for each species, including operating state and any carbon-origin split. Check that an aggregate mixed-outlet measurement and its source components do not overlap in the inventory and that VOC totals are not reported as named species. Document a verified all-electric or externally supplied heat configuration where gas combustion is inapplicable. Missing source data is unresolved."
+    rule: "Verify actual gas burned against active firing and downstream gas path records. Account separately for attributable non-combustion losses. Require the fuel and outlet coverage claimed for each species, including operating state and any carbon-origin split. Check that an aggregate mixed-outlet measurement and its source components do not overlap in the inventory and that VOC totals are not reported as named species. Document a verified all-electric or externally supplied heat configuration where gas combustion is inapplicable. Missing source data is unresolved."
     source_ids:
       - ipcc-2006-stationary-combustion
       - epa-ap42-natural-gas-combustion
@@ -894,7 +894,7 @@ data_sources:
     used_for: "Identifies acetic acid among cocoa volatiles, process release during heating and testing for aggregate VOC. The other plant's monitoring and permit calculations provide no site-specific acetic acid quantity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c8a770daf2e57702cf3ab5755f9d1488d7a9a5c0afe929a5897c0c2ad8d80eea"
+  source_sha256: "sha256:aa466a0871a6253b0b2716e22f959455e257124a2b7f54a57f10507b8767b616"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6217"
@@ -993,18 +993,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46030"
+    - unit_id: "normative_46558"
       family: "validation"
       span:
         start:
-          offset: 46030
+          offset: 46558
           line: 505
           column: 1
         end:
-          offset: 48757
+          offset: 49358
           line: 516
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | Contract and goods identity | Require verified customer ownership before and throughout processing and after release, a genuine service fee, dried whole-bean input and a traceable cocoa-only mass release inside the stated route. Route merchant cocoa mass, pressed cocoa products and formulated dark chocolate elsewhere. | `unsd-cpc3-2025`, `codex-cxs141`, `moka-origins-toll-grinding`, `pronatec-cocoa-mass` |\n| `validate_reference` | Denominator and qualifiers | Require exactly one service reference of 1 kg net accepted cocoa mass and at least one supported, positive net release for the cohort. Check net weights against unique acceptance, test, composition, moisture, fineness and state records. Reject denominator sums that include unaccepted mass, rework counted twice or packaging tare. | `pronatec-cocoa-mass` |\n| `validate_cohort` | Material and utility reconciliation | Check matching beneficiary lots and temporal cutoffs for numerator and denominator. Reconcile opening and closing stock, reasoned treatment of failures, material and utility records and shared shares. An unsubstantiated zero or out-of-cohort utility total leaves coverage incomplete. | `jrc-fdm-bref-2019` |\n| `validate_routing` | Outgoing custody and environmental flows | Check separate owners and destinations for shells and fines, signed transfers and actual treatments. Check any direct emissions at the discharge point and reject double counting of service and cocoa mass burdens, internal rework or duplicate residue transfer and treatment. | `unsd-cpc3-2025`, `jrc-fdm-bref-2019` |\n| `validate_air_inventory` | Gas supply, combustion and roast releases | Verify actual gas consumption and attributable losses separately. Require the fuel and outlet coverage claimed for each species, including operating state and any carbon-origin split. Check that an aggregate mixed-outlet measurement and its source components do not overlap in the inventory and that VOC totals are not reported as named species. Document a verified all-electric or externally supplied heat configuration where gas combustion is inapplicable. Missing source data is unresolved. | `ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`, `pa-dep-blommer-cocoa-roast-ract` |\n| `validate_claims` | Dataset interpretation | Bind site criteria and test methods to the actual qualified lot. The reported LCA inventory and these checks provide no independent food compliance determination. Disclose evidence gaps, uncertainty, comparisons constrained by product state and sources of non-comparability. | `codex-cxs141`, `pronatec-cocoa-mass` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | Contract and goods identity | Require verified customer ownership before and throughout processing and after release, a genuine service fee, dried whole-bean input and a traceable cocoa-only mass release inside the stated route. Route merchant cocoa mass, pressed cocoa products and formulated dark chocolate elsewhere. | `unsd-cpc3-2025`, `codex-cxs141`, `moka-origins-toll-grinding`, `pronatec-cocoa-mass` |\n| `validate_reference` | Denominator and qualifiers | Require exactly one service reference of 1 kg net accepted cocoa mass and at least one supported, positive net release for the cohort. Check net weights against unique acceptance, test, composition, moisture, fineness and state records. Reject denominator sums that include unaccepted mass, rework counted twice or packaging tare. | `pronatec-cocoa-mass` |\n| `validate_cohort` | Material and utility reconciliation | Check matching beneficiary lots and temporal cutoffs for numerator and denominator. Reconcile opening and closing stock, reasoned treatment of failures, material and utility records and shared shares. An unsubstantiated zero or out-of-cohort utility total leaves coverage incomplete. | `jrc-fdm-bref-2019` |\n| `validate_routing` | Outgoing custody and environmental flows | Check separate owners and destinations for shells and fines, signed transfers and actual treatments. Check any direct emissions at the discharge point and reject double counting of service and cocoa mass burdens, internal rework or duplicate residue transfer and treatment. | `unsd-cpc3-2025`, `jrc-fdm-bref-2019` |\n| `validate_air_inventory` | Gas supply, combustion and roast releases | Verify actual gas burned against active firing and downstream gas path records. Account separately for attributable non-combustion losses. Require the fuel and outlet coverage claimed for each species, including operating state and any carbon-origin split. Check that an aggregate mixed-outlet measurement and its source components do not overlap in the inventory and that VOC totals are not reported as named species. Document a verified all-electric or externally supplied heat configuration where gas combustion is inapplicable. Missing source data is unresolved. | `ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`, `pa-dep-blommer-cocoa-roast-ract` |\n| `validate_claims` | Dataset interpretation | Bind site criteria and test methods to the actual qualified lot. The reported LCA inventory and these checks provide no independent food compliance determination. Disclose evidence gaps, uncertainty, comparisons constrained by product state and sources of non-comparability. | `codex-cxs141`, `pronatec-cocoa-mass` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1021,11 +1021,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46030
+              offset: 46558
               line: 505
               column: 1
             end:
-              offset: 46052
+              offset: 46580
               line: 505
               column: 23
           text: "## 9. Validation Rules"
@@ -1149,79 +1149,79 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_46030"
+      unit_id: "normative_46558"
       source_span:
         start:
-          offset: 46125
+          offset: 46653
           line: 509
           column: 1
         end:
-          offset: 46555
+          offset: 47083
           line: 509
           column: 431
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_46030"
+      unit_id: "normative_46558"
       source_span:
         start:
-          offset: 46556
+          offset: 47084
           line: 510
           column: 1
         end:
-          offset: 46966
+          offset: 47494
           line: 510
           column: 411
     - pointer: "/validation_rules/2"
       rule_id: "validate_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_46030"
+      unit_id: "normative_46558"
       source_span:
         start:
-          offset: 46967
+          offset: 47495
           line: 511
           column: 1
         end:
-          offset: 47334
+          offset: 47862
           line: 511
           column: 368
     - pointer: "/validation_rules/3"
       rule_id: "validate_routing"
       identity_kind: "explicit"
-      unit_id: "normative_46030"
+      unit_id: "normative_46558"
       source_span:
         start:
-          offset: 47335
+          offset: 47863
           line: 512
           column: 1
         end:
-          offset: 47716
+          offset: 48244
           line: 512
           column: 382
     - pointer: "/validation_rules/4"
       rule_id: "validate_air_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_46030"
+      unit_id: "normative_46558"
       source_span:
         start:
-          offset: 47717
+          offset: 48245
           line: 513
           column: 1
         end:
-          offset: 48391
+          offset: 48992
           line: 513
-          column: 675
+          column: 748
     - pointer: "/validation_rules/5"
       rule_id: "validate_claims"
       identity_kind: "explicit"
-      unit_id: "normative_46030"
+      unit_id: "normative_46558"
       source_span:
         start:
-          offset: 48392
+          offset: 48993
           line: 514
           column: 1
         end:
-          offset: 48755
+          offset: 49356
           line: 514
           column: 364
   diagnostics:
@@ -1263,14 +1263,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46030"
+      unit_id: "normative_46558"
       source_span:
         start:
-          offset: 46030
+          offset: 46558
           line: 505
           column: 1
         end:
-          offset: 46052
+          offset: 46580
           line: 505
           column: 23
 projection_metadata:
@@ -1280,5 +1280,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c8a770daf2e57702cf3ab5755f9d1488d7a9a5c0afe929a5897c0c2ad8d80eea"
-  generated_content_sha256: "sha256:35ad1d3db2f757b1788b3b68b8da324dbf2554c6e8fe74463ca4cfe2efc4565d"
+    sha256: "sha256:aa466a0871a6253b0b2716e22f959455e257124a2b7f54a57f10507b8767b616"
+  generated_content_sha256: "sha256:b05a23aa78fde3b1adbacda3dbf10a37125fc4e2833bd8a436eb63a7f60c122e"
