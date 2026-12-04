@@ -140,9 +140,9 @@ process_inventory:
           name: "Petroleum diesel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record measured attributable consumption when the fuel record confirms petroleum diesel. Separate actual grades and road versus off-road applications in the ledger. Reconcile bulk receipts with tank stock and issues; count subcontractor fuel once."
+          description: "Report the documented petroleum diesel grade actually burned for the qualified programme plus its attributable documented unburned handling or stock loss. Reconcile receipts, issues, opening and closing stock, transfers and unused returns. Exclude unused stock and transfers to other activities. Keep the amount and actual fate of any loss separate and retain unexplained differences. Combustion uses the burned portion alone."
           amount:
-            expression: "Attributable measured consumption A_i / Q"
+            expression: "Attributable burned petroleum diesel plus documented attributable unburned losses, divided by Q"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -170,6 +170,25 @@ process_inventory:
             evidence:
               kind: "method_formula"
               source_ids:
+                - ec-pef-2021
+            ranges: []
+        - row_id: mineral_chain_oil
+          role: "Mineral chain oil with additives"
+          name: "Mineral chain oil with additives"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include only an actual in-programme issue of documented mineral chain oil with additives. Verify product, batch and composition against the delivery documentation and applicable supplier formulation. Subtract unused returns and stock carried forward. Record actual custody or fate for separately recovered quantities and distinguish this material from mineral hydraulic oil and different lubricant formulations."
+          amount:
+            expression: "Documented attributable net issued mass A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - husqvarna-chain-oil-sds
                 - ec-pef-2021
             ranges: []
       waste:
@@ -223,7 +242,7 @@ process_inventory:
           name: "Fossil carbon dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Retain direct fossil combustion emissions with the attributable fuel, asset class and interval. Use a documented direct measurement or an applicable factor with quantity basis and origin established for actual fuel. Account for biogenic carbon and other constituents separately where supported."
+          description: "Account for direct fossil CO2 from verified actual fuel burn, separated by source and interval. Use a compatible origin-resolved measurement or an applicable fuel factor with the verified fossil share. Record a verified biogenic fraction in its own row. Keep supported total CO2 and disclose any unresolved split where the origin of blended fuel is unknown."
           amount:
             expression: "Attributable supported direct emission A_i / Q"
             value_mode: "calculated_value"
@@ -235,6 +254,135 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - ec-pef-2021
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: diesel_methane_air
+          role: "Methane from diesel combustion to air"
+          name: "Methane from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the applicable direct exhaust methane mass by source and interval. Use an individually measured or factor-derived CH4 value."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: diesel_n2o_air
+          role: "Nitrous oxide from diesel combustion to air"
+          name: "Nitrous oxide from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record the applicable direct exhaust N2O mass on the matched engine and emissions-control basis. Keep N2O separate from NOx."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ipcc-mobile-combustion
+            ranges: []
+        - row_id: diesel_co_air
+          role: "Carbon monoxide from diesel combustion to air"
+          name: "Carbon monoxide from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record direct exhaust CO by applicable source duty and interval. Use an actual measurement or a factor compatible with the equipment and the documented activity basis."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+                - epa-moves6-overview
+            ranges: []
+        - row_id: diesel_nox_air
+          role: "Nitrogen oxides from diesel combustion to air"
+          name: "Nitrogen oxides from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record direct exhaust NOx using the mass convention supported by the observation or factor, such as NO2-equivalent mass. Confirm the convention of the selected flow. Keep the covered NOx aggregate and its components mutually exclusive."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+                - epa-moves6-overview
+            ranges: []
+        - row_id: diesel_exhaust_pm25_air
+          role: "Primary diesel exhaust particulate matter ≤ 2.5 µm to air"
+          name: "Primary diesel exhaust particulate matter ≤ 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the PM2.5 exhaust mass on a size-cut basis compatible with the measurement or factor. Keep non-exhaust dust separate and avoid adding the same particulate mass via another size fraction or total."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+                - epa-moves6-overview
+            ranges: []
+        - row_id: diesel_so2_air
+          role: "Sulfur dioxide from diesel combustion to air"
+          name: "Sulfur dioxide from diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a matched exhaust measurement, a compatible SO2 factor, or a fuel-sulfur balance with an evidenced gaseous sulfur fraction and conversion from S to SO2. For factor or balance estimates verify the actual fuel sulfur basis and separate any sulfur retained or already represented in particulate matter."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves-nonroad
+            ranges: []
+        - row_id: diesel_biogenic_co2_air
+          role: "Biogenic carbon dioxide from blended diesel combustion to air"
+          name: "Biogenic carbon dioxide from blended diesel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "If the burned fuel contains evidenced biogenic carbon, report the matching biogenic share of direct carbon dioxide. Use documented carbon content and origin or a compatible origin-resolved exhaust result. Preserve total CO2 and the origin gap where the split lacks evidence."
+          amount:
+            expression: "Attributable supported species mass / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
                 - ipcc-mobile-combustion
             ranges: []
 allocation_rules:
@@ -287,7 +435,7 @@ dataset_production:
       flow_role: "site resource and activity quantities"
       record_type: "Meter, field equipment, fuel, material and supplier ledgers"
       raw_fields: "Period, event, stand, asset, original grade and unit, meter start and end, density when needed, opening and closing stock, issues, returns, operating or staff hours, travel records, supplier coverage and competing activity"
-      collection_method: "Use meters or equipment and material issue logs supported by receipts and stock checks. Match field time and travel to work events. Reconcile subcontractor resource or dataset scope to the operator's own ledger."
+      collection_method: "Use meters or equipment and material issue logs supported by receipts and stock checks. Match field time and travel to work events. Reconcile subcontractor resource or dataset scope to the operator's own ledger. For each included task and documented resource, distinguish actual forestry machinery duty, included road support and supplier operations. Record the actual chain oil product, issue, unused stock and returns."
       unit: "kWh, MJ, kg, L, hours and km as recorded"
       frequency: "Per reading, issue, trip, work event or supplier statement"
       temporal_coverage: "Matched annual operating period and attributable service corrections"
@@ -299,7 +447,7 @@ dataset_production:
       flow_role: "timber and residue custody"
       record_type: "Owner timber and operational waste ledgers"
       raw_fields: "Rights holder, stand and event, stock or lot ID, identity, status, quantity and scaling convention or measured gross and tare, time and receiver, custody and destination, documents for residual fate"
-      collection_method: "Match removal and load records to the owner register and first handoff. Record stand residues, pending stock and outbound waste separately. Obtain receiving evidence for documented external routes."
+      collection_method: "Match removal and load records to the owner register and first handoff. Record stand residues, pending stock and outbound waste separately. Obtain receiving evidence for documented external routes. For task-specific consumables such as confirmed chain oil, record verified recovered material retained on site, accepted by a waste receiver, or actually released. Identify recipient or receiving compartment and support the quantity independently of the amount issued. Keep missing portions open."
       unit: "m3 or kg on documented basis, dates and record IDs"
       frequency: "Per stock count, load, removal event or waste handoff"
       temporal_coverage: "Opening stock through closeout and confirmed linked receiving records"
@@ -311,7 +459,7 @@ dataset_production:
       flow_role: "direct emissions and land observations"
       record_type: "Direct measurement, fuel and land-status evidence"
       raw_fields: "Time and location, stand or source asset, measured quantity, substance and compartment, fuel and factor documentation, opening and closing mapped land state, known disturbances, monitoring gaps and uncertainty"
-      collection_method: "Match measured or calculated emissions to actual sources and intervals. Reconcile area and dates for documented land condition and changes. Track scope and comparability of any independent stock observations."
+      collection_method: "Match measured or calculated emissions to actual sources and intervals. Reconcile area and dates for documented land condition and changes. Track scope and comparability of any independent stock observations. For combustion, match the actual source ID, equipment/engine class, duty and control characteristics, fuel and carbon origin, fuel sulfur where relevant, activity units and supplier coverage. For direct material releases retain the individual substance, amount and actual receiving compartment."
       unit: "kg, ha and dates as applicable"
       frequency: "Per observation, event or supported calculation interval"
       temporal_coverage: "Evidence-bearing intervals in the qualified period"
@@ -349,15 +497,16 @@ dataset_production:
       source_ids:
         - ec-pef-2021
     - id: c_combustion
-      applies_to: "carbon_dioxide_fossil_air"
-      rule: "When direct measurement is unavailable and applicable factor evidence exists, multiply each attributable quantity of combusted fuel by its applicable fossil CO2 factor on a common basis. Sum only disjoint intervals."
+      applies_to: "carbon_dioxide_fossil_air, diesel_methane_air, diesel_n2o_air, diesel_co_air, diesel_nox_air, diesel_exhaust_pm25_air, diesel_so2_air, diesel_biogenic_co2_air"
+      rule: "For each species and actual source use a compatible measurement of emitted mass, or sum the matched activity × applicable source-specific factor for disjoint intervals. Use actual burn for fuel-based factors. Where energy is required, convert verified volume to mass with the actual fuel density and mass to energy with the applicable net calorific value. For other factor bases preserve documented duty time, work or distance, as applicable. Keep forest machinery and included road support separate and match the actual fuel and controls. Use an exhaust-specific value for exhaust rows. Where the factor also covers evaporative releases, resolve coverage or keep the combined result separately with its actual boundary. Use a fuel-supply-only dataset plus calculated foreground exhaust, or the complete fuel-and-use activity for the same covered source. Reconcile integrated supplier coverage to avoid duplicate supply or direct emissions. Keep possible unquantified emissions unresolved and zero only with evidence of absence."
       inputs:
-        - "Fuel type and combusted quantity"
-        - "measured or documented factor and its units"
-        - "asset and interval coverage"
-      output: "Supported kg of direct fossil CO2 before normalization"
+        - cp_direct_and_land
+        - cp_site_use
+      output: "Supported kg by species and actual air compartment before division by Q"
       source_ids:
         - ipcc-mobile-combustion
+        - epa-moves-nonroad
+        - epa-moves6-overview
         - ec-pef-2021
     - id: c_custody_reconciliation
       applies_to: "Actual material or waste records"
@@ -409,6 +558,16 @@ validation_rules:
     source_ids:
       - ec-pef-2021
       - sec-hancock-simons-2002
+  - rule_id: v_combustion_and_task_fate
+    applies_to: "Machinery, included support and task material fate"
+    rule: "Match equipment and covered intervals to the signed annual programme. Verify the applicable exhaust definition and cross-check that supplier, road and forestry equipment quantities and species are treated once. Require actual material identity and verified handoff or receiving compartment before describing an evidenced fate. Screen for product-form differences and keep unknown quantities unresolved."
+    source_ids:
+      - ipcc-mobile-combustion
+      - epa-moves-nonroad
+      - epa-moves6-overview
+      - sec-hancock-simons-2002
+      - husqvarna-chain-oil-sds
+      - ec-pef-2021
   - rule_id: v_native_and_claims
     applies_to: "Native exchange links and interpretation"
     rule: "Require verified flow, property and unit compatibility before using a native exchange. Demand attribution and measurement or a qualified documented method before posting elementary flows. Keep the service result separate from a timber footprint, causal forestry performance assertion or carbon claim."
@@ -447,11 +606,23 @@ data_sources:
     used_for: "Resource inventory, documented land and waste flows, attribution by subdivision or relevant physical relationship, and support for primary data."
   - id: "ipcc-mobile-combustion"
     type: "method_factor"
-    reference: "[IPCC 2006 Guidelines, Volume 2 Energy, Chapter 3, sections 3.2–3.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
-    used_for: "Fuel-linked direct combustion emissions method and road and off-road activity distinction."
+    reference: "[IPCC 2006 Guidelines, Vol. 2, Ch. 3, §§3.2–3.3, Table 3.3.1 (PDF p. 36)](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=36)"
+    used_for: "Differentiated actual on-road and off-road activity, separate forest machinery CO2, CH4 and N2O, factor scope and fuel-carbon origin."
+  - id: "epa-moves-nonroad"
+    type: "method_factor"
+    reference: "[US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, EPA-420-R-21-021, §§2–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Scope, duty and pollutant bases for actual non-road compression-ignition engines, including exhaust PM2.5 and sulfur partition."
+  - id: "epa-moves6-overview"
+    type: "official_guidance"
+    reference: "[US EPA, Overview of EPA’s Motor Vehicle Emission Simulator (MOVES6), EPA-420-R-26-005, §§3.1 and 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Distinguish the mobile source classes and road/non-road modelling boundaries. Select a matched local emissions method before use."
+  - id: "husqvarna-chain-oil-sds"
+    type: "literature"
+    reference: "[Husqvarna Chain Oil Australia SDS 942743, v03, 28 November 2025, §§1 and 3, p. 1](https://www-static-nw.husqvarna.com/hbd/tdrdownload/v2/pub000091720/doc000218595/SDS/vYl1Kq1mhnu-YONM6ClwTZu3YmY?httproute=True#page=1)"
+    used_for: "Identifies one commercial mineral chain oil with additives. Match actual supplier and formulation before use."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f2c041eb0183f7831518a889100becf6ca52f3a662887ab8136200f2ded85f33"
+  source_sha256: "sha256:ed633d95184749d69b6756182b50e0479264d11e6d060570bcbf8c04648928d4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7969"
@@ -502,16 +673,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16521"
+    - unit_id: "normative_22774"
       family: "allocation"
       span:
         start:
-          offset: 16521
-          line: 199
+          offset: 22774
+          line: 311
           column: 1
         end:
-          offset: 18285
-          line: 207
+          offset: 24538
+          line: 319
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_first | attributable service activities | Subdivide by measured activity and assign dedicated use directly. For pooled equipment or field support, use asset-specific run or operator hours only where verified as proportional to use under comparable loads. For pooled electricity use metering or supported demand and usage. Use the same interval and full shared pool for numerator and denominator and reconcile totals. Disclose sensitivities for consequential shares. | ec-pef-2021 |\n| a_exception_rework | incomplete work and programme correction | Retain resources for repeat visits, rejected operations corrected by closeout and integral failed attempts for the accepted service cohort. Separate physically traceable work for excluded parcels or independently commissioned tasks. If a rejected or abandoned part shares inseparable burdens, disclose it and retain attributable effort in the delivered cohort where justified. Withhold a comparable result when the split is material and unresolved. Do not earn additional area for rework. | ec-pef-2021; fao-forest-contracts-2001 |\n| a_owner_timber | standing stock, removals and subcontracted operations | Owner-held timber is a custody and reconciliation record at the service boundary and receives no service co-product split or avoided burden credit. Where the rights holder models the timber separately, link the measured service burden once. Use either a verified supplier inventory for a purchased operational component or its equivalent disaggregated activities and resources. Reconcile exclusions to prevent double counting. | unsd-cpc3-2025; sec-hancock-simons-2002; ec-pef-2021 |\n\n"
       headings:
@@ -530,12 +701,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16521
-              line: 199
+              offset: 22774
+              line: 311
               column: 1
             end:
-              offset: 16561
-              line: 199
+              offset: 22814
+              line: 311
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -550,18 +721,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27928"
+    - unit_id: "normative_35910"
       family: "validation"
       span:
         start:
-          offset: 27928
-          line: 238
+          offset: 35910
+          line: 350
           column: 1
         end:
-          offset: 29527
-          line: 247
+          offset: 38126
+          line: 360
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_and_acceptance | Reference service | Reject a task-only job, own-account forestry, changed operator timber title or a file lacking evidenced whole-unit assignment, annual coverage, completed programme and first rights-holder acceptance. | unsd-cpc3-2025; sec-hancock-simons-2002; fao-forest-contracts-2001 |\n| v_denominator | Reference and inventory | Require one positive deduplicated Q and the same declared operating cohort for each numerator. Reject event-area totals, acreage inferred from fee alone, unverified area or prorated partial years as the reference. Document measurement uncertainty and area exceptions. | sec-stv-claw-2005; fao-forest-contracts-2001; ec-pef-2021 |\n| v_burden_and_fate | Foreground evidence | Reconcile measured/shared use, failed attempts and documented custody including residuals. Detect overlap between supplier modules and metered inputs and distinguish missing values, supported zeros and scope exclusions. Material missing evidence leaves the result incomplete for comparison. | ec-pef-2021; sec-hancock-simons-2002 |\n| v_native_and_claims | Native exchange links and interpretation | Require verified flow, property and unit compatibility before using a native exchange. Demand attribution and measurement or a qualified documented method before posting elementary flows. Keep the service result separate from a timber footprint, causal forestry performance assertion or carbon claim. | ec-pef-2021; ipcc-mobile-combustion; fao-forest-contracts-2001 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_and_acceptance | Reference service | Reject a task-only job, own-account forestry, changed operator timber title or a file lacking evidenced whole-unit assignment, annual coverage, completed programme and first rights-holder acceptance. | unsd-cpc3-2025; sec-hancock-simons-2002; fao-forest-contracts-2001 |\n| v_denominator | Reference and inventory | Require one positive deduplicated Q and the same declared operating cohort for each numerator. Reject event-area totals, acreage inferred from fee alone, unverified area or prorated partial years as the reference. Document measurement uncertainty and area exceptions. | sec-stv-claw-2005; fao-forest-contracts-2001; ec-pef-2021 |\n| v_burden_and_fate | Foreground evidence | Reconcile measured/shared use, failed attempts and documented custody including residuals. Detect overlap between supplier modules and metered inputs and distinguish missing values, supported zeros and scope exclusions. Material missing evidence leaves the result incomplete for comparison. | ec-pef-2021; sec-hancock-simons-2002 |\n| v_combustion_and_task_fate | Machinery, included support and task material fate | Match equipment and covered intervals to the signed annual programme. Verify the applicable exhaust definition and cross-check that supplier, road and forestry equipment quantities and species are treated once. Require actual material identity and verified handoff or receiving compartment before describing an evidenced fate. Screen for product-form differences and keep unknown quantities unresolved. | ipcc-mobile-combustion; epa-moves-nonroad; epa-moves6-overview; sec-hancock-simons-2002; husqvarna-chain-oil-sds; ec-pef-2021 |\n| v_native_and_claims | Native exchange links and interpretation | Require verified flow, property and unit compatibility before using a native exchange. Demand attribution and measurement or a qualified documented method before posting elementary flows. Keep the service result separate from a timber footprint, causal forestry performance assertion or carbon claim. | ec-pef-2021; ipcc-mobile-combustion; fao-forest-contracts-2001 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -578,12 +749,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27928
-              line: 238
+              offset: 35910
+              line: 350
               column: 1
             end:
-              offset: 27950
-              line: 238
+              offset: 35932
+              line: 350
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -654,93 +825,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_first"
       identity_kind: "explicit"
-      unit_id: "normative_16521"
+      unit_id: "normative_22774"
       source_span:
         start:
-          offset: 16634
-          line: 203
+          offset: 22887
+          line: 315
           column: 1
         end:
-          offset: 17126
-          line: 203
+          offset: 23379
+          line: 315
           column: 493
     - pointer: "/allocation_rules/1"
       rule_id: "a_exception_rework"
       identity_kind: "explicit"
-      unit_id: "normative_16521"
+      unit_id: "normative_22774"
       source_span:
         start:
-          offset: 17127
-          line: 204
+          offset: 23380
+          line: 316
           column: 1
         end:
-          offset: 17724
-          line: 204
+          offset: 23977
+          line: 316
           column: 598
     - pointer: "/allocation_rules/2"
       rule_id: "a_owner_timber"
       identity_kind: "explicit"
-      unit_id: "normative_16521"
+      unit_id: "normative_22774"
       source_span:
         start:
-          offset: 17725
-          line: 205
+          offset: 23978
+          line: 317
           column: 1
         end:
-          offset: 18283
-          line: 205
+          offset: 24536
+          line: 317
           column: 559
     - pointer: "/validation_rules/0"
       rule_id: "v_scope_and_acceptance"
       identity_kind: "explicit"
-      unit_id: "normative_27928"
+      unit_id: "normative_35910"
       source_span:
         start:
-          offset: 28023
-          line: 242
+          offset: 36005
+          line: 354
           column: 1
         end:
-          offset: 28340
-          line: 242
+          offset: 36322
+          line: 354
           column: 318
     - pointer: "/validation_rules/1"
       rule_id: "v_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_27928"
+      unit_id: "normative_35910"
       source_span:
         start:
-          offset: 28341
-          line: 243
+          offset: 36323
+          line: 355
           column: 1
         end:
-          offset: 28714
-          line: 243
+          offset: 36696
+          line: 355
           column: 374
     - pointer: "/validation_rules/2"
       rule_id: "v_burden_and_fate"
       identity_kind: "explicit"
-      unit_id: "normative_27928"
+      unit_id: "normative_35910"
       source_span:
         start:
-          offset: 28715
-          line: 244
+          offset: 36697
+          line: 356
           column: 1
         end:
-          offset: 29090
-          line: 244
+          offset: 37072
+          line: 356
           column: 376
     - pointer: "/validation_rules/3"
-      rule_id: "v_native_and_claims"
+      rule_id: "v_combustion_and_task_fate"
       identity_kind: "explicit"
-      unit_id: "normative_27928"
+      unit_id: "normative_35910"
       source_span:
         start:
-          offset: 29091
-          line: 245
+          offset: 37073
+          line: 357
           column: 1
         end:
-          offset: 29525
-          line: 245
+          offset: 37689
+          line: 357
+          column: 617
+    - pointer: "/validation_rules/4"
+      rule_id: "v_native_and_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_35910"
+      source_span:
+        start:
+          offset: 37690
+          line: 358
+          column: 1
+        end:
+          offset: 38124
+          line: 358
           column: 435
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -769,27 +953,27 @@ normative_context:
           column: 238
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16521"
+      unit_id: "normative_22774"
       source_span:
         start:
-          offset: 16521
-          line: 199
+          offset: 22774
+          line: 311
           column: 1
         end:
-          offset: 16561
-          line: 199
+          offset: 22814
+          line: 311
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27928"
+      unit_id: "normative_35910"
       source_span:
         start:
-          offset: 27928
-          line: 238
+          offset: 35910
+          line: 350
           column: 1
         end:
-          offset: 27950
-          line: 238
+          offset: 35932
+          line: 350
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -798,5 +982,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f2c041eb0183f7831518a889100becf6ca52f3a662887ab8136200f2ded85f33"
-  generated_content_sha256: "sha256:09104aa978a809210f878ed8a658de4b06dcbf2d2ade17e64297279b260f8d46"
+    sha256: "sha256:ed633d95184749d69b6756182b50e0479264d11e6d060570bcbf8c04648928d4"
+  generated_content_sha256: "sha256:b6bcbfc5c6bc93d7eef51679609507ce30073b496f0d247fdf5155798a4fd311"
