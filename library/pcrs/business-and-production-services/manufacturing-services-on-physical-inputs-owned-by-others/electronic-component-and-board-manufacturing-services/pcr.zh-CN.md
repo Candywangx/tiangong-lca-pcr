@@ -203,7 +203,7 @@ sync_with: pcr.en-US.md
 
 ###### 锡银铜焊膏（`tin_silver_copper_paste_in`）
 
-核对未用可用库存后，按实际焊膏配方标识及批号计量净耗量。区分投入焊膏、留在板上的金属及送作废物的焊膏。
+根据实际牌号及批号核对原供应状态下焊膏净耗量，包括配方内助焊体系。将实际涂布、留在板上的焊料和助焊残留、移出废膏和独立捕集残余按证据核对。
 
 - 选定流：锡银铜焊膏
 - 流属性/单位：质量 / kg
@@ -214,6 +214,20 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`us-epa-solder-lca-2005`
+
+###### 单独领用的表面贴装助焊剂（`separate_reflow_flux_in`）
+
+仅当覆盖的表面贴装或同工单获准返工实际施用时，计入单独领用助焊剂的实际牌号及批次。外购焊膏内的助焊成分随原焊膏计量。
+
+- 选定流：单独领用的表面贴装助焊剂
+- 流属性/单位：质量 / kg
+- 数量规则：同批次可归属的实测净质量除以大于零的首次验收单板数。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：厂址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：来源规则（`source_rule`）
+- 来源：`itw-reflow-flux-application`
 
 ###### 工业自来水（`tap_water_in`）
 
@@ -246,6 +260,34 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`us-epa-solder-lca-2005`
+
+###### 送处理的回流焊捕集助焊残余物（`reflow_flux_condensate_out`）
+
+用于实际移除并单独转移的冷凝物或捕集的固态助焊残余物。各有记录的实际物态及接收去向分别核实。区分设备留存沉积、负载残余的过滤介质、废焊膏及废水。
+
+- 选定流：送处理的回流焊捕集助焊残余物
+- 流属性/单位：质量 / kg
+- 数量规则：同批次可归属的实测净质量除以大于零的首次验收单板数。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：厂址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：来源规则（`source_rule`）
+- 来源：`reflow-flux-management-epo`
+
+###### 送处理的废回流焊捕集介质（`reflow_spent_capture_media_out`）
+
+仅在已识别的用过过滤材料或其他捕集介质实际移除及转移时采用。对转移的用过介质称量并扣除移交容器皮重。仍负载于介质的捕集物保留在同一废物处理量中。
+
+- 选定流：送处理的废回流焊捕集介质
+- 流属性/单位：质量 / kg
+- 数量规则：同批次可归属的实测净质量除以大于零的首次验收单板数。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：厂址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：来源规则（`source_rule`）
+- 来源：`reflow-flux-management-epo`
 
 ###### 废裸电路板拼板边条（`panel_rail_scrap_out`）
 
@@ -378,6 +420,7 @@ sync_with: pcr.en-US.md
 | `cp_consumables` | `surface_mount_assembly` | 加工方耗用投入及包装 | 物料领用、批次库存和去皮称量 | 实际牌号或物品规格、批次、领用、未用退回、库存、废物出库、皮重和实测质量或件数 | 按工单实际领用和退库核对实耗焊膏、可归属的清洁用品及放行包装。适用时，在整体焊膏领用中单独核算称量的废焊膏和经验证的残留实装物料。 | 各物品分别用 kg 或 Item(s) | 每次领用或退库及库存截点 | 从准备至放行关闭 | 指定产线、库位和放行台位 | 按声明规格区分实耗、实物留存、可用剩余库存和残余物。 | 供应商规格、移动台账、经校准的衡器或点数记录及皮重参考 |
 | `cp_energy_plant` | `surface_mount_assembly` | 实际电力及公用工程消耗 | 带时标的分表读数和产线事件记录 | 电表及其上级关系、时段及覆盖、供电来源、读数、运行与已检查事件、校准、公用工程读数、原始驱动量及各共用池总量 | 将间隔读数与工单时段配对。在可行处独立计量直接负荷，记录同一时段内剩余共用公用工程池及其物理因果驱动量。与厂址读数核对并说明公用工程变更和重大未计量负荷。 | kWh、换算后的 MJ，以及独立计量公辅的物理单位 | 每个计量时段并在批次和统计期闭合时归集 | 从工单准备至纳入范围的末次质量和公辅事件 | 收料区、指定产线、质量检查工位和有记录的共用系统 | 汇总直接负荷和分配的共用负荷，去除重复。以具证据的驱动量分配厂内公辅与随单检查消耗。 | 经校准的电表记录、计量点和覆盖图、产线活动记录及核对后的分配份额 |
 | `cp_board_release` | `quality_release` | 实物放行与验收关闭 | 签署的质量关闭、偏差及交接记录 | 具体单板或拼板板位号、图样版次、准则版次、检验和所需实体检查结果、处置、关联返工编号、批准和交接日期 | 将客户工单、检验和偏差关闭、复验和首次放行与实物交接关联。检查摘要可由受控的厂内记录审计。 | Item(s) 及事件数 | 每个曾加工的板件或板位、每次检查和处置 | 自装联工单至首次放行和实物交接 | 指定产线、质量工位及明确厂门 | 对不同的合格首次放行件各计一次。在同批台账中保留不合格、待处理、报废、失败和复检板位。 | 签署放行记录、批次关闭、相符交接及关联的检验结果 |
+| `cp_reflow_flux` | `surface_mount_assembly` | 实际助焊剂、回流焊残余及直接排放 | 配方批号、上机和返工记录、称量、通风与维护及排放记录 | 产线和工单板位、焊膏批号及其助焊体系、独立助焊剂、用量或去皮读数、施涂方法、实际回流温度曲线及炉气、返工事件、实装及留板、冷凝或沉积、捕集介质、清理或换件及去向、循环及净外排、监测物种或粒径、浓度、配对风量、检出限和覆盖 | 以工单和真实时段匹配用料、施用、回流和获准返工。核实实装和留板残留、设备存留、捕集移交和废水去向，核查实际终端排气及逸散覆盖。将共用捕集维护时段覆盖的所有工单与测值核对。 | kg、用料原始单位、mg/m3 或 m3 | 各用料批次、回流和返工时段及相关移除或排放事件 | 同一批次，涵盖可归属准备、受控返工和设备捕集周期 | 门内贴装、回流和获准返工及实际为其服务的净排放和捕集路径 | 各配方、物态、来源及终端去向的净用量、余量和可核实排放 | 物料规范、热历程、计量和捕集记录、废物接收、监测与覆盖凭证 |
 | `cp_residuals` | `quality_release` | 报废、残余物厂外转移及直接排放 | 废物记录、实际排放监测或已审查估算 | 流别、材质、批号或工单、容器皮重、净量、权责交接、实际接收处理方、具体排放物质、介质和测定方法 | 根据移动、检验、废物及公辅记录查明厂内各去向。用接收方签收单核实转移，并依据独立测量或有记录的场址估算核查重大直接排放。分别记录各流并保留未发生或存在缺口的证据。 | kg、m3 或排放物质实际质量 | 每次转移或有代表性的监测间隔 | 从可归属生产至批次关闭前有记录的处置 | 明确的工厂边界与第一接收方 | 按对应工单及相关库存或事件基准分别核对每股流。每件不合格品或每部分残余物只对应一个最终去向。 | 去皮计量、交接链、核实的废物转移与接收单据、来源评估及不确定性 |
 
 ### 计算规则
@@ -387,7 +430,9 @@ sync_with: pcr.en-US.md
 | `calculate_accepted_count` | `completed_board_assembly_service`; `accepted_populated_pcb_transfer` | 计入完成质量关闭和签署交接的经核实唯一单板号，或互不重复的拼板及有效板位组合。剔除空位、假位、不合格、待处理及重复板位，以各拼板实际合格净板位数统计。核对放行和交接数量，首次检查合格量与最终验收量分别记录。 | cp_consigned_stock; cp_board_release | 同一批次大于零的唯一验收服务分母及相符的实物板件数 | `hansphere-consigned-pcba`; `ipc-electronic-assembly-acceptance-j` |
 | `calculate_custody_balance` | 板件与元器件交接记录 | 以统一的板位为基准，期初库存加验收入库等于期末库存、已放行合格板、未用退回、不合格财产退回及有记录的报废和其他有说明的损失之和，待处理与未完成板位计入库存。各元器件规格另行核对期初库存和收料与期末库存、实装、退回及已记录损失的平衡。同单内部转移相互抵销。 | cp_consigned_stock; cp_board_release; cp_residuals | 经过核对并解释差额的库存及实物财产交接件数 | `aivon-consigned-intake`; `hansphere-consigned-pcba` |
 | `calculate_shared_load` | `grid_electricity_in` 及有记录的共用计量池 | 将工单不重叠的直接读数与各独立共用计量池的分摊量相加。每池分摊量为该池量乘以本工单实测驱动量除以该池覆盖的驱动量总和。共同分母纳入各工单及其他已分配负荷，并核对未分配部分。保留原始 kWh，需要转为 MJ 时乘以 3.6。 | cp_energy_plant | 可归属本批次的用电量及可追溯的各公辅计量池分配 | `us-epa-solder-lca-2005`; `eu-pef-method-2021` |
-| `calculate_exchange_per_service` | 固定服务输出以外的可归属数量 | 各项有据可查的批次可归属交换量除以同一批次的唯一已验收服务件数。保留分子单位及独立交换标识。计入准备、重试、不合格品和残余物。验收件数为零或相关实物数据有重大未闭合缺口时，暂停归一化。 | cp_board_release; cp_consigned_stock; cp_consumables; cp_energy_plant; cp_residuals | 每参考服务的清单量及未解决或排除的数量记录 | `eu-pef-method-2021`; `hansphere-consigned-pcba` |
+| `calculate_reflow_flux_fates` | 实际焊膏体系、独立助焊剂和回流焊残余 | 分供应批号，以期初可用库存及领用量减期末可用库存、未用退料或转出量，核对原供应状态下实际使用量。按实际施用及获准返工记录核对焊料留在焊点、固态或其他助焊残余留板、未回流废焊膏、设备或管道沉积、实际移除的冷凝物与介质、清洗废水及有证据的最终排放。按相容的物料或物种基准取数，不闭合差异保留待查。内循环排气保持场内流，仍附于废介质或混合废物的捕集物纳入实际转移的同一废物流。按同一可归属设备维护时段及全部有关工单核对共用物料或捕集量。采用经证明适用于该源的物理驱动量，无法归属的份额保留待解。 | cp_consumables; cp_reflow_flux; cp_residuals | 原始用料数量、互斥实物去向及待核差异 | `reflow-flux-management-epo`；`itw-reflow-flux-application`；`infineon-smt-reflow-residue` |
+| `calculate_reflow_outlet` | 回流或实际获准返工产生的环境排放 | 对同批次各排放时段，采用经过验证的终端物种质量，或相容浓度乘以同排口实测净外排体积，按相容状态换算为 kg。内循环气量不计入净外排，区分风管及有独立证据的逸散排放。若采用估算，应核实适用的实际配方、热历程、装置、控制、排放物种、活动量及输出边界，将组成证据与真实终端去向配对。回流和不同工艺的返工或清洗证据不能互相代用，已测净排放不再扣除捕集。仅在身份、化学或颗粒物报告基准及排放证据足够时，分物种记录直接排放。总挥发性有机物或合金配方不作为特定蒸气、焊料金属或气溶胶的排放证据。保留缺测时段及检出限状态。 | cp_reflow_flux; cp_residuals; calculate_reflow_flux_fates | 分物种、实际终端出口及覆盖时段的可归属排放量 | `reflow-flux-management-epo`；`itw-reflow-flux-application`；`eu-pef-method-2021` |
+| `calculate_exchange_per_service` | 固定服务输出以外的可归属数量 | 各项有据可查的批次可归属交换量除以同一批次的唯一已验收服务件数。保留分子单位及独立交换标识。计入准备、重试、不合格品和残余物。验收件数为零或相关实物数据有重大未闭合缺口时，暂停归一化。 | cp_board_release; cp_consigned_stock; cp_consumables; cp_energy_plant; cp_residuals; cp_reflow_flux; calculate_reflow_flux_fates; calculate_reflow_outlet | 每参考服务的清单量及未解决或排除的数量记录 | `eu-pef-method-2021`; `hansphere-consigned-pcba` |
 
 ### 数据质量要求
 
@@ -431,4 +476,7 @@ sync_with: pcr.en-US.md
 | `aivon-consigned-intake` | extension_guidance | [AIVON 客供装联收料](https://www.aivon.com/faq/pcb-assembly/can-i-supply-my-own-components-for-pcb-assembly/) | 按客供元器件规定工单、装箱单、批次及数量检查与进料验收的第一方商业证据 |
 | `ipc-electronic-assembly-acceptance-j` | standard | [IPC-A-610J 公开目录及范围资料](https://www.electronics.org/TOC/IPC-A-610J_TOC.pdf) | 电路板装联验收证据类型，实际适用版次及准则来自工单 |
 | `us-epa-solder-lca-2005` | literature | [美国环保署《电子产品焊料生命周期评价》，EPA-744-R-05-001，第 2.4.1 节](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20017IVC.TXT) | 焊膏、实体装联电力及施用阶段的独立清单类别 |
+| `reflow-flux-management-epo` | literature | [Vitronics Soltec，《回流焊炉的助焊剂管理系统》，EP 0999007 A1](https://data.epo.org/publication-server/rest/v1.2/publication-dates/20000510/patents/EP0999007NWA1/document.pdf#page=4)，[0002]–[0005] 及 [0034]–[0037] 段 | 回流时挥发、迁移、冷凝及过滤为可能路径。设备方案不证明实际场址具有该配置、控制效率或排放量。 |
+| `itw-reflow-flux-application` | extension_guidance | [ITW EAE，装联助焊剂及实际施用路径](https://www.itweae.com/applications/electronic-assembly-materials/flux) | 设备制造商说明独立施用与配入焊膏的助焊剂及回流收集、排气。具体工况及焊膏需匹配实际工单。 |
+| `infineon-smt-reflow-residue` | extension_guidance | [英飞凌，SON 封装焊接指南](https://www.infineon.com/assets/row/public/documents/24/42/infineon-additional-product-information-son-packages-applicationnotes-en.pdf#page=18)，§3.2 和 §5 | 焊膏、焊点与留板助焊残余的区别。仅取材于回流工序的一般机制。 |
 | `eu-pef-method-2021` | official_guidance | [欧盟委员会建议 (EU) 2021/2279 附件一](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | 通用清单覆盖、过程细分、基于物理关系的分配与废物披露 |
