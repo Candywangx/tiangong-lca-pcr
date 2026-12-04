@@ -139,7 +139,7 @@ Include a new shielded copper audio lead when physically attributable at the con
 
 ###### Diesel service van travel (`diesel_service_van`)
 
-Apply this exchange when the installer used a diesel light van for a service trip. Use separate evidenced exchanges for different vehicle modes.
+Use recorded attributable diesel service van distance only where a complete verified vehicle-operation dataset covers that leg's fuel supply, use and applicable direct exhaust. For a separately represented compatible diesel leg use the observed primary fuel and source-specific direct exchanges.
 
 - Selected flow: Diesel light van road transport
 - Flow property / unit: Vehicle distance / vehicle-km
@@ -150,6 +150,20 @@ Apply this exchange when the installer used a diesel light van for a service tri
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghg-product-standard`
+
+###### Road diesel for separately represented service van (`diesel_service_van_fuel`)
+
+Use actual road diesel recorded for the separate activity path of the covered service van. Verify grade and blend at supply and reconcile actual burn, evidenced attributable unburned losses and unused returns. A verified full-activity dataset represents its matching covered fuel and emissions.
+
+- Selected flow: Road diesel for separately represented service van
+- Flow property / unit: Volume / L
+- Amount rule: Attributable litres actually burned plus verified attributable unburned losses, divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
 
 #### Outputs
 
@@ -213,6 +227,120 @@ Include only insulated copper audio lead discarded as a consequence of covered w
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghg-product-standard`
 
+##### Elementary flows
+
+###### Fossil carbon dioxide from road tailpipe to air (`van_fossil_co2`)
+
+Use the fossil share of the actual fuel carbon or a compatible origin-resolved measurement. Preserve supported total CO2 and disclose any unresolved origin split.
+
+- Selected flow: Fossil carbon dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Methane from road tailpipe to air (`van_methane`)
+
+Use a compatible measured or calculated tailpipe CH4 mass. Account for evaporative releases separately where identified and supported.
+
+- Selected flow: Methane from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Nitrous oxide from road tailpipe to air (`van_nitrous_oxide`)
+
+Use a compatible measured or calculated tailpipe N2O mass. Track separately from NOx.
+
+- Selected flow: Nitrous oxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Biogenic carbon dioxide from road tailpipe to air (`van_biogenic_co2`)
+
+Use the documented biogenic carbon content of the actual burned fuel blend, such as biodiesel in the verified diesel blend, or a compatible origin-resolved measurement. Keep the fossil share separate.
+
+- Selected flow: Biogenic carbon dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Carbon monoxide from road tailpipe to air (`van_carbon_monoxide`)
+
+Use measured or calculated CO mass matched to the attributable vehicle and operating phases.
+
+- Selected flow: Carbon monoxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Nitrogen oxides from road tailpipe to air (`van_nox`)
+
+Match the supported mass convention, such as mass as NO2, to the actual factor, result and selected flow. Use an aggregate or identified constituents only once for their common coverage.
+
+- Selected flow: Nitrogen oxides from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Primary road tailpipe particulate matter ≤ 2.5 µm to air (`van_exhaust_pm25`)
+
+Use a compatible primary exhaust PM2.5 mass and size cut. Separate brake and tyre wear and resuspended dust. Do not add overlapping particulate size fractions or totals.
+
+- Selected flow: Primary road tailpipe particulate matter ≤ 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Sulfur dioxide from road tailpipe to air (`van_sulfur_dioxide`)
+
+Use measured SO2 mass or a compatible source-specific estimate. For a fuel sulfur balance verify sulfur content in actual burned fuel, the emitted gaseous share and S-to-SO2 basis. Exclude sulfur counted as particulate sulfate.
+
+- Selected flow: Sulfur dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-road-fuel-sulfur`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -230,8 +358,8 @@ The following protocols establish site evidence ledgers even while exchange iden
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_job_gate` | console_installation | Paid scope, custody and accepted output count | Work order, invoice, asset register and signed acceptance | Job and asset IDs, prior purchase date, paid line and scope, support/interface state, recording function, placement and capture/playback pass, handoff date and status | Reconcile commercial, custody and witness records for the same console. Record dates and result without retaining recordings or technical settings in the dataset. | item | Every job and attempt | Service dispatch to final accepted or terminal disposition date | Defined provider and eligible studio sites | Count each unique accepted job and console once. Keep outcomes for other closed jobs separately. | Linked order, prior purchase or ownership evidence and witness sign-off |
-| `cp_visits` | console_installation | Service transport activity | Dispatch and trip register | Job, visit, date, vehicle class, leg ID, distance, stop attribution, work hours and provider coverage | Cross-check route log or odometer and visit record for each installer trip. Record measurable activity even where transport is outsourced. | vehicle-km | Each leg | Attributable dispatch through attributable returns | Routes servicing the covered sites | Subdivide direct legs and apply the supported common-leg share to each leg once. | Trip or provider record and complete attribution ledger |
-| `cp_site_energy` | console_installation | Job and test electricity | Meter and activity interval ledger | Job and meter IDs, supply and payer, start/end readings, attributable runtime, measured power, shared allocation driver and standby baseline | Match meter readings or integrate measured input power over logged installation and test intervals. Separate unrelated metered loads. | kWh | Each covered work or test interval | Physical work and local check including attributable rework | Included workstation and shared meters | Sum attributable intervals over the matched jobs and reconcile all shares to the measured total less excluded baseline. | Calibrated or verified meter and time record |
+| `cp_visits` | console_installation | Service transport activity | Dispatch and trip register | Job, visit, date, vehicle class, leg ID, distance, stop attribution, work hours and provider coverage | Cross-check route log or odometer and visit record for each installer trip. Record measurable activity even where transport is outsourced. Reconcile the matched fuel stock opening, deliveries, transfers and closing balance, verifying separately actual burned quantity and attributable documented unburned losses and their fates. Exclude unused returned or carried-forward fuel. Disclose unexplained differences. Match measurements or factors to actual vehicle class and model year, powertrain and fitted controls, fuel grade and blend, activity phase and local conditions. Use time, distance, starts, burned fuel or other units only where required by the applicable factor. Convert a volume or energy basis using verified fuel properties as needed. | vehicle-km, fuel L and released mass kg | Each leg | Attributable dispatch through attributable returns | Routes servicing the covered sites | Subdivide direct legs and apply the supported common-leg share to each leg once. | Trip or provider record and complete attribution ledger |
+| `cp_site_energy` | console_installation | Job and test electricity | Meter and activity interval ledger | Job and meter IDs, supply and payer, start/end readings, attributable runtime, measured power, shared allocation driver and standby baseline | Match meter readings or integrate measured input power over logged installation and test intervals. Separate unrelated metered loads. Match installation handling and tools and the witnessed local capture and playback check to their own observed electricity intervals. Include measured external recorder draw only for the covered check and once within the actual meter hierarchy. Keep existing recording media in custody and later studio use outside the check window. | kWh | Each covered work or test interval | Physical work and local check including attributable rework | Included workstation and shared meters | Sum attributable intervals over the matched jobs and reconcile all shares to the measured total less excluded baseline. | Calibrated or verified meter and time record |
 | `cp_fittings` | console_installation | Consumed device-side materials | Issue, return and actual mass ledger | Job and material IDs, supply origin, issue count and mass, installed mass, discarded mass, returns, transfers and measured net mass per piece | Weigh net streams or match counted pieces to measured net unit mass of the same component. Reconcile job-issued material to actual dispositions. | kg | Each issue, replacement or return | Job issue to custody closure | Covered job stock and prepared console position | Total net affected material by actual physical stream after excluding returns and unrelated transfers. | Quantity worksheets, issue slips, tared mass and handback records |
 | `cp_residuals` | console_installation | Actual residual and treatment evidence | Waste transfer and custody ledger | Job, stream, tared mass, initial custodian and transfer date, onward transport, receiving destination, treatment and provider overlap | Match onsite weighing and custody entries to receipts and treatment evidence. Distinguish reused or returned material. | kg | Every transfer | Job generation through verified first handover and linked downstream fate | Site, hauler and receiving facility | Sum net residual by stream and matched job, with one receiving route per mass fraction. | Net weigh record, receiving receipt and fate document |
 | `cp_cohort` | console_installation | Matched population and rework completeness | Site job register and closure reconciliation | Site and period, eligibility, job and asset IDs, status, attempt IDs, allocation totals and closure dates | Link every included amount to a closed eligible job or documented shared ledger. Reconcile unfinished jobs and terminal failures separately. | item | Once per dataset and after corrections | Declared closure period and full linked job history | Defined comparable console class, work scope, provider and site domain | Match accepted counts and attributed resource totals to the same closed population. | Dated population extract and reconciliation sign-off |
@@ -243,6 +371,7 @@ The following protocols establish site evidence ledgers even while exchange iden
 | `count_accepted` | accepted_installation | N is the distinct count of accepted job and console pairs supported by the recorded paid and physical gates. One successful job has N = 1. A closed unsuccessful job contributes zero outputs. | cp_job_gate, cp_cohort | N accepted items | unsd-cpc3-87340; ptni-studio-audio-tender-2018 |
 | `share_resources` | site_electricity, diesel_service_van | Directly measured attributable amounts are assigned once. For a truly shared remainder, multiply the compatible total by the job driver divided by the measured sum over all participating jobs. Keep missing or zero driver totals unresolved and disclose the cause. | cp_visits, cp_site_energy, cp_cohort | Attributed energy and travel by job and stream | ghg-product-standard |
 | `reconcile_fittings` | steel_mounting_screw, shielded_audio_lead, steel_screw_residual, insulated_audio_lead_residual | For each incremental fitting stream, issued mass equals retained installed mass plus recoverable returns or transfers plus discarded mass and any explained discrepancy. Subtract undamaged returns and unrelated transfers from issued mass to obtain job-attributable material use. Track original kit dispositions separately. | cp_fittings, cp_residuals | Net material input, discarded mass and documented discrepancy | ghg-product-standard |
+| `calculate_explicit_van_exhaust` | van_fossil_co2, van_methane, van_nitrous_oxide, van_biogenic_co2, van_carbon_monoxide, van_nox, van_exhaust_pm25, van_sulfur_dioxide | For each actual combustion segment, use compatible measured released mass or sum each disjoint supported activity × species-specific factor. Use actual burned fuel alone for fuel-based factors. Separate start, running and applicable idle coverage to avoid overlap. Record each amount by species and receiving compartment. Use a complete vehicle operation dataset covering fuel and use once per covered segment, or combine supply-only data with attributed foreground use. Track material quantities and unsupported emissions as gaps. Record zero only with supporting evidence. | cp_visits; actual attributable named diesel and road duty, measured release or matched species factor, verified coverage | Attributable kg by species and actual air compartment before one division by N | epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur |
 | `normalize_service` | all inventory rows | For each compatible stream, sum all attributable amounts over the declared closed cohort including linked rework and eligible terminal failures. Divide the stream total by N for one accepted reference flow. For a single accepted job N = 1 and the stream total covers the full history of that job. A missing or zero N leaves a data gap and produces no normalized dataset. | cp_cohort, cp_job_gate, cp_visits, cp_site_energy, cp_fittings, cp_residuals, N | Amount per reference flow | ghg-product-standard |
 
 ### Data Quality Requirements
@@ -261,6 +390,7 @@ The following protocols establish site evidence ledgers even while exchange iden
 | `validate_eligible_gate` | accepted_installation | Reject the reference claim when evidence does not establish the same pre-owned console, distinct charged scope, prepared studio, witnessed physical placement and local capture/playback acceptance. A supply invoice, powered-on check, playback-only check or whole-studio commissioning certificate without a matched local gate is insufficient. | unsd-cpc3-87340; mcclure-tarleton-radio-2017; noiz-installation-terms; ptni-studio-audio-tender-2018 |
 | `validate_denominator` | console_installation | Reproduce N from unique accepted pairs and reconcile each numerator, all repeat visits, the shared-driver population and closure record. Reject duplication of jobs or tests in N and normalization by invoice count, device mass or worker hours. For zero accepted jobs withhold a reference-based dataset. | ghg-product-standard |
 | `validate_exchanges` | console_installation | Reconcile net issued, returned, installed and discarded fitting amounts with custody records. Trace each electricity interval, trip and residual leg or treatment to one direct or linked inventory. Record unmeasured material or missing provider/UUID identity as incomplete, and substantiate actual absence before using zero. | ghg-product-standard |
+| `validate_van_and_check_sources` | Explicit diesel travel and local check | Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. Match actual transport representation to the same allocated trip legs. Keep the measured tool or recorder activity within the observed same-console local check. A device's rated power or recording specification supplies no measured resource or new media use. | epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur; tascam-model12-recording-console |
 | `validate_use` | console_installation | Verify site and time coverage, matched local gate, paid scope, transport, electricity, rework, and known residual destinations before downstream comparison. Flag unresolved material gaps or differences in scope and representativeness for review and withhold a comparable result until resolved. | ghg-product-standard |
 
 ## 10. Published Dataset Profile
@@ -288,3 +418,6 @@ The following protocols establish site evidence ledgers even while exchange iden
 | cd-consult-mtn-studio | literature | [CD Consult Africa, MTN Yellow Studio project](https://www.cdconsultafrica.com/case-studies/mtn-yellow-studio) | Contractor identifies physical console installation as a completed activity in a wider turnkey studio delivery. |
 | ptni-studio-audio-tender-2018 | official_guidance | [People's Television Network, ITB 2018-0044, Mindanao Hub studio Part A and Part C, schedule items 63–64](https://ptni.gov.ph/wp-content/uploads/2018/11/BID-DOCUMENT-ITB-NO.-2018-0044-TWO-STUDIO-AUDIO-SYSTEM.pdf) | Public tender distinguishes equipment and wider installation/integration and commissioning lots, includes reuse of an existing system, and specifies purchaser test and acceptance. Its bundled scope gives no paid fee for a qualifying single-console job. |
 | ghg-product-standard | standard | [WRI/WBCSD GHG Protocol Product Life Cycle Accounting and Reporting Standard, 2011, chapters 6, 8, 9 and 13](https://ghgprotocol.org/product-standard) | Service boundary discipline, primary activity data, allocation, data quality and transparent reporting. |
+| epa-mobile-combustion-2023 | method_factor | [US EPA, Direct Emissions from Mobile Combustion Sources, December 2023, §§1–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O. |
+| epa-moves6-road | method_factor | [US EPA, Overview of the Motor Vehicle Emission Simulator (MOVES6), §§1.1 and 3.1–3.4](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear. |
+| epa-road-fuel-sulfur | method_factor | [US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9, continued in MOVES6](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112) | On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources. |
