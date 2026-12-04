@@ -74,7 +74,8 @@ Place the qualifiers in dataset metadata, process notes, the reference-flow desc
 | `eligible_service_gate` | Completed service | Require the paid disposal order, accepted custody, pre-existing grade and closed condition records, and effective authorization for the actual grade, site and unit. The signed or authenticated first permanent placement establishes the service gate. Site control records describe observations for the model. | `unsd-cpc3-notes-2025`, `lancashire-disposal-contract-2026`, `ea-whitemoss-consolidation-2019`, `ea-landfill-waste-acceptance` |
 | `exception_fates` | Held, refused and diverted portions | Track pre-custody refusals separately. Reconcile accepted portions through placed, held, returned and transferred states on the same net mass basis. Record repeat activity once to its event. Assign evidenced repeated work for a later placed portion to that portion and disclose unrelated or unresolved work separately. | `ea-landfill-waste-acceptance`, `eu-pef-2021` |
 | `observed_horizon` | Placement, closure and aftercare | Include measured attributable foreground activity across the dated placement cohort. Inventory closure and aftercare by separate observed periods and include their verified attributable exchanges. Disclose incomplete observation, attribution and future burdens outside measured totals. | `ea-landfill-aftercare`, `eu-pef-2021` |
-| `residual_and_release` | Retention, residual transfers and releases | Separate recorded retention of placed waste, actual residual transfers to named receivers, internal movements and direct releases. Count linked residual transport or treatment burdens once. Require measured release identity, receiving compartment, time and attributable quantity for an elementary exchange. Authorization, monitoring observations, non-detects and missing records provide no default factor or zero. | `ea-whitemoss-consolidation-2019`, `ea-landfill-aftercare` |
+| `residual_and_release` | Retention, residual transfers and releases | Separate recorded retention of placed waste, actual residual transfers to named receivers, internal movements and direct releases. Count linked residual transport or treatment burdens once. Require evidenced release identity, receiving compartment, period and attributable quantity for each elementary exchange. Retain the site measurement requirement for non-combustion releases. Use the diesel quantification rules for attributable exhaust. Authorization, non-detects and missing records provide no default factor or zero. | `ea-whitemoss-consolidation-2019`, `ea-landfill-aftercare` |
+| `diesel_exhaust_boundary` | Attributable on-site diesel combustion | Account for exhaust to air from actual equipment serving the cohort during operation and observed closure and aftercare. Distinguish non-road mobile machinery and any actual stationary engine. Model fuel supply up to the point of use plus foreground exhaust, or use an operation dataset covering compatible supply and combustion for the same activity. Inspect the linked exchanges and document the equipment, period, pollutants and supply stages covered. For each share of the activity, assign fuel supply and each applicable pollutant exactly once. Add only evidenced uncovered exchanges. Keep independent haulage and waste-derived releases separate. | `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`, `eu-pef-2021` |
 
 ## 6. Process Inventory Structure
 
@@ -106,7 +107,7 @@ Record attributable metered consumption by active, closure and aftercare period.
 
 ###### Diesel used at the disposal site (`disposal_diesel`)
 
-Use actual issue and reconciliation records for the declared diesel grade. Keep independent haulage fuel outside on-site totals.
+Reconcile actual diesel consumed by equipment and duty to fuel issues, stock changes, returns, transfers and documented losses. Keep independent haulage fuel outside on-site totals. Retain the consumed quantity for attribution and emission calculations. Use this product input for the share modelled with a separate fuel supply link.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Volume / L
@@ -115,8 +116,9 @@ Use actual issue and reconciliation records for the declared diesel grade. Keep 
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Method formula (`method_formula`)
-- Sources: `ea-landfill-aftercare`, `eu-pef-2021`
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_diesel_combustion`
+- Sources: `epa-mobile-ghg-2023`, `eu-pef-2021`
 
 ##### Waste flows
 
@@ -182,7 +184,148 @@ Report a transfer of untreated landfill leachate only where site and receiving r
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ea-whitemoss-consolidation-2019`, `ea-landfill-aftercare`
 
-Add actual attributable exchanges individually by identity, direction, unit and documented fate, including measured closure and aftercare inputs. Preserve observation periods, evidence quality and inventory coverage for measured releases. These sources supply no transferable activity or release ranges for this grade and cohort. Distinguish observed absence, non-detection and missing evidence.
+##### Elementary flows
+
+Apply the exhaust cards by equipment, period and pollutant for the share modelled with foreground exhaust. Retain the scope evidence for the share covered by a compatible operation dataset.
+
+###### Fossil carbon dioxide from diesel combustion (`diesel_co2_fossil`)
+
+Applies to documented fossil carbon in the fuel actually burned.
+
+- Selected flow: Fossil carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Use representative source measurements with evidenced carbon origin, an origin-specific factor or the fossil carbon balance. Sum attributable kg and divide by D.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_diesel_combustion`
+- Sources: `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`
+
+###### Biogenic carbon dioxide from diesel combustion (`diesel_co2_biogenic`)
+
+Applies when the burned fuel contains documented biogenic carbon.
+
+- Selected flow: Biogenic carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Use representative source measurements with evidenced carbon origin, an origin-specific factor or the biogenic carbon balance. Sum attributable kg and divide by D.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_diesel_combustion`
+- Sources: `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`
+
+###### Methane from diesel combustion (`diesel_ch4`)
+
+Keep diesel exhaust methane and waste-derived methane in separate source records.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Use representative methane measurement or methane-specific activity and factor for the actual fuel and equipment class. Sum attributable kg and divide by D.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_diesel_combustion`
+- Sources: `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`
+
+###### Nitrous oxide from diesel combustion (`diesel_n2o`)
+
+Include nitrous oxide attributable to diesel operation and applicable exhaust aftertreatment.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Use representative nitrous oxide measurement or a nitrous oxide factor matched to operating mode, fuel and controls. Sum attributable kg and divide by D.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_diesel_combustion`
+- Sources: `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`
+
+###### Carbon monoxide from diesel combustion (`diesel_co`)
+
+Include the carbon monoxide attributable to actual engine exhaust.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Use representative carbon monoxide measurement or a matched carbon monoxide factor and activity. Sum attributable kg and divide by D.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_diesel_combustion`
+- Sources: `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`
+
+###### Nitric oxide from diesel combustion (`diesel_no`)
+
+Applies when exhaust measurements or a compatible speciation method establish the mass of this species.
+
+- Selected flow: Nitric oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Use representative nitric oxide measurement or species-resolved estimation. Sum attributable kg and divide by D.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_diesel_combustion`
+- Sources: `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`, `eu-nrmm-nox-basis-2016`
+
+###### Nitrogen dioxide from diesel combustion (`diesel_no2`)
+
+Applies when exhaust measurements or a compatible speciation method establish the mass of this species.
+
+- Selected flow: Nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Use representative nitrogen dioxide measurement or species-resolved estimation. Sum attributable kg and divide by D.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_diesel_combustion`
+- Sources: `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`, `eu-nrmm-nox-basis-2016`
+
+###### Sulfur dioxide from diesel combustion (`diesel_so2`)
+
+Include attributable sulfur dioxide on the documented fuel sulfur and emission control basis.
+
+- Selected flow: Sulfur dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Use representative sulfur dioxide measurement, a matched factor or a sulfur balance with verified fuel sulfur and conversion to sulfur dioxide. Sum attributable kg and divide by D.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_diesel_combustion`
+- Sources: `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`
+
+###### Particulate matter up to 2.5 µm from diesel combustion (`diesel_pm25`)
+
+Use an evidenced exhaust particle size fraction and document the sampling basis and treatment of condensables.
+
+- Selected flow: Particulate matter up to 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Use representative PM2.5 mass measurement or a matched PM2.5 factor with a verified size basis. Sum attributable kg and divide by D.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_diesel_combustion`
+- Sources: `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`
+
+Screen other material exhaust flows using actual equipment, fuel and controls and record each justified release separately. Preserve total NOx as NO₂ equivalents when that is the reporting basis. Use a verified compatible aggregate flow or supported disaggregation. Where neither is verified, retain the result in the ledger and disclose the gap. Prevent overlap between a total and its constituents, including total particulate matter and nested fractions. Identify attributable emissions from exhaust-treatment reagents separately when relevant.
+
+Add actual attributable exchanges individually by identity, direction, unit and documented fate, including measured closure and aftercare inputs. Preserve periods, evidence quality and inventory coverage. Technical sources support quantification methods and provide no transferable activity or release ranges per kilogram for this grade and cohort. Distinguish demonstrated absence, non-detection and missing evidence.
 
 ## 7. Allocation and Co-product Handling
 
@@ -200,6 +343,7 @@ Add actual attributable exchanges individually by identity, direction, unit and 
 | `cp_eligibility` | `permanent_disposal` | Commercial and site evidence | Contract, authorization and acceptance ledger | Order and invoice, parties, title and custody terms, grade and characterization, closed incoming condition, permit version, authorized unit, validity interval, gate outcome | Join order and charge to authorization in force and to the actual lot acceptance record | Record | Each order, lot and permit change | Acceptance and placement dates of the cohort | One declared site and unit | Carry linked evidence to each portion and preserve exclusions | Contract, charge evidence, retained authorization and signed custody |
 | `cp_cohort_mass` | `permanent_disposal` | Accepted and placed portions | Weight, custody and placement ledger | Lot and portion IDs, parent ID, gross, tare and excluded ancillary masses, source units, scale and verification IDs, acceptance event, dated signed placement and unit, holds, reversals, splits, returns, transfers and stock | Join calibrated paired tickets and custody to signed placement or other fate by portion ID. Preserve gross-to-net and correction records. Join a carried-in placed portion to its original intake and count the original input once | kg | Each portion and event | First applicable custody to cohort cut-off, including carry-in and carry-out | Declared unit and linked custody records | Reconcile opening stock, receipts and fates before summing each unique eligible placed portion once | Tickets, calibration evidence, reconciled stock and placement signatures |
 | `cp_site_activity` | `permanent_disposal` | Observed activity and attribution | Meter, issue and activity ledger | Meter and equipment IDs, time, unit, quantity, phase, unit location, work orders, physical driver and contributing populations, adjustments | Reconcile metering and stock issues with site totals and identify the attributable active, closure and aftercare quantities by dated work and unit evidence | kWh for electricity, L for diesel, native unit for each other input | Each recorded activity interval and receipt | Matched active operation and separately dated observed closure and aftercare | Actual unit and contributing shared systems | Assign each quantity once and retain the phase subtotal and unassigned balance | Meter records, issue records, work records and driver reconciliation |
+| `cp_diesel_combustion` | `permanent_disposal` | Attributable diesel and exhaust to air | Equipment, duty, fuel and exhaust records | Equipment ID, class and rating, model year or emission tier, aftertreatment, work and load, runtime, interval and phase, consumed fuel, grade, blend and carbon origin, applicable density, fuel heating value and sulfur, measured emissions or factor metadata, linked dataset version and scope | Reconcile fuel and duty with work orders and `cp_site_activity`. Identify non-road mobile plant such as loaders and any actual stationary generators or pumps. Retain test results, times, exhaust volume or flow, reference conditions and reporting limits. Record factor source, edition, table or model, pollutant, equipment, fuel, geography, period, units, assumptions and uncertainty for each estimate. Reconcile engine and phase subtotals to attributable fuel. Record disjoint coverage by equipment, interval and pollutant for measurements, factors and linked datasets. | L or kg fuel, TJ on a net calorific basis or kWh of engine work if applicable, kg per pollutant | Each fuel issue or metered interval, run or work interval, representative test or factor change | Attributable operation and separately observed closure and aftercare | Declared unit and contributing on-site equipment | per 1 kg reference flow | Fuel specification, meters and reconciliation, equipment and work logs, source tests, original factor evidence and linked dataset exchanges |
 | `cp_fate` | `permanent_disposal` | Retention, residual transfers and releases | Fate ledger and environmental monitoring records | Portion, waste identity, measured quantity and unit, receiver and receipt, phase, monitored identity, compartment, method, reporting limit, period, observed release and attribution status | Trace retention and outbound quantities separately, confirm receiving fates and preserve release measurements and coverage | kg for waste, m3 for leachate, native unit for each other observation | Each fate event and observation interval | Placement and associated observed follow-up | Actual unit, receiver and monitored compartment | Separate retained, internal, exported and elementary amounts. Preserve non-detects and missing observations | Signed records, receiving documents, time series and attribution evidence |
 
 ### Calculation Rules
@@ -209,6 +353,8 @@ Add actual attributable exchanges individually by identity, direction, unit and 
 | `net_portion_mass` | Accepted waste and reference service basis | Subtract recorded tare and separately evidenced containment mass if still included in gross or tare-based net. Use measured split values and retain received moisture. | `cp_cohort_mass` | Auditable positive net kg for each accepted eligible portion | `ea-landfill-waste-acceptance` |
 | `completed_cohort_mass` | `permanent_disposal_service` | Reconcile opening accepted stock plus accepted entries to first placed mass, accepted waste exiting without placement and closing accepted stock. Flag unresolved differences. Denominator D sums positive eligible net kg with first documented permanent placement in the declared period, once per portion after correcting revisions and split records. | `cp_eligibility`, `cp_cohort_mass` | D in kg with exclusions and duplicate checks recorded | `unsd-cpc3-notes-2025`, `ea-landfill-waste-acceptance` |
 | `normalize_observed_exchanges` | Observed exchanges other than the reference output | Divide each attributable exchange quantity from the same unit, cohort and associated observed periods by D after establishing that D is positive. Keep phase subtotals, source units, unassigned quantities and incomplete periods separately. | `cp_cohort_mass`, `cp_site_activity`, `cp_fate` | Exchange quantities per 1 kg reference flow and declared observation and attribution coverage | `eu-pef-2021`, `ea-landfill-aftercare` |
+| `diesel_emission_load` | Each applicable exhaust pollutant | Prefer representative pollutant mass or integrate concentration with matching exhaust volume by mode. For mg/m³ and m³ on the same wet or dry and reference conditions, multiply and divide by 1,000,000 for kg. For uncovered activity, multiply consumed fuel or engine work by a matching species-specific factor and convert the result to kg. For factors in kg/TJ on a net calorific basis, multiply litres by documented density in kg/L and net calorific value in MJ/kg, then divide by 1,000,000 for TJ. Use engine work in kWh on a compatible duty basis, using runtime in h times rated power in kW times an evidenced load fraction where applicable. Apply the attributable share to each disjoint load and divide the summed kg by D. | `cp_diesel_combustion`, `cp_site_activity`, `completed_cohort_mass` | Attributable kg of each pollutant to air per 1 kg reference flow | `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`, `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025` |
+| `diesel_carbon_origin` | Fossil and biogenic carbon dioxide | Establish the carbon shares from fuel grade and composition or source measurements. For a carbon balance multiply the mass of each origin's carbon oxidized to carbon dioxide by 44/12. For an origin-specific factor use matching fuel quantity and units, applying the origin split once. Document complete-oxidation assumptions if used and reconcile material carbon in other species where the selected method resolves it. Unknown origin is a coverage gap. | `cp_diesel_combustion`, `diesel_emission_load` | Separate fossil and biogenic carbon dioxide masses to air per 1 kg reference flow where applicable | `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006` |
 
 ### Data Quality Requirements
 
@@ -217,6 +363,7 @@ Add actual attributable exchanges individually by identity, direction, unit and 
 | `grade_and_route_provenance` | Paid order and unit eligibility | Demonstrate one characterized grade authorized in the actual unit and reconcile the paid order, contract roles and custody to its placement window. | Contract, invoice, effective authorization and signed custody and placement records |
 | `closed_custody_balance` | Admission, holdings and service | Match portion IDs, date order, site, unit and measured net masses. Reconcile split children to their parent and support differences with documented metrology uncertainty or resolved corrections. Preserve superseded entries, withheld portions, carry-in and carry-out. | Calibrated scale records, linked custody and placement, stock and disposition reconciliation |
 | `coverage_and_attribution` | Environmental observations | Establish exchange identity, quantity, time, actual fate and physical attribution, with separate active, closure and aftercare inventories. Distinguish unknowns and non-detects and account for shared balances. | Receiving records, observations, meter and work-order evidence, period and uncertainty records |
+| `diesel_factor_applicability` | Diesel exhaust estimates | Match factors to fuel composition, engine class, rating or emission tier, load, aftertreatment, pollutant basis, region and period. IPCC Volume 2 Table 3.3.1 is a Tier 1 fallback for compatible industrial off-road diesel machinery. Check its fleet and control assumptions. Use stationary evidence for verified stationary engines and only within the source class and fuel covered. Check the scope of any EPA model or AP-42 factor before transfer. A permit limit or unverified generic factor supplies no emission load. | Duty and fuel records, applicable original method, coverage and uncertainty by equipment and pollutant |
 
 ## 9. Validation Rules
 
@@ -225,6 +372,7 @@ Add actual attributable exchanges individually by identity, direction, unit and 
 | `validate_service_gate` | Applicability | Reject if grade and authorized unit evidence conflict or if paid disposal, operator custody or permanent placement evidence is missing. Public awards and permits contextualize actual site records. | `unsd-cpc3-notes-2025`, `lancashire-disposal-contract-2026`, `ea-landfill-waste-acceptance` |
 | `validate_reference_mass` | Reference flow and denominator | Require one service product output of 1 kg on the declared net basis and a positive D. Reconstruct dated portion joins and reject duplicate counts, unverified tare or unresolved mass differences in counted portions. Check that unplaced, transferred and refused portions add no service mass. | `unsd-cpc3-notes-2025`, `ea-landfill-waste-acceptance` |
 | `validate_inventory_scope` | Allocation, residuals, releases and aftercare | Verify non-overlap among active operation, closure and aftercare records and reconcile shared attribution. Trace exports to actual receivers and separate them from direct measured releases. A material missing phase, fate or unattributed burden makes coverage incomplete. Confirm native atomic flow identity and unit before machine-linked use. | `ea-landfill-aftercare`, `ea-whitemoss-consolidation-2019`, `eu-pef-2021` |
+| `validate_diesel_exhaust` | Positive diesel combustion and any claim of absence | Reconcile fuel use and coverage by equipment, phase and pollutant. Verify applicable fossil and biogenic carbon dioxide, methane and nitrous oxide and screen other material exhaust. Check species, units, carbon origin, equipment match and absence of double counting across supply, linked operation and foreground. Demonstrate absence before marking a card inapplicable. Retain reporting limits for non-detects. Missing applicable exhaust makes coverage incomplete. | `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`, `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`, `eu-pef-2021` |
 
 ## 10. Published Dataset Profile
 
@@ -235,7 +383,7 @@ Add actual attributable exchanges individually by identity, direction, unit and 
 | allowed_use | Link compatible study waste kg to the eligible paid service using the documented custody, authorization, placement and inventory scope |
 | excluded_use | Compliance or occupational assessment, other grades or routes, national averages, full future burdens, default releases, upstream collection or remediation, or proof of a specific consignment from the public examples |
 | required_metadata | Actual grade, site, operator, unit, jurisdiction, dated authorization, custody and legal title, order and payment, placement evidence, metrology, matched denominator and any changed or expired permissions |
-| required_quality_disclosure | Observed period by phase, unassigned quantities and excluded portions, tare and uncertainty, actual residual fates, release coverage, omitted future burdens and unresolved exchange identities |
+| required_quality_disclosure | Observed period by phase, unassigned quantities and excluded portions, tare and uncertainty, actual residual fates, combustion equipment and fuel origin, pollutant coverage and linked dataset overlaps, other release coverage, omitted future burdens and unresolved exchange identities |
 | update_trigger | Change in grade, authorization, disposal unit, custody scope, metrology, attribution, receiving route or phase coverage, or newly evidenced closure, aftercare or exchanges |
 
 ## 11. Data Sources
@@ -251,3 +399,9 @@ Add actual attributable exchanges individually by identity, direction, unit and 
 | ea-landfill-waste-acceptance | official_guidance | [Environment Agency, Landfill operators: accept the right waste](https://www.gov.uk/guidance/landfill-operators-environmental-permits/accept-the-right-waste) | Actual grade authorization, acceptance and recorded placement location as modelling evidence |
 | ea-landfill-aftercare | official_guidance | [Environment Agency, Landfill and deposit for recovery: aftercare and permit surrender](https://www.gov.uk/government/publications/landfill-epr-502-and-other-permanent-deposits-of-waste-how-to-surrender-your-environmental-permit/landfill-and-deposit-for-recovery-aftercare-and-permit-surrender) | Observed closure and aftercare boundary, monitoring evidence and period disclosure |
 | eu-pef-2021 | official_guidance | [European Commission Recommendation 2021/2279, Annex I, section 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng) | Subdivision and measured physical relationships for shared quantities |
+| ipcc-mobile-combustion-2006 | official_guidance | [IPCC, 2006 Guidelines, Volume 2, chapter 3, sections 3.2.1.2 and 3.3.1, equations 3.3.1–3.3.4 and Table 3.3.1](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=33) | Fuel and work-based off-road greenhouse gas methods, factor applicability and carbon origin separation |
+| ipcc-stationary-combustion-2006 | official_guidance | [IPCC, 2006 Guidelines, Volume 2, chapter 2, section 2.2 and Tables 2.2–2.5](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11) | Net calorific activity basis and stationary fuel and source-class greenhouse gas methods |
+| epa-mobile-ghg-2023 | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§1–4, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf#page=4) | Direct combustion versus supply, fuel reconciliation, carbon origin and gas-specific activity and factors |
+| epa-nonroad-diesel-2021 | official_guidance | [U.S. EPA, EPA-420-R-21-021, §§4 and 6–11, September 2021](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Non-road compression ignition pollutant bases, technology, duty, aging, sulfur and particulate fraction checks |
+| epa-ap42-diesel-engines-2025 | official_guidance | [U.S. EPA, AP-42, chapter 3, §§3.3 and 3.4, April 2025](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0) | Diesel engine pollutant methods and limitations by engine class, power, controls and fuel |
+| eu-nrmm-nox-basis-2016 | standard | [Regulation (EU) 2016/1628, Article 3(3), p. L 252/61](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32016R1628#page=9) | Recognize NOx reporting as NO₂ equivalents. This definition supplies no site emission factor or species split. |
