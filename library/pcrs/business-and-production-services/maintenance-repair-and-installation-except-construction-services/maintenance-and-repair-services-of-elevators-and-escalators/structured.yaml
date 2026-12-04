@@ -38,6 +38,13 @@ system_boundary:
       source_ids:
         - rockville-elevator-maintenance
         - ghg-product-standard-2011
+    - rule_id: boundary_road_combustion
+      applies_to: "planned_visit"
+      rule: "Choose one representation for each attributable road leg. For direct modelling, link upstream-only supply for each fuel actually burned and record the corresponding tailpipe exchanges. For a provider transport dataset, confirm the matching vehicle, trip activity and covered stages, including any return legs. A dataset covering both fuel supply and vehicle operation replaces both links for its covered legs. Document and fill any separately evidenced gaps once."
+      source_ids:
+        - ghg-product-standard-2011
+        - ipcc-road-mobile-2006
+        - epa-direct-mobile-ghg-2023
     - rule_id: boundary_residual_custody
       applies_to: "residual_handoff"
       rule: "Track attributable waste and customer property through holding and first evidenced transfer; link subsequent treatment once in the wider model. Disclose the cutoff and keep unresolved releases distinct from captured waste and pending stock."
@@ -165,18 +172,20 @@ process_inventory:
           name: "Road diesel fuel"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "When a diesel service vehicle is actually used and its fuel is modelled directly, record attributable consumption and the route's eligible and other stops or legs. For an externally modelled transport service use its actual activity and provider boundary. Add other actual fuel or electricity supplies separately and avoid overlapping fuel production or vehicle emissions with the selected transport representation."
+          description: "For directly modelled diesel service-vehicle legs, record consumption of the actual road fuel, including the documented blend. Record other fuels or traction electricity as separate applicable inputs. Apply boundary_road_combustion to provider-modelled legs."
           amount:
-            expression: "Use measured route fuel or a reconciled measured shared route total with a documented physical driver, converting measured volume with the documented fuel density if needed."
-            value_mode: "foreground_record"
-            specificity: "site_specific"
+            expression: "Use metered fuel burned or reconcile actual burn by vehicle tank balance. Allocate shared fuel before normalizing to one accepted asset-period."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
             basis:
               text: "per reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "source_rule"
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_vehicle
               source_ids:
                 - ghg-product-standard-2011
+                - epa-direct-mobile-ghg-2023
             ranges: []
         - row_id: mineral_oil_in
           role: "Mineral-based hydraulic oil added under the declared scope"
@@ -224,7 +233,181 @@ process_inventory:
       waste:
         []
       elementary:
-        []
+        - row_id: road_fossil_co2
+          role: "Fossil carbon dioxide in road-vehicle exhaust"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include the fossil carbon fraction of fuel actually burned on covered road trips."
+          amount:
+            expression: "Estimate fossil CO₂ from matched fossil fuel burn and disclose the carbon-origin basis."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_vehicle
+              source_ids:
+                - ipcc-road-mobile-2006
+                - epa-direct-mobile-ghg-2023
+            ranges: []
+        - row_id: road_biogenic_co2
+          role: "Biogenic carbon dioxide in road-vehicle exhaust"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include when fuel records establish a biogenic carbon fraction in the fuel burned."
+          amount:
+            expression: "Estimate biogenic CO₂ from the documented blend component and its actual biogenic carbon content."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_vehicle
+              source_ids:
+                - ipcc-road-mobile-2006
+                - epa-direct-mobile-ghg-2023
+            ranges: []
+        - row_id: road_ch4
+          role: "Methane in road-vehicle exhaust"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Account for CH₄ from the actual road-vehicle fuel and configuration, including biofuel blends where used."
+          amount:
+            expression: "Use a matched on-road CH₄ factor and activity or a representative measured mass."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_vehicle
+              source_ids:
+                - ipcc-road-mobile-2006
+                - epa-direct-mobile-ghg-2023
+            ranges: []
+        - row_id: road_n2o
+          role: "Nitrous oxide in road-vehicle exhaust"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Account for N₂O from the actual fuel and exhaust-control configuration of the service vehicle."
+          amount:
+            expression: "Use a matched on-road N₂O factor and activity or a representative measured mass, accounting for the actual aftertreatment."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_vehicle
+              source_ids:
+                - ipcc-road-mobile-2006
+                - epa-direct-mobile-ghg-2023
+            ranges: []
+        - row_id: road_co
+          role: "Carbon monoxide in road-vehicle exhaust"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include applicable CO from running, start and idle exhaust according to the coverage of the selected method."
+          amount:
+            expression: "Use matched CO activity and rates or representatively measured CO mass."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_vehicle
+              source_ids:
+                - epa-moves6-onroad-2026
+            ranges: []
+        - row_id: road_nox
+          role: "Nitrogen oxides in road-vehicle exhaust"
+          name: "Nitrogen oxides as nitrogen dioxide equivalent to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use the NOₓ reporting basis of the source. Add no separate NO or NO₂ exchange for constituents already represented by this total."
+          amount:
+            expression: "Use matched NOₓ activity and rates or measured mass, with a documented conversion to mass as NO₂ where needed."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_vehicle
+              source_ids:
+                - epa-moves6-onroad-2026
+            ranges: []
+        - row_id: road_pm25
+          role: "Fine particulate matter in road-vehicle exhaust"
+          name: "Particulate matter at most 2.5 µm aerodynamic diameter to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include primary exhaust PM₂.₅. Keep brake and tire wear separate and avoid overlaps with a broader PM total or with separately reported exhaust fractions."
+          amount:
+            expression: "Use a matched primary exhaust PM₂.₅ rate and activity or representative measured mass."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_vehicle
+              source_ids:
+                - epa-moves6-onroad-2026
+            ranges: []
+        - row_id: road_so2
+          role: "Sulfur dioxide in road-vehicle exhaust"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Account for applicable SO₂ using the actual sulfur content of the fuel burned and a compatible road-diesel sulfur model, or representative exhaust measurements."
+          amount:
+            expression: "Multiply matched burned fuel mass by sulfur mass fraction, fraction of sulfur released as SO₂ and the SO₂/S mass ratio, or use representative measured SO₂ mass."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_vehicle
+              source_ids:
+                - epa-moves-road-fuel-2020
+            ranges: []
+        - row_id: road_nh3
+          role: "Ammonia in road-vehicle exhaust"
+          name: "Ammonia to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include NH₃ where the actual engine and controls make it applicable, including evidenced ammonia slip from selective catalytic reduction."
+          amount:
+            expression: "Use matched NH₃ rates and activity for the installed controls and operating modes or representative measured mass."
+            value_mode: "calculated_value"
+            specificity: "route_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_road_vehicle
+              source_ids:
+                - epa-moves6-onroad-2026
+            ranges: []
   - id: verify_accept
     label: "In-scope verification and record acceptance"
     inputs:
@@ -375,6 +558,18 @@ dataset_production:
       site_scope: "Installation site and attributable travel route"
       aggregation_rule: "Sum disjoint activities and conserve shared route totals across all serviced stops"
       quality_evidence: "Visit log, route log, fuel evidence or provider boundary, reconciled shared driver"
+    - protocol_id: cp_road_vehicle
+      process_id: "planned_visit"
+      flow_role: "Direct road fuel and tailpipe exhaust or external transport coverage"
+      record_type: "Route, fleet, tank and emission records"
+      raw_fields: "Trip and leg IDs, linked work orders and asset-periods, eligible and other stops, outbound and return distance, vehicle class and model year, engine and emission controls, fuel type and blend, measured burn or fuel stock and transfers, volume and density, sulfur or heating value when relevant, starts and idle time as required by the method, measured mass or factor source, edition, units and coverage, provider boundary"
+      collection_method: "Match odometer, dispatch or telematics records to visits and fuel records. Reconcile tank balances and verify the applicability and operating-mode coverage of any factor or measurement, or inspect the provider documentation for covered legs and stages. Group only comparable vehicle, fuel, control and operating strata. Preserve return legs, allocate shared totals once and reconcile all shares"
+      unit: "km, L, kg, MJ, starts, h"
+      frequency: "Each route, fuel or blend change and applicable monitoring interval"
+      temporal_coverage: "Eligible closed cohort and linked attempted visits and callbacks through its cutoff"
+      site_scope: "Actual service routes and fleet geography"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Trip logs, tank and purchase records, fuel specification, sampling or factor documentation, evidence of shared drivers and provider coverage"
     - protocol_id: cp_material
       process_id: "planned_visit"
       flow_role: "In-scope oil and part use"
@@ -445,11 +640,51 @@ dataset_production:
       output: "Reconciled kWh or MJ by supply and separate work and test activity, with independent actual test hours"
       source_ids:
         - ghg-product-standard-2011
-    - id: calc_shared_driver
-      applies_to: "road_diesel, work_electricity, test_electricity"
-      rule: "Multiply each eligible measured shared total by its eligible physical driver quantity divided by the complete driver total for that same resource and window. Sum all shares and reconcile to the meter or route total. A missing or zero driver denominator leaves the allocation unresolved."
+    - id: calc_road_fuel
+      applies_to: "road_diesel and other directly modelled road fuel"
+      rule: "Use metered burn. Where a vehicle fuel balance is used, calculate actual combustion as opening fuel plus refills and transfers in, minus closing fuel, unused returns, transfers out and separately recorded non-combustion losses. Resolve unexplained stock differences. Convert to kg with fuel density at the documented condition where needed. Use the same attributable burn for the corresponding upstream supply quantity and fuel-based exhaust calculation."
       inputs:
         - cp_visit
+        - cp_road_vehicle
+      output: "Attributable fuel burned by vehicle and fuel type or blend, with units and balance evidence"
+      source_ids:
+        - epa-direct-mobile-ghg-2023
+        - ghg-product-standard-2011
+    - id: calc_road_co2
+      applies_to: "road_fossil_co2, road_biogenic_co2"
+      rule: "For each fuel or blend component, multiply the quantity actually burned by its matching road combustion CO₂ factor. Use compatible mass, volume or energy units with the density and heating-value basis required by the factor. Alternatively, multiply burned fuel by matched carbon content and 44/12 under a documented full-oxidation method. Use the documented blend composition and carbon origin of its components to calculate and report separate fossil and biogenic results. For representative measured CO₂, separate any evidenced non-combustion contribution such as urea-based aftertreatment before splitting the fuel-derived CO₂ by carbon origin. Account for that contribution once on its own evidence."
+      inputs:
+        - cp_road_vehicle
+        - calc_road_fuel
+      output: "kg fossil CO₂ and kg biogenic CO₂ in exhaust, separately"
+      source_ids:
+        - ipcc-road-mobile-2006
+        - epa-direct-mobile-ghg-2023
+    - id: calc_road_non_co2
+      applies_to: "road_ch4, road_n2o"
+      rule: "Calculate each gas separately using distance multiplied by its on-road factor for the actual vehicle class, model year, fuel and emission-control technology, or use representative measured mass. Use another activity basis only when the source explicitly supports it for the applicable on-road vehicle. Document coverage of starts and idling and avoid overlap with any separately estimated operating mode."
+      inputs:
+        - cp_road_vehicle
+      output: "kg CH₄ and kg N₂O in exhaust, separately"
+      source_ids:
+        - ipcc-road-mobile-2006
+        - epa-direct-mobile-ghg-2023
+    - id: calc_road_pollutants
+      applies_to: "road_co, road_nox, road_pm25, road_so2, road_nh3 and other applicable tailpipe species"
+      rule: "Use representative measured exhaust mass or sum compatible rate × activity for each pollutant, vehicle and nonoverlapping mode. Match running distance, starts, idle hours or burned fuel to the units and scope of the selected rate. For a fuel-sulfur SO₂ model, multiply burnt fuel mass by sulfur mass fraction, the applicable fraction of sulfur released as SO₂ and the molar mass ratio SO₂/S. Record on-road vehicle class, model year, actual fuel, emission controls, geography and operating-mode coverage for the selected source."
+      inputs:
+        - cp_road_vehicle
+        - calc_road_fuel
+      output: "kg of each applicable pollutant in tailpipe exhaust on its stated mass basis"
+      source_ids:
+        - epa-moves6-onroad-2026
+        - epa-moves-road-fuel-2020
+    - id: calc_shared_driver
+      applies_to: "Shared road fuel, exhaust, work_electricity, test_electricity"
+      rule: "Assign exclusive quantities directly. For each remaining measured or calculated common total, multiply by the eligible driver quantity divided by the complete driver total for the same resource and window. Include return legs and all served activities, including excluded stops. Where control, fuel or operating mode changes, split into comparable legs or modes before applying a representative physical driver. Reconcile all shares to the route or meter total. A missing or zero driver denominator leaves the allocation unresolved."
+      inputs:
+        - cp_visit
+        - cp_road_vehicle
         - cp_meter
       output: "Attributable shared quantities with driver and conservation evidence"
       source_ids:
@@ -470,6 +705,7 @@ dataset_production:
       inputs:
         - cp_scope
         - cp_visit
+        - cp_road_vehicle
         - cp_material
         - cp_meter
         - cp_accept
@@ -508,6 +744,14 @@ validation_rules:
     rule: "Check expected circuit and market, interval and unit consistency and coverage, nonnegative reconciled readings, documented baseline, conservation of shared totals and matching cutoffs. Prevent overlapping direct and subcontracted burdens. Report unquantified material energy or mobility as incomplete."
     source_ids:
       - ghg-product-standard-2011
+  - rule_id: validate_road_combustion
+    applies_to: "Covered road activity, fuel and exhaust"
+    rule: "Verify linked outbound, return and in-scope callback records, conserved shared shares, actual fuel burn and matching fleet, fuel, model year, controls, factor units and mode coverage. Check separate fossil and biogenic CO₂ and compatible pollutant definitions. Compare provider coverage against direct fuel supply and exhaust to prevent overlap. A documented absence can support an omitted flow. Disclose unknown activity, fuel split or applicable exhaust as incomplete."
+    source_ids:
+      - ipcc-road-mobile-2006
+      - epa-direct-mobile-ghg-2023
+      - epa-moves6-onroad-2026
+      - ghg-product-standard-2011
   - rule_id: validate_material_custody
     applies_to: "Input and residual quantities and custody"
     rule: "Verify units, density basis when used, consumption and custody balances, first receiving evidence and exclusive waste, return and holding outcomes. Distinguish missing reconciliation from observed release. Connect upstream resource production and evidenced residual treatment once."
@@ -527,7 +771,7 @@ published_dataset_profile:
   allowed_use: "Declared hydraulic passenger equipment, installed site, scope, period length, verification coverage, supply and receiving routes supported by matching activity evidence"
   excluded_use: "Independent statutory inspection or recertification, operating authorization, maintenance instructions, whole-life elevator footprint, unscoped corrective work, modernization, installation and ordinary passenger operation"
   required_metadata: "Functional-unit qualifiers, cohort dates and status counts, pseudonymous site and asset keys, scope and technical reference revision, acceptance and follow-up, material ownership and stock, meter and travel boundaries, receipts, native flow links and providers"
-  required_quality_disclosure: "Coverage and uncertainty of affected cohort, material, power, transport and waste observations, pending stocks and open periods, shared-driver basis, incompatible models, unresolved identities and unsupported quantitative ranges"
+  required_quality_disclosure: "Coverage and uncertainty of affected cohort, material, power, transport and waste observations, pending stocks and open periods, shared-driver basis, incompatible models, unresolved identities and unsupported quantitative ranges. Also disclose burned fuel and route coverage, fleet and factor applicability, fossil and biogenic split, measured or modelled exhaust coverage and gaps, and provider coverage."
   update_trigger: "Change in asset or contract scope, period or visit obligations, verification or acceptance evidence, material formulation, supplier, fuel or electricity boundary, allocation basis or actual waste route"
 data_sources:
   - id: "unsd-cpc3-elevator-maintenance-2025"
@@ -558,9 +802,25 @@ data_sources:
     type: "standard"
     reference: "WRI and WBCSD, [Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 8 and 9"
     used_for: "Collecting site activity data, subdividing eligible burdens and using evidenced physical allocation for shared activities"
+  - id: "ipcc-road-mobile-2006"
+    type: "method_factor"
+    reference: "[2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2, Chapter 3](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=10), §§ 3.2.1.1–3.2.1.3"
+    used_for: "Road transport methods, CO₂ from fuel carbon, biofuel treatment and road-specific CH₄ and N₂O method selection"
+  - id: "epa-direct-mobile-ghg-2023"
+    type: "official_guidance"
+    reference: "U.S. EPA, [Greenhouse Gas Inventory Guidance, Direct Emissions from Mobile Combustion Sources](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf), December 2023, Sections 2–4, Equations 1–4"
+    used_for: "Road CO₂ from fuel burned, fossil and biogenic separation, and on-road distance and vehicle-specific factors for CH₄ and N₂O"
+  - id: "epa-moves6-onroad-2026"
+    type: "method_factor"
+    reference: "U.S. EPA, [Overview of EPA’s Motor Vehicle Emission Simulator (MOVES6)](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf), EPA-420-R-26-005, October 2026, Table 1-1 and §§ 3.1–3.4, 3.11"
+    used_for: "On-road operating modes, vehicle stratification, pollutant definitions and rates. Use locally representative inputs or measurements. Justify the applicability of any U.S. default."
+  - id: "epa-moves-road-fuel-2020"
+    type: "method_factor"
+    reference: "U.S. EPA, [Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1010M6C.TXT), EPA-420-R-20-016, November 2020, §§ 9.4 and 9.7"
+    used_for: "Road diesel sulfur and SO₂ calculation, including sulfate partition and mass conversion"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8df9c92bdd3c057d098f990f0bb01278e5f56d491ba8b56178253a927e203835"
+  source_sha256: "sha256:a94be758ce0b7a4373477a6e170bba90210ed34f21dab1b17935a376b2de57dc"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6680"
@@ -571,10 +831,10 @@ normative_context:
           line: 57
           column: 1
         end:
-          offset: 9983
-          line: 77
+          offset: 10583
+          line: 78
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Installed existing customer-owned hydraulic passenger elevator, observed condition and authorized planned-service schedule for its declared period |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Planned preventive maintenance and qualified asset-period record acceptance for one existing hydraulic passenger elevator |\n| recursive_input_rule | Linked correction of the original planned work stays with its originating asset-period. For a qualifying subcontracted activity, use an evidenced disjoint subcontract service inventory or its constituent measured burdens once. |\n| upstream_dataset_requirement | Link actual attributable electricity, consumables, covered parts, mobilization and deliveries once. Match residual transport and treatment to the actual next receiver when included. Carry already-installed equipment and routine building-operation burdens in the encompassing asset model. |\n| disclosure | Declare contract partition, starting condition, accepted scope, matching cohort and cutoff, material supply, actual transport and metering coverage, shared-load bases, unresolved exchanges and treatment paths. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_authorized_scope` | `authorize_period`, `planned_visit` | Bind the existing asset, work schedule, documented starting condition, fee scope and exclusions at authorization. Separate separately mandated inspection assistance and external statutory services even if listed on the maintenance contract. If eligible work cannot be isolated from bundled excluded work, disclose the unresolved boundary and withhold a complete profile. | `unsd-cpc3-elevator-maintenance-2025`, `unsd-cpc3-lift-installation`, `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance` |\n| `boundary_check_and_accept` | `verify_accept` | Include evidence of actual checks required within the planned-service scope and linked failed or repeated checks. Use the applicable contract and technical reference revision to document results, exceptions and authorized disposition, then match the acceptance to the same asset-period. Treat statutory certification as a separate activity and retain its source as contextual evidence only when needed. | `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance`, `surrey-lift-maintenance-2022` |\n| `boundary_site_energy` | `planned_visit`, `verify_accept` | Trace authorized activity and directly attributable mobilization, work electricity and test demand on the covered asset or portable instruments. Exclude ordinary passenger operation and unrelated site demand using measured separation or justified attribution. Disclose the meter perimeter and counterfactual baseline when a baseline is subtracted. | `rockville-elevator-maintenance`, `ghg-product-standard-2011` |\n| `boundary_residual_custody` | `residual_handoff` | Track attributable waste and customer property through holding and first evidenced transfer; link subsequent treatment once in the wider model. Disclose the cutoff and keep unresolved releases distinct from captured waste and pending stock. | `epa-used-oil`, `ghg-product-standard-2011` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Installed existing customer-owned hydraulic passenger elevator, observed condition and authorized planned-service schedule for its declared period |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Planned preventive maintenance and qualified asset-period record acceptance for one existing hydraulic passenger elevator |\n| recursive_input_rule | Linked correction of the original planned work stays with its originating asset-period. For a qualifying subcontracted activity, use an evidenced disjoint subcontract service inventory or its constituent measured burdens once. |\n| upstream_dataset_requirement | Link actual attributable electricity, consumables, covered parts, mobilization and deliveries once. Match residual transport and treatment to the actual next receiver when included. Carry already-installed equipment and routine building-operation burdens in the encompassing asset model. |\n| disclosure | Declare contract partition, starting condition, accepted scope, matching cohort and cutoff, material supply, actual transport and metering coverage, shared-load bases, unresolved exchanges and treatment paths. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_authorized_scope` | `authorize_period`, `planned_visit` | Bind the existing asset, work schedule, documented starting condition, fee scope and exclusions at authorization. Separate separately mandated inspection assistance and external statutory services even if listed on the maintenance contract. If eligible work cannot be isolated from bundled excluded work, disclose the unresolved boundary and withhold a complete profile. | `unsd-cpc3-elevator-maintenance-2025`, `unsd-cpc3-lift-installation`, `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance` |\n| `boundary_check_and_accept` | `verify_accept` | Include evidence of actual checks required within the planned-service scope and linked failed or repeated checks. Use the applicable contract and technical reference revision to document results, exceptions and authorized disposition, then match the acceptance to the same asset-period. Treat statutory certification as a separate activity and retain its source as contextual evidence only when needed. | `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance`, `surrey-lift-maintenance-2022` |\n| `boundary_site_energy` | `planned_visit`, `verify_accept` | Trace authorized activity and directly attributable mobilization, work electricity and test demand on the covered asset or portable instruments. Exclude ordinary passenger operation and unrelated site demand using measured separation or justified attribution. Disclose the meter perimeter and counterfactual baseline when a baseline is subtracted. | `rockville-elevator-maintenance`, `ghg-product-standard-2011` |\n| `boundary_road_combustion` | `planned_visit` | Choose one representation for each attributable road leg. For direct modelling, link upstream-only supply for each fuel actually burned and record the corresponding tailpipe exchanges. For a provider transport dataset, confirm the matching vehicle, trip activity and covered stages, including any return legs. A dataset covering both fuel supply and vehicle operation replaces both links for its covered legs. Document and fill any separately evidenced gaps once. | `ghg-product-standard-2011`, `ipcc-road-mobile-2006`, `epa-direct-mobile-ghg-2023` |\n| `boundary_residual_custody` | `residual_handoff` | Track attributable waste and customer property through holding and first evidenced transfer; link subsequent treatment once in the wider model. Disclose the cutoff and keep unresolved releases distinct from captured waste and pending stock. | `epa-used-oil`, `ghg-product-standard-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -611,16 +871,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20046"
+    - unit_id: "normative_28179"
       family: "allocation"
       span:
         start:
-          offset: 20046
-          line: 228
+          offset: 28179
+          line: 371
           column: 1
         end:
-          offset: 21839
-          line: 236
+          offset: 29972
+          line: 379
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_then_shared` | Shared trip, visits, circuit and equipment demand | Assign exclusive records directly to the eligible asset and work line. After subdivision, apportion any eligible measured common total over a documented physical driver for that total: for example, observed distance by stop-linked legs for shared mobilization when representative, or duty-weighted equipment occupation for shared electrical loads. Include all activities served by the shared total in the driver denominator, including excluded activities. Check conservation and disclose sensitivities or missing driver coverage. | `ghg-product-standard-2011` |\n| `allocate_attempts_to_origin` | Missed, repeated, failed and reopened work | Trace all evidenced eligible resource use from missed visits, failures, rescheduling and callbacks fulfilling the same schedule to the original asset-period. Include terminal unsuccessful in-scope work in the same eligible closed cohort numerator and report it separately. Keep open-period burdens and unrelated emergencies separate. Disclose late records and reopen original ledgers when the accepted data window is formally revised. | `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance` |\n| `allocate_residual_fates` | Accepted service and residuals | Attribute service burdens to the accepted service. Keep asset ownership, customer-property returns, segregated waste and closing stock explicit. Link actual treatment and transport once under the declared downstream convention. A waste receipt shows custody transfer but provides no basis by itself for an avoided-production credit. | `epa-used-oil`, `ghg-product-standard-2011` |\n\n"
       headings:
@@ -639,12 +899,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20046
-              line: 228
+              offset: 28179
+              line: 371
               column: 1
             end:
-              offset: 20086
-              line: 228
+              offset: 28219
+              line: 371
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -659,18 +919,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31737"
+    - unit_id: "normative_44573"
       family: "validation"
       span:
         start:
-          offset: 31737
-          line: 268
+          offset: 44573
+          line: 416
           column: 1
         end:
-          offset: 33650
-          line: 277
+          offset: 47143
+          line: 426
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_unique_gate` | Reference flow, service scope and cohort | Require positive N, unique eligible asset-period keys, matched scope and dates, evidence for the actual required checks and one authorized acceptance for every counted period. Reject duplicate, overlapping claims for the same obligations, unresolved scope and missing acceptance. Expose open or failed obligations and charged excluded work in the status ledger. | `unsd-cpc3-elevator-maintenance-2025`, `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance` |\n| `validate_energy_allocation` | Meter, route, time and common loads | Check expected circuit and market, interval and unit consistency and coverage, nonnegative reconciled readings, documented baseline, conservation of shared totals and matching cutoffs. Prevent overlapping direct and subcontracted burdens. Report unquantified material energy or mobility as incomplete. | `ghg-product-standard-2011` |\n| `validate_material_custody` | Input and residual quantities and custody | Verify units, density basis when used, consumption and custody balances, first receiving evidence and exclusive waste, return and holding outcomes. Distinguish missing reconciliation from observed release. Connect upstream resource production and evidenced residual treatment once. | `rockville-elevator-maintenance`, `epa-used-oil`, `ghg-product-standard-2011` |\n| `validate_applicability_limits` | Dataset use | Document coverage of checks actually performed, comparability of service periods and configurations, any unresolved native flow identities, unsupported quantities and unverified treatment. Keep LCA data acceptance distinct from statutory certification, permission to operate and safety or useful-life claims. | `rockville-elevator-maintenance`, `surrey-lift-maintenance-2022` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_unique_gate` | Reference flow, service scope and cohort | Require positive N, unique eligible asset-period keys, matched scope and dates, evidence for the actual required checks and one authorized acceptance for every counted period. Reject duplicate, overlapping claims for the same obligations, unresolved scope and missing acceptance. Expose open or failed obligations and charged excluded work in the status ledger. | `unsd-cpc3-elevator-maintenance-2025`, `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance` |\n| `validate_energy_allocation` | Meter, route, time and common loads | Check expected circuit and market, interval and unit consistency and coverage, nonnegative reconciled readings, documented baseline, conservation of shared totals and matching cutoffs. Prevent overlapping direct and subcontracted burdens. Report unquantified material energy or mobility as incomplete. | `ghg-product-standard-2011` |\n| `validate_road_combustion` | Covered road activity, fuel and exhaust | Verify linked outbound, return and in-scope callback records, conserved shared shares, actual fuel burn and matching fleet, fuel, model year, controls, factor units and mode coverage. Check separate fossil and biogenic CO₂ and compatible pollutant definitions. Compare provider coverage against direct fuel supply and exhaust to prevent overlap. A documented absence can support an omitted flow. Disclose unknown activity, fuel split or applicable exhaust as incomplete. | `ipcc-road-mobile-2006`, `epa-direct-mobile-ghg-2023`, `epa-moves6-onroad-2026`, `ghg-product-standard-2011` |\n| `validate_material_custody` | Input and residual quantities and custody | Verify units, density basis when used, consumption and custody balances, first receiving evidence and exclusive waste, return and holding outcomes. Distinguish missing reconciliation from observed release. Connect upstream resource production and evidenced residual treatment once. | `rockville-elevator-maintenance`, `epa-used-oil`, `ghg-product-standard-2011` |\n| `validate_applicability_limits` | Dataset use | Document coverage of checks actually performed, comparability of service periods and configurations, any unresolved native flow identities, unsupported quantities and unverified treatment. Keep LCA data acceptance distinct from statutory certification, permission to operate and safety or useful-life claims. | `rockville-elevator-maintenance`, `surrey-lift-maintenance-2022` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -687,12 +947,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31737
-              line: 268
+              offset: 44573
+              line: 416
               column: 1
             end:
-              offset: 31759
-              line: 268
+              offset: 44595
+              line: 416
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -748,7 +1008,7 @@ normative_context:
           line: 74
           column: 476
     - pointer: "/system_boundary/rules/3"
-      rule_id: "boundary_residual_custody"
+      rule_id: "boundary_road_combustion"
       identity_kind: "explicit"
       unit_id: "normative_6680"
       source_span:
@@ -757,99 +1017,125 @@ normative_context:
           line: 75
           column: 1
         end:
-          offset: 9981
+          offset: 10239
           line: 75
+          column: 600
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_residual_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_6680"
+      source_span:
+        start:
+          offset: 10240
+          line: 76
+          column: 1
+        end:
+          offset: 10581
+          line: 76
           column: 342
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_direct_then_shared"
       identity_kind: "explicit"
-      unit_id: "normative_20046"
+      unit_id: "normative_28179"
       source_span:
         start:
-          offset: 20159
-          line: 232
+          offset: 28292
+          line: 375
           column: 1
         end:
-          offset: 20806
-          line: 232
+          offset: 28939
+          line: 375
           column: 648
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_attempts_to_origin"
       identity_kind: "explicit"
-      unit_id: "normative_20046"
+      unit_id: "normative_28179"
       source_span:
         start:
-          offset: 20807
-          line: 233
+          offset: 28940
+          line: 376
           column: 1
         end:
-          offset: 21393
-          line: 233
+          offset: 29526
+          line: 376
           column: 587
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_residual_fates"
       identity_kind: "explicit"
-      unit_id: "normative_20046"
+      unit_id: "normative_28179"
       source_span:
         start:
-          offset: 21394
-          line: 234
+          offset: 29527
+          line: 377
           column: 1
         end:
-          offset: 21837
-          line: 234
+          offset: 29970
+          line: 377
           column: 444
     - pointer: "/validation_rules/0"
       rule_id: "validate_unique_gate"
       identity_kind: "explicit"
-      unit_id: "normative_31737"
+      unit_id: "normative_44573"
       source_span:
         start:
-          offset: 31832
-          line: 272
+          offset: 44668
+          line: 420
           column: 1
         end:
-          offset: 32375
-          line: 272
+          offset: 45211
+          line: 420
           column: 544
     - pointer: "/validation_rules/1"
       rule_id: "validate_energy_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_31737"
+      unit_id: "normative_44573"
       source_span:
         start:
-          offset: 32376
-          line: 273
+          offset: 45212
+          line: 421
           column: 1
         end:
-          offset: 32780
-          line: 273
+          offset: 45616
+          line: 421
           column: 405
     - pointer: "/validation_rules/2"
+      rule_id: "validate_road_combustion"
+      identity_kind: "explicit"
+      unit_id: "normative_44573"
+      source_span:
+        start:
+          offset: 45617
+          line: 422
+          column: 1
+        end:
+          offset: 46273
+          line: 422
+          column: 657
+    - pointer: "/validation_rules/3"
       rule_id: "validate_material_custody"
       identity_kind: "explicit"
-      unit_id: "normative_31737"
+      unit_id: "normative_44573"
       source_span:
         start:
-          offset: 32781
-          line: 274
+          offset: 46274
+          line: 423
           column: 1
         end:
-          offset: 33220
-          line: 274
+          offset: 46713
+          line: 423
           column: 440
-    - pointer: "/validation_rules/3"
+    - pointer: "/validation_rules/4"
       rule_id: "validate_applicability_limits"
       identity_kind: "explicit"
-      unit_id: "normative_31737"
+      unit_id: "normative_44573"
       source_span:
         start:
-          offset: 33221
-          line: 275
+          offset: 46714
+          line: 424
           column: 1
         end:
-          offset: 33648
-          line: 275
+          offset: 47141
+          line: 424
           column: 428
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -878,27 +1164,27 @@ normative_context:
           column: 227
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20046"
+      unit_id: "normative_28179"
       source_span:
         start:
-          offset: 20046
-          line: 228
+          offset: 28179
+          line: 371
           column: 1
         end:
-          offset: 20086
-          line: 228
+          offset: 28219
+          line: 371
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31737"
+      unit_id: "normative_44573"
       source_span:
         start:
-          offset: 31737
-          line: 268
+          offset: 44573
+          line: 416
           column: 1
         end:
-          offset: 31759
-          line: 268
+          offset: 44595
+          line: 416
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -907,5 +1193,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8df9c92bdd3c057d098f990f0bb01278e5f56d491ba8b56178253a927e203835"
-  generated_content_sha256: "sha256:a23729ff4ed5094eed365d5324fbb3a730c4c94d67916a59e8f1a20d83808045"
+    sha256: "sha256:a94be758ce0b7a4373477a6e170bba90210ed34f21dab1b17935a376b2de57dc"
+  generated_content_sha256: "sha256:e8c8e82c2c6551db80d4a282e66510ea45f9f3affa4d9e70e0b36d0f5cd220ea"
