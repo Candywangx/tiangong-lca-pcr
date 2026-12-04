@@ -108,13 +108,13 @@ Use synchronized job-period readings for identifiable grid supply. Assign shared
 - Collection protocol:
 - Sources: ec-pef-primary-data
 
-###### Marine diesel consumed by dedicated or shared assets (`marine_diesel`)
+###### Marine diesel supplied for dedicated or shared assets (`marine_diesel`)
 
-Use fuel consumption attributable to service travel and work when the grade and use are evidenced. Separate equipment and vessel entries in the ledger. When an external carrier's dataset already includes fuel, inventory the carrier service once.
+Use attributable upstream fuel supply for evidenced service travel and work, including actual burned mass and independently evidenced attributable unburned loss once. Record actual burn and loss fate separately. Separate equipment and vessel entries in the ledger. When an external carrier's dataset already includes fuel, inventory the carrier service once.
 
 - Selected flow: Marine diesel
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable measured use A_i / Q for the matched service cohort
+- Amount rule: Attributed actual marine diesel burned and independently evidenced attributable unburned losses in kg / Q
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -137,6 +137,21 @@ Include documented tap water consumed for in-scope work when supplied. Account s
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
 - Sources: ec-pef-primary-data
+
+###### Synthetic ester hydraulic fluid for included cleaning equipment (`synthetic_ester_hydraulic_fluid_in`)
+
+Include only actual documented synthetic ester hydraulic fluid used in a separately identified cleaning or supporting hydraulic circuit, attributable to the original job. Verify actual grade and issue records. Other verified formulations need their own identity. Exclude unused carryover and duplicate supply already in equipment-service data.
+
+- Selected flow: Synthetic ester hydraulic fluid for included cleaning equipment
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed supplied hydraulic fluid kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_job_hydraulic`
+- Sources: `ssf-dunstaffnage-eiar`; `epa-hydraulic-fluid-types`
 
 ##### Elementary flows
 
@@ -206,9 +221,24 @@ Use evidenced volume of separately retained liquid consigned to treatment. Exclu
 - Collection protocol:
 - Sources: scot-net-washing-2024
 
+###### Spent synthetic ester hydraulic fluid transferred to a receiver (`spent_synthetic_ester_hydraulic_fluid`)
+
+Include actual separately collected used fluid withdrawn from attributable equipment in service scope and delivered to a verified receiver. Keep retained fluid, recovered stock, mixed washwater, and any separately demonstrated environmental loss disjoint. Use only the actual mass and verified formulation.
+
+- Selected flow: Spent synthetic ester hydraulic fluid transferred to a receiver
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed terminal spent hydraulic fluid kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_job_hydraulic`
+- Sources: `ssf-dunstaffnage-eiar`; `epa-hydraulic-fluid-types`
+
 ##### Elementary flows
 
-###### Fossil carbon dioxide from direct marine diesel use (`carbon_dioxide_fossil_air`)
+###### Fossil carbon dioxide from included net-cleaning fuel combustion (`carbon_dioxide_fossil_air`)
 
 Where in-boundary fossil fuel combustion is evidenced, use a supported job-attributable measurement or a reviewed fuel-specific emission factor with the same quantity basis. Keep combustion distinct from the upstream fuel supply dataset and exclude emissions already included in a modeled subcontracted service.
 
@@ -222,6 +252,66 @@ Where in-boundary fossil fuel combustion is evidenced, use a supported job-attri
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
 - Sources: ipcc-mobile-combustion
+
+###### Biogenic carbon dioxide from included net-cleaning fuel combustion (`carbon_dioxide_biogenic_air`)
+
+Use only documented biogenic carbon in the actual fuel combusted and matched component factors or origin-resolved measurement. Keep fossil, measured combined and separately included parts disjoint. Unverified composition or origin is unresolved.
+
+- Selected flow: Biogenic carbon dioxide from included net-cleaning fuel combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct biogenic fuel CO2 / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_flows`
+- Sources: `ipcc-mobile-combustion`; `epa-net-cleaning-mobile`
+
+###### Methane from included net-cleaning combustion sources (`combustion_methane_air`)
+
+Use actual engine class, grade and controls with an applicable activity factor or measured mass. Distinguish propulsion from separate equipment. Preserve documented carbon-origin coverage and do not assign a blend methane origin from volume ratios. Keep biological sources separate.
+
+- Selected flow: Methane from included net-cleaning combustion sources
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct combustion CH4 kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_flows`
+- Sources: `ipcc-mobile-combustion`; `epa-net-cleaning-mobile`; `ipcc-net-cleaning-stationary`
+
+###### Nitrous oxide from included net-cleaning combustion sources (`combustion_nitrous_oxide_air`)
+
+Use supported emission measurements or applicable fuel, equipment, controls and duty-dependent factors. Keep air mass and actual engine source separate from water or biological processes.
+
+- Selected flow: Nitrous oxide from included net-cleaning combustion sources
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct combustion N2O kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_flows`
+- Sources: `ipcc-mobile-combustion`; `epa-net-cleaning-mobile`; `ipcc-net-cleaning-stationary`
+
+###### Attributable suspended solids released directly to marine water (`net_cleaning_suspended_solids_to_sea`)
+
+Use only separately evidenced dry suspended solids mass directly released from the covered job, with compatible marine compartment and measured source load. Keep captured solids, retained liquids and open-water background distinct. Net condition observations or ambient particle-volume readings cannot establish a released dry mass.
+
+- Selected flow: Attributable suspended solids released directly to marine water
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed measured direct suspended solids dry kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_flows`
+- Sources: `ec-netwash`; `elsheshtawy-net-cleaning-particles`
 
 ## 7. Allocation and Co-product Handling
 
@@ -242,9 +332,10 @@ Site ledgers can establish quantities and traceability while the corresponding e
 | cp_order_geometry | net_cleaning_job | work-order scope and measured geometry | Order, net asset record and section map | Farm, contractor and work order, enclosure and net IDs, non-biocidal status document, attached state, section boundary and revision, as-installed dimensions and shape, original unit, limitations and pre-work condition | Join the work order and asset record. Confirm the section envelope against observed geometry or a measured as-installed plan and preserve an auditable area calculation. | m, m2, date/time | Each order and section geometry revision | Pre-work geometry through the final relevant coverage revision | Identified farm, enclosure and attached net section | Register each section once per geometry revision and retain the version used to verify first accepted coverage. | Work order, procurement or asset record, measured dimensions or plan, geometry method and uncertainty |
 | cp_acceptance | net_cleaning_job | delivered service area and rework | Coverage, exception and acceptance ledger | Job, event and section IDs, map revision, date, covered area, uncovered or rejected parts, rework link, criteria and approver, first acceptance record | Reconcile recorded work with the exact mapped section, confirm covered and accepted geometry, and join any retry to its original work order. | m2, date/time | Each attempt, recheck and first acceptance | All work attempts for the declared cohort, including unfinished work and separate dated future orders | Same farm and net section as work order | Sum the union of accepted areas within each job and then sum eligible jobs. Retain failed and duplicate events only in the work and cost records. | Versioned map, work and incident logs, signed or traceable electronic acceptance, exception notes |
 | cp_power_water | net_cleaning_job | purchased electricity, supplied water and measured seawater abstraction | Meter and service resource ledger | Work-order and branch IDs, source records, start and end readings and timestamps, interval coverage, water source and withdrawal type, shared total and attribution driver | Join attributable meters to work intervals, reconcile branch and supply totals and relate shared demand to evidenced job activity. | kWh, m3, h | Each attributable meter interval and source change | Setup, work, verification and linked rework for the matched cohort | Farm equipment and attributable support assets | Sum direct measurements and supported shared allocations by resource. Keep supplied water separate from any actual abstraction and from internal circulation. | Meter check, raw readings and times, invoices, activity and allocation logs |
-| cp_travel_fuel | net_cleaning_job | fuel use and service travel | Fuel issue, transport and work logs | Work order, asset and leg IDs, mode, origin and destination, distance, trip and operating time, fuel grade and quantity, stock movements, carrier invoice and burdens covered | Reconcile fuel use to delivery and stock records or dedicated meters. Trace mobilization, demobilization and shared legs with their measured drivers and verify what purchased transport already includes. | kg, L, km, h | Each leg, fuel issue and shared-work interval | Attributable travel and service events including linked retries | Declared farm, mobilization point and evidenced travel boundary | Assign each leg and fuel quantity once. Reconcile allocated portions to measured totals and keep separate transport purchases identifiable. | Trip logs, fuel and stock records, measured allocation basis and carrier invoice |
+| cp_travel_fuel | net_cleaning_job | fuel use and service travel | Fuel issue, transport and work logs | Work order, asset and leg IDs, mode, origin and destination, distance, trip and operating time, actual engine/install class and duty, grade and blend, supplied and burned quantities, unused returns, documented unburned loss/fate and stocks, carrier invoice and burdens covered | Reconcile fuel use to delivery and stock records or dedicated meters. Trace mobilization, demobilization and shared legs with their measured drivers and verify what purchased transport already includes. | kg, L, km, h | Each leg, fuel issue and shared-work interval | Attributable travel and service events including linked retries | Declared farm, mobilization point and evidenced travel boundary | Assign each leg and fuel quantity once. Reconcile allocated portions to measured totals and keep separate transport purchases identifiable. | Trip logs, fuel and stock records, measured allocation basis and carrier invoice |
 | cp_residual_custody | net_cleaning_job | ordinary retained solid and liquid waste | Waste custody, stock and receiving ledger | Job and load ID, waste identity, wet gross mass and actual tare or metered volume, stock status, handoff date, receiver and destination, treatment confirmation | Measure each distinct ordinary waste stream on its own basis, join the handoff record to treatment evidence, and investigate discrepancies between retained stock and received quantities. | kg, m3, date/time | Each weigh or metering event, stock count and handoff | Each service-origin load through its actual receiving record or outstanding stock status | Identified farm, temporary custody and documented receiver | Sum actual transferred wet net solids and separately retained liquid independently. Carry unresolved stock or custody as open. | Scale or meter check, measured tare, dispatch, manifest or receipt, receiver confirmation |
-| cp_direct_flows | net_cleaning_job | evidenced elementary exchanges | Direct measurement and emission evidence register | Job, asset or outlet, interval, substance and compartment, measured quantity or supported factor basis, original unit, match to fuel or monitored discharge and uncertainty | Preserve records for evidenced attributable direct flows. For each measured constituent join its matching effluent volumes and sampling interval or use an independently verified measurement. Record missing measurement or unresolved identity and route explicitly. | kg, m3, date/time | Each valid measurement or supported calculation interval | Attributable service intervals covered by the actual evidence | In-boundary assets and identified receiving compartment | Sum each substance and compartment independently only for supported intervals. Keep missing periods and indirect supply-chain flows separate. | Measurement or factor provenance, quantity-basis checks, discharge and fuel logs, coverage and uncertainty disclosure |
+| cp_direct_flows | net_cleaning_job | Actual direct air and marine water exchanges | Source-specific measurement, fate and factor records | Job, asset/outlet, engine and installation class or actual recipient, interval and duty, fuel grade and blend, actual activity, available control and technology, substance, compartment, method and uncertainty, direct or captured status | Match each emission or direct water interval to actual qualified job records and a compatible source, unit and technique. Measure actual discharged concentrations and matched volume when a distinct attributable outlet exists or use independently defensible measured load. | kg, m3, dates and source-specific activity units | Each documented credible source and interval | Same closed eligible net-cleaning cohort | Actual declared assets and verified receiving compartments | per reference flow | Verify mode, captured vs direct fate, petroleum and biogenic origin and method basis. Preserve missing or inconsistent intervals as unresolved. |
+| cp_job_hydraulic | net_cleaning_job | Actual hydraulic supply and contained waste | Device, product, use and waste handoff records | Order, equipment and hydraulic circuit, actual fluid grade and formulation, stock, issues and returns, filled and drained mass, recovered amount, handoff and receiver, actual leak and reached compartment, supplier coverage | Link receipts and device records to actual included duty. Reconcile independently observed additions, captures and terminal fates | kg or volume with verified density | Each incident, issue and handling interval | Matched accepted area cohort and attributable demobilization | Actual included equipment and separate receiver | per reference flow | Avoid spent stock and handoff duplicate, and do not infer ambient receipt from unbalanced fluid stock. |
 
 ### Calculation Rules
 
@@ -253,8 +344,11 @@ Site ledgers can establish quantities and traceability while the corresponding e
 | c_first_accepted_area | net_cleaning_service | Determine the union of all uniquely mapped, first accepted single-face net sections within each job. Sum those areas across eligible jobs to obtain Q. Require Q greater than zero. | Measured geometry, accepted coverage overlay, first acceptance and exception ledger | Cohort Q in m2 | ssf-dunstaffnage-eiar; sintef-net-condition-2012 |
 | c_reconcile_jobs | matched cohort and rework | Lock the work orders and first acceptances in the cohort. Accumulate inputs for attempts and later accepted rework on these orders once. Carry open jobs and retain separately closed zero-output attempts. Disclose their burden assignment and include evidenced attributable failures in the service cohort's numerator when they serve it. | Order, attempt and acceptance IDs, open-work and resource ledgers | Traceable project-period numerator and denominator membership | ssf-dunstaffnage-eiar |
 | c_shared | shared fuel, travel and utilities | Add exclusive use and the measured shared total times the job's fraction of a documented causal driver. Check that all assigned and unassigned shares reconcile to the total. | Direct readings, measured shared totals, job and total driver values, stated interval | Attributable resource or transport quantity A_i for each actual exchange | ssf-dunstaffnage-eiar |
+| c_net_job_fuel | marine_diesel and independently evidenced engine fuel | For each grade reconcile opening stock and receipts against closing stock, unused returns or transfers, fuel actually burned and separately evidenced loss. For upstream fuel supply count attributed burn and attributed unburned loss once. Track actual loss fate separately, and keep unrelated duty, carryover and unassigned residuals explicit. Link purchased full-service coverage only to matching duties and exchanges. | cp_travel_fuel, dedicated and shared logs, actual loss and purchased scope | Raw kg of supplied and actually burned fuel by grade and duty | ipcc-mobile-combustion; epa-net-cleaning-mobile |
+| c_net_job_exhaust | each attributable combustion species | Use measured raw species mass or actual matched activity times a source-specific factor, summed over disjoint engines and duty periods. For CO2 isolate actual burned fuel and verified carbon origin. Match propulsion and auxiliary engines, independent stationary generation or pumping, mobile equipment and road travel where observed to the applicable technology and activity units. Do not assume marine gas oil matches heavy-fuel-oil CH4 or N2O defaults. Verify load, burn, controls and engine duty, and use source-specific petroleum or biogenic coverage. Report missing species and unsupported source cases with no default zero. | cp_travel_fuel, cp_direct_flows and documented directly measured or matched combustion basis | Attributable raw emitted species kg before normalization by Q | ipcc-mobile-combustion; epa-net-cleaning-mobile; ipcc-net-cleaning-stationary |
+| c_job_hydraulic_fates | synthetic_ester_hydraulic_fluid_in and spent_synthetic_ester_hydraulic_fluid | Reconcile store and equipment opening masses plus receipts to closing mass, returns, separate terminal waste and documented releases/losses. Internal transfer and retained recovery remain internal. Assign actual eligible sourced and issued fluid or attributable maintenance share once, and weigh verified separately sent waste on its own basis. Match actual material grade, recovered stock, distinct external services and actual loss fate. | cp_job_hydraulic, item/fill stock ledger and destination evidence | Independent attributable fluid supply and terminal waste kg before normalization by Q | ssf-dunstaffnage-eiar; epa-hydraulic-fluid-types |
 | c_normalize | quantified exchanges | Convert the original quantity to the recorded native unit and divide A_i by positive Q once. The service output is 1 m2. Calculations for a missing numerator or unverified denominator remain unavailable. | Matched A_i, Q and verified conversion | Native exchange unit per 1 m2 of accepted service | ssf-dunstaffnage-eiar |
-| c_residual_and_release | documented waste and direct flows | Compute wet solids as gross less measured tare and retain independently measured transferred liquid volume. For each direct constituent use an attributable measurement or applicable reviewed factor and quantity basis, with a recorded receiving compartment. Reconcile actual remaining stock and handoff by stream. | Tare, weights, separate metered volumes, receiving records, and direct measurement or supported factor inputs | Separate evidenced handoff quantities, direct exchanges and explicit unknowns | scot-net-washing-2024; ec-netwash; sintef-net-condition-2012 |
+| c_residual_and_release | documented noncombustion waste and direct water flows | Compute wet solids as gross less measured tare and track independently measured transferred liquid volume. For separately verified source directly entering marine water, use attributable directly measured dry constituent mass, or released m3 × matched representative mg/L × 0.001 for each analyte and interval with compatible basis. Subtract only independently evidenced included ambient contribution where the same measured basis supports it. Keep captured material, retained stock, other inflows and actual open release disjoint. Do not use ambient sediment volume or condition change as loss mass or infer a discharge fraction from a test protocol. | Tare, weights, measured flows and source analyte samples or separately verified mass, receiver and capture evidence | Raw attributable handoff quantities and actual direct constituent loads before Q, separate unresolved components | scot-net-washing-2024; ec-netwash; sintef-net-condition-2012; elsheshtawy-net-cleaning-particles |
 
 ### Data Quality Requirements
 
@@ -299,3 +393,7 @@ Site ledgers can establish quantities and traceability while the corresponding e
 | sintef-net-condition-2012 | literature | [SINTEF, Biofouling and cleaning on EcoNet, Steigen preliminary field report](https://www.sintef.no/en/publications/publication/1268551/) | Field distinction between recorded before and after net conditions. Condition observations do not establish material recovery or release. |
 | ec-pef-primary-data | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I, Product Environmental Footprint method](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELLAR%3A867f763f-01d7-11ed-acce-01aa75ed71a1) | Traceable meter, purchasing and supply records as a basis for site-specific utility and transport activity. |
 | ipcc-mobile-combustion | method_factor | [IPCC 2006 Guidelines for National Greenhouse Gas Inventories, volume 2 chapter 3, §3.5](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Basis for matching an applicable direct navigation combustion factor to evidenced fuel type and activity. This PCR supplies no default factor. |
+| epa-hydraulic-fluid-types | handbook | [U.S. EPA, Environmentally Acceptable Lubricants, EPA 800-R-11-002, §§2 and 5](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100DCJI.TXT) | Identifies synthetic ester and other distinct hydraulic-fluid formulations and pathways. Actual label, device and fate evidence govern the job inventory. |
+| ipcc-net-cleaning-stationary | method_factor | [IPCC 2006 Guidelines, Volume 2, Chapter 2, §§2.2.1–2.2.2, stationary combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | Use only for an evidenced stationary generator or engine with compatible fuel and operating basis, independently from navigation or mobile equipment. |
+| epa-net-cleaning-mobile | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, §3 and §4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Distinguishes verified road and non-road fuel use, activity and applicable greenhouse gas factors and separately reported blend carbon origins. |
+| elsheshtawy-net-cleaning-particles | literature | [Elsheshtawy et al., Net cleaning impacts Atlantic salmon gill health, 2023, Water quality and current measurement and Fig. 5](https://www.frontiersin.org/journals/aquaculture/articles/10.3389/faquc.2023.1125595/full) | Primary field sampling supports the presence of a time-varying waterborne particulate path. Measured sedimented-volume fractions and ambient observations are not attributable mineral or dry suspended solids mass. |
