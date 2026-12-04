@@ -125,7 +125,7 @@ process_inventory:
           property_unit: "Volume / L"
           description: "Use this row when provider-operated travel consumes verified road diesel. Allocate shared fuel from measured use or a documented attributable share of matched vehicle consumption."
           amount:
-            expression: "Documented attributable net L of road diesel consumed by the enrolled cohort divided by accepted block-periods."
+            expression: "Attributable litres of actual diesel burned plus independently reconciled in-boundary diesel loss divided by accepted block-periods. Link to fuel supply only for supplier stages not already included."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -143,7 +143,7 @@ process_inventory:
           property_unit: "Volume / L"
           description: "Use this row when provider-operated travel consumes verified road petrol. Reconcile purchases, balances and returns before attributing the amount."
           amount:
-            expression: "Documented attributable net L of road petrol consumed by the enrolled cohort divided by accepted block-periods."
+            expression: "Attributable litres of actual petrol burned plus independently reconciled in-boundary petrol loss divided by accepted block-periods. Link to fuel supply only for supplier stages not already included."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -225,7 +225,151 @@ process_inventory:
             evidence:
               kind: "method_formula"
               source_ids:
-                - ghgp-product-standard
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: biogenic_co2_air
+          role: "Biogenic carbon dioxide emitted to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Requires evidence of the biogenic carbon in the actual blend and of the road fuel burned. Report separately from fossil carbon dioxide."
+          amount:
+            expression: "Attributable kg of biogenic carbon dioxide discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: tailpipe_methane_air
+          role: "Methane emitted to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured engine exhaust or vehicle-class, model-year and fuel matched distance factors. Preserve the carbon-origin basis for selecting a native flow."
+          amount:
+            expression: "Attributable kg of methane discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: tailpipe_n2o_air
+          role: "Nitrous oxide emitted to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured engine exhaust or matched on-road distance factors for the recorded vehicle, fuel and emissions-control system."
+          amount:
+            expression: "Attributable kg of nitrous oxide discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: tailpipe_co_air
+          role: "Carbon monoxide emitted to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply the actual road engine exhaust coverage and account for start, running and idle modes only where the source or measurement distinguishes them."
+          amount:
+            expression: "Attributable kg of carbon monoxide discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-exhaust
+            ranges: []
+        - row_id: tailpipe_nox_air
+          role: "Nitrogen oxides expressed as nitrogen dioxide emitted to air"
+          name: "Nitrogen oxides expressed as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Align the kg-as-NO2 basis of factors or measurements. Avoid including a component already in the reported sum."
+          amount:
+            expression: "Attributable kg of nitrogen oxides expressed as nitrogen dioxide discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-exhaust
+            ranges: []
+        - row_id: tailpipe_pm25_air
+          role: "Primary particulate matter, PM2.5 emitted to air"
+          name: "Primary particulate matter, PM2.5 to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the measured or modelled primary exhaust PM2.5 size fraction. Exclude tire, brake and resuspended road dust from this exchange."
+          amount:
+            expression: "Attributable kg of primary particulate matter, pm2.5 discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-exhaust
+            ranges: []
+        - row_id: tailpipe_so2_air
+          role: "Sulfur dioxide emitted to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured exhaust or a basis matched to the documented fuel sulfur content and road duty."
+          amount:
+            expression: "Attributable kg of sulfur dioxide discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-exhaust
+            ranges: []
+        - row_id: tailpipe_nh3_air
+          role: "Ammonia emitted to air"
+          name: "Ammonia to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured exhaust or an applicable vehicle and aftertreatment specific factor for the documented control and duty."
+          amount:
+            expression: "Attributable kg of ammonia discharged by actual provider-operated road engines divided by accepted block-periods."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-exhaust
             ranges: []
 allocation_rules:
   - rule_id: subdivide_first
@@ -260,16 +404,16 @@ dataset_production:
       quality_evidence: "independent authority record, order linkage and duplicate audit"
     - protocol_id: cp_travel_fuel
       process_id: "block_period_support"
-      flow_role: "aggregate provider travel, fuel and third-party mobility"
-      record_type: "odometer or vehicle ledger, fuel issue and opening or closing balances, purchased transport record"
-      raw_fields: "service key, pseudonymous asset key, completed interval, aggregate distance, fuel identity, net fuel issues, shared-use totals, supplier boundary"
-      collection_method: "Reconcile matched vehicle accounting intervals to aggregate use. Match distinct purchased transport to its invoice and declared provider coverage."
-      unit: "km and L"
-      frequency: "each matched resource or supplier accounting period"
-      temporal_coverage: "enrolled work including qualifying correction and unsuccessful cases"
-      site_scope: "service provider, documented subcontracted portion and shared fleet"
-      aggregation_rule: "sum attributable quantities separately by fuel or provider, reconciled to the whole vehicle or supplier ledger"
-      quality_evidence: "meter or ledger corroboration, supplier evidence, fuel stock check and no duplicate energy"
+      flow_role: "aggregate provider road travel, fuel and third-party mobility"
+      record_type: "odometer, vehicle and tank ledgers, blend documentation, supplier boundaries and exhaust report or factor"
+      raw_fields: "anonymous service/asset/interval join, road duty and kilometres, vehicle class, model year, emissions technology, fuel grade and blend, purchases, beginning/end quantities, returns/transfers/losses, actual burn, measured species and method or factor units, inclusive supplier stages"
+      collection_method: "Reconcile fuel volumes and fuel fates independently of activity. Record representative measured trip-level exhaust or separately match factor basis by species and duty. Retain only anonymized cohort summaries."
+      unit: "km, L, kg and declared factor units"
+      frequency: "each matched vehicle, tank or provider period"
+      temporal_coverage: "includes attributable initial, repeat and unsuccessful work"
+      site_scope: "eligible provider road operation and evidenced supplier portions"
+      aggregation_rule: "subdivide and attribute using matched whole-resource totals; preserve nonoverlap by leg, fuel, pollutant and supplier stage"
+      quality_evidence: "tank or invoice records, mode and vehicle evidence, factor scope and dimensional check, complete coverage or documented gaps"
     - protocol_id: cp_utilities_assets
       process_id: "block_period_support"
       flow_role: "utility and durable resource accounting"
@@ -350,14 +494,35 @@ dataset_production:
         - ghgp-product-standard
     - id: derive_fossil_co2
       applies_to: "fossil_co2_air"
-      rule: "Sum verified direct fossil carbon dioxide measurements or multiply the attributable amount of each applicable fuel by the matching direct fossil carbon dioxide factor with explicit units and coverage. Choose one method per activity. Divide the direct total by N and exclude emissions already counted in a transport provider dataset."
+      rule: "Use measured fossil CO2 or multiply actual attributable road fuel burned by a matching fossil-carbon emission factor in compatible units. Separate fossil and biogenic carbon before dividing by N; report unresolved blend share."
       inputs:
         - cp_travel_fuel
+        - reconcile_road_fuel
         - count_accepted
-        - "verified measurement or factor with geography and boundary"
-      output: "kg direct fossil carbon dioxide per reference item, or an explicit data gap"
+      output: "kg fossil CO2 per accepted block-period"
       source_ids:
+        - epa-mobile-ghg
+    - id: reconcile_road_fuel
+      applies_to: "road_diesel; road_petrol"
+      rule: "Reconcile beginning stock plus receipts and transfers in less ending stock, returns and transfers out to actual burn plus independently documented in-boundary losses. Allocate against the complete matched period and keep each loss in its verified environmental or treatment fate. Unexplained stock differences do not establish burn or loss. No duplicate resource stages for the same leg when a purchased transport dataset covers them."
+      inputs:
+        - cp_travel_fuel
+        - allocate_measured_use
+      output: "attributed supply and actual burned L by fuel; resolved or unresolved fates"
+      source_ids:
+        - epa-mobile-ghg
         - ghgp-product-standard
+    - id: calculate_road_exhaust
+      applies_to: "biogenic_co2_air; tailpipe_methane_air; tailpipe_n2o_air; tailpipe_co_air; tailpipe_nox_air; tailpipe_pm25_air; tailpipe_so2_air; tailpipe_nh3_air"
+      rule: "For each species, multiply matched activity by the factor in its specified basis or use verified emitted mass. For example, a valid road exhaust g/km factor times attributed road km divided by 1,000 gives kg. Sum disjoint sources and divide by N. Exclude duplicate start/running/idle results, measures already represented by a linked transport process and aggregate or constituent overlap. Record an evidence gap for mismatched or uncovered material emissions."
+      inputs:
+        - cp_travel_fuel
+        - reconcile_road_fuel
+        - count_accepted
+      output: "kg per species and accepted block-period, by declared mass basis"
+      source_ids:
+        - epa-mobile-ghg
+        - eea-road-exhaust
   data_quality_requirements:
     - id: dq_authority_acceptance
       applies_to: "service eligibility and denominator"
@@ -424,9 +589,17 @@ data_sources:
     type: "standard"
     reference: "WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, Chapters 6–10, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
     used_for: "Accounting basis for units of analysis, matched process boundary, evidence quality and causal allocation"
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "U.S. EPA, Direct Emissions from Mobile Combustion Sources, December 2023, Sections 2–4, https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf"
+    used_for: "Fuel combustion versus purchase reconciliation, carbon origin and compatible on-road methane and nitrous oxide methods. The guidance does not establish a local vehicle or factor."
+  - id: "eea-road-exhaust"
+    type: "official_guidance"
+    reference: "EMEP/EEA air pollutant emission inventory guidebook, chapter 1.A.3.b.i–iv, https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/"
+    used_for: "Road exhaust species and fuel, control and duty matching. Select only a geography and year appropriate measured or modelled basis."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:35104b5d0b51bf10d2562dd6da3f2eaea9dbde5002f8f5dee1a3ad6e70116843"
+  source_sha256: "sha256:0aebf0e1eb5cf009de22dffed17b874163e1fde6bb90fb519343d49adc10a5fb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7080"
@@ -477,16 +650,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_15553"
+    - unit_id: "normative_21193"
       family: "allocation"
       span:
         start:
-          offset: 15553
-          line: 190
+          offset: 21193
+          line: 302
           column: 1
         end:
-          offset: 17220
-          line: 198
+          offset: 22860
+          line: 310
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_first` | shared travel, energy and durable use | Assign directly recorded use first. For inseparable common use, select a causal driver on the complete resource boundary, such as observed vehicle distance for comparable consumption, submetered electricity or recorded asset hours. Explain how the driver tracks consumption and keep all denominator users, including excluded work, in the reconciliation. | ghgp-product-standard |\n| `cohort_burden` | rework and unsuccessful cases | Include all attributable resources from enrolled initial work, corrections and unsuccessful dispositions in the cohort numerator. Count only distinct eligible accepted block-periods in the denominator. Explain materially different incomplete work and report intake and outcomes so acceptance filtering remains visible. | ghgp-product-standard |\n| `custody_and_coproduct` | documented physical outputs | Classify the observed transfer according to authority rights, receiving evidence and actual use or waste fate. Keep custody-only transfers distinct from studied service output. Where a physical output is separately delivered as a useful co-product, measure it independently and subdivide resources where possible. For remaining joint burdens, justify an actual causal physical relationship and test sensitivity. If a material joint share remains unresolved, mark the dataset incomplete for comparative reuse. Apply no assumed market split or avoided-product, biodiversity, carbon or forest-growth credit. | fls-procurement-2023-24; ghgp-product-standard |\n\n"
       headings:
@@ -505,12 +678,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 15553
-              line: 190
+              offset: 21193
+              line: 302
               column: 1
             end:
-              offset: 15593
-              line: 190
+              offset: 21233
+              line: 302
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -525,16 +698,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26175"
+    - unit_id: "normative_33336"
       family: "validation"
       span:
         start:
-          offset: 26175
-          line: 231
+          offset: 33336
+          line: 345
           column: 1
         end:
-          offset: 27731
-          line: 240
+          offset: 34892
+          line: 354
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_gate` | eligible reference service | Verify paid authorization and first closure acceptance match one anonymous block-period. Reject duplicate, open, unaccepted, unauthorized or scope-inconsistent service claims. Treat incomplete records as unresolved and preserve their attributable burdens when they belong to the enrolled cohort. | unsd-cpc3-86132; pcs-fls-773077 |\n| `validate_quantity_basis` | reference and foreground inventory | Confirm one count reference item and a positive matched cohort denominator. Verify original units, quantity aggregation, direct and shared use, unsuccessful allocations, and meter or fuel reconciliations. Resolve any unit mismatch or double count before use. | ghgp-product-standard |\n| `validate_actual_fates` | custody and transfers | Require distinct physical identity and compatible units for each matched transfer. Review responsibility, confirmed receipt, rejection, retained holdings and actual destination, including unresolved gaps. Escalate a material unknown fate or joint burden before comparative reuse. | fls-procurement-2023-24; ghgp-product-standard |\n| `validate_reuse` | dataset fitness | Check applicability against the proposed type of support, area and reporting-period scope, acceptance basis, coverage and material resource boundaries. Identify proxy or omitted contributions and check that published descriptors disclose aggregate evidence only. | pcs-fls-773077; ghgp-product-standard |\n\n"
       headings:
@@ -553,12 +726,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26175
-              line: 231
+              offset: 33336
+              line: 345
               column: 1
             end:
-              offset: 26197
-              line: 231
+              offset: 33358
+              line: 345
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -629,93 +802,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_15553"
+      unit_id: "normative_21193"
       source_span:
         start:
-          offset: 15666
-          line: 194
+          offset: 21306
+          line: 306
           column: 1
         end:
-          offset: 16107
-          line: 194
+          offset: 21747
+          line: 306
           column: 442
     - pointer: "/allocation_rules/1"
       rule_id: "cohort_burden"
       identity_kind: "explicit"
-      unit_id: "normative_15553"
+      unit_id: "normative_21193"
       source_span:
         start:
-          offset: 16108
-          line: 195
+          offset: 21748
+          line: 307
           column: 1
         end:
-          offset: 16504
-          line: 195
+          offset: 22144
+          line: 307
           column: 397
     - pointer: "/allocation_rules/2"
       rule_id: "custody_and_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_15553"
+      unit_id: "normative_21193"
       source_span:
         start:
-          offset: 16505
-          line: 196
+          offset: 22145
+          line: 308
           column: 1
         end:
-          offset: 17218
-          line: 196
+          offset: 22858
+          line: 308
           column: 714
     - pointer: "/validation_rules/0"
       rule_id: "validate_gate"
       identity_kind: "explicit"
-      unit_id: "normative_26175"
+      unit_id: "normative_33336"
       source_span:
         start:
-          offset: 26270
-          line: 235
+          offset: 33431
+          line: 349
           column: 1
         end:
-          offset: 26650
-          line: 235
+          offset: 33811
+          line: 349
           column: 381
     - pointer: "/validation_rules/1"
       rule_id: "validate_quantity_basis"
       identity_kind: "explicit"
-      unit_id: "normative_26175"
+      unit_id: "normative_33336"
       source_span:
         start:
-          offset: 26651
-          line: 236
+          offset: 33812
+          line: 350
           column: 1
         end:
-          offset: 27002
-          line: 236
+          offset: 34163
+          line: 350
           column: 352
     - pointer: "/validation_rules/2"
       rule_id: "validate_actual_fates"
       identity_kind: "explicit"
-      unit_id: "normative_26175"
+      unit_id: "normative_33336"
       source_span:
         start:
-          offset: 27003
-          line: 237
+          offset: 34164
+          line: 351
           column: 1
         end:
-          offset: 27385
-          line: 237
+          offset: 34546
+          line: 351
           column: 383
     - pointer: "/validation_rules/3"
       rule_id: "validate_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_26175"
+      unit_id: "normative_33336"
       source_span:
         start:
-          offset: 27386
-          line: 238
+          offset: 34547
+          line: 352
           column: 1
         end:
-          offset: 27729
-          line: 238
+          offset: 34890
+          line: 352
           column: 344
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -744,27 +917,27 @@ normative_context:
           column: 195
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_15553"
+      unit_id: "normative_21193"
       source_span:
         start:
-          offset: 15553
-          line: 190
+          offset: 21193
+          line: 302
           column: 1
         end:
-          offset: 15593
-          line: 190
+          offset: 21233
+          line: 302
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26175"
+      unit_id: "normative_33336"
       source_span:
         start:
-          offset: 26175
-          line: 231
+          offset: 33336
+          line: 345
           column: 1
         end:
-          offset: 26197
-          line: 231
+          offset: 33358
+          line: 345
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -773,5 +946,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:35104b5d0b51bf10d2562dd6da3f2eaea9dbde5002f8f5dee1a3ad6e70116843"
-  generated_content_sha256: "sha256:5729a40db83993f8eb6ed29dac4db832f3c45e02f2fe943d5016caa80f857644"
+    sha256: "sha256:0aebf0e1eb5cf009de22dffed17b874163e1fde6bb90fb519343d49adc10a5fb"
+  generated_content_sha256: "sha256:7e130a5ee21e0f86ab7a79f662d3e96fe4aa9df6fe89e52634c7f42894fef92e"
