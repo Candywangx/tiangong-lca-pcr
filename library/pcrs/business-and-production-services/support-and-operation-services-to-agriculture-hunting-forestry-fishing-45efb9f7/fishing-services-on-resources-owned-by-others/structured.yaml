@@ -109,9 +109,9 @@ process_inventory:
           name: "Marine gas oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use only for the fuel identified as marine gas oil in issue and supplier records. Reconcile consumed mass for propulsion and auxiliary work using metered use or verified stock, bunkering and transfer balances. Show other actual fuel grades individually."
+          description: "Use only for the fuel identified as marine gas oil in issue and supplier records. Reconcile actual burn and attributable noncombustion losses separately for propulsion and auxiliary duties, using metered use or verified bunkering and stock balances. Show other actual fuel grades individually."
           amount:
-            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            expression: "Attributable burned fuel plus independently evidenced attributable unburned loss in kg, divided by positive net accepted target kg."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -157,6 +157,84 @@ process_inventory:
               kind: "source_rule"
               source_ids:
                 - fao-cwp-catch-landings
+            ranges: []
+        - row_id: nylon_monofilament_line_in
+          role: "Polyamide monofilament replacement fishing line"
+          name: "Polyamide monofilament replacement fishing line"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record confirmed polyamide monofilament only for actual line replacement in included gear. Separate line from hooks, fittings and inventory already covered by a whole-gear link. Use an evidenced service-life share for line that remains in use across cohorts."
+          amount:
+            expression: "Attributable replacement line kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_materials
+              source_ids:
+                - fao-gear-materials
+            ranges: []
+        - row_id: purchased_frozen_squid_bait_in
+          role: "Purchased frozen squid bait"
+          name: "Purchased frozen squid bait"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for purchased frozen squid issued to actual included capture duty. Preserve the verified species and supplier origin for the native link, exclude external packaging, unused returns and carryover, and keep onboard-caught bait as a separate observed route."
+          amount:
+            expression: "Attributable net bait issued kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_materials
+              source_ids:
+                - fao-gear-materials
+                - noaa-longline-bait
+            ranges: []
+        - row_id: marine_engine_lubricant_in
+          role: "Marine engine lubricating oil"
+          name: "Marine engine lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for the actual verified lubricating oil grade committed to included engine service, with stock and unrelated uses removed. Keep separate from bunker fuel, hydraulic fluid and linked maintenance supply already counted."
+          amount:
+            expression: "Attributable net issued marine lubricating oil kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_materials
+              source_ids:
+                - fao-imo-fishing-port-waste
+            ranges: []
+        - row_id: r404a_refrigerant_supply
+          role: "R-404A supply for onboard chilling equipment"
+          name: "R-404A supply for onboard chilling equipment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for independently evidenced R-404A supplied to maintain the actual onboard chilling unit in scope. Verify exact grade and separately report recovered prior charge. Exclude internal transfers, unopened returns, stock carryover and material already covered by a linked equipment or maintenance inventory."
+          amount:
+            expression: "Attributable net new R-404A supply kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_refrigerant
+              source_ids:
+                - imo-marine-refrigerants
+                - epa-fugitive-refrigerants
             ranges: []
       waste:
         []
@@ -256,6 +334,64 @@ process_inventory:
               source_ids:
                 - fao-cwp-catch-landings
             ranges: []
+        - row_id: spent_nylon_monofilament_line
+          role: "Spent polyamide monofilament delivered to a waste receiver"
+          name: "Spent polyamide monofilament delivered to a waste receiver"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for separately measured line that is withdrawn from eligible use and handed off under the declared vessel boundary. Exclude associated hooks and unrelated gear. Retain repaired or stored line as stock, and record lost gear separately from measured waste receipt."
+          amount:
+            expression: "Attributable terminal waste line kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_materials
+              source_ids:
+                - fao-gear-materials
+                - fao-imo-fishing-port-waste
+            ranges: []
+        - row_id: spent_marine_engine_oil
+          role: "Separated waste marine engine lubricating oil"
+          name: "Separated waste marine engine lubricating oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for separately measured spent engine oil with verified eligible onboard origin and terminal port handoff by the existing gate. Exclude mixed bilge water and oil already removed with that bilge. Keep retained oil as stock and include independent treatment only by actual receiver link."
+          amount:
+            expression: "Attributable terminal spent engine oil kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_materials
+              source_ids:
+                - fao-imo-fishing-port-waste
+            ranges: []
+        - row_id: oily_bilge_water_transfer
+          role: "Oily bilge water handed to a port waste receiver"
+          name: "Oily bilge water handed to a port waste receiver"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for the actual separately recorded bilge mixture originating within the voyage scope and transferred to the recipient before or at the documented gate. Retained bilge stays in stock. This handoff supplies no measured marine discharge or oil fraction."
+          amount:
+            expression: "Attributable handed-off oily bilge water kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_materials
+              source_ids:
+                - fao-imo-fishing-port-waste
+            ranges: []
       elementary:
         - row_id: fuel_co2_air
           role: "Fossil carbon dioxide to air from vessel combustion"
@@ -310,6 +446,102 @@ process_inventory:
               kind: "source_rule"
               source_ids:
                 - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: r404a_refrigerant_release_air
+          role: "R-404A from onboard chilling released to air"
+          name: "R-404A from onboard chilling released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for actual eligible airborne releases from a documented R-404A unit by measurement or closed material balance with verified charge and outgoing fates. Check compatibility of the emitted blend with native matching. If only individual gases are supported, use measured components disjointly and do not infer released composition from nominal charge proportions."
+          amount:
+            expression: "Attributable verified R-404A air release kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_vessel_refrigerant
+              source_ids:
+                - imo-marine-refrigerants
+                - epa-fugitive-refrigerants
+            ranges: []
+        - row_id: marine_exhaust_co
+          role: "Carbon monoxide from vessel exhaust"
+          name: "Carbon monoxide from vessel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual propulsion or auxiliary engine, controls and mode-specific exhaust evidence. Match transit, fishing duty, maneuvering and included landing activity without counting other sources."
+          amount:
+            expression: "Attributable CO kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_air
+              source_ids:
+                - epa-vessel-exhaust-2022
+            ranges: []
+        - row_id: marine_exhaust_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from vessel exhaust"
+          name: "Nitrogen oxides expressed as nitrogen dioxide from vessel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a documented NO2-equivalent aggregate only with verified native coverage and mass convention. Keep constituent NO or NO2 disjoint from aggregate coverage."
+          amount:
+            expression: "Attributable NO2-equivalent NOx kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_air
+              source_ids:
+                - epa-vessel-exhaust-2022
+            ranges: []
+        - row_id: marine_exhaust_so2
+          role: "Sulfur dioxide from vessel exhaust"
+          name: "Sulfur dioxide from vessel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use matched gaseous SO2 measurement or actual burned fuel sulfur with compatible treatment of sulfur partition and controls. Separate particulate sulfate and do not infer actual sulfur from a limit."
+          amount:
+            expression: "Attributable gaseous SO2 kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_air
+              source_ids:
+                - epa-vessel-exhaust-2022
+            ranges: []
+        - row_id: marine_exhaust_pm25
+          role: "PM2.5 from vessel exhaust"
+          name: "PM2.5 from vessel exhaust"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use compatible primary exhaust aerodynamic PM2.5 with known filterable or condensable scope and fuel/control applicability. Keep PM10, sulfate and other constituents disjoint where coverage overlaps."
+          amount:
+            expression: "Attributable exhaust PM2.5 kg divided by net accepted target kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_direct_air
+              source_ids:
+                - epa-vessel-exhaust-2022
             ranges: []
 allocation_rules:
   - rule_id: allocation_direct
@@ -371,13 +603,13 @@ dataset_production:
       process_id: "contract_fishing_voyage"
       flow_role: "Measured fuel, shore power and cold supplies"
       record_type: "Meter, stock, supplier and issue records"
-      raw_fields: "Voyage and meter IDs, class and duty, dates, opening and closing stocks, deliveries and transfers, fuel identity, density and basis, heating value if needed, kWh, external ice quantity and supply, shared shares"
+      raw_fields: "Voyage and meter IDs, class and duty, dates, opening and closing stocks, deliveries and transfers, fuel grade, actual burned fuel, evidenced unburned losses and terminal fate, density and basis, heating value if needed, kWh, external ice quantity and supply, shared shares"
       collection_method: "Use calibrated meters or reconciled stock and issue records, attribute by duty and cross-check fuel, power and cold sources to avoid overlap"
       unit: "kg, L or kWh in raw records, using the stated conversion"
       frequency: "Per voyage, meter interval and receipt"
       temporal_coverage: "Preparation through first landing and accountable stock cutoffs"
       site_scope: "Vessel tanks and utilities, shore meter and cold supplier"
-      aggregation_rule: "Sum each attributable physical input independently and reconcile included, excluded and unassigned shares"
+      aggregation_rule: "Reconcile and sum supplied fuel separately from burn, preserve stock and actual losses, and reconcile included, excluded and unassigned shares"
       quality_evidence: "Meter logs and calibration, supplier evidence, tank/stock balance, duty records and load shares"
     - protocol_id: cp_catch_fates
       process_id: "contract_fishing_voyage"
@@ -393,16 +625,40 @@ dataset_production:
       quality_evidence: "Logbooks, observation coverage, accepted and rejected lots, release observations and signed return or waste receipts"
     - protocol_id: cp_direct_air
       process_id: "contract_fishing_voyage"
-      flow_role: "Each direct combustion emission"
-      record_type: "Emission measurement or fuel activity and compatible factor evidence"
-      raw_fields: "Source, voyage and duty IDs, pollutant, equipment and fuel identity, measurement result and scope or activity, energy basis, factor provenance and units, uncertainty"
-      collection_method: "Use compatible source measurements where available or calculate from fuel actually consumed with a justified matching pollutant factor"
-      unit: "kg of each emitted substance"
-      frequency: "Per measured interval or applicable documented activity interval"
+      flow_role: "Source-specific direct combustion emissions"
+      record_type: "Outlet measurement, fuel and engine duty records"
+      raw_fields: "Source, vessel and voyage IDs, engine category/model year, controls, fuel grade and sulfur, propulsion or auxiliary mode, loads and hours, actual burned quantity, pollutant definition and factor applicability"
+      collection_method: "Match source outlet or exact model coverage to included transit, fishing, maneuvering and landing duty. Cross-check propulsion, generator and cold duty."
+      unit: "kg, kWh shaft work or original factor-matched unit"
+      frequency: "Per disjoint engine and duty interval"
       temporal_coverage: "Included duties and voyages only"
-      site_scope: "Attributable onboard emission sources"
-      aggregation_rule: "Sum each substance and source once and document explicitly any unmeasured source"
-      quality_evidence: "Measurements and calibration or checked fuel/factor inputs, report lineage and factor applicability"
+      site_scope: "Attributable onboard combustion sources"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Check diagnostics, fuel, load factor and actual applicability. Identify missing species or modes and overlap with purchased complete operation."
+    - protocol_id: cp_vessel_materials
+      process_id: "contract_fishing_voyage"
+      flow_role: "Actual gear, bait, lubricant and waste"
+      record_type: "Gear, purchases, onboard stores, use and terminal handoff ledgers"
+      raw_fields: "Vessel and voyage IDs, documented gear and polymer, replacement and lifetime duty, bait taxon and supply state, oil grade, beginning and ending stock, returns, quantities and true recipient: separated gear, used oil or bilge"
+      collection_method: "Link invoices and material identification to stock and use logs and accepted receipt; track actual waste compartment and owned scope."
+      unit: "kg or original unit with material-specific conversion"
+      frequency: "Per issue, service interval and handoff"
+      temporal_coverage: "Matched voyage cohort through the service gate"
+      site_scope: "Actual onboard and preparation activities plus terminal handoffs by first landing"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Check source, compatibility, scope and match stock and coverage. Hold missing mass or disposition unresolved."
+    - protocol_id: cp_vessel_refrigerant
+      process_id: "contract_fishing_voyage"
+      flow_role: "Chilling refrigerant supply and release"
+      record_type: "Unit, cylinder, maintenance and fate records"
+      raw_fields: "Actual cooling configuration, unit and grade, beginning/ending charged mass and stores, net new supply, internal transfer, measured additions or recovery, sent for treatment/reclamation, emission evidence, contractor coverage"
+      collection_method: "Trace equipment charge and stores by product and link service and external fate receipts to the same cohort."
+      unit: "kg by refrigerant or verified constituent composition"
+      frequency: "Per service, measured loss or verified charge interval"
+      temporal_coverage: "Same matched voyage cohort"
+      site_scope: "Relevant onboard chilling unit and attributable service scope"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Distinguish recovered refrigerant and line/connection transfer from verified ambient release. Record balances and model constraints."
   calculation_rules:
     - id: calc_net_acceptance
       applies_to: "completed_fishing_service, accepted_yellowfin_custody_out"
@@ -417,11 +673,11 @@ dataset_production:
         - fao-cwp-catch-landings
     - id: calc_voyage_use
       applies_to: "attributable supplies and shared duties"
-      rule: "For the same fuel or externally supplied ice, use reconciled metered or stock-based use. For a stock balance add opening stock and actual receipts, then subtract closing stock and verified transfers out. Reconcile separately evidenced non-service use or losses and shared duties. Convert fuel volume only on a documented density and temperature basis. Keep purchased power and internal generation distinct."
+      rule: "Reconcile each fuel grade as opening stock plus receipts equals closing stock, unused returns or transfers, actual burned mass and independently evidenced unburned losses. Upstream supply for the cohort is attributable burn plus attributable unburned loss once, with the loss fate recorded separately. Exclude carryover, unrelated uses and unresolved differences from that calculation and show their status. Use compatible density and temperature for any fuel volume conversion. Reconcile external ice by actual stock/use and keep purchased shore power and internal generation disjoint."
       inputs:
         - cp_voyages
         - cp_consumption
-      output: "Attributable cohort amounts in kg or kWh by input"
+      output: "Attributable supplied and actually burned fuel kg, external ice kg and shore kWh before normalization"
       source_ids:
         - ipcc-mobile-combustion-2006
         - fao-cwp-catch-landings
@@ -435,15 +691,38 @@ dataset_production:
       output: "Reconciled quantities by taxon, state and fate plus unresolved coverage"
       source_ids:
         - fao-cwp-catch-landings
+    - id: calc_vessel_material_fates
+      applies_to: "verified replacement line, purchased bait, lubricant and separately landed vessel waste"
+      rule: "Maintain a balance by actual material and stock boundary. Assign evidenced single-cohort use directly and durable line by attributed use over documented lifetime, with disjoint capital coverage. For bait and lubricant subtract unused returns, retained stock and unrelated purposes. Preserve separately observed material losses and actual destinations. Verify terminal waste mass and allocate by observed origin and scope. Keep waste oil, oily bilge and discarded line as separate parcels; never count an internal separation or recovered parcel again within the outgoing mixture. Track loss separately from actual handoff, including gear not retrieved."
+      inputs:
+        - "cp_vessel_materials and linked provider"
+        - stock
+        - "use and receiver evidence"
+      output: "Attributable raw kg by material, state and outgoing fate"
+      source_ids:
+        - fao-gear-materials
+        - fao-imo-fishing-port-waste
+    - id: calc_vessel_refrigerant
+      applies_to: "r404a_refrigerant_supply, r404a_refrigerant_release_air"
+      rule: "Reconcile eligible net new supply separately from emission. By verified refrigerant and closed unit/stock boundary, subtract actual closing charged and stored mass, mutually exclusive returns, other disbursements and documented recovery sent out from opening charged and stored mass plus outside acquisitions. Record internal movement only once; tracked recovered mass retained on board remains in closing stock. Use compatible calibrated measurement or a reconciled positive difference only where evidence supports actual air emission, adjusted for measured other fates. Hold other residuals, impossible negative losses, unknown leaks and unverified composition for review. Use actual separately covered vessel duty and avoid adding a linked full-service amount to its included release."
+      inputs:
+        - cp_vessel_refrigerant
+        - "service scope and charge/fate evidence"
+      output: "Attributable raw refrigerant supply and airborne release masses for normalization"
+      source_ids:
+        - epa-fugitive-refrigerants
+        - imo-marine-refrigerants
     - id: calc_direct_air
-      applies_to: "each reported vessel air constituent"
-      rule: "Use measured emitted mass when compatible. Otherwise multiply attributable consumed fuel or documented net fuel energy by a source-appropriate factor per matching mass or energy unit. Sum across unique applicable sources and retain factor and measurement uncertainty."
+      applies_to: "each reported vessel combustion pollutant"
+      rule: "Sum measured species masses for disjoint engine and duty intervals or use actual burned mass, corresponding net fuel energy or actual shaft work on the matched factor basis. For shaft-work factors use measured output or compatible rated kW × supported load fraction × operating hours, with engine class, aftertreatment and fuel checks. Separate propulsion and auxiliary sources and verify low-load applicable duty. Do not use non-CO2 IPCC navigation rates derived from heavy fuel oil for marine gas oil without a demonstrated match. Assign an independently linked full-use operation only for the documented matching voyage duties and covered exchanges. Preserve fuel supply and exhaust coverage independently and leave unsupported species or modes unresolved."
       inputs:
         - cp_consumption
         - cp_direct_air
-      output: "kg of each actual emission before normalization"
+        - "measured or compatible source-matched factors and external coverage"
+      output: "Raw species kg from vessel combustion before normalization"
       source_ids:
         - ipcc-mobile-combustion-2006
+        - epa-vessel-exhaust-2022
     - id: calc_cohort_intensity
       applies_to: "all inventory rows"
       rule: "Divide each total attributable exchange quantity by the same strictly positive net accepted target mass in kg. Preserve the numerator unit and use once for physical handoff and service linkage. All eligible zero-accepted voyages remain in the numerator, and the cohort with no target acceptance remains an unnormalized inventory."
@@ -453,6 +732,8 @@ dataset_production:
         - cp_consumption
         - cp_catch_fates
         - cp_direct_air
+        - cp_vessel_materials
+        - cp_vessel_refrigerant
       output: "Exchange units per 1 kg reference flow"
       source_ids:
         - fao-cwp-catch-landings
@@ -523,9 +804,33 @@ data_sources:
     type: "method_factor"
     reference: "[2006 IPCC Guidelines, Volume 2, Chapter 3, section 3.5 and equation 3.5.1](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
     used_for: "Direct waterborne combustion inventory by fuel consumed and compatible pollutant factors"
+  - id: "fao-gear-materials"
+    type: "official_guidance"
+    reference: "[FAO, The Use of Technical Measures in Responsible Fisheries, §3.2, Hook and line fishing](https://www.fao.org/4/y3427e/y3427e04.htm)"
+    used_for: "Identifies actual variation in pelagic gear line polymers and bait species. Use declared gear and purchase records."
+  - id: "noaa-longline-bait"
+    type: "literature"
+    reference: "[NOAA Technical Report NMFS 115, observer observations of Gulf tuna longliners, printed p. 20](https://spo.nmfs.noaa.gov/Technical%20Report/tr115.pdf#page=28)"
+    used_for: "An observed frozen squid bait example supports a conditional product category. It does not establish the studied voyage's bait or gear."
+  - id: "fao-imo-fishing-port-waste"
+    type: "official_guidance"
+    reference: "[FAO/IMO GloLitter, Guidance Document on Developing Port Waste Management Plans, Table 2 and §6.3](https://www.fao.org/fileadmin/user_upload/responsiblefishing/docs/GloLitter_PWMP__ENG__-_Guidance_Document_on_Developing_a_Port_Waste_Management.pdf#page=68)"
+    used_for: "Identifies separate bilge, waste oil and gear handoff categories for fishing vessels. Actual outlets and waste classes require voyage records."
+  - id: "imo-marine-refrigerants"
+    type: "literature"
+    reference: "[Third IMO Greenhouse Gas Study 2014, Table 62, printed p. 288](https://greenvoyage2050.imo.org/wp-content/uploads/2021/01/third-imo-ghg-study-2014-executive-summary-and-final-report.pdf#page=319)"
+    used_for: "Identifies R-404A as an actual marine refrigerant blend used in fishing vessels. Verify the named unit's fluid, actual charge and composition evidence."
+  - id: "epa-fugitive-refrigerants"
+    type: "method_factor"
+    reference: "[U.S. EPA, Direct Fugitive Emissions from Refrigeration, §2.1.2, material balance, Eq. 4](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10196A2.txt)"
+    used_for: "Supports a gas-specific stock and equipment balance, isolating actual recovery and outgoing handling. No default leak rate or purchase-as-leak assumption."
+  - id: "epa-vessel-exhaust-2022"
+    type: "method_factor"
+    reference: "[U.S. EPA, Port Emissions Inventory Guidance, EPA-420-B-22-011, §§3.4–3.6 and 4.4–4.8](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1014J1S.TXT)"
+    used_for: "Distinguishes marine propulsion and auxiliary power, engine categories, load and gaseous/particle responses to fuel sulfur. Apply only when source category and full voyage duty match."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0d60e7db5985bc5c7fbdba68a2560b283d6c2648ef2ca854dcaca9dec8ec86cd"
+  source_sha256: "sha256:f68ae63567d7fb5caf2fc6151d94c32076c1222f3046907b0c6e68a0609f5b7f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6324"
@@ -576,16 +881,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19967"
+    - unit_id: "normative_30176"
       family: "allocation"
       span:
         start:
-          offset: 19967
-          line: 258
+          offset: 30176
+          line: 438
           column: 1
         end:
-          offset: 21704
-          line: 266
+          offset: 31913
+          line: 446
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | actual ship and shore duties | Assign dedicated fuel, shore electricity, ice and other exchanges directly using metered duty or attributable stock issues. Where meter scope is shared, subdivide before allocating. Use a measured physical driver relevant to that duty for any remaining share, such as independently metered equipment energy or documented operating intervals with measured load. Reconcile to the total and disclose any unassigned load. | `ipcc-mobile-combustion-2006` |\n| allocation_no_double_count | fee, service and custody records | Treat the net accepted target mass and the linked physical handoff as one service delivery with one set of burdens. Keep the catching fee, client revenue and any licensing payments separate in evidence; these amounts are ineligible as physical drivers. Include the burdens of failed and zero-accepted voyages and attributable pre-acceptance work once. | `iotc-vessel-charter-2019-32`, `fao-cwp-catch-landings` |\n| allocation_incidental | retained non-target catch and other separate outputs | First reconcile retained catch, recipient, title, actual use and whether it is a separable function. A custody record, release or waste transfer conveys no co-product credit. When a distinct retained output has a verified use and shares joint burdens, subdivide directly attributable burdens, then apply a documented study allocation informed by the actual joint function and test sensitivity. Disclose unresolved joint shares and restrict downstream use until a defensible allocation is available. | `iotc-vessel-charter-2019-32`, `fao-cwp-catch-landings` |\n\n"
       headings:
@@ -604,12 +909,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19967
-              line: 258
+              offset: 30176
+              line: 438
               column: 1
             end:
-              offset: 20007
-              line: 258
+              offset: 30216
+              line: 438
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -624,16 +929,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31796"
+    - unit_id: "normative_46803"
       family: "validation"
       span:
         start:
-          offset: 31796
-          line: 298
+          offset: 46803
+          line: 482
           column: 1
         end:
-          offset: 33498
-          line: 307
+          offset: 48505
+          line: 491
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_roles | each voyage and acceptance | Require verifiable authorization, independent rights-holder title, operator control and the itemized service fee or documented fee settlement. Require handoff by the operator to the holder or its authorized receiver. Exclude own-account or unmapped activity from this service cohort. | `unsd-cpc-3-0-explanatory-notes-2025`, `iotc-vessel-charter-2019-32` |\n| validate_denominator | reference and material records | Require one service reference, strictly positive net accepted target mass, actual first shore-landing acceptance, intact whole chilled state, original metrology and complete voyage linkage. Reject unmatched lots, cold mass and tare still included in fish mass, live-equivalent conversion in place of weighing and duplicate counting. | `iotc-vessel-charter-2019-32`, `fao-cwp-catch-landings` |\n| validate_attribution | all resources and direct air | Require attributable and disjoint exchange totals covering eligible zero-acceptance voyages, reconciled fuel, separately evidenced shore and ice inputs, input and discharge identities, compatible units and verified allocation basis. An unmeasured or unresolved exchange cannot pass as a confirmed zero. | `ipcc-mobile-combustion-2006`, `fao-cwp-catch-landings` |\n| validate_fates | catch and residuals | Require the observed catch/fate ledger by taxon and physical basis and mutually exclusive dispositions where evidenced. Reject unsupported survival, credit or disappearance claims. Unresolved fate or coverage remains explicit with its effect on intended reuse. | `fao-cwp-catch-landings` |\n\n"
       headings:
@@ -652,12 +957,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31796
-              line: 298
+              offset: 46803
+              line: 482
               column: 1
             end:
-              offset: 31818
-              line: 298
+              offset: 46825
+              line: 482
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -728,93 +1033,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_19967"
+      unit_id: "normative_30176"
       source_span:
         start:
-          offset: 20080
-          line: 262
+          offset: 30289
+          line: 442
           column: 1
         end:
-          offset: 20584
-          line: 262
+          offset: 30793
+          line: 442
           column: 505
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_19967"
+      unit_id: "normative_30176"
       source_span:
         start:
-          offset: 20585
-          line: 263
+          offset: 30794
+          line: 443
           column: 1
         end:
-          offset: 21062
-          line: 263
+          offset: 31271
+          line: 443
           column: 478
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_incidental"
       identity_kind: "explicit"
-      unit_id: "normative_19967"
+      unit_id: "normative_30176"
       source_span:
         start:
-          offset: 21063
-          line: 264
+          offset: 31272
+          line: 444
           column: 1
         end:
-          offset: 21702
-          line: 264
+          offset: 31911
+          line: 444
           column: 640
     - pointer: "/validation_rules/0"
       rule_id: "validate_roles"
       identity_kind: "explicit"
-      unit_id: "normative_31796"
+      unit_id: "normative_46803"
       source_span:
         start:
-          offset: 31891
-          line: 302
+          offset: 46898
+          line: 486
           column: 1
         end:
-          offset: 32295
-          line: 302
+          offset: 47302
+          line: 486
           column: 405
     - pointer: "/validation_rules/1"
       rule_id: "validate_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_31796"
+      unit_id: "normative_46803"
       source_span:
         start:
-          offset: 32296
-          line: 303
+          offset: 47303
+          line: 487
           column: 1
         end:
-          offset: 32746
-          line: 303
+          offset: 47753
+          line: 487
           column: 451
     - pointer: "/validation_rules/2"
       rule_id: "validate_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_31796"
+      unit_id: "normative_46803"
       source_span:
         start:
-          offset: 32747
-          line: 304
+          offset: 47754
+          line: 488
           column: 1
         end:
-          offset: 33165
-          line: 304
+          offset: 48172
+          line: 488
           column: 419
     - pointer: "/validation_rules/3"
       rule_id: "validate_fates"
       identity_kind: "explicit"
-      unit_id: "normative_31796"
+      unit_id: "normative_46803"
       source_span:
         start:
-          offset: 33166
-          line: 305
+          offset: 48173
+          line: 489
           column: 1
         end:
-          offset: 33496
-          line: 305
+          offset: 48503
+          line: 489
           column: 331
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -843,27 +1148,27 @@ normative_context:
           column: 222
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19967"
+      unit_id: "normative_30176"
       source_span:
         start:
-          offset: 19967
-          line: 258
+          offset: 30176
+          line: 438
           column: 1
         end:
-          offset: 20007
-          line: 258
+          offset: 30216
+          line: 438
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31796"
+      unit_id: "normative_46803"
       source_span:
         start:
-          offset: 31796
-          line: 298
+          offset: 46803
+          line: 482
           column: 1
         end:
-          offset: 31818
-          line: 298
+          offset: 46825
+          line: 482
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -872,5 +1177,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0d60e7db5985bc5c7fbdba68a2560b283d6c2648ef2ca854dcaca9dec8ec86cd"
-  generated_content_sha256: "sha256:1759b43df18f0cb2394d3722841d1df44b43c485a7ef9c67a2237ef285620c1c"
+    sha256: "sha256:f68ae63567d7fb5caf2fc6151d94c32076c1222f3046907b0c6e68a0609f5b7f"
+  generated_content_sha256: "sha256:05a08db60ddf7c9a090c8f4978b83da20197c0bf73bf5bef064e46c197f22092"
