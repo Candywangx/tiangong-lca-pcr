@@ -45,7 +45,7 @@ system_boundary:
         - ea-landfill-aftercare
     - rule_id: diesel_exhaust_boundary
       applies_to: "Attributable on-site diesel combustion"
-      rule: "Account for exhaust to air from actual equipment serving the cohort during operation and observed closure and aftercare. Distinguish non-road mobile machinery and any actual stationary engine. Model fuel supply up to the point of use plus foreground exhaust, or use an operation dataset covering compatible supply and combustion for the same activity. Inspect the linked exchanges and document the equipment, period, pollutants and supply stages covered. For each share of the activity, assign fuel supply and each applicable pollutant exactly once. Add only evidenced uncovered exchanges. Keep independent haulage and waste-derived releases separate."
+      rule: "Account for exhaust to air from actual equipment serving the cohort during operation and observed closure and aftercare. Distinguish non-road mobile machinery and any actual stationary engine. Model fuel supply up to the point of use plus foreground exhaust, or use an operation dataset covering compatible supply and combustion for the same activity. Inspect the linked exchanges and document the equipment, period, pollutants and supply stages covered. For each share of the activity, assign fuel supply and each applicable pollutant exactly once. Check whether the linked operation includes the supply for attributable unburned losses and link that supply separately only if uncovered. Keep independent haulage and waste-derived releases separate."
       source_ids:
         - epa-mobile-ghg-2023
         - ipcc-mobile-combustion-2006
@@ -130,13 +130,13 @@ process_inventory:
                 - eu-pef-2021
             ranges: []
         - row_id: disposal_diesel
-          role: "Diesel used at the disposal site"
+          role: "Diesel supplied for disposal-site activity"
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Volume / L"
-          description: "Reconcile actual diesel consumed by equipment and duty to fuel issues, stock changes, returns, transfers and documented losses. Keep independent haulage fuel outside on-site totals. Retain the consumed quantity for attribution and emission calculations. Use this product input for the share modelled with a separate fuel supply link."
+          description: "Use this product input for the attributable diesel supply that requires a separate supply link. Include actual fuel burned and documented unburned storage and handling losses once for the covered cohort. Exclude unused returns and carryover from the cohort charge, and keep independent haulage fuel outside on-site totals. Record the fate of each loss separately. Base engine exhaust on actual combustion activity."
           amount:
-            expression: "Attributable litres of consumed diesel divided by completed service kg"
+            expression: "Attributable litres of diesel actually burned plus documented attributable unburned storage and handling losses in litres, limited to the uncovered fuel supply and divided by completed service kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -471,8 +471,8 @@ dataset_production:
       process_id: "permanent_disposal"
       flow_role: "Attributable diesel and exhaust to air"
       record_type: "Equipment, duty, fuel and exhaust records"
-      raw_fields: "Equipment ID, class and rating, model year or emission tier, aftertreatment, work and load, runtime, interval and phase, consumed fuel, grade, blend and carbon origin, applicable density, fuel heating value and sulfur, measured emissions or factor metadata, linked dataset version and scope"
-      collection_method: "Reconcile fuel and duty with work orders and cp_site_activity. Identify non-road mobile plant such as loaders and any actual stationary generators or pumps. Retain test results, times, exhaust volume or flow, reference conditions and reporting limits. Record factor source, edition, table or model, pollutant, equipment, fuel, geography, period, units, assumptions and uncertainty for each estimate. Reconcile engine and phase subtotals to attributable fuel. Record disjoint coverage by equipment, interval and pollutant for measurements, factors and linked datasets."
+      raw_fields: "Equipment ID, class and rating, model year or emission tier, aftertreatment, work and load, runtime, interval and phase, opening and closing fuel stock, receipts, issues, returns, transfers, measured fuel burned, documented unburned losses and fate, unreconciled differences, grade, blend and carbon origin, applicable density, fuel heating value and sulfur, measured emissions or factor metadata, linked dataset version and scope"
+      collection_method: "Reconcile fuel and duty with work orders and cp_site_activity. Identify non-road mobile plant such as loaders and any actual stationary generators or pumps. Retain test results, times, exhaust volume or flow, reference conditions and reporting limits. Record factor source, edition, table or model, pollutant, equipment, fuel, geography, period, units, assumptions and uncertainty for each estimate. Use the fuel balance to reconcile engine and phase fuel burned, supply, losses and unused stock. Record the quantity, cause, fate and phase of each documented loss. Preserve unresolved quantities separately. Record disjoint coverage by equipment, interval and pollutant for measurements, factors and linked datasets."
       unit: "L or kg fuel, TJ on a net calorific basis or kWh of engine work if applicable, kg per pollutant"
       frequency: "Each fuel issue or metered interval, run or work interval, representative test or factor change"
       temporal_coverage: "Attributable operation and separately observed closure and aftercare"
@@ -521,9 +521,21 @@ dataset_production:
       source_ids:
         - eu-pef-2021
         - ea-landfill-aftercare
+    - id: diesel_supply_balance
+      applies_to: "Diesel supply and engine combustion activity"
+      rule: "By grade and period, reconcile opening stock and incoming fuel against closing stock, unused returns and outward transfers, actual fuel burned and documented unburned losses. Reconcile issue records to use and inventory movements. Disclose unexplained differences separately as coverage gaps. Apply the cohort attribution to actual fuel burned and documented unburned storage and handling losses. Sum both for upstream supply, link only the supply uncovered by compatible datasets, and divide litres by D. Retain unburned losses and their fate separately from combustion activity."
+      inputs:
+        - cp_diesel_combustion
+        - cp_site_activity
+        - cp_fate
+        - completed_cohort_mass
+      output: "Attributable diesel supply in L per 1 kg reference flow, engine fuel burned by equipment and phase, loss fate and unresolved differences"
+      source_ids:
+        - epa-mobile-ghg-2023
+        - eu-pef-2021
     - id: diesel_emission_load
       applies_to: "Each applicable exhaust pollutant"
-      rule: "Prefer representative pollutant mass or integrate concentration with matching exhaust volume by mode. For mg/m³ and m³ on the same wet or dry and reference conditions, multiply and divide by 1,000,000 for kg. For uncovered activity, multiply consumed fuel or engine work by a matching species-specific factor and convert the result to kg. For factors in kg/TJ on a net calorific basis, multiply litres by documented density in kg/L and net calorific value in MJ/kg, then divide by 1,000,000 for TJ. Use engine work in kWh on a compatible duty basis, using runtime in h times rated power in kW times an evidenced load fraction where applicable. Apply the attributable share to each disjoint load and divide the summed kg by D."
+      rule: "Prefer representative pollutant mass or integrate concentration with matching exhaust volume by mode. For mg/m³ and m³ on the same wet or dry and reference conditions, multiply and divide by 1,000,000 for kg. For uncovered activity, multiply actual fuel burned or engine work by a matching species-specific factor and convert the result to kg. For factors in kg/TJ on a net calorific basis, multiply litres by documented density in kg/L and net calorific value in MJ/kg, then divide by 1,000,000 for TJ. Use engine work in kWh on a compatible duty basis, using runtime in h times rated power in kW times an evidenced load fraction where applicable. Apply the attributable share to each disjoint load and divide the summed kg by D."
       inputs:
         - cp_diesel_combustion
         - cp_site_activity
@@ -585,7 +597,7 @@ validation_rules:
       - eu-pef-2021
   - rule_id: validate_diesel_exhaust
     applies_to: "Positive diesel combustion and any claim of absence"
-    rule: "Reconcile fuel use and coverage by equipment, phase and pollutant. Verify applicable fossil and biogenic carbon dioxide, methane and nitrous oxide and screen other material exhaust. Check species, units, carbon origin, equipment match and absence of double counting across supply, linked operation and foreground. Demonstrate absence before marking a card inapplicable. Retain reporting limits for non-detects. Missing applicable exhaust makes coverage incomplete."
+    rule: "Reconcile upstream supply with the attributable fuel burned and documented unburned losses. Check loss fates, unused fuel and unresolved differences against the stock records. Check exhaust coverage by equipment, phase and pollutant using actual combustion activity. Verify applicable fossil and biogenic carbon dioxide, methane and nitrous oxide and screen other material exhaust. Check species, units, carbon origin, equipment match and absence of double counting across supply, linked operation and foreground. Demonstrate absence before marking a card inapplicable. Retain reporting limits for non-detects. Missing applicable exhaust makes coverage incomplete."
     source_ids:
       - epa-mobile-ghg-2023
       - ipcc-mobile-combustion-2006
@@ -644,7 +656,7 @@ data_sources:
     used_for: "Fuel and work-based off-road greenhouse gas methods, factor applicability and carbon origin separation"
   - id: "ipcc-stationary-combustion-2006"
     type: "official_guidance"
-    reference: "[IPCC, 2006 Guidelines, Volume 2, chapter 2, section 2.2 and Tables 2.2–2.5](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11)"
+    reference: "[IPCC, 2006 Guidelines, Volume 2, chapter 2, section 2.3 and Tables 2.2–2.5](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11)"
     used_for: "Net calorific activity basis and stationary fuel and source-class greenhouse gas methods"
   - id: "epa-mobile-ghg-2023"
     type: "official_guidance"
@@ -664,7 +676,7 @@ data_sources:
     used_for: "Recognize NOx reporting as NO₂ equivalents. This definition supplies no site emission factor or species split."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:93a6ddc3720593fad472de109282d0ce7c461e3eb2232a45e28856be5fad0060"
+  source_sha256: "sha256:d38ce12e83442f25b9fc748d22967423fd20e3003af6e5293cf34b99545f46fe"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6757"
@@ -675,10 +687,10 @@ normative_context:
           line: 59
           column: 1
         end:
-          offset: 11138
+          offset: 11237
           line: 80
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One previously characterized hazardous bound-asbestos construction waste grade arrives already closed with an identifiable disposal order and custody record. |\n| starting_condition_role | Include the operator's documented on-site custody for final disposal and attributable on-site acceptance, weighing and placement activity. First permanent placement establishes the service output. Separately commissioned upstream work is outside the boundary. |\n| product_classification_scope | Paid final disposal in an authorized hazardous-waste landfill unit for the accepted and permanently placed portion of one eligible waste grade. |\n| recursive_input_rule | Preserve the original portion identifier and linked split or correction records across holds, revised entries and internal moves. A repeated event creates no second service. Independent off-site transfer and disposal are separate datasets. |\n| upstream_dataset_requirement | Link compatible supply and attributable assets using evidenced quantities. Identify the existing waste origin and state the upstream attribution convention. Link attributable residual transport and receiving treatment once if inside the study boundary. |\n| disclosure | State site, unit, grade, authorization dates, custody and title, linked events and periods, quantity basis and exclusions, and observation coverage for controls, fates, closure, aftercare and releases. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `eligible_service_gate` | Completed service | Require the paid disposal order, accepted custody, pre-existing grade and closed condition records, and effective authorization for the actual grade, site and unit. The signed or authenticated first permanent placement establishes the service gate. Site control records describe observations for the model. | `unsd-cpc3-notes-2025`, `lancashire-disposal-contract-2026`, `ea-whitemoss-consolidation-2019`, `ea-landfill-waste-acceptance` |\n| `exception_fates` | Held, refused and diverted portions | Track pre-custody refusals separately. Reconcile accepted portions through placed, held, returned and transferred states on the same net mass basis. Record repeat activity once to its event. Assign evidenced repeated work for a later placed portion to that portion and disclose unrelated or unresolved work separately. | `ea-landfill-waste-acceptance`, `eu-pef-2021` |\n| `observed_horizon` | Placement, closure and aftercare | Include measured attributable foreground activity across the dated placement cohort. Inventory closure and aftercare by separate observed periods and include their verified attributable exchanges. Disclose incomplete observation, attribution and future burdens outside measured totals. | `ea-landfill-aftercare`, `eu-pef-2021` |\n| `residual_and_release` | Retention, residual transfers and releases | Separate recorded retention of placed waste, actual residual transfers to named receivers, internal movements and direct releases. Count linked residual transport or treatment burdens once. Require evidenced release identity, receiving compartment, period and attributable quantity for each elementary exchange. Retain the site measurement requirement for non-combustion releases. Use the diesel quantification rules for attributable exhaust. Authorization, non-detects and missing records provide no default factor or zero. | `ea-whitemoss-consolidation-2019`, `ea-landfill-aftercare` |\n| `diesel_exhaust_boundary` | Attributable on-site diesel combustion | Account for exhaust to air from actual equipment serving the cohort during operation and observed closure and aftercare. Distinguish non-road mobile machinery and any actual stationary engine. Model fuel supply up to the point of use plus foreground exhaust, or use an operation dataset covering compatible supply and combustion for the same activity. Inspect the linked exchanges and document the equipment, period, pollutants and supply stages covered. For each share of the activity, assign fuel supply and each applicable pollutant exactly once. Add only evidenced uncovered exchanges. Keep independent haulage and waste-derived releases separate. | `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`, `eu-pef-2021` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One previously characterized hazardous bound-asbestos construction waste grade arrives already closed with an identifiable disposal order and custody record. |\n| starting_condition_role | Include the operator's documented on-site custody for final disposal and attributable on-site acceptance, weighing and placement activity. First permanent placement establishes the service output. Separately commissioned upstream work is outside the boundary. |\n| product_classification_scope | Paid final disposal in an authorized hazardous-waste landfill unit for the accepted and permanently placed portion of one eligible waste grade. |\n| recursive_input_rule | Preserve the original portion identifier and linked split or correction records across holds, revised entries and internal moves. A repeated event creates no second service. Independent off-site transfer and disposal are separate datasets. |\n| upstream_dataset_requirement | Link compatible supply and attributable assets using evidenced quantities. Identify the existing waste origin and state the upstream attribution convention. Link attributable residual transport and receiving treatment once if inside the study boundary. |\n| disclosure | State site, unit, grade, authorization dates, custody and title, linked events and periods, quantity basis and exclusions, and observation coverage for controls, fates, closure, aftercare and releases. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `eligible_service_gate` | Completed service | Require the paid disposal order, accepted custody, pre-existing grade and closed condition records, and effective authorization for the actual grade, site and unit. The signed or authenticated first permanent placement establishes the service gate. Site control records describe observations for the model. | `unsd-cpc3-notes-2025`, `lancashire-disposal-contract-2026`, `ea-whitemoss-consolidation-2019`, `ea-landfill-waste-acceptance` |\n| `exception_fates` | Held, refused and diverted portions | Track pre-custody refusals separately. Reconcile accepted portions through placed, held, returned and transferred states on the same net mass basis. Record repeat activity once to its event. Assign evidenced repeated work for a later placed portion to that portion and disclose unrelated or unresolved work separately. | `ea-landfill-waste-acceptance`, `eu-pef-2021` |\n| `observed_horizon` | Placement, closure and aftercare | Include measured attributable foreground activity across the dated placement cohort. Inventory closure and aftercare by separate observed periods and include their verified attributable exchanges. Disclose incomplete observation, attribution and future burdens outside measured totals. | `ea-landfill-aftercare`, `eu-pef-2021` |\n| `residual_and_release` | Retention, residual transfers and releases | Separate recorded retention of placed waste, actual residual transfers to named receivers, internal movements and direct releases. Count linked residual transport or treatment burdens once. Require evidenced release identity, receiving compartment, period and attributable quantity for each elementary exchange. Retain the site measurement requirement for non-combustion releases. Use the diesel quantification rules for attributable exhaust. Authorization, non-detects and missing records provide no default factor or zero. | `ea-whitemoss-consolidation-2019`, `ea-landfill-aftercare` |\n| `diesel_exhaust_boundary` | Attributable on-site diesel combustion | Account for exhaust to air from actual equipment serving the cohort during operation and observed closure and aftercare. Distinguish non-road mobile machinery and any actual stationary engine. Model fuel supply up to the point of use plus foreground exhaust, or use an operation dataset covering compatible supply and combustion for the same activity. Inspect the linked exchanges and document the equipment, period, pollutants and supply stages covered. For each share of the activity, assign fuel supply and each applicable pollutant exactly once. Check whether the linked operation includes the supply for attributable unburned losses and link that supply separately only if uncovered. Keep independent haulage and waste-derived releases separate. | `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`, `eu-pef-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -715,15 +727,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24734"
+    - unit_id: "normative_25049"
       family: "allocation"
       span:
         start:
-          offset: 24734
+          offset: 25049
           line: 330
           column: 1
         end:
-          offset: 25839
+          offset: 26154
           line: 337
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_first` | Foreground activity and shared burdens | Assign quantities directly using portion, work order, unit and period evidence. Subdivide metered or independently logged activities first. A remaining shared amount requires a measured causal physical driver for the particular exchange, the matched total driver across all users and reconciliation to the recorded total. Report unresolved shares. | `eu-pef-2021`, `ea-landfill-aftercare` |\n| `no_inferred_credit` | Customer waste, retained material and attributed services | Use the charge as commercial evidence. Waste mass, gate prices, rated capacity and facility tonnage supply no automatic split. Placed material remains a retained waste stock. Report actual outward waste and any separately proved useful output distinctly. Review any useful output and its burden attribution before applying this PCR to that system. Assign no avoided disposal or substitution credit by default. | `unsd-cpc3-notes-2025`, `eu-pef-2021` |\n\n"
@@ -743,11 +755,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24734
+              offset: 25049
               line: 330
               column: 1
             end:
-              offset: 24774
+              offset: 25089
               line: 330
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -763,18 +775,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36146"
+    - unit_id: "normative_37672"
       family: "validation"
       span:
         start:
-          offset: 36146
-          line: 368
+          offset: 37672
+          line: 369
           column: 1
         end:
-          offset: 38207
-          line: 377
+          offset: 39933
+          line: 378
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service_gate` | Applicability | Reject if grade and authorized unit evidence conflict or if paid disposal, operator custody or permanent placement evidence is missing. Public awards and permits contextualize actual site records. | `unsd-cpc3-notes-2025`, `lancashire-disposal-contract-2026`, `ea-landfill-waste-acceptance` |\n| `validate_reference_mass` | Reference flow and denominator | Require one service product output of 1 kg on the declared net basis and a positive D. Reconstruct dated portion joins and reject duplicate counts, unverified tare or unresolved mass differences in counted portions. Check that unplaced, transferred and refused portions add no service mass. | `unsd-cpc3-notes-2025`, `ea-landfill-waste-acceptance` |\n| `validate_inventory_scope` | Allocation, residuals, releases and aftercare | Verify non-overlap among active operation, closure and aftercare records and reconcile shared attribution. Trace exports to actual receivers and separate them from direct measured releases. A material missing phase, fate or unattributed burden makes coverage incomplete. Confirm native atomic flow identity and unit before machine-linked use. | `ea-landfill-aftercare`, `ea-whitemoss-consolidation-2019`, `eu-pef-2021` |\n| `validate_diesel_exhaust` | Positive diesel combustion and any claim of absence | Reconcile fuel use and coverage by equipment, phase and pollutant. Verify applicable fossil and biogenic carbon dioxide, methane and nitrous oxide and screen other material exhaust. Check species, units, carbon origin, equipment match and absence of double counting across supply, linked operation and foreground. Demonstrate absence before marking a card inapplicable. Retain reporting limits for non-detects. Missing applicable exhaust makes coverage incomplete. | `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`, `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`, `eu-pef-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service_gate` | Applicability | Reject if grade and authorized unit evidence conflict or if paid disposal, operator custody or permanent placement evidence is missing. Public awards and permits contextualize actual site records. | `unsd-cpc3-notes-2025`, `lancashire-disposal-contract-2026`, `ea-landfill-waste-acceptance` |\n| `validate_reference_mass` | Reference flow and denominator | Require one service product output of 1 kg on the declared net basis and a positive D. Reconstruct dated portion joins and reject duplicate counts, unverified tare or unresolved mass differences in counted portions. Check that unplaced, transferred and refused portions add no service mass. | `unsd-cpc3-notes-2025`, `ea-landfill-waste-acceptance` |\n| `validate_inventory_scope` | Allocation, residuals, releases and aftercare | Verify non-overlap among active operation, closure and aftercare records and reconcile shared attribution. Trace exports to actual receivers and separate them from direct measured releases. A material missing phase, fate or unattributed burden makes coverage incomplete. Confirm native atomic flow identity and unit before machine-linked use. | `ea-landfill-aftercare`, `ea-whitemoss-consolidation-2019`, `eu-pef-2021` |\n| `validate_diesel_exhaust` | Positive diesel combustion and any claim of absence | Reconcile upstream supply with the attributable fuel burned and documented unburned losses. Check loss fates, unused fuel and unresolved differences against the stock records. Check exhaust coverage by equipment, phase and pollutant using actual combustion activity. Verify applicable fossil and biogenic carbon dioxide, methane and nitrous oxide and screen other material exhaust. Check species, units, carbon origin, equipment match and absence of double counting across supply, linked operation and foreground. Demonstrate absence before marking a card inapplicable. Retain reporting limits for non-detects. Missing applicable exhaust makes coverage incomplete. | `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`, `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`, `eu-pef-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -791,12 +803,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36146
-              line: 368
+              offset: 37672
+              line: 369
               column: 1
             end:
-              offset: 36168
-              line: 368
+              offset: 37694
+              line: 369
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -874,87 +886,87 @@ normative_context:
           line: 78
           column: 1
         end:
-          offset: 11136
+          offset: 11235
           line: 78
-          column: 830
+          column: 929
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_24734"
+      unit_id: "normative_25049"
       source_span:
         start:
-          offset: 24847
+          offset: 25162
           line: 334
           column: 1
         end:
-          offset: 25300
+          offset: 25615
           line: 334
           column: 454
     - pointer: "/allocation_rules/1"
       rule_id: "no_inferred_credit"
       identity_kind: "explicit"
-      unit_id: "normative_24734"
+      unit_id: "normative_25049"
       source_span:
         start:
-          offset: 25301
+          offset: 25616
           line: 335
           column: 1
         end:
-          offset: 25837
+          offset: 26152
           line: 335
           column: 537
     - pointer: "/validation_rules/0"
       rule_id: "validate_service_gate"
       identity_kind: "explicit"
-      unit_id: "normative_36146"
+      unit_id: "normative_37672"
       source_span:
         start:
-          offset: 36241
-          line: 372
+          offset: 37767
+          line: 373
           column: 1
         end:
-          offset: 36577
-          line: 372
+          offset: 38103
+          line: 373
           column: 337
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_36146"
+      unit_id: "normative_37672"
       source_span:
         start:
-          offset: 36578
-          line: 373
+          offset: 38104
+          line: 374
           column: 1
         end:
-          offset: 36990
-          line: 373
+          offset: 38516
+          line: 374
           column: 413
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_scope"
       identity_kind: "explicit"
-      unit_id: "normative_36146"
+      unit_id: "normative_37672"
       source_span:
         start:
-          offset: 36991
-          line: 374
+          offset: 38517
+          line: 375
           column: 1
         end:
-          offset: 37490
-          line: 374
+          offset: 39016
+          line: 375
           column: 500
     - pointer: "/validation_rules/3"
       rule_id: "validate_diesel_exhaust"
       identity_kind: "explicit"
-      unit_id: "normative_36146"
+      unit_id: "normative_37672"
       source_span:
         start:
-          offset: 37491
-          line: 375
+          offset: 39017
+          line: 376
           column: 1
         end:
-          offset: 38205
-          line: 375
-          column: 715
+          offset: 39931
+          line: 376
+          column: 915
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -982,27 +994,27 @@ normative_context:
           column: 219
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24734"
+      unit_id: "normative_25049"
       source_span:
         start:
-          offset: 24734
+          offset: 25049
           line: 330
           column: 1
         end:
-          offset: 24774
+          offset: 25089
           line: 330
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36146"
+      unit_id: "normative_37672"
       source_span:
         start:
-          offset: 36146
-          line: 368
+          offset: 37672
+          line: 369
           column: 1
         end:
-          offset: 36168
-          line: 368
+          offset: 37694
+          line: 369
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1011,5 +1023,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:93a6ddc3720593fad472de109282d0ce7c461e3eb2232a45e28856be5fad0060"
-  generated_content_sha256: "sha256:fd887f0ae106e4ba7a6758e02dfd3611ad16c266374350d37c169483b9da2f6e"
+    sha256: "sha256:d38ce12e83442f25b9fc748d22967423fd20e3003af6e5293cf34b99545f46fe"
+  generated_content_sha256: "sha256:b73f239c0fcf18330cca4f6c3f2d599caeaa83bc44c261c8522c971791bfbe52"
