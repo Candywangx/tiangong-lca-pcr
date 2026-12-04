@@ -224,7 +224,7 @@ CPC 3.0 第 476 页将该剩余纺织制造服务子类指向第 473 页第 88 �
 
 ###### 收集的亚麻纤维细屑（`captured_flax_fines`）
 
-抽风集尘或清理设备产生分类收集的亚麻细屑时，记录收集量、来源和核实的去向。通过独立测量或记录举证控制后的空气排放。
+抽风集尘或清理设备产生分类收集的亚麻细屑时，记录收集量、来源和核实的去向。通过 c_flax_air_release 的独立证据核算控制后的对外排放。
 
 - 选定流：收集的亚麻纤维细屑
 - 流属性/单位：质量 / kg
@@ -250,6 +250,23 @@ CPC 3.0 第 476 页将该剩余纺织制造服务子类指向第 473 页第 88 �
 - 证据类型：方法公式（`method_formula`）
 - 来源：jrc-ilcd-2010
 
+##### 基本流
+
+###### 亚麻气流成网工序排入室外空气的可过滤颗粒物（`flax_filterable_particulate_to_air`）
+
+实际开松、气流铺网、针刺或切边产生证实的对外排放时纳入。记录控制设施之后的实际排口或有证据的无组织源，以及报告粒级和室外环境介质。
+
+- 选定流：排入室外空气的可过滤颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：将匹配批组中归属的净对外质量除以同批正的首次验收布卷净质量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_flax_air_release`
+- 来源：`cormatex-airlay`；`hysek-flax-2016`；`hse-textile-dust`
+
 ## 7. 分配与共产品处理
 
 | rule_id | applies_to | rule | source_ids |
@@ -272,6 +289,7 @@ CPC 3.0 第 476 页将该剩余纺织制造服务子类指向第 473 页第 88 �
 | cp_equipment | flax_airlay | 设备及公用工程归属 | 设备、运行和计量日志 | 生产线和工段号、实际成网和固结设备、运行与待机区间、工单编号、计量范围与表号、按时段 kWh、按状态负荷、共用用户、上游供应及其他公用工程用量 | 按时间将工单事件与分表及供电读数对应，核实专用与共用设备覆盖范围 | kWh; kW; h; 其他交换的记录单位 | 每个可用计量时段和工单事件 | 同批组准备、生产、失败、返工及应归属的辅助设施活动 | 场址内开松、成网、针刺、抽风、切边、卷绕、测试与放行辅助设施 | 在无重叠计量范围内核对实测及分摊量，保留未解决差额 | 设备清单和运行记录、计量图和校准、时段对齐及供电对账 |
 | cp_disposition | flax_airlay | 试产、拒收与残余物去向 | 物料与处置台账 | 物料批号、卷号、试产或返工编号、废物流及组成、毛重皮重和净重、含水实测值、场内回用或外送去向、所有人、接收方、目的地、处理证据及测得的排放 | 分类称量切边、不合格布和收集细屑。用对应编号跟踪回投和再次加工。外送使用接收凭据或转移联单，现场排放采用独立实测或证据 | kg; kg/kg | 每次产生、退回、外送及期末 | 批组全量，含留存材料及取得的最终去向证据 | 生产线、收集设备及向各已知接收方的首次交接 | 分开核算内部回投、留存库存、客户退回及外部处理，最终外送只计一次 | 称重单、返工历史、目的地接收单及处理或排放证明 |
 | cp_consumables | flax_airlay | 放行前使用的卷芯和工装 | 领用、服役与回收登记 | 卷芯编号、材质、净质量及实际复用或移交、针具零件型号和材质、实测单件质量、安装报废日期、服务工单、废针质量和接收方 | 将领用及寿命记录与归属工单及发运或处置收据关联 | kg; item; h | 每次领用、更换、放行、处置及期末 | 覆盖为放行批组提供服务的共用工装涉及的全部工单 | 卷绕和针刺工位至已追踪的移交点 | 根据实际库存变动和使用情况归属消耗，单列卷芯皮重和废针输出 | 供应商识别、领用及回收记录、实际重量和接收凭据 |
+| cp_flax_air_release | flax_airlay | 实际气流成网颗粒物对外排放 | 设备和管路图、运行日志、采样和集尘台账 | 工序、批组和时段、对外排口或无组织源、循环风与捕集路径、运行和控制工况、粒级和分析方法、检出限、实测质量或相配浓度、参比气流和运行时间、捕集量与去向 | 对照现场管路和运行证据确认实际进入外部环境。按代表性工况配对质量或浓度、流量和时间，核对捕集、回流和共用支路。 | kg，保留浓度、排气流量及运行时长 | 各代表性运行及控制变化时段 | 匹配合格放行批组 | 所覆盖亚麻工序、捕集设施及实际对外排口或无组织源 | 每 1 kg 参考流 | 实际路径、现场测量、粒级及检出限、捕集和共享归属资料 |
 
 ### 计算规则
 
@@ -282,6 +300,7 @@ CPC 3.0 第 476 页将该剩余纺织制造服务子类指向第 473 页第 88 �
 | c_fibre | 纤维质量对账 | 实测湿基含水质量分数为 w 时，实测质量乘以 (1 − w) 得到干纤维质量。采用干基回潮率 r 时，实测质量除以 (1 + r)。在一致基准上，将本批组新增归属的短纤维投入加期初在制品，与合格织物、适用的未用或不合格品移交、收集残余和实测外部损耗及期末在制品对账。保留差额。内部回投留在台账，不进入净边界交换。 | cp_order; cp_release; cp_disposition | 批组物料对账与差额、不确定性 | |
 | c_power | grid_electricity | 合计专用分表 kWh，以及各相容时段的共用电网 kWh 乘以本工单参数占全体用户对应参数总和的比例。以时长衡量时采用各状态实测负荷与实际时长。可分配参数为零的待机时段采用有文档依据的归属方法，缺乏支持的用电保留待审。 | cp_order; cp_equipment | 归属的电网 kWh 及电量对账 | jrc-ilcd-2010 |
 | c_normalize | 所有清单行 | 批组匹配并核对证据后，按记录单位将各归属总量 A_i 除以以 kg 表示的 Q。保留 Q 和归一化前的 A_i。布卷实物移交以 Q 作分子，服务量固定为 1 kg。 | cp_order; cp_release; cp_equipment; cp_disposition; cp_consumables | 服务清单数量及可独立审计的物料移交 | jrc-ilcd-2010 |
+| c_flax_air_release | flax_filterable_particulate_to_air | 按已证实排入室外的源、粒级及时段使用实测净质量，或将同参比温压和干湿基准的代表性浓度（mg/m³）乘排气流量（m³/h）、运行小时和 0.000001 得 kg。估算须匹配实际工序、控制状态、粒级及外排路径。仅汇总不重叠的有组织和无组织负荷。循环风、收集后回用及废弃细屑单列，避免把嵌套粒级重复相加。不以室内粉尘或干纤维平衡差推定外排。区分未测、未检出及确认无排放，按 c_normalize 用同批正的 Q 归一化。 | cp_flax_air_release; cp_equipment; cp_disposition; c_release_mass | 按实际路径及粒级归属的对外释放 kg | cormatex-airlay; hysek-flax-2016; hse-textile-dust |
 
 ### 数据质量要求
 
@@ -324,6 +343,7 @@ CPC 3.0 第 476 页将该剩余纺织制造服务子类指向第 473 页第 88 �
 | green-fox-toll | handbook | [Green Fox Manufacturing 常见问题，委托加工](https://mfg.greenfoxcompanies.com/faqs) | 制造商说明客户提供纤维，并保留投入和产出的所有权。 |
 | green-fox-airlay | handbook | [Green Fox Manufacturing 气流成网生产与能力](https://mfg.greenfoxcompanies.com/airlaid-manufacturing) | 制造商说明 Cormatex 气流成网设备可加工亚麻纤维，以及单独提供委托加工。 |
 | cormatex-airlay | handbook | [Cormatex Lap Formair H 气流成网设备](https://cormatex.it/en/machinery/lap-formair-h/)及[气流成网与固结设备](https://cormatex.it/en/lines/airlay-line-needle-punching-and-thermobonding/) | 设备制造商证明干法气流成网及后续针刺固结路线。实际设备和收集范围由场址核实。 |
+| hse-textile-dust | official_guidance | [英国健康与安全执行局，纺织过程粉尘及控制措施](https://www.hse.gov.uk/textiles/dust.htm) | 用于核查局部抽风和实际收集，职业暴露资料不予换算成环境排放。 |
 | hysek-flax-2016 | literature | [Hýsek、Wimmer 与 Böhm，亚麻和大麻纤维非织造工艺研究，2016 年](https://bioresources.cnr.ncsu.edu/resources/optimal-processing-of-flax-and-hemp-fibre-nonwovens/) | 预处理亚麻纤维气流成网和针刺的实验依据。工艺设置和性能数值须以现场证据为准。 |
 | shadhin-flax-roll-2021 | literature | [Md. Shadhin，亚麻、香蒲和大麻纤维复合材料的比较研究，马尼托巴大学，2021 年](https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/3b2ca836-d53e-434b-b77b-e4e84c1d15fe/content)，第 3.2.1 节第 30 页 | 亚麻纤维经气流成网、针刺及卷绕后制成非织造布卷的中试证据。 |
 | iso-9092 | standard | [ISO 9092:2026，非织造布术语](https://www.iso.org/standard/90537.html)，第 3 章 | 非织造纺织品定义及造纸和其他材料的区分。 |
