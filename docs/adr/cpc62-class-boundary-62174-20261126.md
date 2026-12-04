@@ -51,7 +51,7 @@ projection: Ran normal sync twice and actual finite check with53performed/0skipp
 
 governance: Retained original ID/path, candidate/authored_methodology and zh-CN aligned without lifecycle promotion, Git write, new worktree/PCR or shared edits. Personally read existing narrower mapping and historical adult RTL10400 ADR: narrower remains appropriate for this reusable physical class, but the brand-bound historical scope and old hashes require main serial append/rebinding and generated derivative/readback integration. No second substantive reviewer or author return was used; repository-wide validate is main-owned after all93.
 
-Canonical English SHA256: `f12f0be6df2657fefcfe64b1d469d12439dd5b61738cdf1721cd9e4f366a3f98`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `f12f0be6df2657fefcfe64b1d469d12439dd5b61738cdf1721cd9e4f366a3f98`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

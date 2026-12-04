@@ -51,7 +51,7 @@ projection: 本人从全部原始表格行双向核对BOTH实际parser，含空�
 
 governance: 保留原ID/路径和candidate/authored_methodology、中文aligned、partial_incremental_core；局部实审和atomic/localized标记不构成科学/发布/实际现场批准。本人只改四原文件与自己的报告证据，未写mapping/ADR/index/catalog/Git或全库validate。历史ADR仍写单350DD及旧hash，主协调需串行追加当前真实类别/最终源绑定并保留原接受人/时刻，再做共享衍生物与最终公共整合回读。
 
-Canonical English SHA256: `db3638d9515e70019fc909bc9965da49cc9ddc145c81d4d3e9bde0fa2470734c`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `db3638d9515e70019fc909bc9965da49cc9ddc145c81d4d3e9bde0fa2470734c`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

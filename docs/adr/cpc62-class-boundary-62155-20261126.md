@@ -51,7 +51,7 @@ projection: 本人对两语全部支持字段及空行后源表行双向枚举�
 
 governance: 保留原PCR ID目录、candidate/authored_methodology与zh-CN aligned；当前实际绑定覆盖仍七卡一绑六未绑，不作科学发表或外部翻译批准。本人读现行ADR及mapping：narrower方向仍正确，但历史ADR固定XPRT5LB排他边界及旧hash需主agent串行追加当前类及四源hash，派生catalog/index同由主agent整合；本人未写共享文件Git或全库validate。
 
-Canonical English SHA256: `e2cb9d0c703dc8d51d8a85e62564e43fad4d931d2c179718d5589ceb0b6aad0c`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `e2cb9d0c703dc8d51d8a85e62564e43fad4d931d2c179718d5589ceb0b6aad0c`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

@@ -51,7 +51,7 @@ projection: 本人独立扫描两种源文件全部表行，空行不重置所�
 
 governance: 仅原PCR四文件、本人62129证据及正常per-PCR事务/允许材料登记变更，无Git/新ID/共享mapping、ADR、索引或catalog修改，无生命周期提升。保留candidate/authored_methodology及zh aligned。本人读原ADR，仍存Different SKU排除和历史1绑定统计，交主agent串行更新当前类别、22/2/20身份及准确final hash/source派生绑定；旧接受决策保留历史。当前仅接受可执行候选类别方法，实际20身份/现场量/完整包和科学发布仍不成立；全库validate由主agent最终统一跑。
 
-Canonical English SHA256: `db667a78d74638b6b9b77c99c5f2accba6fd1e5fd1726414e281abd031ebbf05`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `db667a78d74638b6b9b77c99c5f2accba6fd1e5fd1726414e281abd031ebbf05`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

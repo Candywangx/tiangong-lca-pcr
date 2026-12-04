@@ -51,7 +51,7 @@ projection: 本人运行正常同步两次最终四文件稳定，有限计量33
 
 governance: 原ID/path、candidate/authored_methodology和zh-CN aligned保留；原作者稿、报告及全部四个冻结hash保留不覆盖。只在本PCR四文件授权范围和本人证据内修复，正常事务/共享材料不可变登记；无Git写、其他PCR、mapping/ADR/index/catalog或全库validate。当前narrower关系可保留，但旧ADR字面NDC唯一门槛及旧hash需要主线程串行追加绑定；该候选接受不是科学、外部翻译、发布或实例数量批准。
 
-Canonical English SHA256: `a756e0d6302ab1934823e2a19502dfb476845b474c38dc8dfa91d826631876ef`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `a756e0d6302ab1934823e2a19502dfb476845b474c38dc8dfa91d826631876ef`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

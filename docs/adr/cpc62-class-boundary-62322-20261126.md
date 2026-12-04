@@ -51,7 +51,7 @@ projection: Bidirectional audit enumerates all authored table data rows, includi
 
 governance: Original PCRID/path retained; candidate/authored_methodology and zh-CN aligned remain. Existing narrower mapping/ADR contains old specimen narrative and must be updated serially by main with exact final hashes, retaining acceptance history. Only own canonical4 plus ignored review/material records changed; no shared mapping/index/catalog/package/module/lifecycle changes or whole-library validate by reviewer. Candidate acceptance is methodological class repair with executable actual dataset conditions, not field/scientific/publication approval.
 
-Historical reviewed English SHA-256: `23016f98f17999b428e4b3bf559b651cb06e632fb01c5e2fea70269e9ec6e239`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Historical reviewed English SHA-256: `23016f98f17999b428e4b3bf559b651cb06e632fb01c5e2fea70269e9ec6e239`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

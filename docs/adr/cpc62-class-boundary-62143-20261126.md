@@ -51,7 +51,7 @@ projection: 纠正作者“全部引用存在”的过宽结论：冻结原文�
 
 governance: 保留原ID路径、candidate/authored_methodology、zh-CN aligned及CPC62143 narrower关系，无Git/共享映射ADR索引目录修改，无生命周期或发布提升。独立读原ADR，原TERTIAL单款边界与历史hash仅保留历史，当前真实类别和本次七协议/克小时/终端修复须主agent串行补记并刷新派生源绑定。本次接受候选可执行类别方法，不表示科学出版、实测数据、完整身份、外部翻译或新mapping批准。
 
-Canonical English SHA256: `08dd908f05de671ba632170da52bee7e3862f31303e7b1bad2d128d6e941db6b`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `08dd908f05de671ba632170da52bee7e3862f31303e7b1bad2d128d6e941db6b`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

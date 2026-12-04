@@ -51,7 +51,7 @@ projection: Verified every authored table row and every card bidirectionally aga
 
 governance: Original PCR id/path, candidate/authored_methodology and zh-CN aligned remain. No mapping/ADR/catalog/index/module/package/lifecycle changes by reviewer. Main must serially record narrower reusable class and final hashes, preserving prior decisions; scientific/field/current legal/provider/flow completion and final whole-library validation remain separately required.
 
-Historical reviewed English SHA-256: `e119edd03e42e7ad0f7a1b7f7d458e1298b545acac93f6ce5eb37c8a1ac4ad72`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Historical reviewed English SHA-256: `e119edd03e42e7ad0f7a1b7f7d458e1298b545acac93f6ce5eb37c8a1ac4ad72`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

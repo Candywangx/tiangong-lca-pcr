@@ -51,7 +51,7 @@ projection: Executed own final-source bidirectional audit: every authored data r
 
 governance: Original PCRID/path, candidate/authored_methodology and zh aligned remain. I changed only own four canonical files through bilingual source edits and normal sync plus own review evidence/material registrations. Author frozen report/source and old-workspace recovery records are preserved. Existing narrower mapping needs main-owned ADR class narrative/source hash and serial derived-artifact integration; no shared file/Git/worktree writes, lifecycle promotion or scientific/publication approval.
 
-Canonical English SHA256: `bb02ca3ff98b28c1decb9dddff3fca5cecbf75073b9c6d45aed28ceee1563df5`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `bb02ca3ff98b28c1decb9dddff3fca5cecbf75073b9c6d45aed28ceee1563df5`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

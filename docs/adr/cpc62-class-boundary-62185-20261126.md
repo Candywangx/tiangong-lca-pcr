@@ -51,7 +51,7 @@ projection: 本人正常2sync四文件稳定，finite完整38performed/0skipped�
 
 governance: 保留原ID/path、candidate/authored_methodology与zh-CN aligned；本次无须改作者冻结四文件，保留完整作者稿/报告哈希。本人独立一次实审仅接受可复用候选方法；实例6身份/现场来源和完整服务仍待执行补全，方法未留自由选择。既有ADR仍literal TL-SG105及旧hash，必须由主agent串行记录当前类别和最终来源，未改共享mapping/ADR/index/catalog、Git或全库validate。
 
-Canonical English SHA256: `64242c27f6a9eb1621266657f249d1810fd8424d4e8b3217daff8889ab6dcdbf`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `64242c27f6a9eb1621266657f249d1810fd8424d4e8b3217daff8889ab6dcdbf`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

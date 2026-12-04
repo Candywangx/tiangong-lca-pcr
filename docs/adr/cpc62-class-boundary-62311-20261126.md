@@ -51,7 +51,7 @@ projection: Own bidirectional full-source table/card proof enumerates every auth
 
 governance: Original PCR IDs/directories, candidate/authored_methodology and Chinese aligned status retained. This is exactly one substantive independent review per PCR with own direct repairs. Historical ADR/mapping specimen wording requires root serial integration and derivative refresh; reviewer changes only own canonical four/evidence and normal per-PCR transactions. Scientific/field/native-source/identity/external-translation/release approval remains pending; no lifecycle/Git/shared mapping/index/catalog/whole-library validate writes.
 
-Historical reviewed English SHA-256: `8b4d8b13a493e8a0ed80774bf173d770ee99e833610d0ff39969b694c4127fdd`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Historical reviewed English SHA-256: `8b4d8b13a493e8a0ed80774bf173d770ee99e833610d0ff39969b694c4127fdd`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

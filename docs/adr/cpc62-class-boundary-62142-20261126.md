@@ -51,7 +51,7 @@ projection: Normal two syncs are byte-stable; finite check is complete with zero
 
 governance: Original ID/path, candidate/authored_methodology and zh-CN aligned are retained without lifecycle promotion, Git/worktree/shared writes or whole-library validation. The historical ADR literally excludes other radio models and binds old specimen hashes; main must serially record this reviewed reusable class and final hashes, preserving prior decision/time, then rebuild shared catalog/coverage and perform final readback/validate. This acceptance is a candidate repair, not mapping/publication/scientific/external-translation approval.
 
-Canonical English SHA256: `2f85c4efce795c8c026b46478c12d5097984fb57bbe8d05c028eb25f28a822d6`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `2f85c4efce795c8c026b46478c12d5097984fb57bbe8d05c028eb25f28a822d6`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

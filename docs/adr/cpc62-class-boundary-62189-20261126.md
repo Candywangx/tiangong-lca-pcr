@@ -51,7 +51,7 @@ projection: 本人运行正常双sync且第二次4文件稳定；实际pcr:check
 
 governance: 本人核对原ID/路径、candidate/authored_methodology、zh aligned与partial_incremental_core和6未绑定均真实；补本人独立类别八项审查标记，未提升科学/发布/翻译状态。移除与本干式排除试验路线无关的遗留laboratory/assay采集要求，改为实际批次BOM与校准计量。作者报告与冻结原四文件保留；共享mapping/ADR/index/catalog仅由主agent按本类别及最终hash串行整合，主agent不承担额外全文实审。
 
-Canonical English SHA256: `18422ae3a4db573f04565c9ed891bd4319f7e7b67ae9581b14976ca31ff284af`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `18422ae3a4db573f04565c9ed891bd4319f7e7b67ae9581b14976ca31ff284af`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

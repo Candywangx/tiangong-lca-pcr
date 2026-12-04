@@ -51,7 +51,7 @@ projection: 调用真实parsePcrMarkdownToStructured逐一检查两语各521项�
 
 governance: 原ID路径、CPC62131及narrower、candidate/authored_methodology和zh-CN aligned均保留；仅将本PCR类别修复元数据从待复核改为本人已作候选类别复核并明确现场/科学发布条件仍待满足。旧ADR的SKU措辞需要主代理串行补充本轮类别及精确哈希，共享mapping/index/catalog及最终全库validate未由我改写或执行。
 
-Canonical English SHA256: `ecd5ef30b541ec4fa7a0619fa22675719623f4f5b9ee8bfd32dc8123a767406b`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `ecd5ef30b541ec4fa7a0619fa22675719623f4f5b9ee8bfd32dc8123a767406b`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

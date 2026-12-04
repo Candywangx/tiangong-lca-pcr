@@ -51,7 +51,7 @@ projection: The one substantive review is retained; targeted intake exposed that
 
 governance: Preserved original PCR ID/path, candidate/authored_methodology, aligned Chinese and atomic/localized markers after checking actual objects/names. No mapping/ADR/index/catalog or lifecycle writes performed. Existing shared ADR must be updated serially from the prior article gate to this reviewed physical class with evidence limits; keep narrower relation and generate derived read models only through main integration. Candidate acceptance is not safety conformity, independent scientific publication approval, translation promotion, database binding or completed full retail data.
 
-Canonical English SHA256: `577b9937fa851544c379ab346e1908f88429e86aa302a48acdf59369a4d86e4a`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `577b9937fa851544c379ab346e1908f88429e86aa302a48acdf59369a4d86e4a`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

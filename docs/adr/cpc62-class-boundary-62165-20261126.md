@@ -51,7 +51,7 @@ projection: 本人从全部源表物理行枚举，包含空行后数据行，�
 
 governance: 本人只直接修改原PCR四文件并以正常事务sync生成structured，保留作者report/hash及冻结原稿。原ID、candidate/authored_methodology、中文aligned及五身份待完成均不晋级。读当前历史ADR发现仍为BAHCO固定型号及旧hash，须主agent按本真实子类/非绝缘证据限制和最终hash串行更新关联mapping/ADR/index/catalog；narrower仍适当，本复核不作科学/发布/新映射批准。
 
-Canonical English SHA256: `41dfcacba2f3fb284ea8b5c857afc4120087f0d23cab14c6c42efdbc355a2a4c`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `41dfcacba2f3fb284ea8b5c857afc4120087f0d23cab14c6c42efdbc355a2a4c`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

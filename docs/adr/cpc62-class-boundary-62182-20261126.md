@@ -51,7 +51,7 @@ projection: 本人在最终源码上执行正常两次sync且四文件字节稳�
 
 governance: 本人核对manifest原ID路径、candidate/authored_methodology、zh-CN aligned和1绑定6未绑定事实一致，无状态提升。官方UN62182原文列493/495/496/499但排除49921，49930为非机械驱动车辆，当前类仅narrower。现有ADR还保留固定GOR4PS与旧hash，主agent须串行追加类别修复绑定并正常重建catalog/index/coverage和公共回读；本人未改共享文件，也不声称主agent另有全文实审或已获发布批准。
 
-Canonical English SHA256: `ae82fa9615eacc6c34669f85b0793c1eb79ba210a2aef88d13d7eb1ba1359146`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `ae82fa9615eacc6c34669f85b0793c1eb79ba210a2aef88d13d7eb1ba1359146`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

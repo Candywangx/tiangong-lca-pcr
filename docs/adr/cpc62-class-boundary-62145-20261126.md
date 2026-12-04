@@ -51,7 +51,7 @@ projection: 本人独立枚举两语每个源表行，跨空白继续扫描：�
 
 governance: 原ID/目录、candidate/authored_methodology/zh-CN aligned和有效AC绑定保留；manifest实际未解决8卡条件与新数量重入义务一致。亲读原narrower ADR仍有历史单SKU/哈希描述，需主agent串行记录新类别及精确最终源绑定并更新共享派生物；本人未写mapping/ADR/index/catalog、未作生命周期/科学/发布批准或全库validate。
 
-Canonical English SHA256: `44243fbfa24ec96a2633a519ff89c36ba478c7b056c0357329b0a639ba71da54`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `44243fbfa24ec96a2633a519ff89c36ba478c7b056c0357329b0a639ba71da54`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

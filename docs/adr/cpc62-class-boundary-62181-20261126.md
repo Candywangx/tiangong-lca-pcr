@@ -51,7 +51,7 @@ projection: 本人使用真实parsePcrMarkdownToStructured双语解析并双向�
 
 governance: 本人保持原ID/路径、candidate/authored_methodology和zh-CN aligned；manifest更新当前独立候选审查事实但不提升科学/译审/发布状态。作者报告及冻结四文件原字节和hash保持，唯一一轮本人独立完整审查及必要修复验证，无作者返工/下派/新ID/worktree/Git或共享mapping/ADR/index/catalog改动。原ADR的SKU边界须主agent据本类别及最终hash串行更新，narrower不代表整个62181。
 
-Canonical English SHA256: `50cbea756d978c8412b6530063460a27549ecb8f36b9c4e68228bbdce16fb701`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `50cbea756d978c8412b6530063460a27549ecb8f36b9c4e68228bbdce16fb701`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

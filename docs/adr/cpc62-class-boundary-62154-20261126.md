@@ -51,7 +51,7 @@ projection: 最终两次正常sync四文件稳定；真实finite完成58项且�
 
 governance: 原ID/目录、candidate/authored_methodology及zh-CN aligned保留；此为一次独立候选方法复核，不作科学发布或外部翻译批准。作者原报告与四份冻结字节保存；历史403、未知HTTP状态、原观测时间和本人探针失败均诚实保留。没有改mapping/ADR/index/catalog/模块或Git，没有运行全库validate；主agent仍须串行更新旧品牌ADR和共享派生物并最终全库验证。
 
-Canonical English SHA256: `92c5115720676dfa575cc61e2fc38cf807064e70645a3719277fb141e8057d88`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `92c5115720676dfa575cc61e2fc38cf807064e70645a3719277fb141e8057d88`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

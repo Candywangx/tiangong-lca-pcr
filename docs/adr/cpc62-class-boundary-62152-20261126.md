@@ -51,7 +51,7 @@ projection: 正常两次sync后四文件hash稳定；本人执行BOTH解析与�
 
 governance: 核manifest原ID/path、CPC62152 narrower、candidate/authored_methodology和zh aligned、atomic/localized marker及1绑定/5逐行未绑定仍匹配。本人未改manifest或共享文件，不批准方法发布。亲读现ADR，其历史限定Nikon8×42及旧哈希不足以描述现真实类别；通知主agent保留旧决策并串行补记新类别/本次精确源hash、刷新catalog/index/coverage绑定。全库validate由主agent在93目标最终完整源上执行，本PCR局部完整通过不冒称全库通过。
 
-Canonical English SHA256: `763a1592211a081882ea0d4d7c2e5cd606777737433432c6b31e84102b1be1cf`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `763a1592211a081882ea0d4d7c2e5cd606777737433432c6b31e84102b1be1cf`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

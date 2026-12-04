@@ -51,7 +51,7 @@ projection: 本人实跑2sync四文件稳定及finite完整53项0skip；独立�
 
 governance: 原ID/路径、candidate/authored_methodology、zh-CN aligned保持，1绑定9未绑和逐实例补全条件准确。manifest仅去掉无关实验室活动词，不增科学/翻译/发布批准。共享ADR仍需main按最终类别与hash串行替换旧品牌门并刷新映射衍生物；本人未写共享mapping/ADR/index/catalog、Git或全库validate。
 
-Canonical English SHA256: `1252f71e46f7614a1f00fecf4ea65cd6309cccbb199255d7ca86aaaa7259a5b5`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `1252f71e46f7614a1f00fecf4ea65cd6309cccbb199255d7ca86aaaa7259a5b5`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

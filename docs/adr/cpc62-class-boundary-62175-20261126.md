@@ -51,7 +51,7 @@ projection: 本人对双语所有原始表格逐行跨空行独立枚举后，�
 
 governance: 本人仅修该PCR四文件及本reviewers/62175证据，保留作者报告和冻结四文件；无新ID/worktree、Git、共享mapping/ADR/index/catalog改写或全库validate。原candidate/authored_methodology及zh-CN aligned保持，atomic/localized依据逐卡实读而不构成科学/发布/独立翻译批准。现类别为UN62175下真实更窄盥洗皂子类；历史ADR固定OBBA05边界/参考和源hash须由主任务按本最终报告机械串行绑定，完整全库验证由主任务所有。
 
-Canonical English SHA256: `1fbc4a7f39af25c7f7af00e7bef7ef88eae47fe98c2057085e90c94ce1ec325a`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `1fbc4a7f39af25c7f7af00e7bef7ef88eae47fe98c2057085e90c94ce1ec325a`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

@@ -51,7 +51,7 @@ projection: 本次定点修复后重新执行官方BOTH parser的全部源行/�
 
 governance: 四原文件内直接修复且正常双sync，candidate/authored_methodology及zh aligned未提升；原ID、唯一AC、六卡和narrower保留。现ADR仍含历史HD9350固定边界与旧hash，须主串行补当前类别/源绑定，mapping/catalog/index由主处理。本报告是独立候选审查，不冒称主全文审、科学发布或外部翻译批准；全库validate由主最终运行。
 
-Canonical English SHA256: `e965697752cf29db5bf86d9c189cfa555ab539cd789a5a41774fcbe905489ad1`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `e965697752cf29db5bf86d9c189cfa555ab539cd789a5a41774fcbe905489ad1`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

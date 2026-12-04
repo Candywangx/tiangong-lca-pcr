@@ -51,7 +51,7 @@ projection: I independently ran the inspected full-source comparator after my re
 
 governance: Original ID/path, candidate/authored_methodology, zh-CN aligned, pending scientific review and7rows/1bound/6unbound remain honest. I read historical ADR and current accepted narrower edge; original single-model ADR/current shared source bindings need main serial update to the new class and final hashes while preserving historical acceptance. I changed only assigned canonical Markdown/generated projection and my reviewer directory, with no lifecycle/Git/worktree/shared mapping/ADR/index/catalog/full-library validation; final integration remains main-owned.
 
-Canonical English SHA256: `8975a96631a64078ae17e82ff21e843df7c0768079c949f85dfdc0d504c7f6db`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `8975a96631a64078ae17e82ff21e843df7c0768079c949f85dfdc0d504c7f6db`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

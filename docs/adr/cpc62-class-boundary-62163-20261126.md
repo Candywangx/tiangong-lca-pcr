@@ -51,7 +51,7 @@ projection: 本人以源驱动枚举双语每个表数据行，空行不终止�
 
 governance: 本人仅原PCR四文件及本reviewer证据/正常事务，保原ID/path、candidate/authored_methodology、zh-CN aligned；不作科学、外部翻译或发布批准。亲读原ADR仍含MD10642和double-roll旧限制，需要main串行改为本实际类别并重绑最终hash及共享coverage/catalog；本轮未动共享文件或全库validate，main只机械验收及串行整合，无虚称main全文实审。
 
-Canonical English SHA256: `5c400f9f714918381bf3fa55778431b91d6ecdf7e02ba9dfdff17bfb30ce1952`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `5c400f9f714918381bf3fa55778431b91d6ecdf7e02ba9dfdff17bfb30ce1952`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

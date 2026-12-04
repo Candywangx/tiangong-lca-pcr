@@ -51,7 +51,7 @@ projection: Personally verified BOTH full source tables including potential rows
 
 governance: Original ID/path, candidate/authored_methodology and zh-CN aligned remain; there is no scientific/publication/external-translation promotion. Actual source/lot/BOM/channel/assay/module/identity completion remains required and manifest now associates fixed carrier-bag source-history method. Author report/frozen bytes and interim verification are preserved. Main must serially update the historical specimen-only ADR/current source association and regenerate shared derivatives normally; I made no mapping/ADR/index/catalog/module/package/Git/worktree or whole-library validation changes.
 
-Canonical English SHA256: `f174d37651d311c802eb85e04a295142ca3f38bab4a1458e370a19cd406372df`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `f174d37651d311c802eb85e04a295142ca3f38bab4a1458e370a19cd406372df`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

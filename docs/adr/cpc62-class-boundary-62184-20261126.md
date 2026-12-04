@@ -51,7 +51,7 @@ projection: 本人实际调用BOTH parser并从全部源表行反向逐格核验
 
 governance: 原ID/path及candidate/authored_methodology、ZH aligned均保留，无科学/外部翻译/发布晋级。本人保留作者报告及冻结四文件；manifest历史观察文案和本轮独立候选审查状态已更新。原ADR仍描述特定Mac配置，需主流程将最终类别与四哈希串行关联；本复核未写mapping/ADR/index/catalog或全库validate。
 
-Canonical English SHA256: `180a1a74ce001a086edd49251afa9d1297a33ac9b44b978fa58459ad9493b17a`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `180a1a74ce001a086edd49251afa9d1297a33ac9b44b978fa58459ad9493b17a`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

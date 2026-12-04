@@ -51,7 +51,7 @@ projection: Both actual Markdown sources are checked bidirectionally table-by-ta
 
 governance: Original canonical ID/path and candidate/authored_methodology lifecycle with zh-CN aligned remain. narrower classification scope is supported by personally read UN originals; shared mapping/ADR/catalog/index integration and final whole-library validation belong to main. No publication, scientific qualification, legal receiving route, site/native provider acquisition or final flow binding is approved by this candidate review.
 
-Historical reviewed English SHA-256: `dfe9d1196218469b2c292f504d15b114df84f8ff3bc2c573aca6b4999515b008`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Historical reviewed English SHA-256: `dfe9d1196218469b2c292f504d15b114df84f8ff3bc2c573aca6b4999515b008`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 

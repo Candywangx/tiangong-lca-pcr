@@ -51,7 +51,7 @@ projection: I enumerated all77 source table rows per language independently of p
 
 governance: I retained original PCR ID/path, candidate/authored_methodology and zh-CN aligned, no lifecycle or version promotion and no shared mutation. Updated manifest records reinstatement and continuing travel limits. Existing narrower CPC62146 relation is appropriate only for this genuine basketware retail subset; shared ADR old specimen gate/current hashes and mapping/index/catalog freshness still require main serial integration. I did not claim main read the semantic source and did not run whole-library validate under this explicitly scoped reviewer contract.
 
-Canonical English SHA256: `89429f76a2827833c673f691d305779294ae80c63bd979cc6351858c57fd4504`. Underlying author/reviewer and source evidence is not included in this branch; current delivered file hashes are listed in the CPC 62 inventory. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
+Canonical English SHA256: `89429f76a2827833c673f691d305779294ae80c63bd979cc6351858c57fd4504`. Underlying author/reviewer and source evidence is not included in this branch. Brand/model names are examples or actual traceability fields, not class membership. Unknown field quantities and unbound identities retain executable per-instance completion conditions.
 
 Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptance and checks are not scientific, external translation, actual site/quantity qualification or publication approval.
 
