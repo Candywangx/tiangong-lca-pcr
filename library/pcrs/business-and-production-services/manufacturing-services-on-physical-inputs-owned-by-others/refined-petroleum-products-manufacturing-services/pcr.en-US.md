@@ -137,7 +137,7 @@ Record actual delivered steam energy on the metered return boundary. Reconcile a
 
 ###### Imported natural gas (`imported_natural_gas`)
 
-Use measured supply and matched lower heating value for attributable combustion. Record actual releases by species separately.
+Use measured net attributable natural gas supply on a matched lower heating value basis, including evidenced in-gate nonburn losses after returns, retransfers and unconsumed stock. Reconcile actual combustion independently.
 
 - Selected flow: Imported natural gas
 - Flow property / unit: Energy / MJ
@@ -151,7 +151,7 @@ Use measured supply and matched lower heating value for attributable combustion.
 
 ###### Imported refinery fuel gas (`imported_refinery_fuel_gas`)
 
-Record metered input from outside the gate on a matched lower heating value basis. Keep in-gate production and use internal.
+Use net attributable refinery fuel gas supplied across the gate on a matched lower heating value basis, including evidenced in-gate nonburn losses after returns, retransfers and unconsumed stock. Trace gas generated, recovered and used onsite to the original stream.
 
 - Selected flow: Imported refinery fuel gas
 - Flow property / unit: Energy / MJ
@@ -369,7 +369,7 @@ Use monitored mass or independently verified site carbon accounting. Reconcile o
 
 ###### Fossil methane to air (`emitted_fossil_ch4_air`)
 
-Use methane-specific monitoring or a documented site estimate for attributable sources. Keep actual methane releases separate from gas transferred or flared.
+Use methane-specific monitoring or a matched site estimate. Separate actual combustion slip from unlit discharge or leakage and reconcile coverage. Track recovered and transferred gas and the flare inlet separately.
 
 - Selected flow: Fossil methane to air
 - Flow property / unit: Mass / kg
@@ -380,6 +380,34 @@ Use methane-specific monitoring or a documented site estimate for attributable s
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: jrc-ref-bref-2015
+
+###### Nitrous oxide from combustion to air (`emitted_combustion_nitrous_oxide_air`)
+
+Use compatible species measurement or an applicable factor only for evidenced in-gate furnace or flare combustion. Verify source type, actual gas and firing state.
+
+- Selected flow: Nitrous oxide from combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the measured or calculated attributable released mass by the matched cohort's net processed feed mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement, epa-refinery-flare-ghg
+
+###### Carbon monoxide from combustion to air (`emitted_combustion_carbon_monoxide_air`)
+
+Include material CO from evidenced furnace or flare exhaust when the pollutant basis and actual outlet and duty are supported.
+
+- Selected flow: Carbon monoxide from combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the measured or calculated attributable released mass by the matched cohort's net processed feed mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement, epa-ap42-industrial-flares
 
 ###### Sulfur dioxide to air (`emitted_sulfur_dioxide_air`)
 
@@ -470,6 +498,7 @@ Record site-evidenced benzene mass separately. Reconcile any total organic measu
 | cp_feed_stocks | integrated_residue_tolling | measured feed mass and stock | calibrated meter and tank ledger | meter ID, totals, density, temperature, water and sulphur, opening and closing stock, unprocessed returns, recycle and carryover tags | recover calibrated net feed measurements and reconcile to custody receipts and stock | kg, m3, kg/m3, kg/kg | continuous meter and each stock boundary | matched reporting cohort | feed, stock and integrated conversion interfaces | sum once by feed measurement interval and grade, excluding internal recirculation | calibration, lab report and signed stock reconciliation |
 | cp_output_fates | integrated_residue_tolling | accepted co-outputs, rework and residuals | release, weigh and destination records | unique outlet and stream, gross and tare or density and volume, quality, water basis, owner, disposition, receiver, stock and rework references | match each transfer with net physical measurement and recipient acceptance or waste manifest | kg, m3, MJ where evidenced | each transfer or integrated meter interval | matched cohort including carried stock | first customer or treatment custody boundary | tally each stream and fate separately and reconcile in-period and carried quantities | instrument check, lab certificate, acceptance and manifest |
 | cp_utilities | integrated_residue_tolling | utilities and supplier boundaries | meter, source and invoice ledger | meter and supplier, delivered quantity and unit, period, lower heating value or steam and return state, pool and recipient, coverage | tie dedicated and shared metering to supplier records and trace excluded uses | kWh, MJ, kg, m3 | meter interval and invoice period | all included activities for the cohort | dedicated, shared and supplier interfaces | assign dedicated use and reconcile pool shares and losses | meter calibration, dated invoices and attribution worksheet |
+| cp_furnace_flare | integrated_residue_tolling | Furnace, flare and gas fate | Calibrated branch meters, line map, furnace and flare event logs | unit and outlet, load or start/stop, flame or firing state, event interval, gas grade and composition, reference conditions and heating value, supply and fate, recovery, vents, pilot and supplemental gas, purge and assist streams, controls and monitoring coverage | Distinguish vacuum heating, delayed coking furnace, flare and other actual sources. Reconcile metering with active firing and downstream diversions. Separate pre-flare recovery, unlit discharge, active combustion and each auxiliary gas stream. Attribute shared events using evidenced source or causal activity. | kg, reference m3, MJ and kg per pollutant | Each matched meter interval, operating mode or event | Same cohort including attributable start, stop and upset events | In-gate furnaces, flare and final gas outlets | Matched supply, actual burned activity and nonburn fate by stream, role and source | Calibration, gas grade and calorific basis, flame and controls, source attribution and monitoring coverage |
 | cp_environment | integrated_residue_tolling | releases, treatment and transfers | monitoring and event register | source or event ID, control, vent or outlet, species, flow, concentration, reference conditions, detection and coverage, provider match | reconcile emission monitoring and attributable event estimates with gas, wastewater and treatment interfaces | kg, m3 and concentration on declared basis | monitor interval, sample or event | matched cohort including attributable upsets | point sources, fugitive source groups, shared controls and receiving outlets | aggregate each species and compartment without duplicate source intervals | monitor QA, event basis and provider boundary audit |
 
 ### Calculation Rules
@@ -479,7 +508,8 @@ Record site-evidenced benzene mass separately. Reconcile any total organic measu
 | calc_reference_mass | integrated_toll_service | Sum calibrated net incoming feed mass entering conversion exactly once for the accepted cohort. Reconcile against receipts plus opening pre-process stock less closing pre-process stock and unprocessed returns, with measured stock corrections and explicitly attributed losses. Use a positive processed total as the sole denominator. | cp_feed_stocks, cp_custody_cohort | verified processed feed mass in kg | sweeny-signed-toll-2017, jrc-ref-bref-2015 |
 | calc_service_intensity | all inventory rows | Divide the attributable cohort exchange quantity in its native unit by the matched positive processed feed mass in kg. The service exchange per reference flow is one. Preserve measured cohort totals and factors before normalization. | cp_feed_stocks, cp_output_fates, cp_utilities, cp_environment | native exchange quantity per 1 kg reference flow | eu-pef-2021-2279 |
 | calc_reconcile | Physical mass, carbon, sulphur and outlet paths | Compare inputs plus opening stock with measured accepted outputs, accounted residuals, closing stock and attributable releases on consistent bases. Run feed-material, utility-water, carbon and sulphur ledgers as applicable. Include other material inputs and oxygen or air where a total boundary calculation requires them. Avoid using total stack mass or wet effluent as a proxy for feed-derived mass. Report separate unexplained differences and measurement uncertainty. | cp_feed_stocks, cp_output_fates, cp_utilities, cp_environment | cohort reconciliation and uncertainty by ledger | sweeny-signed-toll-2017, jrc-ref-bref-2015 |
-| calc_release_mass | Direct releases and treatment characterisation | Multiply matched volume and concentration using consistent conditions, or use verified mass-rate integration where available. Assign the observed species and receiving compartment. Keep transferred loads and measured releases distinct, and separate estimated intervals. | cp_environment | kg of each emitted species or transferred pollutant | jrc-ref-bref-2015 |
+| calc_fuel_and_flare | Furnace and flare fuel and process gas | Distinguish net imported fuel from actual combustion. Use burner or flare readings for evidenced active combustion with matched gas composition after reconciling downstream bypass, unburned purge, recovery and returns. Trace pilots, supplemental fuel, process gas and nonfuel assist separately. Verify process-gas combustion at the flare tip for the actual feed and interval as well as recording pilot state. Retain recovered gas and accepted export in their actual dispositions. Use measured species release or actual combustion activity times a factor matched to gas, equipment, mode, control and units. Natural gas furnace factors require compatible natural gas firing. Use separate flare evidence matched to design, actual gas and event, recording whether its factor applies to gas routed to active combustion or combusted gas. Apply incomplete-combustion corrections once if required by the factor basis. Account for unlit discharge, leakage and unburned residual by actual final fate. | cp_furnace_flare, cp_utilities, cp_environment, calc_reconcile | Verified actual combustion, nonburn fate and direct releases by unit and event | jrc-ref-bref-2015, epa-ap42-natural-gas-combustion-supplement, epa-ap42-industrial-flares, epa-refinery-flare-ghg |
+| calc_release_mass | Direct releases and treatment characterisation | Multiply matched volume and concentration using consistent conditions, or use verified mass-rate integration where available. Assign the observed species and receiving compartment. Keep transferred loads and measured releases distinct, and separate estimated intervals. Reconcile common stack or shared flare coverage by species, source, outlet and event, then add disjoint attributable mass only. For independently verified net gas discharged to air, use the matched species mass fraction to quantify unburned emissions. Preserve unresolved amounts and uncovered intervals. | cp_environment, cp_furnace_flare | kg of each emitted species or transferred pollutant | jrc-ref-bref-2015 |
 | calc_joint_burdens | Shared facility pools and downstream goods view | Directly assign dedicated amounts before multiplying the residual pool by supported physical shares. Test that attributed and other recipient shares close to the observed pool. For a downstream goods view, preserve the entire assigned service total and document the separate co-function partition. | cp_feed_stocks, cp_output_fates, cp_utilities, cp_environment | attributable service burdens, optional goods partitions and sensitivity | eu-pef-2021-2279, jrc-refinery-allocation-2017 |
 
 ### Data Quality Requirements
@@ -522,6 +552,9 @@ Record site-evidenced benzene mass separately. Reconcile any total organic measu
 | sweeny-filing-2017 | literature | [Phillips 66 Partners, October 2017 Form 8-K](https://www.sec.gov/Archives/edgar/data/1572910/000110465917061401/a17-23040_18k.htm), Item 1.01 | Reports the existing arrangement charging fees to process residue from heavy sour crude to liquid products and fuel-grade petroleum coke. |
 | psxp-10k-2019 | literature | [Phillips 66 Partners 2019 Form 10-K](https://www.sec.gov/Archives/edgar/data/1572910/000157291020000007/mlp-2019123110xk.htm), 2018 vs. 2017 and Note 4 | Historical processing revenue and connection to the tolling agreement. |
 | conocophillips-10k-2002 | literature | [ConocoPhillips 2002 Form 10-K](https://www.sec.gov/Archives/edgar/data/1163165/000095012903001563/h03367e10vk.txt), Sweeny refinery, investments and Note 25 | Earlier operations and affiliate processing fees. |
-| jrc-ref-bref-2015 | official_guidance | [European Commission JRC, Refining of Mineral Oil and Gas BREF](https://publications.jrc.ec.europa.eu/repository/handle/JRC94879), §§2.7, 3.7, 3.19, 3.23–3.24 and 4.7 | Environmental inventory interfaces and fate of energy, air releases, wastewater and solids. |
+| jrc-ref-bref-2015 | official_guidance | [European Commission JRC, Refining of Mineral Oil and Gas BREF](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf#page=357), §§2.7, 3.7, 3.19, 3.23–3.24 and 4.7 | Environmental inventory interfaces and fate of energy, air releases, wastewater and solids. |
+| epa-ap42-natural-gas-combustion-supplement | official_guidance | [US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), Tables 1.4-1 and 1.4-2 | Conditional CO and N₂O evidence only for matching equipment, modes and natural gas. |
+| epa-ap42-industrial-flares | official_guidance | [US EPA AP-42 §13.5 Industrial Flares](https://www.epa.gov/sites/default/files/2020-10/documents/13.5_industrial_flares.pdf), §§13.5.1–13.5.3 | Flare configuration, actual combustion conditions and incomplete combustion products. Use only applicable flare evidence. |
+| epa-refinery-flare-ghg | official_guidance | [US 40 CFR §98.253(b), refinery flare greenhouse gas quantification](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/pdf/CFR-2025-title40-vol23-sec98-253.pdf#page=1) | Distinguishes flared gas volume, heating value or composition and species accounting. Verify actual event and factor applicability. |
 | eu-pef-2021-2279 | official_guidance | [Commission Recommendation (EU) 2021/2279](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng), Annex I §4.5 | Multifunctionality hierarchy, physical allocation and model disclosures. |
 | jrc-refinery-allocation-2017 | literature | [Moretti et al., refinery allocation analysis, JRC105041](https://publications.jrc.ec.europa.eu/repository/handle/JRC105041) | Evidence that refinery product allocation depends on the refined product, physical relationships and modelling choices. |
