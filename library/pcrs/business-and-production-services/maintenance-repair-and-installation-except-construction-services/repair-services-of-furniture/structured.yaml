@@ -123,7 +123,7 @@ process_inventory:
           name: "Polyvinyl acetate emulsion wood adhesive"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use this row only where the supplier identifies the actual formulation as polyvinyl acetate emulsion. Keep distinct purchased formulations separate."
+          description: "Use this row only for the actual recorded polyvinyl acetate emulsion formulation approved for the declared original-chair joint and actually consumed. Match the supply identity and lot to the eligible repair episode and attempt. Keep distinct formulations separate."
           amount:
             expression: "Net kg as supplied consumed, including rework and measured residue generation."
             value_mode: "foreground_record"
@@ -190,6 +190,26 @@ process_inventory:
             evidence:
               kind: "source_rule"
               source_ids:
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: joint_pva_cleanup_cloth_in
+          role: "Separately issued cloth for wet joint adhesive cleanup"
+          name: "Cleaning cloth for wet PVAc joint adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an identified cloth actually issued separately to remove wet PVAc during the approved joint-only repair. Record its actual supplied material, reusable status and dry net mass basis. Attribute reusable stock over observed use and keep premoistened products separate under their actual supplied identities."
+          amount:
+            expression: "Measured or supported attributed dry cloth supply mass for the eligible closed cohort divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: chair_cleanup_and_outlet
+              source_ids:
+                - veritas-chair-joint-cleanup
                 - ghgp-product-allocation
             ranges: []
       waste:
@@ -311,8 +331,67 @@ process_inventory:
               source_ids:
                 - ghgp-product-allocation
             ranges: []
+        - row_id: discarded_pva_joint_cleanup_cloth
+          role: "Separately discarded PVAc-contaminated joint cleanup cloth"
+          name: "Discarded PVAc-contaminated chair joint cleanup cloth"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for the actual used cloth separately weighed and transferred as waste with a documented receiver. Report net mass in its transfer condition. Keep cloth held for reuse, returned for laundering or already included in a weighed mixed waste shipment on its observed disposition. Adhesive and liquid retained on the cloth stay with the measured waste and its constituent ledger."
+          amount:
+            expression: "Attributable independently measured net waste mass at actual handoff divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: chair_cleanup_and_outlet
+              source_ids:
+                - veritas-chair-joint-cleanup
+                - ghgp-product-allocation
+            ranges: []
+        - row_id: pva_joint_cleanup_wastewater_to_treatment
+          role: "PVAc joint cleanup wastewater transferred for treatment"
+          name: "PVAc chair joint cleanup wastewater to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Use only for measured wastewater actually leaving the workshop for a verified treatment route after eligible wet cleanup. Identify actual composition, discharge or collection point, conduit or separate dispatch, and first treatment recipient. Keep water retained in wipes, internal reuse and directly evidenced releases to the environment separate. A damp cloth alone establishes no liquid discharge."
+          amount:
+            expression: "Independently measured or reconciled attributable m3 actually transferred for treatment divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: chair_cleanup_and_outlet
+              source_ids:
+                - veritas-chair-joint-cleanup
+                - ghgp-product-allocation
+            ranges: []
       elementary:
-        []
+        - row_id: joint_prep_filterable_pm10_air
+          role: "Filterable PM10 from verified joint wood preparation released outdoors"
+          name: "Filterable PM10 from hardwood chair joint preparation to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for measured final outdoor filterable PM10 attributed to actual permitted bare-hardwood joint or dowel preparation. Match the operation and sampled portion to the declared repair and its ventilation and capture state. Distinguish any independently evidenced adhesive-bearing dust in the source record. Captured dust, indoor samples and a missing wood-balance quantity do not measure this release. Record a named volatile constituent or direct water release only when identity, attributable release quantity and actual receiving environment are verified for this operation. Adhesive product information may establish the substance but does not measure its release. Report capture-only, no-liquid and unmeasured cases using their observed evidence."
+          amount:
+            expression: "Verified attributable final outdoor filterable PM10 mass divided by A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: chair_cleanup_and_outlet
+              source_ids:
+                - osha-wood-dust-supplement
+                - epa-method-201a
+            ranges: []
 allocation_rules:
   - rule_id: direct_before_shared
     applies_to: "chair_joint_repair"
@@ -383,6 +462,18 @@ dataset_production:
       site_scope: "Shop segregation and documented first receiving point"
       aggregation_rule: "Sum independent physical streams and reconcile stock and transfers. Separate old and newly supplied materials on available evidence."
       quality_evidence: "Scales and resolution, dated receiver receipt or stock tag, owner return record and direct release evidence where applicable"
+    - protocol_id: chair_cleanup_and_outlet
+      process_id: "chair_joint_repair"
+      flow_role: "Wet adhesive cleanup supplies, actual waste and independently measured dust release"
+      record_type: "Issue, cleaning, transfer, capture and outlet record"
+      raw_fields: "Episode, joint and attempt, approved product and lot, cloth condition and dry supply mass, reuse/disposition, actual cleanup water intake and measured volume out, stream identity, tare or density basis, first treatment party or environmental outlet, capture/recirculation and operating state, sampled fraction and concentration/mass, discharge volume, interval and detection limits"
+      collection_method: "Link actual use and measured receiving fates to the same eligible preparation or cleanup. Identify separate cloth/liquid fates, and distinguish outdoor sampling from captured or room dust. Keep shared or uncertain coverage documented."
+      unit: "kg, L or m3, mg/m3 and compatible m3"
+      frequency: "Each separate issue or use, transfer and monitored interval"
+      temporal_coverage: "Same closed eligible episodes and corresponding cleanup, waste and outlet periods"
+      site_scope: "Declared workshop and documented treatment or outdoor receiving point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Verified item and adhesive records, measured amount, receiver or outlet evidence, time and source reconciliation"
   calculation_rules:
     - id: calc_accepted_outputs
       applies_to: "accepted_joint_repair"
@@ -417,6 +508,20 @@ dataset_production:
       output: "Attributed kWh and m3 per episode before normalization and disclosed unattributed quantities"
       source_ids:
         - ghgp-product-allocation
+    - id: calc_joint_cleanup_fates
+      applies_to: "Separate cloth supply and discard, PVAc cleanup wastewater and actual outdoor PM10"
+      rule: "Keep cloth issues and usable returns on a net dry basis; allocate a reusable article's attributable input once over evidenced uses. Record each separate waste transfer as measured net mass or gross less matched tare. For wastewater to treatment sum measured actual discharge volumes or divide matched net mass by verified density and convert to m3 once. Reconcile supplied water and water in adhesive, reuse, liquid held or removed with cloth and documented losses on a consistent water basis without setting discharge equal to intake. For PM10 use independently measured outdoor mass or compatible concentration times actual discharged volume and convert mg to kg. Keep captured masses separate and leave any unsupported difference, composition or interval unresolved. Normalize the distinct cohort quantities once by A."
+      inputs:
+        - chair_cleanup_and_outlet
+        - chair_supply_ledger
+        - chair_utility_ledger
+        - chair_residual_ledger
+      output: "Separated kg and m3 amounts and unresolved fates before cohort normalization"
+      source_ids:
+        - veritas-chair-joint-cleanup
+        - osha-wood-dust-supplement
+        - epa-method-201a
+        - ghgp-product-allocation
     - id: calc_cohort_inventory
       applies_to: "chair_joint_repair"
       rule: "For each flow, divide the summed burdens for all eligible closed episodes in the same intake cohort and cut-off, including failed jobs and pre-handoff retries, by A. Account separately for open episodes and their burdens through the cut-off and withhold their quantities from this calculation. Recalculate after closure or disclose any partial coverage. Never estimate zero from a missing record."
@@ -426,6 +531,7 @@ dataset_production:
         - chair_supply_ledger
         - chair_utility_ledger
         - chair_residual_ledger
+        - calc_joint_cleanup_fates
       output: "Each applicable resource or residual amount per Item(s) with cohort coverage"
       source_ids:
         - ghgp-product-allocation
@@ -495,13 +601,25 @@ data_sources:
     type: "handbook"
     reference: "The Chair Repair Shop, Repairs, Re-glue Chairs and Dining room chairs. https://peacefultimes.org/repairs"
     used_for: "Dining-chair re-gluing as a distinct charged service, replacement of internal dowels if needed and policy for repeat work"
+  - id: "veritas-chair-joint-cleanup"
+    type: "handbook"
+    reference: "[Veritas Chair Doctor Glue, material specifications and care/use](https://www.veritastools.ca/en-ca/shop/tools/supplies/adhesives/glue/30261-chair-doctor-glue)"
+    used_for: "Primary example of a PVA product for loose chair joints, damp-cloth excess removal and water cleaning of applicators. The actual product and fate require local evidence."
+  - id: "osha-wood-dust-supplement"
+    type: "official_guidance"
+    reference: "[OSHA, Wood Dust, Engineering Controls](https://www.osha.gov/etools/woodworking/production/wood-dust)"
+    used_for: "Demonstrates the distinction between generation and local capture during woodworking. It supplies no environmental release mass for chair repair."
+  - id: "epa-method-201a"
+    type: "official_guidance"
+    reference: "[US EPA, Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1)"
+    used_for: "§§1–3 describe source and filterable aerodynamic PM10 measurement basis. No rate is supplied for this route."
   - id: "ghgp-product-allocation"
     type: "standard"
     reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 8 and 9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
     used_for: "Site data quality, subdivision, transparent causal allocation and consistent system boundaries"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:29309178841bfde8290788a109878d303df923ff15027098683a73974b885134"
+  source_sha256: "sha256:4dbc8cab13a2699dd3bb55b3b68b803df28a0b0eb32438b2c2c1be342a28c11f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7688"
@@ -552,16 +670,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19397"
+    - unit_id: "normative_24170"
       family: "allocation"
       span:
         start:
-          offset: 19397
-          line: 242
+          offset: 24170
+          line: 306
           column: 1
         end:
-          offset: 21057
-          line: 250
+          offset: 25830
+          line: 314
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_before_shared` | chair_joint_repair | Subdivide separate upholstery, refinishing, carriage or other services before making allocations. Assign directly measured resources to their episode and operation. For shared electricity use a measured physical basis appropriate to the load, such as submetered circuit readings or measured electrical draw times attributable activity hours. Allocate only the residual load after direct assignment, using all competing uses of the same pool and interval. For shared water apply a separately evidenced physical driver, such as measured cleanup volume. | fizz-repair-terms; ghgp-product-allocation |\n| `comparable_job_grouping` | chair_joint_repair | Stratify by chair construction, joint family and count band, extent of intervention and use of new joint pieces. Allocate common setup and waiting loads by their demonstrated physical drivers. Include retry and unsuccessful burdens for the eligible closed intake cohort before normalization. Where a material shared load has no defensible physical basis, disclose the unassigned load and report incomplete coverage. | chair-repair-shop; ghgp-product-allocation |\n| `single_service_no_credit` | accepted_joint_repair | Report one service output. Treat retained and returned chair materials as owner custody and actual discards by verified waste route. Assign no co-product to these custody events and no avoided-furniture-production or recovery credit within the foreground repair gate. | unsd-cpc3-87240; fizz-chair-cases; ghgp-product-allocation |\n\n"
       headings:
@@ -580,12 +698,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19397
-              line: 242
+              offset: 24170
+              line: 306
               column: 1
             end:
-              offset: 19437
-              line: 242
+              offset: 24210
+              line: 306
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -600,16 +718,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29110"
+    - unit_id: "normative_36323"
       family: "validation"
       span:
         start:
-          offset: 29110
-          line: 278
+          offset: 36323
+          line: 344
           column: 1
         end:
-          offset: 30880
-          line: 287
+          offset: 38093
+          line: 353
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_original_chair_release` | accepted_joint_repair | Require eligible same owned chair identity, confirmed loose joint, retainable original members, actual paid repair scope, pass observations at repaired joints and documented first workshop handback. Interpret 1 Item(s) as one service episode. Flag a substituted chair, reproduced principal members, separability gaps or missing acceptance. | unsd-cpc3-87240; fizz-chair-cases; fizz-repair-terms; chair-repair-shop |\n| `validate_matched_cohort` | chair_joint_repair | Reconcile all enrolled intake records to accepted, closed failed and open dispositions. Require a positive accepted denominator and include the burdens of retries and closed failures once. Check date boundaries, any reopened work order or warranty repeat, and open-episode isolation. | chair-repair-shop; ghgp-product-allocation |\n| `validate_resources_and_fates` | chair_joint_repair | Verify net issues and returns, measured units, utility totals and physical allocation, and evidenced product and waste links for modelled coverage. Check residual separation, stock or receiver reconciliation, separately documented direct releases and absence of duplicated supply or waste stages. Mark incomplete data when any material coverage or identity remains unsupported. | ghgp-product-allocation |\n| `validate_use_limit` | chair_joint_repair | Verify comparability scope and disclose the condition at handback, method limitations and unavailable values. Exclude implied design compliance, universal durability, quantified life extension and avoided production claims. | unsd-cpc3-87240; fizz-chair-cases; chair-repair-shop; ghgp-product-allocation |\n\n"
       headings:
@@ -628,12 +746,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29110
-              line: 278
+              offset: 36323
+              line: 344
               column: 1
             end:
-              offset: 29132
-              line: 278
+              offset: 36345
+              line: 344
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -704,93 +822,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_before_shared"
       identity_kind: "explicit"
-      unit_id: "normative_19397"
+      unit_id: "normative_24170"
       source_span:
         start:
-          offset: 19510
-          line: 246
+          offset: 24283
+          line: 310
           column: 1
         end:
-          offset: 20155
-          line: 246
+          offset: 24928
+          line: 310
           column: 646
     - pointer: "/allocation_rules/1"
       rule_id: "comparable_job_grouping"
       identity_kind: "explicit"
-      unit_id: "normative_19397"
+      unit_id: "normative_24170"
       source_span:
         start:
-          offset: 20156
-          line: 247
+          offset: 24929
+          line: 311
           column: 1
         end:
-          offset: 20669
-          line: 247
+          offset: 25442
+          line: 311
           column: 514
     - pointer: "/allocation_rules/2"
       rule_id: "single_service_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_19397"
+      unit_id: "normative_24170"
       source_span:
         start:
-          offset: 20670
-          line: 248
+          offset: 25443
+          line: 312
           column: 1
         end:
-          offset: 21055
-          line: 248
+          offset: 25828
+          line: 312
           column: 386
     - pointer: "/validation_rules/0"
       rule_id: "validate_original_chair_release"
       identity_kind: "explicit"
-      unit_id: "normative_29110"
+      unit_id: "normative_36323"
       source_span:
         start:
-          offset: 29205
-          line: 282
+          offset: 36418
+          line: 348
           column: 1
         end:
-          offset: 29682
-          line: 282
+          offset: 36895
+          line: 348
           column: 478
     - pointer: "/validation_rules/1"
       rule_id: "validate_matched_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_29110"
+      unit_id: "normative_36323"
       source_span:
         start:
-          offset: 29683
-          line: 283
+          offset: 36896
+          line: 349
           column: 1
         end:
-          offset: 30064
-          line: 283
+          offset: 37277
+          line: 349
           column: 382
     - pointer: "/validation_rules/2"
       rule_id: "validate_resources_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_29110"
+      unit_id: "normative_36323"
       source_span:
         start:
-          offset: 30065
-          line: 284
+          offset: 37278
+          line: 350
           column: 1
         end:
-          offset: 30526
-          line: 284
+          offset: 37739
+          line: 350
           column: 462
     - pointer: "/validation_rules/3"
       rule_id: "validate_use_limit"
       identity_kind: "explicit"
-      unit_id: "normative_29110"
+      unit_id: "normative_36323"
       source_span:
         start:
-          offset: 30527
-          line: 285
+          offset: 37740
+          line: 351
           column: 1
         end:
-          offset: 30878
-          line: 285
+          offset: 38091
+          line: 351
           column: 352
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -819,27 +937,27 @@ normative_context:
           column: 241
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19397"
+      unit_id: "normative_24170"
       source_span:
         start:
-          offset: 19397
-          line: 242
+          offset: 24170
+          line: 306
           column: 1
         end:
-          offset: 19437
-          line: 242
+          offset: 24210
+          line: 306
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29110"
+      unit_id: "normative_36323"
       source_span:
         start:
-          offset: 29110
-          line: 278
+          offset: 36323
+          line: 344
           column: 1
         end:
-          offset: 29132
-          line: 278
+          offset: 36345
+          line: 344
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -848,5 +966,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:29309178841bfde8290788a109878d303df923ff15027098683a73974b885134"
-  generated_content_sha256: "sha256:490f5e2262d6aa95944711c22c6bee32478b8b941cd0af67d59f463e5c92be7b"
+    sha256: "sha256:4dbc8cab13a2699dd3bb55b3b68b803df28a0b0eb32438b2c2c1be342a28c11f"
+  generated_content_sha256: "sha256:518759ef1eabe1be94e341124a0bc4de68ec06a5172275dfc6e36b5483c662e2"

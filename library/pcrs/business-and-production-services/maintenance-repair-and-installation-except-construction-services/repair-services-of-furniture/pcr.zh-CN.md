@@ -95,7 +95,7 @@ CPC 3.0 的 87240 说明涵盖家具维修与修复，也包括翻新软包和�
 
 ###### 聚醋酸乙烯酯乳液木工胶（`pva_wood_adhesive`）
 
-仅当供应方确认实际配方为聚醋酸乙烯酯乳液时采用此行。不同的采购配方分别计量。
+仅用于有记录、经批准用于声明原椅接头且实际耗用的聚醋酸乙烯酯乳液配方。将供应身份和批次与合格维修周期及尝试相匹配。不同配方分别计量。
 
 - 选定流：聚醋酸乙烯酯乳液木工胶
 - 流属性/单位：质量 / kg
@@ -148,6 +148,21 @@ CPC 3.0 的 87240 说明涵盖家具维修与修复，也包括翻新软包和�
 - 基准类型：过程输出（`process_output`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ghgp-product-allocation`
+
+###### 湿态接头胶粘剂清理用单独领用擦拭布（`joint_pva_cleanup_cloth_in`）
+
+用于单独领用、可识别且在获批准的仅限接头维修中实际擦拭湿态聚醋酸乙烯酯胶的布料。记录实际供货材质、可复用性和净干质量基准。可复用库存按实测使用归属，预浸制品按实际供货身份另列。
+
+- 选定流：湿态聚醋酸乙烯酯接头胶清理用擦拭布
+- 流属性/单位：质量 / kg
+- 数量规则：合格已结案队列实测或有证据支持的归属擦拭布净干供给质量除以 A。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`chair_cleanup_and_outlet`
+- 来源：`veritas-chair-joint-cleanup`；`ghgp-product-allocation`
 
 #### 输出
 
@@ -239,6 +254,55 @@ CPC 3.0 的 87240 说明涵盖家具维修与修复，也包括翻新软包和�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ghgp-product-allocation`
 
+###### 单独弃置的沾有聚醋酸乙烯酯的接头清理擦拭布（`discarded_pva_joint_cleanup_cloth`）
+
+仅用于有接收凭证、单独称量并作为废物转出的实际用后擦拭布。按移交状态报告净质量。留用、送洗或已包含在称量混合废物批次中的擦拭布按实际去向记录。滞留在布内的胶粘剂及液体随实测废物及其组分台账记录。
+
+- 选定流：弃置的沾有聚醋酸乙烯酯的椅接头清理擦拭布
+- 流属性/单位：质量 / kg
+- 数量规则：实际移交时独立实测的可归属废物净质量除以 A。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`chair_cleanup_and_outlet`
+- 来源：`veritas-chair-joint-cleanup`；`ghgp-product-allocation`
+
+###### 转交处理的聚醋酸乙烯酯接头清理废水（`pva_joint_cleanup_wastewater_to_treatment`）
+
+仅用于合格湿清理后实际流出车间、实测且有核实处理路径的废水。识别实际组成、排水或收集点、管网或单独转出及首个处理接收方。单列滞留于擦拭布的水、内部回用及有直接凭证的环境排放。仅有湿布使用不能证明有液体排出。
+
+- 选定流：送处理的聚醋酸乙烯酯椅接头清理废水
+- 流属性/单位：体积 / m3
+- 数量规则：实际移交处理且独立实测或核对归属的 m3 除以 A。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`chair_cleanup_and_outlet`
+- 来源：`veritas-chair-joint-cleanup`；`ghgp-product-allocation`
+
+##### 基本流
+
+###### 经核实的接头木料准备排至室外的可过滤 PM10（`joint_prep_filterable_pm10_air`）
+
+仅用于可归属到实际许可的未涂装硬木接头或圆榫准备、并在最终室外排口实测的可过滤 PM10。将作业与采样组分匹配至声明维修工单及相应通风和捕集状态。源项记录中单列有独立证据的含胶粉尘。捕集粉尘、室内样品及木料平衡差额不能计量本排放。
+
+- 选定流：硬木椅接头准备排至空气的可过滤 PM10
+- 流属性/单位：质量 / kg
+- 数量规则：经核实且可归属的最终室外可过滤 PM10 质量除以 A。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`chair_cleanup_and_outlet`
+- 来源：`osha-wood-dust-supplement`；`epa-method-201a`
+
+仅在本作业已核实具名挥发物或直接水体排放的物质身份、可归属排放量及实际受纳环境时记录。胶粘剂产品资料可用于识别物质，不能计量其排放。仅捕集、无液体及未实测情形均按各自现场证据记录。
+
 ## 7. 分配与共产品处理
 
 | rule_id | 适用对象 | 规则 | source_ids |
@@ -257,6 +321,7 @@ CPC 3.0 的 87240 说明涵盖家具维修与修复，也包括翻新软包和�
 | chair_supply_ledger | chair_joint_repair | 新增材料证据 | 领用、退回和净重称量记录 | 周期、维修尝试、材料身份及配方或已知树种、批号、容器皮重、毛重、领用及可复用退回、测量状态 | 称量供货领用净重和未用退回量，或通过同范围去皮容器读数测量可归属库存减少。使用木件数时核实数量及同批净质量。 | kg、件 | 每批物料、每次领用、退回或周期复称 | 覆盖所有纳入的已结案队列维修尝试的供货事件 | 声明车间内的合格作业 | 按批次和交换流独立汇总净用量。排除完整退回，已从库存消耗并弃置的物料计入耗用。 | 采购身份、配方或规格、入库记录、秤核验及平衡记录 |
 | chair_utility_ledger | chair_joint_repair | 实测或归属的电力和供水 | 表计、活动及车间占用记录 | 表计编号、时段、前后读数或负荷记录、订单作业分钟数、返工尝试、同期非队列活动、共用负荷依据及计量覆盖 | 分别实测直接归属的电力及水量。采用实际读数，并记录资源池全部竞争用途。记录实测替代量的尺度与不确定性。 | kWh、m3、小时 | 每个可归属事件或共用表计区间 | 覆盖所纳入周期结案前的适用作业，并对齐共用资源池时段 | 界定的工作台及共用回路或供水 | 直接负荷仅归属一次，其余有依据资源池按实际使用方分配。与表计总量核对并标记缺口。 | 表计边界和覆盖、标定读数、作业时长及核对记录 |
 | chair_residual_ledger | chair_joint_repair | 废物、退还所有者及有证据的排放 | 分流、称量及保管记录 | 周期或时段、来源、组成、测量状态、皮重及质量、保留或退还状态、标签、接收方及收据或期末库存、任何物质和环境介质证据 | 分别称量已识别残余物流并关联保管或去向凭证。捕集物与排放单独记录。未知或混合物流登记为待识别，不推定组成或去向。 | kg | 每次废物转移或库存变动及相关测量时段 | 对同一已结案队列的活动追踪后续库存或第一接收方并核对 | 车间分流点和有记录的第一接收点 | 独立汇总实物流并核对库存和转移。依据现有证据分别汇总旧料和新增供料。 | 秤及分辨率、带日期的接收收据或库存标签、退还所有者记录及适用的直接排放证据 |
+| chair_cleanup_and_outlet | chair_joint_repair | 湿态胶清理耗材、实际废物及独立实测粉尘排放 | 领料、清理、移交、捕集与排口记录 | 周期、接头及尝试、批准产品与批次、擦拭布状态及供货净干质量、复用及去向、实际清理用水与实测排出量、物流身份、皮重或密度依据、首个处理接收方或环境排口、捕集回流与运行状态、采样组分及浓度或质量、排气体积、时段和检出限 | 将实际耗用及实测接收去向与同一合格准备或清理作业对应。区分擦拭布及废液去向，室外采样与捕集或室内粉尘单列。保留共用及不确定覆盖记录。 | kg、L 或 m3、mg/m3 与相容的 m3 | 每次独立发放或使用、移交及监测区间 | 同一合格已结案周期及对应清理、废物与排放时段 | 声明车间、有凭证的处理接收或室外排放点 | 每参考流 | 核实供给及胶粘剂记录、实测量、接收方或排口凭证、时段与来源对账 |
 
 ### 计算规则
 
@@ -265,7 +330,8 @@ CPC 3.0 的 87240 说明涵盖家具维修与修复，也包括翻新软包和�
 | calc_accepted_outputs | accepted_joint_repair | 在声明收件队列及截止日前，令 A 为有相匹配的收费维修订单和结算记录且放行检查通过、首次车间交还有记录的合格原椅唯一服务周期数。按周期和椅标识归集维修尝试。失败结案或未结案均无产出，要求 A 大于零。 | chair_job_ledger, 匹配的费用, 缺陷, 验收及交还 | A Item(s) | fizz-repair-terms; chair-repair-shop |
 | calc_net_material | chair_joint_repair | 各料号采用领用净 kg 减可复用退回净 kg，或同等的实测净减少量。胶粘剂按实际供货态计量，领用计入不合格的新料，已测弃置质量不得重复计为采购量。原构件及新增供料分别追踪。 | chair_supply_ledger, chair_residual_ledger, 净领用和退回记录 | 归一化前按供货流计量的耗用 kg | chair-repair-shop; ghgp-product-allocation |
 | calc_attributed_utilities | chair_joint_repair | 直接读数先归属，扣除共用资源池中已归属份额。各时段增计剩余量乘以有证据的周期驱动量，再除以该时段所有使用方驱动量总和。电力和水独立计算。适用驱动量总和必须为正，电和水各保留其单位。 | chair_utility_ledger, 计量值, 场址分配证据 | 归一化前各周期所分配的 kWh 和 m3，以及披露的未归属量 | ghgp-product-allocation |
-| calc_cohort_inventory | chair_joint_repair | 各交换流按同一收件队列及截止日期内全部合格已结案周期负荷之和除以 A，含失败订单及交还前返工。未结案周期及截至截止日的负荷单独核算，其数量不进入此计算。结案后重算或披露覆盖不完整。缺少记录不得视为零。 | A, chair_job_ledger, chair_supply_ledger, chair_utility_ledger, chair_residual_ledger | 每 Item(s) 的适用资源或残余物数量及队列覆盖 | ghgp-product-allocation |
+| calc_joint_cleanup_fates | 独立擦拭布供给及弃置、聚醋酸乙烯酯清理废水及实际室外 PM10 | 擦拭布领用及可用退料按净干状态核对。复用制品的归属投入按有凭证的使用次数只分配一次。各独立废物转移采用实测净质量或实测毛重减匹配皮重。送处理废水汇总实际排出体积，或采用匹配净质量除以核实密度后一次换算为 m3。按一致水分基准核对供水、胶粘剂带入水、回用、布内留存或带走水量及已记录损失，排放量不得直接等同进水量。PM10 采用独立实测室外排放质量，或以相容浓度乘实际排气量并将 mg 换算为 kg。捕集质量单列，无依据的差额、组成和时段保持待查。将各独立队列数量仅用 A 归一化一次。 | chair_cleanup_and_outlet, chair_supply_ledger, chair_utility_ledger, chair_residual_ledger | 归一化前分别核实的 kg、m3 数量及待查去向 | veritas-chair-joint-cleanup; osha-wood-dust-supplement; epa-method-201a; ghgp-product-allocation |
+| calc_cohort_inventory | chair_joint_repair | 各交换流按同一收件队列及截止日期内全部合格已结案周期负荷之和除以 A，含失败订单及交还前返工。未结案周期及截至截止日的负荷单独核算，其数量不进入此计算。结案后重算或披露覆盖不完整。缺少记录不得视为零。 | A, chair_job_ledger, chair_supply_ledger, chair_utility_ledger, chair_residual_ledger, calc_joint_cleanup_fates | 每 Item(s) 的适用资源或残余物数量及队列覆盖 | ghgp-product-allocation |
 
 ### 数据质量要求
 
@@ -304,4 +370,7 @@ CPC 3.0 的 87240 说明涵盖家具维修与修复，也包括翻新软包和�
 | fizz-chair-cases | handbook | Fizz Repair Works 完工案例，Dining Chair A 和 Fanett Chair。https://www.fizz-r.com/example/#article-2419-6-0-1 和 https://www.fizz-r.com/example/#article-2419-1-0-151 | 既有椅框架或椅腿接头松动、列明的维修作业、参考费用及保管时间 |
 | fizz-repair-terms | handbook | Fizz Repair Works 价目表，维修修复及运输区域。https://www.fizz-r.com/price-list/ | 椅接头再紧固、构件制作、软包及运输的独立价格和服务方付款安排 |
 | chair-repair-shop | handbook | The Chair Repair Shop 维修说明，椅子重新胶合和餐椅条目。https://peacefultimes.org/repairs | 独立收费的餐椅重新胶合、必要时更换内部木圆榫和返修政策 |
+| veritas-chair-joint-cleanup | handbook | [Veritas 椅接头用胶，材料规格及清理说明](https://www.veritastools.ca/en-ca/shop/tools/supplies/adhesives/glue/30261-chair-doctor-glue) | 原厂松动椅接头用聚醋酸乙烯酯胶实例，说明湿布除去余胶及用水清理施胶工具。实际产品及去向由现场核实。 |
+| osha-wood-dust-supplement | official_guidance | [美国 OSHA 木材粉尘工程控制](https://www.osha.gov/etools/woodworking/production/wood-dust) | 说明木加工作业粉尘产生与局部捕集的区别，不提供椅维修环境排放质量。 |
+| epa-method-201a | official_guidance | [美国环保署 Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1) | 第 1–3 节说明实际排放源按空气动力学粒径测定可过滤 PM10 的计量基准，不提供本路线排放率。 |
 | ghgp-product-allocation | standard | 世界资源研究所和世界可持续发展工商理事会，《产品生命周期核算与报告标准》，2011 年，第 8、9 章。https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 场址数据质量、过程拆分、透明的因果分配和一致的系统边界 |
