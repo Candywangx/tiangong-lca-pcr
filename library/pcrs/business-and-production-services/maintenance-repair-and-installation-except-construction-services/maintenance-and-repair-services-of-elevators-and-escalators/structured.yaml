@@ -40,7 +40,7 @@ system_boundary:
         - ghg-product-standard-2011
     - rule_id: boundary_road_combustion
       applies_to: "planned_visit"
-      rule: "Choose one representation for each attributable road leg. For direct modelling, link upstream-only supply for each fuel actually burned and record the corresponding tailpipe exchanges. For a provider transport dataset, confirm the matching vehicle, trip activity and covered stages, including any return legs. A dataset covering both fuel supply and vehicle operation replaces both links for its covered legs. Document and fill any separately evidenced gaps once."
+      rule: "Choose one representation for each attributable road leg. For direct modelling, link upstream-only supply for attributable fuel burned and documented attributable unburned losses. Record tailpipe exchanges for combustion and track loss fates separately. For a provider transport dataset, confirm the matching vehicle, trip activity and covered stages, including any return legs. A dataset covering both fuel supply and vehicle operation replaces both links for its covered legs. Document and fill any separately evidenced gaps once."
       source_ids:
         - ghg-product-standard-2011
         - ipcc-road-mobile-2006
@@ -172,9 +172,9 @@ process_inventory:
           name: "Road diesel fuel"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "For directly modelled diesel service-vehicle legs, record consumption of the actual road fuel, including the documented blend. Record other fuels or traction electricity as separate applicable inputs. Apply boundary_road_combustion to provider-modelled legs."
+          description: "For directly modelled diesel service-vehicle legs, record the actual road fuel, its documented blend and the amounts burned or lost without combustion. Record other fuels or traction electricity as separate applicable inputs. Apply boundary_road_combustion to provider-modelled legs."
           amount:
-            expression: "Use metered fuel burned or reconcile actual burn by vehicle tank balance. Allocate shared fuel before normalizing to one accepted asset-period."
+            expression: "Sum attributable fuel burned and documented attributable unburned losses for the supply quantity. Allocate shared quantities before normalizing to one accepted asset-period."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
@@ -562,8 +562,8 @@ dataset_production:
       process_id: "planned_visit"
       flow_role: "Direct road fuel and tailpipe exhaust or external transport coverage"
       record_type: "Route, fleet, tank and emission records"
-      raw_fields: "Trip and leg IDs, linked work orders and asset-periods, eligible and other stops, outbound and return distance, vehicle class and model year, engine and emission controls, fuel type and blend, measured burn or fuel stock and transfers, volume and density, sulfur or heating value when relevant, starts and idle time as required by the method, measured mass or factor source, edition, units and coverage, provider boundary"
-      collection_method: "Match odometer, dispatch or telematics records to visits and fuel records. Reconcile tank balances and verify the applicability and operating-mode coverage of any factor or measurement, or inspect the provider documentation for covered legs and stages. Group only comparable vehicle, fuel, control and operating strata. Preserve return legs, allocate shared totals once and reconcile all shares"
+      raw_fields: "Trip and leg IDs, linked work orders and asset-periods, eligible and other stops, outbound and return distance, vehicle class and model year, engine and emission controls, fuel type and blend, measured burn or fuel stocks, receipts and transfers, unused returns, documented non-combustion loss quantity and fate, volume and density, sulfur or heating value when relevant, starts and idle time as required by the method, measured mass or factor source, edition, units and coverage, provider boundary"
+      collection_method: "Match odometer, dispatch or telematics records to visits and fuel records. Reconcile tank balances and loss fates and verify the applicability and operating-mode coverage of any factor or measurement, or inspect the provider documentation for covered legs and stages. Group only comparable vehicle, fuel, control and operating strata. Preserve return legs, allocate shared totals once and reconcile all shares"
       unit: "km, L, kg, MJ, starts, h"
       frequency: "Each route, fuel or blend change and applicable monitoring interval"
       temporal_coverage: "Eligible closed cohort and linked attempted visits and callbacks through its cutoff"
@@ -642,11 +642,11 @@ dataset_production:
         - ghg-product-standard-2011
     - id: calc_road_fuel
       applies_to: "road_diesel and other directly modelled road fuel"
-      rule: "Use metered burn. Where a vehicle fuel balance is used, calculate actual combustion as opening fuel plus refills and transfers in, minus closing fuel, unused returns, transfers out and separately recorded non-combustion losses. Resolve unexplained stock differences. Convert to kg with fuel density at the documented condition where needed. Use the same attributable burn for the corresponding upstream supply quantity and fuel-based exhaust calculation."
+      rule: "Use metered burn. Where a vehicle fuel balance is used, calculate actual combustion as opening fuel plus refills and transfers in, minus closing fuel, unused returns, transfers out and separately recorded non-combustion losses. Resolve unexplained stock differences. Convert to kg with fuel density at the documented condition where needed. Calculate the upstream supply input as attributable fuel burned plus documented attributable unburned losses, counting their supply burden once. Exclude unused returns, carryover stock and quantities attributable to other cohorts. Keep unassigned quantities unresolved. Use only actual burn for fuel-based exhaust. Record the evidenced fate of each loss as a separate captured waste stream or direct release to the actual receiving medium, as applicable. Disclose unresolved fates."
       inputs:
         - cp_visit
         - cp_road_vehicle
-      output: "Attributable fuel burned by vehicle and fuel type or blend, with units and balance evidence"
+      output: "Attributable fuel supply and actual combustion quantities, separately by vehicle and fuel type or blend, with the unburned loss and its fate reconciled"
       source_ids:
         - epa-direct-mobile-ghg-2023
         - ghg-product-standard-2011
@@ -746,7 +746,7 @@ validation_rules:
       - ghg-product-standard-2011
   - rule_id: validate_road_combustion
     applies_to: "Covered road activity, fuel and exhaust"
-    rule: "Verify linked outbound, return and in-scope callback records, conserved shared shares, actual fuel burn and matching fleet, fuel, model year, controls, factor units and mode coverage. Check separate fossil and biogenic CO₂ and compatible pollutant definitions. Compare provider coverage against direct fuel supply and exhaust to prevent overlap. A documented absence can support an omitted flow. Disclose unknown activity, fuel split or applicable exhaust as incomplete."
+    rule: "Verify linked outbound, return and in-scope callback records, conserved shared shares, separation of actual fuel burn from supplied amounts and evidenced loss fates, and matching fleet, fuel, model year, controls, factor units and mode coverage. Check separate fossil and biogenic CO₂ and compatible pollutant definitions. Compare provider coverage against direct fuel supply and exhaust to prevent overlap. A documented absence can support an omitted flow. Disclose unknown activity, fuel split, stock discrepancy, loss attribution or fate, or applicable exhaust as incomplete."
     source_ids:
       - ipcc-road-mobile-2006
       - epa-direct-mobile-ghg-2023
@@ -771,7 +771,7 @@ published_dataset_profile:
   allowed_use: "Declared hydraulic passenger equipment, installed site, scope, period length, verification coverage, supply and receiving routes supported by matching activity evidence"
   excluded_use: "Independent statutory inspection or recertification, operating authorization, maintenance instructions, whole-life elevator footprint, unscoped corrective work, modernization, installation and ordinary passenger operation"
   required_metadata: "Functional-unit qualifiers, cohort dates and status counts, pseudonymous site and asset keys, scope and technical reference revision, acceptance and follow-up, material ownership and stock, meter and travel boundaries, receipts, native flow links and providers"
-  required_quality_disclosure: "Coverage and uncertainty of affected cohort, material, power, transport and waste observations, pending stocks and open periods, shared-driver basis, incompatible models, unresolved identities and unsupported quantitative ranges. Also disclose burned fuel and route coverage, fleet and factor applicability, fossil and biogenic split, measured or modelled exhaust coverage and gaps, and provider coverage."
+  required_quality_disclosure: "Coverage and uncertainty of affected cohort, material, power, transport and waste observations, pending stocks and open periods, shared-driver basis, incompatible models, unresolved identities and unsupported quantitative ranges. Also disclose reconciled fuel supply, actual burn, unburned loss fates and route coverage, fleet and factor applicability, fossil and biogenic split, measured or modelled exhaust coverage and gaps, and provider coverage."
   update_trigger: "Change in asset or contract scope, period or visit obligations, verification or acceptance evidence, material formulation, supplier, fuel or electricity boundary, allocation basis or actual waste route"
 data_sources:
   - id: "unsd-cpc3-elevator-maintenance-2025"
@@ -800,8 +800,8 @@ data_sources:
     used_for: "Example of used hydraulic oil identity and separate receiving pathways; actual site classification and route require local evidence"
   - id: "ghg-product-standard-2011"
     type: "standard"
-    reference: "WRI and WBCSD, [Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 8 and 9"
-    used_for: "Collecting site activity data, subdividing eligible burdens and using evidenced physical allocation for shared activities"
+    reference: "WRI and WBCSD, [Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–9"
+    used_for: "Attributable service inputs and wastes, collecting site activity data, subdividing eligible burdens and using evidenced physical allocation for shared activities"
   - id: "ipcc-road-mobile-2006"
     type: "method_factor"
     reference: "[2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2, Chapter 3](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=10), §§ 3.2.1.1–3.2.1.3"
@@ -820,7 +820,7 @@ data_sources:
     used_for: "Road diesel sulfur and SO₂ calculation, including sulfate partition and mass conversion"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a94be758ce0b7a4373477a6e170bba90210ed34f21dab1b17935a376b2de57dc"
+  source_sha256: "sha256:7443469984eac106ff13f4cb83ed49f3bd8e8ffdfff80bdd0902c2c54caf7ecb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6680"
@@ -831,10 +831,10 @@ normative_context:
           line: 57
           column: 1
         end:
-          offset: 10583
+          offset: 10652
           line: 78
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Installed existing customer-owned hydraulic passenger elevator, observed condition and authorized planned-service schedule for its declared period |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Planned preventive maintenance and qualified asset-period record acceptance for one existing hydraulic passenger elevator |\n| recursive_input_rule | Linked correction of the original planned work stays with its originating asset-period. For a qualifying subcontracted activity, use an evidenced disjoint subcontract service inventory or its constituent measured burdens once. |\n| upstream_dataset_requirement | Link actual attributable electricity, consumables, covered parts, mobilization and deliveries once. Match residual transport and treatment to the actual next receiver when included. Carry already-installed equipment and routine building-operation burdens in the encompassing asset model. |\n| disclosure | Declare contract partition, starting condition, accepted scope, matching cohort and cutoff, material supply, actual transport and metering coverage, shared-load bases, unresolved exchanges and treatment paths. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_authorized_scope` | `authorize_period`, `planned_visit` | Bind the existing asset, work schedule, documented starting condition, fee scope and exclusions at authorization. Separate separately mandated inspection assistance and external statutory services even if listed on the maintenance contract. If eligible work cannot be isolated from bundled excluded work, disclose the unresolved boundary and withhold a complete profile. | `unsd-cpc3-elevator-maintenance-2025`, `unsd-cpc3-lift-installation`, `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance` |\n| `boundary_check_and_accept` | `verify_accept` | Include evidence of actual checks required within the planned-service scope and linked failed or repeated checks. Use the applicable contract and technical reference revision to document results, exceptions and authorized disposition, then match the acceptance to the same asset-period. Treat statutory certification as a separate activity and retain its source as contextual evidence only when needed. | `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance`, `surrey-lift-maintenance-2022` |\n| `boundary_site_energy` | `planned_visit`, `verify_accept` | Trace authorized activity and directly attributable mobilization, work electricity and test demand on the covered asset or portable instruments. Exclude ordinary passenger operation and unrelated site demand using measured separation or justified attribution. Disclose the meter perimeter and counterfactual baseline when a baseline is subtracted. | `rockville-elevator-maintenance`, `ghg-product-standard-2011` |\n| `boundary_road_combustion` | `planned_visit` | Choose one representation for each attributable road leg. For direct modelling, link upstream-only supply for each fuel actually burned and record the corresponding tailpipe exchanges. For a provider transport dataset, confirm the matching vehicle, trip activity and covered stages, including any return legs. A dataset covering both fuel supply and vehicle operation replaces both links for its covered legs. Document and fill any separately evidenced gaps once. | `ghg-product-standard-2011`, `ipcc-road-mobile-2006`, `epa-direct-mobile-ghg-2023` |\n| `boundary_residual_custody` | `residual_handoff` | Track attributable waste and customer property through holding and first evidenced transfer; link subsequent treatment once in the wider model. Disclose the cutoff and keep unresolved releases distinct from captured waste and pending stock. | `epa-used-oil`, `ghg-product-standard-2011` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Installed existing customer-owned hydraulic passenger elevator, observed condition and authorized planned-service schedule for its declared period |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Planned preventive maintenance and qualified asset-period record acceptance for one existing hydraulic passenger elevator |\n| recursive_input_rule | Linked correction of the original planned work stays with its originating asset-period. For a qualifying subcontracted activity, use an evidenced disjoint subcontract service inventory or its constituent measured burdens once. |\n| upstream_dataset_requirement | Link actual attributable electricity, consumables, covered parts, mobilization and deliveries once. Match residual transport and treatment to the actual next receiver when included. Carry already-installed equipment and routine building-operation burdens in the encompassing asset model. |\n| disclosure | Declare contract partition, starting condition, accepted scope, matching cohort and cutoff, material supply, actual transport and metering coverage, shared-load bases, unresolved exchanges and treatment paths. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_authorized_scope` | `authorize_period`, `planned_visit` | Bind the existing asset, work schedule, documented starting condition, fee scope and exclusions at authorization. Separate separately mandated inspection assistance and external statutory services even if listed on the maintenance contract. If eligible work cannot be isolated from bundled excluded work, disclose the unresolved boundary and withhold a complete profile. | `unsd-cpc3-elevator-maintenance-2025`, `unsd-cpc3-lift-installation`, `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance` |\n| `boundary_check_and_accept` | `verify_accept` | Include evidence of actual checks required within the planned-service scope and linked failed or repeated checks. Use the applicable contract and technical reference revision to document results, exceptions and authorized disposition, then match the acceptance to the same asset-period. Treat statutory certification as a separate activity and retain its source as contextual evidence only when needed. | `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance`, `surrey-lift-maintenance-2022` |\n| `boundary_site_energy` | `planned_visit`, `verify_accept` | Trace authorized activity and directly attributable mobilization, work electricity and test demand on the covered asset or portable instruments. Exclude ordinary passenger operation and unrelated site demand using measured separation or justified attribution. Disclose the meter perimeter and counterfactual baseline when a baseline is subtracted. | `rockville-elevator-maintenance`, `ghg-product-standard-2011` |\n| `boundary_road_combustion` | `planned_visit` | Choose one representation for each attributable road leg. For direct modelling, link upstream-only supply for attributable fuel burned and documented attributable unburned losses. Record tailpipe exchanges for combustion and track loss fates separately. For a provider transport dataset, confirm the matching vehicle, trip activity and covered stages, including any return legs. A dataset covering both fuel supply and vehicle operation replaces both links for its covered legs. Document and fill any separately evidenced gaps once. | `ghg-product-standard-2011`, `ipcc-road-mobile-2006`, `epa-direct-mobile-ghg-2023` |\n| `boundary_residual_custody` | `residual_handoff` | Track attributable waste and customer property through holding and first evidenced transfer; link subsequent treatment once in the wider model. Disclose the cutoff and keep unresolved releases distinct from captured waste and pending stock. | `epa-used-oil`, `ghg-product-standard-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -871,15 +871,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28179"
+    - unit_id: "normative_28303"
       family: "allocation"
       span:
         start:
-          offset: 28179
+          offset: 28303
           line: 371
           column: 1
         end:
-          offset: 29972
+          offset: 30096
           line: 379
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_then_shared` | Shared trip, visits, circuit and equipment demand | Assign exclusive records directly to the eligible asset and work line. After subdivision, apportion any eligible measured common total over a documented physical driver for that total: for example, observed distance by stop-linked legs for shared mobilization when representative, or duty-weighted equipment occupation for shared electrical loads. Include all activities served by the shared total in the driver denominator, including excluded activities. Check conservation and disclose sensitivities or missing driver coverage. | `ghg-product-standard-2011` |\n| `allocate_attempts_to_origin` | Missed, repeated, failed and reopened work | Trace all evidenced eligible resource use from missed visits, failures, rescheduling and callbacks fulfilling the same schedule to the original asset-period. Include terminal unsuccessful in-scope work in the same eligible closed cohort numerator and report it separately. Keep open-period burdens and unrelated emergencies separate. Disclose late records and reopen original ledgers when the accepted data window is formally revised. | `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance` |\n| `allocate_residual_fates` | Accepted service and residuals | Attribute service burdens to the accepted service. Keep asset ownership, customer-property returns, segregated waste and closing stock explicit. Link actual treatment and transport once under the declared downstream convention. A waste receipt shows custody transfer but provides no basis by itself for an avoided-production credit. | `epa-used-oil`, `ghg-product-standard-2011` |\n\n"
@@ -899,11 +899,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28179
+              offset: 28303
               line: 371
               column: 1
             end:
-              offset: 28219
+              offset: 28343
               line: 371
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -919,18 +919,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44573"
+    - unit_id: "normative_45217"
       family: "validation"
       span:
         start:
-          offset: 44573
+          offset: 45217
           line: 416
           column: 1
         end:
-          offset: 47143
+          offset: 47895
           line: 426
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_unique_gate` | Reference flow, service scope and cohort | Require positive N, unique eligible asset-period keys, matched scope and dates, evidence for the actual required checks and one authorized acceptance for every counted period. Reject duplicate, overlapping claims for the same obligations, unresolved scope and missing acceptance. Expose open or failed obligations and charged excluded work in the status ledger. | `unsd-cpc3-elevator-maintenance-2025`, `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance` |\n| `validate_energy_allocation` | Meter, route, time and common loads | Check expected circuit and market, interval and unit consistency and coverage, nonnegative reconciled readings, documented baseline, conservation of shared totals and matching cutoffs. Prevent overlapping direct and subcontracted burdens. Report unquantified material energy or mobility as incomplete. | `ghg-product-standard-2011` |\n| `validate_road_combustion` | Covered road activity, fuel and exhaust | Verify linked outbound, return and in-scope callback records, conserved shared shares, actual fuel burn and matching fleet, fuel, model year, controls, factor units and mode coverage. Check separate fossil and biogenic CO₂ and compatible pollutant definitions. Compare provider coverage against direct fuel supply and exhaust to prevent overlap. A documented absence can support an omitted flow. Disclose unknown activity, fuel split or applicable exhaust as incomplete. | `ipcc-road-mobile-2006`, `epa-direct-mobile-ghg-2023`, `epa-moves6-onroad-2026`, `ghg-product-standard-2011` |\n| `validate_material_custody` | Input and residual quantities and custody | Verify units, density basis when used, consumption and custody balances, first receiving evidence and exclusive waste, return and holding outcomes. Distinguish missing reconciliation from observed release. Connect upstream resource production and evidenced residual treatment once. | `rockville-elevator-maintenance`, `epa-used-oil`, `ghg-product-standard-2011` |\n| `validate_applicability_limits` | Dataset use | Document coverage of checks actually performed, comparability of service periods and configurations, any unresolved native flow identities, unsupported quantities and unverified treatment. Keep LCA data acceptance distinct from statutory certification, permission to operate and safety or useful-life claims. | `rockville-elevator-maintenance`, `surrey-lift-maintenance-2022` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_unique_gate` | Reference flow, service scope and cohort | Require positive N, unique eligible asset-period keys, matched scope and dates, evidence for the actual required checks and one authorized acceptance for every counted period. Reject duplicate, overlapping claims for the same obligations, unresolved scope and missing acceptance. Expose open or failed obligations and charged excluded work in the status ledger. | `unsd-cpc3-elevator-maintenance-2025`, `mobile-elevator-maintenance-2020`, `rockville-elevator-maintenance` |\n| `validate_energy_allocation` | Meter, route, time and common loads | Check expected circuit and market, interval and unit consistency and coverage, nonnegative reconciled readings, documented baseline, conservation of shared totals and matching cutoffs. Prevent overlapping direct and subcontracted burdens. Report unquantified material energy or mobility as incomplete. | `ghg-product-standard-2011` |\n| `validate_road_combustion` | Covered road activity, fuel and exhaust | Verify linked outbound, return and in-scope callback records, conserved shared shares, separation of actual fuel burn from supplied amounts and evidenced loss fates, and matching fleet, fuel, model year, controls, factor units and mode coverage. Check separate fossil and biogenic CO₂ and compatible pollutant definitions. Compare provider coverage against direct fuel supply and exhaust to prevent overlap. A documented absence can support an omitted flow. Disclose unknown activity, fuel split, stock discrepancy, loss attribution or fate, or applicable exhaust as incomplete. | `ipcc-road-mobile-2006`, `epa-direct-mobile-ghg-2023`, `epa-moves6-onroad-2026`, `ghg-product-standard-2011` |\n| `validate_material_custody` | Input and residual quantities and custody | Verify units, density basis when used, consumption and custody balances, first receiving evidence and exclusive waste, return and holding outcomes. Distinguish missing reconciliation from observed release. Connect upstream resource production and evidenced residual treatment once. | `rockville-elevator-maintenance`, `epa-used-oil`, `ghg-product-standard-2011` |\n| `validate_applicability_limits` | Dataset use | Document coverage of checks actually performed, comparability of service periods and configurations, any unresolved native flow identities, unsupported quantities and unverified treatment. Keep LCA data acceptance distinct from statutory certification, permission to operate and safety or useful-life claims. | `rockville-elevator-maintenance`, `surrey-lift-maintenance-2022` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -947,11 +947,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44573
+              offset: 45217
               line: 416
               column: 1
             end:
-              offset: 44595
+              offset: 45239
               line: 416
               column: 23
           text: "## 9. Validation Rules"
@@ -1017,124 +1017,124 @@ normative_context:
           line: 75
           column: 1
         end:
-          offset: 10239
+          offset: 10308
           line: 75
-          column: 600
+          column: 669
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_residual_custody"
       identity_kind: "explicit"
       unit_id: "normative_6680"
       source_span:
         start:
-          offset: 10240
+          offset: 10309
           line: 76
           column: 1
         end:
-          offset: 10581
+          offset: 10650
           line: 76
           column: 342
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_direct_then_shared"
       identity_kind: "explicit"
-      unit_id: "normative_28179"
+      unit_id: "normative_28303"
       source_span:
         start:
-          offset: 28292
+          offset: 28416
           line: 375
           column: 1
         end:
-          offset: 28939
+          offset: 29063
           line: 375
           column: 648
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_attempts_to_origin"
       identity_kind: "explicit"
-      unit_id: "normative_28179"
+      unit_id: "normative_28303"
       source_span:
         start:
-          offset: 28940
+          offset: 29064
           line: 376
           column: 1
         end:
-          offset: 29526
+          offset: 29650
           line: 376
           column: 587
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_residual_fates"
       identity_kind: "explicit"
-      unit_id: "normative_28179"
+      unit_id: "normative_28303"
       source_span:
         start:
-          offset: 29527
+          offset: 29651
           line: 377
           column: 1
         end:
-          offset: 29970
+          offset: 30094
           line: 377
           column: 444
     - pointer: "/validation_rules/0"
       rule_id: "validate_unique_gate"
       identity_kind: "explicit"
-      unit_id: "normative_44573"
+      unit_id: "normative_45217"
       source_span:
         start:
-          offset: 44668
+          offset: 45312
           line: 420
           column: 1
         end:
-          offset: 45211
+          offset: 45855
           line: 420
           column: 544
     - pointer: "/validation_rules/1"
       rule_id: "validate_energy_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_44573"
+      unit_id: "normative_45217"
       source_span:
         start:
-          offset: 45212
+          offset: 45856
           line: 421
           column: 1
         end:
-          offset: 45616
+          offset: 46260
           line: 421
           column: 405
     - pointer: "/validation_rules/2"
       rule_id: "validate_road_combustion"
       identity_kind: "explicit"
-      unit_id: "normative_44573"
+      unit_id: "normative_45217"
       source_span:
         start:
-          offset: 45617
+          offset: 46261
           line: 422
           column: 1
         end:
-          offset: 46273
+          offset: 47025
           line: 422
-          column: 657
+          column: 765
     - pointer: "/validation_rules/3"
       rule_id: "validate_material_custody"
       identity_kind: "explicit"
-      unit_id: "normative_44573"
+      unit_id: "normative_45217"
       source_span:
         start:
-          offset: 46274
+          offset: 47026
           line: 423
           column: 1
         end:
-          offset: 46713
+          offset: 47465
           line: 423
           column: 440
     - pointer: "/validation_rules/4"
       rule_id: "validate_applicability_limits"
       identity_kind: "explicit"
-      unit_id: "normative_44573"
+      unit_id: "normative_45217"
       source_span:
         start:
-          offset: 46714
+          offset: 47466
           line: 424
           column: 1
         end:
-          offset: 47141
+          offset: 47893
           line: 424
           column: 428
   diagnostics:
@@ -1164,26 +1164,26 @@ normative_context:
           column: 227
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28179"
+      unit_id: "normative_28303"
       source_span:
         start:
-          offset: 28179
+          offset: 28303
           line: 371
           column: 1
         end:
-          offset: 28219
+          offset: 28343
           line: 371
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44573"
+      unit_id: "normative_45217"
       source_span:
         start:
-          offset: 44573
+          offset: 45217
           line: 416
           column: 1
         end:
-          offset: 44595
+          offset: 45239
           line: 416
           column: 23
 projection_metadata:
@@ -1193,5 +1193,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a94be758ce0b7a4373477a6e170bba90210ed34f21dab1b17935a376b2de57dc"
-  generated_content_sha256: "sha256:e8c8e82c2c6551db80d4a282e66510ea45f9f3affa4d9e70e0b36d0f5cd220ea"
+    sha256: "sha256:7443469984eac106ff13f4cb83ed49f3bd8e8ffdfff80bdd0902c2c54caf7ecb"
+  generated_content_sha256: "sha256:92c1775e4c58969c1b10943a29d6ecb96324c669b02e02fdd757c2a9d49e2e84"
