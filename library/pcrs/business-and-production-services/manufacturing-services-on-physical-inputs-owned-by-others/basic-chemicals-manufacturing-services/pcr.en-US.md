@@ -98,7 +98,7 @@ Identify the customer stock and its metered receipt at the named intake.
 
 - Selected flow: Natural gas feedstock
 - Flow property / unit: Mass / kg
-- Amount rule: Record documented customer feed receipt separately from natural gas used for site energy. Reconcile the attributed portion with intake, stocks and source records.
+- Amount rule: Trace metered customer gas assigned to chemical conversion, including attributable feed-side losses on that branch, with verified intake, stock and actual disposition records. Where one upstream meter serves both feed and firing, split it with matched measured branch activity. Retain each share once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -112,7 +112,7 @@ Use this energy-input row only when natural gas crosses the operational boundary
 
 - Selected flow: Natural gas fuel
 - Flow property / unit: Mass / kg
-- Amount rule: Record separately metered natural gas used as fuel when present. If a supply meter covers both uses, use the reconciled measured split and count each portion once.
+- Amount rule: Record net natural gas entering for fuel use, including evidenced attributable in-gate losses and excluding returns, retransfers and unused stock. Reconcile actual fuel burned and concurrent combustion coverage separately.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -246,7 +246,7 @@ This elementary flow covers direct release to the receiving air compartment docu
 
 - Selected flow: Fossil carbon dioxide emitted to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use the verified source-specific fossil carbon dioxide mass actually emitted within the boundary. Reconcile overlapping source records so each release contributes once.
+- Amount rule: Use matched combined-stack fossil CO₂ for covered process and combustion releases. Add only independently supported nonoverlapping components for other outlets, sources or intervals.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -260,7 +260,7 @@ Record the environmental release source and the reporting coverage separately fr
 
 - Selected flow: Fossil methane emitted to air
 - Flow property / unit: Mass / kg
-- Amount rule: Include any documented attributable direct methane emission using source-specific records. Keep upstream supply losses in the upstream dataset.
+- Amount rule: Use verified attributable fossil methane from a compatible combustion outlet or from a separately supported leak or vent. Cover each source and interval once. Keep upstream supply losses in the upstream dataset.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -268,19 +268,47 @@ Record the environmental release source and the reporting coverage separately fr
 - Evidence kind: Method formula (`method_formula`)
 - Sources: epa-hydrogen-monitoring-2024; ec-environmental-footprint-2021
 
-###### Direct hydrogen release (`hydrogen_to_air`)
+###### Direct combustion nitrous oxide (`combustion_nitrous_oxide_to_air`)
 
-Report this elementary flow only when measured records or a verified site emissions inventory establish release to air.
+Include only for an evidenced relevant in-gate combustion unit with a verified emitted mass or a factor compatible with actual firing fuel, equipment, mode and control.
 
-- Selected flow: Hydrogen emitted to air
+- Selected flow: Combustion nitrous oxide emitted to air
 - Flow property / unit: Mass / kg
-- Amount rule: Where an attributable direct environmental release is documented, record its supported hydrogen mass. Keep it distinct from material returns and quantities recorded only as sent to abatement.
+- Amount rule: Verify the attributable emitted mass in kg for the matched cohort and divide by A once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: ec-environmental-footprint-2021
+- Sources: epa-hydrogen-monitoring-2024; ipcc-stationary-fuel-2006; epa-ap42-natural-gas-combustion-supplement
+
+###### Direct combustion carbon monoxide (`combustion_carbon_monoxide_to_air`)
+
+Include material combustion carbon monoxide where the actual in-gate source and control state support a matching measurement or factor.
+
+- Selected flow: Combustion carbon monoxide emitted to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verify the attributable emitted mass in kg for the matched cohort and divide by A once.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement
+
+###### Direct hydrogen release (`hydrogen_to_air`)
+
+Report this elementary flow for actual in-gate environmental release supported by matched measurement or a verified source estimate.
+
+- Selected flow: Hydrogen emitted to air
+- Flow property / unit: Mass / kg
+- Amount rule: Use supported hydrogen mass from the final environmental outlet or leak. Follow reused, flared, treated, returned and separately accepted gas to its actual fate, and record atmospheric residual only where evidenced.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: uk-hydrogen-vent-evidence-2026; ec-environmental-footprint-2021
 
 ## 7. Allocation and Co-product Handling
 
@@ -304,8 +332,9 @@ The following evidence ledgers define how to compile the site dataset. Each ledg
 | cp_accepted_hydrogen | toll_hydrogen_conversion | Accepted mass and reversals | Transfer meter and product acceptance ledgers | Unique event and interval IDs, meter, original reading and unit, stream basis, grade, quality record, accepted status, reversal link, time zone | Verify metering and quality status for each first handoff, convert available standardized volume to mass on the matching documented basis and reconcile corrections | kg | Each interval and acceptance or reversal | Full cohort and linked adjacent adjustments | First site-to-customer custody point | Sum unique corrected net accepted hydrogen mass for the matched cohort | Meter calibration, accepted release record and reversible calculation trace |
 | cp_feed_stock | toll_hydrogen_conversion | Feed, inventory and rework | Intake and stock ledgers | Intake meter and interval, owner, material and role, opening and closing positions, recirculation or rework ID, prior-period linkage | Reconcile feed entry, material role and carryover to site transfer and disposition records | kg | Each delivery or interval and cohort boundaries | Matching cohort plus carryover intervals | Site intake and identified intermediate stock | Attribute measured net quantities to the cohort and carry prior burdens once | Meter and stock extracts, documented discrepancy and issued correction |
 | cp_utility | toll_hydrogen_conversion | Attributable utilities and physical driver | Utility meters and source records | Meter and coverage, interval, carrier, original units, source and electricity location, ownership, direct or shared tag, observed driver | Compare meter extracts with utility supply statements and line records, and reconcile site totals to exclusive and shared consumption | original unit per carrier | Each meter interval | Full cohort plus applicable service-related idle intervals | In-scope equipment and documented shared sources | Attribute each carrier in its native unit to the matched cohort before dividing by hydrogen mass | Calibration, common meter reconciliation and energy source proof |
+| cp_firing_and_stack | toll_hydrogen_conversion | Feed, fuel, tail gas and actual outlet coverage | Line map, meters, firing logs and outlet reports | feed and fuel branches, tail gas origin and measured composition, supply, stock and nonburn dispositions, unit and stack IDs, active firing interval, fuel grade and heating value basis, duty and controls, species-specific stack coverage, concentration and matched exhaust volume and units | Reconcile conversion feed, onsite energy and actual firing. Use burner metering for evidenced active firing intervals only after reconciling downstream bypass, purge, returns and other nonburn paths. Tag direct monitoring by species, source, outlet and interval. | kg of fuel and species, reference m3 or MJ | Each firing or outlet interval | Matched cohort with relevant start, stop and idle periods | In-gate conversion and combustion units and final outlets | Actual burned quantity per stream and disjoint measured or calculated releases | Firing logs, gas specification, metering and stack coverage evidence |
 | cp_syngas | toll_hydrogen_conversion | Separately accepted synthesis gas | Product meter and acceptance record | Distinct meter point, unique interval, measured amount and basis, specification, acceptance ID, customer title and destination | Link separately recorded product transfer to the defined contract and joint interval, distinguish internal transfers and confirm acceptance | kg | Each eligible interval and transfer | Only verified coincident joint operation | Eligible synthesis gas handoff at the same facility | Preserve separately accepted output before partitioning shared burdens | Meter and acceptance extracts and documented shared-load relation |
-| cp_disposition | toll_hydrogen_conversion | Rejects, residuals and direct releases | Disposition, treatment and emissions records | Stream identity, originating event, measured amount and unit, accepted or reversed status, destination or compartment, evidence method and source boundary | Reconcile rejects and transfers against stock, treatment receipts and site emissions logs. Check overlap between meters and facility reporting | original unit per stream | Per event or site reporting interval | Matching cohort and documented residual handoffs | Attributable site streams and release sources | Group by individual stream and actual disposition. Trace each event once | Waste receipt, customer return, approved emissions record or documented information gap |
+| cp_disposition | toll_hydrogen_conversion | Rejects, residuals and direct releases | Disposition, treatment and emissions records | Stream identity, originating event, measured amount and unit, accepted or reversed status, final destination and compartment, control, vent or leak ID, species and composition, gas quantity and state, evidence method, source and outlet coverage | Reconcile rejects and transfers against stock, treatment receipts and site emissions logs. Check overlap between meters and facility reporting | original unit per stream | Per event or site reporting interval | Matching cohort and documented residual handoffs | Attributable site streams and release sources | Group by individual stream and actual disposition. Trace each event once | Waste receipt, customer return, approved emissions record or documented information gap |
 
 ### Calculation Rules
 
@@ -314,7 +343,10 @@ The following evidence ledgers define how to compile the site dataset. Each ledg
 | calc_accepted_total | hydrogen_conversion_service, hydrogen_customer_transfer | A is the sum of unique first accepted transfer masses in kg after approved, traceable corrections. Exclude held, rejected and duplicate amounts. A must be positive before normalization. | cp_title_gate; cp_accepted_hydrogen; cp_feed_stock | A, net accepted kg for the cohort | air-products-ung-tolling-2024; holly-refinery-tolling-2015 |
 | calc_meter_mass | hydrogen_customer_transfer, syngas_customer_transfer | If a validated mass record is unavailable, multiply the recorded standard volume by the verified mass density for the same stream on matching recorded reference conditions and composition basis. Preserve original quantities and resulting mass. An undocumented conversion leaves the amount unresolved. | cp_accepted_hydrogen; cp_syngas | verified mass in kg | holly-refinery-tolling-2015 |
 | calc_shared_load | toll_hydrogen_conversion | For each evidenced joint residual, hydrogen share is its measured causal driver divided by the sum of both outlets' comparable driver quantities. Hydrogen-attributed burden is the direct hydrogen amount plus that share of the joint residual. Assign the complementary share to synthesis gas and reconcile both attributed totals to the original measured quantity. | cp_utility; cp_syngas; cp_feed_stock; cp_disposition | directly assigned and shared amounts by stream before normalization | ec-environmental-footprint-2021; air-products-ung-tolling-2024 |
-| calc_service_intensity | toll_hydrogen_conversion | Divide each matched, attributed amount once by A. Retain each numerator unit and link the resulting per-kg value to the service output. Preserve physical transfers and allocation context as reconciliation information. | calc_accepted_total; calc_shared_load; cp_utility; cp_disposition | stream-specific amount per 1 kg reference flow | ec-environmental-footprint-2021 |
+| calc_fuel_fate | Feed, onsite fuel, reused tail gas and imported steam | Reconcile each supply to metered use branches, stock and disposition. Convert reference volume on matched stream composition and reference state for density, or on the disclosed calorific basis for energy. Count feed to conversion separately from fuel imported into the gate, including attributable nonburn losses. Trace any tail gas actually used in onsite firing back to original feed and preserve actual supplied and burned activity. Distinguish imported steam from onsite generation. Count upstream imported steam and the actual direct emissions from onsite steam generation once each for their respective supply. | cp_feed_stock; cp_utility; cp_firing_and_stack | Reconciled material roles, actual burned activity and heat provenance | epa-hydrogen-monitoring-2024; ipcc-stationary-fuel-2006 |
+| calc_combustion_outlets | Onsite firing and common process stacks | Use one representative measured CO₂ total where process and combustion are combined at the same outlet and interval. For disjoint coverage use matched measurement or a supported calculation. In a carbon balance for emitted CO₂, trace fresh feed carbon, imported fuel carbon, stock change, output, physical capture transfers and non-CO₂ losses. Convert the supported atmospheric fossil carbon emitted as CO₂ by the molecular mass ratio and count reused tail-gas carbon only once. Quantify N₂O, methane and CO separately for actual evidenced applicable firing sources, using representative species mass or actual burned activity times a species factor compatible with fuel, unit, duty and control. Match gas grade, calorific and factor basis for conversions. Natural gas factors apply only to compatible natural gas firing. For other material local pollutants, verify the species or actual reporting basis. Resolve coverage by species, even when a common stack has CO₂ monitoring. | cp_firing_and_stack; cp_disposition; calc_fuel_fate | Emitted mass reconciled by species, outlet and interval | epa-hydrogen-monitoring-2024; ipcc-stationary-fuel-2006; epa-ap42-natural-gas-combustion-supplement |
+| calc_vent_species | Actual vents, leaks and post-control residuals | Use verified species mass or multiply species concentration by matched net discharged volume for the same source and interval and convert to kg. For an independently verified net gas discharge, a matching species mass fraction may be applied. Trace gas sent to treatment, reuse or custody transfer and quantify only evidenced final environmental releases. Reconcile any overlap between direct monitoring and leak estimates. Preserve detection limits, unknown amounts and uncovered periods. | cp_disposition; cp_firing_and_stack; calc_fuel_fate | Actual hydrogen and fossil methane mass by source and species | uk-hydrogen-vent-evidence-2026; epa-hydrogen-monitoring-2024 |
+| calc_service_intensity | toll_hydrogen_conversion | Divide each matched, attributed amount once by A. Retain each numerator unit and link the resulting per-kg value to the service output. Preserve physical transfers and allocation context as reconciliation information. | calc_accepted_total; calc_shared_load; cp_utility; cp_disposition; calc_fuel_fate; calc_combustion_outlets; calc_vent_species | stream-specific amount per 1 kg reference flow | ec-environmental-footprint-2021 |
 | calc_stock_reconciliation | toll_hydrogen_conversion | Reconcile each stream's custody and stock across the measured perimeter. Where the site has compatible measurements, reconcile opening stock plus mass inputs against closing stock plus all measured mass outputs including residuals. Keep energy-only readings in the separate utility ledger. Trace internal recirculation to its original intake and carry forward prior-period stock with its burdens. Investigate any unexplained material discrepancy on the declared balance basis. | cp_feed_stock; cp_accepted_hydrogen; cp_syngas; cp_disposition | auditable stock and disposition reconciliation | epa-hydrogen-monitoring-2024; ec-environmental-footprint-2021 |
 
 ### Data Quality Requirements
@@ -362,4 +394,7 @@ The public transactions establish applicability, ownership and metering context.
 | holly-refinery-tolling-2015 | literature | [Holly Energy Partners–Operating and applicable refinery owners, 2015 Master Tolling Agreement (Refinery Assets), `2.3 and Exhibit F](https://www.sec.gov/Archives/edgar/data/48039/000119312515364338/d36860dex102.htm) | Separate refinery transaction documenting retained material title and distinct metered feed and hydrogen delivery. |
 | holly-refinery-amendment-2017 | literature | [Holly Energy Partners–Operating and applicable refinery owners, 2017 amendment, Exhibit C-1](https://www.sec.gov/Archives/edgar/data/48039/000004803917000026/amendmenttotollingagt-refi.htm) | El Dorado natural gas feed, hydrogen output and fee evidence from that separate agreement. |
 | ec-environmental-footprint-2021 | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I, sections 4.4 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng) | Evidence principles for energy provenance, separate inventory and subdivision or causal physical allocation. |
-| epa-hydrogen-monitoring-2024 | official_guidance | [US EPA, Hydrogen Production, Subpart P information sheet, July 2024](https://www.epa.gov/system/files/documents/2024-07/ghgrp_subpartp_infosheet.pdf) | Technical example of boundary-specific site measurement and reconciled direct emissions tracking. |
+| ipcc-stationary-fuel-2006 | official_guidance | [IPCC 2006 Guidelines, Volume 2, Chapter 2 Stationary Combustion](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §2.3.1 and Equation 2.3 | Actual burned fuel activity and compatible technology-specific greenhouse gas factors. |
+| epa-ap42-natural-gas-combustion-supplement | official_guidance | [US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.2–1.4.4 and Tables 1.4-1 and 1.4-2 | Conditional support for compatible natural gas equipment and mode only. Tail gas and mixed fuels need separate evidence. |
+| uk-hydrogen-vent-evidence-2026 | official_guidance | [UK Low Carbon Hydrogen Standard, version 4](https://assets.publishing.service.gov.uk/media/69678bc53d6914d0c58d0d94/uk-low-carbon-hydrogen-standard-v4-january-2026.pdf#page=90), §10 and printed pp. 90–91 | Actual release and terminal fate for purification tail gas, vents and leaks. No regulatory threshold or generic emission amount is adopted. |
+| epa-hydrogen-monitoring-2024 | official_guidance | [US EPA, Hydrogen Production, Subpart P information sheet, July 2024](https://www.epa.gov/system/files/documents/2024-07/ghgrp_subpartp_infosheet.pdf) | Pages 1–2 distinguish combined process and combustion CO₂ monitoring, process-only coverage and distinct stationary units. Inventory coverage follows actual emissions. |
