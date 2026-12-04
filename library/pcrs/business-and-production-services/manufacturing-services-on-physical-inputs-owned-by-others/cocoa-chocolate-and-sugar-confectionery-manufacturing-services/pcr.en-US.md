@@ -123,17 +123,18 @@ Use measured or causally attributed low-voltage draw serving the recorded line. 
 
 ###### Natural gas supplied to site (`roaster_natural_gas`)
 
-Record gas actually burned in the foreground when installed. Use actual fuel conversion evidence and track direct emissions for this operation separately.
+If site gas serves the cohort through a roaster, boiler or thermal oxidizer, account for the upstream supply of gas actually burned plus evidenced attributable non-combustion losses. Record the losses and their fate separately. Leave unused stock, returns and gas used by other customers outside this amount. Link supply once and account for the site's direct combustion separately. Purchased steam carries off-site generation through its supplier dataset, while site-generated steam is an internal transfer.
 
 - Selected flow: Natural gas supplied to site
 - Flow property / unit: Energy / MJ
-- Amount rule: Measured or documented cohort amount
-- Value mode: Foreground record (`foreground_record`)
+- Amount rule: Divide the documented cohort gas supply energy in MJ by the matched positive net kg of accepted cocoa mass.
+- Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Source rule (`source_rule`)
-- Sources: `jrc-fdm-bref-2019`
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas_combustion`
+- Sources: `jrc-fdm-bref-2019`, `ipcc-2006-stationary-combustion`
 
 ###### Purchased process steam (`supplied_steam`)
 
@@ -271,31 +272,138 @@ Record nonconforming cocoa mass routed to treatment at terminal exit. Track reta
 
 ###### Fossil carbon dioxide to air (`onsite_fossil_co2`)
 
-Include only attributable direct fossil combustion emissions from the installed equipment, using actual fuel activity and substantiated quantification.
+Quantify CO₂ from the fossil-carbon fraction of gas burned by installed stationary equipment that serves the cohort. A mixed roaster or oxidizer stack may also carry cocoa-derived CO₂. Use an evidenced carbon-origin split before assigning the mixed outlet result to this fossil flow.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Measured or documented cohort amount
-- Value mode: Foreground record (`foreground_record`)
+- Amount rule: Divide the fossil share of emitted CO₂ in kg by the matched positive net kg of accepted cocoa mass.
+- Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Source rule (`source_rule`)
-- Sources: `jrc-fdm-bref-2019`
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas_combustion`
+- Sources: `ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`
+
+###### Biogenic carbon dioxide to air (`onsite_biogenic_co2`)
+
+Use for combustion CO₂ only if the delivered fuel's biogenic carbon fraction is physically evidenced. Record that fraction separately from fossil CO₂. For a mixed outlet with evidenced cocoa-derived CO₂, identify its process contribution separately before combining non-overlapping masses in the matching elementary flow.
+
+- Selected flow: Biogenic carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the independently supported biogenic share of emitted CO₂ in kg by the matched positive net kg of accepted cocoa mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_release`
+- Sources: `ipcc-2006-stationary-combustion`, `pa-dep-blommer-cocoa-roast-ract`
+
+###### Methane to air (`onsite_combustion_methane`)
+
+Quantify methane in actual exhaust from installed gas combustion, including attributable startup and shutdown where relevant. Track separately any methane in documented on-site gas leakage or unburned purges released to air, using the measured loss and the gas composition. Check each outlet and interval for overlap before reporting both contributions under the appropriate native methane identity.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributed methane mass measured or calculated for the applicable source in kg by the matched positive net kg of accepted cocoa mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas_combustion`
+- Sources: `ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`
+
+###### Nitrous oxide to air (`onsite_combustion_nitrous_oxide`)
+
+Quantify nitrous oxide from actual stationary gas combustion. Match any factor to the installed equipment and controls, including burner design and relevant duty. Record the species mass in kg.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributed nitrous oxide mass in kg by the matched positive net kg of accepted cocoa mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas_combustion`
+- Sources: `ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`
+
+###### Carbon monoxide to air (`onsite_carbon_monoxide`)
+
+When material, quantify carbon monoxide using representative outlet monitoring or a compatible factor for the combustion equipment, control configuration and actual duty. Include a separately supported roast contribution only if the chosen mass basis leaves it uncovered.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributed carbon monoxide mass in kg by the matched positive net kg of accepted cocoa mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_release`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitric oxide to air (`onsite_nitric_oxide`)
+
+Report nitric oxide when material and supported by actual outlet speciation or a transferable species-specific factor for the installed source. A total NOₓ result expressed as NO₂ equivalent provides no nitric oxide mass by itself.
+
+- Selected flow: Nitric oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributed mass of nitric oxide in kg by the matched positive net kg of accepted cocoa mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_release`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitrogen dioxide to air (`onsite_nitrogen_dioxide`)
+
+Report nitrogen dioxide when material and supported by actual outlet speciation or a transferable species-specific factor for the installed source. Retain any separate total NOₓ result as supporting evidence without converting it to this species mass.
+
+- Selected flow: Nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributed mass of nitrogen dioxide in kg by the matched positive net kg of accepted cocoa mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_release`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Acetic acid to air (`roast_acetic_acid`)
+
+Cocoa heating can release acetic acid. Use a representative acetic-acid result from the actual discharge downstream of controls, including any separately documented bypass, or a compound-specific factor demonstrably compatible with that roast configuration and outlet. Bean acid content, pre-control observations and total volatile organic compounds (VOC) provide no acetic acid discharge mass.
+
+- Selected flow: Acetic acid to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributed mass of acetic acid emitted in kg by the matched positive net kg of accepted cocoa mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_release`
+- Sources: `pa-dep-blommer-cocoa-roast-ract`
 
 ###### Particulate matter with aerodynamic diameter at most 10 µm released to air (`process_pm10`)
 
-Record this size fraction only when source monitoring or defensible calculation supports it at the actual discharge point. Collected dust remains a physical residue.
+Record this size fraction from representative monitoring or a compatible calculation at the actual outlet. Include any material combustion contribution only on a common particle-size and filterable or condensable basis. For a combined outlet measured as PM₁₀, use its measured mass once or sum only demonstrated non-overlapping contributions. Collected dust remains a physical residue.
 
 - Selected flow: Particulate matter with aerodynamic diameter at most 10 µm released to air
 - Flow property / unit: Mass / kg
-- Amount rule: Measured or documented cohort amount
-- Value mode: Foreground record (`foreground_record`)
+- Amount rule: Divide the supported, non-overlapping PM₁₀ mass in kg by the matched positive net kg of accepted cocoa mass.
+- Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Source rule (`source_rule`)
-- Sources: `jrc-fdm-bref-2019`
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_release`
+- Sources: `jrc-fdm-bref-2019`, `epa-ap42-natural-gas-combustion`
 
 ### Process: Line cleaning and wastewater handling (`line_support`)
 
@@ -370,7 +478,8 @@ When a collected stream crosses the treatment boundary, document measured or def
 | cp_utilities | cocoa_conversion | Energy by carrier | Meter, operating log, fuel or heat invoice | meter ID, carrier, interval, start and end readings, units, run and lot IDs, conditioning and idle times, heating value or steam enthalpy, shared users and their driver values | Reconcile dedicated meters to site supply and separate metered or apportioned shared loads by carrier and stage | kWh, MJ and invoice units | Each run and utility interval | Same cohort and attributable startup, shutdown and hold windows, including prior carried work | Production equipment and shared services used by the line | Sum by actual carrier and allocate shared loads using the documented causal driver. | Meter calibration, supplier invoice, heat conversion evidence and reconciled share ledger |
 | cp_support | line_support | Cleaning supplies and effluent | Cleaning log, utility record and wastewater transfer or discharge record | cleaning cycle, lot link, meter IDs and readings, water source, electrical load, specific cleaning agent and amount, effluent volume or mass, route and treatment custody, verified discharge species and compartment when applicable | Join each dry or wet cycle to beneficiaries and reconcile metering and treatment records | kWh, m3, kg | Per cycle and effluent transfer or measurement interval | Attributable setup, changeover, shutdown and treatment for the same cohort | Processing line and identified treatment boundary | Aggregate by cycle, actual substance and destination. Assign only the attributable support load. | Sanitation record, readings and actual manifests or discharge monitoring |
 | cp_residuals | cocoa_conversion | Separated shells, fines and off-specification materials | Weigh ticket, disposition register and waste or product receipt | parent lot, separate material identity, wet or dry basis, moisture, mass, owner, first transfer, carrier, receiving entity, end destination and reason for classification | Weigh segregated material and match retained stock, internal rework or external routing to signed disposition evidence | kg and % by mass | Each segregation or transfer | Same cohort, including retained residual stock at both cutoffs | Site separation and verified downstream receiver | Group by material, lot and fate. Distinguish retained stock from transfers and count a terminal transfer once. | Calibrated weights, contracts, transfer receipts and downstream disposition evidence |
-| cp_direct_release | cocoa_conversion | Direct releases from roasting, dust control and installed combustion | Stack record, monitoring report or site-specific emission calculation | declared pollutant, compartment, source and controls, sampling method and interval, flow or input activity, factor and source if used, quantity and uncertainty | Apply representative source measurements or documented activity-and-factor calculation to the corresponding installed operation | kg by substance and compartment | Each measurement period with activity matched to the cohort | Same operating windows as the attributed emissions activity | Monitored vents and installed combustion that serve the line | Sum by pollutant and compartment and apply the relevant operating share once. | Monitoring report or approved calculation basis with activity crosswalk |
+| cp_gas_combustion | cocoa_conversion | Actual stationary gas supply, firing and losses | Burner meter and operating log, fuel specification, invoice, loss and outlet records | burner and outlet ID, direct or indirect firing, boiler or oxidizer service, controls including bypass, fuel grade and composition, carbon origin, meter and interval, volume temperature and pressure or energy basis, higher or lower heating value, stock and transfers where applicable, burned quantity, evidenced loss quantity and fate, lot and run IDs, shared-service driver | Reconcile supply to burner activity and actual losses for the matched cohort. Compare site monitoring to applicable stationary factors by unit, fuel, technology, duty and control. Track service allocations between users and map gas-fired equipment to its actual exhaust outlets. | MJ, standard m3, kg by substance | Each meter interval and associated operating state | Same processing cohort including attributable startup, idle, shutdown and prior carried work | Installed gas-fired roaster, boiler or oxidizer serving the line | per 1 kg reference flow | Calibrated readings, fuel assay or supplier specification, loss documentation, run crosswalk, matched factor and monitoring evidence |
+| cp_direct_release | cocoa_conversion | Actual air releases from cocoa processing and installed combustion | Outlet monitoring, control and activity logs, site-specific emission estimate | species, compartment, source and outlet ID, roast or firing phase, roast feed and duty, control or bypass state, wet or dry and reference flow conditions, species mass or concentration and flow, representativeness, interval, factor basis and uncertainty | Match each outlet and operating period to its serving operations and cohort. Identify combined, separate, controlled and bypass vents. Retain sample methods and both overlapping and separate coverage so each emitted mass can be counted once. | kg by substance and compartment, compatible mass concentration and exhaust flow | Each monitored or modeled operating interval | All attributable states and durations for the same cohort | Actual final outlets and documented bypasses serving the line | per 1 kg reference flow | Outlet map, representative species monitoring or applicable factors, calibration, control data and lot crosswalk |
 
 ### Calculation Rules
 
@@ -379,7 +488,10 @@ When a collected stream crosses the treatment boundary, document measured or def
 | calc_accepted_mass | Service denominator | For a gross reading subtract measured tare in matching units. Sum the positive as-released net masses for unique accepted events, using corrected records where an acceptance entry was reversed or replaced. | cp_release | Total positive net accepted cocoa mass in kg | pronatec-cocoa-mass |
 | calc_cohort_stock | Material and attributable burden | Opening stock plus admitted beans equals closing stock plus physical accepted release, non-service exits and documented mass losses on a common mass basis. Document processing moisture loss separately from cocoa solids and from sanitation water. Compare dry solids using wet mass times one minus the wet-basis moisture fraction where the records support that conversion. Track differences against a documented uncertainty allowance and investigate unexplained differences. Reconcile prior and current attributable burdens into released, closed-failure and carried-stock totals. | cp_custody; cp_stock; cp_release; cp_residuals; cp_utilities; cp_support; cp_direct_release | Matched stock and movement reconciliation with carried burdens and balance reconciliation | jrc-fdm-bref-2019 |
 | calc_shared_load | Shared utilities or cleaning | Multiply the measured shared total by the target cohort's driver divided by the total driver for all supported jobs in the same interval. Preserve both driver quantities and confirm allocated shares sum to the measured total. | cp_utilities; cp_support; cp_stock | Attributed quantities by carrier, substance or support flow | jrc-fdm-bref-2019 |
-| calc_normalize | Reference-flow inventory | Divide each verified cohort exchange total by the matched positive net accepted cocoa mass in kg. Use the burden of earlier stock when it is released and carry quantities and burden associated with future releases forward. Apply equivalent accounting to any documented allocation of genuine joint outputs. | cp_release; cp_stock; cp_utilities; cp_support; cp_residuals; cp_direct_release; cp_custody | Inventory per 1 kg reference flow | |
+| calc_gas_supply | Attributed gas energy and fuel burned | Use burner meter or documented fuel reconciliation on a consistent quantity basis. If using receipts, add relevant opening stock and subtract closing stock, returns, unrelated uses and separately evidenced leaks, vents and unburned purges to establish the burned amount. For supply add documented attributable non-combustion losses to the burned amount and resolve each loss fate separately. Convert gas mass or standard volume using the actual compatible heating value and reference conditions. Investigate unexplained meter differences. | cp_gas_combustion; cp_utilities; cp_stock | Separately tracked gas energy for supply and combustion, with documented loss and fate | ipcc-2006-stationary-combustion; jrc-fdm-bref-2019 |
+| calc_stationary_release | Installed gas combustion and separate gas losses | Use representative species-resolved discharged mass or multiply actually burned fuel by a compatible stationary emission factor for the fuel grade, combustion equipment, operating duty and controls. Match mass, standard volume, or energy units and the higher or lower heating-value basis. For example, MJ burned times kg species per MJ gives kg species. Split CO₂ by supported carbon origin. For a documented unburned loss to air, use the lost gas mass times the measured or documented gas constituent mass fraction. Apply the actual service share for each interval before normalizing. | cp_gas_combustion; cp_direct_release; cp_release | Attributed mass in kg by substance and source, with unburned losses distinct | ipcc-2006-stationary-combustion; epa-ap42-natural-gas-combustion |
+| calc_outlet_release | Roast and combustion outlet reconciliation | For each species, outlet and operating interval, use measured discharge mass or integrate representative concentration times corresponding exhaust flow over the actual duration, using consistent dry or wet and temperature/pressure conditions and converting to kg. Alternatively multiply actual relevant activity by a compatible species-specific factor for the final outlet and control state. At a common outlet use one representative measured species total within its covered fraction and time, or sum independently supported non-overlapping contributions. Count an evidenced bypass or uncovered interval once. Do not add modeled burner or cocoa-process mass to a total already covering that contribution. Use calc_shared_load for attributable shared intervals and retain the split if different native identity or carbon origin is required. Leave unresolved species, origin or quantity as an evidence gap. | cp_direct_release; cp_gas_combustion; cp_utilities; cp_release | Non-overlapping species masses in kg assigned to the accepted cohort | pa-dep-blommer-cocoa-roast-ract; epa-ap42-natural-gas-combustion |
+| calc_normalize | Reference-flow inventory | Divide each verified cohort exchange total by the matched positive net accepted cocoa mass in kg. Use the burden of earlier stock when it is released and carry quantities and burden associated with future releases forward. Apply equivalent accounting to any documented allocation of genuine joint outputs. | cp_release; cp_stock; cp_utilities; cp_support; cp_residuals; cp_direct_release; cp_gas_combustion; cp_custody | Inventory per 1 kg reference flow | |
 
 ### Data Quality Requirements
 
@@ -398,6 +510,7 @@ When a collected stream crosses the treatment boundary, document measured or def
 | `validate_reference` | Denominator and qualifiers | Require exactly one service reference of 1 kg net accepted cocoa mass and at least one supported, positive net release for the cohort. Check net weights against unique acceptance, test, composition, moisture, fineness and state records. Reject denominator sums that include unaccepted mass, rework counted twice or packaging tare. | `pronatec-cocoa-mass` |
 | `validate_cohort` | Material and utility reconciliation | Check matching beneficiary lots and temporal cutoffs for numerator and denominator. Reconcile opening and closing stock, reasoned treatment of failures, material and utility records and shared shares. An unsubstantiated zero or out-of-cohort utility total leaves coverage incomplete. | `jrc-fdm-bref-2019` |
 | `validate_routing` | Outgoing custody and environmental flows | Check separate owners and destinations for shells and fines, signed transfers and actual treatments. Check any direct emissions at the discharge point and reject double counting of service and cocoa mass burdens, internal rework or duplicate residue transfer and treatment. | `unsd-cpc3-2025`, `jrc-fdm-bref-2019` |
+| `validate_air_inventory` | Gas supply, combustion and roast releases | Verify actual gas consumption and attributable losses separately. Require the fuel and outlet coverage claimed for each species, including operating state and any carbon-origin split. Check that an aggregate mixed-outlet measurement and its source components do not overlap in the inventory and that VOC totals are not reported as named species. Document a verified all-electric or externally supplied heat configuration where gas combustion is inapplicable. Missing source data is unresolved. | `ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`, `pa-dep-blommer-cocoa-roast-ract` |
 | `validate_claims` | Dataset interpretation | Bind site criteria and test methods to the actual qualified lot. The reported LCA inventory and these checks provide no independent food compliance determination. Disclose evidence gaps, uncertainty, comparisons constrained by product state and sources of non-comparability. | `codex-cxs141`, `pronatec-cocoa-mass` |
 
 ## 10. Published Dataset Profile
@@ -423,3 +536,6 @@ When a collected stream crosses the treatment boundary, document measured or def
 | cbi-cocoa-processing-2018 | official_guidance | [CBI, A guide to product development for cocoa exporters, 27 June 2018](https://www.cbi.eu/market-information/cocoa-cocoa-products/joint-product-development) | Context for external processing fees and differentiation of origin preparation from manufacturing |
 | codex-cxs141 | standard | [Codex Alimentarius CXS 141-1983, amended 2025](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/ro/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B141-1983%252FCXS_141e.pdf), sections 1–2 | Terminology and distinction between cocoa mass from nibs and fat-removed cocoa cake. Covered scope is limited to its stated single-ingredient route. |
 | jrc-fdm-bref-2019 | official_guidance | [European Commission JRC, Best Available Techniques Reference Document for the Food, Drink and Milk Industries, 2019](https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries), JRC118627 | Sector-wide methods for identifying and monitoring utilities, material losses, waste and treatment. Site records determine cocoa-service quantities. |
+| epa-ap42-natural-gas-combustion | official_guidance | [US EPA AP-42, Natural Gas Combustion, October 2026](<https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf>), §§ 1.4.2–1.4.4, Tables 1.4-1 and 1.4-2 | Stationary boiler and furnace emissions, control and activity basis. Apply factors only where equipment, gas and operating conditions are compatible with the actual source. The NOₓ factors alone cannot resolve NO and NO₂. |
+| ipcc-2006-stationary-combustion | official_guidance | [IPCC 2006 Guidelines, Volume 2, Chapter 2, Stationary Combustion](<https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf>), §§ 2.3.1.1–2.3.1.3 and 2.3.3.4 | Verified fuel burned times a compatible factor and carbon-origin accounting for blended fuels. No site quantity or transferred default factor. |
+| pa-dep-blommer-cocoa-roast-ract | official_guidance | [Pennsylvania DEP, Blommer Chocolate Greenville Plant RACT III review](<https://files.dep.state.pa.us/Air/AirQuality/AQPortalFiles/Permits/RACT/RACT%20II%20is%20RACT%20III/Blommer%20Chocolate%20Co%20Greenville%20Plant/RACT%202%20equals%20R3%20Review%20memo%20Blommer%208.1.2023%20%28updated%29%20JR.pdf#page=13>), process-related VOC discussion and historical stack testing for source 109 | Identifies acetic acid among cocoa volatiles, process release during heating and testing for aggregate VOC. The other plant's monitoring and permit calculations provide no site-specific acetic acid quantity. |
