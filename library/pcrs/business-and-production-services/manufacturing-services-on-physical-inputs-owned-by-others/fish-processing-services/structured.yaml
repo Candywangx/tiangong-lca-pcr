@@ -192,6 +192,24 @@ process_inventory:
                 - alaska-sausage-custom-fish
                 - homer-custom-pricing
             ranges: []
+        - row_id: refrigerant_ammonia_makeup
+          role: "Anhydrous ammonia refrigeration makeup"
+          name: "Anhydrous ammonia refrigeration makeup"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for documented new anhydrous ammonia (R717) actually charged as makeup to an existing on-site refrigeration circuit with attributable demand from the declared fillet processing and freezing. Verify grade, charge event and served loads. Retain usable stored purchases, recovered/reused charge and initial plant asset charge in their documented stock or asset records."
+          amount:
+            expression: "Attributable new charged kg for the matched release cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-fdm-bat-refrigeration
+            ranges: []
       waste:
         []
       elementary:
@@ -388,7 +406,24 @@ process_inventory:
                 - epa-seafood-effluent
             ranges: []
       elementary:
-        []
+        - row_id: refrigerant_ammonia_air
+          role: "Ammonia from refrigeration released to air"
+          name: "Ammonia from refrigeration released to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record only separately supported atmospheric ammonia from the identified R717 circuit. Use a compatible actual measured release or a closed equipment balance linked to evidence of the actual air receiving path. Keep recovered material, other verified fates and unknown missing charge distinct. New charge is independent from measured release."
+          amount:
+            expression: "Attributable supported kg of ammonia released to air divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-food-refrigerant-fates
+            ranges: []
 allocation_rules:
   - rule_id: a_direct_and_shared
     applies_to: "halibut_conversion"
@@ -475,7 +510,7 @@ dataset_production:
       flow_role: "additional supplies and attributable releases"
       record_type: "Material issue, equipment service and release records"
       raw_fields: "Material or substance identity, issue and return, net amount, lot, equipment, initial and final charge or stock, recovered or transferred quantity, monitor, event timing and receiving compartment"
-      collection_method: "Record each additional stream individually from site evidence. Calculate an attributable refrigerant loss only from a supported equipment balance or documented measured loss. Distinguish absent activity and missing evidence."
+      collection_method: "Record each additional stream individually from site evidence. Calculate an attributable refrigerant loss only from a supported equipment balance or documented measured loss. Distinguish absent activity and missing evidence. For applicable refrigeration record actual circuit and grade, service intervals, unused stock, new makeup, previous internal recovery and reuse, opening and closing circuit charge, actual recovered or transferred stock, direct releases and receiving compartments. Match the freezing, pre-release cooling, other served loads and delivered cooling scope. Record known absence and measurement gaps separately."
       unit: "kg, m3, kWh as applicable"
       frequency: "Each issue, service or observed release"
       temporal_coverage: "In-scope intervals and justified shares from shared equipment"
@@ -516,6 +551,20 @@ dataset_production:
       source_ids:
         - codex-fish-practice
         - ak-dec-seafood-wastewater
+    - id: reconcile_actual_r717
+      applies_to: "refrigerant_ammonia_makeup, refrigerant_ammonia_air"
+      rule: "For each identified circuit and matched period, reconcile opening usable unused stock and acquisitions to closing usable stock, unused returns, new charge and distinct evidenced transfers or losses. Separately reconcile opening circuit charge and actual new and reused charge to closing charge, recovered mass and independently evidenced other fates. Quantify an air release only from compatible measurement or a closed species balance with evidence for the actual atmosphere pathway. Use measured air mass or balance-derived mass for a given release only once. Keep recovery, aqueous or other transfer, unapportioned stock and unexplained loss separate. Subdivide attributable circuits or use a documented share of all matched served cooling loads. Separate delivered cooling from on-site charge, electricity and releases and count overlapping supplier stages once. Pass the raw attributed cohort quantities to normalize_cohort once."
+      inputs:
+        - cp_additional
+        - cp_utilities
+        - "refrigeration circuit identity"
+        - "load joins"
+        - inventories
+        - "release evidence and supplier boundaries"
+      output: "Raw matched R717 makeup and emitted NH3 masses in kg, by fate and receiving compartment"
+      source_ids:
+        - eu-fdm-bat-refrigeration
+        - epa-food-refrigerant-fates
     - id: normalize_cohort
       applies_to: "all inventory rows"
       rule: "For each attributable raw exchange quantity A_i from the matched cohort, divide A_i by positive Q once to report the amount per reference flow. Keep physical release and service identities separate and use 1 kg of service as quantitative reference."
@@ -524,6 +573,7 @@ dataset_production:
         - fish_reconciliation
         - utility_and_pack_totals
         - cp_additional
+        - reconcile_actual_r717
       output: "Normalized exchange and supporting coverage in the declared row unit per reference flow"
       source_ids:
         - unsd-cpc3-2025
@@ -566,6 +616,12 @@ validation_rules:
     source_ids:
       - codex-fish-practice
       - alaska-sea-grant-marketing
+  - rule_id: v_refrigerant_and_cold_source
+    applies_to: "Refrigeration source, same release gate and provider coverage"
+    rule: "Verify the actual R717 supply and circuit, charge and recovery distinctions, air receiving compartment and basis of allocation across all served loads. Assess supply-stage overlap and carry unverified withdrawals and other fates as unresolved. Join the attributed cold activity to the accepted unglazed frozen release cohort."
+    source_ids:
+      - eu-fdm-bat-refrigeration
+      - epa-food-refrigerant-fates
   - rule_id: v_residuals
     applies_to: "documented waste and discharge"
     rule: "Verify the residual identities, custody, actual receiving routes and volumes or masses. Distinguish waste to treatment from environmental releases and check for duplicates between gross waste, measured components and reported treatment burdens. Escalate material unmeasured gaps."
@@ -645,9 +701,17 @@ data_sources:
     type: "official_guidance"
     reference: "[US EPA Seafood Processing Effluent Guidelines overview](https://www.epa.gov/eg/seafood-processing-effluent-guidelines)"
     used_for: "Wastewater arises at multiple processing steps. The applicable site records determine the actual route and quantities."
+  - id: "eu-fdm-bat-refrigeration"
+    type: "official_guidance"
+    reference: "[Commission Implementing Decision (EU) 2019/2031, Annex §1.5, BAT 9, official adopted-text copy](https://www.legislation.gov.uk/eudn/2019/2031/annex/division/1/division/1.5/division/1/adopted?view=extent)"
+    used_for: "Establishes ammonia as a suitable refrigeration option in cooling and freezing. Condition on actual installation and observed use."
+  - id: "epa-food-refrigerant-fates"
+    type: "official_guidance"
+    reference: "[US EPA, EPCRA Section 313 Reporting Guidance for Food Processors, §§4.1.4.2 and 4.2.2](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20001IWZ.TXT)"
+    used_for: "Supports distinguishing actual refrigerant inputs, air release and evidenced other receiving fates. The applicable site evidence, rather than any example or reporting threshold, determines quantities."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:90f8e6f4a11482856393b793df7ec9851e5285aa17cd0df56d7964280daf74c6"
+  source_sha256: "sha256:1e9d232b178564cbfe10002061455b3ed8a7c6db8f9ffd3fb98db42476321495"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7906"
@@ -698,16 +762,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21907"
+    - unit_id: "normative_23723"
       family: "allocation"
       span:
         start:
-          offset: 21907
-          line: 313
+          offset: 23723
+          line: 343
           column: 1
         end:
-          offset: 23640
-          line: 321
+          offset: 25456
+          line: 351
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_and_shared | halibut_conversion | Assign metered loads, consumed supplies, packaging, setup, holds, sanitation, rejected work and rework to the causal order first. Use matched duty and measured loads for shared cutting and sealing and measured freezer demand with batch, occupancy, time and loading evidence for shared refrigeration. Reconcile to the supply boundary after excluding directly metered branches already counted. Document assumptions and test sensitivity where attribution is material. | codex-fish-practice |\n| a_stock_and_rework | cohort and rejects | Track opening work and its attributed burden, new work, rework, closing stock and outgoing lots with unique identifiers. Attribute work on failed cuts or seals to the order that caused it. Carry forward burden once when the affected fish remains in stock or is cleared for later release. Keep a zero-accepted-output order separately if causal attribution to a positive cohort is unavailable. | alaska-sea-grant-marketing; codex-fish-practice |\n| a_custody_and_fate | released fish, trim and waste | Attribute the paid conversion to the service once and preserve the fish movements as custody, including useful trim actually returned to the customer. Record the actual trim or frame destination, recipient, terms and quantity. If a distinct genuine co-product exists, use subdivisions and a supported physical causal relationship for shared stages where feasible and disclose the basis and sensitivity. Apply no assumed credit for recovery, disposal or avoided goods. | unsd-cpc3-2025; alaska-sea-grant-marketing; ak-dec-seafood-wastewater |\n\n"
       headings:
@@ -726,12 +790,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21907
-              line: 313
+              offset: 23723
+              line: 343
               column: 1
             end:
-              offset: 21947
-              line: 313
+              offset: 23763
+              line: 343
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -746,18 +810,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33777"
+    - unit_id: "normative_37314"
       family: "validation"
       span:
         start:
-          offset: 33777
-          line: 354
+          offset: 37314
+          line: 385
           column: 1
         end:
-          offset: 35393
-          line: 363
+          offset: 39411
+          line: 395
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicability | fee, source lot and boundary | Verify a single eligible commercial customer-owned route with titled fish maintained from chilled headed-and-gutted receipt to unglazed frozen first release. Reject mixed ownership, packaging-only, untraceable commercial provenance or mixed release states for this route. | unsd-cpc3-2025; unsd-cpc3-packaging; adfg-coar-custom; alaska-sea-grant-marketing |\n| v_reference | halibut_service, accepted_fish_return | Verify a unique positive first-release Q in kg from actual net frozen fish, excluding all packaging and removable ice. Confirm service and physical return are separately identified and no duplicate service is counted at dispatch or repeated inspection. | codex-fillet-standard; unsd-cpc3-2025 |\n| v_cohort | material and operation ledgers | Reproduce the fish, pouch, electricity, water and waste checks for the same time and lot scope, with direct and shared use, pre-release holding, rework, opening and closing stock and failed lots tracked explicitly. Treat unverified amounts and unsupported allocations as findings. | codex-fish-practice; alaska-sea-grant-marketing |\n| v_residuals | documented waste and discharge | Verify the residual identities, custody, actual receiving routes and volumes or masses. Distinguish waste to treatment from environmental releases and check for duplicates between gross waste, measured components and reported treatment burdens. Escalate material unmeasured gaps. | ak-dec-seafood-wastewater; epa-seafood-effluent |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicability | fee, source lot and boundary | Verify a single eligible commercial customer-owned route with titled fish maintained from chilled headed-and-gutted receipt to unglazed frozen first release. Reject mixed ownership, packaging-only, untraceable commercial provenance or mixed release states for this route. | unsd-cpc3-2025; unsd-cpc3-packaging; adfg-coar-custom; alaska-sea-grant-marketing |\n| v_reference | halibut_service, accepted_fish_return | Verify a unique positive first-release Q in kg from actual net frozen fish, excluding all packaging and removable ice. Confirm service and physical return are separately identified and no duplicate service is counted at dispatch or repeated inspection. | codex-fillet-standard; unsd-cpc3-2025 |\n| v_cohort | material and operation ledgers | Reproduce the fish, pouch, electricity, water and waste checks for the same time and lot scope, with direct and shared use, pre-release holding, rework, opening and closing stock and failed lots tracked explicitly. Treat unverified amounts and unsupported allocations as findings. | codex-fish-practice; alaska-sea-grant-marketing |\n| v_refrigerant_and_cold_source | Refrigeration source, same release gate and provider coverage | Verify the actual R717 supply and circuit, charge and recovery distinctions, air receiving compartment and basis of allocation across all served loads. Assess supply-stage overlap and carry unverified withdrawals and other fates as unresolved. Join the attributed cold activity to the accepted unglazed frozen release cohort. | eu-fdm-bat-refrigeration; epa-food-refrigerant-fates |\n| v_residuals | documented waste and discharge | Verify the residual identities, custody, actual receiving routes and volumes or masses. Distinguish waste to treatment from environmental releases and check for duplicates between gross waste, measured components and reported treatment burdens. Escalate material unmeasured gaps. | ak-dec-seafood-wastewater; epa-seafood-effluent |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -774,12 +838,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33777
-              line: 354
+              offset: 37314
+              line: 385
               column: 1
             end:
-              offset: 33799
-              line: 354
+              offset: 37336
+              line: 385
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -837,93 +901,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_and_shared"
       identity_kind: "explicit"
-      unit_id: "normative_21907"
+      unit_id: "normative_23723"
       source_span:
         start:
-          offset: 22020
-          line: 317
+          offset: 23836
+          line: 347
           column: 1
         end:
-          offset: 22553
-          line: 317
+          offset: 24369
+          line: 347
           column: 534
     - pointer: "/allocation_rules/1"
       rule_id: "a_stock_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_21907"
+      unit_id: "normative_23723"
       source_span:
         start:
-          offset: 22554
-          line: 318
+          offset: 24370
+          line: 348
           column: 1
         end:
-          offset: 23041
-          line: 318
+          offset: 24857
+          line: 348
           column: 488
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody_and_fate"
       identity_kind: "explicit"
-      unit_id: "normative_21907"
+      unit_id: "normative_23723"
       source_span:
         start:
-          offset: 23042
-          line: 319
+          offset: 24858
+          line: 349
           column: 1
         end:
-          offset: 23638
-          line: 319
+          offset: 25454
+          line: 349
           column: 597
     - pointer: "/validation_rules/0"
       rule_id: "v_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_33777"
+      unit_id: "normative_37314"
       source_span:
         start:
-          offset: 33872
-          line: 358
+          offset: 37409
+          line: 389
           column: 1
         end:
-          offset: 34280
-          line: 358
+          offset: 37817
+          line: 389
           column: 409
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_33777"
+      unit_id: "normative_37314"
       source_span:
         start:
-          offset: 34281
-          line: 359
+          offset: 37818
+          line: 390
           column: 1
         end:
-          offset: 34631
-          line: 359
+          offset: 38168
+          line: 390
           column: 351
     - pointer: "/validation_rules/2"
       rule_id: "v_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_33777"
+      unit_id: "normative_37314"
       source_span:
         start:
-          offset: 34632
-          line: 360
+          offset: 38169
+          line: 391
           column: 1
         end:
-          offset: 35010
-          line: 360
+          offset: 38547
+          line: 391
           column: 379
     - pointer: "/validation_rules/3"
-      rule_id: "v_residuals"
+      rule_id: "v_refrigerant_and_cold_source"
       identity_kind: "explicit"
-      unit_id: "normative_33777"
+      unit_id: "normative_37314"
       source_span:
         start:
-          offset: 35011
-          line: 361
+          offset: 38548
+          line: 392
           column: 1
         end:
-          offset: 35391
-          line: 361
+          offset: 39028
+          line: 392
+          column: 481
+    - pointer: "/validation_rules/4"
+      rule_id: "v_residuals"
+      identity_kind: "explicit"
+      unit_id: "normative_37314"
+      source_span:
+        start:
+          offset: 39029
+          line: 393
+          column: 1
+        end:
+          offset: 39409
+          line: 393
           column: 381
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -952,27 +1029,27 @@ normative_context:
           column: 226
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21907"
+      unit_id: "normative_23723"
       source_span:
         start:
-          offset: 21907
-          line: 313
+          offset: 23723
+          line: 343
           column: 1
         end:
-          offset: 21947
-          line: 313
+          offset: 23763
+          line: 343
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33777"
+      unit_id: "normative_37314"
       source_span:
         start:
-          offset: 33777
-          line: 354
+          offset: 37314
+          line: 385
           column: 1
         end:
-          offset: 33799
-          line: 354
+          offset: 37336
+          line: 385
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -981,5 +1058,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:90f8e6f4a11482856393b793df7ec9851e5285aa17cd0df56d7964280daf74c6"
-  generated_content_sha256: "sha256:1ebd8440f2298eae54974b626159f3f022cb87086f72d14e6d54073c3068bcc0"
+    sha256: "sha256:1e9d232b178564cbfe10002061455b3ed8a7c6db8f9ffd3fb98db42476321495"
+  generated_content_sha256: "sha256:8df252771f2a313b32616045bf2462157612b6570df0dc9e3c949dc6c5ba3495"
