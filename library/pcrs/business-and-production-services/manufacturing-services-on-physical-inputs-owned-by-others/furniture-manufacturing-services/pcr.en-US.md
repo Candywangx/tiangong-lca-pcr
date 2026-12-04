@@ -175,6 +175,21 @@ Use this card only when the actual identified finish is a matched waterborne pol
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `epa-wood-furniture-coatings`
 
+###### Separately issued paper-backed sanding abrasive (`paper_backed_sanding_abrasive_in`)
+
+Apply where paper-backed abrasive is actually issued for preparation of this table's bare hardwood or sanding an evidenced coating layer. Record its actual backing, mineral or supplied designation, form, lot and grit. Record actual alternative stock forms separately when used. A tool kit or tool body supplies no second independently issued abrasive.
+
+- Selected flow: Paper-backed furniture sanding abrasive
+- Flow property / unit: Mass / kg
+- Amount rule: Net attributable issued mass corrected for closing stock and usable returns, per reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_table_sanding_and_outlets`
+- Sources: `epa-wood-furniture-coatings`; `epa-wood-furniture-profile`
+
 #### Outputs
 
 ##### Product flows
@@ -251,6 +266,85 @@ When generated and discarded, weigh same-job uncured surplus finishing material 
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `epa-wood-furniture-coatings`
 
+###### Separately discarded paper-backed abrasive (`spent_paper_backed_abrasive_waste`)
+
+Use only for actual job-matched spent paper-backed abrasive that is separately identified, weighed and dispatched as waste. Preserve any observed retained dust as part of the transferred article. Account for separately removed captured dust on its actual stream once.
+
+- Selected flow: Spent paper-backed furniture sanding abrasive waste
+- Flow property / unit: Mass / kg
+- Amount rule: Verified net separately transferred waste mass attributable to the eligible table cohort, per reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_table_sanding_and_outlets`
+- Sources: `epa-wood-furniture-coatings`; `epa-wood-furniture-profile`
+
+###### Captured dust from coated hardwood sanding sent to treatment (`captured_coated_hardwood_sanding_dust_waste`)
+
+Use when actual sanding of an identified coated hardwood surface produces separately captured solids weighed and transferred as waste. Retain the coating layer, measured wood/nonwood fractions and moisture where supported. Withhold a split for common collection unless justified by actual measurement. Keep retained stock, spent abrasive and outdoor measurements distinct.
+
+- Selected flow: Captured coated hardwood sanding dust waste
+- Flow property / unit: Mass / kg
+- Amount rule: Verified net separately transferred waste mass attributable to the eligible table cohort, per reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_table_sanding_and_outlets`
+- Sources: `epa-wood-furniture-profile`; `epa-wood-furniture-coatings`; `usda-wood-moisture`
+
+###### Separately transferred wash liquid from waterborne polyurethane finishing (`used_waterborne_finish_wash_liquid_waste`)
+
+Use for actual separately collected and weighed liquid from eligible waterborne polyurethane application-tool cleaning, with verified wash medium, actual composition and first waste recipient. Unused original coating, internally reused liquid, a common mixed shipment and directly discharged liquid each retain the actual material and fate. No cleaner formulation or release follows from a waterborne finish label.
+
+- Selected flow: Waste wash liquid from waterborne polyurethane finishing
+- Flow property / unit: Mass / kg
+- Amount rule: Verified net separately transferred waste mass attributable to the eligible table cohort, per reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_table_sanding_and_outlets`
+- Sources: `epa-wood-furniture-coatings`
+
+##### Elementary flows
+
+###### Filterable PM10 from uncoated hardwood work released outdoors (`uncoated_hardwood_filterable_pm10_air`)
+
+Use only for a measured final outdoor outlet contribution associated with actual uncoated hardwood cutting, planing or sanding for the eligible table. Identify the stock, operation, sampling fraction and controls. This is a source-specific PM10 mass. Abrasive components or other source contributions are not presumed to be wood.
+
+- Selected flow: Filterable PM10 from uncoated hardwood machining to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable outdoor filterable PM10 mass from uncoated work, per reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_table_sanding_and_outlets`
+- Sources: `epa-wood-furniture-profile`; `epa-method-201a`
+
+###### Filterable PM10 from coated hardwood sanding released outdoors (`coated_hardwood_sanding_filterable_pm10_air`)
+
+Use only for verified final outdoor filterable PM10 from an actual sanding or integral pre-acceptance correction of a coated surface. Match the coating stage, wood and abrasive identities, controls and monitoring. Measure or independently establish attributed fractions at a common outlet. A coating or wood split is an analytical result only where separately supported.
+
+- Selected flow: Filterable PM10 from coated hardwood sanding to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable outdoor filterable PM10 mass from coated work, per reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_table_sanding_and_outlets`
+- Sources: `epa-wood-furniture-profile`; `epa-wood-furniture-coatings`; `epa-method-201a`
+
+Record actual PVAc adhesive residues, finish cleanup material or any named volatile release only where the actual material, receipt or discharge and receiving compartment are independently documented. Keep identities and distinct fates open where that evidence is unavailable.
+
 ### Process: Complete table acceptance and handback (`table_release`)
 
 #### Outputs
@@ -305,14 +399,16 @@ Keep the owner's completed physical table separate from the service. Record its 
 | `cp_shop_energy` | `table_workshop` | Electricity and other energy ledger | Submeters, interval readings and corroborating run log | meter ID, source and voltage, start/end readings, equipment ID, observed load and runtime, job ID, setup, cleanup and unrelated/idle periods | Attribute matched job measurements first; otherwise reconcile shared readings and documented physical drivers before allocating. Record other energy purchases separately when evidenced. | kWh or MJ, with original units preserved | Each run or matched meter interval | All attributable operation intervals including rework | Relevant workshop circuits and extraction/shared support | Sum reconciled job amounts per reference flow for the accepted cohort, keeping unidentified load separate. | Calibration, meter reconciliation, load measurement and job timestamps |
 | `cp_finish_and_consumables` | `table_workshop` | Materials used, retained and released | Material issue, return and residue records with chemistry evidence | job, product and batch ID, formulation and composition source, tared issue/return, amount applied, residuals, retained solids, control and release evidence | Weigh actual attributable usage and returns, separate formulation, component mass and fate. Use actual measurements or a verified composition and facility release calculation where supported; never use an unverified shop-wide default. | kg | Each material and issue, application or release event | Entire in-gate application and cleanup, including rework | Workshop stock, finishing and affected release points | Compute each exchange per reference flow, track retained nonwood mass separately and disclose any unsupported composition or release. | Tared records, supplier documentation, job match, and release evidence with uncertainty |
 | `cp_table_residues` | `table_workshop` | Solid wood and coating residual and fate ledger | Segregated weights, stock records and disposition records | job, lot, type, contamination, tared amount, wood fraction, representative moisture, container, date, recipient, custody category and route | Weigh and segregate trim, offcuts and dust by lot and coating status. Match waste receipts, owner return records or recovery acceptance to the measured streams. Record material held at cutoff and unknown destination separately. | kg, dry-basis moisture fraction | Each segregated lot and transfer | From stock issue through release and disposition reconciliation | Workshop collection, holding and outbound handoff | Sum each physical stream once per reference flow by mutually exclusive custody or treatment fate. Trace subsequent records back to the matched stock. | Scale/tare, collection coverage, sample records, manifests and third-party receipts |
+| `cp_table_sanding_and_outlets` | `table_workshop` | Sanding stock, capture, finishing wash and actual outdoor particulate | Stage, issue, segregation, dispatch and monitoring records | Job and table IDs, stock and layer, observed operation and sanding paper, finish and actual wash formulations, issue/return and stock, collector and controls, outlet and discharge medium, sample method, size, measured concentration or mass, flow or discharge volume, matching conditions and interval, blanks and detection limits, tared shipment, treatment | Separate actual uncoated and coated work by job and time. Match actual collection, storage and handoff and outdoor monitoring. Shared sources need documented disjoint attribution and coverage. | kg, mg/m3, compatible m3, dry-basis wood moisture where relevant | Each issue, transfer and covered measurement interval | Same eligible closed table cohort and monitored operation | Declared machining and finish cell, verified first receiver and outdoor outlet | per reference flow | Traceable supply and operation logs, capture/outlet path and closure, verified tare and receiver, source measurements |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_count_service` | accepted_table_service | Count distinct table IDs with verified separate payment, continuous customer title and first signed complete handback. For a homogeneous cohort, divide summed attributable amounts by that positive count after matching numerator, site and dates, and keep separate strata for different table specifications or routes. | `cp_table_job`; `cp_shop_energy`; `cp_hardwood_stock`; `cp_finished_table_mass`; `cp_finish_and_consumables`; `cp_table_residues` | accepted service count and inventory per reference flow | `unsd-cpc3-furniture-service` |
-| `calc_wood_dry_balance` | dry wood ledger | For each material and stage, dry wood mass = net conditioned wood mass / (1 + dry-basis moisture fraction). If the meter reports wet-basis fraction, divide that fraction by one minus itself to get the dry-basis fraction. Conditioned wood excludes actual nonwood mass such as coating, adhesive solids and hardware. Sum opening wood and received wood, subtract closing wood (including unfinished stock), net wood in the accepted table, unused wood returns, and each mutually exclusive wood residual output. Report the signed difference and propagated weighing, moisture and disaggregation uncertainty; investigate unexplained differences above that documented uncertainty. | `cp_hardwood_stock`; `cp_finished_table_mass`; `cp_table_residues`; `cp_finish_and_consumables` | dry wood reconciliation and difference, in kg | `usda-wood-moisture` |
+| `calc_count_service` | accepted_table_service | Count distinct table IDs with verified separate payment, continuous customer title and first signed complete handback. For a homogeneous cohort, divide summed attributable amounts by that positive count after matching numerator, site and dates, and keep separate strata for different table specifications or routes. | `cp_table_job`; `cp_shop_energy`; `cp_hardwood_stock`; `cp_finished_table_mass`; `cp_finish_and_consumables`; `cp_table_residues`; `cp_table_sanding_and_outlets` | accepted service count and inventory per reference flow | `unsd-cpc3-furniture-service` |
+| `calc_wood_dry_balance` | dry wood ledger | For each material and stage, dry wood mass = net conditioned wood mass / (1 + dry-basis moisture fraction). If the meter reports wet-basis fraction, divide that fraction by one minus itself to get the dry-basis fraction. Conditioned wood excludes actual nonwood mass such as coating, adhesive solids and hardware. Sum opening wood and received wood, subtract closing wood (including unfinished stock), net wood in the accepted table, unused wood returns, and each nonoverlapping dry wood residual or measured emitted wood fraction. Report the signed difference and propagated weighing, moisture and disaggregation uncertainty; investigate unexplained differences above that documented uncertainty. | `cp_hardwood_stock`; `cp_finished_table_mass`; `cp_table_residues`; `cp_finish_and_consumables` | dry wood reconciliation and difference, in kg | `usda-wood-moisture` |
 | `calc_actual_finish` | separately identified finish and adhesive exchanges | Reconcile issued amount minus return or stock change to evidenced retained solids, spent material and any independently supported release. Document additions separately and use measured composition to keep wood, water and nonwood solids on consistent bases. Treat unsupported fractions as gaps. | `cp_finish_and_consumables`; `cp_finished_table_mass`; `cp_table_residues` | matched material and release ledger with unaccounted fraction | `epa-wood-furniture-coatings` |
+| `calc_table_sanding_fates` | Abrasive, disjoint managed waste transfers and source-specific outdoor particulate | Reconcile qualifying abrasive draw as attributed opening stock and issues less closing stock and usable returns. For separate waste transfers, use directly recorded net mass or subtract matched tare once from measured gross mass. For an attributed final outlet use actual discharged filterable PM10 mass or multiply matched measured concentration by discharged air volume for the same basis and interval and convert mg to kg. Reconcile background, capture and bypass coverage without subtracting captured mass from a downstream measurement. Preserve distinct uncoated and coated source contributions only where independently supported. If evidence covers only a shared aggregate, enter it once under its verified identity and keep any unsupported material split unresolved. Keep assayed wood, coating and abrasive constituents distinct and do not add contained masses again to total PM10. Use the supported wood fraction and moisture once in the dry wood balance. Do not convert a balance residual or occupational sample to outdoor mass. Normalize each quantity once by the accepted table count. | `cp_table_sanding_and_outlets`; `cp_table_residues`; `cp_finish_and_consumables`; `cp_table_job` | Net controlled outlet and waste mass by stream, issue and retained fractions, and coverage gaps | `epa-wood-furniture-profile`; `epa-wood-furniture-coatings`; `epa-method-201a`; `usda-wood-moisture` |
 
 ### Data Quality Requirements
 
@@ -354,4 +450,6 @@ Keep the owner's completed physical table separate from the service. Record its 
 | `heartpine-family-builds` | literature | [Heartpine Customs furniture portfolio](https://www.heartpinecustoms.com/custom-wood-furniture) | Distinct first-build cases and a separately identified excluded existing-table project |
 | `tablemaker-workshop-pricing` | literature | [Tablemaker, workshop time in bespoke pricing](https://www.tablemaker.co.uk/pricing) | Distinct quoted workshop time and operation coverage, without adopting materials ownership or prices |
 | `usda-wood-moisture` | handbook | [USDA Forest Products Laboratory, Wood Handbook, Chapter 13, 2021](https://research.fs.usda.gov/treesearch/62261) | Dry-basis moisture definition, representative measurement and limits |
+| `epa-wood-furniture-profile` | official_guidance | [US EPA, Profile of the Wood Furniture and Fixtures Industry](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=50000D9E.TXT) | III.A.3–4 and III.B.2–4 distinguish uncoated machining dust, finish-stage coated dust, and cleaning residues. Technical mechanism only. |
+| `epa-method-201a` | official_guidance | [US EPA, Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1) | §§1–3 describe size-resolved filterable PM mass measured at actual stationary outlets. No workshop rate is inferred. |
 | `epa-wood-furniture-coatings` | official_guidance | [US EPA, Case Studies: Low-VOC/HAP Wood Furniture Coatings](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1008WZ3.TXT) | Finishing, adhesive, cleanup and possible release evidence, without transferring regulatory limits or factors |

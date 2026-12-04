@@ -175,6 +175,21 @@ Peach State Sawyer Services 记录了用客户家族早先锯制的红栎木板�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`epa-wood-furniture-coatings`
 
+###### 单独领用的纸基打磨磨料（`paper_backed_sanding_abrasive_in`）
+
+适用于实际领用的纸基磨料，用于本餐桌未涂装硬木处理或有凭证的涂层打磨。记录实际背基、磨料矿物或供应标识、形态、批次及粒度。其他实际用料形态另列，已包含在工具套装或本体内的磨料不重复作为独立领用。
+
+- 选定流：家具打磨用纸基磨料
+- 流属性/单位：质量 / kg
+- 数量规则：核对期末库存和可用退料后的可归属净领用质量，按每参考流计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_table_sanding_and_outlets`
+- 来源：`epa-wood-furniture-coatings`；`epa-wood-furniture-profile`
+
 #### 输出
 
 ##### 产品流
@@ -251,6 +266,85 @@ Peach State Sawyer Services 记录了用客户家族早先锯制的红栎木板�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`epa-wood-furniture-coatings`
 
+###### 单独弃置的纸基磨料（`spent_paper_backed_abrasive_waste`）
+
+仅用于实际相关、经单独识别和称量并作为废物转出的废纸基磨料。实际滞留粉尘随实物移交量保留，已单独清除的捕集粉尘按实际物流计一次。
+
+- 选定流：家具打磨用废纸基磨料
+- 流属性/单位：质量 / kg
+- 数量规则：归属于合格餐桌批组的独立转出废物净核实质量，按每参考流计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_table_sanding_and_outlets`
+- 来源：`epa-wood-furniture-coatings`；`epa-wood-furniture-profile`
+
+###### 送处理的涂装硬木打磨捕集粉尘（`captured_coated_hardwood_sanding_dust_waste`）
+
+用于打磨已识别涂层的硬木表面实际产生、单独捕集并称量转出的固体废物。保留涂层信息及有据可查的木质和非木质实测组分及含水率。共用捕集在缺少实测依据时不拆分。留存库存、弃置磨料和室外实测量分别记录。
+
+- 选定流：涂装硬木打磨捕集粉尘废物
+- 流属性/单位：质量 / kg
+- 数量规则：归属于合格餐桌批组的独立转出废物净核实质量，按每参考流计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_table_sanding_and_outlets`
+- 来源：`epa-wood-furniture-profile`；`epa-wood-furniture-coatings`；`usda-wood-moisture`
+
+###### 单独转出的水性聚氨酯涂饰工具清洗废液（`used_waterborne_finish_wash_liquid_waste`）
+
+用于合格水性聚氨酯涂装工具清洗产生、实际单独收集及称量的废液，并核实清洗介质、实际组成及首个废物接收方。未用原涂料、内部回用液、混合转运液及直接排放液各按真实物料和去向记录。不得由水性涂料标签推断清洗剂配方或释放。
+
+- 选定流：水性聚氨酯涂饰工具清洗废液
+- 流属性/单位：质量 / kg
+- 数量规则：归属于合格餐桌批组的独立转出废物净核实质量，按每参考流计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_table_sanding_and_outlets`
+- 来源：`epa-wood-furniture-coatings`
+
+##### 基本流
+
+###### 未涂装硬木作业排至室外的可过滤 PM10（`uncoated_hardwood_filterable_pm10_air`）
+
+仅用于合格餐桌实际未涂装硬木切削、刨削或打磨中，经测量可归属于最终室外排口的部分。识别木料、工序、采样组分和控制状态。此为特定作业来源的 PM10 质量。磨料组分或其他来源不能默认视作木质。
+
+- 选定流：未涂装硬木加工排至空气的可过滤 PM10
+- 流属性/单位：质量 / kg
+- 数量规则：未涂装作业实际排至室外且经核实的归属可过滤 PM10 质量，按每参考流计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_table_sanding_and_outlets`
+- 来源：`epa-wood-furniture-profile`；`epa-method-201a`
+
+###### 涂装硬木打磨排至室外的可过滤 PM10（`coated_hardwood_sanding_filterable_pm10_air`）
+
+仅用于对已涂装表面实际打磨或作为首次验收前配套纠正作业，经证实最终排至室外的可过滤 PM10。核对涂层阶段、木料及磨料身份、控制及监测。共用排口须量测或独立证实可归属的份额。涂层或木材组分拆分须有单独分析证据。
+
+- 选定流：涂装硬木打磨排至空气的可过滤 PM10
+- 流属性/单位：质量 / kg
+- 数量规则：涂装后作业实际排至室外且经核实的归属可过滤 PM10 质量，按每参考流计。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_table_sanding_and_outlets`
+- 来源：`epa-wood-furniture-profile`；`epa-wood-furniture-coatings`；`epa-method-201a`
+
+仅在实际物料、接收或排放和接收介质均有独立凭证时，记录实际聚醋酸乙烯酯胶残余、涂装清理物料或具名挥发物排放。缺少凭证的身份及各去向列作缺口。
+
 ### 过程：完整餐桌验收交还（`table_release`）
 
 #### 输出
@@ -305,14 +399,16 @@ Peach State Sawyer Services 记录了用客户家族早先锯制的红栎木板�
 | `cp_shop_energy` | `table_workshop` | 电量和其他能耗台账 | 分表、分时读数及作业日志 | 仪表编号、能源来源和电压、起止读数、设备编号、实测负荷及运行时间、订单号、准备和清理及无关或空转时段 | 优先按实测归相应订单，否则在分配前核对共用表读数和实际物理量。另行记录有凭证的其他能源采购。 | kWh 或 MJ，保留原始单位 | 每次运行或匹配计量区间 | 覆盖所有相关作业时段，包括返工 | 有关工场回路和集尘及共用辅助设施 | 将已核对的订单量加总为验收批组每参考流用量，单独列示归属不明的负荷。 | 校准、仪表核对、负荷测量及订单时间记录 |
 | `cp_finish_and_consumables` | `table_workshop` | 用料、保留和释放台账 | 有化学组成证据的领退料及残余物记录 | 订单、产品及批号、配方和组成来源、去皮领用及退回量、施用量、残余量、保留固体、控制及排放凭证 | 称量实际可归属的耗用和退回，按配方、组分质量和去向区分。在有依据时使用实测数据，或采用核实的组成与场址排放计算，严禁使用未验证的工场通用默认值。 | kg | 每种材料及每次领用、施用或释放 | 边界内全部施用和清理期间，包括返工 | 工场库存、涂饰工位及相关排放点 | 按每参考流计算独立交换，单独记录非木质保留质量，披露无证据的组成或排放。 | 去皮记录、供应商资料、与订单匹配的证据以及包含不确定度的排放凭证 |
 | `cp_table_residues` | `table_workshop` | 木质固体及涂饰残余物和去向台账 | 分类称重、库存及去向凭证 | 订单号、批号、种类、污染状态、去皮数量、木质份额、代表性含水率、容器、日期、接收方、保管类别及去向 | 按批次和涂饰状态分类称量修边料、边角料和粉尘。将废物接收单、归还客户凭证或回收接收记录与实测流匹配，分别记录截止日暂存物及未知去向。 | kg，干基含水质量分数 | 每批分类物料及每次转移 | 从领料至放行并核对去向 | 工场收集、暂存及出场交接 | 各实物流按互斥保管或处理去向仅计一次，归于每参考流；把后续凭证关联到相应库存。 | 秤及去皮记录、收集覆盖、样本记录、转移联单及第三方回执 |
+| `cp_table_sanding_and_outlets` | `table_workshop` | 打磨用料、捕集物、涂饰清洗及实际室外颗粒物 | 工序、领料、分流、移交及监测记录 | 工单和餐桌标识、木料与涂层、实际工序及打磨砂纸、涂饰及实际清洗配方、领用退回与库存、捕集设备与控制、排口和排放介质、采样方法、粒径、实测浓度或质量、流量或排气体积、同一状态与时段、空白及检出限、扣皮后的移交量、处理 | 按工单和时段分开实际未涂装和涂装后作业。匹配实际捕集、留存、移交及室外监测。共用来源须有不重叠的归属和覆盖凭证。 | kg、mg/m3、相容的 m3，适用时为木材干基含水率 | 每次领用、转出和覆盖实测时段 | 同一合格已结餐桌批组及相应监测工序 | 声明的加工涂饰单元、经核实的首个接收方及室外排口 | 每参考流 | 可追溯的供应及作业记录、捕集排放路径和对账、核实皮重及接收方、源项实测 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_count_service` | accepted_table_service | 对已核实单独付款、客户持续拥有并签认首次完整交还的餐桌按编号去重计数。同质批组应匹配分子、场址和时段后，将归属的数量合计除以正验收件数。不同餐桌规格或路线分组统计。 | `cp_table_job`; `cp_shop_energy`; `cp_hardwood_stock`; `cp_finished_table_mass`; `cp_finish_and_consumables`; `cp_table_residues` | 已验收服务数及每参考流的清单 | `unsd-cpc3-furniture-service` |
-| `calc_wood_dry_balance` | 木材绝干质量台账 | 对各项材料及工序计算，绝干木材质量 = 调湿状态木材净质量 / (1 + 干基含水质量分数)。若仪表读数为湿基分数，该分数除以一减该分数得到干基分数。调湿状态木材不含涂层、胶黏剂固体、五金等实测非木质质量。期初木材与接收木材之和，扣除期末木材（含未完成库存）、验收餐桌净木量、退回的未用木料和各自互斥的木质残余物。报告带符号差额及称量、含水率和质量拆分传递的不确定度。调查超出已记录不确定度的未解释差额。 | `cp_hardwood_stock`; `cp_finished_table_mass`; `cp_table_residues`; `cp_finish_and_consumables` | kg 为单位的木材绝干质量核对及差额 | `usda-wood-moisture` |
+| `calc_count_service` | accepted_table_service | 对已核实单独付款、客户持续拥有并签认首次完整交还的餐桌按编号去重计数。同质批组应匹配分子、场址和时段后，将归属的数量合计除以正验收件数。不同餐桌规格或路线分组统计。 | `cp_table_job`; `cp_shop_energy`; `cp_hardwood_stock`; `cp_finished_table_mass`; `cp_finish_and_consumables`; `cp_table_residues`; `cp_table_sanding_and_outlets` | 已验收服务数及每参考流的清单 | `unsd-cpc3-furniture-service` |
+| `calc_wood_dry_balance` | 木材绝干质量台账 | 对各项材料及工序计算，绝干木材质量 = 调湿状态木材净质量 / (1 + 干基含水质量分数)。若仪表读数为湿基分数，该分数除以一减该分数得到干基分数。调湿状态木材不含涂层、胶黏剂固体、五金等实测非木质质量。期初木材与接收木材之和，扣除期末木材（含未完成库存）、验收餐桌净木量、退回的未用木料和各项不重叠的绝干木质残余物或实测排放的木质组分。报告带符号差额及称量、含水率和质量拆分传递的不确定度。调查超出已记录不确定度的未解释差额。 | `cp_hardwood_stock`; `cp_finished_table_mass`; `cp_table_residues`; `cp_finish_and_consumables` | kg 为单位的木材绝干质量核对及差额 | `usda-wood-moisture` |
 | `calc_actual_finish` | 分别识别的涂饰和胶黏剂交换 | 将发出数量扣除退回量或库存变动后，与保留固体、废弃材料和各项独立证据支持的排放核对。另行记录添加材料，使用实测组成保证木料、水及非木质固体基准一致。无依据的组分份额记录为缺口。 | `cp_finish_and_consumables`; `cp_finished_table_mass`; `cp_table_residues` | 匹配的用料和释放台账及未核算份额 | `epa-wood-furniture-coatings` |
+| `calc_table_sanding_fates` | 磨料、不重叠的受管理废物转移及特定来源的室外颗粒物 | 磨料净领用量按归属期初及领用量减期末库存与可用退料对账。单独转出废物采用直接实测净质量，或由实测毛重一次扣除匹配皮重。对于可归属的最终排口，采用实际排放的可过滤 PM10 质量，或将相匹配的实测浓度乘以同一基准和时段的排气体积，并将 mg 换算为 kg。核对背景、捕集和旁路覆盖，控制后测量不再扣减捕集量。只有独立证据支持时才区分未涂装与涂装后作业贡献。若只能证实共用总量，按经核实的流身份只计一次，不明材料份额单列。实测木质、涂层及磨料组分分开记录，内含质量不再加到 PM10 总量。绝干木账仅计一次有证据的木质份额，并采用匹配含水率。不得用平衡差额或职业接触样品推算室外排放质量。各数量仅按已验收餐桌件数归一化一次。 | `cp_table_sanding_and_outlets`; `cp_table_residues`; `cp_finish_and_consumables`; `cp_table_job` | 按物流区分的控制后排口和废物净质量、领用与留存份额及覆盖缺口 | `epa-wood-furniture-profile`; `epa-wood-furniture-coatings`; `epa-method-201a`; `usda-wood-moisture` |
 
 ### 数据质量要求
 
@@ -354,4 +450,6 @@ Peach State Sawyer Services 记录了用客户家族早先锯制的红栎木板�
 | `heartpine-family-builds` | literature | [Heartpine Customs 家具作品集](https://www.heartpinecustoms.com/custom-wood-furniture) | 不同的新制案例，以及应排除的已有成品桌改制案例 |
 | `tablemaker-workshop-pricing` | literature | [Tablemaker，定制报价的工场工时](https://www.tablemaker.co.uk/pricing) | 单列工场工时及工序覆盖，未采用其供材权属或价格 |
 | `usda-wood-moisture` | handbook | [美国农业部林产品实验室《木材手册》，第 13 章，2021 年](https://research.fs.usda.gov/treesearch/62261) | 干基含水率定义、代表性测量及其局限 |
+| `epa-wood-furniture-profile` | official_guidance | [美国环保署，《木家具及固定装置行业概况》](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=50000D9E.TXT) | 第 III.A.3–4 和 III.B.2–4 节区分未涂装加工粉尘、涂饰后打磨粉尘与清洗残余物，仅用作过程依据。 |
+| `epa-method-201a` | official_guidance | [美国环保署 Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1) | 第 1–3 节说明实际固定排口按粒径测量可过滤颗粒物质量的方法，不提供本工场排放率。 |
 | `epa-wood-furniture-coatings` | official_guidance | [美国环境保护署《低 VOC/HAP 木家具涂料案例研究》](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1008WZ3.TXT) | 涂饰、胶合、清理及可能的排放证据，未引入法规限值或因子 |
