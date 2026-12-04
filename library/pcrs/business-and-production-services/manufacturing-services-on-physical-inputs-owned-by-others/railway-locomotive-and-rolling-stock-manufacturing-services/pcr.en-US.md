@@ -165,11 +165,11 @@ Record the grid portion of the actual electricity mix for fabrication, handling 
 
 ###### Solid steel welding wire (`steel_welding_wire`)
 
-If issued and consumed, use the actual wire specification and supplier record. Deduct documented unused stock, and trace the consumed wire to job, associated residues and deposited material.
+Verify the actual grade, supplier lot and job issue. Reconcile net wire draw including documented discarded wire, with closing inventory and usable returns excluded. Retain melted electrode mass separately from unmelted discards, and trace deposited material and associated residues to the actual work.
 
 - Selected flow: Solid steel welding wire
 - Flow property / unit: Mass / kg
-- Amount rule: Stock-adjusted consumed mass for the cohort
+- Amount rule: Stock-adjusted net wire draw attributable to the cohort divided by N
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 item reference flow
@@ -177,6 +177,55 @@ If issued and consumed, use the actual wire specification and supplier record. D
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `lok-sabha-wagon-procurement-1995`
 
+
+###### Separately supplied carbon dioxide for wagon body welding (`weld_shielding_co2_in`)
+
+Apply only when an eligible electric arc weld on the wagon body or its integral fabrication joint uses a verified separate pure CO₂ supply. Confirm the actual technique and supplier gas identity. Record mixtures separately by their actual identity. Keep supplied mass, actual environmental gas fate and unrelated stock or operations distinct.
+
+- Selected flow: Carbon dioxide for welding shielding
+- Flow property / unit: Mass / kg
+- Amount rule: Net directly delivered or reconciled supplied mass attributable to the covered welding divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_wagon_weld`
+- Sources: `epa-ap42-12-19`; `niosh-mild-steel-welding-2014`
+
+#### Outputs
+
+##### Elementary flows
+
+###### Wagon body arc-welding PM10 released outdoors (`wagon_weld_pm10_air`)
+
+Use only when actual welding of the qualified new wagon body or its integral joint has a verified PM10 release after any working controls. Reconcile the documented wire, process, base metal, surface condition, exhaust and sampled particle fraction. Keep generated and captured fume distinct from actual outdoor release.
+
+- Selected flow: Welding particulate matter, PM10, to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable outdoor PM10 mass from actual covered welds divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_wagon_weld`
+- Sources: `epa-ap42-12-19`; `niosh-mild-steel-welding-2014`
+
+###### Wagon body welding particulate manganese released outdoors (`wagon_weld_particulate_mn_air`)
+
+Use only for verified particulate manganese at the actual outdoor welding outlet on a reported elemental Mn mass basis. Confirm the particle fraction and compatible base and filler chemistry. A result reported as total Mn does not identify a particular manganese compound. Identify Mn within measured PM10 as a contained contribution.
+
+- Selected flow: Particulate manganese as Mn to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable particulate Mn mass actually released outdoors divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_wagon_weld`
+- Sources: `epa-ap42-12-19`; `niosh-mild-steel-welding-2014`
 
 ### Process: Finishing, inspection and accepted plant handover (`accept`)
 
@@ -297,6 +346,21 @@ Use weighed offcuts and rejects that enter this documented scrap stream. Trace o
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ec-pef-2021`
 
+###### Separately transferred captured wagon welding fume solids (`captured_wagon_weld_fume_waste`)
+
+Use for identifiable fume solids collected from actual covered wagon body welding, weighed separately and dispatched to a verified treatment recipient. Keep retained collector stock, separately used filters, bulk plate scrap and coating waste distinct. When fume remains in a weighed spent filter or mixed shipment, account for that transfer once under its actual identity.
+
+- Selected flow: Captured steel wagon welding fume solids waste
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable verified mass of independent net waste transfer divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_wagon_weld_waste`
+- Sources: `epa-ap42-12-19`; `ec-pef-2021`
+
 ###### Waste solvent-borne alkyd primer (`waste_alkyd_primer`)
 
 Conditional on separate collection of this residual wet formulation for external treatment. Record its actual composition and destination. Separately identify sludge, spent cleaner, filters or other residual material when generated.
@@ -331,13 +395,16 @@ Use stand-alone field ledgers for actual activities, because the candidate flow 
 | cp_handover | accept | First completed service and custody handover | inspection_acceptance_and_handover_record | work order, configuration control ID, wagon ID, actual net mass or evidence, test event and required result, competent acceptor, hold or rework status, first signed acceptance and delivery timestamp | Match the documented test and disposition record to an authorized first acceptance and physical delivery record. Reconcile IDs and exclude units with incomplete evidence. Preserve records from failed attempts, later signoffs and earlier custody receipts. | item, kg, date-time | per test, status change, acceptance and handover | fabrication through gate, including repeat work and documented holding | fabrication, inspection and agreed plant handover point | Dedupe eligible wagon IDs across releases and dates. Keep signed custody transfers and mass records as independent physical evidence. | controlled configuration record, traceable test, signatures, calibrated scale evidence or traceable weight record, delivery receipt |
 | cp_meters | fabricate | Utility supply and activity attribution | meter_and_activity_record | supply identity, feeder and device, opening and closing readings, meter interval, active and idle time, order, finish or test event, pooled driver and other loads | Read submeters by interval and reconcile to the encompassing meter, utility records and order activity logs. Segregate independent supplies and reconcile attributable idle loads. Document and test physical drivers for any shared pool. | kWh, MJ, h | per relevant meter interval or shift, plus utility reconciliation | same production, holding and cleanup intervals as recorded for the cohort, including carried loads | fabrication, finishing, handling, inspection and cleanup | Sum nonoverlapping direct amounts and supported interval shares by actual supply. Retain the unassigned remainder and its disposition. | meter readings and calibration, invoices, driver validation and interval ledger |
 | cp_consumable | accept | Consumables, formulation and direct releases | material_use_and_release_record | order, purchased grade or formulation, supplier and lot, composition source, issue or measured use, unused return, contained quantity, captured amount, medium, emission measurement or estimate method | Verify purchased material specifications and safety data against purchase and issue records. Capture actual net amounts by substance or product. For each evidenced release use site measurements or a documented mass balance and check overlap with aggregate releases and waste. | kg, m3 where applicable | per lot issue, coating or cleanup event, measurement and stock close | all use and release intervals assigned to the cohort | fabrication, finishing and cleanup | Sum stock-adjusted and attributed quantities by identity, state and medium. Preserve release calculations and any unassigned difference. | supplier declarations, weighing or meter records, stock balance, measurements or calculation provenance |
+| cp_wagon_weld | fabricate | Actual wagon body weld inputs and verified outdoor particulate | Weld, supply, collector and monitoring ledger | Order, wagon ID, joint and method, base and surface, filler classification, actual wire draw and melt-consumed mass, gas identity and delivery, capture and recirculation, sample basis, PM10 or Mn and size fraction, discharged volume, outdoor outlet, interval and detection limits | Link eligible welding and stock records to the actual source and control operation. Retain disjoint production periods and corroborate source partition. Distinguish worker or pre-control observations from actual environmental release. | kg, mg/m3 and compatible m3 or gas unit | Each issue, weld and monitored interval | Matched active production and monitored discharge in closed cohort | Actual covered body welds and documented final outdoor outlet | per reference flow | Weld log, lot records, supply reconciliation and actual outlet measurement evidence |
+| cp_wagon_weld_waste | residuals | Separately dispatched captured weld fume solids | Segregation and waste handover record | Weld/source IDs, collector, composition, generation and holdings, tare and separate shipment mass, receiver, treatment and scope | Link collector and verified waste movement to the actual covered welds. Record retained dust or actual mixed filter material in its own disposition. | kg | Each separate recorded handoff | Matched collection interval and covered cohort | Actual collector, segregation point and first receiver | per reference flow | Source allocation or separation evidence, calibrated tared weight, signed receipt and treatment |
 | cp_residual | residuals | Residual, reuse, and fate evidence | segregation_and_treatment_record | material ID or composition, quantity and state, source order and wagon, rework outcome, owner, separate destination, optional sale, carrier and receiving facility | Weigh or count before movement and trace unique movement IDs back to the work order. Reconcile internal reuse, usable returns, sold output and waste. Check recipient evidence and include actual treatment or disposal once. | kg, item, m3 where applicable | per segregation, rework, return or waste handover and period close | custody receipt through same cohort, including traceable subsequent treatment receipts | plant segregation or cleanup point and first external handoff | Sum distinct recorded fates by stream and handoff. Cancel repeated internal movements in the consolidated inventory. | calibrated weight, reuse ledger, signed return, sale or transport and waste treatment records |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| normalize_service | non-reference inventory rows | Define N as the positive count of distinct eligible wagon IDs of the declared configuration with first documented acceptance and handover in the cohort. For each exchange total A assigned to the cohort, add its traced opening carry-in and attributable new quantities, including any caused by failed attempts. Subtract its closing carry-forward and amounts assigned to other orders. Keep each external movement on its own exchange and cancel internal reuse in consolidation. Compute A divided by N once. Where N is zero or the material carryover is unresolved, keep the ledger and block the normalized result. | cp_title_stock, cp_handover, cp_meters, cp_consumable, cp_residual | exchange amount per 1 item reference flow | `ec-pef-2021`, `lok-sabha-wagon-orders-1993` |
+| normalize_service | non-reference inventory rows | Define N as the positive count of distinct eligible wagon IDs of the declared configuration with first documented acceptance and handover in the cohort. For each exchange total A assigned to the cohort, add its traced opening carry-in and attributable new quantities, including any caused by failed attempts. Subtract its closing carry-forward and amounts assigned to other orders. Keep each external movement on its own exchange and cancel internal reuse in consolidation. Compute A divided by N once. Where N is zero or the material carryover is unresolved, keep the ledger and block the normalized result. | cp_title_stock, cp_handover, cp_meters, cp_consumable, cp_residual, calculate_wagon_welding | exchange amount per 1 item reference flow | `ec-pef-2021`, `lok-sabha-wagon-orders-1993` |
+| calculate_wagon_welding | Wire, separately delivered CO₂, captured fume and outdoor particulate | Reconcile net wire draw from attributable opening and issued stock less closing stock and usable returns. Separate melt-consumed wire from unmelted waste. Use verifiable delivered gas mass or matching-condition metered volume and verified density, excluding unrelated stock. Use independently weighed net waste dispatches and verified outdoor release measurements. When using a measured concentration, multiply compatible PM10 or particulate Mn concentration by corresponding discharged air volume and convert mg to kg. Reconcile overlapping PM10 and elemental Mn so the contained mass is never added twice to a particulate total. No lab generation factor, capture adjustment to already post-control measurements, or missing-interval estimate without source evidence. Apply ordinary normalization only once. | cp_wagon_weld, cp_wagon_weld_waste, cp_title_stock, cp_handover | Attributable kg by identity and fate before normalization | `epa-ap42-12-19`, `niosh-mild-steel-welding-2014`, `ec-pef-2021` |
 | share_interval | electricity and shared loads | For each supply and matching interval, subtract uniquely metered direct quantities from the encompassing meter pool. Multiply the remaining pool by the target order's evidenced driver divided by the sum of eligible driver values over all included orders and activities. Assign and disclose any standby, other uses or unassigned remainder. Require nonnegative disjoint allocations and reconcile the sum before cohort normalization. Convert attributable kWh to MJ using the meter_energy rule. | cp_meters, cp_handover | attributed utility amount by supply and interval | `ec-pef-2021` |
 | close_material | stock, constituents and physical balances | Reconcile opening stock and WIP plus net receipts with closing stock and WIP, material in accepted outputs, unused returns, and physically evidenced spent amounts, losses or residuals on the same material basis. Match part counts and material or documented constituent masses separately. Balance actual coating mass across deposited product, captured material, residual waste and direct releases where these are evidenced. Record the unclosed quantity and uncertainty separately. Check opening and closing balances across periods using the same lot and work-order IDs. | cp_title_stock, cp_handover, cp_consumable, cp_residual | state-matched custody and material reconciliations | `ec-pef-2021`, `titagarh-prospectus-2008` |
 
@@ -379,6 +446,8 @@ Use stand-alone field ledgers for actual activities, because the candidate flow 
 | lok-sabha-wagon-orders-1993 | official_guidance | Lok Sabha Debates, written answers, 21 December 1993, printed pp. 45–46. https://eparlib.sansad.in/bitstream/123456789/2964961/1/lsd_10_8th_21-12-1993.pdf | Historical free-issued steel and major equipment, delivered orders and distinct contracted fabrication charges. Figures in four-wheeler equivalents describe procurement only. |
 | rdso-wagon-types | official_guidance | Indian Railways Research Designs and Standards Organisation, Revised Maintenance Manual for Wagons 2.0, ch. 4, §417, wagon type table. https://rdso.indianrailways.gov.in/uploads/CH-4%283%29.pdf | BOXN listed under open wagons and BCNA under covered wagons. Used for type distinction only. |
 | lok-sabha-wagon-procurement-1995 | official_guidance | Lok Sabha Standing Committee on Railways, Sixteenth Report, Requirement, Procurement and Utilisation of Wagons, printed pp. 4–5, paras. 7–10. https://eparlib.sansad.in/bitstream/123456789/56617/1/railways_10_16_1995.pdf | Separately sourced Ministry components for assembly, builder-procured minor inputs and consumables, and inspections under the manufacturing contracts. |
-| titagarh-prospectus-2008 | dataset | Titagarh Wagons Limited, Red Herring Prospectus, 11 March 2008, risk factors 3–4, printed p. xiii. https://www.sebi.gov.in/sebi_data/attachdocs/1295253858398.pdf | Historical free supply of steel and major parts, component procurement variability and separate types of plant inputs. |
+| titagarh-prospectus-2008 | dataset | Titagarh Wagons Limited, Red Herring Prospectus, 11 March 2008, risk factors 3–4, printed p. xiii, and Stage 2 and Railway Wagon Process Flow, printed pp. 96–97. https://www.sebi.gov.in/cms/sebi_data/attachdocs/1295253858398.pdf#page=99 | Historical free issue and separate plant inputs. The issuer documents actual welding of the underframe, side wall and end body and joining in main fabrication; technique, shielding use and emissions remain order-specific. |
 | cag-rail-freight-2014 | official_guidance | Comptroller and Auditor General of India, Management of Goods Trains in Indian Railways, Report No. 31 of 2014, §2.6.2, printed pp. 10–11. https://cag.gov.in/webroot/uploads/download_audit_report/2014/Union_Performance_Railways_Management_Goods_trains_31_2014_chapter_6.pdf | Independent manufacturer and direct procurement context, separate from railway workshop production. |
+| epa-ap42-12-19 | official_guidance | [US EPA AP-42 §12.19, Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf#page=3) | §§12.19.1.2 and 12.19.2 and Tables 12.19-1/2 distinguish gas-shielded operation, particulate and metals, and generation versus capture. No table factor is applied. |
+| niosh-mild-steel-welding-2014 | literature | [Keane et al., Profiling Mild Steel Welding Processes, 2014](https://stacks.cdc.gov/view/cdc/199706/cdc_199706_DS1.pdf) | Mild-steel arc welding trials show the influence of actual shielding, method and electrode on generated fume and manganese. Those observations supply no outdoor rate for a particular wagon plant. |
 | ec-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279, Annex I, §§4.2 and 4.5. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng | Inventory accounting, multifunctionality, subdivision and relevant physical allocation. The PCR specifies site calculations. |
