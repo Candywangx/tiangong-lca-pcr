@@ -100,7 +100,7 @@ Use this row when provider-operated travel consumes verified road diesel. Alloca
 
 - Selected flow: Road diesel
 - Flow property / unit: Volume / L
-- Amount rule: Documented attributable net L of road diesel consumed by the enrolled cohort divided by accepted block-periods.
+- Amount rule: Attributable litres of actual diesel burned plus independently reconciled in-boundary diesel loss divided by accepted block-periods. Link to fuel supply only for supplier stages not already included.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -114,7 +114,7 @@ Use this row when provider-operated travel consumes verified road petrol. Reconc
 
 - Selected flow: Road petrol
 - Flow property / unit: Volume / L
-- Amount rule: Documented attributable net L of road petrol consumed by the enrolled cohort divided by accepted block-periods.
+- Amount rule: Attributable litres of actual petrol burned plus independently reconciled in-boundary petrol loss divided by accepted block-periods. Link to fuel supply only for supplier stages not already included.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -185,7 +185,119 @@ Apply only to documented foreground combustion with a verified, matching direct 
 - Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `ghgp-product-standard`
+- Sources: `epa-mobile-ghg`
+
+###### Biogenic carbon dioxide emitted to air (`biogenic_co2_air`)
+
+Requires evidence of the biogenic carbon in the actual blend and of the road fuel burned. Report separately from fossil carbon dioxide.
+
+- Selected flow: Biogenic carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable kg of biogenic carbon dioxide discharged by actual provider-operated road engines divided by accepted block-periods.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-ghg`
+
+###### Methane emitted to air (`tailpipe_methane_air`)
+
+Use measured engine exhaust or vehicle-class, model-year and fuel matched distance factors. Preserve the carbon-origin basis for selecting a native flow.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable kg of methane discharged by actual provider-operated road engines divided by accepted block-periods.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-ghg`
+
+###### Nitrous oxide emitted to air (`tailpipe_n2o_air`)
+
+Use measured engine exhaust or matched on-road distance factors for the recorded vehicle, fuel and emissions-control system.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable kg of nitrous oxide discharged by actual provider-operated road engines divided by accepted block-periods.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-ghg`
+
+###### Carbon monoxide emitted to air (`tailpipe_co_air`)
+
+Apply the actual road engine exhaust coverage and account for start, running and idle modes only where the source or measurement distinguishes them.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable kg of carbon monoxide discharged by actual provider-operated road engines divided by accepted block-periods.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `eea-road-exhaust`
+
+###### Nitrogen oxides expressed as nitrogen dioxide emitted to air (`tailpipe_nox_air`)
+
+Align the kg-as-NO2 basis of factors or measurements. Avoid including a component already in the reported sum.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable kg of nitrogen oxides expressed as nitrogen dioxide discharged by actual provider-operated road engines divided by accepted block-periods.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `eea-road-exhaust`
+
+###### Primary particulate matter, PM2.5 emitted to air (`tailpipe_pm25_air`)
+
+Use the measured or modelled primary exhaust PM2.5 size fraction. Exclude tire, brake and resuspended road dust from this exchange.
+
+- Selected flow: Primary particulate matter, PM2.5 to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable kg of primary particulate matter, pm2.5 discharged by actual provider-operated road engines divided by accepted block-periods.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `eea-road-exhaust`
+
+###### Sulfur dioxide emitted to air (`tailpipe_so2_air`)
+
+Use measured exhaust or a basis matched to the documented fuel sulfur content and road duty.
+
+- Selected flow: Sulfur dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable kg of sulfur dioxide discharged by actual provider-operated road engines divided by accepted block-periods.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `eea-road-exhaust`
+
+###### Ammonia emitted to air (`tailpipe_nh3_air`)
+
+Use measured exhaust or an applicable vehicle and aftertreatment specific factor for the documented control and duty.
+
+- Selected flow: Ammonia to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable kg of ammonia discharged by actual provider-operated road engines divided by accepted block-periods.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `eea-road-exhaust`
 
 ## 7. Allocation and Co-product Handling
 
@@ -204,7 +316,7 @@ Keep contemporaneous source records accessible under the study's access controls
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_order_closure | block_period_support | order qualification and service count | order, payment-scope record and signed or authorized closure register | anonymized order and block-period keys, scope and authorization, verified area and unit, reporting interval, acceptance status, acceptance reference, amendment disposition | Match authority's order and paid scope to the authorized closure record. Reconcile service items and remove duplicate closure versions. | Item(s), ha | every enrolled service item | closed cohort including final dispositions and attributable corrections | anonymized managed block and commissioning authority | one accepted service per unique qualifying block-period under its order | independent authority record, order linkage and duplicate audit |
-| cp_travel_fuel | block_period_support | aggregate provider travel, fuel and third-party mobility | odometer or vehicle ledger, fuel issue and opening or closing balances, purchased transport record | service key, pseudonymous asset key, completed interval, aggregate distance, fuel identity, net fuel issues, shared-use totals, supplier boundary | Reconcile matched vehicle accounting intervals to aggregate use. Match distinct purchased transport to its invoice and declared provider coverage. | km and L | each matched resource or supplier accounting period | enrolled work including qualifying correction and unsuccessful cases | service provider, documented subcontracted portion and shared fleet | sum attributable quantities separately by fuel or provider, reconciled to the whole vehicle or supplier ledger | meter or ledger corroboration, supplier evidence, fuel stock check and no duplicate energy |
+| cp_travel_fuel | block_period_support | aggregate provider road travel, fuel and third-party mobility | odometer, vehicle and tank ledgers, blend documentation, supplier boundaries and exhaust report or factor | anonymous service/asset/interval join, road duty and kilometres, vehicle class, model year, emissions technology, fuel grade and blend, purchases, beginning/end quantities, returns/transfers/losses, actual burn, measured species and method or factor units, inclusive supplier stages | Reconcile fuel volumes and fuel fates independently of activity. Record representative measured trip-level exhaust or separately match factor basis by species and duty. Retain only anonymized cohort summaries. | km, L, kg and declared factor units | each matched vehicle, tank or provider period | includes attributable initial, repeat and unsuccessful work | eligible provider road operation and evidenced supplier portions | subdivide and attribute using matched whole-resource totals; preserve nonoverlap by leg, fuel, pollutant and supplier stage | tank or invoice records, mode and vehicle evidence, factor scope and dimensional check, complete coverage or documented gaps |
 | cp_utilities_assets | block_period_support | utility and durable resource accounting | meter and bill, usage register and asset life record | service key, resource key, supply and meter period, kWh, eligible and total usage hours, observed or evidenced lifetime, provider coverage | Match submeter or justified usage shares to the same bill period. Link documented durable asset use and evidenced lifetime to provider boundary. | kWh and h | each relevant meter and usage interval | enrolled work and attributable closure and correction | provider-controlled facilities, durable assets and identifiable third-party services | attribute consumption per resource and reconcile allocated and excluded users to the total | meter or bill match, usage book, lifetime evidence, uncertainty and exclusions |
 | cp_custody | block_period_support | actual aggregate physical custody and fate | dispatch and acceptance ledger, stock reconciliation and receiving evidence | anonymized order and custody keys, material identity, source and receiver responsibility, measured net mass or recorded count, accepted receipt, rejection, retained holdings and verified fate | Match aggregate dispatch and recipient records by anonymized key. Reconcile late or rejected transfers into retained stock or confirmed onward fate using documented evidence. | kg or recorded count, each kept separate | each attributable custody transfer or stock reconciliation | eligible cohort through inventory cutoff with verified later confirmation identified separately | authority, contractor and first recorded recipient | reconcile quantities by identity, unit and reporting period, carry unresolved items as open | verified receiver record, ownership term, quantity basis and unresolved discrepancy log |
 | cp_cohort_use | block_period_support | aggregate effort, failed work and completeness | independent completion register, contractor summary and ledger reconciliation | anonymized service key, status, record period, aggregate work hours, exceptional or rework attribution, final disposition, missing evidence, source revision | Cross-check contractor aggregate effort and final dispositions with the authority's closure register and resource ledgers. | h and count of cases by status | each enrolled service and cohort closure | full enrolled cohort including failed and corrected work | specified anonymized block-period cohort and attributable provider scope | keep final dispositions mutually exclusive, include rework once as resource use | authority register, matched resource ledger and discrepancy log |
@@ -217,7 +329,9 @@ Keep contemporaneous source records accessible under the study's access controls
 | allocate_measured_use | shared travel, electricity and durable assets | Assign direct amounts first. For shared use multiply the matched shared quantity by eligible driver divided by total driver for the same record boundary. For durable production, multiply the documented asset-production inventory by attributable usage divided by verified lifetime usage on the same basis. Require positive denominators and reconcile shares before summing. | cp_travel_fuel; cp_utilities_assets; cp_cohort_use | attributable quantities by resource and supported durable inventory share | ghgp-product-standard |
 | average_cohort_inventory | non-reference inventory exchanges | Divide each attributable resource, release or eligible output total by N. Use separate numerators for distinct identities, units and fates. Include attributable unsuccessful work and rework without increasing N. Preserve unresolved quantity or route status. | count_accepted; allocate_measured_use; cp_cohort_use; cp_custody | per-reference quantities for the matched cohort | ghgp-product-standard |
 | reconcile_custody | physical custody ledger | For each identity and unit, reconcile opening holdings plus documented additions to closing holdings plus nonoverlapping confirmed exits. Match rejected entries to retained holdings or confirmed alternate destinations. Record any unreconciled difference, unit mismatch or pending fate. | cp_custody; cp_order_closure | balanced custody ledger or explicit discrepancies | fls-procurement-2023-24; ghgp-product-standard |
-| derive_fossil_co2 | fossil_co2_air | Sum verified direct fossil carbon dioxide measurements or multiply the attributable amount of each applicable fuel by the matching direct fossil carbon dioxide factor with explicit units and coverage. Choose one method per activity. Divide the direct total by N and exclude emissions already counted in a transport provider dataset. | cp_travel_fuel; count_accepted; verified measurement or factor with geography and boundary | kg direct fossil carbon dioxide per reference item, or an explicit data gap | ghgp-product-standard |
+| derive_fossil_co2 | fossil_co2_air | Use measured fossil CO2 or multiply actual attributable road fuel burned by a matching fossil-carbon emission factor in compatible units. Separate fossil and biogenic carbon before dividing by N; report unresolved blend share. | cp_travel_fuel; reconcile_road_fuel; count_accepted | kg fossil CO2 per accepted block-period | epa-mobile-ghg |
+| reconcile_road_fuel | road_diesel; road_petrol | Reconcile beginning stock plus receipts and transfers in less ending stock, returns and transfers out to actual burn plus independently documented in-boundary losses. Allocate against the complete matched period and keep each loss in its verified environmental or treatment fate. Unexplained stock differences do not establish burn or loss. No duplicate resource stages for the same leg when a purchased transport dataset covers them. | cp_travel_fuel; allocate_measured_use | attributed supply and actual burned L by fuel; resolved or unresolved fates | epa-mobile-ghg; ghgp-product-standard |
+| calculate_road_exhaust | biogenic_co2_air; tailpipe_methane_air; tailpipe_n2o_air; tailpipe_co_air; tailpipe_nox_air; tailpipe_pm25_air; tailpipe_so2_air; tailpipe_nh3_air | For each species, multiply matched activity by the factor in its specified basis or use verified emitted mass. For example, a valid road exhaust g/km factor times attributed road km divided by 1,000 gives kg. Sum disjoint sources and divide by N. Exclude duplicate start/running/idle results, measures already represented by a linked transport process and aggregate or constituent overlap. Record an evidence gap for mismatched or uncovered material emissions. | cp_travel_fuel; reconcile_road_fuel; count_accepted | kg per species and accepted block-period, by declared mass basis | epa-mobile-ghg; eea-road-exhaust |
 
 ### Data Quality Requirements
 
@@ -257,3 +371,5 @@ Keep contemporaneous source records accessible under the study's access controls
 | pcs-fls-773077 | official_guidance | Public Contracts Scotland, Forestry and Land Scotland contract award 773077, https://www.publiccontractsscotland.gov.uk/Contracts/Contracts_View.aspx?id=773077 | Documented procurement of separately awarded forest wildlife-management services |
 | fls-procurement-2023-24 | official_guidance | Forestry and Land Scotland, Annual Procurement Report 2023–24, Annex 2, procurement governance and receiving evidence, https://forestryandland.gov.scot/media/xdwcaiuc/fls-annual-procurement-report-2023-24.pdf | Separate contracted service oversight and documented acceptance and rejection of material receipts |
 | ghgp-product-standard | standard | WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, Chapters 6–10, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | Accounting basis for units of analysis, matched process boundary, evidence quality and causal allocation |
+| epa-mobile-ghg | official_guidance | U.S. EPA, Direct Emissions from Mobile Combustion Sources, December 2023, Sections 2–4, https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf | Fuel combustion versus purchase reconciliation, carbon origin and compatible on-road methane and nitrous oxide methods. The guidance does not establish a local vehicle or factor. |
+| eea-road-exhaust | official_guidance | EMEP/EEA air pollutant emission inventory guidebook, chapter 1.A.3.b.i–iv, https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/ | Road exhaust species and fuel, control and duty matching. Select only a geography and year appropriate measured or modelled basis. |
