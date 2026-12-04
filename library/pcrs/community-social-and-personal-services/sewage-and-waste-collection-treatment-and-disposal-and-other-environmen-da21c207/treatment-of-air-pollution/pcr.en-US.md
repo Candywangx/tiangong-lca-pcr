@@ -283,6 +283,51 @@ Use only for actual releases assigned to this boundary and compartment. Gas stil
 - Evidence kind: Measurement and calculation method (`method_formula`)
 - Sources: `epa-part75-guide-2009`
 
+###### Carbon dioxide from limestone carbonate to air (`limestone_process_co2_to_air`)
+
+Use only for the sorbent-origin CO2 increment actually reaching air at an assigned final crossing of the declared wet limestone unit. Establish the actual carbonate reaction and fate from matched measurements or a closed attributable carbon balance. Keep host fuel and inlet CO2, dissolved and solid retained carbon, and upstream lime production distinct. A hydrated-lime operating route does not itself establish an on-site carbonate increment.
+
+- Selected flow: Carbon dioxide from limestone carbonate to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Measurement and calculation method (`method_formula`)
+- Collection protocol: `cp_carbonate_release`
+- Sources: epa-carbonate-td-2009, epa-steam-electric-study-2009
+
+###### Measured filterable particulate attributable to wet FGD to air (`fgd_filterable_pm_to_air`)
+
+Use only for the actually released filterable fraction attributed to this unit under an outlet method demonstrated suitable for the actual moisture and entrainment. Resolve host contribution and mist-eliminator or bypass state. Preserve the test fraction and count overlapping solids or droplet-contained solids once. Assign a size class only if directly supported by the outlet measurement.
+
+- Selected flow: Measured filterable particulate attributable to wet FGD to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Measurement and calculation method (`method_formula`)
+- Collection protocol: `cp_fgd_wet_air`
+- Sources: epa-wet-stack-otm37, epa-fgd-mist-1985
+
+###### Measured wet FGD droplet water to air (`fgd_entrained_liquid_water_to_air`)
+
+Use only where the actual final air outlet has a quantified FGD-attributable entrained liquid droplet amount and a measured or evidenced compatible water fraction. Record the liquid-water mass separately from vapor and solids. Record any identified released droplet solute on its own measured basis where compatible and document overlap with the particulate test. Unattributed visible plume or total gas moisture cannot quantify this exchange.
+
+- Selected flow: Measured wet FGD droplet water to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Measurement and calculation method (`method_formula`)
+- Collection protocol: `cp_fgd_wet_air`
+- Sources: epa-fgd-mist-1985
+
 ###### Chloride discharged to freshwater (`chloride_to_freshwater`)
 
 Use only when actual in-boundary treated effluent is discharged to freshwater and chloride is measured. Record other substances or receiving environments in separate rows.
@@ -296,6 +341,51 @@ Use only when actual in-boundary treated effluent is discharged to freshwater an
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Measurement and calculation method (`method_formula`)
 - Sources: `epa-steam-electric-study-2009`
+
+###### Sulfate discharged to freshwater (`sulfate_to_freshwater`)
+
+Use measured sulfate mass as SO4 in actual treated effluent assigned to the FGD boundary at its freshwater outlet. Preserve the laboratory basis and separately resolve sulfur-basis results or sulfite. Liquid transferred to another treatment system remains a separate custody flow.
+
+- Selected flow: Sulfate discharged to freshwater
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Measurement and calculation method (`method_formula`)
+- Collection protocol: `cp_fgd_freshwater_analytes`
+- Sources: epa-steam-electric-study-2009
+
+###### Measured selenium as Se discharged to freshwater (`selenium_to_freshwater`)
+
+Use only for measured selenium at the assigned actual freshwater discharge. Preserve the reported dissolved or total assay, analyte and mass basis as Se. Select a compatible flow for that fraction. Use a distinct chemical species only if analytically resolved independently.
+
+- Selected flow: Measured selenium as Se discharged to freshwater
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Measurement and calculation method (`method_formula`)
+- Collection protocol: `cp_fgd_freshwater_analytes`
+- Sources: epa-steam-electric-study-2009
+
+###### Measured arsenic as As discharged to freshwater (`arsenic_to_freshwater`)
+
+Use only for measured arsenic at the assigned actual freshwater discharge. Preserve analytical fraction and mass basis as As. Where both dissolved and total observations cover the same discharge, use one compatible basis or a supported disjoint partition. No specific arsenic species is inferred from an aggregate assay.
+
+- Selected flow: Measured arsenic as As discharged to freshwater
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Measurement and calculation method (`method_formula`)
+- Collection protocol: `cp_fgd_freshwater_analytes`
+- Sources: epa-steam-electric-study-2009
 
 ## 7. Allocation and Co-product Handling
 
@@ -318,6 +408,9 @@ Define the accepted window and its time grid before calculating Q. An interval i
 | cp_capacity | wet_fgd | Load, metering and documented capacity | Site capacity, verification and operating log | design or demonstrated permitted service-capacity envelope, rated gas-flow basis, applicable source loading and inlet SO₂-load rating where specified, range of instruments, measured flows, observed unit and bypass states, timestamp and data coverage | Match capacity and usable instrument ranges to the actual unit, gas basis and service period. Compare each operating interval to the applicable verified bounds and investigate conflicts through the asset and measurement records. | m3/h, kg/h SO₂ where documented, dated record | At configuration or capacity evidence change and for each tested operating interval | Applicable throughout the accepted period, including interruptions | Declared FGD unit and associated measuring points | Retain the source of each bound, list interval exceptions and track whether each was resolved | Signed asset and verification records, capacity evidence, meter range and exception review |
 | cp_resources | wet_fgd | Utilities, reagents and allocated materials | Meter, batch, inventory and purchasing records | unit and period, meter calibration and readings, voltage and supply origin, water quality and meter, material grade and assay, wet or dry basis, tickets, opening and closing stock, issues, returns, allocation driver | Submeter or reconcile physical records by item and asset. Reconcile net use to stock and invoices, separating dedicated quantities, contract scope and common supply. | kWh, MJ, m3, kg, h | At logged utility intervals, each batch, and opening and closing stock cuts | Same accepted period and documented attributable stock adjustments | Declared FGD unit and identified shared utilities and storage | Sum attributed quantities for each individual exchange before dividing by Q | Raw meter records, calibrated weighing, receipts, supplier details and allocation log |
 | cp_work | wet_fgd | Directly covered maintenance, rework and outages | Work order, parts and incident register | scope, part identity and material, task, time range, assets, affected streams, cover for outsourced work and associated inputs, documented failure, rework and bypass linkage | Match purchase and work records to the period, each covered task and the gas-path state ledger. Verify provider boundaries before including purchased support and materials. | dated event, h, kg | Each work order, stock movement and incident | Same service window including repeat efforts and excluded work identified separately | Unit assets and contract-defined associated tasks | Keep repeats under the original unit-period key and reconcile actual resources and releases once | Executed orders, time logs, repair records, part evidence and incident records |
+| cp_carbonate_release | wet_fgd | Actual reagent-origin inorganic carbon and its air fate | Reagent assay, stock and carbon balance, paired gas data and host ledger | Unit and accepted interval, carbonate type and dry assay, mass and opening or closing stock, unreacted carbonate and other retained carbon in gypsum, waste solids or liquor, flow and carbon in actual transfers, gas paths and inlet and final outlet CO2, host fuel contribution, controls and assignment | Verify the actual carbonate fed and reacted from assays, stock and all affected exits. Measure the attributable CO2 increment on matched gas conditions or close a reagent carbon balance through the actual environmental crossing. Use either matched estimate as the modeled increment and preserve the other as a check when available. | kg reagent, kg inorganic C, kg CO2, gas m3 | Each reagent lot and matched accepted operating period | Same unit-period, with stock boundaries and defined host matching windows | Absorber, purge and residue exits, actual final gas crossing and host handoff | per 1 kg reference flow | Traceable assay, stock and fate match, compatible gas bases, source separation and measured or reconciled CO2 mass |
+| cp_fgd_wet_air | wet_fgd | Wet stack filterable fraction and independently measured entrained liquid phase | Outlet and host-test records, demister operation and bypass logs | Actual outlet and path, unit and interval, airflow, temperature, pressure, moisture, bypass and mist elimination state, wet-stack method and fraction, measured solids, measured droplets and water fraction, analyte and diagnostic overlap, source allocation | Validate the selected method in actual wet, saturated or droplet-laden conditions. Quantify matched attributable particulate fraction and entrained droplet mass with separate supported measurement bases. Map host and service coverage and retain any overlapping portions as diagnostics. | kg, mg/m3, m3, fraction | Each applicable path, measured or representative operating interval | Matched accepted wet FGD operation, including applicable recorded bypass states | Actual atmospheric exit, host transfer interface and relevant source measurement points | per 1 kg reference flow | Wet-stack method applicability, observed flow and fraction data, demister and bypass records and host reconciliation |
+| cp_fgd_freshwater_analytes | wet_fgd | Actual FGD freshwater constituent loads | Treatment and outlet flow records, laboratory methods and receiving evidence | Flow path, unit and period, final outfall and receptor, actual in-boundary treatment, allocated source share, discharge volume and interval, analyte and fraction, original basis and unit, detection limit, alternative treatment transfer | Match each assay and fraction to actual discharge volume and unaffected source contributions. Keep wet transfer for separate treatment, stock and recirculation in their own records. Identify the receiving compartment and verify compatibility of reported substance or element basis. | m3, mg/L or micrograms/L, kg | Each direct outfall and suitable matched discharge interval | Same accepted unit-period, including independently assigned combined discharges | Actual in-boundary freshwater discharge and any separate custody interface | per 1 kg reference flow | Flow and laboratory quality, analytical fraction, receiving evidence and documented source attribution |
 | cp_fates | wet_fgd | Wastewater, residual solids and direct releases | Custody, stock, characterization and discharge records | stream and unique lot ID, timestamp, mass or volume, moisture, solid composition, observed sulfite/sulfate where characterized, sulfur basis, release compartment, discharge flow and pollutant concentration, inventory carry, recipient, product acceptance or waste classification, transport/treatment responsibility | Reconcile metered or weighed transfers to stock, methods and sample custody. Preserve treated-gas handoff separately from actual environmental discharge. Verify any product identity and receiving acceptance with lot-specific evidence. | kg, m3, kg/m3, dated event | Every transfer, discharge sampling interval, stock cut and relevant incident | Accepted period with identifiable carryover and dated first transfer | Unit boundary, named temporary stocks and first physical handoff or discharge | Aggregate unique transfers and attributed emissions by physical stream and compartment and keep internal circulation and unresolved stock separate | Matched tickets, analysis and detection limits, release records and transfer authorization or product acceptance |
 
 ### Calculation Rules
@@ -328,7 +421,10 @@ Define the accepted window and its time grid before calculating Q. An interval i
 | calc_service_mass | accepted_fgd_service | Label each included inlet with sign +1 and each included outlet or bypass discharge with sign −1 from the physical boundary. Sum those signed masses for each interval and retain every signed interval contribution when summing Q over the accepted window. If a bypass was measured before the branch at the aggregate inlet, count it once at its outlet. Define Q only after validating an unchanged, matched unit-period and the uncertainty. Require Q and its justified lower uncertainty bound to be positive and Q at most the independently measured inlet SO₂ mass within reconciled measurement uncertainty. Do not clip negative intervals or infer outlet mass from rated removal. | cp_gate; cp_gas; cp_capacity | Verified positive Q in kg SO₂ with inlet and outlet masses, coverage and uncertainty | `epa-part75-guide-2009`, `ntpc-kudgi-environment-2025` |
 | calc_normalize | all inventory rows | Sum the same-period assigned exchange quantity using metering, stock and work records, including the matching maintenance, outage and rework burdens. Divide each eligible exchange quantity once by Q. The reference service output is 1 kg by definition. | cp_gate; cp_gas; cp_resources; cp_work; cp_fates | Individual exchange amounts per 1 kg reference flow | `ntpc-kudgi-wfgd-om`, `epa-steam-electric-study-2009` |
 | calc_residuals | scrubber_solids, fgd_wastewater, transfer_gypsum | Use independently measured opening stock plus observed additions minus closing stock and actual outward transfers to test reconciliation. Track disposition by unique lot and compartment. Keep wet mixture, dry solids and measured sulfur species on separate bases. When comparable sulfur evidence exists, separately reconcile the matched sulfur in gas, attributable inputs, stock, liquid and solid fates and state the uncertainty. The gas-phase SO₂ difference cannot prove oxidation, identify a solid or replace a measured fate. | cp_gas; cp_resources; cp_fates | Reconciled streams and residual stock changes, with measured speciation or explicit gaps | `epa-steam-electric-study-2009` |
-| calc_emissions | so2_to_air, chloride_to_freshwater | Sum actual assigned SO₂ mass reaching air from final paths exactly once. For documented freshwater discharge calculate independently the chloride mass from matched measured discharge flow and concentration over its intervals. Store the water body, dates and determination limits and assign the SO₂ and chloride to their distinct environmental compartments. Where the host models the environmental crossing, pass the physical stream and associated evidence to the host for one inventory entry. | cp_gas; cp_fates | Positive masses by substance and receiving compartment or the documented technosphere handoff | `epa-part75-guide-2009`, `epa-steam-electric-study-2009` |
+| calc_emissions | so2_to_air | Sum actual assigned SO2 mass reaching air from independently observed final paths exactly once, including applicable bypass. If the host models the final stack crossing, hand over gas and matched evidence to that inventory. Keep the direct freshwater calculation in calc_fgd_freshwater_analytes. | cp_gas, cp_fates, calc_service_mass | kg of actual assigned SO2 per reference flow | epa-part75-guide-2009 |
+| calc_carbonate_release | limestone_process_co2_to_air | For the assigned final crossing use measured incremental CO2 across compatible wet FGD gas paths where host and other carbon contributions can be separated. Alternatively reconcile reagent-origin carbonate carbon charged plus opening carbon stock to closing carbon stock, carbon exported in actual solids or liquids and the verified gas fate. Include unreacted carbonate and other retained carbon in the applicable stock or export once. Convert the supported reagent-origin carbon mass actually emitted as CO2 using M(CO2)/M(C). Check unexplained carbon against uncertainty. Neither limestone purchase nor SO2 removal alone establishes this emitted increment. If stack measurements already represent this sorbent release in the host inventory, reconcile the host flow or retain the increment as breakdown evidence. A host gas transfer remains a technosphere exchange until the actual final release. Divide the assigned incremental mass by Q. | cp_carbonate_release, cp_gas, cp_fates, calc_service_mass | kg of assigned reagent-origin CO2 per reference flow | epa-carbonate-td-2009, epa-steam-electric-study-2009 |
+| calc_fgd_wet_air | fgd_filterable_pm_to_air, fgd_entrained_liquid_water_to_air | Use matched measured emitted mass by fraction or multiply measured concentration by corresponding actual gas volume on compatible conditions and convert to kg. For droplet water use independently measured or supported water fraction times the quantified entrained liquid mass. Distinguish water phase, solids and identified solutes by documented measurement coverage. Reconcile any host source and bypass and retain overlapping fractions as diagnostic evidence unless a disjoint partition is supported. Divide each actual assigned atmospheric mass by Q. | cp_fgd_wet_air, cp_gas, calc_service_mass | kg of verified separate wet air exchange per reference flow | epa-fgd-mist-1985, epa-wet-stack-otm37 |
+| calc_fgd_freshwater_analytes | chloride_to_freshwater, sulfate_to_freshwater, selenium_to_freshwater, arsenic_to_freshwater | For each documented actual attributable freshwater discharge, multiply compatible interval concentration by discharge volume. For mg/L times m3 convert to kg with 10^-3. For micrograms/L times m3 use 10^-6. Sum matching nonoverlapping intervals. Verify the analytical mass basis and separately identified fraction. Resolve any measured source share in combined effluent. Keep separately treated transfers and other contributors in their own accounting and preserve non-detects and unmeasured coverage. Divide each assigned substance amount by Q. | cp_fgd_freshwater_analytes, cp_fates, calc_service_mass | kg per substance and actual freshwater compartment per reference flow | epa-steam-electric-study-2009 |
 
 ### Data Quality Requirements
 
@@ -346,6 +442,7 @@ Define the accepted window and its time grid before calculating Q. An interval i
 | --- | --- | --- | --- |
 | v_gate | accepted_fgd_service | Check that the evidence identifies and accepts the one existing treatment unit, combustion source, contractual duties and complete service period. Check permit applicability and reported verification only from actual site documents. Reject installation-only, monitoring-only and separately classified activities as instances of this category. | `unsd-cpc-3-2025`, `ntpc-kudgi-wfgd-om`, `ntpc-kudgi-environment-2025` |
 | v_mass_balance | accepted_fgd_service | Recalculate time-aligned inlet and outlet masses with independent gas measurements and matched basis. Reconcile signs, split flows, instrument ranges, documented treatment capacity and the positive net result within uncertainty. Inlet or outlet concentration alone, an ambient monitor, nominal removal efficiency, and customer electricity output cannot establish Q. | `epa-part75-guide-2009`, `ntpc-kudgi-environment-2025` |
+| v_increment_and_direct_discharge | Carbonate CO2, wet air fractions and direct water analytes | Require an actual identified final crossing assigned once, matched source-specific quantity and appropriate assay or test. Reconcile host-inlet and host-stack coverage, reagent-origin carbon retention, measured particulate and liquid fractions, and distinct transfer or actual freshwater fate. Keep unresolved quantities, fractions or source assignments explicit while preserving the positive SO2 reduction gate. | epa-carbonate-td-2009, epa-steam-electric-study-2009, epa-wet-stack-otm37 |
 | v_stream_fates | all inventory rows | Verify matching periods and stock, resource and fate records. Ensure each lot has a unique actual disposition, and the sulfur recorded at an industrial transfer and discharged SO₂ remain separately attributable. Withhold material unsupported flows and disclose their effect on coverage. Keep observed oxidation and measured speciation distinct. | `epa-steam-electric-study-2009`, `epa-part75-guide-2009` |
 | v_scope_use | accepted_fgd_service | Make a native service exchange only after direct verification of the flow and its compatibility with Mass and its reference unit group. Restrict the dataset to the documented service, period and gate. A permit decision or avoided-emissions claim requires its own applicable verification outside this dataset. | `unsd-cpc-3-2025`, `ntpc-kudgi-environment-2025` |
 
@@ -369,4 +466,7 @@ Define the accepted window and its time grid before calculating Q. An interval i
 | ntpc-kudgi-wfgd-om | official_guidance | [NTPC Kudgi wet FGD operation and maintenance tender NTPC/USSC-CPG1/9900288098, §2](https://ntpctender.ntpc.co.in/Uploads/job_43379.pdf#page=1) | Direct documented procurement of wet FGD operation, maintenance and associated housekeeping. |
 | ntpc-kudgi-environment-2025 | official_guidance | [NTPC Kudgi environmental monitoring report, compliance status as of 30 September 2025, items vi and xi](https://ntpc.co.in/sites/default/files/hyc_docs/NTPC%20Kudgi%20HYC%20Apr25-Sep25.pdf#page=2) | Separate buyer record of actual FGD commissioning status and stack SO₂ monitoring. Matched unit-period inlet and outlet measurements and purchaser service acceptance require foreground evidence. |
 | epa-part75-guide-2009 | method_factor | [U.S. EPA Plain English Guide to the Part 75 Rule, 2009, §§3.4–3.7 and Tables 6–7](https://19january2021snapshot.epa.gov/sites/static/files/2015-05/documents/plain_english_guide_to_the_part_75_rule.pdf#page=32) | Compatibility of SO₂ mass concentration, flue-gas volume and moisture basis for emissions accounting, independent of the study site's legal criteria. |
-| epa-steam-electric-study-2009 | literature | [U.S. EPA Steam Electric Power Generating Point Source Category Final Detailed Study Report, EPA 821-R-09-008, §3.2.2 and Chapter 4](https://www.epa.gov/sites/default/files/2015-06/documents/steam-electric_detailed_study_report_2009.pdf) | Wet limestone and hydrated lime route context, differences in oxidation and gypsum status, wastewater handling and residual fates. |
+| epa-carbonate-td-2009 | official_guidance | [US EPA, Stationary Fuel Combustion Sources TSD, §3.2.5, p.15](https://19january2021snapshot.epa.gov/sites/static/files/2015-02/documents/tsd_stationary_combustion_2-02-09.pdf#page=20) | Sorbent CO2 generated by carbonate reaction may already be in total stack measurements. Establish the actual origin and emitted share for this service. |
+| epa-fgd-mist-1985 | official_guidance | [US EPA, Lime/Limestone FGD Inspection and Performance Evaluation Manual, §2.4.2.3](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=94002DGD.txt) | Distinguishes liquid droplets and slurry solids entrained in scrubbed gas and the mist-elimination pathway. |
+| epa-wet-stack-otm37 | official_guidance | [US EPA, Other Test Method 37, §1 and §2](https://www.epa.gov/sites/default/files/2018-05/documents/otm37_v1.0.pdf) | Illustrates method limits and actual wet-stack conditions for size-specific filterable particulate. Its test fractions are method defined. |
+| epa-steam-electric-study-2009 | literature | [US EPA, Steam Electric Power Generating Category Final Detailed Study Report, Ch. 4, §4.2.1, Tables 4-5 and 4-9–4-10](https://www.epa.gov/sites/default/files/2015-06/documents/steam-electric_detailed_study_report_2009.pdf) | Documents the limestone reaction and distinct scrubber-purge and effluent pathways. The reported sulfate and metal examples identify potential measurands for site screening. |
