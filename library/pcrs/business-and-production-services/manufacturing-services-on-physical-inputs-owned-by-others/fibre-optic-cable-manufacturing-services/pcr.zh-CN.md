@@ -125,6 +125,21 @@ Fiber Optic Center 公布了使用自有或客户提供光纤来制造成品光�
 - 证据类型：方法公式（`method_formula`）
 - 来源：`foc-optical-contract-jacketing`
 
+###### 领用的光缆木质收线盘（`issued_wooden_takeup_reel`）
+
+适用于已识别且实际在首次独立验收前领用于收线或搬运，或按工单实际随验收关口移交的木质盘。记录盘具所有权、结构及经核实的空盘质量。只有记录证明来料缆芯盘在边界内也用作收线盘时，才计入本行。重复使用和场内移动不构成再次供应。仅用于验收后发运而增加的包装在服务范围外。
+
+- 选定流：领用的光缆木质收线盘
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 m 参考流的可归属记录质量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_wooden_takeup_reel`
+- 来源：prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026
+
 ###### 购入电力（`purchased_electricity`）
 
 计入护套加工线、收卷、检验和可归属公用工程的实际电力，并将读数和分配量与场址同一期间的总读数核对。
@@ -213,6 +228,36 @@ Fiber Optic Center 公布了使用自有或客户提供光纤来制造成品光�
 - 证据类型：方法公式（`method_formula`）
 - 来源：`foc-optical-contract-jacketing`
 
+###### 随验收光缆在关口移交的木质盘（`accepted_wooden_reel_transfer`）
+
+仅在实际首次验收的关口保管凭证证明木质盘随光缆交接时适用。将等效空盘质量、所有权人和接收方作为独立实物移交记录。盘具质量不计入光缆质量，盘具数量不计入已验收轴向米数。仅在验收后为发运而增加的载缆盘不纳入服务。
+
+- 选定流：随验收光缆在关口移交的木质盘
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 m 参考流的可归属记录质量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_wooden_takeup_reel`
+- 来源：prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026
+
+###### 单独退回的可用木质收线盘（`returned_empty_wooden_takeup_reel`）
+
+适用于实际作为可用库存空盘归还给所有权人或授权接收方的界内木质收线盘。记录其唯一编号、状态、经核实的质量和接收凭证。仍可在同一工厂重复使用的盘具留在库存台账。已随验收光缆于同一关口记录移交的盘具只有一次保管交接。
+
+- 选定流：单独退回的可用木质收线盘
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 m 参考流的可归属记录质量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_wooden_takeup_reel`
+- 来源：prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026
+
 ###### 客户保留作物料的退回不合格光缆（`returned_rejected_cable`）
 
 根据约定，保留客户收到未验收区段作进一步有记录的检验或加工的证明。被指定为废物时应用对应废物交换并单独记录交接。
@@ -271,6 +316,21 @@ Fiber Optic Center 公布了使用自有或客户提供光纤来制造成品光�
 - 证据类型：方法公式（`method_formula`）
 - 来源：`foc-optical-contract-jacketing`, `commscope-fibre-cable-epd-2026`
 
+###### 废弃木质收线盘（`discarded_wooden_takeup_reel`）
+
+适用于实际退出可用库存并作为废物单独转出的已识别界内木质收线盘。核实盘具本身的称量质量、状态、废物暂存、接收方及处理或回收路径。完整混合废物流或继续使用的盘具按有据的实际去向记录。
+
+- 选定流：废弃木质收线盘
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 m 参考流的可归属记录质量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_wooden_takeup_reel`
+- 来源：prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026
+
 ###### 送往处理的用后冷却水（`spent_cooling_water`）
 
 用后冷却水作为废水交接处理时使用此交换。另行识别实际去向及可能的直接排放。
@@ -309,6 +369,7 @@ Fiber Optic Center 公布了使用自有或客户提供光纤来制造成品光�
 | `cp_length_events` | `contract_final_jacketing` | 长度溯源及验收 | 计长读数和独立放行记录 | 工单、母盘和子盘、等级、区段起止、独立缆芯及光缆坐标、原始单位、计长器及核验、留存状态、检测及放行编号和时间 | 使用经核验的计长器实测护套光缆轴向总长和拆分段，记录分盘、返工和最终状态并保留订单验收准则及结果。单录原始缆芯长度。 | m | 每次领用、加工、分盘、切段、退回、首次放行或不合格事件 | 自领用至工单结清的全部关联加工尝试 | 加工线和授权放行点 | 按区段溯源去重并累计首次验收长度。分别在缆芯和光缆各自坐标内核对状态。 | 计长器校准及读数、线盘溯源关系、与质量判定关联的计量放行记录。 |
 | `cp_solids` | `contract_final_jacketing` | 物料领用、留存及处置 | 称量和库存记录 | 工单、物料及等级、批次、事件、所有者、毛重、皮重、净重、调节状态、接收签名、处置及适用时 kg/m 抽样 | 称量领用、验收、退回、留存和废弃物料，不含周转载体。各交接与工单按时间排列的台账关联，并分别称量或抽样各物料状态。 | kg | 每次领用、转移、库存盘点和各余料批 | 匹配批组并记录期初及期末库存 | 库房、产线、验收和余料交接点 | 按状态、物料及处置分别加总不重叠的净质量，再核算平衡与归一化。 | 经核验的秤和皮重、批次关联抽样及不确定度、接收方或处理凭证。 |
 | `cp_resources` | `contract_final_jacketing` | 电力及用水 | 公用工程表计及活动记录 | 工单和表计、原始单位及读数、时间、生产线运行及检验时间、分配依据、供应方及废水接收方 | 读取产线分表和水表；有依据时在匹配区间内核对共用表，并用有记录的物理驱动因素归属废水处理交接数量。 | MJ, m3 | 每次加工或匹配计量区间及废水转移 | 同一场址和完整工单批组，覆盖返工 | 加工线、放行检验及直接支持的公用工程 | 每 1 m 参考流 | 表计对账、原始读数、驱动因素总量、流向和分配复核。 |
+| cp_wooden_takeup_reel | contract_final_jacketing | 木质收线盘使用、库存及关口去向 | 盘具编号及领用台账、秤或皮重依据、首次验收及交接和废物记录 | 工单及光缆区段、盘具编号、木质及实际结构、状态、空盘质量及依据、供应所有权人、领用和使用时间、首次独立验收与交接、期初及期末库存、退回、实际再用、废弃质量及接收方 | 查验实际盘具，并按时序匹配符合条件的收线或验收移交。采用空盘称量或经核实的同一盘具皮重。核对供应及所有权文件，并区分验收后发运材料、内部再用及外部保管交接。 | kg、件、时间戳 | 每次领用、界内使用、库存及实际移交事件 | 同一首次验收的闭合批组及有据的最终去向 | 加工方收线与验收区、独立盘具库存及有据的接收方 | 每 1 m 参考流 | 盘具身份、经校准重量或经核实皮重、使用及关口凭证、库存平衡及接收方依据 |
 | `cp_completeness` | `contract_final_jacketing` | 适用性和清单筛查 | 组成、运行及环境记录 | 物料清单、实际活动、余料类别、排放介质、测值、未发生或未知状态、证据编号、排除项及代理 | 将实际工单和场址记录与规定路线核对，筛查辅助投入、废物和排放交换，并使用记录的控制措施或现场观察证明未发生。 | 记录 | 每个工单和报告时段 | 匹配批组及余料的实际处理 | 加工场址以及有记录的处置接口 | 逐一筛查独立交换并记录各结果的来源及处置。 | 签署的审查记录、清单核对、实测或未发生的书面依据，以及未知项记录。 |
 
 ### 计算规则
@@ -318,6 +379,7 @@ Fiber Optic Center 公布了使用自有或客户提供光纤来制造成品光�
 | `calc_accepted_axial_length` | 定量参考及匹配批组 | 验收长度等于匹配批组内不重叠、首次验收合格的轴向光缆区段长度之和，单位 m。将子盘长度与原线盘区段关联，仅计入其保留的验收部分。归一化要求验收长度为正数。 | `cp_length_events`, `cp_fee_title` | 验收轴向长度，单位 m | `foc-optical-contract-jacketing`, `superior-essex-plenum-cable-epd` |
 | `calc_reconcile_length` | 光缆与缆芯的长度闭合 | 按母盘及子盘溯源关系，在统一光缆坐标中将唯一实测的护套光缆长度（含期初在制品）划分为验收、不合格退回、废弃或取样及期末留存区段。在缆芯坐标中独立核对领用及期初缆芯与并入光缆、退回、废弃或取样及期末留存的缆芯长度。结合测量不确定度及单独实测的损失核对各项加总，调查缺口、重叠及无法关联的区段。 | `cp_length_events` | 光缆和缆芯长度平衡及声明的差额 | `foc-optical-contract-jacketing`, `superior-essex-plenum-cable-epd` |
 | `calc_reconcile_solids` | 固体净质量闭合 | 在有依据的不确定度范围内，期初固体在制品与新领用的外部固体之和等于验收光缆、未用退回物、不合格退回物、各项实测固体废物和试样、期末留存固体和所有单独量化的物料损失之和。在可行时分别追踪可归属的缆芯和护套料质量，并对净总质量核对，避免重复计入组分质量。调查差额，禁止将其归于虚构流。公用工程用水平衡独立处理。 | `cp_solids`, `cp_length_events`, `cp_completeness` | kg 净质量平衡及未解决差额 | `foc-optical-contract-jacketing`, `commscope-fibre-cable-epd-2026` |
+| calc_wooden_reel_closure | 木质盘具投入、关口移交、退回和独立废物 | 以已识别盘具及其空盘质量核对期初库存加实际收料，与期末库存、实际关口移交、外部可用退回、已记录的单独废物及其他有据去向。厂内再次领用仅在使用台账计一次。车间可重复使用盘具服务多个批组时，按有据的实际服务使用和预计或实际使用寿命归属盘具供应负担，实物保管质量单独保留。寿命不明或保管关系不清时保留未决。各可归属交换除以同一正数的首次验收轴向长度。 | cp_wooden_takeup_reel, cp_length_events, cp_solids, calc_accepted_axial_length | 每验收米按实际接口记录盘具质量 kg | prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026 |
 | `calc_normalize_metered` | 工单清单 | 在匹配批组内对各可归属交换加总，分别除以同一批组的正数首次验收轴向长度（m）。kWh 乘以 3.6 换算为 MJ。不得将产线毛长、线盘数、投入光纤长度或计费量作为废弃物或消耗的分母。 | `cp_length_events`, `cp_solids`, `cp_resources`, `cp_completeness` | 每 1 m 参考流的交换数量 | `unsd-cpc3-division88`, `commscope-fibre-cable-epd-2026` |
 
 ### 数据质量要求
@@ -339,6 +401,7 @@ Fiber Optic Center 公布了使用自有或客户提供光纤来制造成品光�
 | `val_applicability` | 分类与工艺 | 缺少合同、单列加工费、连续所有权、已领用预制缆芯状态或成品光缆等级，或者相应证据矛盾时，阻止选用。对照验收规范核实最终护套和单独护套光纤。区分加工服务与货物销售、单独光纤或连接器及电导体加工。 | `unsd-cpc3-division88`, `unsd-cpc3-service-88753`, `unsd-cpc3-optical-goods`, `foc-optical-contract-jacketing` |
 | `val_denominator` | 首次验收及归一化 | 要求正数实测轴向长度、独立放行和唯一区段。禁止重复计量，以及以线盘数量、货物价值、投入缆芯长度、各根光纤长度或产线毛长充当分母。核对所有归一化数据采用同一匹配批组。 | `foc-optical-contract-jacketing`, `superior-essex-plenum-cable-epd` |
 | `val_balance` | 缆芯、光缆和固体台账 | 核对所有独立的母盘和子盘区段，并单独核对净质量。追溯退回、留存的在制品、已知损失、余料状态和处理。存在重要且无法解释的差额、容差缺少证据，或将未知写成零时，阻止完整性判定。 | `foc-optical-contract-jacketing`, `commscope-fibre-cable-epd-2026` |
+| val_wooden_reel_gate | 木质盘具收线和实际关口保管 | 以独立验收核对盘具材质、空盘质量、所有权及领用或移交事件。按同一工单批组核对再用、库存及各项实际去向。排除仅在验收后为发运增加的盘具。盘具不计入光缆净质量，服务长度仅按验收轴向区段计算。其他标记材料或释放须有工单身份及实测或有据数据支持。 | prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026, foc-optical-contract-jacketing |
 | `val_interfaces` | 清单及下游模型组装 | 确认服务为唯一参考，实物交接与废物分别记录，并且整个产品研究中只关联一次客户自有缆芯和余料处置。对照证据核实范围、公用工程分配和声明排除项，明确保留不完整或未经核验的事项。 | `unsd-cpc3-division88`, `commscope-fibre-cable-epd-2026` |
 
 ## 10. 发布数据集画像
@@ -362,5 +425,6 @@ Fiber Optic Center 公布了使用自有或客户提供光纤来制造成品光�
 | `unsd-cpc3-optical-goods` | official_guidance | 联合国统计司，CPC 3.0 解释性说明，PDF 第 251–252 及 268 页。https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=251 | 连接器、绕组线、由单独护套光纤组成的光缆、光纤和光纤束及其他类型光缆各自独立的货物分类。 |
 | `foc-optical-contract-jacketing` | literature | Fiber Optic Center，光纤挤出与加护套服务。https://focenter.com/fiber-optic-extrusion-upjacketing-services | 对客户提供的光纤开展委托光缆制造的业务、外护套选项、开车损耗、返工及补供光纤条件。 |
 | `foc-sale-terms` | literature | Fiber Optic Center，销售条款及条件。https://focenter.com/tc | 一般货物销售条款的适用范围，以及与符合本规则的交易证据的区别。 |
-| `commscope-fibre-cable-epd-2026` | literature | CommScope Technologies，L-LN 光缆环境产品声明，ASTM EPD 1197，第 9 页。https://www.astm.org/v3/assets/blt5eb0a2cb04534832/blt07609c5e5ea0e771/6a072530b79a65f10f281f6e/EPD_1197_CommScope_Fiber_optic_cable_L-LN.pdf#page=9 | 最终护套加工、收卷、检验、用电及余料分类的独立证据。该产品足迹数值超出本服务边界。 |
+| `prysmian-optical-sheath-qcp` | literature | [普睿司曼，光缆质量控制计划示例，第 9 页，护套挤出，第 9.3 项](https://ro.prysmian.com/sites/ro.prysmian.com/files/media/documents/Quality%20control%20plan%20TC09376%20-%2060114658.pdf#page=9) | 制造商一手示例记录光缆护套挤出时检查木质收线盘，支持盘具类型及工序。具体符合条件的工单材料和关口须核实。 |
+| `commscope-fibre-cable-epd-2026` | literature | CommScope Technologies，L-LN 光缆环境产品声明，ASTM EPD 1197，第 9 页。https://www.astm.org/v3/assets/blt5eb0a2cb04534832/blt07609c5e5ea0e771/6a072530b79a65f10f281f6e/EPD_1197_CommScope_Fiber_optic_cable_L-LN.pdf#page=9 | 提供光缆制造、标记和检验实例。所述实例中的木盘是在检验后增加的包装。符合界内收线或随验收关口移交与否，应以实际工单证据核实。 |
 | `superior-essex-plenum-cable-epd` | literature | Superior Essex Communications，室内通风空间用光缆环境产品声明，制造过程与分配。https://sustainability.superioressexcommunications.com/wp-content/uploads/2019/08/Superior-Essex-EPD-Plenum-Optical-Fiber.pdf | 成品光缆长度、收卷、冷却及记录分配基准必要性的独立证据。产品数据和分配因子仅适用于该声明。 |
