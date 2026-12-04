@@ -331,6 +331,8 @@ lastReviewedAt: 2026-12-02
 
 [逐项分类依据与方法审阅](../reviews/cpc-services-20261129/part-2/decisions.md#cpc-88430)。
 
+Boundary amendment, 2026-12-04: retain the original PCR ID and narrower edge, with the method restricted to direct compression of identified customer-owned acetaminophen granulate into uncoated, single-active immediate-release tablets through first bulk release. Grade, customer ownership and fee-service conditions require same-order evidence. This does not cover synthesis, other formulation routes or retail packaging, and manufacturing-source examples do not establish methodology approval. Original decisions and snapshots remain; [independent content follow-up](../reviews/cpc-services-20261129/content-followup-20261204/README.md#cpc-88430) binds the amended bytes and evidence limits.
+
 ## CPC 88511
 
 接受 CPC 3.0 88511 到 `pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.tyre-manufacturing-services` 的 `narrower` 映射。适用范围遵循该 PCR 当前双语方法中的产品、路线、状态和交付边界。

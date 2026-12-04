@@ -16,10 +16,10 @@ language: zh-CN
 
 历史批次 Markdown、对应 JSON 与冻结清单已按原路径恢复；`historical-evidence.json` 记录原提交和逐文件 SHA-256，包括修复 89200 链接所需的间接 `batch-004`。这些历史材料逐字节保留，可能包含同批其他代码或已被后续决定取代的记录；当前接受关系以本分卷正式 ADR、现行 mapping 和当前 manifest 为准。内部 controller 的 accepted 仅表示分类映射/候选方法接受，不是上游维护者或科学审批。
 
-`final-verification.json` 分列原审阅哈希与本次最终字节，不覆盖历史。仓库根目录执行：
+The local `final-verification.json` and `final-file-sha256.txt` retain the qualified `16942b7` snapshot. [The 2026-12-04 amendments](../content-followup-20261204/README.md) preserve separate original and amended hashes. To verify the current delivery from the repository root:
 
 ```sh
-shasum -a 256 -c docs/reviews/cpc-services-20261129/part-1/final-file-sha256.txt
+shasum -a 256 -c docs/reviews/cpc-services-20261129/content-followup-20261204/part-1-final-file-sha256.txt
 ```
 
 该命令核验本分卷全部 352 个当前文件。最终 PR 提交号和同树 CI merge commit 在 PR 的“最终版本证据”小节绑定，避免将报告自身提交号嵌入文件造成循环哈希。后续任何文件变更均须重新核验。
