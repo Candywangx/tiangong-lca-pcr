@@ -42,7 +42,7 @@ This is an authored candidate accounting specification. `ghg-product-2011` suppo
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Commercial exploitation grant for an identified entertainment, literary or artistic original; UUID unverified |
+| Reference product flow | Commercial exploitation grant for an identified entertainment, literary or artistic original |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | Reference unit | Item(s) |

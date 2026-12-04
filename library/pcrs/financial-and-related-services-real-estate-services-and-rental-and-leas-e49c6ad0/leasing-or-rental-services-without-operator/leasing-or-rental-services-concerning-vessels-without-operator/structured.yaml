@@ -44,12 +44,12 @@ boundary_abstraction:
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Vessel availability rental service without operator; UUID unresolved"
+    name: "Vessel availability rental service without operator"
     uuid: ""
   flow_property_ref:
-    uuid: ""
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
   unit_group_ref:
-    uuid: ""
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
   reference_unit: "Item(s)"
   required_qualifiers:
     - "passenger/freight/mixed function"
@@ -68,8 +68,8 @@ measurement_rules:
   - id: availability_time
     applies_to: "reference product"
     required_property_ref:
-      name: "Count of one-vessel-hour service items, unresolved"
-      uuid: ""
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
     required_unit: "Item(s)"
     rule: "Collect cp_rental; Q = sum_s integral c_s(t)dt / 3600, with dt in elapsed seconds and exclusive physical-vessel assignments; c_s(t) is 1 only for qualified accepted coverage of independent duty slot s, otherwise 0. Substitute/spare overlap within a slot counts once. Count property does not establish time equivalence."
   - id: native_units
@@ -1061,7 +1061,7 @@ process_inventory:
           role: "Vessel availability rental service without operator"
           name: "Vessel availability rental service without operator"
           flow_type: "product"
-          property_unit: "Count of one-vessel-hour service items / Item(s)"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
           description: "Mandatory quantity derivation: 1 vessel-h reference output; cp_rental collects Q and availability_time. This output is excluded from inventory impact sums. Original collection and normalization context: per 1 vessel-h reference flow; collected native quantity attributed to the same Q Accepted contractual availability, one eligible vessel and stratum."
           amount:
             expression: "1 Item(s)"
@@ -1303,18 +1303,18 @@ data_sources:
     used_for: "Functional reference, attributable lifecycle and allocation principles for product GHG; not all-impact LCA proof or source-mandated rental equations. Equations here are authored accounting rules requiring foreground evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4b4e283bba3268d43935b26926fe415d41166ffb8e1e8e32db45aa38054b0f48"
+  source_sha256: "sha256:2f756dec5a2e2e04375b4817054bb730936ba4fa1ba8769ca01a323e84545cb0"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6719"
+    - unit_id: "normative_6717"
       family: "system_boundary"
       span:
         start:
-          offset: 6719
+          offset: 6717
           line: 56
           column: 1
         end:
-          offset: 9154
+          offset: 9152
           line: 75
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified original vessel and support assets, opening stocks, prior burdens and current phase, contract and operation records |\n| starting_condition_role | Collection anchor, not an upstream cutoff |\n| product_classification_scope | UNSD73115 entire vessel rental class, qualified by functional strata |\n| recursive_input_rule | Subleased vessel rental uses compatible verified provider inventory once; replace matching capital/operations already contained, retain uncovered duties |\n| upstream_dataset_requirement | Supplier product inventories must declare original configuration, positive reference R, technology/geography/time, stages, fuel combustion and treatment contents |\n| disclosure | Declare observed-period, completed-life or prospective whole-life mode, use profile, source coverage, boundary ownership and remaining gaps |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| sb_lifecycle | all processes | Include hull, propulsion, batteries and support assets; raw material/manufacture, delivery/repositioning, actual propulsion/hotel/port duties, maintenance/refit and EOL. A supplier whole-vessel vector replaces its contained components; never add them again. Include actual towing/crew-service environmental inventories where attributable, not wages as a physical input. | jrc-maritime-2022; ghg-product-2011 |\n| sb_route | all strata | Unpowered vessels need evidenced absent onboard fuel plus actual towing, sanitation, port and maintenance. Preserve inland, hovercraft, sail, electric and alternative-fuel configurations. Add specific rows for actual motors, fuel cells, sails, composite hulls, urea, ballast treatment, scrubber washwater chemicals, zinc anodes, food/hotel supplies and hazardous substances when present; unlisted actual inputs or residues are gaps, not zero. | un-cpc3-2025; jrc-maritime-2022 |\n| sb_time | all processes | Observed-period accounts preserve pending lifetime maintenance/replacement/EOL obligations as separately tagged scenarios or explicit gaps, allocated across responsible lifetime beneficiaries. Completed-life uses realized totals; prospective mode uses evidenced assumptions and uncertainty. Do not dump retirement into the retirement-period Q. Replace prior scenario by actual or versioned delta, never add both. | ghg-product-2011 |\n\n"
@@ -1334,11 +1334,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6719
+              offset: 6717
               line: 56
               column: 1
             end:
-              offset: 6740
+              offset: 6738
               line: 56
               column: 22
           text: "## 5. System Boundary"
@@ -1354,15 +1354,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56657"
+    - unit_id: "normative_56671"
       family: "allocation"
       span:
         start:
-          offset: 56657
+          offset: 56671
           line: 1039
           column: 1
         end:
-          offset: 57901
+          offset: 57915
           line: 1046
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_disjoint | all inventory rows | Subdivide and direct-meter first. Direct/already-attributed B bypasses another share. For a positive shared native pool S, B=S×d_target/sum(d_all); all drivers finite nonnegative, complete, target bounded by total; denominator includes other products, failed work and idle capacity. Zero pool bypasses division; unknown positive denominator is unresolved. Disclose separate idle burden and justified redistribution, never silently remove it. Money/rent is not a physical allocator. | ghg-product-2011 |\n| allocation_capital | asset and lifetime obligations | Conserve original native capital quantity and original supplier vector. Use versioned restatement or conserved remaining fraction, never recompute entire historical life under new capacity and add old postings. Freeze residual and remaining-capacity denominator together for a phase, or update both consistently. Lifecycle obligations follow the responsible beneficiaries, including prior/current/remaining and idle, before Q normalization. No automatic recycling credit or financial depreciation factor. | ghg-product-2011 |\n\n"
@@ -1382,11 +1382,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56657
+              offset: 56671
               line: 1039
               column: 1
             end:
-              offset: 56697
+              offset: 56711
               line: 1039
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1402,15 +1402,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_78508"
+    - unit_id: "normative_78535"
       family: "validation"
       span:
         start:
-          offset: 78508
+          offset: 78535
           line: 1095
           column: 1
         end:
-          offset: 79919
+          offset: 79946
           line: 1103
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_Q | reference output | Require finite positive Q, one linked rental_output and complete equivalent strata/qualifiers. Verify duty-slot IDs, substitute/spare linkage, per-slot union and exclusive physical assignments; count genuine simultaneous independent vessels, reject duplicate substitute output and incompatible double commitments. Reject unresolved fulfillment, engine-h or tkm substitution | un-cpc3-2025; ghg-product-2011 |\n| validate_conservation | all inventory rows | Audit native B units, stage ownership, lot posting, phase and whole-history conservation, original R,V and exactly one Q division for unnormalized target totals. For each inherited vector verify original scope/reference, conversions and exclusive H_total/Q or already-normalized K_ref branch; forbid second division of K_ref and duplicate branches. Reconcile fuel-carbon, refrigerant and dispatch/treatment ledgers | ghg-product-2011 |\n| validate_completeness | all processes | Report performed/skipped checks and unresolved identity/evidence; a finite measurement checker cannot certify these lifecycle equations. Missing actual operation, future obligations, pollutants or treatment residues makes full-lifecycle completeness inconclusive. Do not delete a difficult stratum to pass. | jrc-maritime-2022; ghg-product-2011 |\n\n"
@@ -1430,11 +1430,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 78508
+              offset: 78535
               line: 1095
               column: 1
             end:
-              offset: 78530
+              offset: 78557
               line: 1095
               column: 23
           text: "## 9. Validation Rules"
@@ -1454,154 +1454,154 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_lifecycle"
       identity_kind: "explicit"
-      unit_id: "normative_6719"
+      unit_id: "normative_6717"
       source_span:
         start:
-          offset: 7743
+          offset: 7741
           line: 71
           column: 1
         end:
-          offset: 8185
+          offset: 8183
           line: 71
           column: 443
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_route"
       identity_kind: "explicit"
-      unit_id: "normative_6719"
+      unit_id: "normative_6717"
       source_span:
         start:
-          offset: 8186
+          offset: 8184
           line: 72
           column: 1
         end:
-          offset: 8690
+          offset: 8688
           line: 72
           column: 505
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_time"
       identity_kind: "explicit"
-      unit_id: "normative_6719"
+      unit_id: "normative_6717"
       source_span:
         start:
-          offset: 8691
+          offset: 8689
           line: 73
           column: 1
         end:
-          offset: 9152
+          offset: 9150
           line: 73
           column: 462
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_disjoint"
       identity_kind: "explicit"
-      unit_id: "normative_56657"
+      unit_id: "normative_56671"
       source_span:
         start:
-          offset: 56770
+          offset: 56784
           line: 1043
           column: 1
         end:
-          offset: 57317
+          offset: 57331
           line: 1043
           column: 548
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_capital"
       identity_kind: "explicit"
-      unit_id: "normative_56657"
+      unit_id: "normative_56671"
       source_span:
         start:
-          offset: 57318
+          offset: 57332
           line: 1044
           column: 1
         end:
-          offset: 57899
+          offset: 57913
           line: 1044
           column: 582
     - pointer: "/validation_rules/0"
       rule_id: "validate_q"
       identity_kind: "explicit"
-      unit_id: "normative_78508"
+      unit_id: "normative_78535"
       source_span:
         start:
-          offset: 78603
+          offset: 78630
           line: 1099
           column: 1
         end:
-          offset: 79045
+          offset: 79072
           line: 1099
           column: 443
     - pointer: "/validation_rules/1"
       rule_id: "validate_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_78508"
+      unit_id: "normative_78535"
       source_span:
         start:
-          offset: 79046
+          offset: 79073
           line: 1100
           column: 1
         end:
-          offset: 79528
+          offset: 79555
           line: 1100
           column: 483
     - pointer: "/validation_rules/2"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_78508"
+      unit_id: "normative_78535"
       source_span:
         start:
-          offset: 79529
+          offset: 79556
           line: 1101
           column: 1
         end:
-          offset: 79917
+          offset: 79944
           line: 1101
           column: 389
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6719"
+      unit_id: "normative_6717"
       source_span:
         start:
-          offset: 6719
+          offset: 6717
           line: 56
           column: 1
         end:
-          offset: 6740
+          offset: 6738
           line: 56
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6719"
+      unit_id: "normative_6717"
       source_span:
         start:
-          offset: 6768
+          offset: 6766
           line: 60
           column: 1
         end:
-          offset: 7670
+          offset: 7668
           line: 67
           column: 157
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56657"
+      unit_id: "normative_56671"
       source_span:
         start:
-          offset: 56657
+          offset: 56671
           line: 1039
           column: 1
         end:
-          offset: 56697
+          offset: 56711
           line: 1039
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_78508"
+      unit_id: "normative_78535"
       source_span:
         start:
-          offset: 78508
+          offset: 78535
           line: 1095
           column: 1
         end:
-          offset: 78530
+          offset: 78557
           line: 1095
           column: 23
 projection_metadata:
@@ -1611,5 +1611,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4b4e283bba3268d43935b26926fe415d41166ffb8e1e8e32db45aa38054b0f48"
-  generated_content_sha256: "sha256:4873d8a4c34af91467a3fd2c5964a0ec4dbbee8e66f492af08c9365b8c0b055e"
+    sha256: "sha256:2f756dec5a2e2e04375b4817054bb730936ba4fa1ba8769ca01a323e84545cb0"
+  generated_content_sha256: "sha256:027a31a770e0934d5ca4b0f4211e10ac2bcf41849d407d1c89edc1fbcbee0b3f"

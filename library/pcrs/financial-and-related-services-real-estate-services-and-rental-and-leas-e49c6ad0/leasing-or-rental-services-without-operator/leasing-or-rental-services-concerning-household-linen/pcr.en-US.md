@@ -37,7 +37,7 @@ This method covers operational household linen rental across brands and material
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Household linen rental service; UUID unresolved |
+| Reference product flow | Household linen rental service |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | Reference unit | Item(s) |

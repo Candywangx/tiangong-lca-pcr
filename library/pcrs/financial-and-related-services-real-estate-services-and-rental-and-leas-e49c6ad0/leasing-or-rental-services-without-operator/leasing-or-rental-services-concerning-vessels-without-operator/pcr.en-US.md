@@ -38,9 +38,9 @@ The complete study links rental availability to assigned whole-lifecycle physica
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Vessel availability rental service without operator; UUID unresolved |
-| Reference flow property | Count of one-vessel-hour service items; UUID unresolved |
-| Reference unit group | Service-item count units; UUID unresolved |
+| Reference product flow | Vessel availability rental service without operator |
+| Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
+| Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | Reference unit | Item(s) |
 | Required qualifiers | passenger/freight/mixed function; marine/inland/hovercraft stratum; powered/unpowered and propulsion configuration; vessel identity and capacity; technical fitness; contract with duty-slot/substitute linkage and availability intervals; operating profile and load; lifecycle mode and asset phase; maintenance and treatment ownership; supplier coverage and unresolved evidence |
 
@@ -50,7 +50,7 @@ Q is the sum of accepted independent vessel-duty-slot seconds divided by 3600 in
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| availability_time | reference product | Count of one-vessel-hour service items, unresolved | Item(s) | Collect cp_rental; Q = sum_s integral c_s(t)dt / 3600, with dt in elapsed seconds and exclusive physical-vessel assignments; c_s(t) is 1 only for qualified accepted coverage of independent duty slot s, otherwise 0. Substitute/spare overlap within a slot counts once. Count property does not establish time equivalence. |
+| availability_time | reference product | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | Collect cp_rental; Q = sum_s integral c_s(t)dt / 3600, with dt in elapsed seconds and exclusive physical-vessel assignments; c_s(t) is 1 only for qualified accepted coverage of independent duty slot s, otherwise 0. Substitute/spare overlap within a slot counts once. Count property does not establish time equivalence. |
 | native_units | all inventory rows | Row-specific native dimension | As stated on each card | Record raw units, conversion and supplier positive reference R. kWh=3.6 MJ; tonne=1000 kg only with matching measured quantity. Vessel-h, engine-h, berth-h, passenger-km and tonne-km are not interchangeable. |
 
 ## 5. System Boundary
@@ -1026,7 +1026,7 @@ Original collection and normalization context: per 1 vessel-h reference flow; co
 Accepted contractual availability, one eligible vessel and stratum.
 
 - Selected flow: Vessel availability rental service without operator
-- Flow property / unit: Count of one-vessel-hour service items / Item(s)
+- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
 - Amount rule: 1 Item(s)
 - Value mode: `fixed_value`
 - Specificity: `site_specific`
@@ -1045,7 +1045,7 @@ Accepted contractual availability, one eligible vessel and stratum.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-Service-item convention: 1 Item(s) is exactly one accepted vessel-duty slot for 3600 elapsed seconds, the same service quantum previously denoted 1 vessel-h. Q, all capacity/quality qualifiers and physical assignment/exclusivity remain as defined here. This is a count of explicitly defined service quanta, not the count of vessels, contracts or engine operating hours. No database identity or conversion from an unqualified count is asserted.
+Service-item convention: 1 Item(s) is exactly one accepted vessel-duty slot for 3600 elapsed seconds, the same service quantum previously denoted 1 vessel-h. Q, all capacity/quality qualifiers and physical assignment/exclusivity remain as defined here. This is a count of explicitly defined service quanta, not the count of vessels, contracts or engine operating hours. No service-flow database identity or conversion from an unqualified count is asserted.
 
 Collection-output contract: Amount rule states the final native exchange at the declared reference flow. Mandatory quantity derivations on flow cards and protocol collection methods remain normative, including every calculation-rule link, conversion, attribution, inventory balance, native-versus-expanded distinction and matching Q. Aggregation rule identifies the delivered result basis, not a claim that raw observations were already normalized. Supplier expansion yields a separate environmental inventory vector, not a physical numerator to repost as the same native exchange. Measurement-basis checking verifies the declared final basis only; it does not prove the arithmetic, empirical inputs, applicability or scientific approval of the retained derivations.
 

@@ -44,7 +44,7 @@ This is an authored candidate specification. `wipo-licensing-2015` supports only
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Residual intellectual property exploitation grant; UUID unverified |
+| Reference product flow | Residual intellectual property exploitation grant |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | Reference unit | Item(s) |
