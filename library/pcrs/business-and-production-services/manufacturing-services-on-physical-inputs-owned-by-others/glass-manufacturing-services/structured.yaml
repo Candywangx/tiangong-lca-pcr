@@ -363,7 +363,26 @@ process_inventory:
                 - envites-flat-glass-water
             ranges: []
       elementary:
-        []
+        - row_id: soda_lime_glass_particulate_air
+          role: "Soda-lime float-glass particulate to ambient air"
+          name: "Soda-lime float-glass particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use if an actual outlet from the eligible dry edge-grinding operation releases particulate independently identified as soda-lime glass. Measure at the actual environmental outlet after any controls in use. Record the measured particle-size fraction and separate verified abrasive content. Keep captured dry fines, wet sludge, indoor recirculation and off-site treatment separate."
+          amount:
+            expression: "Attributed measured glass particulate mass actually released to ambient air divided by accepted pane area A."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_grinding_air
+              source_ids:
+                - euroglas-flat-edge-2020
+                - jrc-ef-method-2022
+            ranges: []
 allocation_rules:
   - rule_id: allocation_subdivide_energy
     applies_to: "Electricity and shared support"
@@ -434,6 +453,18 @@ dataset_production:
       site_scope: "Attributable wash, grinding, capture and treatment support"
       aggregation_rule: "per reference flow"
       quality_evidence: "Meter checks, balance, moisture and sampled composition, recipient and discharge evidence, documented absence where applicable"
+    - protocol_id: cp_grinding_air
+      process_id: "pane_order"
+      flow_role: "Identified dry edge-grinding glass particulate"
+      record_type: "Operation, exhaust and capture records"
+      raw_fields: "Job and stock glass, activity, outlet and control state, matched sample time, particle-size basis, identified glass and abrasive components, measured mass or concentration and discharged volume, detection limit and uncertainty"
+      collection_method: "Link actual dry-grinding intervals to the documented environmental outlet and collection route. Use a representative sampling window and preserve the original size and composition basis."
+      unit: "kg or mg/m3 and m3"
+      frequency: "By matched outlet interval and material transfer"
+      temporal_coverage: "Eligible operation with separately distinguished capture and emission"
+      site_scope: "Dry grinding source and actual outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Material identification, calibration, operation and control logs and sampling coverage"
     - protocol_id: cp_consumables
       process_id: "pane_order"
       flow_role: "Consumables and gate packing"
@@ -473,6 +504,16 @@ dataset_production:
       output: "Glass mass discrepancy in kg and supported tolerance"
       source_ids:
         - envites-flat-glass-water
+        - jrc-ef-method-2022
+    - id: calc_grinding_air
+      applies_to: "soda_lime_glass_particulate_air"
+      rule: "Use validated emitted glass particulate mass or identified glass particulate concentration times discharged air volume for the same interval and measurement conditions. Convert mg to kg. Allocate a genuine shared outlet by evidenced matched activity and mass coverage. Keep nested size fractions or added abrasive measurements disjoint. Use only independently supported glass mass in owner-glass closure and normalize once by A. Never infer emissions from mass balance difference, captured waste mass or a workplace concentration."
+      inputs:
+        - cp_grinding_air
+        - cp_glass_ledger
+      output: "Attributable kg of identified emitted glass particulate before normalization"
+      source_ids:
+        - euroglas-flat-edge-2020
         - jrc-ef-method-2022
     - id: calc_water_closure
       applies_to: "Conditional workshop water ledger"
@@ -528,6 +569,12 @@ validation_rules:
       - envites-flat-glass-water
       - euroglas-flat-edge-2020
       - jrc-ef-method-2022
+  - rule_id: validate_grinding_air
+    applies_to: "Verified environmental exit"
+    rule: "Reconcile the sampled source, material and particle size with actual dry edge work. Separate emitted, retained and captured amounts. Record non-detect, verified absence and missing evidence distinctly. Do not select a native aggregate particle flow unless its measured coverage and role are compatible."
+    source_ids:
+      - euroglas-flat-edge-2020
+      - jrc-ef-method-2022
   - rule_id: validate_linkage
     applies_to: "Downstream model and native binding"
     rule: "Show that service, stock supply and waste treatment are represented once each where applicable, with physical custody distinct from service output. Require a verified native service flow with area support before native use and preserve unresolved exchange identities for review."
@@ -577,7 +624,7 @@ data_sources:
     used_for: "Technical evidence that a diamond grinding wheel can be a distinct consumable for flat edge grinding. No equipment specification or operating parameter is adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7fccf0c5d8d0d596ddea75a50ca52e2794cb23a472fbbdf92ce062b277c70139"
+  source_sha256: "sha256:2d52626eebba04753e3831b17c69c5e3c91a8014f64e577c87b663e6315b41ab"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6466"
@@ -628,16 +675,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20375"
+    - unit_id: "normative_21454"
       family: "allocation"
       span:
         start:
-          offset: 20375
-          line: 286
+          offset: 21454
+          line: 303
           column: 1
         end:
-          offset: 22215
-          line: 294
+          offset: 23294
+          line: 311
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_energy` | Electricity and shared support | Prefer dedicated meter intervals for order cutting and grinding, including related setup, rework and shutdown. Attribute wash, pump, extraction, lighting or other relevant support only if outside that meter boundary. Where support is shared, subtract separately recorded service loads from the parent meter, then allocate only a demonstrably relevant remainder by observed driver such as equipment-state duration multiplied by measured state load. Reconcile assignment to the same parent energy total and period across all users. Unsupported load shares remain unresolved. | `jrc-ef-method-2022`; `envites-flat-glass-water` |\n| `allocation_rework_stock` | Releases and attempts | Link failed cuts, breakage and rework to the order cohort. Retain their measured burdens even if separately billed. Count each conforming pane once on first gate release. An entirely unsuccessful cohort has no service quantity for normalization. Unused stock returned to the owner or carried to a later cohort is tracked as stock, with no service quantity. | `waveglass-customer-edgework`; `jrc-ef-method-2022` |\n| `allocation_residues` | Glass residuals | Segregate reusable stock, discarded offcuts, rejected panes, captured solids and wastewater by actual disposition. For material sent away, record stream, recipient, evidence and downstream route. Attribute management of discarded material to the service, and apply no automatic scrap credit. If a genuine separately specified useful output falls outside this single-output case, obtain an explicit multifunctionality decision before using this PCR. | `unsd-cpc30-glass`; `envites-flat-glass-water`; `jrc-ef-method-2022` |\n\n"
       headings:
@@ -656,12 +703,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20375
-              line: 286
+              offset: 21454
+              line: 303
               column: 1
             end:
-              offset: 20415
-              line: 286
+              offset: 21494
+              line: 303
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -676,18 +723,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30280"
+    - unit_id: "normative_32953"
       family: "validation"
       span:
         start:
-          offset: 30280
-          line: 324
+          offset: 32953
+          line: 343
           column: 1
         end:
-          offset: 31955
-          line: 333
+          offset: 35041
+          line: 353
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligibility` | Order scope | Verify one site, untreated identified stock, continuous customer title, separately documented fee, agreed rectangular geometry and edge acceptance, and first workshop release. Hold incomplete cases. Reject other routes, merchant goods and installation. | `unsd-cpc30-glass`; `unsd-isic4-glass`; `waveglass-customer-edgework`; `krysztal-customer-edgework` |\n| `validate_quantity` | Service and release ledger | Check that the reference links exactly one service output. Recompute positive A and each normalized exchange from the same cohort. Exclude failed, repeat-inspected, unaccepted and unreleased pieces from A. Validate thickness and the drawing against release records. | `unsd-cpc30-glass`; `jrc-ef-method-2022` |\n| `validate_inventory` | Electricity, water and glass balance | Reconcile disjoint direct and shared energy, water and particle routes, stock and dry-glass closure. Check recipient evidence and that the same solids or wastewater have not entered more than one fate. Record checks performed, skipped and incomplete, with reasons and unknown quantities. | `envites-flat-glass-water`; `euroglas-flat-edge-2020`; `jrc-ef-method-2022` |\n| `validate_linkage` | Downstream model and native binding | Show that service, stock supply and waste treatment are represented once each where applicable, with physical custody distinct from service output. Require a verified native service flow with area support before native use and preserve unresolved exchange identities for review. | `unsd-cpc30-glass`; `jrc-ef-method-2022` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligibility` | Order scope | Verify one site, untreated identified stock, continuous customer title, separately documented fee, agreed rectangular geometry and edge acceptance, and first workshop release. Hold incomplete cases. Reject other routes, merchant goods and installation. | `unsd-cpc30-glass`; `unsd-isic4-glass`; `waveglass-customer-edgework`; `krysztal-customer-edgework` |\n| `validate_quantity` | Service and release ledger | Check that the reference links exactly one service output. Recompute positive A and each normalized exchange from the same cohort. Exclude failed, repeat-inspected, unaccepted and unreleased pieces from A. Validate thickness and the drawing against release records. | `unsd-cpc30-glass`; `jrc-ef-method-2022` |\n| `validate_inventory` | Electricity, water and glass balance | Reconcile disjoint direct and shared energy, water and particle routes, stock and dry-glass closure. Check recipient evidence and that the same solids or wastewater have not entered more than one fate. Record checks performed, skipped and incomplete, with reasons and unknown quantities. | `envites-flat-glass-water`; `euroglas-flat-edge-2020`; `jrc-ef-method-2022` |\n| `validate_grinding_air` | Verified environmental exit | Reconcile the sampled source, material and particle size with actual dry edge work. Separate emitted, retained and captured amounts. Record non-detect, verified absence and missing evidence distinctly. Do not select a native aggregate particle flow unless its measured coverage and role are compatible. | `euroglas-flat-edge-2020`; `jrc-ef-method-2022` |\n| `validate_linkage` | Downstream model and native binding | Show that service, stock supply and waste treatment are represented once each where applicable, with physical custody distinct from service output. Require a verified native service flow with area support before native use and preserve unresolved exchange identities for review. | `unsd-cpc30-glass`; `jrc-ef-method-2022` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -704,12 +751,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30280
-              line: 324
+              offset: 32953
+              line: 343
               column: 1
             end:
-              offset: 30302
-              line: 324
+              offset: 32975
+              line: 343
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -780,93 +827,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_energy"
       identity_kind: "explicit"
-      unit_id: "normative_20375"
+      unit_id: "normative_21454"
       source_span:
         start:
-          offset: 20488
-          line: 290
+          offset: 21567
+          line: 307
           column: 1
         end:
-          offset: 21180
-          line: 290
+          offset: 22259
+          line: 307
           column: 693
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rework_stock"
       identity_kind: "explicit"
-      unit_id: "normative_20375"
+      unit_id: "normative_21454"
       source_span:
         start:
-          offset: 21181
-          line: 291
+          offset: 22260
+          line: 308
           column: 1
         end:
-          offset: 21647
-          line: 291
+          offset: 22726
+          line: 308
           column: 467
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residues"
       identity_kind: "explicit"
-      unit_id: "normative_20375"
+      unit_id: "normative_21454"
       source_span:
         start:
-          offset: 21648
-          line: 292
+          offset: 22727
+          line: 309
           column: 1
         end:
-          offset: 22213
-          line: 292
+          offset: 23292
+          line: 309
           column: 566
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_30280"
+      unit_id: "normative_32953"
       source_span:
         start:
-          offset: 30375
-          line: 328
+          offset: 33048
+          line: 347
           column: 1
         end:
-          offset: 30772
-          line: 328
+          offset: 33445
+          line: 347
           column: 398
     - pointer: "/validation_rules/1"
       rule_id: "validate_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_30280"
+      unit_id: "normative_32953"
       source_span:
         start:
-          offset: 30773
-          line: 329
+          offset: 33446
+          line: 348
           column: 1
         end:
-          offset: 31136
-          line: 329
+          offset: 33809
+          line: 348
           column: 364
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_30280"
+      unit_id: "normative_32953"
       source_span:
         start:
-          offset: 31137
-          line: 330
+          offset: 33810
+          line: 349
           column: 1
         end:
-          offset: 31568
-          line: 330
+          offset: 34241
+          line: 349
           column: 432
     - pointer: "/validation_rules/3"
-      rule_id: "validate_linkage"
+      rule_id: "validate_grinding_air"
       identity_kind: "explicit"
-      unit_id: "normative_30280"
+      unit_id: "normative_32953"
       source_span:
         start:
-          offset: 31569
-          line: 331
+          offset: 34242
+          line: 350
           column: 1
         end:
-          offset: 31953
-          line: 331
+          offset: 34654
+          line: 350
+          column: 413
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_32953"
+      source_span:
+        start:
+          offset: 34655
+          line: 351
+          column: 1
+        end:
+          offset: 35039
+          line: 351
           column: 385
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -895,27 +955,27 @@ normative_context:
           column: 211
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20375"
+      unit_id: "normative_21454"
       source_span:
         start:
-          offset: 20375
-          line: 286
+          offset: 21454
+          line: 303
           column: 1
         end:
-          offset: 20415
-          line: 286
+          offset: 21494
+          line: 303
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30280"
+      unit_id: "normative_32953"
       source_span:
         start:
-          offset: 30280
-          line: 324
+          offset: 32953
+          line: 343
           column: 1
         end:
-          offset: 30302
-          line: 324
+          offset: 32975
+          line: 343
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -924,5 +984,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7fccf0c5d8d0d596ddea75a50ca52e2794cb23a472fbbdf92ce062b277c70139"
-  generated_content_sha256: "sha256:47960d4e0e64661d8e38056fb3cafcf51844d15e8667d7ffb60c48d813411bad"
+    sha256: "sha256:2d52626eebba04753e3831b17c69c5e3c91a8014f64e577c87b663e6315b41ab"
+  generated_content_sha256: "sha256:0130575841d78835aa93b4ee7113ea085a41de9af879cbcb3fe4cbc24ef506cc"
