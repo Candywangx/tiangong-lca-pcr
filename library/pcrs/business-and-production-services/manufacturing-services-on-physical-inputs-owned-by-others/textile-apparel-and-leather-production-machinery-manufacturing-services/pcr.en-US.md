@@ -93,7 +93,7 @@ The machine token `item` denotes one unit of native Item(s). The native count pr
 
 ###### Principal-owned moulding-grade thermoplastic pellet (`owner_resin_in`)
 
-Track the one actual resin grade used for the scoped moulded part. Reconcile its principal-owned physical receipt and use by lot. Record any additional distinct grade separately and review route comparability.
+Verify the polymer name, actual grade and supply form for the declared moulded part against supplier and issued-lot records before any native flow is used. The pulley brand or an unspecified plastic description does not establish polymer identity. Reconcile the principal-owned receipt and use by lot. Record any additional distinct grade separately and review route comparability.
 
 - Selected flow: Principal-owned moulding-grade thermoplastic pellet
 - Flow property / unit: Mass / kg
@@ -121,7 +121,7 @@ Record the actual discrete bearing specification and count from issue and assemb
 
 ###### Jacquard harness cord stock (`harness_cord_in`)
 
-Record the issued cord by its actual specification and tared mass. Keep returned and discarded cord separate in the material ledger.
+Record separately received cord by its actual specification and tared mass. Cord already included in a received preassembled fitting remains in that article. Keep returned and discarded cord separate in the material ledger.
 
 - Selected flow: Jacquard harness cord stock
 - Flow property / unit: Mass / kg
@@ -132,6 +132,51 @@ Record the issued cord by its actual specification and tared mass. Keep returned
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: sino-jacquard-parts; wenzhou-pulley-patent
+
+###### Separately received Jacquard harness hook (`harness_hook_in`)
+
+Use for a separately received finished harness hook issued for fitting on this order. Verify the article specification, material, supplier lot and owner. A hook formed inside this cell is carried in the resin or other actual inputs and the internal material ledger.
+
+- Selected flow: Jacquard harness hook
+- Flow property / unit: Number of items / item
+- Amount rule: Count actual external receipts assigned to the closed cohort and divide by N, with unused returns explicit.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_harness_fittings`
+- Sources: `wenzhou-pulley-patent`; `sunny-m5-pulley`
+
+###### Separately received Jacquard harness quick connector (`harness_quick_connector_in`)
+
+Use for the finished quick connector separately received and issued to this order. Match its interface, verified article material and supply lot. A connector moulded inside the cell remains an internal intermediate.
+
+- Selected flow: Jacquard harness quick connector
+- Flow property / unit: Number of items / item
+- Amount rule: Count actual external receipts assigned to the closed cohort and divide by N, with unused returns explicit.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_harness_fittings`
+- Sources: `wenzhou-pulley-patent`; `sunny-m5-pulley`
+
+###### Externally received prefitted Jacquard harness subassembly (`prefitted_harness_subassembly_in`)
+
+Use for an actual received article with its hook or quick connector already fitted, if the order still meets the moulding-and-fitting gate. Record the exact supplied configuration and materials. Record the external article once. Record other loose parts only when independently received and issued.
+
+- Selected flow: Prefitted Jacquard harness subassembly
+- Flow property / unit: Number of items / item
+- Amount rule: Actual attributable prefitted article receipts divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_harness_fittings`
+- Sources: `wenzhou-pulley-patent`; `jrc-ilcd-2010`
 
 ###### Purchased grid electricity (`grid_electricity_in`)
 
@@ -235,6 +280,36 @@ Record only actual returns retained as non-waste customer property. Include no s
 - Evidence kind: Method formula (`method_formula`)
 - Sources: unece-global-production-2015; jrc-ilcd-2010
 
+###### Unused harness hook returned to its owner (`unused_hook_return_out`)
+
+Use for usable loose parts actually transferred back to their owner. Same-site restocking is recorded in closing stock. A part inside a returned subassembly or complete pulley is carried with the containing article.
+
+- Selected flow: Usable returned Jacquard harness hook
+- Flow property / unit: Number of items / item
+- Amount rule: Matched actual separate usable handback count divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_harness_fittings`
+- Sources: `wenzhou-pulley-patent`; `jrc-ilcd-2010`
+
+###### Unused harness quick connector returned to its owner (`unused_connector_return_out`)
+
+Use for usable loose parts actually transferred back to their owner. Same-site restocking is recorded in closing stock. A part inside a returned subassembly or complete pulley is carried with the containing article.
+
+- Selected flow: Usable returned Jacquard harness quick connector
+- Flow property / unit: Number of items / item
+- Amount rule: Matched actual separate usable handback count divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_harness_fittings`
+- Sources: `wenzhou-pulley-patent`; `jrc-ilcd-2010`
+
 ##### Waste flows
 
 ###### Discarded thermoplastic moulding runner (`runner_waste_out`)
@@ -279,6 +354,36 @@ Record the net discarded assembly mass and actual destination. Record removed ma
 - Evidence kind: Method formula (`method_formula`)
 - Sources: wenzhou-pulley-patent; jrc-ilcd-2010
 
+###### Separately discarded harness hook (`discarded_hook_waste_out`)
+
+Use for an identifiable part that is actually discarded separately, including an independently verified reject from in-cell moulding or fitting. Record material, condition and verified receiver. Complete assemblies, mixtures, separately transferred runners and material held or reused each retain their actual fate.
+
+- Selected flow: Discarded Jacquard harness hook
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable weighed net mass actually transferred separately for treatment divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_harness_fittings`
+- Sources: `wenzhou-pulley-patent`; `jrc-ilcd-2010`
+
+###### Separately discarded harness quick connector (`discarded_connector_waste_out`)
+
+Use for an identifiable part that is actually discarded separately, including an independently verified reject from in-cell moulding or fitting. Record material, condition and verified receiver. Complete assemblies, mixtures, separately transferred runners and material held or reused each retain their actual fate.
+
+- Selected flow: Discarded Jacquard harness quick connector
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable weighed net mass actually transferred separately for treatment divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_harness_fittings`
+- Sources: `wenzhou-pulley-patent`; `jrc-ilcd-2010`
+
 ###### Noncontact cooling blowdown sent to wastewater treatment (`cooling_water_waste_out`)
 
 Include only documented discharge to a wastewater treatment receiver. Record a direct discharge by its verified receiving compartment and constituents if applicable.
@@ -313,6 +418,7 @@ Add an atomic exchange for each evidenced direct release by substance and compar
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_order_and_gate | jacquard_pulley_cell | eligibility, acceptance and transfer | effective order, fee, inspection and signed handback records | order and revision, owner and recipient, retained title, identifying interface, listed assembly components, lot, unique unit or nonoverlapping sublot key, actual count, approval, linked rework records, transfer and fee line | Match fee, physical stock issue and approval to signed custody transfer. Reconcile complete first-accepted assemblies to unique records. | item and event | each order, release and custody event | stock receipt through first accepted handback and cohort closure | named workshop, cell and custody gate | Count each distinct complete eligible assembly once. Held, scrapped and nonconforming returns receive separate disposition. | effective order, fee record, sign-off, reconciled piece count and custody receipt |
 | cp_material | jacquard_pulley_cell | resin and component stock, acceptance incorporation and returns | material movement, weighing and count records | lot and part specification, actual resin grade, opening and closing stock, input ownership and issue, unused return, incorporated material, stock state, gross, tare, recovered fractions and units | Count or weigh each physical material separately using actual site records, matched lot identities and calibrated tared weights. Verify mass conversions against the declared revision and condition. | kg and item by material | each material movement and cohort stock cut | receipt through return and residual closure | named workshop stores and cell | Balance each resin grade and component specification with opening, external receipts, closing, accepted incorporation, non-waste returns, waste and other measured losses. Cancel internal movements. | stock movement ledger, supplier identities, scale and tare, physical count and matched custody |
+| cp_harness_fittings | jacquard_pulley_cell | Loose hook, loose quick connector and received prefitted article | Item, lot, custody and disposition ledger | Order and assembly ID, BOM position, part revision, material and supplier, owner, received configuration, receipts and issue counts, opening and closing stock, incorporation, removals, reuse, rejects, separate discard and tare, actual transfer or receiver | Match supplier and cell records to the declared geometry and same cohort. Separate actual external receipts from pieces produced within the cell. Join removals and returns to their actual fate and avoid charging embedded inputs again. | item and kg | Each stock cut, receipt, fitment/removal and external disposition | Closed cohort including actual rework and held stock | Named cell, stores and recorded handback or treatment gate | per reference flow | BOM revision, material and supply proof, reconciled lot counts, stock/acceptance records and signed transfers |
 | cp_utilities | jacquard_pulley_cell | electricity and actual support utilities | meter intervals, shift log and allocation register | supply, readings and units, time stamps, equipment served and meter hierarchy, calibration, job state and shared driver counts | Match direct readings and observed support use to the job timeline, including setup, loads during rework and all meter pools. Document load basis for allocation. | kWh and measured support unit | each meter interval and cohort close | setup through final release operations, at documented coverage | named cell and traced shared utilities | Sum nonoverlapping attributable readings. Use aligned intervals and causal driver exposures for any shared pool. | calibrated meters, timestamps, meter map, utility pool and complete driver register |
 | cp_residual | jacquard_pulley_cell | polymer rejects, discarded assemblies, actual outlet streams and direct releases | residue movement and receiving records or direct release assessment | stream identity and lot, gross and tare, units, residual material state, disposition, owner or receiver, treatment or measured discharge, substance and compartment, monitoring method | Segregate and measure each actual stream. Verify dispatch and receiving treatment, or establish direct release by source-specific measurement or justified estimate. Document assessed pathways and evidence for absence or missing data. | kg, m3 or substance mass | each movement or representative monitoring interval | attributable work through recorded cohort disposition | cell, treatment equipment and physical outlet | Assign one destination per separated quantity. Track usable return, internal circulation, offsite waste and direct emission separately. | tared record, receiver receipt, outlet evidence and uncertainty statement |
 
@@ -322,8 +428,9 @@ Add an atomic exchange for each evidenced direct release by substance and compar
 | --- | --- | --- | --- | --- | --- |
 | calculate_accepted_count | pulley_service_out and pulley_custody_out | Set N to the unique first-accepted complete assemblies with a matched conforming handback. Sum accepted pieces across mutually exclusive sublots when serial records are unavailable. Exclude all held, nonconforming, discarded or duplicate pieces and later inspection passes. | cp_order_and_gate | Positive N in item for both the service denominator and the matching physical handback count | sunny-m5-pulley; sino-jacquard-parts |
 | calculate_material_balance | resin and each separately tracked specification | Opening material plus external receipts equals closing material plus accepted incorporation, non-waste returns, discarded quantities and other recorded loss. Report the difference against combined measurement uncertainty. Reconcile each component by count or measured mass and account for its stock at the same cohort cut. | cp_material; cp_order_and_gate; cp_residual | Closed material ledgers or disclosed quantitative gaps | jrc-ilcd-2010; wenzhou-pulley-patent |
+| calculate_harness_fittings | Separately supplied hook, quick connector, prefitted article and their fates | Reconcile opening stock plus external receipts and any identified internal output against closing stock, incorporation, usable return, discard and documented losses, by lot and article form. Cancel internal fitment, removal and reissue between tracked states. Use each actual external receipt once and exclude parts already charged within a received prefitted article. Keep unusable pieces separately transferred as measured net waste, counted service items unchanged. Use counted or weighed cohort totals in the general normalization rule. | cp_harness_fittings; cp_order_and_gate; cp_residual | Separate receipts and returns in item, waste in net kg, and unresolved balances | wenzhou-pulley-patent; sunny-m5-pulley; jrc-ilcd-2010 |
 | calculate_shared_utility | electricity and measured shared support | Add direct usage to each nonoverlapping pool amount multiplied by the job's measured driver divided by the positive pool-wide driver total in the same coverage interval. Retain parent meter reconciliation and source units. | cp_utilities | Attributable usage per interval and cohort in each measured unit | nist-mould-energy-2010; jrc-ilcd-2010 |
-| calculate_per_service | attributable inventory rows | Divide each qualifying cohort quantity by N once in its numerator unit. Keep accepted return, unused stock, rejected returns and wastes on their own rows. Include attributable failed attempts, set-up and rework. Withhold complete results when N is unavailable or a material balance or utility attribution remains unresolved. | cp_order_and_gate; cp_material; cp_utilities; cp_residual | Attributable exchange quantities per one reference service | jrc-ilcd-2010 |
+| calculate_per_service | attributable inventory rows | Divide each qualifying cohort quantity by N once in its numerator unit. Keep accepted return, unused stock, rejected returns and wastes on their own rows. Include attributable failed attempts, set-up and rework. Withhold complete results when N is unavailable or a material balance or utility attribution remains unresolved. | cp_order_and_gate; cp_material; cp_utilities; cp_residual; cp_harness_fittings | Attributable exchange quantities per one reference service | jrc-ilcd-2010 |
 
 ### Data Quality Requirements
 
