@@ -44,7 +44,7 @@ system_boundary:
         - jrc-footwear-background-2013
     - rule_id: scope_emissions
       applies_to: "adhesive drying and cleaning"
-      rule: "Identify any actual volatile organic constituents from formulation and usage evidence, and record their actual route and release evidence. Distinguish ventilation exhaust from captured residues, wastewater sent to treatment and any direct discharge. Water-based adhesive can contain organic constituents. No generic solvent or release factor applies."
+      rule: "Identify any actual volatile organic constituents from formulation and usage evidence, and record their actual route and release evidence. Distinguish ventilation exhaust from captured residues, wastewater sent to treatment and any direct discharge. Use adhesive_vapour_load for evidenced adhesive carrier water reaching outdoor air. Water-based adhesive can contain organic constituents. No generic solvent or release factor applies."
       source_ids:
         - eu-footwear-decision-2016
         - jrc-footwear-background-2013
@@ -431,7 +431,26 @@ process_inventory:
                 - jrc-footwear-background-2013
             ranges: []
       elementary:
-        []
+        - row_id: adhesive_carrier_water_vapour
+          role: "Adhesive carrier water vapour to outdoor air"
+          name: "Water vapour to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material carrier-water release from actual aqueous polyurethane adhesive drying or activation when outdoor delivery is evidenced. Account separately for water retained in film or substrates, recovered as condensate, or sent with waste and wastewater."
+          amount:
+            expression: "Divide attributable net outdoor adhesive carrier-water mass in kg by the matched cohort's positive number of first-accepted pairs."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: adhesive_carrier_water_release
+              source_ids:
+                - covestro-dispercoll-u2710
+                - jrc-footwear-background-2013
+            ranges: []
 allocation_rules:
   - rule_id: allocate_measured_loads
     applies_to: "shared line and supports"
@@ -500,6 +519,18 @@ dataset_production:
       site_scope: "Declared assembly line and the measured footprint of its attributable shared supports"
       aggregation_rule: "Reconcile interval submeters with parent totals. Attribute shared loads with measured load and duty as applicable and avoid double counting. Sum cleaning water by actual source for the matched cohort."
       quality_evidence: "Time-stamped readings, calibration and meter footprint records, equipment duty data and reconciliation of shared readings"
+    - protocol_id: adhesive_carrier_water_release
+      process_id: "bond_press_release"
+      flow_role: "Adhesive carrier water mass and environmental path"
+      record_type: "Formulation and issue, drying interval and measurement or capture records"
+      raw_fields: "supplied lot and verified water content, actual application, matched coated and substrate weights under documented conditioning, equipment and duty, inlet and external exhaust humidity and paired flow, outdoor path, recirculation, condensate, retained and waste or wastewater water"
+      collection_method: "Align actual formulation and operation to the cohort. Trace external paths and internal return and match measured mass or humidity and flow with coverage disclosed."
+      unit: "kg water, original humidity, flow and time units"
+      frequency: "Each relevant adhesive lot and representative bonding stage"
+      temporal_coverage: "Matched accepted pair cohort"
+      site_scope: "Actual dryer or activation zone and evidenced outdoor path"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Formulation water evidence, operating records and documented release or retention"
   calculation_rules:
     - id: released_pairs
       applies_to: "service denominator"
@@ -545,6 +576,18 @@ dataset_production:
       output: "measured or evidenced quantity by identified constituent and fate, residual gap"
       source_ids:
         - eu-footwear-decision-2016
+        - jrc-footwear-background-2013
+    - id: adhesive_vapour_load
+      applies_to: "adhesive_carrier_water_vapour"
+      rule: "Prefer representative measurements of the net adhesive-derived moisture from the final outdoor exhaust under matched conditions. For humidity and airflow measurement integrate measured inlet and outdoor exhaust moisture on a consistent dry-air mass basis and account for other water sources. For formulation and conditioned mass evidence, reconcile actual applied water with retained moisture, recovered condensate, waste and wastewater, and attribute only the independently evidenced outdoor fraction. Control for substrate moisture and other volatile constituents. Indoor evaporation, undisclosed formulation content or an unexplained residual alone provides no environmental load. Normalize under exchange_intensity for the same positive accepted pair count."
+      inputs:
+        - adhesive_carrier_water_release
+        - adhesive_and_waste
+        - adhesive_reconciliation
+        - released_pairs
+      output: "Net adhesive carrier water kg released outdoors and unresolved amount"
+      source_ids:
+        - covestro-dispercoll-u2710
         - jrc-footwear-background-2013
   data_quality_requirements:
     - id: quality_release_cohort
@@ -607,13 +650,17 @@ data_sources:
     type: "official_guidance"
     reference: "[Commission Decision (EU) 2016/1349, consolidated 6 January 2026](https://eur-lex.europa.eu/eli/dec/2016/1349/2026-01-06/eng)"
     used_for: "Article 2 on footwear components and assembly. Annex criteria on materials, organic constituents and fitness for use inform evidence categories for the service."
+  - id: "covestro-dispercoll-u2710"
+    type: "literature"
+    reference: "[Covestro, Dispercoll U 2710, product description and evaporation note](https://solutions.covestro.com/en/products/dispercoll/dispercoll-u-2710_000000000081070572)"
+    used_for: "Supplier example of a waterborne polyurethane raw material for footwear adhesives and evaporation of its carrier. Verify the actual finished formulation, outlet and quantity."
   - id: "jrc-footwear-background-2013"
     type: "literature"
     reference: "[European Commission JRC, Preliminary Background Report for Revision of the EU Ecolabel for Footwear, 2013](https://susproc.jrc.ec.europa.eu/product-bureau/sites/default/files/contentype/product_group_documents/1581683171/EU_Ecolabel_Footwear_%20Background%20Report.pdf)"
     used_for: "Printed pp. 51–52 and Table 10 distinguish attachment from component manufacture. Printed p. 165 describes a water-based cement case. Printed pp. 259–264 and Table 90 support monitoring and the water-based polyurethane bonding route."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bcda7de63a27071da37b8ef6fb1294f48a3e9898357af71fd2e3a1b8dffafde1"
+  source_sha256: "sha256:7499fa5ba851f8dbac35516678434f9865321cf4de210f4bbf912a552fe0d7c1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6748"
@@ -624,10 +671,10 @@ normative_context:
           line: 60
           column: 1
         end:
-          offset: 10296
+          offset: 10380
           line: 83
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned finished textile uppers with fitted interior components and preformed ready-to-bond rubber outsoles received in identifiable matching lots at the provider site's custody interface |\n| starting_condition_role | Custody receipt of prepared components and entry to assembly service foreground |\n| product_classification_scope | Fee-based manufacture on customer-owned physical inputs with continuing customer title to the assembled shoes |\n| recursive_input_rule | Track the physical components and footwear custody movements separately from the service; keep in-plant staging, transfers and authorized rework internal and avoid linking the service to itself. |\n| upstream_dataset_requirement | Link actual provider-supplied utilities, assembly materials and attributable external residue treatment. Supply the customer with the component custody inventory and measured losses for one upstream linkage in a separate footwear goods model. |\n| disclosure | Record contract roles, start and release gates, metered utility coverage, treatment responsibility, customer material linkage and the location of any separately modelled packing and downstream activities. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_ownership` | contract eligibility | Verify ownership of finished uppers, outsoles and shoes through the factory release and separately identify the service fee. Verify the site, line, component condition and adhesive route. | `unsd-cpc-3-2025`, `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `scope_related_activities` | related services and goods | Assess own-account footwear goods, standalone component manufacture, tanning and used-footwear repair under their distinct scopes. A custody transfer of customer goods retains the physical classification of the article while the fee-based assembly remains the service. | `unsd-cpc-3-2025`, `unsd-cpc-footwear-goods-2025` |\n| `scope_assembly_gate` | provider foreground | Include component receipt verification, staging and matching, lasting support, adhesive application, necessary drying or activation, pressing, setting, quality checks and documented gate release. Include attributable starts, waiting and setting loads, cleaning, rework and reject handling. Record actual steps from site logs and distinguish them from the external manufacture or pretreatment of components. | `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `scope_linkage` | physical transfers and supply burdens | Account for the provider's supplies and residue handling. Retain the quantities of received and returned customer materials and tags for title and custody. Attribute owner-side upstream component production once in any integrated product system, including extra components consumed through the provider's losses. Keep the physical return as a separate custody record. | `unsd-cpc-3-2025`, `jrc-footwear-background-2013` |\n| `scope_emissions` | adhesive drying and cleaning | Identify any actual volatile organic constituents from formulation and usage evidence, and record their actual route and release evidence. Distinguish ventilation exhaust from captured residues, wastewater sent to treatment and any direct discharge. Water-based adhesive can contain organic constituents. No generic solvent or release factor applies. | `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Customer-owned finished textile uppers with fitted interior components and preformed ready-to-bond rubber outsoles received in identifiable matching lots at the provider site's custody interface |\n| starting_condition_role | Custody receipt of prepared components and entry to assembly service foreground |\n| product_classification_scope | Fee-based manufacture on customer-owned physical inputs with continuing customer title to the assembled shoes |\n| recursive_input_rule | Track the physical components and footwear custody movements separately from the service; keep in-plant staging, transfers and authorized rework internal and avoid linking the service to itself. |\n| upstream_dataset_requirement | Link actual provider-supplied utilities, assembly materials and attributable external residue treatment. Supply the customer with the component custody inventory and measured losses for one upstream linkage in a separate footwear goods model. |\n| disclosure | Record contract roles, start and release gates, metered utility coverage, treatment responsibility, customer material linkage and the location of any separately modelled packing and downstream activities. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_ownership` | contract eligibility | Verify ownership of finished uppers, outsoles and shoes through the factory release and separately identify the service fee. Verify the site, line, component condition and adhesive route. | `unsd-cpc-3-2025`, `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `scope_related_activities` | related services and goods | Assess own-account footwear goods, standalone component manufacture, tanning and used-footwear repair under their distinct scopes. A custody transfer of customer goods retains the physical classification of the article while the fee-based assembly remains the service. | `unsd-cpc-3-2025`, `unsd-cpc-footwear-goods-2025` |\n| `scope_assembly_gate` | provider foreground | Include component receipt verification, staging and matching, lasting support, adhesive application, necessary drying or activation, pressing, setting, quality checks and documented gate release. Include attributable starts, waiting and setting loads, cleaning, rework and reject handling. Record actual steps from site logs and distinguish them from the external manufacture or pretreatment of components. | `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `scope_linkage` | physical transfers and supply burdens | Account for the provider's supplies and residue handling. Retain the quantities of received and returned customer materials and tags for title and custody. Attribute owner-side upstream component production once in any integrated product system, including extra components consumed through the provider's losses. Keep the physical return as a separate custody record. | `unsd-cpc-3-2025`, `jrc-footwear-background-2013` |\n| `scope_emissions` | adhesive drying and cleaning | Identify any actual volatile organic constituents from formulation and usage evidence, and record their actual route and release evidence. Distinguish ventilation exhaust from captured residues, wastewater sent to treatment and any direct discharge. Use adhesive_vapour_load for evidenced adhesive carrier water reaching outdoor air. Water-based adhesive can contain organic constituents. No generic solvent or release factor applies. | `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -664,16 +711,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22835"
+    - unit_id: "normative_23907"
       family: "allocation"
       span:
         start:
-          offset: 22835
-          line: 329
+          offset: 23907
+          line: 346
           column: 1
         end:
-          offset: 24631
-          line: 337
+          offset: 25703
+          line: 354
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_measured_loads` | shared line and supports | Subdivide and assign order-level readings before allocating shared electricity. Reconcile interval submeter reads to their parent, then allocate measured shared loads using the actual load and time or independent compressed-air draw at comparable supply conditions. For ventilation, use evidenced station airflow and occupied operating time where applicable. Use time alone only when loads are demonstrated comparable and report sensitivity. | `jrc-footwear-background-2013` |\n| `allocate_failed_runs` | setup, rework and failed releases | Assign setup, interruptions, waiting and cleaning to the order or eligible line cohort causing the load. Include repeat handling and incremental adhesive and energy. Track pairs and component movements through rework and count their final accepted release only once. Retain failed lots in the matched order or justify assignment to a production pool serving the same scoped style. Report any unsupported assignment or zero-acceptance cohort as unresolved. | `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `allocate_custody_and_residues` | service, materials and treatment | Attribute the service to the reference output and assign no co-product credit to customer-owned shoes or unused components. Record returned rejects with the actual owner transfer and purpose. For residues sent to treatment, follow actual route and documented responsibility and count the burdens once. Require a separately justified multi-output model if a real saleable co-product arises. Do not allocate by the fee or value of the shoes. | `unsd-cpc-3-2025`, `jrc-footwear-background-2013` |\n\n"
       headings:
@@ -692,12 +739,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22835
-              line: 329
+              offset: 23907
+              line: 346
               column: 1
             end:
-              offset: 22875
-              line: 329
+              offset: 23947
+              line: 346
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -712,16 +759,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35305"
+    - unit_id: "normative_38368"
       family: "validation"
       span:
         start:
-          offset: 35305
-          line: 367
+          offset: 38368
+          line: 386
           column: 1
         end:
-          offset: 37364
-          line: 376
+          offset: 40427
+          line: 395
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | declared applicability | Require evidence of customer title and service fee, factory custody and release, the scoped components and one water-based adhesive assembly route. A different sole-attachment method, own-account production or used-shoe repair falls outside this rule. Missing contract or route evidence requires review. | `unsd-cpc-3-2025`, `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `validate_positive_pairs` | reference and production amount | Require a single service output reference and strictly positive accepted pair count. Test for matching sides, eligible style, size, width and colourway, deduplication after rework, removal of held or sampled shoes, and agreement with the signed release. A gross output count, an invoice count, or a goods flow cannot substitute for the service evidence. | `unsd-cpc-3-2025`, `eu-footwear-decision-2016` |\n| `validate_balance_and_energy` | normalized inventory and disposition | Check each exchange uses the matched denominator. Reconcile component piece counts and net mass, adhesive and actual release balances, electricity meters and any shared increment to the underlying totals. Investigate missing paths or material differences outside the documented uncertainty. Flag incomplete evidence and confirm custody, waste treatment and any direct release are counted distinctly. | `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n| `validate_claims_and_identity` | native linkage and use | Confirm one compatible native identity, flow property and unit for each linked exchange, and separately confirm the service identity. Record unverified identities and uncovered checks. Qualify representativeness and background links for the intended use. Any ecolabel, restricted-substance, durability or protective-performance claim requires an independent applicable assessment. | `unsd-cpc-3-2025`, `eu-footwear-decision-2016`, `jrc-footwear-background-2013` |\n\n"
       headings:
@@ -740,12 +787,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35305
-              line: 367
+              offset: 38368
+              line: 386
               column: 1
             end:
-              offset: 35327
-              line: 367
+              offset: 38390
+              line: 386
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -823,99 +870,99 @@ normative_context:
           line: 81
           column: 1
         end:
-          offset: 10294
+          offset: 10378
           line: 81
-          column: 468
+          column: 552
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_measured_loads"
       identity_kind: "explicit"
-      unit_id: "normative_22835"
+      unit_id: "normative_23907"
       source_span:
         start:
-          offset: 22948
-          line: 333
+          offset: 24020
+          line: 350
           column: 1
         end:
-          offset: 23481
-          line: 333
+          offset: 24553
+          line: 350
           column: 534
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_failed_runs"
       identity_kind: "explicit"
-      unit_id: "normative_22835"
+      unit_id: "normative_23907"
       source_span:
         start:
-          offset: 23482
-          line: 334
+          offset: 24554
+          line: 351
           column: 1
         end:
-          offset: 24064
-          line: 334
+          offset: 25136
+          line: 351
           column: 583
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_custody_and_residues"
       identity_kind: "explicit"
-      unit_id: "normative_22835"
+      unit_id: "normative_23907"
       source_span:
         start:
-          offset: 24065
-          line: 335
+          offset: 25137
+          line: 352
           column: 1
         end:
-          offset: 24629
-          line: 335
+          offset: 25701
+          line: 352
           column: 565
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_35305"
+      unit_id: "normative_38368"
       source_span:
         start:
-          offset: 35400
-          line: 371
+          offset: 38463
+          line: 390
           column: 1
         end:
-          offset: 35832
-          line: 371
+          offset: 38895
+          line: 390
           column: 433
     - pointer: "/validation_rules/1"
       rule_id: "validate_positive_pairs"
       identity_kind: "explicit"
-      unit_id: "normative_35305"
+      unit_id: "normative_38368"
       source_span:
         start:
-          offset: 35833
-          line: 372
+          offset: 38896
+          line: 391
           column: 1
         end:
-          offset: 36301
-          line: 372
+          offset: 39364
+          line: 391
           column: 469
     - pointer: "/validation_rules/2"
       rule_id: "validate_balance_and_energy"
       identity_kind: "explicit"
-      unit_id: "normative_35305"
+      unit_id: "normative_38368"
       source_span:
         start:
-          offset: 36302
-          line: 373
+          offset: 39365
+          line: 392
           column: 1
         end:
-          offset: 36838
-          line: 373
+          offset: 39901
+          line: 392
           column: 537
     - pointer: "/validation_rules/3"
       rule_id: "validate_claims_and_identity"
       identity_kind: "explicit"
-      unit_id: "normative_35305"
+      unit_id: "normative_38368"
       source_span:
         start:
-          offset: 36839
-          line: 374
+          offset: 39902
+          line: 393
           column: 1
         end:
-          offset: 37362
-          line: 374
+          offset: 40425
+          line: 393
           column: 524
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -944,27 +991,27 @@ normative_context:
           column: 222
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22835"
+      unit_id: "normative_23907"
       source_span:
         start:
-          offset: 22835
-          line: 329
+          offset: 23907
+          line: 346
           column: 1
         end:
-          offset: 22875
-          line: 329
+          offset: 23947
+          line: 346
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35305"
+      unit_id: "normative_38368"
       source_span:
         start:
-          offset: 35305
-          line: 367
+          offset: 38368
+          line: 386
           column: 1
         end:
-          offset: 35327
-          line: 367
+          offset: 38390
+          line: 386
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -973,5 +1020,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bcda7de63a27071da37b8ef6fb1294f48a3e9898357af71fd2e3a1b8dffafde1"
-  generated_content_sha256: "sha256:02fa05e43e8dd74765dbb4bbb244b6a7fe2bbfc7e506e49f28d3aff56062c05b"
+    sha256: "sha256:7499fa5ba851f8dbac35516678434f9865321cf4de210f4bbf912a552fe0d7c1"
+  generated_content_sha256: "sha256:dd65ac7fabe245b7df5f2272438749cd74bb042f105f8d4a85b4d058763777ea"
