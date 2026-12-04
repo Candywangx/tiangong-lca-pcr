@@ -135,6 +135,51 @@ Use this row when the work and lot records confirm consumption of polyurethane s
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `xpo-composite-panel-2019`
 
+###### Self-adhesive foam seam tape (`seam_foam_tape`)
+
+Use when the job actually issues this tape for the covered seam. Verify the carrier, adhesive and approved article. Keep separately supplied PVC tape distinct and avoid counting tape already included in a received preassembled panel.
+
+- Selected flow: Self-adhesive foam seam tape
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable verified amount divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tapes_air`
+- Sources: `xpo-composite-panel-2019`
+
+###### PVC base-rail tape (`base_rail_pvc_tape`)
+
+Use for separately issued PVC tape applied in the covered repair. Verify the article specification and actual quantity, and record carrier and product supply as one whole tape.
+
+- Selected flow: PVC base-rail tape
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable verified amount divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tapes_air`
+- Sources: `xpo-composite-panel-2019`
+
+###### Purchased compressed air (`purchased_pneumatic_air`)
+
+Use only where the compressed air crosses from an external supplier. Verify metered delivered quantity and supply basis. For an onsite compressor record the attributable electricity as part of direct or shared power, with each parent-meter load matched once.
+
+- Selected flow: Purchased compressed air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable verified amount divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tapes_air`
+- Sources: `xpo-composite-panel-2019`
+
 ###### Grid electricity (`shop_grid_electricity`)
 
 Use observed shop grid electricity, including direct load and allocated shared load for the work. Account for onsite compressed-air generation through its measured electricity when that electricity is included in this meter footprint.
@@ -211,6 +256,36 @@ Use this row when the discard stream has confirmed aluminum rivet identity. Reco
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `xpo-composite-panel-2019`, `ec-environmental-footprint-2021`
 
+###### Discarded self-adhesive foam seam tape (`discarded_seam_foam_tape`)
+
+Record when separately identified foam seam tape is actually dispatched as waste. Measure net tape mass and document the receiver. Tape still attached to a discarded complete panel or contained in a mixed residue has one evidenced combined fate.
+
+- Selected flow: Discarded self-adhesive foam seam tape
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable verified amount divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tapes_air`
+- Sources: `xpo-composite-panel-2019`
+
+###### Discarded PVC base-rail tape (`discarded_base_rail_pvc_tape`)
+
+Use only for separately identified PVC tape actually transferred as waste. Keep trim, integral panel mass, used wipes, other materials and stock held onsite out of this separate transfer.
+
+- Selected flow: Discarded PVC base-rail tape
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable verified amount divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tapes_air`
+- Sources: `xpo-composite-panel-2019`
+
 ## 7. Allocation and Co-product Handling
 
 ### Allocation Rules
@@ -235,6 +310,7 @@ Define an intake cohort from consecutive eligible shop orders at the declared si
 | `cp_material` | `shop_panel_repair` | material use and stock movements | work-order issue, lot and weighing ledger | episode and attempt, panel and materials lot, source and specification match, net issue, unused return, retained new mass, wastes, initial and closing staged stock and tare | Match purchase and stores issues to the job, weigh with documented tare or use verified part-specific mass and counts, reconcile receipts and returns to consumed amounts and residuals | kg | each material movement and lot | same episodes through closure, including linked retry and residue transfers | shop and in-scope subcontractor | net mass by material, attempt, owner and disposition; separate previously existing material | part and lot match, calibration or supplier mass trace and reconciliation residual |
 | `cp_energy` | `shop_panel_repair` | direct and shared grid electricity | interval meter and activity ledger | meter and parent IDs, interval readings, grid location, job link, equipment run time, representative measured power, shared standby, bay occupancy and other beneficiaries | Align readings and activity intervals, reconcile parent and submeter records, document driver measurements and substantiated idle attribution | kWh | each observed interval | meter coverage matched to included episodes with supported interval allocation | declared electrical boundary with supplier activity recorded separately | sum direct and disjoint allocated amounts by episode and cohort | calibrated or checked meter, complete footprint and interval balance |
 | `cp_fate` | `shop_panel_repair` | material disposition and identified releases | waste, custody and release ledger | episode and attempt, material identity and origin, net mass, custody recipient or waste carrier, route, manifest and recorded release species and compartment | Match actual offcuts, rejects, removed material, residual transfers and any measured releases to job records and weigh or trace each disposition | kg | each transfer, storage change or measured release | generation through documented fate, with stated cutoff | shop, receiver and contracted treatment interface | reconcile by material identity, origin and fate with staged stock carried forward | scale record, dated manifest or receipt, verified release measurement or disclosed gap |
+| `cp_tapes_air` | `shop_panel_repair` | Issued tapes, removed tape and pneumatic source | Job issue, material specification, power/air meters and receiver ledger | Original episode, tape article and base material, opening and closing work, quantity, documented density or mass per length, unused returns, attached versus independent waste, actual receiver, compressor or purchased air source, interval mass or volume/reference conditions and parent meter overlap | Match net issue and actual waste by physical article and job. Use the actual exterior supply meter or the appropriate onsite compressor load once. | kg or source unit with measured basis | Disjoint issue, transfer and meter intervals | Same closed repair cohort | Store, repair bay and physical receiver or air supply point | per reference flow | Calibrated meters, grade and quantity evidence, job and actual receiver receipt |
 | `cp_external` | `shop_panel_repair` | attributable external activities and logistics | contractor statement and shipment ledger | service order, task and site, supplier's scope, each included exchange and unit, shipment mass, actual origin, destination and transport mode, residue treatment responsibility | Reconcile contractor activity and logistics documents against shop records and check duplicate materials, meter loads and treatments | native unit by exchange and tonne-km when applicable | each supplier order, leg and treatment | transactions linked to included episodes | supplier, shipment leg and treatment facility | sum disjoint exchange amounts across eligible episodes, assigning flows to the physical shipment or activity | signed statement, dated freight or treatment record and coverage reconciliation |
 
 ### Calculation Rules
@@ -244,6 +320,7 @@ Define an intake cohort from consecutive eligible shop orders at the declared si
 | `count_released` | `panel_repair_service` | N is the count of distinct original trailer and panel damage episodes with recorded check, authorized acceptance and first authorized handback in the closed cohort. Closed unaccepted cases contribute zero. Reject the normalization when N is zero. | `cp_order` | N in Item(s) | `unsd-cpc3-2025`, `iloca-sidewall-service` |
 | `reconcile_new_material` | newly consumed material by identity | Consumed mass equals net issues plus opening staged stock minus unused returns and closing staged stock for matched jobs. Reconcile consumed mass against installed material, new waste and measured release or documented inventory difference at a consistent mass basis. Keep removed old panel mass separate. | `cp_material`, `cp_fate` | consumed kg and reconciliation difference by material | `xpo-composite-panel-2019`, `ec-environmental-footprint-2021` |
 | `share_meter_pool` | shared electricity | For each interval subtract disjoint direct metered loads from the parent reading to form the shared pool. Multiply the shared pool by the job's evidenced driver divided by the total driver across all jobs served. Add its directly measured load. Reconcile the pool and hold incomplete coverage or a zero denominator for review. | `cp_energy`, `cp_order` | attributable kWh by episode, driver and interval plus unassigned kWh | `ec-environmental-footprint-2021` |
+| `reconcile_tapes_air` | Separately issued tapes, actual waste and compressed air | Use confirmed net issue after returning usable stock and preserving open work. Convert actual tape length to mass only with a measured matching lot mass per length. Record net separately weighed tape waste and combined waste once by actual fate. For external air use delivered net mass or a compatible verified volume and actual reference density. For internal compressed air use the measured or allocated compressor electricity, excluding meter overlaps and the purchased-air exchange. Pass each raw cohort quantity to normalize_cohort only once. | cp_tapes_air; cp_energy; cp_fate | Attributable distinct quantities before normalization | `xpo-composite-panel-2019` |
 | `normalize_cohort` | non-reference exchanges | Divide each closed-cohort attributable exchange total in its own unit by N. Include activity from closed eligible failures and linked retries, with distinct waste routes and supplier or shop boundaries. Account for actual grouped haulage using documented mass-distance by leg and a justified allocation for shared shipments. | `cp_order`, `cp_material`, `cp_energy`, `cp_fate`, `cp_external` | exchange quantity per accepted service item with coverage and units | `ec-environmental-footprint-2021`, `xpo-composite-panel-2019` |
 
 ### Data Quality Requirements
