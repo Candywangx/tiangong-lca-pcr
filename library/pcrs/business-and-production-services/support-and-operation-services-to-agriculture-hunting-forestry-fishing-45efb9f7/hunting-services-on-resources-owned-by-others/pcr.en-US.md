@@ -100,11 +100,11 @@ The following conditional exchange rows represent observations after completion.
 
 ###### Attributable petroleum diesel input (`petroleum_diesel`)
 
-Record only the evidenced amount of petroleum diesel consumed in the contracted service, including matched pre-acceptance logistics. Confirm the fuel grade and reconcile issued quantities to actual use.
+For the declared cohort and actual fuel grade, record diesel burned plus documented unburned handling or stock loss attributable to that cohort. Reconcile opening and closing stock, issues, transfers and unused returns, excluding fuel available to another cohort. Record the evidenced destination of any loss and disclose unexplained differences. Use the burned portion alone for combustion.
 
 - Selected flow: Petroleum diesel
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable observed diesel mass / Q
+- Amount rule: Attributable diesel burned plus documented attributable unburned diesel losses, divided by Q
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -192,7 +192,7 @@ Record rejected carcass mass as waste only when the documented classification an
 
 ###### Fossil carbon dioxide emitted to air (`co2_fossil_air`)
 
-Account for direct in-scope fossil carbon dioxide separately from fuel supply and purchased service datasets. Check the air compartment and use measured or source-supported estimates on compatible recorded activity only.
+Report direct fossil CO2 from attributable combustion through the first receiver's acceptance. Use an origin-resolved measurement or the verified fossil-carbon share of actual burned fuel with a compatible factor. Maintain a separate biogenic CO2 amount for a verified blend. For unresolved fuel origin retain the known total and disclose the missing split.
 
 - Selected flow: Fossil carbon dioxide emission to air
 - Flow property / unit: Mass / kg
@@ -202,7 +202,105 @@ Account for direct in-scope fossil carbon dioxide separately from fuel supply an
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `eu-ef-2021`
+- Sources: `ipcc-mobile-combustion`; `eu-ef-2021`
+
+###### Methane from diesel combustion to air (`diesel_methane_air`)
+
+Record the applicable direct exhaust methane mass by source and interval. Use an individually measured or factor-derived CH4 value.
+
+- Selected flow: Methane from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: ipcc-mobile-combustion
+
+###### Nitrous oxide from diesel combustion to air (`diesel_n2o_air`)
+
+Record the applicable direct exhaust N2O mass on the matched engine and emissions-control basis. Keep N2O separate from NOx.
+
+- Selected flow: Nitrous oxide from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: ipcc-mobile-combustion
+
+###### Carbon monoxide from diesel combustion to air (`diesel_co_air`)
+
+Record direct exhaust CO by applicable source duty and interval. Use an actual measurement or a factor compatible with the equipment and the documented activity basis.
+
+- Selected flow: Carbon monoxide from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-moves-nonroad; epa-moves6-overview
+
+###### Nitrogen oxides from diesel combustion to air (`diesel_nox_air`)
+
+Record direct exhaust NOx using the mass convention supported by the observation or factor, such as NO2-equivalent mass. Confirm the convention of the selected flow. Keep the covered NOx aggregate and its components mutually exclusive.
+
+- Selected flow: Nitrogen oxides from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-moves-nonroad; epa-moves6-overview
+
+###### Primary diesel exhaust particulate matter ≤ 2.5 µm to air (`diesel_exhaust_pm25_air`)
+
+Use the PM2.5 exhaust mass on a size-cut basis compatible with the measurement or factor. Keep non-exhaust dust separate and avoid adding the same particulate mass via another size fraction or total.
+
+- Selected flow: Primary diesel exhaust particulate matter ≤ 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-moves-nonroad; epa-moves6-overview
+
+###### Sulfur dioxide from diesel combustion to air (`diesel_so2_air`)
+
+Use a matched exhaust measurement, a compatible SO2 factor, or a fuel-sulfur balance with an evidenced gaseous sulfur fraction and conversion from S to SO2. For factor or balance estimates verify the actual fuel sulfur basis and separate any sulfur retained or already represented in particulate matter.
+
+- Selected flow: Sulfur dioxide from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-moves-nonroad
+
+###### Biogenic carbon dioxide from blended diesel combustion to air (`diesel_biogenic_co2_air`)
+
+If the burned fuel contains evidenced biogenic carbon, report the matching biogenic share of direct carbon dioxide. Use documented carbon content and origin or a compatible origin-resolved exhaust result. Preserve total CO2 and the origin gap where the split lacks evidence.
+
+- Selected flow: Biogenic carbon dioxide from blended diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: ipcc-mobile-combustion
 
 ## 7. Allocation and Co-product Handling
 
@@ -221,6 +319,7 @@ Account for direct in-scope fossil carbon dioxide separately from fuel supply an
 | cp_contract_closeout | closed_operation | Eligibility, authority and fee | Executed agreement or equivalent records, signed closeout, fee settlement | Coded contract, resource-holder, operator and receiver IDs, full responsibility and food purpose, authority and title status, period and cohort IDs, separate service line, accepted closeout or correction ID | Reconcile contemporaneous records from the responsible parties and identify the documentary link to completed lots. Distinguish the operating service fee from title, quota, land and product consideration. | coded records | Once per contract, cohort close and revision | Effective contract term and closure of accounts | One declared unit and its distinct authorized receiver | Retain one resolved settlement chain per qualifying cohort. Separate nonservice payments and excluded work. | Executed instrument, authority evidence, closeout, separate paid service entry and verified link to receipts |
 | cp_receiver_mass | closed_operation | Qualifying net accepted mass | Authorized receiver acceptance and archived weighing records | Coded lot and receiver IDs, class and state, original unit, gross and tare or verified net, accepted and rejected portions, weighing evidence, acceptance disposition and revision | Reconcile archived receipt and weighing records by lot and service cohort. Confirm the scale's contemporaneous calibration record and compatible tare or certified net evidence. | kg | Each receipt and correction | Closed cohort including reconciliation of exceptions | First distinct food receiving gate | Select one final eligible accepted net mass per lot as defined in receiver_net_mass and close the matched positive mass basis. | Matched acceptance ticket, scale record and reconciliation trail |
 | cp_aggregate_resources | closed_operation | Resource, subcontract and direct exchange observations | Meter, issue, supplier and service records | Coded cohort, asset or service ID, aggregate observation, overall attributable effort total if recorded, resource grade, unit, source, direct or shared attribution, included supplier exchange evidence | Read only completed records and reconcile attribution to cohort obligations. Use any recorded aggregate effort total for coverage and attribution checks only. Identify direct exchange measurements or supported factors and any linked datasets already carrying the exchange. | original exchange units | By recorded observation or settlement, reconciled at close | Full closed cohort including attributable repeats and failures | Contracted foreground and evidenced pre-acceptance subcontract components | Sum per exchange and compatible unit, after removing duplicates and separating activity for other contracts. Use matched mass to normalize. | Retained readings, aggregate effort reconciliation when available, documented allocation and dataset scope |
+| cp_engine_and_handoff | closed_operation | Combustion, included goods movement and receiving gate | Closed service, asset, fuel, transport and supplier records | Coded cohort and asset, acceptance checkpoint, covered duty interval, source class, fuel grade, combustion and stock quantities, volume-to-mass or energy basis, sulfur and carbon origin where relevant, controls, actual receiving gate, provider dataset coverage | Match source intervals to the completed cohort and actual receipt. Distinguish documented road carriage, non-road equipment and any stationary auxiliary in the service. Align direct measurements or applicable factors with that source. Link any water residual from documented within-gate activities to its actual collection or discharge destination. | kg fuel, source-appropriate activity units and kg emitted | Per record, leg or supported interval and closeout | Completed cohort and verified pre-acceptance intervals | Actual contracted foreground and evidenced supplier operation up to first independent authorized receiver acceptance | per 1 kg reference flow | Issue, operation and acceptance records, actual provider boundary, fuel specifications, any point of discharge or recipient record, and emissions calculation trace |
 | cp_custody_and_fate | closed_operation | Physical lot and residual disposition | Custody register, receiving record and authorized fate evidence | Coded lot and revision IDs, stated mass and unit, material classification, custody or title event, recipient and disposition | Reconcile accepted, rejected, diverted and pending portions against recorded material movement. Distinguish holder title transfer from operator custody. | kg | Each evidenced disposition and final reconciliation | Closed cohort and any linked recorded treatment evidence | Contracted boundary, receiving gate and authorized treatment handoff | Keep one record per physical transfer and fate. Flag unclosed balances and unresolved fates separately. | Receiver or treatment receipt, authority record and signed mass reconciliation |
 
 ### Calculation Rules
@@ -228,7 +327,8 @@ Account for direct in-scope fossil carbon dioxide separately from fuel supply an
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_qualified_mass | contracted_wild_game_unit_operation | For each eligible unique lot use the final documented accepted net kg. When only gross and tare are recorded for the accepted portion, subtract like-basis tare from gross after unit alignment. Q is the sum of these positive accepted net masses. Withhold the normalized result if Q is unavailable or nonpositive. | cp_contract_closeout; cp_receiver_mass | Q in kg of eligible first receiver mass | namibia-game-payment-2010; victoria-game-receipt |
-| normalize_observation | petroleum_diesel, grid_electricity, mains_water, rejected_carcass_waste, co2_fossil_air | For each exchange, divide its cohort total in compatible observation units by Q. Include resources of unsuccessful or corrective work attributable to that cohort. Keep unknown amounts and supported zeros distinct. | Q; cp_aggregate_resources; cp_custody_and_fate | Attributable exchange amount per 1 kg reference flow | eu-ef-2021 |
+| normalize_observation | petroleum_diesel, grid_electricity, mains_water, rejected_carcass_waste, co2_fossil_air, diesel_methane_air, diesel_n2o_air, diesel_co_air, diesel_nox_air, diesel_exhaust_pm25_air, diesel_so2_air, diesel_biogenic_co2_air | For each exchange, divide its cohort total in compatible observation units by Q. Include resources of unsuccessful or corrective work attributable to that cohort. Keep unknown amounts and supported zeros distinct. | Q; cp_aggregate_resources; cp_engine_and_handoff; cp_custody_and_fate | Attributable exchange amount per 1 kg reference flow | eu-ef-2021 |
+| calculate_engine_air | co2_fossil_air, diesel_methane_air, diesel_n2o_air, diesel_co_air, diesel_nox_air, diesel_exhaust_pm25_air, diesel_so2_air, diesel_biogenic_co2_air | For each actual source and species, use a compatible measured released mass or sum documented burned fuel or another applicable activity × matched factor over disjoint source intervals. Retain original activity and factor units, conversions and coverage. Distinguish road duty, non-road duty and any stationary auxiliary by the documented source class and control conditions. Verify fuel origin and support any sulfur correction with the actual basis. For any source segment accounted for by a complete fuel-and-use activity dataset, do not add the covered fuel supply or direct exhaust again. If fuel and exhaust are modelled separately, use supply-only upstream fuel. Carry unquantified possible emissions as missing and report zero only with evidence of absence. | cp_engine_and_handoff; cp_aggregate_resources | Supported kg by species and actual air compartment before division by Q | ipcc-mobile-combustion; epa-moves-nonroad; epa-moves6-overview; eu-ef-2021 |
 | reconcile_custody | accepted_carcass_custody, rejected_carcass_waste | For any common mass boundary, reconcile recorded physical mass to accepted, rejected, separately diverted and still pending portions and report the discrepancy at the documented reconciliation tolerance and retain the original quantities and units. Count only final accepted mass in Q. Do not combine weights measured at different physical states without documented conversion. | cp_receiver_mass; cp_custody_and_fate | Reconciled physical transfer and residual ledger, with open discrepancies | victoria-game-receipt; eu-ef-2021 |
 
 ### Data Quality Requirements
@@ -246,6 +346,7 @@ Account for direct in-scope fossil carbon dioxide separately from fuel supply an
 | --- | --- | --- | --- |
 | val_contract_and_receipt | applicability and service output | Require credible evidence of full paid operation, distinct resource-holder and operator roles, a distinct authorized receiver, and linkage among closeout, service settlement and accepted lots. Fail cases that document only a land, rights or carcass purchase, separately supplied support, or population control. | unsd-cpc3-2025; namibia-game-payment-2010; namibia-game-value-chain; victoria-game-receipt |
 | val_mass_and_effort | denominators and foreground exchanges | Confirm unique accepted net kg, positive Q, common period and declared carcass state, compatible units, no duplicate correction entries, and complete coverage of both productive and zero-output attributable work. Withhold a normalized result for a missing or unreliable denominator or a material unclosed inventory balance. | victoria-game-receipt; eu-ef-2021 |
+| val_engine_handoff | Combustion source and custody match | Reconcile support activity by source and covered interval against the documented receiver checkpoint, accepted cohort and actual waste or water destination where relevant. Require compatible amount and identity evidence for emission rows and retain gaps. Exclude downstream processing and supplier exchanges already covered by the selected representation. | ipcc-mobile-combustion; epa-moves-nonroad; epa-moves6-overview; victoria-game-receipt; eu-ef-2021 |
 | val_exchange_coverage | native dataset use | Verify exchange identity, flow type, direction, units, compartments and source links before binding any native exchange. Disclose each omitted or unverified flow, unresolved custody and unavailable observation. | eu-ef-2021 |
 | val_claim_limits | interpretation and reuse | Restrict conclusions to retrospective environmental inventory for the qualified completed contract scope. Exclude operational planning, food safety certification, legality determinations and claims about wildlife or habitat outcomes. | victoria-game-receipt; eu-ef-2021 |
 
@@ -270,3 +371,6 @@ Account for direct in-scope fossil carbon dioxide separately from fuel supply an
 | namibia-game-value-chain | official_guidance | [Namibian Ministry of Industrialisation, Trade and SME Development, Growth Strategy for Namibia's Game Meat Industry and Associated Value Chains, pp. 18–19](https://mit.gov.na/documents/41692/64347/Game%2BMeat_Strategies_Web.pdf/6d135994-e74f-2e01-2a27-6d236e94cff0?download=true&t=1600687407555) | Observed distinct contracted operator and food-receiver roles in the commercial value chain. |
 | victoria-game-receipt | official_guidance | [Victoria DJSIR, Processing of wild deer, commercial purposes](https://djsir.vic.gov.au/game-hunting/processing-of-wild-deer) | Separate contracting authority, authorized operator, licensed food receiving gate and distinction of non-food destinations. |
 | eu-ef-2021 | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I §§3.2.2, 4.3, 4.5, 4.6](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02021H2279-20211230) | Foreground boundary, subdivision, physical attribution, inventory and data-quality accounting principles. |
+| ipcc-mobile-combustion | method_factor | [IPCC 2006 Guidelines, Vol. 2, Ch. 3, §§3.2–3.3 including §3.2.1.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Activity by documented source class, fossil and biogenic carbon accounting, and gas-specific CH4 and N2O calculation. |
+| epa-moves-nonroad | method_factor | [US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, EPA-420-R-21-021, §§2–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Scope, duty and pollutant bases for actual non-road compression-ignition engines, including exhaust PM2.5 and sulfur partition. |
+| epa-moves6-overview | official_guidance | [US EPA, Overview of EPA’s Motor Vehicle Emission Simulator (MOVES6), EPA-420-R-26-005, §§3.1 and 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Distinguish the mobile source classes and road/non-road modelling boundaries. Select a matched local emissions method before use. |
