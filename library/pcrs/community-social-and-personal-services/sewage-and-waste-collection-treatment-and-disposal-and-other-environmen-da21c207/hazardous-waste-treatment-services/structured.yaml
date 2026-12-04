@@ -445,14 +445,14 @@ dataset_production:
       process_id: "stabilization_service"
       flow_role: "Stabilization material identity and use"
       record_type: "Supplier specifications, receiving and stock ledgers, batch issue and return records"
-      raw_fields: "Material and supplier or source, grade and form, concentration or moisture where relevant, supply status, reagent lot, date, opening stock, receipts and transfers, issues and unused returns, closing stock, measured additions and losses, original feed and treatment batch IDs, attempt and residual IDs, units and conversion evidence"
-      collection_method: "Match batch addition records to issues and unused returns for each material lot. Link each initial or repeat treatment to original feed partitions and the residual or disposition record. Reconcile stock over each matching interval and retain carryover and discrepancies."
+      raw_fields: "Material and supplier or source, grade and form, concentration or moisture where relevant, supply status, reagent lot, date, opening stock, receipts and transfers, issues and unused returns, closing stock, measured additions, loss quantity and location before or after issue, cohort attribution and fate record, original feed and treatment batch IDs, attempt and residual IDs, units and conversion evidence"
+      collection_method: "Match batch addition records to issues and unused returns for each material lot. Link each initial or repeat treatment to original feed partitions and the residual or disposition record. Reconcile stock over each matching interval and retain carryover and discrepancies. For documented losses, trace waste destinations or direct release evidence through cp_environment_fates."
       unit: "kg as supplied, with recorded source units"
       frequency: "Each receipt, issue, return, addition or loss and stock closing"
       temporal_coverage: "All attributed first and repeat treatments through cohort closure"
       site_scope: "Treatment boundary and stock pool serving it"
-      aggregation_rule: "Reconcile by material, grade and state, then attribute to the closed cohort once. Record other-stage use, external returns, losses and unresolved shares separately."
-      quality_evidence: "Supplier specification or waste handoff, scales or dosing records, signed batch logs, stock checks and matched lineage"
+      aggregation_rule: "Reconcile by material, grade and state, then attribute to the closed cohort once. Identify other-stage and other-cohort shares, external returns and unresolved quantities separately."
+      quality_evidence: "Supplier specification or waste handoff, scales or dosing records, signed batch logs, stock checks, matched lineage and documented loss attribution and fate"
     - protocol_id: cp_environment_fates
       process_id: "stabilization_service"
       flow_role: "Other wastes and elementary releases"
@@ -488,10 +488,11 @@ dataset_production:
         - jrc-ilcd-inventory-2010
     - id: net_stabilization_material
       applies_to: "Each stabilization material"
-      rule: "Sum material issued to the cohort for initial and repeat treatment and subtract measured unused returns to stock. Reconcile net issues with actual additions and documented attributable losses. For the matched stock pool reconcile opening stock, receipts and incoming transfers with closing stock, net issues, outbound transfers, supplier returns and separately recorded stock losses. Count additional reagent in rework once and preserve original feed lineage through internal recirculation. Use recorded as-supplied kg or convert recorded volume with a documented density for the actual material form. Unexplained use or stock differences remain gaps."
+      rule: "Net issues equal material issued to the cohort for initial and repeat treatment minus measured unused returns to stock. Reconcile net issues with actual additions plus documented post-issue losses. The exchange numerator is net issues plus documented pre-issue stock or handling losses attributable to the cohort. Post-issue losses are already included in net issues. Exclude shares supported as belonging to other stages or cohorts. For the matched stock pool reconcile opening stock, receipts and incoming transfers with closing stock, net issues, outbound transfers, supplier returns and pre-issue losses. Count additional reagent in rework once and preserve original feed lineage through internal recirculation. Use recorded as-supplied kg or use a documented density for the actual material form to convert volume. Record unknown loss shares, unknown fates and unexplained differences as gaps."
       inputs:
         - cp_reagent_lots
         - cp_mass_lineage
+        - cp_environment_fates
       output: "Attributed kg per material, supply status and form"
       source_ids:
         - jrc-ilcd-inventory-2010
@@ -553,7 +554,7 @@ validation_rules:
       - jrc-ilcd-inventory-2010
   - rule_id: check_reagent_accounting
     applies_to: "Stabilization materials"
-    rule: "Require evidence of the materials used in each treatment batch and reconcile additions, unused returns, losses, stock and repeat-treatment quantities linked to the original feed and residual records. Check each input's form, supply status and upstream profile, and count each crossing once. Missing material or supply evidence leaves coverage inconclusive. Q stays on original net accepted feed mass matched to first passing release."
+    rule: "Require evidence of the materials used in each treatment batch and reconcile additions, unused returns, losses, stock and repeat-treatment quantities linked to the original feed and residual records. Verify that attributable pre-issue and post-issue losses enter the inventory once and have documented fates. Check each input's form, supply status and upstream profile. Missing material, supply, loss attribution or fate evidence leaves coverage inconclusive. Q stays on original net accepted feed mass matched to first passing release."
     source_ids:
       - epa-grassy-proposal-2025
       - epa-cement-kiln-dust-1993
@@ -602,7 +603,7 @@ data_sources:
     used_for: "LCI boundary, collection, quality and physical attribution principles."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d8014e44a791228b63f711c724e60b670aa9d550e1332d4ddd6ab5fd811bb10b"
+  source_sha256: "sha256:373748de200b52de33904e47fdb88ad1d138c60e94b4a20481a2948a28d73b82"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8090"
@@ -701,18 +702,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34603"
+    - unit_id: "normative_35108"
       family: "validation"
       span:
         start:
-          offset: 34603
+          offset: 35108
           line: 336
           column: 1
         end:
-          offset: 36408
+          offset: 37016
           line: 345
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `reject_wrong_service_boundary` | Applicability | Fail applicability when the paid treatment stage, declared qualifying grade, applicable site authority or actual treatment completion cannot be established, or when the modeled endpoint includes disposal or another excluded service. | unsd-cpc-30-notes, epa-grassy-proposal-2025, clean-harbors-fy2025 |\n| `check_reference_and_closure` | Reference and cohort | Require unique intake partitions, comparable units and original mass state, qualified release matches and justified fate closure, and a positive Q. Repeated attempts, rejected material, open stock and residual weight do not increase Q. | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |\n| `check_reagent_accounting` | Stabilization materials | Require evidence of the materials used in each treatment batch and reconcile additions, unused returns, losses, stock and repeat-treatment quantities linked to the original feed and residual records. Check each input's form, supply status and upstream profile, and count each crossing once. Missing material or supply evidence leaves coverage inconclusive. Q stays on original net accepted feed mass matched to first passing release. | epa-grassy-proposal-2025, epa-cement-kiln-dust-1993, jrc-ilcd-inventory-2010 |\n| `check_coverage_and_fates` | Exchange coverage and evidence | Check numerator and denominator cohort, treatment-only attribution and resource pool conservation. Require each material waste transfer to have a recorded fate and each elementary release to have an identified compartment and supporting mass. Material unresolved identity, attribution, mass balance or fate gaps leave validation inconclusive. | jrc-ilcd-inventory-2010 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `reject_wrong_service_boundary` | Applicability | Fail applicability when the paid treatment stage, declared qualifying grade, applicable site authority or actual treatment completion cannot be established, or when the modeled endpoint includes disposal or another excluded service. | unsd-cpc-30-notes, epa-grassy-proposal-2025, clean-harbors-fy2025 |\n| `check_reference_and_closure` | Reference and cohort | Require unique intake partitions, comparable units and original mass state, qualified release matches and justified fate closure, and a positive Q. Repeated attempts, rejected material, open stock and residual weight do not increase Q. | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |\n| `check_reagent_accounting` | Stabilization materials | Require evidence of the materials used in each treatment batch and reconcile additions, unused returns, losses, stock and repeat-treatment quantities linked to the original feed and residual records. Verify that attributable pre-issue and post-issue losses enter the inventory once and have documented fates. Check each input's form, supply status and upstream profile. Missing material, supply, loss attribution or fate evidence leaves coverage inconclusive. Q stays on original net accepted feed mass matched to first passing release. | epa-grassy-proposal-2025, epa-cement-kiln-dust-1993, jrc-ilcd-inventory-2010 |\n| `check_coverage_and_fates` | Exchange coverage and evidence | Check numerator and denominator cohort, treatment-only attribution and resource pool conservation. Require each material waste transfer to have a recorded fate and each elementary release to have an identified compartment and supporting mass. Material unresolved identity, attribution, mass balance or fate gaps leave validation inconclusive. | jrc-ilcd-inventory-2010 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -729,11 +730,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34603
+              offset: 35108
               line: 336
               column: 1
             end:
-              offset: 34625
+              offset: 35130
               line: 336
               column: 23
           text: "## 9. Validation Rules"
@@ -857,53 +858,53 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "reject_wrong_service_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_34603"
+      unit_id: "normative_35108"
       source_span:
         start:
-          offset: 34698
+          offset: 35203
           line: 340
           column: 1
         end:
-          offset: 35052
+          offset: 35557
           line: 340
           column: 355
     - pointer: "/validation_rules/1"
       rule_id: "check_reference_and_closure"
       identity_kind: "explicit"
-      unit_id: "normative_34603"
+      unit_id: "normative_35108"
       source_span:
         start:
-          offset: 35053
+          offset: 35558
           line: 341
           column: 1
         end:
-          offset: 35399
+          offset: 35904
           line: 341
           column: 347
     - pointer: "/validation_rules/2"
       rule_id: "check_reagent_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_34603"
+      unit_id: "normative_35108"
       source_span:
         start:
-          offset: 35400
+          offset: 35905
           line: 342
           column: 1
         end:
-          offset: 35971
+          offset: 36579
           line: 342
-          column: 572
+          column: 675
     - pointer: "/validation_rules/3"
       rule_id: "check_coverage_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_34603"
+      unit_id: "normative_35108"
       source_span:
         start:
-          offset: 35972
+          offset: 36580
           line: 343
           column: 1
         end:
-          offset: 36406
+          offset: 37014
           line: 343
           column: 435
   diagnostics:
@@ -945,14 +946,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34603"
+      unit_id: "normative_35108"
       source_span:
         start:
-          offset: 34603
+          offset: 35108
           line: 336
           column: 1
         end:
-          offset: 34625
+          offset: 35130
           line: 336
           column: 23
 projection_metadata:
@@ -962,5 +963,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d8014e44a791228b63f711c724e60b670aa9d550e1332d4ddd6ab5fd811bb10b"
-  generated_content_sha256: "sha256:07ae5e10e090f1cd545110c69a032735aff7448c30d9523ce3f1a2515ade46c9"
+    sha256: "sha256:373748de200b52de33904e47fdb88ad1d138c60e94b4a20481a2948a28d73b82"
+  generated_content_sha256: "sha256:2792434d4689f7b1c42b505a276b2f4d34240dfa140fb6fe67deda2dd5aa5171"
