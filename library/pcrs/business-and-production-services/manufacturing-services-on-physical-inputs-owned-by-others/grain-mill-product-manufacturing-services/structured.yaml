@@ -439,6 +439,24 @@ process_inventory:
       product:
         []
       waste:
+        - row_id: discarded_wheat_cleaning_dust
+          role: "Separately discarded wheat-cleaning aspiration dust"
+          name: "Captured wheat-cleaning aspiration-dust waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only dust collected by final dry cleaning before tempering and transferred separately to an evidenced waste receiver. Keep it separate from flour dust, air releases and internal reuse. Dust sent in the same weighed load as screenings is included once in the screenings total."
+          amount:
+            expression: "Matched as-received kg of separately transferred wheat cleaning dust divided by the positive accepted processing-lot dry matter D in kg."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - epa-ap42-flour-milling-2003
+            ranges: []
         - row_id: discarded_flour_dust
           role: "Captured flour dust sent to treatment"
           name: "Captured flour dust waste"
@@ -542,7 +560,7 @@ dataset_production:
       flow_role: "residues to treatment"
       record_type: "container weights and transfer records"
       raw_fields: "lot; stream; net mass; moisture or validated dry mass; handling route; receiver; responsible party"
-      collection_method: "Weigh by stream, reconcile captured material to return or removal records, and verify off-site transfer separately"
+      collection_method: "Weigh by stream, reconcile captured material to return or removal records, and verify off-site transfer separately Record collector ID and cleaning stage, gross and tare, moisture sampling, collector catch, reuse, separately confirmed waste transfer and whether screenings weight includes catch."
       unit: "kg; mass fraction"
       frequency: "each measured disposal or return"
       temporal_coverage: "same campaigns through disposition"
@@ -619,6 +637,16 @@ dataset_production:
       source_ids:
         - epa-ap42-flour-milling-2003
         - eu-pef-method-2021
+    - id: weigh_wheat_cleaning_dust
+      applies_to: "discarded_wheat_cleaning_dust"
+      rule: "Subtract measured tare from gross transfer weight. Sum verified separate transfers and reconcile opening holdings and catch against closing holdings, reuse, and catch mixed with screenings. Allocate a shared collector using documented causal use and reconcile all shares. Report attributable net mass divided by D. For the dry-solids ledger use the same net mass multiplied by one minus its measured wet-basis moisture fraction. Count a mixed screenings transfer once at its combined weight."
+      inputs:
+        - record_residues
+        - dry_throughput
+        - solids_water_balance
+      output: "kg as received per kg processing-lot dry matter and dry kg for the solids reconciliation"
+      source_ids:
+        - epa-ap42-flour-milling-2003
   data_quality_requirements:
     - id: quality_contract_chain
       applies_to: "covered lots"
@@ -680,7 +708,7 @@ data_sources:
     used_for: "Reference flow, data and multifunctionality principles as methodology support; application does not establish PEF conformity"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d3a79fad851c334ad44b46c5fe0457cc96800b8d3d4ea324d3fc41038ecdf67e"
+  source_sha256: "sha256:f8bf00421304a79cdea9bfe6440408700da002adc63c33b429da482b8790bb08"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6043"
@@ -731,16 +759,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21632"
+    - unit_id: "normative_22543"
       family: "allocation"
       span:
         start:
-          offset: 21632
-          line: 362
+          offset: 22543
+          line: 376
           column: 1
         end:
-          offset: 23808
-          line: 371
+          offset: 24719
+          line: 385
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_service_activity` | joint equipment and utilities | Use direct meters or dedicated time windows for each step and lot first. For a shared electricity meter, partition only the unassigned remainder using compatible equipment duty time weighted by measured operating power. Document attributable idle, run-out and cleaning and reconcile resulting totals to the same meter and interval. If the driver cannot explain a material share, flag a primary-data gap. | `eu-pef-method-2021` |\n| `retain_single_service` | contracted conversion service | Keep the complete covered conversion burden on the service output. Track accepted bulk flour and all useful fractions as separate customer material handovers. The service fee establishes the type of transaction; neither invoice shares nor milling fractions partition the single service result. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n| `customer_product_partition` | downstream flour and useful fractions | In a separate customer goods model, link the service once using the measured received processing-lot dry matter D for the applicable lots. Link the customer's upstream wheat once. Preserve the whole balance before applying the customer's applicable product allocation. Trace separately measured burdens to the relevant outputs first, then apply a documented, relevant physical relationship or the applicable method's fallback to residual joint burdens. Report basis and shares; leave modelling incomplete when a material joint allocation lacks evidence. | `eu-pef-method-2021` |\n| `distinguish_use_and_waste` | bran, released middlings and residues | Require a quantity, condition, receiver and documented intended use before classifying a fraction as a useful output; track waste by actual treatment route and responsible party. Keep captured dust, air releases and internally recirculated material separate. Do not credit feed substitution in the toll service or count a waste treatment link again in the goods model. | `epa-ap42-flour-milling-2003`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -759,12 +787,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21632
-              line: 362
+              offset: 22543
+              line: 376
               column: 1
             end:
-              offset: 21672
-              line: 362
+              offset: 22583
+              line: 376
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -779,16 +807,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32590"
+    - unit_id: "normative_34421"
       family: "validation"
       span:
         start:
-          offset: 32590
-          line: 403
+          offset: 34421
+          line: 418
           column: 1
         end:
-          offset: 34452
-          line: 412
+          offset: 36283
+          line: 427
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligibility` | applicability and reference | Require evidence of a fee-based common-wheat route, retained customer title, covered operations and accepted bulk flour. Require positive D under `dry_throughput` and a unique completed-service reference output. | `unsd-cpc3-manufacturing-services-2025`; `epa-ap42-flour-milling-2003` |\n| `validate_temporal_mass` | amounts and moisture | Check numerator and denominator against the same lots and boundaries. Verify moisture fractions match the weighed material, D includes dry impurities present at accepted intake and deducts dry mass returned before processing, and any reported extraction yield uses its own measured clean-grain denominator. Check scale calibration, wet-mass, dry-solids and water balances, stock changes, internal returns, and records for every excluded or rejected load. Flag unresolved residuals beyond the documented tolerance. | `epa-ap42-flour-milling-2003`; `eu-pef-method-2021` |\n| `validate_attribution` | utility and residue accounting | Reconcile submeters and allocation of shared load to the facility total, check source-specific air releases against accounted capture, and classify each off-site fraction once with destination and competent party. Missing evidence requires review; a missing record alone never establishes a zero. | `epa-ap42-flour-milling-2003`; `eu-pef-method-2021` |\n| `validate_no_duplicate_links` | customer model handover | Review the combined link list for grain supply, conversion, utilities, useful fractions and waste treatment. Require a single conversion link and no co-product substitution credit in the service. Keep unresolved database flow identities visible until verified. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -807,12 +835,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32590
-              line: 403
+              offset: 34421
+              line: 418
               column: 1
             end:
-              offset: 32612
-              line: 403
+              offset: 34443
+              line: 418
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -870,106 +898,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_service_activity"
       identity_kind: "explicit"
-      unit_id: "normative_21632"
+      unit_id: "normative_22543"
       source_span:
         start:
-          offset: 21745
-          line: 366
+          offset: 22656
+          line: 380
           column: 1
         end:
-          offset: 22237
-          line: 366
+          offset: 23148
+          line: 380
           column: 493
     - pointer: "/allocation_rules/1"
       rule_id: "retain_single_service"
       identity_kind: "explicit"
-      unit_id: "normative_21632"
+      unit_id: "normative_22543"
       source_span:
         start:
-          offset: 22238
-          line: 367
+          offset: 23149
+          line: 381
           column: 1
         end:
-          offset: 22657
-          line: 367
+          offset: 23568
+          line: 381
           column: 420
     - pointer: "/allocation_rules/2"
       rule_id: "customer_product_partition"
       identity_kind: "explicit"
-      unit_id: "normative_21632"
+      unit_id: "normative_22543"
       source_span:
         start:
-          offset: 22658
-          line: 368
+          offset: 23569
+          line: 382
           column: 1
         end:
-          offset: 23309
-          line: 368
+          offset: 24220
+          line: 382
           column: 652
     - pointer: "/allocation_rules/3"
       rule_id: "distinguish_use_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_21632"
+      unit_id: "normative_22543"
       source_span:
         start:
-          offset: 23310
-          line: 369
+          offset: 24221
+          line: 383
           column: 1
         end:
-          offset: 23806
-          line: 369
+          offset: 24717
+          line: 383
           column: 497
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_32590"
+      unit_id: "normative_34421"
       source_span:
         start:
-          offset: 32685
-          line: 407
+          offset: 34516
+          line: 422
           column: 1
         end:
-          offset: 33028
-          line: 407
+          offset: 34859
+          line: 422
           column: 344
     - pointer: "/validation_rules/1"
       rule_id: "validate_temporal_mass"
       identity_kind: "explicit"
-      unit_id: "normative_32590"
+      unit_id: "normative_34421"
       source_span:
         start:
-          offset: 33029
-          line: 408
+          offset: 34860
+          line: 423
           column: 1
         end:
-          offset: 33650
-          line: 408
+          offset: 35481
+          line: 423
           column: 622
     - pointer: "/validation_rules/2"
       rule_id: "validate_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_32590"
+      unit_id: "normative_34421"
       source_span:
         start:
-          offset: 33651
-          line: 409
+          offset: 35482
+          line: 424
           column: 1
         end:
-          offset: 34063
-          line: 409
+          offset: 35894
+          line: 424
           column: 413
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_duplicate_links"
       identity_kind: "explicit"
-      unit_id: "normative_32590"
+      unit_id: "normative_34421"
       source_span:
         start:
-          offset: 34064
-          line: 410
+          offset: 35895
+          line: 425
           column: 1
         end:
-          offset: 34450
-          line: 410
+          offset: 36281
+          line: 425
           column: 387
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -998,27 +1026,27 @@ normative_context:
           column: 231
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21632"
+      unit_id: "normative_22543"
       source_span:
         start:
-          offset: 21632
-          line: 362
+          offset: 22543
+          line: 376
           column: 1
         end:
-          offset: 21672
-          line: 362
+          offset: 22583
+          line: 376
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32590"
+      unit_id: "normative_34421"
       source_span:
         start:
-          offset: 32590
-          line: 403
+          offset: 34421
+          line: 418
           column: 1
         end:
-          offset: 32612
-          line: 403
+          offset: 34443
+          line: 418
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1027,5 +1055,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d3a79fad851c334ad44b46c5fe0457cc96800b8d3d4ea324d3fc41038ecdf67e"
-  generated_content_sha256: "sha256:7033d89cf27969ede8eecf92506586b2b92eece945384b2fbd51a2af47bd0fa5"
+    sha256: "sha256:f8bf00421304a79cdea9bfe6440408700da002adc63c33b429da482b8790bb08"
+  generated_content_sha256: "sha256:625e5453b1401c22c0c6a587bf1500c748a3dfb536eab07205884fa61b34ae7f"
