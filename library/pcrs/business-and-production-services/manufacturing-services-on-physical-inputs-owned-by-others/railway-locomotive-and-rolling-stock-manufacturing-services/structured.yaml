@@ -212,9 +212,9 @@ process_inventory:
           name: "Solid steel welding wire"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "If issued and consumed, use the actual wire specification and supplier record. Deduct documented unused stock, and trace the consumed wire to job, associated residues and deposited material."
+          description: "Verify the actual grade, supplier lot and job issue. Reconcile net wire draw including documented discarded wire, with closing inventory and usable returns excluded. Retain melted electrode mass separately from unmelted discards, and trace deposited material and associated residues to the actual work."
           amount:
-            expression: "Stock-adjusted consumed mass for the cohort"
+            expression: "Stock-adjusted net wire draw attributable to the cohort divided by N"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -224,6 +224,26 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - lok-sabha-wagon-procurement-1995
+            ranges: []
+        - row_id: weld_shielding_co2_in
+          role: "Separately supplied carbon dioxide for wagon body welding"
+          name: "Carbon dioxide for welding shielding"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply only when an eligible electric arc weld on the wagon body or its integral fabrication joint uses a verified separate pure CO₂ supply. Confirm the actual technique and supplier gas identity. Record mixtures separately by their actual identity. Keep supplied mass, actual environmental gas fate and unrelated stock or operations distinct."
+          amount:
+            expression: "Net directly delivered or reconciled supplied mass attributable to the covered welding divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wagon_weld
+              source_ids:
+                - epa-ap42-12-19
+                - niosh-mild-steel-welding-2014
             ranges: []
       waste:
         []
@@ -235,7 +255,46 @@ process_inventory:
       waste:
         []
       elementary:
-        []
+        - row_id: wagon_weld_pm10_air
+          role: "Wagon body arc-welding PM10 released outdoors"
+          name: "Welding particulate matter, PM10, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when actual welding of the qualified new wagon body or its integral joint has a verified PM10 release after any working controls. Reconcile the documented wire, process, base metal, surface condition, exhaust and sampled particle fraction. Keep generated and captured fume distinct from actual outdoor release."
+          amount:
+            expression: "Verified attributable outdoor PM10 mass from actual covered welds divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wagon_weld
+              source_ids:
+                - epa-ap42-12-19
+                - niosh-mild-steel-welding-2014
+            ranges: []
+        - row_id: wagon_weld_particulate_mn_air
+          role: "Wagon body welding particulate manganese released outdoors"
+          name: "Particulate manganese as Mn to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for verified particulate manganese at the actual outdoor welding outlet on a reported elemental Mn mass basis. Confirm the particle fraction and compatible base and filler chemistry. A result reported as total Mn does not identify a particular manganese compound. Identify Mn within measured PM10 as a contained contribution."
+          amount:
+            expression: "Verified attributable particulate Mn mass actually released outdoors divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wagon_weld
+              source_ids:
+                - epa-ap42-12-19
+                - niosh-mild-steel-welding-2014
+            ranges: []
   - id: accept
     label: "Finishing, inspection and accepted plant handover"
     inputs:
@@ -392,6 +451,26 @@ process_inventory:
               source_ids:
                 - ec-pef-2021
             ranges: []
+        - row_id: captured_wagon_weld_fume_waste
+          role: "Separately transferred captured wagon welding fume solids"
+          name: "Captured steel wagon welding fume solids waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for identifiable fume solids collected from actual covered wagon body welding, weighed separately and dispatched to a verified treatment recipient. Keep retained collector stock, separately used filters, bulk plate scrap and coating waste distinct. When fume remains in a weighed spent filter or mixed shipment, account for that transfer once under its actual identity."
+          amount:
+            expression: "Attributable verified mass of independent net waste transfer divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_wagon_weld_waste
+              source_ids:
+                - epa-ap42-12-19
+                - ec-pef-2021
+            ranges: []
         - row_id: waste_alkyd_primer
           role: "Waste solvent-borne alkyd primer"
           name: "Waste solvent-borne alkyd primer"
@@ -479,6 +558,30 @@ dataset_production:
       site_scope: "fabrication, finishing and cleanup"
       aggregation_rule: "Sum stock-adjusted and attributed quantities by identity, state and medium. Preserve release calculations and any unassigned difference."
       quality_evidence: "supplier declarations, weighing or meter records, stock balance, measurements or calculation provenance"
+    - protocol_id: cp_wagon_weld
+      process_id: "fabricate"
+      flow_role: "Actual wagon body weld inputs and verified outdoor particulate"
+      record_type: "Weld, supply, collector and monitoring ledger"
+      raw_fields: "Order, wagon ID, joint and method, base and surface, filler classification, actual wire draw and melt-consumed mass, gas identity and delivery, capture and recirculation, sample basis, PM10 or Mn and size fraction, discharged volume, outdoor outlet, interval and detection limits"
+      collection_method: "Link eligible welding and stock records to the actual source and control operation. Retain disjoint production periods and corroborate source partition. Distinguish worker or pre-control observations from actual environmental release."
+      unit: "kg, mg/m3 and compatible m3 or gas unit"
+      frequency: "Each issue, weld and monitored interval"
+      temporal_coverage: "Matched active production and monitored discharge in closed cohort"
+      site_scope: "Actual covered body welds and documented final outdoor outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weld log, lot records, supply reconciliation and actual outlet measurement evidence"
+    - protocol_id: cp_wagon_weld_waste
+      process_id: "residuals"
+      flow_role: "Separately dispatched captured weld fume solids"
+      record_type: "Segregation and waste handover record"
+      raw_fields: "Weld/source IDs, collector, composition, generation and holdings, tare and separate shipment mass, receiver, treatment and scope"
+      collection_method: "Link collector and verified waste movement to the actual covered welds. Record retained dust or actual mixed filter material in its own disposition."
+      unit: "kg"
+      frequency: "Each separate recorded handoff"
+      temporal_coverage: "Matched collection interval and covered cohort"
+      site_scope: "Actual collector, segregation point and first receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Source allocation or separation evidence, calibrated tared weight, signed receipt and treatment"
     - protocol_id: cp_residual
       process_id: "residuals"
       flow_role: "Residual, reuse, and fate evidence"
@@ -501,10 +604,24 @@ dataset_production:
         - cp_meters
         - cp_consumable
         - cp_residual
+        - calculate_wagon_welding
       output: "exchange amount per 1 item reference flow"
       source_ids:
         - ec-pef-2021
         - lok-sabha-wagon-orders-1993
+    - id: calculate_wagon_welding
+      applies_to: "Wire, separately delivered CO₂, captured fume and outdoor particulate"
+      rule: "Reconcile net wire draw from attributable opening and issued stock less closing stock and usable returns. Separate melt-consumed wire from unmelted waste. Use verifiable delivered gas mass or matching-condition metered volume and verified density, excluding unrelated stock. Use independently weighed net waste dispatches and verified outdoor release measurements. When using a measured concentration, multiply compatible PM10 or particulate Mn concentration by corresponding discharged air volume and convert mg to kg. Reconcile overlapping PM10 and elemental Mn so the contained mass is never added twice to a particulate total. No lab generation factor, capture adjustment to already post-control measurements, or missing-interval estimate without source evidence. Apply ordinary normalization only once."
+      inputs:
+        - cp_wagon_weld
+        - cp_wagon_weld_waste
+        - cp_title_stock
+        - cp_handover
+      output: "Attributable kg by identity and fate before normalization"
+      source_ids:
+        - epa-ap42-12-19
+        - niosh-mild-steel-welding-2014
+        - ec-pef-2021
     - id: share_interval
       applies_to: "electricity and shared loads"
       rule: "For each supply and matching interval, subtract uniquely metered direct quantities from the encompassing meter pool. Multiply the remaining pool by the target order's evidenced driver divided by the sum of eligible driver values over all included orders and activities. Assign and disclose any standby, other uses or unassigned remainder. Require nonnegative disjoint allocations and reconcile the sum before cohort normalization. Convert attributable kWh to MJ using the meter_energy rule."
@@ -596,19 +713,27 @@ data_sources:
     used_for: "Separately sourced Ministry components for assembly, builder-procured minor inputs and consumables, and inspections under the manufacturing contracts."
   - id: "titagarh-prospectus-2008"
     type: "dataset"
-    reference: "Titagarh Wagons Limited, Red Herring Prospectus, 11 March 2008, risk factors 3–4, printed p. xiii. https://www.sebi.gov.in/sebi_data/attachdocs/1295253858398.pdf"
-    used_for: "Historical free supply of steel and major parts, component procurement variability and separate types of plant inputs."
+    reference: "Titagarh Wagons Limited, Red Herring Prospectus, 11 March 2008, risk factors 3–4, printed p. xiii, and Stage 2 and Railway Wagon Process Flow, printed pp. 96–97. https://www.sebi.gov.in/cms/sebi_data/attachdocs/1295253858398.pdf#page=99"
+    used_for: "Historical free issue and separate plant inputs. The issuer documents actual welding of the underframe, side wall and end body and joining in main fabrication; technique, shielding use and emissions remain order-specific."
   - id: "cag-rail-freight-2014"
     type: "official_guidance"
     reference: "Comptroller and Auditor General of India, Management of Goods Trains in Indian Railways, Report No. 31 of 2014, §2.6.2, printed pp. 10–11. https://cag.gov.in/webroot/uploads/download_audit_report/2014/Union_Performance_Railways_Management_Goods_trains_31_2014_chapter_6.pdf"
     used_for: "Independent manufacturer and direct procurement context, separate from railway workshop production."
+  - id: "epa-ap42-12-19"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §12.19, Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf#page=3)"
+    used_for: "§§12.19.1.2 and 12.19.2 and Tables 12.19-1/2 distinguish gas-shielded operation, particulate and metals, and generation versus capture. No table factor is applied."
+  - id: "niosh-mild-steel-welding-2014"
+    type: "literature"
+    reference: "[Keane et al., Profiling Mild Steel Welding Processes, 2014](https://stacks.cdc.gov/view/cdc/199706/cdc_199706_DS1.pdf)"
+    used_for: "Mild-steel arc welding trials show the influence of actual shielding, method and electrode on generated fume and manganese. Those observations supply no outdoor rate for a particular wagon plant."
   - id: "ec-pef-2021"
     type: "official_guidance"
     reference: "European Commission Recommendation (EU) 2021/2279, Annex I, §§4.2 and 4.5. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
     used_for: "Inventory accounting, multifunctionality, subdivision and relevant physical allocation. The PCR specifies site calculations."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:da2b9c692057ef2f14f3866a1e1230cd4f5d57e8dc17470d3ccef0fae79488ea"
+  source_sha256: "sha256:baaaf74119e9cbd69b286718ba256c75cfe3c104b7201d4d967cc4ff546b620a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8293"
@@ -659,16 +784,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24651"
+    - unit_id: "normative_28785"
       family: "allocation"
       span:
         start:
-          offset: 24651
-          line: 314
+          offset: 28785
+          line: 378
           column: 1
         end:
-          offset: 26791
-          line: 322
+          offset: 30925
+          line: 386
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| assign_activity | shared fabrication, finishing and tests | Assign direct metered or otherwise verified activities by order and wagon. Subdivide meter boundaries before allocating shared loads. For the remainder choose actual exchange-specific drivers, such as metered machine load and recorded occupancy for fabrication or test-bay load and occupied test time for inspection. Attribute start-up and standby to the work causing them or justify how pooled idle loads are shared within the same meter interval. Compare the chosen driver with actual loads, reconcile all shares to each measured pool, and report sensitivities for material estimates. | `ec-pef-2021` |\n| assign_wip_and_failure | stock, trials, failure and rework | Preserve opening and closing WIP by job, including its prior resource use. Trace attributable repeat work, inspection and failed units to the accepted service cohort when records support causation. Allocate unavoidable group losses only across the documented homogeneous order cohort. Retain orphan quantities or canceled orders as unresolved or separate activity, with an explicit disposition. Rework and repeated signoffs create one service count at most. | `ec-pef-2021` |\n| assign_custody_and_fate | customer materials, equipment and residuals | Class the completed wagon and usable returns as custody legs. Assign each provider resource, residue transport or treatment and material upstream contribution once at its modelled boundary. Record reusable provider or customer equipment as equipment, separate from the wagon parts and fee. Attribute any equipment impacts included by the study using evidenced use and life, with a single chosen capital treatment. Keep scrap waste treatment separate from documented scrap sale. A separately marketed recovered output requires review of multifunctionality under the study method before applying the service model. Exclude avoided virgin material credits for scrap return or disposal from the service result. | `unsd-cpc-3-0-2025`, `ec-pef-2021` |\n\n"
       headings:
@@ -687,12 +812,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24651
-              line: 314
+              offset: 28785
+              line: 378
               column: 1
             end:
-              offset: 24691
-              line: 314
+              offset: 28825
+              line: 378
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -707,16 +832,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36798"
+    - unit_id: "normative_43717"
       family: "validation"
       span:
         start:
-          offset: 36798
-          line: 352
+          offset: 43717
+          line: 419
           column: 1
         end:
-          offset: 38803
-          line: 361
+          offset: 45722
+          line: 428
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| verify_applicability | order and route | Require the contract to establish retained customer ownership of principal steel and major components, customer title to completed output, and the distinct fee. Confirm newly made nonpowered open freight stock, one declared configuration and a plant gate. If title, fee or gate is ambiguous, hold applicability pending records. | `unsd-cpc-3-0-2025`, `unsd-isic4-3020`, `lok-sabha-wagon-orders-1993` |\n| verify_count | reference_product and cohort | Require one service reference of 1 item. Reproduce N from unique first accepted handovers, the accepted configuration and signer authority. Check duplicates, cancellations, testing-only records, invoice and delivery timing, and cross-period opening and closing WIP. Reject zero denominators and administrative capacity equivalents. | `lok-sabha-wagon-orders-1993`, `lok-sabha-wagon-procurement-1995` |\n| verify_reconciliation | metering, inventories and destinations | Reconcile quantities before normalization. Check assembly/component overlap, one assignment of inherited upstream burdens, traced steel and coating balances, energy normalization and pooled shares, rework and rejected wagon activities, conditional absences and distinct custody or treatment fates. Require one normalization for non-reference exchanges and report remaining differences. | `titagarh-prospectus-2008`, `ec-pef-2021` |\n| verify_interpretation | evidence and intended use | Identify checks performed, unresolved scope, transfers and unsupported native links, and report evidence coverage. Reject a claim of a complete comparable service dataset if material activities, owner assignment or residual paths remain unknown. A site acceptance record establishes the counting event for this inventory. Environmental results confer no railway safety approval or authorization to operate. | `lok-sabha-wagon-procurement-1995`, `ec-pef-2021` |\n\n"
       headings:
@@ -735,12 +860,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36798
-              line: 352
+              offset: 43717
+              line: 419
               column: 1
             end:
-              offset: 36820
-              line: 352
+              offset: 43739
+              line: 419
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -798,93 +923,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "assign_activity"
       identity_kind: "explicit"
-      unit_id: "normative_24651"
+      unit_id: "normative_28785"
       source_span:
         start:
-          offset: 24764
-          line: 318
+          offset: 28898
+          line: 382
           column: 1
         end:
-          offset: 25430
-          line: 318
+          offset: 29564
+          line: 382
           column: 667
     - pointer: "/allocation_rules/1"
       rule_id: "assign_wip_and_failure"
       identity_kind: "explicit"
-      unit_id: "normative_24651"
+      unit_id: "normative_28785"
       source_span:
         start:
-          offset: 25431
-          line: 319
+          offset: 29565
+          line: 383
           column: 1
         end:
-          offset: 25969
-          line: 319
+          offset: 30103
+          line: 383
           column: 539
     - pointer: "/allocation_rules/2"
       rule_id: "assign_custody_and_fate"
       identity_kind: "explicit"
-      unit_id: "normative_24651"
+      unit_id: "normative_28785"
       source_span:
         start:
-          offset: 25970
-          line: 320
+          offset: 30104
+          line: 384
           column: 1
         end:
-          offset: 26789
-          line: 320
+          offset: 30923
+          line: 384
           column: 820
     - pointer: "/validation_rules/0"
       rule_id: "verify_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_36798"
+      unit_id: "normative_43717"
       source_span:
         start:
-          offset: 36893
-          line: 356
+          offset: 43812
+          line: 423
           column: 1
         end:
-          offset: 37337
-          line: 356
+          offset: 44256
+          line: 423
           column: 445
     - pointer: "/validation_rules/1"
       rule_id: "verify_count"
       identity_kind: "explicit"
-      unit_id: "normative_36798"
+      unit_id: "normative_43717"
       source_span:
         start:
-          offset: 37338
-          line: 357
+          offset: 44257
+          line: 424
           column: 1
         end:
-          offset: 37787
-          line: 357
+          offset: 44706
+          line: 424
           column: 450
     - pointer: "/validation_rules/2"
       rule_id: "verify_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_36798"
+      unit_id: "normative_43717"
       source_span:
         start:
-          offset: 37788
-          line: 358
+          offset: 44707
+          line: 425
           column: 1
         end:
-          offset: 38286
-          line: 358
+          offset: 45205
+          line: 425
           column: 499
     - pointer: "/validation_rules/3"
       rule_id: "verify_interpretation"
       identity_kind: "explicit"
-      unit_id: "normative_36798"
+      unit_id: "normative_43717"
       source_span:
         start:
-          offset: 38287
-          line: 359
+          offset: 45206
+          line: 426
           column: 1
         end:
-          offset: 38801
-          line: 359
+          offset: 45720
+          line: 426
           column: 515
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -913,27 +1038,27 @@ normative_context:
           column: 265
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24651"
+      unit_id: "normative_28785"
       source_span:
         start:
-          offset: 24651
-          line: 314
+          offset: 28785
+          line: 378
           column: 1
         end:
-          offset: 24691
-          line: 314
+          offset: 28825
+          line: 378
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36798"
+      unit_id: "normative_43717"
       source_span:
         start:
-          offset: 36798
-          line: 352
+          offset: 43717
+          line: 419
           column: 1
         end:
-          offset: 36820
-          line: 352
+          offset: 43739
+          line: 419
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -942,5 +1067,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:da2b9c692057ef2f14f3866a1e1230cd4f5d57e8dc17470d3ccef0fae79488ea"
-  generated_content_sha256: "sha256:b9449b30dcf6a6b879a527646466e71704c8c994c14ed1cd1b9d80d994d9f2c1"
+    sha256: "sha256:baaaf74119e9cbd69b286718ba256c75cfe3c104b7201d4d967cc4ff546b620a"
+  generated_content_sha256: "sha256:77f2e04d26ed9e39071da0c1848030302c68b57025517a0c5c3675619018cb5e"
