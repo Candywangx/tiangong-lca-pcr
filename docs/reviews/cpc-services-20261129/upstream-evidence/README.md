@@ -18,3 +18,5 @@ The two fork deliveries are reviewed together. This change upgrades 210 existing
 - [Fork #41 sealed qualification](fork-41/sealed-summary.json) and [fork #42 sealed qualification](fork-42/sealed-summary.json) preserve the successful attempts, all 26 job links per run, all eight test shard receipts per run, downloaded artifact hashes, browser and file download summaries, and platform identities. Representative PNGs are retained with their original checksums. Full Actions artifacts have the service retention dates recorded in their receipts.
 
 Fork CI receipts apply to the named fork merge-check sources. The upstream PR description identifies its own head, tested merge commit and qualification. Candidate methodology status, scientific and translation approval, and publication each retain their existing lifecycle gates.
+
+[Upstream CI follow-up](ci-followup-20261204.md) retains infrastructure failures and the bounded browser dependency mirror correction.
