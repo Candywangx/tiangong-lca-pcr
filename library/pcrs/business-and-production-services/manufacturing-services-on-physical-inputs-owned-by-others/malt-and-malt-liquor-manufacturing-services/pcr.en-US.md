@@ -124,7 +124,7 @@ Record the measured grid draw attributable to covered stages and support. Retain
 
 ###### Pipeline natural gas delivered for on-site thermal use (`natural_gas`)
 
-Include only pipeline gas delivered for installed site combustion and attributable to the cohort. Record original meter data, heating value evidence and applicable direct emissions separately.
+Include only pipeline gas delivered for installed site combustion and attributable to the cohort. Retain original meter and heating-value evidence. Apply calc_malt_gas_supply to supply, actual burn and documented attributable nonburn losses and calc_malt_gas_release to direct exhaust.
 
 - Selected flow: Pipeline natural gas delivered for on-site thermal use
 - Flow property / unit: Energy / MJ
@@ -210,6 +210,21 @@ Include only measured rootlets segregated as a distinct material with a verified
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `jrc-fdm-bref-2019`
 
+###### Raw malting barley screenings accepted for feed use (`useful_barley_screenings`)
+
+Include separately identified screenings removed from this customer's raw barley before malting when the actual recipient documents accepted feed grade and use. Keep rootlets, later malt fines, discarded screenings and unverified destinations separate.
+
+- Selected flow: Raw malting barley screenings accepted for feed use
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive first-accepted as-released malt mass of the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_barley_screenings`
+- Sources: `jrc-fdm-bref-2019`
+
 ##### Waste flows
 
 ###### Discarded malt rootlets (`discarded_malt_rootlets`)
@@ -284,6 +299,36 @@ Report direct fossil carbon dioxide from installed site equipment only when moni
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `jrc-fdm-bref-2019`
 
+###### Methane from actual onsite gas firing (`gas_methane_air`)
+
+Use representative measured actual firing exhaust or a compatible factor. Track unburned gas loss and its evidenced fate separately.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive first-accepted as-released malt mass of the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_malt_gas_firing`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitrous oxide from actual onsite gas firing (`gas_nitrous_oxide_air`)
+
+Include representative measured N2O or a factor matched to the actual device, duty and controls. Keep N2O separate from NOx.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive first-accepted as-released malt mass of the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_malt_gas_firing`
+- Sources: `epa-ap42-natural-gas-combustion`
+
 ###### Biogenic carbon dioxide released to air (`biogenic_carbon_dioxide`)
 
 Record directly released process biogenic carbon dioxide where supported by a relevant measurement or documented site-specific calculation. Keep it distinct from fossil carbon dioxide and from any upstream carbon accounting.
@@ -346,7 +391,7 @@ Use only for monitored direct freshwater discharge on a matching ammonium mass b
 | --- | --- | --- | --- |
 | `separate_custody` | Customer barley and malt | Disclose customer material movements without allocating on barley value, malt value or toll revenue. Assign the measured malting burden once when linking the customer's malt system. | `unsd-cpc3-2025`, `molson-coors-2007-10k` |
 | `allocate_shared_supply` | Shared assets and support loads | Prefer subdivision or direct measurement. For a remaining shared interval, use a verified physical driver tied to demand, such as matched metered circuit use or equipment operating time under comparable load. Reconcile allocated shares to the whole measured load across all beneficiaries. Record the rationale, coverage and uncertainty. | `jrc-fdm-bref-2019` |
-| `residual_fate` | Rootlets, screenings and rejects | Track quantity, ownership and fate by lot, receiver and transfer. Classify rootlets as a useful output only with documented acceptance and use. Treat waste as waste with its actual treatment. Keep unverified fate open. Count each physical amount once, with separate quantities when a stream is split. | `jrc-fdm-bref-2019` |
+| `residual_fate` | Rootlets, screenings and rejects | Track quantity, ownership and fate by lot, receiver and transfer. Classify rootlets and raw barley screenings as distinct useful outputs only with documented acceptance and use. Treat waste as waste with its actual treatment. Keep unverified fate open. Count each physical amount once, with separate quantities when a stream is split. | `jrc-fdm-bref-2019` |
 | `joint_burdens` | Confirmed useful residual | Subdivide separately identifiable burdens first. If a genuine joint output receives any inseparable site burden, require a justified causal allocation and sensitivity disclosure, preserving the total. If the evidence cannot justify the share, disclose the unresolved allocation and limit use. Apply no avoided-product, recovery or waste-treatment credits. | `jrc-fdm-bref-2019` |
 | `stock_and_failures` | Work in progress, repeats and failed lots | Carry stock and its attributable burdens by lot across dates. Charge same-lot rework once with no new accepted output until actual release. Keep non-released jobs and rejects in the records, including attributable costs of failed attempts for a qualifying job and site-level failure burdens that demonstrably support the reported pool. Account separately for unrelated failed orders. A failed-only job has no per-kg service result. | `the-swaen-toll`, `jrc-fdm-bref-2019` |
 
@@ -364,6 +409,8 @@ Use only for monitored direct freshwater discharge on a matching ammonium mass b
 | cp_water | toll_malting | Supply, internal reuse and discharge | Meter, drainage, discharge and treatment records | water supply and outlet IDs, use and receiving path, volumes, meter interval, treatment responsibility, effluent test result and units, stock and evaporation evidence | Record incoming fresh water and actual exit paths. Track internal reuse separately and match any discharge sample to the same volume window. | m3 by stream and substance concentration in recorded native units | Each supply and discharge interval or transfer | Entire matched cohort, including cleaning and attributable treatment | Supply meters, reuse loops, treatment boundary and physical outlets | Reconcile by distinct route and interval, counting an external exit once and retaining unmeasured terms as gaps. | Meter or tanker tickets, drainage record, treatment receipt and discharge monitoring |
 | cp_residuals | toll_malting | Rootlets and other residual exits | Disposition and weight records | residual material and lot, net mass and moisture basis, owner and custody, receiver and declared use, waste record, date and fate | Weigh or trace individual residual lots and obtain receiving documentation for claimed recovery, paid sale, return or disposal. | kg by material and fate | Each separation, cutoff and transfer | Cohort interval with unresolved or held residual tracked forward | Rootlet removal, other collection points and affected receiving facilities | Reconcile segregated quantities by fate and count each terminal transfer once. | Weigh ticket, title record, receiver acknowledgement and actual use or waste treatment evidence |
 | cp_direct | toll_malting | Actual direct releases | Facility monitoring or approved inventory calculation | substance, compartment and source, controls, test date and method, matched activity, factor and basis if used, quantity and uncertainty | Capture site monitoring or the documented calculation for the actual equipment and discharge route. | kg per distinct substance and compartment | Monitoring interval and each inventory calculation period | Cohort-attributed operating and exit intervals | Installed combustion, process vents and environmental outlets | Sum each substance by compartment with its appropriate share, separating fossil from biogenic carbon dioxide. | Monitoring records or activity-and-factor evidence with matching periods |
+| cp_malt_gas_firing | toll_malting | Malting gas supply, fuel burned and air release | Supplier and meter records, firing and monitored release or factor documentation | fuel grade and composition and carbon origin, equipment, outlet and cohort, reference gas conditions or heating value, firing, duty, controls, nonburn fates and emissions coverage or factor class | Reconcile metering with firing and nonburn paths. Match measurements or compatible factors to actual emissions and timing. | MJ or reference m³, and kg emitted | Each firing and monitoring interval | Matched release, rework and carryover | Actual malting heat devices and outlets | per 1 kg reference flow | Fuel, calibration, operation and release evidence |
+| cp_barley_screenings | toll_malting | Useful raw barley screenings | Weighing, lot and receiver records | source lot and screen stage, net mass and moisture, grade specification and evidence, owner, recipient, signed acceptance and feed destination | Match actual pre-malting screens to the source lot and reconcile stored, discarded and accepted amounts through transfer. | kg | Each separation, stock change and handoff | Same first-accepted malt cohort and carryover | Raw barley intake screens, segregated stock and dispatch | per 1 kg reference flow | Weighing, lot, feed recipient acceptance and use records |
 
 ### Calculation Rules
 
@@ -374,6 +421,9 @@ Use only for monitored direct freshwater discharge on a matching ammonium mass b
 | calc_shared | Shared interval use | Subtract measured direct portions from the parent interval total if it includes them. Multiply the remaining shared total by the cohort driver's share of the driver total across all beneficiaries of that remainder, using matched units. Verify that allocated shares and measured direct portions account for the observed interval. Carry forward attributable burdens with held material and include any opening carried burdens upon release. | cp_lot_stock; cp_energy; cp_water; cp_direct; cp_release | Attributed resource and release totals with stock carryover | `jrc-fdm-bref-2019` |
 | calc_water_balance | Water and reported direct discharge loads | Reconcile fresh supply, moisture entering and leaving with solids, storage change, actual wastewater exit, evaporation and other supported changes on a consistent water mass basis using documented density when needed. Track internal recirculation as an internal movement. For a monitored substance in a direct discharge, multiply matched volume in m3 by representative concentration in mg/L and by 0.001 to obtain kg. Report unknown balance terms and gaps separately from measured discharge. | cp_water; cp_moisture_grade; cp_lot_stock; cp_title_intake; cp_release; cp_residuals; cp_direct | Water balance and substance-specific direct release quantities when supported | `jrc-fdm-bref-2019` |
 | calc_inventory | Inventory per reference flow | Divide each reconciled and attributed cohort exchange by the same positive cohort net accepted as-released malt mass. Keep each numerator in its documented unit, with any conversions explicit. Record physical malt return once per service unit with no extra burden. Report no normalized result when the accepted release mass is zero or unresolved. | cp_release; cp_title_intake; cp_lot_stock; cp_energy; cp_water; cp_residuals; cp_direct | Inventory per 1 kg reference flow | `unsd-cpc3-2025`, `jrc-fdm-bref-2019` |
+| calc_useful_screenings | useful_barley_screenings | Match the raw barley lot, verified net handoff weights, title, receiving grade, documented acceptance and feed use. Reconcile useful dispatch, waste, stock and rework once by actual fate. Apply residual_fate and joint_burdens to recognition and attribution. Normalize under calc_inventory by positive accepted as-released malt mass of the same cohort. | cp_barley_screenings; cp_title_intake; cp_residuals; cp_release | Verified net useful screenings in kg for the cohort | jrc-fdm-bref-2019 |
+| calc_malt_gas_supply | natural_gas; purchased_steam | Reconcile supply and opening stocks with actual burn, other uses, documented nonburn losses, returns and ending stock by equipment on a common basis. Use burner readings as burned fuel only during evidenced firing and with downstream purge, bypass, return and nonburn paths resolved. Supply covers actual burn and documented attributable losses. Trace the actual loss fate separately. Keep site-generated steam internal and net purchased steam at the external delivery boundary. | cp_malt_gas_firing; cp_energy; calc_shared | Attributable gas supply MJ and actual burn by equipment | epa-ap42-natural-gas-combustion; jrc-fdm-bref-2019 |
+| calc_malt_gas_release | Actual onsite gas combustion releases | Prefer representative measured mass for the same species, outlet and interval or integrate concentration, flow and time with compatible wet or dry, reference conditions and applicable oxygen bases. Multiply only uncovered actual burn by a factor matched to device, fuel, duty and controls and align standard volume or higher/lower heating value. Keep germination CO2 and combustion origins separate and count species or particle fractions covered by shared outlet measurements once. Trace nonburn gas fate separately and use supply-only background when direct onsite firing is modelled separately. Normalize under calc_inventory. | cp_malt_gas_firing; cp_direct; calc_malt_gas_supply | Attributed emitted kg by species, device and interval | epa-ap42-natural-gas-combustion; jrc-fdm-bref-2019 |
 
 ### Data Quality Requirements
 
@@ -421,4 +471,5 @@ Use only for monitored direct freshwater discharge on a matching ammonium mass b
 | blacklands-ttab-exhibit | extension_guidance | [Blacklands Malt purchase page filed with USPTO TTAB](https://ttabvue.uspto.gov/ttabvue/ttabvue-91243647-OPP-26.pdf), proceeding 91243647, entry 26, PDF p. 13 | Historical first-party offer to malt customer-provided grain to specification. A marketing exhibit only. |
 | asbc-malt-methods | standard | [American Society of Brewing Chemists, Malt Methods](https://www.asbcnet.org/methods/malt-methods), Malt 1, Malt 3 and Malt 4 | Representative lot sampling, moisture method and distinction between as-is and dry-basis extract |
 | cgc-barley-methods | official_guidance | [Canadian Grain Commission, Malting barley methods used to measure quality](https://www.canada.ca/en/grain-commission/services/science/methods/methods-tests-barley.html), moisture and reporting-basis entries | Distinct barley and malt moisture evidence and explicit analytical reporting basis |
+| epa-ap42-natural-gas-combustion | official_guidance | [US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §1.4.3 and Tables 1.4-1 and 1.4-2 | Species and factor basis. Verify actual malting equipment and duty. |
 | jrc-fdm-bref-2019 | official_guidance | [European Commission JRC118627, Food, Drink and Milk Industries BREF](https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries), section 16.9 | Identifies malting-site separation, thermal and electrical demand, water uses and exits, rootlets, dust and combustion sources. Site records determine eligible quantities and fates. |
