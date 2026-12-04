@@ -39,7 +39,7 @@ system_boundary:
         - usda-nifa-nadp-award
     - rule_id: gasoline_visit_boundary
       applies_to: "Provider-operated gasoline road vehicles"
-      rule: "When the provider burns gasoline on attributable station visits, include the upstream fuel supply and direct tailpipe releases once. Use supply data excluding vehicle use. For an external transport service covering a complete leg, record that service once and omit any overlapping foreground fuel and tailpipe inventory. If primary data replace part of a supplier leg, reconcile the disjoint coverage."
+      rule: "For provider-operated gasoline road visits, include the upstream supply of fuel burned and documented fuel lost within the foreground boundary. Quantify tailpipe releases from fuel burned and matched vehicle activity. Trace each documented loss to its actual fate and count the associated exchanges once. Use supply data excluding vehicle use. For an external transport service covering a complete leg, record that service once and omit any overlapping foreground fuel and tailpipe inventory. If primary data replace part of a supplier leg, reconcile the disjoint coverage."
       source_ids:
         - epa-mobile-combustion-2023
         - ghgp-product-standard-2011
@@ -149,9 +149,9 @@ process_inventory:
           name: "Motor gasoline for station visits"
           flow_type: "product"
           property_unit: "Volume / L"
-          description: "This exchange covers fuel entering the operational boundary of a provider-operated field vehicle."
+          description: "This exchange records the motor gasoline supply attributable to provider-operated station visits."
           amount:
-            expression: "Use litres of the documented motor gasoline blend actually burned in the provider-operated road vehicle. Attribute dedicated field legs, returns and callbacks plus reconciled shares of joint legs. Use a fuel supply dataset that excludes use-phase combustion."
+            expression: "Use litres of the documented gasoline blend burned in the provider-operated road vehicle plus documented net non-combustion losses attributable to the same cohort. Attribute dedicated field legs, returns and callbacks plus reconciled shares of joint legs. Exclude unconsumed carryover stock, transfers out and losses assigned to other cohorts. Use a fuel supply dataset that excludes vehicle use."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -709,16 +709,16 @@ dataset_production:
       quality_evidence: "Meter and equipment checks, trip record, issue/return and net mass evidence"
     - protocol_id: cp_station_gasoline
       process_id: "field_operation"
-      flow_role: "Gasoline consumed and direct tailpipe mass"
+      flow_role: "Gasoline supply, fuel burned, loss fate and direct tailpipe mass"
       record_type: "Trip logs, fuel and vehicle records, exhaust measurements or documented factor inputs"
-      raw_fields: "Station-period ID, visit purpose, route legs and allocated shares, return and callback links, vehicle class and model year, engine and emissions controls, fuel grade, blend composition and carbon origin, opening and closing stock, receipts, fuel losses and transfers, measured consumption, road type, vehicle distance, relevant start or idle activity, exhaust species and measured mass or factor provenance, units and uncertainty"
-      collection_method: "Match fuel and exhaust data to the vehicle, trip and assigned station-period. Use measured fuel burned or reconcile opening stock plus additions less closing stock, transfers out and recorded spills or other non-combustion losses. Match any exhaust measurements or factor activity to disjoint operating phases and retain the fuel supply and transport dataset boundaries. Sum dedicated legs and physical shares of shared legs by fuel and pollutant. Retain unmatched quantities and uncertainty. Divide the resulting cohort totals by positive N from the accepted station count once."
+      raw_fields: "Station-period ID, visit purpose, route legs and allocated shares, return and callback links, vehicle class and model year, engine and emissions controls, fuel grade, blend composition and carbon origin, opening and closing stock, receipts, transfer volumes, measured fuel burned, documented loss identity, quantity, attribution and fate, road type, vehicle distance, relevant start or idle activity, exhaust species and measured mass or factor provenance, units and uncertainty"
+      collection_method: "Match fuel and exhaust data to the vehicle, trip and assigned station-period. Use measured fuel burned or calculate it from opening stock plus additions less closing stock, transfers out and documented net non-combustion losses. Identify the share of each documented loss attributable to the cohort separately. Retain verified reuse or stock recovery in the stock or transfer balance. Record verified net loss releases by substance and receiving compartment, or recovered waste by actual handoff, as separate exchanges where applicable. Match any exhaust measurements or factor activity to disjoint operating phases and retain the fuel supply and transport dataset boundaries. Sum dedicated legs and physical shares of shared legs by fuel and pollutant. Retain unmatched quantities and uncertainty. Divide the resulting cohort totals by positive N from the accepted station count once."
       unit: "L, kg fuel, MJ, vehicle-km, start, h, kg emitted"
       frequency: "Each attributable trip and callback. Reconcile fuel and route totals at cohort closeout."
       temporal_coverage: "Matched closed station-period cohort including attributable failed cases and repeats"
       site_scope: "Provider-operated gasoline road vehicles on attributable station visits"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Route and vehicle logs, stock and purchase reconciliation, blend and origin records, calibrated exhaust measurements or factor method and applicability, and written supplier coverage"
+      quality_evidence: "Route and vehicle logs, stock and purchase reconciliation, loss and receiving records, blend and origin records, calibrated exhaust measurements or factor method and applicability, and written supplier coverage"
     - protocol_id: cp_sample_custody
       process_id: "sample_courier"
       flow_role: "Sample custody and shipping"
@@ -791,19 +791,29 @@ dataset_production:
       output: "Attributable quantity per reference flow"
       source_ids:
         - ghgp-product-standard-2011
-    - id: road_gasoline_co2
-      applies_to: "Gasoline input and origin-specific direct CO2"
-      rule: "For the attributed road legs, sum actual litres burned by fuel blend. Determine separate fossil and biogenic CO2 from measured exhaust with verified carbon-origin attribution, or calculate each as attributable burned component quantity multiplied by its matching direct CO2 factor. For carbon-content calculation use kg of carbon oxidized to CO2 by origin multiplied by 44/12. Obtain component quantities from the documented blend and apply a compatible density or heating value if converting fuel volume. Use the source's oxidation and higher or lower heating-value basis. A blend volume percentage alone does not establish the carbon split or the origin of ethanol. Divide each cohort total by positive N."
+    - id: station_gasoline_supply
+      applies_to: "Attributable gasoline input and loss fate"
+      rule: "Sum the attributable litres actually burned and the documented net non-combustion loss litres within the same closed cohort by observed blend. Convert mass records to litres using a compatible documented blend density. Exclude unused and carried stock, transfers out and other cohorts' losses. Assign the supply burden for each attributable net loss once. Link any verified release or recovery and treatment exchange once by actual fate. Divide each applicable cohort total by positive N."
       inputs:
         - cp_station_gasoline
         - N
-      output: "L of motor gasoline and separate kg fossil CO2 and kg biogenic CO2 per accepted station-period item"
+      output: "L of attributable motor gasoline and separately tracked loss-fate exchanges per accepted station-period item"
+      source_ids:
+        - epa-mobile-combustion-2023
+        - ghgp-product-standard-2011
+    - id: road_gasoline_co2
+      applies_to: "Origin-specific direct CO2"
+      rule: "For the attributed road legs, sum actual litres burned by fuel blend. Exclude spills and other non-combustion losses from combustion activity. Determine separate fossil and biogenic CO2 from measured exhaust with verified carbon-origin attribution, or calculate each as attributable burned component quantity multiplied by its matching direct CO2 factor. For carbon-content calculation use kg of carbon oxidized to CO2 by origin multiplied by 44/12. Obtain component quantities from the documented blend and apply a compatible density or heating value if converting fuel volume. Use the source's oxidation and higher or lower heating-value basis. A blend volume percentage alone does not establish the carbon split or the origin of ethanol. Divide each cohort total by positive N."
+      inputs:
+        - cp_station_gasoline
+        - N
+      output: "Separate kg fossil CO2 and kg biogenic CO2 per accepted station-period item"
       source_ids:
         - ipcc-road-mobile-combustion-2006
         - epa-mobile-combustion-2023
     - id: road_gasoline_exhaust_species
       applies_to: "Direct CH4, N2O and other material tailpipe pollutants"
-      rule: "For each species use integrated measured mass or sum matched activity multiplied by its factor over disjoint route phases. For measured concentration and exhaust flow, integrate the mass rate over matched intervals. For example, use vehicle-km times g per vehicle-km, adding starts times g per start or idling hours times g per hour only if outside the running factor. A fuel-energy factor in kg per MJ requires MJ actually burned on the same heating-value basis and documented suitability for the gasoline road route. Use compatible units and convert the result to kg of the species before summing. Apply measured or evidenced NOx speciation on its original reporting basis and avoid counting both the aggregate and component masses. Use the attributed route shares, then divide each closed-cohort total by positive N once."
+      rule: "For each species use integrated measured mass or sum matched activity multiplied by its factor over disjoint route phases. For measured concentration and exhaust flow, integrate the mass rate over matched intervals. For example, use vehicle-km times g per vehicle-km, adding starts times g per start or idling hours times g per hour only if outside the running factor. A fuel-energy factor in kg per MJ requires MJ actually burned, excluding spills and other non-combustion losses, on the same heating-value basis and documented suitability for the gasoline road route. Use compatible units and convert the result to kg of the species before summing. Apply measured or evidenced NOx speciation on its original reporting basis and avoid counting both the aggregate and component masses. Use the attributed route shares, then divide each closed-cohort total by positive N once."
       inputs:
         - cp_station_gasoline
         - N
@@ -881,7 +891,7 @@ validation_rules:
       - nadp-ntn-site-ny10
   - rule_id: validate_gasoline_visit_exhaust
     applies_to: "Conditional direct gasoline road inventory"
-    rule: "When provider-operated gasoline legs are present, reconcile fuel burned with stocks and losses, shares and callbacks with the original station-period, and fuel supply and purchased transport boundaries with the foreground exchanges. Verify the separate CO2 origins, CH4, N2O and material exhaust evidence, units, air compartment and the positive accepted station-period denominator. Reject duplicate coverage, unsupported factor substitutions and zeros used for missing activity, species amounts or carbon origin."
+    rule: "When provider-operated gasoline legs are present, reconcile the input with fuel burned and documented attributable net losses, and trace each loss to its verified fate. Exclude unused stock, transfers out and other cohorts' losses from the input. Exclude all non-combustion losses from exhaust activity. Check shares and callbacks against the original station-period and reconcile both fuel supply and purchased transport with the foreground exchanges. Verify the separate CO2 origins, CH4, N2O and material exhaust evidence, units, air compartment and the positive accepted station-period denominator. Reject duplicate coverage, unsupported factor substitutions and zeros used for missing activity, loss quantities, species amounts or carbon origin."
     source_ids:
       - ipcc-road-mobile-combustion-2006
       - epa-mobile-combustion-2023
@@ -952,7 +962,7 @@ data_sources:
     used_for: "Road exhaust CO and PM2.5 emission processes and NO and NO2 speciation by gasoline vehicle and exhaust phase. Use only for compatible vehicle and fleet conditions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b1c75cc1a49ef3d7f066dd6c5d1aa2db078086831a582a59fba89dff460c9a70"
+  source_sha256: "sha256:79157052ac73fa387c2bcc1f8bc55731bd68fc441e9855f98feb5c1e25c431a7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6953"
@@ -963,10 +973,10 @@ normative_context:
           line: 60
           column: 1
         end:
-          offset: 11081
+          offset: 11253
           line: 83
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An existing station with identified wet-only collector and collocated gauge, declared service dates, and work order or funding instrument that assigns its operation and defines reporting and acceptance. |\n| starting_condition_role | Establishes access, instrument condition, responsibility and in-scope wet-chemistry deliverable. It establishes the baseline for attributing operating resources. |\n| product_classification_scope | Commissioned wet-only measurement of acidifying atmospheric deposition through accepted station-period data and its QA record. |\n| recursive_input_rule | Attribute servicing and repeat operations to the original station-period. Record an outsourced stage once as a verified supplier service or its disaggregated data, with matching coverage. |\n| upstream_dataset_requirement | Link documented supply, travel, courier, analysis, consumables and waste fate once at their actual boundaries. Where the governing study requires existing capital burdens, report them separately on an evidenced station-use basis. New installation stays outside the commissioned operations gate. |\n| disclosure | State commissioning, ownership and custody, site and protocol versions, attributed activities, stage coverage, missing observations and quantities, acceptance evidence and residual treatment responsibility. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `start_and_commission` | Eligibility and contract start | Require an operating assignment for the named in-service collector and gauge, the period and analyte schedule, the report specification and a designated recipient and acceptance procedure. Retain the original location and instrument configuration, including any recorded changes. Include attributable first mobilisation. | `unsd-cpc3-wet-deposition-2025`; `fredonia-ny10-contract-2021`; `usda-nifa-nadp-award` |\n| `field_to_lab` | Field operation and sample custody | Include schedule-bound gauge and collector checks, documented servicing and sample changeout, checks for operation and contamination, and the processing, storage and carriage actually needed to deliver identified samples. Trace each sample or dry record to the interval and equipment log. Treat physical samples as custody and reconcile split samples and reruns without new service outputs. | `nadp-ntn-field-2024`; `nadp-ntn-weekly-metadata` |\n| `lab_qa_gate` | Laboratory, QA and first handoff | Include actual laboratory analyses and repeats, sample validity review and any attributable field audit or interlaboratory QA under the commission. Join field, lab and QA identifiers and record excluded data and completeness. End with first authorized acceptance of the versioned dataset and its QA record for the specified report. Include linked residual handling and attributable closeout, even if occurring after acceptance. | `nadp-ntn-validity`; `usgs-ntn-external-qa-2024`; `usda-nifa-nadp-award` |\n| `gasoline_visit_boundary` | Provider-operated gasoline road vehicles | When the provider burns gasoline on attributable station visits, include the upstream fuel supply and direct tailpipe releases once. Use supply data excluding vehicle use. For an external transport service covering a complete leg, record that service once and omit any overlapping foreground fuel and tailpipe inventory. If primary data replace part of a supplier leg, reconcile the disjoint coverage. | `epa-mobile-combustion-2023`; `ghgp-product-standard-2011` |\n| `distinguish_observation_and_release` | Physical sampling and waste fate | Keep observed precipitation and acidifying constituents in the monitoring evidence. Record actual provider releases only with separate boundary, quantity, substance and receiving compartment evidence. Record sample residues, used containers and their actual transfers once by verified fate. Measured environmental deposition earns no removal or avoidance credit. | `nadp-ntn-field-2024`; `usgs-ntn-external-qa-2024`; `ghgp-product-standard-2011` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An existing station with identified wet-only collector and collocated gauge, declared service dates, and work order or funding instrument that assigns its operation and defines reporting and acceptance. |\n| starting_condition_role | Establishes access, instrument condition, responsibility and in-scope wet-chemistry deliverable. It establishes the baseline for attributing operating resources. |\n| product_classification_scope | Commissioned wet-only measurement of acidifying atmospheric deposition through accepted station-period data and its QA record. |\n| recursive_input_rule | Attribute servicing and repeat operations to the original station-period. Record an outsourced stage once as a verified supplier service or its disaggregated data, with matching coverage. |\n| upstream_dataset_requirement | Link documented supply, travel, courier, analysis, consumables and waste fate once at their actual boundaries. Where the governing study requires existing capital burdens, report them separately on an evidenced station-use basis. New installation stays outside the commissioned operations gate. |\n| disclosure | State commissioning, ownership and custody, site and protocol versions, attributed activities, stage coverage, missing observations and quantities, acceptance evidence and residual treatment responsibility. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `start_and_commission` | Eligibility and contract start | Require an operating assignment for the named in-service collector and gauge, the period and analyte schedule, the report specification and a designated recipient and acceptance procedure. Retain the original location and instrument configuration, including any recorded changes. Include attributable first mobilisation. | `unsd-cpc3-wet-deposition-2025`; `fredonia-ny10-contract-2021`; `usda-nifa-nadp-award` |\n| `field_to_lab` | Field operation and sample custody | Include schedule-bound gauge and collector checks, documented servicing and sample changeout, checks for operation and contamination, and the processing, storage and carriage actually needed to deliver identified samples. Trace each sample or dry record to the interval and equipment log. Treat physical samples as custody and reconcile split samples and reruns without new service outputs. | `nadp-ntn-field-2024`; `nadp-ntn-weekly-metadata` |\n| `lab_qa_gate` | Laboratory, QA and first handoff | Include actual laboratory analyses and repeats, sample validity review and any attributable field audit or interlaboratory QA under the commission. Join field, lab and QA identifiers and record excluded data and completeness. End with first authorized acceptance of the versioned dataset and its QA record for the specified report. Include linked residual handling and attributable closeout, even if occurring after acceptance. | `nadp-ntn-validity`; `usgs-ntn-external-qa-2024`; `usda-nifa-nadp-award` |\n| `gasoline_visit_boundary` | Provider-operated gasoline road vehicles | For provider-operated gasoline road visits, include the upstream supply of fuel burned and documented fuel lost within the foreground boundary. Quantify tailpipe releases from fuel burned and matched vehicle activity. Trace each documented loss to its actual fate and count the associated exchanges once. Use supply data excluding vehicle use. For an external transport service covering a complete leg, record that service once and omit any overlapping foreground fuel and tailpipe inventory. If primary data replace part of a supplier leg, reconcile the disjoint coverage. | `epa-mobile-combustion-2023`; `ghgp-product-standard-2011` |\n| `distinguish_observation_and_release` | Physical sampling and waste fate | Keep observed precipitation and acidifying constituents in the monitoring evidence. Record actual provider releases only with separate boundary, quantity, substance and receiving compartment evidence. Record sample residues, used containers and their actual transfers once by verified fate. Measured environmental deposition earns no removal or avoidance credit. | `nadp-ntn-field-2024`; `usgs-ntn-external-qa-2024`; `ghgp-product-standard-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1003,15 +1013,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35293"
+    - unit_id: "normative_35603"
       family: "allocation"
       span:
         start:
-          offset: 35293
+          offset: 35603
           line: 490
           column: 1
         end:
-          offset: 37578
+          offset: 37888
           line: 499
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_operator_and_laboratory` | Shared electricity, staff activity, lab and reporting resources | Prefer direct, station-linked readings or disaggregated runs. For remaining joint activity use an evidenced physical driver such as instrument power by occupied time, run-specific analytical workload, or actual station time for like activities. Reconcile all assigned and unassigned shares to the measured total and disclose incomplete data. A funding amount alone supplies no physical allocation basis. | `ghgp-product-standard-2011` |\n| `attribute_travel_and_qa` | Shared visits, shipments and QA batches | Assign dedicated travel, transport and QA directly. For joint visits, match measured leg fuel or use documented vehicle-distance shares for running activity and appropriate time or start-event shares for idling or start exhaust. Assign returns and callbacks to the original station-period. Use payload and leg coverage for shared shipments and covered batches or workload for shared QA. Reconcile used shares and transport boundaries. Require evidence for equivalent use before any equal share. | `nadp-ntn-field-2024`; `usgs-ntn-external-qa-2024`; `ghgp-product-standard-2011` |\n| `closed_station_period_cohort` | Attempts, corrections and undelivered records | Retain attributable activity for invalid and missed events, failures, repeats and abandoned cases in the closed study cohort. A corrected copy has the same output key. Carry open cases, including their consumed resources, to their documented closure cohort and prevent duplicate counting. Reject a unit result when the closed cohort has no accepted service output. | `nadp-ntn-validity`; `ghgp-product-standard-2011` |\n| `sample_and_report_outputs` | Sample custody, data copies and waste | Treat split, retained, returned or discarded samples and containers as custody or waste. Link actual treatment once. Replicates, internal analytics, individual observations and downstream data republication are not independently allocated co-products. Do not credit avoided pollution or infer treatment from the data release. | `nadp-ntn-field-2024`; `nadp-ntn-validity`; `usgs-ntn-external-qa-2024` |\n\n"
@@ -1031,11 +1041,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35293
+              offset: 35603
               line: 490
               column: 1
             end:
-              offset: 35333
+              offset: 35643
               line: 490
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1051,18 +1061,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52525"
+    - unit_id: "normative_54083"
       family: "validation"
       span:
         start:
-          offset: 52525
-          line: 534
+          offset: 54083
+          line: 535
           column: 1
         end:
-          offset: 55648
-          line: 544
+          offset: 57443
+          line: 545
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_operated_station_scope` | Commission, asset and purpose | Require an assigned existing wet-only station and its gauge, the acidifying wet-chemistry purpose, planned dates and a defined reporting recipient and gate. Flag weather-only, site remedy performance, new installation, equipment goods, removal and separately provided lab or data work as out of scope. | `unsd-cpc3-wet-deposition-2025`; `fredonia-ny10-contract-2021`; `nadp-ntn-field-2024` |\n| `validate_interval_disposition` | Coverage and qualification | Require evidence for every accepted wet measurement and for any claimed confirmed dry interval. Split qualified wet results, trace events, low-volume or otherwise limited results, invalid results and missing intervals. Preserve actual precipitation independently where known. Accept trace or limited results only for the metrics explicitly allowed by the declared protocol. Do not silently impute chemistry, change detection qualifiers or assign zero to missing or invalid data. | `nadp-ntn-validity`; `nadp-ntn-weekly-metadata`; `nadp-ntn-site-ny10` |\n| `validate_acceptance_and_qa` | Sample chain, QA and signed closure | Verify matched field, custody, lab, QA and station-period delivery records, preserving documented dry or excluded entries. Validate report-specific coverage and qualified sign-off for the version submitted. Count one service only when the entire station-period deliverable meets its declared acceptance. An independently accepted dry-only deliverable requires an explicitly eligible coverage-only disposition and carries no wet chemistry results for that period. | `nadp-ntn-field-2024`; `nadp-ntn-validity`; `usgs-ntn-external-qa-2024`; `nadp-ntn-site-ny10` |\n| `validate_gasoline_visit_exhaust` | Conditional direct gasoline road inventory | When provider-operated gasoline legs are present, reconcile fuel burned with stocks and losses, shares and callbacks with the original station-period, and fuel supply and purchased transport boundaries with the foreground exchanges. Verify the separate CO2 origins, CH4, N2O and material exhaust evidence, units, air compartment and the positive accepted station-period denominator. Reject duplicate coverage, unsupported factor substitutions and zeros used for missing activity, species amounts or carbon origin. | `ipcc-road-mobile-combustion-2006`; `epa-mobile-combustion-2023`; `epa-moves5-light-duty-exhaust-2024`; `ghgp-product-standard-2011` |\n| `validate_inventory_linkage` | Cohort, stage coverage and native links | Require one compatible count-based service reference, a positive matched denominator and attributable disjoint resource records. Reconcile supplier versus direct coverage, actual waste fate, native exchange identities, quantity, unit, and compartment where applicable. Hold claims of native completeness while evidence is missing. Keep monitoring results separate from elementary inventory flows and prohibit removal credits from observations. | `usgs-ntn-external-qa-2024`; `ghgp-product-standard-2011` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_operated_station_scope` | Commission, asset and purpose | Require an assigned existing wet-only station and its gauge, the acidifying wet-chemistry purpose, planned dates and a defined reporting recipient and gate. Flag weather-only, site remedy performance, new installation, equipment goods, removal and separately provided lab or data work as out of scope. | `unsd-cpc3-wet-deposition-2025`; `fredonia-ny10-contract-2021`; `nadp-ntn-field-2024` |\n| `validate_interval_disposition` | Coverage and qualification | Require evidence for every accepted wet measurement and for any claimed confirmed dry interval. Split qualified wet results, trace events, low-volume or otherwise limited results, invalid results and missing intervals. Preserve actual precipitation independently where known. Accept trace or limited results only for the metrics explicitly allowed by the declared protocol. Do not silently impute chemistry, change detection qualifiers or assign zero to missing or invalid data. | `nadp-ntn-validity`; `nadp-ntn-weekly-metadata`; `nadp-ntn-site-ny10` |\n| `validate_acceptance_and_qa` | Sample chain, QA and signed closure | Verify matched field, custody, lab, QA and station-period delivery records, preserving documented dry or excluded entries. Validate report-specific coverage and qualified sign-off for the version submitted. Count one service only when the entire station-period deliverable meets its declared acceptance. An independently accepted dry-only deliverable requires an explicitly eligible coverage-only disposition and carries no wet chemistry results for that period. | `nadp-ntn-field-2024`; `nadp-ntn-validity`; `usgs-ntn-external-qa-2024`; `nadp-ntn-site-ny10` |\n| `validate_gasoline_visit_exhaust` | Conditional direct gasoline road inventory | When provider-operated gasoline legs are present, reconcile the input with fuel burned and documented attributable net losses, and trace each loss to its verified fate. Exclude unused stock, transfers out and other cohorts' losses from the input. Exclude all non-combustion losses from exhaust activity. Check shares and callbacks against the original station-period and reconcile both fuel supply and purchased transport with the foreground exchanges. Verify the separate CO2 origins, CH4, N2O and material exhaust evidence, units, air compartment and the positive accepted station-period denominator. Reject duplicate coverage, unsupported factor substitutions and zeros used for missing activity, loss quantities, species amounts or carbon origin. | `ipcc-road-mobile-combustion-2006`; `epa-mobile-combustion-2023`; `epa-moves5-light-duty-exhaust-2024`; `ghgp-product-standard-2011` |\n| `validate_inventory_linkage` | Cohort, stage coverage and native links | Require one compatible count-based service reference, a positive matched denominator and attributable disjoint resource records. Reconcile supplier versus direct coverage, actual waste fate, native exchange identities, quantity, unit, and compartment where applicable. Hold claims of native completeness while evidence is missing. Keep monitoring results separate from elementary inventory flows and prohibit removal credits from observations. | `usgs-ntn-external-qa-2024`; `ghgp-product-standard-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1079,12 +1089,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52525
-              line: 534
+              offset: 54083
+              line: 535
               column: 1
             end:
-              offset: 52547
-              line: 534
+              offset: 54105
+              line: 535
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1149,138 +1159,138 @@ normative_context:
           line: 80
           column: 1
         end:
-          offset: 10554
+          offset: 10726
           line: 80
-          column: 538
+          column: 710
     - pointer: "/system_boundary/rules/4"
       rule_id: "distinguish_observation_and_release"
       identity_kind: "explicit"
       unit_id: "normative_6953"
       source_span:
         start:
-          offset: 10555
+          offset: 10727
           line: 81
           column: 1
         end:
-          offset: 11079
+          offset: 11251
           line: 81
           column: 525
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_operator_and_laboratory"
       identity_kind: "explicit"
-      unit_id: "normative_35293"
+      unit_id: "normative_35603"
       source_span:
         start:
-          offset: 35406
+          offset: 35716
           line: 494
           column: 1
         end:
-          offset: 35948
+          offset: 36258
           line: 494
           column: 543
     - pointer: "/allocation_rules/1"
       rule_id: "attribute_travel_and_qa"
       identity_kind: "explicit"
-      unit_id: "normative_35293"
+      unit_id: "normative_35603"
       source_span:
         start:
-          offset: 35949
+          offset: 36259
           line: 495
           column: 1
         end:
-          offset: 36600
+          offset: 36910
           line: 495
           column: 652
     - pointer: "/allocation_rules/2"
       rule_id: "closed_station_period_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_35293"
+      unit_id: "normative_35603"
       source_span:
         start:
-          offset: 36601
+          offset: 36911
           line: 496
           column: 1
         end:
-          offset: 37102
+          offset: 37412
           line: 496
           column: 502
     - pointer: "/allocation_rules/3"
       rule_id: "sample_and_report_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_35293"
+      unit_id: "normative_35603"
       source_span:
         start:
-          offset: 37103
+          offset: 37413
           line: 497
           column: 1
         end:
-          offset: 37576
+          offset: 37886
           line: 497
           column: 474
     - pointer: "/validation_rules/0"
       rule_id: "validate_operated_station_scope"
       identity_kind: "explicit"
-      unit_id: "normative_52525"
+      unit_id: "normative_54083"
       source_span:
         start:
-          offset: 52620
-          line: 538
+          offset: 54178
+          line: 539
           column: 1
         end:
-          offset: 53081
-          line: 538
+          offset: 54639
+          line: 539
           column: 462
     - pointer: "/validation_rules/1"
       rule_id: "validate_interval_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_52525"
+      unit_id: "normative_54083"
       source_span:
         start:
-          offset: 53082
-          line: 539
+          offset: 54640
+          line: 540
           column: 1
         end:
-          offset: 53699
-          line: 539
+          offset: 55257
+          line: 540
           column: 618
     - pointer: "/validation_rules/2"
       rule_id: "validate_acceptance_and_qa"
       identity_kind: "explicit"
-      unit_id: "normative_52525"
+      unit_id: "normative_54083"
       source_span:
         start:
-          offset: 53700
-          line: 540
+          offset: 55258
+          line: 541
           column: 1
         end:
-          offset: 54331
-          line: 540
+          offset: 55889
+          line: 541
           column: 632
     - pointer: "/validation_rules/3"
       rule_id: "validate_gasoline_visit_exhaust"
       identity_kind: "explicit"
-      unit_id: "normative_52525"
+      unit_id: "normative_54083"
       source_span:
         start:
-          offset: 54332
-          line: 541
+          offset: 55890
+          line: 542
           column: 1
         end:
-          offset: 55065
-          line: 541
-          column: 734
+          offset: 56860
+          line: 542
+          column: 971
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_52525"
+      unit_id: "normative_54083"
       source_span:
         start:
-          offset: 55066
-          line: 542
+          offset: 56861
+          line: 543
           column: 1
         end:
-          offset: 55646
-          line: 542
+          offset: 57441
+          line: 543
           column: 581
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1309,27 +1319,27 @@ normative_context:
           column: 224
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35293"
+      unit_id: "normative_35603"
       source_span:
         start:
-          offset: 35293
+          offset: 35603
           line: 490
           column: 1
         end:
-          offset: 35333
+          offset: 35643
           line: 490
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52525"
+      unit_id: "normative_54083"
       source_span:
         start:
-          offset: 52525
-          line: 534
+          offset: 54083
+          line: 535
           column: 1
         end:
-          offset: 52547
-          line: 534
+          offset: 54105
+          line: 535
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1338,5 +1348,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b1c75cc1a49ef3d7f066dd6c5d1aa2db078086831a582a59fba89dff460c9a70"
-  generated_content_sha256: "sha256:f251a526f10812ddbc1b61c1a91cf9a770a64c30a570d26c36c7fdf2b8cee410"
+    sha256: "sha256:79157052ac73fa387c2bcc1f8bc55731bd68fc441e9855f98feb5c1e25c431a7"
+  generated_content_sha256: "sha256:74fa7e05912fb7250a47e68242d23d5886257ebf7b44fa7936b2673021ad84e7"
