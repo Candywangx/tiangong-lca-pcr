@@ -126,7 +126,7 @@ PT Smelting 将 Gresik 阴极铜标识为 LME A 级。LME 实物合约列明认�
 
 ###### 外购天然气（`natural_gas`）
 
-仅在场址燃料表和交付记录证实耗用天然气时纳入。证据台账中保留实测体积、气体状态和热值换算。
+在可归属天然气跨过边界时记录净外供量，包含核实的门内不燃损失，扣除退回、外转和未耗库存。将实际燃烧与净供量分开核对，保留实测气量、参比条件和热值基准。
 
 - 选定流：外购天然气
 - 流属性/单位：能量 / MJ
@@ -496,11 +496,11 @@ PT Smelting 将 Gresik 阴极铜标识为 LME A 级。LME 实物合约列明认�
 - 证据类型：方法公式（`method_formula`）
 - 来源：eu-nfm-bat-2016
 
-###### 燃烧产生且排入室外大气的化石源二氧化碳（`fossil_co2_air`）
+###### 排入室外大气的化石源二氧化碳（`fossil_co2_air`）
 
-逐源采用实测或经核实燃料碳核算的直接排放量，各计一次。记录测量证据或来源及因子出处，并单独识别实际的非燃烧来源。
+采用实际有证据的化石源二氧化碳排放量。按证据标记燃烧、工艺或两者共用排口，并仅计该排口在匹配时段核实的化石源二氧化碳排放一次。
 
-- 选定流：燃烧产生且排入室外大气的化石源二氧化碳
+- 选定流：排入室外大气的化石源二氧化碳
 - 流属性/单位：质量 / kg
 - 数量规则：匹配核算批组的归属实测量 A_i / Q
 - 数值来源模式：计算值（`calculated_value`）
@@ -509,6 +509,48 @@ PT Smelting 将 Gresik 阴极铜标识为 LME A 级。LME 实物合约列明认�
 - 基准类型：过程输出（`process_output`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：jrc-nfm-bref-2017
+
+###### 排入室外大气的化石源甲烷（`combustion_methane_air`）
+
+采用来自门内实际燃烧源经核实的化石源甲烷质量。有独立证据的未燃气甲烷按源和最终大气出口单独量化，并核对重叠。
+
+- 选定流：排入室外大气的化石源甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：匹配核算批组的归属排放质量 A_i / Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006
+
+###### 燃烧产生且排入室外大气的氧化亚氮（`combustion_nitrous_oxide_air`）
+
+仅对有证据的门内实际燃烧装置计入，须具有适用的物种实测或因子及匹配的工况和控制凭证。
+
+- 选定流：燃烧产生且排入室外大气的氧化亚氮
+- 流属性/单位：质量 / kg
+- 数量规则：匹配核算批组的归属排放质量 A_i / Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006
+
+###### 排入室外大气的一氧化碳（`combustion_carbon_monoxide_air`）
+
+用实际源记录计入门内已证实燃烧源的实质性一氧化碳。混合排口的覆盖物种实测质量只计一次，具有独立证据时才归属源份额。
+
+- 选定流：排入室外大气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：匹配核算批组的归属排放质量 A_i / Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：epa-ap42-natural-gas-combustion-supplement; jrc-nfm-bref-2017
 
 ###### 排入地表水的铜（`copper_water`）
 
@@ -573,6 +615,7 @@ PT Smelting 将 Gresik 阴极铜标识为 LME A 级。LME 实物合约列明认�
 | cp_supplies | copper_conversion | 外购能源、水和其他投入 | 供货、表计和用量台账 | 仪表或物料编号、来源和电压等级或燃料基准、时段、期初期末读数或库存、领用量、校准、使用对象及驱动量、缺测和停机 | 用分表数据、实际耗用和库存调整核对边界账单及收据。以实测驱动量和运行状态台账核实共用表计归属。 | 按物料记录 kWh、MJ、m3 或 kg | 每个表计时段、每次交付、领用和库存截止时点 | 匹配批组的所有适用运行状态，包括污染控制和可归属返工 | 一体化场址计量支路及外部供应点 | 分供应品种汇总直接及可核实的分摊数量，并与总表或总供货量对账。 | 仪表校准、分组表计对账、交货凭证、领用记录及不确定性估计 |
 | cp_coproducts_fates | copper_conversion | 附带产出、废物及不明去向 | 残余物、化验和交接台账 | 分件编号、来源批次、物态、实测净质量或体积及其基准、组成、合法状态、权属、接收人、日期、去向及处理 | 将称量的外运物流与验收凭证或废物联单及处理回执对应。将回用量关联至库存流转，记录异常事件。 | kg 或 m3 以及质量分数 | 每批次、每次转移和库存截止时点 | 同一归属期间，包括先前残余物处理的后续证明 | 场址回收设施、废物库存及首次有证据的去向 | 按统一元素基准对每部分仅认定一个去向，并记录尚未解决的问题。 | 化验、销售或移交及有资质的废物记录、接收凭证、事件记录和库存对账 |
 | cp_air | copper_conversion | 有组织及逸散大气直接排放 | 监测时段及异常台账 | 排口及源、污染物、浓度或质量速率、气体体积或流量、采样时长、干湿基和标准状态、氧含量基准、检出限、覆盖、运行时间、逸散及旁路状态 | 对各时段匹配浓度与有效气量或经核实的直接质量速率。分别记录启停、异常排放以及针对缺测的有依据时段加权估计。 | mg/Nm3、Nm3、kg/h 或 kg | 有效计量时段、代表性检测或事件 | 匹配运行区间，包括停机、污染控制及旁路时段 | 实际纳入的烟囱及逸散源，包括制酸与精炼环保设施 | 对各污染物按基准兼容的测量值和相互独立的源积分，排除重复的排气筒、捕集量及逸散记录。 | 适用监测方案、仪器与实验室质量保证、缺测记录及支持性估算出处 |
+| cp_device_firing | copper_conversion | 实际耗燃料设备及大气排放覆盖 | 校准供气及支路表计、流程图、设备运行和排放记录 | 冶炼、精炼或辅助设备及排口标识、实际技术和物料或供热作用、燃料气质、参比状态和热值、燃烧时段及负荷、启停、退回、旁通和吹扫、未燃去向、回收热流、污染物监测及控制覆盖 | 根据实际装置、供应和运行证据对照配对的燃烧量与外部供量。分开记录工艺尾气、内部回流、回收或外供热，以及有证据的混合排口。核对共享设施及接收方。 | 参比状态 m3、kg、MJ 及 kg 污染物 | 每个实际燃烧及出口时段或状态变化 | 同批组及可归属启停、待机和处理时段 | 现场实际有燃料设备和连接的大气出口 | 各设备及出口的净供量、实耗燃料、不燃流和未重复污染物量 | 仪表、燃料规格、运行与控制、覆盖和分摊凭证 |
 | cp_water | copper_conversion | 直接排放废水及转移处理废水 | 排放、采样及去向台账 | 进水、排口编号、受纳方、时间和实测体积、污染物及分析级分、浓度、检出限、独立转移、循环或蓄存变化 | 按排口和时段将监测浓度与最终出水实测体积匹配。场外处理移交单独与接收记录核对。 | m3、mg/L 或 kg | 计量时段、采样及每次单独移交 | 同一核算批组，包括因作业产生的径流或异常排放 | 场址水边界及实际环境受纳方或外部处理入口 | 核对覆盖后，分开汇总各直接排放污染物质量及受控转移废水量。 | 样品交接记录、排放测量、质保及校准仪表、事件或转移凭证 |
 | cp_shared_load | copper_conversion | 拆分、归属及联合负荷 | 作业及评估台账 | 直接及共用仪表、作业、使用对象和工况、驱动量观测和份额、产品或服务功能、所用价值和不确定性 | 将各时段驱动量与实测平衡和有证据的共功能相匹配，按实际去向复核剩余分配。 | 原计量单位、份额或有依据的货币基准 | 各归属时段及共产品事件 | 同一核算批组，使用价值时采用相同市场期间 | 对应表组或单元作业及所分配功能 | 核对所有使用对象的份额和总量，保留未经分配的原始清单。 | 仪表及分母证据、计算复核和敏感性证据 |
 
@@ -583,9 +626,10 @@ PT Smelting 将 Gresik 阴极铜标识为 LME A 级。LME 实物合约列明认�
 | c_first_acceptance | copper_toll_service; accepted_cathode_return | 按第 4 节汇总不重复的首次验收净质量，得 Q，单位 kg。Q 必须大于零。服务参考量为 1 千克参考流，配套实物交还量为 Q / Q，且不进行分配。分别保留两项记录，实物质量仅计一次。 | cp_toll_title; cp_first_acceptance | Q、参考服务量及对应阴极铜实物转移量 | fcx-10k-2023; ptsmelting-quality; lme-copper-physical |
 | c_dry_assay | 投料、退料、库存及共产品化验 | 对各采用湿基含水率的批次，干质量为到货状态净质量乘以（1 减湿基水分质量分数）。铜、硫或其他元素的含量为与化验基准相同的实物质量乘以相应元素质量分数。计算前将化验百分数转换为分数。保留各库存状态或获准混料独立测得的水分及不确定性。 | cp_concentrate_stock; cp_coproducts_fates; cp_first_acceptance | 分列实物质量、干固体质量和元素含量 | ptsmelting-process; jrc-ilcd-lci |
 | c_balance | 批组的铜、硫平衡 | 分别对铜、硫元素质量核对外部投入加期初库存与验收阴极铜、未用退料、出厂共产品、受控废物、已观测排放及期末库存之和。按有证据的组成及相应因子，将实测化合物浓度或化验结果换算为相应元素。抵销内部流转，排除服务量。保留不明差异和测量不确定性，不将不明差异归入大气或水体。 | cp_concentrate_stock; cp_first_acceptance; cp_coproducts_fates; cp_supplies; cp_air; cp_water | 各元素的核算差额及相对于声明的测量和库存不确定性的核对结果 | jrc-nfm-bref-2017; eu-nfm-bat-2016; jrc-ilcd-lci |
-| c_outlet_mass | 大气和水体直接排放 | 对已观测时段汇总匹配的浓度与累计体积的乘积。以 mg/Nm3 乘以 Nm3 后除以 10^6 得 kg，以 mg/L 乘以 m3 后除以 10^3 得 kg。流量和浓度采用同一条件和兼容的氧含量基准，或对直接质量速率按实测时长积分。估算和未测量部分分别保留。 | cp_air; cp_water | 分排放源、介质及覆盖时段的污染物质量 | jrc-nfm-bref-2017; eu-nfm-bat-2016 |
+| c_fuel_burn | 实际门内冶炼、精炼或配套装置 | 按装置及有效点火时段核对净供量和实际耗燃量。仅在有证据的活动燃烧时段并核清表后旁通、吹扫、退回、泄漏及存量或其他非燃路径后，将设备燃料读数用于实际燃烧量。将未燃损失按其实际终端去向核算。使用匹配终端排放实测，或以真实燃烧量乘与燃料、装置、运行及控制状态兼容的物种因子。确认参比状态、热值及因子基准。仅以实际配对的燃料或工艺碳与去向证据核算已释放的化石二氧化碳。硫化物放热、工艺硫和金属烟尘按工艺流追溯，回收热按实际来源追溯。外供燃料与外购热上游各计一次。 | cp_device_firing; cp_supplies; cp_air; cp_shared_load | 各装置实际燃烧、非燃去向和直排核对结果 | jrc-nfm-bref-2017; epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006 |
+| c_outlet_mass | 大气和水体直接排放 | 对已观测时段汇总匹配的浓度与累计体积的乘积。以 mg/Nm3 乘以 Nm3 后除以 10^6 得 kg，以 mg/L 乘以 m3 后除以 10^3 得 kg。流量和浓度采用同一条件和兼容的氧含量基准，或对直接质量速率按实测时长积分。保留估算及未测量部分的覆盖。对同一物种、出口和时段的工艺与燃烧联合实测量仅计一次，或使用有证据且互不重叠的分项。对混合碳源仅以核实的化石分量计入化石二氧化碳。单独追踪制酸分流、旁通和颗粒物或金属捕集的终端，核对其他实测或计算排放。 | cp_air; cp_water; c_fuel_burn | 分排放源、介质及覆盖时段的污染物质量 | jrc-nfm-bref-2017; eu-nfm-bat-2016 |
 | c_shared_assignment | 投入、排放与共功能 | 优先归属直接测得的数量。将各剩余共用时段的数量乘以有依据的使用对象份额后，加到直接测得的数量。对须分配至共功能的清单，将有依据的功能份额一次性作用于剩余联合负荷。保留未分配的实物交接和各去向数量用于物料对账。 | cp_supplies; cp_shared_load; cp_air; cp_water; cp_coproducts_fates | 各交换的可归属分子值 A_i 及经核对的总量 | jrc-ilcd-lci; jrc-nfm-bref-2017 |
-| c_exchange_basis | 所有清单行 | 每项可归属量 A_i 除以同一正值验收量 Q，Q 以 kg 计。可追溯期初库存负荷只结转一次，期末库存归入其后续批组。将每千克未分配的实物交接和去向记录与已分配加工负荷一并保存。 | cp_first_acceptance; cp_concentrate_stock; cp_supplies; cp_coproducts_fates; cp_air; cp_water; cp_shared_load | 每 1 千克参考流的交换量及可审计的交接、库存和去向对账 | unsd-cpc3-copper-service; fcx-10k-2023; jrc-ilcd-lci |
+| c_exchange_basis | 所有清单行 | 每项可归属量 A_i 除以同一正值验收量 Q，Q 以 kg 计。可追溯期初库存负荷只结转一次，期末库存归入其后续批组。将每千克未分配的实物交接和去向记录与已分配加工负荷一并保存。 | cp_first_acceptance; cp_concentrate_stock; cp_supplies; cp_coproducts_fates; cp_air; cp_water; cp_shared_load; cp_device_firing; c_fuel_burn | 每 1 千克参考流的交换量及可审计的交接、库存和去向对账 | unsd-cpc3-copper-service; fcx-10k-2023; jrc-ilcd-lci |
 
 ### 数据质量要求
 
@@ -632,6 +676,8 @@ PT Smelting 将 Gresik 阴极铜标识为 LME A 级。LME 实物合约列明认�
 | ptsmelting-products | literature | [PT Smelting，产品目录](https://www.ptsmelting.com/daftar-produk) | 场址产品和附带产出实例，用于识别及核查去向。 |
 | ptsmelting-quality | literature | [PT Smelting，质量保证](https://www.ptsmelting.com/quality-assurance) | Gresik 阴极铜 A 级背景及经营方质量证据。 |
 | lme-copper-physical | standard | [伦敦金属交易所，铜合约规格的实物部分](https://www.lme.com/en/metals/non-ferrous/lme-copper/contract-specifications) | 适用的 A 级铜声明所依据的阴极形态及成分标准。 |
-| jrc-nfm-bref-2017 | official_guidance | [欧盟委员会联合研究中心，有色金属工业最佳可行技术参考文件，2017 年，第 3.2 节和第 11 章](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf) | 铜行业公用工程、大气排放、废水和残余物的环境计量参考。 |
+| epa-ap42-natural-gas-combustion-supplement | official_guidance | [美国 EPA AP-42 §1.4 天然气燃烧](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf)，§§1.4.2–1.4.4 及表 1.4-1 和 1.4-2 | 仅支持与实际燃料、设备及工况匹配的条件性燃烧物种及控制证据，工艺烟气单独核实。 |
+| ipcc-stationary-fuel-2006 | official_guidance | [IPCC 2006 年指南第 2 卷第 2 章固定燃烧](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf)，第 2.3.1 节及公式 2.3 | 实际燃烧量与匹配技术的温室气体核算。 |
+| jrc-nfm-bref-2017 | official_guidance | [欧盟委员会联合研究中心，有色金属工业最佳可行技术参考文件，2017 年，第 3.1.1.1.1、3.2 节和第 11 章](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=247) | 铜行业公用工程、大气排放、废水和残余物的环境计量参考。 |
 | eu-nfm-bat-2016 | official_guidance | [欧盟委员会实施决定（EU）2016/1032，BAT 10、12、16 及铜行业章节](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32016D1032) | 大气水体监测、硫捕集与实际排放的环境参考，以建模场址许可和实测为准。 |
 | jrc-ilcd-lci | method_factor | [欧盟委员会联合研究中心，ILCD 生命周期评价一般指南，2010 年，第 6.5 节和第 7.9 节](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf) | 归因型清单、过程拆分、分配、数据质量和对账的一般原则。 |
