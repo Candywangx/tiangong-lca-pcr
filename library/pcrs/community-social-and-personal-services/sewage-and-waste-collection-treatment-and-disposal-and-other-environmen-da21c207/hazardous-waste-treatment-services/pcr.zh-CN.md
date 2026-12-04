@@ -15,6 +15,8 @@ sync_with: pcr.en-US.md
 
 美国 EPA 于 2025 年 12 月公布了对一项无迁移豁免申请的拟议决定，其中描述了 Grassy Mountain 设施既有的商业处理服务，并区分了验证与填埋阶段。EPA 于 2026 年 6 月 23 日公布最终决定，附条件批准 Clean Harbors 的豁免申请，允许其在 Grassy Mountain 设施按《资源保护与回收法》C 分章获许可的第 8 号填埋单元内临时堆放四组指定的已处理危险废物，等待核实是否符合土地处置限制。该最终决定在本规则中仅用于区分该场址的临时堆放及核验与最终填埋处置。建模工单的资格和放行依据须来自适用的场址许可及实际工单记录。Clean Harbors 2025 财年年度报告区分了商业废物服务收费及在处理完成或最终处置时确认收入的情形，未提供本规则所涉等级的单独处理发票或可归属清单。本规则不规定废物代码、作业许可、配方、运行条件或合格判据（`epa-grassy-proposal-2025`、`epa-grassy-final-2026`、`clean-harbors-fy2025`）。
 
+Grassy Mountain 提案列出四组废物可能使用的试剂。美国 EPA 对金属表面处理滤饼的实验室试验也记录了波特兰水泥等粘结剂，试验结果随废物与粘结剂而异。根据场址实际处理记录确定建模等级的稳定化处理路线及所用物料（`epa-grassy-proposal-2025`、`epa-metal-finishing-wastes-1990`）。
+
 ## 2. 产品类别识别
 
 | 字段 | 值 |
@@ -44,7 +46,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
-| 必需限定信息 | 场址与司法辖区, 运营方及付费方, 可审计的付费处理范围, 许可与废物判定引用, 单一进料等级及物理与含水状态, 批组标识和日期, 原始净重与皮重记录, 拆分与返工谱系, 适用的合格判定与首次签字放行记录, 残余物物态和实际去向, 实际占有与权属或内部阶段责任, 计量覆盖及异常记录 |
+| 必需限定信息 | 场址与司法辖区, 运营方及付费方, 可审计的付费处理范围, 许可与废物判定引用, 单一进料等级及物理与含水状态, 有记录的稳定化处理路线及物料, 批组标识和日期, 原始净重与皮重记录, 拆分与返工谱系, 适用的合格判定与首次签字放行记录, 残余物物态和实际去向, 实际占有与权属或内部阶段责任, 计量覆盖及异常记录 |
 
 ## 4. 计量与单位规则
 
@@ -64,7 +66,7 @@ sync_with: pcr.en-US.md
 | starting_condition_role | 接收进料为实体废物输入。废物产生、收集和入场运输均在处理边界之外。 |
 | product_classification_scope | 从纳入核算的接收到首次经签字的合格固体残余物放行，包括可归属的验证、异常及支持活动。 |
 | recursive_input_rule | 对拆分、内部份额、重复处理和待判记录保留父子标识。外包的同一处理活动按相符的采购服务或拆分后的承包方资源计入一次。内部移动不新增处理服务量。 |
-| upstream_dataset_requirement | 按身份、数量基准、地理和期间关联实际采购的公用资源、物料及外包服务。若上位研究包含运输及下游处置，分别记录各阶段。 |
+| upstream_dataset_requirement | 按身份、供应形态、数量基准、地域和期间关联实际采购的公用资源、物料及外包服务。计入稳定化物料直至交付的上游供应负荷，运输只计一次。若上位研究涵盖危险滤饼收集、入场运输及下游处置，分别记录各阶段。 |
 | disclosure | 声明起止界点、期间、责任与核验方、付费方、分类依据、实际占有和权属或内部阶段责任、同等级闭合批组和资源覆盖、合格判定及实际去向证据和数据缺口。 |
 
 ### 边界规则
@@ -74,6 +76,7 @@ sync_with: pcr.en-US.md
 | `verify_distinct_service` | 处理范围 | 要求有记录且可归属的付费处理交付事项，并有建模场址为所接收等级实际完成处理的证据。资格由该场址当时适用的许可、废物判定及范围记录确定。区分打包付费服务的各阶段，仅将观察到的处理活动资源归属本服务。 | unsd-cpc-30-notes, epa-grassy-proposal-2025, clean-harbors-fy2025 |
 | `first_release_cutoff` | 处理终点 | 以已识别的固体残余物首次签字合格放行、进入独立处置阶段为终点。用阶段交接或内部转移记录核实终点，并明确经授权的接收方或处置阶段。纳入至此时可归属处理的验证、重复活动、控制和待判资源。排除独立储存、收集运输、填埋放置、处置与后续管理、修复及回收。 | unsd-cpc-30-notes, epa-grassy-proposal-2025, epa-grassy-final-2026 |
 | `track_unreleased_partitions` | 异常与闭合 | 接收前拒收的进料在已接收批组之外记录。追踪已接收分量的重复活动、未决待判、未合格去向及首次合格放行。每个已接收分量均有有据可查的去向后才闭合批组，包括经另行核实的不合格处置去向。另行保留未闭合批组，闭合批组包含所有可归属尝试的资源。 | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |
+| `stabilization_material_supply` | 稳定化物料与上游供应 | 生产制得的试剂须匹配实际等级、供应形态、生产和交付过程。作为产品供应的水泥窑灰采用有来源、分配和供应活动记录的窑灰供应数据。水泥窑灰若以废物身份交接并获准作为试剂使用，单列这一废物过界，并采用已声明的废物交接界点与分配约定。适用的预处理、装卸和交付只计一次。水泥窑灰与波特兰水泥采用各自的供应数据。记录水泥窑灰采用的分配或截断。缺少供应数据时保留缺口。 | epa-cement-kiln-dust-1993, jrc-ilcd-inventory-2010 |
 | `separate_waste_transfers` | 残余物和环境去向 | 按各废物流、首个接收方或内部责任阶段、已确认的占有及实测质量状态记录实体废物过界。只有观察到且可归属的环境排放才作为基本交换。计划或预订接收方不能证实已发生的后续处置。 | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |
 
 ## 6. 过程清单结构
@@ -85,6 +88,8 @@ sync_with: pcr.en-US.md
 | stabilization_service | 稳定化处理及首次合格放行 | required | 有独立付费范围和实际完成的处理，合格接收分量与已核实的固体残余物放行相匹配 | foreground | completed_treatment_service |
 
 本过程核算实际的处理、相关控制及合格判定活动。观察到且可归属的每种采购物料、独立能源载体、附带废物和排放各用单独的已识别交换表示，配有证据和相符单位。未观察到的重要交换视为缺口。证实无交换须保留覆盖证据。公开案例不提供本范围的代表性资源耗用量、残余物收率或排放范围。
+
+每种实际使用的稳定化物料均按实际供应形态和物料身份单独建模，包括返工时的追加用量。按 `cp_reagent_lots` 核实适用性后采用以下流卡，各项分子按 `net_stabilization_material` 计算。其他有据可查的试剂各设独立的已识别交换。采购制剂按供应时的形态计量，现场配制所用物料按单独记录的过界输入核算。
 
 ### 过程：稳定化处理及首次合格放行（`stabilization_service`）
 
@@ -108,7 +113,7 @@ sync_with: pcr.en-US.md
 
 ###### 外购过程水（`treatment_process_water`）
 
-实际服务使用了所声明的过程水供应时计入实测用量。其他有记录的水源另行核算。
+计入所声明的过程水供应的实测用量，包括首次处理或返工时在场内加入的水。其他有记录的水源另行核算。采购制剂自带的水计入该制剂。
 
 - 选定流：外购过程水
 - 流属性/单位：体积 / m3
@@ -118,7 +123,77 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`method_formula`
-- 来源：jrc-ilcd-inventory-2010
+- 来源：epa-grassy-proposal-2025, jrc-ilcd-inventory-2010
+
+###### 作为产品供应的水泥窑灰（`stabilization_cement_kiln_dust`）
+
+供应和批次记录证实水泥窑灰以产品身份供应并用作稳定化物料时计入。
+
+- 选定流：水泥窑灰
+- 流属性/单位：质量 / kg
+- 数量规则：可归属供应态水泥窑灰净质量 kg 除以 Q
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每 1 kg 参考流
+- 基准类型：`reference_flow`
+- 证据类型：`method_formula`
+- 来源：epa-grassy-proposal-2025, epa-cement-kiln-dust-1993, jrc-ilcd-inventory-2010
+
+###### 波特兰水泥（`stabilization_portland_cement`）
+
+批次记录证实用波特兰水泥作为粘结剂时计入，并匹配有记录的供方和水泥等级。
+
+- 选定流：波特兰水泥
+- 流属性/单位：质量 / kg
+- 数量规则：可归属供应态波特兰水泥净质量 kg 除以 Q
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每 1 kg 参考流
+- 基准类型：`reference_flow`
+- 证据类型：`method_formula`
+- 来源：epa-metal-finishing-wastes-1990, jrc-ilcd-inventory-2010
+
+###### 硫酸亚铁（`stabilization_ferrous_sulfate`）
+
+批次记录证实稳定化阶段使用硫酸亚铁时计入。记录实际水合物形态或溶液等级及有据可查的浓度。
+
+- 选定流：硫酸亚铁
+- 流属性/单位：质量 / kg
+- 数量规则：可归属供应态硫酸亚铁试剂净质量 kg 除以 Q
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每 1 kg 参考流
+- 基准类型：`reference_flow`
+- 证据类型：`method_formula`
+- 来源：epa-grassy-proposal-2025, jrc-ilcd-inventory-2010
+
+###### 多硫化钙（`stabilization_calcium_polysulfide`）
+
+批次记录证实稳定化阶段使用多硫化钙时计入。记录供应等级及有据可查的浓度。
+
+- 选定流：多硫化钙
+- 流属性/单位：质量 / kg
+- 数量规则：可归属供应态多硫化钙试剂净质量 kg 除以 Q
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每 1 kg 参考流
+- 基准类型：`reference_flow`
+- 证据类型：`method_formula`
+- 来源：epa-grassy-proposal-2025, jrc-ilcd-inventory-2010
+
+###### 次氯酸钠（`stabilization_sodium_hypochlorite`）
+
+批次记录证实稳定化阶段使用次氯酸钠时计入。记录供应等级及有据可查的浓度。
+
+- 选定流：次氯酸钠
+- 流属性/单位：质量 / kg
+- 数量规则：可归属供应态次氯酸钠试剂净质量 kg 除以 Q
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每 1 kg 参考流
+- 基准类型：`reference_flow`
+- 证据类型：`method_formula`
+- 来源：epa-grassy-proposal-2025, jrc-ilcd-inventory-2010
 
 ###### 外购残余物符合性检测（`residual_conformity_testing`）
 
@@ -149,6 +224,20 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`method_formula`
 - 来源：epa-grassy-proposal-2025, jrc-ilcd-inventory-2010
+
+###### 以废物身份接收的水泥窑灰（`stabilization_waste_cement_kiln_dust`）
+
+交接记录确认水泥窑灰为废物且获准用作稳定化物料时计入。各批按过界时有据可查的身份建模，与原始接收滤饼分开，并按 `cp_reagent_lots` 追溯。
+
+- 选定流：废水泥窑灰
+- 流属性/单位：质量 / kg
+- 数量规则：可归属接收态废水泥窑灰净质量 kg 除以 Q
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每 1 kg 参考流
+- 基准类型：`reference_flow`
+- 证据类型：`method_formula`
+- 来源：epa-grassy-proposal-2025, epa-cement-kiln-dust-1993, jrc-ilcd-inventory-2010
 
 #### 输出
 
@@ -222,6 +311,7 @@ sync_with: pcr.en-US.md
 | cp_mass_lineage | stabilization_service | 净接收量及匹配物料分量 | 批次、称量、库存及拆分台账 | 接收标识和时间, 物态与含水状态, 毛重及皮重或净重, 秤标识, 对应质量单位, 父子标识, 分量依据, 移动及期初期末在制量 | 按批次对应称重票据和库存事件，核对车辆或容器配置及皮重。发生拆分或合并时保留可追溯的原始份额。合并后出现不同结果时，仅将原始进料计入有证据的分量，未匹配的份额保留为未决。 | kg | 每个入场批次及每次物料移动 | 从接收到批组闭合 | 合格等级及处理边界 | 每个已接收批次只划分一次原始净重，闭合前保留全部状态。 | 秤的核验、配对记录、独立的质量依据和互不重叠的分量 |
 | cp_release_fate | stabilization_service | 合格判定与废物交接 | 已签署完工、放行和废物单据 | 进料和残余物批次对应, 合格记录及结果, 适用判据引用, 日期和核验人, 首次放行标识, 残余物净重及含水状态, 重复和失败事件标识, 接收方和占有 | 将实际处理活动对应至场址合格证据及签字放行或独立的不合格去向。核实首次接收方取得占有或内部责任转移。 | kg 与记录 | 每次处理尝试、判定和交接 | 从首次可归属活动至批组闭合 | 处理终点和首次独立核算的去向 | 每个合格进料分量只计一次合格放行，独立核对不合格及未闭合路径。 | 匹配的合格判定、重量、放行签名、废物记录及经核实的接收方 |
 | cp_resources | stabilization_service | 可归属的资源及实验室工作 | 表计、库存、发票和活动记录 | 资源身份, 供方, 原单位, 时间, 表计或库存标识, 期初期末数量, 已交付检测工单, 阶段及动因范围, 实测资源池与不确定性 | 读取同一期间表计数量，以及有证据的库存领用或已交付服务记录。按完整资源池和观察到的活动动因核对共用量。 | 各资源原记录单位 | 每个匹配期间及每项领用或检测 | 含所有批组处理尝试和合格判定事件 | 处理阶段及有关共用服务 | 归一化前将各交换归属至闭合批组。保留观察到的独立阶段份额及未解决份额。 | 表计范围、库存一致性、归属证据及完整资源池总量 |
+| cp_reagent_lots | stabilization_service | 稳定化物料身份及用量 | 供应规格、接收及库存台账、批次领退料记录 | 物料和供方或来源, 等级和形态, 适用的浓度或含水量, 供应身份, 物料批号, 日期, 期初库存, 收货与调拨, 领料与未用退料, 期末库存, 实测投加量与损耗, 原始进料及处理批次标识, 处理尝试及残余物标识, 单位与换算依据 | 按物料批次核对批次投加记录、领料及未用退料。将首次和重复处理分别关联原始进料分量及残余物或去向记录。按匹配期间核对库存，保留结转和差额。 | 供应态 kg，保留原记录单位 | 每次接收、领料、退料、投加或损耗及每次库存结算 | 所有可归属首次和重复处理至批组闭合 | 处理边界及其对应库存池 | 按物料、等级和状态核对，再一次性归属至闭合批组。另行记录其他阶段用量、对外退回、损耗和未决份额。 | 供应规格或废物交接记录、称重或投加计量记录、签字批次日志、库存核对及相匹配的谱系 |
 | cp_environment_fates | stabilization_service | 其他废物和基本排放 | 排放监测及残余物转移记录 | 流或物质身份, 数量及单位, 介质或接收方, 事件及日期, 来源活动, 观察或估算依据, 覆盖及不确定性 | 对照场址直接排放观察记录和转移废物实际接收记录，核实服务归属与接收路径。 | kg 或相容的原记录单位 | 每个监测期间或废物过界事件 | 与归属的处理活动同期 | 处理阶段排放及首次有记录的废物去向 | 仅对同一原子交换及同一参与范围内可比记录求和。区分缺口与观察后确认的不存在。 | 监测覆盖、相容的身份及单位、有记录的去向和不确定性 |
 
 ### 计算规则
@@ -230,8 +320,9 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `net_original_intake` | 接收进料 | 用经核实的秤净重或配对毛重减去皮重得出各原始进料净质量。单独称量的包装仍计入时才扣除。按原始接收含水基准换算为 kg。 | cp_mass_lineage, 经核实的净重或毛重与皮重记录 | 按各接收标识得到的原始净接收量，单位 kg | jrc-ilcd-inventory-2010 |
 | `qualified_feed_q` | 已完成处理服务 | Q 为闭合批组中互不重叠且关联唯一首次签字合格放行的已接收分量的原始净重千克数之和。核对各其余分量至有证据的最终核算状态。Q 必须为正。 | net_original_intake, cp_mass_lineage, cp_release_fate | 按原始进料净接收基准计算的 Q，单位 kg | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |
-| `inventory_per_kg` | 处理清单 | 各项独立归属的批组交换总量除以 Q，得到每 1 kg 参考流的交换量。各分子保留原记录的交换基准。参考产品量为 1 千克。 | qualified_feed_q, cp_resources, cp_release_fate, cp_environment_fates, 可归属的进料和各交换总量 | 每 1 kg 参考流的交换量，并保留原分子单位 | jrc-ilcd-inventory-2010 |
-| `material_closure` | 实物质量和去向台账 | 在有证据支持的可比基准上，核对物料流入加期初库存与有记录的废物及直接流出加期末库存。单列实测状态改变、存留物料及核对差额，按有记录的计量与覆盖不确定性复核。无法解释的差额保留为缺口。 | cp_mass_lineage, cp_resources, cp_release_fate, cp_environment_fates | 经核对的实物台账，明确未解决量和覆盖范围 | jrc-ilcd-inventory-2010 |
+| `net_stabilization_material` | 各项稳定化物料 | 汇总该批组首次及重复处理的领用量，减去实测未用退库量。按实际投加和有据可查的可归属损耗核对净领用量。对匹配库存池，将期初库存、收货、调入与期末库存、净领用、调出、退回供方及另行记录的库存损耗核对。返工追加试剂只计一次，内部循环保留原始进料谱系。采用记录的供应态 kg，或以有据可查且符合实际物料形态的密度将记录体积换算为质量。无法解释的用量或库存差额保留为缺口。 | cp_reagent_lots, cp_mass_lineage | 按物料、供应身份及形态归属的 kg | jrc-ilcd-inventory-2010 |
+| `inventory_per_kg` | 处理清单 | 各项独立归属的批组交换总量除以 Q，得到每 1 kg 参考流的交换量。各分子保留原记录的交换基准。参考产品量为 1 千克。 | qualified_feed_q, net_stabilization_material, cp_resources, cp_release_fate, cp_environment_fates, 可归属的进料和各交换总量 | 每 1 kg 参考流的交换量，并保留原分子单位 | jrc-ilcd-inventory-2010 |
+| `material_closure` | 实物质量和去向台账 | 在可比基准上，将原始接收进料、稳定化物料净用量、单独加入的水、其他物料输入和期初在制量与有记录的废物、直接物料流出及期末在制量核对。以有据可查的密度将水量由体积换算为进入质量台账的量。单列实测状态改变、存留物料及核对差额，按计量与覆盖不确定性复核。无法解释的差额保留为缺口。 | cp_mass_lineage, net_stabilization_material, cp_resources, cp_release_fate, cp_environment_fates | 经核对的实物台账，明确未解决量和覆盖范围 | jrc-ilcd-inventory-2010 |
 
 ### 数据质量要求
 
@@ -248,6 +339,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | `reject_wrong_service_boundary` | 适用性 | 无法证实付费处理阶段、声明的合格等级、适用场址许可或处理实际完成，或建模终点包括处置或其他排除服务时，适用性校验不通过。 | unsd-cpc-30-notes, epa-grassy-proposal-2025, clean-harbors-fy2025 |
 | `check_reference_and_closure` | 参考与批组 | 要求唯一的进料分量、可比单位与原始质量状态、合格放行匹配、有据的去向闭合及正值 Q。重复尝试、拒收物料、未闭合库存和残余物重量不增加 Q。 | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |
+| `check_reagent_accounting` | 稳定化物料 | 要求各处理批次均有实际用料的证据，并核对与原始进料及残余物记录相连的投加、未用退料、损耗、库存和重复处理用量。核对各输入的供应形态、供应身份和上游数据，每次过界只计一次。缺少物料或供应证据时，覆盖结论未定。Q 仍按与首次合格放行匹配的原始净接收进料质量计算。 | epa-grassy-proposal-2025, epa-cement-kiln-dust-1993, jrc-ilcd-inventory-2010 |
 | `check_coverage_and_fates` | 交换覆盖与证据 | 核对分子和分母对应批组、仅归属处理的范围及资源池守恒。每项重大废物转移必须有去向记录，每项基本排放必须有明确介质和质量依据。身份、归属、质量平衡或去向存在重大未解决缺口时，校验结论未定。 | jrc-ilcd-inventory-2010 |
 
 ## 10. 发布数据集画像
@@ -259,7 +351,7 @@ sync_with: pcr.en-US.md
 | allowed_use | 等级和辖区相符、付费处理有据、服务终点相容，并具备完整谱系和资源核算 |
 | excluded_use | 通用危险废物处理代理、其他废物流或过程、技术选择、废物认定、授权或处置凭证、完整废物管理链的替代表示 |
 | required_metadata | 场址、研究期间、付费范围、等级与物态、接收基准、主管权限、Q 和分量闭合、合格判定与事件标识、实际占有或内部核算与下游去向范围 |
-| required_quality_disclosure | 原始和残余物质量基准，原始及分摊数量，返工和异常，覆盖和不确定性，重要排放与转移，不可外推的数量、身份与证据缺口 |
+| required_quality_disclosure | 原始进料和残余物质量基准，实际用料及经核对的数量和供应边界，原始及分摊数量，返工和异常，覆盖和不确定性，重要排放与转移，不可外推的数量、身份与证据缺口 |
 | update_trigger | 等级、物态或制度、范围或终点、合格判定记录、计量方式，或资源归属与去向证据发生重大变化 |
 
 ## 11. 数据源
@@ -267,7 +359,9 @@ sync_with: pcr.en-US.md
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc-30-notes | official_guidance | [联合国统计司《CPC 3.0 解释性说明》，第 513–516 页](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=515) | 第 515 页规定危险废物处理概念、可能产生的残余物以及独立的处置子类。相邻条目区分收集、预备、储存和其他废物服务。 |
-| epa-grassy-proposal-2025 | official_guidance | [美国 EPA 关于 Grassy Mountain 的已公布提案，90 FR 61356，第 61358–61359 页](https://www.govinfo.gov/content/pkg/FR-2025-12-31/pdf/2025-24134.pdf#page=3) | 说明既有处理、验证、重复处理与独立填埋处置。该通知的内容为一项申请的拟议决定。 |
+| epa-grassy-proposal-2025 | official_guidance | [美国 EPA 关于 Grassy Mountain 的已公布提案，90 FR 61356，第 61358–61359 页](https://www.govinfo.gov/content/pkg/FR-2025-12-31/pdf/2025-24134.pdf#page=3) | 第 IV.A.3 节说明四组废物可能使用的处理试剂，第 IV.A.5 节说明验证、重复处理与独立填埋处置。建模等级的实际用料须由场址记录证明。 |
+| epa-metal-finishing-wastes-1990 | literature | [美国 EPA《金属表面处理废物的表征与处理》，EPA/600/2-90/055，1990 年 11 月](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100RQQ6.TXT) | 第 6 节稳定化／固化试验，第 74–79 页和表 29–35，记录金属表面处理废物采用不同粘结剂的实验室试验，包括对 Amerock 滤饼采用波特兰水泥的试验。试验结果仅为相应等级的案例证据。 |
+| epa-cement-kiln-dust-1993 | official_guidance | [美国 EPA《提交国会的水泥窑灰报告》，1993 年 12 月，第 3 章第 3.0 节](https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/chap-3.pdf#page=2) | 说明收集的水泥窑灰是水泥生产残余物，区分销售或转交利用与厂内管理和处置。用于区分水泥窑灰与生产制得的波特兰水泥的供应。 |
 | epa-grassy-final-2026 | official_guidance | [美国 EPA 对 Grassy Mountain 无迁移豁免申请的最终决定，2026 年 6 月 23 日，91 FR 37319](https://www.govinfo.gov/content/pkg/FR-2026-06-23/pdf/2026-12544.pdf) | 记录附条件豁免的范围：已处理危险废物在最终填埋处置前，可在已获许可的第 8 号填埋单元临时堆放，等待核实是否符合土地处置限制。建模工单须有对应的许可、放行及清单证据。 |
 | clean-harbors-fy2025 | literature | [Clean Harbors 公司 2025 财年 10-K 年度报告，附注 3 技术服务](https://www.sec.gov/Archives/edgar/data/822818/000082281826000009/clh-20251231.htm) | 公开历史披露表明商业废物服务收费及所用采购订单或协议，并区分在完成、处置或转交第三方时确认收入。建模工单自身须证明付费处理归属。 |
 | jrc-ilcd-inventory-2010 | handbook | [欧盟委员会联合研究中心《ILCD 手册：生命周期评价通用指南详解》，2010 年](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157) | 生命周期清单的边界、采集、质量和物理归属原则。 |

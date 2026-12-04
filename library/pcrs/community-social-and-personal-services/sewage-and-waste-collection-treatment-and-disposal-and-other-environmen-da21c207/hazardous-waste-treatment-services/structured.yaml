@@ -37,6 +37,12 @@ system_boundary:
       source_ids:
         - epa-grassy-proposal-2025
         - jrc-ilcd-inventory-2010
+    - rule_id: stabilization_material_supply
+      applies_to: "stabilization materials and upstream supply"
+      rule: "Match manufactured reagents to their actual grade and form, production and delivery. For cement kiln dust supplied as a product, use a kiln-dust profile with documented origin, allocation and supply activities. For kiln dust received as waste for authorized use as a reagent, record the separate waste crossing and use the declared waste handoff and allocation convention. Include applicable preparation, handling and delivery once. Keep kiln dust and Portland cement supply distinct. Document any allocation or cutoff for kiln dust. A missing supply profile is a gap."
+      source_ids:
+        - epa-cement-kiln-dust-1993
+        - jrc-ilcd-inventory-2010
     - rule_id: separate_waste_transfers
       applies_to: "residual and environmental fate"
       rule: "Record physical waste crossings separately by stream, first receiver or accountable internal stage, accepted custody and measured mass state. Record only observed attributable environmental releases as elementary exchanges. A planned or booked outlet does not establish completed onward handling."
@@ -48,7 +54,7 @@ boundary_abstraction:
   starting_condition_role: "Accepted feed is a physical waste input. Generation of the waste, collection and inbound haul are outside the treatment gate."
   product_classification_scope: "Treatment from accountable acceptance through the measured and signed first conformity release of solid residual, including attributable verification, exceptions and support."
   recursive_input_rule: "Maintain parent and child IDs through splits, internal shares, repeats and holds. Include contracted parts of the same treatment once using the matching purchased service or disaggregated contractor resources. Internal movements do not create new treatment service quantities."
-  upstream_dataset_requirement: "Link actual purchased utilities, materials and contracted services to compatible supply profiles by identity, quantity basis, geography and period. Record transport and downstream disposal as separate stages if the wider study includes them."
+  upstream_dataset_requirement: "Link actual purchased utilities, materials and contracted services to compatible supply profiles by identity, form, quantity basis, geography and period. Include upstream stabilization-material supply through delivery, counting transport once. Record collection and inbound transport of the hazardous filter cake and downstream disposal as separate stages if the wider study includes them."
   disclosure: "Declare gates, date range, authorities, payer, classification basis, custody and title or internal accountabilities, same-grade cohort and resource coverage, conformity decision and actual fate evidence, and open data gaps."
 reference_flow_definition:
   reference_amount: "1"
@@ -66,6 +72,7 @@ reference_flow_definition:
     - "auditable paid treatment scope"
     - "authorization and waste determination references"
     - "one feed grade and physical and moisture state"
+    - "documented stabilization route and materials"
     - "cohort IDs and dates"
     - "original net scale and tare records"
     - "split and rework lineage"
@@ -132,7 +139,7 @@ process_inventory:
           name: "Purchased process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Include measured use of the declared process water supply when the actual service used it. Separate other water supplies where recorded."
+          description: "Include measured use of the declared process water supply, including water added on site during initial treatment or rework. Separate other water supplies where recorded. Water already included in a purchased reagent formulation is accounted for in that formulation."
           amount:
             expression: "Attributable measured m3 divided by Q"
             value_mode: "calculated_value"
@@ -143,6 +150,103 @@ process_inventory:
             evidence:
               kind: "method_formula"
               source_ids:
+                - epa-grassy-proposal-2025
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: stabilization_cement_kiln_dust
+          role: "Cement kiln dust supplied as a product"
+          name: "Cement kiln dust"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when supplier and batch records show cement kiln dust supplied as a product and used as a stabilizing material."
+          amount:
+            expression: "Attributable net as-supplied cement kiln dust kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-grassy-proposal-2025
+                - epa-cement-kiln-dust-1993
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: stabilization_portland_cement
+          role: "Portland cement"
+          name: "Portland cement"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when batch records show Portland cement used as a binder. Match the documented supplier and cement grade."
+          amount:
+            expression: "Attributable net as-supplied Portland cement kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-metal-finishing-wastes-1990
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: stabilization_ferrous_sulfate
+          role: "Ferrous sulfate"
+          name: "Ferrous sulfate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when batch records show ferrous sulfate used within the stabilization stage. Record the actual hydrate or solution grade and any documented concentration."
+          amount:
+            expression: "Attributable net as-supplied ferrous sulfate reagent kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-grassy-proposal-2025
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: stabilization_calcium_polysulfide
+          role: "Calcium polysulfide"
+          name: "Calcium polysulfide"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when batch records show calcium polysulfide used within the stabilization stage. Record the supplied grade and any documented concentration."
+          amount:
+            expression: "Attributable net as-supplied calcium polysulfide reagent kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-grassy-proposal-2025
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: stabilization_sodium_hypochlorite
+          role: "Sodium hypochlorite"
+          name: "Sodium hypochlorite"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when batch records show sodium hypochlorite used within the stabilization stage. Record the supplied grade and any documented concentration."
+          amount:
+            expression: "Attributable net as-supplied sodium hypochlorite reagent kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-grassy-proposal-2025
                 - jrc-ilcd-inventory-2010
             ranges: []
         - row_id: residual_conformity_testing
@@ -182,6 +286,26 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - epa-grassy-proposal-2025
+                - jrc-ilcd-inventory-2010
+            ranges: []
+        - row_id: stabilization_waste_cement_kiln_dust
+          role: "Cement kiln dust received as waste"
+          name: "Waste cement kiln dust"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for kiln dust documented as waste at handoff and authorized for use as a stabilizing material. Each lot follows its documented status at crossing. Keep this material separate from the original accepted filter cake and trace it through cp_reagent_lots."
+          amount:
+            expression: "Attributable net as-received waste cement kiln dust kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-grassy-proposal-2025
+                - epa-cement-kiln-dust-1993
                 - jrc-ilcd-inventory-2010
             ranges: []
       elementary:
@@ -317,6 +441,18 @@ dataset_production:
       site_scope: "Treatment stage and relevant shared services"
       aggregation_rule: "Attribute each quantity to the closed cohort before normalization. Retain observed separate-stage and unresolved shares."
       quality_evidence: "Meter scope, stock consistency, attribution evidence and complete pool totals"
+    - protocol_id: cp_reagent_lots
+      process_id: "stabilization_service"
+      flow_role: "Stabilization material identity and use"
+      record_type: "Supplier specifications, receiving and stock ledgers, batch issue and return records"
+      raw_fields: "Material and supplier or source, grade and form, concentration or moisture where relevant, supply status, reagent lot, date, opening stock, receipts and transfers, issues and unused returns, closing stock, measured additions and losses, original feed and treatment batch IDs, attempt and residual IDs, units and conversion evidence"
+      collection_method: "Match batch addition records to issues and unused returns for each material lot. Link each initial or repeat treatment to original feed partitions and the residual or disposition record. Reconcile stock over each matching interval and retain carryover and discrepancies."
+      unit: "kg as supplied, with recorded source units"
+      frequency: "Each receipt, issue, return, addition or loss and stock closing"
+      temporal_coverage: "All attributed first and repeat treatments through cohort closure"
+      site_scope: "Treatment boundary and stock pool serving it"
+      aggregation_rule: "Reconcile by material, grade and state, then attribute to the closed cohort once. Record other-stage use, external returns, losses and unresolved shares separately."
+      quality_evidence: "Supplier specification or waste handoff, scales or dosing records, signed batch logs, stock checks and matched lineage"
     - protocol_id: cp_environment_fates
       process_id: "stabilization_service"
       flow_role: "Other wastes and elementary releases"
@@ -350,11 +486,21 @@ dataset_production:
       source_ids:
         - epa-grassy-proposal-2025
         - jrc-ilcd-inventory-2010
+    - id: net_stabilization_material
+      applies_to: "Each stabilization material"
+      rule: "Sum material issued to the cohort for initial and repeat treatment and subtract measured unused returns to stock. Reconcile net issues with actual additions and documented attributable losses. For the matched stock pool reconcile opening stock, receipts and incoming transfers with closing stock, net issues, outbound transfers, supplier returns and separately recorded stock losses. Count additional reagent in rework once and preserve original feed lineage through internal recirculation. Use recorded as-supplied kg or convert recorded volume with a documented density for the actual material form. Unexplained use or stock differences remain gaps."
+      inputs:
+        - cp_reagent_lots
+        - cp_mass_lineage
+      output: "Attributed kg per material, supply status and form"
+      source_ids:
+        - jrc-ilcd-inventory-2010
     - id: inventory_per_kg
       applies_to: "Treatment inventory"
       rule: "Divide each independently attributed cohort exchange total by Q to express the exchange per 1 kg reference flow. Keep each numerator on its recorded exchange basis. The reference product quantity is 1 kg."
       inputs:
         - qualified_feed_q
+        - net_stabilization_material
         - cp_resources
         - cp_release_fate
         - cp_environment_fates
@@ -364,9 +510,10 @@ dataset_production:
         - jrc-ilcd-inventory-2010
     - id: material_closure
       applies_to: "Physical mass and fate ledger"
-      rule: "Compare recorded material entering plus opening stock with recorded waste and direct material exits plus closing stock on supported comparable bases. Record separately each observed change of state, retained material and reconciliation difference. Review differences against documented instruments and coverage uncertainty. Keep an unexplained difference as a gap."
+      rule: "On comparable bases, reconcile original intake, net stabilization materials, separately added water, other material inputs and opening work in progress with recorded waste and direct material exits and closing work in progress. Use a documented density where water volume enters the mass ledger. Record separately each observed change of state, retained material and reconciliation difference. Review differences against instrument and coverage uncertainty. Keep unexplained differences as gaps."
       inputs:
         - cp_mass_lineage
+        - net_stabilization_material
         - cp_resources
         - cp_release_fate
         - cp_environment_fates
@@ -404,6 +551,13 @@ validation_rules:
     source_ids:
       - epa-grassy-proposal-2025
       - jrc-ilcd-inventory-2010
+  - rule_id: check_reagent_accounting
+    applies_to: "Stabilization materials"
+    rule: "Require evidence of the materials used in each treatment batch and reconcile additions, unused returns, losses, stock and repeat-treatment quantities linked to the original feed and residual records. Check each input's form, supply status and upstream profile, and count each crossing once. Missing material or supply evidence leaves coverage inconclusive. Q stays on original net accepted feed mass matched to first passing release."
+    source_ids:
+      - epa-grassy-proposal-2025
+      - epa-cement-kiln-dust-1993
+      - jrc-ilcd-inventory-2010
   - rule_id: check_coverage_and_fates
     applies_to: "Exchange coverage and evidence"
     rule: "Check numerator and denominator cohort, treatment-only attribution and resource pool conservation. Require each material waste transfer to have a recorded fate and each elementary release to have an identified compartment and supporting mass. Material unresolved identity, attribution, mass balance or fate gaps leave validation inconclusive."
@@ -415,7 +569,7 @@ published_dataset_profile:
   allowed_use: "Matched declared grade, jurisdiction, documented paid treatment and compatible service endpoint with complete lineage and resource accounting"
   excluded_use: "General hazardous treatment proxy, other waste streams or processes, technology selection, determination of waste classification, authorization or proof of disposal, and representation of an entire management chain"
   required_metadata: "Site, study dates, paid scope, grade and physical state, intake basis, authority, Q and partition closure, conformity and event IDs, custody or internal accounting and downstream fate scope"
-  required_quality_disclosure: "Original and residual mass bases, raw and allocated amounts, rework and exceptions, coverage, uncertainty, significant emissions and transfers, nontransferable quantities and outstanding identities or evidence"
+  required_quality_disclosure: "Original and residual mass bases, materials used with reconciled amounts and supply boundaries, raw and allocated amounts, rework and exceptions, coverage, uncertainty, significant emissions and transfers, nontransferable quantities and outstanding identities or evidence"
   update_trigger: "Change in grade, physical state or regime, scope or endpoint, qualification records, metering, or a material change in resource attribution or fate evidence"
 data_sources:
   - id: "unsd-cpc-30-notes"
@@ -425,7 +579,15 @@ data_sources:
   - id: "epa-grassy-proposal-2025"
     type: "official_guidance"
     reference: "[US EPA, published proposal for Grassy Mountain, 90 FR 61356, pp. 61358–61359](https://www.govinfo.gov/content/pkg/FR-2025-12-31/pdf/2025-24134.pdf#page=3)"
-    used_for: "Describes existing treatment, verification, repeats and separate landfill disposition. The notice proposed a decision on a petition."
+    used_for: "Section IV.A.3 describes candidate treatment reagents across four waste groups. Section IV.A.5 describes verification, repeat treatment and separate landfill disposition. Actual material use for the modeled grade requires site records."
+  - id: "epa-metal-finishing-wastes-1990"
+    type: "literature"
+    reference: "[US EPA, Characterization and Treatment of Wastes from Metal-Finishing Operations, EPA/600/2-90/055, November 1990](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100RQQ6.TXT)"
+    used_for: "Section 6, stabilization/solidification testing, pp. 74–79 and Tables 29–35, reports bench tests of alternative binders for metal-finishing waste, including Portland cement in tests on Amerock filter cake. Results are grade-specific case evidence."
+  - id: "epa-cement-kiln-dust-1993"
+    type: "official_guidance"
+    reference: "[US EPA, Report to Congress on Cement Kiln Dust, December 1993, Chapter 3, §3.0](https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/chap-3.pdf#page=2)"
+    used_for: "Identifies collected kiln dust as a cement production residue and distinguishes sale or transfer for use from on-site management and disposal. Supports distinguishing kiln-dust supply from manufactured Portland cement."
   - id: "epa-grassy-final-2026"
     type: "official_guidance"
     reference: "[US EPA, final no-migration variance for Grassy Mountain, June 23, 2026, 91 FR 37319](https://www.govinfo.gov/content/pkg/FR-2026-06-23/pdf/2026-12544.pdf)"
@@ -440,21 +602,21 @@ data_sources:
     used_for: "LCI boundary, collection, quality and physical attribution principles."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5a6decd66865087a47b9cf954be1ef6b0638f486fceaeb062825f84517712880"
+  source_sha256: "sha256:d8014e44a791228b63f711c724e60b670aa9d550e1332d4ddd6ab5fd811bb10b"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7636"
+    - unit_id: "normative_8090"
       family: "system_boundary"
       span:
         start:
-          offset: 7636
-          line: 57
+          offset: 8090
+          line: 59
           column: 1
         end:
-          offset: 11178
-          line: 79
+          offset: 12486
+          line: 82
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One identified already-classified feed grade in the declared as-accepted physical and moisture state, weighed and accepted into an accountable treatment stage. |\n| starting_condition_role | Accepted feed is a physical waste input. Generation of the waste, collection and inbound haul are outside the treatment gate. |\n| product_classification_scope | Treatment from accountable acceptance through the measured and signed first conformity release of solid residual, including attributable verification, exceptions and support. |\n| recursive_input_rule | Maintain parent and child IDs through splits, internal shares, repeats and holds. Include contracted parts of the same treatment once using the matching purchased service or disaggregated contractor resources. Internal movements do not create new treatment service quantities. |\n| upstream_dataset_requirement | Link actual purchased utilities, materials and contracted services to compatible supply profiles by identity, quantity basis, geography and period. Record transport and downstream disposal as separate stages if the wider study includes them. |\n| disclosure | Declare gates, date range, authorities, payer, classification basis, custody and title or internal accountabilities, same-grade cohort and resource coverage, conformity decision and actual fate evidence, and open data gaps. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_distinct_service` | treatment scope | Require a documented paid and attributable treatment deliverable and actual completed treatment for the accepted grade at the modeled site. Eligibility comes from that site's historical applicable authority, waste determination and scope records. Separate bundled paid stages and confine resource attribution to observed treatment activity. | unsd-cpc-30-notes, epa-grassy-proposal-2025, clean-harbors-fy2025 |\n| `first_release_cutoff` | treatment endpoint | Count the first signed conformity release of an identified solid residual to a separate disposal stage. Use stage handoff or internal transfer records to verify the endpoint and identify the authorized receiving party or disposal stage. Include only treatment-attributable verification, repeats, controls and hold resources through this point. Exclude stand-alone storage, collection and transport, land placement, disposal and aftercare, remediation and recovery. | unsd-cpc-30-notes, epa-grassy-proposal-2025, epa-grassy-final-2026 |\n| `track_unreleased_partitions` | exceptions and closure | Track intake refusals outside the accepted cohort. Follow accepted partitions through repeats, unresolved holds, nonqualifying outlets and first passing release. Close the cohort only after every accepted partition has a supported fate, including a separate verified nonqualifying disposition where applicable. Keep open cohorts separate and preserve resources for all attributable attempts in each closed cohort. | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |\n| `separate_waste_transfers` | residual and environmental fate | Record physical waste crossings separately by stream, first receiver or accountable internal stage, accepted custody and measured mass state. Record only observed attributable environmental releases as elementary exchanges. A planned or booked outlet does not establish completed onward handling. | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One identified already-classified feed grade in the declared as-accepted physical and moisture state, weighed and accepted into an accountable treatment stage. |\n| starting_condition_role | Accepted feed is a physical waste input. Generation of the waste, collection and inbound haul are outside the treatment gate. |\n| product_classification_scope | Treatment from accountable acceptance through the measured and signed first conformity release of solid residual, including attributable verification, exceptions and support. |\n| recursive_input_rule | Maintain parent and child IDs through splits, internal shares, repeats and holds. Include contracted parts of the same treatment once using the matching purchased service or disaggregated contractor resources. Internal movements do not create new treatment service quantities. |\n| upstream_dataset_requirement | Link actual purchased utilities, materials and contracted services to compatible supply profiles by identity, form, quantity basis, geography and period. Include upstream stabilization-material supply through delivery, counting transport once. Record collection and inbound transport of the hazardous filter cake and downstream disposal as separate stages if the wider study includes them. |\n| disclosure | Declare gates, date range, authorities, payer, classification basis, custody and title or internal accountabilities, same-grade cohort and resource coverage, conformity decision and actual fate evidence, and open data gaps. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_distinct_service` | treatment scope | Require a documented paid and attributable treatment deliverable and actual completed treatment for the accepted grade at the modeled site. Eligibility comes from that site's historical applicable authority, waste determination and scope records. Separate bundled paid stages and confine resource attribution to observed treatment activity. | unsd-cpc-30-notes, epa-grassy-proposal-2025, clean-harbors-fy2025 |\n| `first_release_cutoff` | treatment endpoint | Count the first signed conformity release of an identified solid residual to a separate disposal stage. Use stage handoff or internal transfer records to verify the endpoint and identify the authorized receiving party or disposal stage. Include only treatment-attributable verification, repeats, controls and hold resources through this point. Exclude stand-alone storage, collection and transport, land placement, disposal and aftercare, remediation and recovery. | unsd-cpc-30-notes, epa-grassy-proposal-2025, epa-grassy-final-2026 |\n| `track_unreleased_partitions` | exceptions and closure | Track intake refusals outside the accepted cohort. Follow accepted partitions through repeats, unresolved holds, nonqualifying outlets and first passing release. Close the cohort only after every accepted partition has a supported fate, including a separate verified nonqualifying disposition where applicable. Keep open cohorts separate and preserve resources for all attributable attempts in each closed cohort. | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |\n| `stabilization_material_supply` | stabilization materials and upstream supply | Match manufactured reagents to their actual grade and form, production and delivery. For cement kiln dust supplied as a product, use a kiln-dust profile with documented origin, allocation and supply activities. For kiln dust received as waste for authorized use as a reagent, record the separate waste crossing and use the declared waste handoff and allocation convention. Include applicable preparation, handling and delivery once. Keep kiln dust and Portland cement supply distinct. Document any allocation or cutoff for kiln dust. A missing supply profile is a gap. | epa-cement-kiln-dust-1993, jrc-ilcd-inventory-2010 |\n| `separate_waste_transfers` | residual and environmental fate | Record physical waste crossings separately by stream, first receiver or accountable internal stage, accepted custody and measured mass state. Record only observed attributable environmental releases as elementary exchanges. A planned or booked outlet does not establish completed onward handling. | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -471,12 +633,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7636
-              line: 57
+              offset: 8090
+              line: 59
               column: 1
             end:
-              offset: 7657
-              line: 57
+              offset: 8111
+              line: 59
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -491,16 +653,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_17150"
+    - unit_id: "normative_22864"
       family: "allocation"
       span:
         start:
-          offset: 17150
-          line: 205
+          offset: 22864
+          line: 294
           column: 1
         end:
-          offset: 18576
-          line: 213
+          offset: 24290
+          line: 302
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `attribute_before_normalizing` | shared treatment, storage or disposal resources | Identify direct treatment quantities and periods first. Use a physically causal, observed meter, equipment-use or activity driver for remaining shared use, with the same complete pool and interval for all activities. Document conservation of the total and sensitivity to any material alternative. If attribution remains unsupported, flag incomplete coverage. Fees evidence the commercial scope and do not stand in for physical activity. | clean-harbors-fy2025, jrc-ilcd-inventory-2010 |\n| `retain_failed_burdens` | incomplete attempts and service denominator | Retain in-scope burdens of all attempts for the closed cohort, including failed tests, repeats and any accepted material ultimately sent to a nonqualifying outlet. Assign service quantity only to matched originally accepted feed partitions with first passing release. | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |\n| `waste_output_no_credit` | residual and introduction of other products | Keep residuals as waste transfers. Assign no co-product share or avoided-product credit to them. A recovery-oriented service or independently saleable recovered output changes applicability and requires a different model. | unsd-cpc-30-notes, jrc-ilcd-inventory-2010 |\n\n"
       headings:
@@ -519,12 +681,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 17150
-              line: 205
+              offset: 22864
+              line: 294
               column: 1
             end:
-              offset: 17190
-              line: 205
+              offset: 22904
+              line: 294
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -539,18 +701,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26577"
+    - unit_id: "normative_34603"
       family: "validation"
       span:
         start:
-          offset: 26577
-          line: 245
+          offset: 34603
+          line: 336
           column: 1
         end:
-          offset: 27810
-          line: 253
+          offset: 36408
+          line: 345
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `reject_wrong_service_boundary` | Applicability | Fail applicability when the paid treatment stage, declared qualifying grade, applicable site authority or actual treatment completion cannot be established, or when the modeled endpoint includes disposal or another excluded service. | unsd-cpc-30-notes, epa-grassy-proposal-2025, clean-harbors-fy2025 |\n| `check_reference_and_closure` | Reference and cohort | Require unique intake partitions, comparable units and original mass state, qualified release matches and justified fate closure, and a positive Q. Repeated attempts, rejected material, open stock and residual weight do not increase Q. | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |\n| `check_coverage_and_fates` | Exchange coverage and evidence | Check numerator and denominator cohort, treatment-only attribution and resource pool conservation. Require each material waste transfer to have a recorded fate and each elementary release to have an identified compartment and supporting mass. Material unresolved identity, attribution, mass balance or fate gaps leave validation inconclusive. | jrc-ilcd-inventory-2010 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `reject_wrong_service_boundary` | Applicability | Fail applicability when the paid treatment stage, declared qualifying grade, applicable site authority or actual treatment completion cannot be established, or when the modeled endpoint includes disposal or another excluded service. | unsd-cpc-30-notes, epa-grassy-proposal-2025, clean-harbors-fy2025 |\n| `check_reference_and_closure` | Reference and cohort | Require unique intake partitions, comparable units and original mass state, qualified release matches and justified fate closure, and a positive Q. Repeated attempts, rejected material, open stock and residual weight do not increase Q. | epa-grassy-proposal-2025, jrc-ilcd-inventory-2010 |\n| `check_reagent_accounting` | Stabilization materials | Require evidence of the materials used in each treatment batch and reconcile additions, unused returns, losses, stock and repeat-treatment quantities linked to the original feed and residual records. Check each input's form, supply status and upstream profile, and count each crossing once. Missing material or supply evidence leaves coverage inconclusive. Q stays on original net accepted feed mass matched to first passing release. | epa-grassy-proposal-2025, epa-cement-kiln-dust-1993, jrc-ilcd-inventory-2010 |\n| `check_coverage_and_fates` | Exchange coverage and evidence | Check numerator and denominator cohort, treatment-only attribution and resource pool conservation. Require each material waste transfer to have a recorded fate and each elementary release to have an identified compartment and supporting mass. Material unresolved identity, attribution, mass balance or fate gaps leave validation inconclusive. | jrc-ilcd-inventory-2010 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -567,12 +729,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26577
-              line: 245
+              offset: 34603
+              line: 336
               column: 1
             end:
-              offset: 26599
-              line: 245
+              offset: 34625
+              line: 336
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -591,181 +753,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "verify_distinct_service"
       identity_kind: "explicit"
-      unit_id: "normative_7636"
+      unit_id: "normative_8090"
       source_span:
         start:
-          offset: 9191
-          line: 74
+          offset: 9793
+          line: 76
           column: 1
         end:
-          offset: 9649
-          line: 74
+          offset: 10251
+          line: 76
           column: 459
     - pointer: "/system_boundary/rules/1"
       rule_id: "first_release_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_7636"
+      unit_id: "normative_8090"
       source_span:
         start:
-          offset: 9650
-          line: 75
+          offset: 10252
+          line: 77
           column: 1
         end:
-          offset: 10233
-          line: 75
+          offset: 10835
+          line: 77
           column: 584
     - pointer: "/system_boundary/rules/2"
       rule_id: "track_unreleased_partitions"
       identity_kind: "explicit"
-      unit_id: "normative_7636"
+      unit_id: "normative_8090"
       source_span:
         start:
-          offset: 10234
-          line: 76
+          offset: 10836
+          line: 78
           column: 1
         end:
-          offset: 10760
-          line: 76
+          offset: 11362
+          line: 78
           column: 527
     - pointer: "/system_boundary/rules/3"
-      rule_id: "separate_waste_transfers"
+      rule_id: "stabilization_material_supply"
       identity_kind: "explicit"
-      unit_id: "normative_7636"
+      unit_id: "normative_8090"
       source_span:
         start:
-          offset: 10761
-          line: 77
+          offset: 11363
+          line: 79
           column: 1
         end:
-          offset: 11176
-          line: 77
+          offset: 12068
+          line: 79
+          column: 706
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "separate_waste_transfers"
+      identity_kind: "explicit"
+      unit_id: "normative_8090"
+      source_span:
+        start:
+          offset: 12069
+          line: 80
+          column: 1
+        end:
+          offset: 12484
+          line: 80
           column: 416
     - pointer: "/allocation_rules/0"
       rule_id: "attribute_before_normalizing"
       identity_kind: "explicit"
-      unit_id: "normative_17150"
+      unit_id: "normative_22864"
       source_span:
         start:
-          offset: 17263
-          line: 209
+          offset: 22977
+          line: 298
           column: 1
         end:
-          offset: 17834
-          line: 209
+          offset: 23548
+          line: 298
           column: 572
     - pointer: "/allocation_rules/1"
       rule_id: "retain_failed_burdens"
       identity_kind: "explicit"
-      unit_id: "normative_17150"
+      unit_id: "normative_22864"
       source_span:
         start:
-          offset: 17835
-          line: 210
+          offset: 23549
+          line: 299
           column: 1
         end:
-          offset: 18230
-          line: 210
+          offset: 23944
+          line: 299
           column: 396
     - pointer: "/allocation_rules/2"
       rule_id: "waste_output_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_17150"
+      unit_id: "normative_22864"
       source_span:
         start:
-          offset: 18231
-          line: 211
+          offset: 23945
+          line: 300
           column: 1
         end:
-          offset: 18574
-          line: 211
+          offset: 24288
+          line: 300
           column: 344
     - pointer: "/validation_rules/0"
       rule_id: "reject_wrong_service_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_26577"
+      unit_id: "normative_34603"
       source_span:
         start:
-          offset: 26672
-          line: 249
+          offset: 34698
+          line: 340
           column: 1
         end:
-          offset: 27026
-          line: 249
+          offset: 35052
+          line: 340
           column: 355
     - pointer: "/validation_rules/1"
       rule_id: "check_reference_and_closure"
       identity_kind: "explicit"
-      unit_id: "normative_26577"
+      unit_id: "normative_34603"
       source_span:
         start:
-          offset: 27027
-          line: 250
+          offset: 35053
+          line: 341
           column: 1
         end:
-          offset: 27373
-          line: 250
+          offset: 35399
+          line: 341
           column: 347
     - pointer: "/validation_rules/2"
-      rule_id: "check_coverage_and_fates"
+      rule_id: "check_reagent_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_26577"
+      unit_id: "normative_34603"
       source_span:
         start:
-          offset: 27374
-          line: 251
+          offset: 35400
+          line: 342
           column: 1
         end:
-          offset: 27808
-          line: 251
+          offset: 35971
+          line: 342
+          column: 572
+    - pointer: "/validation_rules/3"
+      rule_id: "check_coverage_and_fates"
+      identity_kind: "explicit"
+      unit_id: "normative_34603"
+      source_span:
+        start:
+          offset: 35972
+          line: 343
+          column: 1
+        end:
+          offset: 36406
+          line: 343
           column: 435
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7636"
+      unit_id: "normative_8090"
       source_span:
         start:
-          offset: 7636
-          line: 57
+          offset: 8090
+          line: 59
           column: 1
         end:
-          offset: 7657
-          line: 57
+          offset: 8111
+          line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7636"
+      unit_id: "normative_8090"
       source_span:
         start:
-          offset: 7685
-          line: 61
+          offset: 8139
+          line: 63
           column: 1
         end:
-          offset: 9098
-          line: 68
+          offset: 9700
+          line: 70
           column: 241
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_17150"
+      unit_id: "normative_22864"
       source_span:
         start:
-          offset: 17150
-          line: 205
+          offset: 22864
+          line: 294
           column: 1
         end:
-          offset: 17190
-          line: 205
+          offset: 22904
+          line: 294
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26577"
+      unit_id: "normative_34603"
       source_span:
         start:
-          offset: 26577
-          line: 245
+          offset: 34603
+          line: 336
           column: 1
         end:
-          offset: 26599
-          line: 245
+          offset: 34625
+          line: 336
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -774,5 +962,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5a6decd66865087a47b9cf954be1ef6b0638f486fceaeb062825f84517712880"
-  generated_content_sha256: "sha256:a745f0beb58e75f42b605517b1664eae0fbf0ccf2d2f4e1da2b665dc9fd916f0"
+    sha256: "sha256:d8014e44a791228b63f711c724e60b670aa9d550e1332d4ddd6ab5fd811bb10b"
+  generated_content_sha256: "sha256:07ae5e10e090f1cd545110c69a032735aff7448c30d9523ce3f1a2515ade46c9"
