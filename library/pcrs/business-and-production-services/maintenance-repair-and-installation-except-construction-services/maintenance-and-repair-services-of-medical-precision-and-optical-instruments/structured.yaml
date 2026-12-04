@@ -190,9 +190,9 @@ process_inventory:
           name: "Aqueous propan-2-ol solution at 70% by volume"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is an example of one defined cleaning formulation to model only if the site's actual formulation matches."
+          description: "Use this formulation only if the site records identify the actual 70% by volume propan-2-ol solution. The input is mass of the whole solution. Record the supplier lot and the concentration basis used for any separate propan-2-ol calculation."
           amount:
-            expression: "Use the net dispensed solution mass for this exact formulation when evidenced by inventory and formulation records. Disappearance from stock is insufficient to establish the emitted mass."
+            expression: "Actual attributable net dispensed solution mass divided by N. Verify the batch and formulation and preserve the original reading. If measured by volume, use the documented density of that solution at compatible conditions."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -224,7 +224,7 @@ process_inventory:
           name: "Corrugated fibreboard shipping box"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record newly consumed boxes and the share of repurposed boxes used for this service."
+          description: "Record the actual newly consumed boxes or evidenced reuse share attributable to this service. Check the inbound and return provider scope before adding box manufacture or packaging service separately. Keep evidenced recirculated or returned boxes in their actual custody record."
           amount:
             expression: "Use packaging mass attributable to actual route use, with pack mass and evidenced uses for reused boxes. Keep other packaging components separate."
             value_mode: "foreground_record"
@@ -320,7 +320,7 @@ process_inventory:
           name: "Discarded nonwoven polyester wipe with propan-2-ol solution residues"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Treat each discarded wipe as its actual contaminated material stream."
+          description: "Record the actually transferred contaminated wipe stream in its as-received condition. Quantify any propan-2-ol retained on the wipe independently of this total wet mass when using a solvent balance. Document receiver and tare."
           amount:
             expression: "Record the net mass actually transferred in the separately identified stream. Record the receiving route and exclude wipes sent through another documented pathway from this row."
             value_mode: "foreground_record"
@@ -355,9 +355,9 @@ process_inventory:
           name: "Propan-2-ol emission to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Count a direct elementary release when the liquid's propan-2-ol reaches environmental air from the covered sites."
+          description: "Use this elementary flow only for attributable propan-2-ol released to environmental air within the covered work and residue-handling boundary. Count the same time window and receiving path once."
           amount:
-            expression: "When evidenced, quantify the mass released to air with a representative measurement or a site-specific solvent balance that resolves captured and residual solvent. Keep an unquantified material loss as a data gap."
+            expression: "Supported attributable propan-2-ol mass released to air divided by N."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -419,7 +419,7 @@ dataset_production:
       flow_role: "Spare parts, cleaning and packaging"
       record_type: "Job issue, stock and mass ledger"
       raw_fields: "Asset and root job keys, stock code, supplier and formulation, installed or consumed count and package tare, net measured mass, disposition and reuse exposure"
-      collection_method: "Match stock issue and return against actual installation or consumption. Use traceable weights or actual batch data for mass. Record reusable packaging cycles and resolve unknown composition."
+      collection_method: "Match stock issue and return against actual installation or consumption. Use traceable weights or actual batch data for mass. Record reusable packaging cycles and resolve unknown composition. For cleaners retain batch or formulation identifier, original amount and unit, concentration convention and matching density and reference temperature where needed. Separate opened stocks, unused returns and the net issue into the cleaning boundary. Match packaging stock and reuse to the provider's actual coverage."
       unit: "item or kg by exchange"
       frequency: "At each issue, install, removal, cleaning, pack or stock return"
       temporal_coverage: "Initial and repeat events through terminal closure"
@@ -443,7 +443,7 @@ dataset_production:
       flow_role: "Residuals and direct releases"
       record_type: "Removal, waste and release ledger"
       raw_fields: "Root job, material and destination, net mass, storage transfer date, waste acceptance record, measured or balanced cleaner release and retained fractions"
-      collection_method: "Join part removal, weighing and receiver records across the custody interval. Check storage changes, supplier returns and evidence for directly emitted solvent, keeping an unresolved fate visible."
+      collection_method: "Join part removal, weighing and receiver records across the custody interval. Check storage changes, supplier returns and evidence for directly emitted solvent, keeping an unresolved fate visible. For propan-2-ol retain identity, kg of the constituent in each disjoint stock or fate and the receiving path, plus measurement basis and uncertainty. Use separately evidenced residual fraction or constituent mass on wipes, retained in waste liquor, recovered or otherwise transferred. Keep confirmed wet wipe net mass as the waste exchange."
       unit: "kg by exchange"
       frequency: "Per removal, waste transfer and release monitoring interval"
       temporal_coverage: "Through first evidenced transfer of each attributable waste, including transfers after handback"
@@ -491,6 +491,19 @@ dataset_production:
       source_ids:
         - seca-nl-repair
         - seca-de-service-form
+    - id: calculate_ipa_release
+      applies_to: "ipa_to_air"
+      rule: "Use a representative released mass measurement when available. Otherwise close a matched job and time boundary in kg of propan-2-ol. Convert solution mass to constituent mass using the verified mass fraction. Where only volume fraction is known, use M_IPA = V_solution × phi_v × rho_IPA, with V_solution the verified solution volume, phi_v the documented volume fraction and rho_IPA the density of neat propan-2-ol at the compatible reference conditions, in kg/L when solution volume is measured in L. Derive V_solution from measured solution mass divided by the actual solution density when needed. A 70% volume fraction does not establish a 70% mass fraction. Add attributable opening constituent stock and gross inputs, then subtract ending constituent stock, unused returns and evidenced non-air transfers on disjoint bases. Resolve constituent retained on wipes, waste liquor, recovery, and any other verified fate. A residual represents an air release only when the relevant fates and receiving air path are substantiated at the stated uncertainty. Record unexplained differences, missing densities and unresolved fates as gaps. Keep overlap with monitored mass or linked waste treatment out of the foreground release amount."
+      inputs:
+        - cp_materials
+        - cp_residuals
+        - "actual concentration convention and densities"
+        - "verified same-constituent masses"
+        - "receiving boundary or monitoring"
+      output: "Attributable kg of propan-2-ol released to documented air compartment before division by N"
+      source_ids:
+        - epa-cleaning-solvent-balance
+        - ghgp-product-allocation
     - id: attempt_control
       applies_to: "scale_repair"
       rule: "Reconcile eligible root orders into accepted, finally failed, excluded or unresolved open outcomes. Assign an event to one outcome and preserve the direct burdens of nonaccepted outcomes separately from the accepted cohort."
@@ -542,6 +555,13 @@ validation_rules:
     applies_to: "scale_repair"
     rule: "Confirm named atomic exchanges, units, geographic and provider scope, applicable flow identities, transport leg coverage and residual fates. Record evidence for zeros. Identify missing material links or unknown fates as incomplete coverage."
     source_ids: []
+  - rule_id: validate_ipa_and_packaging
+    applies_to: "Propan-2-ol basis and actual packaging coverage"
+    rule: "Verify the measured released mass or the constituent balance with matching concentration, density, phase, stock and residual records. Verify that wet wipe mass is distinct from its retained constituent and that any provider-covered packaging is counted once. Preserve uncertainty and never recast an unexplained difference as an observed release."
+    source_ids:
+      - epa-cleaning-solvent-balance
+      - seca-nl-repair
+      - ghgp-product-allocation
   - rule_id: validate_method_limit
     applies_to: "scale_repair"
     rule: "Report actual validation observations and unresolved method evidence explicitly. A complete environmental inventory check cannot establish calibration, legal conformity, clinical suitability or approval of the instrument."
@@ -595,9 +615,13 @@ data_sources:
     type: "standard"
     reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 8–9](https://ghgprotocol.org/product-standard)"
     used_for: "Site data quality, process subdivision and physical allocation principles used in the operational profile"
+  - id: "epa-cleaning-solvent-balance"
+    type: "method_factor"
+    reference: "[US EPA, Control Techniques Guidelines: Industrial Cleaning Solvents, EPA 453/R-06-001, Appendix C, Fig. C-1 and balance on printed p. C-3](https://www3.epa.gov/airquality/ctg_act/200609_voc_epa453_r-06-001_ind_cleaning_solvents.pdf#page=148)"
+    used_for: "Method for separating solvent from water, contaminants, collected liquor and retained wipe fractions over a defined boundary. No emission factor is adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b4ad0d0f7ecf6c8bf2b830423fbea2259f726782048a2d262c7999999f5750c7"
+  source_sha256: "sha256:e52a8a0e68e3c42ea6b44cc1a20babbbec5c4a39bed1cd6ee5be120c4a95e153"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6742"
@@ -648,15 +672,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20932"
+    - unit_id: "normative_21388"
       family: "allocation"
       span:
         start:
-          offset: 20932
+          offset: 21388
           line: 291
           column: 1
         end:
-          offset: 22859
+          offset: 23315
           line: 300
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_before_shared` | scale_repair | Trace actual job-specific inputs and outputs first. Where a shared meter supplies several jobs, split the metered residual using interval-matched equipment run time weighted by measured draw, or an independently supported physical driver. Include all eligible jobs in that driver's denominator, including nonqualifying jobs sharing the resource. Reconcile the allocation to the source totals and disclose measured idle loads and their treatment. | ghgp-product-allocation |\n| `account_attempts` | scale_repair | Retain direct burdens for permanently unsuccessful work in a separate attempted-repair account. Report the count and burden of those attempts and open jobs alongside accepted jobs so the resulting dataset is interpreted as accepted-job performance. Share common loads between accepted and other work with the same causal driver. Disclose the treatment of failed jobs and separately report any portfolio comparison across all attempts. |  |\n| `residual_no_credit` | scale_repair | The service has one reference output. Keep removed components, supplier returns and reusable packs in their evidenced physical fates. Report any sale or external recovery separately from the repair inventory. Do not deduct scrap value, assumed avoided new scale manufacture or disposal credits from measured foreground exchanges. | ghgp-product-allocation |\n| `routing_and_packaging` | inbound_road_parcel, outbound_road_parcel, corrugated_box | Prefer shipment-specific carrier activity. For consolidated movements, allocate by consistently recorded gross consignment mass or the evidenced carrier capacity driver and reconcile the manifest. Allocate reused packaging burden over evidenced uses and disclose the count and loss handling. | seca-nl-repair; seca-de-service-form |\n\n"
@@ -676,11 +700,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20932
+              offset: 21388
               line: 291
               column: 1
             end:
-              offset: 20972
+              offset: 21428
               line: 291
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -696,18 +720,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31101"
+    - unit_id: "normative_33781"
       family: "validation"
       span:
         start:
-          offset: 31101
-          line: 331
+          offset: 33781
+          line: 332
           column: 1
         end:
-          offset: 32842
-          line: 341
+          offset: 36026
+          line: 343
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route` | scale_repair | Require product evidence of a qualifying standing medical platform scale and work evidence of paid fault repair. Disallow diagnosis-only, independent verification, substitute assets and jobs whose scope or type cannot be distinguished. | unsd-cpc3-87154; unsd-cpc3-83449; seca-hospital-care |\n| `validate_one_output` | accepted_scale_repair | Require one reference product output with 1 item, a unique functional-unit reference row and compatible flow support. Reconcile model and asset tokens, verification authority and final status, accepted handback and fee. An invoice, quote, shipment or certificate alone cannot establish output. | seca-nl-repair; seca-de-service-form; seca-us-service |\n| `validate_inventory_cohort` | scale_repair | Match each activity and transfer to the accepted cohort or a separately documented residual allocation. Verify that acceptance counts are positive, event and trip keys are unique, failed attempts and same-fault repeats are accounted for, and direct and allocated amounts close to the recorded totals. |  |\n| `validate_actual_burdens` | scale_repair | Confirm named atomic exchanges, units, geographic and provider scope, applicable flow identities, transport leg coverage and residual fates. Record evidence for zeros. Identify missing material links or unknown fates as incomplete coverage. |  |\n| `validate_method_limit` | scale_repair | Report actual validation observations and unresolved method evidence explicitly. A complete environmental inventory check cannot establish calibration, legal conformity, clinical suitability or approval of the instrument. |  |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route` | scale_repair | Require product evidence of a qualifying standing medical platform scale and work evidence of paid fault repair. Disallow diagnosis-only, independent verification, substitute assets and jobs whose scope or type cannot be distinguished. | unsd-cpc3-87154; unsd-cpc3-83449; seca-hospital-care |\n| `validate_one_output` | accepted_scale_repair | Require one reference product output with 1 item, a unique functional-unit reference row and compatible flow support. Reconcile model and asset tokens, verification authority and final status, accepted handback and fee. An invoice, quote, shipment or certificate alone cannot establish output. | seca-nl-repair; seca-de-service-form; seca-us-service |\n| `validate_inventory_cohort` | scale_repair | Match each activity and transfer to the accepted cohort or a separately documented residual allocation. Verify that acceptance counts are positive, event and trip keys are unique, failed attempts and same-fault repeats are accounted for, and direct and allocated amounts close to the recorded totals. |  |\n| `validate_actual_burdens` | scale_repair | Confirm named atomic exchanges, units, geographic and provider scope, applicable flow identities, transport leg coverage and residual fates. Record evidence for zeros. Identify missing material links or unknown fates as incomplete coverage. |  |\n| `validate_ipa_and_packaging` | Propan-2-ol basis and actual packaging coverage | Verify the measured released mass or the constituent balance with matching concentration, density, phase, stock and residual records. Verify that wet wipe mass is distinct from its retained constituent and that any provider-covered packaging is counted once. Preserve uncertainty and never recast an unexplained difference as an observed release. | epa-cleaning-solvent-balance; seca-nl-repair; ghgp-product-allocation |\n| `validate_method_limit` | scale_repair | Report actual validation observations and unresolved method evidence explicitly. A complete environmental inventory check cannot establish calibration, legal conformity, clinical suitability or approval of the instrument. |  |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -724,12 +748,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31101
-              line: 331
+              offset: 33781
+              line: 332
               column: 1
             end:
-              offset: 31123
-              line: 331
+              offset: 33803
+              line: 332
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -813,119 +837,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_before_shared"
       identity_kind: "explicit"
-      unit_id: "normative_20932"
+      unit_id: "normative_21388"
       source_span:
         start:
-          offset: 21045
+          offset: 21501
           line: 295
           column: 1
         end:
-          offset: 21560
+          offset: 22016
           line: 295
           column: 516
     - pointer: "/allocation_rules/1"
       rule_id: "account_attempts"
       identity_kind: "explicit"
-      unit_id: "normative_20932"
+      unit_id: "normative_21388"
       source_span:
         start:
-          offset: 21561
+          offset: 22017
           line: 296
           column: 1
         end:
-          offset: 22038
+          offset: 22494
           line: 296
           column: 478
     - pointer: "/allocation_rules/2"
       rule_id: "residual_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_20932"
+      unit_id: "normative_21388"
       source_span:
         start:
-          offset: 22039
+          offset: 22495
           line: 297
           column: 1
         end:
-          offset: 22436
+          offset: 22892
           line: 297
           column: 398
     - pointer: "/allocation_rules/3"
       rule_id: "routing_and_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_20932"
+      unit_id: "normative_21388"
       source_span:
         start:
-          offset: 22437
+          offset: 22893
           line: 298
           column: 1
         end:
-          offset: 22857
+          offset: 23313
           line: 298
           column: 421
     - pointer: "/validation_rules/0"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_31101"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 31196
-          line: 335
+          offset: 33876
+          line: 336
           column: 1
         end:
-          offset: 31524
-          line: 335
+          offset: 34204
+          line: 336
           column: 329
     - pointer: "/validation_rules/1"
       rule_id: "validate_one_output"
       identity_kind: "explicit"
-      unit_id: "normative_31101"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 31525
-          line: 336
+          offset: 34205
+          line: 337
           column: 1
         end:
-          offset: 31926
-          line: 336
+          offset: 34606
+          line: 337
           column: 402
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_31101"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 31927
-          line: 337
+          offset: 34607
+          line: 338
           column: 1
         end:
-          offset: 32279
-          line: 337
+          offset: 34959
+          line: 338
           column: 353
     - pointer: "/validation_rules/3"
       rule_id: "validate_actual_burdens"
       identity_kind: "explicit"
-      unit_id: "normative_31101"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 32280
-          line: 338
+          offset: 34960
+          line: 339
           column: 1
         end:
-          offset: 32570
-          line: 338
+          offset: 35250
+          line: 339
           column: 291
     - pointer: "/validation_rules/4"
-      rule_id: "validate_method_limit"
+      rule_id: "validate_ipa_and_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_31101"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 32571
-          line: 339
+          offset: 35251
+          line: 340
           column: 1
         end:
-          offset: 32840
-          line: 339
+          offset: 35754
+          line: 340
+          column: 504
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_method_limit"
+      identity_kind: "explicit"
+      unit_id: "normative_33781"
+      source_span:
+        start:
+          offset: 35755
+          line: 341
+          column: 1
+        end:
+          offset: 36024
+          line: 341
           column: 270
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -954,27 +991,27 @@ normative_context:
           column: 234
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20932"
+      unit_id: "normative_21388"
       source_span:
         start:
-          offset: 20932
+          offset: 21388
           line: 291
           column: 1
         end:
-          offset: 20972
+          offset: 21428
           line: 291
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31101"
+      unit_id: "normative_33781"
       source_span:
         start:
-          offset: 31101
-          line: 331
+          offset: 33781
+          line: 332
           column: 1
         end:
-          offset: 31123
-          line: 331
+          offset: 33803
+          line: 332
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -983,5 +1020,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b4ad0d0f7ecf6c8bf2b830423fbea2259f726782048a2d262c7999999f5750c7"
-  generated_content_sha256: "sha256:93bdd06dc47f164c03380065bc64e3691646363855d1c2099c8ade008fd6fb0e"
+    sha256: "sha256:e52a8a0e68e3c42ea6b44cc1a20babbbec5c4a39bed1cd6ee5be120c4a95e153"
+  generated_content_sha256: "sha256:810feb0173abe7b51f38740b67517cd53380277aa88d68b52b128b600f1a865b"
