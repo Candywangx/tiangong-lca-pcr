@@ -24,3 +24,8 @@ for(const version of [13,14])test("emitted Worker v"+version+": exact large subs
  const result=spawnSync(process.execPath,[fileURLToPath(new URL("./fixtures/search-pack-worker.ts",import.meta.url)),output,"large-subsets",String(version)],{encoding:"utf8",timeout:30_000});
  assert.equal(result.status,0,result.stdout+result.stderr);assert.equal(result.signal,null);
 });
+
+for(const language of ['en-US','zh-CN'])test('emitted binary Worker restores original ordered results and retries corrupt initialization: '+language,()=>{
+ const result=spawnSync(process.execPath,[fileURLToPath(new URL('./fixtures/search-binary-worker.ts',import.meta.url)),output,language],{encoding:'utf8',timeout:30000});
+ assert.equal(result.status,0,result.stdout+result.stderr);assert.equal(result.signal,null);
+});

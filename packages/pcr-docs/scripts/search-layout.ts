@@ -114,6 +114,17 @@ function sortedSearchCuts(wires:readonly string[]):number[][] {
  greedy.push(wires.length);
  const count=Math.max(1,Math.ceil(wires.length/SEARCH_SORTED_PACK_MEMBERS),Math.ceil(lengths.reduce((a,b)=>a+b,0)/SEARCH_RAW_LIMIT));
  const candidates=[Array.from({length:Math.ceil(wires.length/48)},(_,i)=>Math.min((i+1)*48,wires.length)),greedy,Array.from({length:count},(_,i)=>Math.floor((i+1)*wires.length/count))];
+ // Two packs often have substantially different vocabulary overlap. Sample the
+ // full safe cut interval instead of considering only balanced/greedy cuts.
+ // Keep every old candidate, unchanged member order and restored-byte limits.
+ if(count===2){
+  const total=lengths.reduce((a,b)=>a+b,0),feasible:number[]=[];let prefix=0;
+  for(let cut=1;cut<wires.length;cut++){
+   prefix+=lengths[cut-1]!;
+   if(cut<=SEARCH_SORTED_PACK_MEMBERS&&wires.length-cut<=SEARCH_SORTED_PACK_MEMBERS&&prefix<=SEARCH_RAW_LIMIT&&total-prefix<=SEARCH_RAW_LIMIT)feasible.push(cut);
+  }
+  if(feasible.length)for(const fraction of [0,0.25,0.5,0.75,1])candidates.push([feasible[Math.round(fraction*(feasible.length-1))]!,wires.length]);
+ }
  return candidates.filter((ends,i)=>candidates.findIndex(other=>other.join(',')===ends.join(','))===i);
 }
 /** Compare complete v7/v8/v9 manifests; an eligible original v7 layout remains available. */

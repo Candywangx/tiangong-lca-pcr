@@ -527,7 +527,7 @@ function restoreSearchDisjointTails(shards:unknown[], columns:string[][], tails:
 }
 
 /** Restore a canonical v8 pack within its authenticated byte count before passing it to the v8 reader. */
-function restoreContextPack(bytes: Uint8Array, expected: number, compact: boolean, disjoint = false, sorted = false): Uint8Array {
+export function restoreContextPack(bytes: Uint8Array, expected: number, compact: boolean, disjoint = false, sorted = false, decoded=false): Uint8Array {
  const packed: unknown = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes));
  if (!object(packed) || packed.schemaVersion !== 4 || packed.encoding !== compactEncoding ||
      !Array.isArray(packed.shards) || packed.shards.length > (sorted ? SEARCH_SORTED_PACK_MEMBERS : compact ? SEARCH_COMPACT_PACK_MEMBERS : SEARCH_PACK_MEMBERS) || !Array.isArray(packed.numericColumns) || packed.numericColumns.length !== 5) return fail();
@@ -552,6 +552,7 @@ function restoreContextPack(bytes: Uint8Array, expected: number, compact: boolea
  const budget = {remaining: SEARCH_RAW_LIMIT - literal.reduce<number>((sum, text) => sum + (typeof text === "string" ? text.length : (text as DisjointTail).length) + 1, 0)};
  if (budget.remaining < 0) return fail();
  for (const channel of columns.slice(0, 4)) {
+  if(decoded){if(!Array.isArray(channel)||channel.length!==literal.length||!channel.every(v=>typeof v==='string'&&/^[A-Za-z0-9+/]*$/u.test(v)))return fail();restoredBytes+=utf8.encode(JSON.stringify(channel)).length;if(restoredBytes>expected)return fail();continue;}
   if (!object(channel) || !Array.isArray(channel.lengths) || channel.lengths.length !== literal.length) return fail();
   restoredBytes += arraySyntax(channel.lengths.length) + 2 * channel.lengths.length;
   for (const length of channel.lengths) {
@@ -561,7 +562,7 @@ function restoreContextPack(bytes: Uint8Array, expected: number, compact: boolea
   if (restoredBytes > expected) return fail();
  }
  if (restoredBytes !== expected) return fail();
- const restored = columns.slice(0,4).map((channel,index)=>decodeSearchChannel(channel,budget,index<2?2:1));
+ const restored = decoded?columns.slice(0,4) as string[][]:columns.slice(0,4).map((channel,index)=>decodeSearchChannel(channel,budget,index<2?2:1));
  packed.numericColumns = [...restored, disjoint ? restoreSearchDisjointTails(packed.shards,restored,literal) : literal];
  return utf8.encode(JSON.stringify(packed));
 }
@@ -690,3 +691,6 @@ async function unpackSearchPayload(manifest: SearchManifest, file: SearchPhysica
  if (version === 8 && termsState.next !== dictionary.length) return fail();
  return restored;
 }
+
+/** Reuse the authenticated v8 reader with the retained v14 member bound. */
+export function unpackSortedSearchInner(manifest:SearchManifest,file:SearchPhysicalFile,bytes:Uint8Array,digest:SearchDigest):Promise<Record<string,unknown>[]>{return unpackSearchPayload({...manifest,schemaVersion:8},file,bytes,digest,undefined,true,true);}

@@ -82,16 +82,19 @@ interface Context {
   shards: unknown[];
   rows: string[];
 }
-function context(input: unknown, limit: number): Context {
+function context(input: unknown, limit: number, decoded=false): Context {
   bound(limit);
   const clone: unknown = JSON.parse(boundedJson(input, limit));
   if (!record(clone) || clone.schemaVersion !== 4 || clone.encoding !== 'v4-columnar-new-reuse-ranked-split-vlq'
     || !Array.isArray(clone.numericColumns) || clone.numericColumns.length !== 5
     || !Array.isArray(clone.shards) || clone.shards.length < 1 || clone.shards.length > SEARCH_SORTED_PACK_MEMBERS) return invalid();
-  const rows = decodeSearchChannel(clone.numericColumns[0], {remaining: limit}, 2);
+  const first:unknown=clone.numericColumns[0];
+  if(decoded&&(!Array.isArray(first)||!first.every((v:unknown)=>typeof v==='string')))return invalid();
+  const rows = decoded?first as string[]:decodeSearchChannel(first, {remaining: limit}, 2);
   for (let i = 1; i < 4; i++) {
     const channel: unknown = clone.numericColumns[i];
-    if (!record(channel) || !Array.isArray(channel.lengths) || channel.lengths.length !== rows.length) return invalid();
+    if(decoded){if(!Array.isArray(channel)||channel.length!==rows.length||!channel.every((v:unknown)=>typeof v==='string'))return invalid();}
+    else if (!record(channel) || !Array.isArray(channel.lengths) || channel.lengths.length !== rows.length) return invalid();
   }
   if (!Array.isArray(clone.numericColumns[4]) || clone.numericColumns[4].length !== rows.length) return invalid();
   return {pack: clone, columns: clone.numericColumns, shards: clone.shards, rows};
@@ -204,8 +207,8 @@ export function encodeSortedSearchContext(input: unknown, limit: number): unknow
 }
 
 /** Rebuild canonical first-appearance commands before the unchanged v13 restoration and hash checks. */
-export function restoreSortedSearchContext(input: unknown, limit: number): unknown {
-  const value = context(input, limit), terms = restoreDictionary(value.pack.dictionary, limit);
+export function restoreSortedSearchContext(input: unknown, limit: number, decoded=false): unknown {
+  const value = context(input, limit,decoded), terms = restoreDictionary(value.pack.dictionary, limit);
   const encounter: string[] = [], seen = new Map<string, number>(), budget = {remaining: limit};
   visitMaps(value, (columns, row) => {
     const source: Iterable<number> = row === undefined ? columns[0] as number[] : integers(value.rows[row]!);
@@ -228,7 +231,7 @@ export function restoreSortedSearchContext(input: unknown, limit: number): unkno
   });
   if (encounter.length !== terms.length) return invalid();
   value.pack.dictionary = encounter.join(' ');
-  value.columns[0] = encodeSearchChannel(value.rows, 2);
+  value.columns[0] = decoded?value.rows:encodeSearchChannel(value.rows, 2);
   boundedJson(value.pack, limit);
   return value.pack;
 }
