@@ -132,6 +132,20 @@ sync_with: pcr.en-US.md
 - 证据类型：来源规则（`source_rule`）
 - 来源：`dorner-aquagard-lp-installation`
 
+###### Lubriplate Synxtreme ASAP 装配润滑剂（`synxtreme_asap_assembly_lubricant`）
+
+范围内工单实际单独领用 Lubriplate Synxtreme ASAP 时采用。核实产品、供应批次、识别出的不锈钢螺纹紧固件及获准的实际装配。原配套及出厂已涂润滑剂留在管护记录。核实扣皮后的实际净领用量，供货配方仅核算一次。
+
+- 选定流：Lubriplate Synxtreme ASAP 装配润滑剂
+- 流属性/单位：质量 / kg
+- 数量规则：单独供应配方的可归属净 kg 除以验收服务数。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`dorner-aquagard-lp-installation`; `lubriplate-synxtreme-asap`
+
 ##### 废物流
 
 ##### 基本流
@@ -184,6 +198,20 @@ sync_with: pcr.en-US.md
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ghg-product-standard`
 
+###### 分流收集的废 Lubriplate Synxtreme ASAP 残余物（`discarded_synxtreme_asap_residue`）
+
+仅在范围内作业产生的实际 Lubriplate Synxtreme ASAP 残余物可单独识别且已称量并作为废物实际移交时记录。匹配来源领用、扣皮净量及实际接收方。暂存残余物、附在紧固件上的润滑剂和混合擦拭物或受污染容器按实际实物流去向分别记录。
+
+- 选定流：分流收集的废 Lubriplate Synxtreme ASAP 残余物
+- 流属性/单位：质量 / kg
+- 数量规则：经核实实际移交的该残余物可归属净 kg 除以验收服务数。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`ghg-product-standard`; `lubriplate-synxtreme-asap`
+
 ##### 基本流
 
 对于范围内实际发生的其他新增硬件、耗材、损失的试验物件、按材料分类的废物或直接排放，增加单独且经核实的交换。空标题表示本路线的清单模板。记零或判定不适用前，应通过现场作业记录证明该交换未发生。所引资料用于确认路线、做法和设备识别，未提供可移用的服务用电、硬件使用、废物量或试验时长范围。
@@ -203,7 +231,7 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_work_order | conveyor_installation | 作业样本、接收与管护 | 工单、接收与交接 | 场址；生产线；原始事件；资产序列号；型号与配置；单列服务范围；既有支撑及电源接口；套件状态；签字日期；操作方；拒收或临时结案 | 核对安装工单、现场照片、接口核对表和验收记录 | Item(s) | 每个合格的原始调试事件及相关到场作业 | 从备装到有记录的最终结案，包括该作业更早开展的工作 | 同一场址且路线、配置与试验方案分层匹配 | 已验收的事件和序列号组合各计一次；分别保留放弃和未结案作业 | 工单导出、截点核对及签字验收记录 |
-| cp_test_program | conveyor_installation | 配置和验收证据 | 调试试验和管护记录 | 方案版本及限值；惰性物件标识和质量；约定载荷；带速；空载及负载运行时长或循环数；实测结果和不合格项；调整；签字结果 | 按适用制造商指导和现场限值核对初试、调整和复试；核对试验物件领用、损坏和归还 | kg；m/min；时长或循环数 | 每次初试及复测 | 初始设定直至验收或未成功结案 | 已识别的输送机及其已就绪接口 | 按原始事件保留各轮试验，以有记录的最终试验及签字判定验收 | 现场试验方案、原始读数、适用设备规格及签字结果 |
+| cp_test_program | conveyor_installation | 配置和验收证据 | 调试试验和管护记录 | 方案版本及限值；惰性物件标识和质量；约定载荷；带速；空载及负载运行时长或循环数；实测结果和不合格项；调整；签字结果 | 按适用制造商指导和现场限值核对初试、调整和复试；核对试验物件领用、损坏和归还 实际试验物件的身份、所有权、状态、领退平衡与获准的负载检查观测分别记录。将更换、丢失或损坏物件与实际去向核对。仅计入可单独归属的实际增量耗用或损失，可复用归还物件留在管护台账。 | kg；m/min；时长或循环数 | 每次初试及复测 | 初始设定直至验收或未成功结案 | 已识别的输送机及其已就绪接口 | 按原始事件保留各轮试验，以有记录的最终试验及签字判定验收 | 现场试验方案、原始读数、适用设备规格及签字结果 |
 
 ### 现场证据台账
 
@@ -211,6 +239,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- |
 | 电力及作业支持 | 记录电表编号、单位、起止读数或时段曲线、时间戳、任务、电路、场址供电方及匹配的共享时段。对充电或共享设备，测量或记录适用的变化负荷和持续时间，并识别其他共用负荷。 | 从备装到最终结案，包括相关复试和支持活动。保留校准计量记录、基线或共享用电证据及未分配余量记录。 |
 | 配件及套件管护 | 记录实际存货编号、材质、数量和来源、是否为原套件或新增库存、新领用、未用退库、可用回收、安装和丢弃数量。保留采购或库存记录及逐项的交接或退还清单。 | 对样本内每一作业按存货编号核对。保留制造商型号与序列号，若有设备实测净质量，也作为背景描述保留。 |
+| 螺纹装配及支持耗材 | 记录供应制件及批次、经核实的现场实际装配、配套凭据、库存及净领用量、留存或未用量、清理捕集、物料身份及首个接收方。 | 收集截至终结时的可归属增量用量。预涂材料、未开封退料、留在螺纹上的材料及独立接收的实际残余物均单独留存可追溯记录。 |
 | 残余物移交 | 记录流别、来源、作业、毛重和皮重或净重、时间、收集方或接收操作方、凭证及路径。分别记录完好实物移交、有证据的零值及去向不明情况。 | 每股可归属废物流跟踪至首次凭证移交，即使废物在验收后离场。将每份接收凭证与原作业关联，并保留后续运输和处理的依据。 |
 
 ### 计算规则
@@ -218,8 +247,9 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `normalize_by_accepted_service` | conveyor_installation | 对每项交换，将符合条件且最终结案作业的可归属数量之和除以唯一已验收服务数。验收前返工和复测仅计一次。在同一场址、路线及试验分层中，已开始范围内工作但未验收便终止的同类作业，纳入其服务资源与残余物，服务产出计零。仍开放的事件及资源随作业结转至最终结案。报告数量并区分开工前取消和无关工作。无验收事件的样本不能生成每次服务清单。 | 在声明区间内结案的合格作业全部资源及残余物记录，含该作业较早区间发生的工作及其可归属的后续残余物转移；验收事件及序列号计数 | 每参考流的交换数量 | ghg-product-standard |
-| `electricity_interval` | commissioning_electricity | 根据电表读数差计算电量，或对实测输入功率 kW 按小时积分。共用电表应按有记录的分时段实测负荷和时长分摊，或依据证据分离场址基线。核对各份额，通过适用的供电过程仅计一次供应排放。 | 时段读数或实测功率与时间；计量边界；有凭证的比例；供电方及地理范围 | 可归属 kWh | ghg-product-standard |
+| `electricity_interval` | commissioning_electricity | 根据电表读数差计算电量，或对实测输入功率 kW 按小时积分。共用电表应按有记录的分时段实测负荷和时长分摊，或依据证据分离场址基线。核对各份额，通过适用的供电过程仅计一次供应排放。 保留实际场内搬运及工具、就位或调整、空载与惰性物件负载检查及返工的独立用能时段。将各项用电作业或充电活动与场址实际计量表匹配，并核对同时计量的总表和分表。以试验质量及循环记录识别相关实测活动，不能用输送机标称规格反推用电量。 | 时段读数或实测功率与时间；计量边界；有凭证的比例；供电方及地理范围 | 可归属 kWh | ghg-product-standard |
 | `parts_reconciliation` | mounting_bolt, mounting_nut, fastener_scrap | 每个存货编号以领用减去未用退库及完好回收，按来源核对其差额与已安装件和不可逆消耗件之和。上游供应仅计新增件。处理环节采用单独实测的废钢净质量 kg，并保留将报废件关联到原作业的记录。 | 分存货编号计数、来源及处置；移交废钢的净质量 | 可归属安装件数量及废钢 kg | dorner-aquagard-lp-installation; ghg-product-standard |
+| `reconcile_fitup_lubricant` | synxtreme_asap_assembly_lubricant, discarded_synxtreme_asap_residue | 在同一事件、供应及数量口径下，核对经核实单独供应的润滑剂领用量、期初期末可用库存及未用退料。分开追溯留在已装紧固件上的施用量、捕集残余量和其他有据移交量。单独列示的残余物采用实际接收净质量。混合擦拭物或容器按实际物料及状态留存。披露未解释差额。无物质特定的实测或有据的接收路径和质量时，不列独立空气或水体释放。 | 实际润滑剂接收及装配凭据；已核对的领用及库存；实测残余物及接收凭据 | 归一化前按实际投入及单独接收残余物分列的可归属 kg | dorner-aquagard-lp-installation; lubriplate-synxtreme-asap; ghg-product-standard |
 
 ### 数据质量要求
 
@@ -227,7 +257,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | `same_job_cohort` | conveyor_installation | 验收与活动样本采用同一结案期归集方法。报告跨期资源日期、未成功和仍开放的作业及所有范围筛选条件。标记遗漏并避免仅对成功作业抽样。 | 工单导出、截点核对及已签字验收记录 |
 | `recorded_test_conditions` | accepted_installation | 保留设备专属限值、实际试验方案和数据、记录的偏差、合格状态以及操作方验收。明确记录缺失值，避免套用默认值。 | 适用手册或规格、现场试验方案及签字结果 |
-| `measured_inputs` | commissioning_electricity, mounting_bolt, mounting_nut, cardboard_waste, fastener_scrap | 标识计量器具或第一手凭证，以及分配、不匹配之处、缺失流或供应过程。数据缺口须与实测零值或有证据的零值区分。 | 电表日志、供货记录、部件管护、称重或移交凭证及数据覆盖记录 |
+| `measured_inputs` | commissioning_electricity, mounting_bolt, mounting_nut, cardboard_waste, fastener_scrap, synxtreme_asap_assembly_lubricant, discarded_synxtreme_asap_residue | 标识计量器具或第一手凭证，以及分配、不匹配之处、缺失流或供应过程。数据缺口须与实测零值或有证据的零值区分。 | 电表日志、供货记录、部件管护、称重或移交凭证及数据覆盖记录 |
 
 ## 9. 验证规则
 
@@ -236,6 +266,7 @@ sync_with: pcr.en-US.md
 | `valid_route` | conveyor_installation | 要求提供客户资产标识、既有生产线位置、就绪的支撑、电源和输送接口及边界清晰的独立工单。标记误纳入的永久建筑工程、整线确认或后续维护。 | unsd-cpc3-87320; dorner-aquagard-lp-installation |
 | `valid_acceptance` | accepted_installation | 要求有记录的空载和负载检查、实际试验载荷与速度、时长或循环数、声明的限值、相关防护及停机接口结果、最终合格及匹配序列号的签字管护移交。每个唯一原始调试事件计一次已验收服务，重复到场和失败试验仅计资源记录。 | dorner-aquagard-lp-installation; dorner-conveyor-installation-service |
 | `valid_cohort` | conveyor_installation | 仅在验收数量大于零时归一化。核实分子和分母均采用同一合格场址、路线、试验分层和最终结案样本，涵盖可归属的失败与重复作业。保留未结案和零产出的披露。 | ghg-product-standard |
+| `valid_incremental_support` | 增量配装、试验物件和辅助活动边界 | 核实填报润滑剂的实际现场批准、增量供应与配方，以及留存或接收的残余物和供应方覆盖范围。将实测工具耗电、空载或负载试验时段与获准方案匹配，并追溯实际试验物件的管护、复用、损坏或损失。设备规格本身不能确定增量物料或电量。 | dorner-aquagard-lp-installation; lubriplate-synxtreme-asap; ghg-product-standard |
 | `valid_balance` | conveyor_installation | 核对单位与电表总量、已分配与未分配份额、额外新增与原套件部件、归还与报废物件、废物质量和接收凭证。检查已安装资产既未计入服务投入，也未作为第二个产品流。标记不匹配或重复的供应过程，以及缺失或未经核实的材料流身份。 | dorner-aquagard-lp-installation; ghg-product-standard |
 
 ## 10. 发布数据集画像
@@ -259,3 +290,4 @@ sync_with: pcr.en-US.md
 | dorner-aquagard-lp-installation | handbook | Dorner，[AquaGard LP 卫生型端部驱动输送机安装、维护和部件手册 851-967 B 版](https://www.dornerconveyors.com/wp-content/uploads/2022/05/851-967b.pdf)，第 6–17、21 及 42 页 | 设备规格与受具体条件限制的载荷、支撑和驱动安装、输送带检查与紧固件识别。验收和测量采用实际现场试验方案。 |
 | dorner-conveyor-installation-service | handbook | Dorner，[输送机安装服务](https://www.dornerconveyors.com/parts-services/installation)，现场安装章节 | 专业现场设定与启动可作为独立服务提供，以及可拆分的较广服务内容 |
 | ghg-product-standard | standard | WRI/WBCSD，[《产品生命周期核算与报告标准》](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)，第 7–10 章 | 服务清单边界、第一手活动数据、分配和数据质量的一般原则 |
+| lubriplate-synxtreme-asap | handbook | [Lubriplate Synxtreme ASAP 防咬合装配膏产品资料，第 1 页，产品说明及应用](https://www.lubriplate.com/Lubriplate/media/Lubriplate/PDFs/PDS/Lubriplate/SynxtremeASAP.pdf?ext=.pdf#page=1) | 识别一种用于螺纹连接的装配润滑剂。实际配装兼容性、批准、收货和施用须有匹配的现场凭据。 |

@@ -132,6 +132,20 @@ Apply to an actual M6 hex nut newly supplied for attachment, including a consume
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `dorner-aquagard-lp-installation`
 
+###### Lubriplate Synxtreme ASAP assembly lubricant (`synxtreme_asap_assembly_lubricant`)
+
+Use when the separately sourced lubricant actually issued to the covered job is Lubriplate Synxtreme ASAP. Confirm the product, supplier batch and actual permitted fit-up for the identified stainless threaded fasteners. Keep original kit and factory-applied lubricant in their custody records. Verify tared net operational issue and account for the supplied formulation once.
+
+- Selected flow: Lubriplate Synxtreme ASAP assembly lubricant
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net kg of the separately sourced formulation divided by the accepted service count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `dorner-aquagard-lp-installation`; `lubriplate-synxtreme-asap`
+
 ##### Waste flows
 
 ##### Elementary flows
@@ -184,6 +198,20 @@ Apply when rejected steel fasteners enter one separately collected steel scrap s
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghg-product-standard`
 
+###### Separately collected Lubriplate Synxtreme ASAP residue (`discarded_synxtreme_asap_residue`)
+
+Record the actual separately identified Lubriplate Synxtreme ASAP residue only if weighed and physically transferred as waste for the included work. Match the source issue, tared net amount and recipient. Keep residues in stock, lubricant retained on the fastener and mixed wipes or a contaminated container in their own documented physical fates.
+
+- Selected flow: Separately collected Lubriplate Synxtreme ASAP residue
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable net kg actually transferred as the identified residue divided by the accepted service count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `ghg-product-standard`; `lubriplate-synxtreme-asap`
+
 ##### Elementary flows
 
 Add separate verified exchanges for other actual in-scope incremental hardware, consumables, lost test articles, material-specific waste or direct releases. Empty headings reflect this route template. Establish absence from the job records before recording zero or marking an exchange inapplicable. The cited sources support route, practices and equipment identification. They establish no transferable ranges for service electricity, hardware use, waste or test duration.
@@ -203,7 +231,7 @@ Add separate verified exchanges for other actual in-scope incremental hardware, 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_work_order | conveyor_installation | Job cohort, intake and custody | Work order, intake and handoff | Site; line; original event; asset serial; model and configuration; separate service scope; existing support and outlet; kit condition; signed dates; operator; refused or provisional close | Match installation ticket, photos, interface checklist and acceptance record | Item(s) | Every eligible original commissioning event and linked visit | Staging through documented terminal close, including earlier work on the same job | Same site and matching route, configuration and test-program stratum | Count accepted event/serial pairs once; retain abandoned and open work separately | Work-order export, cutoff reconciliation and signed acceptances |
-| cp_test_program | conveyor_installation | Configuration and acceptance evidence | Commissioning test and custody records | Program revision and limits; inert article IDs and mass; agreed load; belt speed; unloaded and loaded run durations or cycles; actual results and failed checks; adjustments; signed outcome | Reconcile original tests, adjustments and retests against applicable manufacturer guidance and site limits; reconcile test-article issue, damage and return | kg; m/min; duration or cycles | Each initial test and retest | First setup through acceptance or unsuccessful close | Identified conveyor and its prepared interfaces | Preserve all rounds by original event; use the documented final test and signoff to determine acceptance | Site test program, raw readings, applicable equipment specification, and signed result |
+| cp_test_program | conveyor_installation | Configuration and acceptance evidence | Commissioning test and custody records | Program revision and limits; inert article IDs and mass; agreed load; belt speed; unloaded and loaded run durations or cycles; actual results and failed checks; adjustments; signed outcome | Reconcile original tests, adjustments and retests against applicable manufacturer guidance and site limits; reconcile test-article issue, damage and return Record the actual test-article identity, ownership, condition and issue/return balance separately from approved loaded-check observations. Reconcile any replaced, lost or damaged article to its physical fate. Count only an actual separately attributable incremental consumption or loss and preserve the returned reusable articles as custody. | kg; m/min; duration or cycles | Each initial test and retest | First setup through acceptance or unsuccessful close | Identified conveyor and its prepared interfaces | Preserve all rounds by original event; use the documented final test and signoff to determine acceptance | Site test program, raw readings, applicable equipment specification, and signed result |
 
 ### Site Evidence Registers
 
@@ -211,6 +239,7 @@ Add separate verified exchanges for other actual in-scope incremental hardware, 
 | --- | --- | --- |
 | Electricity and job support | Record meter ID, units, start/end readings or interval profile, timestamps, task, circuit, site supplier and matched shared interval. For charging or shared equipment, measure or document the applicable variable load and duration and identify other competing loads. | Staging through terminal closure, including relevant retries and support activity. Keep calibrated meter records, evidence for baseline or shared consumption and the recorded unassigned balance. |
 | Fittings and kit custody | Record actual SKU, material, part count, source and whether from original kit or incremental stock, new issue, unused return, usable recovery, installed count and discarded count. Retain purchase/stock records and itemized handoff or return note. | Reconcile each SKU for every cohort job. Keep machine manufacturer model and serial or measured net mass if available as contextual descriptors. |
+| Thread preparation and support consumables | Record supplier item and lot, verified actual on-site fit-up and documented kit, stock and net issue, retained or unused amounts, cleanup capture, material identity and first recipient. | Only attributable incremental amounts through terminal closure. Keep factory-applied material, unopened returned stock, on-thread retained material and actual independently received residue in traceable records. |
 | Residual handoff | Record stream, source, job, gross and tare or net mass, timestamp, collector or receiving operator, receipt and route. Record any intact transfers, declared zero streams and unknown destinations distinctly. | Each attributable stream through the first documented transfer, even if waste leaves after acceptance. Tie each receipt back to the original job and retain source records for onward transport and treatment. |
 
 ### Calculation Rules
@@ -218,8 +247,9 @@ Add separate verified exchanges for other actual in-scope incremental hardware, 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `normalize_by_accepted_service` | conveyor_installation | For each exchange, divide the sum of attributable quantities for matched terminally closed jobs by the number of unique accepted services. Assign pre-acceptance rework and retests once. Include the service resources and residuals of like-for-like jobs that started in-scope work but were abandoned without acceptance in the same site/route/test stratum, with zero service output. Carry still-open events and their resources to terminal closure. Report counts and segregate cancelled pre-start and unrelated work. A cohort with zero acceptances cannot yield a per-service inventory. | all resource and residual records for qualifying jobs closed within the stated interval, including work from earlier intervals on those jobs and attributable later residual transfers; accepted event/serial count | exchange amount per reference flow | ghg-product-standard |
-| `electricity_interval` | commissioning_electricity | Compute electricity from incremental meter readings or integrate measured input kW over hours. For a mixed meter, apportion energy using documented interval-specific measured load and duration, or separate the site baseline with evidence. Reconcile all shares and represent supply emissions once through the appropriate provider. | interval readings or measured power and time; meter boundary; documented share; supplier/geography | attributable kWh | ghg-product-standard |
+| `electricity_interval` | commissioning_electricity | Compute electricity from incremental meter readings or integrate measured input kW over hours. For a mixed meter, apportion energy using documented interval-specific measured load and duration, or separate the site baseline with evidence. Reconcile all shares and represent supply emissions once through the appropriate provider. Keep distinct source intervals for actual site handling and tools, staging/adjustment, unloaded and inert-loaded checks and rework. Match each powered activity or charging session to the site's actual meter and separate concurrently covered parent or child meter balances. Use test mass and cycle records to identify the associated measured activity, without deriving energy from a nominal conveyor specification. | interval readings or measured power and time; meter boundary; documented share; supplier/geography | attributable kWh | ghg-product-standard |
 | `parts_reconciliation` | mounting_bolt, mounting_nut, fastener_scrap | For each SKU, subtract unused returns and intact recovered stock from issued items and compare the balance with installed plus irreversibly consumed items by provenance. Charge only the incremental items to supply. Use separately measured net scrap kg for treatment with documentation relating rejected pieces to the source job. | SKU counts, source and disposition; net steel scrap at transfer | attributable installation items and steel scrap kg | dorner-aquagard-lp-installation; ghg-product-standard |
+| `reconcile_fitup_lubricant` | synxtreme_asap_assembly_lubricant, discarded_synxtreme_asap_residue | Reconcile verified separately sourced lubricant issue, usable opening and closing stock and unused returns on the same event, supply and quantity basis. Trace the amount applied on retained fasteners, captured residue and other evidenced transfers distinctly. For any separately recorded residue use the actual net received mass. Keep mixed wipes or containers with their actual physical material and condition. Disclose unresolved differences and count no independent air or water release without substance-specific measurement or a supported actual receiving path and mass. | actual lubricant receipt and fit-up record; reconciled issue and stock; measured residual and receiver evidence | Attributable kg by actual input and separately received residue before normalization | dorner-aquagard-lp-installation; lubriplate-synxtreme-asap; ghg-product-standard |
 
 ### Data Quality Requirements
 
@@ -227,7 +257,7 @@ Add separate verified exchanges for other actual in-scope incremental hardware, 
 | --- | --- | --- | --- |
 | `same_job_cohort` | conveyor_installation | Use one close-period convention for acceptance and activity cohort. Report boundary-crossing resource dates, unsuccessful and still-open work and all scope filters. Flag omissions and avoid success-only sampling. | Work-order export, cutoff reconciliation and signed acceptances |
 | `recorded_test_conditions` | accepted_installation | Retain the equipment-specific limits, actual test program and values, documented deviations, pass status and operator acceptance. Record missing values explicitly rather than assigning defaults. | Applicable manual/specification, site test program and signed result |
-| `measured_inputs` | commissioning_electricity, mounting_bolt, mounting_nut, cardboard_waste, fastener_scrap | Identify measurement devices or primary documents and any allocation, mismatch or missing flow and provider. A gap remains distinct from a measured or evidenced zero. | Meter log, supplier record, parts custody, scale or transfer receipt and data coverage notes |
+| `measured_inputs` | commissioning_electricity, mounting_bolt, mounting_nut, cardboard_waste, fastener_scrap, synxtreme_asap_assembly_lubricant, discarded_synxtreme_asap_residue | Identify measurement devices or primary documents and any allocation, mismatch or missing flow and provider. A gap remains distinct from a measured or evidenced zero. | Meter log, supplier record, parts custody, scale or transfer receipt and data coverage notes |
 
 ## 9. Validation Rules
 
@@ -236,6 +266,7 @@ Add separate verified exchanges for other actual in-scope incremental hardware, 
 | `valid_route` | conveyor_installation | Require customer asset ID, existing line location, prepared support, power and transfer interfaces, and a separately bounded work order. Flag permanent building work, line qualification or later maintenance inside the service inventory. | unsd-cpc3-87320; dorner-aquagard-lp-installation |
 | `valid_acceptance` | accepted_installation | Require logged unloaded and loaded checks, actual test load and speed, duration or cycle count, stated limits, relevant guarding and stop-interface results, final pass and signed custody transfer for the matching serial. Count one accepted service for each unique original commissioning event, with repeat visits and rejected trials counted only in resource records. | dorner-aquagard-lp-installation; dorner-conveyor-installation-service |
 | `valid_cohort` | conveyor_installation | Require a positive accepted count before normalization. Verify that every numerator entry and denominator event use the same qualifying site, route, test stratum and terminal-close cohort, including attributable unsuccessful and repeat work. Preserve open-work and zero-output disclosures. | ghg-product-standard |
+| `valid_incremental_support` | Incremental fitting, test article and support scope | Verify actual site approval, incremental supply and formulation for reported lubricant, plus retained or received residues and supplier coverage. Match metered tool and unloaded or loaded test intervals to the approved program and trace actual test-article custody, reuse, damage or loss. An equipment specification alone establishes no incremental material or electricity. | dorner-aquagard-lp-installation; lubriplate-synxtreme-asap; ghg-product-standard |
 | `valid_balance` | conveyor_installation | Reconcile unit and meter totals, allocated and unallocated shares, incremental and supplied-kit parts, returned and discarded articles, waste mass and receipts. Check that the installed asset is neither charged to this service nor exported as a second product. Flag any unmatched or duplicate provider and any missing or unverified material identity. | dorner-aquagard-lp-installation; ghg-product-standard |
 
 ## 10. Published Dataset Profile
@@ -259,3 +290,4 @@ Add separate verified exchanges for other actual in-scope incremental hardware, 
 | dorner-aquagard-lp-installation | handbook | Dorner, [AquaGard LP Sanitary End Drive Conveyors, Installation, Maintenance & Parts Manual, 851-967 Rev. B](https://www.dornerconveyors.com/wp-content/uploads/2022/05/851-967b.pdf), pp. 6–17, 21 and 42 | Equipment specification with conditional load limits, support and drive installation, belt checks and identified fasteners. Use the actual site test plan for acceptance and measurement. |
 | dorner-conveyor-installation-service | handbook | Dorner, [Conveyor Installation Services](https://www.dornerconveyors.com/parts-services/installation), On-site Conveyor System Installation | Evidence of separately provided industrial on-site setup and start-up, and of broader offerings that can be separated |
 | ghg-product-standard | standard | WRI/WBCSD, [Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–10 | General principles for service inventory boundaries, primary activity data, allocation and data quality |
+| lubriplate-synxtreme-asap | handbook | [Lubriplate Synxtreme ASAP Anti-Seize Assembly Paste product data, p. 1, Description and Applications](https://www.lubriplate.com/Lubriplate/media/Lubriplate/PDFs/PDS/Lubriplate/SynxtremeASAP.pdf?ext=.pdf#page=1) | Identifies a specific threaded-connection assembly lubricant. Actual fit-up compatibility, approval, receipt and application require matching site evidence. |

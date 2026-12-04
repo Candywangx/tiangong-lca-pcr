@@ -178,6 +178,25 @@ process_inventory:
               source_ids:
                 - dorner-aquagard-lp-installation
             ranges: []
+        - row_id: synxtreme_asap_assembly_lubricant
+          role: "Lubriplate Synxtreme ASAP assembly lubricant"
+          name: "Lubriplate Synxtreme ASAP assembly lubricant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the separately sourced lubricant actually issued to the covered job is Lubriplate Synxtreme ASAP. Confirm the product, supplier batch and actual permitted fit-up for the identified stainless threaded fasteners. Keep original kit and factory-applied lubricant in their custody records. Verify tared net operational issue and account for the supplied formulation once."
+          amount:
+            expression: "Attributable net kg of the separately sourced formulation divided by the accepted service count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - dorner-aquagard-lp-installation
+                - lubriplate-synxtreme-asap
+            ranges: []
       waste:
         []
       elementary:
@@ -240,6 +259,25 @@ process_inventory:
               source_ids:
                 - ghg-product-standard
             ranges: []
+        - row_id: discarded_synxtreme_asap_residue
+          role: "Separately collected Lubriplate Synxtreme ASAP residue"
+          name: "Separately collected Lubriplate Synxtreme ASAP residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the actual separately identified Lubriplate Synxtreme ASAP residue only if weighed and physically transferred as waste for the included work. Match the source issue, tared net amount and recipient. Keep residues in stock, lubricant retained on the fastener and mixed wipes or a contaminated container in their own documented physical fates."
+          amount:
+            expression: "Verified attributable net kg actually transferred as the identified residue divided by the accepted service count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ghg-product-standard
+                - lubriplate-synxtreme-asap
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -277,7 +315,7 @@ dataset_production:
       flow_role: "Configuration and acceptance evidence"
       record_type: "Commissioning test and custody records"
       raw_fields: "Program revision and limits; inert article IDs and mass; agreed load; belt speed; unloaded and loaded run durations or cycles; actual results and failed checks; adjustments; signed outcome"
-      collection_method: "Reconcile original tests, adjustments and retests against applicable manufacturer guidance and site limits; reconcile test-article issue, damage and return"
+      collection_method: "Reconcile original tests, adjustments and retests against applicable manufacturer guidance and site limits; reconcile test-article issue, damage and return Record the actual test-article identity, ownership, condition and issue/return balance separately from approved loaded-check observations. Reconcile any replaced, lost or damaged article to its physical fate. Count only an actual separately attributable incremental consumption or loss and preserve the returned reusable articles as custody."
       unit: "kg; m/min; duration or cycles"
       frequency: "Each initial test and retest"
       temporal_coverage: "First setup through acceptance or unsuccessful close"
@@ -297,7 +335,7 @@ dataset_production:
         - ghg-product-standard
     - id: electricity_interval
       applies_to: "commissioning_electricity"
-      rule: "Compute electricity from incremental meter readings or integrate measured input kW over hours. For a mixed meter, apportion energy using documented interval-specific measured load and duration, or separate the site baseline with evidence. Reconcile all shares and represent supply emissions once through the appropriate provider."
+      rule: "Compute electricity from incremental meter readings or integrate measured input kW over hours. For a mixed meter, apportion energy using documented interval-specific measured load and duration, or separate the site baseline with evidence. Reconcile all shares and represent supply emissions once through the appropriate provider. Keep distinct source intervals for actual site handling and tools, staging/adjustment, unloaded and inert-loaded checks and rework. Match each powered activity or charging session to the site's actual meter and separate concurrently covered parent or child meter balances. Use test mass and cycle records to identify the associated measured activity, without deriving energy from a nominal conveyor specification."
       inputs:
         - "interval readings or measured power and time"
         - "meter boundary"
@@ -317,6 +355,18 @@ dataset_production:
       source_ids:
         - dorner-aquagard-lp-installation
         - ghg-product-standard
+    - id: reconcile_fitup_lubricant
+      applies_to: "synxtreme_asap_assembly_lubricant, discarded_synxtreme_asap_residue"
+      rule: "Reconcile verified separately sourced lubricant issue, usable opening and closing stock and unused returns on the same event, supply and quantity basis. Trace the amount applied on retained fasteners, captured residue and other evidenced transfers distinctly. For any separately recorded residue use the actual net received mass. Keep mixed wipes or containers with their actual physical material and condition. Disclose unresolved differences and count no independent air or water release without substance-specific measurement or a supported actual receiving path and mass."
+      inputs:
+        - "actual lubricant receipt and fit-up record"
+        - "reconciled issue and stock"
+        - "measured residual and receiver evidence"
+      output: "Attributable kg by actual input and separately received residue before normalization"
+      source_ids:
+        - dorner-aquagard-lp-installation
+        - lubriplate-synxtreme-asap
+        - ghg-product-standard
   data_quality_requirements:
     - id: same_job_cohort
       applies_to: "conveyor_installation"
@@ -327,7 +377,7 @@ dataset_production:
       requirement: "Retain the equipment-specific limits, actual test program and values, documented deviations, pass status and operator acceptance. Record missing values explicitly rather than assigning defaults."
       evidence: "Applicable manual/specification, site test program and signed result"
     - id: measured_inputs
-      applies_to: "commissioning_electricity, mounting_bolt, mounting_nut, cardboard_waste, fastener_scrap"
+      applies_to: "commissioning_electricity, mounting_bolt, mounting_nut, cardboard_waste, fastener_scrap, synxtreme_asap_assembly_lubricant, discarded_synxtreme_asap_residue"
       requirement: "Identify measurement devices or primary documents and any allocation, mismatch or missing flow and provider. A gap remains distinct from a measured or evidenced zero."
       evidence: "Meter log, supplier record, parts custody, scale or transfer receipt and data coverage notes"
 validation_rules:
@@ -347,6 +397,13 @@ validation_rules:
     applies_to: "conveyor_installation"
     rule: "Require a positive accepted count before normalization. Verify that every numerator entry and denominator event use the same qualifying site, route, test stratum and terminal-close cohort, including attributable unsuccessful and repeat work. Preserve open-work and zero-output disclosures."
     source_ids:
+      - ghg-product-standard
+  - rule_id: valid_incremental_support
+    applies_to: "Incremental fitting, test article and support scope"
+    rule: "Verify actual site approval, incremental supply and formulation for reported lubricant, plus retained or received residues and supplier coverage. Match metered tool and unloaded or loaded test intervals to the approved program and trace actual test-article custody, reuse, damage or loss. An equipment specification alone establishes no incremental material or electricity."
+    source_ids:
+      - dorner-aquagard-lp-installation
+      - lubriplate-synxtreme-asap
       - ghg-product-standard
   - rule_id: valid_balance
     applies_to: "conveyor_installation"
@@ -383,9 +440,13 @@ data_sources:
     type: "standard"
     reference: "WRI/WBCSD, [Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf), chapters 7–10"
     used_for: "General principles for service inventory boundaries, primary activity data, allocation and data quality"
+  - id: "lubriplate-synxtreme-asap"
+    type: "handbook"
+    reference: "[Lubriplate Synxtreme ASAP Anti-Seize Assembly Paste product data, p. 1, Description and Applications](https://www.lubriplate.com/Lubriplate/media/Lubriplate/PDFs/PDS/Lubriplate/SynxtremeASAP.pdf?ext=.pdf#page=1)"
+    used_for: "Identifies a specific threaded-connection assembly lubricant. Actual fit-up compatibility, approval, receipt and application require matching site evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bf78255f179882d1b308fc2d3331e4a7998307436446e2accebe4300ef6b8cb7"
+  source_sha256: "sha256:6d1426d63728d00aacdd6e08ba49b0617ee8daa01f456976da64e0f44c6dae25"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6308"
@@ -436,16 +497,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16544"
+    - unit_id: "normative_18524"
       family: "allocation"
       span:
         start:
-          offset: 16544
-          line: 191
+          offset: 18524
+          line: 219
           column: 1
         end:
-          offset: 17814
-          line: 199
+          offset: 19794
+          line: 227
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_jobs` | conveyor_installation | Directly assign work, dedicated electricity, parts and waste to each job and step. A bundled contract needs separate work-order or meter evidence for site installation, equipment supply and excluded services before this profile can be reused. | ghg-product-standard |\n| `shared_energy` | commissioning_electricity | Submeter or separate intervals before allocating shared electricity. Use integrated measured load and time for participating jobs and other eligible loads over the common interval, then reconcile assigned and remaining shares to the meter. Use labour or machine time alone only if measured evidence supports comparable load. An unexplained remainder or unsupported physical driver leaves allocation unresolved. | ghg-product-standard |\n| `single_service` | accepted_installation, cardboard_waste, fastener_scrap | The job has one service product. Returning the conveyor or reusable test articles to the operator and transferring separate waste streams are accounted for through custody and treatment. There is no co-product allocation or recovery credit in this profile. | ghg-product-standard |\n\n"
       headings:
@@ -464,12 +525,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16544
-              line: 191
+              offset: 18524
+              line: 219
               column: 1
             end:
-              offset: 16584
-              line: 191
+              offset: 18564
+              line: 219
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -484,18 +545,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24537"
+    - unit_id: "normative_28755"
       family: "validation"
       span:
         start:
-          offset: 24537
-          line: 232
+          offset: 28755
+          line: 262
           column: 1
         end:
-          offset: 26264
-          line: 241
+          offset: 31027
+          line: 272
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `valid_route` | conveyor_installation | Require customer asset ID, existing line location, prepared support, power and transfer interfaces, and a separately bounded work order. Flag permanent building work, line qualification or later maintenance inside the service inventory. | unsd-cpc3-87320; dorner-aquagard-lp-installation |\n| `valid_acceptance` | accepted_installation | Require logged unloaded and loaded checks, actual test load and speed, duration or cycle count, stated limits, relevant guarding and stop-interface results, final pass and signed custody transfer for the matching serial. Count one accepted service for each unique original commissioning event, with repeat visits and rejected trials counted only in resource records. | dorner-aquagard-lp-installation; dorner-conveyor-installation-service |\n| `valid_cohort` | conveyor_installation | Require a positive accepted count before normalization. Verify that every numerator entry and denominator event use the same qualifying site, route, test stratum and terminal-close cohort, including attributable unsuccessful and repeat work. Preserve open-work and zero-output disclosures. | ghg-product-standard |\n| `valid_balance` | conveyor_installation | Reconcile unit and meter totals, allocated and unallocated shares, incremental and supplied-kit parts, returned and discarded articles, waste mass and receipts. Check that the installed asset is neither charged to this service nor exported as a second product. Flag any unmatched or duplicate provider and any missing or unverified material identity. | dorner-aquagard-lp-installation; ghg-product-standard |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `valid_route` | conveyor_installation | Require customer asset ID, existing line location, prepared support, power and transfer interfaces, and a separately bounded work order. Flag permanent building work, line qualification or later maintenance inside the service inventory. | unsd-cpc3-87320; dorner-aquagard-lp-installation |\n| `valid_acceptance` | accepted_installation | Require logged unloaded and loaded checks, actual test load and speed, duration or cycle count, stated limits, relevant guarding and stop-interface results, final pass and signed custody transfer for the matching serial. Count one accepted service for each unique original commissioning event, with repeat visits and rejected trials counted only in resource records. | dorner-aquagard-lp-installation; dorner-conveyor-installation-service |\n| `valid_cohort` | conveyor_installation | Require a positive accepted count before normalization. Verify that every numerator entry and denominator event use the same qualifying site, route, test stratum and terminal-close cohort, including attributable unsuccessful and repeat work. Preserve open-work and zero-output disclosures. | ghg-product-standard |\n| `valid_incremental_support` | Incremental fitting, test article and support scope | Verify actual site approval, incremental supply and formulation for reported lubricant, plus retained or received residues and supplier coverage. Match metered tool and unloaded or loaded test intervals to the approved program and trace actual test-article custody, reuse, damage or loss. An equipment specification alone establishes no incremental material or electricity. | dorner-aquagard-lp-installation; lubriplate-synxtreme-asap; ghg-product-standard |\n| `valid_balance` | conveyor_installation | Reconcile unit and meter totals, allocated and unallocated shares, incremental and supplied-kit parts, returned and discarded articles, waste mass and receipts. Check that the installed asset is neither charged to this service nor exported as a second product. Flag any unmatched or duplicate provider and any missing or unverified material identity. | dorner-aquagard-lp-installation; ghg-product-standard |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -512,12 +573,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24537
-              line: 232
+              offset: 28755
+              line: 262
               column: 1
             end:
-              offset: 24559
-              line: 232
+              offset: 28777
+              line: 262
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -614,93 +675,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "separate_jobs"
       identity_kind: "explicit"
-      unit_id: "normative_16544"
+      unit_id: "normative_18524"
       source_span:
         start:
-          offset: 16657
-          line: 195
+          offset: 18637
+          line: 223
           column: 1
         end:
-          offset: 16968
-          line: 195
+          offset: 18948
+          line: 223
           column: 312
     - pointer: "/allocation_rules/1"
       rule_id: "shared_energy"
       identity_kind: "explicit"
-      unit_id: "normative_16544"
+      unit_id: "normative_18524"
       source_span:
         start:
-          offset: 16969
-          line: 196
+          offset: 18949
+          line: 224
           column: 1
         end:
-          offset: 17452
-          line: 196
+          offset: 19432
+          line: 224
           column: 484
     - pointer: "/allocation_rules/2"
       rule_id: "single_service"
       identity_kind: "explicit"
-      unit_id: "normative_16544"
+      unit_id: "normative_18524"
       source_span:
         start:
-          offset: 17453
-          line: 197
+          offset: 19433
+          line: 225
           column: 1
         end:
-          offset: 17812
-          line: 197
+          offset: 19792
+          line: 225
           column: 360
     - pointer: "/validation_rules/0"
       rule_id: "valid_route"
       identity_kind: "explicit"
-      unit_id: "normative_24537"
+      unit_id: "normative_28755"
       source_span:
         start:
-          offset: 24632
-          line: 236
+          offset: 28850
+          line: 266
           column: 1
         end:
-          offset: 24963
-          line: 236
+          offset: 29181
+          line: 266
           column: 332
     - pointer: "/validation_rules/1"
       rule_id: "valid_acceptance"
       identity_kind: "explicit"
-      unit_id: "normative_24537"
+      unit_id: "normative_28755"
       source_span:
         start:
-          offset: 24964
-          line: 237
+          offset: 29182
+          line: 267
           column: 1
         end:
-          offset: 25451
-          line: 237
+          offset: 29669
+          line: 267
           column: 488
     - pointer: "/validation_rules/2"
       rule_id: "valid_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_24537"
+      unit_id: "normative_28755"
       source_span:
         start:
-          offset: 25452
-          line: 238
+          offset: 29670
+          line: 268
           column: 1
         end:
-          offset: 25809
-          line: 238
+          offset: 30027
+          line: 268
           column: 358
     - pointer: "/validation_rules/3"
-      rule_id: "valid_balance"
+      rule_id: "valid_incremental_support"
       identity_kind: "explicit"
-      unit_id: "normative_24537"
+      unit_id: "normative_28755"
       source_span:
         start:
-          offset: 25810
-          line: 239
+          offset: 30028
+          line: 269
           column: 1
         end:
-          offset: 26262
-          line: 239
+          offset: 30572
+          line: 269
+          column: 545
+    - pointer: "/validation_rules/4"
+      rule_id: "valid_balance"
+      identity_kind: "explicit"
+      unit_id: "normative_28755"
+      source_span:
+        start:
+          offset: 30573
+          line: 270
+          column: 1
+        end:
+          offset: 31025
+          line: 270
           column: 453
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -729,27 +803,27 @@ normative_context:
           column: 261
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16544"
+      unit_id: "normative_18524"
       source_span:
         start:
-          offset: 16544
-          line: 191
+          offset: 18524
+          line: 219
           column: 1
         end:
-          offset: 16584
-          line: 191
+          offset: 18564
+          line: 219
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24537"
+      unit_id: "normative_28755"
       source_span:
         start:
-          offset: 24537
-          line: 232
+          offset: 28755
+          line: 262
           column: 1
         end:
-          offset: 24559
-          line: 232
+          offset: 28777
+          line: 262
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -758,5 +832,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bf78255f179882d1b308fc2d3331e4a7998307436446e2accebe4300ef6b8cb7"
-  generated_content_sha256: "sha256:b63de0f30b6333a711ede5ec4b10c71fd3b8b45031030ed3de9a0806dc077c42"
+    sha256: "sha256:6d1426d63728d00aacdd6e08ba49b0617ee8daa01f456976da64e0f44c6dae25"
+  generated_content_sha256: "sha256:a15119a29f0976a75ba09e4cdd94498224be4427b3ababb79cc48eb466ae0a38"
