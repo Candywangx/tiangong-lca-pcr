@@ -77,6 +77,7 @@ The service denominator represents accepted gate mass including ordinary moistur
 | `facility_activities` | preparation and storage | Include facility-side receipt and handling, sorting, consolidation, temporary storage, baling, applicable rework, inspection, and loading by the facility through physical release. Account for the actual attributable operating and support inputs, including idle and storage-period electricity. Record the sequence and locations from the site's operating records. | `unsd-cpc3-notes-2025`; `ea-sr2021-15` |
 | `documented_release` | outbound transfer | Authorize release against the agreed grade and quality checks, then record actual departure at the facility gate with bale or lot IDs, dispatch weight, carrier, destination and custody change. Keep bales awaiting departure in stock. Restrict this profile to bales released as waste for recycling. Separate freight and downstream processing from site operations. | `unsd-cpc3-notes-2025`; `cepi-pfr-quality-2016` |
 | `residual_destinations` | facility rejects and losses | Follow each sorted reject or failed bale through rework, separately documented waste transfer or hold stock. Record physical mass, waste identity, destination and intended treatment. Assign documented treatment to its own provider; verify site-specific losses or emissions independently of the unexplained balance difference. | `ea-sr2021-15`; `cepi-pfr-quality-2016` |
+| `source_duties_and_capture` | facility-side equipment, extraction and actual release | Use actual manual or electric site duties from unloading through facility loading. Include dedicated or causally apportioned electricity for the equipment and any operating extraction once within the grid supply. Keep carrier arrivals, unloading by the carrier and outbound haul outside. Keep co-materials, captured fines, retained dust and independently evidenced releases separate. This rule supplies no fuel or wet recycling proxy. | `ea-sr2021-15`; `ea-nonhazardous-emissions`; `eu-ilcd-general-lca-2010` |
 
 ## 6. Process Inventory Structure
 
@@ -107,6 +108,21 @@ Attribute measured purchased electricity to the line and cohort, including elect
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `eu-ilcd-general-lca-2010`
+
+###### Mineral-oil-based hydraulic fluid for the electric baler (`baler_mineral_hydraulic_oil`)
+
+Use only where equipment and work records document separately supplied mineral-oil-based fluid for the covered baler or electric handling equipment. Verify formulation and net issue. Internal circulation is a machine state; initial fill or outsourced service already in another inventory is excluded from this exchange. Use the actual identity for a different fluid.
+
+- Selected flow: Mineral-oil-based hydraulic fluid for the electric baler
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed stock-adjusted hydraulic fluid supplied in kg divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_baler_hydraulic_fluid`
+- Sources: `hsm-cardboard-baler-hydraulics`; `shell-mineral-hydraulic-oil`
 
 ###### New steel binding wire (`steel_binding_wire`)
 
@@ -228,6 +244,53 @@ Record steel offcuts and removed binding wire that actually leave through a scra
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `cepi-pfr-quality-2016`
 
+###### Spent mineral-oil-based hydraulic fluid from the electric baler (`spent_baler_mineral_hydraulic_oil`)
+
+Use only for individually identified drained or captured used oil actually transferred to a documented receiver as a separate waste. Keep held oil, contaminated solids and independently identified environmental releases distinct. Where actual receiver waste is a mixture, report that transfer once.
+
+- Selected flow: Spent mineral-oil-based hydraulic fluid from the electric baler
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable net oil waste mass actually transferred divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_baler_hydraulic_fluid`
+- Sources: `hsm-cardboard-baler-hydraulics`; `ea-nonhazardous-emissions`
+
+###### Separately transferred captured corrugated fibre fines waste (`captured_corrugated_fines_waste`)
+
+Apply only to a separately weighed captured corrugated fibre fines stream actually transferred to a documented receiver. Record the actual net mass and composition. Keep retained fines and internal reuse in the ledger. If inseparably combined with filter media or other sorting residues, identify and account for that actual mixed waste once, using supported fibre content only for material closure.
+
+- Selected flow: Separately transferred captured corrugated fibre fines waste
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable net transferred fibre fines mass divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_corrugated_dust`
+- Sources: `ea-nonhazardous-emissions`; `ea-sr2021-15`
+
+##### Elementary flows
+
+###### PM10 from corrugated preparation to ambient air (`corrugated_process_pm10_air`)
+
+Apply only for attributable PM10 at a documented actual air release from in-scope unloading, handling, sorting, storage or baling. Use the compatible aerodynamic cutoff and filterable or other measured basis and account for controls in use. Keep estimates of point and fugitive paths disjoint. Indoor exposure, capture mass, room concentration alone, road-vehicle emissions and unmapped size fractions cannot populate this exchange.
+
+- Selected flow: Particulate matter with aerodynamic diameter no larger than 10 micrometres to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable verified process PM10 mass actually released to air divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_corrugated_dust`
+- Sources: `ea-nonhazardous-emissions`; `epa-method-201a-pm`; `barkhordari-cardboard-sorting-pm`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -248,15 +311,19 @@ Use these site ledgers to establish the cohort and quantities before identifying
 | `cp_release` | corrugated_preparation | inspection and dispatch ledger | bale and dispatch records | input lots, bale IDs, grade, inspection, moisture reading and basis, dispatch gross, tare, packing and binding mass, release time, carrier, destination, status and title | Match bale IDs to source lots, check contract grade and applicable moisture method, verify scale records and identify actual departing bales. | kg and moisture fraction | each lot, bale build and dispatch | follow intake cohort to closure | bale store and outbound gate | Total net stream and binding separately for documented in-scope departures | Unique bale and dispatch links, test records, authorization and outbound transfer receipts |
 | `cp_stock_residuals` | corrugated_preparation | material and wire ledger | stocktakes, rework logs and outlet receipts | lot or bale ID, opening and closing unbaled and baled stocks, reject stock, stock basis, rework splits and merges, wires issued and returned, wire in bale and scrap, loss evidence, waste outlet mass and destination | Reconcile opening and closing stock on declared cut-offs and follow internal movement by IDs. Weigh separately routed rejects and check against destination receipts and packing use. | kg | each movement and outlet, stocktake at each cut-off | each accounting window and traced cohort carryover | site handling, storage, baling and exits | Reconcile physical and wire balances before normalizing cohort totals | Physical stocktake, issue or purchase ledger, dated destination records and documented loss or measurement uncertainty |
 | `cp_power` | corrugated_preparation | site activity and energy ledger | meter, production and equipment records | meter ID, date, voltage, reading and multiplier, supplier, operating and idle intervals, equipment, batch, allocation drivers, other site use | Use submeter readings and the site supply record where available. Time-match attributable energy to activity and stock handling from intake to closure, and document any physical driver for shared demand. | kWh | each recorded meter interval and operating shift | intake through closure, including carryover operation | equipment, charging, storage and applicable shared site loads | Aggregate attributed kWh without overlap and divide by Q for the inventory | Meter checks, energy invoices, line logs and reconciliation to site totals |
+| `cp_corrugated_dust` | corrugated_preparation | Captured fines and actual PM outlets | Dust collection, weighing, operation and source monitoring | intake cohort and activity, location and source, local capture and recirculation, measured fines mass and contamination, container tare, retained and shipped mass and recipient, boundary path, point or fugitive, particle cut and analytical basis, control state, interval and operating mode, concentration and discharged gas flow or source-specific fugitive method, detection limit | Pair dust stock and custody records to process episodes. For a verified air exit use a method representative of the actual source and control conditions, with paired amount and time. Quantify independently documented point and fugitive sources without overlap. | kg by captured stream or PM fraction, mass concentration and compatible gas volume when applicable | each removal or reported monitoring interval | original intake cohort, including allocated catchment operation and rework | process sources, equipment and outlet interface, separate environmental paths and waste receiver | per 1 kg reference flow | same-lot physical records, size and method provenance, measured or supported source activity, controls and allocation reconciliation |
+| `cp_baler_hydraulic_fluid` | corrugated_preparation | Actual baler oil and managed residuals | Equipment service and issue ledger, weigh records and receipts | equipment and supplier grade, fluid chemistry, starting and ending usable stores and machine stock, additions and replenishment, actual drain or captured loss, issue and usable return, measured mass or volume and verified density, service boundary and actual receiver | Identify the covered equipment and documented oil product. Keep the operating stock, internal return, used oil and actual other fates separate, and allocate only observed attributable coverage. | kg or actual measured L and density | each verified issue, service or waste transfer | same attributable equipment service interval for the matched cohort | in-scope electrically powered equipment and actual recipient | per 1 kg reference flow | receipts, service scope and attribution evidence, metered or weighed amounts and actual waste interface |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `cohort_accepted_mass` | reference_product | Q = sum of net kg finally accepted into the declared service from unique receipts in the intake cohort. Include incidental impurities accepted with the stream. Exclude refused portions and voided acceptances. Trace the fate of all accepted mass through documented release and any separate reject outlet before closing the cohort. Require at least one qualifying bale release in the cohort. Include in-scope response effort for attempted receipts and releases. | Receiving weigh tickets, acceptance and reversal evidence, stock and lot-fate reconciliation | Positive Q in net as-received kg | `ea-sr2021-15`; `cepi-pfr-quality-2016` |
-| `material_balance` | accepted_corrugated, released_corrugated, rejected_corrugated, rejected_stretch_film | For each site window, opening stock + external intake = net bale material released + separately transferred reject material + closing stock + documented net material loss. Use the same as-weighed material scope, with independently supported moisture change and signed gain or loss where observed. Reconcile external intake taken into custody before refusal separately from the eligible stream. Match stocks by material state and trace cross-window moves back to each original cohort. Record internal reuse and rework once in the ledger. Keep any difference as a discrepancy with a site-specific tolerance grounded in measurement uncertainty and stock error. | Matched weigh tickets, stocktakes, dispatch and waste receipts, packing records and independent observations of moisture change or loss | Reconciled physical kg and any unexplained difference | `ea-sr2021-15`; `cepi-pfr-quality-2016` |
+| `material_balance` | accepted_corrugated, released_corrugated, rejected_corrugated, rejected_stretch_film | For each site window, opening stock + external intake = net bale material released + separately transferred reject material + closing stock + documented net material loss. Use the same as-weighed material scope, with independently supported moisture change and signed gain or loss where observed. Include only independently quantified corrugated-derived mass from distinct fines or direct losses in this balance. Keep other captured dust components, hydraulic oil and filter media outside the corrugated stock balance. Reconcile external intake taken into custody before refusal separately from the eligible stream. Match stocks by material state and trace cross-window moves back to each original cohort. Record internal reuse and rework once in the ledger. Keep any difference as a discrepancy with a site-specific tolerance grounded in measurement uncertainty and stock error. | Matched weigh tickets, stocktakes, dispatch and waste receipts, packing records and independent observations of moisture change or loss | Reconciled physical kg and any unexplained difference | `ea-sr2021-15`; `cepi-pfr-quality-2016` |
 | `wire_balance` | steel_binding_wire, released_binding_wire, binding_wire_scrap | Opening site wire stock + new wire receipts = wire dispatched on bales + dispatched wire scrap + closing site wire stock + verified loss. Include unused wire, wire in work in progress and stored bales, and held scrap in site stock, separately identified. Charge the cohort for wire actually consumed, including new wire consumed in repeated baling. Correct any gross dispatch discrepancy before recording net bale content. | Wire purchase and issues, stocktake, bale and packing measurements, scrap dispatch | Wire input, attached and scrap output, and wire carried over in kg | `cepi-pfr-quality-2016` |
-| `inventory_normalization` | all foreground inventory rows | Divide each attributed non-reference exchange total by Q once. Attribute consumption by operating or storage event to the originating intake cohort. Exclude other cohorts' stock withdrawals from the selected cohort's release totals and follow the selected cohort's closing stock into later windows. If individual lot tracing is impractical for merged lots, use a documented mass-conserving lot share and verify it against stocktakes. Hold the dataset for review while substantial stock, outlet fate or energy remain unresolved. | Positive Q, reconciled cohort material, wire and electricity totals | Exchange per 1 kg reference flow | `ea-sr2021-15`; `eu-ilcd-general-lca-2010` |
+| `calc_corrugated_dust_fates` | Separately handled fines and PM10 | Record captured fines by verified net measured handoff, or keep in stock or reuse as evidenced. For an actual point outlet use measured PM10 mass or a representative mass concentration multiplied by discharged gas volume on the same moisture and reference conditions and matched interval. Use a supported site-specific emission estimate for an independently verified fugitive path with representative source activity and controls, identifying any measured background and coverage. Include a common physical source share only by documented activity and reconciled measurement. Keep finer bins, dust recirculation, capture and unrelated process emissions distinct; do not infer any emitted quantity from unknown stock difference or worker exposure. Pass disjoint raw attributed quantities to inventory_normalization. | cp_corrugated_dust, material_balance, subdivide_site | Attributed net captured waste and actual ambient PM10 in kg, before inventory normalization | `ea-nonhazardous-emissions`; `epa-method-201a-pm`; `barkhordari-cardboard-sorting-pm` |
+| `calc_baler_oil_fates` | Separately supplied and captured mineral hydraulic oil | Reconcile opening stores and new issues against usable returns and stocks for each fluid. Link separately evidenced attributable equipment replenishment to actual withdrawals or losses and stock changes. Identify waste by measured handoff, or its retained stock, independently of issue. Keep initial fill in machine supply if already covered. If service and waste data are purchased as a full service, represent the same activities and fates once. Pass unnormalized disjoint amounts to inventory_normalization. | cp_baler_hydraulic_fluid, cp_power | Attributed supply and managed waste mass and separately recorded gaps | `hsm-cardboard-baler-hydraulics`; `eu-ilcd-general-lca-2010` |
+| `inventory_normalization` | all foreground inventory rows | Divide each attributed non-reference exchange total by Q once. Attribute consumption by operating or storage event to the originating intake cohort. Exclude other cohorts' stock withdrawals from the selected cohort's release totals and follow the selected cohort's closing stock into later windows. If individual lot tracing is impractical for merged lots, use a documented mass-conserving lot share and verify it against stocktakes. Hold the dataset for review while substantial stock, outlet fate or energy remain unresolved. | Positive Q, reconciled cohort material, wire and electricity totals, calc_corrugated_dust_fates, calc_baler_oil_fates | Exchange per 1 kg reference flow | `ea-sr2021-15`; `eu-ilcd-general-lca-2010` |
 
 ### Data Quality Requirements
 
@@ -295,3 +362,8 @@ Use these site ledgers to establish the cohort and quantities before identifying
 | ea-sr2021-15 | official_guidance | [Environment Agency, SR2021 No 15, storage and mechanical treatment of waste paper, cardboard and plastic for recovery, §§2.1–2.3](https://www.gov.uk/government/publications/sr2021-no-15-storage-and-mechanical-treatment-of-waste-paper-cardboard-and-plastic-for-recovery/sr2021-no-15-storage-and-mechanical-treatment-of-waste-paper-cardboard-and-plastic-for-recovery) | Example of fixed-site operations, permitted material descriptions and evidence for receiving acceptance in England |
 | cepi-pfr-quality-2016 | handbook | [Confederation of European Paper Industries, Paper for Recycling Quality Control Guidelines, §6.4](https://www.cepi.org/wp-content/uploads/2022/02/PaperforRecyclingQuality-Control-GuidelinesWITHANNEX.pdf) | Grade, bale identification and condition, wire, moisture and unwanted material checks at mill intake. Used as evidence for checks against the facility's actual release specification. |
 | eu-ilcd-general-lca-2010 | official_guidance | [European Commission Joint Research Centre, ILCD Handbook, General Guide for Life Cycle Assessment, Detailed Guidance, §§7.9.2–7.9.3](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf) | Subdivision and attribution by demonstrated physical relationships |
+| ea-nonhazardous-emissions | official_guidance | [Environment Agency, Non-hazardous and inert waste appropriate measures, §§6.2–6.3](https://www.gov.uk/guidance/non-hazardous-and-inert-waste-appropriate-measures-for-permitted-facilities/6-emissions-control) | Identifies channelled and fugitive emission pathways and extraction and abatement. Establish actual site and method applicability independently. |
+| epa-method-201a-pm | official_guidance | [U.S. EPA Method 201A, §§1–3, filterable PM10 and PM2.5 in a channelled outlet](https://www.epa.gov/emc/method-201a-pm10-and-pm25-constant-sampling-rate-procedure) | Supports the aerodynamic cut and filterable basis for compatible stack sampling. No transfer to indoor concentration, a fugitive release or condensable mass. |
+| barkhordari-cardboard-sorting-pm | literature | [Barkhordari et al., Characteristics and health effects of particulate matter emitted from a waste sorting plant, 2022, paper/cardboard sampling by operation](https://uknowledge.uky.edu/chemistry_facpub/200/) | Primary paper and cardboard field observations support screening for suspended particulate. Neither their occupational nor outdoor receptor measurements establishes an outlet mass for an inventory. |
+| hsm-cardboard-baler-hydraulics | handbook | [HSM VK 7215 cardboard baler manufacturer case study, PDF p. 3](https://eu.hsm.eu/media/pdf/93/3c/85/EN_HSM_Case-Study_VK-7215_2015-07.pdf#page=3) | Documents hydraulics in a cardboard baler and equipment-specific formulation variation. This adjacent plant provides no fluid rate or formulation assumption for a first receiver. |
+| shell-mineral-hydraulic-oil | handbook | [Shell Tellus S2 MX 46 safety data sheet, §§1–2](https://www.epc.shell.com/DocumentRetrieve?documentId=130081697#page=1) | Identifies one mineral-oil-based hydraulic product class. Verify actual supplied product and equipment records rather than assuming this example is used. |
