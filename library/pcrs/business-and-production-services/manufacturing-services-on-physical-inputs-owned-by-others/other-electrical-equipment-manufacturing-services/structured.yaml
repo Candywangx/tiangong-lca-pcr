@@ -148,6 +148,24 @@ process_inventory:
               source_ids:
                 - honor-prospectus-2020
             ranges: []
+        - row_id: ethanol_soldering_flux
+          role: "Ethanol-based liquid soldering flux"
+          name: "Ethanol-based liquid soldering flux"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for separately issued ethanol-based liquid flux only when identified by the actual bill of materials and composition evidence for in-house work. Flux contained in purchased solder paste or a populated board already received has no separate input."
+          amount:
+            expression: "Actual attributable measured or evidenced kg divided by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-power-supply-assessment
+            ranges: []
         - row_id: solder_paste_sac305
           role: "SAC305 solder paste"
           name: "SAC305 solder paste"
@@ -364,6 +382,42 @@ process_inventory:
                 - eu-ilcd-general-lca
             ranges: []
       waste:
+        - row_id: spent_ethanol_flux
+          role: "Separately collected spent ethanol-based soldering flux"
+          name: "Separately collected spent ethanol-based soldering flux"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for the actual separately received spent flux. Identify waste grade and as-transferred net mass. Distinguish captured residue, material retained in the board, unused returns and residue combined into another waste stream."
+          amount:
+            expression: "Actual attributable measured or evidenced kg divided by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-power-supply-assessment
+            ranges: []
+        - row_id: discarded_sac305_paste
+          role: "Separately collected discarded SAC305 paste"
+          name: "Separately collected discarded SAC305 paste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when the verified existing alloy grade leaves as measured unused or spent paste in a separate waste transfer. Do not include metal already carried in discarded boards or complete units."
+          amount:
+            expression: "Actual attributable measured or evidenced kg divided by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - alpha-sac305-disposal
+            ranges: []
         - row_id: board_scrap
           role: "Scrap populated adapter circuit board"
           name: "Scrap populated adapter circuit board"
@@ -401,7 +455,24 @@ process_inventory:
                 - eu-ilcd-general-lca
             ranges: []
       elementary:
-        []
+        - row_id: ethanol_to_air
+          role: "Ethanol released to outdoor air"
+          name: "Ethanol released to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the released ethanol species from actual included flux application and soldering, based on a compatible measured mass or validated constituent balance and documented actual outlet. Keep post-control channel and fugitive scopes disjoint from retained, removed or destroyed amounts."
+          amount:
+            expression: "Actual attributable measured or evidenced kg divided by positive N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - sdapcd-soldering-operations
+            ranges: []
 allocation_rules:
   - rule_id: allocation_cohort
     applies_to: "assembly burdens and losses"
@@ -461,7 +532,7 @@ dataset_production:
       process_id: "adapter_contract_assembly"
       flow_role: "physical residuals and releases"
       record_type: "disposition and measurement ledger"
-      raw_fields: "lot, identity, net mass, custody or authorization, destination, dates, handling links, measured release species and compartment if present"
+      raw_fields: "lot, identity, net mass, custody or authorization, destination, dates, handling links, measured release species and compartment if present; flux and paste actual supplier grade and solvent mass fraction, separate issue/return, net waste, verified retained/removed quantities, compatible gas-flow/period, covered unit count and capture boundaries"
       collection_method: "Check segregated weights or measured substance releases against direct records and match off-site shipments to receiver documentation."
       unit: "kg by material or substance"
       frequency: "each movement or measured period"
@@ -503,6 +574,18 @@ dataset_production:
       source_ids:
         - honor-prospectus-2020
         - eu-ilcd-general-lca
+    - id: reconcile_flux_residue_and_air
+      applies_to: "ethanol_soldering_flux; spent_ethanol_flux; discarded_sac305_paste; ethanol_to_air"
+      rule: "Link actual in-house batches and documented board readiness. From recognized supplier composition and weighed issue and returns, reconcile net ethanol entering the process against verified retained mass, separate residue and capture/destroyed mass. Use representative measured outdoor emitted mass or a validated closed constituent balance including both the post-control duct and supported fugitive pathways. A measured mass concentration requires matched gas volume and interval. Do not equate unexplained residual or stock difference to ethanol release. Keep purchased populated board burdens outside in-house operations, without duplicating its embedded paste, flux or wastes. Pass reconciled raw amounts to the common normalization."
+      inputs:
+        - cp_parts_stock
+        - cp_residuals
+        - calc_first_count
+      output: "raw attributable kg with distinct fate basis"
+      source_ids:
+        - epa-power-supply-assessment
+        - sdapcd-soldering-operations
+        - alpha-sac305-disposal
   data_quality_requirements:
     - id: dq_contract
       applies_to: "service eligibility"
@@ -574,9 +657,21 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission JRC, ILCD Handbook, General guide for life cycle assessment, detailed guidance, 2010](https://op.europa.eu/en/publication-detail/-/publication/325e9630-8447-4b96-b668-5291d913898e)"
     used_for: "Foreground boundaries, cut-off, unit process accounting, allocation and documented representativeness."
+  - id: "epa-power-supply-assessment"
+    type: "official_guidance"
+    reference: "[U.S. EPA EPA/600/S-95/025](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30003VL4.TXT), Manufacturing Process and Table 1"
+    used_for: "Actual observed ethanol-based flux and waste transfers in a power-supply plant. Apply only to matched in-house stages."
+  - id: "alpha-sac305-disposal"
+    type: "literature"
+    reference: "MacDermid Alpha, ALPHA OM355 SAC305 SDS §13 and solder paste recycling. https://www.macdermidalpha.com/sites/default/files/sds_pdfs/NA/248334_ALPHA%20ASSEMBLY%20SDS%20GHS%20UN_ENGLISH%20%28US%29.PDF#page=9; https://www.macdermidalpha.com/products/circuit-board-assembly/solder-recycling"
+    used_for: "Supports separately managed verified SAC305 surplus, with actual licensed receiving route verified independently."
+  - id: "sdapcd-soldering-operations"
+    type: "official_guidance"
+    reference: "[San Diego County APCD, Soldering Operations](https://www.sdapcd.org/content/dam/sdapcd/documents/permits/emissions-calculation/soldering/APCD-Soldering-Operations.pdf#page=1), pp. 1–2"
+    used_for: "Constituent balance and bounded applicability; evidence must distinguish capture and removal."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c153874994336cf57fb8cee5afe1d01b3ecd22214596f9a0686892bdb0872f48"
+  source_sha256: "sha256:6a3689416390cde0f29ec3c51e7d617f22148352eff2e100127646e50978eae0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7665"
@@ -627,16 +722,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24145"
+    - unit_id: "normative_27248"
       family: "allocation"
       span:
         start:
-          offset: 24145
-          line: 313
+          offset: 27248
+          line: 371
           column: 1
         end:
-          offset: 25716
-          line: 321
+          offset: 28819
+          line: 379
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_cohort | assembly burdens and losses | Trace attributable activities to their original eligible unit or lot, including rejects, replacements, retesting and cancelled starts with incurred work. Group closed jobs only for compatible same-site and same-model assembly routes. Carry actual records from open jobs into their eventual cohort once. A closed cohort with zero acceptances is disclosed separately and has no per-item result. | eu-ilcd-general-lca |\n| allocation_shared | workshop electricity and common support | Subdivide with measured equipment intervals where practicable. For shared variable loads use observed equipment energy or logged time with measured load by operating state. Assign shared base loads with an evidenced physical driver over the same interval and reconcile the eligible share plus other work and unallocated amounts to the source meter. Use sensitivity analysis for a material driver assumption. | eu-ilcd-general-lca |\n| allocation_transfer | consigned inputs, returned articles and waste | Keep customer custody receipts and returns traceable to the declared service and its owner. They add no second service or co-product allocation. Attribute authorized waste and actual treatment without automatic recycling credit. Separately document an evidenced marketable co-product and apply the consuming study's disclosed multifunctionality method only where it exists. | unsd-cpc3-notes-2025; eu-ilcd-general-lca |\n\n"
       headings:
@@ -655,12 +750,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24145
-              line: 313
+              offset: 27248
+              line: 371
               column: 1
             end:
-              offset: 24185
-              line: 313
+              offset: 27288
+              line: 371
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -675,16 +770,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32354"
+    - unit_id: "normative_36702"
       family: "validation"
       span:
         start:
-          offset: 32354
-          line: 348
+          offset: 36702
+          line: 407
           column: 1
         end:
-          offset: 34149
-          line: 357
+          offset: 38497
+          line: 416
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_identity | service and declared unit | Reject an order without evidence of an identifiable fee, owner consignment of the principal board, required electronic parts and enclosure, and continuous owner title through the returned goods. Verify that the accepted article is a complete external regulated AC/DC adapter. An inspection record alone cannot establish eligibility. | unsd-cpc3-notes-2025; unsd-isic4-other-electrical; honor-prospectus-2020 |\n| validation_gate | accepted_adapter_assembly; completed_adapter_return | Join actual physical return and first positive owner acceptance to the same identified complete unit. Validate unique eligible keys and positive N. Reject any held, failed or duplicate unit counted as output. Report acceptance and physical return separately when they occur on different dates. | honor-prospectus-2020; eu-ilcd-general-lca |\n| validation_balance | electricity and physical outputs | Reconcile normalized exchanges to source units, activity intervals and the same denominator. Verify returns and waste as mutually exclusive terminal dispositions, and balance the case, board and complete article ledger within a disclosed measurement uncertainty. Record gaps and skip claims of completeness when evidence is missing. | eu-ilcd-general-lca |\n| validation_scope | consumption of dataset | Check that component upstream chains, separate transport, owner verification and waste treatment are each represented only once in the combined product model. Mark unresolved native identity or quantity evidence before consumption. Report site and time representativeness and any excluded environment compartments. | unsd-cpc3-notes-2025; eu-ilcd-general-lca |\n\n"
       headings:
@@ -703,12 +798,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32354
-              line: 348
+              offset: 36702
+              line: 407
               column: 1
             end:
-              offset: 32376
-              line: 348
+              offset: 36724
+              line: 407
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -766,93 +861,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_24145"
+      unit_id: "normative_27248"
       source_span:
         start:
-          offset: 24258
-          line: 317
+          offset: 27361
+          line: 375
           column: 1
         end:
-          offset: 24726
-          line: 317
+          offset: 27829
+          line: 375
           column: 469
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared"
       identity_kind: "explicit"
-      unit_id: "normative_24145"
+      unit_id: "normative_27248"
       source_span:
         start:
-          offset: 24727
-          line: 318
+          offset: 27830
+          line: 376
           column: 1
         end:
-          offset: 25222
-          line: 318
+          offset: 28325
+          line: 376
           column: 496
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_24145"
+      unit_id: "normative_27248"
       source_span:
         start:
-          offset: 25223
-          line: 319
+          offset: 28326
+          line: 377
           column: 1
         end:
-          offset: 25714
-          line: 319
+          offset: 28817
+          line: 377
           column: 492
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_32354"
+      unit_id: "normative_36702"
       source_span:
         start:
-          offset: 32449
-          line: 352
+          offset: 36797
+          line: 411
           column: 1
         end:
-          offset: 32910
-          line: 352
+          offset: 37258
+          line: 411
           column: 462
     - pointer: "/validation_rules/1"
       rule_id: "validation_gate"
       identity_kind: "explicit"
-      unit_id: "normative_32354"
+      unit_id: "normative_36702"
       source_span:
         start:
-          offset: 32911
-          line: 353
+          offset: 37259
+          line: 412
           column: 1
         end:
-          offset: 33325
-          line: 353
+          offset: 37673
+          line: 412
           column: 415
     - pointer: "/validation_rules/2"
       rule_id: "validation_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32354"
+      unit_id: "normative_36702"
       source_span:
         start:
-          offset: 33326
-          line: 354
+          offset: 37674
+          line: 413
           column: 1
         end:
-          offset: 33740
-          line: 354
+          offset: 38088
+          line: 413
           column: 415
     - pointer: "/validation_rules/3"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_32354"
+      unit_id: "normative_36702"
       source_span:
         start:
-          offset: 33741
-          line: 355
+          offset: 38089
+          line: 414
           column: 1
         end:
-          offset: 34147
-          line: 355
+          offset: 38495
+          line: 414
           column: 407
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -881,27 +976,27 @@ normative_context:
           column: 275
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24145"
+      unit_id: "normative_27248"
       source_span:
         start:
-          offset: 24145
-          line: 313
+          offset: 27248
+          line: 371
           column: 1
         end:
-          offset: 24185
-          line: 313
+          offset: 27288
+          line: 371
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32354"
+      unit_id: "normative_36702"
       source_span:
         start:
-          offset: 32354
-          line: 348
+          offset: 36702
+          line: 407
           column: 1
         end:
-          offset: 32376
-          line: 348
+          offset: 36724
+          line: 407
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -910,5 +1005,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c153874994336cf57fb8cee5afe1d01b3ecd22214596f9a0686892bdb0872f48"
-  generated_content_sha256: "sha256:cdf65b4c70ce9a9e97b6af3adb46cb325fe33f89e946d5208ee612e7d9925656"
+    sha256: "sha256:6a3689416390cde0f29ec3c51e7d617f22148352eff2e100127646e50978eae0"
+  generated_content_sha256: "sha256:0c8bd03f1c9f7498fd48066eda0887b7c32be336521476a8d2dfc02437187155"
