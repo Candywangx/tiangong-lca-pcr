@@ -64,6 +64,7 @@ Declare the qualifiers in dataset metadata, process notes, reference flow commen
 | `boundary_contract` | Scope and ownership | Require the actual separate charge for the shop service and evidence of customer title to the principal stock and completed truss. Match contract and settlement records to the stock issue and release. A material sale or unseparated construction package is ineligible. | `unsd-cpc-3-0-notes-2025`; `metallfors-steel-fabrication-fees`; `metallfors-roof-truss-offer` |
 | `boundary_gate` | One factory and first release | Start at verified receipt of the customer stock at the declared fabrication factory. Include attributable internal transfer, stock preparation, shop joining and priming, inspection, material handling, rework and residual handling within that gate. End at first accepted shop release into customer custody before outbound haul. | `aisc-structural-steel-fabrication-epd`; `ds-steel-roof-truss-epd`; `severfield-shepperton-steelwork`; `hustal-load-bearing-steel-epd` |
 | `boundary_upstream` | Steel, utilities and supplies | Record gross customer stock issues, eligible returns and closing/opening stock for attribution even where the customer bears the upstream steel. In a linked article model assign steel production and external inbound transport once using actual input forms and applicable supplier or regional evidence. Attribute shop utility and purchased consumable backgrounds once to their measured inputs. | `unsd-cpc-3-0-structural-goods`; `aisc-structural-steel-fabrication-epd` |
+| `boundary_gas_combustion` | On-site gas and direct air releases | When actual pipeline gas serves in-boundary shop heating or primer-area equipment, link a supply-only dataset for the cohort's gas burned plus documented attributable unburned gas losses once. Keep the releases of that combustion and separately evidenced on-site leaks or vents in the fabrication inventory. Verify that upstream extraction, processing and delivery end at the site supply point. A combined heating or fuel-use dataset can provide a supply link only if its upstream supply is separable and its use-stage releases are excluded from that link. Steel production remains in the linked upstream article model. | `ipcc-2006-stationary-combustion`; `ipcc-2006-fugitive-gas` |
 | `boundary_scope_change` | Different work or release state | Keep separately contracted finishing, steel production, merchant articles, component-only work, repair, transport, installation, use and end-of-life outside the inventory. If the first documented acceptance occurs after transport, erection, or external coating, this service boundary cannot be substantiated. Direct releases need site evidence that distinguishes emissions from collected residues. | `unsd-cpc-3-0-notes-2025`; `metallfors-steel-fabrication-fees`; `ds-steel-roof-truss-epd` |
 
 ### Boundary Abstraction
@@ -139,17 +140,18 @@ Use this row when measured supply matches the verified low-voltage end-use flow.
 
 ###### Pipeline natural gas (`natural_gas_input`)
 
-Record only gas measurably consumed by in-boundary shop heat or primer-area utilities. Declare volume conditions. Keep upstream gas supply and evidenced onsite environmental releases distinct.
+Record actual metered gas attributable to the cohort's shop heat or primer-area equipment. Reconcile the in-boundary fuel quantity burned and separately documented on-site unburned losses on the same volume basis. Retain any unexplained difference as a gap.
 
 - Selected flow: Pipeline natural gas
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3 / `93a60a57-a3c8-12da-a746-0800200c9a66`
-- Amount rule: Metered volume and documented attributable share, using a consistent reported reference condition.
+- Amount rule: Metered volume reconciled to the cohort's gas burned plus documented attributable unburned losses, at the declared volume reference conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Source rule (`source_rule`)
-- Sources: `aisc-structural-steel-fabrication-epd`
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_gas`
+- Sources: `aisc-structural-steel-fabrication-epd`; `ipcc-2006-stationary-combustion`; `ipcc-2006-fugitive-gas`
 
 ###### Flux Cored Wire (`flux_cored_wire_input`)
 
@@ -328,6 +330,158 @@ Keep segregated discarded primer residue distinct by formulation and condition. 
 
 ##### Elementary flows
 
+Where stationary equipment burns gas for this cohort, quantify each applicable greenhouse gas separately in mass of gas. Assess material combustion pollutants against the actual equipment, fuel and outlet evidence. Record any additional supported species or size fraction as its own exchange and avoid overlapping totals. Record an absent source only with evidence. Retain row-specific gaps when activity, release, factor suitability or identity remains unresolved.
+
+###### Fossil carbon dioxide emitted to air from gas combustion (`gas_combustion_fossil_co2_output`)
+
+Quantify whenever fossil gas is burned in eligible equipment. For a documented blend, use the fossil fraction on the same carbon or fuel basis as the quantification method.
+
+- Selected flow: Fossil carbon dioxide emitted to air
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Amount rule: Attributed outlet mass or fossil fuel activity multiplied by the applicable fossil CO₂ factor.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas`
+- Sources: `ipcc-2006-stationary-combustion`
+
+###### Biogenic carbon dioxide emitted to air from gas combustion (`gas_combustion_biogenic_co2_output`)
+
+Quantify separately where supply and fuel records substantiate a biogenic fraction of the gas combusted. Keep uncertainty about carbon origin explicit.
+
+- Selected flow: Biogenic carbon dioxide emitted to air
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Amount rule: Attributed biogenic outlet mass or biogenic fuel activity multiplied by the applicable biogenic CO₂ factor.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas`
+- Sources: `ipcc-2006-stationary-combustion`
+
+###### Methane emitted to air in gas combustion exhaust (`gas_combustion_methane_output`)
+
+Quantify CH₄ in exhaust where gas is burned. Include burner slip captured by the measurement or matched factor and keep separately documented leaks or vents outside this row.
+
+- Selected flow: Methane emitted to air in combustion exhaust
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Amount rule: Attributed outlet mass or combusted gas activity multiplied by the applicable CH₄ factor for the observed duty.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas`
+- Sources: `ipcc-2006-stationary-combustion`; `epa-ap42-natural-gas-combustion`
+
+###### Nitrous oxide emitted to air from gas combustion (`gas_combustion_nitrous_oxide_output`)
+
+Quantify N₂O where gas is burned and match the measurement or factor to the actual equipment, operating mode and controls.
+
+- Selected flow: Nitrous oxide emitted to air
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Amount rule: Attributed outlet mass or combusted gas activity multiplied by the applicable N₂O factor.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas`
+- Sources: `ipcc-2006-stationary-combustion`; `epa-ap42-natural-gas-combustion`
+
+###### Nitrogen oxides emitted to air from gas combustion (`gas_combustion_nitrogen_oxides_output`)
+
+Quantify material NOₓ for the actual combustor and controls. Disclose the reported mass convention, such as NOₓ expressed as NO₂.
+
+- Selected flow: Nitrogen oxides emitted to air
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Amount rule: Attributed outlet mass or combusted gas activity multiplied by the matching NOₓ factor, preserving its mass convention.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Carbon monoxide emitted to air from gas combustion (`gas_combustion_carbon_monoxide_output`)
+
+Quantify material CO for the actual combustor. Cover significant changes in load and start-up or shut-down where they affect completeness.
+
+- Selected flow: Carbon monoxide emitted to air
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Amount rule: Attributed outlet mass or combusted gas activity multiplied by the matching CO factor for each covered duty.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Sulfur dioxide emitted to air from gas combustion (`gas_combustion_sulfur_dioxide_output`)
+
+Quantify material SO₂ where the fuel sulfur or outlet evidence supports applicability. Use the actual gas sulfur basis for a sulfur-dependent estimate.
+
+- Selected flow: Sulfur dioxide emitted to air
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Amount rule: Attributed outlet mass or combusted gas activity multiplied by an applicable sulfur-adjusted SO₂ factor.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Fine particulate matter emitted to air from gas combustion (`gas_combustion_pm25_output`)
+
+Quantify material PM2.5 when outlet evidence or an applicable source supports this size fraction. Keep filterable and condensable coverage explicit and distinguish combustion from metal dust or primer droplets.
+
+- Selected flow: Fine particulate matter PM2.5 emitted to air
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Amount rule: Attributed outlet mass or combusted gas activity multiplied by a matching PM2.5 factor. Report overlapping size or fraction totals only once in the inventory.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Formaldehyde emitted to air from gas combustion (`gas_combustion_formaldehyde_output`)
+
+Quantify material formaldehyde if evidence identifies it in gas combustion exhaust. Keep it distinct from primer emissions and avoid counting it again in an overlapping organic-compound total.
+
+- Selected flow: Formaldehyde emitted to air
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Amount rule: Attributed outlet mass or combusted gas activity multiplied by a matching formaldehyde-specific factor.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Methane emitted to air from on-site gas loss (`site_gas_loss_methane_output`)
+
+Use only with site evidence of attributable unburned gas escaping into air, such as a documented leak or vent. Keep it distinct from burner exhaust and losses already covered by the upstream gas supply.
+
+- Selected flow: Methane emitted to air from on-site gas loss
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Amount rule: Attributed measured CH₄ mass or evidenced released gas quantity multiplied by the site-specific methane content on a compatible unit basis.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_gas`
+- Sources: `ipcc-2006-fugitive-gas`
+
 ###### Iron emitted to air (`iron_to_air_output`)
 
 Report only iron measured or supported by documented site-specific speciation in an in-boundary air discharge. Captured grinding dust or undifferentiated fume cannot establish iron emitted to air.
@@ -377,15 +531,18 @@ These protocols are also standalone site ledgers. Retain linked raw records unde
 | `cp_release` | `factory_truss_fabrication` | Service denominator and physical transfer | Acceptance and calibrated scale ledger | Article ID, order, drawing revision, shop-primer state, acceptance actor/date/site, gross, tare or direct net, scale ID and check, custody signature | Join signed first factory release and unique truss ID to its original calibrated scale ticket before external haul. Record all rejected, replaced, or repeated release IDs. | kg | Each physical truss and each release event | All eligible first releases for the cohort | Same factory gate and matched order | Sum unique first accepted net truss mass in kg and retain separate custody quantities | Raw weighing and tare evidence, calibration status, signed release, duplicate reconciliation |
 | `cp_stock` | `factory_truss_fabrication` | Steel inputs, inventory and owner returns | Steel receipt, stock and recovery ledger | Product form, grade, heat and lot IDs, title, issue quantity, opening and closing work in progress, reusable return mass, scheduled transfer ID | Reconcile each measured job issue to returns, accepted article and residuals, retaining physical custody and job genealogy | kg | Each stock movement and period close | Full activity window for matched releases | Same factory and documented customer-owned stock | per 1 kg reference flow | Issue slips, weight evidence, heat/lot genealogy, closing stock and transfer receipts |
 | `cp_utility` | `factory_truss_fabrication` | Utility and metered facility loads | Meter and job activity ledger | Supply identity, meter and circuit scope, time and unit readings, job and bay ID, direct and shared loads, driver times/mode, idle load, missing readings | Prefer job-specific meters, retain shared-meter boundary and reconcile attributable shares with measured total. Preserve actual data for each separate utility. | kWh, MJ and separately evidenced native units | Every logged interval or matching batch | Job window from arrival handling to first release, including documented rework | Plant and metered equipment serving the matched cohort | per 1 kg reference flow | Meter checks, time logs, bills, shared-pool validation and allocation sensitivity |
+| `cp_gas` | `factory_truss_fabrication` | Gas use and direct air releases | Gas balance, equipment operation and air emission records | Meter, raw and corrected readings and conditions, gas composition and origin, supplier heating value and basis, equipment ID, purpose, firing class, rated heat input, operating interval and duty, actual controls, shared attribution, documented unburned losses, stack measurements and flow where needed, factor source and denominator, species and release compartment | Reconcile the source meter to equipment fuel use and separately evidenced unburned losses. Match outlet measurements or suitable factors to each covered equipment and duty. For a shared supply assign by the causal driver under the allocation rule and keep unresolved portions explicit. Sum attributable quantities on matching bases. Maintain separate burned, lost and unresolved quantities and prevent overlap between measured and estimated emission periods. | m3 at declared conditions, MJ where required, and kg of each emitted species | Each metered or documented operating interval, test window and recorded loss event | The matched fabrication and rework window for the accepted cohort | Same plant, supplying meter, in-boundary equipment and documented on-site loss points | per 1 kg reference flow | Meter and supplier records, equipment and control logs, outlet tests, factor applicability and unit conversions, loss evidence, shared-pool reconciliation |
 | `cp_consumables` | `factory_truss_fabrication` | Joining, primer and packaging supplies | Issue and return log | Product and lot ID, owner, issue/unused return, tare, metered gas unit and conditions, supplier product properties, shift and purpose | Trace actual consumables to the matched job. Measure net withdrawals and maintain distinct rows for each used material or supplied formulation. | kg with recorded raw volume where applicable | Each issue, return and production shift | All releases and associated rework window | Job and actual factory stores or utilities | per 1 kg reference flow | Supplier labels or batch sheets, scale or cylinder logs and unit-conversion evidence |
-| `cp_residues` | `factory_truss_fabrication` | Rework, residues and direct releases | Rejection, custody, waste and emission ledger | Job/truss IDs, operation interval, reject/rework state, net mass, sample or measurement basis, owner, consignee, waste docket, fate evidence, source and compartment | Link each outcome to its job and weigh each selected waste stream and stock return. Use actual site measurements or site-validated quantification for each direct emission. Distinguish captured from released mass. | kg | Each exception or movement, measured emission interval | Full job and reporting period with subsequent fate confirmation dated separately | Same fabrication site and documented recipients | Sum attributable measured mass by distinct fate or emission, retain incomplete destination or measurement explicitly | Weighing and custody dockets, signed rework records, emission monitoring evidence and follow-up receipts |
+| `cp_residues` | `factory_truss_fabrication` | Rework, residues and direct releases | Rejection, custody, waste and emission ledger | Job/truss IDs, operation interval, reject/rework state, net mass, sample or measurement basis, owner, consignee, waste docket, fate evidence, source and compartment | Link each outcome to its job and weigh each selected waste stream and stock return. Use actual site measurements or site-validated quantification for direct emissions from grinding, welding and priming. Distinguish captured from released mass. Use cp_gas for direct gas-related releases. | kg | Each exception or movement, measured emission interval | Full job and reporting period with subsequent fate confirmation dated separately | Same fabrication site and documented recipients | Sum attributable measured mass by distinct fate or emission, retain incomplete destination or measurement explicitly | Weighing and custody dockets, signed rework records, emission monitoring evidence and follow-up receipts |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `calc_first_accepted_mass` | `roof_truss_fabrication_service` and `accepted_truss_custody_output` | Net release mass equals gross article and tare-bearing items less the matching tare, or the traceable direct net reading. Sum one eligible positive reading for each unique first accepted truss. Use that matched sum as the denominator to report one net accepted kg. | cp_contract; cp_release | Positive net accepted cohort kg and matched release list | `metallfors-roof-truss-offer`; `aisc-structural-steel-fabrication-epd` |
-| `calc_attributed_exchange` | All site inventory exchanges | For each exchange quantity, add directly measured eligible amounts and the attributable share of the shared remainder for the same cohorts. Divide this attributable total by the eligible cohort net kg. Reconcile shared meter readings to direct, jointly attributable, idle and unresolved portions without assigning the same amount twice. | cp_release; cp_stock; cp_utility; cp_consumables; cp_residues | Exchange amount per declared reference flow and disclosed unassigned shares | `aisc-structural-steel-fabrication-epd` |
+| `calc_attributed_exchange` | All site inventory exchanges | For each exchange quantity, add directly measured eligible amounts and the attributable share of the shared remainder for the same cohorts. Divide this attributable total by the eligible cohort net kg. Apply the dedicated rules below for combustion and on-site gas loss emissions and normalize each result to eligible mass once. Reconcile shared meter readings to direct, jointly attributable, idle and unresolved portions without assigning the same amount twice. | cp_release; cp_stock; cp_utility; cp_consumables; cp_residues | Exchange amount per declared reference flow and disclosed unassigned shares | `aisc-structural-steel-fabrication-epd` |
+| `calc_gas_combustion_emissions` | Direct air emissions from stationary gas use | For each equipment and duty, use attributable outlet mass from representative measurements after controls, integrating concentration and exhaust flow over matching conditions and time where needed, or multiply the attributable combusted fuel activity by an applicable species-specific factor for the uncovered period. Identify equipment and use class, such as a shop space heater or primer-area process heater, rated heat input, operating duty and controls. Prefer representative plant measurements or suitable local and equipment-specific factors. Use an applicable IPCC stationary factor for greenhouse gases or an applicable equipment factor for pollutants only after documenting the match and any proxy uncertainty. Match volume factors to the same gas composition and volume reference conditions. Record meter temperature and absolute pressure, any moisture correction, and the corresponding basis of the corrected volume. For net-energy factors multiply corrected burned volume by the evidenced net calorific value per volume for the same gas and conditions. Match gross-energy factors on their gross basis using evidenced conversion. Sum only disjoint measured and estimated contributions and divide each gas or pollutant total by the same net accepted cohort kg. Keep gas that bypasses combustion out of the burned-fuel activity and report evidenced methane from those losses separately. | cp_gas; cp_release | kg of each greenhouse gas or pollutant per kg net accepted cohort mass | `ipcc-2006-stationary-combustion`; `epa-ap42-natural-gas-combustion`; `ipcc-2006-fugitive-gas` |
+| `calc_site_gas_loss_methane` | `site_gas_loss_methane_output` | Use measured methane mass or convert documented unburned released gas to methane using its evidenced site-specific methane content on compatible units and reference conditions. For volume-based composition, convert the resulting methane volume to mass with a documented conversion for those conditions. Divide the attributed methane mass by the same net accepted cohort kg. An unexplained gas balance remainder stays unresolved until the location and release are established. | cp_gas; cp_release | kg of methane from attributable site leaks or vents per kg net accepted cohort mass | `ipcc-2006-fugitive-gas` |
 | `calc_steel_balance` | Physical metal custody and destinations | Opening steel work in progress plus issued steel and added measured steel mass must reconcile to steel in accepted articles, usable stock returns, returned rejects, discarded rejects, cutting scrap, separately measured steel in captured and directly released streams, and closing steel work in progress. Calculate and report the remaining difference with propagated weighing and steel-fraction uncertainty. Keep primer solids outside the steel ledger and document any missing separation in finished net mass. | cp_release; cp_stock; cp_consumables; cp_residues | Steel balance, uncertainty and unexplained mass in kg | `aisc-structural-steel-fabrication-epd`; `bhel-jagdishpur-steel-work-terms` |
 
 ### Data Quality Requirements
@@ -404,6 +561,7 @@ These protocols are also standalone site ledgers. Retain linked raw records unde
 | `validation_eligibility` | Offer, ownership and release | Require the actual fabrication charge, customer principal-stock and output title, matched initial material custody and first accepted release at the fabrication gate. A seller's own-account invoice, incomplete article, custody-only tally or bundled erection line cannot substantiate this service. | `unsd-cpc-3-0-notes-2025`; `metallfors-steel-fabrication-fees`; `unsd-isic4-2511` |
 | `validation_reference` | Reference quantity and matched cohort | Require one stable first-release identifier per article, positive measured accepted net mass, unchanged drawing revision within the cohort and a traceable normalization series. Reject repeated acceptance, names or weights used as a proxy for title, gross weights, missing tare, and a zero eligible denominator. Check the service and custody rows share the same acceptance event without a second physical output. | `ds-steel-roof-truss-epd`; `aisc-structural-steel-fabrication-epd` |
 | `validation_materials_fate` | Steel balance and actual outlets | Reconcile documented steel inputs, stock, retained metal and measured outputs within justified measurement uncertainty. Require distinct owner returns, rejects, offcuts, captured residues and direct emissions. Flag any unsupported destination, unquantified release or unresolved balance and disclose resulting incompleteness. | `bhel-jagdishpur-steel-work-terms`; `aisc-structural-steel-fabrication-epd` |
+| `validation_gas_reconciliation` | Gas input and conditional direct emissions | When in-boundary gas combustion is recorded, verify coverage of fossil CO₂ and biogenic CO₂ as applicable, CH₄, N₂O and material air pollutants for each relevant equipment and operating mode. Check the actual site time, fuel and measurement bases, factor applicability and unit conversions, the shared pool, and the common accepted-mass denominator. Reconcile cohort gas supply to burned gas plus documented unburned losses. Flag an unexplained difference and each unresolved gas or emission row, specifying the missing evidence and completeness effect. Check that fuel-supply and heating datasets do not duplicate the foreground releases and that stack CH₄, separately evidenced on-site methane losses and upstream losses are booked only once. | `ipcc-2006-stationary-combustion`; `epa-ap42-natural-gas-combustion`; `ipcc-2006-fugitive-gas` |
 | `validation_coverage` | Native exchange mapping, data and interpretation | Review native identities against documented product, waste or elementary role, unit and actual state before exchange publication. Report observed and missing coverage, unknown causes and unsuccessful workload. No public fee, aggregate EPD value, numeric yield, gas-use or emission amount substitutes for matched site evidence. | `aisc-structural-steel-fabrication-epd`; `hustal-load-bearing-steel-epd`; `ds-steel-roof-truss-epd` |
 
 ## 10. Published Dataset Profile
@@ -432,3 +590,6 @@ These protocols are also standalone site ledgers. Retain linked raw records unde
 | `severfield-shepperton-steelwork` | `literature` | [Severfield, Shepperton South Studios project account](https://www.severfield.com/projects/shepperton-south-studios) | Completed trusses assembled in the factory and transported separately from later site work. No ownership or job inventory evidence. |
 | `hustal-load-bearing-steel-epd` | `literature` | [Hustal, Load bearing steel structures, EPD-IES-0010926:001](https://www.environdec.com/library/epd10926) | Qualitative evidence of finished cut and welded carbon-steel products including trusses, with shop primer among the reported states. Aggregates products and treatments. |
 | `aisc-structural-steel-fabrication-epd` | `literature` | [AISC, Fabrication Process for Structural Steel](https://app.smartepd.com/epd-library/6903b6c1aaa0a4da59481c2e) | Qualitative evidence for fabrication inventory, utilities, ancillary supplies and scrap. Its scope differs and its industry results supply no quantity for this service. |
+| `ipcc-2006-stationary-combustion` | `official_guidance` | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Vol. 2, Ch. 2, §2.3.1, Eq. 2.1, Table 2.3 and §2.3.3.1–4](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | Stationary combustion activity and GHG calculation, manufacturing category, net calorific basis and separate fuel fractions. Apply to the factory inventory with its own activity records. |
+| `epa-ap42-natural-gas-combustion` | `official_guidance` | [U.S. EPA, AP-42 §1.4 Natural Gas Combustion, 1998 with October 2026 correction, §§1.4.2–1.4.4 and Tables 1.4-1 to 1.4-3](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf) | Equipment, controls and pollutant coverage for applicable natural-gas boilers and furnaces, with volume and heating-value conventions. No factor applies by default to this fabrication route. |
+| `ipcc-2006-fugitive-gas` | `official_guidance` | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Vol. 2, Ch. 4, §4.2.1 and Table 4.2.1](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_4_Ch4_Fugitive_Emissions.pdf) | Distinction between equipment leaks, venting and combustion for useful heat. No upstream gas-system factor is transferred to the fabrication site. |
