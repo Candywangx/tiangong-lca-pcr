@@ -124,6 +124,36 @@ Trace the enclosure to the approved model and its own inventory lot.
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `taimatsu-backup-pack`
 
+###### Separately issued pack-level battery management system assembly (`issued_pack_bms`)
+
+Record the customer-owned BMS hardware assembly issued separately for the declared pack model. Match the actual part, revision and lot to the pack bill of materials and installation or other disposition. Hardware embedded in another recorded incoming assembly stays in that parent item. Track any delivered external controller outside the pack inventory.
+
+- Selected flow: Separately issued pack-level battery management system assembly
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_pack_electronics_and_busbar`
+- Sources: prime-backup-architecture, ul-pack-test
+
+###### Separately issued bare Cu-ETP copper pack busbar (`issued_bare_cu_etp_busbar`)
+
+Apply to a customer-owned battery pack interconnect verified by the drawing and received lot to be a bare Cu-ETP copper busbar and issued as its own article. Record the actual conductor grade and finish. Give busbars with another identified material or plating their own article identity. Keep embedded interconnects on the source assembly's account.
+
+- Selected flow: Separately issued bare Cu-ETP copper pack busbar
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_pack_electronics_and_busbar`
+- Sources: prime-backup-architecture, ems-battery-busbars
+
 ###### Purchased factory electricity (`purchased_electricity`)
 
 Use net purchased factory supply at the declared meter boundary and avoid duplicate accounting of internal electricity use.
@@ -198,6 +228,36 @@ Link the original issue, material status and return receipt.
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `taimatsu-backup-pack`
 
+###### Separately returned usable pack-level BMS assembly (`returned_pack_bms`)
+
+Use for an identified BMS assembly actually transferred to authorized customer custody as usable stock. Link the issued and returned serial or lot, condition and owner. An internally held item stays in stock, and a BMS still present in a returned pack stays on that pack's custody record.
+
+- Selected flow: Separately returned usable pack-level BMS assembly
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_pack_electronics_and_busbar`
+- Sources: prime-backup-architecture, ghg-inventory-method
+
+###### Separately returned usable bare Cu-ETP copper busbar (`returned_bare_cu_etp_busbar`)
+
+Use for the mass of an issued bare Cu-ETP busbar actually returned as usable stock, with material and finish identity, condition and signed custody. Count the transfer once independently of intact pack handoffs.
+
+- Selected flow: Separately returned usable bare Cu-ETP copper busbar
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_pack_electronics_and_busbar`
+- Sources: ems-battery-busbars, ghg-inventory-method
+
 ###### Rejected assembled pack transferred as retained customer material (`returned_rejected_pack`)
 
 This is a non-reference custody return. Any later work lies outside the accepted service case.
@@ -242,6 +302,36 @@ Record discarded enclosures separately when they cross the waste interface as di
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `taimatsu-backup-pack`
 
+###### Separately discarded pack-level BMS assembly (`discarded_pack_bms`)
+
+Use for physically separate pack BMS hardware that actually leaves as an identified waste with documented receiver and route. Record state, net mass and held inventory. A board or assembly still inside an intact pack remains part of that reject's terminal waste or custody transfer.
+
+- Selected flow: Separately discarded pack-level BMS assembly
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_pack_electronics_and_busbar`
+- Sources: prime-backup-architecture, ghg-inventory-method
+
+###### Segregated bare Cu-ETP copper busbar waste (`discarded_bare_cu_etp_busbar`)
+
+Use for identifiable bare Cu-ETP busbar rejects or attributable offcuts actually segregated and transferred as waste. Verify the conductor grade, condition, net mass and receipt. Preserve contaminated or mixed material on the actual identified waste stream and leave embedded mass on the intact pack's account.
+
+- Selected flow: Segregated bare Cu-ETP copper busbar waste
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_pack_electronics_and_busbar`
+- Sources: ems-battery-busbars, ghg-inventory-method
+
 ###### Discarded assembled pack reject (`discarded_rejected_pack`)
 
 Use verified disposition evidence to close the lot and keep constituent mass within the whole pack total.
@@ -280,6 +370,7 @@ Use closed, linked work-order, stock, release, utility and disposition records. 
 | `cp_first_release` | `contract_stationary_pack_assembly` | denominator and genealogy | acceptance register | order, lot, pack ID, parent or replacement ID, finished state, inspection record ID, decision, time, authorized approver, duplicate or hold status | Match first positive release to the complete pack and accepted order. Preserve the criterion reference and final decision, and track rejected and replacement items separately. | item | per release or disposition event | all attempts through order closure | converter and factory gate | Count each distinct accepted finished unit once within its verified lineage. | Authorized release, inventory match, complete-state evidence and timestamp trace. |
 | `cp_material_closure` | `contract_stationary_pack_assembly` | stock, transfers and residuals | inventory, weighing and destination records | order, lot, owner, material, state, event, gross, tare, net, original unit, scale or same-lot mass evidence, disposition, authorized receiver | Join actual material issue, unit mass, opening and closing stock, usable returns and closed rejects to physical handoff or signed treatment receipt. Segregate recorded net quantities by material identity and actual outcome. | kg | per issue, stock checkpoint, weighing and handoff | matched job from issue to evidenced disposition | stores, factory gate and authorized recipients | Sum each distinct event once by material and fate. Keep complete-pack mass separate from constituent entries when reconciling the common mass boundary. | Scale verification or lot-based mass with uncertainty, opening and closing records, disposition and receiver trace. |
 | `cp_meter_balance` | `contract_stationary_pack_assembly` | purchased utilities | meter and activity records | meter, supplier, site, order, interval, readings, original unit, all sharing jobs, driver and method | Reconcile attributable readings to the factory totals. Include documented resources used by relevant attempts and release checks. Identify additional purchased utilities on their own measured bases. | MJ for electricity; actual unit for other identified utilities | per meter interval and matched run window | matched cohort and all co-users covered by shared intervals | converter and relevant meters | Subdivide or allocate each measured resource, reconcile allocated and unassigned amounts, and retain source units. | Meter calibration or verification, interval coverage and documented physical attribution. |
+| cp_pack_electronics_and_busbar | contract_stationary_pack_assembly | Separately issued pack BMS and conductor interconnects | Approved bill of materials, inventory, weighing, release and disposition records | Order and pack ID, approved model and revision, part and lot, grade and finish, owner, parent assembly, actual issue and usable return, stock and work in progress, installed or removed parts, rejected-state and receiver records | Match actual issue and any installation to the approved pack bill of materials. Tare weights or convert recorded counts with a verified same-lot mass. Verify physically separate returns and waste. For applicable damaged lithium-ion packs, capture documented condition and authorized disposition in the actual pack record. | kg | Each physical issue, installation or removal, stock checkpoint, return and waste transfer | Matched factory cohort and first verified disposition | Converter stock, assembly and acceptance areas, customer or waste receiver | per 1 item reference flow | Approved bill of materials and release, part label or material certificate, source and weight evidence, ownership and actual recipient |
 | `cp_inventory_screen` | `contract_stationary_pack_assembly` | coverage | site inventory and environmental evidence | active input, release medium, residual class, evidence ID, amount, presence status, proxy, exclusion, uncertainty | Compare actual job records, resource totals, disposition documents and environmental evidence. Record each exchange as present with evidence, confirmed absent or unknown. | records and physical unit where applicable | per cohort and when route or source changes | matched service and residual closure window | converter and authorized interfaces | Review each distinct exchange and keep a traceable record of any unverified extent. | Source registers, reconciliation and review evidence. |
 
 ### Calculation Rules
@@ -288,6 +379,7 @@ Use closed, linked work-order, stock, release, utility and disposition records. 
 | --- | --- | --- | --- | --- | --- |
 | `calc_accepted_count` | denominator | N equals the number of distinct complete pack identifiers with first qualifying acceptance. Join duplicate or replacement IDs to their job lineage and count the final accepted item once. Require N > 0 for normalization. | `cp_order_title`, `cp_first_release` | N in item | `unsd-cpc3-division88`, `taimatsu-backup-pack` |
 | `calc_net_and_balance` | documented solids | Use net mass equal to gross mass minus tare or same-lot measured mass per item times the documented count. Reconcile opening physical stock plus external job issues to accepted pack mass, customer returns, terminal waste, separately quantified losses and closing physical stock. Count each terminal fate once. Explain residual differences and compare them with documented measurement uncertainty rather than filling a balance gap by assumption. | `cp_material_closure`, `cp_first_release`, `cp_inventory_screen` | kg by material and destination, and reconciled cohort mass difference | `taimatsu-backup-pack`, `ghg-inventory-method` |
+| calc_pack_electronics_and_busbar | Separately identified BMS and busbar interfaces | For the matched closed cohort, reconcile opening stock and external issues by part and owner to closing stock, installed mass on accepted or intact rejected packs, documented separate returns and waste, and any supported other fate. Use gross minus tare or verified same-lot unit mass times count. Record a physical return as its own output on the same gross issue basis. Internal reissues and parent assembly constituents stay in the subsidiary ledger. Divide attributable exchange quantities by positive N. | cp_pack_electronics_and_busbar, cp_first_release, calc_accepted_count | kg per item by identified exchange and actual fate | prime-backup-architecture, ems-battery-busbars, ghg-inventory-method |
 | `calc_assigned_electricity` | electricity | Convert recorded kWh values to MJ using 1 kWh = 3.6 MJ. Sum direct job readings and the matched physically assigned share of each common reading, with each measured quantity counted once. | `cp_meter_balance` | attributable factory electricity in MJ | `ghg-inventory-method` |
 | `calc_normalized_inventory` | per-item inventory | Divide each attributable material mass or resource quantity by N for the exact same closed cohort. Preserve separate exchanges and original source records. Include measured attributable failed attempts and closure flows in the numerator. | `cp_first_release`, `cp_material_closure`, `cp_meter_balance`, `cp_inventory_screen` | kg per item, MJ per item, or actual identified exchange unit per item | `unsd-cpc3-division88`, `ghg-inventory-method` |
 
@@ -310,6 +402,7 @@ Review the signed commercial, stock, release and environmental evidence behind e
 | `val_paid_complete_pack` | scope | Reject absent or inconsistent fee, ownership, new sealed commercial input status, stationary civil backup application, completed pack state or first authorized factory gate release. A shipment record, goods invoice, catalog description or separately commissioned test alone is insufficient. | `unsd-cpc3-division88`, `unsd-cpc3-service-88752`, `unsd-cpc3-accumulator-goods`, `unsd-isic-2720`, `prime-customer-cells`, `taimatsu-backup-pack`, `tongrun-pack-pricing` |
 | `val_count_and_basis` | service denominator and scope match | Require a positive unique first accepted count and consistent item, kg and MJ bases. Exclude later releases and rejected or unfinished units. Confirm the counted cohort matches every normalized numerator. A count derived solely from stock or invoices fails. | `taimatsu-backup-pack`, `ghg-inventory-method` |
 | `val_material_fate` | custody and completeness | Check measured net mass and cohort balance, trace stock, returns and authorized waste destination, and review open holds, reported missing amounts and uncertainty. Reject overlapping terminal fates or repeat counting of the completed pack and its constituents. Unexplained material residuals and unknown disposition preclude a complete result. | `taimatsu-backup-pack`, `ghg-inventory-method` |
+| val_pack_electronics_and_busbar | Pack-level BMS, specified busbar and actual dispositions | Verify the model, classification of the part within the pack, material certificate or label, owner, part-level issue and matched acceptance record. Where a component physically leaves separately, verify the documented condition and custody or waste receipt. Prevent duplicate reporting of BMS or busbars within the parent input or intact pack reject. Keep sealed cells unbreached within the declared operations and use the actual pack condition and authorized receiver for waste cases. | prime-backup-architecture, ems-battery-busbars, ul-pack-test, us-epa-li-ion-recycling-faq |
 | `val_resources_and_interfaces` | allocation and wider model | Reconcile allocated utility quantities against meters and the physical driver totals. Verify separate material custody, service and waste interfaces and prevent duplicate upstream or treatment burdens. Require evidence of absence before reporting an inactive flow as zero. | `unsd-cpc3-division88`, `ghg-inventory-method` |
 
 ## 10. Published Dataset Profile
@@ -337,4 +430,8 @@ Review the signed commercial, stock, release and environmental evidence behind e
 | `taimatsu-backup-pack` | literature | Taimatsu Tech, Lithium Battery Pack, examples, track record and FAQ. https://www.taimatsu.com.tw/en/lbp.html | First-party backup pack examples, customer-supplied cell option, lot traceability and outgoing pack quality records. |
 | `tongrun-pack-pricing` | literature | Jiangsu Tongrun Equipment, issuance review response, 27 June 2024, printed pp. 1-178 and 1-184. https://static.cninfo.com.cn/finalpage/2024-06-27/1220483857.PDF | Named outsourced stationary storage pack processing on purchaser-supplied cells and per-piece service charges excluding cells. The filing distinguishes complete cabinet integration and provides no complete backup pack order qualification. |
 | `tongrun-pack-contract` | literature | Jiangsu Tongrun Equipment, offering prospectus, 31 July 2024, printed p. 1-1-70. https://static.cninfo.com.cn/finalpage/2024-07-31/1220755507.PDF | Corroborates a named actual pack processing contract and a processing payment claim. It supplies no accepted cohort or title proof. |
+| prime-backup-architecture | literature | [Prime Energy Contract Services, Battery Architecture & Pack Design, BMS & System Integration and Power Distribution & Busbars](https://primeenergycs.com/engineering/battery-architecture-pack-design/) | Contractor describes BMS and conductive interconnects within pack architectures based on sealed cells. |
+| ems-battery-busbars | literature | [EMS, Battery Busbars for Accumulator Packs, and Conductor Material & Insulation](https://ems-power.com/en/battery-busbars) | Manufacturer identifies bare Cu-ETP and distinct plated or alternate busbar materials as actual interconnect product types. |
+| ul-pack-test | literature | [UL Solutions, Battery Module and Pack Testing for Manufacturers, BMS functional safety and stationary applications](https://www.ul.com/services/battery-module-and-pack-testing-manufacturers) | Safety and functional check context for pack-level BMS in stationary applications. The job's own release documentation establishes its actual checks. |
+| us-epa-li-ion-recycling-faq | official_guidance | [US EPA, Lithium-Ion Battery Recycling FAQ, damaged, defective or recalled batteries](https://www.epa.gov/hw/lithium-ion-battery-recycling-frequently-asked-questions) | Distinguishes intact from breached cells and applicable observed condition as waste-handling evidence for lithium-ion packs. Apply the job's actual local documentation and receiver. |
 | `ghg-inventory-method` | standard | WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, Chapters 8 and 9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | General principles for primary site activity data, physical allocation and data-quality disclosure. |
