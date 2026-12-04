@@ -74,7 +74,8 @@ sync_with: pcr.en-US.md
 | `eligible_service_gate` | 已完成服务 | 要求有偿处置订单、验收接管、既有等级及封闭状态凭证，并确认实际等级、场址和单元在当时获授权。以签署或可认证的首次永久置放记录确认服务完成。场址控制记录提供建模所用的观察证据。 | `unsd-cpc3-notes-2025`, `lancashire-disposal-contract-2026`, `ea-whitemoss-consolidation-2019`, `ea-landfill-waste-acceptance` |
 | `exception_fates` | 暂存、拒收和改道份额 | 单独登记接管前拒收。按同一净质量基准核对已接收份额的置放、暂存、退回和移交状态。每项重复活动按实际事件登记一次。将有证据的重复活动归于随后置放的相应份额，另行披露无关或归属未定的活动。 | `ea-landfill-waste-acceptance`, `eu-pef-2021` |
 | `observed_horizon` | 置放、封场和后期管护 | 纳入可归属且有实测证据的置放批次前景活动。分别按实际观察期间列示封场和后期管护，并纳入已验证可归属的交换。披露观测和归属缺口以及实测总量之外的未来负担。 | `ea-landfill-aftercare`, `eu-pef-2021` |
-| `residual_and_release` | 留存、残余物移交及排放 | 分别报告已置放废物留存、移交有明确接收方的实际残余物、场内转移和直接排放。残余物运输和处理的关联负担各计一次。基本流须具备实测排放物质、受纳环境、期间和可归属的数量。许可、监测观察、未检出和无记录均不提供默认排放因子或默认零值。 | `ea-whitemoss-consolidation-2019`, `ea-landfill-aftercare` |
+| `residual_and_release` | 留存、残余物移交及排放 | 分别报告已置放废物留存、移交有明确接收方的实际残余物、场内转移和直接排放。残余物运输和处理的关联负担各计一次。每项基本流须有证据表明排放物质、受纳环境介质、期间及可归属数量。非燃烧排放仍须有场址实测数据。可归属柴油尾气采用柴油排放量核算规则。许可、未检出及无记录均不提供默认排放因子或默认零值。 | `ea-whitemoss-consolidation-2019`, `ea-landfill-aftercare` |
+| `diesel_exhaust_boundary` | 可归属的场内柴油燃烧 | 核算实际服务于该批次的设备在运行及已观察封场与后期管护期间排入空气的尾气。区分非道路移动机械与实际使用的固定式发动机。采用截至用油点的燃料供应加前景尾气排放，或采用涵盖同一活动且同时覆盖相容燃料供应与燃烧的作业数据集。审查链接数据集的交换，记录所覆盖的设备、期间、污染物和供应环节。对每个活动份额，燃料供应和各适用污染物均只核算一次。仅补计有证据的未覆盖交换。独立运输和废物产生的排放单列。 | `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`, `eu-pef-2021` |
 
 ## 6. 过程清单结构
 
@@ -106,7 +107,7 @@ sync_with: pcr.en-US.md
 
 ###### 处置场内消耗的柴油（`disposal_diesel`）
 
-采用申报柴油牌号的实际领用和核对记录。独立运输燃油在场内总量之外单列。
+按设备和工况核对柴油实际耗用量、燃料领用、库存变化、退回、移交和有记录的损失。独立运输燃油在场内总量之外单列。保留实际耗用量，用于归属与尾气量计算。单独链接燃料供应的份额采用这一产品投入。
 
 - 选定流：柴油
 - 流属性/单位：体积 / L
@@ -115,8 +116,9 @@ sync_with: pcr.en-US.md
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：方法公式（`method_formula`）
-- 来源：`ea-landfill-aftercare`, `eu-pef-2021`
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_diesel_combustion`
+- 来源：`epa-mobile-ghg-2023`, `eu-pef-2021`
 
 ##### 废物流
 
@@ -182,7 +184,148 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ea-whitemoss-consolidation-2019`, `ea-landfill-aftercare`
 
-按身份、方向、单位和实际去向逐项补充可归属的交换，包括有实测证据的封场及后期管护投入。对实测排放保留观察期间、证据质量和覆盖范围。所引资料未提供可用于该等级和批次的通用活动量或排放量范围。区分经观测确认不存在、未检出和证据缺失。
+##### 基本流
+
+采用前景尾气核算的份额按设备、期间和污染物使用以下基本流卡片。由相容作业数据集覆盖的份额须保留其覆盖范围的证据。
+
+###### 柴油燃烧排入空气的化石源二氧化碳（`diesel_co2_fossil`）
+
+适用于实际燃烧燃料中有证据支持的化石源碳分量。
+
+- 选定流：排入空气的化石源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：依据有碳来源证据的代表性源强实测值、适用于该碳来源的因子或化石源碳平衡计算。 汇总可归属的千克数并除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_diesel_combustion`
+- 来源：`epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`
+
+###### 柴油燃烧排入空气的生物源二氧化碳（`diesel_co2_biogenic`）
+
+实际燃烧的燃料含有经证实的生物源碳时适用。
+
+- 选定流：排入空气的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：依据有碳来源证据的代表性源强实测值、适用于该碳来源的因子或生物源碳平衡计算。 汇总可归属的千克数并除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_diesel_combustion`
+- 来源：`epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`
+
+###### 柴油燃烧排入空气的甲烷（`diesel_ch4`）
+
+柴油尾气甲烷和废物产生的甲烷分别按排放源记录。
+
+- 选定流：排入空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：采用有代表性的甲烷实测值，或将与实际燃料和设备类别相符的甲烷排放因子乘以匹配的活动量。 汇总可归属的千克数并除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_diesel_combustion`
+- 来源：`ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`
+
+###### 柴油燃烧排入空气的一氧化二氮（`diesel_n2o`）
+
+计入归属于柴油设备运行的一氧化二氮，包括适用尾气后处理的影响。
+
+- 选定流：排入空气的一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：采用有代表性的一氧化二氮实测值，或按与工况、燃料和控制装置相符的一氧化二氮排放因子核算。 汇总可归属的千克数并除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_diesel_combustion`
+- 来源：`ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`
+
+###### 柴油燃烧排入空气的一氧化碳（`diesel_co`）
+
+计入可归属于实际发动机尾气的一氧化碳。
+
+- 选定流：排入空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：采用有代表性的一氧化碳实测值，或用相匹配的一氧化碳排放因子及活动量核算。 汇总可归属的千克数并除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_diesel_combustion`
+- 来源：`epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`
+
+###### 柴油燃烧排入空气的一氧化氮（`diesel_no`）
+
+尾气实测或相容的分物种方法足以确定该物种质量时适用。
+
+- 选定流：排入空气的一氧化氮
+- 流属性/单位：质量 / kg
+- 数量规则：采用有代表性的一氧化氮实测值或分物种估算。 汇总可归属的千克数并除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_diesel_combustion`
+- 来源：`epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`, `eu-nrmm-nox-basis-2016`
+
+###### 柴油燃烧排入空气的二氧化氮（`diesel_no2`）
+
+尾气实测或相容的分物种方法足以确定该物种质量时适用。
+
+- 选定流：排入空气的二氧化氮
+- 流属性/单位：质量 / kg
+- 数量规则：采用有代表性的二氧化氮实测值或分物种估算。 汇总可归属的千克数并除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_diesel_combustion`
+- 来源：`epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`, `eu-nrmm-nox-basis-2016`
+
+###### 柴油燃烧排入空气的二氧化硫（`diesel_so2`）
+
+按有记录的燃料硫含量和排放控制条件，核算可归属的二氧化硫。
+
+- 选定流：排入空气的二氧化硫
+- 流属性/单位：质量 / kg
+- 数量规则：采用有代表性的二氧化硫实测值、匹配因子或基于经核实的燃料硫含量及其向二氧化硫转化程度的硫平衡。 汇总可归属的千克数并除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_diesel_combustion`
+- 来源：`epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`
+
+###### 柴油燃烧排入空气的粒径不大于 2.5 µm 的颗粒物（`diesel_pm25`）
+
+采用有证据的尾气颗粒物粒径分级，记录采样基准及可凝结颗粒物的处理方式。
+
+- 选定流：排入空气的粒径不大于 2.5 µm 的颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：采用有代表性的 PM2.5 实测质量或粒径基准确已核实的相匹配 PM2.5 因子。 汇总可归属的千克数并除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_diesel_combustion`
+- 来源：`epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`
+
+依据实际设备、燃料与控制装置筛查其他重要尾气基本流，逐项记录有依据的排放。报告以二氧化氮当量表示的总氮氧化物时保留原报告基准，采用已核实的相容总量流或有依据的分物种结果。两者均未核实时，在台账保留原结果并披露缺口。排除总量与其中组分的重复计入，包括颗粒物总量及相互包含的粒径分级。适用时单列可归属于尾气处理试剂的排放。
+
+按身份、方向、单位和实际去向逐项补充可归属的交换，包括有实测证据的封场及后期管护投入。保留期间、证据质量及清单覆盖范围。技术资料支持核算方法，但未提供可用于该等级和批次的每千克活动量或排放量范围。区分有证据证明不存在、未检出及证据缺失。
 
 ## 7. 分配与共产品处理
 
@@ -200,6 +343,7 @@ sync_with: pcr.en-US.md
 | `cp_eligibility` | `permanent_disposal` | 商业与场址适用证据 | 合同、授权和验收台账 | 订单与发票、各方、所有权和保管条款、等级和表征、到场封闭状态、许可版本、获授权单元、有效期及验收结论 | 将订单和收费凭证与当时有效的授权及实际批次的验收记录关联 | 记录 | 逐订单、批次和许可变更 | 批次验收和置放日期 | 一个申报场址和单元 | 将关联证据追踪至各份额并保留排除记录 | 合同、收费凭证、留存授权文本和签署的保管记录 |
 | `cp_cohort_mass` | `permanent_disposal` | 已验收和置放份额 | 称重、保管和置放台账 | 批次、份额和上级份额标识、毛重、皮重和排除的辅助物质量、原单位、秤和检定标识、验收、带日期的签署置放记录和单元、暂存、冲销、拆分、退回、移交和库存 | 按份额关联经校准的配对称重单、保管和签署的置放或其他去向记录。保留毛重至净重的凭证及更正历史。将期初转入并完成置放的份额关联至原接收记录，原始投入只计一次 | kg | 逐份额和事件 | 首次适用接管至批次截止日，含期初和期末库存 | 申报单元及关联保管记录 | 先核对期初库存、接收和去向，再将每个合格置放份额仅汇总一次 | 称重单、校准证据、库存核对及置放签署记录 |
 | `cp_site_activity` | `permanent_disposal` | 活动观察和归属 | 计量、领用和活动台账 | 仪表和设备标识、时间、单位、数量、阶段、单元位置、工单、物理驱动量及参与对象、调整记录 | 将计量和库存领用与全场总量核对，依据有日期的工单和单元凭证识别可归属的运行、封场和后期管护数量 | 电力 kWh，柴油 L，其他各项投入的原始单位 | 逐记录期间和凭证 | 匹配的运行期和分别标注日期的已观察封场及后期管护 | 实际单元和相关共享系统 | 各笔只归集一次，保留分阶段小计及未归属余额 | 仪表、领用、工单和驱动量核对记录 |
+| `cp_diesel_combustion` | `permanent_disposal` | 可归属的柴油及排入空气的尾气 | 设备、工况、燃料及尾气记录 | 设备标识、类别及额定功率、型号年份或排放阶段、后处理、作业及负载、运行时长、期间及阶段、燃料耗用量、牌号、掺混组分及碳来源、适用的密度、热值和硫含量、排放实测值或因子元数据、链接数据集版本及覆盖范围 | 利用工单和 `cp_site_activity` 核对燃料及工况。识别装载机等非道路移动机械及实际使用的固定式发电机或泵。保留实测结果、测试时间、尾气体积或流量、参比条件及报告限。每项估算记录因子来源、版本、表号或模型、污染物、设备、燃料、地域、期间、单位、假设及不确定性。按发动机和阶段汇总，再与可归属的耗油量核对。按设备、期间和污染物记录实测、因子及链接数据集各自覆盖的独立份额。 | 燃料 L 或 kg，适用时为低位热值基准的 TJ 或发动机做功 kWh，各污染物 kg | 每次燃料领用或计量时段、运行或作业时段、代表性测试或因子变更 | 可归属的运行期及分别观察的封场和后期管护期 | 申报单元及相关场内设备 | 每 1 kg 参考流 | 燃料规格、计量和核对记录、设备及工单台账、排放源测试、因子原始证据及链接数据集的交换 |
 | `cp_fate` | `permanent_disposal` | 留存、残余物移交及排放 | 去向台账和环境监测记录 | 份额、废物身份、实测量及单位、接收方及收据、阶段、监测对象、环境介质、方法、报告限、期间、实测排放和归属状态 | 分别追溯留存和外运量，核实接收去向并保留实测排放和覆盖证据 | 废物 kg，渗滤液 m3，其他各项观察量的原始单位 | 逐去向事件及观察期间 | 置放及相关已观察后续阶段 | 实际单元、接收方和监测环境介质 | 分列留存、场内转移、外运和基本流，保留未检出和缺失的观察 | 签署记录、接收文件、时间序列和归属证据 |
 
 ### 计算规则
@@ -209,6 +353,8 @@ sync_with: pcr.en-US.md
 | `net_portion_mass` | 验收废物和参考服务基础 | 毛重或已扣皮重的净值仍包含相关质量时，扣除已记录的皮重及有单独证据的封闭载体质量。使用实测拆分值并保留到场含水状态。 | `cp_cohort_mass` | 每个合格已验收份额可审计的正值净千克数 | `ea-landfill-waste-acceptance` |
 | `completed_cohort_mass` | `permanent_disposal_service` | 将期初已接收存量与期内验收接管量之和，同首次置放量、未置放即移交量及期末接收存量核对，标注未解决差额。分母 D 仅汇总申报期间首次有记录永久置放的合格废物正值净千克数，核对修订及拆分记录后每份只计一次。 | `cp_eligibility`, `cp_cohort_mass` | 以 kg 计的 D，附排除和重复检查记录 | `unsd-cpc3-notes-2025`, `ea-landfill-waste-acceptance` |
 | `normalize_observed_exchanges` | 参考产出以外的已观察交换 | 确认 D 为正值后，将每项归属于相同单元、批次及相关观察期间的交换量除以 D。分列各阶段小计、原单位、未归属量及不完整期间。 | `cp_cohort_mass`, `cp_site_activity`, `cp_fate` | 每 1 kg 参考流的交换量及申报的观察与归属覆盖 | `eu-pef-2021`, `ea-landfill-aftercare` |
+| `diesel_emission_load` | 各适用的尾气污染物 | 优先采用有代表性的污染物实测质量，或按工况用浓度与匹配的尾气体积积分。湿基或干基及参比条件一致时，mg/m³ 乘以 m³ 再除以 1,000,000 得 kg。对实测未覆盖的活动，采用耗油量或发动机做功乘以匹配的物种排放因子并将结果换算为 kg。采用低位热值基准的 kg/TJ 因子时，将升数乘以有记录的密度（kg/L）和低位热值（MJ/kg），再除以 1,000,000 得 TJ。发动机做功以相容工况的 kWh 计，适用时为运行小时数乘以额定功率（kW）及有依据的负载分数。对互不重叠的各项排放量乘以相应归属份额，再汇总可归属的千克数并除以 D。 | `cp_diesel_combustion`, `cp_site_activity`, `completed_cohort_mass` | 每 1 kg 参考流对应排入空气的各污染物可归属千克数 | `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`, `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025` |
+| `diesel_carbon_origin` | 化石源及生物源二氧化碳 | 依据燃料牌号和组成或排放源实测，确定各碳来源的份额。采用碳平衡时，将每种来源氧化为二氧化碳的碳质量乘以 44/12。采用分碳来源因子时，使用匹配的燃料量和单位，只拆分一次碳来源。采用完全氧化假设时须记录。所选方法可分辨其他物种中的重要碳分量时，核对这些碳分量。碳来源不明时记录覆盖缺口。 | `cp_diesel_combustion`, `diesel_emission_load` | 适用时分别给出每 1 kg 参考流排入空气的化石源和生物源二氧化碳质量 | `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006` |
 
 ### 数据质量要求
 
@@ -217,6 +363,7 @@ sync_with: pcr.en-US.md
 | `grade_and_route_provenance` | 有偿订单和单元资格 | 证明实际单元获准接收这一经表征的等级，并将有偿订单、合同角色及接管与置放窗口核对。 | 合同、发票、有效授权及签署的接管和置放记录 |
 | `closed_custody_balance` | 接收、库存和服务 | 核对份额、日期顺序、场址、单元和实测净质量。子份额须与其上级份额相符，差额须有已记录的计量不确定性或已解决的更正记录作支持。保留已替代记录、暂缓计入份额及期初和期末库存。 | 经校准称重记录、关联接管及置放记录、库存及去向核对 |
 | `coverage_and_attribution` | 环境观察量 | 证明交换身份、数量、时间、实际去向和物理归属，单列运行、封场和后期管护清单。区分未知与未检出，并核对共享余额。 | 接收记录、观察记录、仪表及工单凭证、期间及不确定性记录 |
+| `diesel_factor_applicability` | 柴油尾气估算 | 因子须匹配燃料组成、发动机类别、额定功率或排放阶段、负载、后处理、污染物口径、地域及期间。IPCC 第 2 卷表 3.3.1 可作为相容工业非道路柴油机械的第一级备用方法，须检查该因子所依据的设备群和排放控制假设。经确认的固定式发动机采用覆盖其设备类别和燃料的固定源证据。采用 EPA 模型或 AP-42 因子前须核对适用范围。许可限值或未经核实的通用因子不能用于确定排放量。 | 工况和燃料记录、适用的原始方法及分设备与污染物的覆盖与不确定性 |
 
 ## 9. 校验规则
 
@@ -225,6 +372,7 @@ sync_with: pcr.en-US.md
 | `validate_service_gate` | 适用性 | 废物等级与单元授权证据冲突，或者缺少有偿处置、运营方接管或永久置放证据时，拒绝该数据集用于本范围。公开授标与许可提供解读实际记录的背景。 | `unsd-cpc3-notes-2025`, `lancashire-disposal-contract-2026`, `ea-landfill-waste-acceptance` |
 | `validate_reference_mass` | 参考流和分母 | 要求唯一服务产品输出为申报净质量基准的 1 kg 且 D 为正值。按日期重建份额关联，对计入份额中的重复计数、未经核实的皮重或未解决质量差额作不通过处理。检查未置放、已移交或拒收份额均未增加服务质量。 | `unsd-cpc3-notes-2025`, `ea-landfill-waste-acceptance` |
 | `validate_inventory_scope` | 分配、残余物、排放和后期管护 | 检查运行、封场和后期管护记录无重叠，核对共享量归属。追溯实际接收方，并将外运量与实测直接排放分离。重要阶段或去向缺失，或者重要负担未归属时，覆盖不完整。进行机器关联使用之前，确认原生单一流身份和单位。 | `ea-landfill-aftercare`, `ea-whitemoss-consolidation-2019`, `eu-pef-2021` |
+| `validate_diesel_exhaust` | 柴油燃烧量为正及声称无排放的情形 | 按设备、阶段及污染物核对燃料耗用量与排放覆盖。核实适用的化石源和生物源二氧化碳、甲烷及一氧化二氮，筛查其他重要尾气排放。核对物种、单位、碳来源及设备匹配，验证燃料供应、链接的作业活动和前景排放之间无重复计入。须有证据表明不存在该交换，才可判为不适用。未检出须保留报告限。适用尾气排放缺失时，清单覆盖不完整。 | `epa-mobile-ghg-2023`, `ipcc-mobile-combustion-2006`, `ipcc-stationary-combustion-2006`, `epa-nonroad-diesel-2021`, `epa-ap42-diesel-engines-2025`, `eu-pef-2021` |
 
 ## 10. 发布数据集画像
 
@@ -235,7 +383,7 @@ sync_with: pcr.en-US.md
 | allowed_use | 依据有记录的保管、授权、置放和清单范围，将相容的研究废物千克数链接到合格有偿服务 |
 | excluded_use | 法规合规或职业评估、其他等级或路线、全国平均、全部未来负担、默认排放、上游收集或修复，以及使用公开案例为具体废物批次出具证明 |
 | required_metadata | 实际等级、场址、运营方、单元、司法辖区、带日期的授权、保管与所有权、订单及付费、置放证据、计量、匹配分母及发生变更或失效的授权 |
-| required_quality_disclosure | 分阶段的观察期间、未归属数量和排除份额、皮重及不确定性、实际残余物去向、实测排放覆盖、未计入的未来负担及未确认的流身份 |
+| required_quality_disclosure | 分阶段的观察期间、未归属数量和排除份额、皮重及不确定性、实际残余物去向、燃烧设备及燃料来源、污染物覆盖及链接数据集的重叠检查、其他排放覆盖、未计入的未来负担及未确认的流身份 |
 | update_trigger | 等级、许可、单元、保管范围、计量、归属、接收路线或阶段覆盖发生变化，或者取得新的封场、后期管护或交换证据 |
 
 ## 11. 数据源
@@ -251,3 +399,9 @@ sync_with: pcr.en-US.md
 | ea-landfill-waste-acceptance | official_guidance | [英格兰环境署《填埋场运营方：接收正确类别的废物》](https://www.gov.uk/guidance/landfill-operators-environmental-permits/accept-the-right-waste) | 以实际等级授权、验收及有记录的置放位置作为建模证据 |
 | ea-landfill-aftercare | official_guidance | [英格兰环境署《填埋和恢复性堆存：后期管护及许可交回》](https://www.gov.uk/government/publications/landfill-epr-502-and-other-permanent-deposits-of-waste-how-to-surrender-your-environmental-permit/landfill-and-deposit-for-recovery-aftercare-and-permit-surrender) | 已观察封场及后期管护边界、监测证据和期间披露 |
 | eu-pef-2021 | official_guidance | [欧盟委员会建议 2021/2279，附件 I 第 4.5 节](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng) | 共享用量的过程细分及基于实测的物理关系 |
+| ipcc-mobile-combustion-2006 | official_guidance | [IPCC《2006 年指南》第 2 卷第 3 章，第 3.2.1.2 和 3.3.1 节，公式 3.3.1–3.3.4 及表 3.3.1](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=33) | 基于燃料或做功的非道路温室气体方法、因子适用性及碳来源区分 |
+| ipcc-stationary-combustion-2006 | official_guidance | [IPCC《2006 年指南》第 2 卷第 2 章，第 2.2 节及表 2.2–2.5](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11) | 低位热值活动基准及按燃料与固定源类别区分的温室气体方法 |
+| epa-mobile-ghg-2023 | official_guidance | [美国环保署《移动源直接燃烧排放》，第 1–4 节，2023 年 12 月](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf#page=4) | 区分直接燃烧与燃料供应、燃料核对、碳来源及分气体的活动量和因子 |
+| epa-nonroad-diesel-2021 | official_guidance | [美国环保署报告 EPA-420-R-21-021，第 4 节及第 6–11 节，2021 年 9 月](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | 非道路压燃发动机的污染物口径、技术、工况、老化、燃料硫含量及颗粒物粒径分级核对 |
+| epa-ap42-diesel-engines-2025 | official_guidance | [美国环保署 AP-42 第 3 章，第 3.3 节和第 3.4 节，2025 年 4 月](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0) | 柴油发动机污染物方法及设备类别、功率、控制装置和燃料限制 |
+| eu-nrmm-nox-basis-2016 | standard | [欧盟条例 2016/1628 第 3(3) 条，第 L 252/61 页](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32016R1628#page=9) | 识别以二氧化氮当量表示的氮氧化物报告口径。该定义未提供场址排放因子或物种拆分比例。 |
