@@ -152,6 +152,26 @@ process_inventory:
                 - falcon-full-assembly
                 - jrc-ilcd-2010
             ranges: []
+        - row_id: owner_raw_flight_steel
+          role: "Purchaser-issued steel stock for in-shop flight forming"
+          name: "Steel stock for corn-header auger flight forming"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the actual purchaser-owned stock from which this shop forms the flight. Record each received form, grade and lot. The formed flight is internal. Use the preformed-flight card only for a separately evidenced external receipt."
+          amount:
+            expression: "Net external receipts assigned to the closed cohort divided by N. Track usable returns and closing stock separately."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material_custody
+              source_ids:
+                - falcon-full-assembly
+                - jrc-ilcd-2010
+            ranges: []
         - row_id: shop_electricity
           role: "Purchased workshop electricity"
           name: "Grid electricity"
@@ -175,9 +195,9 @@ process_inventory:
           name: "Steel welding wire"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use this card where records document actual steel welding wire. Retained metal and residual wire have their own accounting evidence."
+          description: "Record the grade and form of the steel wire actually issued for covered welding. Distinguish stock and usable returns, metal deposited in the joint, unmelted waste and fume fates. Actual melt-consumed wire is a separate activity measurement."
           amount:
-            expression: "Sum actual attributable wire consumption from issues, unused returns and stock changes and divide by N."
+            expression: "Divide attributable wire drawn into work by N, including documented unusable discards and excluding usable returns and remaining stock."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -187,6 +207,26 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - falcon-full-assembly
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: welding_argon
+          role: "Argon supplied for integral welding"
+          name: "Argon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for verified pure argon actually delivered for covered core-tube and flight joining. Identify any mixed supply separately."
+          amount:
+            expression: "Attributable net argon delivered to the covered welding, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_weld_source
+              source_ids:
+                - epa-ap42-electric-arc-welding
                 - jrc-ilcd-2010
             ranges: []
       waste:
@@ -270,6 +310,26 @@ process_inventory:
               source_ids:
                 - jrc-ilcd-2010
             ranges: []
+        - row_id: flight_trim_scrap
+          role: "Segregated steel offcuts from flight forming"
+          name: "Steel flight-forming offcut waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for separately transferred waste from actual flight forming or trimming. Trace its flight lot. Keep usable returns, mixed scrap and tube offcuts in their actual fates without repeating included masses."
+          amount:
+            expression: "Measured net mass of distinct flight-offcut waste transfers attributed to the cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_material_custody
+              source_ids:
+                - falcon-full-assembly
+                - jrc-ilcd-2010
+            ranges: []
         - row_id: rejected_assembly_scrap
           role: "Whole rejected assembly sent to scrap"
           name: "Rejected steel cross-auger assembly scrap"
@@ -286,6 +346,26 @@ process_inventory:
             evidence:
               kind: "method_formula"
               source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: unmelted_wire_waste
+          role: "Separately transferred unmelted welding wire waste"
+          name: "Unmelted steel welding wire waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for identifiable discarded unmelted steel wire separately transferred from the covered weld work. Account for usable returns or wire included in another weighed waste shipment at its actual fate."
+          amount:
+            expression: "Attributable independently weighed net waste transfer divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_weld_source
+              source_ids:
+                - epa-ap42-electric-arc-welding
                 - jrc-ilcd-2010
             ranges: []
         - row_id: captured_steel_dust
@@ -312,7 +392,7 @@ process_inventory:
           name: "Particulate matter, PM10"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Use only when evidence identifies an actual outdoor release of the specified particle fraction. Retained steel dust and filter solids stay with their own destination. The inventory is open to evidenced site-specific exchanges. Enter actual ancillary stock, each shielding gas, fuel, coating, cleaning input, water, packaging and environmental outlet individually where applicable. Include applicable shared workshop support such as extraction, lighting and compressed-air supply. When a utility is generated within the boundary, inventory the supplying resources without billing the internally delivered utility again as a purchased exchange. Identify genuine contractor ancillary stock and consumables as separate exchanges with their own procurement and issue records. Enter returned owner flight stock and discarded flight residues by actual material and fate in separate exchanges where applicable. Retain independently collected records for unlinked exchanges until native identities are confirmed. Use zero only for evidenced non-occurrence."
+          description: "Use only when evidence identifies an actual outdoor release of the specified particle fraction. Retained steel dust and filter solids stay with their own destination. Reconcile any constituent measured within the same PM10 mass before aggregating particulate totals."
           amount:
             expression: "Sum the attributable released PM10 mass from compatible monitored sources and observation periods, and divide by N."
             value_mode: "calculated_value"
@@ -323,6 +403,26 @@ process_inventory:
             evidence:
               kind: "method_formula"
               source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: welding_manganese_air
+          role: "Particulate manganese from welding released to ambient air"
+          name: "Particulate manganese as Mn to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for particulate manganese measured on an Mn mass basis at the final outdoor outlet of integral fit-up or joining welds. Match the measured fraction, base steel, wire, operating state and extraction. A total Mn result does not identify a particular compound. Keep workplace sampling and captured solids separate. The inventory is open to evidenced site-specific exchanges. Enter actual ancillary stock, each shielding gas, fuel, coating, cleaning input, water, packaging and environmental outlet individually where applicable. Include applicable shared workshop support such as extraction, lighting and compressed-air supply. When a utility is generated within the boundary, inventory the supplying resources without billing the internally delivered utility again as a purchased exchange. Identify genuine contractor ancillary stock and consumables as separate exchanges with their own procurement and issue records. Enter returned owner flight stock and discarded flight residues by actual material and fate in separate exchanges where applicable. Retain independently collected records for unlinked exchanges until native identities are confirmed. Use zero only for evidenced non-occurrence."
+          amount:
+            expression: "Attributable verified released particulate Mn mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_weld_source
+              source_ids:
+                - epa-ap42-electric-arc-welding
                 - jrc-ilcd-2010
             ranges: []
 allocation_rules:
@@ -361,12 +461,12 @@ dataset_production:
       flow_role: "origin-specific input, stocks, physical handback and residual steel"
       record_type: "custody, net weighing and disposition ledger"
       raw_fields: "Origin, ownership, material condition, tube and flight-material lots, separate ancillary stock identity, order and item key, calibrated device, gross and actual tare, receipts, carry-in, unused returns, installed portion, whole assembly and closing holdings"
-      collection_method: "Use observed net mass or traceable weigh records. Reconcile tube and flight material separately by origin through assembly, internal forming and actual residual fates. Keep genuinely ancillary provider material separately identifiable"
+      collection_method: "Use observed net mass or traceable weigh records. Reconcile tube and flight material separately by origin through assembly, internal forming and actual residual fates. Keep genuinely ancillary provider material separately identifiable. Close origin-specific balances and report full physical handback mass separately."
       unit: "kg"
       frequency: "Each movement and cohort reconciliation"
       temporal_coverage: "Full cycle with opening and closing holdings"
       site_scope: "Shop stores, fabrication, workshop handback and site waste gate"
-      aggregation_rule: "Close origin-specific balances and report full physical handback mass separately"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Scale check, actual tare, material genealogy, transfer and destination records"
     - protocol_id: cp_shop_resources
       process_id: "shop_conversion"
@@ -380,6 +480,18 @@ dataset_production:
       site_scope: "Fabrication, assembly, integral shop verification and attributable shop support"
       aggregation_rule: "Preserve direct totals, attributed residual shares, original source totals and unassigned amounts"
       quality_evidence: "Meter map and calibration, read logs, supply invoices, issue and return evidence, observed driver"
+    - protocol_id: cp_weld_source
+      process_id: "shop_conversion"
+      flow_role: "Actual weld inputs and particulate Mn release"
+      record_type: "Weld, supply and outlet records"
+      raw_fields: "Order, technique, base steel, filler form and grade, wire and shielding use, control and capture state, outlet, sampled fraction, Mn concentration or mass, discharged air volume, interval and detection limits"
+      collection_method: "Link active work, reconciled supply and measured final outlet to the same cohort. Record separate capture and discard transfers."
+      unit: "kg, mg/m3 and m3 or source gas unit"
+      frequency: "Each issue, covered operation and sampled interval"
+      temporal_coverage: "Closed cohort and matched intervals"
+      site_scope: "Covered core-tube and flight welds and actual final outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weld record, supply evidence, sample and outlet match, receiver and allocation evidence"
     - protocol_id: cp_outlet
       process_id: "shop_conversion"
       flow_role: "waste, captured matter and direct releases"
@@ -431,6 +543,17 @@ dataset_production:
       output: "Attributable direct release mass and observation coverage"
       source_ids:
         - jrc-ilcd-2010
+    - id: c_weld_quantities
+      applies_to: "steel_welding_wire, welding_argon, unmelted_wire_waste, captured_steel_dust and welding_manganese_air"
+      rule: "Wire draw is attributable opening stock plus issues less closing stock and usable returns. Record unmelted discards separately from melt-consumed wire. Determine actual argon from metered delivery or a reconciled net-mass supply balance. Use verified density on matching conditions to convert gas volume when needed. For Mn use monitored mass or matching Mn concentration times discharged air volume, converting mg to kg. Count each actual transfer once. Identify overlapping PM10 and Mn observations without adding contained Mn again to total particulate mass. Keep unsupported chemistry and unmonitored periods unresolved."
+      inputs:
+        - cp_weld_source
+        - cp_shop_resources
+        - cp_outlet
+      output: "Attributable kg by exchange before normalization"
+      source_ids:
+        - epa-ap42-electric-arc-welding
+        - jrc-ilcd-2010
     - id: c_normalize
       applies_to: "all foreground exchange rows"
       rule: "Divide each matched eligible cohort quantity by positive N exactly once and retain its numerator and base unit. Normalize the service count to one item, with physical exchanges expressed in their individual units."
@@ -439,6 +562,7 @@ dataset_production:
         - cp_material_custody
         - cp_shop_resources
         - cp_outlet
+        - cp_weld_source
       output: "Inventory per accepted service item and auditable numerator ledger"
       source_ids:
         - jrc-ilcd-2010
@@ -535,13 +659,17 @@ data_sources:
     type: "literature"
     reference: "[SunfloroMash, Harvesting Headers and Steel Processing Services](https://sunfloromash.com/en/)"
     used_for: "Separate first-party evidence of fabrication from customer metal at a harvesting-header business."
+  - id: "epa-ap42-electric-arc-welding"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §12.19, Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf)"
+    used_for: "§§12.19.1–2 and Tables 12.19-1–2 distinguish shielding, consumables and elemental particulate by process. No site release rate is inferred."
   - id: "jrc-ilcd-2010"
     type: "official_guidance"
     reference: "[European Commission JRC, ILCD Handbook, Detailed Guidance, §§7.4 and 7.9](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157)"
     used_for: "Foreground inventory, extent and completeness, subdivision, physical allocation and data quality."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:982c81f8c548d2e4087bff35254508b8c307663e115e8b60c0ea68131d41c3b1"
+  source_sha256: "sha256:c00ca7ce9fb7f3132c817b00c3b9798830faec5cb595c1c45bc947798475a902"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8606"
@@ -592,16 +720,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22310"
+    - unit_id: "normative_26768"
       family: "allocation"
       span:
         start:
-          offset: 22310
-          line: 259
+          offset: 26768
+          line: 334
           column: 1
         end:
-          offset: 24039
-          line: 267
+          offset: 28497
+          line: 342
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | shop_conversion | Subdivide by order, item and activity first. Include directly traceable setup, shop standby attributable to the order, repeated integral inspection, rework and terminal failures attributable to a closed cohort. A cohort with no eligible acceptance cannot produce a normalized service inventory; keep its work and residuals traceable. | jrc-ilcd-2010 |\n| a_shared | shared supply and monitored sources | Reconcile the source total and subtract nested or directly assigned amounts before allocating the common remainder. Use a measured causal driver across all users in the interval, such as recorded active time multiplied by observed electrical load for mixed equipment use. Keep standby, missing coverage and material unassignable portions visible. Retain the original source total, driver quantities and applied share. | jrc-ilcd-2010 |\n| a_custody | physical assembly and steel outlets | Link each purchaser-owned principal supply, the finished assembly transfer and the shop service once in the consuming study. For in-shop flight manufacture, link the incoming steel stock upstream and include formation in the shop service; for preformed flight, link the incoming flight as purchased. Usable purchaser returns and waste transfers alone create no separately valued co-product or recycling credit. Prove any distinct beneficial output and its receiving use, then state the study's applicable treatment approach and justify any allocation. Use the actual conversion charge for qualification, without treating it as a default shared-burden driver. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
       headings:
@@ -620,12 +748,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22310
-              line: 259
+              offset: 26768
+              line: 334
               column: 1
             end:
-              offset: 22350
-              line: 259
+              offset: 26808
+              line: 334
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -640,16 +768,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32353"
+    - unit_id: "normative_38508"
       family: "validation"
       span:
         start:
-          offset: 32353
-          line: 298
+          offset: 38508
+          line: 375
           column: 1
         end:
-          offset: 34173
-          line: 307
+          offset: 40328
+          line: 384
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | executed work order | Check the new complete assembly's documented dedication to an identified corn harvesting header. Verify that the same executed order links both principal inputs to actual pre-use issue and incorporation, with purchaser title before conversion and through first accepted handback, and an actual separate conversion charge. Verify purchased flight title and physical issue, or the corresponding evidence for internally formed flight stock. A bundled sale of a principal component as part of the conversion charge falls outside this route. | unsd-cpc3-2025; unsd-cpc3-44129; unsd-isic4-2821; bas-agro-ziegler-2026; falcon-full-assembly |\n| v_gate | cross_auger_service | Verify one first eligible handback per item, positive N, one declared configuration and workshop cohort, and inclusion of attributable pre-acceptance efforts. Cross-check the tube and flight-material lots, executed order line and actual acceptance record. | bas-agro-ziegler-2026; jrc-ilcd-2010 |\n| v_balance | physical custody, resources and outlets | Check finite quantities on the matching cohort basis, one division by N, origin-specific closure, separate physical handback mass, exclusive residual and stock fate, and non-overlapping shared source allocation. Leave an unexplained difference or unobserved material outlet visible as a gap. | jrc-ilcd-2010 |\n| v_native | exchange identity and dataset comparison | Confirm native identities against actual commodity or service definition, quantitative property, units, direction and outlet compartment before claiming a linked native model. Compare only like configuration, recorded route, gate, measurement coverage and allocation. | unsd-cpc3-44129; jrc-ilcd-2010 |\n\n"
       headings:
@@ -668,12 +796,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32353
-              line: 298
+              offset: 38508
+              line: 375
               column: 1
             end:
-              offset: 32375
-              line: 298
+              offset: 38530
+              line: 375
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -744,93 +872,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_22310"
+      unit_id: "normative_26768"
       source_span:
         start:
-          offset: 22423
-          line: 263
+          offset: 26881
+          line: 338
           column: 1
         end:
-          offset: 22805
-          line: 263
+          offset: 27263
+          line: 338
           column: 383
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_22310"
+      unit_id: "normative_26768"
       source_span:
         start:
-          offset: 22806
-          line: 264
+          offset: 27264
+          line: 339
           column: 1
         end:
-          offset: 23292
-          line: 264
+          offset: 27750
+          line: 339
           column: 487
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_22310"
+      unit_id: "normative_26768"
       source_span:
         start:
-          offset: 23293
-          line: 265
+          offset: 27751
+          line: 340
           column: 1
         end:
-          offset: 24037
-          line: 265
+          offset: 28495
+          line: 340
           column: 745
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_32353"
+      unit_id: "normative_38508"
       source_span:
         start:
-          offset: 32448
-          line: 302
+          offset: 38603
+          line: 379
           column: 1
         end:
-          offset: 33116
-          line: 302
+          offset: 39271
+          line: 379
           column: 669
     - pointer: "/validation_rules/1"
       rule_id: "v_gate"
       identity_kind: "explicit"
-      unit_id: "normative_32353"
+      unit_id: "normative_38508"
       source_span:
         start:
-          offset: 33117
-          line: 303
+          offset: 39272
+          line: 380
           column: 1
         end:
-          offset: 33446
-          line: 303
+          offset: 39601
+          line: 380
           column: 330
     - pointer: "/validation_rules/2"
       rule_id: "v_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32353"
+      unit_id: "normative_38508"
       source_span:
         start:
-          offset: 33447
-          line: 304
+          offset: 39602
+          line: 381
           column: 1
         end:
-          offset: 33812
-          line: 304
+          offset: 39967
+          line: 381
           column: 366
     - pointer: "/validation_rules/3"
       rule_id: "v_native"
       identity_kind: "explicit"
-      unit_id: "normative_32353"
+      unit_id: "normative_38508"
       source_span:
         start:
-          offset: 33813
-          line: 305
+          offset: 39968
+          line: 382
           column: 1
         end:
-          offset: 34171
-          line: 305
+          offset: 40326
+          line: 382
           column: 359
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -859,27 +987,27 @@ normative_context:
           column: 240
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22310"
+      unit_id: "normative_26768"
       source_span:
         start:
-          offset: 22310
-          line: 259
+          offset: 26768
+          line: 334
           column: 1
         end:
-          offset: 22350
-          line: 259
+          offset: 26808
+          line: 334
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32353"
+      unit_id: "normative_38508"
       source_span:
         start:
-          offset: 32353
-          line: 298
+          offset: 38508
+          line: 375
           column: 1
         end:
-          offset: 32375
-          line: 298
+          offset: 38530
+          line: 375
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -888,5 +1016,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:982c81f8c548d2e4087bff35254508b8c307663e115e8b60c0ea68131d41c3b1"
-  generated_content_sha256: "sha256:82ec40ef58a585bff1c40e89e550d4ba4f9824343997831d40745dc7ac753e9d"
+    sha256: "sha256:c00ca7ce9fb7f3132c817b00c3b9798830faec5cb595c1c45bc947798475a902"
+  generated_content_sha256: "sha256:0c266bda7b2185b8a336e7270d73a8f69b90c7323f531755f98816deb66d527f"
