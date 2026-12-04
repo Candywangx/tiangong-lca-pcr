@@ -224,12 +224,12 @@ process_inventory:
               source_ids:
                 - parker-p1d-seal-options
             ranges: []
-        - row_id: owner_polyurethane_body_seal
-          role: "Principal-supplied molded polyurethane pneumatic body seal"
-          name: "Principal-supplied molded polyurethane pneumatic body seal"
+        - row_id: owner_nbr_body_joint_o_ring
+          role: "Principal-supplied nitrile rubber pneumatic body-joint O-ring"
+          name: "Principal-supplied nitrile rubber pneumatic body-joint O-ring"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use only when a separately received body-joint seal is verified as polyurethane for the actual eligible cylinder revision. Keep it distinct from the rod seal, piston seal and seals already supplied with the cylinder body."
+          description: "Use only when a separately received O-ring actually fitted at the body joint is verified as nitrile rubber (NBR) for the eligible cylinder revision. Keep it distinct from the rod seal, piston seal and seals already supplied with the cylinder body."
           amount:
             expression: "Actual attributable net mass in kg divided by Q."
             value_mode: "calculated_value"
@@ -648,7 +648,7 @@ dataset_production:
       source_ids:
         - ec-pef-2021
     - id: reconcile_cylinder_grease_and_seals
-      applies_to: "owner_polyurethane_piston_seal; owner_polyurethane_body_seal; ar_34_402_assembly_grease; discarded_ar_34_402_grease"
+      applies_to: "owner_polyurethane_piston_seal; owner_nbr_body_joint_o_ring; ar_34_402_assembly_grease; discarded_ar_34_402_grease"
       rule: "By BOM position and revision, reconcile independently issued seals with stock, assembly, returns and verified fates. Reconcile attributable net lubricant consumption as actual issued kg less unused returned kg and less any increase in workbench inventory. Add back any measured decrease in workbench inventory. Link supplier data once for the verified grade and known supplier stages. Reconcile applied lubricant between embodied material, documented separate waste and other actual tracked fates. Leave unexplained differences unresolved. Do not infer an airborne release from application or from an end-use leak. Pass amounts to the existing normalization after reconciliation."
       inputs:
         - cp_parts
@@ -746,8 +746,8 @@ data_sources:
     used_for: "Standard complete pneumatic cylinder assembly and testing by certified distribution partners; no inference of fee or title."
   - id: "parker-p1d-seal-options"
     type: "literature"
-    reference: "[Parker P1D Series, PDE2570TCUK](https://www.parker.com/content/dam/Parker-com/Literature/Pneumatics-Division-Europe/PDE-Documents/Cylinders/Pneumatic-Cylinder---P1D-ISO-Series---Catalogue-PDE2570TCUK.pdf), pp. 4 and 53"
-    used_for: "P1D polyurethane material and seal-kit illustrations support actual component conditions; confirm the eligible revision and supplier data."
+    reference: "[Parker P1D Series, PDE2570TCUK](https://www.parker.com/content/dam/Parker-com/Literature/Pneumatics-Division-Europe/PDE-Documents/Cylinders/Pneumatic-Cylinder---P1D-ISO-Series---Catalogue-PDE2570TCUK.pdf), pp. 16 and 53"
+    used_for: "P1D distinguishes polyurethane piston seals from nitrile O-rings; a separate BOM record establishes actual joint location, material and issue."
   - id: "klueber-synthetic-pneumatic-grease"
     type: "literature"
     reference: "[Klüber Lubrication, AR 34-402](https://www.klueber.com/de/en/products-service/products/kluebersynth-ar-34-402/9909/)"
@@ -774,7 +774,7 @@ data_sources:
     used_for: "Primary foreground measurements, physical allocation and distinct waste fate accounting."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e588803bbf3741abed3a360f6069aeeb2c02def34905bcaff4944492df34485a"
+  source_sha256: "sha256:f9f0ce38c099e77c7e2608749278dcc9bef6666dbda44890587f52dcad2eaeba"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8191"
@@ -825,15 +825,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27706"
+    - unit_id: "normative_27737"
       family: "allocation"
       span:
         start:
-          offset: 27706
+          offset: 27737
           line: 400
           column: 1
         end:
-          offset: 29696
+          offset: 29727
           line: 409
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_then_shared | electricity and other measured shared resources | Attribute dedicated amounts directly and partition overlapping parent and submeter readings. Allocate only the remaining shared pool using a measured physical driver reflecting use across all users in the same interval, including unrelated jobs. Show the pool, driver, coverage and any unresolved remainder. | ec-pef-2021; usdoe-compressed-air-2016 |\n| a_air_supply | final assembly and recorded functional checks | Account for on-site compressed air through disjoint direct and attributed compressor and air-treatment electricity once. Use measured air demand on a common volume basis to split a shared pool when it represents physical use, including attributable distribution losses once and identifying unassigned losses. For externally supplied air, link the purchased air exchange to its supplier inventory. Count verified local distribution losses in the air volume reconciliation at the purchase boundary; record additional local electricity only for separate measured local loads outside the supplier inventory. | usdoe-compressed-air-2016; ec-pef-2021 |\n| a_rework | failed attempts and open work | Roll repeat work and retesting into the same identified cylinder's history. Retain eligible closed cohort losses in the numerator; exclude them from Q. Hold unsupported allocations separately and carry open jobs and accepted cylinders awaiting return with their burdens until disposition. | ec-pef-2021 |\n| a_custody | accepted goods, returns and recovery | Keep the service as the single reference flow. Record owner material, unaccepted returns and waste without assigning an additional service output or presuming a credit. Model treatment and any evidence-backed separate recovered product function only once in the linked system and document its handling. | unsd-cpc3-2025; ec-pef-2021 |\n\n"
@@ -853,11 +853,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27706
+              offset: 27737
               line: 400
               column: 1
             end:
-              offset: 27746
+              offset: 27777
               line: 400
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -873,15 +873,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39440"
+    - unit_id: "normative_39470"
       family: "validation"
       span:
         start:
-          offset: 39440
+          offset: 39470
           line: 441
           column: 1
         end:
-          offset: 41628
+          offset: 41658
           line: 451
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Severity | Rule | Evidence | source_ids |\n| --- | --- | --- | --- | --- | --- |\n| v_eligible | service applicability | error | Reject a service claim if complete new pneumatic-cylinder assembly, separate fee, documented civil use, continuing principal title or one-to-one linkage between agreed acceptance and physical handback is absent. | Order, component receipt, authority and title terms, billing record, test outcome and handback acknowledgement | unsd-cpc3-2025; unsd-isic4-2812; parker-express-2014 |\n| v_count | reference quantity and cohort | error | Require Q to be positive and reconcilable with unique first accepted and handed-back items or traceable disjoint sublots. Reject duplicate service counting, inclusion of unhanded-back or failed units in Q and duplicate charging of open work. | Gate ledger, count and normalization records, period and disposition reconciliation | unsd-cpc3-2025; ec-pef-2021 |\n| v_custody | physical flows and loss records | error | Require consistent net mass and unique material responsibilities. Identify and resolve unexplained material differences beyond the documented tolerance. Keep waste fates separate from custody returns and flag an unmeasured applicable material loss or release as an evidence gap. | Weighing and custody ledgers, residue records, calibration and reconciliation | ec-pef-2021 |\n| v_utility | electricity and compressed air | error | Reject unit-basis mismatches, overlapping electricity readings, duplicated electricity in an off-site air model, or presenting internally generated air as another purchased input. Require explicit treatment of unmatched utility burden. | Meter tree, electricity conversion, matched volume-basis and utility attribution records | usdoe-compressed-air-2016; ec-pef-2021 |\n| v_no_defaults | numbers or identifiers | error | Require a verified source for native flow identity, foreground amounts and any documented conversion. Mark unresolved identities or missing site evidence and withhold affected publication or qualification claims. | Identity verification records, matched measurements and uncertainty disclosure | ec-pef-2021 |\n\n"
@@ -901,11 +901,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39440
+              offset: 39470
               line: 441
               column: 1
             end:
-              offset: 39462
+              offset: 39492
               line: 441
               column: 23
           text: "## 9. Validation Rules"
@@ -977,118 +977,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_then_shared"
       identity_kind: "explicit"
-      unit_id: "normative_27706"
+      unit_id: "normative_27737"
       source_span:
         start:
-          offset: 27819
+          offset: 27850
           line: 404
           column: 1
         end:
-          offset: 28244
+          offset: 28275
           line: 404
           column: 426
     - pointer: "/allocation_rules/1"
       rule_id: "a_air_supply"
       identity_kind: "explicit"
-      unit_id: "normative_27706"
+      unit_id: "normative_27737"
       source_span:
         start:
-          offset: 28245
+          offset: 28276
           line: 405
           column: 1
         end:
-          offset: 28956
+          offset: 28987
           line: 405
           column: 712
     - pointer: "/allocation_rules/2"
       rule_id: "a_rework"
       identity_kind: "explicit"
-      unit_id: "normative_27706"
+      unit_id: "normative_27737"
       source_span:
         start:
-          offset: 28957
+          offset: 28988
           line: 406
           column: 1
         end:
-          offset: 29306
+          offset: 29337
           line: 406
           column: 350
     - pointer: "/allocation_rules/3"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_27706"
+      unit_id: "normative_27737"
       source_span:
         start:
-          offset: 29307
+          offset: 29338
           line: 407
           column: 1
         end:
-          offset: 29694
+          offset: 29725
           line: 407
           column: 388
     - pointer: "/validation_rules/0"
       rule_id: "v_eligible"
       identity_kind: "explicit"
-      unit_id: "normative_39440"
+      unit_id: "normative_39470"
       source_span:
         start:
-          offset: 39569
+          offset: 39599
           line: 445
           column: 1
         end:
-          offset: 39997
+          offset: 40027
           line: 445
           column: 429
     - pointer: "/validation_rules/1"
       rule_id: "v_count"
       identity_kind: "explicit"
-      unit_id: "normative_39440"
+      unit_id: "normative_39470"
       source_span:
         start:
-          offset: 39998
+          offset: 40028
           line: 446
           column: 1
         end:
-          offset: 40409
+          offset: 40439
           line: 446
           column: 412
     - pointer: "/validation_rules/2"
       rule_id: "v_custody"
       identity_kind: "explicit"
-      unit_id: "normative_39440"
+      unit_id: "normative_39470"
       source_span:
         start:
-          offset: 40410
+          offset: 40440
           line: 447
           column: 1
         end:
-          offset: 40840
+          offset: 40870
           line: 447
           column: 431
     - pointer: "/validation_rules/3"
       rule_id: "v_utility"
       identity_kind: "explicit"
-      unit_id: "normative_39440"
+      unit_id: "normative_39470"
       source_span:
         start:
-          offset: 40841
+          offset: 40871
           line: 448
           column: 1
         end:
-          offset: 41265
+          offset: 41295
           line: 448
           column: 425
     - pointer: "/validation_rules/4"
       rule_id: "v_no_defaults"
       identity_kind: "explicit"
-      unit_id: "normative_39440"
+      unit_id: "normative_39470"
       source_span:
         start:
-          offset: 41266
+          offset: 41296
           line: 449
           column: 1
         end:
-          offset: 41626
+          offset: 41656
           line: 449
           column: 361
   diagnostics:
@@ -1118,26 +1118,26 @@ normative_context:
           column: 246
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27706"
+      unit_id: "normative_27737"
       source_span:
         start:
-          offset: 27706
+          offset: 27737
           line: 400
           column: 1
         end:
-          offset: 27746
+          offset: 27777
           line: 400
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39440"
+      unit_id: "normative_39470"
       source_span:
         start:
-          offset: 39440
+          offset: 39470
           line: 441
           column: 1
         end:
-          offset: 39462
+          offset: 39492
           line: 441
           column: 23
 projection_metadata:
@@ -1147,5 +1147,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e588803bbf3741abed3a360f6069aeeb2c02def34905bcaff4944492df34485a"
-  generated_content_sha256: "sha256:460b265be79927bc7c7b6d1aa9978a025ad43473c972bfef4e8d0b2b16cc5265"
+    sha256: "sha256:f9f0ce38c099e77c7e2608749278dcc9bef6666dbda44890587f52dcad2eaeba"
+  generated_content_sha256: "sha256:bd8edb0a470b50dce139c86ca49a57d76f17767cf6199bcb2fe532c680ad62f3"

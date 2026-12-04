@@ -178,11 +178,11 @@ CPC 3.0 第 88 部分涵盖对他方所有的实物投入进行的外包制造�
 - 证据类型：方法公式（`method_formula`）
 - 来源：parker-p1d-seal-options
 
-###### 委托方单独供应的模制聚氨酯气缸缸体密封件（`owner_polyurethane_body_seal`）
+###### 委托方单独供应的丁腈橡胶气缸缸体接合面 O 形圈（`owner_nbr_body_joint_o_ring`）
 
-仅计有凭证、为该合格气缸版本单独收料的聚氨酯缸体连接处密封件。与活塞杆密封件、活塞密封件和缸体随附密封件分开。
+仅计合格气缸版本单独收料且有凭证、实际装在缸体接合面上的丁腈橡胶（NBR）O 形圈。与活塞杆密封件、活塞密封件和缸体随附密封件分开。
 
-- 选定流：委托方单独供应的模制聚氨酯气缸缸体密封件
+- 选定流：委托方单独供应的丁腈橡胶气缸缸体接合面 O 形圈
 - 流属性/单位：质量 / kg
 - 数量规则：将实际可归属净质量 kg 除以 Q。
 - 数值来源模式：计算值（`calculated_value`）
@@ -426,7 +426,7 @@ CPC 3.0 第 88 部分涵盖对他方所有的实物投入进行的外包制造�
 | count_eligible | cylinder_assembly_service | Q 是同一批组内首次经授权验收合格、其后匹配实际交还的气缸去重总件数。归一化前须确认 Q 大于零。 | cp_gate | Q 以及定量参考交换 1 item | unsd-cpc3-2025; parker-express-2014; ec-pef-2021 |
 | normalize_exchanges | 所有清单行 | 先核对所有权、库存、计量和残余物，再将批组内每项可归属交换量除以一次 Q。保留原始值、单位及记录精度。 | Q, cp_parts, cp_handback_mass, cp_electricity, cp_air, cp_residuals | 各行按声明单位计的每参考流数量 | ec-pef-2021 |
 | reconcile_custody | 委托方零件及实际产出质量 | 在共同基准和有依据的测量允许误差内，期初库存加接收量及有记录的新增量，应等于合格和不合格实物交还、未改变零件退回、期末库存、已证实废物及直接释放量之和。将润滑剂等其他新增物单列，报告未解释差额。 | cp_parts, cp_handback_mass, cp_residuals | 已核对的实物保管和材料账，以及未解释差额（如有） | ec-pef-2021 |
-| reconcile_cylinder_grease_and_seals | owner_polyurethane_piston_seal; owner_polyurethane_body_seal; ar_34_402_assembly_grease; discarded_ar_34_402_grease | 按物料清单位号及版本将单独领用密封件与库存、装配、退回及已核实去向核对。以实际领用 kg 扣减未用退回 kg 并扣除工位库存增加量，核对可归属耗用量；工位库存减少时加回相应减量。对经核实等级和已知供给环节只链接一次。将已用润滑脂核对到留存在产品、已记录的独立废物或其他实际去向。未解释差额保留为缺口。不得以装配用量或使用阶段漏损推定空气排放。完成对账后按现有规则归一化。 | cp_parts; cp_residuals; count_eligible | 归一化前各独立流的已核实可归属 kg | parker-p1d-seal-options; klueber-synthetic-pneumatic-grease |
+| reconcile_cylinder_grease_and_seals | owner_polyurethane_piston_seal; owner_nbr_body_joint_o_ring; ar_34_402_assembly_grease; discarded_ar_34_402_grease | 按物料清单位号及版本将单独领用密封件与库存、装配、退回及已核实去向核对。以实际领用 kg 扣减未用退回 kg 并扣除工位库存增加量，核对可归属耗用量；工位库存减少时加回相应减量。对经核实等级和已知供给环节只链接一次。将已用润滑脂核对到留存在产品、已记录的独立废物或其他实际去向。未解释差额保留为缺口。不得以装配用量或使用阶段漏损推定空气排放。完成对账后按现有规则归一化。 | cp_parts; cp_residuals; count_eligible | 归一化前各独立流的已核实可归属 kg | parker-p1d-seal-options; klueber-synthetic-pneumatic-grease |
 | reconcile_utilities | 用电及压缩空气 | 将可归属电量 kWh 乘 3.6 得到 MJ。直接归集专用量，按各使用方在该时段的驱动量占同一非零驱动量总计的比例分配共用余量。核对两个归集池的供给总量并单列损失和未解析余量，仅按实际供气方式计入清单。 | cp_electricity, cp_air | 可归属电耗、符合条件的外供空气量及单列的场内活动体积 | usdoe-compressed-air-2016; ec-pef-2021 |
 
 ### 数据质量要求
@@ -469,7 +469,7 @@ CPC 3.0 第 88 部分涵盖对他方所有的实物投入进行的外包制造�
 | american-cylinder-faq | literature | [American Cylinder，常见问题第 5 项](https://www.americancylinder.com/faq.html) | 客户供件装配服务选项的一次证据，并区分承包方代为采购的选项。 |
 | american-cylinder-special | literature | [American Cylinder，定制气缸](https://www.americancylinder.com/special-design-cylinders.html) | 气缸制造背景和增值分总成服务，尚无委托方自有完整气缸具体订单证明。 |
 | parker-express-2014 | literature | [Parker，快速气缸服务公告 PDE2570LLUK-Service，2014 年 6 月](https://www.jjairsystems.co.uk/wp-content/uploads/2015/06/express-parker-cylinder-service.pdf) | 认证经销合作方对常规完整气缸的装配和测试，不据此推断所有权或收费。 |
-| parker-p1d-seal-options | literature | [Parker P1D Series, PDE2570TCUK](https://www.parker.com/content/dam/Parker-com/Literature/Pneumatics-Division-Europe/PDE-Documents/Cylinders/Pneumatic-Cylinder---P1D-ISO-Series---Catalogue-PDE2570TCUK.pdf), pp. 4 and 53 | P1D 聚氨酯材质与密封件图支持相应部件的条件性纳入，须核实实际版本及供给资料。 |
+| parker-p1d-seal-options | literature | [Parker P1D Series, PDE2570TCUK](https://www.parker.com/content/dam/Parker-com/Literature/Pneumatics-Division-Europe/PDE-Documents/Cylinders/Pneumatic-Cylinder---P1D-ISO-Series---Catalogue-PDE2570TCUK.pdf), 第 16、53 页 | P1D 区分聚氨酯活塞密封件与丁腈橡胶 O 形圈。接合面位置、材质和单独领用须有相符的物料清单凭证。 |
 | klueber-synthetic-pneumatic-grease | literature | [Klüber Lubrication, AR 34-402](https://www.klueber.com/de/en/products-service/products/kluebersynth-ar-34-402/9909/) | 确认一种以钙皂稠化的气动用合成润滑脂，不证明现场使用的批次、用量和去向。 |
 | nason-pneumatic | literature | [Nason，ISO 气动气缸](https://www.nasonptc.com/products/cylinders/pneumatic/iso-15552/) | 独立制造商证实完整气缸的工厂装配和测试。 |
 | camozzi-cylinder-case | literature | [Camozzi Automation UK，全新定制气缸案例](https://www.camozzi.co.uk/case-studies/custom-pneumatic-cylinder-prevents-ps4-3-million-downtime-at-pharmaceutical-manufacturer) | 民用生产线全新气缸的实际组装和发运，具体所有权及费用仍以工单为准。 |
