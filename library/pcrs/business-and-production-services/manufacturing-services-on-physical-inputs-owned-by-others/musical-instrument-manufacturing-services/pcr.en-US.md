@@ -193,6 +193,36 @@ Record separately issued bridge stock by actual walnut species, lot and net mass
 - Evidence kind: Method formula (`method_formula`)
 - Sources: ivo-steel-string-demo
 
+###### Ebony acoustic guitar bridge pins (`ebony_guitar_bridge_pins`)
+
+Use only for separate ebony bridge pins identified in the actual instrument's bill of materials and issued to that order. Preserve the supplier part, documented wood species and provenance, counted units and verified net mass. Keep pins already present in an incoming assembly or made from previously inventoried stock in the job ledger without a second input.
+
+- Selected flow: Ebony acoustic guitar bridge pins
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_bending_and_pins`
+- Sources: `savino-acoustic-build`
+
+###### Rosewood acoustic guitar bridge pins (`rosewood_guitar_bridge_pins`)
+
+Use only for separate rosewood bridge pins identified and issued for this instrument. Verify actual wood species and provenance instead of substituting an inferred species from a trade name. Record the actual lot, supplier part, net mass and number, and match installation or return to the same order.
+
+- Selected flow: Rosewood acoustic guitar bridge pins
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_bending_and_pins`
+- Sources: `savino-acoustic-build`
+
 ###### Bone acoustic guitar nut (`bone_nut`)
 
 Record actual count and specification where a bone nut is supplied as a separate article. Record discarded pieces or internally made parts at their own actual material or fate.
@@ -304,6 +334,21 @@ Record a separately issued ethanol product only when used and confirmed by the f
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: epa-coating-records
+
+###### Aluminium foil for side bending (`side_bending_aluminium_foil`)
+
+Use only when a verified aluminium wrapping foil is actually issued for integral heat bending of the side stock. Weigh net foil, or use measured sheet area and a verified same-lot areal mass. Reused foil stays in the shop ledger. A repeat bend or another use of the same sheet does not create a fresh material input.
+
+- Selected flow: Aluminium foil for side bending
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_bending_and_pins`
+- Sources: `savino-acoustic-build`
 
 ###### Public-supply water (`bending_water`)
 
@@ -437,6 +482,21 @@ When present, record actual collected contaminated dust mass and authorized fate
 - Evidence kind: Method formula (`method_formula`)
 - Sources: epa-coating-records; fpl-moisture-2021
 
+###### Discarded side-bending aluminium foil (`discarded_side_bending_aluminium_foil`)
+
+Record only separately collected aluminium foil that actually leaves for a documented waste destination. Determine net foil mass apart from water, wood or other materials. Keep foil held for reuse out of waste. Where foil cannot be separated from other residues, identify and weigh the actual combined waste and avoid a second separate foil amount.
+
+- Selected flow: Discarded side-bending aluminium foil
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_bending_and_pins`
+- Sources: `savino-acoustic-build`
+
 ###### Discarded shellac finishing solution (`spent_shellac_solution`)
 
 Record the portion collected for disposal at measured mass and its actual solvent and solids state. Use the residual record in the emissions balance without modelling its solvent again as an air release.
@@ -501,6 +561,7 @@ Use this card only for an evidenced net PM2.5 release in the applicable compartm
 | cp_chemistry | contract_guitar_build | adhesive, finish, solvent and air releases | Formulation, issue, waste and emissions records | order, formulation revision and batch, ingredient fractions, as-used mass or density, usable returns, stored and retained mass, captured residue, recovered solvent, destruction evidence and measured stack or fugitive releases | Weigh issues, usable returns and waste. Use actual product data or measurements for composition and constituent fractions. Use a documented facility release inventory or measurement with a matched interval. | kg, %, h | Each issue, recipe change, finishing batch, capture and disposal event or supported monitoring period | Same finishing and cure windows and residual handling for matched jobs | Workstations, finish booth or other application area and its extraction boundary | Bind each formulation and constituent to its real fate. Keep matched material balances and distinguish release from capture and holdover. | Safety and technical sheets, composition records, treatment receipts, measurement scope and method, uncertainty record |
 | cp_residuals | contract_guitar_build | residual and material return custody | Segregated residue and destination ledger | order and lot, actual material or part, clean or contaminated state, tare and mass, moisture, owner, authority, recipient, recovery, treatment or air fate, offsite receipt, date | Weigh by separated material and fate. Obtain custody receipt, transfer note or processor's receipt. Preserve actual separate quantities for offcuts, dust, spent products and failed guitars. | kg, % | Every residual transfer, return or disposal event | Matched cohort including stored residuals and later traceable disposition records | In-scope workshop and documented treatment or recipient interface | Reconcile one destination for each portion of a stream and retain the original job link through temporary storage. | Scale checks, labelled residuals, dated transfer and disposal records, treatment coverage |
 | cp_particulates | contract_guitar_build | dust capture and released particle fractions | Extraction and particulate monitoring records | process and interval, extraction fan and control IDs, filter state, clean or coated wood origin, collection mass, capture, sampling location and particle size cut, stack or fugitive result, uncertainty | Trace captured residues to their own measurement. Use monitored net particulate release or a site-specific documented balance with measured inputs and supported size fractions. | kg, h | Each dust collection transfer and each representative monitoring interval with unchanged controls | Covered shaping and sanding intervals and documented control interruptions serving the matched cohort | Dust extraction system and direct release points in the workshop | Disaggregate captured or otherwise contained dust and separately measured net releases. Reconcile particle fractions without overlapping bins. | Extraction coverage, measured collector residues, sampling method and control-state records |
+| cp_bending_and_pins | contract_guitar_build | Bending foil and separately issued bridge pins | Material issue, rework and fate ledger | Order and instrument, supplier article and lot, foil grade and tare or verified areal mass, pin wood species and provenance, issue, usable return, installed or held quantity, opening and closing stock, separate discard and receiver | Weigh net amounts or convert traceable article counts or foil area using actual verified unit mass. Match issue to use, installation, return, reuse, discarded materials and actual receiving records. Trace reissues through the same stock ID. | kg, item and m2 where used | Per issue, reissue, return, installation and transfer | Matched complete build and stock cutoffs including attributable rework | Bending station, article stores, order ledger and actual material handoff | per reference flow | Calibrated weights, same-lot verification, exact installed parts, receipt and recipient |
 | cp_first_handoff | contract_guitar_build | completion, count and physical handback | Signed final checklist and custody delivery register | order and instrument ID, build revision, inspection dates, agreed configuration and defects, tuning and play-check record, signer, first accepted result, handback date, recipient, net instrument mass, hold or reversal | Inspect to the agreed checklist, observe setup and play check, weigh without case or packaging, and join signed gate approval to custody delivery to the customer or authorized recipient. | item, kg | Each inspection, decision and physical handback | Full cohort including rejected, repeated or reversed inspections, open orders and successes | Final workshop inspection and physical handback point | Derive Q from unique first eligible accepted handbacks. Record failed or rejected transfers separately and reconcile with the physical-return ledger. | Instrument ID, signed inspection, calibrated mass record, approved release and recipient acknowledgement |
 
 ### Calculation Rules
@@ -511,6 +572,7 @@ Use this card only for an evidenced net PM2.5 release in the applicable compartm
 | reconcile_wood | solid wood | By owner, species and lot, dry-equivalent opening stock and receipts equal closing stock, wood installed in accepted guitars, wood in failed or rejected work, unused article returns, measured residual wood, evidenced wood releases and an explained balance residual. Define stocks as material and work in progress at the outstanding order boundary. Net internal reuse and stage transfers to zero at the workshop perimeter and retain the corresponding ledger links. Assign each failed article to one exit or to closing stock. Use dry-basis moisture conversion and a component-resolved wood estimate whenever final assembled mass includes other materials. | cp_contract_intake; cp_conversion; cp_residuals; cp_first_handoff | dry-equivalent mass by wood lot and fate, with discrepancy and uncertainty | fpl-moisture-2021; savino-acoustic-build |
 | reconcile_formulation | finish and adhesive | For a defined stock perimeter, use opening stock plus material receipts less closing stock and unused withdrawals that leave the perimeter, or sum measured per-order issues less usable returns to the same stock. Do not apply both approaches to the same material. For each actual volatile substance s, determine available mass using as-used formulation and density evidence. Reconcile retention, closing holdover, captured waste and equipment residue, recovery and verified destruction before quantifying net emitted mass. Use measured net release when available and use the balance as a check. With incomplete speciation or fate record the gap and uncertainty. | cp_chemistry; cp_residuals; cp_conversion | separately supported as-used input, residual and net air masses by identity | epa-coating-records; fpl-adhesives-2021 |
 | reconcile_electricity | workshop_ac | Attribute disjoint dedicated intervals to jobs. For hierarchical meters, subtract covered submeter quantities from the parent total before assigning the remaining shared load using measured causal drivers and disclosing uncertainty. Match extraction, ventilation, conditioning and integral subcontract data without overlapping coverage. | cp_utilities; cp_conversion | attributable electricity in kWh by job or shared pool | jrc-ilcd-2010; savino-acoustic-build |
+| reconcile_bending_and_pins | Aluminium foil and bridge pin reconciliation | Reconcile each actual identified foil lot and bridge pin article opening stock and receipts to net issue, usable returns, installation, retained or discarded stock, and final physical handoff. Use measured issue less usable returns for the matched order with stock cutoff reconciliation. For shared reusable foil, allocate any physical new foil consumption once across evidenced jobs using supported use or another causal driver. Retain foil loops and same-job reissues as internal movements. Exclude parts already included in a supplied assembly or produced from previously counted wood stock from individual new supply. Carry open orders and unresolved quantity differences forward without assigning a default use. | cp_bending_and_pins; cp_conversion; cp_residuals | Attributable foil and each issued pin article by actual use and destination | `savino-acoustic-build` |
 | normalize_cohort | all inventory rows | Select matching closed build records for the declared site, route and period. Assign actual raw quantities once, including prior-period effort for the same orders and allocated linked failure costs supported by evidence. Keep open work and unresolved failed attribution separate. For each supported exchange report attributable A_i / Q in the numerator unit per reference flow. With Q = 0 retain raw activity but issue no normalized factor. | first_accepted_count; reconcile_wood; reconcile_formulation; reconcile_electricity; cp_conversion; cp_residuals | one service item and supported per-item exchange quantities | unsd-cpc3-2025; jrc-ilcd-2010 |
 
 ### Data Quality Requirements
@@ -529,6 +591,7 @@ Use this card only for an evidenced net PM2.5 release in the applicable compartm
 | v_eligible_order | applicability | Require evidence of a paid qualifying full-build order, prepared principal inputs, no installed electronics and continuing customer ownership of the inputs and output. Confirm separation from a finished article sale, repair or partial service. Require the same documented ownership and fee when a replacement or alternative principal set is used. Hold ambiguous contracts for evidence. | unsd-cpc3-2025; worland-ordering; wilborn-corkage; fay-own-tonewood |
 | v_gate_and_denominator | completed_guitar_fabrication | Reproduce positive Q from source-linked first accepted handbacks. Match the specification, recorded playability and finished custody return. Duplicate records, rejected or cancelled projects, in-process guitar parts and failed builds cannot be counted as service output. The model result is one service item. | unsd-cpc3-2025; martin-first-setup |
 | v_wood_mass | materials and residues | Reconcile actual tared input and output, moisture basis, customer versus provider inputs, offcuts, captured dust, donations or disposal and open or failed work. Audit representative lot evidence and judge differences against documented measurement uncertainty. A mixed residue or whole-instrument scale result does not by itself establish a species-specific wood mass. | fpl-moisture-2021; jrc-ilcd-2010 |
+| v_bending_and_pins | Aluminium foil and bridge pin reconciliation | Match actual foil and pin supplier, species or grade to the linked order. Verify plant stock, retained or reused foil, installed pins and the documented waste receiver. Do not link another purchased article or treatment exchange for any amount already included in a supplied item or managed waste. | `savino-acoustic-build` |
 | v_attribution | energy, formulation and release | Verify one-time assignment of separate meter intervals, treatment and custody transfers. Reconcile as-used formulations and actual collected residues to speciated releases, with documented conditions and uncertainty. Flag overlaps, missing chemistry and unknown fate. | epa-coating-records; jrc-ilcd-2010 |
 | v_dataset_readiness | published dataset profile | Require each modeled exchange to have defensible identity, unit, quantity basis, provenance and applicable boundary. Review unresolved flow identities, missing measured values, control evidence or residual destinations before a data package is designated as suitable for downstream use. | jrc-ilcd-2010; unsd-cpc3-2025 |
 
@@ -553,7 +616,7 @@ Use this card only for an evidenced net PM2.5 release in the applicable compartm
 | worland-ordering | literature | [Worland Custom Guitars, workshop FAQ](https://worlandguitars.com/info-ordering/faq/) and [custom acoustic ordering options](https://worlandguitars.com/info-ordering/custom-guitar-prices-options/) | First-party offer of building custom acoustic guitars with customer-provided wood sets. Supports route feasibility and the distinction between selecting and supplying stock. No verified qualifying job contract or quantitative inventory data. |
 | wilborn-corkage | literature | [Wilborn Guitars, Pricing and Options, customer-supplied wood](https://www.wilbornguitars.com/options_prices/) | First-party intake, acceptance and added-fee terms for wood outside maker inventory. Terms do not alone establish an eligible separately billed build and continuing customer title. |
 | fay-own-tonewood | literature | [Fay Guitars, FAQ, supplying your own wood](https://www.fayguitars.com/Guitars/faq.html) | First-party example of paid use of owner back and side sets, limits on owner supply and responsibility for replacement wood. Its exclusion of owner soundboards applies only to its own offer. |
-| savino-acoustic-build | literature | [A. R. Savino Custom Built Guitars, The System of building custom Acoustic guitars](https://www.arsave.com/system.html) | First-party flat-top custom build, prepared stock and observed neck, side, bracing, assembly and finishing examples. Supports process decomposition and sample material identities only. |
+| savino-acoustic-build | literature | [A. R. Savino Custom Built Guitars, The System of building custom Acoustic guitars](https://www.arsave.com/system.html) | First-party flat-top build. Back selection item 6 describes wood bridge pins, principally ebony or rosewood. Heat bending the sides describes aluminium foil. Establish exact material, use and fate from the actual order. |
 | martin-first-setup | literature | [C. F. Martin, Stringing and Setup at the Martin Factory, 2024](https://www.martinguitar.com/blog-categories/from-the-factory/blog-080724-stringing-and-setup-at-the-martin-factory.html) | First-party documentation of first fitting, tuning and inspection. Supports the verification sequence without supplying acceptance limits for a workshop order. |
 | fpl-moisture-2021 | handbook | [USDA Forest Products Laboratory Wood Handbook FPL-GTR-282, 2021, chapter 4](https://research.fs.usda.gov/treesearch/62243) | Moisture methods, dry wood basis and context for stock and loss comparison. |
 | fpl-adhesives-2021 | handbook | [USDA Forest Products Laboratory Wood Handbook FPL-GTR-282, 2021, chapter 10](https://research.fs.usda.gov/treesearch/62250) | Wood adhesive formulation and bonding context for actual issue, application and residue records. |
