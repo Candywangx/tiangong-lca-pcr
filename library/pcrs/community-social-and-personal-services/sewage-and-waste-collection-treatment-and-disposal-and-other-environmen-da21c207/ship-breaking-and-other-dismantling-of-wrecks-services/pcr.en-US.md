@@ -76,6 +76,7 @@ Declare these qualifiers in foreground package metadata, process notes, the refe
 | include_site_work | in-scope operations | Include measured onsite activity attributable to dismantling, separation, integrated handling, incident response or repeat work when recorded for the same order, and closeout. Include separately identified onsite service residuals and direct releases when supported. Preserve in-contract handoff activity separately from dismantling in the activity ledger. | sc-dhec-vtip-bid-2024, noaa-rimta-vessel-materials |
 | first_receiver_gate | material handoff | Use the dated acceptance receipt, stream identity, measured mass and authorized recipient to close each transfer. An authorization or destination proposal alone does not prove an actual transfer or final treatment. Link further treatment or transport only in separate downstream models with explicit interface and verified evidence. | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |
 | separate_other_services | scope exclusions | Exclude independent transport, abatement, preparation or facility operation contracts, mere storage, marine recovery, sinking, and wreck dismantling to obtain items for retail or wholesale sale. Do not use this PCR to supply a proxy for any such service. | unsd-cpc30-2025, sc-dhec-vtip-bid-2024, sc-dhec-vtip-award-2024 |
+| separate_vessel_residues_and_power | vessel-origin fluids, site machinery and carrier | Count only vessel fluids present at documented site acceptance and removed under the same dismantling scope. Record distinct retained tank, engine oil and bilge streams where individually managed. Separately account for onsite machinery fuel and any required first-handoff movement from purchased carriers. Use supply-only fuel with directly modelled operations; remove a site or contractor activity from separate modelling only to the extent a full-use provider inventory actually includes it. Exclude voyage, towing, separately performed preparation and downstream processing. | noaa-rimta-vessel-materials, basel-ship-dismantling-technical, epa-mobile-ghg |
 
 ## 6. Process Inventory Structure
 
@@ -108,20 +109,35 @@ Record measured purchased electricity attributable to this order or the matched 
 - Collection protocol:
 - Sources: `sc-dhec-vtip-bid-2024`
 
-###### Diesel fuel consumed by onsite equipment (`equipment_diesel`)
+###### Diesel fuel supplied to onsite equipment (`equipment_diesel`)
 
-Record actual diesel use from consumption records when diesel equipment is used in scope.
+Record only supplied diesel attributable to actual in-scope equipment and use compatible supply-only background. Verify grade and stock-adjusted quantity independently of combustion and vessel fuel removal.
 
-- Selected flow: Diesel fuel consumed by onsite equipment
+- Selected flow: Diesel fuel supplied to onsite equipment
 - Flow property / unit: Volume / L
-- Amount rule: Record actual diesel use from consumption records when diesel equipment is used in scope. Apply the per-completed-item rule to evidence-backed quantities.
+- Amount rule: Reconciled attributable onsite diesel supply in L divided by N.
 - Value mode: Calculated (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Collection protocol:
-- Sources: `sc-dhec-vtip-bid-2024`
+- Collection protocol: `cp_dismantling_engines`
+- Sources: `epa-mobile-ghg`, `epa-stationary-ghg`
+
+###### Polypropylene oil sorbent pad for dismantling cleanup (`polypropylene_oil_cleanup_pad`)
+
+Use only for actual separately recorded oil-sorbent pads with verified polypropylene composition and issue for this in-scope job. Record clean dry net mass and close unused returns or stock. Record other actual supplies individually.
+
+- Selected flow: Polypropylene oil sorbent pad for dismantling cleanup
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed stock-adjusted dry supplied pad mass divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vessel_removed_fluids`
+- Sources: `epa-sorbent-guidance-2024`; `noaa-rimta-vessel-materials`
 
 ###### Contracted road freight service for first-receiver handoff (`purchased_outbound_haul`)
 
@@ -251,22 +267,202 @@ When the chemistry and stream status are documented, record the measured net mas
 - Collection protocol:
 - Sources: `sc-dhec-vtip-bid-2024`, `noaa-rimta-vessel-materials`
 
-##### Elementary flows
+###### Waste residual marine diesel from the accepted vessel (`waste_residual_vessel_diesel`)
 
-###### Fossil carbon dioxide released to air by onsite diesel equipment (`fossil_carbon_dioxide`)
+Use only for residual tank or fuel-line diesel accepted as part of the vessel, separated onsite under the dismantling order and transferred to a documented receiver as a distinct waste. Verify the actual grade or identity and net liquid mass. Another fuel grade requires its actual compatible identity. Keep operator fuel, spent lubricating oil and oily bilge distinct.
 
-Report measured release or a documented equipment- and fuel-matched calculation if onsite diesel is consumed. Preserve method and air compartment, and disclose unresolved values.
-
-- Selected flow: Fossil carbon dioxide released to air by onsite diesel equipment
+- Selected flow: Waste residual marine diesel from the accepted vessel
 - Flow property / unit: Mass / kg
-- Amount rule: Report measured release or a documented equipment- and fuel-matched calculation if onsite diesel is consumed. Preserve method and air compartment, and disclose unresolved values. Apply the per-completed-item rule to evidence-backed quantities.
+- Amount rule: Attributable net mass actually transferred for the completed cohort divided by N.
 - Value mode: Calculated (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Collection protocol:
-- Sources: `sc-dhec-vtip-bid-2024`
+- Collection protocol: `cp_vessel_removed_fluids`
+- Sources: `noaa-rimta-vessel-materials`; `basel-ship-dismantling-technical`
+
+###### Waste oily bilge water from the accepted vessel (`waste_oily_bilge_water`)
+
+Use only for an independently identified oily bilge water stream actually captured and sent to the first authorized receiver. Confirm material condition from the actual records. A documented combined pump-out is one waste exchange of its actual composition and net mass. Record added wash liquid separately in the physical balance; neither water nor oil is counted again as a separate transfer from the same mixture.
+
+- Selected flow: Waste oily bilge water from the accepted vessel
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net mass actually transferred for the completed cohort divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vessel_removed_fluids`
+- Sources: `noaa-rimta-vessel-materials`; `basel-ship-dismantling-technical`
+
+###### Oil-contaminated polypropylene sorbent pad waste (`waste_oily_polypropylene_pad`)
+
+Use for separately managed waste pads from recorded dismantling or attributable cleanup. Weigh net wet transferred material and verify the actual first receiver; subtract container tare and keep separately recovered free liquid and retained waste stock distinct. Combined pad and other waste is a single actual material flow.
+
+- Selected flow: Oil-contaminated polypropylene sorbent pad waste
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net mass actually transferred for the completed cohort divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vessel_removed_fluids`
+- Sources: `epa-sorbent-guidance-2024`; `noaa-rimta-vessel-materials`
+
+###### Separately transferred dry GFRP hull fines waste (`captured_gfrp_hull_fines_waste`)
+
+Use for separately captured dry hull-cutting fines actually transferred as a distinct waste. Verify material origin, measured net weight and actual receiving route. If mixed inseparably with general hull material, abrasive or filter material, account for the actual combined handoff once and use independently verified component quantities only for vessel closure.
+
+- Selected flow: Separately transferred dry GFRP hull fines waste
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net mass actually transferred for the completed cohort divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_dismantling_particles`
+- Sources: `noaa-rimta-vessel-materials`; `niosh-monark-composite-dust`
+
+##### Elementary flows
+
+###### Fossil carbon dioxide released to air by onsite diesel equipment (`fossil_carbon_dioxide`)
+
+Report qualified fossil CO2 from actual onsite machinery combustion with matched exhaust or fuel-origin and net burn evidence. Preserve method and air compartment, and disclose unresolved values.
+
+- Selected flow: Fossil carbon dioxide released to air by onsite diesel equipment
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed fossil carbon dioxide actually emitted from qualified onsite machinery, in kg divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_dismantling_engines`
+- Sources: `epa-mobile-ghg`, `epa-stationary-ghg`, `ipcc-mobile-combustion-2006`
+
+###### Biogenic carbon dioxide from onsite dismantling equipment exhaust to air (`dismantling_exhaust_biogenic_co2`)
+
+Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts.
+
+- Selected flow: Biogenic carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by the verified completed vessel count N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_dismantling_engines`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Methane from onsite dismantling equipment exhaust to air (`dismantling_exhaust_ch4`)
+
+Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by the verified completed vessel count N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_dismantling_engines`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Nitrous oxide from onsite dismantling equipment exhaust to air (`dismantling_exhaust_n2o`)
+
+Use source-specific N2O measurements or a method compatible with the actual nonroad or stationary unit and fuel. The EPA nonroad compression-ignition factors cited for local pollutants do not establish N2O. Keep an uncovered amount unresolved.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by the verified completed vessel count N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_dismantling_engines`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Carbon monoxide from onsite dismantling equipment exhaust to air (`dismantling_exhaust_co`)
+
+Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by the verified completed vessel count N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_dismantling_engines`
+- Sources: `epa-nonroad-ci-exhaust`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from onsite dismantling equipment exhaust to air (`dismantling_exhaust_nox`)
+
+Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by the verified completed vessel count N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_dismantling_engines`
+- Sources: `epa-nonroad-ci-exhaust`
+
+###### Sulfur dioxide from onsite dismantling equipment exhaust to air (`dismantling_exhaust_so2`)
+
+Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released.
+
+- Selected flow: Sulfur dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by the verified completed vessel count N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_dismantling_engines`
+- Sources: `epa-nonroad-ci-exhaust`
+
+###### Exhaust particulate matter no larger than 2.5 micrometres from onsite dismantling equipment exhaust to air (`dismantling_exhaust_pm25`)
+
+Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice.
+
+- Selected flow: Exhaust particulate matter no larger than 2.5 micrometres to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass divided by the verified completed vessel count N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_dismantling_engines`
+- Sources: `epa-nonroad-ci-exhaust`
+
+###### Identified glass-fiber-reinforced hull particulate to air (`gfrp_hull_particulate_air`)
+
+Use for verified GFRP hull particulate from qualifying dry cutting or breakup that crosses an actual environmental-air interface, after any controls in use. Require an independently verified size and material fraction compatible with the chosen elementary exchange. Keep capture, recirculated indoor dust, other compositions and nested size fractions disjoint. Do not infer release, fiber size or chemical composition from the whole hull, an occupational measurement or a collected waste mass.
+
+- Selected flow: Identified glass-fiber-reinforced hull particulate to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable identified material-specific particulate mass actually released to environmental air divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_dismantling_particles`
+- Sources: `noaa-rimta-vessel-materials`; `niosh-monark-composite-dust`
 
 ## 7. Allocation and Co-product Handling
 
@@ -290,6 +486,9 @@ Standalone protocols capture field records and establish traceability. Exchange-
 | cp_job_activity | vessel_dismantling | electricity, onsite diesel, direct environmental releases and rework | meter, operation and activity record | order or pool key, site and equipment ID, meter endpoints, metered electricity, identified diesel volume, device state and active time, ancillary material identity, issued and returned mass, mass attributable to the work order, release measurement or activity data and emission method, unit, time, reason for repeated work | Reconcile interval meters, dispensing and material-issue records with operation logs, invoices and attribution. Record each energy carrier, each material used or added and each measured or calculated release separately. | kWh, L or kg by record | each metered interval, fuel charge, material issuance, release event or rework | matching service window including repeated work and excluded work sharing a pool | provider site and in-contract operations for which the provider records direct use | Preserve direct job quantities. Reconcile shared pools before dividing any supported cohort total by the completed vessel count. | original meter data, equipment, consumption and material-issue logs, allocation fractions, method and applicable direct-release evidence |
 | cp_first_transfer | vessel_dismantling | weighed component and material fate by receiver | scale ticket, custody record and receiver receipt | stream and component ID, vessel or cohort and consignment IDs, actual material class and waste or product status, date, gross and tare, net mass, recipient and authorization, custody signature, declared route, actual acceptance and verified downstream disposition if known | Join measured rows to signed first-receiver receipts using shipment and stream IDs. Review component ledger against every transfer. Keep proposed and realized routes separate. | kg | every separated stream and transfer, including rejection or redelivery | separation through final signed handoff with later evidence dated separately | provider site through first authorized receiver | Sum actual accepted masses for the same stream, vessel or justified cohort and route. Preserve rejected loads and link any final transfer without double counting. | scale and calibration record, authorized receiver receipt, signed custody record, actual fate documentation when available |
 | cp_provider_handoff | vessel_dismantling | contracted transfer movement | dispatch and activity record | order and load IDs, stream, responsibility, equipment, measured payload, origin and gate, loaded distance, empty travel and coverage, activity date, delivery receipt | Match work order, dispatch and receipt to the first documented handoff. Identify own fuel records separately from purchased carrier activity. | kg, km, t·km or L by record | each in-contract shipment | acceptance through first authorized receiver transfer | contracted site gate to receiver gate or other documented first handoff | Use only attributable in-scope activity. Do not count carrier fuel again if it is already included in the external transport dataset. | billing scope, trip records, payload ticket, vehicle and receiver evidence |
+| cp_vessel_removed_fluids | vessel_dismantling | Accepted vessel fluids, cleanup supplies and actual first handoffs | Intake condition, tank/bilge, material issue and custody ledger | vessel/order, source tank or bilge, accepted versus already removed, grade evidence, source and recipient volumes and mass, density where needed, container tare, separately issued pad or other supply, reused stock, actual mixed and distinct wastes, and environmental pathway or unresolved balance | Match recorded residual material to accepted inventory and measured onsite removal. Record actual first receiver and net mass. Do not recreate discrete outputs from a mixed pump-out, or use contained volume or a sheen alone as an environmental release. | kg net by material; L or m3 for retained, with supported density where used | each onboard check, fluid or pad movement, issue, stock cutoff and handoff | accepted order through its first receiver, including traced carryover | provider site, onboard sources and actual first recipient | per reference flow | source identification, measured or supported quantity, compositions, tare, receiver, uncertainties |
+| cp_dismantling_engines | vessel_dismantling | Attributable machinery fuel and exhaust | Equipment activity, fuel stocks and site exhaust | order and pool, equipment and engine IDs, actual category, model year or technology tier, rating and load, grade, biofraction and sulfur, duty, starts, idle and active work, control and regeneration status, meter basis and return, actual burns, stock changes and evidenced nonburn losses, gas measurements and emitting compartment, provider coverage | Distinguish onsite mobile nonroad equipment, independently powered pumps or verified stationary equipment. Classify separately and match actual duty and verified factor or direct measurement. Divide shared activity using measured mode-specific work or time when comparable. Reconcile vehicle/carrier sources separately from site equipment. | L or kg fuel, h, verified work units, emitted kg by pollutant | each identifiable work, fuel or measurement interval | same accepted order and attributable onsite work including rework | actual facility equipment and environmental outlet | per reference flow | meter and grade records, source tests or factor applicability and boundary, overlap check and uncertainty |
+| cp_dismantling_particles | vessel_dismantling | GFRP fines and actual ambient particle releases | Cutting/breakup, capture, monitoring and waste records | accepted hull ID and composition, process and intervals, control and outdoor outlet, PM fraction, sample method and verified GFRP coverage, concentration and matched gas volume, capture or recirculation, dry net captured mass and receiving record | Distinguish cutting or crushing operations and actual emitted particle fraction. Use compatible measurements at the environmental boundary and match shared collection and outlet coverage and route. Describe any unverified composition or discharge. | kg or mass concentration and compatible volume | each monitored operation and first waste handoff | matching completed order and closure inventory | source, retained capture, environmental interface and recipient | per reference flow | primary process and sampling evidence, calibrated measurements, separate fates and documented fraction basis |
 
 ### Calculation Rules
 
@@ -299,8 +498,12 @@ Standalone protocols capture field records and establish traceability. Exchange-
 | accountable_provider_activity | provider inventory | Use measured order activity first. For a shared equipment interval with the same verified operating mode, assign interval total multiplied by attributable active time divided by total active time across all actual users. Require a closed pool and comparable usage. Preserve carrier service separately from provider fuel. | cp_vessel_order, cp_job_activity, cp_provider_handoff | measured or evidence-attributed exchange quantities by work order | sc-dhec-vtip-bid-2024, sc-dhec-vtip-award-2024 |
 | net_stream_and_fate | intake and material outputs | Net mass equals measured gross minus tare. Sum a stream by vessel or reconciled cohort and first-receiver route. Identify pending, rejected and newly accepted loads. A supported final mass counts once even if the load was transferred more than once. | cp_vessel_mass, cp_first_transfer | measured net kg per distinct stream and actual fate record | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |
 | provider_payload_distance | purchased_outbound_haul | For a documented in-scope purchased carrier load, multiply attributable payload kg divided by 1000 by actual loaded km. Preserve empty movement and disclose whether the linked transport dataset represents it. Withhold the value for an unattributable load. | cp_provider_handoff, cp_first_transfer | attributable t·km by matched third-party shipment | sc-dhec-vtip-bid-2024, sc-dhec-vtip-award-2024 |
-| material_reconciliation | vessel material accounting | On the same vessel or cohort basis, compare intake net mass plus attributable material additions with all accepted output masses plus measured losses and net stock change. Disclose documented condition changes and measurement uncertainty. Investigate a remaining difference before classifying the inventory as complete. | cp_vessel_mass, cp_first_transfer, cp_job_activity | reconciled kg and residual difference with explanation | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |
-| per_completed_item | material and operational inventory | For one qualifying work order retain its measured quantities. For a matched cohort with N greater than zero, divide each separately validated net stream or attributed activity total for that cohort by N. Stratify distinct vessel classes, conditions and realized routes. Keep numerators in their own units and preserve stream custody. | eligible_count, accountable_provider_activity, net_stream_and_fate, provider_payload_distance, material_reconciliation | exchange quantity per reference flow in its own unit, or missing status | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |
+| material_reconciliation | vessel material accounting | On the same vessel or cohort basis, compare intake net mass plus attributable physical additions such as cleanup media or incorporated liquid with disjoint accepted material outputs, measured material losses and net stock change. Exclude purchased machinery fuel and exhaust from the vessel-origin materials balance. Disclose documented condition changes and measurement uncertainty. Investigate a remaining difference before classifying the inventory as complete. | cp_vessel_mass, cp_first_transfer, cp_job_activity | reconciled kg and residual difference with explanation | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |
+| reconcile_vessel_fluids | accepted tank, bilge and documented response streams | Record pump-out quantity from net weighed containers or compatible measured volume and density. Match vessel, retained stock, tank or bilge, removal event and actual receiver to the same order. Reconcile collected quantities, material retained in the accepted vessel or onsite stock, mixed transferred waste, separately reported additions such as wash water or pads, and independently supported losses. Record a mixed consignment once and any known constituents as balance evidence only. Preserve the distinct spent lubricant and fuel handoffs when physically separate. For documented uncontained releases use the identified species and measured or supported actual receiving compartment and transported mass, without assuming that contained waste is released. | cp_vessel_removed_fluids, cp_first_transfer, cp_vessel_mass, cp_job_activity | Net attributable quantities and fate by distinct source before per_completed_item | noaa-rimta-vessel-materials, basel-ship-dismantling-technical |
+| reconcile_dismantling_fuel | directly modelled onsite fuel supply and burn | For each grade and matched equipment period reconcile opening usable stock plus receipts to closing usable stock, returns and transfers out, measured burn, documented noncombustion loss and any unknown difference. Cancel internal movement. Supply equals attributable burn plus documented attributable unburned loss once, excluding usable fuel carried or returned. Record actual loss fate separately. Never use drained vessel fuel, outbound carrier fuel or unassigned tank loss as fuel-burn activity for onsite equipment. Use actual combustion and compatible mass/volume/density or NCV changes only where the factor requires them. | cp_dismantling_engines, cp_job_activity, cp_provider_handoff | Attributed supplied and burned fuel by grade in original units with distinct loss fates | epa-mobile-ghg, epa-stationary-ghg |
+| calculate_dismantling_exhaust | direct machinery exhaust | For each actual engine, pollutant and disjoint duty interval use measured exhaust mass, representative concentration times compatible discharged gas volume, or documented matching activity times applicable factor. Check engine category, year or tier, rating, fuel, load, starts, controls and actual operational coverage. Use measured burn for a fuel-based factor or independently verified work/load and time for a work-based factor. Select the documented nonroad or stationary category; do not substitute road fleet or vessel propulsion factors. Split fossil and biogenic carbon by verified fuel carbon origin. Match NOx reporting and particle-size scopes without overlapping constituents, and keep hull particles distinct from exhaust. | cp_dismantling_engines, reconcile_dismantling_fuel | Attributed actual pollutant mass before per_completed_item | ipcc-mobile-combustion-2006, epa-nonroad-ci-exhaust, epa-mobile-ghg, epa-stationary-ghg |
+| calculate_hull_particulate | captured and environmentally emitted GFRP fines | Use measured net mass for transferred segregated fines. For actual outdoor air, use validated material-specific mass or compatible material-specific concentration times discharged air volume for a matched interval. Preserve measurement and particle-size basis and attribute a shared outlet only with a physically supported complete pool. Count components of an already reported composite waste only in physical closure, and keep captured fractions apart from actual releases. Do not treat added abrasive, room-air concentration or an unexplained balance as emitted hull particles. | cp_dismantling_particles, cp_first_transfer | Attributed disjoint hull fines waste and GFRP ambient particulate kg before per_completed_item | noaa-rimta-vessel-materials, niosh-monark-composite-dust |
+| per_completed_item | material and operational inventory | For one qualifying work order retain its measured quantities. For a matched cohort with N greater than zero, divide each separately validated net stream or attributed activity total for that cohort by N. Stratify distinct vessel classes, conditions and realized routes. Keep numerators in their own units and preserve stream custody. | eligible_count, accountable_provider_activity, net_stream_and_fate, provider_payload_distance, material_reconciliation, reconcile_vessel_fluids, reconcile_dismantling_fuel, calculate_dismantling_exhaust, calculate_hull_particulate | exchange quantity per reference flow in its own unit, or missing status | sc-dhec-vtip-bid-2024, scdes-vtip-outcomes |
 
 ### Data Quality Requirements
 
@@ -342,4 +545,11 @@ Standalone protocols capture field records and establish traceability. Exchange-
 | sc-dhec-vtip-bid-2024 | standard | [South Carolina DHEC Invitation for Bid 5400026443, scope §§3.1, 3.5–3.6 and records §§3.13.2–3.13.4](https://apps.sceis.sc.gov/SCSolicitationWeb/attachmentDisplay.do?attachName=Solicitation&attachType=PDF&dateModified=02%2F09%2F2024+02%3A55%3A07+PM&phioClass=BBP_P_DOC&phioObject=005056AC2E171EEEB1F09F2F25252C47&solicitNumber=5400026443&type=S#page=17) | Separate service lots, physical operations, individual vessel evidence and receiver tickets. The PCR adds measured matched-boundary data requirements. |
 | sc-dhec-vtip-award-2024 | official_guidance | [South Carolina DHEC award notice for 5400026443, March 26, 2024, pp. 1–2](https://apps.sceis.sc.gov/SCContractWeb/attachmentDisplay.do?attachname=Intent+to+Award.pdf&objecttype=BBP_P_DOC&objectyr=00&objectno=005056AC2E171EEEBAF3AD6BDE2FAC4B&attachType=PDF) | Contract 4400034359 awards Lot 3 dismantling to Colle Corporation. Contract 4400034358 identifies the separately awarded lots. |
 | scdes-vtip-outcomes | official_guidance | [South Carolina Coastal Management Program Assessment and Strategy 2026–2030, p. 5, Marine Debris](https://des.sc.gov/sites/des/files/Documents/BCM/CS/BCM_Section_309_for_2026-2030_FINAL.pdf#page=5) | Completed 2024 pilot, fiberglass change order and realized disposition, reported metal recycling, and limits of program aggregates. |
-| noaa-rimta-vessel-materials | handbook | [RIMTA End-of-Life Vessel Material Management Guide, NOAA Marine Debris Program, pp. 4–5, 8 and 14](https://marinedebris.noaa.gov/live/s3fs-public/publications-files/RIMTA-End-of-Life-Vessel-Material-Management-Guide.pdf) | Hull-material and component distinctions, title and authorization, split service and material actors, and feasibility versus documented route. |
+| noaa-rimta-vessel-materials | handbook | [RIMTA End-of-Life Vessel Material Management Guide, NOAA Marine Debris Program, PDF pp. 5, 8, 10–11](https://marinedebris-dev.orr.noaa.gov/live/s3fs-public/publications-files/RIMTA-End-of-Life-Vessel-Material-Management-Guide.pdf#page=5) | Recreational vessel intake checks for tank contents and oily standing water, pre-arrival pump-out distinction and actual equipment options for separation. No occurrence, applicable supplier grade or emissions amount is implied for any job. |
+| ipcc-mobile-combustion-2006 | official_guidance | [2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR. |
+| epa-mobile-ghg | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion. |
+| epa-nonroad-ci-exhaust | method_factor | [U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated. |
+| epa-stationary-ghg | official_guidance | [U.S. EPA, Direct Emissions from Stationary Combustion Sources, §§2 and 3](https://www.epa.gov/sites/default/files/2020-12/documents/stationaryemissions.pdf) | Methods for verified stationary combustion, distinct from mobile nonroad engines or the vessel's own propulsion. No factor is established for the modeled site. |
+| basel-ship-dismantling-technical | official_guidance | [Basel Convention, Technical Guidelines for the Environmentally Sound Management of the Full and Partial Dismantling of Ships, PDF p. 49](https://www.brsmeas.org/Resources/Shared/scripts/appPubKit/docs/04a-BaselConvention-TechnicalGuidelinesShipsDismantling.English.pdf#page=49) | Supports segregation of residual tank fuel and bilge streams in general ship dismantling. Does not establish fuel grade, quantity, method or occurrence for an accepted recreational vessel. |
+| epa-sorbent-guidance-2024 | official_guidance | [U.S. EPA, NCP Product Schedule and Sorbent Product List guidance, ch. 5, PDF p. 31](https://www.epa.gov/system/files/documents/2024-06/ncpsubpartj_listing_guidance-_6-11-2024_partial508.pdf#page=31) | Identifies polypropylene as one possible sorbent composition. Actual product and use are site-specific. |
+| niosh-monark-composite-dust | literature | [NIOSH, HHE 86-0441-1913, MonArk Boat Company, PDF p. 7](https://www.cdc.gov/niosh/hhe/reports/pdfs/1986-0441-1913.pdf#page=7) | First-party evaluation supports particulate formation when cured composite material is abraded in a related boat operation. Occupational data do not establish dismantling outlet material or mass. |
