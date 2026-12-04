@@ -72,3 +72,5 @@ shasum -a 256 -c docs/reviews/cpc-services-20261129/content-followup-20261204/pa
 ```
 
 [The qualified 16942b7 snapshot](../upstream-evidence/upstream-16942b7/README.md) is retained as historical evidence. It does not qualify these amendments. Combined local validation and fresh source-bound full CI remain separate gates. The PR binds the final head, same-tree merge commit, run/attempt and artifacts without a self-referential report hash. Candidate acceptance, engineering qualification, maintainer review, scientific/translation approval and publication remain distinct.
+
+[The first amended-source qualification attempt](qualification-740f009/README.md) retains successful local validation and 24 CI jobs, plus the WebKit download/deadline failure and failed aggregate. It is explicitly incomplete and cannot substitute for a fresh complete passing qualification.
