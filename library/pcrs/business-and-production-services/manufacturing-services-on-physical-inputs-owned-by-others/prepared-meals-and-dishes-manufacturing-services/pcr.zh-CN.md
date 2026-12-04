@@ -263,7 +263,7 @@ Le Bateleur 公开列出杂蔬烩菜、生产者供给蔬菜、按加工工作�
 
 ###### 厂界天然气（`natural_gas_input`）
 
-此项记录场址入口。将另有凭证的基本排放归至燃烧边界。
+此项记录实际厂界燃气供应。按 calc_process_gas_supply 核对归属实燃量、有凭据的未燃损失和去向，并分别记录燃烧排放。
 
 - 选定流：厂界天然气
 - 流属性/单位：体积 / m3
@@ -411,7 +411,7 @@ Le Bateleur 公开列出杂蔬烩菜、生产者供给蔬菜、按加工工作�
 
 ###### 排入空气的化石二氧化碳（`fossil_carbon_dioxide`）
 
-按各可归属化石排放源绑定空气接收介质与清单凭证。
+按各可归属化石排放源绑定空气接收介质与清单凭证。按 calc_process_gas_release 核实实际设备、碳来源及共同排口覆盖。
 
 - 选定流：排入空气的化石二氧化碳
 - 流属性/单位：质量 / kg
@@ -422,6 +422,66 @@ Le Bateleur 公开列出杂蔬烩菜、生产者供给蔬菜、按加工工作�
 - 基准类型：`reference_flow`
 - 证据类型：`method_formula`
 - 来源：eu-jrc-fdm-2019
+
+###### 厂内工艺燃气燃烧排入空气的甲烷（`gas_methane_to_air`）
+
+依据实际燃烧尾气的实测值或与污染源匹配的因子。另行追踪有证据的未燃气体损失及其去向。
+
+- 选定流：排入空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：将归属于该批组的净释放质量（kg）按同批正的首次验收净食品质量归一化。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_actual_process_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 厂内工艺燃气燃烧排入空气的一氧化二氮（`gas_nitrous_oxide_to_air`）
+
+依据代表性的一氧化二氮实测值或与实际设备、负荷和控制匹配的因子。与氮氧化物分开。
+
+- 选定流：排入空气的一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：将归属于该批组的净释放质量（kg）按同批正的首次验收净食品质量归一化。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_actual_process_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 厂内工艺燃气燃烧排入空气的一氧化碳（`gas_carbon_monoxide_to_air`）
+
+有代表性的排口实测值或适用因子支持实际且具实质性的燃烧器排放时纳入。核对排口重叠前区分烹煮与燃烧的监测记录。
+
+- 选定流：排入空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：将归属于该批组的净释放质量（kg）按同批正的首次验收净食品质量归一化。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_actual_process_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 厂内工艺燃气燃烧排入空气的氮氧化物（`gas_nox_to_air`）
+
+具实质性的实际燃烧器排放在核实 NO2 报告基准、实际设备及控制适用性后纳入。
+
+- 选定流：以二氧化氮计排入空气的氮氧化物
+- 流属性/单位：质量 / kg
+- 数量规则：将归属于该批组的净释放质量（kg）按同批正的首次验收净食品质量归一化。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_actual_process_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
 
 ## 7. 分配与共产品处理
 
@@ -443,6 +503,7 @@ Le Bateleur 公开列出杂蔬烩菜、生产者供给蔬菜、按加工工作�
 | `cp_packaging` | `canning_order` | 直接包装 | 库存、领用和拒收台账 | 材质；包装件类别；皮重和数量；期初期末库存；退回；拒收件；接收去向 | 将包装件和皮重与验收及拒收批次匹配，实际备用空包装单列。 | kg | 每批及期间关账 | 从领用至核对 | 生产及包装场址 | 逐项包装件核对，按记录质量和去向计入可归属损失。 | 库存表、校准的皮重及废物转运记录 |
 | `cp_metering` | `canning_order` | 公用介质和共享池 | 原始仪表导出、设备及清洁日志 | 仪表编号；来源；时间区间；起止读数；单位；对应作业、共享服务及全部作业；驱动量读数 | 匹配入口和分表位置、热负荷、冷却和用电，按实测驱动量分配可比清洁活动。 | 仪表原单位 | 按计量区间及次生产 | 同一批次及共享仪表期间 | 计量的场址边界或有记录的共享服务区域 | 保留直接读数，分配剩余互不重复的池，与上级表总量核对。 | 场址仪表图、账单、分配驱动量及校准 |
 | `cp_fates` | `canning_order` | 水和残余物去向 | 仪表记录、处理回执和转运联单 | 进出来源及数量；回用、留存和损失；具体废物流；接收地及过程；环境接收介质；实测来源 | 对每一单列流匹配来源、仪表和去向，核对库存与处置记录。 | kg 或 m3 | 每次事件或对应计量区间 | 生产、清洁和相关处置 | 场址门及有依据的处理衔接处 | 使用同一覆盖批次，避免重复计入内部转移、处理后流出或外部排放。 | 排放和转运记录、处理回执、所列缺口 |
+| cp_actual_process_gas | canning_order | 实际燃气供应、实燃与排放 | 供应、表计、设备和工单日志及排口监测或因子 | 燃料等级、组分和碳来源、装置及排口、产热方式与批组、标准体积参比温压或热值、实燃及工况、控制设施、未燃气体去向、排放物种及覆盖或因子 | 依厂内直供热、现场产汽和外购热划清界面。按设备和时段核对实燃及非燃去向，匹配排放证据。 | 有基准的 m³ 或 MJ，排放 kg | 各实际运行和监测时段 | 匹配验收批组，包括可归属返工与结转 | 实际供热设备及最终排口 | 每 1 kg 参考流 | 燃气及实燃记录、排口及计量覆盖、代表性实测或匹配因子 |
 
 ### 计算规则
 
@@ -452,6 +513,8 @@ Le Bateleur 公开列出杂蔬烩菜、生产者供给蔬菜、按加工工作�
 | `calc_normalize` | 已核实的前景交换 | 每 1 kg 参考流报告 q / M，q 为以记录分子单位表达的可归属交换量，M 为同一来源批次验收的产出净重。 | 同批次来源数量（含失败尝试）; 互不重复的共享池份额; 验收产出 M | 每个对应交换按每 1 kg 参考流表达的数量 | eu-jrc-fdm-2019 |
 | `calc_stock_closure` | 食品和包装 | 对每类已识别库存，核对期初库存加接收量与期末库存、净领用和未用对外退回量。制造平衡中，净食品领用量、另有凭证的进入食品侧平衡的用水及期初在制品之和，与验收及其他已放行食品、期末暂扣在制品、称量残余物及经核实外排的食品侧用水或水蒸气核对。未进入该平衡的清洗和冷却回路单列。每个放行去向与内部返工仅跟踪一次。 | 有来源标识的食品批次; 库存变化; 净领用; 验收及其他处置; 独立证据支持的水与水蒸气; 损失 | 分别建立库存及湿基质量平衡和不确定性，独立报告未解释的差额 | eu-jrc-fdm-2019 |
 | `calc_shared_pools` | 共享场址仪表 | 对各剩余且互不重复的共享池，用实测总量乘以该作业驱动量除以所有受服务作业的实测驱动量总和。匹配时间范围，单独计量的量仅加一次。 | 仪表实测总量; 互斥的直接观测; 同时期全部驱动量读数; 批次时段; 仪表边界 | 有凭证的公用介质或清洁池实际归属量 | eu-jrc-fdm-2019 |
+| calc_process_gas_supply | natural_gas_input; steam_input | 按实际设备和供气条件核对期初库存和接受供应与实燃、非燃去向、其他用途、退回及期末库存。有点火记录且下游吹扫、旁路、回气或其他未燃去向经核实后，才将燃烧器计量作为实燃量。供气记录纳入实燃和有凭据的归属未燃损失，并追踪其去向。区分现场直接供热和厂内产汽及实际外购蒸汽；厂内蒸汽留在内部。使用 calc_shared_pools 归属。 | cp_actual_process_gas; cp_metering; calc_shared_pools | 归属的场址供气体积和各设备实燃量 | epa-ap42-natural-gas-combustion; eu-jrc-fdm-2019 |
+| calc_process_gas_release | 各种燃气燃烧排放 | 优先采用相同物种、排口和期间的代表性实测净质量，或对相容体积、干湿、参比温压及适用氧基的浓度和流量积分。仅对未覆盖燃烧活动将实际实燃量乘与燃料、设备、负荷和控制匹配的因子，采用相符标准体积或高低位热值，保留不确定性。核实化石碳来源并另行记录有依据的其他碳来源。各共同排口物种负荷只核算一次。单列厂内燃烧时采用仅供气的上游数据，区分外购蒸汽已含燃烧。未燃损失不进入实燃计算。按 calc_normalize 用正的 M 归一化。 | cp_actual_process_gas; calc_process_gas_supply; calc_net_food | 各物种及排口的归属 kg | epa-ap42-natural-gas-combustion; eu-jrc-fdm-2019 |
 
 ### 数据质量要求
 
@@ -491,4 +554,5 @@ Le Bateleur 公开列出杂蔬烩菜、生产者供给蔬菜、按加工工作�
 | bateleur-toll-canning | handbook | [Le Bateleur 来料加工说明](https://www.le-bateleur.org/nos-services/travail-a-facon) | 第一方杂蔬烩菜加工路线、客户来料、加工报价、带批次标识的罐装品交回及客户自行销售。 |
 | laforet-grower-processing | handbook | [Conserverie de la Forêt 为种植户提供的来料加工服务](https://conserveriedelaforet.com/offre-maraichers/) | 独立第一方服务商将种植户自有蔬菜加工并交回罐装成品的业务。 |
 | agreste-eapc-2021 | official_guidance | [法国 Agreste 2021 年食品工业市场化生产调查问卷，第 2 页](https://agreste.agriculture.gouv.fr/agreste-web/download/methode/S-EAPC-2021/EAPC_2021_questionnaire_20220201.pdf#page=2) | 对加工委托中实物来料和单独支付加工报酬的定义。 |
+| epa-ap42-natural-gas-combustion | official_guidance | [美国环保署 AP-42，天然气燃烧第 1.4 节](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf)，第 1.4.3 节及表 1.4-1、1.4-2 | 固定式燃气燃烧物种及因子基准。适用性由现场实际产热设备、工况及控制决定。 |
 | eu-jrc-fdm-2019 | official_guidance | [欧盟委员会联合研究中心 2019 年食品、饮料和乳品行业参考文件](https://eippcb.jrc.ec.europa.eu/reference/food-drink-and-milk-industries) | 食品制造的资源核算、独立能源和用水系统、废物与污水清单的参考。 |
