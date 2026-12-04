@@ -119,6 +119,51 @@ CSIRO 的 APAS 文件区分客户供料的委托制造和承制方自行采购�
 - 证据类型：方法公式（`method_formula`）
 - 来源：csiro-apas-toll-2025; epa-paint-formulating
 
+###### 干粉重质碳酸钙涂料填料（`ground_calcium_carbonate_extender_in`）
+
+适用于批准的水性丙烯酸漆批次明确采用、且实际称量投入的独立供应干粉重质碳酸钙。核实实际干粉状态、产品牌号和批号。水性浆料或预制配方采用自身产品身份，载体水和矿物作为同一供料的组分记录。
+
+- 选定流：干粉重质碳酸钙涂料填料
+- 流属性/单位：质量 / kg
+- 数量规则：匹配放行批组的可归属实测质量 I_i / Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_paint_additive_mass`
+- 来源：omya-paint-carbonate, dow-flat-acrylic-formulation
+
+###### Eastman Texanol 酯醇成膜助剂（`eastman_texanol_coalescent_in`）
+
+适用于获批批次实际使用单独供应的 Eastman Texanol 酯醇，且由供应商标签、安全数据表、批号和净领用量核实的情况。采用供货状态下的实测质量。已含在乳液或其他预混料中的成膜助剂仍计入所供物料。
+
+- 选定流：Eastman Texanol 酯醇成膜助剂
+- 流属性/单位：质量 / kg
+- 数量规则：匹配放行批组的可归属实测质量 I_i / Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_paint_additive_mass`
+- 来源：eastman-texanol-tds, dow-flat-acrylic-formulation
+
+###### Dow OROTAN 731DP 分散剂（`dow_orotan_731dp_dispersant_in`）
+
+仅用于获批水性丙烯酸漆批次中实际单独供货且已计量的 OROTAN 731DP。保留供应批号及供货配方基准。预混料中的成分计入所供预混料，其他分散剂按经核实的供应商身份另列。
+
+- 选定流：Dow OROTAN 731DP 分散剂
+- 流属性/单位：质量 / kg
+- 数量规则：匹配放行批组的可归属实测质量 I_i / Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_paint_additive_mass`
+- 来源：dow-orotan-731dp, dow-flat-acrylic-formulation
+
 ###### 掺入批次的自来水（`mains_batch_water`）
 
 实际将自来水掺入并按批次计量或称量时使用。区分该水的来源、所有权和质量，以及外购分散体所含水分和清洗回路用水。
@@ -251,6 +296,21 @@ CSIRO 的 APAS 文件区分客户供料的委托制造和承制方自行采购�
 - 证据类型：方法公式（`method_formula`）
 - 来源：epa-paint-formulating; eu-env-footprint-2021
 
+###### 单独捕集的碳酸钙涂料填料废物（`captured_carbonate_extender_waste`）
+
+适用于实际捕集且仍可识别，并已单独称量移交为废物的干碳酸钙填料细料。回收再用物料留在库存中，混合捕集粉尘、涂料污泥或其他混合废物按实际身份核算。废弃固体数量不能确定空气排放量。
+
+- 选定流：单独捕集的碳酸钙涂料填料废物
+- 流属性/单位：质量 / kg
+- 数量规则：匹配放行批组的可归属实测质量 I_i / Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_paint_additive_mass`
+- 来源：epa-paint-manufacturing-eiip, omya-paint-carbonate
+
 ###### 丙烯酸涂料清洗废水厂内处理污泥（`paint_washwater_sludge`）
 
 仅在有记录的厂内清洗废水处理中产生本项残余物并以废物交付时使用。记录实测状态和去向，并在相应厂内流量记录中核对处理水与污泥。
@@ -269,7 +329,7 @@ CSIRO 的 APAS 文件区分客户供料的委托制造和承制方自行采购�
 
 ###### 排入空气的二氧化钛颗粒物（`titanium_dioxide_air`）
 
-仅在有场址实测或有依据的事件专项估算，证明该物质经控制后实际进入空气时使用。核对另外捕集的颗粒物，报告依据和覆盖范围。单靠质量差额不能估算排放量。
+适用于相宜的场址检测能独立鉴定并定量实际排入室外空气的二氧化钛颗粒物，有治理设施时采用治理后的排放。保留捕集物及独立实测的颗粒物总量的可追溯性。未闭合衡算或仅测钛含量不能确立二氧化钛排放或其粒径分级。
 
 - 选定流：排入空气的二氧化钛颗粒物
 - 流属性/单位：质量 / kg
@@ -279,7 +339,38 @@ CSIRO 的 APAS 文件区分客户供料的委托制造和承制方自行采购�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_paint_air_release`
 - 来源：epa-paint-formulating; eu-env-footprint-2021
+
+###### 涂料投料过程排入空气的碳酸钙颗粒物（`calcium_carbonate_extender_to_air`）
+
+适用于实际使用干粉碳酸钙时，在相应治理后对外空气排口实测、经化学鉴定并定量的碳酸钙颗粒物。在台账中保留捕集物、实测颗粒物总量和实际分级的可区分性。仅在排口测试确立粒径基准时采用。
+
+- 选定流：涂料投料过程排入空气的碳酸钙颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：匹配放行批组的可归属实测质量 I_i / Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_paint_air_release`
+- 来源：omya-paint-carbonate, us-epa-filterable-pm-method-5
+
+###### 排入空气的 Texanol 酯醇化合物（`texanol_ester_alcohol_to_air`）
+
+仅用于匹配界内作业中代表 CAS 25265-77-4 的酯醇实际定量释放。核实分析身份、所覆盖的形态以及实际工况下采样的适用性。成分质量、安全数据表、配方分数或总挥发性有机物实测值均不足以确立该排放的身份或数量。
+
+- 选定流：排入空气的 Texanol 酯醇化合物
+- 流属性/单位：质量 / kg
+- 数量规则：匹配放行批组的可归属实测质量 I_i / Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_paint_air_release`
+- 来源：eastman-texanol-tds, eastman-texanol-cas, epa-paint-manufacturing-eiip
 
 ## 7. 分配与共产品处理
 
@@ -302,6 +393,9 @@ CSIRO 的 APAS 文件区分客户供料的委托制造和承制方自行采购�
 | cp_material | paint_toll_batch | 外部投入、库存、返还和内部返工 | 物料移动和库存台账 | 流身份、供应批号、所有者、批次、净质量和状态、库存地点、期初和期末库存、来源和去向、授权和拒收数量 | 核对经校准的收料、领料、返还和库存记录，并按关联批次键和实测数量记录经授权的转出和接收移动 | kg | 每项移动及库存截点 | 含期初及期末库存和可追溯跨期移动的匹配批次 | 范围内储存点、产线和移交点 | 逐物料逐批核对，外部合计中抵销内部移动，跨期结转有记录的库存 | 来源和接收轨迹、称量数据、盘点及库存负荷台账 |
 | cp_power | paint_toll_batch | 加工及辅助用电 | 电表和作业台账 | 电表、单位、时间、区间电能或负荷曲线、工况、工单、共用支路和各使用方、计量核查和缺口 | 对照作业记录匹配经校准的分表或有记录的负荷观测，按同步物理实测细分共用需求 | kWh 或 MJ | 每个记录区间及工况 | 包括准备、检验、返工和清洗的匹配作业 | 供应总表、产线和可归属的共用厂务 | 合计批次集合直接和共用电量，并与包含排除用量或待机负荷的总表核对 | 校准、复位记录、重叠和完整区间检查 |
 | cp_water_cleaning | paint_toll_batch | 加入的水、清洗取水和厂内处理资源 | 用水、清洗和处理台账 | 水源和计量点、批次和清洗事件、用水点、时间、外部取水、内部回用、存液、出流、处理负荷和用品 | 将进水表或单独测量的量与不同的配料及清洗记录核对，追踪实测循环、可归属处理和实际出口路径 | 记录的质量、体积或资源单位 | 每次领用、清洗、计量区间和处理事件 | 匹配生产与清洗，包含相关的放行后残余物处置事件 | 产线、清洗点、厂内处理和首个物理出口 | 按身份和用途汇总外部投入并排除重叠，以有依据的负荷归属共用资源和处理量 | 计量核查、清洗记录、水流路径和处理运行证据 |
+| cp_paint_additive_mass | paint_toll_batch | 独立实际领用添加剂及实测捕集碳酸钙 | 已批准配方、供应商及库存记录、校准质量及实际去向 | 批次及批准版次、产品状态、供应商及批号、所有权、实测净领用或退回、回收及暂存质量、独立捕集分级及实际废物收据 | 将以供货状态单独领用的质量及可用退回与实际批次耗用和期末库存核对。通过称量和首个接收方核实捕集废物。预混料所含成分及再用固体分别留在其配方和库存台账。 | kg | 各领用、捕集、退回、库存核对及最终物料移交 | 匹配的首次验收批次及相应物料去向时段 | 原料库存、批次工位、收集及有据的首个接收方 | 每 1 kg 参考流 | 经批准的确切配方、校准称量与皮重、供应批次及去向依据 |
+| cp_paint_air_release | paint_toll_batch | 实际干粉投料颗粒及排入空气的已识别工艺化学品 | 批次及抽排台账、排放检测报告和捕集计量 | 批次及获批配方版次、物料标签和安全数据表、实际干粉投料、容器状态或敞开转移、污染源和实际对外排口、捕集和治理状态、治理或旁路时段、实测物种、相态或粒径分级、浓度、匹配气量及气体基准、检出限及回收质量 | 将实际投料、分散、调色或转移工况匹配至其排口。采用适用的排口或无组织测量方法，并独立核实已识别物种及分级。捕集质量、实际移交和再用单独保留。单一化合物身份未核实时，总量读数仅作为证据保留。 | kg、mg/m3、m3 气体、h | 各适用源、代表性工况、检测及匹配时段 | 已验收漆批组及声明关口内可归属的开车、清洗或返工 | 加工方边界、实际污染源及空气排口和捕集物料库存点 | 每 1 kg 参考流 | 配方和批次覆盖、匹配的实际治理和气量、有效的物种及分级检测、检出限及保管记录 |
+| cp_paint_direct_water | paint_toll_batch | 实际直接水排放与已移交洗涤水的区分 | 场内处理、排口流量计和实验室台账 | 处理边界、来源批次及其他共同使用方、回用水和库存、实际排口和接收介质、排水体积及时段、分析物种、相态或分级、原始单位及化验基准、检出限、外送处理接收方 | 对各适用物种采用相容且具代表性的样本和实际对外排放体积。有混合出水时按有据场址贡献及实测处理数据核对，并分别记录污泥、洗涤水移交和可回用液体。 | kg、mg/L、m3 | 各实际排放及匹配的采样时段或事件 | 与同一已验收生产批组相关的清洗与处理 | 界内实际受纳水体排口及独立技术系统移交点 | 每 1 kg 参考流 | 经核实的样本及排口、相容实测数量、分析物证据、归属及去向 |
 | cp_fate | paint_toll_batch | 返还、废物和直接排放 | 残余物、事件和去向台账 | 来源、流、质量或体积、状态、收集及排放份额、接收方或受纳介质、处理路径、适用时的实测浓度、采样基准、不确定性 | 逐事件追溯至库存、实际交接凭证或实测事故及排口记录；计算已观测物质负荷时，使用匹配的时间和体积 | kg 或 m3 | 每项转移、处理、排放或事故 | 全部可归属事件，保留事后交接的源批次链接 | 过程、储存、捕集、厂内处理和首个外部接收点 | 按身份和实际去向汇总，避免重复计算捕集、内部回收、转移和排放份额 | 经校准的质量或体积记录、联单、场址实测和接收方凭证 |
 
 ### 计算规则
@@ -311,6 +405,8 @@ CSIRO 的 APAS 文件区分客户供料的委托制造和承制方自行采购�
 | calc_release_q | paint_toll_service; accepted_paint_return | Q 等于各唯一首次经授权合格放行的湿态散装涂料净质量之和，使用直接净重或配对的毛重减皮重，以 kg 计。排除未核实、待定或拒收部分以及重复放行。仅在 Q 为正时归一化。 | cp_order_title; cp_release_mass | 验收净湿质量 Q | unsd-cpc3-2025; csiro-apas-toll-2025 |
 | calc_wet_closure | 实物涂料和场址物料核算 | 在相容湿基下将外部投入及期初库存同合格涂料、其他外出物料、受管理残余物、有证据的排放及期末库存核对。按声明的用水回路将清洗水和处理流与实测储存量、回用及输出结算。内部移动抵销，各股实测物流所含水分归入相应物流。无去向证据的差额记录为待查并披露不确定性。 | cp_material; cp_release_mass; cp_water_cleaning; cp_fate | 核对后的实物数量和披露的未解释差额 | epa-paint-formulating; eu-env-footprint-2021 |
 | calc_shared_load | grid_electricity；共用清洗或处理 | 合计各批次分表负荷和各共用区间的可归属份额。核实包括排除的用户和待机负荷在内的各份额在同一基准上与观测总量相符。通过可追溯的移动结转库存已有负荷，新作业负荷只归属一次。 | cp_order_title; cp_material; cp_power; cp_water_cleaning; cp_fate | 按工单和放行批次集合归属的数量 | eu-env-footprint-2021 |
+| calc_paint_air_release | titanium_dioxide_air、calcium_carbonate_extender_to_air、texanol_ester_alcohol_to_air 及其他已识别且有据的空气排放 | 采用直接实测质量，或对匹配的运行时段和相容气体条件，将以 mg/m3 表示且独立鉴定的实测物种浓度乘以实际排放体积 m3 后求和，再乘 10^-6 得 kg。按实际相态与灵敏度确认专用化学或颗粒物检测方法。采用治理后或独立测量的无组织释放。保留回收或捕集质量、总量及重叠组分结果的可追溯性，避免同一质量重复建模。投料分数假设或总挥发性有机物值均不能给出具名物种的排放量。将匹配数量除以正数 Q。 | cp_paint_air_release, cp_material, cp_fate, calc_release_q | 各单独识别的排放物质，kg 每参考流 | epa-paint-manufacturing-eiip, us-epa-filterable-pm-method-5 |
+| calc_paint_direct_water | 实际有依据的直接水排放成分 | 对各实际水排放交界，采用实测物质质量，或将具有代表性的排口浓度与相容时段的实际排水体积相乘后求和。浓度单位为 mg/L 且体积为 m3 时，乘积以 10^-3 换算为 kg。保留分析基准及环境区室。分别依据实际证据报告外送废水处理移交、污泥及回用。只归入有据的批次份额并除以正数 Q。 | cp_paint_direct_water, cp_water_cleaning, cp_fate, calc_release_q | 各有据水排放物质，kg 每参考流 | epa-paint-formulating, eu-env-footprint-2021 |
 | calc_per_kg | 所有清单行 | 各交换的可归属量 I_i 均除以同一正值放行质量 Q。合格实物返还量为 Q / Q，相应的参考服务为 1 千克。实物平衡不计服务条目。保留各分子原始单位并披露实测换算依据。 | cp_release_mass; cp_material; cp_power; cp_water_cleaning; cp_fate | 每 1 kg 参考流的各项交换量 | unsd-cpc3-2025; eu-env-footprint-2021 |
 
 ### 数据质量要求
@@ -329,6 +425,7 @@ CSIRO 的 APAS 文件区分客户供料的委托制造和承制方自行采购�
 | v_toll_scope | 工单、所有权和制造边界 | 核验单列加工费、可识别的客户自有实物投入，以及客户对合格散装产出自始至终的所有权。排除自营供货、承制方拥有主要投入、放行门之后的混合、涂装或其他涂料牌号及路线。 | unsd-cpc3-2025; unsd-isic4-paint; csiro-apas-toll-2025; emco-toll-terms-2025 |
 | v_release_basis | paint_toll_service; accepted_paint_return | 检查唯一的 1 千克服务参考流，并将正值分母与匹配的首次合格放行湿态实测净质量核对。标记重复放行、皮重不配对、拒收或待定份额、范围不一致及缺少实际验收凭证。 | unsd-cpc3-2025; eu-env-footprint-2021 |
 | v_material_and_fate | 物料、用水及残余物核算 | 核实各物料和清洗平衡有闭合的范围与期间，保留返工关联、记录的不确定性和实际去向。区分直接释放与受管理残余物。对证据缺失或数量、去向归属不明的情况记录缺口。 | epa-paint-formulating; eu-env-footprint-2021 |
+| v_paint_formulation_and_release | 实际配方添加剂、空气及水去向 | 核实实际单独领用的配方投入、留存成分和首次验收湿质量。将适用释放匹配至声明工序、真实环境交界、独立定量的分析物及实测分级，包括治理或处理状态。将捕集物及回用物、污泥和废水移交与水或空气排放区分。明确保留测量缺口及未确认的分级。 | dow-flat-acrylic-formulation, epa-paint-manufacturing-eiip, epa-paint-formulating |
 | v_shared_and_native | 公用工程和流身份 | 核实物理分配和覆盖率，避免背景数据或处理链接重复。声称原生数据可用前核实兼容的流、流属性和单位身份，并确认所有适用交换采用匹配分母。 | eu-env-footprint-2021 |
 
 ## 10. 发布数据集画像
@@ -355,5 +452,12 @@ CSIRO 的 APAS 文件区分客户供料的委托制造和承制方自行采购�
 | acryloc-interior-paint | literature | [Acryloc 家用涂料产品页中的内墙涂料](https://acryloc.com.au/house-paints/) | 丙烯酸内墙涂料的商业产品类别。 |
 | apv-customer-stock | literature | [APV 涂料公司常见问题中的合同制造](https://www.apvcoatings.com/faqs/) | 涂料行业客户供应实物原料的商业实践。 |
 | emco-toll-terms-2025 | literature | [EMCO 和 EMCO-Inortech 销售条款，2025 年 1 月 22 日版，第 4、8(a) 和 8(f) 条](https://www.emcochem.com/wp-content/uploads/2024/04/EMCO-and-EMCO-Inortech-TCs-of-Sale-English-and-French-eff.-04.02.2024.pdf) | 关于客户供料、返还客户自有物料或在制品的混合商业条款，以及另外规定的交付所有权条款。 |
+| omya-paint-carbonate | literature | [Omya，遮盖力技术资料，第 6 页，矿物解决方案](https://www.omya.com/content/dam/omya/global/global/language-masters/en/files/products-and-solutions/building-and-construction/OMYA_Opacity_toolkit_brochure_11_2025_EN_Digital.pdf.coredownload.pdf#page=6) | 供应商技术资料说明水性内墙涂料可用的干粉重质碳酸钙及不同浆料产品。 |
+| dow-flat-acrylic-formulation | literature | [陶氏，PRIMAL AC-261AN 丙烯酸乳液，第 2 修订版，平光白漆起始配方 F-261AN-15，第 1 页](https://fr.scribd.com/document/952599784/883-00281-01-Primal-Ac-261an-Dcm-Apr-Fx-Flat-White-Paint-en-1) | 制造商配方示例在水性丙烯酸漆中列有重质碳酸钙、Texanol 和 OROTAN 731DP。用实际工单记录选定投入和数量。 |
+| dow-orotan-731dp | literature | [陶氏，OROTAN 731DP 产品说明](https://www.dow.com/en-us/pdp.orotan-731dp-dispersant.136898z.html) | 制造商识别该分散剂产品及其化学类别。 |
+| eastman-texanol-tds | literature | [Eastman，Texanol 酯醇技术数据表](https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71000148) | 制造商确认该成膜助剂产品及其用于室内乳胶漆，并给出与测试适用性相关的物理性质。 |
+| eastman-texanol-cas | literature | [Eastman，Texanol 酯醇身份，表 3，第 4 页](https://www.eastman.com/content/dam/eastman/corporate/en/literature/a/agc18279.pdf#page=4) | 制造商将该产品名称对应至 CAS 25265-77-4。其他用途及监管情境不用于本涂料路线。 |
+| epa-paint-manufacturing-eiip | official_guidance | [美国环保署，EIIP 第 8 章第 2.2 和 4.4 节，表面挥发及涂料制造排放源](https://19january2021snapshot.epa.gov/sites/static/files/2015-08/documents/ii08_feb2005.pdf#page=50) | 支持在混合及敞开转移路径按实际工序和化学条件识别排放。溶剂示例不能确立本服务排放。 |
+| us-epa-filterable-pm-method-5 | official_guidance | [美国环保署，方法 5，第 1–2 节](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf) | 可过滤排口分级的实测示例。实际化学物种须另行表征。 |
 | epa-paint-formulating | official_guidance | [美国环保署《涂料配制废水指南》的行业描述](https://www.epa.gov/eg/paint-formulating-effluent-guidelines) | 水性涂料批次制造、清洗以及直接和间接废水排放路径的区别。 |
 | eu-env-footprint-2021 | method_factor | [欧盟委员会建议 (EU) 2021/2279，附录一第 4.5 和 4.6 节](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | 关于清单数据质量、过程细分和物理分配的一般方法。 |
