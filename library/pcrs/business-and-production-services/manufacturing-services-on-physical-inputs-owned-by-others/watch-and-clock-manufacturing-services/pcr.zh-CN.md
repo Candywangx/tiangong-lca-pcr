@@ -239,19 +239,20 @@ Lucius Atelier 公开提供使用客户自备表壳及机芯的收费工位装�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`weezmods-full-assembly`, `horologic-new-watch-build`
 
-###### 经授权工位装配消耗的表壳密封脂（`bench_seal_grease`）
+###### 腕表表壳密封垫用硅基润滑脂（`bench_seal_grease`）
 
-仅用于工位确实向合格密封件施用了可识别润滑脂的情况。记录产品或配方、批次和新施用情况。预制组件已含的润滑脂仍计入其供货边界。
+仅在经授权的首次装配工位实际向工单指定的腕表表壳密封垫施用经核实的硅基润滑脂时采用。根据实际供应方或批次记录核实产品等级、批号、硅基成分及完整配方，并与密封规格匹配。按供应原样记录润滑脂，密封垫本体与机芯润滑剂分别核算。来料密封垫或密封组件已带入的润滑脂归入其供货边界。实际施用的其他配方润滑脂以其各自配方身份另行记录。
 
-- 选定流：经授权工位装配消耗的表壳密封脂
+- 选定流：腕表表壳密封垫用硅基润滑脂
 - 流属性/单位：质量 / kg
-- 数量规则：按领用量减未使用退回量，测量实际归属的新消耗净质量，含重新施用的耗用量。
-- 数值来源模式：前景记录（`foreground_record`）
+- 数量规则：将归属已结案批组的实测新耗用硅基密封脂净质量（kg）除以该批组首次验收装配正计数。
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
-- 基准类型：过程产出（`process_output`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`lucius-case-seal-material`, `ghg-product-standard`
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_seal_grease`
+- 来源：`lucius-case-seal-material`, `moebius-silicone-grease-8513`
 
 ###### 可归属的车间电网电力（`bench_electricity`）
 
@@ -322,6 +323,7 @@ Lucius Atelier 公开提供使用客户自备表壳及机芯的收费工位装�
 | cp_parts_custody | watch_first_assembly | 零件保管及净耗用 | 零件清单、领用及去向台账 | 装配编号、零件和批次、所有者、未使用状态、期初保管量、收货、领用、装入件、重试拆下件、可用件退回、非废物拒收件移交、永久损失、期末保管量 | 记录每次保管和装入变化。结案时按唯一零件或批次核对实物件数。记载供货组件或套件的任何已关联供应边界。 | item | 每次接收、领用、重试、移交和结存时 | 同一合格装配历史及对账的期末期间 | 指定车间接收点、工位和仓储 | 按零件标识计算装入量加永久消耗量。单独披露非废物拒收件退回以及去向未经核验的情况。 | 接收及库存匹配、装配配置证据、盘点、退回和移交凭证 |
 | cp_check_record | watch_first_assembly | 授权检查和重试 | 工位检查和仪器记录 | 装配编号、配置及机芯型号、程序和放行准则、上链状态、方位及时长、设备或比对基准、读数及单位、通过或失败、日期及签字、历次尝试关联 | 记录配合、固定牢靠程度和操作情况，按批准程序检查走时或实测速率。采用已核验的仪器性能或可追溯的比对基准。每次授权的附带干式密封检查单独记录。 | s、原读数单位 | 每次检查和重试 | 自接收至合格队列各订单的最终结案 | 选定车间及已批准设备 | 所有尝试关联到同一装配编号，保留最终决定前的失败结果。 | 程序版本及审批、仪器核验、原始观察及技师签字 |
 | cp_bench_power | watch_first_assembly | 可归属的用电 | 设备电表、共享电表及活动记录 | 装配编号或受服务的队列、设备及模式、计量时段、直接读数 kWh 或实测 W 与运行分钟数、共享总量、无关负荷、运行驱动量 | 读取可归属电表，或按模式记录实测有功功率和实际运行时长。分配前核对直接和共享计量范围，消除重叠。 | kWh, W, min | 每项用电操作或匹配计量时段 | 已结案合格订单的全部用电活动，含重复尝试 | 工位和已单独界定的共享车间电路 | 直接加对账后实际分得的共享电力，各计一次。保留场址余量和其他工单份额。 | 仪表标识及校准或核验资料、时钟同步资料和电量对账 |
+| cp_seal_grease | watch_first_assembly | 新施用的硅基表壳密封脂 | 实际供应方等级、工位领退料与皮重台账 | 产品、硅基成分和配方、批号、供应方和所有者、装配编号和密封垫部位、密封规格、施用和重试事件、领用与未用退回的称量或去皮容器读数、留存库存和可识别残余物 | 将等级和批次匹配至实际合格密封垫施用。按装配或记录的分组核对新领用量与未用退回量或容器收支。已预润滑的来料组件按接收状态记录，不计新增场址领用。 | 按供应原样计的 kg | 每次领料、重复施用、库存结账及有证据的计量时段 | 同一合格结案批组的全部作业历史，涵盖工位领料时段 | 选定工位及其明确的密封脂领料和退料点 | 每参考流 | 供应方规格或安全数据表、皮重和秤具记录、已批准的密封规格及工单或批次关联记录 |
 | cp_material_fate | watch_first_assembly | 耗材、包装和残余物质量 | 领用记录、称量单及保管或废物收据 | 装配编号或归属批次、产品或材料等级、批号、领用和退回量、秤的皮重、实测净质量、残余物状态、所有者授权、接收者、移交和结存量 | 去皮称量，或使用有记录的同材质同批次单位净质量。将残余物识别信息与收据或有凭据的期末存放记录关联。跟踪场内实际包装范围并分开记录各种材料。 | kg | 每次领用、可归属损耗、移交或结存时 | 队列作业阶段及关联的首次移交或有凭据的存放 | 选定工位、仓库和分类交接点 | 按材料和接收方汇总实际新耗用及观察到的废物。区分保管移交和经核验的处理。 | 可追溯的采购和领用、秤具核验、材料识别、所有者授权及废物或保管证据 |
 
 ### 计算规则
@@ -331,7 +333,8 @@ Lucius Atelier 公开提供使用客户自备表壳及机芯的收费工位装�
 | `calc_first_assembly_count` | accepted_first_assembly | 对通过适用检查、装配费已单独结清且有首次交回验收凭证的唯一合格装配计数，得 N。重复尝试和失败不增加服务数。分母为零时不可归一化。 | cp_build_gate, cp_check_record | N，已验收装配服务数 | unsd-cpc3-division88, lucius-watch-assembly |
 | `calc_part_closure` | watch_first_assembly | 按零件及批次，期初保管量加收货量等于最终安装量、可用件退回、单列的可再用非废物拒收件移交、不可逆损失和期末保管量之和。不可逆失去使用价值的退回件只计一次损失，并单独记录所有者签收这一保管去向。同一装配内再领用属内部流转。保留剪裁件计数，剪余料单独称量。 | cp_parts_custody, cp_material_fate | 对账后的件数及单独称量的材料损耗 | lucius-watch-assembly, weezmods-full-assembly, ghg-product-standard |
 | `calc_bench_energy` | bench_electricity | 将直接实测 kWh 与共享 kWh 的合格份额相加。共享份额以同一总表时段扣除已单独计量和排除负荷后的核验结果为依据。按第 4 节换算直接功率和分钟数的记录。除以 N 之前先对账整个计量时段。 | cp_bench_power, cp_build_gate | 每项验收装配的可归属用电 kWh | ghg-product-standard |
-| `calc_closed_cohort` | watch_first_assembly | 用同一闭合队列中各纳入交换总量除以 N。纳入合格的终止失败和重复尝试的资源及不可逆损失。未结订单及其全部负荷随订单结转。保留装入和不可逆损失的客户零件数量，供腕表合并模型分别使用。 | cp_build_gate, cp_parts_custody, cp_material_fate, cp_bench_power | 每项验收装配的实测清单及单列的客户零件对账 | ghg-product-standard |
+| `calc_seal_grease` | bench_seal_grease | 对新领用量去皮称量并扣除未用退回及留存可用量。无法单独计量领用质量时，使用对应同组装配的可追溯容器库存变动量。纳入可归属重试和合格终止失败中新消耗的实测密封脂。未结案装配的数量随该装配结转。有证据的废弃残余物与净投入分列，避免重复增加该质量。将可归属批组质量除以同一首次验收装配正计数一次。 | cp_seal_grease, cp_build_gate, cp_material_fate | 每项验收装配的硅基密封脂质量 | lucius-case-seal-material, moebius-silicone-grease-8513 |
+| `calc_closed_cohort` | watch_first_assembly | 用同一闭合队列中各纳入交换总量除以 N。纳入合格的终止失败和重复尝试的资源及不可逆损失。未结订单及其全部负荷随订单结转。保留装入和不可逆损失的客户零件数量，供腕表合并模型分别使用。 | cp_build_gate, cp_parts_custody, cp_material_fate, cp_seal_grease, cp_bench_power | 每项验收装配的实测清单及单列的客户零件对账 | ghg-product-standard |
 
 ### 数据质量要求
 
@@ -378,6 +381,7 @@ Lucius Atelier 公开提供使用客户自备表壳及机芯的收费工位装�
 | tmi-nh3-guide | handbook | [Time Module NH3 系列技术指南和零件目录，技术指南第 8–9 节](https://www.timemodule.com/uploads/attachments/download/Technical%20Guide/NH34_TG.pdf) | 机芯特定的指针装配及测量条件实例，不提供通用数值限值 |
 | horologic-new-watch-build | handbook | <https://horologic.shop/pages/build-guide> | 从尚未配装且兼容的零件开始首次装配，至安装腕部固定件并完成最终功能检查 |
 | handson-stem-fitting | handbook | <https://www.handson.watch/guides/nh35-casing> | 单独供应的柄轴配合指定机芯及表壳的实例，包括必要时修剪 |
-| lucius-case-seal-material | handbook | <https://luciusatelier.com/blogs/news/how-to-waterproof-seiko-mod> | 润滑脂作为可能使用的闭合耗材实例，按实际场址证据和批准的首次装配范围处理 |
+| moebius-silicone-grease-8513 | handbook | Moebius，硅基润滑脂 8513，产品说明及用途；<https://www.moebius-lubricants.ch/sites/default/files/security_sheet/tinf_8513_en.pdf> | 制造商技术数据辨识了一种硅基密封润滑脂及其用途实例。该实例不提供所研究腕表的用量或相容性依据。 |
+| lucius-case-seal-material | handbook | Lucius Atelier，腕表密封垫润滑；<https://luciusatelier.com/blogs/news/how-to-waterproof-seiko-mod> | 向表壳密封垫施用硅基润滑脂的实例。实际等级、密封相容性及用量来自合格首次装配工单。 |
 | witschi-dry-seal-test | handbook | [Witschi ProofMaster CP 检测设备](https://www.witschi.com/en/products/proofmaster-cp/) | 通过加压或抽真空观察表壳变形的干式密封设备实例 |
 | ghg-product-standard | standard | [WRI 和 WBCSD 温室气体核算体系产品生命周期核算与报告标准，第 7–9 章](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | 可归属系统边界、原始记录、过程细分和物理分配 |
