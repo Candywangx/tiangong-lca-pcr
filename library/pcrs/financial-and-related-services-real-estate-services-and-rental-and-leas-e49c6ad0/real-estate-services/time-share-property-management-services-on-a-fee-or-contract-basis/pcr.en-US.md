@@ -89,14 +89,19 @@ Declare every required qualifier in dataset metadata. The count property validat
 
 ###### Alternating current (`admin_electricity`)
 
+Mandatory quantity derivation: Metered own-support kWh × 3.6 → native MJ, then disjoint share → B_electricity; apply calc_normalize once. Exclude electricity contained in premises/hosting services.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Metered own-support kWh × 3.6 → native MJ, then disjoint share → B_electricity; apply calc_normalize once. Exclude electricity contained in premises/hosting services.
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
@@ -104,14 +109,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Office accommodation service, declared exclusive support area (`office_service`)
 
+Mandatory quantity derivation: Measured support m2 × elapsed h, attributable once to B_office; supplier scope includes its assigned construction, maintenance and end-of-life, with utilities explicitly included or excluded. Never multiply a whole-building supplier vector by an attributed-area reference denominator.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Office accommodation service, declared exclusive support area
 - Flow property / unit: Area-time / m2 h
-- Amount rule: Measured support m2 × elapsed h, attributable once to B_office; supplier scope includes its assigned construction, maintenance and end-of-life, with utilities explicitly included or excluded. Never multiply a whole-building supplier vector by an attributed-area reference denominator.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_capital`
@@ -119,14 +129,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Laptop computer, declared configuration (`laptop`)
 
+Mandatory quantity derivation: Conserved capital-phase fraction of each original computer → B_laptop item equivalent using calc_capital, then calc_normalize; manufacturing, maintenance and end-of-life supplier scope documented.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Laptop computer, declared configuration
-- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s); Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159`
-- Amount rule: Conserved capital-phase fraction of each original computer → B_laptop item equivalent using calc_capital, then calc_normalize; manufacturing, maintenance and end-of-life supplier scope documented.
+- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_capital`
@@ -134,14 +149,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Virtual machine hosting service, declared reserved vCPU configuration (`hosting`)
 
+Mandatory quantity derivation: Reserved configuration integral vCPU × dt_seconds/3600 → native vCPU h; split occupied and idle reserved capacity without adding them again; share once → B_hosting. Record supplier electricity/assets boundary.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Virtual machine hosting service, declared reserved vCPU configuration
 - Flow property / unit: Reserved compute-time / vCPU h
-- Amount rule: Reserved configuration integral vCPU × dt_seconds/3600 → native vCPU h; split occupied and idle reserved capacity without adding them again; share once → B_hosting. Record supplier electricity/assets boundary.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
@@ -149,14 +169,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Passenger transport service by intercity rail (`rail_travel`)
 
+Mandatory quantity derivation: Recorded passenger-km of management trips × evidenced purpose share once → B_rail; do not divide already passenger-attributed distance by occupancy.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Passenger transport service by intercity rail
 - Flow property / unit: Passenger-distance / passenger-km
-- Amount rule: Recorded passenger-km of management trips × evidenced purpose share once → B_rail; do not divide already passenger-attributed distance by occupancy.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
@@ -164,14 +189,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Subcontracted timeshare property management service, declared duty scope (`submanagement`)
 
+Mandatory quantity derivation: Supplier accepted object-day service items converted only from the same defined object/time/scope reference; positive R and disjoint responsibility map required → B_submanagement.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Subcontracted timeshare property management service, declared duty scope
-- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s); Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159`
-- Amount rule: Supplier accepted object-day service items converted only from the same defined object/time/scope reference; positive R and disjoint responsibility map required → B_submanagement.
+- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
@@ -179,14 +209,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Uncoated office copy paper (`copy_paper`)
 
+Mandatory quantity derivation: For each paper lot reconcile opening + receipts + transfers_in = document_use + irreversible_unused_damage + unused_returns + transfers_out + closing, in kg with disjoint child quantities. Split posted/unposted status before arithmetic. New upstream native quantity U_new = unposted document_use + unposted irreversible_unused_damage; attribute once into pre-normalization B; only calc_normalize divides by Q, once. Previously posted used/damaged child mass carries only its conserved original expanded vector H, with explicit origin/owner and removal from its previous stock/ownership account; never expand manufacture again. Unused closing/returns/transfers retain their posting state and remaining vector; no extra return credit. Directly measured use is not reduced again by unused returns and does not replace the separate damage quantity. Waste dispatch and actual treatment have their own quantities and owner; neither substitutes for paper manufacture. Unknown history, negative quantities or unexplained residual block completeness. Use calc_share, a_once and calc_normalize; expand U_new before Q and include inherited H in a_once only.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Actual administration paper, including failed/reprinted work and unused damage. A paperless route needs absence evidence.
 
 - Selected flow: Uncoated office copy paper
 - Flow property / unit: Mass / kg
-- Amount rule: For each paper lot reconcile opening + receipts + transfers_in = document_use + irreversible_unused_damage + unused_returns + transfers_out + closing, in kg with disjoint child quantities. Split posted/unposted status before arithmetic. New upstream native quantity U_new = unposted document_use + unposted irreversible_unused_damage; attribute once into pre-normalization B; only calc_normalize divides by Q, once. Previously posted used/damaged child mass carries only its conserved original expanded vector H, with explicit origin/owner and removal from its previous stock/ownership account; never expand manufacture again. Unused closing/returns/transfers retain their posting state and remaining vector; no extra return credit. Directly measured use is not reduced again by unused returns and does not replace the separate damage quantity. Waste dispatch and actual treatment have their own quantities and owner; neither substitutes for paper manufacture. Unknown history, negative quantities or unexplained residual block completeness. Use calc_share, a_once and calc_normalize; expand U_new before Q and include inherited H in a_once only.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
@@ -199,14 +234,19 @@ Actual administration paper, including failed/reprinted work and unused damage. 
 
 ###### Time-share property management service, one declared object-day (`management_output`)
 
+Mandatory quantity derivation: Q Item(s) in the collected window; normalized output 1 Item(s), one declared 24-hour object-day; use cp_output and calc_output.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Time-share property management service, one declared object-day
-- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s); Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159`
-- Amount rule: Q Item(s) in the collected window; normalized output 1 Item(s), one declared 24-hour object-day; use cp_output and calc_output.
+- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
+- Amount rule: 1 Item(s)
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_output`
@@ -216,14 +256,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Used uncoated office copy paper (`copy_paper_waste`)
 
+Mandatory quantity derivation: Measured dispatch mass assigned to B_paper; retain separate generation, storage and dispatch balances; apply calc_normalize, with treatment owned only by p_waste if not supplier-contained.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Used uncoated office copy paper
 - Flow property / unit: Mass / kg
-- Amount rule: Measured dispatch mass assigned to B_paper; retain separate generation, storage and dispatch balances; apply calc_normalize, with treatment owned only by p_waste if not supplier-contained.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_admin`
@@ -237,14 +282,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Alternating current (`physical_electricity`)
 
+Mandatory quantity derivation: Actual management-duty meter kWh × 3.6, removing independently supplied accommodation/user load and supplier-contained work → native MJ → B_physical_electricity; no occupancy shortcut.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Actual management-duty meter kWh × 3.6, removing independently supplied accommodation/user load and supplier-contained work → native MJ → B_physical_electricity; no occupancy shortcut.
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
@@ -252,14 +302,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Contracted interior floor-cleaning service, declared method (`cleaning`)
 
+Mandatory quantity derivation: Measured nonduplicated cleaned m2 summed by intervention → B_cleaning; distinguish repeated cleaning from area-time; service includes/excludes chemicals, water, equipment and travel explicitly.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Contracted interior floor-cleaning service, declared method
 - Flow property / unit: Area cleaned per intervention / m2
-- Amount rule: Measured nonduplicated cleaned m2 summed by intervention → B_cleaning; distinguish repeated cleaning from area-time; service includes/excludes chemicals, water, equipment and travel explicitly.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
@@ -267,14 +322,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Potable tap water (`water`)
 
+Mandatory quantity derivation: Management-owned measured kg, or metered m3 with measured applicable density kg/m3, net unused external returns → B_water; exclude supplier-contained water.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Potable tap water
 - Flow property / unit: Mass / kg
-- Amount rule: Management-owned measured kg, or metered m3 with measured applicable density kg/m3, net unused external returns → B_water; exclude supplier-contained water.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
@@ -282,14 +342,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Sodium hypochlorite aqueous solution, declared concentration (`hypochlorite`)
 
+Mandatory quantity derivation: Child-lot solution kg actually used plus attributable unrecoverable unused waste → B_hypochlorite; keep use and waste subledgers. Concentration and safety sheet retained; not kg active chlorine. Opening lots carry prior-posting state; unused returns and unposted transfers retain their remaining burden without extra credit.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Sodium hypochlorite aqueous solution, declared concentration
 - Flow property / unit: Solution mass / kg
-- Amount rule: Child-lot solution kg actually used plus attributable unrecoverable unused waste → B_hypochlorite; keep use and waste subledgers. Concentration and safety sheet retained; not kg active chlorine. Opening lots carry prior-posting state; unused returns and unposted transfers retain their remaining burden without extra credit.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
@@ -297,14 +362,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Waterborne acrylic interior wall paint (`paint`)
 
+Mandatory quantity derivation: Actual used paint plus attributable unrecoverable unused paint waste kg assigned to the management work component → B_paint; keep distinct use/waste subledgers, prior-posting state, unused return and supplier-contained paint. No automatic entire-building retrofit burden.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Waterborne acrylic interior wall paint
 - Flow property / unit: Wet product mass / kg
-- Amount rule: Actual used paint plus attributable unrecoverable unused paint waste kg assigned to the management work component → B_paint; keep distinct use/waste subledgers, prior-posting state, unused return and supplier-contained paint. No automatic entire-building retrofit burden.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
@@ -312,14 +382,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Electric refrigerator, declared configuration (`refrigerator`)
 
+Mandatory quantity derivation: Management-supplied replacement units with measured model-specific supplier reference and conserved phased service share → B_refrigerator; no additional components already contained in the supplier dataset.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Electric refrigerator, declared configuration
-- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s); Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159`
-- Amount rule: Management-supplied replacement units with measured model-specific supplier reference and conserved phased service share → B_refrigerator; no additional components already contained in the supplier dataset.
+- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
@@ -327,14 +402,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### 1,1,1,2-Tetrafluoroethane, refrigerant supply (`r134a_supply`)
 
+Mandatory quantity derivation: For each source lot, post new externally acquired unposted gas actually charged (from cylinder stock or directly) plus attributable unrecoverable unposted cylinder-stock loss and non-emitted discard → B_r134a_supply. Charge, loss and discard are disjoint dispositions. Leave unused unposted closing/transferred stock with its conserved remaining burden. Previously posted gas, installed-equipment transfers and internal recovery do not create new manufacture burden; preserve their prior-posting state.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: 1,1,1,2-Tetrafluoroethane, refrigerant supply
 - Flow property / unit: Mass / kg
-- Amount rule: For each source lot, post new externally acquired unposted gas actually charged (from cylinder stock or directly) plus attributable unrecoverable unposted cylinder-stock loss and non-emitted discard → B_r134a_supply. Charge, loss and discard are disjoint dispositions. Leave unused unposted closing/transferred stock with its conserved remaining burden. Previously posted gas, installed-equipment transfers and internal recovery do not create new manufacture burden; preserve their prior-posting state.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
@@ -346,14 +426,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Wastewater from floor washing (`wastewater`)
 
+Mandatory quantity derivation: Measured management-owned wastewater dispatched kg → B_wastewater; water balance reconciles measurement without adding measured dispatch again; treatment owner p_waste unless already supplier-contained.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Wastewater from floor washing
 - Flow property / unit: Mass / kg
-- Amount rule: Measured management-owned wastewater dispatched kg → B_wastewater; water balance reconciles measurement without adding measured dispatch again; treatment owner p_waste unless already supplier-contained.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
@@ -361,14 +446,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Discarded 1,1,1,2-tetrafluoroethane, non-emitted refrigerant (`r134a_waste`)
 
+Mandatory quantity derivation: Measured non-emitted gas discarded from installed equipment, unused cylinders or recovered stock → B_r134a_waste, disjoint from air loss and internal recovery. Preserve lot prior-posting state and dispatch cohort; any unposted new-stock discard also receives its supply posting once in r134a_supply. Treatment only through r134a_treatment when actually treated.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record when this specific exchange occurs; otherwise retain documented absence.
 
 - Selected flow: Discarded 1,1,1,2-tetrafluoroethane, non-emitted refrigerant
 - Flow property / unit: Mass / kg
-- Amount rule: Measured non-emitted gas discarded from installed equipment, unused cylinders or recovered stock → B_r134a_waste, disjoint from air loss and internal recovery. Preserve lot prior-posting state and dispatch cohort; any unposted new-stock discard also receives its supply posting once in r134a_supply. Treatment only through r134a_treatment when actually treated.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
@@ -378,14 +468,19 @@ Record when this specific exchange occurs; otherwise retain documented absence.
 
 ###### 1,1,1,2-Tetrafluoroethane, to air (`r134a_air`)
 
+Mandatory quantity derivation: E_r134a is the sum of evidenced air losses from three disjoint boundaries: installed equipment, unused cylinder stock and recovered-gas stock, assigned once to management. Use measured releases or fully reconciled boundary-specific balances in calc_refrigerant; internal transfers cancel between boundaries and are not releases. Non-emitted discarded gas is r134a_waste, not air. Unknown balance residual remains uncertainty, not verified leakage. Normalize E_r134a/Q directly without supplier expansion.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: 1,1,1,2-Tetrafluoroethane, to air
 - Flow property / unit: Mass / kg to air
-- Amount rule: E_r134a is the sum of evidenced air losses from three disjoint boundaries: installed equipment, unused cylinder stock and recovered-gas stock, assigned once to management. Use measured releases or fully reconciled boundary-specific balances in calc_refrigerant; internal transfers cancel between boundaries and are not releases. Non-emitted discarded gas is r134a_waste, not air. Unknown balance residual remains uncertainty, not verified leakage. Normalize E_r134a/Q directly without supplier expansion.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_physical`
@@ -399,14 +494,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Waste office paper recycling treatment service (`paper_recycling`)
 
+Mandatory quantity derivation: Actual accepted-and-treated kg from the dispatch cohort, not merely dispatched kg → B_paper_treatment; upstream service vector includes treatment transport only when declared; exclude overlap.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Waste office paper recycling treatment service
 - Flow property / unit: Actual paper treated / kg
-- Amount rule: Actual accepted-and-treated kg from the dispatch cohort, not merely dispatched kg → B_paper_treatment; upstream service vector includes treatment transport only when declared; exclude overlap.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
@@ -414,14 +514,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Floor-washing wastewater treatment service (`wastewater_treatment`)
 
+Mandatory quantity derivation: Actual treated kg and measured quality class → B_wastewater_treatment; pending stored/dispatched-not-treated quantities remain a gap or separately tagged scenario replaced when actual treatment arrives.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record only when this specific exchange occurs within the declared responsibility boundary; document absence otherwise.
 
 - Selected flow: Floor-washing wastewater treatment service
 - Flow property / unit: Actual wastewater treated / kg
-- Amount rule: Actual treated kg and measured quality class → B_wastewater_treatment; pending stored/dispatched-not-treated quantities remain a gap or separately tagged scenario replaced when actual treatment arrives.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
@@ -429,14 +534,19 @@ Record only when this specific exchange occurs within the declared responsibilit
 
 ###### Discarded 1,1,1,2-tetrafluoroethane destruction treatment service (`r134a_treatment`)
 
+Mandatory quantity derivation: Actual accepted-and-destroyed refrigerant kg from r134a_waste → B_r134a_treatment; do not use merely dispatched kg. Supplier treatment and transport boundaries must be explicit; pending quantity is a gap/scenario replaced by actual treatment, with no additional air release unless evidenced and not already contained in treatment inventory.
+
+Original collection and normalization context: per reference flow; collected per full declared observation window
+
+
 Record when this specific exchange occurs; otherwise retain documented absence.
 
 - Selected flow: Discarded 1,1,1,2-tetrafluoroethane destruction treatment service
 - Flow property / unit: Mass / kg
-- Amount rule: Actual accepted-and-destroyed refrigerant kg from r134a_waste → B_r134a_treatment; do not use merely dispatched kg. Supplier treatment and transport boundaries must be explicit; pending quantity is a gap/scenario replaced by actual treatment, with no additional air release unless evidenced and not already contained in treatment inventory.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; collected per full declared observation window
+- Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
@@ -454,15 +564,17 @@ Record when this specific exchange occurs; otherwise retain documented absence.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Collection-output contract: Amount rule states the final exchange quantity at the declared reference flow. The mandatory quantity derivation on each flow card and each protocol collection method remain normative, including every condition, calculation-rule link, raw quantity, stock balance and Q normalization. Aggregation rule identifies the delivered result basis, not the raw observation basis. Measurement-basis checks do not verify the arithmetic, empirical inputs, applicability or scientific approval of these derivations.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_output | p_admin | Accepted service output | Contract duty-coverage and acceptance register | object_id; boundary; stratum; t_start; t_end; duty_state; acceptance; interruption; local timezone; observation endpoints | Join contracts, property register, scope versions and acceptance/failure logs. Clip each accepted duty interval to [t0,t1); split on changes and remove duplicate coverage. Record rejected and partial segments separately. | s; Item(s) | Event and daily close | Complete observation window including vacancy and closure duties | One declared property/object and one duty stratum | calc_output: sum disjoint accepted object-seconds/86400 = Q; no occupancy or payment fraction. | Contracts, service-level evidence, timestamp reconciliation, property map and acceptance signatures |
-| cp_admin | p_admin | Support electricity, hosting, travel, subcontracting and paper waste | Meter readings, hosting capacity logs, rail tickets, subcontract service acceptance and waste weigh tickets | record_id; row_id; start/end; quantity; unit; supplier_boundary; raw/attributed status; beneficiary drivers; idle; generation; opening/closing stock; dispatch_id; dispatch kg residual account ID/native unit or vector; complete beneficiary pool IDs; reserved-capacity/causal w; transfer posting IDs; unallocated remainder copy-paper lot/child IDs; receipts; use; unused damage; returns; transfers; opening/closing; posting state; original vector/owner; H | Collect original meters, supplier configurations and bills, travel purpose and dispatch measurements. Resolve hosting reservation intervals separately from traffic; check subcontract object/time/quality matches. | kWh; MJ; vCPU h; passenger-km; Item(s); kg | Meter/bill interval, trip, event | Same clipped period, actual billing calendars | Provider support sites and all competing outputs | Raw → native conversion → one calc_share → B; measured waste dispatch checked against opening + generation − closing − other transfers, not added to that balance again. calc_normalize once. For each paper lot reconcile opening + receipts + transfers_in = document_use + irreversible_unused_damage + unused_returns + transfers_out + closing, in kg with disjoint child quantities. Split posted/unposted status before arithmetic. New upstream native quantity U_new = unposted document_use + unposted irreversible_unused_damage; attribute once into pre-normalization B; only calc_normalize divides by Q, once. Previously posted used/damaged child mass carries only its conserved original expanded vector H, with explicit origin/owner and removal from its previous stock/ownership account; never expand manufacture again. Unused closing/returns/transfers retain their posting state and remaining vector; no extra return credit. Directly measured use is not reduced again by unused returns and does not replace the separate damage quantity. Waste dispatch and actual treatment have their own quantities and owner; neither substitutes for paper manufacture. Unknown history, negative quantities or unexplained residual block completeness. | Meters, capacity manifests, supplier scope, complete beneficiary ledger, tickets and waste balance |
-| cp_capital | p_admin | Office service and computer capital | Area survey, asset register and conserved capital-phase ledger | asset_id; original quantity A; original size; R; prior postings; phase opening f; phase remaining D; raw capacity/time; target/other/idle drivers; retirement; life-version | Measure exclusive support floor area and elapsed time. Trace original asset/supplier reference; reconstruct all postings before a revision. Evidence remaining capacity and service life without default years. | m2 h; Item(s); capacity h | Acquisition, period close and life revision | Original asset service life linked to period inventory | Whole original asset plus all uses/idle | calc_capital with frozen f and D; whole-asset vector uses whole original R. Office purchased service uses its actual m2 h reference. | Survey, supplier life-cycle scope, original reference, revision history and sum-of-postings proof |
-| cp_physical | p_physical | Actual assigned maintenance and physical operations | Work-order, meter, material lot, replacement and refrigerant logs | component_id; duty_owner; supplier_inclusions; work_id; cleaning area/event; kWh; water volume/density; lot opening/receipts/return/closing/consumed/waste; prior-posting state; separate I/U/S opening/closing kg; paired gas transfer_id and source/destination; direct new charge kg; charged-equipment in/out kg; recovered charge kg; evidenced air loss and non-emitted discard kg per boundary; dispatch kg; beneficiaries; revised capital f,D | Link responsibility matrix to measured work orders. Verify occurrence/absence per atomic row, meter actual work, weigh child-lot consumption and waste dispatch. Reconcile installed equipment, unused cylinders and recovered-gas stock separately, pairing every internal transfer by ID and excluding it from air loss. Verify measured release or explain the complete balance and uncertainty; distinguish non-emitted discard from emission. | MJ; kg; m2; Item(s) | Work event, meter interval, charge or transfer | Observed management period; future work separately tagged | Actually assigned property components and all shared beneficiaries | Raw → native → disjoint B once; direct B bypasses share. Use consumed child amounts and attributable unrecoverable unused waste with the prior-posting ledger; separate unused return from waste. Apply calc_refrigerant to all three gas boundaries: post new unposted charge plus attributable unrecoverable unposted stock loss/discard once, sum evidenced air losses once, retain unposted remaining stock and separate non-emitted waste. Apply calc_capital to replacement units and calc_normalize once. | Signed responsibility matrix, work acceptance, meters/scales, safety sheets, lot and equipment ledgers, supplier overlap audit |
-| cp_waste | p_waste | Actual downstream treatment | Waste cohort dispatch, treatment acceptance and refrigerant destruction certificate ledger |cohort_id; waste row; dispatched kg; received kg; treated kg; stored pending kg; treatment date/type; supplier transport boundary; scenario version; refrigerant capture/destruction kg; gas treatment certificate; supplier emission boundary | Match dispatch manifests to actual treatment confirmations and quality class. Trace stocks and losses. Identify whether treatment is already contained upstream; owned treatment requires separately specified elementary and input records. | kg | Dispatch and treatment event | Dispatch cohort traced beyond window until closure | Identified management waste and actual treatment site | B_treatment = actual treated kg attributable to this cohort; no duplicate dispatch-based expansion. Pending scenario is replaced, not added, by actual treatment. | Weigh tickets, treatment confirmation, quality test, gas capture/destruction certificates, supplier emission boundary and cohort closure reconciliation |
+| cp_admin | p_admin | Support electricity, hosting, travel, subcontracting and paper waste | Meter readings, hosting capacity logs, rail tickets, subcontract service acceptance and waste weigh tickets | record_id; row_id; start/end; quantity; unit; supplier_boundary; raw/attributed status; beneficiary drivers; idle; generation; opening/closing stock; dispatch_id; dispatch kg residual account ID/native unit or vector; complete beneficiary pool IDs; reserved-capacity/causal w; transfer posting IDs; unallocated remainder copy-paper lot/child IDs; receipts; use; unused damage; returns; transfers; opening/closing; posting state; original vector/owner; H | Collect original meters, supplier configurations and bills, travel purpose and dispatch measurements. Resolve hosting reservation intervals separately from traffic; check subcontract object/time/quality matches. Mandatory derivation and reconciliation before delivery: Raw → native conversion → one calc_share → B; measured waste dispatch checked against opening + generation − closing − other transfers, not added to that balance again. calc_normalize once. For each paper lot reconcile opening + receipts + transfers_in = document_use + irreversible_unused_damage + unused_returns + transfers_out + closing, in kg with disjoint child quantities. Split posted/unposted status before arithmetic. New upstream native quantity U_new = unposted document_use + unposted irreversible_unused_damage; attribute once into pre-normalization B; only calc_normalize divides by Q, once. Previously posted used/damaged child mass carries only its conserved original expanded vector H, with explicit origin/owner and removal from its previous stock/ownership account; never expand manufacture again. Unused closing/returns/transfers retain their posting state and remaining vector; no extra return credit. Directly measured use is not reduced again by unused returns and does not replace the separate damage quantity. Waste dispatch and actual treatment have their own quantities and owner; neither substitutes for paper manufacture. Unknown history, negative quantities or unexplained residual block completeness. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kWh; MJ; vCPU h; passenger-km; Item(s); kg | Meter/bill interval, trip, event | Same clipped period, actual billing calendars | Provider support sites and all competing outputs | per reference flow | Meters, capacity manifests, supplier scope, complete beneficiary ledger, tickets and waste balance |
+| cp_capital | p_admin | Office service and computer capital | Area survey, asset register and conserved capital-phase ledger | asset_id; original quantity A; original size; R; prior postings; phase opening f; phase remaining D; raw capacity/time; target/other/idle drivers; retirement; life-version | Measure exclusive support floor area and elapsed time. Trace original asset/supplier reference; reconstruct all postings before a revision. Evidence remaining capacity and service life without default years. Mandatory derivation and reconciliation before delivery: calc_capital with frozen f and D; whole-asset vector uses whole original R. Office purchased service uses its actual m2 h reference. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m2 h; Item(s); capacity h | Acquisition, period close and life revision | Original asset service life linked to period inventory | Whole original asset plus all uses/idle | per reference flow | Survey, supplier life-cycle scope, original reference, revision history and sum-of-postings proof |
+| cp_physical | p_physical | Actual assigned maintenance and physical operations | Work-order, meter, material lot, replacement and refrigerant logs | component_id; duty_owner; supplier_inclusions; work_id; cleaning area/event; kWh; water volume/density; lot opening/receipts/return/closing/consumed/waste; prior-posting state; separate I/U/S opening/closing kg; paired gas transfer_id and source/destination; direct new charge kg; charged-equipment in/out kg; recovered charge kg; evidenced air loss and non-emitted discard kg per boundary; dispatch kg; beneficiaries; revised capital f,D | Link responsibility matrix to measured work orders. Verify occurrence/absence per atomic row, meter actual work, weigh child-lot consumption and waste dispatch. Reconcile installed equipment, unused cylinders and recovered-gas stock separately, pairing every internal transfer by ID and excluding it from air loss. Verify measured release or explain the complete balance and uncertainty; distinguish non-emitted discard from emission. Mandatory derivation and reconciliation before delivery: Raw → native → disjoint B once; direct B bypasses share. Use consumed child amounts and attributable unrecoverable unused waste with the prior-posting ledger; separate unused return from waste. Apply calc_refrigerant to all three gas boundaries: post new unposted charge plus attributable unrecoverable unposted stock loss/discard once, sum evidenced air losses once, retain unposted remaining stock and separate non-emitted waste. Apply calc_capital to replacement units and calc_normalize once. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | MJ; kg; m2; Item(s) | Work event, meter interval, charge or transfer | Observed management period; future work separately tagged | Actually assigned property components and all shared beneficiaries | per reference flow | Signed responsibility matrix, work acceptance, meters/scales, safety sheets, lot and equipment ledgers, supplier overlap audit |
+| cp_waste | p_waste | Actual downstream treatment | Waste cohort dispatch, treatment acceptance and refrigerant destruction certificate ledger | cohort_id; waste row; dispatched kg; received kg; treated kg; stored pending kg; treatment date/type; supplier transport boundary; scenario version; refrigerant capture/destruction kg; gas treatment certificate; supplier emission boundary | Match dispatch manifests to actual treatment confirmations and quality class. Trace stocks and losses. Identify whether treatment is already contained upstream; owned treatment requires separately specified elementary and input records. Mandatory derivation and reconciliation before delivery: B_treatment = actual treated kg attributable to this cohort; no duplicate dispatch-based expansion. Pending scenario is replaced, not added, by actual treatment. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg | Dispatch and treatment event | Dispatch cohort traced beyond window until closure | Identified management waste and actual treatment site | per reference flow | Weigh tickets, treatment confirmation, quality test, gas capture/destruction certificates, supplier emission boundary and cohort closure reconciliation |
 
 ### Calculation Rules
 

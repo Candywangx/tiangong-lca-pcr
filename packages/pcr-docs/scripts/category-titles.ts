@@ -1,5 +1,7 @@
 /** Presentation labels only; canonical PCR identities and source text remain unchanged. */
 const zh: Readonly<Record<string,string>> = {
+  "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0": "金融及相关服务、不动产服务和租赁服务",
+  "real-estate-services": "不动产服务",
   "construction-services": "施工服务",
   "electricity-gas-and-water-distribution-on-own-account": "电力、燃气和水的自营分配服务",
   "postal-and-courier-services": "邮政和快递服务",

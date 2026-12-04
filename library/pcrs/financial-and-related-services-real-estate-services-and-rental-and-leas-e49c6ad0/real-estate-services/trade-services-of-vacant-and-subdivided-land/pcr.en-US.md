@@ -101,14 +101,19 @@ Cards are conditional atomic occurrences, not empirical defaults. Demonstrated a
 
 ###### Acquired vacant land parcel right (`land_acquired`)
 
+Mandatory quantity derivation: Use calc_stock: release the native acquired-lot quantity and its inherited vector to sold child lots, with explicit parent-to-child area/interest factors; apply calc_normalize once.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Reconcile deed, cadastral survey, acquisition records and physical work ledgers; never infer inherited burden from price.
 
 - Selected flow: Acquired vacant land parcel right
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- Amount rule: Use calc_stock: release the native acquired-lot quantity and its inherited vector to sold child lots, with explicit parent-to-child area/interest factors; apply calc_normalize once.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stock`
@@ -122,14 +127,19 @@ Reconcile deed, cadastral survey, acquisition records and physical work ledgers;
 
 ###### Alternating current (`electricity`)
 
+Mandatory quantity derivation: Metered kWh * 3.6 = native MJ; use calc_attribute then calc_normalize; include site and support-meter portions without overlap.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Read meters and billed intervals, reconcile onsite and supplier-contained electricity.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Metered kWh * 3.6 = native MJ; use calc_attribute then calc_normalize; include site and support-meter portions without overlap.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
@@ -137,14 +147,19 @@ Read meters and billed intervals, reconcile onsite and supplier-contained electr
 
 ###### Diesel fuel (`diesel`)
 
+Mandatory quantity derivation: Use calc_fuel physical net supply/burned/loss balance and calc_stock lot-child posted/unposted ownership. Only consumed/lost unposted kg uses q_new for upstream expansion; prior-posted consumed/lost vectors are reassigned E; remaining/returned/transferred children retain state. Attribute unresolved shared pools under calc_attribute, then normalize once; direct exhaust follows burned only.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Reconcile tank and work logs; transport or excavator service that includes fuel must not also receive this fuel.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
-- Amount rule: Use calc_fuel physical net supply/burned/loss balance and calc_stock lot-child posted/unposted ownership. Only consumed/lost unposted kg uses q_new for upstream expansion; prior-posted consumed/lost vectors are reassigned E; remaining/returned/transferred children retain state. Attribute unresolved shared pools under calc_attribute, then normalize once; direct exhaust follows burned only.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel`
@@ -152,14 +167,19 @@ Reconcile tank and work logs; transport or excavator service that includes fuel 
 
 ###### Piped water (`water`)
 
+Mandatory quantity derivation: Where present, convert water records to native m3; use calc_attribute and calc_normalize.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Measure site/support consumption with disjoint supplier scope.
 
 - Selected flow: Piped water
 - Flow property / unit: Volume / m3
-- Amount rule: Where present, convert water records to native m3; use calc_attribute and calc_normalize.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
@@ -167,14 +187,19 @@ Measure site/support consumption with disjoint supplier scope.
 
 ###### Ready-mixed concrete C30 (`concrete`)
 
+Mandatory quantity derivation: Convert original records to native m3; use calc_stock for lot-child physical and posted/unposted burden conservation. Only unposted consumed/lost child quantities enter q_new expansion; previously posted vectors are reassigned/carried as E. Retain remaining, returned and transferred child ownership; calc_attribute applies only to a genuinely shared unresolved native pool; normalize each native/vector path once.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Reconcile delivery tickets and installed work; other concrete classes need their own cards.
 
 - Selected flow: Ready-mixed concrete C30
 - Flow property / unit: Volume / m3
-- Amount rule: Convert original records to native m3; use calc_stock for lot-child physical and posted/unposted burden conservation. Only unposted consumed/lost child quantities enter q_new expansion; previously posted vectors are reassigned/carried as E. Retain remaining, returned and transferred child ownership; calc_attribute applies only to a genuinely shared unresolved native pool; normalize each native/vector path once.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_concrete`
@@ -182,14 +207,19 @@ Reconcile delivery tickets and installed work; other concrete classes need their
 
 ###### Crushed stone aggregate (`stone`)
 
+Mandatory quantity derivation: Convert original records to native kg; use calc_stock for lot-child physical and posted/unposted burden conservation. Only unposted consumed/lost child quantities enter q_new expansion; previously posted vectors are reassigned/carried as E. Retain remaining, returned and transferred child ownership; calc_attribute applies only to a genuinely shared unresolved native pool; normalize each native/vector path once.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Weigh or use verified supplier masses for actual road/drainage work.
 
 - Selected flow: Crushed stone aggregate
 - Flow property / unit: Mass / kg
-- Amount rule: Convert original records to native kg; use calc_stock for lot-child physical and posted/unposted burden conservation. Only unposted consumed/lost child quantities enter q_new expansion; previously posted vectors are reassigned/carried as E. Retain remaining, returned and transferred child ownership; calc_attribute applies only to a genuinely shared unresolved native pool; normalize each native/vector path once.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stone`
@@ -197,14 +227,19 @@ Weigh or use verified supplier masses for actual road/drainage work.
 
 ###### HDPE drainage pipe (`pipe`)
 
+Mandatory quantity derivation: Convert original records to native m; use calc_stock for lot-child physical and posted/unposted burden conservation. Only unposted consumed/lost child quantities enter q_new expansion; previously posted vectors are reassigned/carried as E. Retain remaining, returned and transferred child ownership; calc_attribute applies only to a genuinely shared unresolved native pool; normalize each native/vector path once.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Read as-built pipe schedules and dispatches; no conversion from invoice value.
 
 - Selected flow: HDPE drainage pipe
 - Flow property / unit: Length / m
-- Amount rule: Convert original records to native m; use calc_stock for lot-child physical and posted/unposted burden conservation. Only unposted consumed/lost child quantities enter q_new expansion; previously posted vectors are reassigned/carried as E. Retain remaining, returned and transferred child ownership; calc_attribute applies only to a genuinely shared unresolved native pool; normalize each native/vector path once.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pipe`
@@ -216,14 +251,19 @@ Read as-built pipe schedules and dispatches; no conversion from invoice value.
 
 ###### Carbon dioxide, fossil, to air (`exhaust`)
 
+Mandatory quantity derivation: Use measured net exhaust or burned fuel with an independently justified carbon/oxidation model, excluding spilled/unburned fuel; no default factor. If measured net, do not subtract captured carbon again; then attribute and normalize.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Separate physical exhaust from upstream fuel production; other actual pollutants each need a separate specific row.
 
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use measured net exhaust or burned fuel with an independently justified carbon/oxidation model, excluding spilled/unburned fuel; no default factor. If measured net, do not subtract captured carbon again; then attribute and normalize.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel`
@@ -237,14 +277,19 @@ Separate physical exhaust from upstream fuel production; other actual pollutants
 
 ###### Excavation service by hydraulic excavator (`excavator`)
 
+Mandatory quantity derivation: Use collected native h; apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Use logged seconds /3600; supplier reference must match machine/service state and include or separately identify fuel/capital.
 
 - Selected flow: Excavation service by hydraulic excavator
 - Flow property / unit: Operating time / h
-- Amount rule: Use collected native h; apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_excavator`
@@ -252,14 +297,19 @@ Use logged seconds /3600; supplier reference must match machine/service state an
 
 ###### Cadastral land survey service (`survey`)
 
+Mandatory quantity derivation: Use collected native Item(s); apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Record one specified accepted job; split partly delivered jobs and reject assumed equivalence of different survey scopes.
 
 - Selected flow: Cadastral land survey service
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- Amount rule: Use collected native Item(s); apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_survey`
@@ -267,14 +317,19 @@ Record one specified accepted job; split partly delivered jobs and reject assume
 
 ###### Land conveyancing legal service (`legal`)
 
+Mandatory quantity derivation: Use collected native h; apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Collect activity hours tied to conveyance, including necessary failed work account.
 
 - Selected flow: Land conveyancing legal service
 - Flow property / unit: Service time / h
-- Amount rule: Use collected native h; apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_legal`
@@ -282,14 +337,19 @@ Collect activity hours tied to conveyance, including necessary failed work accou
 
 ###### Land sale brokerage service (`broker`)
 
+Mandatory quantity derivation: Use collected native h; apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Include only when purchased by trader; it is an input, not the own-account reference product.
 
 - Selected flow: Land sale brokerage service
 - Flow property / unit: Service time / h
-- Amount rule: Use collected native h; apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_broker`
@@ -297,14 +357,19 @@ Include only when purchased by trader; it is an input, not the own-account refer
 
 ###### Passenger transport by intercity train (`rail`)
 
+Mandatory quantity derivation: Use collected native person*km; apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Use calc_trip; add other actual travel modes as specific cards; commuting scope is disclosed.
 
 - Selected flow: Passenger transport by intercity train
 - Flow property / unit: Passenger-distance / person*km
-- Amount rule: Use collected native person*km; apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rail`
@@ -312,14 +377,19 @@ Use calc_trip; add other actual travel modes as specific cards; commuting scope 
 
 ###### Reserved virtual CPU capacity service (`cloud`)
 
+Mandatory quantity derivation: Use collected native vCPU*h; apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Use calc_digital for actual reserved capacity; zero traffic does not erase reserved capacity.
 
 - Selected flow: Reserved virtual CPU capacity service
 - Flow property / unit: Capacity-time / vCPU*h
-- Amount rule: Use collected native vCPU*h; apply calc_attribute then calc_normalize and calc_vector with compatible supplier reference R.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cloud`
@@ -333,14 +403,19 @@ Use calc_digital for actual reserved capacity; zero traffic does not erase reser
 
 ###### Office building structural shell (`office_shell`)
 
+Mandatory quantity derivation: Use calc_capital with original X, fixed phase-opening remaining fraction/capacity and measured disjoint raw capacity-time; terminal assignment includes all current postings. The resulting native N_s is already attributed and bypasses calc_attribute. Normalize once, then use calc_vector with original supplier dimensions/R, not attributed area or count.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Collect original as-built/asset records and actual capacity-time; separate manufacture, maintenance and retirement phases.
 
 - Selected flow: Office building structural shell
 - Flow property / unit: Area / m2
-- Amount rule: Use calc_capital with original X, fixed phase-opening remaining fraction/capacity and measured disjoint raw capacity-time; terminal assignment includes all current postings. The resulting native N_s is already attributed and bypasses calc_attribute. Normalize once, then use calc_vector with original supplier dimensions/R, not attributed area or count.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
@@ -348,14 +423,19 @@ Collect original as-built/asset records and actual capacity-time; separate manuf
 
 ###### Laptop computer (`laptop`)
 
+Mandatory quantity derivation: Use calc_capital with original X, fixed phase-opening remaining fraction/capacity and measured disjoint raw capacity-time; terminal assignment includes all current postings. The resulting native N_s is already attributed and bypasses calc_attribute. Normalize once, then use calc_vector with original supplier dimensions/R, not attributed area or count.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Collect original as-built/asset records and actual capacity-time; separate manufacture, maintenance and retirement phases.
 
 - Selected flow: Laptop computer
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- Amount rule: Use calc_capital with original X, fixed phase-opening remaining fraction/capacity and measured disjoint raw capacity-time; terminal assignment includes all current postings. The resulting native N_s is already attributed and bypasses calc_attribute. Normalize once, then use calc_vector with original supplier dimensions/R, not attributed area or count.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_capital`
@@ -369,14 +449,19 @@ Collect original as-built/asset records and actual capacity-time; separate manuf
 
 ###### Occupation, urban vacant land (`occupation`)
 
+Mandatory quantity derivation: For actual urban vacant cover only, B = integral(non-overlapping controlled area m2 * dt years); calc_land then calc_normalize. Other actual cover classes require separate cards; never relabel forest/grassland as urban.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Overlay parcel/cover surveys with dated control and work records; retain gaps and habitat descriptions.
 
 - Selected flow: Occupation, urban vacant land
 - Flow property / unit: Area-time / m2*a
-- Amount rule: For actual urban vacant cover only, B = integral(non-overlapping controlled area m2 * dt years); calc_land then calc_normalize. Other actual cover classes require separate cards; never relabel forest/grassland as urban.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_land`
@@ -384,14 +469,19 @@ Overlay parcel/cover surveys with dated control and work records; retain gaps an
 
 ###### Transformation, from grassland (`transform_from`)
 
+Mandatory quantity derivation: Only measured actual grassland conversion area in a paired physical intervention; calc_land and calc_normalize. No area from cadastral title changes.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Compare original survey and work completion evidence, pairing from/to areas once.
 
 - Selected flow: Transformation, from grassland
 - Flow property / unit: Area / m2
-- Amount rule: Only measured actual grassland conversion area in a paired physical intervention; calc_land and calc_normalize. No area from cadastral title changes.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_land`
@@ -399,14 +489,19 @@ Compare original survey and work completion evidence, pairing from/to areas once
 
 ###### Transformation, to construction site (`transform_to`)
 
+Mandatory quantity derivation: Only corresponding actual conversion to construction-site cover; calc_land and calc_normalize; add each different origin/destination as its own row.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Reconcile with transform_from and total polygon area; occupation remains a distinct area-time exchange.
 
 - Selected flow: Transformation, to construction site
 - Flow property / unit: Area / m2
-- Amount rule: Only corresponding actual conversion to construction-site cover; calc_land and calc_normalize; add each different origin/destination as its own row.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_land`
@@ -418,14 +513,19 @@ Reconcile with transform_from and total polygon area; occupation remains a disti
 
 ###### Carbon dioxide, biogenic, to air (`soil_co2`)
 
+Mandatory quantity derivation: Where attributable soil/vegetation carbon loss occurs, use a documented measured carbon-stock/flux method with pool boundaries and fate; convert emitted kgC * 44/12 to kgCO2 once, then calc_attribute and calc_normalize. Unknown fate is not an emission or credit default.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Require a qualified site-specific carbon method, evidence of actual atmosphere transfer and no overlap with waste treatment/biomass outputs; absent method blocks quantification.
 
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Where attributable soil/vegetation carbon loss occurs, use a documented measured carbon-stock/flux method with pool boundaries and fate; convert emitted kgC * 44/12 to kgCO2 once, then calc_attribute and calc_normalize. Unknown fate is not an emission or credit default.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carbon`
@@ -439,14 +539,19 @@ Require a qualified site-specific carbon method, evidence of actual atmosphere t
 
 ###### Excavated soil for offsite treatment (`soil_waste`)
 
+Mandatory quantity derivation: Measured dispatched kg is the primary waste exchange. Use calc_waste for stock reconciliation and actual/pending route partition; actual treatment has its own measured accepted kg and single expansion owner. Normalize each typed quantity once; calc_vector/calc_final include actual treatment only, with justified pending scenarios separately labelled and replaced by linked actuals.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Use weighbridge and licensed-recipient evidence where applicable; different contamination/treatment streams need separate rows.
 
 - Selected flow: Excavated soil for offsite treatment
 - Flow property / unit: Mass / kg
-- Amount rule: Measured dispatched kg is the primary waste exchange. Use calc_waste for stock reconciliation and actual/pending route partition; actual treatment has its own measured accepted kg and single expansion owner. Normalize each typed quantity once; calc_vector/calc_final include actual treatment only, with justified pending scenarios separately labelled and replaced by linked actuals.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
@@ -454,14 +559,19 @@ Use weighbridge and licensed-recipient evidence where applicable; different cont
 
 ###### Concrete rubble for offsite treatment (`concrete_waste`)
 
+Mandatory quantity derivation: Measured dispatched kg is the primary waste exchange. Use calc_waste for stock reconciliation and actual/pending route partition; actual treatment has its own measured accepted kg and single expansion owner. Normalize each typed quantity once; calc_vector/calc_final include actual treatment only, with justified pending scenarios separately labelled and replaced by linked actuals.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Use weighbridge and licensed-recipient evidence where applicable; different contamination/treatment streams need separate rows.
 
 - Selected flow: Concrete rubble for offsite treatment
 - Flow property / unit: Mass / kg
-- Amount rule: Measured dispatched kg is the primary waste exchange. Use calc_waste for stock reconciliation and actual/pending route partition; actual treatment has its own measured accepted kg and single expansion owner. Normalize each typed quantity once; calc_vector/calc_final include actual treatment only, with justified pending scenarios separately labelled and replaced by linked actuals.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
@@ -475,14 +585,19 @@ Use weighbridge and licensed-recipient evidence where applicable; different cont
 
 ###### Completed own-account sale of a specified vacant land lot (`land_transfer`)
 
+Mandatory quantity derivation: 1 Item(s) per reference flow; Q is the number of non-duplicated completed lots in one declared compatible stratum, not the number of documents or polygons.
+
+Original collection and normalization context: per reference flow; B from original native records divided by Q completed compatible lots once
+
+
 Match conveyance and physical acceptance to surveyed parcel register. One transaction selling several independently specified lots counts those lots once with common costs assigned once. Partial interests need separate strata and exact right fractions.
 
 - Selected flow: Completed own-account sale of a specified vacant land lot
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- Amount rule: 1 Item(s) per reference flow; Q is the number of non-duplicated completed lots in one declared compatible stratum, not the number of documents or polygons.
+- Amount rule: 1 Item(s)
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; B from original native records divided by Q completed compatible lots once
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_q`
@@ -499,27 +614,29 @@ Match conveyance and physical acceptance to surveyed parcel register. One transa
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Collection-output contract: Amount rule states the final exchange quantity at the declared reference flow. The mandatory quantity derivation on each flow card and each protocol collection method remain normative, including every condition, calculation-rule link, raw quantity, stock balance and Q normalization. Aggregation rule identifies the delivered result basis, not the raw observation basis. Measurement-basis checks do not verify the arithmetic, empirical inputs, applicability or scientific approval of these derivations.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_stock | p_stock | land_acquired | Traceable stock physical/acceptance ledger | parent/child lot ids; polygons; interest; acquisition units; opening/additions/release/closing burden vectors; seller stock status; per-child upstream posted/unposted flag, component entitlement/vector, original supplier reference, posting IDs/version and previous/current owner | Collect original evidence: Reconcile deed, cadastral survey, acquisition records and physical work ledgers; never infer inherited burden from price. | Item(s) | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_energy | p_site | electricity | Traceable energy physical/acceptance ledger | meter id; interval; opening/closing kWh; submeter ownership; all beneficiary drivers | Collect original evidence: Read meters and billed intervals, reconcile onsite and supplier-contained electricity. | MJ | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_fuel | p_site | diesel; exhaust | Traceable fuel physical/acceptance ledger | opening kg; received kg or L with measured density; unused returns; closing kg; burned kg; spill kg; recovery/transfers; burned diesel; measured exhaust; carbon/oxidation evidence; capture kgC or kgCO2 and boundary; lot/child IDs and native quantities by consumed/lost/remaining/returned/transferred destination; original supplier R/vector; prior posted/unposted flag and posting IDs/version; previous/current owner; removed/added/restated component vector; unposted carried entitlement and unknown-history status | Collect original evidence: Reconcile tank and work logs; transport or excavator service that includes fuel must not also receive this fuel.; Separate physical exhaust from upstream fuel production; other actual pollutants each need a separate specific row. | kg | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Reconcile physical child quantities and upstream posted ownership plus unposted entitlement componentwise under calc_stock; loss retains upstream burden, returns/transfers create no new manufacture or duplicate credit. Normalize only released attributable quantity/vector once. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_water | p_site | water | Traceable water physical/acceptance ledger | meter; m3; use; dispatch losses | Collect original evidence: Measure site/support consumption with disjoint supplier scope. | m3 | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_concrete | p_site | concrete | Traceable concrete physical/acceptance ledger | delivery m3; specification; installed; unused returned; wasted; plot; lot/child IDs and native quantities by consumed/lost/remaining/returned/transferred destination; original supplier R/vector; prior posted/unposted flag and posting IDs/version; previous/current owner; removed/added/restated component vector; unposted carried entitlement and unknown-history status | Collect original evidence: Reconcile delivery tickets and installed work; other concrete classes need their own cards. | m3 | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Reconcile physical child quantities and upstream posted ownership plus unposted entitlement componentwise under calc_stock; loss retains upstream burden, returns/transfers create no new manufacture or duplicate credit. Normalize only released attributable quantity/vector once. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_stone | p_site | stone | Traceable stone physical/acceptance ledger | received kg; installed kg; unused stock kg; losses; lot/child IDs and native quantities by consumed/lost/remaining/returned/transferred destination; original supplier R/vector; prior posted/unposted flag and posting IDs/version; previous/current owner; removed/added/restated component vector; unposted carried entitlement and unknown-history status | Collect original evidence: Weigh or use verified supplier masses for actual road/drainage work. | kg | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Reconcile physical child quantities and upstream posted ownership plus unposted entitlement componentwise under calc_stock; loss retains upstream burden, returns/transfers create no new manufacture or duplicate credit. Normalize only released attributable quantity/vector once. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_pipe | p_site | pipe | Traceable pipe physical/acceptance ledger | diameter; wall; delivered m; installed m; stock; waste; lot/child IDs and native quantities by consumed/lost/remaining/returned/transferred destination; original supplier R/vector; prior posted/unposted flag and posting IDs/version; previous/current owner; removed/added/restated component vector; unposted carried entitlement and unknown-history status | Collect original evidence: Read as-built pipe schedules and dispatches; no conversion from invoice value. | m | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Reconcile physical child quantities and upstream posted ownership plus unposted entitlement componentwise under calc_stock; loss retains upstream burden, returns/transfers create no new manufacture or duplicate credit. Normalize only released attributable quantity/vector once. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_excavator | p_support | excavator | Traceable excavator physical/acceptance ledger | machine id; load class; seconds; works; supplier inclusion map | Collect original evidence: Use logged seconds /3600; supplier reference must match machine/service state and include or separately identify fuel/capital. | h | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_survey | p_support | survey | Traceable survey physical/acceptance ledger | accepted survey job; polygons; field hours; vector reference job scope | Collect original evidence: Record one specified accepted job; split partly delivered jobs and reject assumed equivalence of different survey scopes. | Item(s) | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_legal | p_support | legal | Traceable legal physical/acceptance ledger | case; accepted lawyer hours; shared/failed hours; vector reference | Collect original evidence: Collect activity hours tied to conveyance, including necessary failed work account. | h | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_broker | p_support | broker | Traceable broker physical/acceptance ledger | mandate; actual hours; sale/failed jobs; supplier scope | Collect original evidence: Include only when purchased by trader; it is an input, not the own-account reference product. | h | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_rail | p_support | rail | Traceable rail physical/acceptance ledger | person; actual route km; incremental purpose share; trip; occupied vehicle details if needed | Collect original evidence: Use calc_trip; add other actual travel modes as specific cards; commuting scope is disclosed. | person*km | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_cloud | p_support | cloud | Traceable cloud physical/acceptance ledger | reserved vCPU; interval endpoints; busy/idle seconds; traffic; vector scope | Collect original evidence: Use calc_digital for actual reserved capacity; zero traffic does not erase reserved capacity. | vCPU*h | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_capital | p_capital | office_shell; laptop | Traceable capital physical/acceptance ledger | original asset id/size X; original usable area m2 or device count; phase id/opening/close; evidenced remaining hours and C_p; immutable r_p; actual disjoint area/device*hours c_p,j by all functions and idle; prior/current posting IDs and fractions; revision evidence; terminal lifetime w_j and retirement owner; original supplier R and construction/manufacture/maintenance/end-of-life coverage | Measure actual original area/device count and elapsed seconds/3600 by disjoint beneficiary/idle slices; verify phase-opening remaining-capacity evidence, close postings before revision and apply calc_capital. Independently reconcile every prior/current/terminal posting; reject overrun or absent denominators. | m2; Item(s) | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Apply immutable phase and terminal calc_capital to original asset quantities and raw capacity-time; already-attributed N bypasses sharing. Each new native fraction or carried component E follows exactly one calc_normalize/calc_final path, with original supplier R. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_land | p_land | occupation; transform_from; transform_to | Traceable land physical/acceptance ledger | polygon; CRS; area; cover periods; control dates; ecological region; vegetation/soil; prior-history uncertainty; time convention; before/after polygons; land-cover classifications; work dates; transformation id; paired transformation id; final cover; area; dates | Collect original evidence: Overlay parcel/cover surveys with dated control and work records; retain gaps and habitat descriptions.; Compare original survey and work completion evidence, pairing from/to areas once.; Reconcile with transform_from and total polygon area; occupation remains a distinct area-time exchange. | m2*a; m2 | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_carbon | p_land | soil_co2 | Traceable carbon physical/acceptance ledger | pool; depth; dry density; area; before/after stocks kgC; removed biomass destination; gas; time; uncertainty; method | Collect original evidence: Require a qualified site-specific carbon method, evidence of actual atmosphere transfer and no overlap with waste treatment/biomass outputs; absent method blocks quantification. | kg | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
-| cp_waste | p_waste | soil_waste; concrete_waste | Traceable waste physical/acceptance ledger | specific stream/contamination; opening stored/generated/dispatched/closing stored kg; transfer and child IDs; receiving route; pending_open/in/out/close kg; actually treated kg and dated treatment acceptance receipt; downstream expansion owner and R_t/vector coverage; carried burden postings; pending scenario method/evidence/version and actual-replacement record | Read weighbridge/dispatch and route-specific treatment acceptance independently; reconcile stored and pending ledgers under calc_waste. Classify actual/pending/unknown route and preserve one owner. Scenarios require explicit justification and are replaced by linked actuals, not accumulated. | kg | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Reconcile dispatch/storage and actual/pending treatment separately under calc_waste. q_dispatch=B_dispatch/Q remains a waste exchange; q_actual=B_actual_treated/Q alone enters owned treatment calc_vector/calc_final. Keep pending separate or explicitly scenario-labelled; no repeated Q division or stock deduction. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_stock | p_stock | land_acquired | Traceable stock physical/acceptance ledger | parent/child lot ids; polygons; interest; acquisition units; opening/additions/release/closing burden vectors; seller stock status; per-child upstream posted/unposted flag, component entitlement/vector, original supplier reference, posting IDs/version and previous/current owner | Collect original evidence: Reconcile deed, cadastral survey, acquisition records and physical work ledgers; never infer inherited burden from price. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Item(s) | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_energy | p_site | electricity | Traceable energy physical/acceptance ledger | meter id; interval; opening/closing kWh; submeter ownership; all beneficiary drivers | Collect original evidence: Read meters and billed intervals, reconcile onsite and supplier-contained electricity. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | MJ | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_fuel | p_site | diesel; exhaust | Traceable fuel physical/acceptance ledger | opening kg; received kg or L with measured density; unused returns; closing kg; burned kg; spill kg; recovery/transfers; burned diesel; measured exhaust; carbon/oxidation evidence; capture kgC or kgCO2 and boundary; lot/child IDs and native quantities by consumed/lost/remaining/returned/transferred destination; original supplier R/vector; prior posted/unposted flag and posting IDs/version; previous/current owner; removed/added/restated component vector; unposted carried entitlement and unknown-history status | Collect original evidence: Reconcile tank and work logs; transport or excavator service that includes fuel must not also receive this fuel.; Separate physical exhaust from upstream fuel production; other actual pollutants each need a separate specific row. Mandatory derivation and reconciliation before delivery: Reconcile physical child quantities and upstream posted ownership plus unposted entitlement componentwise under calc_stock; loss retains upstream burden, returns/transfers create no new manufacture or duplicate credit. Normalize only released attributable quantity/vector once. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_water | p_site | water | Traceable water physical/acceptance ledger | meter; m3; use; dispatch losses | Collect original evidence: Measure site/support consumption with disjoint supplier scope. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m3 | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_concrete | p_site | concrete | Traceable concrete physical/acceptance ledger | delivery m3; specification; installed; unused returned; wasted; plot; lot/child IDs and native quantities by consumed/lost/remaining/returned/transferred destination; original supplier R/vector; prior posted/unposted flag and posting IDs/version; previous/current owner; removed/added/restated component vector; unposted carried entitlement and unknown-history status | Collect original evidence: Reconcile delivery tickets and installed work; other concrete classes need their own cards. Mandatory derivation and reconciliation before delivery: Reconcile physical child quantities and upstream posted ownership plus unposted entitlement componentwise under calc_stock; loss retains upstream burden, returns/transfers create no new manufacture or duplicate credit. Normalize only released attributable quantity/vector once. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m3 | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_stone | p_site | stone | Traceable stone physical/acceptance ledger | received kg; installed kg; unused stock kg; losses; lot/child IDs and native quantities by consumed/lost/remaining/returned/transferred destination; original supplier R/vector; prior posted/unposted flag and posting IDs/version; previous/current owner; removed/added/restated component vector; unposted carried entitlement and unknown-history status | Collect original evidence: Weigh or use verified supplier masses for actual road/drainage work. Mandatory derivation and reconciliation before delivery: Reconcile physical child quantities and upstream posted ownership plus unposted entitlement componentwise under calc_stock; loss retains upstream burden, returns/transfers create no new manufacture or duplicate credit. Normalize only released attributable quantity/vector once. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_pipe | p_site | pipe | Traceable pipe physical/acceptance ledger | diameter; wall; delivered m; installed m; stock; waste; lot/child IDs and native quantities by consumed/lost/remaining/returned/transferred destination; original supplier R/vector; prior posted/unposted flag and posting IDs/version; previous/current owner; removed/added/restated component vector; unposted carried entitlement and unknown-history status | Collect original evidence: Read as-built pipe schedules and dispatches; no conversion from invoice value. Mandatory derivation and reconciliation before delivery: Reconcile physical child quantities and upstream posted ownership plus unposted entitlement componentwise under calc_stock; loss retains upstream burden, returns/transfers create no new manufacture or duplicate credit. Normalize only released attributable quantity/vector once. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_excavator | p_support | excavator | Traceable excavator physical/acceptance ledger | machine id; load class; seconds; works; supplier inclusion map | Collect original evidence: Use logged seconds /3600; supplier reference must match machine/service state and include or separately identify fuel/capital. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | h | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_survey | p_support | survey | Traceable survey physical/acceptance ledger | accepted survey job; polygons; field hours; vector reference job scope | Collect original evidence: Record one specified accepted job; split partly delivered jobs and reject assumed equivalence of different survey scopes. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Item(s) | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_legal | p_support | legal | Traceable legal physical/acceptance ledger | case; accepted lawyer hours; shared/failed hours; vector reference | Collect original evidence: Collect activity hours tied to conveyance, including necessary failed work account. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | h | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_broker | p_support | broker | Traceable broker physical/acceptance ledger | mandate; actual hours; sale/failed jobs; supplier scope | Collect original evidence: Include only when purchased by trader; it is an input, not the own-account reference product. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | h | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_rail | p_support | rail | Traceable rail physical/acceptance ledger | person; actual route km; incremental purpose share; trip; occupied vehicle details if needed | Collect original evidence: Use calc_trip; add other actual travel modes as specific cards; commuting scope is disclosed. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | person*km | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_cloud | p_support | cloud | Traceable cloud physical/acceptance ledger | reserved vCPU; interval endpoints; busy/idle seconds; traffic; vector scope | Collect original evidence: Use calc_digital for actual reserved capacity; zero traffic does not erase reserved capacity. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | vCPU*h | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_capital | p_capital | office_shell; laptop | Traceable capital physical/acceptance ledger | original asset id/size X; original usable area m2 or device count; phase id/opening/close; evidenced remaining hours and C_p; immutable r_p; actual disjoint area/device*hours c_p,j by all functions and idle; prior/current posting IDs and fractions; revision evidence; terminal lifetime w_j and retirement owner; original supplier R and construction/manufacture/maintenance/end-of-life coverage | Measure actual original area/device count and elapsed seconds/3600 by disjoint beneficiary/idle slices; verify phase-opening remaining-capacity evidence, close postings before revision and apply calc_capital. Independently reconcile every prior/current/terminal posting; reject overrun or absent denominators. Mandatory derivation and reconciliation before delivery: Apply immutable phase and terminal calc_capital to original asset quantities and raw capacity-time; already-attributed N bypasses sharing. Each new native fraction or carried component E follows exactly one calc_normalize/calc_final path, with original supplier R. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m2; Item(s) | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_land | p_land | occupation; transform_from; transform_to | Traceable land physical/acceptance ledger | polygon; CRS; area; cover periods; control dates; ecological region; vegetation/soil; prior-history uncertainty; time convention; before/after polygons; land-cover classifications; work dates; transformation id; paired transformation id; final cover; area; dates | Collect original evidence: Overlay parcel/cover surveys with dated control and work records; retain gaps and habitat descriptions.; Compare original survey and work completion evidence, pairing from/to areas once.; Reconcile with transform_from and total polygon area; occupation remains a distinct area-time exchange. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m2*a; m2 | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_carbon | p_land | soil_co2 | Traceable carbon physical/acceptance ledger | pool; depth; dry density; area; before/after stocks kgC; removed biomass destination; gas; time; uncertainty; method | Collect original evidence: Require a qualified site-specific carbon method, evidence of actual atmosphere transfer and no overlap with waste treatment/biomass outputs; absent method blocks quantification. Mandatory derivation and reconciliation before delivery: Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
+| cp_waste | p_waste | soil_waste; concrete_waste | Traceable waste physical/acceptance ledger | specific stream/contamination; opening stored/generated/dispatched/closing stored kg; transfer and child IDs; receiving route; pending_open/in/out/close kg; actually treated kg and dated treatment acceptance receipt; downstream expansion owner and R_t/vector coverage; carried burden postings; pending scenario method/evidence/version and actual-replacement record | Read weighbridge/dispatch and route-specific treatment acceptance independently; reconcile stored and pending ledgers under calc_waste. Classify actual/pending/unknown route and preserve one owner. Scenarios require explicit justification and are replaced by linked actuals, not accumulated. Mandatory derivation and reconciliation before delivery: Reconcile dispatch/storage and actual/pending treatment separately under calc_waste. q_dispatch=B_dispatch/Q remains a waste exchange; q_actual=B_actual_treated/Q alone enters owned treatment calc_vector/calc_final. Keep pending separate or explicitly scenario-labelled; no repeated Q division or stock deduction. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | per reference flow | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
 | cp_q | p_close | land_transfer | Traceable q physical/acceptance ledger | lot id; unique transfer id; constituent polygons; exact area; rights fraction/type/term; seller stock status; completion/acceptance; cancellation/reversal; stratum | Match conveyance/physical acceptance to the surveyed lot register: one independently specified lot may contain multiple polygons (one lot of 3 polygons gives Q=1); three independently specified compatible lots in one contract give Q=3. Record unique lot IDs and allocate common contract costs once. Partial rights remain separately stratified with exact fractions. | Item(s) | each event and interval; reconcile at period close | dated full acquisition/holding/works/completion cycle, clipped observed window and separate future obligations | parcel/site/provider plus all shared beneficiaries and idle/failed accounts | Preserve raw → native row unit → disjoint stock/attribution B under named rules → B/Q once; reference output uses calc_q. | Original record identifiers; units/calibration; signed acceptance; scope/occurrence and absence proof; reconciliation and supplier coverage |
 
 ### Calculation Rules

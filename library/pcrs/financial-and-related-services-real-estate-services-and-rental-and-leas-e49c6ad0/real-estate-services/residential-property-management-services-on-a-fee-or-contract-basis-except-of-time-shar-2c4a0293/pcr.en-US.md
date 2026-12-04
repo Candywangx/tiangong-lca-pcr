@@ -98,11 +98,16 @@ The count support identifies a counted package only. It does not verify the unre
 
 ###### Management power (`management_power`)
 
+Mandatory quantity derivation: Metered office/equipment electricity after disjoint attribution; exclude supplier-contained electricity. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Metered office/equipment electricity after disjoint attribution; exclude supplier-contained electricity. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Metered office/equipment electricity after disjoint attribution; exclude supplier-contained electricity. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -113,11 +118,16 @@ Metered office/equipment electricity after disjoint attribution; exclude supplie
 
 ###### Office capacity (`office_capacity`)
 
+Mandatory quantity derivation: Actual occupied/reserved office capacity service with original supplier basis; separate electricity only when excluded from this service vector. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Actual occupied/reserved office capacity service with original supplier basis; separate electricity only when excluded from this service vector. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Management office accommodation service
 - Flow property / unit: Occupied floor-area time / m2 h
-- Amount rule: Actual occupied/reserved office capacity service with original supplier basis; separate electricity only when excluded from this service vector. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -128,11 +138,16 @@ Actual occupied/reserved office capacity service with original supplier basis; s
 
 ###### Laptop capacity (`laptop_capacity`)
 
+Mandatory quantity derivation: Capital item fraction from original manufacture and end-of-life vector, conserving prior allocations; supplier laptop-service alternative replaces this card. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Capital item fraction from original manufacture and end-of-life vector, conserving prior allocations; supplier laptop-service alternative replaces this card. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Laptop computer
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Capital item fraction from original manufacture and end-of-life vector, conserving prior allocations; supplier laptop-service alternative replaces this card. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -143,11 +158,16 @@ Capital item fraction from original manufacture and end-of-life vector, conservi
 
 ###### Cloud compute (`cloud_compute`)
 
+Mandatory quantity derivation: Actual reservation integral, including attributed idle reserved capacity; one compute vector whose hardware/electricity boundary is declared. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Actual reservation integral, including attributed idle reserved capacity; one compute vector whose hardware/electricity boundary is declared. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Reserved virtual CPU computing service
 - Flow property / unit: Reserved computing capacity time / vCPU h
-- Amount rule: Actual reservation integral, including attributed idle reserved capacity; one compute vector whose hardware/electricity boundary is declared. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -158,11 +178,16 @@ Actual reservation integral, including attributed idle reserved capacity; one co
 
 ###### Cloud storage (`cloud_storage`)
 
+Mandatory quantity derivation: Actual bytes over calendar billing interval divided by 10^9; GiB=2^30 bytes. Use actual billing duration and declared supplier capacity basis. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Actual bytes over calendar billing interval divided by 10^9; GiB=2^30 bytes. Use actual billing duration and declared supplier capacity basis. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Cloud data storage service
 - Flow property / unit: Stored capacity time / GB-month
-- Amount rule: Actual bytes over calendar billing interval divided by 10^9; GiB=2^30 bytes. Use actual billing duration and declared supplier capacity basis. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -173,11 +198,16 @@ Actual bytes over calendar billing interval divided by 10^9; GiB=2^30 bytes. Use
 
 ###### Bus travel (`bus_travel`)
 
+Mandatory quantity derivation: Actual attributable staff/necessary participant bus journeys; vehicle km require occupancy conversion once, never applied again to passenger km. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Actual attributable staff/necessary participant bus journeys; vehicle km require occupancy conversion once, never applied again to passenger km. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Bus passenger transport service
 - Flow property / unit: Passenger distance / passenger km
-- Amount rule: Actual attributable staff/necessary participant bus journeys; vehicle km require occupancy conversion once, never applied again to passenger km. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -188,11 +218,16 @@ Actual attributable staff/necessary participant bus journeys; vehicle km require
 
 ###### Office paper (`office_paper`)
 
+Mandatory quantity derivation: For each paper lot reconcile opening + receipts + transfers_in = document_use + irreversible_unused_damage + unused_returns + transfers_out + closing, in kg with disjoint child quantities. Split posted/unposted status before arithmetic. New upstream native quantity U_new = unposted document_use + unposted irreversible_unused_damage; attribute once into pre-normalization B; only normalize_service divides by Q, once. Previously posted used/damaged child mass carries only its conserved original expanded vector H, with explicit origin/owner and removal from its previous stock/ownership account; never expand manufacture again. Unused closing/returns/transfers retain their posting state and remaining vector; no extra return credit. Directly measured use is not reduced again by unused returns and does not replace the separate damage quantity. Waste dispatch and actual treatment have their own quantities and owner; neither substitutes for paper manufacture. Unknown history, negative quantities or unexplained residual block completeness.
+
+Original collection and normalization context: per reference flow
+
+
 Consumed paper mass including failed/reprinted administration; opening lot prior-posting status prevents upstream double counting. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Uncoated woodfree printing paper
 - Flow property / unit: Mass / kg
-- Amount rule: For each paper lot reconcile opening + receipts + transfers_in = document_use + irreversible_unused_damage + unused_returns + transfers_out + closing, in kg with disjoint child quantities. Split posted/unposted status before arithmetic. New upstream native quantity U_new = unposted document_use + unposted irreversible_unused_damage; attribute once into pre-normalization B; only normalize_service divides by Q, once. Previously posted used/damaged child mass carries only its conserved original expanded vector H, with explicit origin/owner and removal from its previous stock/ownership account; never expand manufacture again. Unused closing/returns/transfers retain their posting state and remaining vector; no extra return credit. Directly measured use is not reduced again by unused returns and does not replace the separate damage quantity. Waste dispatch and actual treatment have their own quantities and owner; neither substitutes for paper manufacture. Unknown history, negative quantities or unexplained residual block completeness.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -211,11 +246,16 @@ Consumed paper mass including failed/reprinted administration; opening lot prior
 
 ###### Managed service (`managed_service`)
 
+Mandatory quantity derivation: 1 Item(s) reference output; Q collected by cp_service and service_basis; no supplier expansion of this output.
+
+Original collection and normalization context: per reference flow
+
+
 1 Item(s) reference output; Q collected by cp_service and service_basis; no supplier expansion of this output.
 
 - Selected flow: Residential property management service package
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- Amount rule: 1 Item(s) reference output; Q collected by cp_service and service_basis; no supplier expansion of this output.
+- Amount rule: 1 Item(s)
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -228,11 +268,16 @@ Consumed paper mass including failed/reprinted administration; opening lot prior
 
 ###### Waste paper (`waste_paper`)
 
+Mandatory quantity derivation: Measured attributable dispatched paper waste; generation and temporary stock reconciled separately; treatment only in treatment process. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Measured attributable dispatched paper waste; generation and temporary stock reconciled separately; treatment only in treatment process. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Waste office printing paper
 - Flow property / unit: Mass / kg
-- Amount rule: Measured attributable dispatched paper waste; generation and temporary stock reconciled separately; treatment only in treatment process. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -251,11 +296,16 @@ Measured attributable dispatched paper waste; generation and temporary stock rec
 
 ###### Common power (`common_power`)
 
+Mandatory quantity derivation: Metered actual provider-operated common lighting/pump electricity; separate tenant meters and cleaning-supplier electricity already included in purchased service. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Metered actual provider-operated common lighting/pump electricity; separate tenant meters and cleaning-supplier electricity already included in purchased service. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Metered actual provider-operated common lighting/pump electricity; separate tenant meters and cleaning-supplier electricity already included in purchased service. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -266,11 +316,16 @@ Metered actual provider-operated common lighting/pump electricity; separate tena
 
 ###### Common water (`common_water`)
 
+Mandatory quantity derivation: Actual supplied common-operation water, excluding tenant independent use and water already inside cleaning service. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Actual supplied common-operation water, excluding tenant independent use and water already inside cleaning service. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Mains potable water
 - Flow property / unit: Volume / m3
-- Amount rule: Actual supplied common-operation water, excluding tenant independent use and water already inside cleaning service. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -281,11 +336,16 @@ Actual supplied common-operation water, excluding tenant independent use and wat
 
 ###### Cleaning service (`cleaning_service`)
 
+Mandatory quantity derivation: Completed actual cleaning area times passes; supplier vector must cover specified method and soils; do not assume all common area is cleaned at each visit. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Completed actual cleaning area times passes; supplier vector must cover specified method and soils; do not assume all common area is cleaned at each visit. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Residential common-area floor cleaning service
 - Flow property / unit: Cleaned floor area per pass / m2-pass
-- Amount rule: Completed actual cleaning area times passes; supplier vector must cover specified method and soils; do not assume all common area is cleaned at each visit. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -296,11 +356,16 @@ Completed actual cleaning area times passes; supplier vector must cover specifie
 
 ###### Common hall capacity (`common_hall_capacity`)
 
+Mandatory quantity derivation: Conditional apartment/joint-estate physical scope: attributed original structure capacity fraction, using whole original floor area with its original asset vector, not allocated area as supplier denominator. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Conditional apartment/joint-estate physical scope: attributed original structure capacity fraction, using whole original floor area with its original asset vector, not allocated area as supplier denominator. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Residential common entrance hall structure
 - Flow property / unit: Original floor area / m2
-- Amount rule: Conditional apartment/joint-estate physical scope: attributed original structure capacity fraction, using whole original floor area with its original asset vector, not allocated area as supplier denominator. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -311,11 +376,16 @@ Conditional apartment/joint-estate physical scope: attributed original structure
 
 ###### Site road capacity (`site_road_capacity`)
 
+Mandatory quantity derivation: Conditional site-operation scope: attributable original road fraction with actual construction/repair/end-of-life stages and common beneficiaries, no assumed mobile-home manufacture. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Conditional site-operation scope: attributable original road fraction with actual construction/repair/end-of-life stages and common beneficiaries, no assumed mobile-home manufacture. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Residential mobile-home site access road
 - Flow property / unit: Original paved surface area / m2
-- Amount rule: Conditional site-operation scope: attributable original road fraction with actual construction/repair/end-of-life stages and common beneficiaries, no assumed mobile-home manufacture. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -326,11 +396,16 @@ Conditional site-operation scope: attributable original road fraction with actua
 
 ###### Pump capacity (`pump_capacity`)
 
+Mandatory quantity derivation: Conditional owned/common pump operation: capital fraction and actual maintenance/replacement separately; no default pump mass, life or duty. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Conditional owned/common pump operation: capital fraction and actual maintenance/replacement separately; no default pump mass, life or duty. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Centrifugal water pump
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Conditional owned/common pump operation: capital fraction and actual maintenance/replacement separately; no default pump mass, life or duty. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -351,11 +426,16 @@ Conditional owned/common pump operation: capital fraction and actual maintenance
 
 ###### Common wastewater (`common_wastewater`)
 
+Mandatory quantity derivation: Measured wastewater dispatch to treatment; not equal to all purchased water, and exclude cleaning-supplier wastewater already in purchased service. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Measured wastewater dispatch to treatment; not equal to all purchased water, and exclude cleaning-supplier wastewater already in purchased service. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Residential common-area cleaning wastewater
 - Flow property / unit: Volume / m3
-- Amount rule: Measured wastewater dispatch to treatment; not equal to all purchased water, and exclude cleaning-supplier wastewater already in purchased service. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -374,11 +454,16 @@ Measured wastewater dispatch to treatment; not equal to all purchased water, and
 
 ###### Paper recovery (`paper_recovery`)
 
+Mandatory quantity derivation: Actual confirmed recovered waste paper; match waste_paper IDs and provider scope, dispatch not yet treated remains a gap/scenario. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Actual confirmed recovered waste paper; match waste_paper IDs and provider scope, dispatch not yet treated remains a gap/scenario. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Waste printing-paper material recovery service
 - Flow property / unit: Actually treated waste mass / kg
-- Amount rule: Actual confirmed recovered waste paper; match waste_paper IDs and provider scope, dispatch not yet treated remains a gap/scenario. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -389,11 +474,16 @@ Actual confirmed recovered waste paper; match waste_paper IDs and provider scope
 
 ###### Wastewater treatment (`wastewater_treatment`)
 
+Mandatory quantity derivation: Actual confirmed wastewater treatment matched to common_wastewater; choose purchased treatment vector or own treatment disaggregation once. Use native B from native_posting and B/Q once via normalize_service.
+
+Original collection and normalization context: per reference flow
+
+
 Actual confirmed wastewater treatment matched to common_wastewater; choose purchased treatment vector or own treatment disaggregation once. Use native B from native_posting and B/Q once via normalize_service.
 
 - Selected flow: Residential common-area cleaning wastewater treatment service
 - Flow property / unit: Actually treated wastewater volume / m3
-- Amount rule: Actual confirmed wastewater treatment matched to common_wastewater; choose purchased treatment vector or own treatment disaggregation once. Use native B from native_posting and B/Q once via normalize_service.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -424,14 +514,16 @@ Actual confirmed wastewater treatment matched to common_wastewater; choose purch
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Collection-output contract: Amount rule states the final exchange quantity at the declared reference flow. The mandatory quantity derivation on each flow card and each protocol collection method remain normative, including every condition, calculation-rule link, raw quantity, stock balance and Q normalization. Aggregation rule identifies the delivered result basis, not the raw observation basis. Measurement-basis checks do not verify the arithmetic, empirical inputs, applicability or scientific approval of these derivations.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_service | management | Reference output | Contract mandate and delivery ledger | object_ID/type/count/dimensions; stratum; mode; contract/delivery start/end/timezone; finite positive D_ref; deliverables/obligation specification; coverage-availability intervals; vacancy/no-incident flags; separate staff activity times; suspension/nonfulfilment/interruption/cancellation/reversal IDs and effective endpoints; completed workflow IDs | Reconcile signed scope, maintained contractual availability and actual delivery/acceptance; retain vacancy/no-incident coverage when supplied; distinguish staff attendance and occupancy from coverage; validate exclusions; record rent defaults separately from service completion | s; Item(s) | Each change and close | Complete observation window and opening/closing mandates | Each homogeneous object/mandate cohort | Clip coverage to window; union overlapping same-object/same-obligation coverage spans and subtract validated unfulfilled/suspended intervals; continuous Q=sum resulting covered object-seconds/D_ref; no repeated count of simultaneous package obligations; discrete Q=count unique completed specified workflows; separate modes and different objects; keep failed/suspended work resources in B | Signed contracts, availability/duty cover logs, service/incident and vacancy records, inspection/collection attempt records, complaints, suspension/nonfulfilment and cancellation audit |
-| cp_management | management | Provider input and paper waste | Meter, procurement, asset, digital, journey and waste records | row_ID; raw quantity/unit; meter endpoints; supplier R/vector boundary; asset original dimensions; F_p/C_p and prior postings; beneficiary/idle drivers; reservation timestamps/vCPU; bytes/billing endpoints; distance/occupancy; paper opening/in/closing/dispatch; prior-posting flags paper lot/child IDs; opening; receipts; transfers_in/out; document_use; irreversible_unused_damage; unused_returns; closing; posted/unposted flag; original vector/owner; H; explicit residual residual account ID/native unit or vector; complete beneficiary pool IDs; reserved-capacity/causal w; transfer posting IDs; unallocated remainder | Trace invoices and meter logs to actual resource; separate direct/shared and supplier-contained quantities; inspect original capacity, waste tickets and digital reservations | kWh; MJ; m2 h; Item(s); vCPU h; GB-month; passenger km; kg | Each event plus period reconciliation | Complete window including failed work and idle resources | Provider sites and attributed journeys/resources | Preserve raw to native conversion to disjoint attribution to B; no Q in upstream stages; reconcile waste stock with measured dispatch without adjusting dispatch twice For each paper lot reconcile opening + receipts + transfers_in = document_use + irreversible_unused_damage + unused_returns + transfers_out + closing, in kg with disjoint child quantities. Split posted/unposted status before arithmetic. New upstream native quantity U_new = unposted document_use + unposted irreversible_unused_damage; attribute once into pre-normalization B; only normalize_service divides by Q, once. Previously posted used/damaged child mass carries only its conserved original expanded vector H, with explicit origin/owner and removal from its previous stock/ownership account; never expand manufacture again. Unused closing/returns/transfers retain their posting state and remaining vector; no extra return credit. Directly measured use is not reduced again by unused returns and does not replace the separate damage quantity. Waste dispatch and actual treatment have their own quantities and owner; neither substitutes for paper manufacture. Unknown history, negative quantities or unexplained residual block completeness. | Meter calibration, supplier declarations, asset register, reservation exports, journey records, stock and waste tickets |
-| cp_physical | physical | Common operation and wastewater | Responsibility matrix, meter, service completion and component register | row_ID; occurrence/absence; operator/commissioner; supplier boundary/R; raw units; cleaning area/passes; original hall/road size; pump IDs; F_p/C_p; drivers; opening/closing waste; dispatch/treatment IDs | Inspect actual managed components; collect meters, verified work completion and original asset records; distinguish coordinator from physical provider | kWh; MJ; m3; m2-pass; m2; Item(s) | Each work/change and period close | Full observed physical mandate, with prior history and future scenario tags | Actual building/site components, all beneficiaries and idle scope | Native conversion and attribution produce B once; original asset reference remains original size; measured wastewater dispatch primary, stock reconciles independently | Scope matrix, component inspection, meter evidence, as-built quantities, supplier lifecycle-stage coverage and dispatch tickets |
-| cp_treatment | treatment | Actual downstream services | Treatment acceptance ledger | source waste row/dispatch ID; opening pending quantity; actual treated quantity/date; treatment method; supplier R/vector; closing pending quantity; scenario replacement ID | Reconcile dispatches and actual treatment receipts by waste stream; purchased vector or own-disaggregated route; investigate unmatched records | kg; m3 | Each treatment and close | Actual treatment dates tagged to originating cohort | Named treatment facilities with transport boundary | Pending_open+dispatch-treated=Pending_close after documented losses/transfers; no automatic dispatch=treated; no second treatment expansion in generating process | Acceptance receipts, treated quantity records, pending balances and supplier inventories |
+| cp_management | management | Provider input and paper waste | Meter, procurement, asset, digital, journey and waste records | row_ID; raw quantity/unit; meter endpoints; supplier R/vector boundary; asset original dimensions; F_p/C_p and prior postings; beneficiary/idle drivers; reservation timestamps/vCPU; bytes/billing endpoints; distance/occupancy; paper opening/in/closing/dispatch; prior-posting flags paper lot/child IDs; opening; receipts; transfers_in/out; document_use; irreversible_unused_damage; unused_returns; closing; posted/unposted flag; original vector/owner; H; explicit residual residual account ID/native unit or vector; complete beneficiary pool IDs; reserved-capacity/causal w; transfer posting IDs; unallocated remainder | Trace invoices and meter logs to actual resource; separate direct/shared and supplier-contained quantities; inspect original capacity, waste tickets and digital reservations Mandatory derivation and reconciliation before delivery: Preserve raw to native conversion to disjoint attribution to B; no Q in upstream stages; reconcile waste stock with measured dispatch without adjusting dispatch twice For each paper lot reconcile opening + receipts + transfers_in = document_use + irreversible_unused_damage + unused_returns + transfers_out + closing, in kg with disjoint child quantities. Split posted/unposted status before arithmetic. New upstream native quantity U_new = unposted document_use + unposted irreversible_unused_damage; attribute once into pre-normalization B; only normalize_service divides by Q, once. Previously posted used/damaged child mass carries only its conserved original expanded vector H, with explicit origin/owner and removal from its previous stock/ownership account; never expand manufacture again. Unused closing/returns/transfers retain their posting state and remaining vector; no extra return credit. Directly measured use is not reduced again by unused returns and does not replace the separate damage quantity. Waste dispatch and actual treatment have their own quantities and owner; neither substitutes for paper manufacture. Unknown history, negative quantities or unexplained residual block completeness. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kWh; MJ; m2 h; Item(s); vCPU h; GB-month; passenger km; kg | Each event plus period reconciliation | Complete window including failed work and idle resources | Provider sites and attributed journeys/resources | per reference flow | Meter calibration, supplier declarations, asset register, reservation exports, journey records, stock and waste tickets |
+| cp_physical | physical | Common operation and wastewater | Responsibility matrix, meter, service completion and component register | row_ID; occurrence/absence; operator/commissioner; supplier boundary/R; raw units; cleaning area/passes; original hall/road size; pump IDs; F_p/C_p; drivers; opening/closing waste; dispatch/treatment IDs | Inspect actual managed components; collect meters, verified work completion and original asset records; distinguish coordinator from physical provider Mandatory derivation and reconciliation before delivery: Native conversion and attribution produce B once; original asset reference remains original size; measured wastewater dispatch primary, stock reconciles independently Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kWh; MJ; m3; m2-pass; m2; Item(s) | Each work/change and period close | Full observed physical mandate, with prior history and future scenario tags | Actual building/site components, all beneficiaries and idle scope | per reference flow | Scope matrix, component inspection, meter evidence, as-built quantities, supplier lifecycle-stage coverage and dispatch tickets |
+| cp_treatment | treatment | Actual downstream services | Treatment acceptance ledger | source waste row/dispatch ID; opening pending quantity; actual treated quantity/date; treatment method; supplier R/vector; closing pending quantity; scenario replacement ID | Reconcile dispatches and actual treatment receipts by waste stream; purchased vector or own-disaggregated route; investigate unmatched records Mandatory derivation and reconciliation before delivery: Pending_open+dispatch-treated=Pending_close after documented losses/transfers; no automatic dispatch=treated; no second treatment expansion in generating process Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg; m3 | Each treatment and close | Actual treatment dates tagged to originating cohort | Named treatment facilities with transport boundary | per reference flow | Acceptance receipts, treated quantity records, pending balances and supplier inventories |
 
 ### Calculation Rules
 

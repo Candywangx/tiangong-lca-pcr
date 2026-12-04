@@ -107,6 +107,11 @@ Declare every required qualifier in the dataset metadata or reference-output des
 
 ###### Alternating current (`office_electricity`)
 
+Mandatory quantity derivation: Metered office consumption converted kWh*3.6, less supplier-contained use; attributable native B then B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -114,13 +119,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Net calorific value / MJ
 
-- Amount rule: Metered office consumption converted kWh*3.6, less supplier-contained use; attributable native B then B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -133,6 +138,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### District heating heat (`district_heat`)
 
+Mandatory quantity derivation: Measured delivered heat; separate actual heating technology and heat not supplied. Native B after unique attribution; B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -140,13 +150,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Energy / MJ
 
-- Amount rule: Measured delivered heat; separate actual heating technology and heat not supplied. Native B after unique attribution; B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -159,6 +169,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Office building (`office_building`)
 
+Mandatory quantity derivation: Original whole office building equivalent B from phase-specific area-hour drivers; supplier vector includes manufacture/construction and declared maintenance/end-of-life only, excluding separately metered operation. Native B after unique attribution; B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -166,13 +181,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Number of items / Item(s)
 
-- Amount rule: Original whole office building equivalent B from phase-specific area-hour drivers; supplier vector includes manufacture/construction and declared maintenance/end-of-life only, excluding separately metered operation. Native B after unique attribution; B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -185,6 +200,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Laptop computer (`laptop`)
 
+Mandatory quantity derivation: Original laptop equivalents B from evidenced asset-hour capacity phases, including manufacture and explicitly declared maintenance/end-of-life. Native B after unique attribution; B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -192,13 +212,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Number of items / Item(s)
 
-- Amount rule: Original laptop equivalents B from evidenced asset-hour capacity phases, including manufacture and explicitly declared maintenance/end-of-life. Native B after unique attribution; B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -211,6 +231,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Laser distance meter (`laser_meter`)
 
+Mandatory quantity derivation: Original instrument equivalents B from actual instrument-hour phases, including production and maintenance/end-of-life coverage. Native B after unique attribution; B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -218,13 +243,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Number of items / Item(s)
 
-- Amount rule: Original instrument equivalents B from actual instrument-hour phases, including production and maintenance/end-of-life coverage. Native B after unique attribution; B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -237,6 +262,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Uncoated office printing paper (`paper`)
 
+Mandatory quantity derivation: Consumed paper plus irreversible attributable unused loss from unposted stock; exclude unused returned stock and avoid crediting it twice. Native B after unique attribution; B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -244,13 +274,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Consumed paper plus irreversible attributable unused loss from unposted stock; exclude unused returned stock and avoid crediting it twice. Native B after unique attribution; B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -263,6 +293,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Black laser printer toner cartridge (`toner`)
 
+Mandatory quantity derivation: Actual consumed complete black toner cartridges plus irreversible unposted cartridge loss; the supplier article includes toner and casing, never expand those components again. Native B then B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -270,13 +305,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Number of items / Item(s)
 
-- Amount rule: Actual consumed complete black toner cartridges plus irreversible unposted cartridge loss; the supplier article includes toner and casing, never expand those components again. Native B then B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -289,6 +324,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Tap water (`tap_water`)
 
+Mandatory quantity derivation: Measured supply, density conversion only with measured/justified temperature and density. Native B after unique attribution; B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -296,13 +336,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Measured supply, density conversion only with measured/justified temperature and density. Native B after unique attribution; B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -315,6 +355,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Activated-sludge treatment service for municipal wastewater (`sewer_treatment`)
 
+Mandatory quantity derivation: Actually treated municipal-wastewater influent T in m3 only for a documented compatible activated-sludge plant route and influent loading; separate from water intake and wastewater dispatch. Supplier boundary covers pumping, aeration/settlement, actual effluent releases, screenings/grit and sludge treatment through documented final fates. Identify whether transport/sludge processing is supplier-contained; missing residue fate or treatment stages remain explicit gaps. Other technologies require distinct specific cards or an unresolved route gap, without excluding appraisal variants. T/Q expands once under one owner; no assumed recovered-energy/material credit.
+
+Original collection and normalization context: per declared reference flow
+
+
 For this card, T means the evidenced actually processed input quantity; facility receipt alone remains pending under c_waste.
 
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
@@ -324,13 +369,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Volume / m3
 
-- Amount rule: Actually treated municipal-wastewater influent T in m3 only for a documented compatible activated-sludge plant route and influent loading; separate from water intake and wastewater dispatch. Supplier boundary covers pumping, aeration/settlement, actual effluent releases, screenings/grit and sludge treatment through documented final fates. Identify whether transport/sludge processing is supplier-contained; missing residue fate or treatment stages remain explicit gaps. Other technologies require distinct specific cards or an unresolved route gap, without excluding appraisal variants. T/Q expands once under one owner; no assumed recovered-energy/material credit.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -343,6 +388,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Virtual machine compute service (`cloud_compute`)
 
+Mandatory quantity derivation: Actual vCPU-seconds/3600, including evidenced reserved idle capacity; do not infer reservation from a discount. Native B after unique attribution; B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -350,13 +400,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Virtual processor time / vCPU*h
 
-- Amount rule: Actual vCPU-seconds/3600, including evidenced reserved idle capacity; do not infer reservation from a discount. Native B after unique attribution; B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -369,6 +419,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Internet data transfer service (`network_transfer`)
 
+Mandatory quantity derivation: Actual transferred bytes/10^9 with distinct direction/provider boundary; no repeated own router electricity included by supplier. Native B after unique attribution; B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -376,13 +431,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Information size / GB
 
-- Amount rule: Actual transferred bytes/10^9 with distinct direction/provider boundary; no repeated own router electricity included by supplier. Native B after unique attribution; B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -395,6 +450,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Cadastral property record retrieval service (`land_record`)
 
+Mandatory quantity derivation: Actual individual record-retrieval requests; supplier data service is not property ownership or title transfer. Native B after unique attribution; B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -402,13 +462,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Number of items / Item(s)
 
-- Amount rule: Actual individual record-retrieval requests; supplier data service is not property ownership or title transfer. Native B after unique attribution; B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -421,6 +481,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Hydropulping and deinking recycling service for waste office paper (`paper_treatment`)
 
+Mandatory quantity derivation: Actually treated kg T of compatible waste office printing paper at documented hydropulping/deinking recycling, matched to dispatch and supplier article. Supplier boundary includes sorting/pulping/deinking, recovered pulp, air/water releases and actual screening rejects/deinking sludge through evidenced downstream fates. State supplier containment for each stage; unmatched residues remain explicit gaps and cannot imply recycling closure. Other paper treatment technologies need distinct specific cards or gaps. T/Q then one own-treatment expansion only if not already supplier-contained; pending scenario replaced by actual; no default recovery credit.
+
+Original collection and normalization context: per declared reference flow
+
+
 For this card, T means the evidenced actually processed input quantity; facility receipt alone remains pending under c_waste.
 
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
@@ -430,13 +495,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Actually treated kg T of compatible waste office printing paper at documented hydropulping/deinking recycling, matched to dispatch and supplier article. Supplier boundary includes sorting/pulping/deinking, recovered pulp, air/water releases and actual screening rejects/deinking sludge through evidenced downstream fates. State supplier containment for each stage; unmatched residues remain explicit gaps and cannot imply recycling closure. Other paper treatment technologies need distinct specific cards or gaps. T/Q then one own-treatment expansion only if not already supplier-contained; pending scenario replaced by actual; no default recovery credit.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -449,6 +514,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Controlled incineration service for waste black toner cartridges (`toner_treatment`)
 
+Mandatory quantity derivation: Actually treated kg T of identified spent black toner cartridges including compatible casing/residual toner at a documented controlled-incineration facility route; do not use this card for remanufacturing or recycling. Supplier boundary includes actual combustion/air controls, emitted elementary flows, bottom ash and fly-ash/scrubber residues through documented downstream treatment/final fates. Unknown residue treatment is an explicit gap, not complete disposal. Other technologies need distinct specific cards or route gaps without narrowing appraisal scope. One owner expands T/Q only if not supplier-contained; pending scenario replacement and no assumed energy/material credit.
+
+Original collection and normalization context: per declared reference flow
+
+
 For this card, T means the evidenced actually processed input quantity; facility receipt alone remains pending under c_waste.
 
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
@@ -458,13 +528,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Actually treated kg T of identified spent black toner cartridges including compatible casing/residual toner at a documented controlled-incineration facility route; do not use this card for remanufacturing or recycling. Supplier boundary includes actual combustion/air controls, emitted elementary flows, bottom ash and fly-ash/scrubber residues through documented downstream treatment/final fates. Unknown residue treatment is an explicit gap, not complete disposal. Other technologies need distinct specific cards or route gaps without narrowing appraisal scope. One owner expands T/Q only if not supplier-contained; pending scenario replacement and no assumed energy/material credit.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -492,6 +562,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Waste office printing paper (`paper_waste`)
 
+Mandatory quantity derivation: Measured actual dispatch mass B distinct from generated/stored/actually-treated quantity; B/Q for waste ledger only, never automatic supplier expansion.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -499,13 +574,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Measured actual dispatch mass B distinct from generated/stored/actually-treated quantity; B/Q for waste ledger only, never automatic supplier expansion.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -518,6 +593,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Waste black toner cartridge (`toner_waste`)
 
+Mandatory quantity derivation: Measured actual dispatch mass B distinct from generated/stored/actually-treated quantity; B/Q for waste ledger only, never automatic supplier expansion.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -525,13 +605,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Measured actual dispatch mass B distinct from generated/stored/actually-treated quantity; B/Q for waste ledger only, never automatic supplier expansion.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -556,6 +636,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Rail passenger transport service (`rail_travel`)
 
+Mandatory quantity derivation: Actual passenger distance of attributable inspector/client travel. Native B, one trip share then B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -563,13 +648,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Passenger distance / passenger*km
 
-- Amount rule: Actual passenger distance of attributable inspector/client travel. Native B, one trip share then B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -582,6 +667,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Passenger transport service by taxi (`taxi_travel`)
 
+Mandatory quantity derivation: Actual supplied passenger distance, including provider-contained deadhead and vehicle life once. Native B, one trip share then B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -589,13 +679,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Passenger distance / passenger*km
 
-- Amount rule: Actual supplied passenger distance, including provider-contained deadhead and vehicle life once. Native B, one trip share then B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -608,6 +698,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Passenger car (`car_asset`)
 
+Mandatory quantity derivation: Original car equivalent B_asset=sum(r_k*d_target,k/C_k) from valid disjoint vehicle-km capacity phases; owned use only, excluding taxi/rail supply. d_target already includes the one actual trip/purpose attribution. B_asset bypasses another trip share; divide by Q once, then expand its original-asset supplier vector once.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -615,13 +710,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Number of items / Item(s)
 
-- Amount rule: Original car equivalent B_asset=sum(r_k*d_target,k/C_k) from valid disjoint vehicle-km capacity phases; owned use only, excluding taxi/rail supply. d_target already includes the one actual trip/purpose attribution. B_asset bypasses another trip share; divide by Q once, then expand its original-asset supplier vector once.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -634,6 +729,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Motor gasoline (`petrol`)
 
+Mandatory quantity derivation: Stock-reconciled consumed petrol; upstream provision also includes attributable irreversible supply loss, separate from fuel burned. Native B, one trip share then B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -641,13 +741,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Stock-reconciled consumed petrol; upstream provision also includes attributable irreversible supply loss, separate from fuel burned. Native B, one trip share then B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -660,6 +760,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Automotive diesel (`diesel`)
 
+Mandatory quantity derivation: Stock-reconciled consumed diesel; upstream provision also includes attributable irreversible supply loss, separate from fuel burned. Native B, one trip share then B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -667,13 +772,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Stock-reconciled consumed diesel; upstream provision also includes attributable irreversible supply loss, separate from fuel burned. Native B, one trip share then B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -686,6 +791,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Alternating current (`site_electricity`)
 
+Mandatory quantity derivation: Measured incremental inspection lighting/access and owned-car charging kWh*3.6, with loss and charger boundary disclosed; exclude supplier-contained electricity. Native B then B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -693,13 +803,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Net calorific value / MJ
 
-- Amount rule: Measured incremental inspection lighting/access and owned-car charging kWh*3.6, with loss and charger boundary disclosed; exclude supplier-contained electricity. Native B then B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -712,6 +822,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### 1,1,1,2-Tetrafluoroethane (`r134a_supply`)
 
+Mandatory quantity derivation: Actual external R134a supply consumed from unposted lots plus attributable irreversible supply losses; internal recovered transfer and already-posted gas are not new manufacture. Native B then B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -719,13 +834,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Actual external R134a supply consumed from unposted lots plus attributable irreversible supply losses; internal recovered transfer and already-posted gas are not new manufacture. Native B then B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -738,6 +853,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Rotary-kiln thermal destruction service for waste R134a (`r134a_treatment`)
 
+Mandatory quantity derivation: Actually treated kg T of identified waste R134a at a hazardous-waste rotary-kiln thermal destruction service, only when that exact route and compatible gas/cylinder acceptance are documented. Include supplier-contained transport, destruction air releases, scrubber effluent and solid-residue treatment through evidenced final fates; unmatched residues remain explicit gaps. Exclude reusable recovered-gas transfers and supplier-contained duplication; no assumed recovery credit. T/Q then one supplier expansion; pending scenarios are replaced by actual treatment.
+
+Original collection and normalization context: per declared reference flow
+
+
 For this card, T means the evidenced actually processed input quantity; facility receipt alone remains pending under c_waste.
 
 Conditional on documented R134a occurrence and the specific downstream route; actual provider waste/configuration and physical containment must match. Unknowns remain gaps.
@@ -746,13 +866,13 @@ Conditional on documented R134a occurrence and the specific downstream route; ac
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Actually treated kg T of identified waste R134a at a hazardous-waste rotary-kiln thermal destruction service, only when that exact route and compatible gas/cylinder acceptance are documented. Include supplier-contained transport, destruction air releases, scrubber effluent and solid-residue treatment through evidenced final fates; unmatched residues remain explicit gaps. Exclude reusable recovered-gas transfers and supplier-contained duplication; no assumed recovery credit. T/Q then one supplier expansion; pending scenarios are replaced by actual treatment.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -780,19 +900,24 @@ Conditional on documented R134a occurrence and the specific downstream route; ac
 
 ###### Waste 1,1,1,2-tetrafluoroethane (`r134a_waste`)
 
+Mandatory quantity derivation: Measured non-emitted waste R134a dispatch W, with cylinder/recovered origin and child posted-state retained; not a mass-balance residual or air emission. W/Q is only the waste ledger; treatment uses distinct evidenced actually treated T. Supplier-contained disposal is recorded for closure without another expansion.
+
+Original collection and normalization context: per declared reference flow
+
+
 Conditional on documented R134a occurrence and the specific downstream route; actual provider waste/configuration and physical containment must match. Unknowns remain gaps.
 
 - Selected flow: Waste 1,1,1,2-tetrafluoroethane
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Measured non-emitted waste R134a dispatch W, with cylinder/recovered origin and child posted-state retained; not a mass-balance residual or air emission. W/Q is only the waste ledger; treatment uses distinct evidenced actually treated T. Supplier-contained disposal is recorded for closure without another expansion.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -808,6 +933,11 @@ Conditional on documented R134a occurrence and the specific downstream route; ac
 
 ###### Carbon dioxide, fossil, to air (`carbon_dioxide`)
 
+Mandatory quantity derivation: Fossil-origin measured net CO2 exhaust or fossil carbon actually oxidized to CO2 times44/12; biogenic carbon/CO2 is a separate conditional row, never silently fossil; reconcile CH4/CO/other carbon, residuals and capture; no second subtraction from net exhaust. Direct elementary B/Q, no supplier expansion.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -815,13 +945,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Fossil-origin measured net CO2 exhaust or fossil carbon actually oxidized to CO2 times44/12; biogenic carbon/CO2 is a separate conditional row, never silently fossil; reconcile CH4/CO/other carbon, residuals and capture; no second subtraction from net exhaust. Direct elementary B/Q, no supplier expansion.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -834,6 +964,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Methane, fossil, to air (`methane`)
 
+Mandatory quantity derivation: Actual measured or justified fossil-origin fuel/technology-specific CH4; biogenic methane needs a separate conditional row; no unsupported universal emission factor. Direct elementary B/Q, no supplier expansion.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -841,13 +976,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Actual measured or justified fossil-origin fuel/technology-specific CH4; biogenic methane needs a separate conditional row; no unsupported universal emission factor. Direct elementary B/Q, no supplier expansion.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -860,6 +995,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Dinitrogen monoxide, to air (`nitrous_oxide`)
 
+Mandatory quantity derivation: Actual measured or justified fuel/technology-specific N2O; no unsupported universal factor. Direct elementary B/Q, no supplier expansion.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -867,13 +1007,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Actual measured or justified fuel/technology-specific N2O; no unsupported universal factor. Direct elementary B/Q, no supplier expansion.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -886,6 +1026,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### 1,1,1,2-Tetrafluoroethane, to air (`r134a_air`)
 
+Mandatory quantity derivation: Sum actual evidenced R134a air losses from disjoint unused-cylinder stock, installed-car equipment and recovered-gas-stock boundaries once. Paired charged-equipment/recovery/reuse transfers are not air losses; non-emitted disposal is r134a_waste, actual destruction is r134a_treatment, and unexplained residuals remain unresolved. No assumed leak or emission by mass residual alone. Direct elementary E/Q with no supplier expansion, independently of upstream posted-state.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -893,13 +1038,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Mass / kg
 
-- Amount rule: Sum actual evidenced R134a air losses from disjoint unused-cylinder stock, installed-car equipment and recovered-gas-stock boundaries once. Paired charged-equipment/recovery/reuse transfers are not air losses; non-emitted disposal is r134a_waste, actual destruction is r134a_treatment, and unexplained residuals remain unresolved. No assumed leak or emission by mass residual alone. Direct elementary E/Q with no supplier expansion, independently of upstream posted-state.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -921,6 +1066,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Subcontracted real estate appraisal assignment (`sub_appraisal`)
 
+Mandatory quantity derivation: Actual distinct subcontract deliverable B, qualified compatible scope, no double-counted internal resource or final reference assignment. B/Q.
+
+Original collection and normalization context: per declared reference flow
+
+
 Include on documented occurrence; an absent exchange needs evidence, an unknown quantity remains unresolved.
 
 
@@ -928,13 +1078,13 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 - Flow property / unit: Number of items / Item(s)
 
-- Amount rule: Actual distinct subcontract deliverable B, qualified compatible scope, no double-counted internal resource or final reference assignment. B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 
 - Value mode: Calculated from collection (`calculated_value`)
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -959,6 +1109,11 @@ Include on documented occurrence; an absent exchange needs evidence, an unknown 
 
 ###### Completed fee or contract real estate appraisal assignment (`rf_appraisal`)
 
+Mandatory quantity derivation: 1 Item(s)
+
+Original collection and normalization context: per declared reference flow
+
+
 The normalized reference output is mandatory; Q is defined by c_output and the full basket and quality qualifiers remain attached.
 
 
@@ -972,7 +1127,7 @@ The normalized reference output is mandatory; Q is defined by c_output and the f
 
 - Specificity: Site-specific (`site_specific`)
 
-- Normalization basis: per declared reference flow
+- Normalization basis: per reference flow
 
 - Basis kind: reference_flow
 
@@ -1001,15 +1156,17 @@ The normalized reference output is mandatory; Q is defined by c_output and the f
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Collection-output contract: Amount rule states the final exchange quantity at the declared reference flow. The mandatory quantity derivation on each flow card and each protocol collection method remain normative, including every condition, calculation-rule link, raw quantity, stock balance and Q normalization. Aggregation rule identifies the delivered result basis, not the raw observation basis. Measurement-basis checks do not verify the arithmetic, empirical inputs, applicability or scientific approval of these derivations.
+
 
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_delivery | delivery | completed reference output and distinct subcontract inputs | assignment/report/version and subcontract register | assignment ID, scope basket, class, property count, purpose, intended users, valuation basis/date, route, limitations, start/end, acceptance, withdrawal, subcontract quantity and reference, correction/archive obligation | Match engagement to accepted final report and unique version chain; independently verify property/quality strata and supplier component scope. | Item(s); UTC seconds; h | each assignment/version and cohort closure | complete assignment lifetime including declared postdelivery obligations | all included providers and offices and subcontractors | Apply c_output; retain unfinished work separately, correction/withdrawal resource and failed-support allocation; subcontract B uses c_native then B/Q. | engagement, report, signed acceptance, version audit, subcontract coverage and scenario basis |
-| cp_office | office | office resources, capital and digital supply | meter/stock/asset-phase and supplier-service ledger | resource identity/readings/units/timestamps, original asset size, finite opening r in[0,1], frozen C, full drivers/prior postings, lots/posting state, vCPU-seconds/bytes, supplier R/coverage, wastewater T and compatible activated-sludge route/loading, effluent/sludge/grit fate | Read meters, stock and original-asset records and validate phase/driver bounds; match direct/shared quantities to assignments, supplier coverage and actual digital counters. Verify accepted wastewater loading/volume, activated-sludge technology, effluent and residue-chain receipts; retain unknown downstream fates as gaps. | MJ; kg; m3; Item(s); m2*h; h; vCPU*h; GB | meter interval, stock event, asset phase and actual billing interval | actual resource intervals intersecting all assignment phases, with cohort WIP roll-forward | all study offices, asset locations, cloud/network providers | c_native, c_stock, c_asset and c_digital produce native B; only then B/Q. Wastewater uses actual compatible activated-sludge accepted T and c_waste residue/supplier closure, with unverified stages retained as gaps. Clip each resource interval to [window start,window end); retain outside-window resource in its actual cohort ledger rather than truncating completed service life. | calibration, bills, inventory/phase balances, complete beneficiary denominators, supplier metadata, inherited-vector audit, compatible wastewater acceptance/technology and effluent/sludge/grit final-fate receipts or explicit gaps |
-| cp_site | site | incremental site work and travel | inspection/trip/fuel/vehicle and refrigerant ledger | inspection ID, necessity/participant, trip legs/mode, vehicle/passenger-km, occupancy/purpose driver, deadhead, asset identity and original size, finite phase r/C and prior postings, fuel lots/burned kg, kWh, CH4/CO/N2O/CO2 carbon/capture, separate unused/installed/recovered R134a stocks, paired child transfer IDs/kg/posting states, evidenced air loss, non-emitted dispatch W, evidenced actually treated T, technology/receipt, residue final fates, pending and unexplained residual | Reconcile inspection/trip/fuel records and each separate gas ledger with paired transfer receipts and observed losses/disposal. Read evidence of completed physical treatment, technology/containment and downstream residue evidence; unexplained residuals require investigation rather than emission inference. Collect necessary incremental client travel and validated technology-specific direct emissions. | vehicle*km; passenger*km; kg; MJ; Item(s); h | each visit, trip, fuel/charge event and equipment transfer | all actual travel including cancelled visits and shared/deadhead legs | every included property visit and necessary participant | Use c_stock separate U/E/H/W/T ledgers and c_waste route/actual-treatment closure. Apply trip attribution once when forming raw/native B or d_target; phase-attributed c_asset B bypasses a second share. Positive residual capital requires finite C>0 and0<=r<=1, complete bounded drivers; r=0 bypasses division. Native P/T B/Q then one supplier expansion; direct E/Q and inherited H/Q never expand; W/Q remains a separate dispatch ledger. Net CO2 measurement or reconciled carbon oxidation, never both. | trip tickets/logs/occupancy, stock and child posting-state balances, paired gas-transfer receipts, evidenced air losses, non-emitted dispatch and evidence of completed treatment, exact technology, downstream residue-fate chain and uncertainty |
-| cp_office_waste | office | paper/cartridge dispatch and own treatment | waste dispatch-storage and treatment-acceptance ledger | stream/configuration ID, opening/generation/closing storage, actual W weight/date, received and actually treated T weights/dates separately, exact hydropulping/deinking or controlled-incineration technology, operator and compatible waste acceptance, supplier stage containment, recovered output, air/water releases, reject/sludge/ash/scrubber residue masses and final fates, pending scenario replacement key | Match actual dispatch to accepted treatment by waste/configuration; verify the specific technology and supplier stage coverage, then trace downstream residues to receiving treatment/final-fate evidence. Keep unverified technologies or missing residue fates as explicit gaps; do not turn a dispatch receipt into treatment evidence. | kg | each dispatch/acceptance and stock reconciliation | actual events through cohort closure; pending futures tagged | all included offices and receiving treatment facilities | c_waste keeps W and evidenced actually treated T separate. The exact compatible technology card expands T/Q once only outside supplier-contained components, including documented downstream residues. Do not expand residues again if supplier-contained; missing stages/technology remain explicit gaps or separately tagged scenarios replaced by actuals. No assumed recovery credit. | scale evidence, dispatch and actual acceptance certificates, technology/configuration match, supplier stage boundary, downstream residue/fate receipts, completeness gaps and scenario-replacement record |
+| cp_delivery | delivery | completed reference output and distinct subcontract inputs | assignment/report/version and subcontract register | assignment ID, scope basket, class, property count, purpose, intended users, valuation basis/date, route, limitations, start/end, acceptance, withdrawal, subcontract quantity and reference, correction/archive obligation | Match engagement to accepted final report and unique version chain; independently verify property/quality strata and supplier component scope. Mandatory derivation and reconciliation before delivery: Apply c_output; retain unfinished work separately, correction/withdrawal resource and failed-support allocation; subcontract B uses c_native then B/Q. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Item(s); UTC seconds; h | each assignment/version and cohort closure | complete assignment lifetime including declared postdelivery obligations | all included providers and offices and subcontractors | per reference flow | engagement, report, signed acceptance, version audit, subcontract coverage and scenario basis |
+| cp_office | office | office resources, capital and digital supply | meter/stock/asset-phase and supplier-service ledger | resource identity/readings/units/timestamps, original asset size, finite opening r in[0,1], frozen C, full drivers/prior postings, lots/posting state, vCPU-seconds/bytes, supplier R/coverage, wastewater T and compatible activated-sludge route/loading, effluent/sludge/grit fate | Read meters, stock and original-asset records and validate phase/driver bounds; match direct/shared quantities to assignments, supplier coverage and actual digital counters. Verify accepted wastewater loading/volume, activated-sludge technology, effluent and residue-chain receipts; retain unknown downstream fates as gaps. Mandatory derivation and reconciliation before delivery: c_native, c_stock, c_asset and c_digital produce native B; only then B/Q. Wastewater uses actual compatible activated-sludge accepted T and c_waste residue/supplier closure, with unverified stages retained as gaps. Clip each resource interval to [window start,window end); retain outside-window resource in its actual cohort ledger rather than truncating completed service life. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | MJ; kg; m3; Item(s); m2*h; h; vCPU*h; GB | meter interval, stock event, asset phase and actual billing interval | actual resource intervals intersecting all assignment phases, with cohort WIP roll-forward | all study offices, asset locations, cloud/network providers | per reference flow | calibration, bills, inventory/phase balances, complete beneficiary denominators, supplier metadata, inherited-vector audit, compatible wastewater acceptance/technology and effluent/sludge/grit final-fate receipts or explicit gaps |
+| cp_site | site | incremental site work and travel | inspection/trip/fuel/vehicle and refrigerant ledger | inspection ID, necessity/participant, trip legs/mode, vehicle/passenger-km, occupancy/purpose driver, deadhead, asset identity and original size, finite phase r/C and prior postings, fuel lots/burned kg, kWh, CH4/CO/N2O/CO2 carbon/capture, separate unused/installed/recovered R134a stocks, paired child transfer IDs/kg/posting states, evidenced air loss, non-emitted dispatch W, evidenced actually treated T, technology/receipt, residue final fates, pending and unexplained residual | Reconcile inspection/trip/fuel records and each separate gas ledger with paired transfer receipts and observed losses/disposal. Read evidence of completed physical treatment, technology/containment and downstream residue evidence; unexplained residuals require investigation rather than emission inference. Collect necessary incremental client travel and validated technology-specific direct emissions. Mandatory derivation and reconciliation before delivery: Use c_stock separate U/E/H/W/T ledgers and c_waste route/actual-treatment closure. Apply trip attribution once when forming raw/native B or d_target; phase-attributed c_asset B bypasses a second share. Positive residual capital requires finite C>0 and0<=r<=1, complete bounded drivers; r=0 bypasses division. Native P/T B/Q then one supplier expansion; direct E/Q and inherited H/Q never expand; W/Q remains a separate dispatch ledger. Net CO2 measurement or reconciled carbon oxidation, never both. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | vehicle*km; passenger*km; kg; MJ; Item(s); h | each visit, trip, fuel/charge event and equipment transfer | all actual travel including cancelled visits and shared/deadhead legs | every included property visit and necessary participant | per reference flow | trip tickets/logs/occupancy, stock and child posting-state balances, paired gas-transfer receipts, evidenced air losses, non-emitted dispatch and evidence of completed treatment, exact technology, downstream residue-fate chain and uncertainty |
+| cp_office_waste | office | paper/cartridge dispatch and own treatment | waste dispatch-storage and treatment-acceptance ledger | stream/configuration ID, opening/generation/closing storage, actual W weight/date, received and actually treated T weights/dates separately, exact hydropulping/deinking or controlled-incineration technology, operator and compatible waste acceptance, supplier stage containment, recovered output, air/water releases, reject/sludge/ash/scrubber residue masses and final fates, pending scenario replacement key | Match actual dispatch to accepted treatment by waste/configuration; verify the specific technology and supplier stage coverage, then trace downstream residues to receiving treatment/final-fate evidence. Keep unverified technologies or missing residue fates as explicit gaps; do not turn a dispatch receipt into treatment evidence. Mandatory derivation and reconciliation before delivery: c_waste keeps W and evidenced actually treated T separate. The exact compatible technology card expands T/Q once only outside supplier-contained components, including documented downstream residues. Do not expand residues again if supplier-contained; missing stages/technology remain explicit gaps or separately tagged scenarios replaced by actuals. No assumed recovery credit. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg | each dispatch/acceptance and stock reconciliation | actual events through cohort closure; pending futures tagged | all included offices and receiving treatment facilities | per reference flow | scale evidence, dispatch and actual acceptance certificates, technology/configuration match, supplier stage boundary, downstream residue/fate receipts, completeness gaps and scenario-replacement record |
 
 
 ### Calculation Rules

@@ -96,14 +96,19 @@ All qualifiers must appear in the data package. Count support verifies count onl
 
 ###### Physical accommodation carrier (`ts_building`)
 
+Mandatory quantity derivation: Apply c_remaining and c_stage to original building-equivalent stock; obtain B_carrier from cp_property with original whole-object reference. Apply c_output then c_expand; no B6/B7 utilities included in this carrier vector when collected below.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 The physical accommodation carrier enables the transferred right. Collect original building inventory, actual fit-out/furniture state and retained fractional responsibility under cp_property; this is not a purchase-price or paperwork input.
 
 - Selected flow: Timeshare accommodation building
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- Amount rule: Apply c_remaining and c_stage to original building-equivalent stock; obtain B_carrier from cp_property with original whole-object reference. Apply c_output then c_expand; no B6/B7 utilities included in this carrier vector when collected below.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_property
@@ -111,14 +116,19 @@ The physical accommodation carrier enables the transferred right. Collect origin
 
 ###### Conditional interior repainting (`ts_repaint`)
 
+Mandatory quantity derivation: If this exact work occurs and is not already in the carrier vector, obtain native attributed B_works in m2 by c_stage; c_output then c_expand with supplier m2 reference. Otherwise retain documented absence.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 A distinct repainting event prepares or maintains the property when documented. Measure accepted surface area and supplier-contained scope under cp_works.
 
 - Selected flow: Interior wall repainting service
 - Flow property / unit: Area / m2
-- Amount rule: If this exact work occurs and is not already in the carrier vector, obtain native attributed B_works in m2 by c_stage; c_output then c_expand with supplier m2 reference. Otherwise retain documented absence.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_works
@@ -126,14 +136,19 @@ A distinct repainting event prepares or maintains the property when documented. 
 
 ###### Property electricity (`ts_electricity`)
 
+Mandatory quantity derivation: Meter actual holding or separately tagged extension electricity; c_stage converts kWh to MJ once and owns direct/shared branch, then c_output and c_expand. No supplier-contained electricity repeats.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 The property meter supplies holding or explicitly modeled fulfilment operations. cp_operation separates the actual intervals and all beneficiaries.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Meter actual holding or separately tagged extension electricity; c_stage converts kWh to MJ once and owns direct/shared branch, then c_output and c_expand. No supplier-contained electricity repeats.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
@@ -141,14 +156,19 @@ The property meter supplies holding or explicitly modeled fulfilment operations.
 
 ###### Property water (`ts_water`)
 
+Mandatory quantity derivation: If supplied, native metered m3 through c_stage, c_output and c_expand; retain losses separately and do not equate input with wastewater dispatch.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 Potable water crosses the property supply boundary when actually consumed. cp_operation measures delivered volume independently of wastewater dispatch.
 
 - Selected flow: Potable tap water
 - Flow property / unit: Volume / m3
-- Amount rule: If supplied, native metered m3 through c_stage, c_output and c_expand; retain losses separately and do not equate input with wastewater dispatch.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
@@ -156,14 +176,19 @@ Potable water crosses the property supply boundary when actually consumed. cp_op
 
 ###### Conditional purchased district heat (`ts_heat`)
 
+Mandatory quantity derivation: If district heat is actually purchased, reconcile delivered meter MJ and one ownership boundary through c_stage, c_output and c_expand. Onsite fuel requires its specific new input/emission rows.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 Delivered district heat is an optional specific heating input. cp_operation retains heat-meter evidence and the supplier delivery boundary.
 
 - Selected flow: District heating heat
 - Flow property / unit: Energy / MJ
-- Amount rule: If district heat is actually purchased, reconcile delivered meter MJ and one ownership boundary through c_stage, c_output and c_expand. Onsite fuel requires its specific new input/emission rows.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
@@ -181,14 +206,19 @@ Delivered district heat is an optional specific heating input. cp_operation reta
 
 ###### Property wastewater dispatch (`ts_wastewater`)
 
+Mandatory quantity derivation: Keep measured dispatch W_disp, opening/closing pending stock and evidenced actual treated W_treat as distinct m3 under cp_operation. c_stage and c_output retain dispatch as physical waste flow; only owned, evidenced actual W_treat expands under c_expand with compatible treatment R. Pending dispatch has no invented actual treatment; show missing downstream scope and any separately tagged future scenario. Do not stock-adjust measured dispatch again.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 Domestic wastewater leaves the identified property for its actual downstream route. cp_operation records dispatch, storage reconciliation and the unique treatment owner.
 
 - Selected flow: Domestic wastewater
 - Flow property / unit: Volume / m3
-- Amount rule: Keep measured dispatch W_disp, opening/closing pending stock and evidenced actual treated W_treat as distinct m3 under cp_operation. c_stage and c_output retain dispatch as physical waste flow; only owned, evidenced actual W_treat expands under c_expand with compatible treatment R. Pending dispatch has no invented actual treatment; show missing downstream scope and any separately tagged future scenario. Do not stock-adjust measured dispatch again.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_operation
@@ -204,14 +234,19 @@ Domestic wastewater leaves the identified property for its actual downstream rou
 
 ###### Desktop computer capital (`tr_computer`)
 
+Mandatory quantity derivation: Use cp_capital c_remaining for native original-stock equivalent B_capital, including retained idle share; c_output then c_expand. No assumed mass or useful life.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 A desktop computer supports the seller’s preparation and completion work. cp_capital retains original manufacture, service shares, idle capacity and retirement residue.
 
 - Selected flow: Desktop computer
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- Amount rule: Use cp_capital c_remaining for native original-stock equivalent B_capital, including retained idle share; c_output then c_expand. No assumed mass or useful life.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_capital
@@ -219,14 +254,19 @@ A desktop computer supports the seller’s preparation and completion work. cp_c
 
 ###### Trade office electricity (`tr_electricity`)
 
+Mandatory quantity derivation: Trade meter electricity follows c_stage, c_output and c_expand. Exclude physical-property meter and hosted supplier electricity already assigned there.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 The seller’s trade office consumes electricity separately from the accommodation property meter. cp_trade reconciles the actual office supply and cohort attribution.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Trade meter electricity follows c_stage, c_output and c_expand. Exclude physical-property meter and hosted supplier electricity already assigned there.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
@@ -234,14 +274,19 @@ The seller’s trade office consumes electricity separately from the accommodati
 
 ###### Office copy paper (`tr_paper`)
 
+Mandatory quantity derivation: Use cp_paper consumption-plus-unused-loss path: B_paper=U_unposted+L_unposted in kg; c_stage attributes once, c_output divides Q once, c_expand expands only this unposted native quantity. Posted U/L children carry inherited J through c_final without manufacture expansion; O/R/Tin/U/L/Rout/Tout/C and unknown history remain reconciled. A paperless route needs absence evidence.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 Paper is consumed for actual documents or sales material on a paper-using route. cp_paper reconciles consumption and losses with lot stocks and posting state rather than treating every purchase as used.
 
 - Selected flow: Uncoated woodfree copy paper
 - Flow property / unit: Mass / kg
-- Amount rule: Use cp_paper consumption-plus-unused-loss path: B_paper=U_unposted+L_unposted in kg; c_stage attributes once, c_output divides Q once, c_expand expands only this unposted native quantity. Posted U/L children carry inherited J through c_final without manufacture expansion; O/R/Tin/U/L/Rout/Tout/C and unknown history remain reconciled. A paperless route needs absence evidence.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_paper
@@ -249,14 +294,19 @@ Paper is consumed for actual documents or sales material on a paper-using route.
 
 ###### Conditional hosted virtual CPU (`tr_cpu`)
 
+Mandatory quantity derivation: If separately procured, cp_trade reserved vCPU-h through c_stage then c_output and c_expand; included busy and idle time are disjoint, and a billing discount is not a reservation.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 A separately procured virtual CPU reservation hosts identified trade processing. cp_trade records reserved capacity and exact elapsed intervals including idle time.
 
 - Selected flow: Reserved virtual CPU instance service
 - Flow property / unit: Computing capacity time / vCPU-h
-- Amount rule: If separately procured, cp_trade reserved vCPU-h through c_stage then c_output and c_expand; included busy and idle time are disjoint, and a billing discount is not a reservation.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
@@ -264,14 +314,19 @@ A separately procured virtual CPU reservation hosts identified trade processing.
 
 ###### Conditional hosted storage (`tr_storage`)
 
+Mandatory quantity derivation: If separately procured, cp_trade byte-time converted to GB-h through c_stage once, then c_output and c_expand; no repeat if CPU supplier already includes storage.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 Separately purchased block storage holds trade data when not bundled in CPU supply. cp_trade collects byte-time records and actual billing scope.
 
 - Selected flow: Cloud block storage service
 - Flow property / unit: Storage capacity time / GB-h
-- Amount rule: If separately procured, cp_trade byte-time converted to GB-h through c_stage once, then c_output and c_expand; no repeat if CPU supplier already includes storage.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
@@ -279,14 +334,19 @@ Separately purchased block storage holds trade data when not bundled in CPU supp
 
 ###### Necessary passenger car travel (`tr_travel`)
 
+Mandatory quantity derivation: Actual necessary sales/inspection/closing trips, including failed work, follow c_stage and c_output then c_expand; already passenger-attributed distance bypasses another occupancy factor.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 Necessary car journeys support actual inspection, sales or closing, including unsuccessful attempts. cp_trade identifies passenger-distance versus vehicle-distance evidence.
 
 - Selected flow: Passenger car transport service
 - Flow property / unit: Passenger distance / passenger-km
-- Amount rule: Actual necessary sales/inspection/closing trips, including failed work, follow c_stage and c_output then c_expand; already passenger-attributed distance bypasses another occupancy factor.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_trade
@@ -302,14 +362,19 @@ Necessary car journeys support actual inspection, sales or closing, including un
 
 ###### Completed right transfer (`ts_right_output`)
 
+Mandatory quantity derivation: 1 Item(s); Q accepted completed packages from cp_transfer, under c_output; the reference product UUID is unresolved.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 This is the unique accepted completed own-account transfer output. cp_transfer verifies the exact rights and physical carrier before counting Q.
 
 - Selected flow: Completed time-share property right transfer package
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- Amount rule: 1 Item(s); Q accepted completed packages from cp_transfer, under c_output; the reference product UUID is unresolved.
+- Amount rule: 1 Item(s)
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_transfer
@@ -319,14 +384,19 @@ This is the unique accepted completed own-account transfer output. cp_transfer v
 
 ###### Discarded office paper (`tr_wastepaper`)
 
+Mandatory quantity derivation: cp_waste preserves measured W_disp kg, pending stock and actual evidenced W_treat separately. c_stage/c_output normalize physical dispatch once; c_expand uses only actual owned W_treat and route-specific R. Pending treatment remains disclosed, with optional separate scenario never summed with later actual. Paper manufacture/loss posting under cp_paper is distinct from treatment; no avoided-paper credit.
+
+Original collection and normalization context: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+
+
 Discarded copy paper leaves office storage for a recorded waste route. cp_waste measures dispatched mass and identifies who expands treatment.
 
 - Selected flow: Discarded office copy paper
 - Flow property / unit: Mass / kg
-- Amount rule: cp_waste preserves measured W_disp kg, pending stock and actual evidenced W_treat separately. c_stage/c_output normalize physical dispatch once; c_expand uses only actual owned W_treat and route-specific R. Pending treatment remains disclosed, with optional separate scenario never summed with later actual. Paper manufacture/loss posting under cp_paper is distinct from treatment; no avoided-paper credit.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reference flow; raw collection is native B for the declared homogeneous cohort, divided by Q once
+- Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: cp_waste
@@ -348,18 +418,20 @@ Discarded copy paper leaves office storage for a recorded waste route. cp_waste 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Collection-output contract: Amount rule states the final exchange quantity at the declared reference flow. The mandatory quantity derivation on each flow card and each protocol collection method remain normative, including every condition, calculation-rule link, raw quantity, stock balance and Q normalization. Aggregation rule identifies the delivered result basis, not the raw observation basis. Measurement-basis checks do not verify the arithmetic, empirical inputs, applicability or scientific approval of these derivations.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_transfer | p_trade | Reference right and Q | Completion and entitlement register | Package ID/specification; seller role; deed/contract; physical property/pool; rights schedule; point rules; acceptance/completion/cancellation/reversal times; cohort ID; Q | Reconcile contracts, title/right handover and accepted completions with reversals. Freeze a dated cohort; later reversals restate the affected cohort and B ledger, not a negative completion in a new unrelated cohort. | Item(s) | Each attempt and completion | Actual start/end and reversal cut-off | Seller, registry and every carrier in selected stratum | Count accepted completed packages of identical specification as Q; all associated failed/cancelled work remains in B/carry-forward register | Executed right documents, handover evidence and reconciliation; missing Q blocks output |
-| cp_property | p_property | Carrier, inherited vector and original-stock shares | Building provenance, phase and responsibility ledger | Original object/A0/N0; native or inherited-vector type; V0/R and included component-stage keys; prior postings; phase ID/open/close; frozen L_p,D_p and finite horizon evidence; actual capacity and start/end seconds per beneficiary/idle cell; cumulative d_pj and gamma_pj; revised denominator evidence; inherited vector units and cohort/per-reference status; actual responsibilities; construction date and condition; land/common-facility geometry; H and actual/scenario stage flags | Inspect property/drawings/BoQ/contracts and source inventories; reconcile capacity and original reference. For each disjoint actual cell integrate justified area or other capacity times elapsed seconds/3600. Freeze phase opening inputs and update cumulative actual use without changing L_p/D_p; close and reconcile before revision. Inspect inherited covered keys before any native expansion. | Item(s); m2; h; m2-h; inventory component units | Every actual cell posting and phase revision | Prior history, exact phase intervals, finite horizon and separate prospective extension | Original whole property, all beneficiaries/retained/idle cells | Absolute unposted f OR gamma_pj=L_p*d_pj/D_p; B=N0*sum(target gamma_pj); actual idle share remains separately posted/carried, not removed from denominator. Closure gives L_next. Inherited vectors use c_final instead of repeating covered native stock. | Original inventory and reference; frozen phase snapshot; disjoint actual integral records; cumulative cap; stage ownership and residual reconciliation |
-| cp_operation | p_property | Utility and wastewater amounts | Meter, invoice and dispatch register | Meter initial/final/correction; raw unit; site/process/time; source stage; direct/shared flag; target/all drivers; occupied/reserved/idle cells; wastewater measured dispatch and stock; W_disp; opening pending P_open; W_treat actual by route/date/receipt; P_close; other transfers; treatment owner; scenario/actual event ID | Read calibrated meters and traceable invoices; reconcile boundaries including seller holding/extension separation. Wastewater dispatch measured separately; water input is not assumed equal wastewater output. For each treatment event verify receipt/date/route and reference separately from dispatch; reconcile documented downstream stocks without adjusting measured dispatch again. | kWh; MJ; m3 | Each actual meter/bill/dispatch interval | Exact clipped observation period or explicit forecast H | Identified property utility circuit and all beneficiaries | Convert native unit once, direct B or one driver share; aggregate native B then B/Q; no already contained utility additions; downstream P_open+W_disp+pending_transfers_in=W_treat+pending_transfers_out+P_close. Keep dispatch and actual treated totals separate; only actual owned W_treat enters c_expand. Pending route/horizon gaps remain explicit; a future scenario is a separate result replaced, not added, when actual evidence arrives. | Meter calibration, invoices, disjoint interval map and supplier included-stage register; actual treatment receipt, date, route and compatible reference; documented pending stocks and scenario/actual event link |
-| cp_trade | p_trade | Trade electricity, paper, travel and digital service | Activity and supplier consumption log | Resource unit/raw quantity; transaction/work IDs; failed work; direct/shared stage flag; drivers/all beneficiaries including idle; passenger/vehicle distance; occupants/purpose; vCPU reservation start/end seconds; byte storage intervals; supplier R | Reconcile activity logs to purchases and bills. Passenger travel uses passenger-km directly; vehicle-km requires actual occupancy and purpose once. CPU reserved and busy/idle partitions are disjoint; bytes use GB=10^9 bytes or GiB=2^30 bytes as declared. Use actual billing intervals, not assumed months. For paper, cp_paper exclusively owns lot/manufacture posting; generic activity totals reconcile it and never create a second amount. | kWh; kg; passenger-km; vCPU-h; GB-h | Each activity/billing interval | Whole cohort observation including failed attempts | Seller office/platform and necessary participant trips | N_cpu=integral(vCPU dt_seconds)/3600; N_store=integral(bytes/10^9 dt_seconds)/3600 in GB-h; apply one shared driver only if source not already attributed; sum B per flow then B/Q | Purchase/meter logs, reservation/time records, invoice-to-native reconciliation and supplier reference |
-| cp_paper | p_trade | Copy-paper use, loss and upstream posting state | Usable-paper lot and burden-transfer ledger | Lot ID; opening O; receipts R; transfers-in Tin; document use U; unused damage L; unused returns Rout; transfers-out Tout; closing C; kg; dated window; posted/unposted/unknown status by child lot; inherited vector J with stage owner and cohort/per-reference flag; quantity fraction; supplier R_p; waste link | Weigh or reconcile traceable lot masses; O+R+Tin=U+L+Rout+Tout+C with dated corrections disclosed. Choose consumption-plus-loss manufacture path, not purchase expansion. Split posted/unposted child lots before quantity calculation. Already-posted upstream carries its inherited vector; do not manufacture it again. Transfers/returns preserve unused mass and posting state; unknown opening/history blocks affected attribution. | kg; inventory component units | Every lot event and window close | Exact linked opening/closing windows and transfers | Seller paper stocks and receiving/returning counterparties | B_paper=U_unposted+L_unposted, then c_stage attribution and c_output; posted consumed/damaged child carries proportional inherited vector only via c_final and unique owner. Closing/unposted unused stock is not expanded yet; no extra return credit. Waste treatment is separate. | Lot mass reconciliation; dated posting owner; inherited burden fractions; return/transfer acknowledgments and damage record |
-| cp_capital | p_trade | Desktop computer capital | Original asset and frozen phase use ledger | Asset serial/configuration; original N0,V0/R; absolute-fraction or residual-phase choice; prior postings; phase boundaries; frozen L_p,D_p with evidenced finite service horizon; actual capacity and timestamps by beneficiary/idle; cumulative drivers/postings; revised service evidence; retirement/transfer residual | Inspect manufacture and actual use records; compute d_pj=integral(capacity*dt_seconds)/3600 in one compatible capacity-time unit. Freeze phase L_p and D_p before postings; do not recompute only L_p within phase. Close the old phase before changing remaining service basis. No default asset mass or life. | Item(s); h; capacity-h | Each actual service/idle event, phase revision and retirement | Complete actual history and separately tagged remaining scenario | Original asset and all beneficiaries/idle capacity | Apply c_remaining exactly once; B_capital=N0*target phase fraction remains native, not emissions; actual idle postings preserved separately; close current phase before final retirement residual. | Original asset reference; phase opening evidence; actual capacity-time log; denominator cap and prior/current/residual conservation |
-| cp_works | p_property | Interior repainting | Supplier work completion register | Exact area, coating/specification, scope, accepted completion; supplier R and included components; source already-attributed flag; property/time cell and actual responsibility | Reconcile work orders and supplier inventory; if supplier includes paint manufacture, transport/waste and energy, do not add them again. Other works require their own specific rows. | m2 | Each work event | Actual event or explicitly prospective event | Exact property surface and beneficiaries | Native accepted m2 directly assigned or allocated once; B_works/Q then supplier expansion by compatible m2 reference | Accepted work sheet, supplier stage scope and allocation record |
-| cp_waste | p_trade | Discarded paper generation, dispatch and actual treatment | Waste event, pending-stock and treatment ledger | Generation and temporary storage; measured W_disp kg; downstream P_open/P_close; pending transfers; actual W_treat kg; route/date/treatment receipt; treatment owner; paper lot link; original manufacture-posting status; actual/scenario event ID | Weigh dispatch and reconcile storage, not adjust measured dispatch twice. Separately verify treated quantity and route. Downstream P_open+W_disp+pending_transfers_in=W_treat+pending_transfers_out+P_close; dispatch receipt alone does not prove treatment. Identify supplier-contained treatment and preserve manufacture ownership from cp_paper. | kg | Each dispatch, treatment event and stock close | Actual dispatch/treatment dates; separate future scenario horizon | Seller waste stream and identified downstream pending/treatment boundary | Keep native W_disp/Q physical waste and pending stock separate from owned actual W_treat/Q/R treatment expansion. Unverified/pending treatment is skipped with disclosed incompleteness; an explicit scenario stays separate and is replaced by later actual, never added. | Weigh slips; pending balance; actual treatment receipts and route/reference; unique owner and scenario replacement key |
+| cp_property | p_property | Carrier, inherited vector and original-stock shares | Building provenance, phase and responsibility ledger | Original object/A0/N0; native or inherited-vector type; V0/R and included component-stage keys; prior postings; phase ID/open/close; frozen L_p,D_p and finite horizon evidence; actual capacity and start/end seconds per beneficiary/idle cell; cumulative d_pj and gamma_pj; revised denominator evidence; inherited vector units and cohort/per-reference status; actual responsibilities; construction date and condition; land/common-facility geometry; H and actual/scenario stage flags | Inspect property/drawings/BoQ/contracts and source inventories; reconcile capacity and original reference. For each disjoint actual cell integrate justified area or other capacity times elapsed seconds/3600. Freeze phase opening inputs and update cumulative actual use without changing L_p/D_p; close and reconcile before revision. Inspect inherited covered keys before any native expansion. Mandatory derivation and reconciliation before delivery: Absolute unposted f OR gamma_pj=L_p*d_pj/D_p; B=N0*sum(target gamma_pj); actual idle share remains separately posted/carried, not removed from denominator. Closure gives L_next. Inherited vectors use c_final instead of repeating covered native stock. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Item(s); m2; h; m2-h; inventory component units | Every actual cell posting and phase revision | Prior history, exact phase intervals, finite horizon and separate prospective extension | Original whole property, all beneficiaries/retained/idle cells | per reference flow | Original inventory and reference; frozen phase snapshot; disjoint actual integral records; cumulative cap; stage ownership and residual reconciliation |
+| cp_operation | p_property | Utility and wastewater amounts | Meter, invoice and dispatch register | Meter initial/final/correction; raw unit; site/process/time; source stage; direct/shared flag; target/all drivers; occupied/reserved/idle cells; wastewater measured dispatch and stock; W_disp; opening pending P_open; W_treat actual by route/date/receipt; P_close; other transfers; treatment owner; scenario/actual event ID | Read calibrated meters and traceable invoices; reconcile boundaries including seller holding/extension separation. Wastewater dispatch measured separately; water input is not assumed equal wastewater output. For each treatment event verify receipt/date/route and reference separately from dispatch; reconcile documented downstream stocks without adjusting measured dispatch again. Mandatory derivation and reconciliation before delivery: Convert native unit once, direct B or one driver share; aggregate native B then B/Q; no already contained utility additions; downstream P_open+W_disp+pending_transfers_in=W_treat+pending_transfers_out+P_close. Keep dispatch and actual treated totals separate; only actual owned W_treat enters c_expand. Pending route/horizon gaps remain explicit; a future scenario is a separate result replaced, not added, when actual evidence arrives. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kWh; MJ; m3 | Each actual meter/bill/dispatch interval | Exact clipped observation period or explicit forecast H | Identified property utility circuit and all beneficiaries | per reference flow | Meter calibration, invoices, disjoint interval map and supplier included-stage register; actual treatment receipt, date, route and compatible reference; documented pending stocks and scenario/actual event link |
+| cp_trade | p_trade | Trade electricity, paper, travel and digital service | Activity and supplier consumption log | Resource unit/raw quantity; transaction/work IDs; failed work; direct/shared stage flag; drivers/all beneficiaries including idle; passenger/vehicle distance; occupants/purpose; vCPU reservation start/end seconds; byte storage intervals; supplier R | Reconcile activity logs to purchases and bills. Passenger travel uses passenger-km directly; vehicle-km requires actual occupancy and purpose once. CPU reserved and busy/idle partitions are disjoint; bytes use GB=10^9 bytes or GiB=2^30 bytes as declared. Use actual billing intervals, not assumed months. For paper, cp_paper exclusively owns lot/manufacture posting; generic activity totals reconcile it and never create a second amount. Mandatory derivation and reconciliation before delivery: N_cpu=integral(vCPU dt_seconds)/3600; N_store=integral(bytes/10^9 dt_seconds)/3600 in GB-h; apply one shared driver only if source not already attributed; sum B per flow then B/Q Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kWh; kg; passenger-km; vCPU-h; GB-h | Each activity/billing interval | Whole cohort observation including failed attempts | Seller office/platform and necessary participant trips | per reference flow | Purchase/meter logs, reservation/time records, invoice-to-native reconciliation and supplier reference |
+| cp_paper | p_trade | Copy-paper use, loss and upstream posting state | Usable-paper lot and burden-transfer ledger | Lot ID; opening O; receipts R; transfers-in Tin; document use U; unused damage L; unused returns Rout; transfers-out Tout; closing C; kg; dated window; posted/unposted/unknown status by child lot; inherited vector J with stage owner and cohort/per-reference flag; quantity fraction; supplier R_p; waste link | Weigh or reconcile traceable lot masses; O+R+Tin=U+L+Rout+Tout+C with dated corrections disclosed. Choose consumption-plus-loss manufacture path, not purchase expansion. Split posted/unposted child lots before quantity calculation. Already-posted upstream carries its inherited vector; do not manufacture it again. Transfers/returns preserve unused mass and posting state; unknown opening/history blocks affected attribution. Mandatory derivation and reconciliation before delivery: B_paper=U_unposted+L_unposted, then c_stage attribution and c_output; posted consumed/damaged child carries proportional inherited vector only via c_final and unique owner. Closing/unposted unused stock is not expanded yet; no extra return credit. Waste treatment is separate. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg; inventory component units | Every lot event and window close | Exact linked opening/closing windows and transfers | Seller paper stocks and receiving/returning counterparties | per reference flow | Lot mass reconciliation; dated posting owner; inherited burden fractions; return/transfer acknowledgments and damage record |
+| cp_capital | p_trade | Desktop computer capital | Original asset and frozen phase use ledger | Asset serial/configuration; original N0,V0/R; absolute-fraction or residual-phase choice; prior postings; phase boundaries; frozen L_p,D_p with evidenced finite service horizon; actual capacity and timestamps by beneficiary/idle; cumulative drivers/postings; revised service evidence; retirement/transfer residual | Inspect manufacture and actual use records; compute d_pj=integral(capacity*dt_seconds)/3600 in one compatible capacity-time unit. Freeze phase L_p and D_p before postings; do not recompute only L_p within phase. Close the old phase before changing remaining service basis. No default asset mass or life. Mandatory derivation and reconciliation before delivery: Apply c_remaining exactly once; B_capital=N0*target phase fraction remains native, not emissions; actual idle postings preserved separately; close current phase before final retirement residual. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Item(s); h; capacity-h | Each actual service/idle event, phase revision and retirement | Complete actual history and separately tagged remaining scenario | Original asset and all beneficiaries/idle capacity | per reference flow | Original asset reference; phase opening evidence; actual capacity-time log; denominator cap and prior/current/residual conservation |
+| cp_works | p_property | Interior repainting | Supplier work completion register | Exact area, coating/specification, scope, accepted completion; supplier R and included components; source already-attributed flag; property/time cell and actual responsibility | Reconcile work orders and supplier inventory; if supplier includes paint manufacture, transport/waste and energy, do not add them again. Other works require their own specific rows. Mandatory derivation and reconciliation before delivery: Native accepted m2 directly assigned or allocated once; B_works/Q then supplier expansion by compatible m2 reference Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m2 | Each work event | Actual event or explicitly prospective event | Exact property surface and beneficiaries | per reference flow | Accepted work sheet, supplier stage scope and allocation record |
+| cp_waste | p_trade | Discarded paper generation, dispatch and actual treatment | Waste event, pending-stock and treatment ledger | Generation and temporary storage; measured W_disp kg; downstream P_open/P_close; pending transfers; actual W_treat kg; route/date/treatment receipt; treatment owner; paper lot link; original manufacture-posting status; actual/scenario event ID | Weigh dispatch and reconcile storage, not adjust measured dispatch twice. Separately verify treated quantity and route. Downstream P_open+W_disp+pending_transfers_in=W_treat+pending_transfers_out+P_close; dispatch receipt alone does not prove treatment. Identify supplier-contained treatment and preserve manufacture ownership from cp_paper. Mandatory derivation and reconciliation before delivery: Keep native W_disp/Q physical waste and pending stock separate from owned actual W_treat/Q/R treatment expansion. Unverified/pending treatment is skipped with disclosed incompleteness; an explicit scenario stays separate and is replaced by later actual, never added. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg | Each dispatch, treatment event and stock close | Actual dispatch/treatment dates; separate future scenario horizon | Seller waste stream and identified downstream pending/treatment boundary | per reference flow | Weigh slips; pending balance; actual treatment receipts and route/reference; unique owner and scenario replacement key |
 
 ### Calculation Rules
 

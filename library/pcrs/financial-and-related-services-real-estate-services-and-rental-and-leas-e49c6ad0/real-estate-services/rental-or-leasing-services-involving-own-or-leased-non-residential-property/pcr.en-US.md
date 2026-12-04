@@ -100,11 +100,16 @@ Each card is one specific exchange. Conditional cards require occurrence/absence
 
 ###### Non-residential building shell-and-core construction (`building_shell`)
 
+Mandatory quantity derivation: Where a building exists: native original-building equivalents from capital_stage and supplier_expand; whole original building scale is retained.
+
+Original collection and normalization context: per reference flow
+
+
 Where a building exists: native original-building equivalents from capital_stage and supplier_expand; whole original building scale is retained.
 
 - Selected flow: Non-residential building shell-and-core construction
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Where a building exists: native original-building equivalents from capital_stage and supplier_expand; whole original building scale is retained.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -115,11 +120,16 @@ Where a building exists: native original-building equivalents from capital_stage
 
 ###### Asphalt parking pavement construction (`parking_pavement`)
 
+Mandatory quantity derivation: Where asphalt pavement is supplied: capital_stage for the surveyed original pavement asset; no overlap with building/external-works supplier coverage.
+
+Original collection and normalization context: per reference flow
+
+
 Where asphalt pavement is supplied: capital_stage for the surveyed original pavement asset; no overlap with building/external-works supplier coverage.
 
 - Selected flow: Asphalt parking pavement construction
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Where asphalt pavement is supplied: capital_stage for the surveyed original pavement asset; no overlap with building/external-works supplier coverage.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -130,11 +140,16 @@ Where asphalt pavement is supplied: capital_stage for the surveyed original pave
 
 ###### Mechanical land levelling service (`land_levelling`)
 
+Mandatory quantity derivation: Where this specific preparation occurs: measured treated area and supplier native reference via native_attribution and supplier_expand; no assumed annual repetition.
+
+Original collection and normalization context: per reference flow
+
+
 Where this specific preparation occurs: measured treated area and supplier native reference via native_attribution and supplier_expand; no assumed annual repetition.
 
 - Selected flow: Mechanical land levelling service
 - Flow property / unit: Area / m2
-- Amount rule: Where this specific preparation occurs: measured treated area and supplier native reference via native_attribution and supplier_expand; no assumed annual repetition.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -145,11 +160,16 @@ Where this specific preparation occurs: measured treated area and supplier nativ
 
 ###### Head-lease non-residential property rental service (`head_lease`)
 
+Mandatory quantity derivation: Subletting only: convert actual upstream qualified service interval/geometry to its supplier native units using supplier_expand; replace contained asset/operational rows.
+
+Original collection and normalization context: per reference flow
+
+
 Subletting only: convert actual upstream qualified service interval/geometry to its supplier native units using supplier_expand; replace contained asset/operational rows.
 
 - Selected flow: Head-lease non-residential property rental service
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Subletting only: convert actual upstream qualified service interval/geometry to its supplier native units using supplier_expand; replace contained asset/operational rows.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -162,11 +182,16 @@ Subletting only: convert actual upstream qualified service interval/geometry to 
 
 ###### Occupation, urban land, sealed surface (`built_land`)
 
+Mandatory quantity derivation: If present and owned by this inventory: surveyed sealed area multiplied by actual elapsed seconds/31,536,000; native_attribution; no duplicate land occupation in suppliers.
+
+Original collection and normalization context: per reference flow
+
+
 If present and owned by this inventory: surveyed sealed area multiplied by actual elapsed seconds/31,536,000; native_attribution; no duplicate land occupation in suppliers.
 
 - Selected flow: Occupation, urban land, sealed surface
 - Flow property / unit: Area-time / m2 year
-- Amount rule: If present and owned by this inventory: surveyed sealed area multiplied by actual elapsed seconds/31,536,000; native_attribution; no duplicate land occupation in suppliers.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -177,11 +202,16 @@ If present and owned by this inventory: surveyed sealed area multiplied by actua
 
 ###### Occupation, arable land (`arable_land`)
 
+Mandatory quantity derivation: If actual arable land occupation is assigned to property provision: survey area/time through native_attribution; disclose tenant crop-system interface and eliminate overlap.
+
+Original collection and normalization context: per reference flow
+
+
 If actual arable land occupation is assigned to property provision: survey area/time through native_attribution; disclose tenant crop-system interface and eliminate overlap.
 
 - Selected flow: Occupation, arable land
 - Flow property / unit: Area-time / m2 year
-- Amount rule: If actual arable land occupation is assigned to property provision: survey area/time through native_attribution; disclose tenant crop-system interface and eliminate overlap.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -192,11 +222,16 @@ If actual arable land occupation is assigned to property provision: survey area/
 
 ###### Occupation, forest land (`forest_land`)
 
+Mandatory quantity derivation: If actual forest occupation is assigned here: survey area/time through native_attribution; no assumed harvesting, sequestration or soil factor.
+
+Original collection and normalization context: per reference flow
+
+
 If actual forest occupation is assigned here: survey area/time through native_attribution; no assumed harvesting, sequestration or soil factor.
 
 - Selected flow: Occupation, forest land
 - Flow property / unit: Area-time / m2 year
-- Amount rule: If actual forest occupation is assigned here: survey area/time through native_attribution; no assumed harvesting, sequestration or soil factor.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -213,11 +248,16 @@ If actual forest occupation is assigned here: survey area/time through native_at
 
 ###### Alternating current (`electricity`)
 
+Mandatory quantity derivation: Metered and attributable electricity through energy_convert, native_attribution and normalize_once; separate tenant process loads and supplier-contained consumption.
+
+Original collection and normalization context: per reference flow
+
+
 Metered and attributable electricity through energy_convert, native_attribution and normalize_once; separate tenant process loads and supplier-contained consumption.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Metered and attributable electricity through energy_convert, native_attribution and normalize_once; separate tenant process loads and supplier-contained consumption.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -228,11 +268,16 @@ Metered and attributable electricity through energy_convert, native_attribution 
 
 ###### Natural gas, supplied at point of use (`natural_gas`)
 
+Mandatory quantity derivation: Where landlord-controlled fuel use occurs: retain physical consumed/removed fuel separately from fresh upstream B and inherited H. Use fuel_balance, native_attribution and normalize_once; purchases or net receipts alone are not consumption.
+
+Original collection and normalization context: per reference flow
+
+
 Where landlord-controlled fuel use occurs: retain physical consumed/removed fuel separately from fresh upstream B and inherited H. Use fuel_balance, native_attribution and normalize_once; purchases or net receipts alone are not consumption.
 
 - Selected flow: Natural gas, supplied at point of use
 - Flow property / unit: Net calorific value / MJ
-- Amount rule: Where landlord-controlled fuel use occurs: retain physical consumed/removed fuel separately from fresh upstream B and inherited H. Use fuel_balance, native_attribution and normalize_once; purchases or net receipts alone are not consumption.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -243,11 +288,16 @@ Where landlord-controlled fuel use occurs: retain physical consumed/removed fuel
 
 ###### District hot-water heat supply (`district_heat`)
 
+Mandatory quantity derivation: Where purchased heat supplies promised conditions: meter thermal energy through native_attribution and normalize_once; do not include supplier boiler fuel again.
+
+Original collection and normalization context: per reference flow
+
+
 Where purchased heat supplies promised conditions: meter thermal energy through native_attribution and normalize_once; do not include supplier boiler fuel again.
 
 - Selected flow: District hot-water heat supply
 - Flow property / unit: Energy / MJ
-- Amount rule: Where purchased heat supplies promised conditions: meter thermal energy through native_attribution and normalize_once; do not include supplier boiler fuel again.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -258,11 +308,16 @@ Where purchased heat supplies promised conditions: meter thermal energy through 
 
 ###### Potable tap water (`tap_water`)
 
+Mandatory quantity derivation: Where used in the rental boundary: meter withdrawals and submeter tenant uses through native_attribution and normalize_once.
+
+Original collection and normalization context: per reference flow
+
+
 Where used in the rental boundary: meter withdrawals and submeter tenant uses through native_attribution and normalize_once.
 
 - Selected flow: Potable tap water
 - Flow property / unit: Volume / m3
-- Amount rule: Where used in the rental boundary: meter withdrawals and submeter tenant uses through native_attribution and normalize_once.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -273,11 +328,16 @@ Where used in the rental boundary: meter withdrawals and submeter tenant uses th
 
 ###### Non-residential building cleaning service (`cleaning`)
 
+Mandatory quantity derivation: Where purchased: record actually cleaned area per visit and positive supplier reference via native_attribution and supplier_expand; avoid separate supplier-contained detergents/electricity.
+
+Original collection and normalization context: per reference flow
+
+
 Where purchased: record actually cleaned area per visit and positive supplier reference via native_attribution and supplier_expand; avoid separate supplier-contained detergents/electricity.
 
 - Selected flow: Non-residential building cleaning service
 - Flow property / unit: Area / m2
-- Amount rule: Where purchased: record actually cleaned area per visit and positive supplier reference via native_attribution and supplier_expand; avoid separate supplier-contained detergents/electricity.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -288,11 +348,16 @@ Where purchased: record actually cleaned area per visit and positive supplier re
 
 ###### Non-residential property management service (`management`)
 
+Mandatory quantity derivation: Where bought: supplier service with exact property extent and interval via supplier_expand; exclude its contained administrative electricity/equipment from own rows.
+
+Original collection and normalization context: per reference flow
+
+
 Where bought: supplier service with exact property extent and interval via supplier_expand; exclude its contained administrative electricity/equipment from own rows.
 
 - Selected flow: Non-residential property management service
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Where bought: supplier service with exact property extent and interval via supplier_expand; exclude its contained administrative electricity/equipment from own rows.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -303,11 +368,16 @@ Where bought: supplier service with exact property extent and interval via suppl
 
 ###### Water-based acrylic wall paint (`paint`)
 
+Mandatory quantity derivation: Where own maintenance uses this paint: unposted used plus irreversible damaged child quantity via stock_balance, native_attribution and normalize_once; unused stock is not consumption.
+
+Original collection and normalization context: per reference flow
+
+
 Where own maintenance uses this paint: unposted used plus irreversible damaged child quantity via stock_balance, native_attribution and normalize_once; unused stock is not consumption.
 
 - Selected flow: Water-based acrylic wall paint
 - Flow property / unit: Mass / kg
-- Amount rule: Where own maintenance uses this paint: unposted used plus irreversible damaged child quantity via stock_balance, native_attribution and normalize_once; unused stock is not consumption.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -318,11 +388,16 @@ Where own maintenance uses this paint: unposted used plus irreversible damaged c
 
 ###### 1,1,1,2-Tetrafluoroethane, refrigerant R134a (`r134a`)
 
+Mandatory quantity derivation: Use refrigerant_balance: new native supply is first use/charge of unposted gas plus evidenced attributable irreversible unposted-stock air loss and non-emitted discard. Carry posted consumed/lost child vectors once as H; never expand them as new manufacture. Closing/returned/transferred unused stock retains origin and posting status. Attribute once, then normalize once.
+
+Original collection and normalization context: per reference flow
+
+
 For documented R134a service inventories, include unposted first charge and evidenced irreversible unposted cylinder-stock loss/discard under refrigerant_balance, even if no charge occurs in the window. Installed equipment, unused stock, recovered stock and equipment-borne transfers remain distinct.
 
 - Selected flow: 1,1,1,2-Tetrafluoroethane, refrigerant R134a
 - Flow property / unit: Mass / kg
-- Amount rule: Use refrigerant_balance: new native supply is first use/charge of unposted gas plus evidenced attributable irreversible unposted-stock air loss and non-emitted discard. Carry posted consumed/lost child vectors once as H; never expand them as new manufacture. Closing/returned/transferred unused stock retains origin and posting status. Attribute once, then normalize once.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -337,11 +412,16 @@ For documented R134a service inventories, include unposted first charge and evid
 
 ###### Non-residential property rental service, qualified 365-day unit (`rental_service`)
 
+Mandatory quantity derivation: 1 Item(s) per reference flow; collected output Q from delivered_quantity.
+
+Original collection and normalization context: per reference flow
+
+
 1 Item(s) per reference flow; collected output Q from delivered_quantity.
 
 - Selected flow: Non-residential property rental service, qualified 365-day unit
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- Amount rule: 1 Item(s) per reference flow; collected output Q from delivered_quantity.
+- Amount rule: 1 Item(s)
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -354,11 +434,16 @@ For documented R134a service inventories, include unposted first charge and evid
 
 ###### Carbon dioxide, fossil, to air (`fossil_co2`)
 
+Mandatory quantity derivation: Where own combustion occurs: actual net fossil exhaust via fuel_balance and normalize_once; supplier emissions are not direct emissions here.
+
+Original collection and normalization context: per reference flow
+
+
 Where own combustion occurs: actual net fossil exhaust via fuel_balance and normalize_once; supplier emissions are not direct emissions here.
 
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Where own combustion occurs: actual net fossil exhaust via fuel_balance and normalize_once; supplier emissions are not direct emissions here.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -369,11 +454,16 @@ Where own combustion occurs: actual net fossil exhaust via fuel_balance and norm
 
 ###### 1,1,1,2-Tetrafluoroethane, to air (`r134a_air`)
 
+Mandatory quantity derivation: E=air_I+air_U+air_S under refrigerant_balance, with disjoint evidenced losses. Pair and cancel internal transfers; never infer air from unexplained residual or non-emitted discard. Attribute E once and divide by Q once; no supplier expansion of this elementary flow.
+
+Original collection and normalization context: per reference flow
+
+
 Include evidenced R134a air losses from installed equipment, unused cylinders and recovered stock; non-emitted discard is separate.
 
 - Selected flow: 1,1,1,2-Tetrafluoroethane, to air
 - Flow property / unit: Mass / kg
-- Amount rule: E=air_I+air_U+air_S under refrigerant_balance, with disjoint evidenced losses. Pair and cancel internal transfers; never infer air from unexplained residual or non-emitted discard. Attribute E once and divide by Q once; no supplier expansion of this elementary flow.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -390,11 +480,16 @@ Include evidenced R134a air losses from installed equipment, unused cylinders an
 
 ###### Sanitary wastewater (`wastewater`)
 
+Mandatory quantity derivation: Measured dispatch or justified wastewater balance through waste_dispatch, native_attribution and normalize_once; identify one treatment owner. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
+
+Original collection and normalization context: per reference flow
+
+
 Measured dispatch or justified wastewater balance through waste_dispatch, native_attribution and normalize_once; identify one treatment owner. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
 
 - Selected flow: Sanitary wastewater
 - Flow property / unit: Volume / m3
-- Amount rule: Measured dispatch or justified wastewater balance through waste_dispatch, native_attribution and normalize_once; identify one treatment owner. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -405,11 +500,16 @@ Measured dispatch or justified wastewater balance through waste_dispatch, native
 
 ###### Waste concrete from property repairs (`concrete_waste`)
 
+Mandatory quantity derivation: Where generated and dispatched: actual weighed waste_dispatch, native_attribution and normalize_once; asset supplier-contained demolition is excluded. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
+
+Original collection and normalization context: per reference flow
+
+
 Where generated and dispatched: actual weighed waste_dispatch, native_attribution and normalize_once; asset supplier-contained demolition is excluded. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
 
 - Selected flow: Waste concrete from property repairs
 - Flow property / unit: Mass / kg
-- Amount rule: Where generated and dispatched: actual weighed waste_dispatch, native_attribution and normalize_once; asset supplier-contained demolition is excluded. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -420,11 +520,16 @@ Where generated and dispatched: actual weighed waste_dispatch, native_attributio
 
 ###### Waste water-based acrylic paint (`paint_waste`)
 
+Mandatory quantity derivation: Where dispatched: actual weighed waste_dispatch and normalize_once; reconcile unused product returns separately. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
+
+Original collection and normalization context: per reference flow
+
+
 Where dispatched: actual weighed waste_dispatch and normalize_once; reconcile unused product returns separately. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
 
 - Selected flow: Waste water-based acrylic paint
 - Flow property / unit: Mass / kg
-- Amount rule: Where dispatched: actual weighed waste_dispatch and normalize_once; reconcile unused product returns separately. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -435,11 +540,16 @@ Where dispatched: actual weighed waste_dispatch and normalize_once; reconcile un
 
 ###### Recovered R134a for external treatment (`recovered_r134a`)
 
+Mandatory quantity derivation: Where externally dispatched: refrigerant_balance and waste_dispatch then normalize_once; distinguish internal recovery and unused product stock. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
+
+Original collection and normalization context: per reference flow
+
+
 External reusable R134a recovery only, disjoint from irrecoverable non-emitted r134a_discard and internal recovered-stock transfers.
 
 - Selected flow: Recovered R134a for external treatment
 - Flow property / unit: Mass / kg
-- Amount rule: Where externally dispatched: refrigerant_balance and waste_dispatch then normalize_once; distinguish internal recovery and unused product stock. Use the post-Q treatment path in waste_dispatch for owned downstream treatment.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -450,11 +560,16 @@ External reusable R134a recovery only, disjoint from irrecoverable non-emitted r
 
 ###### Discarded R134a, non-emitted (`r134a_discard`)
 
+Mandatory quantity derivation: Measured non-emitted irrecoverable R134a dispatched from I/U/S. Preserve native dispatch B and upstream child posting state; unposted loss/discard receives supply burden once in refrigerant_balance. Dispatch B/Q is a physical waste exchange, not automatically actual treatment. Use refrigerant_disposal for one actual treatment expansion and pending scenario.
+
+Original collection and normalization context: per reference flow
+
+
 Conditional on actual occurrence; keep source lot, disposition and upstream posting owner distinct.
 
 - Selected flow: Waste 1,1,1,2-tetrafluoroethane for destruction
 - Flow property / unit: Mass / kg
-- Amount rule: Measured non-emitted irrecoverable R134a dispatched from I/U/S. Preserve native dispatch B and upstream child posting state; unposted loss/discard receives supply burden once in refrigerant_balance. Dispatch B/Q is a physical waste exchange, not automatically actual treatment. Use refrigerant_disposal for one actual treatment expansion and pending scenario.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -474,20 +589,22 @@ Conditional on actual occurrence; keep source lot, disposition and upstream post
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Collection-output contract: Amount rule states the final exchange quantity at the declared reference flow. The mandatory quantity derivation on each flow card and each protocol collection method remain normative, including every condition, calculation-rule link, raw quantity, stock balance and Q normalization. Aggregation rule identifies the delivered result basis, not the raw observation basis. Measurement-basis checks do not verify the arithmetic, empirical inputs, applicability or scientific approval of these derivations.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_output | operation | reference output | Lease, survey, availability and handover records | unit_id; function/geometry/quality stratum; full reference-cycle r0/r1; full signed access/closure schedule S_ref; A_ref; timezone name/version; local gap/fold rule; contract rights; observation endpoints; promised-access P; unusable intervals F; usable A_del; schedule revision date; reserved access; cancellations; arrears | Freeze the full signed reference schedule before observing delivery; expand local schedule to UTC with recorded gap/fold rules. Intersect rights/observation and subtract actual unusable promised intervals even without formal contract suspension. Reconcile access/handover and repair logs; do not retroactively change scheduled closure. | s; Item(s) | At each change; close each observation period | Full365-elapsed-day reference cycles plus actual observation/contract endpoints; split cross-cycle observations | Each property and compatible function/geometry/quality/schedule/A_ref stratum | Q=sum A_del,j/A_ref,j; retain full-cycle denominators through clipping; closed-only observed windows produce zero output; A_ref<=0 blocks definition; no extra T_ref division | Signed full schedules/endpoints and frozen A_ref; timezone/gap/fold evidence; timestamped actual usability/failure logs and cross-cycle reconciliation |
-| cp_assets | provision | capital and preparation | As-built survey, asset register, construction bill and life ledger | asset_id; original whole size A0; native unit; supplier R; stage coverage; acquisition/start date; prior fractions; L; current fractions; retirement; replacements | Verify complete original asset and supplier inventory; survey allocations; collect engineering life evidence, never use accounting depreciation alone. | Item(s); m2; s | At installation, revision, replacement and period close | Original asset history through observation end | Building, pavement, land works and shared assets | capital_stage before normalize_once; keep full original vector scale | Stage/component ledger and life/remaining-fraction reconciliation |
-| cp_land | provision | land interfaces | Cadastral survey, land-state inspection and responsibility records | polygon; actual land cover; area; dates; party/activity owner; occupation; transformation events; soil/biomass evidence; supplier overlaps | Inspect actual site history and cover; separate lease rights from physical land use and identify appropriate primary ecological methods. | m2; s; m2 year | At starting condition and every change | Full occupied interval; transformation event dates | Each non-overlapping land polygon | Actual area*time and native_attribution; no implied sequestration | Map and baseline/change evidence; method and ownership matrix |
-| cp_operations | operation | utilities and direct exhaust | Meter/submeter logs, fuel stock, supplier bills and exhaust tests | meter_id; raw readings; interval; kWh; gas quantity/NCV; burned/lost stock; heat; water; shared drivers; all beneficiaries; exhaust/capture fuel child posted/unposted status; original vector and owner; inherited cohort H; stock-account reassignment | Read calibrated meters; reconcile supplier quantities, tenant submeters and idle operation; measure direct combustion or use documented compatible factors. | kWh; MJ; m3; kg | Meter interval and billing reconciliation each period | Same clipped observation period | Declared property operation and own administration | energy_convert/fuel_balance then native_attribution then normalize_once | Calibration; invoice-meter balance; driver completeness |
-| cp_suppliers | operation | purchased services | Supplier scope, activity units and inventory-reference contract | specific service; activity; unit; dates; actual R; V; property extent; stages/components; other owners; exclusions | Obtain supplier native inventory reference and included component list; match service extent and period before expansion. | supplier-native unit | Each procurement and changed supplier | Actual contract and delivered interval | Each supplier/property link | native_attribution then supplier_expand, normalized once | Positive R; unit match; signed no-overlap matrix |
-| cp_head_lease | provision | head_lease | Supplier scope, activity units and inventory-reference contract | specific service; activity; unit; dates; actual R; V; property extent; stages/components; other owners; exclusions | Obtain supplier native inventory reference and included component list; match service extent and period before expansion. | supplier-native unit | Each procurement and changed supplier | Actual contract and delivered interval | Each supplier/property link | native_attribution then supplier_expand, normalized once Process-owned view of the same source event IDs; partition source quantity across views once, never sum duplicate raw totals. | Positive R; unit match; signed no-overlap matrix |
-| cp_materials | operation | own maintenance consumption | Paint purchase, stock, work-order and return records | lot ID; opening; receipts; transfer in/out; measured use; separately measured irreversible unused damage; unused returns; closing; posted/unposted child state; original vector and stock owner; H; actual waste dispatch | Weigh actual work-order consumption; reconcile unused and wasted masses; inspect purchase supplier scope. | kg | Each work order and period stocktake | Opening through closing balance | Specific paint and responsible property | stock_balance then native_attribution and normalize_once | Weighed balances and transfer IDs |
-| cp_refrigerant | operation | R134a charge, leaks and recovery | Equipment charge register, cylinder stock and recovery tickets | I/U/S boundary and lot IDs; opening/closing kg; source and destination transfer IDs; first new charge; external direct charge; recovery and reuse; charged-equipment inflow/outflow; evidenced air loss and non-emitted discard by boundary; external reusable recovery; unused returns; posted/unposted child quantities and original vector/owner; actual treated kg, route, receipt, pending cohort and scenario replacement ID; unexplained residual | Weigh and reconcile I/U/S independently with paired internal transfer IDs; verify air loss, non-emitted discard and child posting state from records. Unknown residual is a gap, not measured air. Match downstream actual treatment and pending obligations to the originating lot. | kg | Each charge/recovery/event and period close | Same equipment fleet and period | R134a only; add separate cards for other actual species | Maintain three disjoint mass boundaries with paired transfer IDs and lot posting status. Installed I: opening_I + new_charge + recovered_charge + equipment_in = closing_I + recovery_to_S + equipment_out + air_I + nonemitted_discard_I. Unused cylinder U: opening_U + external_receipts + transfer_in = closing_U + charge_to_I + unused_returns + transfer_out + air_U + nonemitted_discard_U. Recovered stock S: opening_S + recovery_from_I + transfer_in = closing_S + recovered_charge_to_I + external_recovery + transfer_out + air_S + nonemitted_discard_S. Direct external charges enter I once and bypass U; internal transfers cancel and never create new manufacture. Each air/discard quantity must be evidenced; unexplained balance residual remains unresolved, not inferred leakage. Atmospheric E = air_I + air_U + air_S, attributed once. New upstream supply U_new = previously unposted first charge/use + attributable evidenced irreversible air loss and non-emitted discard of previously unposted stock. These child dispositions are disjoint; previously posted charge/recovered gas carries its existing vector H, not new manufacture. Preserve quantity, original vector and posted/unposted state through unused returns, closing stock and transfers; unknown history blocks completeness. External reusable recovery and non-emitted irrecoverable discard are distinct waste-route quantities, never air. Attribute native quantities once, normalize once, and expand owned treatment once only after route and actual treatment evidence; retain pending treatment as a separate replaceable scenario/gap. | Charge/cylinder balances and dispatch tickets |
-| cp_recovery_closure | closure | recovered_r134a | Equipment charge register, cylinder stock and recovery tickets | I/U/S boundary and lot IDs; opening/closing kg; source and destination transfer IDs; first new charge; external direct charge; recovery and reuse; charged-equipment inflow/outflow; evidenced air loss and non-emitted discard by boundary; external reusable recovery; unused returns; posted/unposted child quantities and original vector/owner; actual treated kg, route, receipt, pending cohort and scenario replacement ID; unexplained residual | Weigh and reconcile I/U/S independently with paired internal transfer IDs; verify air loss, non-emitted discard and child posting state from records. Unknown residual is a gap, not measured air. Match downstream actual treatment and pending obligations to the originating lot. | kg | Each charge/recovery/event and period close | Same equipment fleet and period | R134a only; add separate cards for other actual species | Maintain three disjoint mass boundaries with paired transfer IDs and lot posting status. Installed I: opening_I + new_charge + recovered_charge + equipment_in = closing_I + recovery_to_S + equipment_out + air_I + nonemitted_discard_I. Unused cylinder U: opening_U + external_receipts + transfer_in = closing_U + charge_to_I + unused_returns + transfer_out + air_U + nonemitted_discard_U. Recovered stock S: opening_S + recovery_from_I + transfer_in = closing_S + recovered_charge_to_I + external_recovery + transfer_out + air_S + nonemitted_discard_S. Direct external charges enter I once and bypass U; internal transfers cancel and never create new manufacture. Each air/discard quantity must be evidenced; unexplained balance residual remains unresolved, not inferred leakage. Atmospheric E = air_I + air_U + air_S, attributed once. New upstream supply U_new = previously unposted first charge/use + attributable evidenced irreversible air loss and non-emitted discard of previously unposted stock. These child dispositions are disjoint; previously posted charge/recovered gas carries its existing vector H, not new manufacture. Preserve quantity, original vector and posted/unposted state through unused returns, closing stock and transfers; unknown history blocks completeness. External reusable recovery and non-emitted irrecoverable discard are distinct waste-route quantities, never air. Attribute native quantities once, normalize once, and expand owned treatment once only after route and actual treatment evidence; retain pending treatment as a separate replaceable scenario/gap. Process-owned view of the same source event IDs; partition source quantity across views once, never sum duplicate raw totals. | Charge/cylinder balances and dispatch tickets |
-| cp_waste | closure | waste dispatch and treatment | Weighbridge, wastewater and authorised treatment receipt | specific waste; generation; opening/closing storage; measured dispatch; dispatch cohort and date; received stock; actual treated quantity/date; pending portion; destination/status split; actual/modelled treatment; R_t; V_t; included stages; existing vector owner | Use measured dispatch as primary; reconcile stock/generation; match treatment to the originating dispatch cohort; confirm route/status partition, compatible positive R_t and one treatment owner. | kg; m3 | Each dispatch and closing stocktake | Actual dispatch window; separate future obligations | Property-specific segregated waste | waste_dispatch -> native_attribution -> normalize_once gives b_dispatch; partition into b_t; I_t=(b_t/R_t)*V_t joins I_final once; retain pending/modelled status | Mass/volume and dispatch-cohort reconciliation; R_t/unit/stage evidence; treatment ownership and no-overlap matrix |
+| cp_assets | provision | capital and preparation | As-built survey, asset register, construction bill and life ledger | asset_id; original whole size A0; native unit; supplier R; stage coverage; acquisition/start date; prior fractions; L; current fractions; retirement; replacements | Verify complete original asset and supplier inventory; survey allocations; collect engineering life evidence, never use accounting depreciation alone. Mandatory derivation and reconciliation before delivery: capital_stage before normalize_once; keep full original vector scale Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Item(s); m2; s | At installation, revision, replacement and period close | Original asset history through observation end | Building, pavement, land works and shared assets | per reference flow | Stage/component ledger and life/remaining-fraction reconciliation |
+| cp_land | provision | land interfaces | Cadastral survey, land-state inspection and responsibility records | polygon; actual land cover; area; dates; party/activity owner; occupation; transformation events; soil/biomass evidence; supplier overlaps | Inspect actual site history and cover; separate lease rights from physical land use and identify appropriate primary ecological methods. Mandatory derivation and reconciliation before delivery: Actual area*time and native_attribution; no implied sequestration Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m2; s; m2 year | At starting condition and every change | Full occupied interval; transformation event dates | Each non-overlapping land polygon | per reference flow | Map and baseline/change evidence; method and ownership matrix |
+| cp_operations | operation | utilities and direct exhaust | Meter/submeter logs, fuel stock, supplier bills and exhaust tests | meter_id; raw readings; interval; kWh; gas quantity/NCV; burned/lost stock; heat; water; shared drivers; all beneficiaries; exhaust/capture fuel child posted/unposted status; original vector and owner; inherited cohort H; stock-account reassignment | Read calibrated meters; reconcile supplier quantities, tenant submeters and idle operation; measure direct combustion or use documented compatible factors. Mandatory derivation and reconciliation before delivery: energy_convert/fuel_balance then native_attribution then normalize_once Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kWh; MJ; m3; kg | Meter interval and billing reconciliation each period | Same clipped observation period | Declared property operation and own administration | per reference flow | Calibration; invoice-meter balance; driver completeness |
+| cp_suppliers | operation | purchased services | Supplier scope, activity units and inventory-reference contract | specific service; activity; unit; dates; actual R; V; property extent; stages/components; other owners; exclusions | Obtain supplier native inventory reference and included component list; match service extent and period before expansion. Mandatory derivation and reconciliation before delivery: native_attribution then supplier_expand, normalized once Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | supplier-native unit | Each procurement and changed supplier | Actual contract and delivered interval | Each supplier/property link | per reference flow | Positive R; unit match; signed no-overlap matrix |
+| cp_head_lease | provision | head_lease | Supplier scope, activity units and inventory-reference contract | specific service; activity; unit; dates; actual R; V; property extent; stages/components; other owners; exclusions | Obtain supplier native inventory reference and included component list; match service extent and period before expansion. Mandatory derivation and reconciliation before delivery: native_attribution then supplier_expand, normalized once Process-owned view of the same source event IDs; partition source quantity across views once, never sum duplicate raw totals. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | supplier-native unit | Each procurement and changed supplier | Actual contract and delivered interval | Each supplier/property link | per reference flow | Positive R; unit match; signed no-overlap matrix |
+| cp_materials | operation | own maintenance consumption | Paint purchase, stock, work-order and return records | lot ID; opening; receipts; transfer in/out; measured use; separately measured irreversible unused damage; unused returns; closing; posted/unposted child state; original vector and stock owner; H; actual waste dispatch | Weigh actual work-order consumption; reconcile unused and wasted masses; inspect purchase supplier scope. Mandatory derivation and reconciliation before delivery: stock_balance then native_attribution and normalize_once Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg | Each work order and period stocktake | Opening through closing balance | Specific paint and responsible property | per reference flow | Weighed balances and transfer IDs |
+| cp_refrigerant | operation | R134a charge, leaks and recovery | Equipment charge register, cylinder stock and recovery tickets | I/U/S boundary and lot IDs; opening/closing kg; source and destination transfer IDs; first new charge; external direct charge; recovery and reuse; charged-equipment inflow/outflow; evidenced air loss and non-emitted discard by boundary; external reusable recovery; unused returns; posted/unposted child quantities and original vector/owner; actual treated kg, route, receipt, pending cohort and scenario replacement ID; unexplained residual | Weigh and reconcile I/U/S independently with paired internal transfer IDs; verify air loss, non-emitted discard and child posting state from records. Unknown residual is a gap, not measured air. Match downstream actual treatment and pending obligations to the originating lot. Mandatory derivation and reconciliation before delivery: Maintain three disjoint mass boundaries with paired transfer IDs and lot posting status. Installed I: opening_I + new_charge + recovered_charge + equipment_in = closing_I + recovery_to_S + equipment_out + air_I + nonemitted_discard_I. Unused cylinder U: opening_U + external_receipts + transfer_in = closing_U + charge_to_I + unused_returns + transfer_out + air_U + nonemitted_discard_U. Recovered stock S: opening_S + recovery_from_I + transfer_in = closing_S + recovered_charge_to_I + external_recovery + transfer_out + air_S + nonemitted_discard_S. Direct external charges enter I once and bypass U; internal transfers cancel and never create new manufacture. Each air/discard quantity must be evidenced; unexplained balance residual remains unresolved, not inferred leakage. Atmospheric E = air_I + air_U + air_S, attributed once. New upstream supply U_new = previously unposted first charge/use + attributable evidenced irreversible air loss and non-emitted discard of previously unposted stock. These child dispositions are disjoint; previously posted charge/recovered gas carries its existing vector H, not new manufacture. Preserve quantity, original vector and posted/unposted state through unused returns, closing stock and transfers; unknown history blocks completeness. External reusable recovery and non-emitted irrecoverable discard are distinct waste-route quantities, never air. Attribute native quantities once, normalize once, and expand owned treatment once only after route and actual treatment evidence; retain pending treatment as a separate replaceable scenario/gap. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg | Each charge/recovery/event and period close | Same equipment fleet and period | R134a only; add separate cards for other actual species | per reference flow | Charge/cylinder balances and dispatch tickets |
+| cp_recovery_closure | closure | recovered_r134a | Equipment charge register, cylinder stock and recovery tickets | I/U/S boundary and lot IDs; opening/closing kg; source and destination transfer IDs; first new charge; external direct charge; recovery and reuse; charged-equipment inflow/outflow; evidenced air loss and non-emitted discard by boundary; external reusable recovery; unused returns; posted/unposted child quantities and original vector/owner; actual treated kg, route, receipt, pending cohort and scenario replacement ID; unexplained residual | Weigh and reconcile I/U/S independently with paired internal transfer IDs; verify air loss, non-emitted discard and child posting state from records. Unknown residual is a gap, not measured air. Match downstream actual treatment and pending obligations to the originating lot. Mandatory derivation and reconciliation before delivery: Maintain three disjoint mass boundaries with paired transfer IDs and lot posting status. Installed I: opening_I + new_charge + recovered_charge + equipment_in = closing_I + recovery_to_S + equipment_out + air_I + nonemitted_discard_I. Unused cylinder U: opening_U + external_receipts + transfer_in = closing_U + charge_to_I + unused_returns + transfer_out + air_U + nonemitted_discard_U. Recovered stock S: opening_S + recovery_from_I + transfer_in = closing_S + recovered_charge_to_I + external_recovery + transfer_out + air_S + nonemitted_discard_S. Direct external charges enter I once and bypass U; internal transfers cancel and never create new manufacture. Each air/discard quantity must be evidenced; unexplained balance residual remains unresolved, not inferred leakage. Atmospheric E = air_I + air_U + air_S, attributed once. New upstream supply U_new = previously unposted first charge/use + attributable evidenced irreversible air loss and non-emitted discard of previously unposted stock. These child dispositions are disjoint; previously posted charge/recovered gas carries its existing vector H, not new manufacture. Preserve quantity, original vector and posted/unposted state through unused returns, closing stock and transfers; unknown history blocks completeness. External reusable recovery and non-emitted irrecoverable discard are distinct waste-route quantities, never air. Attribute native quantities once, normalize once, and expand owned treatment once only after route and actual treatment evidence; retain pending treatment as a separate replaceable scenario/gap. Process-owned view of the same source event IDs; partition source quantity across views once, never sum duplicate raw totals. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg | Each charge/recovery/event and period close | Same equipment fleet and period | R134a only; add separate cards for other actual species | per reference flow | Charge/cylinder balances and dispatch tickets |
+| cp_waste | closure | waste dispatch and treatment | Weighbridge, wastewater and authorised treatment receipt | specific waste; generation; opening/closing storage; measured dispatch; dispatch cohort and date; received stock; actual treated quantity/date; pending portion; destination/status split; actual/modelled treatment; R_t; V_t; included stages; existing vector owner | Use measured dispatch as primary; reconcile stock/generation; match treatment to the originating dispatch cohort; confirm route/status partition, compatible positive R_t and one treatment owner. Mandatory derivation and reconciliation before delivery: waste_dispatch -> native_attribution -> normalize_once gives b_dispatch; partition into b_t; I_t=(b_t/R_t)*V_t joins I_final once; retain pending/modelled status Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg; m3 | Each dispatch and closing stocktake | Actual dispatch window; separate future obligations | Property-specific segregated waste | per reference flow | Mass/volume and dispatch-cohort reconciliation; R_t/unit/stage evidence; treatment ownership and no-overlap matrix |
 
 ### Calculation Rules
 

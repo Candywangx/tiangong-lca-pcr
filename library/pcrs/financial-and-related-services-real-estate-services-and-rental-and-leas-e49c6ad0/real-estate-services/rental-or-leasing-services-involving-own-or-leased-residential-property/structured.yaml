@@ -136,9 +136,9 @@ process_inventory:
           name: "Completed residential building"
           flow_type: "product"
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
-          description: "Applies to houses, flats supported by their original building, apartment buildings and primarily residential mixed-use buildings; exclude a duplicate building vector contained in inherited_rental."
+          description: "Mandatory quantity derivation: Use asset_fraction and normalize_native for the owned-building route only; B is equivalent original completed building fraction. Supplier construction scope is A1-A5, with actual structural/system coverage. No inferred default mass or lifetime. Original collection and normalization context: per reference flow Applies to houses, flats supported by their original building, apartment buildings and primarily residential mixed-use buildings; exclude a duplicate building vector contained in inherited_rental."
           amount:
-            expression: "Use asset_fraction and normalize_native for the owned-building route only; B is equivalent original completed building fraction. Supplier construction scope is A1-A5, with actual structural/system coverage. No inferred default mass or lifetime."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -155,9 +155,9 @@ process_inventory:
           name: "Serviced residential mobile home pitch"
           flow_type: "product"
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
-          description: "Site-only route; inventory site works from as-built records and supplier inputs. Missing site-specific coverage cannot be replaced by a building vector."
+          description: "Mandatory quantity derivation: Use asset_fraction and normalize_native on the original measured pitch-infrastructure asset. It contains documented hardstanding, drainage and connections, not the tenant mobile home. Shared access has a separately reconciled allocation. Original collection and normalization context: per reference flow Site-only route; inventory site works from as-built records and supplier inputs. Missing site-specific coverage cannot be replaced by a building vector."
           amount:
-            expression: "Use asset_fraction and normalize_native on the original measured pitch-infrastructure asset. It contains documented hardstanding, drainage and connections, not the tenant mobile home. Shared access has a separately reconciled allocation."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -174,9 +174,9 @@ process_inventory:
           name: "Residential property rental right for one bounded unit for 86400 elapsed seconds"
           flow_type: "product"
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
-          description: "Leaseholder/sublessor route only; not an extra input on top of the same owned-building coverage."
+          description: "Mandatory quantity derivation: Native B is purchased upstream unit-right seconds /86400, after disjoint assignment; use normalize_native. Verify upstream reference, stratum, physical asset/site and terminal coverage; collect additions only. Original collection and normalization context: per reference flow Leaseholder/sublessor route only; not an extra input on top of the same owned-building coverage."
           amount:
-            expression: "Native B is purchased upstream unit-right seconds /86400, after disjoint assignment; use normalize_native. Verify upstream reference, stratum, physical asset/site and terminal coverage; collect additions only."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -193,9 +193,9 @@ process_inventory:
           name: "Deconstruction and treatment of one residential building"
           flow_type: "product"
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
-          description: "Where not contained in upstream supply; collect method and destination for every demolition stream within the supplier inventory, without a second own dispatch expansion."
+          description: "Mandatory quantity derivation: Apply asset_fraction to a separately scoped whole-original-building C1-C4 terminal vector; normalize_native once. Retain scenario versus actual distinction and residual true-up at retirement; no automatic recovery credit. Original collection and normalization context: per reference flow Where not contained in upstream supply; collect method and destination for every demolition stream within the supplier inventory, without a second own dispatch expansion."
           amount:
-            expression: "Apply asset_fraction to a separately scoped whole-original-building C1-C4 terminal vector; normalize_native once. Retain scenario versus actual distinction and residual true-up at retirement; no automatic recovery credit."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -212,9 +212,9 @@ process_inventory:
           name: "Decommissioning and restoration of one residential mobile home pitch"
           flow_type: "product"
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
-          description: "Site-only route when restoration is within physical provision; unavailable terminal records are a gap, not evidence of absence."
+          description: "Mandatory quantity derivation: Apply asset_fraction and normalize_native to the original site restoration scope and original pitch. Use documented local decommissioning responsibility and separately declared future scenario; no tenant-home demolition. Original collection and normalization context: per reference flow Site-only route when restoration is within physical provision; unavailable terminal records are a gap, not evidence of absence."
           amount:
-            expression: "Apply asset_fraction and normalize_native to the original site restoration scope and original pitch. Use documented local decommissioning responsibility and separately declared future scenario; no tenant-home demolition."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -234,9 +234,9 @@ process_inventory:
           name: "Occupation of residential land"
           flow_type: "elementary"
           property_unit: "Area-time / m2*d"
-          description: "Only land occupation not already in the verified upstream asset/right vector; distinguish ground footprint, plot and shared access from floor area."
+          description: "Mandatory quantity derivation: B = integral of attributed occupied land area in m2 times elapsed seconds /86400; use normalize_native. Account retained vacant capacity in the rental pool; new land transformation requires specific additional transformation rows and baseline evidence. Original collection and normalization context: per reference flow Only land occupation not already in the verified upstream asset/right vector; distinguish ground footprint, plot and shared access from floor area."
           amount:
-            expression: "B = integral of attributed occupied land area in m2 times elapsed seconds /86400; use normalize_native. Account retained vacant capacity in the rental pool; new land transformation requires specific additional transformation rows and baseline evidence."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -266,9 +266,9 @@ process_inventory:
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record this exchange where it crosses the declared service boundary; reconcile its module ownership before normalization."
+          description: "Mandatory quantity derivation: Convert meter kWh once; use attribute_native then normalize_native. Include vacancy protection, common areas, supplied systems and rental administration without counting shared meters twice. Original collection and normalization context: per reference flow Record this exchange where it crosses the declared service boundary; reconcile its module ownership before normalization."
           amount:
-            expression: "Convert meter kWh once; use attribute_native then normalize_native. Include vacancy protection, common areas, supplied systems and rental administration without counting shared meters twice."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -285,9 +285,9 @@ process_inventory:
           name: "Potable tap water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Water within included property/site service; supplier water delivery only, excluding separately modelled post-use treatment."
+          description: "Mandatory quantity derivation: Meter delivered volume, separate relevant tenant-independent uses and use attribute_native then normalize_native; do not infer consumption from wastewater dispatch. Original collection and normalization context: per reference flow Water within included property/site service; supplier water delivery only, excluding separately modelled post-use treatment."
           amount:
-            expression: "Meter delivered volume, separate relevant tenant-independent uses and use attribute_native then normalize_native; do not infer consumption from wastewater dispatch."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -304,9 +304,9 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Gas-fired included building systems only; retain actual composition/calorific basis, with separate species emissions."
+          description: "Mandatory quantity derivation: Use the consumption-based fuel_balance policy: upstream native gas B before beneficiary attribution is all fuel removed from stock for use, burned plus loss/waste, not net deliveries. Convert each removed lot mass to MJ using its matched measured net calorific value in MJ/kg, then apply attribute_native and normalize_native once. The supplier vector excludes onsite combustion, which uses burned fuel only. Hold unused stock burden for later consumption/transfer. A lot already allocated to an earlier service inventory must be exactly reversed/restated before reallocation; unresolved prior posting blocks complete normalized supply coverage. Original collection and normalization context: per reference flow Gas-fired included building systems only; retain actual composition/calorific basis, with separate species emissions."
           amount:
-            expression: "Use the consumption-based fuel_balance policy: upstream native gas B before beneficiary attribution is all fuel removed from stock for use, burned plus loss/waste, not net deliveries. Convert each removed lot mass to MJ using its matched measured net calorific value in MJ/kg, then apply attribute_native and normalize_native once. The supplier vector excludes onsite combustion, which uses burned fuel only. Hold unused stock burden for later consumption/transfer. A lot already allocated to an earlier service inventory must be exactly reversed/restated before reallocation; unresolved prior posting blocks complete normalized supply coverage."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -323,9 +323,9 @@ process_inventory:
           name: "District heating heat"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased heat only; do not add supplier fuel or onsite generation for the same heat."
+          description: "Mandatory quantity derivation: Meter delivered heat at the documented building boundary and apply attribute_native then normalize_native; heat supplier vector owns fuel and generation emissions. Original collection and normalization context: per reference flow Purchased heat only; do not add supplier fuel or onsite generation for the same heat."
           amount:
-            expression: "Meter delivered heat at the documented building boundary and apply attribute_native then normalize_native; heat supplier vector owns fuel and generation emissions."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -342,9 +342,9 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane refrigerant"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only documented R134a systems. Other refrigerants require their own chemically specific cards and balances."
+          description: "Mandatory quantity derivation: Use refrigerant_balance: new native supply is first use/charge of unposted gas plus evidenced attributable irreversible unposted-stock air loss and non-emitted discard. Carry posted consumed/lost child vectors once as H; never expand them as new manufacture. Closing/returned/transferred unused stock retains origin and posting status. Attribute once, then normalize once. Original collection and normalization context: per reference flow Only documented R134a systems. Other refrigerants require their own chemically specific cards and balances."
           amount:
-            expression: "Use refrigerant_balance: new native supply is first use/charge of unposted gas plus evidenced attributable irreversible unposted-stock air loss and non-emitted discard. Carry posted consumed/lost child vectors once as H; never expand them as new manufacture. Closing/returned/transferred unused stock retains origin and posting status. Attribute once, then normalize once."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -367,9 +367,9 @@ process_inventory:
           name: "Residential property rental right for one bounded unit for 86400 elapsed seconds"
           flow_type: "product"
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
-          description: "Record this exchange where it crosses the declared service boundary; reconcile its module ownership before normalization."
+          description: "Mandatory quantity derivation: 1 Item(s) per reference flow; delivered Q from right_denominator and cp_rights. Missing or zero Q blocks a normalized dataset while retaining all raw and allocated burdens. Original collection and normalization context: per reference flow Record this exchange where it crosses the declared service boundary; reconcile its module ownership before normalization."
           amount:
-            expression: "1 Item(s) per reference flow; delivered Q from right_denominator and cp_rights. Missing or zero Q blocks a normalized dataset while retaining all raw and allocated burdens."
+            expression: "1 Item(s)"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -387,9 +387,9 @@ process_inventory:
           name: "Domestic wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Included supplied water uses with wastewater crossing the boundary; evaporation is not wastewater."
+          description: "Mandatory quantity derivation: Measured wastewater dispatch is B before attribution/normalization; use waste_balance only to reconcile generation and storage. A wastewater-treatment vector expands this dispatch once; water supplier scope excludes this downstream treatment. Original collection and normalization context: per reference flow Included supplied water uses with wastewater crossing the boundary; evaporation is not wastewater."
           amount:
-            expression: "Measured wastewater dispatch is B before attribution/normalization; use waste_balance only to reconcile generation and storage. A wastewater-treatment vector expands this dispatch once; water supplier scope excludes this downstream treatment."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -406,9 +406,9 @@ process_inventory:
           name: "Recovered 1,1,1,2-tetrafluoroethane refrigerant"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "External reusable R134a recovery only, disjoint from irrecoverable non-emitted r134a_discard and internal recovered-stock transfers."
+          description: "Mandatory quantity derivation: External reusable recovery dispatch B is a physical kg exchange only; internal reuse and irrecoverable discard are excluded. Use refrigerant_balance and refrigerant_disposal for source-lot closure and distinct actual treatment T. Attribute and normalize once; expand owned actual recovery treatment once, never dispatch as well. Original collection and normalization context: per reference flow External reusable R134a recovery only, disjoint from irrecoverable non-emitted r134a_discard and internal recovered-stock transfers."
           amount:
-            expression: "External reusable recovery dispatch B is a physical kg exchange only; internal reuse and irrecoverable discard are excluded. Use refrigerant_balance and refrigerant_disposal for source-lot closure and distinct actual treatment T. Attribute and normalize once; expand owned actual recovery treatment once, never dispatch as well."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -425,9 +425,9 @@ process_inventory:
           name: "Waste 1,1,1,2-tetrafluoroethane for destruction"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Conditional on actual occurrence; keep source lot, disposition and upstream posting owner distinct."
+          description: "Mandatory quantity derivation: Measured non-emitted irrecoverable R134a dispatched from I/U/S. Preserve native dispatch B and upstream child posting state; unposted loss/discard receives supply burden once in refrigerant_balance. Dispatch B/Q is a physical waste exchange, not automatically actual treatment. Use refrigerant_disposal for one actual treatment expansion and pending scenario. Original collection and normalization context: per reference flow Conditional on actual occurrence; keep source lot, disposition and upstream posting owner distinct."
           amount:
-            expression: "Measured non-emitted irrecoverable R134a dispatched from I/U/S. Preserve native dispatch B and upstream child posting state; unposted loss/discard receives supply burden once in refrigerant_balance. Dispatch B/Q is a physical waste exchange, not automatically actual treatment. Use refrigerant_disposal for one actual treatment expansion and pending scenario."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -445,9 +445,9 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Included onsite fossil fuel combustion; model uncertainty and unavailable factors explicitly, without substituting CO2-equivalent for species mass."
+          description: "Mandatory quantity derivation: Use measured species emission or a documented composition/combustion model with actual burned gas and declared source factor; apply attribute_native and normalize_native. No default factor is supplied here; separate direct emissions from upstream fuel supply. Original collection and normalization context: per reference flow Included onsite fossil fuel combustion; model uncertainty and unavailable factors explicitly, without substituting CO2-equivalent for species mass."
           amount:
-            expression: "Use measured species emission or a documented composition/combustion model with actual burned gas and declared source factor; apply attribute_native and normalize_native. No default factor is supplied here; separate direct emissions from upstream fuel supply."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -464,9 +464,9 @@ process_inventory:
           name: "Methane, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Included onsite gas combustion or measured fugitive gas; model uncertainty and unavailable factors explicitly, without substituting CO2-equivalent for species mass."
+          description: "Mandatory quantity derivation: Use measured species emission or a documented composition/combustion model with actual burned gas and declared source factor; apply attribute_native and normalize_native. No default factor is supplied here; separate direct emissions from upstream fuel supply. Original collection and normalization context: per reference flow Included onsite gas combustion or measured fugitive gas; model uncertainty and unavailable factors explicitly, without substituting CO2-equivalent for species mass."
           amount:
-            expression: "Use measured species emission or a documented composition/combustion model with actual burned gas and declared source factor; apply attribute_native and normalize_native. No default factor is supplied here; separate direct emissions from upstream fuel supply."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -483,9 +483,9 @@ process_inventory:
           name: "Dinitrogen monoxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Included onsite gas combustion; model uncertainty and unavailable factors explicitly, without substituting CO2-equivalent for species mass."
+          description: "Mandatory quantity derivation: Use measured species emission or a documented composition/combustion model with actual burned gas and declared source factor; apply attribute_native and normalize_native. No default factor is supplied here; separate direct emissions from upstream fuel supply. Original collection and normalization context: per reference flow Included onsite gas combustion; model uncertainty and unavailable factors explicitly, without substituting CO2-equivalent for species mass."
           amount:
-            expression: "Use measured species emission or a documented composition/combustion model with actual burned gas and declared source factor; apply attribute_native and normalize_native. No default factor is supplied here; separate direct emissions from upstream fuel supply."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -502,9 +502,9 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Include evidenced R134a air losses from installed equipment, unused cylinders and recovered stock; non-emitted discard is separate."
+          description: "Mandatory quantity derivation: E=air_I+air_U+air_S under refrigerant_balance, with disjoint evidenced losses. Pair and cancel internal transfers; never infer air from unexplained residual or non-emitted discard. Attribute E once and divide by Q once; no supplier expansion of this elementary flow. Original collection and normalization context: per reference flow Include evidenced R134a air losses from installed equipment, unused cylinders and recovered stock; non-emitted discard is separate."
           amount:
-            expression: "E=air_I+air_U+air_S under refrigerant_balance, with disjoint evidenced losses. Pair and cancel internal transfers; never infer air from unexplained residual or non-emitted discard. Attribute E once and divide by Q once; no supplier expansion of this elementary flow."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -525,9 +525,9 @@ process_inventory:
           name: "Replacement of one double-glazed PVC-U window"
           flow_type: "product"
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
-          description: "Only this actual replacement type; different windows or other repairs require separate specific exchanges. Expected future replacements are a separate scenario, not falsely reported completed work."
+          description: "Mandatory quantity derivation: Work-order count with window size/configuration; supplier service vector includes specified window manufacture, transport, installation and removed-window treatment. Use attribute_native then normalize_native; no own material/waste duplication. Original collection and normalization context: per reference flow Only this actual replacement type; different windows or other repairs require separate specific exchanges. Expected future replacements are a separate scenario, not falsely reported completed work."
           amount:
-            expression: "Work-order count with window size/configuration; supplier service vector includes specified window manufacture, transport, installation and removed-window treatment. Use attribute_native then normalize_native; no own material/waste duplication."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -544,9 +544,9 @@ process_inventory:
           name: "Residential common-area floor cleaning service"
           flow_type: "product"
           property_unit: "Area / m2"
-          description: "Procured included common-area cleaning only; own cleaning requires separate atomic consumable/equipment cards instead of this complete supplier service."
+          description: "Mandatory quantity derivation: Measured cleaned floor surface per service event, not rentable floor area; count repeated events separately. Supplier vector reference states cleaned m2 and includes its detergent, water, electricity, equipment and waste. Use attribute_native then normalize_native. Original collection and normalization context: per reference flow Procured included common-area cleaning only; own cleaning requires separate atomic consumable/equipment cards instead of this complete supplier service."
           amount:
-            expression: "Measured cleaned floor surface per service event, not rentable floor area; count repeated events separately. Supplier vector reference states cleaned m2 and includes its detergent, water, electricity, equipment and waste. Use attribute_native then normalize_native."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -578,9 +578,9 @@ process_inventory:
           name: "Notebook computer"
           flow_type: "product"
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
-          description: "Actual owned administration notebook; no default mass or useful life, and no duplicate supplier-managed device."
+          description: "Mandatory quantity derivation: Use asset_fraction on a documented original computer manufacturing and terminal scope with disjoint rental-use driver; use normalize_native. Metered operating electricity is separate only if excluded from this vector. Original collection and normalization context: per reference flow Actual owned administration notebook; no default mass or useful life, and no duplicate supplier-managed device."
           amount:
-            expression: "Use asset_fraction on a documented original computer manufacturing and terminal scope with disjoint rental-use driver; use normalize_native. Metered operating electricity is separate only if excluded from this vector."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -597,9 +597,9 @@ process_inventory:
           name: "Passenger car transport service"
           flow_type: "product"
           property_unit: "Vehicle distance / vehicle-km"
-          description: "Actual necessary inspection/repair/administration travel, excluding ordinary independent tenant travel and supplier travel already contained in work vectors."
+          description: "Mandatory quantity derivation: Use incremental trip vehicle-km attributable to rental service via cp_admin_travel, attribute_native and normalize_native. Supplier vehicle service includes vehicle/fuel/operation once. Vehicle-km is not passenger-km; never apply occupancy to an already trip-attributed vehicle quantity. Original collection and normalization context: per reference flow Actual necessary inspection/repair/administration travel, excluding ordinary independent tenant travel and supplier travel already contained in work vectors."
           amount:
-            expression: "Use incremental trip vehicle-km attributable to rental service via cp_admin_travel, attribute_native and normalize_native. Supplier vehicle service includes vehicle/fuel/operation once. Vehicle-km is not passenger-km; never apply occupancy to an already trip-attributed vehicle quantity."
+            expression: "Derived exchange quantity per reference flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -664,96 +664,96 @@ dataset_production:
       flow_role: "inherited_rental"
       record_type: "Contract-right and availability ledger"
       raw_fields: "property/unit id; stratum; exclusive/shared partition; area and occupants; included services; UTC start/end; unavailable seconds; leaseholder upstream right; contract status"
-      collection_method: "Reconcile signed rights, handover, usable-condition and repair records; deduplicate overlaps and clip endpoints; tenant choice not to occupy does not cancel a valid right"
+      collection_method: "Reconcile signed rights, handover, usable-condition and repair records; deduplicate overlaps and clip endpoints; tenant choice not to occupy does not cancel a valid right Mandatory derivation and reconciliation before delivery: Measure purchased usable upstream right-seconds t_up for the declared upstream object and divide by 86400 to obtain native purchased quantity N_up. Keep N_up distinct from downstream delivered Q: vacancy, subletting extent and delivery failures can make them differ. Attribute N_up once to B_inherited; normalize by downstream Q only under normalize_native. Link upstream scope, event IDs and supplier reference without counting its contained assets or operations again. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion."
       unit: "s; Item(s); m2; persons"
       frequency: "Every right/status change"
       temporal_coverage: "Full observation including voids, failed/cancelled/reversed contracts and partial periods"
       site_scope: "Declared residential rental pool with other uses separately identified"
-      aggregation_rule: "Measure purchased usable upstream right-seconds t_up for the declared upstream object and divide by 86400 to obtain native purchased quantity N_up. Keep N_up distinct from downstream delivered Q: vacancy, subletting extent and delivery failures can make them differ. Attribute N_up once to B_inherited; normalize by downstream Q only under normalize_native. Link upstream scope, event IDs and supplier reference without counting its contained assets or operations again."
+      aggregation_rule: "per reference flow"
       quality_evidence: "Traceable contract and availability reconciliation; no rent-based proxy"
     - protocol_id: cp_assets
       process_id: "property_support"
       flow_role: "Building/site/computer, land and terminal support"
       record_type: "Asset/component, land and module ownership register"
       raw_fields: "original id/size; original source-compatible whole-asset area A0; source area convention; per-area supplier R_A and module vector E_A or whole-asset R0 and E0; commissioning; phase dates; life evidence; prior fractions; current fractions; residual; land footprint/condition; terminal scope/scenario; ownership route"
-      collection_method: "Inspect plans, as-built quantities, supplier inventory and prior allocation history; survey pitch works and land separately; reconcile one owner per module and maintain conserved fraction ledger. For per-area construction/terminal vectors verify positive source-compatible A0/R_A, convert E_A to whole-original-asset E0 once using original extent, then R0=1 original asset Item(s). Never substitute leased area or repeat its allocation share"
+      collection_method: "Inspect plans, as-built quantities, supplier inventory and prior allocation history; survey pitch works and land separately; reconcile one owner per module and maintain conserved fraction ledger. For per-area construction/terminal vectors verify positive source-compatible A0/R_A, convert E_A to whole-original-asset E0 once using original extent, then R0=1 original asset Item(s). Never substitute leased area or repeat its allocation share Mandatory derivation and reconciliation before delivery: Use asset_fraction or measured land-area integral before attribute_native where needed. For per-area construction/terminal sources, first E0=(A0/R_A)*E_A and R0=1 original asset Item(s), then expand only normalized b_asset against E0/R0. Never use attributed area as A0 or R0; no second share or Q division Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion."
       unit: "Item(s); s; m2; m2*d; supplier native units"
       frequency: "Acquisition, phase close, replacement, life revision and retirement"
       temporal_coverage: "Pre-observation history plus current window and separately marked future scenario"
       site_scope: "Whole original assets and all beneficiaries including non-residential and idle shares"
-      aggregation_rule: "Use asset_fraction or measured land-area integral before attribute_native where needed. For per-area construction/terminal sources, first E0=(A0/R_A)*E_A and R0=1 original asset Item(s), then expand only normalized b_asset against E0/R0. Never use attributed area as A0 or R0; no second share or Q division"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Original dimensions, service-life basis, source module hashes, reconciliation, local terminal scenario and gap record"
     - protocol_id: cp_admin_assets
       process_id: "rental_admin"
       flow_role: "admin_computer"
       record_type: "Computer asset and original-vector ledger"
       raw_fields: "computer ID/configuration; original count; original R0 and E0; manufacturing/terminal scope; commissioning; phase dates; evidenced remaining service seconds L; prior/current/residual fractions; all beneficiaries and idle assignment"
-      collection_method: "Verify the original complete computer and supplier reference; inspect its service history, all use/idle intervals and lifecycle-stage coverage. No building-area conversion applies to this computer protocol."
+      collection_method: "Verify the original complete computer and supplier reference; inspect its service history, all use/idle intervals and lifecycle-stage coverage. No building-area conversion applies to this computer protocol. Mandatory derivation and reconciliation before delivery: Use asset_fraction to obtain already-attributed original-computer equivalent B, retaining every beneficiary and residual. normalize_native divides by Q once; expand_supplier uses the original same-device R0/E0. No second attribution, building-area factor or duplicate posting. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion."
       unit: "Item(s); s"
       frequency: "Acquisition, phase close, replacement, life revision and retirement"
       temporal_coverage: "Pre-observation history plus current window and separately marked future scenario"
       site_scope: "Whole original assets and all beneficiaries including non-residential and idle shares"
-      aggregation_rule: "Use asset_fraction to obtain already-attributed original-computer equivalent B, retaining every beneficiary and residual. normalize_native divides by Q once; expand_supplier uses the original same-device R0/E0. No second attribution, building-area factor or duplicate posting."
+      aggregation_rule: "per reference flow"
       quality_evidence: "Original dimensions, service-life basis, source module hashes, reconciliation, local terminal scenario and gap record"
     - protocol_id: cp_utilities
       process_id: "rental_operation"
       flow_role: "Utilities, combustion species and electricity"
       record_type: "Meter, fuel stock and emission register"
       raw_fields: "meter ids/readings/time; gas lot ids and original mass units; lot-specific measured NCV and unit; opening/closing stock; gross deliveries; same-lot unused returns; removed quantity split into burned and loss/waste; prior supplier-vector/service posting status; stock burden carried forward; prior restatement references; measured species or documented factor; all beneficiaries"
-      collection_method: "Reconcile meters to supply and subsystem boundaries; separate tenant-independent appliances and included building systems; retain metering gaps and calibrated conversion; obtain actual supplier/combustion evidence. For gas use traceable mass/volume and density/conditions where needed, measured lot-matched NCV converted explicitly to MJ/kg, and reconcile stock quantity plus original vector/posting status. No new supplier expansion for a previously allocated lot without an exact versioned reversal/restatement"
+      collection_method: "Reconcile meters to supply and subsystem boundaries; separate tenant-independent appliances and included building systems; retain metering gaps and calibrated conversion; obtain actual supplier/combustion evidence. For gas use traceable mass/volume and density/conditions where needed, measured lot-matched NCV converted explicitly to MJ/kg, and reconcile stock quantity plus original vector/posting status. No new supplier expansion for a previously allocated lot without an exact versioned reversal/restatement Mandatory derivation and reconciliation before delivery: Native conversion and fuel_balance then attribute_native; gas upstream B is removed burned-plus-lost/wasted fuel energy, not purchases or burned energy alone. Unused stock retains its unallocated upstream burden; unmatched prior postings block complete normalization. B/Q once, no supplier component duplicated Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion."
       unit: "kWh; MJ; m3; kg; s"
       frequency: "Each meter/billing interval and emission campaign"
       temporal_coverage: "Actual intervals clipped consistently; vacancy and protection loads retained"
       site_scope: "Included private/shared/site/admin systems, with excluded uses separately partitioned"
-      aggregation_rule: "Native conversion and fuel_balance then attribute_native; gas upstream B is removed burned-plus-lost/wasted fuel energy, not purchases or burned energy alone. Unused stock retains its unallocated upstream burden; unmatched prior postings block complete normalization. B/Q once, no supplier component duplicated"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Meter calibration, invoices, raw endpoints, source factor identity and gap/uncertainty evidence"
     - protocol_id: cp_refrigerant
       process_id: "rental_operation"
       flow_role: "R134a input, recovery and release"
       record_type: "Separate installed-equipment and cylinder mass ledgers"
       raw_fields: "I/U/S boundary and lot IDs; opening/closing kg; source and destination transfer IDs; first new charge; external direct charge; recovery and reuse; charged-equipment inflow/outflow; evidenced air loss and non-emitted discard by boundary; external reusable recovery; unused returns; posted/unposted child quantities and original vector/owner; actual treated kg, route, receipt, pending cohort and scenario replacement ID; unexplained residual"
-      collection_method: "Weigh and reconcile I/U/S independently with paired internal transfer IDs; verify air loss, non-emitted discard and child posting state from records. Unknown residual is a gap, not measured air. Match downstream actual treatment and pending obligations to the originating lot."
+      collection_method: "Weigh and reconcile I/U/S independently with paired internal transfer IDs; verify air loss, non-emitted discard and child posting state from records. Unknown residual is a gap, not measured air. Match downstream actual treatment and pending obligations to the originating lot. Mandatory derivation and reconciliation before delivery: Maintain three disjoint mass boundaries with paired transfer IDs and lot posting status. Installed I: opening_I + new_charge + recovered_charge + equipment_in = closing_I + recovery_to_S + equipment_out + air_I + nonemitted_discard_I. Unused cylinder U: opening_U + external_receipts + transfer_in = closing_U + charge_to_I + unused_returns + transfer_out + air_U + nonemitted_discard_U. Recovered stock S: opening_S + recovery_from_I + transfer_in = closing_S + recovered_charge_to_I + external_recovery + transfer_out + air_S + nonemitted_discard_S. Direct external charges enter I once and bypass U; internal transfers cancel and never create new manufacture. Each air/discard quantity must be evidenced; unexplained balance residual remains unresolved, not inferred leakage. Atmospheric E = air_I + air_U + air_S, attributed once. New upstream supply U_new = previously unposted first charge/use + attributable evidenced irreversible air loss and non-emitted discard of previously unposted stock. These child dispositions are disjoint; previously posted charge/recovered gas carries its existing vector H, not new manufacture. Preserve quantity, original vector and posted/unposted state through unused returns, closing stock and transfers; unknown history blocks completeness. External reusable recovery and non-emitted irrecoverable discard are distinct waste-route quantities, never air. Attribute native quantities once, normalize once, and expand owned treatment once only after route and actual treatment evidence; retain pending treatment as a separate replaceable scenario/gap. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion."
       unit: "kg"
       frequency: "Every charge, recovery, transfer and phase close"
       temporal_coverage: "Whole observation and explicit commissioning/retirement transfers"
       site_scope: "Each included R134a circuit and cylinder; supplier-contained charge excluded from new virgin supply"
-      aggregation_rule: "Maintain three disjoint mass boundaries with paired transfer IDs and lot posting status. Installed I: opening_I + new_charge + recovered_charge + equipment_in = closing_I + recovery_to_S + equipment_out + air_I + nonemitted_discard_I. Unused cylinder U: opening_U + external_receipts + transfer_in = closing_U + charge_to_I + unused_returns + transfer_out + air_U + nonemitted_discard_U. Recovered stock S: opening_S + recovery_from_I + transfer_in = closing_S + recovered_charge_to_I + external_recovery + transfer_out + air_S + nonemitted_discard_S. Direct external charges enter I once and bypass U; internal transfers cancel and never create new manufacture. Each air/discard quantity must be evidenced; unexplained balance residual remains unresolved, not inferred leakage. Atmospheric E = air_I + air_U + air_S, attributed once. New upstream supply U_new = previously unposted first charge/use + attributable evidenced irreversible air loss and non-emitted discard of previously unposted stock. These child dispositions are disjoint; previously posted charge/recovered gas carries its existing vector H, not new manufacture. Preserve quantity, original vector and posted/unposted state through unused returns, closing stock and transfers; unknown history blocks completeness. External reusable recovery and non-emitted irrecoverable discard are distinct waste-route quantities, never air. Attribute native quantities once, normalize once, and expand owned treatment once only after route and actual treatment evidence; retain pending treatment as a separate replaceable scenario/gap."
+      aggregation_rule: "per reference flow"
       quality_evidence: "Calibrated weighing, equipment identifiers, stock reconciliation and dispatch destination"
     - protocol_id: cp_work
       process_id: "rental_maintenance"
       flow_role: "Cleaning, window work and necessary visits"
       record_type: "Work order and incremental trip log"
       raw_fields: "job type/date; window size/count; cleaned m2 per event; supplier reference and inclusions; wasted/cancelled work; visit purpose; incremental vehicle-km; other beneficiaries"
-      collection_method: "Reconcile completed and failed work, supplier vectors and actual trip records; distinguish own and contracted execution and add specific rows for uncovered consumables"
+      collection_method: "Reconcile completed and failed work, supplier vectors and actual trip records; distinguish own and contracted execution and add specific rows for uncovered consumables Mandatory derivation and reconciliation before delivery: Direct quantities bypass shares; pooled work via attribute_native; normalize_native once Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion."
       unit: "Item(s); m2; vehicle-km"
       frequency: "Every job/event/trip"
       temporal_coverage: "Full current window; future work shown separately as scenario"
       site_scope: "Actual property/site/admin work and all beneficiaries"
-      aggregation_rule: "Direct quantities bypass shares; pooled work via attribute_native; normalize_native once"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Work acceptance, invoices, physical quantities, travel derivation and component-ownership check"
     - protocol_id: cp_admin_travel
       process_id: "rental_admin"
       flow_role: "service_travel"
       record_type: "Work order and incremental trip log"
       raw_fields: "job type/date; window size/count; cleaned m2 per event; supplier reference and inclusions; wasted/cancelled work; visit purpose; incremental vehicle-km; other beneficiaries"
-      collection_method: "Reconcile completed and failed work, supplier vectors and actual trip records; distinguish own and contracted execution and add specific rows for uncovered consumables"
+      collection_method: "Reconcile completed and failed work, supplier vectors and actual trip records; distinguish own and contracted execution and add specific rows for uncovered consumables Mandatory derivation and reconciliation before delivery: Direct quantities bypass shares; pooled work via attribute_native; normalize_native once Process-owned view of the same source event IDs; partition source quantity across views once, never sum duplicate raw totals. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion."
       unit: "Item(s); m2; vehicle-km"
       frequency: "Every job/event/trip"
       temporal_coverage: "Full current window; future work shown separately as scenario"
       site_scope: "Actual property/site/admin work and all beneficiaries"
-      aggregation_rule: "Direct quantities bypass shares; pooled work via attribute_native; normalize_native once Process-owned view of the same source event IDs; partition source quantity across views once, never sum duplicate raw totals."
+      aggregation_rule: "per reference flow"
       quality_evidence: "Work acceptance, invoices, physical quantities, travel derivation and component-ownership check"
     - protocol_id: cp_waste
       process_id: "rental_operation"
       flow_role: "Wastewater dispatch"
       record_type: "Effluent dispatch and storage ledger"
       raw_fields: "generated quantity; opening/closing storage; dispatch meter; treatment receipt; transfers; period; treatment owner"
-      collection_method: "Read actual boundary meter/dispatch records, reconcile storage and destinations; never infer treated volume equals generation"
+      collection_method: "Read actual boundary meter/dispatch records, reconcile storage and destinations; never infer treated volume equals generation Mandatory derivation and reconciliation before delivery: waste_balance reconciles only; measured dispatch is primary native B then one treatment expansion Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion."
       unit: "m3"
       frequency: "Every dispatch or meter interval"
       temporal_coverage: "Full period including stored wastewater"
       site_scope: "Included property/site water services"
-      aggregation_rule: "waste_balance reconciles only; measured dispatch is primary native B then one treatment expansion"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Meter record, transfer/treatment receipt, stock reconciliation and missing-destination disclosure"
   calculation_rules:
     - id: right_q
@@ -944,7 +944,7 @@ data_sources:
     used_for: "Building construction/use/maintenance/replacement/end-of-life decomposition and foreground/background data distinction; primary GWP focus; no adopted default 50-year asset life and no automatic applicability to site-only infrastructure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:db0fce412e64eab7b067bc0205361817dc0211382558f12a70e99110476ee544"
+  source_sha256: "sha256:9317288cc657d587bd70e231b19d36b9dc74f726841dc293095fcda22ada23ff"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7624"
@@ -995,16 +995,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35213"
+    - unit_id: "normative_38513"
       family: "allocation"
       span:
         start:
-          offset: 35213
-          line: 510
+          offset: 38513
+          line: 625
           column: 1
         end:
-          offset: 38291
-          line: 518
+          offset: 41591
+          line: 633
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| al_partition | all inventory rows | Subdivide directly metered uses and exclusive property rights first. Then assign each remaining native quantity once using documented causal drivers: submeter demand for utilities, serviced area/work for cleaning, measured trips for visits, original physical extent and service time for assets. An area driver is an authored fallback only after documented adequacy and sensitivity assessment, not proof that all rooms, tenants or sites cause equal loads. Rent, sale price and asset value are not universal physical allocators. `ghg-product-2011` supports avoiding allocation and then physical relationships; the specific drivers here require foreground evidence. | ghg-product-2011 |\n| al_vacancy | all inventory rows | Driver denominator D covers every beneficiary, non-residential function, owner use, vacant/idle capacity and failed work in the same boundary. D must be positive. Hold unlet/vacant rental-capacity burdens within that rental service pool; after partitioning other functions, divide that pool's total B by delivered Q. Do not allocate vacant shares away and then silently drop them. Record a wholly zero-Q pool's burdens unnormalized for later treatment or explicit stranded-capacity disclosure; no zero-impact service dataset. Do not move unrelated idle assets between pools merely to reduce intensity. | ghg-product-2011 |\n| al_asset | all inventory rows | For each original asset/module vector conserve an original fraction of 1 across prior use, the current phase, other functions and remaining future service. asset_fraction implements a documented calendar-service schedule, including vacancy, based on evidence of original service-life assumptions and actual commissioning. No default life, remaining book value, or new full burden at ownership transfer. On life revision either restate all versioned periods consistently or freeze all prior fractions and spread only the residual across evidenced remaining life. At retirement post residual = 1 minus all prior and all current-phase allocations, partitioned to final responsible pools; never omit current allocations from this subtraction. Retain asset scope changes and maintenance replacements as separate original vectors. This conservation schedule is an authored attribution model, not the Level(s) default reference study period. | ghg-product-2011; jrc-levels12-2021 |\n| al_owner | all inventory rows | Maintain one owner for each vector component. Inherited rental, building/pitch assets, direct land occupation, terminal services, purchased cleaning, replacements and direct utilities have disjoint coverage. Record any non-residential co-function separately. Waste treatment is expanded by one downstream owner; no second treatment or negative recovery credit in the foreground. A supplier's output indicators cannot be substituted for its native service reference or an unqualified inventory vector. | ghg-product-2011; jrc-levels12-2021 |\n"
       headings:
@@ -1023,12 +1023,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35213
-              line: 510
+              offset: 38513
+              line: 625
               column: 1
             end:
-              offset: 35253
-              line: 510
+              offset: 38553
+              line: 625
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1043,16 +1043,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_60817"
+    - unit_id: "normative_70953"
       family: "validation"
       span:
         start:
-          offset: 60817
-          line: 562
+          offset: 70953
+          line: 679
           column: 1
         end:
-          offset: 63329
-          line: 571
+          offset: 73465
+          line: 688
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_reference | complete foreground data package | Check right partition, all required qualifiers, exact Q reconstruction, positive finite denominator, partial periods, valid-but-unoccupied rights and interrupted/unlet intervals. Reject comparisons that imply dwelling, whole-building or mobile-home-site equivalence without a separate functional assessment. | un-cpc30-72111; ghg-product-2011 |\n| vr_conservation | complete foreground data package | Reconcile native pools across all beneficiaries; retain vacancy/failed-work burdens and zero-Q raw totals. Verify raw/native/B/b/I stages, positive compatible supplier R, one Q division, original-size asset reference, and no duplicate inherited or purchased-service components. | ghg-product-2011 |\n| vr_assets | complete foreground data package | Check asset prior plus current plus residual fractions equal one, including every phase at retirement and every lifespan revision; inspect construction, site, land, maintenance, replacement and terminal coverage. Separate expected terminal scenarios from measured events. An unverified asset life or missing original vector is a gap, not an arbitrary zero. | jrc-levels12-2021; ghg-product-2011 |\n| vr_physical | complete foreground data package | Reconcile gas opening/deliveries/unused returns/closing in matched native units; require removed consumption=burned+loss/waste, upstream gas B from consumed lot-matched measured NCV in MJ/kg, and direct combustion from burned fuel only. Verify unused stock burden and exact prior-posting reversal/restatement before any reallocation; no repeated return credit or supplier expansion. Separate refrigerant installed/cylinder/equipment transfers and virgin/reused origin, and use measured waste dispatch once. Resolve data gaps for each additional actual specific exchange before claiming inventory completeness. Require three-boundary gas closure and evidence for each air/discard amount, conserved posted-state H, and separate actual/pending discarded-gas treatment. | jrc-levels12-2021 |\n| vr_review | complete foreground data package | Report performed/skipped checks, identity/data gaps, assumptions and inconclusive relationships. Finite builder measurement checks may not prove this interval/asset algebra; an unsupported relationship remains manual review. Candidate content does not establish scientific, translation or methodology approval. | ghg-product-2011 |\n"
       headings:
@@ -1071,12 +1071,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 60817
-              line: 562
+              offset: 70953
+              line: 679
               column: 1
             end:
-              offset: 60839
-              line: 562
+              offset: 70975
+              line: 679
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1147,119 +1147,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_partition"
       identity_kind: "explicit"
-      unit_id: "normative_35213"
+      unit_id: "normative_38513"
       source_span:
         start:
-          offset: 35326
-          line: 514
+          offset: 38626
+          line: 629
           column: 1
         end:
-          offset: 36047
-          line: 514
+          offset: 39347
+          line: 629
           column: 722
     - pointer: "/allocation_rules/1"
       rule_id: "al_vacancy"
       identity_kind: "explicit"
-      unit_id: "normative_35213"
+      unit_id: "normative_38513"
       source_span:
         start:
-          offset: 36048
-          line: 515
+          offset: 39348
+          line: 630
           column: 1
         end:
-          offset: 36706
-          line: 515
+          offset: 40006
+          line: 630
           column: 659
     - pointer: "/allocation_rules/2"
       rule_id: "al_asset"
       identity_kind: "explicit"
-      unit_id: "normative_35213"
+      unit_id: "normative_38513"
       source_span:
         start:
-          offset: 36707
-          line: 516
+          offset: 40007
+          line: 631
           column: 1
         end:
-          offset: 37715
-          line: 516
+          offset: 41015
+          line: 631
           column: 1009
     - pointer: "/allocation_rules/3"
       rule_id: "al_owner"
       identity_kind: "explicit"
-      unit_id: "normative_35213"
+      unit_id: "normative_38513"
       source_span:
         start:
-          offset: 37716
-          line: 517
+          offset: 41016
+          line: 632
           column: 1
         end:
-          offset: 38290
-          line: 517
+          offset: 41590
+          line: 632
           column: 575
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference"
       identity_kind: "explicit"
-      unit_id: "normative_60817"
+      unit_id: "normative_70953"
       source_span:
         start:
-          offset: 60912
-          line: 566
+          offset: 71048
+          line: 683
           column: 1
         end:
-          offset: 61308
-          line: 566
+          offset: 71444
+          line: 683
           column: 397
     - pointer: "/validation_rules/1"
       rule_id: "vr_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_60817"
+      unit_id: "normative_70953"
       source_span:
         start:
-          offset: 61309
-          line: 567
+          offset: 71445
+          line: 684
           column: 1
         end:
-          offset: 61662
-          line: 567
+          offset: 71798
+          line: 684
           column: 354
     - pointer: "/validation_rules/2"
       rule_id: "vr_assets"
       identity_kind: "explicit"
-      unit_id: "normative_60817"
+      unit_id: "normative_70953"
       source_span:
         start:
-          offset: 61663
-          line: 568
+          offset: 71799
+          line: 685
           column: 1
         end:
-          offset: 62108
-          line: 568
+          offset: 72244
+          line: 685
           column: 446
     - pointer: "/validation_rules/3"
       rule_id: "vr_physical"
       identity_kind: "explicit"
-      unit_id: "normative_60817"
+      unit_id: "normative_70953"
       source_span:
         start:
-          offset: 62109
-          line: 569
+          offset: 72245
+          line: 686
           column: 1
         end:
-          offset: 62947
-          line: 569
+          offset: 73083
+          line: 686
           column: 839
     - pointer: "/validation_rules/4"
       rule_id: "vr_review"
       identity_kind: "explicit"
-      unit_id: "normative_60817"
+      unit_id: "normative_70953"
       source_span:
         start:
-          offset: 62948
-          line: 570
+          offset: 73084
+          line: 687
           column: 1
         end:
-          offset: 63328
-          line: 570
+          offset: 73464
+          line: 687
           column: 381
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1288,27 +1288,27 @@ normative_context:
           column: 228
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35213"
+      unit_id: "normative_38513"
       source_span:
         start:
-          offset: 35213
-          line: 510
+          offset: 38513
+          line: 625
           column: 1
         end:
-          offset: 35253
-          line: 510
+          offset: 38553
+          line: 625
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_60817"
+      unit_id: "normative_70953"
       source_span:
         start:
-          offset: 60817
-          line: 562
+          offset: 70953
+          line: 679
           column: 1
         end:
-          offset: 60839
-          line: 562
+          offset: 70975
+          line: 679
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1317,5 +1317,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:db0fce412e64eab7b067bc0205361817dc0211382558f12a70e99110476ee544"
-  generated_content_sha256: "sha256:e666ed9c2b8058601bf9a2990bb95c5cfebc082adaa0c994552c9a0db7f2c8e4"
+    sha256: "sha256:9317288cc657d587bd70e231b19d36b9dc74f726841dc293095fcda22ada23ff"
+  generated_content_sha256: "sha256:76bff75811c0a3b5edacbb8c4bc2b0f68ca587ae75ec271978d8951102f9bc8e"

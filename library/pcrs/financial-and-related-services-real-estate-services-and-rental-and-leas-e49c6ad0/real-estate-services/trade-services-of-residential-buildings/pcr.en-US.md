@@ -102,11 +102,16 @@ Rows below are minimum atomic candidates, not a license to omit unlisted real fl
 
 ###### Residential property object at stock entry (`property_stock`)
 
+Mandatory quantity derivation: Measured native building-equivalent area B in m2 divided by Q; new-stock supplier production or declared existing retained-start vector; apply supplier_expand. If supplier V is per original object, convert its original R to m2 using that original object's measured compatible area before expansion, not the attributed sold area.
+
+Original collection and normalization context: per reference flow
+
+
 This residential property object at stock entry exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Residential property object at stock entry
 - Flow property / unit: Area / m2
-- Amount rule: Measured native building-equivalent area B in m2 divided by Q; new-stock supplier production or declared existing retained-start vector; apply supplier_expand. If supplier V is per original object, convert its original R to m2 using that original object's measured compatible area before expansion, not the attributed sold area.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -121,11 +126,16 @@ This residential property object at stock entry exchange crosses the declared pr
 
 ###### Occupation, urban land (`land_occupation`)
 
+Mandatory quantity derivation: Measured disjoint plot share times actual holding interval under time_basis; B/Q. Only current foreground occupation absent from supplier scope.
+
+Original collection and normalization context: per reference flow
+
+
 This occupation, urban land exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Occupation, urban land
 - Flow property / unit: Area-time / m2-year
-- Amount rule: Measured disjoint plot share times actual holding interval under time_basis; B/Q. Only current foreground occupation absent from supplier scope.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -136,11 +146,16 @@ This occupation, urban land exchange crosses the declared process boundary. Reta
 
 ###### Transformation, from cropland (`land_transformation_from`)
 
+Mandatory quantity derivation: Conditional actual conversion FROM cropland for the identified development; measured B/Q, paired with land_transformation_to; add distinct origin rows for other actual land classes.
+
+Original collection and normalization context: per reference flow
+
+
 This transformation, from cropland exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Transformation, from cropland
 - Flow property / unit: Area / m2
-- Amount rule: Conditional actual conversion FROM cropland for the identified development; measured B/Q, paired with land_transformation_to; add distinct origin rows for other actual land classes.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -159,11 +174,16 @@ This transformation, from cropland exchange crosses the declared process boundar
 
 ###### Transformation, to urban land (`land_transformation_to`)
 
+Mandatory quantity derivation: Conditional actual conversion TO urban land; same measured area as its disjoint origin rows, B/Q; do not repeat supplier site works.
+
+Original collection and normalization context: per reference flow
+
+
 This transformation, to urban land exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Transformation, to urban land
 - Flow property / unit: Area / m2
-- Amount rule: Conditional actual conversion TO urban land; same measured area as its disjoint origin rows, B/Q; do not repeat supplier site works.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -180,11 +200,16 @@ This transformation, to urban land exchange crosses the declared process boundar
 
 ###### Alternating current (`holding_electricity`)
 
+Mandatory quantity derivation: Stock holding/works electricity net of supplier-contained demand; convert metered kWh times 3.6 to native MJ, attribute once then B/Q.
+
+Original collection and normalization context: per reference flow
+
+
 This alternating current exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Stock holding/works electricity net of supplier-contained demand; convert metered kWh times 3.6 to native MJ, attribute once then B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -195,11 +220,16 @@ This alternating current exchange crosses the declared process boundary. Retain 
 
 ###### Tap water (`holding_water`)
 
+Mandatory quantity derivation: Metered water for holding, cleaning and works outside supplier scope; native B/Q.
+
+Original collection and normalization context: per reference flow
+
+
 This tap water exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Tap water
 - Flow property / unit: Volume / m3
-- Amount rule: Metered water for holding, cleaning and works outside supplier scope; native B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -210,11 +240,16 @@ This tap water exchange crosses the declared process boundary. Retain the specif
 
 ###### Residential building refurbishment service (`refurbishment_service`)
 
+Mandatory quantity derivation: Conditional one specified works package with measured bill of quantities and native supplier reference; B/Q; expand once and exclude contained materials, equipment, energy and waste from direct rows.
+
+Original collection and normalization context: per reference flow
+
+
 This residential building refurbishment service exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Residential building refurbishment service
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Conditional one specified works package with measured bill of quantities and native supplier reference; B/Q; expand once and exclude contained materials, equipment, energy and waste from direct rows.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -225,11 +260,16 @@ This residential building refurbishment service exchange crosses the declared pr
 
 ###### Residential property security patrol service (`security_service`)
 
+Mandatory quantity derivation: Conditional documented patrol hours attributable to stock holding; B/Q with native supplier reference.
+
+Original collection and normalization context: per reference flow
+
+
 This residential property security patrol service exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Residential property security patrol service
 - Flow property / unit: Time / h
-- Amount rule: Conditional documented patrol hours attributable to stock holding; B/Q with native supplier reference.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -240,11 +280,16 @@ This residential property security patrol service exchange crosses the declared 
 
 ###### Residential building preventive maintenance service (`maintenance_service`)
 
+Mandatory quantity derivation: Conditional measured work hours and specified task/equipment coverage; B/Q, excluding included refurbishment and obligations.
+
+Original collection and normalization context: per reference flow
+
+
 This residential building preventive maintenance service exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Residential building preventive maintenance service
 - Flow property / unit: Time / h
-- Amount rule: Conditional measured work hours and specified task/equipment coverage; B/Q, excluding included refurbishment and obligations.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -265,11 +310,16 @@ This residential building preventive maintenance service exchange crosses the de
 
 ###### Wastewater from building cleaning (`wastewater`)
 
+Mandatory quantity derivation: Measured dispatched wastewater B/Q; cp_preparation_waste stock reconciliation does not apply a second correction. Treatment expanded by its assigned downstream owner once.
+
+Original collection and normalization context: per reference flow
+
+
 This wastewater from building cleaning exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Wastewater from building cleaning
 - Flow property / unit: Volume / m3
-- Amount rule: Measured dispatched wastewater B/Q; cp_preparation_waste stock reconciliation does not apply a second correction. Treatment expanded by its assigned downstream owner once.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -280,11 +330,16 @@ This wastewater from building cleaning exchange crosses the declared process bou
 
 ###### Concrete demolition waste (`concrete_waste`)
 
+Mandatory quantity derivation: Conditional weighed concrete dispatched from strip-out or repair B/Q; not full building demolition without occurrence; no repeated supplier-contained waste.
+
+Original collection and normalization context: per reference flow
+
+
 This concrete demolition waste exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Concrete demolition waste
 - Flow property / unit: Mass / kg
-- Amount rule: Conditional weighed concrete dispatched from strip-out or repair B/Q; not full building demolition without occurrence; no repeated supplier-contained waste.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -303,11 +358,16 @@ This concrete demolition waste exchange crosses the declared process boundary. R
 
 ###### Residential property conveyancing service (`conveyancing_service`)
 
+Mandatory quantity derivation: Actual specified conveyancing cases including attributable failed/reversed work; native B/Q, not sale price or legal fee converted to count.
+
+Original collection and normalization context: per reference flow
+
+
 This residential property conveyancing service exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Residential property conveyancing service
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Actual specified conveyancing cases including attributable failed/reversed work; native B/Q, not sale price or legal fee converted to count.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -318,11 +378,16 @@ This residential property conveyancing service exchange crosses the declared pro
 
 ###### Residential property sale brokerage service (`broker_service`)
 
+Mandatory quantity derivation: Conditional purchased brokerage case quantity with actual supplier reference and boundary; B/Q. Own-account output is not this purchased brokerage input.
+
+Original collection and normalization context: per reference flow
+
+
 This residential property sale brokerage service exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Residential property sale brokerage service
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Conditional purchased brokerage case quantity with actual supplier reference and boundary; B/Q. Own-account output is not this purchased brokerage input.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -333,11 +398,16 @@ This residential property sale brokerage service exchange crosses the declared p
 
 ###### Residential building condition inspection service (`inspection_service`)
 
+Mandatory quantity derivation: Conditional actual inspection count and object coverage; B/Q, including failed attempt work allocated to its originating cohort.
+
+Original collection and normalization context: per reference flow
+
+
 This residential building condition inspection service exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Residential building condition inspection service
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Conditional actual inspection count and object coverage; B/Q, including failed attempt work allocated to its originating cohort.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -348,11 +418,16 @@ This residential building condition inspection service exchange crosses the decl
 
 ###### Alternating current (`transaction_electricity`)
 
+Mandatory quantity derivation: Measured office/showing electricity not in purchased service vectors; kWh times 3.6, share once then B/Q.
+
+Original collection and normalization context: per reference flow
+
+
 This alternating current exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Measured office/showing electricity not in purchased service vectors; kWh times 3.6, share once then B/Q.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -363,11 +438,16 @@ This alternating current exchange crosses the declared process boundary. Retain 
 
 ###### Property transaction server hosting service (`cloud_service`)
 
+Mandatory quantity derivation: Conditional metered reserved server-instance hours at declared configuration, including idle provisioned hours; use actual native service reference, B/Q; do not count supplier electricity or hardware again.
+
+Original collection and normalization context: per reference flow
+
+
 This property transaction server hosting service exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Property transaction server hosting service
 - Flow property / unit: Time / h
-- Amount rule: Conditional metered reserved server-instance hours at declared configuration, including idle provisioned hours; use actual native service reference, B/Q; do not count supplier electricity or hardware again.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -378,11 +458,16 @@ This property transaction server hosting service exchange crosses the declared p
 
 ###### Passenger car travel service (`passenger_travel`)
 
+Mandatory quantity derivation: Conditional necessary incremental seller/buyer viewing or handover travel; trip distance times attributable passengers and purpose share once; B/Q. Vehicle-km supplier requires documented occupancy conversion; unrelated commuting/independent travel excluded with reason.
+
+Original collection and normalization context: per reference flow
+
+
 This passenger car travel service exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Passenger car travel service
 - Flow property / unit: Passenger-distance / person-km
-- Amount rule: Conditional necessary incremental seller/buyer viewing or handover travel; trip distance times attributable passengers and purpose share once; B/Q. Vehicle-km supplier requires documented occupancy conversion; unrelated commuting/independent travel excluded with reason.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -393,11 +478,16 @@ This passenger car travel service exchange crosses the declared process boundary
 
 ###### Uncoated office printing paper (`office_paper`)
 
+Mandatory quantity derivation: Use paper_consumption to separate document use U and irreversible unused damage L. Fresh B contains attributable unposted U+L; posted children carry H. Normalize and expand fresh B once, add H/Q once, and keep waste dispatch/treatment independent.
+
+Original collection and normalization context: per reference flow
+
+
 This uncoated office printing paper exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Uncoated office printing paper
 - Flow property / unit: Mass / kg
-- Amount rule: Use paper_consumption to separate document use U and irreversible unused damage L. Fresh B contains attributable unposted U+L; posted children carry H. Normalize and expand fresh B once, add H/Q once, and keep waste dispatch/treatment independent.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -416,6 +506,11 @@ This uncoated office printing paper exchange crosses the declared process bounda
 
 ###### Completed own-account residential property transfer (`residential_transfer`)
 
+Mandatory quantity derivation: 1 Item(s)
+
+Original collection and normalization context: per reference flow
+
+
 This completed own-account residential property transfer exchange crosses the declared output boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Completed own-account residential property transfer
@@ -433,11 +528,16 @@ This completed own-account residential property transfer exchange crosses the de
 
 ###### Waste office printing paper (`paper_waste`)
 
+Mandatory quantity derivation: Conditional measured dispatch B/Q; production consumption and dispatch need not coincide in the same window; treatment assigned once.
+
+Original collection and normalization context: per reference flow
+
+
 This waste office printing paper exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Waste office printing paper
 - Flow property / unit: Mass / kg
-- Amount rule: Conditional measured dispatch B/Q; production consumption and dispatch need not coincide in the same window; treatment assigned once.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -456,11 +556,16 @@ This waste office printing paper exchange crosses the declared process boundary.
 
 ###### Residential building defect repair service (`defect_repair`)
 
+Mandatory quantity derivation: Conditional seller-responsibility repair hours over evidenced horizon, observed plus nonoverlapping future model B/Q; replace forecast with actual, never add both.
+
+Original collection and normalization context: per reference flow
+
+
 This residential building defect repair service exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Residential building defect repair service
 - Flow property / unit: Time / h
-- Amount rule: Conditional seller-responsibility repair hours over evidenced horizon, observed plus nonoverlapping future model B/Q; replace forecast with actual, never add both.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -489,11 +594,16 @@ This residential building defect repair service exchange crosses the declared pr
 
 ###### Office building (`office_building`)
 
+Mandatory quantity derivation: Use capital_remaining to derive target fraction f_target from fixed phase-opening F_p/C_p and actual consumed capacity with its disjoint target assignment; B=A0*f_target is already attributed original office building-equivalent area, then divide by Q once; bypass another native_attribution share; original whole-building supplier R is its original total area, not the attributable office or sold-property area.
+
+Original collection and normalization context: per reference flow
+
+
 This office building exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Office building
 - Flow property / unit: Area / m2
-- Amount rule: Use capital_remaining to derive target fraction f_target from fixed phase-opening F_p/C_p and actual consumed capacity with its disjoint target assignment; B=A0*f_target is already attributed original office building-equivalent area, then divide by Q once; bypass another native_attribution share; original whole-building supplier R is its original total area, not the attributable office or sold-property area.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -504,11 +614,16 @@ This office building exchange crosses the declared process boundary. Retain the 
 
 ###### Laptop computer (`laptop_computer`)
 
+Mandatory quantity derivation: Use capital_remaining to derive target fraction f_target from fixed phase-opening F_p/C_p and actual consumed capacity with its disjoint target assignment; B=A0*f_target is already attributed original-equivalent laptop quantity, then divide by Q once; bypass another native_attribution share; supplier R is original complete device count; include manufacture and end of life without default mass or useful life.
+
+Original collection and normalization context: per reference flow
+
+
 This laptop computer exchange crosses the declared process boundary. Retain the specific object, activity or measured dispatch and its linked collection evidence.
 
 - Selected flow: Laptop computer
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Use capital_remaining to derive target fraction f_target from fixed phase-opening F_p/C_p and actual consumed capacity with its disjoint target assignment; B=A0*f_target is already attributed original-equivalent laptop quantity, then divide by Q once; bypass another native_attribution share; supplier R is original complete device count; include manufacture and end of life without default mass or useful life.
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -540,21 +655,23 @@ This laptop computer exchange crosses the declared process boundary. Retain the 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Collection-output contract: Amount rule states the final exchange quantity at the declared reference flow. The mandatory quantity derivation on each flow card and each protocol collection method remain normative, including every condition, calculation-rule link, raw quantity, stock balance and Q normalization. Aggregation rule identifies the delivered result basis, not the raw observation basis. Measurement-basis checks do not verify the arithmetic, empirical inputs, applicability or scientific approval of these derivations.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_transfer | conveyance | Completed output and cohort | Trading-stock and handover register | object_id; contract_id; stock_entry; legal_transfer; physical_handover; state; rescission; stratum; Q; responsibility_horizon | Reconcile stock ledger, executed conveyance, acceptance and possession records; confirm seller stock rather than fixed assets | Item(s); timestamps | Each event and cohort close | Complete seller cycle and subsequent reversals/obligations | All completed, failed, pending and reversed cases of the declared seller/strata | Unique completed object count Q; retain failed-work and WIP reconciliation; output per reference flow is 1 Item(s) | Signed completion, title/interest and handover evidence; reconciliation to accounts |
-| cp_property | property_provision | Building and associated land | Property survey and supplier scope ledger | object_id; new/retained; original supplier R; module scope; measured private/common/plot areas; right fraction; prior burdens; holding intervals; land class change | Inspect surveys, plans, stock-entry condition and supplier original inventory; identify retained/new elements and exact overlap | Item(s); m2; m2-year | At acquisition, works and transfer | Opening history and complete cohort | Full original building/site plus every shared beneficiary | Reconcile original quantities, disjoint assigned shares and unsold carry; B then B/Q; no monetary conversion | Survey convention, area map, original reference, inherited-boundary declaration |
-| cp_holding_utilities | preparation | Holding/preparation utilities | Meter and supplier invoice ledger | meter_id; carrier; readings; interval; kWh; m3; supplier-contained demand; direct/shared flag; drivers | Read meters; subtract only documented duplicate supplier coverage and reconcile site total; retain losses and unassigned portions | kWh; MJ; m3 | Meter interval | Complete stock cycle with actual opening/closing readings and clipping | This process only; one raw meter/event ledger with disjoint preparation/conveyance allocations, all other beneficiaries and idle capacity reconciled | Convert kWh to MJ times 3.6, direct amounts or one disjoint share into B, then B/Q Never import the same full meter total into both process protocols; retain shared event IDs and disjoint attributed components. | Meter calibration, invoices, complete driver denominator and overlap reconciliation |
-| cp_transaction_utilities | conveyance | Transaction utilities | Meter and supplier invoice ledger | meter_id; carrier; readings; interval; kWh; m3; supplier-contained demand; direct/shared flag; drivers | Read meters; subtract only documented duplicate supplier coverage and reconcile site total; retain losses and unassigned portions | kWh; MJ; m3 | Meter interval | Complete stock cycle with actual opening/closing readings and clipping | This process only; one raw meter/event ledger with disjoint preparation/conveyance allocations, all other beneficiaries and idle capacity reconciled | Convert kWh to MJ times 3.6, direct amounts or one disjoint share into B, then B/Q Never import the same full meter total into both process protocols; retain shared event IDs and disjoint attributed components. | Meter calibration, invoices, complete driver denominator and overlap reconciliation |
-| cp_works | preparation | Refurbishment, maintenance and security | Signed work orders and supplier native reference | task_id; object_id; scope; quantities; hours; supplier_R; vector_V; included inputs/wastes; completion/absence | Match work acceptance, bills of quantities and contractor dataset boundary; separate each contracted function | Item(s); h | Each task | Stock entry to handover | Complete identified property/associated land | Native converted direct quantities or shared quantities once into B; retain supplier-contained components only in vector; B/Q | Acceptance, absence declaration, material/waste overlap map |
-| cp_preparation_waste | preparation | Preparation waste dispatch/treatment | Weighed dispatch and storage ledger | waste_type; generated; opening_store; closing_store; dispatch; treatment_owner; supplier coverage | Measure dispatch; reconcile opening+generation-dispatch=closing with identified corrections, do not correct measured dispatch twice | kg; m3 | Each dispatch | Full cohort and clipped storage windows | Waste generated by this process; shared dispatch event IDs carry disjoint process masses/volumes and one treatment owner | Measured disjoint dispatch B/Q; treatment expansion once by named owner; stock balance is reconciliation | Weighbridge/volume evidence, consignment, treatment reference and boundary |
-| cp_transaction_waste | conveyance | Transaction waste dispatch/treatment | Weighed dispatch and storage ledger | waste_type; generated; opening_store; closing_store; dispatch; treatment_owner; supplier coverage | Measure dispatch; reconcile opening+generation-dispatch=closing with identified corrections, do not correct measured dispatch twice | kg; m3 | Each dispatch | Full cohort and clipped storage windows | Waste generated by this process; shared dispatch event IDs carry disjoint process masses/volumes and one treatment owner | Measured disjoint dispatch B/Q; treatment expansion once by named owner; stock balance is reconciliation | Weighbridge/volume evidence, consignment, treatment reference and boundary |
-| cp_transaction | conveyance | Purchased transaction functions, IT and paper | Case, hosting, paper consumption and stock/posting ledger | paper lot ID; direct usage U or stock-derived usage path; separate irreversible unused damage L; opening/receipts/returns/closing/transfers kg; posted/unposted children; original vector/owner; H; service case ID/type/native R/V; hosting configuration/provisioned hours; work outcome | Reconcile contracted services including failed/reversed work; hosting uses original reference and actual provisioned intervals. For paper choose direct measured consumption OR complete stock-derived consumption under paper_consumption; record unused returns as a stock movement, never deduct them from directly measured consumption | Item(s); h; kg | Each case/billing interval and stock movement | Complete cohort, failed work, idle provision and opening/closing stock | All relevant offices, contracts, paper lots and beneficiaries | Services: convert native units, attribute once and use B/Q. Paper: apply paper_consumption to measured U and separate L, fresh child B and conserved inherited H; no duplicate manufacturing or return credit. | Supplier boundary, invoices, capacity schedule, exclusive path selection, stock balance, lot transfer and upstream-posting conservation |
-| cp_travel | conveyance | Incremental viewing/handover travel | Trip-purpose and occupancy record | trip_id; distance; passengers; occupancy; purpose_share; payer; vehicle/service type; supplier_unit | Collect actual routes and necessary incremental purpose; reconcile multi-purpose journeys and outsourced coverage | person-km; vehicle-km | Each trip | All cohort attempts | Seller and necessary attributable participant trips | Passenger-distance=vehicle-distance times attributable passengers times one purpose share; native conversion before B/Q | Trip log, occupancy and purpose evidence; exclusion explanation |
-| cp_obligations | obligations | Retained seller duties | Obligation and fulfilment register | origin_object; duty; start; end; hours; materials; supplier_R; actual/modelled status; forecast replacement | Read actual contract/responsibility evidence; collect actual tasks and model remaining tasks from documented scenario without invented defaults | h; dates | Each task and horizon update | Full declared duty horizon beyond handover | Originating transferred cohort | Observed native work plus disjoint unfulfilled forecast into B; remove forecast as actual is posted; B/Q | Contract evidence, model basis, uncertainty and actual/forecast reconciliation |
-| cp_capital | capital_support | Office and computer lifecycle capacity | Versioned asset-phase capacity and posting ledger | asset_id; A0; original R; lifecycle V; phase_id; phase_start/end; prior_posted_fractions; F_p; C_p; capacity_unit; nonoverlapping interval_id; actual busy capacity by function; actual idle capacity; idle assignment drivers; c_pk; c_ipk; current posted fractions; revision; terminal driver t_i; retirement residual | Verify original asset inventory and capacity evidence; fix phase-opening F_p/C_p; measure actual consumed provisioned capacity including busy and idle in that same unit; assign idle once across all benefiting functions using evidenced reserved/causal drivers; reconcile sum_i c_ipk=c_pk; retain every current posting at revision/retirement | m2; Item(s); declared capacity unit; fraction | Each disjoint interval, phase revision and retirement | Whole asset lifecycle, phase openings and actual cohort intervals | All benefiting functions, failed work and idle capacity | capital_remaining derives delta_f_ipk=F_p*c_ipk/C_p; B_i=A0*f_target is already attributed; divide by Q once and expand only against original R; no second native_attribution share | Original references, positive capacity/driver evidence, fixed phase version, interval map and all-phase fraction conservation |
+| cp_property | property_provision | Building and associated land | Property survey and supplier scope ledger | object_id; new/retained; original supplier R; module scope; measured private/common/plot areas; right fraction; prior burdens; holding intervals; land class change | Inspect surveys, plans, stock-entry condition and supplier original inventory; identify retained/new elements and exact overlap Mandatory derivation and reconciliation before delivery: Reconcile original quantities, disjoint assigned shares and unsold carry; B then B/Q; no monetary conversion Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Item(s); m2; m2-year | At acquisition, works and transfer | Opening history and complete cohort | Full original building/site plus every shared beneficiary | per reference flow | Survey convention, area map, original reference, inherited-boundary declaration |
+| cp_holding_utilities | preparation | Holding/preparation utilities | Meter and supplier invoice ledger | meter_id; carrier; readings; interval; kWh; m3; supplier-contained demand; direct/shared flag; drivers | Read meters; subtract only documented duplicate supplier coverage and reconcile site total; retain losses and unassigned portions Mandatory derivation and reconciliation before delivery: Convert kWh to MJ times 3.6, direct amounts or one disjoint share into B, then B/Q Never import the same full meter total into both process protocols; retain shared event IDs and disjoint attributed components. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kWh; MJ; m3 | Meter interval | Complete stock cycle with actual opening/closing readings and clipping | This process only; one raw meter/event ledger with disjoint preparation/conveyance allocations, all other beneficiaries and idle capacity reconciled | per reference flow | Meter calibration, invoices, complete driver denominator and overlap reconciliation |
+| cp_transaction_utilities | conveyance | Transaction utilities | Meter and supplier invoice ledger | meter_id; carrier; readings; interval; kWh; m3; supplier-contained demand; direct/shared flag; drivers | Read meters; subtract only documented duplicate supplier coverage and reconcile site total; retain losses and unassigned portions Mandatory derivation and reconciliation before delivery: Convert kWh to MJ times 3.6, direct amounts or one disjoint share into B, then B/Q Never import the same full meter total into both process protocols; retain shared event IDs and disjoint attributed components. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kWh; MJ; m3 | Meter interval | Complete stock cycle with actual opening/closing readings and clipping | This process only; one raw meter/event ledger with disjoint preparation/conveyance allocations, all other beneficiaries and idle capacity reconciled | per reference flow | Meter calibration, invoices, complete driver denominator and overlap reconciliation |
+| cp_works | preparation | Refurbishment, maintenance and security | Signed work orders and supplier native reference | task_id; object_id; scope; quantities; hours; supplier_R; vector_V; included inputs/wastes; completion/absence | Match work acceptance, bills of quantities and contractor dataset boundary; separate each contracted function Mandatory derivation and reconciliation before delivery: Native converted direct quantities or shared quantities once into B; retain supplier-contained components only in vector; B/Q Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Item(s); h | Each task | Stock entry to handover | Complete identified property/associated land | per reference flow | Acceptance, absence declaration, material/waste overlap map |
+| cp_preparation_waste | preparation | Preparation waste dispatch/treatment | Weighed dispatch and storage ledger | waste_type; generated; opening_store; closing_store; dispatch; treatment_owner; supplier coverage | Measure dispatch; reconcile opening+generation-dispatch=closing with identified corrections, do not correct measured dispatch twice Mandatory derivation and reconciliation before delivery: Measured disjoint dispatch B/Q; treatment expansion once by named owner; stock balance is reconciliation Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg; m3 | Each dispatch | Full cohort and clipped storage windows | Waste generated by this process; shared dispatch event IDs carry disjoint process masses/volumes and one treatment owner | per reference flow | Weighbridge/volume evidence, consignment, treatment reference and boundary |
+| cp_transaction_waste | conveyance | Transaction waste dispatch/treatment | Weighed dispatch and storage ledger | waste_type; generated; opening_store; closing_store; dispatch; treatment_owner; supplier coverage | Measure dispatch; reconcile opening+generation-dispatch=closing with identified corrections, do not correct measured dispatch twice Mandatory derivation and reconciliation before delivery: Measured disjoint dispatch B/Q; treatment expansion once by named owner; stock balance is reconciliation Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg; m3 | Each dispatch | Full cohort and clipped storage windows | Waste generated by this process; shared dispatch event IDs carry disjoint process masses/volumes and one treatment owner | per reference flow | Weighbridge/volume evidence, consignment, treatment reference and boundary |
+| cp_transaction | conveyance | Purchased transaction functions, IT and paper | Case, hosting, paper consumption and stock/posting ledger | paper lot ID; direct usage U or stock-derived usage path; separate irreversible unused damage L; opening/receipts/returns/closing/transfers kg; posted/unposted children; original vector/owner; H; service case ID/type/native R/V; hosting configuration/provisioned hours; work outcome | Reconcile contracted services including failed/reversed work; hosting uses original reference and actual provisioned intervals. For paper choose direct measured consumption OR complete stock-derived consumption under paper_consumption; record unused returns as a stock movement, never deduct them from directly measured consumption Mandatory derivation and reconciliation before delivery: Services: convert native units, attribute once and use B/Q. Paper: apply paper_consumption to measured U and separate L, fresh child B and conserved inherited H; no duplicate manufacturing or return credit. Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Item(s); h; kg | Each case/billing interval and stock movement | Complete cohort, failed work, idle provision and opening/closing stock | All relevant offices, contracts, paper lots and beneficiaries | per reference flow | Supplier boundary, invoices, capacity schedule, exclusive path selection, stock balance, lot transfer and upstream-posting conservation |
+| cp_travel | conveyance | Incremental viewing/handover travel | Trip-purpose and occupancy record | trip_id; distance; passengers; occupancy; purpose_share; payer; vehicle/service type; supplier_unit | Collect actual routes and necessary incremental purpose; reconcile multi-purpose journeys and outsourced coverage Mandatory derivation and reconciliation before delivery: Passenger-distance=vehicle-distance times attributable passengers times one purpose share; native conversion before B/Q Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | person-km; vehicle-km | Each trip | All cohort attempts | Seller and necessary attributable participant trips | per reference flow | Trip log, occupancy and purpose evidence; exclusion explanation |
+| cp_obligations | obligations | Retained seller duties | Obligation and fulfilment register | origin_object; duty; start; end; hours; materials; supplier_R; actual/modelled status; forecast replacement | Read actual contract/responsibility evidence; collect actual tasks and model remaining tasks from documented scenario without invented defaults Mandatory derivation and reconciliation before delivery: Observed native work plus disjoint unfulfilled forecast into B; remove forecast as actual is posted; B/Q Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | h; dates | Each task and horizon update | Full declared duty horizon beyond handover | Originating transferred cohort | per reference flow | Contract evidence, model basis, uncertainty and actual/forecast reconciliation |
+| cp_capital | capital_support | Office and computer lifecycle capacity | Versioned asset-phase capacity and posting ledger | asset_id; A0; original R; lifecycle V; phase_id; phase_start/end; prior_posted_fractions; F_p; C_p; capacity_unit; nonoverlapping interval_id; actual busy capacity by function; actual idle capacity; idle assignment drivers; c_pk; c_ipk; current posted fractions; revision; terminal driver t_i; retirement residual | Verify original asset inventory and capacity evidence; fix phase-opening F_p/C_p; measure actual consumed provisioned capacity including busy and idle in that same unit; assign idle once across all benefiting functions using evidenced reserved/causal drivers; reconcile sum_i c_ipk=c_pk; retain every current posting at revision/retirement Mandatory derivation and reconciliation before delivery: capital_remaining derives delta_f_ipk=F_p*c_ipk/C_p; B_i=A0*f_target is already attributed; divide by Q once and expand only against original R; no second native_attribution share Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m2; Item(s); declared capacity unit; fraction | Each disjoint interval, phase revision and retirement | Whole asset lifecycle, phase openings and actual cohort intervals | All benefiting functions, failed work and idle capacity | per reference flow | Original references, positive capacity/driver evidence, fixed phase version, interval map and all-phase fraction conservation |
 
 ### Calculation Rules
 

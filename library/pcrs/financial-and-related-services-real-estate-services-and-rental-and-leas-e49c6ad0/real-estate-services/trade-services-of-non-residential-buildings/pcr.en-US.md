@@ -99,11 +99,16 @@ All cards retain their physical quantity and provenance under calc_stage. Enviro
 
 ###### Non-residential building asset at acquisition (`property_stock`)
 
+Mandatory quantity derivation: calc_stock: native original-asset quantity B_stock/Q; a transferred unit may be a measured fraction of one original whole asset, not one new whole-building vector
+
+Original collection and normalization context: per reference flow
+
+
 Includes acquired building and documented associated site/land burden from upstream history; physical rights and source scope are mandatory. No acquisition price is exchanged as mass.
 
 - Selected flow: Non-residential building asset at acquisition
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- Amount rule: calc_stock: native original-asset quantity B_stock/Q; a transferred unit may be a measured fraction of one original whole asset, not one new whole-building vector
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -132,11 +137,16 @@ Includes acquired building and documented associated site/land burden from upstr
 
 ###### Ready-mixed concrete (`concrete`)
 
+Mandatory quantity derivation: calc_material then calc_stage: attributable consumed and lost concrete B_concrete/Q, only seller works not already in property/construction supplier
+
+Original collection and normalization context: per reference flow
+
+
 Conditional actual installation, extension or repair; retained fabric is not newly purchased concrete.
 
 - Selected flow: Ready-mixed concrete
 - Flow property / unit: Mass / kg
-- Amount rule: calc_material then calc_stage: attributable consumed and lost concrete B_concrete/Q, only seller works not already in property/construction supplier
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -147,11 +157,16 @@ Conditional actual installation, extension or repair; retained fabric is not new
 
 ###### Steel reinforcing bar (`rebar`)
 
+Mandatory quantity derivation: calc_material then calc_stage: B_rebar/Q in kg with unused unposted stock carried forward
+
+Original collection and normalization context: per reference flow
+
+
 Conditional steel reinforcement in seller work; collect grade and source.
 
 - Selected flow: Steel reinforcing bar
 - Flow property / unit: Mass / kg
-- Amount rule: calc_material then calc_stage: B_rebar/Q in kg with unused unposted stock carried forward
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -162,11 +177,16 @@ Conditional steel reinforcement in seller work; collect grade and source.
 
 ###### Water-based acrylic exterior paint (`paint`)
 
+Mandatory quantity derivation: calc_material then calc_stage: B_paint/Q; formulated product mass, not dry polymer mass
+
+Original collection and normalization context: per reference flow
+
+
 Conditional actual product; other coating chemistries need their own atomic cards.
 
 - Selected flow: Water-based acrylic exterior paint
 - Flow property / unit: Mass / kg
-- Amount rule: calc_material then calc_stage: B_paint/Q; formulated product mass, not dry polymer mass
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -181,11 +201,16 @@ Conditional actual product; other coating chemistries need their own atomic card
 
 ###### Transformation to industrial land (`land_transform`)
 
+Mandatory quantity derivation: calc_land then calc_stage: actual once-only converted area B_transform/Q, with separate from-land flow added for the actual origin category
+
+Original collection and normalization context: per reference flow
+
+
 Conditional industrial-site conversion absent from upstream property vector; other land classes require separate named flows. Land sale itself is not transformation.
 
 - Selected flow: Transformation to industrial land
 - Flow property / unit: Area / m2
-- Amount rule: calc_land then calc_stage: actual once-only converted area B_transform/Q, with separate from-land flow added for the actual origin category
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -202,11 +227,16 @@ Conditional industrial-site conversion absent from upstream property vector; oth
 
 ###### Waste concrete (`waste_concrete`)
 
+Mandatory quantity derivation: calc_waste then calc_stage: measured dispatch B_waste_concrete/Q; generated and stored mass reconciled separately
+
+Original collection and normalization context: per reference flow
+
+
 Actual seller preparation/demolition waste not already in supplier; one downstream treatment owner.
 
 - Selected flow: Waste concrete
 - Flow property / unit: Mass / kg
-- Amount rule: calc_waste then calc_stage: measured dispatch B_waste_concrete/Q; generated and stored mass reconciled separately
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -225,11 +255,16 @@ Actual seller preparation/demolition waste not already in supplier; one downstre
 
 ###### Alternating current (`electricity`)
 
+Mandatory quantity derivation: calc_stage: B_electricity=3.6 times attributable kWh; b=B_electricity/Q. Include actual held-stock and trading-site electricity once, with disjoint site records
+
+Original collection and normalization context: per reference flow
+
+
 Provider and voltage are unspecified identity fields, not permission to use an arbitrary grid factor. Exclude supplier-contained electricity.
 
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: calc_stage: B_electricity=3.6 times attributable kWh; b=B_electricity/Q. Include actual held-stock and trading-site electricity once, with disjoint site records
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -240,11 +275,16 @@ Provider and voltage are unspecified identity fields, not permission to use an a
 
 ###### Natural gas (`natural_gas`)
 
+Mandatory quantity derivation: calc_fuel then calc_stage: keep net physical gas supply separate; only unposted consumed/lost child B_fuel enters fresh P/Q expansion, while documented consumed posted J enters H/Q without fresh manufacture; retain volume-to-mass conditions
+
+Original collection and normalization context: per reference flow
+
+
 Conditional heating/commissioning fuel; upstream supply includes losses and waste, while combustion uses only burned gas.
 
 - Selected flow: Natural gas
 - Flow property / unit: Mass / kg
-- Amount rule: calc_fuel then calc_stage: keep net physical gas supply separate; only unposted consumed/lost child B_fuel enters fresh P/Q expansion, while documented consumed posted J enters H/Q without fresh manufacture; retain volume-to-mass conditions
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -255,11 +295,16 @@ Conditional heating/commissioning fuel; upstream supply includes losses and wast
 
 ###### Tap water (`water`)
 
+Mandatory quantity derivation: calc_stage: attributable metered water B_water/Q with leak and stock reconciliation
+
+Original collection and normalization context: per reference flow
+
+
 Include actual holding/preparation/trading premises water; no universal wastewater fraction.
 
 - Selected flow: Tap water
 - Flow property / unit: Volume / m3
-- Amount rule: calc_stage: attributable metered water B_water/Q with leak and stock reconciliation
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -270,11 +315,16 @@ Include actual holding/preparation/trading premises water; no universal wastewat
 
 ###### 1,1,1,2-Tetrafluoroethane (`r134a`)
 
+Mandatory quantity derivation: calc_refrigerant then calc_stage: provenance-traced consumed external gas B_r134a/Q; no new manufacture for internally recovered or already-posted gas
+
+Original collection and normalization context: per reference flow
+
+
 Conditional R134a equipment servicing; commissioning charge within imported charged equipment is tracked separately from cylinder stock.
 
 - Selected flow: 1,1,1,2-Tetrafluoroethane
 - Flow property / unit: Mass / kg
-- Amount rule: calc_refrigerant then calc_stage: provenance-traced consumed external gas B_r134a/Q; no new manufacture for internally recovered or already-posted gas
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -289,11 +339,16 @@ Conditional R134a equipment servicing; commissioning charge within imported char
 
 ###### Occupation, industrial area (`land_occupation`)
 
+Mandatory quantity derivation: calc_land then calc_stage: actual industrial land area-time B_land/Q during attributed holding; area and each calendar interval measured
+
+Original collection and normalization context: per reference flow
+
+
 Conditional industrial land; other actual land categories need their own cards. Exclude already supplier-contained occupation and buyer independent occupation.
 
 - Selected flow: Occupation, industrial area
 - Flow property / unit: Area-time / m2*year
-- Amount rule: calc_land then calc_stage: actual industrial land area-time B_land/Q during attributed holding; area and each calendar interval measured
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -310,11 +365,16 @@ Conditional industrial land; other actual land categories need their own cards. 
 
 ###### Municipal wastewater (`wastewater`)
 
+Mandatory quantity derivation: calc_waste then calc_stage: measured sewer discharge B_wastewater/Q, or documented specific balance with uncertainty
+
+Original collection and normalization context: per reference flow
+
+
 Treatment expands once at named receiver; no automatic equivalence with tap-water intake.
 
 - Selected flow: Municipal wastewater
 - Flow property / unit: Volume / m3
-- Amount rule: calc_waste then calc_stage: measured sewer discharge B_wastewater/Q, or documented specific balance with uncertainty
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -325,11 +385,16 @@ Treatment expands once at named receiver; no automatic equivalence with tap-wate
 
 ###### Waste 1,1,1,2-tetrafluoroethane for treatment (`waste_r134a`)
 
+Mandatory quantity derivation: calc_refrigerant and calc_waste then calc_stage: actual waste-gas dispatch B_waste_r134a/Q; exclude recovery retained for reuse
+
+Original collection and normalization context: per reference flow
+
+
 Do not model the same recovered gas as air emission, reused input and waste dispatch.
 
 - Selected flow: Waste 1,1,1,2-tetrafluoroethane for treatment
 - Flow property / unit: Mass / kg
-- Amount rule: calc_refrigerant and calc_waste then calc_stage: actual waste-gas dispatch B_waste_r134a/Q; exclude recovery retained for reuse
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -342,11 +407,16 @@ Do not model the same recovered gas as air emission, reused input and waste disp
 
 ###### Carbon dioxide, fossil, to air (`co2_air`)
 
+Mandatory quantity derivation: calc_fuel then calc_stage: direct E is measured net CO2 exhaust, or carbon specifically oxidized to CO2 times44/12 less captured kgCO2 once, after CO/CH4/other/residual carbon reconciliation; measured net bypasses capture subtraction
+
+Original collection and normalization context: per reference flow
+
+
 Conditional combustion; retained embodied carbon is not current exhaust. Add other actual exhaust species individually.
 
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
-- Amount rule: calc_fuel then calc_stage: direct E is measured net CO2 exhaust, or carbon specifically oxidized to CO2 times44/12 less captured kgCO2 once, after CO/CH4/other/residual carbon reconciliation; measured net bypasses capture subtraction
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -357,11 +427,16 @@ Conditional combustion; retained embodied carbon is not current exhaust. Add oth
 
 ###### Methane, fossil, to air (`methane_air`)
 
+Mandatory quantity derivation: calc_fuel then calc_stage: direct E separately records precombustion methane loss and unburned exhaust methane, then sums their disjoint air amounts once; only exhaust methane carbon enters the combustion balance
+
+Original collection and normalization context: per reference flow
+
+
 Conditional actual leakage or exhaust methane; amount evidence and uncertainty required.
 
 - Selected flow: Methane, fossil, to air
 - Flow property / unit: Mass / kg
-- Amount rule: calc_fuel then calc_stage: direct E separately records precombustion methane loss and unburned exhaust methane, then sums their disjoint air amounts once; only exhaust methane carbon enters the combustion balance
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -372,11 +447,16 @@ Conditional actual leakage or exhaust methane; amount evidence and uncertainty r
 
 ###### 1,1,1,2-Tetrafluoroethane, to air (`r134a_air`)
 
+Mandatory quantity derivation: calc_refrigerant then calc_stage: equipment and cylinder atmospheric losses B_r134a_air/Q with disjoint mass boundaries
+
+Original collection and normalization context: per reference flow
+
+
 Recovered gas sent to storage/treatment is not an air emission.
 
 - Selected flow: 1,1,1,2-Tetrafluoroethane, to air
 - Flow property / unit: Mass / kg
-- Amount rule: calc_refrigerant then calc_stage: equipment and cylinder atmospheric losses B_r134a_air/Q with disjoint mass boundaries
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -393,11 +473,16 @@ Recovered gas sent to storage/treatment is not an air emission.
 
 ###### Notebook computer (`notebook`)
 
+Mandatory quantity derivation: calc_capital then calc_stage: original laptop native quantity times conserved attributable lifetime-capacity fraction B_notebook/Q
+
+Original collection and normalization context: per reference flow
+
+
 Conditional actual owned asset; includes manufacture, maintenance and retirement under compatible supplier vectors once; no default mass/life.
 
 - Selected flow: Notebook computer
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- Amount rule: calc_capital then calc_stage: original laptop native quantity times conserved attributable lifetime-capacity fraction B_notebook/Q
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -408,11 +493,16 @@ Conditional actual owned asset; includes manufacture, maintenance and retirement
 
 ###### Office accommodation service (`office_service`)
 
+Mandatory quantity derivation: calc_office then calc_stage: attributable measured office area-hours B_office/Q; expand only a supplier vector with matching original service reference
+
+Original collection and normalization context: per reference flow
+
+
 Conditional actual premises; office service boundary must state fabric/capital, operations and end-of-life coverage and any missing direct flows.
 
 - Selected flow: Office accommodation service
 - Flow property / unit: Area-time / m2*h
-- Amount rule: calc_office then calc_stage: attributable measured office area-hours B_office/Q; expand only a supplier vector with matching original service reference
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -423,11 +513,16 @@ Conditional actual premises; office service boundary must state fabric/capital, 
 
 ###### Reserved virtual CPU compute service (`cloud_cpu`)
 
+Mandatory quantity derivation: calc_digital then calc_stage: actual allocated provisioned vCPU-hours B_cpu/Q, with idle included and busy subset not added again
+
+Original collection and normalization context: per reference flow
+
+
 Conditional acquired listing/document/closing compute; a discounted tariff alone does not prove reserved capacity.
 
 - Selected flow: Reserved virtual CPU compute service
 - Flow property / unit: Compute capacity-time / vCPU*h
-- Amount rule: calc_digital then calc_stage: actual allocated provisioned vCPU-hours B_cpu/Q, with idle included and busy subset not added again
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -438,11 +533,16 @@ Conditional acquired listing/document/closing compute; a discounted tariff alone
 
 ###### Provisioned digital storage service (`cloud_storage`)
 
+Mandatory quantity derivation: calc_digital then calc_stage: integral of provisioned bytes/10^9 times elapsed seconds/3600, attributed once, B_storage/Q
+
+Original collection and normalization context: per reference flow
+
+
 Conditional actual storage; provisioned, used and replicated volumes must be identified without overlap.
 
 - Selected flow: Provisioned digital storage service
 - Flow property / unit: Data capacity-time / GB*h
-- Amount rule: calc_digital then calc_stage: integral of provisioned bytes/10^9 times elapsed seconds/3600, attributed once, B_storage/Q
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -453,11 +553,16 @@ Conditional actual storage; provisioned, used and replicated volumes must be ide
 
 ###### Digital data transmission service (`cloud_network`)
 
+Mandatory quantity derivation: calc_digital then calc_stage: measured distinct transmitted bytes/10^9 attributed once, B_network/Q; reserved network capacity is a different source unit
+
+Original collection and normalization context: per reference flow
+
+
 Zero traffic can coexist with real reserved capacity; add a separate measured capacity-time card when that is the procured product.
 
 - Selected flow: Digital data transmission service
 - Flow property / unit: Data volume / GB
-- Amount rule: calc_digital then calc_stage: measured distinct transmitted bytes/10^9 attributed once, B_network/Q; reserved network capacity is a different source unit
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -468,11 +573,16 @@ Zero traffic can coexist with real reserved capacity; add a separate measured ca
 
 ###### Passenger transport by diesel bus (`bus_travel`)
 
+Mandatory quantity derivation: calc_trip then calc_stage: documented passenger-km B_bus/Q for actual incremental sale-related inspection/closing journeys
+
+Original collection and normalization context: per reference flow
+
+
 Conditional actual bus trips; different modes or owned-car vehicle-km need specific separate rows, never occupancy applied twice.
 
 - Selected flow: Passenger transport by diesel bus
 - Flow property / unit: Passenger-distance / passenger*km
-- Amount rule: calc_trip then calc_stage: documented passenger-km B_bus/Q for actual incremental sale-related inspection/closing journeys
+- Amount rule: Derived exchange quantity per reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -509,11 +619,16 @@ Conditional actual bus trips; different modes or owned-car vehicle-km need speci
 
 ###### Own-account transfer of a non-residential building interest with associated land (`property_transfer`)
 
+Mandatory quantity derivation: 1 Item(s) per reference flow; calc_completion establishes Q completed qualified interests and calc_stage normalizes the cohort once
+
+Original collection and normalization context: per reference flow
+
+
 This exact output row is the reference object; all substantive qualifiers apply. Reference product identity remains unresolved.
 
 - Selected flow: Own-account transfer of a non-residential building interest with associated land
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- Amount rule: 1 Item(s) per reference flow; calc_completion establishes Q completed qualified interests and calc_stage normalizes the cohort once
+- Amount rule: 1 Item(s)
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -536,24 +651,26 @@ This exact output row is the reference object; all substantive qualifiers apply.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Collection-output contract: Amount rule states the final exchange quantity at the declared reference flow. The mandatory quantity derivation on each flow card and each protocol collection method remain normative, including every condition, calculation-rule link, raw quantity, stock balance and Q normalization. Aggregation rule identifies the delivered result basis, not the raw observation basis. Measurement-basis checks do not verify the arithmetic, empirical inputs, applicability or scientific approval of these derivations.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_completion | handover | reference property transfer | Trading-stock register, conveyance, acceptance and reversal records | asset/unit/right ID; seller stock classification; primary/constituent uses; floor/land area method; interest fraction; freehold/leasehold and term; closing/handover timestamps; reversal/cancellation; cohort; obligations | Reconcile title/right and accepted physical handover to seller stock; count actual interests, deduplicate deeds and portfolio rows | Item(s); dates; m2 qualifiers | Every event and revision | Full acquisition-to-fulfilment cohort; W endpoints/timezone | All selected stock and attempted sales, not only closed contracts | calc_completion; Q counts nonreversed qualified completed interests; pending/failed/idle retained in posting ledger | Signed handover and title linkage, stock reconciliation and revision trail |
-| cp_property | stock | native original building and site burden | Building/source history, component survey and burden-custody ledger | original asset geometry and reference R/unit; new/retained/refurbished; source vector scope; element/site/land coverage; physical interests; inherited unposted fraction; all prior postings; additions; sales; returns; transfers; losses; closing remainder; native-fresh P or carried-expanded H mode by origin; original physical reference; attributable carried cohort-total J and its phase/child linkage | Inspect original supplier inventory/BIM/bills and physical survey; verify inherited remainder rather than substitute market price; inventory gaps remain explicit | Original Item(s), m2 or native R; fractions dimensionless | At acquisition, work, transfer and each revision | Original manufacture/source history through W and separate future obligations | Original full asset/site plus each conveyed share; all beneficiaries | calc_stock; input quantity and remaining burden reconcile independently; split new work from inherited stock | Original dataset/reference, drawings, dated ownership/posting chain and gap register |
-| cp_prepare | prepare | specific construction/repair material | Material receipts, issue/return records and installed/waste survey | chemical/product identity; lot; opening unposted stock; receipts; unused returns/transfers; consumed/install mass; losses; closing unused stock; exact supplier coverage; beneficiary drivers; posted/unposted child quantities and prior carried vector J; returned/transferred/consumed/closing vector shares | Measure actual receipts/issued and installed product; reconcile stock per chemistry and lot; split contractor-contained items | kg per named product, native conversions evidenced | Every work lot and stock boundary | Preparation through handover; outstanding work separately accrued | Seller work across all served properties, lost work and idle pools | calc_material then calc_stage; consumed and lost child quantities posted, unused unposted stock retains provenance | Invoices, weighing/volume-density records, material issue returns, supplier overlap matrix |
-| cp_meter | hold | electricity and tap-water quantities | Meter interval readings and utility/site allocation records | meter and product ID; start/end/timezone; readings; multipliers; units; corrections; direct/residual flags; served areas/equipment loads; all drivers; idle/vacant uses; supplier containment | Read calibrated meters; isolate direct loads before allocating residual; identify held-stock and office meters disjointly | kWh to MJ; m3 | Actual billing/meter interval | All W including vacant and failed-sale periods | All served sites and other beneficiaries | calc_stage; window-clipped native amounts with one causal share; missing readings not zero | Calibration, bills and interval completeness, residual-driver reconciliation |
-| cp_fuel | hold | natural gas and each combustion/leakage emission | Fuel lot/child stock, upstream-posting, combustion-species and capture records | lot/child ID and upstream-posting state; opening/receipts/returned-in; combustor-feed/precombustion-loss/disposed; unused-return/external-transfer/closing; origin and carried total J by phase/child; gas composition; native units and pressure/temperature/density; C_feed; CO2-formed/air/captured kgC; CO/CH4/other exhaust/residual carbon; precombustion versus exhaust CH4; capture species and kgC/kgCO2; measured net/gross exhaust flag | Reconcile measured physical gas by lot after traceable unit conversion; verify prior-posting and vector provenance before fresh expansion. Measure feed/species/capture or use tested component-specific carbon data; reconcile carbon, expose unknown history and model uncertainty | kg gas/child; kgC by species/residual; kgCO2; kg CO; kg CH4; carried vector units separate | Supply/stock and measured combustion intervals | Whole W plus opening prior-posting and burden history; holding/service premises separate | Every served combustion source, losses and other beneficiaries | calc_fuel; fresh P versus carried H conserved per child; supply versus feed distinguished; CO2/CO/CH4/other/residual/capture carbon closes; net exhaust bypasses capture subtraction | Meter/test/capture/species records, child physical and carried-vector ledgers, carbon balance and all emitted-species coverage |
-| cp_refrigerant | hold | R134a product, atmospheric loss and waste | Equipment charge and distinct cylinder/recovery provenance ledgers | E and C opening/closing kg; C unused/recovered subaccounts; paired transfer IDs; charged-equipment imports/exports; external/direct/recovered charges; evidenced air and non-emitted discard per boundary; actual external dispatch and pending stock; child posting states; original J and previous/new owner | Weigh calibrated cylinders and equipment service records; reconcile each mass boundary and track retained recovered gas independently | kg R134a per equipment/cylinder lot | Every charge, recovery, transfer, retirement and stock count | Complete W plus opening/import history and closing stock | Every relevant equipment and cylinder boundary | calc_refrigerant; partial child consumption posts only previously unposted consumed mass; recovered storage and waste disjoint | Scale logs, charge sheets, cylinder IDs, recovery receipts, prior-posting ledger |
-| cp_waste_prepare | prepare | specific dispatched waste and downstream treatment | Waste tickets, storage stock and receiver treatment records | named waste/species; generated; opening stored; received internally; dispatch; closing stored; moisture/unit; receiver; treatment quantity; vector R; supplier/treatment owner; receiver opening/received/actually-treated/closing/transferred; in-transit; batch/phase; actual A_t and original R_t; pending obligation/scenario and replacement ID | Use actual scale or sewer meter dispatch; reconcile stock separately; verify whether receiver vector already includes transport/treatment | kg for solid/gas waste; m3 wastewater | Every dispatch and stock interval | Whole W with opening and closing stored waste | Every seller work/holding waste route, not supplier-contained duplicate | calc_waste; measured dispatch ledger and actual receiver-treated A_t separate; only owned A_t enters T; pending scenario replaced, not added to matching actual | Tickets, sewer records, stock reconciliation and receiver scope |
-| cp_waste_hold | hold | specific dispatched waste and downstream treatment | Waste tickets, storage stock and receiver treatment records | named waste/species; generated; opening stored; received internally; dispatch; closing stored; moisture/unit; receiver; treatment quantity; vector R; supplier/treatment owner; receiver opening/received/actually-treated/closing/transferred; in-transit; batch/phase; actual A_t and original R_t; pending obligation/scenario and replacement ID | Use actual scale or sewer meter dispatch; reconcile stock separately; verify whether receiver vector already includes transport/treatment | kg for solid/gas waste; m3 wastewater | Every dispatch and stock interval | Whole W with opening and closing stored waste | Every seller work/holding waste route, not supplier-contained duplicate | calc_waste; measured dispatch ledger and actual receiver-treated A_t separate; only owned A_t enters T; pending scenario replaced, not added to matching actual | Tickets, sewer records, stock reconciliation and receiver scope |
-| cp_capital | trade | notebook original asset and lifetime fraction | Asset register, raw capacity schedule and versioned postings | actual original quantity; original vector R/scope; life evidence; raw lifetime capacity C; all beneficiary/failed/idle/future capacity; target raw use c; prior postings P; current-phase postings; revision/retirement; remaining fraction | Inspect asset and use logs, engineering/service/retirement evidence; establish capacity before attribution; revise conserved remainder, not a new whole asset | Item(s); raw h or documented capacity unit; fractions | Every allocation interval and life revision/retirement | Original manufacture through full service life, W postings distinguished | All users/idle of original asset, including other business | calc_capital then calc_stage; subtract all prior and current-phase allocations before retirement remainder | Original quantity/source, raw capacity basis, usage logs and complete phase ledger |
-| cp_office | trade | office area-time service | Office plan, actual occupancy/availability and supplier service definition | original supplied area; target served area; start/end/timezone; actual interval h; all users/idle; allocated flags; supplier reference R unit/amount; capital/energy/waste coverage | Measure defined area and clipped service intervals; inspect original supplier reference before conversion; physical demand differences require subdivision | m2*h; original supplier unit retained | Every service/billing interval | Whole W including idle/unsold activity | All served users and areas | calc_office then calc_stage; already attributed area-hours bypass another share | Area plan, service records and boundary-overlap matrix |
-| cp_digital | trade | separate compute, storage and network procurement | Provisioning/billing exports, telemetry and supplier service inventory | service ID; raw timestamp/unit; vCPU provisioned/idle/busy; provisioned/used/replicated bytes; distinct transferred bytes; reserved network capacity unit; exact billing endpoints; beneficiary allocation flags; original R and supplier scope | Integrate actual provisioned capacity and disjoint measured traffic; inspect original bill/telemetry units and supplier containment of power/assets | vCPU*h; GB*h; GB; actual native reservation units | Actual telemetry and calendar billing interval | Whole W including zero-traffic reserved intervals | All provisioned beneficiaries/idle and failed work | calc_digital then calc_stage; each already attributed product bypasses share; no energy/assets added if in supplier | Immutable exports, endpoint/unit reconciliation, supplier scope and allocation ownership |
-| cp_trip | trade | incremental passenger travel | Trip tickets, route, purpose and occupancy records | actual mode; person/trip ID; km; passenger count; vehicle-km or passenger-km flag; purpose share; incremental counterfactual; supplier coverage | Reconcile actual sale-specific travel, including failed visits; distinguish source passenger and vehicle distance before any conversion | passenger*km or distinct vehicle*km | Every journey | All relevant W journeys and obligations | Participants necessary to sell/close; independent buyer operation excluded | calc_trip then calc_stage; occupancy/purpose shares apply once only | Tickets, route evidence, purpose/counterfactual and supplier boundary |
-| cp_land_prepare | prepare | specific land transformation and occupation | Cadastral/site maps, land-use history and dated holding records | original parcel and share; actual from/to category; area; conversion date; management; site works; held start/end/timezone; supplier containment; all served rights | Inspect site geometry and documented use/change; distinguish title transfer from physical transformation and ongoing occupation | m2; m2*year using actual calendar years | Each conversion and holding interval | Historical conversion scope disclosed; W holding clipped | Associated parcel/site works for all rights; agricultural/forest activity separated | calc_land then calc_stage; exact category-specific additional cards required; no land-value allocation | Maps, dated land records, source overlap and physical share evidence |
-| cp_land_hold | hold | specific land transformation and occupation | Cadastral/site maps, land-use history and dated holding records | original parcel and share; actual from/to category; area; conversion date; management; site works; held start/end/timezone; supplier containment; all served rights | Inspect site geometry and documented use/change; distinguish title transfer from physical transformation and ongoing occupation | m2; m2*year using actual calendar years | Each conversion and holding interval | Historical conversion scope disclosed; W holding clipped | Associated parcel/site works for all rights; agricultural/forest activity separated | calc_land then calc_stage; exact category-specific additional cards required; no land-value allocation | Maps, dated land records, source overlap and physical share evidence |
+| cp_property | stock | native original building and site burden | Building/source history, component survey and burden-custody ledger | original asset geometry and reference R/unit; new/retained/refurbished; source vector scope; element/site/land coverage; physical interests; inherited unposted fraction; all prior postings; additions; sales; returns; transfers; losses; closing remainder; native-fresh P or carried-expanded H mode by origin; original physical reference; attributable carried cohort-total J and its phase/child linkage | Inspect original supplier inventory/BIM/bills and physical survey; verify inherited remainder rather than substitute market price; inventory gaps remain explicit Mandatory derivation and reconciliation before delivery: calc_stock; input quantity and remaining burden reconcile independently; split new work from inherited stock Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Original Item(s), m2 or native R; fractions dimensionless | At acquisition, work, transfer and each revision | Original manufacture/source history through W and separate future obligations | Original full asset/site plus each conveyed share; all beneficiaries | per reference flow | Original dataset/reference, drawings, dated ownership/posting chain and gap register |
+| cp_prepare | prepare | specific construction/repair material | Material receipts, issue/return records and installed/waste survey | chemical/product identity; lot; opening unposted stock; receipts; unused returns/transfers; consumed/install mass; losses; closing unused stock; exact supplier coverage; beneficiary drivers; posted/unposted child quantities and prior carried vector J; returned/transferred/consumed/closing vector shares | Measure actual receipts/issued and installed product; reconcile stock per chemistry and lot; split contractor-contained items Mandatory derivation and reconciliation before delivery: calc_material then calc_stage; consumed and lost child quantities posted, unused unposted stock retains provenance Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg per named product, native conversions evidenced | Every work lot and stock boundary | Preparation through handover; outstanding work separately accrued | Seller work across all served properties, lost work and idle pools | per reference flow | Invoices, weighing/volume-density records, material issue returns, supplier overlap matrix |
+| cp_meter | hold | electricity and tap-water quantities | Meter interval readings and utility/site allocation records | meter and product ID; start/end/timezone; readings; multipliers; units; corrections; direct/residual flags; served areas/equipment loads; all drivers; idle/vacant uses; supplier containment | Read calibrated meters; isolate direct loads before allocating residual; identify held-stock and office meters disjointly Mandatory derivation and reconciliation before delivery: calc_stage; window-clipped native amounts with one causal share; missing readings not zero Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kWh to MJ; m3 | Actual billing/meter interval | All W including vacant and failed-sale periods | All served sites and other beneficiaries | per reference flow | Calibration, bills and interval completeness, residual-driver reconciliation |
+| cp_fuel | hold | natural gas and each combustion/leakage emission | Fuel lot/child stock, upstream-posting, combustion-species and capture records | lot/child ID and upstream-posting state; opening/receipts/returned-in; combustor-feed/precombustion-loss/disposed; unused-return/external-transfer/closing; origin and carried total J by phase/child; gas composition; native units and pressure/temperature/density; C_feed; CO2-formed/air/captured kgC; CO/CH4/other exhaust/residual carbon; precombustion versus exhaust CH4; capture species and kgC/kgCO2; measured net/gross exhaust flag | Reconcile measured physical gas by lot after traceable unit conversion; verify prior-posting and vector provenance before fresh expansion. Measure feed/species/capture or use tested component-specific carbon data; reconcile carbon, expose unknown history and model uncertainty Mandatory derivation and reconciliation before delivery: calc_fuel; fresh P versus carried H conserved per child; supply versus feed distinguished; CO2/CO/CH4/other/residual/capture carbon closes; net exhaust bypasses capture subtraction Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg gas/child; kgC by species/residual; kgCO2; kg CO; kg CH4; carried vector units separate | Supply/stock and measured combustion intervals | Whole W plus opening prior-posting and burden history; holding/service premises separate | Every served combustion source, losses and other beneficiaries | per reference flow | Meter/test/capture/species records, child physical and carried-vector ledgers, carbon balance and all emitted-species coverage |
+| cp_refrigerant | hold | R134a product, atmospheric loss and waste | Equipment charge and distinct cylinder/recovery provenance ledgers | E and C opening/closing kg; C unused/recovered subaccounts; paired transfer IDs; charged-equipment imports/exports; external/direct/recovered charges; evidenced air and non-emitted discard per boundary; actual external dispatch and pending stock; child posting states; original J and previous/new owner | Weigh calibrated cylinders and equipment service records; reconcile each mass boundary and track retained recovered gas independently Mandatory derivation and reconciliation before delivery: calc_refrigerant; partial child consumption posts only previously unposted consumed mass; recovered storage and waste disjoint Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg R134a per equipment/cylinder lot | Every charge, recovery, transfer, retirement and stock count | Complete W plus opening/import history and closing stock | Every relevant equipment and cylinder boundary | per reference flow | Scale logs, charge sheets, cylinder IDs, recovery receipts, prior-posting ledger |
+| cp_waste_prepare | prepare | specific dispatched waste and downstream treatment | Waste tickets, storage stock and receiver treatment records | named waste/species; generated; opening stored; received internally; dispatch; closing stored; moisture/unit; receiver; treatment quantity; vector R; supplier/treatment owner; receiver opening/received/actually-treated/closing/transferred; in-transit; batch/phase; actual A_t and original R_t; pending obligation/scenario and replacement ID | Use actual scale or sewer meter dispatch; reconcile stock separately; verify whether receiver vector already includes transport/treatment Mandatory derivation and reconciliation before delivery: calc_waste; measured dispatch ledger and actual receiver-treated A_t separate; only owned A_t enters T; pending scenario replaced, not added to matching actual Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg for solid/gas waste; m3 wastewater | Every dispatch and stock interval | Whole W with opening and closing stored waste | Every seller work/holding waste route, not supplier-contained duplicate | per reference flow | Tickets, sewer records, stock reconciliation and receiver scope |
+| cp_waste_hold | hold | specific dispatched waste and downstream treatment | Waste tickets, storage stock and receiver treatment records | named waste/species; generated; opening stored; received internally; dispatch; closing stored; moisture/unit; receiver; treatment quantity; vector R; supplier/treatment owner; receiver opening/received/actually-treated/closing/transferred; in-transit; batch/phase; actual A_t and original R_t; pending obligation/scenario and replacement ID | Use actual scale or sewer meter dispatch; reconcile stock separately; verify whether receiver vector already includes transport/treatment Mandatory derivation and reconciliation before delivery: calc_waste; measured dispatch ledger and actual receiver-treated A_t separate; only owned A_t enters T; pending scenario replaced, not added to matching actual Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | kg for solid/gas waste; m3 wastewater | Every dispatch and stock interval | Whole W with opening and closing stored waste | Every seller work/holding waste route, not supplier-contained duplicate | per reference flow | Tickets, sewer records, stock reconciliation and receiver scope |
+| cp_capital | trade | notebook original asset and lifetime fraction | Asset register, raw capacity schedule and versioned postings | actual original quantity; original vector R/scope; life evidence; raw lifetime capacity C; all beneficiary/failed/idle/future capacity; target raw use c; prior postings P; current-phase postings; revision/retirement; remaining fraction | Inspect asset and use logs, engineering/service/retirement evidence; establish capacity before attribution; revise conserved remainder, not a new whole asset Mandatory derivation and reconciliation before delivery: calc_capital then calc_stage; subtract all prior and current-phase allocations before retirement remainder Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | Item(s); raw h or documented capacity unit; fractions | Every allocation interval and life revision/retirement | Original manufacture through full service life, W postings distinguished | All users/idle of original asset, including other business | per reference flow | Original quantity/source, raw capacity basis, usage logs and complete phase ledger |
+| cp_office | trade | office area-time service | Office plan, actual occupancy/availability and supplier service definition | original supplied area; target served area; start/end/timezone; actual interval h; all users/idle; allocated flags; supplier reference R unit/amount; capital/energy/waste coverage | Measure defined area and clipped service intervals; inspect original supplier reference before conversion; physical demand differences require subdivision Mandatory derivation and reconciliation before delivery: calc_office then calc_stage; already attributed area-hours bypass another share Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m2*h; original supplier unit retained | Every service/billing interval | Whole W including idle/unsold activity | All served users and areas | per reference flow | Area plan, service records and boundary-overlap matrix |
+| cp_digital | trade | separate compute, storage and network procurement | Provisioning/billing exports, telemetry and supplier service inventory | service ID; raw timestamp/unit; vCPU provisioned/idle/busy; provisioned/used/replicated bytes; distinct transferred bytes; reserved network capacity unit; exact billing endpoints; beneficiary allocation flags; original R and supplier scope | Integrate actual provisioned capacity and disjoint measured traffic; inspect original bill/telemetry units and supplier containment of power/assets Mandatory derivation and reconciliation before delivery: calc_digital then calc_stage; each already attributed product bypasses share; no energy/assets added if in supplier Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | vCPU*h; GB*h; GB; actual native reservation units | Actual telemetry and calendar billing interval | Whole W including zero-traffic reserved intervals | All provisioned beneficiaries/idle and failed work | per reference flow | Immutable exports, endpoint/unit reconciliation, supplier scope and allocation ownership |
+| cp_trip | trade | incremental passenger travel | Trip tickets, route, purpose and occupancy records | actual mode; person/trip ID; km; passenger count; vehicle-km or passenger-km flag; purpose share; incremental counterfactual; supplier coverage | Reconcile actual sale-specific travel, including failed visits; distinguish source passenger and vehicle distance before any conversion Mandatory derivation and reconciliation before delivery: calc_trip then calc_stage; occupancy/purpose shares apply once only Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | passenger*km or distinct vehicle*km | Every journey | All relevant W journeys and obligations | Participants necessary to sell/close; independent buyer operation excluded | per reference flow | Tickets, route evidence, purpose/counterfactual and supplier boundary |
+| cp_land_prepare | prepare | specific land transformation and occupation | Cadastral/site maps, land-use history and dated holding records | original parcel and share; actual from/to category; area; conversion date; management; site works; held start/end/timezone; supplier containment; all served rights | Inspect site geometry and documented use/change; distinguish title transfer from physical transformation and ongoing occupation Mandatory derivation and reconciliation before delivery: calc_land then calc_stage; exact category-specific additional cards required; no land-value allocation Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m2; m2*year using actual calendar years | Each conversion and holding interval | Historical conversion scope disclosed; W holding clipped | Associated parcel/site works for all rights; agricultural/forest activity separated | per reference flow | Maps, dated land records, source overlap and physical share evidence |
+| cp_land_hold | hold | specific land transformation and occupation | Cadastral/site maps, land-use history and dated holding records | original parcel and share; actual from/to category; area; conversion date; management; site works; held start/end/timezone; supplier containment; all served rights | Inspect site geometry and documented use/change; distinguish title transfer from physical transformation and ongoing occupation Mandatory derivation and reconciliation before delivery: calc_land then calc_stage; exact category-specific additional cards required; no land-value allocation Deliver only the derived row-specific exchange quantity per declared reference flow after the mandatory quantity derivation on that row, with complete scope qualifiers and a trace from raw records through attribution and normalization. Q is the actual compatible delivered output defined by this PCR, not receipts, attempts or a new denominator. Raw/native batch quantities and already-normalized results remain distinct; never divide an already-normalized result again. Unknown inputs or Q<=0 cannot produce a complete normalized result; retain the burden and unresolved state. Supplier expansion and carried vectors retain their separate typed paths; this output contract does not authorize another expansion. | m2; m2*year using actual calendar years | Each conversion and holding interval | Historical conversion scope disclosed; W holding clipped | Associated parcel/site works for all rights; agricultural/forest activity separated | per reference flow | Maps, dated land records, source overlap and physical share evidence |
 | cp_postings | handover | typed stage ownership and all burden pools | Quantity lineage, stock, phase and supplier-boundary posting ledger | row/native unit; raw-to-native conversion; raw capacity/driver; direct/allocated flag; B; Q cohort; original R/unit/vector; supplier component owner; opening/acquired/new/sold/unsold/returned/lost/reversed/failed/idle pools; obligations observed/accrued/scenario; disjoint P/T/E/H membership by component/origin; fresh B; actual treated A; direct L; carried unnormalized cohort-total J; reference-output and dispatch exclusions; scenario-to-actual replacement ID | Trace each quantity to source and one stage owner; verify vector references and every posting phase; reconcile all open/closed cohorts | Each row native unit; Item(s) Q; expanded vector dimensions separate | Each posting and version | Full lifetime/cohort ledger with bounded W result | All beneficiaries/stock and exceptions, including Q=0 windows | calc_stage; calc_vector; conservation equations and stage flags checked before output | Linked source records, scope matrix, phase reconciliation and gap/reversal audit trail |
 
 ### Calculation Rules
