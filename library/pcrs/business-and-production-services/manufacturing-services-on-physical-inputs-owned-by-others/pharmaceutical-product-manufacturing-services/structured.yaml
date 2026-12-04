@@ -1,10 +1,737 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "88430"
-  title: "Pharmaceutical product manufacturing services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.pharmaceutical-product-manufacturing-services"
+  classification_refs: "Narrower subset of CPC 3.0 Pharmaceutical product manufacturing services. The UNSD Division 88 note requires another unit’s physical inputs, output outside the provider’s ownership and remuneration for the service. ISIC Rev. 4 class 2100 separately excludes pharmaceutical packaging services from manufacturing."
+  covered_products: "Completed fee manufacture of one declared kind of conventional immediate-release finished solid oral tablet with continuing customer title through the documented first factory release."
+  excluded_products: "Provider-owned goods sold to the customer, standalone filling or packing of finished goods, separate testing or storage, development and unaccepted lots, and biological, sterile, controlled or other dosage-form work."
+  representative_product: "Fee manufacture of a historical released lot of one declared kind of ordinary non-controlled, non-biological, nonsterile conventional immediate-release finished solid oral tablet."
+  production_route: "Retrospective accounting for the complete site service as one block."
+  market_state: "Finished customer-owned tablets at first accepted factory release before dispatch."
+functional_unit:
+  what: "Completed fee manufacturing service for one declared tablet kind on customer-owned principal physical input."
+  how_much: "Service corresponding to 1 kg of accepted net finished tablet mass."
+  how_well: "A traceable first factory release for finished output under the same order, confirmed by the party authorized to accept the lot under that order."
+  how_long_or_cycle: "One completed order's released lot or reconciled same-kind lots at a single site, from physical receipt through the first accepted factory release."
+  reference_flow_link: "accepted_service_out"
+system_boundary:
+  rules:
+    - rule_id: boundary_qualifying_order
+      applies_to: "factory_service"
+      rule: "Admit an order only when continuing customer title to the principal input and resulting output, an identifiable fee for actual completed manufacture and the declared finished tablet kind are evidenced together. Hold an order with disputed or unverified title, ambiguous consideration, absent site provenance or work which consists solely of services on already finished goods."
+      source_ids:
+        - unsd-cpc3-pharmaceutical-service
+        - unsd-cpc3-division-88
+        - unsd-isic4-pharmaceutical-manufacture
+        - sec-patheon-manufacture-exhibit-2005
+        - sec-cornerstone-quarterly-2009
+        - sec-patheon-service-accounting-2011
+        - sec-cadista-title-exhibit-2011
+    - rule_id: boundary_first_release
+      applies_to: "factory_service"
+      rule: "Open the site boundary at documented receipt into customer-owned custody. Close it at the first authorized site release accepted under the same order for the finished lot. Preserve the distinct release event identifier and date even if billing, carrier loading or delivery is later. Hold unmatched orders or lots."
+      source_ids:
+        - sec-patheon-manufacture-exhibit-2005
+        - sec-patheon-service-accounting-2011
+    - rule_id: boundary_site_ledger
+      applies_to: "factory_service"
+      rule: "Include directly attributable historical site resource records and physical custody or waste entries associated with the cohort. Keep upstream material production and subsequent storage, transport and downstream activities outside this site block. Link attributable residual treatment separately to its verified destination with a single counting boundary."
+      source_ids:
+        - ghg-protocol-product-standard
+boundary_abstraction:
+  declared_starting_condition: "One order's principal physical input is received at the declared site into traceable customer-owned custody before the recorded historical service."
+  starting_condition_role: "Named physical custody input with documented customer title, separate from the paid service output."
+  product_classification_scope: "One established conventional non-controlled, non-biological, nonsterile immediate-release finished solid oral tablet kind under the qualifying ownership and fee arrangement."
+  recursive_input_rule: "Keep the incoming stock and returned stock distinct from the service reference. Link any separately documented upstream burdens once when composing a wider study."
+  upstream_dataset_requirement: "Site service data do not supply the prior history of customer materials. For wider modelling obtain compatible upstream datasets with separate provenance and reconcile the linkage without double counting."
+  disclosure: "Report the receipt and release events, ownership and fee evidence, physical ledgers, attributable site utility coverage, residual fate and any data gaps without disclosing manufacturing details."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fee manufacturing service for accepted conventional immediate-release tablets"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Declared finished tablet kind and scope declaration"
+    - "single site and period"
+    - "same-order and lot linkage"
+    - "continuing principal-input and finished-output title"
+    - "distinct fee record"
+    - "authorized first factory release and positive accepted net mass"
+    - "attributable site utility and residual records"
+    - "scope and unresolved identity disclosures."
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Normalize to 1 kg of accepted net finished tablets at first factory release. Use positive reconciled net mass from traceable weighing records for the same released cohort. Deduct recorded tare where relevant. Exclude packaging, retained stock, rejects and pending quantities from accepted mass."
+process_map:
+  - id: factory_service
+    name: "Historical factory service"
+    inclusion: "required"
+    inclusion_condition: "Completed eligible order with matched same-site evidence through first accepted factory release."
+    role: "Single site accounting block"
+    quantitative_reference: "accepted_service_out"
+process_inventory:
+  - id: factory_service
+    label: "Historical factory service"
+    inputs:
+      product:
+        - row_id: principal_solid_in
+          role: "Principal input received into custody"
+          name: "Customer-owned principal solid input for the declared tablet kind"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Enter this single incoming stock item as customer property received into the declared site boundary."
+          amount:
+            expression: "Use the recorded attributable net receipt of the single principal stock item for the cohort."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: grid_electricity_in
+          role: "Metered grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Use the electricity supply serving the declared meter perimeter."
+          amount:
+            expression: "Use the attributable metered grid electricity from the matched site period when supplied."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: mains_water_in
+          role: "Metered mains water"
+          name: "Mains water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use the individually metered mains supply serving the declared site perimeter."
+          amount:
+            expression: "Use the attributable metered mains supply volume from the matched site period when supplied."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_service_out
+          role: "Completed fee manufacture"
+          name: "Fee manufacturing service for accepted conventional immediate-release tablets"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count completed service against accepted physical net mass for the same order at its first accepted factory release."
+          amount:
+            expression: "1 kg"
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: accepted_tablet_transfer_out
+          role: "Accepted customer-owned tablets"
+          name: "Accepted finished conventional immediate-release tablet"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record physical accountability at the release gate for the lot already counted in the service reference."
+          amount:
+            expression: "Record the reconciled accepted net mass of the same finished tablets as physical accountability, with no second service credit."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: principal_solid_return_out
+          role: "Unused principal stock returned"
+          name: "Unused customer-owned principal solid input returned"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Track unused returned stock independently from the finished output and its fee."
+          amount:
+            expression: "Record separately any measured amount of that same stock returned unused to the customer, with custody disposition evidence."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard
+            ranges: []
+      waste:
+        - row_id: intact_tablet_waste_out
+          role: "Discarded intact tablets"
+          name: "Discarded intact conventional immediate-release tablet"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Distinguish intact lot rejects actually discarded from material still in custody."
+          amount:
+            expression: "Use the recorded net amount of segregated intact tablets with evidenced discard and destination. Pending or retained tablets remain in the custody ledger."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard
+            ranges: []
+        - row_id: wastewater_to_treatment_out
+          role: "Wastewater sent to treatment"
+          name: "Wastewater transferred to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record the evidenced wastewater handoff separately from water purchased and any treatment inventory."
+          amount:
+            expression: "Use the attributable volume evidenced by a site discharge meter or treatment handoff record for this stream, with verified destination."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "source_rule"
+              source_ids:
+                - ghg-protocol-product-standard
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: allocation_direct_attribution
+    applies_to: "factory_service"
+    rule: "Assign dedicated records directly. For a shared meter use the evidenced physical share for the same meter boundary and period only when the numerator and full denominator are comparable, traceable and reconcile with the total. Record the share, its coverage and the unassigned remainder. Hold material shared burdens that lack a supported link to the cohort. A fee, production target or nominal output is insufficient as an allocation proxy."
+    source_ids:
+      - ghg-protocol-product-standard
+  - rule_id: allocation_retained_title
+    applies_to: "factory_service"
+    rule: "Keep the paid service, owner-held inputs, accepted physical transfer, unused stock returns and discarded quantities separate in the ledger. Preserve upstream owner-material burdens when expanding the study, with a single linkage. Physical handback and waste transfer confer no second service output or assumed substitution credit."
+    source_ids:
+      - unsd-cpc3-division-88
+      - ghg-protocol-product-standard
+  - rule_id: allocation_unaccepted_lots
+    applies_to: "factory_service"
+    rule: "Count eligible finished mass once at its first accepted release. Retain measured burdens attributable to the completed order's documented repeated or unaccepted work in its numerator, with rejected, pending and returned quantities outside accepted mass. Disclose unmatched work separately, and never move its burdens into a successful cohort merely to close a gap."
+    source_ids:
+      - ghg-protocol-product-standard
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_order_release
+      process_id: "factory_service"
+      flow_role: "Eligibility and reference denominator"
+      record_type: "Order, custody, fee, release and weighing extracts"
+      raw_fields: "Order and lot identifiers, site, eligible-kind declaration, input and output title evidence, distinct fee reference, receipt date, release authority and event, net mass and tare record"
+      collection_method: "Reconcile controlled extracts for the same order and finished lot, and retain traceable net weighing and first accepted release records."
+      unit: "kg"
+      frequency: "Each release"
+      temporal_coverage: "Receipt to first accepted factory release"
+      site_scope: "Single declared site"
+      aggregation_rule: "Sum unique eligible net released mass for the matched cohort."
+      quality_evidence: "Signed ownership evidence, reconciled fee entry, authorized release record and weighing records"
+    - protocol_id: cp_custody
+      process_id: "factory_service"
+      flow_role: "Physical mass accountability"
+      record_type: "Custody ledger and weigh records"
+      raw_fields: "Order and lot link, opening and closing stock, aggregate recorded arrivals and movements, accepted mass, return and discard amounts, unresolved differences"
+      collection_method: "Match traceable stock and destination records with the accepted output ledger, preserving each distinct disposition and compatible weighing scope."
+      unit: "kg"
+      frequency: "Each stock movement and closing reconciliation"
+      temporal_coverage: "Receipt to first accepted factory release"
+      site_scope: "Same site and custody boundary"
+      aggregation_rule: "Reconcile movements across the cohort, and retain unexplained differences separately."
+      quality_evidence: "Stock records, tare checks, release references and disposition acknowledgments"
+    - protocol_id: cp_site_utility
+      process_id: "factory_service"
+      flow_role: "Metered site inputs"
+      record_type: "Electricity and water meter records kept by distinct utility"
+      raw_fields: "Meter ID, utility, unit, period, readings, site coverage, attributed quantities and documented share if relevant"
+      collection_method: "Reconcile the readings to the matched cohort and meter scope. Preserve source units and any reconciliation of shared within-period readings."
+      unit: "kWh for electricity; m3 for mains water"
+      frequency: "Each matched reading period"
+      temporal_coverage: "Site activity of the matched cohort through first release"
+      site_scope: "Same site and declared meter perimeter"
+      aggregation_rule: "Sum separately by utility and divide attributable quantity by accepted net mass."
+      quality_evidence: "Meter readings, calibration or verification evidence and shared-total reconciliation"
+    - protocol_id: cp_residual
+      process_id: "factory_service"
+      flow_role: "Residual transfer and treatment linkage"
+      record_type: "Waste weigh record, discharge record and receipt"
+      raw_fields: "Lot or attributable period, single stream, measured quantity and unit, disposition, destination, linked quantity and date"
+      collection_method: "Match transfers to documented weighing or discharge records and confirm the receiving site and evidence of disposition."
+      unit: "kg for discarded intact tablets; m3 for wastewater"
+      frequency: "Each accounted transfer"
+      temporal_coverage: "Cohort-origin waste through documented disposition"
+      site_scope: "Declared factory and receiving destination"
+      aggregation_rule: "Sum each physical stream separately and match treatment evidence once."
+      quality_evidence: "Measured transfer record and receiving or treatment acknowledgment"
+  calculation_rules:
+    - id: normalize_cohort
+      applies_to: "all inventory rows"
+      rule: "Divide the nonnegative attributable quantity in the recorded exchange unit by the same cohort's positive accepted net tablet mass in kg. For the reference service numerator use that same accepted net mass."
+      inputs:
+        - cp_order_release
+        - cp_custody
+        - cp_site_utility
+        - cp_residual
+      output: "Exchange per 1 kg reference flow"
+      source_ids:
+        - ghg-protocol-product-standard
+    - id: reconcile_custody
+      applies_to: "factory_service"
+      rule: "Reconcile opening and incoming physical mass with accepted output, remaining stock and distinct documented returns, discards and other measured dispositions on compatible net boundaries. Distinguish movement IDs from disposition IDs and report each residual discrepancy with the measurement uncertainty."
+      inputs:
+        - cp_order_release
+        - cp_custody
+        - cp_residual
+      output: "Traceable mass reconciliation and unresolved difference"
+      source_ids:
+        - ghg-protocol-product-standard
+    - id: reconcile_shared_meter
+      applies_to: "grid_electricity_in, mains_water_in"
+      rule: "Multiply the total metered quantity by the evidenced physical share when direct attribution is unavailable and the matched measurement supports that share. Compare all assigned shares and the unassigned remainder against the same meter total."
+      inputs:
+        - cp_site_utility
+      output: "Attributable quantity and documented remainder by utility"
+      source_ids:
+        - ghg-protocol-product-standard
+  data_quality_requirements:
+    - id: quality_order_match
+      applies_to: "factory_service"
+      requirement: "Require one linked order and eligible-kind declaration with continuous customer title, a separately identifiable fee, accepted first factory release and positive net mass."
+      evidence: "cp_order_release"
+    - id: quality_utility_match
+      applies_to: "factory_service"
+      requirement: "Record meter coverage, attribution basis and any uncovered utility or period. Missing material evidence remains unresolved."
+      evidence: "cp_site_utility"
+    - id: quality_disposition_match
+      applies_to: "factory_service"
+      requirement: "Reconcile all separately accounted physical dispositions, and retain measured uncertainty, receiving evidence and gaps. A waste transfer is insufficient to claim a specific treatment outcome."
+      evidence: "cp_custody, cp_residual"
+validation_rules:
+  - rule_id: validation_exact_order
+    applies_to: "factory_service"
+    rule: "Fail applicability if the declared product kind or actual paid manufacture falls outside scope. Hold as incomplete when continuing title, distinct manufacturing fee, authorized first accepted factory release or matching site/lot linkage is missing or contradictory. Shipping and invoice dates alone cannot substitute for release."
+    source_ids:
+      - unsd-cpc3-pharmaceutical-service
+      - unsd-cpc3-division-88
+      - sec-patheon-manufacture-exhibit-2005
+      - sec-patheon-service-accounting-2011
+  - rule_id: validation_positive_mass
+    applies_to: "accepted_service_out"
+    rule: "Fail normalization if the linked service row does not use 1 kg against positive first-release net mass for the cohort. Check tare, rejected, returned and pending entries, and reject duplicate lot or service counting."
+    source_ids:
+      - ghg-protocol-product-standard
+  - rule_id: validation_reconciled_inventory
+    applies_to: "factory_service"
+    rule: "Require original units, common site and reporting period where applicable, nonnegative exchange amounts, a reconciled physical ledger within documented measurement uncertainty and traceable utility attribution. Report unresolved identities, unsupported treatment destinations, material undocumented differences and missing inputs as incomplete. An unexplained discrepancy, an uncovered meter or an unverified destination cannot be set to zero."
+    source_ids:
+      - ghg-protocol-product-standard
+published_dataset_profile:
+  dataset_role: "Site-specific gate-to-gate inventory for one qualifying historical paid service."
+  downstream_use: "Component of a wider environmental model that separately accounts for customer inputs and other out-of-boundary stages."
+  allowed_use: "Environmental accounting for the matched site, period, declared finished kind and evidence-qualified order."
+  excluded_use: "Product manufacturing instructions, product-use guidance, a standalone finished-product footprint, or transfer to other product kinds, sites, periods or transaction models without independent representativeness evidence."
+  required_metadata: "Opaque order and lot keys, site and period, kind and scope declaration, retained-title evidence, fee reference, first accepted release, net mass, utility attribution and disposition evidence."
+  required_quality_disclosure: "Describe the completeness of mass, site utility and treatment coverage, measurement uncertainty, and gaps in identity, evidence and attribution. Historical disclosures supply no transferable numeric range."
+  update_trigger: "Change in ownership model, billing basis, covered site or finished kind, release boundary, meter perimeter, disposition or environmental record coverage. Reassess before reuse."
+data_sources:
+  - id: "unsd-cpc3-pharmaceutical-service"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 pharmaceutical product manufacturing services](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88430)"
+    used_for: "Official leaf scope and link to the controlling division note."
+  - id: "unsd-cpc3-division-88"
+    type: "official_guidance"
+    reference: "[UNSD CPC 3.0 Division 88](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88)"
+    used_for: "Owner inputs, output outside provider title and service fee as the classification basis."
+  - id: "unsd-isic4-pharmaceutical-manufacture"
+    type: "official_guidance"
+    reference: "[UNSD ISIC Rev. 4 class 2100](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2100)"
+    used_for: "Industry context distinguishing manufacture from standalone packaging."
+  - id: "sec-patheon-manufacture-exhibit-2005"
+    type: "dataset"
+    reference: "[Critical Therapeutics–Patheon signed manufacturing services exhibit (2005), §§3.1–3.2, 4.1 and 5.4–5.6, and Schedule G article 3 and Schedule A](https://www.sec.gov/Archives/edgar/data/1145404/000095013505004696/b55537ctexv10w3.txt)"
+    used_for: "Historical principal-input title, service fees, release documentation and separate shipping risk."
+  - id: "sec-cornerstone-quarterly-2009"
+    type: "dataset"
+    reference: "[Cornerstone Therapeutics Form 10-Q (2009), p. 16](https://www.sec.gov/Archives/edgar/data/1145404/000095013509003667/b75218cte10vq.htm)"
+    used_for: "Actual commercial manufacture of the finished immediate-release tablet kind, distinct from the separate finishing arrangement."
+  - id: "sec-patheon-service-accounting-2011"
+    type: "dataset"
+    reference: "[Patheon response to SEC staff (2011), pp. 9–10](https://www.sec.gov/Archives/edgar/data/1400431/000119312511096601/filename7.htm)"
+    used_for: "Provider-wide fee accounting, customer title to output and factory completion model."
+  - id: "sec-cadista-title-exhibit-2011"
+    type: "dataset"
+    reference: "[Cadista–Jubilant signed toll manufacturing exhibit (2011), §§2.1, 3.2, 5.1 and 6.1(g)](https://www.sec.gov/Archives/edgar/data/1521762/000114420411040250/v228012_ex10-29.htm)"
+    used_for: "Separate transaction showing that customer materials and fee terms alone do not establish continuing finished-goods title."
+  - id: "ghg-protocol-product-standard"
+    type: "standard"
+    reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 7–9](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
+    used_for: "Primary-data traceability, boundary documentation and direct attribution before physical allocation."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3d7b1df61a9a1f79a2aa7e0b3cb1d567229662f59ec54eb7c93d0f57b9a3ab8e"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5849"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5849
+          line: 57
+          column: 1
+        end:
+          offset: 8732
+          line: 76
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One order's principal physical input is received at the declared site into traceable customer-owned custody before the recorded historical service. |\n| starting_condition_role | Named physical custody input with documented customer title, separate from the paid service output. |\n| product_classification_scope | One established conventional non-controlled, non-biological, nonsterile immediate-release finished solid oral tablet kind under the qualifying ownership and fee arrangement. |\n| recursive_input_rule | Keep the incoming stock and returned stock distinct from the service reference. Link any separately documented upstream burdens once when composing a wider study. |\n| upstream_dataset_requirement | Site service data do not supply the prior history of customer materials. For wider modelling obtain compatible upstream datasets with separate provenance and reconcile the linkage without double counting. |\n| disclosure | Report the receipt and release events, ownership and fee evidence, physical ledgers, attributable site utility coverage, residual fate and any data gaps without disclosing manufacturing details. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_qualifying_order` | `factory_service` | Admit an order only when continuing customer title to the principal input and resulting output, an identifiable fee for actual completed manufacture and the declared finished tablet kind are evidenced together. Hold an order with disputed or unverified title, ambiguous consideration, absent site provenance or work which consists solely of services on already finished goods. | `unsd-cpc3-pharmaceutical-service`, `unsd-cpc3-division-88`, `unsd-isic4-pharmaceutical-manufacture`, `sec-patheon-manufacture-exhibit-2005`, `sec-cornerstone-quarterly-2009`, `sec-patheon-service-accounting-2011`, `sec-cadista-title-exhibit-2011` |\n| `boundary_first_release` | `factory_service` | Open the site boundary at documented receipt into customer-owned custody. Close it at the first authorized site release accepted under the same order for the finished lot. Preserve the distinct release event identifier and date even if billing, carrier loading or delivery is later. Hold unmatched orders or lots. | `sec-patheon-manufacture-exhibit-2005`, `sec-patheon-service-accounting-2011` |\n| `boundary_site_ledger` | `factory_service` | Include directly attributable historical site resource records and physical custody or waste entries associated with the cohort. Keep upstream material production and subsequent storage, transport and downstream activities outside this site block. Link attributable residual treatment separately to its verified destination with a single counting boundary. | `ghg-protocol-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 81
+          text: "# Fee-based manufacture of customer-owned conventional immediate-release tablets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5849
+              line: 57
+              column: 1
+            end:
+              offset: 5870
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_15152"
+      family: "allocation"
+      span:
+        start:
+          offset: 15152
+          line: 210
+          column: 1
+        end:
+          offset: 16698
+          line: 218
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct_attribution` | `factory_service` | Assign dedicated records directly. For a shared meter use the evidenced physical share for the same meter boundary and period only when the numerator and full denominator are comparable, traceable and reconcile with the total. Record the share, its coverage and the unassigned remainder. Hold material shared burdens that lack a supported link to the cohort. A fee, production target or nominal output is insufficient as an allocation proxy. | `ghg-protocol-product-standard` |\n| `allocation_retained_title` | `factory_service` | Keep the paid service, owner-held inputs, accepted physical transfer, unused stock returns and discarded quantities separate in the ledger. Preserve upstream owner-material burdens when expanding the study, with a single linkage. Physical handback and waste transfer confer no second service output or assumed substitution credit. | `unsd-cpc3-division-88`, `ghg-protocol-product-standard` |\n| `allocation_unaccepted_lots` | `factory_service` | Count eligible finished mass once at its first accepted release. Retain measured burdens attributable to the completed order's documented repeated or unaccepted work in its numerator, with rejected, pending and returned quantities outside accepted mass. Disclose unmatched work separately, and never move its burdens into a successful cohort merely to close a gap. | `ghg-protocol-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 81
+          text: "# Fee-based manufacture of customer-owned conventional immediate-release tablets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 15152
+              line: 210
+              column: 1
+            end:
+              offset: 15192
+              line: 210
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_22167"
+      family: "validation"
+      span:
+        start:
+          offset: 22167
+          line: 245
+          column: 1
+        end:
+          offset: 23632
+          line: 253
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_exact_order` | `factory_service` | Fail applicability if the declared product kind or actual paid manufacture falls outside scope. Hold as incomplete when continuing title, distinct manufacturing fee, authorized first accepted factory release or matching site/lot linkage is missing or contradictory. Shipping and invoice dates alone cannot substitute for release. | `unsd-cpc3-pharmaceutical-service`, `unsd-cpc3-division-88`, `sec-patheon-manufacture-exhibit-2005`, `sec-patheon-service-accounting-2011` |\n| `validation_positive_mass` | `accepted_service_out` | Fail normalization if the linked service row does not use 1 kg against positive first-release net mass for the cohort. Check tare, rejected, returned and pending entries, and reject duplicate lot or service counting. | `ghg-protocol-product-standard` |\n| `validation_reconciled_inventory` | `factory_service` | Require original units, common site and reporting period where applicable, nonnegative exchange amounts, a reconciled physical ledger within documented measurement uncertainty and traceable utility attribution. Report unresolved identities, unsupported treatment destinations, material undocumented differences and missing inputs as incomplete. An unexplained discrepancy, an uncovered meter or an unverified destination cannot be set to zero. | `ghg-protocol-product-standard` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 216
+              line: 8
+              column: 1
+            end:
+              offset: 296
+              line: 8
+              column: 81
+          text: "# Fee-based manufacture of customer-owned conventional immediate-release tablets"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 22167
+              line: 245
+              column: 1
+            end:
+              offset: 22189
+              line: 245
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_qualifying_order"
+      identity_kind: "explicit"
+      unit_id: "normative_5849"
+      source_span:
+        start:
+          offset: 7165
+          line: 72
+          column: 1
+        end:
+          offset: 7845
+          line: 72
+          column: 681
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_first_release"
+      identity_kind: "explicit"
+      unit_id: "normative_5849"
+      source_span:
+        start:
+          offset: 7846
+          line: 73
+          column: 1
+        end:
+          offset: 8290
+          line: 73
+          column: 445
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_site_ledger"
+      identity_kind: "explicit"
+      unit_id: "normative_5849"
+      source_span:
+        start:
+          offset: 8291
+          line: 74
+          column: 1
+        end:
+          offset: 8730
+          line: 74
+          column: 440
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct_attribution"
+      identity_kind: "explicit"
+      unit_id: "normative_15152"
+      source_span:
+        start:
+          offset: 15265
+          line: 214
+          column: 1
+        end:
+          offset: 15798
+          line: 214
+          column: 534
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_retained_title"
+      identity_kind: "explicit"
+      unit_id: "normative_15152"
+      source_span:
+        start:
+          offset: 15799
+          line: 215
+          column: 1
+        end:
+          offset: 16242
+          line: 215
+          column: 444
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_unaccepted_lots"
+      identity_kind: "explicit"
+      unit_id: "normative_15152"
+      source_span:
+        start:
+          offset: 16243
+          line: 216
+          column: 1
+        end:
+          offset: 16696
+          line: 216
+          column: 454
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_exact_order"
+      identity_kind: "explicit"
+      unit_id: "normative_22167"
+      source_span:
+        start:
+          offset: 22262
+          line: 249
+          column: 1
+        end:
+          offset: 22783
+          line: 249
+          column: 522
+    - pointer: "/validation_rules/1"
+      rule_id: "validation_positive_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_22167"
+      source_span:
+        start:
+          offset: 22784
+          line: 250
+          column: 1
+        end:
+          offset: 23092
+          line: 250
+          column: 309
+    - pointer: "/validation_rules/2"
+      rule_id: "validation_reconciled_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_22167"
+      source_span:
+        start:
+          offset: 23093
+          line: 251
+          column: 1
+        end:
+          offset: 23630
+          line: 251
+          column: 538
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5849"
+      source_span:
+        start:
+          offset: 5849
+          line: 57
+          column: 1
+        end:
+          offset: 5870
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5849"
+      source_span:
+        start:
+          offset: 5898
+          line: 61
+          column: 1
+        end:
+          offset: 7092
+          line: 68
+          column: 212
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_15152"
+      source_span:
+        start:
+          offset: 15152
+          line: 210
+          column: 1
+        end:
+          offset: 15192
+          line: 210
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_22167"
+      source_span:
+        start:
+          offset: 22167
+          line: 245
+          column: 1
+        end:
+          offset: 22189
+          line: 245
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3d7b1df61a9a1f79a2aa7e0b3cb1d567229662f59ec54eb7c93d0f57b9a3ab8e"
+  generated_content_sha256: "sha256:ed01577721479b7d86621a379d8d568daf1b5c08f51a7c4be39f4770e78e78bc"

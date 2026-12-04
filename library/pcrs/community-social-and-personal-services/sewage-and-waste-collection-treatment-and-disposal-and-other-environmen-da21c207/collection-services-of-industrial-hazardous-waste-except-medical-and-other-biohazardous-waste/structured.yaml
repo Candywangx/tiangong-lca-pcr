@@ -1,10 +1,800 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94212"
-  title: "Collection services of industrial hazardous waste (except medical and other biohazardous waste)"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.collection-services-of-industrial-hazardous-waste-except-medical-and-other-biohazardous-waste"
+  classification_refs: "CPC 3.0 94212, narrower scope"
+  covered_products: "Paid collection of one classified mineral-based non-chlorinated used lubricating oil stream from stationary manufacturing equipment through weighed and documented acceptance at the first authorized receiver"
+  excluded_products: "Used-oil purchase, other source equipment and oil grades, residential and medical collection, preparation, separate linehaul, storage, recovery and disposal"
+  representative_product: "Fee-paid single-stream industrial collection measured by accepted net kilograms at the first authorized receiver"
+  production_route: "Contracted industrial pickup, attributable carrier activity, and measured and documented first receiver acceptance"
+  market_state: "Delivered collection service with accepted portion and receipt documented"
+functional_unit:
+  what: "Contracted industrial used-lubricating-oil collection and first authorized handoff"
+  how_much: "1 kg net as-received eligible waste oil measured and accepted at the first authorized receiver"
+  how_well: "Matched classified source, itemized service fee, recorded carrier custody, independent receiving weight and positive gate acceptance"
+  how_long_or_cycle: "Declared dispatch period including all eligible assignments and attributable activity through receipt or terminal exception closure, including linked later attempts and vehicle return"
+  reference_flow_link: "completed_collection"
+system_boundary:
+  rules:
+    - rule_id: collection_and_first_gate
+      applies_to: "foreground_system_boundary"
+      rule: "Include collector dispatch, pickup activity, loaded travel, gate waiting and carrier handoff work, plus the job's attributable return and corrective duties. Recognize delivery only after a weighed, documented acceptance at the first authorized receiver. Exclude the receiver's own facility operations and any independent transport after acceptance. A combined invoice needs separable collection scope and activity records."
+      source_ids:
+        - unsd-cpc3-94212
+        - ea-consignment
+        - slicker-collection
+        - safety-kleen-sec
+    - rule_id: chain_of_custody
+      applies_to: "foreground_system_boundary"
+      rule: "Record generator presentation, transfer into carrier custody, measured handoff and receiver acceptance as separately evidenced events. Record parties, related identifiers, dates and time, measured portion and status. Read authorization and contractual custody and title terms from the job file. The physical waste and any separate property interest in it stay distinct from the service."
+      source_ids:
+        - ea-consignment
+        - aughinish-aer
+        - aughinish-waste
+        - slicker-accounts
+    - rule_id: exception_closure
+      applies_to: "foreground_system_boundary"
+      rule: "Keep aborted pickups and failed or partial handoffs with the original assignment. Where eligible resubmission remains part of that assignment, count the accepted portion once on its later verified acceptance. Record a terminal return or reject transfer as a separate weighed disposition. Carry a held portion in the custody ledger until evidenced closure. Record observed residuals and losses separately and document their destination or compartment."
+      source_ids:
+        - ea-consignment
+        - ea-rejected
+boundary_abstraction:
+  declared_starting_condition: "One previously classified, documented mineral-based non-chlorinated used lubricating oil stream from stationary equipment at a manufacturing site, presented to a contracted carrier."
+  starting_condition_role: "The physical waste enters at first actual pickup. The collection foreground also includes the carrier's attributable dispatch and approach before pickup."
+  product_classification_scope: "A fee-paid industrial hazardous-waste collection service ending at the first weighed, authorized acceptance under the collection agreement."
+  recursive_input_rule: "Trace each retry, return or held portion to its originating assignment and custody record. Preserve one entry for new waste and one terminal disposition per portion across linked attempts."
+  upstream_dataset_requirement: "Link compatible actual fuel and auxiliary production datasets. Assess material carrier upkeep and vehicle capital where within study scope. Prior lubricant production and use belong to the generating activity."
+  disclosure: "Identify origin eligibility, applicable classification and authorization evidence, duty and gate, separate service consideration and title, dispatch and return, rejected and retained portions, and the separation from downstream activity."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Fee-paid collection of used mineral lubricating oil from stationary manufacturing equipment"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "Manufacturing origin and stationary equipment"
+    - "jurisdiction and preclassified single waste stream"
+    - "itemized customer fee and separate title terms"
+    - "authorized carrier and first receiver"
+    - "scale method and net as-received mass"
+    - "acceptance and custody evidence"
+    - "dispatch period and complete cohort"
+    - "vehicle configuration"
+    - "attributed duty and fuel coverage"
+    - exceptions
+    - "residuals and limits"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_net_kg
+    applies_to: "Reference service and accepted waste"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Use witnessed calibrated-scale tickets for the same verified receiving portion, with a recorded net measurement or comparable gross and tare readings. Exclude vehicle, crew, containers and retained oil from measured delivery. Reconcile changed vehicle configuration or other non-oil weight changes that affect the pair. Use accepted as-received oil mass and disclose the scale resolution and original units. Convert metric tonnes to kg by multiplying by 1000."
+  - id: paired_mass_chain
+    applies_to: "Pickup, acceptance and exceptions"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Match job, consignment, vehicle, load or portion and receipt identifiers. For a partial acceptance, use independently weighed accepted portions or a matched weigh sequence that resolves only the accepted portion. A receipt signature alone cannot establish net kilograms, and a scale value alone cannot establish acceptance. Keep the reported pickup and receiver mass separate."
+  - id: record_fuel_as_consumed
+    applies_to: "Road diesel and exhaust reagent"
+    required_property_ref:
+      name: "Volume"
+      uuid: ""
+    required_unit: "L"
+    rule: "Keep measured consumption of diesel and any actual exhaust reagent in separate ledgers with original units and grade. Reconcile fuel dispensed to stock change and assigned duty. Where volume conversion is required, use 0.001 m3/L. Use a grade- and temperature-appropriate density only when converting volume to mass."
+process_map:
+  - id: industrial_oil_collection
+    name: "Contracted used lubricating oil collection and first acceptance"
+    inclusion: "required"
+    inclusion_condition: "Single eligible stream carried on a dedicated diesel collection duty through a first authorized receiver"
+    role: "foreground"
+    quantitative_reference: "completed_collection"
+process_inventory:
+  - id: industrial_oil_collection
+    label: "Contracted used lubricating oil collection and first acceptance"
+    inputs:
+      product:
+        - row_id: collection_diesel
+          role: "Diesel consumed in collection duty"
+          name: "Road diesel consumed by the collection vehicle"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Account for diesel used by the assigned vehicle during all attributable duty, including empty running and failed attempts."
+          amount:
+            expression: "Attributed consumed L divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-transport
+                - slicker-accounts
+            ranges: []
+        - row_id: diesel_exhaust_fluid
+          role: "Diesel exhaust reagent when used"
+          name: "Aqueous urea solution for diesel exhaust treatment"
+          flow_type: "product"
+          property_unit: "Volume / L"
+          description: "Record measured or stock-reconciled consumption for an equipped vehicle when this reagent is used."
+          amount:
+            expression: "Attributed consumed L divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-transport
+            ranges: []
+      waste:
+        - row_id: oil_received_at_pickup
+          role: "Eligible oil first entering carrier custody"
+          name: "Mineral-based non-chlorinated used lubricating oil first taken into carrier custody"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record new weight once from source evidence, separately from retained or re-presented portions. If pickup weight needs reconciliation from destination data, disclose dependence and retain independent custody evidence."
+          amount:
+            expression: "Newly taken net kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-oily-waste
+                - ea-consignment
+                - orlen-industrial-waste
+                - aughinish-aer
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_collection
+          role: "Completed collection service"
+          name: "Fee-paid collection of used mineral lubricating oil from stationary manufacturing equipment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Delivery is measured on accepted net oil mass. The service exchange is distinct from the physical transfer."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc3-94212
+                - ea-consignment
+                - safety-kleen-sec
+            ranges: []
+      waste:
+        - row_id: oil_accepted_at_receiver
+          role: "Eligible oil accepted by the first authorized receiver"
+          name: "Mineral-based non-chlorinated used lubricating oil accepted at the first receiver"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Link the physical waste exchange once for the actually accepted cohort. Keep the receiver's gate and its subsequent operations distinct."
+          amount:
+            expression: "Accepted net kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-consignment
+                - aughinish-aer
+                - aughinish-waste
+            ranges: []
+        - row_id: oil_reject_terminal
+          role: "Terminally rejected oil of the declared grade"
+          name: "Rejected mineral-based non-chlorinated used lubricating oil at terminal handoff"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for a measured terminal reject leaving custody that still matches the modeled grade. Closure after eventual eligible acceptance belongs to the accepted exchange. Use distinct evidenced exchanges for other identified residual material crossing the gate."
+          amount:
+            expression: "Terminal reject net kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-rejected
+            ranges: []
+      elementary:
+        - row_id: tailpipe_fossil_co2
+          role: "Fossil carbon dioxide from vehicle operation"
+          name: "Fossil carbon dioxide emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use compatible measured or modelled emissions with the evidenced fossil share of the actual fuel grade. Keep the fuel production record distinct."
+          amount:
+            expression: "Attributed emitted kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: tailpipe_nox
+          role: "Nitrogen oxides from vehicle exhaust"
+          name: "Tailpipe nitrogen oxides to air as nitrogen dioxide equivalent"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the applicable vehicle technology and duty coverage, with a documented nitrogen dioxide equivalent mass convention."
+          amount:
+            expression: "Attributed emitted kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-transport
+            ranges: []
+        - row_id: tailpipe_pm25
+          role: "Fine particulate matter from vehicle exhaust"
+          name: "Tailpipe particulate matter of aerodynamic diameter up to 2.5 micrometres emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the evidenced exhaust size fraction. Account for relevant non-exhaust particles separately when supported. The listed exchanges are a core inventory. Assess material direct species beyond the listed cases, for example methane and nitrous oxide with compatible mobile factors. When applicable, record auxiliary water, energy, upkeep, releases and treatment of carrier-originated residues as separate exchanges. Retained oil still in custody is a stock. Observed loss requires disposition evidence. Unresolved native flow links require a dataset-specific identity check before use."
+          amount:
+            expression: "Attributed emitted kg divided by accepted cohort kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eea-road-transport
+            ranges: []
+allocation_rules:
+  - rule_id: one_service_no_recovery_credit
+    applies_to: "foreground_burden_allocation"
+    rule: "Assign the matched dedicated duty to the collection service. Treat the handed-off oil as physical waste and exclude re-refining, oil sale, fuel substitution and disposal credits. Identify a separately paid acquisition or rebate in the contract. For bundled pricing, qualify the job only when a collection fee and attributable operations are separately documented."
+    source_ids:
+      - unsd-cpc3-94212
+      - slicker-accounts
+      - safety-kleen-sec
+  - rule_id: subdivide_and_pool
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide measured duty and fuel between eligible and unrelated work before normalizing. Assign empty and corrective work to the collection assignments it served. Pool same-service jobs at the smallest reconciled cohort level where job shares are unavailable. Where shared depot or fleet overhead falls within scope, subdivide with documented use, or document a causal activity driver and test its sensitivity. An unresolved split that changes the result materially precludes a separately labeled complete result."
+    source_ids:
+      - slicker-accounts
+      - eea-road-transport
+      - ea-consignment
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_scope_and_dispatch
+      process_id: "industrial_oil_collection"
+      flow_role: "scope and carrier activity"
+      record_type: "procurement, classification, dispatch and custody register"
+      raw_fields: "order, fee line, oil transaction terms, job ID, origin class, equipment type, waste code, carrier and receiver authorizations, vehicle, consignment, load and portion IDs, event and status, timestamp, actual loaded and empty activity, retry links"
+      collection_method: "Match service and classification records to every dispatched assignment. Cross-check vehicle duty with contemporaneous logs and use non-identifying site keys in shared records."
+      unit: "count, km, min"
+      frequency: "each order, attempt and custody event"
+      temporal_coverage: "original dispatch window through linked closures and attributable vehicle return"
+      site_scope: "eligible manufacturing sites, carrier and authorized first receiver"
+      aggregation_rule: "Deduplicate assignments and visits separately. Keep cancelled and zero-acceptance attempts and link later closures to originating jobs."
+      quality_evidence: "contract or invoice line, authorization and classification record, dispatch and custody chain"
+    - protocol_id: cp_receiver_mass
+      process_id: "industrial_oil_collection"
+      flow_role: "accepted net mass and physical transfer"
+      record_type: "witnessed weigh record and receiver decision"
+      raw_fields: "job and consignment, vehicle, load and portion IDs, timestamp, weight units, gross and tare or verified net reading, scale ID, calibration, witness, qualifying grade and portion, receiver disposition and revision"
+      collection_method: "Match independently measured receiver tickets to the acceptance decision and the pickup record. Confirm comparable weight pairs or isolate accepted portions. Reconcile duplicated or corrected entries."
+      unit: "kg"
+      frequency: "each handoff and corrected or partial decision"
+      temporal_coverage: "same cohort, including first eligible acceptance after reattempt"
+      site_scope: "carrier handoff and authorized receiving gate"
+      aggregation_rule: "Sum only unique, positively accepted net as-received eligible kg once over a closed cohort. Track reject and retained portions separately."
+      quality_evidence: "signed or authenticated acceptance, witnessed ticket, calibration and weighing-pair evidence"
+    - protocol_id: cp_exception_balance
+      process_id: "industrial_oil_collection"
+      flow_role: "material closure and exceptions"
+      record_type: "carrier mass and exception ledger"
+      raw_fields: "source mass and uncertainty, initial and final retention, portion ID, terminal reject or return weight, corrections, measured additions, documented loss and destination, incident record"
+      collection_method: "Match independent pickup and receiver evidence where available. Trace closed, transferred and outstanding portions to actual custody records and preserve evidence for a reconstructed pickup weight."
+      unit: "kg, count"
+      frequency: "each exception and cohort boundary"
+      temporal_coverage: "same dispatch cohort through exception closure"
+      site_scope: "generator, carrier custody and terminal recipient"
+      aggregation_rule: "Count newly picked up material once and reconcile with accepted and separate terminal outputs and any evidenced stock change."
+      quality_evidence: "source weights or documented reconstruction, incident and signed rejected-load records, independent custody checks"
+    - protocol_id: cp_vehicle_resources
+      process_id: "industrial_oil_collection"
+      flow_role: "attributable consumption and emission factors"
+      record_type: "telemetry, fuel and reagent records, verified measurement or model record"
+      raw_fields: "vehicle, fuel grade and blend, issued and returned L, opening and closing stocks, fuel use by activity, loaded and empty km, stationary engine minutes, engine and exhaust-control class, species, factor provenance, activity basis and uncovered modes"
+      collection_method: "Reconcile measured consumption or issues and stock by vehicle. Match the receiver and dispatch cohort. Map factors to observed duty or review direct measurements."
+      unit: "L, km, min, kg"
+      frequency: "each duty and issue, stock boundary and model stratum"
+      temporal_coverage: "same dispatch cohort and all linked duties"
+      site_scope: "carrier vehicle and depot"
+      aggregation_rule: "Sum attributed consumption and species masses after subdivision. Retain loaded, empty and stationary duty separately without duplicating uses."
+      quality_evidence: "meter checks, vehicle logs, stock reconciliation, factor documentation and coverage"
+  calculation_rules:
+    - id: cohort_accepted_mass
+      applies_to: "completed_collection, oil_accepted_at_receiver"
+      rule: "Let A be the sum of corrected, unique net kg of eligible accepted portions of the same closed dispatch cohort, including later eligible closure on the original service. Require finite A greater than zero. Withhold normalized totals while material assignments, linked burdens or their disposition remain unresolved."
+      inputs:
+        - "accepted portion evidence"
+        - "paired net mass records"
+        - "dispatch and exception ledger"
+      output: "accepted cohort kg"
+      source_ids:
+        - ea-consignment
+        - ea-rejected
+    - id: custody_mass_balance
+      applies_to: "physical waste exchanges and retained material"
+      rule: "Reconcile attributable opening stock plus new pickup and evidenced additions with accepted mass, terminal returns and rejects, documented losses and closing stock. Count no internal repeat as a fresh pickup or terminal transfer. Explain differences against scale and reconciliation uncertainty and label dependent reconstruction."
+      inputs:
+        - "pickup records"
+        - "receiving evidence"
+        - "exception and stock ledger"
+        - "incident records"
+      output: "net mass balance, uncertainty and unresolved difference"
+      source_ids:
+        - ea-consignment
+        - ea-rejected
+        - aughinish-waste
+    - id: normalize_matched_inventory
+      applies_to: "all included exchanges"
+      rule: "Sum each attributable quantity over the assignments and closed exception work that determine A, including zero-acceptance activity in the same cohort, then divide by A. Use A divided by A for accepted physical waste and one separate reference service product. Use the ratio of totals and disclose job-group coverage."
+      inputs:
+        - "attributable consumption and duty"
+        - "physical exchanges"
+        - "direct emission records"
+        - "accepted cohort kg"
+      output: "exchange amount per reference flow"
+      source_ids:
+        - ea-consignment
+        - eea-road-transport
+    - id: distinct_species_totals
+      applies_to: "direct emissions"
+      rule: "Sum separately for each species the observed mass or compatible non-overlapping activity times corresponding factor, with correct units, fuel share, vehicle and duty. Include applicable loaded, empty, starting and stationary duty. Check any linked operation dataset for embedded direct releases and avoid duplicating them."
+      inputs:
+        - "emitted mass or compatible factor and activity"
+        - "source fuel and engine specification"
+        - "dataset boundary"
+      output: "species kg before normalization and disclosure of missing mode coverage"
+      source_ids:
+        - eea-road-transport
+        - epa-mobile-ghg
+  data_quality_requirements:
+    - id: dq_qualifying_job
+      applies_to: "Service boundary and classification"
+      requirement: "Demonstrate eligible origin and waste code plus grade, fee distinct from any oil transaction, scope of carrier contract and named authorized first receiver. A generic waste code or supplier brochure cannot substantiate a job result."
+      evidence: "matched order or invoice, generator and classification records, regulatory authorization and custody chain"
+    - id: dq_mass_and_custody
+      applies_to: "Accepted, retained and rejected portions"
+      requirement: "Report acceptance and weight independently, scale resolution and uncertainty, any reconstructed inputs, material balances and closure of exceptions. Track the count and measured extent of unmatched or rejected records separately."
+      evidence: "weigh tickets, signed decisions, exception and correction trace, inventory reconciliation"
+    - id: dq_duty_and_pollutants
+      applies_to: "Operating inputs and impacts"
+      requirement: "Disclose duty, fuel, auxiliary, maintenance, asset and emission coverage. Distinguish measured, allocated, estimated and missing quantities. Assess material unresolved burdens and how partial coverage affects intended use, without converting missing quantities to zero."
+      evidence: "cohort and resource coverage reconciliation, native compatibility evidence, allocation sensitivity and factor applicability"
+validation_rules:
+  - rule_id: validate_service_purchase_and_gate
+    applies_to: "foreground_dataset_conformance"
+    rule: "Confirm the independent collection fee, eligible existing classification at stationary manufacturing origin, first authorized receiver and distinct source and receiver custody events. Reject bundled results where acquisition, storage, other grades, transport after acceptance or treatment cannot be isolated."
+    source_ids:
+      - unsd-cpc3-94212
+      - ea-oily-waste
+      - ea-consignment
+      - safety-kleen-sec
+  - rule_id: validate_closed_accepted_mass
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require finite positive accepted net kg for unique eligible portions in a closed reconciled cohort. Check units, portion and configuration match, scale evidence, recorded acceptance, corrections, and complete handling of returns, rejects and repeat trips in the accounting. Exclude rejected, held, gross-only and estimation-only receiving weights from the reference quantity. Investigate unreconciled material differences before use."
+    source_ids:
+      - ea-consignment
+      - ea-rejected
+  - rule_id: validate_coverage_and_linkage
+    applies_to: "foreground_dataset_conformance"
+    rule: "Compare all dispatched assignments and attributable fuel against the accepted-mass cohort. Report checks performed, gaps, unit uncertainty, unsupported impacts and any allocation sensitivity. Preserve service and waste links as distinct, verify actual native flow compatibility before export, and withhold a complete claim when missing data prevents it."
+    source_ids:
+      - ea-consignment
+      - eea-road-transport
+      - epa-mobile-ghg
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Foreground or secondary input for a comparable purchased industrial collection service ending at first authorized acceptance"
+  allowed_use: "Normalize evidenced, equivalent collection activity for the documented origin, waste grade, purchased service and gate"
+  excluded_use: "Transport-only, procurement price benchmark, mixed-grade waste, permit or safety assessment, recovered product, treatment or disposal"
+  required_metadata: "Reference qualifiers, service and title terms, jurisdiction and authorizations, scope and duty, matched accepted net mass and release evidence, disposition and closure, native identity and inventory basis"
+  required_quality_disclosure: "Data coverage and missing modes, mass and factor uncertainty, unsupported egress and residue assumptions, allocation sensitivity and limitations. No representative numeric range for fee, fuel, emissions or recovery is supported by the public sources and no value is prescribed."
+  update_trigger: "Material change in eligible origin or classification, contract or custody boundary, first receiver, vehicle or duty, scale and reconciliation method or factor coverage"
+data_sources:
+  - id: "unsd-cpc3-94212"
+    type: "official_guidance"
+    reference: "[UNSD, Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, p. 513, retrieved 2026-11-30](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=513)"
+    used_for: "Scope of industrial hazardous collection and exclusions for medical, biological and nonindustrial locations"
+  - id: "ea-oily-waste"
+    type: "official_guidance"
+    reference: "[Environment Agency, Vehicle and oily wastes: how to classify, oil and fuel table, retrieved 2026-11-30](https://www.gov.uk/guidance/vehicle-and-oily-wastes-how-to-classify)"
+    used_for: "Hazardous status and distinct mineral-based non-chlorinated engine, gear and lubricating oil entry in England"
+  - id: "ea-consignment"
+    type: "official_guidance"
+    reference: "[Environment Agency, Hazardous waste consignment note guidance, Part E, retrieved 2026-11-30](https://www.gov.uk/guidance/hazardous-waste-consignment-note-supplementary-guidance)"
+    used_for: "Per-code received kilograms, independent receiver entry and separate acceptance or rejection"
+  - id: "ea-rejected"
+    type: "official_guidance"
+    reference: "[Environment Agency, Hazardous waste rejected loads guidance, retrieved 2026-11-30](https://www.gov.uk/guidance/hazardous-waste-rejected-loads-supplementary-guidance)"
+    used_for: "Rejection evidence and linked documentation for later disposition"
+  - id: "slicker-collection"
+    type: "extension_guidance"
+    reference: "[Slicker Recycling, Waste oil collection and recycling services, retrieved 2026-11-30](https://www.slickerrecycling.com/services/waste-oil-collection/)"
+    used_for: "Commercial pickup offering and distinct downstream re-refining"
+  - id: "slicker-accounts"
+    type: "literature"
+    reference: "[Slicker Recycling Limited, 2023 statutory accounts and strategic report, pp. 1–3, retrieved 2026-11-30](https://find-and-update.company-information.service.gov.uk/company/08652156/filing-history/MzQzNzU1MTQ2OWFkaXF6a2N4/document)"
+    used_for: "Evidence of active specialist collection operations, waste oil sales and separately priced feedstock acquisition"
+  - id: "safety-kleen-sec"
+    type: "literature"
+    reference: "[Safety-Kleen HoldCo, SEC Form S-1/A, 2008, Management’s Discussion and Analysis, retrieved 2026-11-30](https://www.sec.gov/Archives/edgar/data/1373516/000104746908007483/a2186272zs-1a.htm)"
+    used_for: "Historic fee-based used lubricating oil collection including industrial plants, distinguished from sales of oil products"
+  - id: "orlen-industrial-waste"
+    type: "handbook"
+    reference: "[ORLEN Lietuva, Rules on Waste Management, 10 November 2023, Annex 2, PDF p. 24, retrieved 2026-11-30](https://www.orlenlietuva.lt/EN/ForBusiness/DocumentsForContractors/Documents/Atlieku%20tvarkymo%20taisykles_EN.pdf#page=24)"
+    used_for: "Primary industrial origin evidence for the classified lubricating oil stream at fixed refinery equipment"
+  - id: "aughinish-aer"
+    type: "literature"
+    reference: "[Aughinish Alumina, 2018 Annual Environmental Report, March 2019, Table 22, p. 34, retrieved 2026-11-30](https://leap.epa.ie/docs/e47f129a-ea97-4448-bdc0-ea3a6072543b.pdf#page=34)"
+    used_for: "Actual hazardous lubricating oil inventory with a separately named collection contractor, recovery contractor and annual quantity, without job-level acceptance records or itemized fees"
+  - id: "aughinish-waste"
+    type: "handbook"
+    reference: "[Aughinish Alumina, Waste Management Manual, rev. 09, section 6.33, 2019, as submitted to the Irish EPA, retrieved 2026-11-30](https://leap.epa.ie/docs/af28f2f5-6218-4233-8fd4-8e52a12fbd19.pdf#page=56)"
+    used_for: "Industrial buyer example requiring competitive contracted off-site waste oil service, shipment note and contractor weight, for a broader input and disposal scope"
+  - id: "eea-road-transport"
+    type: "method_factor"
+    reference: "[EEA, EMEP/EEA Air Pollutant Emission Inventory Guidebook 2023, road transport chapter and appendices, retrieved 2026-11-30](https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023)"
+    used_for: "Vehicle-specific road exhaust factor scope, species and activity basis"
+  - id: "epa-mobile-ghg"
+    type: "method_factor"
+    reference: "[US EPA, Emission Factors for Greenhouse Gas Inventories, 2025, Tables 2 and 4, retrieved 2026-11-30](https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf)"
+    used_for: "Examples of fuel-based and vehicle-activity-based greenhouse gas factors, subject to geography, grade and duty fit"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:3f14cef0562405faedb990cc0fba776f5812ef657422284d120fd291b3fa7b3d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_7962"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 7962
+          line: 60
+          column: 1
+        end:
+          offset: 10923
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One previously classified, documented mineral-based non-chlorinated used lubricating oil stream from stationary equipment at a manufacturing site, presented to a contracted carrier. |\n| starting_condition_role | The physical waste enters at first actual pickup. The collection foreground also includes the carrier's attributable dispatch and approach before pickup. |\n| product_classification_scope | A fee-paid industrial hazardous-waste collection service ending at the first weighed, authorized acceptance under the collection agreement. |\n| recursive_input_rule | Trace each retry, return or held portion to its originating assignment and custody record. Preserve one entry for new waste and one terminal disposition per portion across linked attempts. |\n| upstream_dataset_requirement | Link compatible actual fuel and auxiliary production datasets. Assess material carrier upkeep and vehicle capital where within study scope. Prior lubricant production and use belong to the generating activity. |\n| disclosure | Identify origin eligibility, applicable classification and authorization evidence, duty and gate, separate service consideration and title, dispatch and return, rejected and retained portions, and the separation from downstream activity. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `collection_and_first_gate` | Include collector dispatch, pickup activity, loaded travel, gate waiting and carrier handoff work, plus the job's attributable return and corrective duties. Recognize delivery only after a weighed, documented acceptance at the first authorized receiver. Exclude the receiver's own facility operations and any independent transport after acceptance. A combined invoice needs separable collection scope and activity records. | `unsd-cpc3-94212`, `ea-consignment`, `slicker-collection`, `safety-kleen-sec` |\n| `chain_of_custody` | Record generator presentation, transfer into carrier custody, measured handoff and receiver acceptance as separately evidenced events. Record parties, related identifiers, dates and time, measured portion and status. Read authorization and contractual custody and title terms from the job file. The physical waste and any separate property interest in it stay distinct from the service. | `ea-consignment`, `aughinish-aer`, `aughinish-waste`, `slicker-accounts` |\n| `exception_closure` | Keep aborted pickups and failed or partial handoffs with the original assignment. Where eligible resubmission remains part of that assignment, count the accepted portion once on its later verified acceptance. Record a terminal return or reject transfer as a separate weighed disposition. Carry a held portion in the custody ledger until evidenced closure. Record observed residuals and losses separately and document their destination or compartment. | `ea-consignment`, `ea-rejected` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 332
+              line: 9
+              column: 1
+            end:
+              offset: 425
+              line: 9
+              column: 94
+          text: "# Fee-paid collection of used mineral lubricating oil from stationary manufacturing equipment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 7962
+              line: 60
+              column: 1
+            end:
+              offset: 7983
+              line: 60
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_18321"
+      family: "allocation"
+      span:
+        start:
+          offset: 18321
+          line: 231
+          column: 1
+        end:
+          offset: 19481
+          line: 238
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `one_service_no_recovery_credit` | Assign the matched dedicated duty to the collection service. Treat the handed-off oil as physical waste and exclude re-refining, oil sale, fuel substitution and disposal credits. Identify a separately paid acquisition or rebate in the contract. For bundled pricing, qualify the job only when a collection fee and attributable operations are separately documented. | `unsd-cpc3-94212`, `slicker-accounts`, `safety-kleen-sec` |\n| `subdivide_and_pool` | Subdivide measured duty and fuel between eligible and unrelated work before normalizing. Assign empty and corrective work to the collection assignments it served. Pool same-service jobs at the smallest reconciled cohort level where job shares are unavailable. Where shared depot or fleet overhead falls within scope, subdivide with documented use, or document a causal activity driver and test its sensitivity. An unresolved split that changes the result materially precludes a separately labeled complete result. | `slicker-accounts`, `eea-road-transport`, `ea-consignment` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 332
+              line: 9
+              column: 1
+            end:
+              offset: 425
+              line: 9
+              column: 94
+          text: "# Fee-paid collection of used mineral lubricating oil from stationary manufacturing equipment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 18321
+              line: 231
+              column: 1
+            end:
+              offset: 18361
+              line: 231
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_27484"
+      family: "validation"
+      span:
+        start:
+          offset: 27484
+          line: 266
+          column: 1
+        end:
+          offset: 28945
+          line: 274
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_service_purchase_and_gate` | Confirm the independent collection fee, eligible existing classification at stationary manufacturing origin, first authorized receiver and distinct source and receiver custody events. Reject bundled results where acquisition, storage, other grades, transport after acceptance or treatment cannot be isolated. | `unsd-cpc3-94212`, `ea-oily-waste`, `ea-consignment`, `safety-kleen-sec` |\n| `validate_closed_accepted_mass` | Require finite positive accepted net kg for unique eligible portions in a closed reconciled cohort. Check units, portion and configuration match, scale evidence, recorded acceptance, corrections, and complete handling of returns, rejects and repeat trips in the accounting. Exclude rejected, held, gross-only and estimation-only receiving weights from the reference quantity. Investigate unreconciled material differences before use. | `ea-consignment`, `ea-rejected` |\n| `validate_coverage_and_linkage` | Compare all dispatched assignments and attributable fuel against the accepted-mass cohort. Report checks performed, gaps, unit uncertainty, unsupported impacts and any allocation sensitivity. Preserve service and waste links as distinct, verify actual native flow compatibility before export, and withhold a complete claim when missing data prevents it. | `ea-consignment`, `eea-road-transport`, `epa-mobile-ghg` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 332
+              line: 9
+              column: 1
+            end:
+              offset: 425
+              line: 9
+              column: 94
+          text: "# Fee-paid collection of used mineral lubricating oil from stationary manufacturing equipment"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 27484
+              line: 266
+              column: 1
+            end:
+              offset: 27506
+              line: 266
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "collection_and_first_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_7962"
+      source_span:
+        start:
+          offset: 9387
+          line: 75
+          column: 1
+        end:
+          offset: 9923
+          line: 75
+          column: 537
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "chain_of_custody"
+      identity_kind: "explicit"
+      unit_id: "normative_7962"
+      source_span:
+        start:
+          offset: 9924
+          line: 76
+          column: 1
+        end:
+          offset: 10410
+          line: 76
+          column: 487
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "exception_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_7962"
+      source_span:
+        start:
+          offset: 10411
+          line: 77
+          column: 1
+        end:
+          offset: 10921
+          line: 77
+          column: 511
+    - pointer: "/allocation_rules/0"
+      rule_id: "one_service_no_recovery_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_18321"
+      source_span:
+        start:
+          offset: 18415
+          line: 235
+          column: 1
+        end:
+          offset: 18877
+          line: 235
+          column: 463
+    - pointer: "/allocation_rules/1"
+      rule_id: "subdivide_and_pool"
+      identity_kind: "explicit"
+      unit_id: "normative_18321"
+      source_span:
+        start:
+          offset: 18878
+          line: 236
+          column: 1
+        end:
+          offset: 19479
+          line: 236
+          column: 602
+    - pointer: "/validation_rules/0"
+      rule_id: "validate_service_purchase_and_gate"
+      identity_kind: "explicit"
+      unit_id: "normative_27484"
+      source_span:
+        start:
+          offset: 27560
+          line: 270
+          column: 1
+        end:
+          offset: 27986
+          line: 270
+          column: 427
+    - pointer: "/validation_rules/1"
+      rule_id: "validate_closed_accepted_mass"
+      identity_kind: "explicit"
+      unit_id: "normative_27484"
+      source_span:
+        start:
+          offset: 27987
+          line: 271
+          column: 1
+        end:
+          offset: 28492
+          line: 271
+          column: 506
+    - pointer: "/validation_rules/2"
+      rule_id: "validate_coverage_and_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_27484"
+      source_span:
+        start:
+          offset: 28493
+          line: 272
+          column: 1
+        end:
+          offset: 28943
+          line: 272
+          column: 451
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_7962"
+      source_span:
+        start:
+          offset: 7962
+          line: 60
+          column: 1
+        end:
+          offset: 7983
+          line: 60
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7962"
+      source_span:
+        start:
+          offset: 8011
+          line: 64
+          column: 1
+        end:
+          offset: 9333
+          line: 71
+          column: 255
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_18321"
+      source_span:
+        start:
+          offset: 18321
+          line: 231
+          column: 1
+        end:
+          offset: 18361
+          line: 231
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_27484"
+      source_span:
+        start:
+          offset: 27484
+          line: 266
+          column: 1
+        end:
+          offset: 27506
+          line: 266
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:3f14cef0562405faedb990cc0fba776f5812ef657422284d120fd291b3fa7b3d"
+  generated_content_sha256: "sha256:c8dcde824c831889a739b70e83419d58c8665fcd4fe754880def3f191626f02d"

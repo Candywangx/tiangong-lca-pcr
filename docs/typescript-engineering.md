@@ -363,6 +363,31 @@ combine previous-attempt artifacts into a complete qualification. Publisher-only
 retry or resume of an already qualified immutable bundle remains governed by
 the existing publication contract and is a separate operation.
 
+### Hosted runner allocation recovery
+
+`recover-runner-allocation.yml` observes completed `Validate PCR library` runs.
+Its default-branch TypeScript controller supports PR and default-branch push
+validation on every runner platform. A retry requires an exact GitHub failure
+annotation that the hosted runner could not be acquired, no assigned runner and
+no executed steps. Capacity notices alone, ordinary cancellations, mixed execution
+failures and unknown evidence do not qualify. The failed `validate` aggregate is
+derivative evidence and cannot itself justify a retry.
+
+The controller rechecks the current open PR/source or default-branch head and
+latest attempt, rejects newer competing runs, then requests a **complete** rerun.
+At most attempts 1 and 2 can request another attempt (three total, including manual
+reruns). Per-run concurrency serializes recovery; API/evidence failures stop it.
+The run summary records the decision, attempt and affected job IDs. Original failed
+attempts remain visible and no receipts are reused. Publication workflows are
+excluded and retain their separate retry contract.
+
+The privileged observer checks out only its default-branch commit and installs no
+repository dependencies. It never executes PR code or consumes PR artifacts or
+caches; only the API request receives the write token. It must land on the default
+branch before GitHub can trigger it. This recovers confirmed provider failures
+within a finite budget; it cannot guarantee runner availability, including for the
+observer itself. Mock API tests are distinct from live Actions qualification.
+
 ## Delivery and scientific boundaries
 
 Each source phase targets PCR `main`, receives independent review and required CI,

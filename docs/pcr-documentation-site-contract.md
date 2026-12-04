@@ -577,7 +577,7 @@ actual provider still owns packaging, configured routing/headers and final publi
 live checks are required after its processing.
 
 Search is loaded only on reader intent, in a dedicated Worker. New generation uses
-**query-scoped manifest v15**, described below. Historical v1–14 readers and their
+**query-scoped manifest v15**, described below. Historical v1–14 readers and the retained v16 diagnostic reader with their
 whole-language budgets remain available for compatibility tests and captured
 artifacts; they are no longer selected by production generation. Version 15 is a
 separate contract, not a larger allowance for the old all-at-once loader.
@@ -951,7 +951,7 @@ permutation table is stored. Restoration reconstructs the canonical first-appear
 v8 representation and then reuses the existing authenticated score/posting and
 logical-wire verifier before engine import.
 
-V14 retains quality 11 / LGWIN 22 Brotli and at most 56 logical members per physical
+V14 retains quality 11 / LGWIN 22 Brotli and at most 256 logical members per physical
 pack. The complete manifest plus all physical files remain subject to the existing
 20,000,000-byte raw and 4,000,000-byte gzip per-language budgets. Each pack also
 retains all physical, coded, canonical-inner, summed restored-wire and numeric
@@ -960,6 +960,41 @@ physical pack, on-demand query routing or a search backend. Existing formats rem
 readable; the source-bound Worker, codec closure and selected artifacts must be
 delivered together. Local size experiments do not establish full browser, build,
 performance or publication qualification; the exact-source CI checks remain required.
+
+### Joint-posting search transport (v16)
+
+This retained whole-language diagnostic format uses version 16. The earlier
+unpublished PR prototype used 15; that number belongs exclusively to the
+main-branch query-scoped format. Production generation always uses query-scoped
+v15, and does not select this whole-language planner. Historical prototype
+artifacts remain reproducible with their pinned original commits.
+
+If v14 still exceeds the unchanged language budget, v16 may encode complete
+disjoint score lists jointly. Its schema-11 `v8-sorted-joint-brotli-base64`
+envelope preserves v14 term normalization and dictionary front coding. Given the
+unchanged score headers and list lengths, each ascending list is a bounded
+combinatorial subset of the shard's original record IDs, excluding documents
+already assigned to earlier score lists for that term. Exact BigInt ranks support
+up to 256 records. Unsupported or non-disjoint rows retain their original first
+and tail VLQ strings. Neither record IDs nor score/list order changes.
+
+Each encoded row declares its original first/tail character lengths and exact
+bit count. It may reuse the last complete posting pattern for the same score and
+length context; that cache is reset per map and holds at most 256 contexts of at
+most 256 document positions each. The encoder selects the smaller plain or reuse
+bit stream per row. The decoder checks declarations before expansion, rejects
+invalid ranks, padding, context flags and channel ownership, and reconstructs
+the original v8 predictor/tail bytes before the existing inner SHA-256 and every
+logical-wire check. Cache state is a transport detail and never enters FlexSearch.
+
+V16 retains v14's 256-member cap, all 20,000,000-byte physical, coded, inner and
+summed restored-wire bounds, and the manifest-inclusive 4,000,000-byte gzip limit.
+Its fixed-size layout search additionally tests offsets of three logical shards
+around balanced cuts. Larger Brotli windows, a larger budget, truncated records,
+discarded terms and changed logical shard boundaries are not part of this format.
+Node restoration and the emitted browser Worker must both pass exact roundtrip,
+ordered-query, malformed-input and complete asset verification checks. Historical
+v1–14 readers and artifacts keep their original interpretation.
 
 The legacy v7–13 planner retains the original sixteen-member greedy layout as a candidate
 and compares v7, v8 and v9 over a bounded set of consecutive pack boundaries near balanced cuts.
@@ -1585,3 +1620,11 @@ v4 inline-navigation proof. Historical CPC54 qualification retains its original
 278-move hash, scoped by its immutable prior-route inventory; the complete 306-move
 fork inventory has a separate pinned regression check. Source downloads and PCR
 methodology are unchanged by this routing reconciliation.
+
+## Targeted candidate-page evidence
+
+`site-browser.ts --pcr-paths <domain/subdomain/slug,...>` adds exact bilingual PCR leaves to the ordinary exported-site qualification. Every requested EN/ZH page must exist; missing pages fail instead of substituting a sample. Each engine checks the requested pages on both viewports, desktop TOC navigation, exact-target search navigation and all three original-file downloads from each locale. Each page case uses a fresh browser context so bilingual pages sharing original source URLs independently prove cold HTTP 200 and exact source bytes; the language-preference journeys retain their deliberate shared-session checks. Receipts bind the exported source and file tree, screenshots and downloaded bytes. This evidence does not promote candidate methodology or replace scientific review.
+
+The same-source optional `config/site-browser-targets.json` array supplies additional semantic paths to sealed CI qualification. It adds checks to the ordinary sample set, never replaces them. The browser receipt records its SHA-256 and required download count; the sealer verifies that count.
+
+V14 sorted packs accept at most 256 logical members, consistently enforced by the layout planner, encoder, browser/Node reader and capacity audit. V12/v13 retain 56. Every candidate cut still charges the complete restored logical bytes against the unchanged 20,000,000-byte bound, and the manifest-inclusive gzip budget remains 4,000,000 bytes per language.

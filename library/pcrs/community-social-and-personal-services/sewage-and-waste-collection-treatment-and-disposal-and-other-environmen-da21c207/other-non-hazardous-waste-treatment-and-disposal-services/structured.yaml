@@ -1,10 +1,1035 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "94339"
-  title: "Other non-hazardous waste treatment and disposal services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207.other-non-hazardous-waste-treatment-and-disposal-services"
+  classification_refs: "CPC 3.0: 94339; narrower, as similar biological treatment; see the canonical mapping for acceptance."
+  covered_products: "A paid treatment service for ordinary non-hazardous source-separated garden, grounds or park plant waste after verified aerobic treatment and first accepted disposition."
+  excluded_products: "Separate collection and transport, mere sorting or transfer, stand-alone disposal, other feedstocks or biological routes, and merchant compost manufacture without an accountable treatment service."
+  representative_product: "A facility completes aerobic composting of separately delivered grass cuttings, leaves, hedge clippings and prunings under a green-waste treatment contract."
+  production_route: "One authorized aerobic compost treatment route per dataset, designated open or enclosed."
+  market_state: "Completed commissioned or gate-fee service; control of the incoming waste and legal status, ownership and destination of physical outputs are recorded independently."
+functional_unit:
+  what: "Delivery of the contracted aerobic compost treatment service."
+  how_much: "Service for 1 kg of as-received net qualifying incoming green waste attributable to a closed treatment cohort."
+  how_well: "Receipt, plant-only eligibility and aerobic completion are demonstrated; the treated material has an evidenced first accepted authorized disposition."
+  how_long_or_cycle: "From permitted facility receipt of the qualifying material through treatment, maturation and first accepted disposition. Disclose the intake period and closure dates."
+  reference_flow_link: "completed_service"
+system_boundary:
+  rules:
+    - rule_id: boundary_entry
+      applies_to: "Gate receipt"
+      rule: "Include in-facility weighing, acceptance checks, qualifying material preparation and attributable buffering after facility receipt. Record who holds responsibility at the gate. Exclude unrelated collection, inbound haulage and upstream site activity."
+      source_ids:
+        - ea-biowaste-acceptance
+        - sefton-composting-award
+        - lancashire-composting-award
+    - rule_id: boundary_treatment
+      applies_to: "Treatment and storage"
+      rule: "Include attributable compost processing, maturation, screening, handling and storage up to first accepted disposition, with onsite emissions, water management and measured controls. Keep any wholly separate route and merchant finishing after this point outside the foreground."
+      source_ids:
+        - ea-hightown-permit
+        - ea-iron-house-permit
+        - ea-biowaste-treatment
+        - ea-biowaste-efficiency
+    - rule_id: boundary_closure
+      applies_to: "Endpoint"
+      rule: "Require completion and release records plus first receiver acceptance or a dated, authorized internal-use handoff with custody and destination. End at first accepted disposition, exclude further product distribution/use, and identify onward treatment and third-party transport separately. Dispatch without verified acceptance and material held in unfinished or unreleased stock stay open."
+      source_ids:
+        - ea-biowaste-outputs
+        - ea-compost-resource-framework
+    - rule_id: boundary_exits
+      applies_to: "Off-specification material and contaminants"
+      rule: "Record off-specification compost under its legal waste status where an authorized receiving recovery route is evidenced. Attach authorized transfer records for residuals and reject quantities. Routing untreated feed or sending the principal material to stand-alone disposal cannot close a qualifying cohort."
+      source_ids:
+        - ea-biowaste-outputs
+        - ea-biowaste-acceptance
+boundary_abstraction:
+  declared_starting_condition: "Source-separated eligible non-hazardous garden plant waste arrives at the contracted facility gate under an effective permit for the applicable aerobic route."
+  starting_condition_role: "Previously generated waste crosses the gate as a physical input. The treatment obligation begins with verified acceptance into the facility's care."
+  product_classification_scope: "Facility receipt, qualifying in-facility aerobic processing, maturation, output verification and first accepted disposition of the treated material."
+  recursive_input_rule: "Represent incoming waste and internal recirculation explicitly in the site ledger. Reconcile recirculation internally and avoid connecting the treatment output back to its own input. Link external treatment only where a separate receiving provider actually performs it."
+  upstream_dataset_requirement: "Document waste origin and inbound handoff. Where the study models collection, transport or upstream generation, link them separately and check for overlap. Link attributable fuels, electricity, supplies and distinct residual treatment using explicitly scoped records."
+  disclosure: "Report site and permit, charge and custody boundary, route and control type, periods, identified wet-mass cohort and stocks, first accepted disposition, residual destinations and missing monitoring coverage."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Completed contracted aerobic compost treatment of eligible garden green waste"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "service contract or charge"
+    - "eligible plant-only origin and waste classification"
+    - "facility and applicable permit"
+    - "open or enclosed aerobic route"
+    - "as-received qualifying net mass"
+    - "cohort and closure period"
+    - "treatment completion and first disposition evidence"
+    - "ownership and legal status of each output"
+    - "monitoring and uncertainty coverage and exclusions."
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "Reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Reference amount is 1 kg of original plant-only feed as received and covered by verified service completion. Use calibrated gross and tare records and deduct identifiable nonqualifying quantities once; join the remaining accepted mass to closure records in the intake and fate ledgers."
+  - id: mass_basis
+    applies_to: "Inlet, stocks, residuals and released material"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Record basis at each weighing. Preserve as-received mass for the reference denominator. Convert sampled wet mass to dry solids only for reconciliation, using measured moisture for the same identifiable stream, date and basis."
+  - id: energy_basis
+    applies_to: "Purchased electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "kWh"
+    rule: "Preserve metered electricity in kWh; where an exchange uses MJ, apply 1 kWh = 3.6 MJ. Keep separately recorded diesel mass in kg, with a documented supplier density and temperature basis if the source quantity is volume."
+process_map:
+  - id: garden_compost_service
+    name: "Facility acceptance, aerobic treatment and first disposition"
+    inclusion: "required"
+    inclusion_condition: "Charged treatment at one authorized site with traceable completed batches and disposition"
+    role: "Gate receipt, preparation, treatment, maturation, stock reconciliation and release as one foreground process"
+    quantitative_reference: "completed_service"
+process_inventory:
+  - id: garden_compost_service
+    label: "Facility acceptance, aerobic treatment and first disposition"
+    inputs:
+      product:
+        - row_id: grid_electricity
+          role: "Purchased grid electricity"
+          name: "Purchased grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Record purchased grid electricity attributable to treatment, handling, storage and controls from metering or reconciled equipment records."
+          amount:
+            expression: "Attributed metered kWh divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-efficiency
+                - andersen-2010-garden-inventory
+            ranges: []
+        - row_id: site_diesel
+          role: "Diesel fuel for onsite equipment"
+          name: "Diesel fuel for onsite equipment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use recorded diesel consumed at the facility, excluding separately accounted haulage. Use verified density only if converting measured litres to kg."
+          amount:
+            expression: "Attributed kg of diesel consumed divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-efficiency
+                - andersen-2010-garden-inventory
+            ranges: []
+        - row_id: mains_water
+          role: "Purchased mains water"
+          name: "Purchased mains water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record attributable metered mains water if supplied. Keep recirculated liquor and separately sourced water out of this exchange."
+          amount:
+            expression: "Attributed metered volume divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-efficiency
+                - ea-hightown-permit
+            ranges: []
+      waste:
+        - row_id: eligible_green_feed
+          role: "Source-separated non-hazardous garden green waste"
+          name: "Source-separated non-hazardous garden green waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Trace eligible plant matter to the original calibrated intake tickets and the closed treatment and disposition cohort."
+          amount:
+            expression: "Qualifying original input mass divided by the same cohort mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-acceptance
+                - ea-hightown-permit
+                - ea-iron-house-permit
+            ranges: []
+        - row_id: incoming_pe_film
+          role: "Polyethylene film contaminant in accepted garden loads"
+          name: "Polyethylene film contaminant in accepted garden loads"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record identified polyethylene film where it was physically received within a qualifying delivery and can be linked to removal and transfer. Exclude it from the service denominator."
+          amount:
+            expression: "Attributed kg of identified incoming film divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-hightown-permit
+                - ea-biowaste-acceptance
+            ranges: []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: completed_service
+          role: "Completed contracted aerobic compost treatment of eligible garden green waste"
+          name: "Completed contracted aerobic compost treatment of eligible garden green waste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "The service output represents the quantity of original eligible waste covered by completed treatment and first accepted disposition. Keep ownership and physical output status in the transfer record."
+          amount:
+            expression: "1 kg"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - unsd-cpc-3-0-notes
+                - sefton-composting-award
+                - lancashire-composting-award
+                - lancashire-composting-payment
+            ranges: []
+        - row_id: released_compost_product
+          role: "Garden-waste compost with verified product status"
+          name: "Garden-waste compost with verified product status"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record separately weighed finished compost where release status, lawful product eligibility and actual first acceptance are evidenced."
+          amount:
+            expression: "The accepted wet compost product mass divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-outputs
+                - ea-compost-resource-framework
+            ranges: []
+      waste:
+        - row_id: off_spec_compost
+          role: "Off-specification garden-waste compost"
+          name: "Off-specification garden-waste compost"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record identifiable compost still classified as waste after a completed cycle where first accepted authorized recovery is evidenced. Keep internal rework in the stock ledger."
+          amount:
+            expression: "Accepted off-specification waste compost mass divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-outputs
+                - ea-compost-resource-framework
+            ranges: []
+        - row_id: separated_pe_film
+          role: "Polyethylene film removed at the facility"
+          name: "Polyethylene film removed at the facility"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record identifiable film removed from qualifying loads when it transfers out; ensure the mass and receiving waste pathway are separately evidenced."
+          amount:
+            expression: "The net transferred film mass divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-acceptance
+                - ea-hightown-permit
+            ranges: []
+        - row_id: exported_leachate
+          role: "Composting leachate tankered for external treatment"
+          name: "Composting leachate tankered for external treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Count tracked leachate actually sent to an authorized receiver. Keep internal reuse, permitted sewer transfers and direct releases distinct."
+          amount:
+            expression: "Accepted exported leachate volume divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-hightown-permit
+                - ea-biowaste-emissions
+            ranges: []
+        - row_id: sewered_process_effluent
+          role: "Compost process effluent transferred to sewer treatment"
+          name: "Compost process effluent transferred to sewer treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Record only when the site has an evidenced sewer route; use the actual volume, consent and receiving treatment. Track the applicable composition in its site record."
+          amount:
+            expression: "Transferred effluent volume divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-emissions
+                - ea-biowaste-efficiency
+            ranges: []
+      elementary:
+        - row_id: biogenic_methane_air
+          role: "Biogenic methane to air"
+          name: "Biogenic methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use site evidence of final air emissions from treatment, maturation and storage; cover material point and fugitive sources with disjoint estimates."
+          amount:
+            expression: "Net attributed biogenic methane mass divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fredenslund-2026-garden-emissions
+                - ea-biowaste-emissions
+            ranges: []
+        - row_id: nitrous_oxide_air
+          role: "Nitrous oxide to air from compost treatment"
+          name: "Nitrous oxide to air from compost treatment"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report the compound mass and record how measured or modelled coverage matches actual treatment and storage phases."
+          amount:
+            expression: "Net attributed nitrous oxide mass divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - fredenslund-2026-garden-emissions
+                - andersen-2010-garden-inventory
+            ranges: []
+        - row_id: biogenic_carbon_dioxide_air
+          role: "Biogenic carbon dioxide to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use defensible site emission or validated carbon-accounting evidence; record biogenic origin and include uncertainty. Preserve the physical exchange independently of the study's characterization."
+          amount:
+            expression: "Net attributed biogenic carbon dioxide mass divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - andersen-2010-garden-inventory
+                - ea-biowaste-emissions
+            ranges: []
+        - row_id: ammonia_air
+          role: "Ammonia to air"
+          name: "Ammonia to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record measured or justified site-specific ammonia leaving the process boundary after applicable controls, including relevant uncovered diffuse contributions."
+          amount:
+            expression: "Net attributed ammonia mass divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-emissions
+                - andersen-2010-garden-inventory
+            ranges: []
+        - row_id: fossil_carbon_dioxide_air
+          role: "Fossil carbon dioxide to air from onsite diesel combustion"
+          name: "Fossil carbon dioxide to air from onsite diesel combustion"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Account for actual onsite combustion when it is outside the linked fuel dataset; reconcile with consumed fuel and document emission evidence without repeating combustion across foreground and background."
+          amount:
+            expression: "Net attributable fossil carbon dioxide mass divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-efficiency
+                - ea-biowaste-emissions
+                - andersen-2010-garden-inventory
+            ranges: []
+        - row_id: nitrate_surface_water
+          role: "Nitrate to freshwater from direct discharge"
+          name: "Nitrate to freshwater from direct discharge"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record where site evidence identifies nitrate discharged directly to freshwater. Use actual discharge and matched samples. Keep estimates and uncertainty distinct from transfers to external treatment."
+          amount:
+            expression: "Net nitrate compound mass at the direct discharge divided by qualifying incoming cohort kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - ea-biowaste-emissions
+                - andersen-2010-garden-inventory
+            ranges: []
+allocation_rules:
+  - rule_id: allocation_direct
+    applies_to: "Shared assets and operations"
+    rule: "Assign direct site records first. For shared equipment use metered energy or recorded activity with validated intensity; for genuinely shared areas or water systems use a documented causal driver for the relevant period and demonstrate reconciliation to totals. Separate resources consumed by retained opening or closing cohorts and by other treatment contracts or waste routes. Reject an unsupported remainder or wet-mass split across dissimilar routes."
+    source_ids:
+      - ea-biowaste-efficiency
+      - andersen-2010-garden-inventory
+  - rule_id: allocation_outputs
+    applies_to: "Accepted compost, waste and service"
+    rule: "The baseline assigns attributable foreground burdens to the commissioned treatment service. Track the physical compost, its custody, acceptance and legal status separately. Assign external residual management once and identify responsibility and model links. A study that treats verified marketable compost as a joint product must document its declared allocation convention and sensitivity, with all shares reconciling to the same underlying inventory."
+    source_ids:
+      - ea-biowaste-outputs
+      - ea-compost-resource-framework
+      - andersen-2010-garden-inventory
+  - rule_id: allocation_no_credit
+    applies_to: "Comparative or expanded studies"
+    rule: "Keep avoided landfill, substituted fertilizer or other displaced goods, and carbon storage claims outside the baseline service inventory. A separately reported scenario needs matched functions, substantiated fate, applicable rules and a single attribution of every credit, with no overlap with co-product allocation or downstream credits."
+    source_ids:
+      - ea-compost-resource-framework
+      - andersen-2010-garden-inventory
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_intake
+      process_id: "garden_compost_service"
+      flow_role: "Contract, custody and denominator"
+      record_type: "Gate-scale and acceptance records"
+      raw_fields: "load and cohort IDs; origin; waste class; gross and tare; scale ID; rejected load or removed quantity; custody; fee or contract line; date and authorized route"
+      collection_method: "Join calibrated scale tickets and acceptance/rejection records by unique load ID; retain separate net mass and exception records."
+      unit: "kg"
+      frequency: "Every incoming load and exception"
+      temporal_coverage: "Intake for closed cohorts including traceable carried-in loads"
+      site_scope: "One permitted facility and authorized treatment route"
+      aggregation_rule: "Count accepted qualifying as-received net mass once, limited to the original mass attributable to a documented closed treatment cohort."
+      quality_evidence: "Current scale calibration and tare checks; waste characterization and custody; contract and invoice reconciliation."
+    - protocol_id: cp_cohort
+      process_id: "garden_compost_service"
+      flow_role: "Completeness, stock and rework"
+      record_type: "Stage, stock and moisture ledger"
+      raw_fields: "cohort lineage; batches and split shares; dates; stage and site; wet masses; representative moisture results; opening and closing status; rework and carryover identifiers"
+      collection_method: "Join operator treatment, screening and maturation completion records to incoming IDs and stock snapshots; document how split or commingled quantities are attributed."
+      unit: "kg; moisture mass fraction; dates"
+      frequency: "At stage transfers, each rework, reporting boundaries and closure"
+      temporal_coverage: "Full physical service cycle for the cohort"
+      site_scope: "Identified cycle, storage and processing areas"
+      aggregation_rule: "Keep internal returns in the same lineage; segregate unfinished/open stock; use same-stream moisture only for dry-solids reconciliation."
+      quality_evidence: "Scale and stock survey methods; sampling dates and coverage; reconciled batch ledger and exception sign-off."
+    - protocol_id: cp_disposition
+      process_id: "garden_compost_service"
+      flow_role: "Compost acceptance and all managed outputs"
+      record_type: "Weighed release, actual use or transfer record"
+      raw_fields: "lineage; material identity; mass or volume and basis; completion record; product/waste decision; first receiver, destination, acceptance date and evidence; authorized party; ownership"
+      collection_method: "Reconcile each released shipment or authorized internal-use handoff to receiver acknowledgment, legal eligibility evidence and waste transfer records."
+      unit: "kg or m3 by exchange"
+      frequency: "Each disposition, rejection or return"
+      temporal_coverage: "Through first accepted disposition and residual transfers for the matched cohort"
+      site_scope: "Facility dispatch or actual authorized internal-use handoff"
+      aggregation_rule: "Track accepted compost product, released waste compost, rejects and wastewater by status, quantity and destination. Reopen a reversed acceptance when closure evidence changes."
+      quality_evidence: "Signed release and receiver records; permit or product-status documentation; stock and quantity reconciliation."
+    - protocol_id: cp_resources
+      process_id: "garden_compost_service"
+      flow_role: "Attributable resources and shared operations"
+      record_type: "Meter, stock, supplier and equipment-use records"
+      raw_fields: "meter ID and readings; billing period; purchased volumes; fuel use or returned fuel; stock changes; equipment activity; drivers and shares"
+      collection_method: "Reconcile measured and billed quantities with logs for treatment, handling, storage and controls. Split purchased, recirculated and discharged water paths."
+      unit: "kWh; kg; m3 by exchange"
+      frequency: "Each metered interval, refuelling or accountable movement"
+      temporal_coverage: "Through the entire matched cohort with dated shared-period attribution"
+      site_scope: "Applicable assets, including common equipment and controls"
+      aggregation_rule: "Subdivide direct uses first and apply audited shares only to the remaining site totals."
+      quality_evidence: "Meter and invoice tie-out; diesel grade and density record if converted; documented driver and residual."
+    - protocol_id: cp_emissions
+      process_id: "garden_compost_service"
+      flow_role: "Direct releases and measurement coverage"
+      record_type: "Site emission inventory and monitoring record"
+      raw_fields: "species and origin; point or diffuse source; phase; exposed time and area or gas/liquid flow; background; concentration or flux; boundary discharge route; detection/quantification limits; coverage and uncertainty"
+      collection_method: "Reconcile process, storage and control monitoring to actual exits; use representative measured activity and documented extrapolation with coverage and uncertainty. Separate direct discharge, sewer, tankered liquor and internal recycle."
+      unit: "kg per named substance; m3 for carrier flows"
+      frequency: "Each monitoring period, discharge, material event or representative campaign"
+      temporal_coverage: "All relevant stages and periods including covered and unmeasured intervals"
+      site_scope: "Identified source, air compartment or liquid exit"
+      aggregation_rule: "Use non-overlapping source windows; reconcile point and diffuse or whole-site estimates before adding. Keep absent, below detection, estimated and unmeasured status distinct."
+      quality_evidence: "Calibration and blanks; background comparison; detection limits; integration method, sampling scope and deviation log."
+  calculation_rules:
+    - id: eligible_closed_mass
+      applies_to: "garden_compost_service"
+      rule: "For each load use gross less verified tare and exclude rejected loads. Deduct measured nonqualifying input quantities only once. Sum the remaining original as-received mass attributable to the closed cohort. Use documented split weights or validated traceable shares. Leave unresolved splits and unfinished or unaccepted stocks outside the denominator."
+      inputs:
+        - cp_intake
+        - cp_cohort
+        - cp_disposition
+      output: "Positive original qualifying incoming mass for the closed cohort in kg"
+      source_ids:
+        - ea-biowaste-acceptance
+        - ea-biowaste-outputs
+    - id: align_exchange_amounts
+      applies_to: "garden_compost_service"
+      rule: "Divide each matched attributed exchange quantity by the same positive closed-cohort qualifying incoming mass. Keep the numerator's original exchange unit. Retain in-scope handling and reject burdens attributable to the qualifying cohort without adding excluded material to its denominator."
+      inputs:
+        - cp_intake
+        - cp_cohort
+        - cp_disposition
+        - cp_resources
+        - cp_emissions
+      output: "One normalized inventory per 1 kg reference flow"
+      source_ids:
+        - ea-biowaste-efficiency
+        - andersen-2010-garden-inventory
+    - id: reconcile_stock_and_water
+      applies_to: "garden_compost_service"
+      rule: "Join opening stocks, receipts, treatment transfers and releases with closing measured stocks by cohort and state. For paired measurements multiply wet mass by one minus measured wet-basis moisture fraction to obtain dry solids. Record added water, recirculation, evaporation evidence and exported or discharged liquid separately. Report unresolved mass or elemental balance residuals and uncertainty without booking them as emissions or credited storage."
+      inputs:
+        - cp_cohort
+        - cp_disposition
+        - cp_resources
+        - cp_emissions
+      output: "Wet mass ledger; available dry solids or elemental balances; closure residual and uncertainty"
+      source_ids:
+        - ea-biowaste-efficiency
+        - andersen-2010-garden-inventory
+    - id: integrate_direct_emissions
+      applies_to: "garden_compost_service"
+      rule: "Integrate measured net species flux over attributable area and observed time, or concentration with compatible measured carrier flow over an overlapping period. Propagate sampling, coverage and extrapolation uncertainty. Use a validated compatible method for any estimated intervals and disclose those inputs separately. When a method reports mass as carbon or nitrogen convert to compound mass on the documented stoichiometric basis."
+      inputs:
+        - cp_cohort
+        - cp_emissions
+      output: "Per-substance mass by release path, plus coverage and uncertainty"
+      source_ids:
+        - ea-biowaste-emissions
+        - fredenslund-2026-garden-emissions
+        - andersen-2010-garden-inventory
+  data_quality_requirements:
+    - id: dq_linkage
+      applies_to: "Eligibility and completion"
+      requirement: "Demonstrate positive closed-cohort mass with one gate record per load and traceable attribution through actual accepted disposition. A permit, payment, nominal capacity or delivery ticket alone is insufficient."
+      evidence: "Contract and permit combination; weighed intake; batch completion and signed acceptance."
+    - id: dq_matched_coverage
+      applies_to: "Inventory representativeness"
+      requirement: "Match numerator and denominator across the complete cohort window, including attributable opening stock and rework. Keep prior or later cohorts with separately attributable burdens."
+      evidence: "Cohort dates, stock crossover, activity attribution, monitoring calendar and offsets."
+    - id: dq_environment
+      applies_to: "Environmental representativeness"
+      requirement: "Document observed and modelled portions of climate-relevant air emissions and each material release route by site, state and season. Record instrumentation, uncertainty and missing sources; justify why any declared absence follows from documented site design or evidence."
+      evidence: "Monitoring and discharge records, validation and applicability of any estimates, control status, and exception ledger."
+    - id: dq_denomination
+      applies_to: "Measurement uncertainty"
+      requirement: "Document calibrated mass precision, measured contamination or supported split attribution, moisture uncertainty when used, and any uncertainty carried to the normalized inventory. Reconcile cross-boundary and recirculated amounts against actual site records."
+      evidence: "Calibration and moisture sample record; stock and split residuals; metering or invoice tie-outs."
+validation_rules:
+  - rule_id: validation_scope
+    applies_to: "Applicability and identity"
+    rule: "Reject this PCR for ineligible input or route. Require permit activity and intake classification, actual site and actor, service charge, separate custody and completed authorized disposition. Keep the service output, incoming waste and physical compost output identities distinct."
+    source_ids:
+      - unsd-cpc-3-0-notes
+      - ea-biowaste-acceptance
+      - ea-biowaste-outputs
+  - rule_id: validation_cohort
+    applies_to: "Denominator and attribution"
+    rule: "Reject zero or negative mass, duplicate tickets, unresolved mixed-feed shares and normalization using compost yield, billing totals or unmatched throughput. Reconcile each numerator to the same positive closed-cohort denominator and demonstrate the disposition and stock balance."
+    source_ids:
+      - ea-biowaste-acceptance
+      - ea-biowaste-efficiency
+      - andersen-2010-garden-inventory
+  - rule_id: validation_fate
+    applies_to: "Waste, product and liquids"
+    rule: "Verify distinct product-status evidence or authorized waste destination and actual acceptance. Check that separately managed material and wastewater are counted once. Link a material transfer to its receiving process where in study scope and inventory actual environmental discharges as releases."
+    source_ids:
+      - ea-biowaste-outputs
+      - ea-compost-resource-framework
+      - ea-biowaste-emissions
+  - rule_id: validation_coverage
+    applies_to: "Model limitations"
+    rule: "Flag unresolved identities and measurement gaps. Mark validation incomplete when material emissions, controls, quantities or their representativeness lack evidence. Require datasheet completeness, a documented causal allocation basis and explicit scenario boundaries. Reject silent zeroes, double-counted onsite energy or emissions, and baseline avoided-burden credits."
+    source_ids:
+      - ea-biowaste-emissions
+      - ea-biowaste-efficiency
+      - fredenslund-2026-garden-emissions
+published_dataset_profile:
+  dataset_role: "secondary_dataset or background_dataset for the defined completed treatment service once qualified."
+  downstream_use: "Link the treatment service once at the facility acceptance boundary; connect any separately represented collection, hauling, residual disposal and downstream compost use through their distinct exchanges."
+  allowed_use: "Geographically and temporally representative, evidenced aerobic treatment for the same garden feed, route, environmental controls and first disposition basis."
+  excluded_use: "Unresolved or mixed feed treatment, intake or sorting only, anaerobic and landfill routes, merchant compost products, compost use, and generic emission factors for other sites."
+  required_metadata: "Site, period, permit/activity, geography, paid service and custody, eligibility code or equivalent, open/enclosed route, collection basis and stock ledger, completion/fate, product decision, allocation and separate transport/disposal links."
+  required_quality_disclosure: "Monitoring completeness by species and path, missing identities, calibration and measured-versus-estimated quantities, matched cohort/carryover, stock and balance uncertainty, coverage of water, energy and emissions, and any excluded downstream scenarios."
+  update_trigger: "Change in feed eligibility, permit or activity, control/monitoring or seasonal coverage, throughput attribution, material fate, allocation basis or dataset identity."
+data_sources:
+  - id: "unsd-cpc-3-0-notes"
+    type: "official_guidance"
+    reference: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=516"
+    used_for: "CPC 3.0 Explanatory Notes p. 516; narrower analogous biological waste treatment."
+  - id: "sefton-composting-award"
+    type: "official_guidance"
+    reference: "https://modgov.sefton.gov.uk/documents/s124914/Green%2BWaste%2BComposting%2BContract%2BExtension%2B202627.pdf"
+    used_for: "Sefton Cabinet report §§1–2; 2019 SED award, separate garden-waste composting and a per-tonne gate fee."
+  - id: "lancashire-composting-award"
+    type: "official_guidance"
+    reference: "https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=JUN628558&catID="
+    used_for: "Lancashire County Council UK6 call-off award notice, OCID ocds-h6vhtk-06b787; paid-service scope and source-separated green feed."
+  - id: "lancashire-composting-payment"
+    type: "official_guidance"
+    reference: "https://payments-transparency-register.supplier-information.find-tender.service.gov.uk/Home/Details/30ce249e-3686-468c-95b4-9b0ae8a37b8a"
+    used_for: "UK payment register, Lancashire contract 6; payment to Resource Recycling Solutions for acceptance and composting."
+  - id: "ea-hightown-permit"
+    type: "standard"
+    reference: "https://assets.publishing.service.gov.uk/media/5a82d183ed915d74e3403b9b/Application_Bespoke_-_Issue_Notice.pdf"
+    used_for: "Environment Agency permit EPR/MP3135DF, schedule 1 and table S2.2; SED site authorization, plant-only entry and handling scope."
+  - id: "ea-iron-house-permit"
+    type: "standard"
+    reference: "https://assets.publishing.service.gov.uk/media/68aedc8fbceafd8d0d96a205/Application_Variation_V005_-_Notice_Issued_-_19.08.2025.pdf"
+    used_for: "Environment Agency permit EPR/QB3036RB/V005, table S2.2; Resource Recycling Solutions open route and plant-only entry."
+  - id: "ea-biowaste-acceptance"
+    type: "official_guidance"
+    reference: "https://www.gov.uk/guidance/biological-waste-treatment-appropriate-measures-for-permitted-facilities/6-waste-pre-acceptance-acceptance-and-tracking"
+    used_for: "Environment Agency guidance on documented acceptance, weights and material tracking in permitted biological facilities."
+  - id: "ea-biowaste-treatment"
+    type: "official_guidance"
+    reference: "https://www.gov.uk/guidance/biological-waste-treatment-appropriate-measures-for-permitted-facilities/8-waste-treatment"
+    used_for: "Environment Agency guidance on identifying the permitted aerobic treatment route and demonstrating completion."
+  - id: "ea-biowaste-outputs"
+    type: "official_guidance"
+    reference: "https://www.gov.uk/guidance/biological-waste-treatment-appropriate-measures-for-permitted-facilities/9-outputs"
+    used_for: "Environment Agency guidance on output tracking, product status and off-specification material."
+  - id: "ea-compost-resource-framework"
+    type: "official_guidance"
+    reference: "https://www.gov.uk/guidance/compost-from-waste-resource-framework"
+    used_for: "Environment Agency framework for verifying when compost from segregated waste can have product status in England."
+  - id: "ea-biowaste-emissions"
+    type: "official_guidance"
+    reference: "https://www.gov.uk/guidance/biological-waste-treatment-appropriate-measures-for-permitted-facilities/11-emissions-control"
+    used_for: "Environment Agency guidance for air and water pathways, inventories, controls and monitoring."
+  - id: "ea-biowaste-efficiency"
+    type: "official_guidance"
+    reference: "https://www.gov.uk/guidance/biological-waste-treatment-appropriate-measures-for-permitted-facilities/12-process-efficiency"
+    used_for: "Environment Agency guidance on observed water, energy, material and residue quantities and balancing."
+  - id: "andersen-2010-garden-inventory"
+    type: "literature"
+    reference: "https://doi.org/10.1177/0734242X09360216"
+    used_for: "Aarhus garden-waste facility foreground LCI; supports measurement of diesel, electricity and mass and substance balances; single-site applicability."
+  - id: "fredenslund-2026-garden-emissions"
+    type: "literature"
+    reference: "https://doi.org/10.1177/0734242X261424609"
+    used_for: "Field measurements of methane and nitrous oxide at Danish garden-waste sites; supports species, monitoring coverage and uncertainty checks."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:94c932e947722ea9427ed9bf9bfccc483c1a31bfc90cb46cd904fd8038f57803"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_6641"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 6641
+          line: 59
+          column: 1
+        end:
+          offset: 9884
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Source-separated eligible non-hazardous garden plant waste arrives at the contracted facility gate under an effective permit for the applicable aerobic route. |\n| starting_condition_role | Previously generated waste crosses the gate as a physical input. The treatment obligation begins with verified acceptance into the facility's care. |\n| product_classification_scope | Facility receipt, qualifying in-facility aerobic processing, maturation, output verification and first accepted disposition of the treated material. |\n| recursive_input_rule | Represent incoming waste and internal recirculation explicitly in the site ledger. Reconcile recirculation internally and avoid connecting the treatment output back to its own input. Link external treatment only where a separate receiving provider actually performs it. |\n| upstream_dataset_requirement | Document waste origin and inbound handoff. Where the study models collection, transport or upstream generation, link them separately and check for overlap. Link attributable fuels, electricity, supplies and distinct residual treatment using explicitly scoped records. |\n| disclosure | Report site and permit, charge and custody boundary, route and control type, periods, identified wet-mass cohort and stocks, first accepted disposition, residual destinations and missing monitoring coverage. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_entry` | Gate receipt | Include in-facility weighing, acceptance checks, qualifying material preparation and attributable buffering after facility receipt. Record who holds responsibility at the gate. Exclude unrelated collection, inbound haulage and upstream site activity. | `ea-biowaste-acceptance`, `sefton-composting-award`, `lancashire-composting-award` |\n| `boundary_treatment` | Treatment and storage | Include attributable compost processing, maturation, screening, handling and storage up to first accepted disposition, with onsite emissions, water management and measured controls. Keep any wholly separate route and merchant finishing after this point outside the foreground. | `ea-hightown-permit`, `ea-iron-house-permit`, `ea-biowaste-treatment`, `ea-biowaste-efficiency` |\n| `boundary_closure` | Endpoint | Require completion and release records plus first receiver acceptance or a dated, authorized internal-use handoff with custody and destination. End at first accepted disposition, exclude further product distribution/use, and identify onward treatment and third-party transport separately. Dispatch without verified acceptance and material held in unfinished or unreleased stock stay open. | `ea-biowaste-outputs`, `ea-compost-resource-framework` |\n| `boundary_exits` | Off-specification material and contaminants | Record off-specification compost under its legal waste status where an authorized receiving recovery route is evidenced. Attach authorized transfer records for residuals and reject quantities. Routing untreated feed or sending the principal material to stand-alone disposal cannot close a qualifying cohort. | `ea-biowaste-outputs`, `ea-biowaste-acceptance` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 257
+              line: 8
+              column: 1
+            end:
+              offset: 334
+              line: 8
+              column: 78
+          text: "# Contracted aerobic compost treatment of source-separated garden green waste"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 6641
+              line: 59
+              column: 1
+            end:
+              offset: 6662
+              line: 59
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_23568"
+      family: "allocation"
+      span:
+        start:
+          offset: 23568
+          line: 343
+          column: 1
+        end:
+          offset: 25335
+          line: 351
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct` | Shared assets and operations | Assign direct site records first. For shared equipment use metered energy or recorded activity with validated intensity; for genuinely shared areas or water systems use a documented causal driver for the relevant period and demonstrate reconciliation to totals. Separate resources consumed by retained opening or closing cohorts and by other treatment contracts or waste routes. Reject an unsupported remainder or wet-mass split across dissimilar routes. | `ea-biowaste-efficiency`, `andersen-2010-garden-inventory` |\n| `allocation_outputs` | Accepted compost, waste and service | The baseline assigns attributable foreground burdens to the commissioned treatment service. Track the physical compost, its custody, acceptance and legal status separately. Assign external residual management once and identify responsibility and model links. A study that treats verified marketable compost as a joint product must document its declared allocation convention and sensitivity, with all shares reconciling to the same underlying inventory. | `ea-biowaste-outputs`, `ea-compost-resource-framework`, `andersen-2010-garden-inventory` |\n| `allocation_no_credit` | Comparative or expanded studies | Keep avoided landfill, substituted fertilizer or other displaced goods, and carbon storage claims outside the baseline service inventory. A separately reported scenario needs matched functions, substantiated fate, applicable rules and a single attribution of every credit, with no overlap with co-product allocation or downstream credits. | `ea-compost-resource-framework`, `andersen-2010-garden-inventory` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 257
+              line: 8
+              column: 1
+            end:
+              offset: 334
+              line: 8
+              column: 78
+          text: "# Contracted aerobic compost treatment of source-separated garden green waste"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 23568
+              line: 343
+              column: 1
+            end:
+              offset: 23608
+              line: 343
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_35132"
+      family: "validation"
+      span:
+        start:
+          offset: 35132
+          line: 383
+          column: 1
+        end:
+          offset: 36997
+          line: 392
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_scope` | Applicability and identity | Reject this PCR for ineligible input or route. Require permit activity and intake classification, actual site and actor, service charge, separate custody and completed authorized disposition. Keep the service output, incoming waste and physical compost output identities distinct. | `unsd-cpc-3-0-notes`, `ea-biowaste-acceptance`, `ea-biowaste-outputs` |\n| `validation_cohort` | Denominator and attribution | Reject zero or negative mass, duplicate tickets, unresolved mixed-feed shares and normalization using compost yield, billing totals or unmatched throughput. Reconcile each numerator to the same positive closed-cohort denominator and demonstrate the disposition and stock balance. | `ea-biowaste-acceptance`, `ea-biowaste-efficiency`, `andersen-2010-garden-inventory` |\n| `validation_fate` | Waste, product and liquids | Verify distinct product-status evidence or authorized waste destination and actual acceptance. Check that separately managed material and wastewater are counted once. Link a material transfer to its receiving process where in study scope and inventory actual environmental discharges as releases. | `ea-biowaste-outputs`, `ea-compost-resource-framework`, `ea-biowaste-emissions` |\n| `validation_coverage` | Model limitations | Flag unresolved identities and measurement gaps. Mark validation incomplete when material emissions, controls, quantities or their representativeness lack evidence. Require datasheet completeness, a documented causal allocation basis and explicit scenario boundaries. Reject silent zeroes, double-counted onsite energy or emissions, and baseline avoided-burden credits. | `ea-biowaste-emissions`, `ea-biowaste-efficiency`, `fredenslund-2026-garden-emissions` |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 257
+              line: 8
+              column: 1
+            end:
+              offset: 334
+              line: 8
+              column: 78
+          text: "# Contracted aerobic compost treatment of source-separated garden green waste"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 35132
+              line: 383
+              column: 1
+            end:
+              offset: 35154
+              line: 383
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "boundary_entry"
+      identity_kind: "explicit"
+      unit_id: "normative_6641"
+      source_span:
+        start:
+          offset: 8174
+          line: 74
+          column: 1
+        end:
+          offset: 8547
+          line: 74
+          column: 374
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "boundary_treatment"
+      identity_kind: "explicit"
+      unit_id: "normative_6641"
+      source_span:
+        start:
+          offset: 8548
+          line: 75
+          column: 1
+        end:
+          offset: 8973
+          line: 75
+          column: 426
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "boundary_closure"
+      identity_kind: "explicit"
+      unit_id: "normative_6641"
+      source_span:
+        start:
+          offset: 8974
+          line: 76
+          column: 1
+        end:
+          offset: 9455
+          line: 76
+          column: 482
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_exits"
+      identity_kind: "explicit"
+      unit_id: "normative_6641"
+      source_span:
+        start:
+          offset: 9456
+          line: 77
+          column: 1
+        end:
+          offset: 9882
+          line: 77
+          column: 427
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_direct"
+      identity_kind: "explicit"
+      unit_id: "normative_23568"
+      source_span:
+        start:
+          offset: 23681
+          line: 347
+          column: 1
+        end:
+          offset: 24253
+          line: 347
+          column: 573
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_outputs"
+      identity_kind: "explicit"
+      unit_id: "normative_23568"
+      source_span:
+        start:
+          offset: 24254
+          line: 348
+          column: 1
+        end:
+          offset: 24863
+          line: 348
+          column: 610
+    - pointer: "/allocation_rules/2"
+      rule_id: "allocation_no_credit"
+      identity_kind: "explicit"
+      unit_id: "normative_23568"
+      source_span:
+        start:
+          offset: 24864
+          line: 349
+          column: 1
+        end:
+          offset: 25333
+          line: 349
+          column: 470
+    - pointer: "/validation_rules/0"
+      rule_id: "validation_scope"
+      identity_kind: "explicit"
+      unit_id: "normative_35132"
+      source_span:
+        start:
+          offset: 35227
+          line: 387
+          column: 1
+        end:
+          offset: 35633
+          line: 387
+          column: 407
+    - pointer: "/validation_rules/1"
+      rule_id: "validation_cohort"
+      identity_kind: "explicit"
+      unit_id: "normative_35132"
+      source_span:
+        start:
+          offset: 35634
+          line: 388
+          column: 1
+        end:
+          offset: 36056
+          line: 388
+          column: 423
+    - pointer: "/validation_rules/2"
+      rule_id: "validation_fate"
+      identity_kind: "explicit"
+      unit_id: "normative_35132"
+      source_span:
+        start:
+          offset: 36057
+          line: 389
+          column: 1
+        end:
+          offset: 36488
+          line: 389
+          column: 432
+    - pointer: "/validation_rules/3"
+      rule_id: "validation_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_35132"
+      source_span:
+        start:
+          offset: 36489
+          line: 390
+          column: 1
+        end:
+          offset: 36995
+          line: 390
+          column: 507
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_6641"
+      source_span:
+        start:
+          offset: 6641
+          line: 59
+          column: 1
+        end:
+          offset: 6662
+          line: 59
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6641"
+      source_span:
+        start:
+          offset: 6690
+          line: 63
+          column: 1
+        end:
+          offset: 8101
+          line: 70
+          column: 225
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_23568"
+      source_span:
+        start:
+          offset: 23568
+          line: 343
+          column: 1
+        end:
+          offset: 23608
+          line: 343
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_35132"
+      source_span:
+        start:
+          offset: 35132
+          line: 383
+          column: 1
+        end:
+          offset: 35154
+          line: 383
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:94c932e947722ea9427ed9bf9bfccc483c1a31bfc90cb46cd904fd8038f57803"
+  generated_content_sha256: "sha256:4a28d7a0535b88c4b2c49817fb952508e125f2c32e0af57f1c69d9ce21d58ccb"
