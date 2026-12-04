@@ -267,7 +267,7 @@ process_inventory:
           name: "Piped natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Reconcile corrected meter volume to the same interval and supplier heating value. Enter the gas once as fuel input and keep oven thermal delivery as a documented internal measurement."
+          description: "Reconcile corrected meter volume to the same interval and supplier heating value. Enter the gas once as fuel input and keep oven thermal delivery as a documented internal measurement. Verify background gas end-use coverage under oven_gas_dataset_coverage."
           amount:
             expression: "Attributable calculated amount per 1 kg reference flow."
             value_mode: "calculated_value"
@@ -739,7 +739,7 @@ dataset_production:
       process_id: "site_utilities_cleaning"
       flow_role: "Electricity, gas and delivered heat"
       record_type: "Submeters, thermal balance records, fuel bills and duty logs"
-      raw_fields: "Meter hierarchy and start/end readings, kWh, gas volume and corrections, supplier calorific value and its basis, oven zones, loading, measured power and heat demand, productive and nonproductive time, delivered heat measurement boundary"
+      raw_fields: "Meter hierarchy and start/end readings, kWh, gas volume and corrections, supplier calorific value and its basis, oven zones, loading, measured power and heat demand, productive and nonproductive time, delivered heat measurement boundary, gas dataset identity and version, delivery point, whether it includes use and which emissions it covers"
       collection_method: "Align meters and duty evidence to matched intervals. Reconcile subprocesses to supply and keep the gas energy input distinct from actual heat at oven delivery. Use metered or calibrated thermal balance evidence for reported useful heat."
       unit: "kWh, corrected m3, MJ, MJ/m3, time and pan slots"
       frequency: "By batch or time interval"
@@ -827,6 +827,17 @@ dataset_production:
       source_ids:
         - jrc-emas-bakery-2018
         - jrc-fdm-bref-2019
+    - id: oven_gas_dataset_coverage
+      applies_to: "oven_natural_gas and burner exhaust"
+      rule: "For separately modelled burner exhaust, link gas supplied to the declared oven inlet using a background dataset verified to exclude this use phase. If an integrated activity is used, verify that it represents the same fuel, duty, indirect oven and end-use boundary. Record the species and native bases it covers and omit duplicate foreground loads. Use representative measured stack loads or source-matched factors for separately modelled quantities only. Keep fermentation and baking process releases separate and apply the original accepted_net_mass denominator once."
+      inputs:
+        - record_energy
+        - record_air
+        - "fuel dataset scope and elementary flows"
+      output: "A documented supply and direct emission boundary with one contribution per covered species"
+      source_ids:
+        - epa-ap42-gas-combustion-2026
+        - epa-ap42-bread-baking-1992
   data_quality_requirements:
     - id: quality_cohort
       applies_to: "Title, route and reference"
@@ -902,7 +913,7 @@ data_sources:
     used_for: "Reference flow, primary activity data and allocation principles as methodology support without a PEF conformity claim"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:27c6a80f1c3fbaa869e8acd3ff6b8cbb5a2562cd7b99aa2fa78e20ac9ed8e075"
+  source_sha256: "sha256:b9337f433e0efc2d09ca84fa8a916bd5b7add3d6c5131e1b55142175a4a49239"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6630"
@@ -953,15 +964,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29167"
+    - unit_id: "normative_29239"
       family: "allocation"
       span:
         start:
-          offset: 29167
+          offset: 29239
           line: 526
           column: 1
         end:
-          offset: 31415
+          offset: 31487
           line: 534
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_metered_load` | Shared line and oven utilities | Attribute dedicated meters and isolated production intervals first. Allocate only the shared remainder. For simultaneous oven loads, use occupied pan-slot time weighted by measured heat demand for the relevant oven zones and recipe loads, with corresponding meter readings. For shared electrical loads, use measured power times attributable duty time. Use the job/event record to assign warm-up, stoppage, run-out, cooling and cleaning, including associated rejected runs. Show allocation factors, meter closure and sensitivity. A material shared load without a supported driver remains a data gap. | `jrc-emas-bakery-2018`; `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n| `assign_rework_and_residues` | Failed runs, rejects, rework and disposal | Assign all covered inputs and utilities of failed passes and attributable residues to the completed cohort's inventory. Tag approved same-cohort rework by origin and destination. Count the accepted output once after it passes release. Move unfinished stock with its assigned activity to the receiving cohort. Reconcile cancelled jobs separately and carry attributable starts and losses for the completed work order. Require destination and responsibility evidence for each external residue stream. | `jrc-emas-bakery-2018`; `jrc-fdm-bref-2019` |\n| `retain_one_service` | Customer-owned material transfers and any usable crumbs | Assign the covered conversion burden to the single measured service. Keep title, quantity, grade, receiver and actual use evidence for any separately recovered and accepted crumbs, and account for discarded crumbs on their actual treatment route. Keep both outside accepted bread mass. If the customer's goods model includes joint useful outputs, trace separable burdens first and justify allocation of the remaining joint burdens using a supported physical relationship or the applicable method's fallback. Document shares and reconcile the unallocated balance before applying them. Apply no displacement credit to the toll service. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n\n"
@@ -981,11 +992,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29167
+              offset: 29239
               line: 526
               column: 1
             end:
-              offset: 29207
+              offset: 29279
               line: 526
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1001,16 +1012,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42664"
+    - unit_id: "normative_43712"
       family: "validation"
       span:
         start:
-          offset: 42664
-          line: 567
+          offset: 43712
+          line: 568
           column: 1
         end:
-          offset: 44626
-          line: 576
+          offset: 45674
+          line: 577
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_contract_gate` | Applicability and reference completeness | Confirm service-only fee and title, fixed white wheat recipe, single indirect-gas oven route, cooled, fully baked release state and sealed-bag integrity. Confirm actual first accepted release and positive net bread quantity for the same cohort. Verify one service reference output and separate customer material quantities. | `unsd-cpc3-manufacturing-services-2025`; `jrc-emas-bakery-2018` |\n| `validate_balance` | Cohort, stage yields and tare | Recompute D and the ratio of sums. Check accepted state, net mass, measured moisture, matching tare, unique releases, stock cut and allocation of failed attempts, and retain wet, dry and water residuals. Review unexplained material discrepancies outside documented measurement uncertainty. | `jrc-emas-bakery-2018`; `eu-pef-method-2021` |\n| `validate_utilities_air` | Metering, source coverage and site evidence | Reconcile electricity, gas energy and useful heat calculations and allocations to attributable intervals. Check heating value and meter condition bases, distinct combustion and dough sources, air pollutant applicability and documented sanitation and effluent treatment. Treat unsupported estimates, gaps or skipped checks as incomplete coverage, and declare when a stream is demonstrated absent. | `jrc-emas-bakery-2018`; `jrc-fdm-bref-2019`; `epa-ap42-bread-baking-1992`; `epa-ap42-gas-combustion-2026` |\n| `validate_links` | Downstream model assembly | Verify one conversion link, count customer raw-material supplies and onsite service resources once, reconcile applicable waste-treatment links, and check actual use or treatment documentation for each crumb stream. Keep unconfirmed database identities visible and require resolution before linking the exchange. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -1029,12 +1040,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42664
-              line: 567
+              offset: 43712
+              line: 568
               column: 1
             end:
-              offset: 42686
-              line: 567
+              offset: 43734
+              line: 568
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1092,93 +1103,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "assign_metered_load"
       identity_kind: "explicit"
-      unit_id: "normative_29167"
+      unit_id: "normative_29239"
       source_span:
         start:
-          offset: 29280
+          offset: 29352
           line: 530
           column: 1
         end:
-          offset: 30007
+          offset: 30079
           line: 530
           column: 728
     - pointer: "/allocation_rules/1"
       rule_id: "assign_rework_and_residues"
       identity_kind: "explicit"
-      unit_id: "normative_29167"
+      unit_id: "normative_29239"
       source_span:
         start:
-          offset: 30008
+          offset: 30080
           line: 531
           column: 1
         end:
-          offset: 30630
+          offset: 30702
           line: 531
           column: 623
     - pointer: "/allocation_rules/2"
       rule_id: "retain_one_service"
       identity_kind: "explicit"
-      unit_id: "normative_29167"
+      unit_id: "normative_29239"
       source_span:
         start:
-          offset: 30631
+          offset: 30703
           line: 532
           column: 1
         end:
-          offset: 31413
+          offset: 31485
           line: 532
           column: 783
     - pointer: "/validation_rules/0"
       rule_id: "validate_contract_gate"
       identity_kind: "explicit"
-      unit_id: "normative_42664"
+      unit_id: "normative_43712"
       source_span:
         start:
-          offset: 42759
-          line: 571
+          offset: 43807
+          line: 572
           column: 1
         end:
-          offset: 43222
-          line: 571
+          offset: 44270
+          line: 572
           column: 464
     - pointer: "/validation_rules/1"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42664"
+      unit_id: "normative_43712"
       source_span:
         start:
-          offset: 43223
-          line: 572
+          offset: 44271
+          line: 573
           column: 1
         end:
-          offset: 43616
-          line: 572
+          offset: 44664
+          line: 573
           column: 394
     - pointer: "/validation_rules/2"
       rule_id: "validate_utilities_air"
       identity_kind: "explicit"
-      unit_id: "normative_42664"
+      unit_id: "normative_43712"
       source_span:
         start:
-          offset: 43617
-          line: 573
+          offset: 44665
+          line: 574
           column: 1
         end:
-          offset: 44197
-          line: 573
+          offset: 45245
+          line: 574
           column: 581
     - pointer: "/validation_rules/3"
       rule_id: "validate_links"
       identity_kind: "explicit"
-      unit_id: "normative_42664"
+      unit_id: "normative_43712"
       source_span:
         start:
-          offset: 44198
-          line: 574
+          offset: 45246
+          line: 575
           column: 1
         end:
-          offset: 44624
-          line: 574
+          offset: 45672
+          line: 575
           column: 427
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1207,27 +1218,27 @@ normative_context:
           column: 227
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29167"
+      unit_id: "normative_29239"
       source_span:
         start:
-          offset: 29167
+          offset: 29239
           line: 526
           column: 1
         end:
-          offset: 29207
+          offset: 29279
           line: 526
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42664"
+      unit_id: "normative_43712"
       source_span:
         start:
-          offset: 42664
-          line: 567
+          offset: 43712
+          line: 568
           column: 1
         end:
-          offset: 42686
-          line: 567
+          offset: 43734
+          line: 568
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1236,5 +1247,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:27c6a80f1c3fbaa869e8acd3ff6b8cbb5a2562cd7b99aa2fa78e20ac9ed8e075"
-  generated_content_sha256: "sha256:9207a2eee06db3a55adf1209eef7883b05d3dbb4f4f5ef1856c61b43a74edf80"
+    sha256: "sha256:b9337f433e0efc2d09ca84fa8a916bd5b7add3d6c5131e1b55142175a4a49239"
+  generated_content_sha256: "sha256:090a03ddab02d736c76f7ec16b88b75377c6f58d25824066f2c99bcec4a81a15"
