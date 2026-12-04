@@ -137,11 +137,11 @@ Use actual water supply readings at each covered site. Keep purchased mains wate
 
 ###### Purchased natural gas (`natural_gas`)
 
-Where recorded as an actual fuel, keep the supplier meter basis and any supported energy conversion. Account for evidenced on-site combustion releases separately from supply.
+Use the actual gas supplied for the work on the supplier's verified meter basis. Reconcile actual burned quantity and independently evidenced unburned losses. Keep fuel supply, actual combustor releases and any separately purchased heat disjoint.
 
 - Selected flow: Purchased natural gas
 - Flow property / unit: Volume / m3
-- Amount rule: Attributable measured quantity A_i / Q for the matched service cohort
+- Amount rule: Attributable gas burned plus independently evidenced eligible unburned losses in m3 / Q
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -190,6 +190,111 @@ Record this separately where an actual carton is consumed for an in-gate transfe
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: ec-pef-primary-data
+
+###### Hydrated lime for recorded beamhouse use (`hydrated_lime_in`)
+
+Record the separately issued product on its supplied basis only with verified actual lime grade and supplied physical state. Identify Ca(OH)2 and keep alternative salts and already linked formulations disjoint. Keep product issue and measured releases separate.
+
+- Selected flow: Hydrated lime for recorded beamhouse use
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net issue of actual Ca(OH)2 product kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_chemicals`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Sodium sulfide for recorded beamhouse use (`sodium_sulfide_in`)
+
+Record the separately issued product on its supplied basis only with verified actual sodium sulfide grade and hydration or solution basis. Identify Na2S and keep alternative salts and already linked formulations disjoint. Keep product issue and measured releases separate.
+
+- Selected flow: Sodium sulfide for recorded beamhouse use
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net issue of actual Na2S product kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_chemicals`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Sodium hydrosulfide for recorded beamhouse use (`sodium_hydrosulfide_in`)
+
+Record the separately issued product on its supplied basis only with verified sodium hydrosulfide grade and solution or solid basis. Identify NaHS and keep alternative salts and already linked formulations disjoint. Keep product issue and measured releases separate.
+
+- Selected flow: Sodium hydrosulfide for recorded beamhouse use
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net issue of actual NaHS product kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_chemicals`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Ammonium sulfate for recorded deliming (`ammonium_sulfate_in`)
+
+Record the separately issued product on its supplied basis only with verified deliming formulation and actual active ingredient. Identify (NH4)2SO4 and keep alternative salts and already linked formulations disjoint. Keep product issue and measured releases separate.
+
+- Selected flow: Ammonium sulfate for recorded deliming
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net issue of actual (NH4)2SO4 product kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_chemicals`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Ammonium chloride for recorded deliming (`ammonium_chloride_in`)
+
+Record the separately issued product on its supplied basis only with verified deliming formulation and actual active ingredient. Identify NH4Cl and keep alternative salts and already linked formulations disjoint. Keep product issue and measured releases separate.
+
+- Selected flow: Ammonium chloride for recorded deliming
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net issue of actual NH4Cl product kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_chemicals`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Supplier-identified emulsifiable fatliquor (`emulsifiable_fatliquor_in`)
+
+Use the actual supplied product only where the finished-leather route has documented fatliquoring and verified emulsifiable formulation. Record supplied mixture as one compatible product or independently purchased constituents with disjoint coverage. Exclude internal emulsion circulation and unused stock.
+
+- Selected flow: Supplier-identified emulsifiable fatliquor
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net issue of supplied fatliquor kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_chemicals`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Separately purchased ethyl acetate for leather finishing (`ethyl_acetate_finishing_in`)
+
+Use only independently issued and supplier-identified ethyl acetate in an actual included finishing job. Where it is only a constituent of purchased formulated coating keep it in that product exchange instead. Use the actual supplied grade and net issue.
+
+- Selected flow: Separately purchased ethyl acetate for leather finishing
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net issue of supplied ethyl acetate kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_chemicals`
+- Sources: `jrc-tanning-bref-2013`
 
 ##### Elementary flows
 
@@ -439,6 +544,186 @@ Record evidenced direct fossil combustion releases from covered assets with matc
 - Evidence kind: Method formula (`method_formula`)
 - Sources: jrc-tanning-bref-2013; ec-pef-primary-data
 
+###### Hydrogen sulfide from included tannery process sources (`beamhouse_hydrogen_sulfide_air`)
+
+Use compatible post-control measurements or independently justified actual release for verified beamhouse, in-boundary effluent handling or treatment. Separate contained, scrubbed and external treatment quantities. Odour observations and charged sulfide do not establish air mass.
+
+- Selected flow: Hydrogen sulfide from included tannery process sources
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct H2S to air / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_process_air`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Ammonia from included tannery process sources (`beamhouse_ammonia_air`)
+
+Use only evidence matched to actual deliming or other identified included process and its ambient outlet, with actual controls. Keep ammonium salt supply, retained liquor and final air release disjoint.
+
+- Selected flow: Ammonia from included tannery process sources
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct NH3 to air / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_process_air`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Filterable dust from actual leather buffing emitted to air (`buffing_filterable_dust_air`)
+
+Use actual outlet filterable particulate mass for the eligible buffing stage after any installed control. Exclude dust captured for waste and distinguish total filterable mass from narrower size cuts or condensables.
+
+- Selected flow: Filterable dust from actual leather buffing emitted to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct filterable buffing dust to air / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_process_air`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Ethyl acetate from included coating or drying released to air (`finishing_ethyl_acetate_air`)
+
+Use a species-resolving outlet measurement or independently attributed release balance with actual covered controls, capturing and retained leather/solvent state. Keep total VOC evidence separate and do not infer species from an aggregate, label alone or solvent purchase.
+
+- Selected flow: Ethyl acetate from included coating or drying released to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct ethyl acetate to air / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_process_air`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Ammoniacal nitrogen as N directly released to surface water (`ammoniacal_nitrogen_surface_water`)
+
+Use only compatible measured NH3/NH4 aggregate on its N mass basis at the actual direct surface-water outlet. Preserve laboratory coverage and keep any total-N or single-species representation disjoint.
+
+- Selected flow: Ammoniacal nitrogen as N directly released to surface water
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct ammoniacal nitrogen as N / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_water_loads`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Sulfide as sulfur directly released to surface water (`sulfide_as_s_surface_water`)
+
+Use the actual assay-defined sulfide result on its verified sulfur mass basis and sampling conditions at the final direct outlet. Keep gaseous H2S, sulfate and aggregate or constituent overlaps separate, and do not infer sulfide from purchased sulfur chemicals.
+
+- Selected flow: Sulfide as sulfur directly released to surface water
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct sulfide as S / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_water_loads`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Sulfate directly released to surface water (`sulfate_surface_water`)
+
+Use measured direct-outfall sulfate on a documented molecular or convertible sulfur basis. Do not treat total sulfur, captured solids or wastewater transfer as ambient sulfate.
+
+- Selected flow: Sulfate directly released to surface water
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct sulfate / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_water_loads`
+- Sources: `jrc-tanning-bref-2013`
+
+###### Methane from included natural-gas combustion (`gas_combustion_methane_air`)
+
+Use actual burner exhaust, with compatible fuel, technology, run and start/stop condition. Keep unburned distribution leakage and any process-treatment methane separate, with verified origin where applicable.
+
+- Selected flow: Methane from included natural-gas combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct combustion CH4 / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_combustion`
+- Sources: `epa-tannery-natural-gas`
+
+###### Nitrous oxide from included natural-gas combustion (`gas_combustion_n2o_air`)
+
+Use only actual combustion measurement or a factor for the matched firing unit, fuel and operation. Keep in-boundary process or biological sources separate.
+
+- Selected flow: Nitrous oxide from included natural-gas combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct combustion N2O / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_combustion`
+- Sources: `epa-tannery-natural-gas`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from included natural-gas combustion (`gas_combustion_nox_air`)
+
+Use a verified compatible NO2-equivalent aggregate with documented species coverage and actual combustor load and controls. Keep measured molecular constituents disjoint if used.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide from included natural-gas combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct NOx as NO2 / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_combustion`
+- Sources: `epa-tannery-natural-gas`
+
+###### Carbon monoxide from included natural-gas combustion (`gas_combustion_co_air`)
+
+Match actual combustor category, control and firing load. Use direct measured CO or compatible rates with the represented start, stop and running coverage.
+
+- Selected flow: Carbon monoxide from included natural-gas combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed kg of direct combustion CO / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_combustion`
+- Sources: `epa-tannery-natural-gas`
+
+###### Biogenic carbon dioxide from included verified supply-gas combustion (`gas_biogenic_co2_air`)
+
+Use only for verified biogenic carbon in gas actually burned in the declared equipment, with a matching carbon-origin balance or resolved measurement. Separate fossil carbon and any total that already includes these masses.
+
+- Selected flow: Biogenic carbon dioxide from included verified supply-gas combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct gas-origin biogenic CO2 kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_tanning_combustion`
+- Sources: `epa-tannery-natural-gas`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -459,6 +744,10 @@ Record evidenced direct fossil combustion releases from covered assets with matc
 | cp_material | tanning_job | Hide, finished leather and individually recorded consumables | Scale, stock and issue ledger | Order, hide or piece, material identity, site, mass unit, gross, tare, net, basis, state, moisture evidence, opening and closing stock, issue and return references | Weigh each incoming hide and accepted output lot or piece on identified scales. Weigh or read each actual material issue and unused return on a matched unit and identify its supply. Keep materials in distinct ledger rows. | kg or native unit | Each lot receipt, material movement, issue, return and release | All matched batches including unfinished stock | Storage, tannery and any contracted finisher | Aggregate net use and physical transfers by exchange, actual state and matched order | Calibrated scale tickets, stock records, material identity, supplier evidence and documented stock adjustments |
 | cp_utilities | tanning_job | Utilities, labor and shared resources | Site meter and activity log | Site, asset, meter ID, start and end, original unit, readings, supply, run and batch IDs, actual load, labor minutes, driver and unassigned share | Join dated meter and delivery records to the jobs. Subdivide direct reads and record in-scope carrier distances and loads separately. Use driver data for unresolved shared measurements only when causal and evidenced. | kWh, MJ, m3, kg, labor h or transport unit as applicable | Each attributable run, charge or meter interval | Include storage, processing, cleaning, rework and inter-site activity attributable to the closed cohort | Each site and any in-scope carrier | Reconcile direct and shared totals, idle and unexplained to original measurements | Meter calibration, tariffs or fuel issue records, run and time logs, carrier records and allocation checks |
 | cp_residual | tanning_job | Actual residual and effluent fate | Stream, discharge and receiving register | Site, batch, stream ID, mass, tare, moisture or liquid volume, pathway, transfer or discharge point, sampling dates and units, receiver, disposition, opening and closing stores | Tare and weigh each separate solid stream, read actual effluent volume independently and match treatment or discharge records to the measured interval. Record constituent and compartment for any supported direct release. | kg or m3; mg/L where measured | Each transfer and representative discharge measurement interval | Keep production, stock changes and downstream handoff linked to the matched cohort | Each generation and treatment or release point | Aggregate by actual state, destination and consistent measurement basis, retaining unknowns | Weigh tickets, liquid meters, laboratory records, receiving manifests, stock reconciliation and direct-release evidence |
+| cp_tanning_chemicals | tanning_job | Actual individually identified process chemistry | Supplier formulation, weigh, stock and job use ledger | Site and stage ID, hide lot and batch, product, supplier and documented active components, supplied grade and physical state, received, issued, returned, density where used, inventory and shared duty, linked supplier scope | Cross-check actual ingredient formulation and delivered-state measurement. Join materials to actual beamhouse, deliming, dressing or finishing jobs and record whether each is formulated or independently supplied. | kg supplied product by grade, retained original units | Each lot receipt and each issue/return/run | Same eligible closed order through accepted area including retries | Eligible sites, job bath or finishing station only | per reference flow | Check identified actual purchases, mass units, repeat work, overlap and unresolved composition. |
+| cp_tanning_process_air | tanning_job | Actual process air outlets | Stack or outdoor source test and operating logs | Site, process and outlet source, batch, controls and bypass, air flow and runtime, compound and filterable or size fraction, analytical method and state, limits, gas basis, uncertainty and modeled supplier coverage | Match measured or independently supported source- and stage-specific release to actual outdoor outlet and job interval. Keep capture and distinct transferred-treatment operations separate. | mg/m3 or original rate basis, m3 or compatible flow and hours, kg by constituent | Each valid sampled or otherwise represented interval | In-boundary process stages and closed order only | Identified outdoor outlets and supported fugitive paths | per reference flow | Verify oxygen, temperature, pressure and moisture volume conventions if relevant, actual post-control operation and unresolved measurement windows. |
+| cp_tanning_water_loads | tanning_job | Actual direct final surface-water loads | Route, flow meter and laboratory evidence | Discharge point and receiving compartment, batch and volume/interval, treatment stage and bypass, actual analytical method and analyte identity, molecular or element mass basis, detection limits and overlaps | Pair real environmental outlet and representative sample period with measured discharge volume. Separate wastewater sent to third parties and actual retained solids. | m3, mg/L and original units or verified equivalent | Each supported discharge interval and sample | Same closed eligible cohort and attributable site treatment | Final direct surface-water point only | per reference flow | Preserve actual sampling, scope and state, technical metrics and overlapping compound totals separately. |
+| cp_tanning_combustion | tanning_job | Actual gas combustion, supply and matched outlet | Fuel bill, metered use, combustor and source measurement | Site and asset, burner/load and controls, supply and meter grade/basis, actual burned volume and heat basis, relevant leakage or unburned loss, carbon origin, temperature-pressure basis, outlet and represented periods, linked heat coverage | Reconcile actual burner use against upstream meter and split off verified unburned loss, returns or other user loads. Match measurement or verified factor to actual burn and control. | m3 at documented conditions, MJ and kg by actual species | By actual fuel interval and burner outlet or firing mode | Same matched order and attributable heat duties | In-scope burners or verified separately supplied heat | per reference flow | Keep purchased heat and fuel production, in-house burn and linked full-use coverage disjoint. Document unknown grades or controls and actual separate loss fate. |
 
 ### Calculation Rules
 
@@ -467,7 +756,10 @@ Record evidenced direct fossil combustion releases from covered assets with matc
 | c_accepted_area | tanning_service | Q is the sum of current verified single-face areas of unique first accepted pieces in the one declared grade and route. Preserve split lineage and superseded readings. Include only the released portion when acceptance is partial. Require Q greater than zero. | cp_order, cp_area, piece lineage, accepted-outline evidence and release records | Matched accepted output Q in m2 | iso-leather-area-2023; pergamena-tan-return-faq |
 | c_reconcile_lots | material receipts, stock, rework and outputs | Balance evidenced receipts and actual in-gate stock movements against releases and residuals by lot and stream. Calculate net mass as gross minus measured tare. Reconcile material and water quantities where comparable with the recorded states, moisture and stock changes. Report measured or unresolved differences, including retention or evaporation, without forcing a balance by converting preserved-hide mass into finished area or by treating the difference as effluent. | cp_order, cp_material, cp_utilities, cp_residual, moisture and stock evidence, acceptance and exception records | Reconciled physical material and water ledgers, with unresolved differences recorded | jrc-tanning-bref-2013 |
 | c_shared | resource and activity quantities | For a shared quantity add direct use to each measured shared total times the eligible cohort's fraction of the evidenced driver for that same interval. Check the sum of assigned, idle and unresolved shares against the measured total. | cp_utilities, direct and shared readings, driver, work-in-progress, run and failed-attempt records | Attributable quantity A_i per actual exchange | ec-pef-primary-data; jrc-tanning-bref-2013 |
-| c_direct_load | separately evidenced final direct water releases | Integrate matching interval volume and concentration for each supported constituent, then convert once. With a representative concentration in mg/L and volume in m3 for the same interval, mass in kg equals their product divided by 1000. Use independently established actual values and retain the monitoring point, treatment boundary and receiving compartment. | cp_residual, discharge volume, representative concentration and receiving compartment | Constituent mass in kg by final direct release path | jrc-tanning-bref-2013 |
+| c_tanning_chemicals | actual process chemical exchanges for the eligible job | Reconcile supplied material in actual physical state by opening stock plus receipts = closing stock plus returns, actual issues, other use and separately documented loss. Attribute actual eligible net issues, counting independently evidenced attributable product loss only when it is outside the measured issue. Keep documented purity and supplier formulation basis, with chemical mixtures and their separately inventoried components disjoint. Only use recipe or batch records to verify actual separately issued quantities. | cp_tanning_chemicals, matched supplier, scale and stock records | Raw kg by actual product and measured state before division by Q | jrc-tanning-bref-2013 |
+| c_tanning_process_air | actual process air emissions by source | Use compatible measured mass or match representative concentration in mg/m3 to actual discharged air volume in m3 on the same moisture, standard-condition and oxygen basis and multiply by 0.000001 kg/mg. If volume is derived, use matched flow rate times evidenced runtime. Sum only eligible post-control windows and independently evidenced fugitives, segregating recovery and other routes. For a separately supported balance retain the chemical identity and actual outgoing fates. Do not use indoor air concentration, odour, captured dust or total VOC as a proxy for individual outdoor load. | cp_tanning_process_air, source data, measured abatement and runtime | Raw ambient air mass in kg by constituent and source prior to Q | jrc-tanning-bref-2013 |
+| c_tanning_combustion | actual gas supply, combustion and fossil or biogenic carbon | Reconcile supplied gas and meter scope to actual burner gas consumed, separately evidenced loss, other recipient, or stock. Include actual burn plus independently evidenced attributable unburned loss once for upstream supply and record actual loss fate. Calculate actual exhaust mass by measurement or matched pollutant-specific actual burned volume or heat × applicable factor. Match exact meter conditions and factor energy basis, gas composition and origin, burner class, load, controls and represented starts/idle/running. Keep purchased heat or full operation coverage disjoint. Record separate evidenced process or noncombustion release and unresolved burner species rather than entering unsupported zeros. | cp_tanning_combustion, cp_utilities, documented meter basis, actual factors and coverage | Attributable raw gas supply and emitted masses by source and species | epa-tannery-natural-gas |
+| c_direct_load | separately evidenced final direct surface-water releases | Match direct volume V in m3 and representative concentration C in mg/L for each eligible outlet and interval. Sum V × C × 0.001 kg by independently measured compound or stated elemental assay basis. Verify molecular or as-element conversions only for known constituents, and keep totals and any included species disjoint. Keep COD and BOD as separately characterized analytical evidence without assigning molecular identities. Actual retained sludge and transferred wastewater are separate fates, and exclude unmeasured intervals or report limits from claimed coverage. | cp_residual, cp_tanning_water_loads, actual discharge volumes, matched assays and receiving compartment | Raw compatible compound or elemental mass in kg for each verified path before Q | jrc-tanning-bref-2013 |
 | c_normalize | all inventory rows | For each exchange report its matched attributable quantity A_i divided by Q per reference flow. The service output is 1 m2. Trace the physical leather output separately by its own measured net mass and matching piece-area record. Carry the resources of attributable attempts and rework once. | Q, A_i, qualified site ledgers and documented missing data | Actual normalized exchange quantities by original identity and output basis | iso-leather-area-2023; ec-pef-primary-data |
 
 ### Data Quality Requirements
@@ -518,3 +810,4 @@ JRC provides an industrial tannery activity and environmental inventory framewor
 | jrc-tanning-bref-2013 | official_guidance | [EC Joint Research Centre, Tanning of Hides and Skins, JRC83005, chapters 2–3, especially §§ 3.4–3.7 and 3.9](https://publications.jrc.ec.europa.eu/repository/handle/JRC83005) | Tannery foreground activity, separate water and wastewater, energy, solids, treatment and emission categories. Industrial observations apply to their own plants and bases. |
 | iso-leather-area-2023 | standard | [ISO 19076:2023, Leather — Measurement of leather surface — Electronic techniques](https://www.iso.org/standard/84414.html) | Electronic piece-surface measurement for flexible finished dry leather. Site method, conditioning and acceptance evidence are required. |
 | ec-pef-primary-data | official_guidance | [European Commission Recommendation (EU) 2021/2279, Annex I, PEF method, § 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | Prioritize activity subdivision and physically justified burden sharing with traceable site evidence. |
+| epa-tannery-natural-gas | method_factor | [U.S. EPA AP-42 §1.4, Natural Gas Combustion, October 2026 correction, §1.4.3 and Tables 1.4-1–2](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf) | Separates actual firing equipment, fuel volume and mode, and carbon dioxide, non-CO2 gases and criteria pollutants. A general gas factor is not a tannery-site release quantity. |
