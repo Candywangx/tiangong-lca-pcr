@@ -165,7 +165,7 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when a distinct actual ancillary operation such as ladle preheating uses natural gas. Preserve metered gas basis, supplier composition and any needed mass conversion; electric induction remains the melting route. Carry separately measured combustion releases in the air ledger."
+          description: "Include only when a distinct actual ancillary operation such as ladle preheating uses natural gas. Reconcile burn, documented attributable nonburn losses, returns and retained stock under calc_ancillary_gas_balance, preserving metering basis, composition and mass conversion. Melting uses electric induction."
           amount:
             expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
             value_mode: "calculated_value"
@@ -492,7 +492,7 @@ process_inventory:
           name: "Carbon monoxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Quantify measured, representative carbon monoxide from actual pouring, cooling, shake-out or ancillary combustion sources, separating monitored outlets and fugitive estimates."
+          description: "Quantify measured, representative carbon monoxide from actual pouring, cooling, shake-out or ancillary combustion sources, separating monitored outlets and fugitive estimates. Count carbon monoxide captured in a measured common-outlet total once."
           amount:
             expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
             value_mode: "calculated_value"
@@ -511,7 +511,7 @@ process_inventory:
           name: "Fossil carbon dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Assign only measured or otherwise evidence-supported carbon dioxide whose fossil origin is established for the actual casting and ancillary combustion. Disclose separate source and accounting basis for other carbon fractions."
+          description: "Assign only measured or otherwise evidence-supported carbon dioxide whose fossil origin is established for the actual casting and ancillary combustion. Apply calc_ancillary_gas_release to actual firing with evidenced fossil origin and reconcile with casting sources and common-outlet readings. Disclose separate source and accounting basis for other carbon fractions."
           amount:
             expression: "Use the measured and attributed site quantity normalized once by the matched accepted mass."
             value_mode: "calculated_value"
@@ -524,6 +524,102 @@ process_inventory:
               source_ids:
                 - jrc-foundries-2024
                 - eu-foundries-bat-2024
+            ranges: []
+        - row_id: gas_combustion_methane
+          role: "Methane from actual ancillary gas firing"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for actual gas-fired ancillary equipment when representative firing exhaust or a compatible combustion factor supports methane. Track evidenced unburned gas losses and their actual fate separately."
+          amount:
+            expression: "Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_ancillary_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: gas_combustion_nitrous_oxide
+          role: "Nitrous oxide from actual ancillary gas firing"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for actual ancillary gas firing when measured or supported on the actual equipment, firing duty and control basis. Keep the substance distinct from nitrogen oxides as NO2."
+          amount:
+            expression: "Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_ancillary_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: gas_combustion_nox
+          role: "Nitrogen oxides from actual ancillary gas firing"
+          name: "Nitrogen oxides as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for evidenced ancillary gas firing and a source result reported or compatibly converted as NO2. Keep casting-source records and combustion-source records distinct before aggregation by compatible basis."
+          amount:
+            expression: "Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_ancillary_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: green_sand_formaldehyde
+          role: "Formaldehyde measured from green-sand operations"
+          name: "Formaldehyde to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use when site records identify formaldehyde in an attributable outdoor release from uncored green-sand pouring, cooling or shake-out. Use representative species-specific measurements for the actual outlet or source."
+          amount:
+            expression: "Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_green_sand_species
+              source_ids:
+                - epa-iron-foundry-pcs-2012
+                - eu-foundries-bat-2024
+            ranges: []
+        - row_id: green_sand_phenol
+          role: "Phenol measured from green-sand operations"
+          name: "Phenol to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use when site records specifically identify phenol at an attributable outdoor release from the uncored green-sand operations. Preserve detection limits and avoid inferring phenolic binder or borrowing its BAT values."
+          amount:
+            expression: "Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_green_sand_species
+              source_ids:
+                - epa-iron-foundry-pcs-2012
             ranges: []
         - row_id: benzene
           role: "Benzene to air"
@@ -675,6 +771,30 @@ dataset_production:
       site_scope: "Same casting line and recorded sampling locations and controls"
       aggregation_rule: "Reconcile net releases and captured residues separately. State gaps for unmonitored sources and nonrepresentative sampling."
       quality_evidence: "Sampling dates and method, detection limits, reference state, fugitive estimation basis and treatment receipts"
+    - protocol_id: site_ancillary_gas
+      process_id: "casting_route"
+      flow_role: "Ancillary supply, fuel burned and release"
+      record_type: "Supply and burner meter, operating and monitoring logs and applicable factor documentation"
+      raw_fields: "supply, equipment, outlet and heat IDs, grade and composition, metering window, standard-volume temperature and pressure or heating-value basis, firing times and load, controls, nonburn fates, measured release or factor and source category"
+      collection_method: "Align gas supply, active firing and heat records and reconcile downstream purge, bypass, return and losses. Verify emissions measurement and coverage or the factor's fit to operation."
+      unit: "kg or convertible standard m³ or MJ, and kg emission"
+      frequency: "Each traceable operation interval"
+      temporal_coverage: "Firing, rework and carryover matched to acceptance cohort"
+      site_scope: "Actual gas-fired ancillary device and associated outlet"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter checks, gas supply and composition records and operating and release coverage evidence"
+    - protocol_id: site_green_sand_species
+      process_id: "casting_route"
+      flow_role: "Formaldehyde and phenol from uncored green sand"
+      record_type: "Mould batch and site air sampling records"
+      raw_fields: "mould recipe and batch, heat and stage, source, capture and control state, analyte, method, detection limit, concentration, paired gas volume or flow, wet or dry and reference conditions, runtime"
+      collection_method: "Match speciated measurements to the actual mould route, release point, operating state and compatible air volume. Record fugitive coverage and monitoring gaps."
+      unit: "Documented concentration, gas volume and time, or measured kg released"
+      frequency: "Each representative operating interval and outlet"
+      temporal_coverage: "Corresponding pouring, cooling and shake-out and matched acceptance cohort"
+      site_scope: "Declared line and actual outdoor outlet or verified fugitive source"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Speciation method and detection limits, paired gas flow, and attribution evidence"
   calculation_rules:
     - id: calc_cohort
       applies_to: "accepted cohort and shared loads"
@@ -738,6 +858,38 @@ dataset_production:
       output: "Exchange per 1 kg reference flow"
       source_ids:
         - jrc-ilcd-2010
+    - id: calc_ancillary_gas_balance
+      applies_to: "natural_gas"
+      rule: "Reconcile opening stock and supply against fuel burned, other uses, documented nonburn losses, returns and ending stock on a common basis. Use burner readings as burn only during evidenced active firing with downstream nonburn fates resolved. Assign fuel burned and documented attributable losses to supply and trace loss fate separately."
+      inputs:
+        - site_ancillary_gas
+        - site_acceptance
+      output: "Attributed kg of supply and actual burn by equipment and interval"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - jrc-ilcd-2010
+    - id: calc_ancillary_gas_release
+      applies_to: "Air releases from gas firing"
+      rule: "Use representative measured mass for the same outlet, species and interval, or derive it under calc_emission. For gaps, multiply actual fuel burned by a factor matched to equipment, fuel, load and controls after converting to its standard volume or higher/lower heating-value basis. Count the combustion fraction already covered by a measured common outlet once and trace it separately from casting sources and gas controls. Use supply-only background when compiling direct firing releases separately. Track nonburn loss fate separately and leave missing evidence unresolved. Normalize under calc_service."
+      inputs:
+        - site_ancillary_gas
+        - site_air_waste
+        - calc_ancillary_gas_balance
+      output: "Attributed kg released by species, outlet and operating state"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - jrc-ilcd-2010
+    - id: calc_green_sand_species
+      applies_to: "green_sand_formaldehyde; green_sand_phenol"
+      rule: "Attribute measured species mass or mass calculated under calc_emission with compatible wet or dry, reference temperature and pressure and, where relevant, oxygen reporting bases. Record detection limits and coverage gaps separately. Exclude estimates based on BAT limits, total VOC or other mould profiles. Normalize under calc_service."
+      inputs:
+        - site_green_sand_species
+        - site_acceptance
+        - calc_emission
+      output: "Outdoor release by species in kg"
+      source_ids:
+        - epa-iron-foundry-pcs-2012
+        - eu-foundries-bat-2024
   data_quality_requirements:
     - id: dq_trace
       applies_to: "custody and gate"
@@ -803,13 +955,21 @@ data_sources:
     type: "official_guidance"
     reference: "[Commission Implementing Decision (EU) 2024/2974, Annex](https://eur-lex.europa.eu/eli/dec_impl/2024/2974/oj/eng), BAT 2, 6, 12, 18, 25, 27 and 30"
     used_for: "Input/output inventory, monitored channelled releases from lost moulds and cleaning, applicable dust capture and green-sand controls. Use process and monitoring distinctions; concentration limits are not per-kg emission factors"
+  - id: "epa-ap42-natural-gas-combustion"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.3, 1.4.5 and Tables 1.4-1 and 1.4-2"
+    used_for: "Actual gas combustion species, influencing conditions and factor bases. Apply factors only when equipment, fuel, operation and controls match."
+  - id: "epa-iron-foundry-pcs-2012"
+    type: "official_guidance"
+    reference: "[US EPA draft Emission Estimation Protocol for Iron and Steel Foundries, §5.3.1 and Table 5-3](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101H8DZ.TXT)"
+    used_for: "Screens formaldehyde and phenol in green-sand pouring, cooling and shake-out. Actual species release requires site data and uses no tabulated profile values."
   - id: "jrc-ilcd-2010"
     type: "official_guidance"
     reference: "[European Commission JRC, ILCD Handbook, General Guide for LCA, detailed guidance (2010)](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157), §§ 6.4 and 7.9"
     used_for: "Functional unit and matching reference flow, subdivision and justified treatment of multifunctional exchanges"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:82337fd726f52517084b2c2db45b77718ee4524edd1a0452bfb8bc623e563f0d"
+  source_sha256: "sha256:bf18efc04908ca7ac5ffbb343ce7ea43e18fc52b227c019eb0b6b351b41f1b7b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6962"
@@ -860,16 +1020,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29568"
+    - unit_id: "normative_34050"
       family: "allocation"
       span:
         start:
-          offset: 29568
-          line: 443
+          offset: 34050
+          line: 518
           column: 1
         end:
-          offset: 31538
-          line: 451
+          offset: 36020
+          line: 526
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivide` | processing and shared equipment | Directly trace each heat, job, sand lot, return and cleaning operation where feasible. Submeter electricity and controls. For indivisible shared loads, use a measured driver that tracks the exchange, such as measured power multiplied by operating duration or a demonstrated proportional load. Compare assigned totals to the site meter and disclose driver, alternatives and uncertainty. Accepted mass may allocate a physically comparable shared load only when its proportionality is demonstrated. | `jrc-ilcd-2010`; `jrc-foundries-2024` |\n| `al_rework` | remelt, rejects and idle work | Carry first-pass rejects, rework, idle, startup and shutdown through their material and burden ledgers. Retain original heat and return links and attribute each remelt's incremental load to the receiving operation once. Transfer documented inherited burdens with stocks crossing the period and record first acceptance only once. Assign terminal rejects and dedicated failed runs to the responsible contract or comparable service cohort. If a period has no accepted output, retain the burdens with the identified cohort or disclose the failed job separately; calculate no unit result for that period. | `jrc-foundries-2024`; `jrc-ilcd-2010` |\n| `al_residues` | external metal, slag, dust and sand | Establish legal transfer status, owner, mass, receiving fate and any distinct co-function. Internal metal or sand returns create no sale or credit. Waste sent off-site retains attributable handling and treatment duties. An actual secondary output or recovery co-function requires an explicit allocation or recycling approach consistent with the intended study and transfer condition. A positive scrap price alone does not establish avoided virgin metal or a zero-burden input. | `jrc-foundries-2024`; `jrc-ilcd-2010` |\n\n"
       headings:
@@ -888,12 +1048,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29568
-              line: 443
+              offset: 34050
+              line: 518
               column: 1
             end:
-              offset: 29608
-              line: 443
+              offset: 34090
+              line: 518
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -908,16 +1068,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42895"
+    - unit_id: "normative_51154"
       family: "validation"
       span:
         start:
-          offset: 42895
-          line: 486
+          offset: 51154
+          line: 566
           column: 1
         end:
-          offset: 44719
-          line: 495
+          offset: 52978
+          line: 575
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | reference and gate | Require contract/customer material ownership, verified route, grey iron grade, matching gate acceptance and physical intermediate classification evidence. Check one service reference and a separate, non-reference material handover. Reject downstream finished-goods or end-use-identifiable blank equivalence. | `unsd-cpc3-2025`; `jrc-foundries-2024` |\n| `val_mass` | all inventory rows | Check accepted clean net kg with the correct lot and scope. Recompute the common denominator from unique first acceptances; verify the original scale records and the application of one normalization per row. Check positive accepted kg before reporting a unit result. | `jrc-ilcd-2010`; `jrc-foundries-2024` |\n| `val_reconcile` | ledger integrity | Reconcile charge, returns, accepted blanks and documented exits without double counting stock or gates/risers. Check that internal sand is not purchased anew, caught dust is not also emitted, and energy assignment accounts for losses, idle loads and failed work with matching periods. Verify treatment and inherited metal are each joined once in their applicable model. | `jrc-foundries-2024`; `eu-foundries-bat-2024`; `jrc-ilcd-2010` |\n| `val_no_defaults` | unresolved and conditional coverage | Require actual values, documented absence or explicit limitations by flow and mode. Keep non-detects with their coverage and quantification limit, and disclose missing measurements. Reject unsupported yields, recipes, generic energy intensity, emission factors derived from BAT limits and avoided-material credit. Require compatible native binding before producing a concrete native dataset. | `jrc-foundries-2024`; `eu-foundries-bat-2024`; `jrc-ilcd-2010` |\n\n"
       headings:
@@ -936,12 +1096,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42895
-              line: 486
+              offset: 51154
+              line: 566
               column: 1
             end:
-              offset: 42917
-              line: 486
+              offset: 51176
+              line: 566
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1012,93 +1172,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_29568"
+      unit_id: "normative_34050"
       source_span:
         start:
-          offset: 29681
-          line: 447
+          offset: 34163
+          line: 522
           column: 1
         end:
-          offset: 30271
-          line: 447
+          offset: 34753
+          line: 522
           column: 591
     - pointer: "/allocation_rules/1"
       rule_id: "al_rework"
       identity_kind: "explicit"
-      unit_id: "normative_29568"
+      unit_id: "normative_34050"
       source_span:
         start:
-          offset: 30272
-          line: 448
+          offset: 34754
+          line: 523
           column: 1
         end:
-          offset: 30961
-          line: 448
+          offset: 35443
+          line: 523
           column: 690
     - pointer: "/allocation_rules/2"
       rule_id: "al_residues"
       identity_kind: "explicit"
-      unit_id: "normative_29568"
+      unit_id: "normative_34050"
       source_span:
         start:
-          offset: 30962
-          line: 449
+          offset: 35444
+          line: 524
           column: 1
         end:
-          offset: 31536
-          line: 449
+          offset: 36018
+          line: 524
           column: 575
     - pointer: "/validation_rules/0"
       rule_id: "val_scope"
       identity_kind: "explicit"
-      unit_id: "normative_42895"
+      unit_id: "normative_51154"
       source_span:
         start:
-          offset: 42990
-          line: 490
+          offset: 51249
+          line: 570
           column: 1
         end:
-          offset: 43377
-          line: 490
+          offset: 51636
+          line: 570
           column: 388
     - pointer: "/validation_rules/1"
       rule_id: "val_mass"
       identity_kind: "explicit"
-      unit_id: "normative_42895"
+      unit_id: "normative_51154"
       source_span:
         start:
-          offset: 43378
-          line: 491
+          offset: 51637
+          line: 571
           column: 1
         end:
-          offset: 43722
-          line: 491
+          offset: 51981
+          line: 571
           column: 345
     - pointer: "/validation_rules/2"
       rule_id: "val_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_42895"
+      unit_id: "normative_51154"
       source_span:
         start:
-          offset: 43723
-          line: 492
+          offset: 51982
+          line: 572
           column: 1
         end:
-          offset: 44198
-          line: 492
+          offset: 52457
+          line: 572
           column: 476
     - pointer: "/validation_rules/3"
       rule_id: "val_no_defaults"
       identity_kind: "explicit"
-      unit_id: "normative_42895"
+      unit_id: "normative_51154"
       source_span:
         start:
-          offset: 44199
-          line: 493
+          offset: 52458
+          line: 573
           column: 1
         end:
-          offset: 44717
-          line: 493
+          offset: 52976
+          line: 573
           column: 519
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1127,27 +1287,27 @@ normative_context:
           column: 256
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29568"
+      unit_id: "normative_34050"
       source_span:
         start:
-          offset: 29568
-          line: 443
+          offset: 34050
+          line: 518
           column: 1
         end:
-          offset: 29608
-          line: 443
+          offset: 34090
+          line: 518
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42895"
+      unit_id: "normative_51154"
       source_span:
         start:
-          offset: 42895
-          line: 486
+          offset: 51154
+          line: 566
           column: 1
         end:
-          offset: 42917
-          line: 486
+          offset: 51176
+          line: 566
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1156,5 +1316,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:82337fd726f52517084b2c2db45b77718ee4524edd1a0452bfb8bc623e563f0d"
-  generated_content_sha256: "sha256:f0a1038aab71431d5703a6fbcf4ebf10476638890e056485882e62036677ca02"
+    sha256: "sha256:bf18efc04908ca7ac5ffbb343ce7ea43e18fc52b227c019eb0b6b351b41f1b7b"
+  generated_content_sha256: "sha256:17aa24f76a11e8bb78b50c31d6d55c251a7c684314003a4f9a8e5eff216ecdf7"
