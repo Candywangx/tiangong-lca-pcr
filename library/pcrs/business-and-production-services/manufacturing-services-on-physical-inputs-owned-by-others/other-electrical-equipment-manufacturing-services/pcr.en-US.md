@@ -120,6 +120,20 @@ Use only where the capacitor is a separately issued owner part for board assembl
 - Evidence kind: Method formula (`method_formula`)
 - Sources: honor-prospectus-2020
 
+###### Ethanol-based liquid soldering flux (`ethanol_soldering_flux`)
+
+Use for separately issued ethanol-based liquid flux only when identified by the actual bill of materials and composition evidence for in-house work. Flux contained in purchased solder paste or a populated board already received has no separate input.
+
+- Selected flow: Ethanol-based liquid soldering flux
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable measured or evidenced kg divided by positive N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-power-supply-assessment
+
 ###### SAC305 solder paste (`solder_paste_sac305`)
 
 Use where the workshop documents consumption of this paste grade in the eligible assembly. Reconcile issued and returned paste with attached material and actual separate residue. Record a different alloy grade or formulation in a separate flow row.
@@ -282,6 +296,34 @@ Record the included corrugated carton transferred to the owner when physical mas
 
 ##### Waste flows
 
+###### Separately collected spent ethanol-based soldering flux (`spent_ethanol_flux`)
+
+Use for the actual separately received spent flux. Identify waste grade and as-transferred net mass. Distinguish captured residue, material retained in the board, unused returns and residue combined into another waste stream.
+
+- Selected flow: Separately collected spent ethanol-based soldering flux
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable measured or evidenced kg divided by positive N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-power-supply-assessment
+
+###### Separately collected discarded SAC305 paste (`discarded_sac305_paste`)
+
+Use only when the verified existing alloy grade leaves as measured unused or spent paste in a separate waste transfer. Do not include metal already carried in discarded boards or complete units.
+
+- Selected flow: Separately collected discarded SAC305 paste
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable measured or evidenced kg divided by positive N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-power-supply-assessment
+
 ###### Scrap populated adapter circuit board (`board_scrap`)
 
 Use for a separated populated board sent as waste. Record owner disposal authority, net mass, whether it was removed or never installed, transfer date and the actual receiver. A board still inside an intact waste adapter belongs only to that waste article.
@@ -310,6 +352,22 @@ Use when an intact rejected assembly is authorized for disposal and transferred 
 - Evidence kind: Method formula (`method_formula`)
 - Sources: eu-ilcd-general-lca
 
+##### Elementary flows
+
+###### Ethanol released to outdoor air (`ethanol_to_air`)
+
+Use for the released ethanol species from actual included flux application and soldering, based on a compatible measured mass or validated constituent balance and documented actual outlet. Keep post-control channel and fugitive scopes disjoint from retained, removed or destroyed amounts.
+
+- Selected flow: Ethanol released to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable measured or evidenced kg divided by positive N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: sdapcd-soldering-operations
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -327,7 +385,7 @@ Use when an intact rejected assembly is authorized for disposal and transferred 
 | cp_order_gate | adapter_contract_assembly | service and physical handback | contract, custody and acceptance ledger | processing order, billed line, settlement or invoice, owner and title, adapter model and revision, input IDs, consignment note, work stage, unit ID or lot key, dispatch and actual receipt dates, inspection and positive acceptance revision and date, rejected and open status | Join the contract, fee, material issue, build, physical return and owner's acceptance records by order and unit or reconcilable lot. Check duplicate checks and lot reversals. | item | each order and disposition event | documented receipt through terminal disposition, including work in progress later accepted | provider workshop and linked recipient confirmation | count only unique qualifying first accepted units in the same closed cohort | dated acceptance, traceable unit or lot reconciliation, material custody, actual fee record and approval authority |
 | cp_parts_stock | adapter_contract_assembly | component inputs, stock and physical return | stock, weighing and disposition ledger | opening quantity, issue and receipts, recovered or reissued parts, closing quantity, condition, net and tare mass, scale check, installed parts, owner, custody return and scrap tickets | Link board, case and actual additions to the parts list and lot, weigh materials and article, reconcile original stock issue and final physical disposition, and divide attributable totals by N. | kg and part counts | each issue, return, closing and disposition | same matched cohort and carryover attributable to it | workshop and traceable receipt or waste receiver | Per reference flow | scale verification, supplier or measured lot data, matched bill of materials, waste ticket, stock reconciliation |
 | cp_shop_energy | adapter_contract_assembly | measured production and release energy | timed power and equipment ledger | meter ID, interval start and end, readings, equipment and line, job or lot, activity state, common load evidence, meter overlap, site supply | Collect attributable equipment meter readings and trace any shared metered interval to logged activity. Union non-overlapping direct intervals and add the reconciled shared share once. Convert the total to MJ for the native electricity flow, then divide by N. Keep functional test output readings as separate conformance evidence. | kWh, converted to MJ | by metered interval and attributable trial, correction or test | consumption for all covered cohort activity, including attributable carryover | identified workshop and any contracted off-site check with its own ledger | Per reference flow | original meter readings, operating-state logs, coverage and attribution check |
-| cp_residuals | adapter_contract_assembly | physical residuals and releases | disposition and measurement ledger | lot, identity, net mass, custody or authorization, destination, dates, handling links, measured release species and compartment if present | Check segregated weights or measured substance releases against direct records and match off-site shipments to receiver documentation. | kg by material or substance | each movement or measured period | all eligible cohort activities and their documented residual interfaces | workshop, recipient custody and named waste receiver | sum by actual outgoing material or elementary identity, without adding internal recirculation | inspection and waste receipts, authorization, metering or justified quality limitation |
+| cp_residuals | adapter_contract_assembly | physical residuals and releases | disposition and measurement ledger | lot, identity, net mass, custody or authorization, destination, dates, handling links, measured release species and compartment if present; flux and paste actual supplier grade and solvent mass fraction, separate issue/return, net waste, verified retained/removed quantities, compatible gas-flow/period, covered unit count and capture boundaries | Check segregated weights or measured substance releases against direct records and match off-site shipments to receiver documentation. | kg by material or substance | each movement or measured period | all eligible cohort activities and their documented residual interfaces | workshop, recipient custody and named waste receiver | sum by actual outgoing material or elementary identity, without adding internal recirculation | inspection and waste receipts, authorization, metering or justified quality limitation |
 
 ### Calculation Rules
 
@@ -336,6 +394,7 @@ Use when an intact rejected assembly is authorized for disposal and transferred 
 | calc_first_count | reference flow denominator | N is the count of unique eligible units in the closed cohort for which actual physical return and first positive owner acceptance both exist. Require N greater than zero. | Qualifying order and unit or audited lot key, physical return, first owner acceptance | accepted assembly service count in item | unsd-cpc3-notes-2025; honor-prospectus-2020 |
 | calc_exchange | inventory and custody per unit | For each exchange i divide total attributable quantity A_i by N once. Keep source units. Convert kWh to MJ only where required using factor 3.6. A missing value remains unknown. | disjoint attributable observations, matched N and original units | one amount per reference flow for each physical exchange | eu-ilcd-general-lca |
 | calc_component_balance | charged and returned pieces and masses | Reconcile each original receipt or stock issue to installed mass, return to owner or unused stock, authorized discard, documented release where applicable, or closing held stock. Identify residual difference against measurement uncertainty. Include separately identified pre-existing eligible carryover where the cohort opens with it. Deduplicate internal moves and replacements. | lot issues, observed complete articles by status, unused returns, failed articles, waste and held stock | component and article balance with disclosed difference | honor-prospectus-2020; eu-ilcd-general-lca |
+| reconcile_flux_residue_and_air | ethanol_soldering_flux; spent_ethanol_flux; discarded_sac305_paste; ethanol_to_air | Link actual in-house batches and documented board readiness. From recognized supplier composition and weighed issue and returns, reconcile net ethanol entering the process against verified retained mass, separate residue and capture/destroyed mass. Use representative measured outdoor emitted mass or a validated closed constituent balance including both the post-control duct and supported fugitive pathways. A measured mass concentration requires matched gas volume and interval. Do not equate unexplained residual or stock difference to ethanol release. Keep purchased populated board burdens outside in-house operations, without duplicating its embedded paste, flux or wastes. Pass reconciled raw amounts to the common normalization. | cp_parts_stock; cp_residuals; calc_first_count | raw attributable kg with distinct fate basis | epa-power-supply-assessment; sdapcd-soldering-operations |
 
 ### Data Quality Requirements
 
@@ -376,3 +435,5 @@ Use when an intact rejected assembly is authorized for disposal and transferred 
 | unsd-cpc3-static-converters | official_guidance | [UNSD CPC 3.0 subclass 46122](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/46122) | Static converter as a goods description, distinct from the processing service. |
 | honor-prospectus-2020 | literature | [Shenzhen Honor Electronic 2020 prospectus, section 6, printed pp. 1-1-91–93, 1-1-97–100, 1-1-108–111](https://static.cninfo.com.cn/finalpage/2020-08-03/1208116497.PDF) | Actual customer issue of printed boards, electronic components and structural parts, fee and finished adapter assembly distinguished from board-only batches, stock accounting, inspection and acceptance. |
 | eu-ilcd-general-lca | official_guidance | [European Commission JRC, ILCD Handbook, General guide for life cycle assessment, detailed guidance, 2010](https://op.europa.eu/en/publication-detail/-/publication/325e9630-8447-4b96-b668-5291d913898e) | Foreground boundaries, cut-off, unit process accounting, allocation and documented representativeness. |
+| epa-power-supply-assessment | official_guidance | [U.S. EPA EPA/600/S-95/025](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=30003VL4.TXT), Manufacturing Process and Table 1 | Actual observed ethanol-based flux and waste transfers in a power-supply plant. Apply only to matched in-house stages. |
+| sdapcd-soldering-operations | official_guidance | [San Diego County APCD, Soldering Operations](https://www.sdapcd.org/content/dam/sdapcd/documents/permits/emissions-calculation/soldering/APCD-Soldering-Operations.pdf#page=1), pp. 1–2 | Constituent balance and bounded applicability; evidence must distinguish capture and removal. |
