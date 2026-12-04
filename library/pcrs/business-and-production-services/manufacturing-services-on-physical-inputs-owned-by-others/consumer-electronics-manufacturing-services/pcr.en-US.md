@@ -205,7 +205,7 @@ Where the site uses this supply, measure actual bench demand, integral acceptanc
 
 ###### Tin–silver–copper solder wire (`tin_silver_copper_solder_wire`)
 
-Use only when this alloy and form are confirmed on the actual issue records. Net unused material back to stock and retain attributable issues for pre-release corrections.
+Use only when the actual issue record confirms this alloy and wire supply form. Record cored wire at the whole supplied level. Use a separately verified identity for any different actual alloy or solder form. Reconcile unused stock and retain attributable pre-release correction usage.
 
 - Selected flow: Tin–silver–copper solder wire
 - Flow property / unit: Mass / kg
@@ -220,6 +220,20 @@ Use only when this alloy and form are confirmed on the actual issue records. Net
 #### Outputs
 
 ##### Waste flows
+
+###### Separately issued amplifier hand-soldering flux (`amplifier_hand_flux_in`)
+
+Use this row only for identified flux applied separately during actual in-gate hand soldering or approved pre-release correction. Keep any core flux in the net quantity of its actual wire or combined supply. Enter its own compatible form and identity only where issued separately.
+
+- Selected flow: Separately issued amplifier hand-soldering flux
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the matched cohort's measured attributable net mass by the positive first-accepted and handed-back count N.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Source rule (`source_rule`)
+- Sources: `bottlehead-hand-assembly-consumables`; `rosin-solder-primary-aldehyde-experiment`
 
 ###### Discarded insulated copper wire offcut (`discarded_insulated_copper_wire`)
 
@@ -248,6 +262,34 @@ Use when the separately identified component is discarded. Retain the originatin
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `eu-pef-method-2021`
+
+###### Removed amplifier hand-solder capture residue (`amplifier_solder_capture_residue_out`)
+
+Include only a separate actual workshop transfer of removed extractor deposits or condensate to treatment. Retain actual physical state and destination. Keep solder residues or contaminants still borne on an intact unit, used filter or other transferred carrier in that physical stream.
+
+- Selected flow: Removed amplifier hand-solder capture residue
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the matched cohort's measured attributable net mass by the positive first-accepted and handed-back count N.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Source rule (`source_rule`)
+- Sources: `dguv-solder-fume-capture`
+
+###### Removed amplifier hand-solder capture media (`amplifier_spent_solder_filter_out`)
+
+Include only actual spent extraction media removed and transferred to an evidenced receiver. Use the net as-transferred weight excluding container tare. Retained fume loading is part of that same material transfer.
+
+- Selected flow: Removed amplifier hand-solder capture media
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the matched cohort's measured attributable net mass by the positive first-accepted and handed-back count N.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Source rule (`source_rule`)
+- Sources: `dguv-solder-fume-capture`
 
 ### Process: Packaging, first accepted handback and fate reconciliation (`gate_handback`)
 
@@ -333,7 +375,7 @@ Where the job disposition records owner return of a rejected complete unit as pr
 
 ###### Discarded assembled tube headphone amplifier (`discarded_amplifier`)
 
-Where the complete rejected unit enters an identified waste route, measure net mass excluding packaging. Keep its prior custody and unit ID to prevent duplicate fate and service count.
+Where the rejected unit enters an identified waste route, measure its actual net mass excluding packaging. Keep prior custody, unit ID and the boundary of any board, part and solder still attached. Assign separately removed items to their own evidenced fates and record the remainder actually transferred as the rejected unit.
 
 - Selected flow: Discarded assembled tube headphone amplifier
 - Flow property / unit: Mass / kg
@@ -376,6 +418,7 @@ Measure segregated corrugated cartons actually discarded at the workshop. Keep c
 | `cp_owner_intake` | `owner_kit_intake` | Owner property movements and eligibility | Order, acquisition and component custody log | Job and unit ID, dated acquisition evidence, title terms, fee record, kit identity and unstarted intake condition, part, lot, measurand, quantity, origin, issue, fitted, closing stock and disposition | Match the service order and owner evidence to signed physical intake and separately reconcile counted or weighed movements by part, lot and source. | item, kg | Every receipt, issue and fate plus closure cut | Cohort intake through stock and fate closure | Fixed workshop and owner transfer gate | Reconcile by part, lot, source and native unit before reporting per reference flow. | Signed intake and movement records, calibrated scale and tare when mass is used, traceable title and fee evidence |
 | `cp_bench_energy` | `amplifier_workshop` | Direct and shared attributed electricity | Interval meter and job activity records | Site, supply region, meter ID and topology, interval opening and closing readings, bench/job IDs, setup, manufacture, checks, retests, shared pool uses and causal driver | Match measured interval energy and job logs. Separate direct bench and acceptance components where independently metered. Remove overlapping parent coverage and preserve matched records for shared loads. | kWh | Each measured job operation and each shared metering interval | Cohort job intervals plus associated shared support windows | Fixed workshop bench supply and applicable workshop support meters | Sum directly assigned energy and attributable residual shared loads for the cohort. Report per reference flow. | Meter logs, calibration checks or traceable meter identity, topology, supply record and documented driver |
 | `cp_material_fates` | `amplifier_workshop` | Consumables, rejects, releases and waste | Material issue sheet and disposition log | Job, part lot or material identity, receipt and issue amounts, rework replacements, waste stream, gross and tare, date, receiving destination, any measured substance and receiving compartment | Match actual stock issues, corrections and disposition to the job. Use net weights or traceable recorded quantities and recipient documents. Record each actual elementary release individually when applicable, in its relevant unit. Include counted disposition of discrete components for the custody balance when the waste exchange is recorded by mass. | item, kg | Each issue, correction and fate event | Matched cohort through closure and recorded waste handoff | Workshop stores, workbench and on-site waste transfer | Reconcile each flow identity and fate separately, then report per reference flow. | Original issue or incident records, scale and tare evidence, treatment transfer or justified emission evidence |
+| `cp_amplifier_hand_solder` | `amplifier_workshop` | Actual hand soldering, extraction, capture and final releases | Issue sheets, bench and correction records, extraction monitoring and waste transfers | unit and order, soldering interval, actual wire form, alloy and core, separate flux grade and lot, issues, returns and stock, actual terminal or lead joints, preassembled supplied components, correction and removal and unit disposition, extractor state, media and recirculation, terminal exhaust and fugitive conditions, concentration and matched flow volume, species and detection limit | Use the eligible order and actual physical activity for attribution. Join consumed and retained solder to unit and waste records. Verify actual net outside exhaust, indoor return or capture and link to monitoring and control service periods. | kg, h, mg/m3, m3 | Each job interval, capture and transfer or representative monitoring period | Matched jobs through attributable pre-release correction and cohort closure | Actual hand-solder bench, extraction and terminal outlets at the fixed workshop | Reconciled actual use and final releases by lot, work and fate | Order and lot records, weights, outlet and control coverage, sampling and detection and receiving proof |
 | `cp_acceptance` | `gate_handback` | First accepted service output and owner handback | Acceptance, hold and signed release records | Job and unit ID, criteria reference, result, acceptance timestamp, corrections, hold and reject status, disposition, handback timestamp and authorized recipient | Join the acceptance record and handback evidence for the same identifiable article. Use approved release and carrier custody evidence for remote delivery. | item | Each acceptance event and handback or other exit | Same cohort intake through declared closure cut | Fixed workshop gate | Count first passed-and-handed-back unit IDs once. Reconcile all other jobs to a separately stated status. | Signed release record, owner acknowledgment or authorized carrier record and reconciliation to order |
 | `cp_packaging` | `gate_handback` | New, reused and discarded packaging | Packing, stock issuance and return record | Job and unit IDs, material, new or reused status, origin, net weight, movements and disposal route | Read packing records and take material-specific tare measurements or documented representative net sample weights. Match received or reused articles to the actual handback or waste fate. | kg | Each packaging issue, reuse, release and discard | Same cohort and closure cut | Workshop intake, staging and release gate | Account by actual material and origin once. Report newly consumed packaging, returning physical packaging and waste separately per reference flow. | Packing sheet, scale and tare or observed sample evidence and destination report |
 
@@ -386,7 +429,9 @@ Measure segregated corrugated cartons actually discarded at the workshop. Keep c
 | `calc_service_count` | `completed_amplifier_assembly`, `accepted_amplifier_handback` | N = count of unique eligible unit IDs with matched first conforming acceptance and workshop handback by the closure cut. The accepted custody count equals N. | `cp_owner_intake`, `cp_acceptance`, closure cut | N service items and N accepted physical transfers in separate records | `unsd-cpc3-amplifier-services-2025`; `headampbuilder-completed-service` |
 | `calc_component_balance` | physical property, workshop materials, packaging and residuals | For each identified material or part in one unit, reconcile opening stock plus receipts to installed or consumed quantity plus documented unused transfers plus waste plus closing stock. Cancel internal movements. Include owner and workshop stock separately and disclose residual differences. | `cp_owner_intake`, `cp_material_fates`, `cp_packaging`, recorded cut | Matched part and material balances and unresolved discrepancy list | `bottlehead-crack-kit`; `eu-pef-method-2021` |
 | `calc_workshop_energy` | `workshop_grid_electricity` | Cohort kWh = directly assigned kWh plus the sum of each nonoverlapping residual pool kWh multiplied by the cohort's evidenced driver share. The share divides the cohort driver by the positive all-user driver total for the same interval. Conversion to MJ uses kWh × 3.6. | `cp_bench_energy`, interval pool and driver totals | Attributable cohort energy | `eu-pef-method-2021` |
-| `calc_per_service` | all inventory rows | Divide each attributable, reconciled cohort total by positive N to obtain its amount per reference flow. Preserve the numerator unit and keep owner transfers distinguished in the result. Report cohort totals, coverage and the original units. | `calc_service_count`, `calc_component_balance`, `calc_workshop_energy`, individual measured quantities and fates | Exchange quantity per item of service | `eu-pef-method-2021` |
+| `calc_hand_solder_fate` | Terminals, leads and other actual hand-soldered connections | For each job, lot and supplied form reconcile opening stock and new issues less usable returns and closing stock. Track retained solder and flux film, separately removed parts and residues, used capture media and actual discarded or returned units in distinct fates. Use actual material transferred for each waste flow. Retained capture on transferred media belongs to the same waste exchange. Keep preassembled purchased parts and their embedded solder or flux with the incoming part. Upstream soldering or reflow remains outside this job. Retain unresolved mass and uncertainty. | `cp_amplifier_hand_solder`, `cp_material_fates`, `calc_component_balance` | Attributable raw quantities and disjoint custody and waste pathways | `bottlehead-hand-assembly-consumables`; `dguv-solder-fume-capture` |
+| `calc_hand_solder_outlet` | Direct releases from actual in-gate hand solder and pre-release correction | Match actual solder and flux chemistry, duty, interval and controls to final releases. Use representative final outlet species mass or compatible concentration times net outward volume for the same outlet and interval, with unit conversion to kg. An estimate requires site-specific applicability to the hand process, actual formulation, activity, control and environmental discharge. Keep room recirculation separate and count any subsequent outdoor release only when evidenced and reconciled to common exhaust coverage. Do not use occupational readings, totals expressed as formaldehyde or laboratory species identification as an outdoor load. Report a distinct elementary flow only when actual species, mass and compartment are verified. Retain gaps, detection limits and unresolved chemical identities. | `cp_amplifier_hand_solder`, `cp_material_fates`, `calc_hand_solder_fate` | Independently verified terminal species mass and coverage | `rosin-solder-primary-aldehyde-experiment`; `niosh-rosin-solder`; `dguv-solder-fume-capture` |
+| `calc_per_service` | all inventory rows | Divide each attributable, reconciled cohort total by positive N to obtain its amount per reference flow. Preserve the numerator unit and keep owner transfers distinguished in the result. Report cohort totals, coverage and the original units. | `calc_service_count`, `calc_component_balance`, `calc_workshop_energy`, `calc_hand_solder_fate`, `calc_hand_solder_outlet`, individual measured quantities and fates | Exchange quantity per item of service | `eu-pef-method-2021` |
 
 ### Data Quality Requirements
 
@@ -429,4 +474,8 @@ Measure segregated corrugated cartons actually discarded at the workshop. Keep c
 | `bottlehead-build-gallery` | handbook | [Paul Birkeland, Kit Assembly Gallery, posts 7 and 13](https://forums.bottlehead.com/threads/kit-assembly-gallery.11205/) | First-party completed customer headphone amplifier builds |
 | `headampbuilder-completed-service` | handbook | [TheHeadAmpBuilder shop, August 2021 Bottlehead review and linked listing title](https://www.etsy.com/shop/TheHeadAmpBuilder) | First-person receipt of completed amplifier tied to a service-only listing title for a declared variant. The public review identifies the listing. The individual listing is unavailable. |
 | `secret-chord-build-service` | handbook | [Secret Chord Analogue tube amplifier kit build service and delivered-build review](https://secretchordanalogue.au/products/kit-build-service) | Physical completion, integral conformance checking and separately shown fee and freight for other models sold alongside kits. Ownership terms for a matching job require separate proof. |
+| `bottlehead-hand-assembly-consumables` | extension_guidance | [Bottlehead, kit assembly tools and consumables](https://bottlehead.com/blogs/bottleblog/what-do-i-need-to-build-my-own-bottlehead-kit) | Primary hand-solder kit guidance and solder form options. Actual workshop chemistry and quantity remain job-specific. |
+| `rosin-solder-primary-aldehyde-experiment` | literature | [Smith et al., airborne aldehydes from heating rosin-core solder and liquid rosin flux](https://pubmed.ncbi.nlm.nih.gov/10772621/), 2000 | Original experiment on conditional gas-phase species and sample blank influence. No workshop air discharge quantity. |
+| `niosh-rosin-solder` | official_guidance | [NIOSH, rosin-core solder pyrolysis products reporting basis](https://www.cdc.gov/niosh/npg/npgd0547.html) | The occupational aggregate expressed as formaldehyde differs from species-specific outdoor formaldehyde mass. |
+| `dguv-solder-fume-capture` | literature | [DGUV, Soldering Fume Emission, BIA 3060](https://www.dguv.de/ifa/forschung/projektverzeichnis/bia_3060-2.jsp) | Standardized hand-bench research distinguishes capture and filtration. Verify actual workshop configuration and environmental outlet separately. |
 | `eu-pef-method-2021` | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021H2279) | General life cycle inventory, subdivision, physically attributable allocation and waste evidence |
