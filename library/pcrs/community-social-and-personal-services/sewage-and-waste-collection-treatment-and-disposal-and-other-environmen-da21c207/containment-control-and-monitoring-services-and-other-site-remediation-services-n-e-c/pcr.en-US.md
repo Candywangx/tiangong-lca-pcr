@@ -74,6 +74,7 @@ The monitoring result may document improving, persistent or worsening conditions
 | `custody_and_analysis` | specimen, courier and laboratory | Match collection records to specimen IDs, custody transfers, laboratory receipt, assigned analyses and result status. Include provider-operated or subcontracted analysis to the extent required by the monitoring contract. Represent an independently ordered analytical function separately and disclose its verified results link if needed for acceptance. Record sample custody and any retained title or duties explicitly. | `occ-white-lake-plan-2004`, `taylor-monitoring-report-2011`, `epa-monitoring-report-content-2016` |
 | `acceptance_gate` | service output | Require an authorized decision for the identified well-event or a quality-assured site report with an acceptance decision and traceable well-event evidence. Verify required interval, matrix, analyte and quality coverage against the effective plan, including authorized permissible exceptions. Keep missing, disqualified or merely submitted results out of the accepted count until their eligibility is resolved. | `epa-groundwater-completion-2013`, `taylor-monitoring-report-2011`, `epa-monitoring-report-content-2016` |
 | `residual_fate` | purge liquid, washwater and other monitoring residuals | Record actual measured generation, storage, transfer and destination by identified stream and lot. Separate retained stock, documented off-site treatment or disposal, documented authorized on-site transfer or release, and unknown fate. A carrier receipt alone does not verify treatment or disposal. Treat handled purge liquid as a residual, with a separate receiving-compartment entry only for a verified service-caused release. | `taylor-monitoring-report-2011`, `epa-monitoring-footprint-2016` |
+| `monitoring_asset_and_preservation_scope` | field travel, monitoring-only equipment and sample logistics | Track duties through first accepted well-event evidence, including implicated repeated work. Record direct contractor-operated work, purchased courier work and laboratory or kit conditioning according to their true coverage. Separately record attribution and avoid adding fuel, energy, preservatives or cooling already represented by an included service. Preserve distinct installed remedy operation and unrelated programs. | `epa-monitoring-footprint-2016`, `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `epa-moves6-overview-2026`, `epa-nonroad-si-reports`, `epa-ap42-monitoring-stationary`, `epa-groundwater-sampling-2025`, `epa-clp-field-samplers-2020` |
 
 ## 6. Process Inventory Structure
 
@@ -109,17 +110,18 @@ Attribute separately metered equipment, charging, sample conditioning or reporti
 
 ###### Gasoline for monitoring transport (`field_gasoline`)
 
-Record actual gasoline use in contractor-operated vehicles used for attributable field transport. Include associated unsuccessful trips and portions of shared trips on a supported activity basis. Report purchased transport separately.
+Reconcile actual upstream gasoline supplied to in-scope contractor-operated field vehicles. Include attributable unsuccessful and shared trip portions and actual documented noncombustion losses once. Keep onsite equipment and purchased complete transport separately scoped.
 
 - Selected flow: Motor gasoline used in field transport
 - Flow property / unit: Volume / L
-- Amount rule: Attributed gasoline consumption in L / Q
+- Amount rule: Attributed upstream-only field vehicle gasoline supplied in L / Q
 - Value mode: Calculated (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 item reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `epa-monitoring-footprint-2016`
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-monitoring-footprint-2016`, `epa-mobile-ghg`, `epa-moves6-overview-2026`
 
 ###### New polyethylene sample tubing (`polyethylene_tubing`)
 
@@ -190,6 +192,51 @@ Use 1 item for a documented subcontracted sample-by-method determination on the 
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `occ-white-lake-plan-2004`, `taylor-monitoring-report-2011`, `epa-monitoring-footprint-2016`
+
+###### Gasoline supplied to onsite monitoring equipment (`gasoline_for_monitoring_equipment`)
+
+Use for actual gasoline-powered pumps, portable generators or other recorded equipment supplying the assigned monitoring event, after separating vehicle fuel and any active remedy duty. Record the actual grade, where and how it was used, and coverage by the equipment provider. Account for combustion and documented noncombustion loss on separate bases. Power generated within this equipment boundary is internal.
+
+- Selected flow: Gasoline supplied to onsite monitoring equipment
+- Flow property / unit: Volume / L
+- Amount rule: Attributed upstream-only gasoline supplied in L divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-monitoring-footprint-2016`; `epa-moves6-overview-2026`; `epa-nonroad-si-reports`
+
+###### Hydrochloric acid solution supplied for sample preservation (`hydrochloric_acid_sample_preservative`)
+
+Use only for independently recorded hydrochloric acid solution supplied and used to preserve in-scope groundwater or associated QA specimens under the applicable method. Confirm the supplied grade and concentration and use measured or verified net solution mass. Include preparation or sample kit supply only once. A pre-preserved vial or contracted analysis may already cover the acid, and finished sample pH does not determine how much was supplied.
+
+- Selected flow: Hydrochloric acid solution at the documented concentration for groundwater samples
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed independently supplied hydrochloric acid solution kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_preservation`
+- Sources: `epa-groundwater-sampling-2025`; `epa-clp-field-samplers-2020`
+
+###### Purchased water ice for groundwater sample cooling (`purchased_water_ice_for_sample_cooling`)
+
+Use when water ice is actually bought and applied to attributable coolers, including documented replenishment. Use actual weighed or verified issued mass and return or remaining stock. Verify laboratory, container-kit and courier coverage. If ice is made within the foreground, use actual water and electricity inputs rather than an additional purchased ice input. Model other cold-pack media separately by the actual product and usage cycle.
+
+- Selected flow: Purchased water ice used in groundwater sampling and shipment
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed purchased water ice kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_preservation`
+- Sources: `epa-groundwater-sampling-2025`; `epa-clp-field-samplers-2020`
 
 #### Outputs
 
@@ -269,11 +316,11 @@ Record actual discarded tubing transferred to a documented outlet, with its cond
 
 ##### Elementary flows
 
-###### Fossil carbon dioxide from field gasoline combustion (`fossil_co2`)
+###### Fossil carbon dioxide from monitoring gasoline combustion (`fossil_co2`)
 
-Include actually attributable direct field-vehicle combustion as a separate air exchange where the linked dataset does not already cover it. Use a measured mass or a documented factor applicable to the fuel and activity. Record unquantified substantive releases as coverage gaps.
+Include actual attributable field vehicle and onsite monitoring gasoline combustion where uncovered by a linked provider. Use measured fossil CO2 or an applicable factor and measured actual burn, with a documented grade and fossil carbon basis. Balance fossil and biogenic fractions to the same total without overlap.
 
-- Selected flow: Fossil carbon dioxide released to air from field gasoline combustion
+- Selected flow: Fossil carbon dioxide released to air from monitoring gasoline combustion
 - Flow property / unit: Mass / kg
 - Amount rule: Attributed fossil carbon dioxide emitted to air in kg / Q
 - Value mode: Calculated (`calculated_value`)
@@ -281,7 +328,143 @@ Include actually attributable direct field-vehicle combustion as a separate air 
 - Normalization basis: per 1 item reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `epa-monitoring-footprint-2016`
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-monitoring-footprint-2016`, `epa-mobile-ghg`, `epa-moves6-overview-2026`
+
+###### Biogenic carbon dioxide from monitoring gasoline combustion (`monitoring_gasoline_biogenic_co2`)
+
+Apply only where records show a compatible gasoline ethanol or other biogenic component and its actual carbon basis. Reconcile the fossil and biogenic fractions to the same total using disjoint carbon quantities and supported actual burn. Apply only to matching road or onsite equipment and actual eligible duty.
+
+- Selected flow: Biogenic carbon dioxide from monitoring gasoline combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust biogenic carbon dioxide kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Methane from monitoring gasoline combustion (`monitoring_gasoline_ch4`)
+
+Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release. Apply only to matching road or onsite equipment and actual eligible duty.
+
+- Selected flow: Methane from monitoring gasoline combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust methane kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Nitrous oxide from monitoring gasoline combustion (`monitoring_gasoline_n2o`)
+
+Use source-specific N2O measurement or a matched factor and activity explicitly covering this engine and duty. MOVES nonroad results do not include N2O. Keep an uncovered amount unresolved. Apply only to matching road or onsite equipment and actual eligible duty.
+
+- Selected flow: Nitrous oxide from monitoring gasoline combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust nitrous oxide kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`; `epa-moves6-overview-2026`
+
+###### Carbon monoxide from monitoring gasoline combustion (`monitoring_gasoline_co`)
+
+Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate. Apply only to matching road or onsite equipment and actual eligible duty.
+
+- Selected flow: Carbon monoxide from monitoring gasoline combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust carbon monoxide kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-si-reports`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from monitoring gasoline combustion (`monitoring_gasoline_nox`)
+
+Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage. Apply only to matching road or onsite equipment and actual eligible duty.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide from monitoring gasoline combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-si-reports`
+
+###### Sulfur dioxide from monitoring gasoline combustion (`monitoring_gasoline_so2`)
+
+Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released. Apply only to matching road or onsite equipment and actual eligible duty.
+
+- Selected flow: Sulfur dioxide from monitoring gasoline combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust sulfur dioxide kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-si-reports`
+
+###### Exhaust particulate matter no larger than 2.5 micrometres from monitoring gasoline combustion (`monitoring_gasoline_pm25`)
+
+Use only the documented compatible exhaust PM2.5 basis, including method-specific filterable or condensable coverage. Separate road brake and tire wear, resuspension and other particulate sources. Do not sum nested fractions or overlapping constituents. Apply only to matching road or onsite equipment and actual eligible duty.
+
+- Selected flow: Exhaust particulate matter no larger than 2.5 micrometres from monitoring gasoline combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust PM2.5 kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-si-reports`
+
+###### Non-methane volatile organic compounds from gasoline evaporation (`monitoring_gasoline_evaporative_nmvoc`)
+
+Use only where actual stage-assigned gasoline evaporation is quantified with a compatible NMVOC definition. Match the documented source, fuel and vent or tank controls and relevant refueling, parking or operating periods. Keep mass spilled or still captured separate from volatilized mass. An unexplained fuel stock loss is not a vapor release.
+
+- Selected flow: Non-methane volatile organic compounds from gasoline evaporation to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed gasoline evaporation NMVOC kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-si-reports`
+
+###### Non-methane volatile organic compounds from gasoline exhaust (`monitoring_gasoline_exhaust_nmvoc`)
+
+Use only where supported measurements or a source- and mode-matched model reports exhaust on a compatible NMVOC mass basis. Do not relabel THC or TOG as NMVOC. Treat a substantiated named individual constituent and the matching aggregate as potentially overlapping.
+
+- Selected flow: Non-methane volatile organic compounds from gasoline exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed gasoline exhaust NMVOC kg divided by Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_monitoring_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-si-reports`
 
 ## 7. Allocation and Co-product Handling
 
@@ -301,15 +484,19 @@ Include actually attributable direct field-vehicle combustion as a separate air 
 | `cp_sample_custody` | groundwater_monitoring | custody, logistics and laboratory activity | field sheets, chain of custody, shipment records and laboratory package | well, interval, attempt and sample IDs, field and QA role, collection dates and times, matrix, container and volume, documented preservation, custodians and transfer times, shipment mass and mode and legs, lab receipt, method, analyte, reporting limit, qualifiers, QC status and retries | Match field and laboratory IDs through custody and specimen transfers. Record provider scope, analytical effort, analytical and field QA, and restrictions on use. | L, kg, km, item and original result units | Each specimen, custody transfer, shipment and laboratory run or resend | All associated field visits and lab runs through event decision, including repeat work | Assigned wells, off-site custody legs and named laboratory | Attribute each actual transfer and covered analysis once by original specimen, provider and attempt. Use explicit weights for shared shipments or batches. | Field sheets, chain-of-custody records, courier and receipt proofs, laboratory package and QA review |
 | `cp_monitoring_resources` | groundwater_monitoring | field and reporting resources | equipment meter, travel record, stock ledger and provider evidence | work order, attempt, equipment ID and duration, meter readings, fuel consumed, trip distances, packaging and tubing issued and returned, water issues, other actual single inputs, shared effort and time | Reconcile actual fuel, electricity and supply issues with equipment records, trips and invoices. Compare and reconcile shared activity to covered totals. | kWh, L, km, kg, item or measured activity unit | Each visit, shipment, meter interval, stock movement or invoice | From mobilization through data review, reporting and associated rework | Contractor field activities, contracted support and attributable reporting | Assign direct records first. Allocate documented shared records with reconciled activity shares and keep unrelated work separate. | Meter and calibration or utility records, trip and activity logs, stock takes and supplier scope |
 | `cp_monitoring_residuals` | groundwater_monitoring | residual stock, transfer, outlet and any documented releases | movement ledger, waste record, recipient receipt and release evidence | origin attempt, stream and lot, volume or measured mass and unit, opening and closing stock, container and interim storage, legal class, transfer time, recipient and responsibilities, fate evidence or gap, linked release and receiving compartment | Trace generation and each custody change to the current stock or documented destination. Obtain receiving or discharge evidence and preserve unidentified or unquantified portions. | L, kg or recorded basis | Each generation, stock check, custody movement, receipt or release event | Field work and waste handling through declared cut-off, with later confirmations linked to original lots | Designated wells, contractor handling and verified receiving site or compartment | Reconcile material once by stream and lot, using compatible units and recording physical intermediate transfers separately from final fate. | Measured volumes or masses, stock records, manifests, receipt and outlet evidence, permit or release record where relevant |
+| `cp_monitoring_engine_activity` | groundwater_monitoring | Field gasoline and onsite engine duty, combustion and noncombustion release | Vehicle and appliance logs, fuel deliveries, stock and engine records, measurement or model and provider scope | event and attempt, trip distance and duty and starts or parking, field equipment ID, road vehicle or engine class, power model year and controls, actual fuel grade blend and sulfur where applicable, ambient conditions and operating mode, stock and unused return and transfers, actual burn and loss with fate, actual exhaust, refueling or vapor activity and direct versus full-use segments | Match actual assets and trips to recorded event duties, partitions and custody. Separate road, portable nonroad and actually stationary equipment, fuel supply and direct release. Match the fuel, controls and source condition to method coverage. | L, kg, km, h, kWh and actual model or test units | each trip or shift, operating window and stock cut | attributable field activity and sample custody duties, through accepted event with retries linked | documented event trips and equipment only | per 1 item reference flow | meter and receipt reconciliation, model-year and supplier records, method and custody documentation and non-overlapping operational coverage |
+| `cp_monitoring_preservation` | groundwater_monitoring | Documented sample preservatives, cooling inputs and residual fate | Method and quality plan, procurement stock records, packing and custody records, provider scopes | event and sample ID including QA and repeat work, matrix and method scope, supplied material and concentration or physical form, issued and used quantities, return and opening/closing stock, local water/electricity for ice generation, cooler or shipment and attributable share, disposable and reusable packaging, melt or separately known contamination fate, bundled services | Use actual supplier or issue data and compatible physical quantities. Trace preservation and actual cooling and packaging separately. Assign supplies to samples and documented common cooler/shipment duties. Reconcile cage, stock and returns and verify courier, lab and kit coverage and actual material fate. | kg, L, kWh or actual documented reused-package unit | each supply or issue and custody handoff, monitoring shift or shipment as appropriate | through first accepted event, including repeat analysis and deferred work attribution | actual assigned field sample, holding and sample-logistics provider scopes | per 1 item reference flow | material specs and chain of custody, matched shelf and shipment records, documented scope and quantity and actual fates |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `accepted_well_event_count` | reference_product | Q equals the number of distinct qualifying well-event keys with first evidenced acceptance in the matched scope. Count each well-event once, including when a revised report later repeats it. A site report is evidence for its individually substantiated events. Exclude pending or failed events, duplicates, split samples, QC specimens, incomplete coverage without authorized exceptions, and repeat attempts from Q. Require Q greater than zero. | Authorized event register, sampling and result coverage, QA and acceptance authority records | Positive integer Q in item | `epa-groundwater-completion-2013`, `taylor-monitoring-report-2011`, `epa-monitoring-report-content-2016` |
+| `monitoring_fuel_and_direct_emissions` | road and equipment fuel, source modes and direct emissions | Reconcile actual grade opening usable stock plus receipts and transfers in with closing stock, unused returns and transfers out, documented burn and independently supported attributable unburned losses. A measured issue represents burn only if equivalent after accounting for unused returns, drainage, bypass and recirculation and other noncombustion fates. Use grade-matched units and any evidenced volume or heating-value conversion. Upstream-only fuel supply equals attributable burn plus attributable unburned loss once, with each verified containment, managed waste or environmental fate recorded separately. Keep other activity, remaining stocks and unexplained losses outside quantified emissions. Use measured substance mass or applicable source- and mode-specific factor times matching actual activity. Road factors must match actual class, model year, trip or use conditions, starts and idle, fuel and controls as applicable. For portable spark-ignition and fixed equipment use independently compatible engine duty and source methods. Fuel-based exhaust factors use actual burn, while distance or work/time factors use documented covered units. Reconcile fossil and biogenic CO2 on the same carbon basis. Treat gasoline vapor processes, including attributable refueling or parking, as disjoint from exhaust and use measured or method-specific actual activity, not a presumed share of gas burned. An aggregate and the corresponding named constituents can represent the same mass once. Include upstream supply and direct releases only outside separately included full-use vehicle, equipment or courier coverage. | Fuel stock and duty data, actual vehicle and equipment source and controls, grade, method and verified attributable scope, source-specific sampled quantities or compatible factor/activity pairs | Unnormalized attributable supplied litres, separate actual burn or compatible activity, and released mass by compound or method-specific aggregate and nonoverlapping pathway | `epa-monitoring-footprint-2016`, `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `epa-moves6-overview-2026`, `epa-nonroad-si-reports`, `epa-ap42-monitoring-stationary` |
+| `monitoring_preservation_and_cooling` | actual preservation and conditioning | Reconcile net supply, actually deployed stock, unused returns and internal reuse by documented material and provider. Use the verified concentration and solution mass for a separately supplied preservative, or convert measured volume at compatible density only. For cooling, attribute weighed or verified supplied ice to actual event use and replenishment. Use distinct stock and documented service life for reusable packs or packaging. Retain meltwater or used container fate in actual receiving or retained inventories and separately record contamination incidents by actual route. Shared cooler loads use documented comparable demand, such as occupied capacity across the actual cooling interval, only if causal. Apply the shared fraction to the measured quantity once. Where the linked kit, laboratory or courier includes preservation or cooling, exclude duplicate component material and activity. Separately purchased ice is distinct from ice produced from the foreground's actual water and metered electricity. | Actual method, sample and transport assignments, supplier grade and verified measured material quantities, stock/returns, ice production and energy records if applicable, scope of included services | Unnormalized attributable supplies by actual material and measured unit, plus a separate material fate record | `epa-groundwater-sampling-2025`, `epa-clp-field-samplers-2020`, `epa-monitoring-footprint-2016` |
 | `normalize_monitoring_inventory` | every non-reference exchange | Divide the attributable quantity of each actual exchange across the same event or matched cohort by Q once. Include rework, resampling and attributable rejected activity. Use the recorded compatible cohort and account for all open or deferred effort. A scope with zero accepted events has no per-item result. | Q, scoped activity totals, custody, allocation and disposition ledgers | Each exchange quantity per 1 item reference flow and disclosed coverage gaps | `taylor-monitoring-report-2011`, `epa-monitoring-footprint-2016` |
 | `reconcile_purge_fate` | purge_water, decon_washwater and other material residuals | On a compatible measurement basis reconcile opening stock plus generation and documented returns to physical transfers, verified on-site outlets and closing stock. Identify any measurement difference or unknown route explicitly. Link intermediate transfers to original or documented split lots and the actual verified endpoint without counting a repeated crossing twice as final fate. | Measured generation, stock and movement records, receiving and outlet decisions, discrepancy log | Residual balance and confirmed transfers, stock and unknown disposition by distinct stream | `taylor-monitoring-report-2011`, `epa-monitoring-footprint-2016` |
-| `quantify_direct_releases` | independently evidenced service-caused emissions | Use actual measured mass or multiply observed activity by a documented applicable mass factor, checking unit, compartment, period and uncertainty. Reconcile any emissions already represented by linked vehicle or equipment activity. | Activity, actual release pathway and measured mass or compatible factor evidence | Mass by substance and receiving compartment with coverage disclosure | `epa-monitoring-footprint-2016` |
+| `quantify_direct_releases` | independently evidenced service-caused emissions | Use source-specific raw exhaust or vapor results from the engine rule once. For independently evidenced aqueous or other service releases, confirm the actual pathway and receiving compartment and use measured released mass or multiply the matched actual carrier quantity by representative constituent concentration, on compatible units. For a liquid concentration in mg/L and actual discharge in L, divide the product by 1,000,000 to obtain kg. Match samples, intervals, analytical coverage and uncertainty. Well concentrations or withdrawn/purge volume alone do not establish environmental releases. Distinguish captured or transferred liquids, retained stock and legacy contamination from actual event-caused release. | Activity, actual release pathway and measured mass or compatible factor evidence | Mass by substance and receiving compartment with coverage disclosure | `epa-monitoring-footprint-2016` |
 
 ### Data Quality Requirements
 
@@ -351,3 +538,10 @@ Include actually attributable direct field-vehicle combustion as a separate air 
 | epa-monitoring-report-content-2016 | official_guidance | [US EPA, Best Practices for Environmental Site Management: Recommended Contents of a Groundwater Monitoring Report, EPA-542-F-16-005, September 2016, outline sections 2–8 and 10](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101C0HU.TXT) | Report requirements for documented site, methods, data presentation and quality, evaluation and underlying evidence |
 | epa-groundwater-field-1986 | official_guidance | [US EPA, RCRA Ground-Water Monitoring Technical Enforcement Guidance Document, OSWER-9950.1, sections 4.3.1 and 4.6.1](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100ETFG.TXT) | Examples of sample container materials and deionized water for quality control, with actual selection and use determined by the site plan and records |
 | epa-monitoring-footprint-2016 | official_guidance | [US EPA, Green Remediation Best Management Practices: Site Investigation and Environmental Monitoring, EPA 542-F-16-002, September 2016, pp. 1–4](https://www.epa.gov/system/files/documents/2022-04/gr_fact_sheet_si_and_em_2016.pdf) | Monitoring energy, materials, transport, analytical effort and residual coverage, with no use of site case values as defaults |
+| ipcc-mobile-combustion-2006 | official_guidance | [2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR. |
+| epa-mobile-ghg | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion. |
+| epa-moves6-overview-2026 | method_factor | [U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred. |
+| epa-nonroad-si-reports | method_factor | [US EPA MOVES Nonroad Technical Reports, NR-010f, NR-012d, NR-013b](https://www.epa.gov/moves/moves-nonroad-technical-reports) | Supports screening actual spark-ignition engine exhaust, evaporation and refueling separately. Verify applicable engine classes, factors and organic compound definitions; use no fleet defaults. |
+| epa-groundwater-sampling-2025 | official_guidance | [US EPA Region 4 Groundwater Sampling, LSASDPROC-301-R7, §§3.8–3.12](https://www.epa.gov/sites/default/files/2017-07/documents/groundwater_sampling301_af.r4.pdf) | Distinguishes selected pre-preserved bottles, hydrochloric acid in that documented context, ice cooling, quality controls and investigation-derived waste. Use actual project supply and method records. |
+| epa-clp-field-samplers-2020 | official_guidance | [US EPA CLP Guidance for Field Samplers, Packing Samples for Shipment, p. 45](https://www.epa.gov/sites/default/files/2021-03/documents/samplers_guide_clp_guidance_for_field_samplers_november_2020.pdf) | Describes documented sample shipment conditions and bagged water ice as applicable. Preserves distinct courier and analytical service boundaries and does not establish project quantities. |
+| epa-ap42-monitoring-stationary | method_factor | [US EPA AP-42, §3.3, Gasoline and Diesel Industrial Engines](https://www.epa.gov/system/files/documents/2025-04/c03s03_april2025.pdf) | Identifies distinct industrial gasoline engine applications including pumps and generators. Use only with actual stationary or otherwise explicitly compatible duty and documented factor coverage. |

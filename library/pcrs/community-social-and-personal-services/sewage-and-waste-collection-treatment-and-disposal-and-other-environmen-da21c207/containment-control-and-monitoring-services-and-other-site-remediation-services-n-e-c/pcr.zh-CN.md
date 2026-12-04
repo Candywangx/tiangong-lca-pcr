@@ -74,6 +74,7 @@ CPC 3.0 解释性说明将为判断修复措施效果而实施的场地监测列
 | `custody_and_analysis` | 样品、快递与实验室 | 将采样记录与样品编号、交接、实验室接收、指定分析及结果状态相互匹配。纳入监测合同要求的自营或外包分析。独立采购的分析作为单独功能，验收依赖其结果时披露经核实的结果链接。明确记录样品保管责任及保留的所有权或义务。 | `occ-white-lake-plan-2004`、`taylor-monitoring-report-2011`、`epa-monitoring-report-content-2016` |
 | `acceptance_gate` | 服务输出 | 要求针对可识别井次的授权验收决定，或具有验收决定与可追溯井次证据且通过质量审核的场地报告。依据有效计划核验所需层段、基质、分析物和质量覆盖，包括经授权可接受的例外。结果缺失、不合格或仅已提交的井次，在资格确定以前不得计入。 | `epa-groundwater-completion-2013`、`taylor-monitoring-report-2011`、`epa-monitoring-report-content-2016` |
 | `residual_fate` | 排水、清洗废水与其他监测残余物 | 按已识别的物流与批次记录实测产生量、贮存、转移及去向。分别记录留存、已证实的场外处理或处置、已证实且获授权的场内转移或排放，以及去向未知。承运交接凭证不能单独证明处理或处置。收集的排水作为残余物处理，只有经核实由服务造成的排放才分列受纳环境。 | `taylor-monitoring-report-2011`、`epa-monitoring-footprint-2016` |
+| `monitoring_asset_and_preservation_scope` | 现场行程、监测专用设备与样品物流 | 追踪工况直至首个井事件证据获得验收，纳入相关重复工作。按实有覆盖记录承包方直接作业、购买的运送及实验室或套装调理。单独核实归属，已包含的燃料、电力、保存剂或冷却不再加入。将已安装治理系统的实际运行及无关计划分开。 | `epa-monitoring-footprint-2016`, `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `epa-moves6-overview-2026`, `epa-nonroad-si-reports`, `epa-ap42-monitoring-stationary`, `epa-groundwater-sampling-2025`, `epa-clp-field-samplers-2020` |
 
 ## 6. 过程清单结构
 
@@ -109,17 +110,18 @@ CPC 3.0 解释性说明将为判断修复措施效果而实施的场地监测列
 
 ###### 监测现场交通耗用的汽油（`field_gasoline`）
 
-记录承包商自运营车辆用于可归属现场交通的实际汽油消耗。纳入关联的未成功出行，并依据有证据支持的活动量分摊共享行程。另列购买的运输服务。
+核对用于归属现场交通的承包方自营车辆实际仅上游汽油供应。纳入未成功行程及有证据归属的共用行程份额，有记录的非燃烧损失仅计一次。现场设备及购买的完整运输服务另行划界。
 
 - 选定流：现场交通耗用的车用汽油
 - 流属性/单位：体积 / L
-- 数量规则：归属的汽油消耗量 L / Q
+- 数量规则：归属的仅上游现场车辆汽油供应量 L / Q
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 item 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：`epa-monitoring-footprint-2016`
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-monitoring-footprint-2016`, `epa-mobile-ghg`, `epa-moves6-overview-2026`
 
 ###### 新聚乙烯采样管（`polyethylene_tubing`）
 
@@ -190,6 +192,51 @@ CPC 3.0 解释性说明将为判断修复措施效果而实施的场地监测列
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`occ-white-lake-plan-2004`、`taylor-monitoring-report-2011`、`epa-monitoring-footprint-2016`
+
+###### 现场监测设备用汽油（`gasoline_for_monitoring_equipment`）
+
+用于实际为指定监测事件服务的汽油泵、便携发电机或其他有记录的设备。与车辆燃料及任何主动治理活动分开。记录实际油品、使用地点和方式及设备供应方覆盖。燃烧与有记录非燃烧损失采用分开的基准。此设备边界内产生的电力为内部能流。
+
+- 选定流：现场监测设备用汽油
+- 流属性/单位：体积 / L
+- 数量规则：归属的仅上游汽油供应升数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-monitoring-footprint-2016`；`epa-moves6-overview-2026`；`epa-nonroad-si-reports`
+
+###### 样品保存用盐酸溶液（`hydrochloric_acid_sample_preservative`）
+
+仅用于适用方法下，独立记录供给并用于保存范围内地下水或有关质控样的盐酸溶液。确认供应品级与浓度，使用实测或已核实的溶液净质量。制备及样品套装供货仅计一次。预加保存剂的样品瓶或外购分析可能已覆盖该酸，样品最终 pH 不能确定其供应量。
+
+- 选定流：按有记录浓度用于地下水样品的盐酸溶液
+- 流属性/单位：质量 / kg
+- 数量规则：归属的独立供应盐酸溶液千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_preservation`
+- 来源：`epa-groundwater-sampling-2025`；`epa-clp-field-samplers-2020`
+
+###### 地下水样品冷却用外购水冰（`purchased_water_ice_for_sample_cooling`）
+
+用于实际购入且用在可归属样品冷藏箱的水冰，包括有记录的补充。采用实测或已核实的领用质量、退回或期末存量。核实实验室、容器套装及承运方覆盖。现场自产冰采用实际用水和耗电，不另计外购冰。其他蓄冷用品按实际产品及使用周期另行表示。
+
+- 选定流：地下水采样与运送用外购水冰
+- 流属性/单位：质量 / kg
+- 数量规则：归属的外购水冰千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_preservation`
+- 来源：`epa-groundwater-sampling-2025`；`epa-clp-field-samplers-2020`
 
 #### 输出
 
@@ -269,11 +316,11 @@ CPC 3.0 解释性说明将为判断修复措施效果而实施的场地监测列
 
 ##### 基本流
 
-###### 现场交通汽油燃烧产生的化石源二氧化碳（`fossil_co2`）
+###### 监测汽油燃烧产生的化石源二氧化碳（`fossil_co2`）
 
-链接数据集尚未覆盖现场车辆的直接燃烧时，将实际可归属的直接燃烧作为单独的大气交换计入。使用实测质量或有文件支持且适用于该燃料和活动的因子。无法定量的重要排放列作覆盖缺口。
+仅纳入链接供应方尚未覆盖的实际可归属车辆及现场设备汽油燃烧。采用相容的化石源二氧化碳实测或使用适用因子及实测实际燃烧量。保留油品与化石碳基准。化石源和生物源部分核对至同一总量，不重复。
 
-- 选定流：现场交通汽油燃烧排入大气的化石源二氧化碳
+- 选定流：监测汽油燃烧排入大气的化石源二氧化碳
 - 流属性/单位：质量 / kg
 - 数量规则：归属的化石源二氧化碳大气排放质量 kg / Q
 - 数值来源模式：计算值（`calculated_value`）
@@ -281,7 +328,143 @@ CPC 3.0 解释性说明将为判断修复措施效果而实施的场地监测列
 - 归一化基准：每 1 item 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：`epa-monitoring-footprint-2016`
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-monitoring-footprint-2016`, `epa-mobile-ghg`, `epa-moves6-overview-2026`
+
+###### 监测汽油燃烧排放的生物源二氧化碳（`monitoring_gasoline_biogenic_co2`）
+
+仅用于有记录的汽油乙醇或其他生物来源组分，且有相容实际含碳基准。以不重叠的碳量和有证据的实际燃烧量，将化石及生物源部分核对至同一总排放量。 仅适用于相匹配的道路或现场设备及实际合格工况。
+
+- 选定流：监测汽油燃烧排向空气的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气生物源二氧化碳千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`
+
+###### 监测汽油燃烧排放的甲烷（`monitoring_gasoline_ch4`）
+
+采用源项专项甲烷测量数据，或采用与实际发动机、燃料和工况匹配的活动量及因子。尾气与非燃烧释放分开。 仅适用于相匹配的道路或现场设备及实际合格工况。
+
+- 选定流：监测汽油燃烧排向空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气甲烷千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`
+
+###### 监测汽油燃烧排放的氧化亚氮（`monitoring_gasoline_n2o`）
+
+采用源项专项氧化亚氮测量数据，或采用明确覆盖该发动机和工况的相容因子及活动量。MOVES 非道路结果不包含氧化亚氮。未覆盖的量保持待核。 仅适用于相匹配的道路或现场设备及实际合格工况。
+
+- 选定流：监测汽油燃烧排向空气的氧化亚氮
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气氧化亚氮千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`；`epa-moves6-overview-2026`
+
+###### 监测汽油燃烧排放的一氧化碳（`monitoring_gasoline_co`）
+
+采用涵盖实际发动机控制装置、冷态或暖态及负载的物种专项尾气证据。其他一氧化碳来源另计。 仅适用于相匹配的道路或现场设备及实际合格工况。
+
+- 选定流：监测汽油燃烧排向空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气一氧化碳千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-si-reports`
+
+###### 监测汽油燃烧排放的以二氧化氮计的氮氧化物（`monitoring_gasoline_nox`）
+
+仅用于有明确相容的二氧化氮当量质量基准的尾气氮氧化物合计值。不得据此代替单独的二氧化氮排放，也不得与同一尾气覆盖范围内的一氧化氮或二氧化氮相加。采用组分报告时，按实测或经核实的单独物种及互不重叠的范围列示。 仅适用于相匹配的道路或现场设备及实际合格工况。
+
+- 选定流：监测汽油燃烧排向空气的以二氧化氮计的氮氧化物
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气以二氧化氮计的氮氧化物千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-si-reports`
+
+###### 监测汽油燃烧排放的二氧化硫（`monitoring_gasoline_so2`）
+
+采用二氧化硫实测值，或采用实际燃料硫含量及具有证据的硫转化和控制覆盖相匹配的方法。燃料购入量或限值不能确定二氧化硫排放量。 仅适用于相匹配的道路或现场设备及实际合格工况。
+
+- 选定流：监测汽油燃烧排向空气的二氧化硫
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气二氧化硫千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-si-reports`
+
+###### 监测汽油燃烧排放的粒径不大于 2.5 微米的尾气颗粒物（`monitoring_gasoline_pm25`）
+
+仅采用具有证据且相容的尾气 PM2.5 基准，包括方法规定的可过滤或可凝结覆盖。分开制动和轮胎磨损、再悬浮及其他颗粒源。不得重计包含关系的粒径或组分。 仅适用于相匹配的道路或现场设备及实际合格工况。
+
+- 选定流：监测汽油燃烧排向空气的粒径不大于 2.5 微米的尾气颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气粒径不大于 2.5 微米的尾气颗粒物千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-si-reports`
+
+###### 汽油蒸发排出的非甲烷挥发性有机物（`monitoring_gasoline_evaporative_nmvoc`）
+
+仅用于已按相容非甲烷挥发性有机物定义定量的实际阶段归属汽油蒸发。匹配有记录的来源、燃料、通气或油箱控制，以及相关加油、停放或运行区间。将溢出或仍被截留的燃料质量与挥发质量分开。未解释的燃料库存损失不能作为蒸气排放。
+
+- 选定流：汽油蒸发排向空气的非甲烷挥发性有机物
+- 流属性/单位：质量 / kg
+- 数量规则：归属的汽油蒸发非甲烷挥发性有机物千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-si-reports`
+
+###### 汽油尾气排出的非甲烷挥发性有机物（`monitoring_gasoline_exhaust_nmvoc`）
+
+仅用于有证据的实测或匹配源项及工况的模型按相容 NMVOC 质量基准报告的尾气。THC 或 TOG 不得直接作为 NMVOC。已证实的单列组分与相应合计量可能重叠，须分开核对。
+
+- 选定流：汽油尾气排向空气的非甲烷挥发性有机物
+- 流属性/单位：质量 / kg
+- 数量规则：归属的汽油尾气非甲烷挥发性有机物千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 item 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_monitoring_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-si-reports`
 
 ## 7. 分配与共产品处理
 
@@ -301,15 +484,19 @@ CPC 3.0 解释性说明将为判断修复措施效果而实施的场地监测列
 | `cp_sample_custody` | groundwater_monitoring | 样品交接、物流与实验室活动 | 现场记录表、交接链、运输凭证及实验室数据包 | 井、层段、尝试及样品编号、现场和质控用途、采样日期时间、基质、容器及体积、有记录的保存、保管方及交接时间、托运质量方式和区段、实验室接收、方法、分析物、报告限、限定标记、质控状态和重试 | 经交接与转运匹配现场和实验室样品编号，记录服务方范围、分析投入、实验室与现场质控及使用限制。 | L、kg、km、item 及结果原单位 | 每个样品、每次交接、每件托运及每次实验室运行或重送 | 覆盖相关全部现场出行和实验室运行至井次决定，包括重复工作 | 指定井、场外交接区段及具名实验室 | 按原始样品、服务方及尝试分别归集实际转移与覆盖的分析，各计一次。采用明确权重分摊共享批次或托运。 | 现场记录表、样品交接单、快递与接收证据、实验室数据包及质量审核 |
 | `cp_monitoring_resources` | groundwater_monitoring | 现场和报告工作所需资源 | 设备计量、出行记录、库存台账和服务方证据 | 工作单、尝试、设备编号及运行时间、计量读数、燃料消耗、出行距离、包装与采样管领退、用水领用、其他实际单项投入、共享活动及工时 | 将实际燃料、电力及物资领用与设备记录、行程和发票核对。核对共享活动记录及对应总量。 | kWh、L、km、kg、item 或实测活动单位 | 每次到场、每件托运、每个计量区间、每次库存变动或每张发票 | 从进场到数据审核、报告及相关返工 | 承包商现场工作、合同约定的支持工作及归属的报告工作 | 优先直接归属。对有记录的共享投入按对账后的活动份额分配，单独核算无关活动。 | 计量及校准或公用事业记录、出行与活动日志、盘点及供应方范围 |
 | `cp_monitoring_residuals` | groundwater_monitoring | 残余物库存、转移、去向和有记录的排放 | 实物转移台账、废物记录、接收凭证及排放依据 | 来源尝试、物流与批次、体积或实测质量及单位、期初期末库存、容器及临时贮存、法定类别、转移时间、接收方与责任、去向证据或缺口、关联排放及受纳环境 | 将产生量和每次保管责任变更追踪至当前存量或有记录的去向。取得接收或排放证据，保留身份未知或量未确定的部分。 | L、kg 或原始计量基准 | 每次产生、盘点、交接、接收或排放 | 现场作业与废物管理持续至声明的截止时点，后续确认关联原批次 | 指定井、承包商经手环节及经证实的接收场地或受纳环境 | 采用可比单位按物流及批次各对账一次，分别记录中间实物转移与最终去向。 | 实测体积或质量、存量记录、转移联单、接收和去向证据，适用时提供许可或排放记录 |
+| `cp_monitoring_engine_activity` | groundwater_monitoring | 现场汽油及监测设备工况、燃烧和非燃烧排放 | 车辆及设备日志、油料交付、库存与发动机记录、测量或模型及供应方范围 | 事件及尝试编号、行程与工况及启动或驻车、设备编号、道路车辆或发动机类别、功率及型号年份、控制装置、实际燃料品级和掺混及适用的硫含量、环境及运行工况、库存及未用退回和转运、燃烧量及损失和去向、实际尾气或加油和蒸发活动、直接与全使用区段 | 按事件工况、分摊及保管记录匹配真实设备及行程。分开道路、移动非道路和实际固定设备、燃料供应与直接排放。使燃料、控制及实际源项条件与方法覆盖相匹配。 | L、kg、km、h、kWh 及实际模型或测试单位 | 每次行程、班次、运行窗口及库存截点 | 归属现场活动及样品保管职责直至验收，复做关联同一井事件 | 仅限有记录的井事件行程及监测设备 | 每 1 item 参考流 | 表计及收货核对、设备年份与供方规格、方法及保管证据和互不重叠的作业覆盖 |
+| `cp_monitoring_preservation` | groundwater_monitoring | 有记录的样品保存、冷却投入及残余物去向 | 方法及质量计划、采购和库存记录、包装及保管链、供应方范围 | 事件及样品编号，含质控与复做；基质及方法范围；供应物料及浓度或实物形态；领用及实际用量；退回及期初期末库存；现场制冰用水及电；冷藏箱或运输及归属比例；一次性或可重复使用的包装；融水或确认污染的去向；捆绑服务 | 采用供应或实际领用记录及相容量值。分开追踪保存、实际冷却和包装，归属样品及有记录的共用箱或运送。核对存放装置、库存与退回，核实运送、实验室、套装覆盖和物料真实去向。 | kg、L、kWh 或有记录的可重复使用包装单位 | 每次供应、领用及保管转移，适用时每班监测或每次运送 | 直至井事件首次验收，包括复测和归属延期工作 | 实际分配到该事件的现场样品、存储及物流供应方范围 | 每 1 item 参考流 | 物料规格及保管链、关联的存储及运单记录、有记录的实际范围、数量和去向 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `accepted_well_event_count` | reference_product | Q 为匹配范围内有首次验收证据的不同合格井次键数量。修订报告重复出现同一井次时也只计一次。场地报告可为其中逐一证实的井次提供依据。待定、失败、重复、分样、质控样品、未经授权豁免的缺项以及重试均不增加 Q。要求 Q 大于零。 | 授权井次台账, 采样及结果覆盖, 质控及有权方验收记录 | 以 item 表示的正整数 Q | `epa-groundwater-completion-2013`、`taylor-monitoring-report-2011`、`epa-monitoring-report-content-2016` |
+| `monitoring_fuel_and_direct_emissions` | 道路及设备燃料、源项工况及直接排放 | 按实际品级将期初可用库存、收货及转入，与期末库存、未用退回及转出、有证据的燃烧及有独立证据的归属未燃烧损失核对。计量领用仅在扣除未用退回、排液、旁通与回流及其他非燃烧去向后证实等于燃烧量时才代表燃烧。使用品级相容的单位及有依据的体积或热值转换。仅上游燃料供应量为归属燃烧量加有证据的归属未燃烧损失，同一量只计一次。各项已核实围护、废物转交或环境去向单列。其他活动、剩余存量及未解释差额不计入已量化排放。采用物种实测质量，或将适用的源项及工况专用因子与实际相配活动量相乘。道路因子须匹配实际车类、型号年份、行程或使用条件、适用的启动与怠速、燃料及控制。对于移动点燃式及固定设备，使用经独立证据证实相容的发动机工况与源项方法。燃料型尾气因子采用实际燃烧量，距离、做功或时间因子采用有记录的相容活动量。化石源及生物源二氧化碳采用同一碳基准核对。将包括归属加油或驻车的汽油蒸气与尾气分开，用实测或方法专用的实际活动量，不以燃烧量假定蒸发份额。物种合计与相应单列组分同一覆盖的质量表示一次。仅纳入未由计入的设备、车辆或运送全使用数据集覆盖的上游供应及直接排放。 | 燃料库存与工况资料、实际设备或车辆源及控制、品级、方法及已核实归属、源项专项采样量或相容因子与活动量 | 未归一化归属供应升数、独立的实际燃烧量或相容活动量及按化合物或方法合计与非重叠路径列示的排放质量 | `epa-monitoring-footprint-2016`, `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `epa-moves6-overview-2026`, `epa-nonroad-si-reports`, `epa-ap42-monitoring-stationary` |
+| `monitoring_preservation_and_cooling` | 真实保存与调理 | 按有记录物料和供应方核对净供应、实际投入、未用退回和内部回用。独立供给的保存剂采用核实浓度及溶液质量，仅在有相容密度时由实测体积换算。冷却按已称重或核实的实际井事件用冰与补充量归属。可复用品按照各自库存和有记录的使用期核对。融水或使用后的容器按实际接收或留存记录，并单列污染事故实际去向。共用冷藏箱按有记录且存在因果联系的可比需求量分摊，例如实际冷却区间内占用容量。共用份额仅乘实测总量一次。链接的套装、实验室或运送已含保存或冷却时去重相应物料和作业。外购冰与前景实际耗水及计量耗电制成的冰分开。 | 实际方法、样品与运送归属、供方品级和核实的实物计量、库存及退回、适用时的制冰及能耗记录、已包含服务范围 | 按实际物料及计量单位列示的未归一化归属供应及单独的物料去向台账 | `epa-groundwater-sampling-2025`, `epa-clp-field-samplers-2020`, `epa-monitoring-footprint-2016` |
 | `normalize_monitoring_inventory` | 所有非参考交换 | 将同一井次或匹配批组内各项实际交换的可归属数量除以 Q 一次。纳入返工、重采与可归属的被拒工作。使用有记录的兼容批组并核对全部未关闭或延后的投入。零已验收井次的范围不生成单位井次结果。 | Q, 范围内活动总量, 交接, 分配及去向台账 | 每 1 item 参考流对应的各项交换量及覆盖缺口披露 | `taylor-monitoring-report-2011`、`epa-monitoring-footprint-2016` |
 | `reconcile_purge_fate` | purge_water、decon_washwater 及其他实物残余物 | 在可比计量基准上，将期初库存加产生量及有据退回量，与实际转移量、经核实的场内去向量和期末库存核对。明确标记计量差异或未知去向。将中间转移链接至原批次或有据拆分批次及实际核实的终点，同一去向的重复跨界不重复计为最终去向。 | 实测产生量, 库存及转移记录, 接收及去向决定, 差异记录 | 按不同物流分列的残余物平衡和已确认的转移、库存及未知去向 | `taylor-monitoring-report-2011`、`epa-monitoring-footprint-2016` |
-| `quantify_direct_releases` | 有独立证据表明由服务造成的排放 | 采用实测质量或将实际活动量乘以有文件支持且适用的质量因子，核查单位、受纳环境、期间及不确定性。对已经由链接的车辆或设备活动表达的排放进行核对，避免重复计入。 | 活动量, 实际排放路径, 实测质量或兼容因子证据 | 按物质与受纳环境分列的排放质量及覆盖披露 | `epa-monitoring-footprint-2016` |
+| `quantify_direct_releases` | 有独立证据表明由服务造成的排放 | 发动机规则的源项专项原始尾气或蒸气排放直接采用一次。对独立证实的水体等服务排放，核实实际路径与环境介质，采用实测释放质量或把相配实际载流量与代表性物种浓度相乘，保持单位相容。液体浓度 mg/L 乘实际排放 L 后除以 1,000,000 得到千克。匹配样品、时段、分析覆盖和不确定性。单凭井中浓度、抽取量或清井液量不能确定环境排放。区分截留或转交液体、留存库存和初始场地污染及服务引起的实际环境释放。 | 活动量, 实际排放路径, 实测质量或兼容因子证据 | 按物质与受纳环境分列的排放质量及覆盖披露 | `epa-monitoring-footprint-2016` |
 
 ### 数据质量要求
 
@@ -351,3 +538,10 @@ CPC 3.0 解释性说明将为判断修复措施效果而实施的场地监测列
 | epa-monitoring-report-content-2016 | official_guidance | [美国环保署，环境场地管理最佳实践：地下水监测报告建议内容，EPA-542-F-16-005，2016 年 9 月，第 2–8 和 10 节](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101C0HU.TXT) | 报告对场地、方法、数据呈现与质量、评价及支撑证据的要求 |
 | epa-groundwater-field-1986 | official_guidance | [美国环保署，RCRA 地下水监测技术执法指南，OSWER-9950.1，第 4.3.1 和 4.6.1 节](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100ETFG.TXT) | 样品容器材料及去离子水用于质控的实例，实际种类及用量由场地计划和记录确定 |
 | epa-monitoring-footprint-2016 | official_guidance | [美国环保署，绿色修复最佳管理实践：场地调查与环境监测，EPA 542-F-16-002，2016 年 9 月，第 1–4 页](https://www.epa.gov/system/files/documents/2022-04/gr_fact_sheet_si_and_em_2016.pdf) | 监测能耗、材料、运输、分析投入和残余物覆盖，案例数值不作为默认值 |
+| ipcc-mobile-combustion-2006 | official_guidance | [IPCC《2006 年国家温室气体清单指南》第 2 卷第 3 章第 3.2.1 和 3.3.1 节](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | 按实际源项及活动基准给出道路和非道路温室气体方法。本 PCR 不选用默认因子。 |
+| epa-mobile-ghg | official_guidance | [美国环保署，《移动燃烧源直接排放》，第 2.1–2.4 节及第 4 节](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | 道路及非道路二氧化碳、甲烷和氧化亚氮方法、生物源碳与实测活动，以及燃料购入与燃烧量对账。 |
+| epa-moves6-overview-2026 | method_factor | [美国环保署，《MOVES6 概述》，EPA-420-R-26-005，表 1-1、第 3.1–3.3 和 4.1 节](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | 说明各模型的污染物与排放源覆盖，区分行驶、启动和怠速。非道路氧化亚氮须采用其他相容证据。不移用示例地区或车队的排放率。 |
+| epa-nonroad-si-reports | method_factor | [美国环保署 MOVES 非道路技术报告，NR-010f、NR-012d、NR-013b](https://www.epa.gov/moves/moves-nonroad-technical-reports) | 用于对实际点燃式发动机尾气、蒸发与加油分别筛查。核实发动机类、因子及有机物定义适用性；不采用车队默认参数。 |
+| epa-groundwater-sampling-2025 | official_guidance | [美国环保署第 4 区《地下水采样》LSASDPROC-301-R7，第 3.8–3.12 节](https://www.epa.gov/sites/default/files/2017-07/documents/groundwater_sampling301_af.r4.pdf) | 区分特定预加保存剂采样瓶、该情形下有证据的盐酸、冰冷却、质量控制及调查产生废物。以实际项目供给和方法记录确定适用范围。 |
+| epa-clp-field-samplers-2020 | official_guidance | [美国环保署《合同实验室计划现场采样指南》样品运送包装，第 45 页](https://www.epa.gov/sites/default/files/2021-03/documents/samplers_guide_clp_guidance_for_field_samplers_november_2020.pdf) | 说明适用的样品运输记录和袋装水冰用途。区分承运与分析服务范围，不确定项目数量。 |
+| epa-ap42-monitoring-stationary | method_factor | [美国环保署《AP-42》第 3.3 节，汽油及柴油工业发动机](https://www.epa.gov/system/files/documents/2025-04/c03s03_april2025.pdf) | 说明包括泵和发电机在内的不同工业汽油机用途。仅在实际固定式或明确相容的工况及因子覆盖有证据时采用。 |
