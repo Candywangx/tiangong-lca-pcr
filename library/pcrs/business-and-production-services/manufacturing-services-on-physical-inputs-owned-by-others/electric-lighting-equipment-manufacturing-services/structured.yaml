@@ -26,7 +26,7 @@ system_boundary:
         - stage-left-conversion
     - rule_id: boundary_workshop
       applies_to: "workshop foreground"
-      rule: "Include actual receipt, handling, preparation, conversion, first inspection, pre-acceptance rework, attributable support and handback packaging. Segregate separately sold goods, design-only orders, repair work, other manufacturing and separately modelled freight or field activities."
+      rule: "Include actual receipt, handling, preparation, conversion, first inspection, pre-acceptance rework, attributable support and handback packaging. Segregate separately sold goods, design-only orders, repair work, other manufacturing and separately modelled freight or field activities. The order record identifies intact-bottle mounting, dry work or wet glass work actually performed. Classify the selected subroute using shop evidence. Do not assume any cut, coolant or environmental release from a bottle-lamp sale."
       source_ids:
         - unsd-isic4-lighting
         - shannon-bottle-lamps
@@ -136,6 +136,42 @@ process_inventory:
               source_ids:
                 - wax-wine-custom-bottle
                 - eu-ilcd-general-lca
+            ranges: []
+        - row_id: rubber_bottle_neck_adapter
+          role: "Rubber bottle-neck lamp-holder adapter"
+          name: "Rubber bottle-neck lamp-holder adapter"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual neck holder is independently issued from stock as an identified rubber adapter. A kit component already represented with the supplied holder is not an additional product exchange."
+          amount:
+            expression: "Attributable and verified net amount in kg divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - westinghouse-bottle-adapter
+            ranges: []
+        - row_id: wet_glass_municipal_water
+          role: "Municipal water for wet bottle-glass work"
+          name: "Municipal water for wet bottle-glass work"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Use only with documented wet glass work and municipal makeup water. Count new added water; internal recirculation is reconciled in the work ledger."
+          amount:
+            expression: "Attributable and verified net amount in m3 divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - doe-glass-wet-work
             ranges: []
         - row_id: lamp_holder
           role: "Purchased replaceable-bulb holder"
@@ -275,6 +311,42 @@ process_inventory:
                 - eu-ilcd-general-lca
             ranges: []
       waste:
+        - row_id: glass_drilling_sludge
+          role: "Separated glass-drilling sludge sent to treatment"
+          name: "Separated glass-drilling sludge sent to treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count only separately dewatered wet-drilling solids with a dedicated waste receipt and weighed wet mass basis. Glass chips or residue already included in the aggregate waste or liquid transfer are not counted again."
+          amount:
+            expression: "Attributable and verified net amount in kg divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - doe-glass-wet-work
+            ranges: []
+        - row_id: glass_wet_work_wastewater
+          role: "Glass-drilling wastewater sent to treatment"
+          name: "Glass-drilling wastewater sent to treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Count only measured process water actually handed over for treatment, including any suspended material carried by that transfer. Separate retained recirculation inventory, independently transferred solids, and any verified direct discharge."
+          amount:
+            expression: "Attributable and verified net amount in m3 divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - doe-glass-wet-work
+            ranges: []
         - row_id: glass_waste
           role: "Segregated glass residue sent to a waste receiver"
           name: "Segregated glass residue sent to a waste receiver"
@@ -390,9 +462,9 @@ dataset_production:
       process_id: "bottle_luminaire_manufacture"
       flow_role: "returns, waste and observed releases"
       record_type: "residual and discharge ledger"
-      raw_fields: "job and residual ID; form and composition; net mass; custody, held or reused status; receiver and fate; substance and compartment if released; date and quantity"
+      raw_fields: "job and residual ID; form and composition; net mass; custody, held or reused status; receiver and fate; substance and compartment if released; date and quantity; actual mount and glass-work mode, meter/reset, water additions and inventory, sludge tare and moisture where applicable, outflow, distinct receiver and known outlet"
       collection_method: "Reconcile bottle, fixture and residual IDs to actual owner receipts and segregated waste receipts. Record recipient, fate and any evidenced direct release using site records. Document evidence for zero or unavailable coverage separately."
-      unit: "kg or measured flow unit"
+      unit: "kg or measured flow unit, m3"
       frequency: "each movement or documented release interval"
       temporal_coverage: "all activity and fate records attributed to the closed cohort"
       site_scope: "site storage, owner handback and licensed or otherwise documented receivers"
@@ -418,6 +490,17 @@ dataset_production:
       output: "distinct material mass totals and gaps"
       source_ids:
         - eu-ilcd-general-lca
+    - id: calc_mount_and_wet_glass
+      applies_to: "rubber_bottle_neck_adapter; wet_glass_municipal_water; glass_drilling_sludge; glass_wet_work_wastewater"
+      rule: "Record the mount separately only if independently issued and reconcile installed, unused, and discarded amounts. For actual wet work reconcile metered additions and opening volume to closing volume, transfer and evidenced losses. Subtract tare from measured sludge transfer, retain its wet mass basis and moisture, and separate liquid or solids only as documented by mutually exclusive receiving records. If a combined liquid carries sludge, record one measured liquid transfer. Confirm any distinct direct release separately at its actual receiving compartment. Pass raw amounts to normalization by N."
+      inputs:
+        - cp_stock_mass
+        - cp_fates
+        - calc_first_accepted
+      output: "raw attributed kg and m3 for matched orders"
+      source_ids:
+        - westinghouse-bottle-adapter
+        - doe-glass-wet-work
     - id: calc_meter_total
       applies_to: "site_electricity"
       rule: "For each metered interval sum exclusive direct readings and the eligible share of common metered energy. Reconcile across all activities within the interval and retain separate unassigned quantities."
@@ -509,13 +592,21 @@ data_sources:
     type: "literature"
     reference: "[Stage Left Lux, Johnnie Walker Whisky bespoke upcycled bottle lamp](https://www.stageleftlux.co.uk/recent-projects/jonnie-walker-bottle-lamp)"
     used_for: "Completed commissioned bottle-based table light at a named workshop. The example includes a supporting frame, so confirm principal-body scope separately for each order."
+  - id: "westinghouse-bottle-adapter"
+    type: "literature"
+    reference: "[Westinghouse 7002500](https://westinghouse.com/products/lighting-accessories-light-fixture-accessories-lamp-accessories-and-hardware-make-a-lamp-kit-7002500-aspx)"
+    used_for: "Shows optional separately identifiable rubber adapters, without proving the actual trade order."
+  - id: "doe-glass-wet-work"
+    type: "official_guidance"
+    reference: "[U.S. DOE, Energy and Environmental Profile of the U.S. Glass Industry, p. 92 of PDF](https://www.energy.gov/sites/prod/files/2013/11/f4/glass2002profile.pdf#page=92)"
+    used_for: "Illustrates wet drilling using water and particulates; no workshop quantities provided."
   - id: "eu-ilcd-general-lca"
     type: "official_guidance"
     reference: "[European Commission JRC, ILCD Handbook, General Guide for LCA, JRC48157, 2010](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157)"
     used_for: "General foreground boundary, partitioning, data collection, inventory quality and allocation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6832c02012aa0b5ac9002db076d825c9c4fb1bab27e78209209b55f8bb933667"
+  source_sha256: "sha256:a1256961fe2728714eb1b70b89f1d4b4bad1df59c71b6f4556e00d73fca3e5b6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6660"
@@ -526,10 +617,10 @@ normative_context:
           line: 59
           column: 1
         end:
-          offset: 9119
+          offset: 9351
           line: 78
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Matched workshop receipt of the labelled, clean, empty, previously non-electrical owner bottle with title, condition and intended scope recorded. |\n| starting_condition_role | Document the owner bottle as an incoming physical material transfer for a billed service. |\n| product_classification_scope | A first-manufacture order for a new corded household table luminaire using the identified owner bottle as the principal body. |\n| recursive_input_rule | Track parts issued and constituent materials by actual identity. Track WIP, replacements and internal returns in the shop ledger with final outward disposition recorded once. |\n| upstream_dataset_requirement | Identify providers of attributable new parts, consumables, release packaging, electricity and treatment. Link the owner's bottle inventory once under the consuming study's disclosed prior-life convention. |\n| disclosure | Identify workshop and order cohort, title and gate evidence, actual included configuration, exclusions, meters and stock reconciliation, and eventual material fate. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_owner_acceptance | order, body and release | Require a separate manufacturing charge, continuous customer title, the identified bottle as principal body, and actual accepted handback after recorded conformance and safety disposition. Keep physical transfer distinct from the billed service. | `unsd-cpc3-notes-2025`; `wax-wine-custom-bottle`; `stage-left-conversion` |\n| boundary_workshop | workshop foreground | Include actual receipt, handling, preparation, conversion, first inspection, pre-acceptance rework, attributable support and handback packaging. Segregate separately sold goods, design-only orders, repair work, other manufacturing and separately modelled freight or field activities. | `unsd-isic4-lighting`; `shannon-bottle-lamps`; `stage-left-conversion`; `eu-ilcd-general-lca` |\n| boundary_residuals | residuals and release pathways | Link unused and rejected customer returns to actual custody and keep them distinct from disposal. Classify documented waste sent to a receiver by material and fate. Create separate atomic flows for actual wastewater to treatment and each evidenced direct release to a receiving compartment where applicable. | `unsd-cpc3-notes-2025`; `eu-ilcd-general-lca` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Matched workshop receipt of the labelled, clean, empty, previously non-electrical owner bottle with title, condition and intended scope recorded. |\n| starting_condition_role | Document the owner bottle as an incoming physical material transfer for a billed service. |\n| product_classification_scope | A first-manufacture order for a new corded household table luminaire using the identified owner bottle as the principal body. |\n| recursive_input_rule | Track parts issued and constituent materials by actual identity. Track WIP, replacements and internal returns in the shop ledger with final outward disposition recorded once. |\n| upstream_dataset_requirement | Identify providers of attributable new parts, consumables, release packaging, electricity and treatment. Link the owner's bottle inventory once under the consuming study's disclosed prior-life convention. |\n| disclosure | Identify workshop and order cohort, title and gate evidence, actual included configuration, exclusions, meters and stock reconciliation, and eventual material fate. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_owner_acceptance | order, body and release | Require a separate manufacturing charge, continuous customer title, the identified bottle as principal body, and actual accepted handback after recorded conformance and safety disposition. Keep physical transfer distinct from the billed service. | `unsd-cpc3-notes-2025`; `wax-wine-custom-bottle`; `stage-left-conversion` |\n| boundary_workshop | workshop foreground | Include actual receipt, handling, preparation, conversion, first inspection, pre-acceptance rework, attributable support and handback packaging. Segregate separately sold goods, design-only orders, repair work, other manufacturing and separately modelled freight or field activities. The order record identifies intact-bottle mounting, dry work or wet glass work actually performed. Classify the selected subroute using shop evidence. Do not assume any cut, coolant or environmental release from a bottle-lamp sale. | `unsd-isic4-lighting`; `shannon-bottle-lamps`; `stage-left-conversion`; `eu-ilcd-general-lca` |\n| boundary_residuals | residuals and release pathways | Link unused and rejected customer returns to actual custody and keep them distinct from disposal. Classify documented waste sent to a receiver by material and fate. Create separate atomic flows for actual wastewater to treatment and each evidenced direct release to a receiving compartment where applicable. | `unsd-cpc3-notes-2025`; `eu-ilcd-general-lca` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -566,16 +657,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19214"
+    - unit_id: "normative_22360"
       family: "allocation"
       span:
         start:
-          offset: 19214
-          line: 268
+          offset: 22360
+          line: 324
           column: 1
         end:
-          offset: 20754
-          line: 276
+          offset: 23900
+          line: 332
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_closed_cohort | directly attributable activities | Attribute actual preparation, assembly, initial inspection, rejection, rework and retesting to the matching job. Isolate open jobs as work in process and bring their recorded carryover into the closed cohort once. Assign resources and residuals of failed eligible jobs to the cohort of the same route and configuration. A cohort without a positive accepted count cannot produce a normalized dataset. | `eu-ilcd-general-lca` |\n| allocate_shared_support | shared electricity and equipment | Prefer separately measured activities. For unavoidable shared loads, use a documented physical driver matched to the interval, such as measured equipment energy or logged active time with metered load. Reconcile attributed shares across eligible jobs, open jobs and other work to the measured interval. Identify unresolved loads and show sensitivity if the driver materially affects the result. | `eu-ilcd-general-lca` |\n| allocate_transfers | returned property and residuals | The owner-bottle receipt and returned fixture form a linked material chain within one paid service. A usable customer return or recorded scrap transfer adds no service unit or automatic recycling credit. If a true marketable co-product exists, document its function and quantity and apply the consuming study's declared multifunctionality method. | `unsd-cpc3-notes-2025`; `eu-ilcd-general-lca` |\n\n"
       headings:
@@ -594,12 +685,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19214
-              line: 268
+              offset: 22360
+              line: 324
               column: 1
             end:
-              offset: 19254
-              line: 268
+              offset: 22400
+              line: 324
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -614,16 +705,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27740"
+    - unit_id: "normative_31943"
       family: "validation"
       span:
         start:
-          offset: 27740
-          line: 304
+          offset: 31943
+          line: 361
           column: 1
         end:
-          offset: 29271
-          line: 313
+          offset: 33474
+          line: 370
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_eligibility | every attributed order | Reconcile intake ID, order, separate service charge and continuous title. Confirm the previously non-electrical glass beverage bottle is the principal body of the first complete corded table fixture. Hold unresolved ownership, principal body or split-charge cases for review. | `unsd-cpc3-notes-2025`; `unsd-isic4-lighting`; `wax-wine-custom-bottle` |\n| validate_acceptance | service denominator and transfer | Independently reproduce positive N from distinct first handbacks with conformance disposition and actual acceptance. Confirm the declared detachable accessories and net fixture measurement. Keep failed, held and repeated events out of N. | `stage-left-conversion`; `eu-ilcd-general-lca` |\n| validate_reconciliation | resources, residuals and normalization | Reproduce electricity, stock, transfer and waste totals and normalization for the matching closed cohort. Verify no overlaps, measured or documented fate, separate missing evidence marks and review of unresolved material discrepancies. | `eu-ilcd-general-lca` |\n| validate_interoperable_release | published inventory | Require verified exchange identity and basis, required providers and receiving compartments, boundary completeness and an owner-transfer link. Hold release when missing or materially unresolved foreground evidence prevents a reproducible dataset. | `unsd-cpc3-notes-2025`; `eu-ilcd-general-lca` |\n\n"
       headings:
@@ -642,12 +733,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27740
-              line: 304
+              offset: 31943
+              line: 361
               column: 1
             end:
-              offset: 27762
-              line: 304
+              offset: 31965
+              line: 361
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -686,112 +777,112 @@ normative_context:
           line: 75
           column: 1
         end:
-          offset: 8703
+          offset: 8935
           line: 75
-          column: 426
+          column: 658
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_residuals"
       identity_kind: "explicit"
       unit_id: "normative_6660"
       source_span:
         start:
-          offset: 8704
+          offset: 8936
           line: 76
           column: 1
         end:
-          offset: 9117
+          offset: 9349
           line: 76
           column: 414
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_closed_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_19214"
+      unit_id: "normative_22360"
       source_span:
         start:
-          offset: 19327
-          line: 272
+          offset: 22473
+          line: 328
           column: 1
         end:
-          offset: 19814
-          line: 272
+          offset: 22960
+          line: 328
           column: 488
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_shared_support"
       identity_kind: "explicit"
-      unit_id: "normative_19214"
+      unit_id: "normative_22360"
       source_span:
         start:
-          offset: 19815
-          line: 273
+          offset: 22961
+          line: 329
           column: 1
         end:
-          offset: 20298
-          line: 273
+          offset: 23444
+          line: 329
           column: 484
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_19214"
+      unit_id: "normative_22360"
       source_span:
         start:
-          offset: 20299
-          line: 274
+          offset: 23445
+          line: 330
           column: 1
         end:
-          offset: 20752
-          line: 274
+          offset: 23898
+          line: 330
           column: 454
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_27740"
+      unit_id: "normative_31943"
       source_span:
         start:
-          offset: 27835
-          line: 308
+          offset: 32038
+          line: 365
           column: 1
         end:
-          offset: 28236
-          line: 308
+          offset: 32439
+          line: 365
           column: 402
     - pointer: "/validation_rules/1"
       rule_id: "validate_acceptance"
       identity_kind: "explicit"
-      unit_id: "normative_27740"
+      unit_id: "normative_31943"
       source_span:
         start:
-          offset: 28237
-          line: 309
+          offset: 32440
+          line: 366
           column: 1
         end:
-          offset: 28584
-          line: 309
+          offset: 32787
+          line: 366
           column: 348
     - pointer: "/validation_rules/2"
       rule_id: "validate_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_27740"
+      unit_id: "normative_31943"
       source_span:
         start:
-          offset: 28585
-          line: 310
+          offset: 32788
+          line: 367
           column: 1
         end:
-          offset: 28915
-          line: 310
+          offset: 33118
+          line: 367
           column: 331
     - pointer: "/validation_rules/3"
       rule_id: "validate_interoperable_release"
       identity_kind: "explicit"
-      unit_id: "normative_27740"
+      unit_id: "normative_31943"
       source_span:
         start:
-          offset: 28916
-          line: 311
+          offset: 33119
+          line: 368
           column: 1
         end:
-          offset: 29269
-          line: 311
+          offset: 33472
+          line: 368
           column: 354
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -820,27 +911,27 @@ normative_context:
           column: 182
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19214"
+      unit_id: "normative_22360"
       source_span:
         start:
-          offset: 19214
-          line: 268
+          offset: 22360
+          line: 324
           column: 1
         end:
-          offset: 19254
-          line: 268
+          offset: 22400
+          line: 324
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27740"
+      unit_id: "normative_31943"
       source_span:
         start:
-          offset: 27740
-          line: 304
+          offset: 31943
+          line: 361
           column: 1
         end:
-          offset: 27762
-          line: 304
+          offset: 31965
+          line: 361
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -849,5 +940,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6832c02012aa0b5ac9002db076d825c9c4fb1bab27e78209209b55f8bb933667"
-  generated_content_sha256: "sha256:e6fda9fe1582329272e4a34cef3dcc9819336b1e1fda596059b3964efcf51877"
+    sha256: "sha256:a1256961fe2728714eb1b70b89f1d4b4bad1df59c71b6f4556e00d73fca3e5b6"
+  generated_content_sha256: "sha256:3a1e4eafdcca32d608753ef56cf9126ea90822fd4efb8cbb705c5d5b141566c2"
