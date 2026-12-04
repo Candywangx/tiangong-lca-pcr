@@ -353,7 +353,7 @@ TASC 独立提供完整电子装置代工，涵盖医用电子设备，并提供
 | --- | --- | --- | --- | --- | --- |
 | calc_count | factory_conversion_service, accepted_external_apparatus | 在核实所有权和付费条款后，对经合格首次放行并实际验收交还的不同完整装置计数。N 须为正，按每件标识将服务事件与实物保管交还匹配一次。 | cp_title_fee; cp_first_handback | 批组中 N 次完成的合格服务和 N 次不同的实物保管交还 | unsd-cpc3-notes; neuraxis-2025 |
 | calc_stock | 实物质量流转 | 按保管批次，以期末库存加已验收交还、原状退还、最终不合格件、废物和已核实损耗的质量，核对期初库存、接收量与有记录的合格新增量之和。适用时核对声明的平衡边界、皮重和纳入成品的承包方物料。记录剩余差值和有场址依据的测量容差，调查差额，避免将其直接计为排放。 | cp_custody_mass; cp_carton; cp_waste | 签署确认的批次质量核对及任何未解决差异 | jrc-ilcd-2010 |
-| calc_cr1220 | issued_cr1220_cell, returned_cr1220_cell, discarded_cr1220_cell | 逐批按件对账单独领用的合格电池：期初库存及扣除包装和皮重后的收料等于期末库存（含在制品内电池）加随已验收成品或最终拒收整机实际出场的电池、单独退还的未用电池、单独弃置量及其他已证实出口。退还量不冲减收料，装入事件不作为出场。用校准称量或实测同批单件质量乘以件数求质量。将各互不重叠且未归一化的出入量一次传给 calc_mass_per_service。保留未解释差额，不据此虚构电解液排放。 | cp_cr1220; cp_first_handback | 每台验收装置各互斥交换的归属质量（kg）及有符号库存差额 | fda-den180057-battery; panasonic-cr1220-cell; jrc-ilcd-2010 |
+| calc_cr1220 | issued_cr1220_cell, returned_cr1220_cell, discarded_cr1220_cell | 逐批按件对账单独领用的合格电池：期初库存及扣除包装和皮重后的收料等于期末库存（含在制品内电池）加随已验收成品或最终拒收整机实际出场的电池、单独退还的未用电池、单独弃置量及其他已证实出口。退还量不冲减收料，装入事件不作为出场。用校准称量或实测同批单件质量乘以件数求质量。将各互不重叠且未归一化的出入量一次传给 calc_mass_per_service。保留未解释差额，不据此虚构电解液排放。 | cp_cr1220; cp_first_handback | 各互斥出入量的未归一化归属质量（kg）及有符号库存差额 | fda-den180057-battery; panasonic-cr1220-cell; jrc-ilcd-2010 |
 | calc_utilities | factory_electricity | 各共享计量池扣除互不重叠的直接负荷，以同一时段有证据的各使用方物理驱动量占比分配电表剩余量。所有使用方的合格驱动量总量须为正。保留未归属余额。将实测与分配所得的可归属 kWh 以 3.6 倍换算为 MJ，再除以 N。 | cp_meter; calc_count | 声明供电界面下每参考流的 MJ | jrc-ilcd-2010 |
 | calc_mass_per_service | 所有实测质量交换 | 按各自的保管交接、材料及处理接口合计每个可归属交换。各批组质量总量以 kg 除以 N。保留每项原始量及对应分母以便复算。 | cp_custody_mass; cp_carton; cp_waste; calc_count; calc_stock | 各质量交换的每参考流 kg | jrc-ilcd-2010 |
 
