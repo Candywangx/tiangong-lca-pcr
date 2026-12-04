@@ -5,15 +5,17 @@ status: candidate
 sync_with: pcr.en-US.md
 ---
 
-# 客户所有的常规速释片剂受托加工服务
+# 客户所有的对乙酰氨基酚片剂直接压片加工服务
 
 ## 1. 范围与适用性
 
-本规则用于对实际付费的商业生产订单进行回顾性环境核算。订单仅涉及一种已确立、合法、非管制、非生物类、非无菌的常规口服固体速释成品片剂。同一客户对主要实物投入及其形成的片剂保有所有权，直至成品首次在工厂放行并获验收。制造方收取可单独识别的加工服务费。订单、持续所有权、首次放行及场址计量记录均须对应同一成品批次，或对应同一场址中同品种的一组已核对批次。
+本规则适用于有记录的实际付费订单。场址使用客户所有的对乙酰氨基酚直接压片用颗粒，通过直接压片制成一种已确立、合法、非无菌、单一活性成分、无包衣的口服速释片剂，可为胶囊形片剂。仅采用散装成品在零售包装或发运前有记录的首次工厂放行并获验收事件。客户在此边界内始终拥有颗粒及成品片剂，制造方收取可单独识别的加工服务费。应将路线、所有权、费用、场址和放行证据对应同一订单及批次，或同一成品规格下经核对的一组批次。
 
-本规则范围排除成品销售、研发以及其他剂型、生物类、无菌或管制产品业务，也排除对已制成品单独进行的灌装、包装、改标、检测或储存。仅有客户规格、实物保管、运输条款或成品发票，无法证明持续所有权、付费制造或符合要求的放行节点。
+本规则范围排除原料药生产、颗粒制备、包衣或改良释放片剂、复方制剂、零售包装、成品销售和仅对已制成片剂提供的服务。单凭品名、运输条款、成品发票或散装库存暂存批准，无法证明制造路线、持续所有权或验收。
 
-已签署的历史附件证明客户拥有主要投入并约定加工服务定价，同时记载了放行文件和运输风险的处理方式。与之对应的客户申报文件证明该供应商实际制造了速释成品片剂，并区分了另一项缓释产品后段服务。制造方随后就一般商业服务模式所作的会计回复，另行说明成品归客户所有以及服务在工厂放行时完成。上述公开文件无法证明历史附件下某一具体订单的成品所有权及已经验收的放行事件。另行披露的 Cadista 附件设有购买及所有权转移条款，说明仅凭加工服务费或客户提供材料无法认定成品所有权。每个数据集均须遵守下述订单级证据要求。
+美国 FDA 对 Perrigo 的检查报告记载了商业生产中有明确名称的对乙酰氨基酚直接压片用颗粒的接收、批准和投料、片剂压制、散装收集及批次追踪。报告还记载了其中一个明确产品的包衣环节。本方法仅用该案例佐证直接压片路线，公开批次无法证实符合条件的付费加工，场址须另行证明无包衣散装成品的验收放行。美国环保署的行业分析分别识别生产粉尘和设备清洗废水两条环境路径。Perrigo 的产品标签可佐证若干可能使用的辅料身份，是否纳入取决于实际来料规格及批次领料记录。
+
+提交给美国证交会的 Patheon 协议附件及相关公开申报记载了其他情形下的付费生产以及工厂放行与后续发运的区别。Cadista 协议说明客户供料和加工收费可以与购买成品同时存在。须对实际对乙酰氨基酚订单验证所有权和放行。任何公开案例均无法同时证明同一合格批次的客户持续所有权、独立服务费、无包衣散装成品验收及环境清单。
 
 ## 2. 产品类别识别
 
@@ -21,30 +23,30 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.manufacturing-services-on-physical-inputs-owned-by-others.pharmaceutical-product-manufacturing-services |
 | classification_refs | CPC 3.0 药品制造服务的较窄子集。联合国统计司第 88 大类说明要求实物投入属于其他单位、产出不归服务提供方所有，并以服务取得报酬。ISIC Rev. 4 第 2100 类将独立药品包装服务排除在制造之外。 |
-| covered_products | 对唯一申报品种的常规口服固体速释成品片剂提供付费制造，客户持续拥有该成品直至有记录的首次工厂放行并获验收。 |
-| excluded_products | 由制造方拥有并出售给客户的货物、对成品单独进行的灌装或包装、独立检测或储存、研发、未验收批次，以及生物类、无菌、管制或其他剂型产品业务。 |
-| representative_product | 对一个已放行的历史批次提供付费制造，限于唯一申报品种的普通非管制、非生物类、非无菌常规口服固体速释成品片剂。 |
-| production_route | 将场址内完整服务作为单一核算单元，依据历史记录进行回顾性核算。 |
-| market_state | 归客户所有的成品片剂，已于工厂首次放行并获验收，尚未发运。 |
+| covered_products | 用客户所有的对乙酰氨基酚直接压片用颗粒付费加工，压制为一种无包衣速释散装片剂规格；客户持续拥有成品直至首次工厂放行并获验收。 |
+| excluded_products | 原料药或颗粒生产、包衣或改良释放片剂、复方制剂、零售包装、制造方自有货物以及仅对已制成品提供的服务。 |
+| representative_product | 在付费订单下首次放行并验收的一批具有记录的已确立无包衣对乙酰氨基酚速释散装片剂。 |
+| production_route | 接收并领用经批准使用的来料颗粒，直接压片，完成批次质量判定并作散装包装，至首次工厂放行并获验收。在同一核算单元内计入场址公用资源、抽尘和水基清洗。 |
+| market_state | 首次在工厂放行并获验收的客户所有无包衣散装成品片剂，尚未进行零售包装或发运。 |
 
 ## 3. 参考流
 
 | 字段 | 值 |
 | --- | --- |
-| What | 使用客户所有的主要实物投入，为唯一申报品种的片剂提供并完成付费加工服务。 |
+| What | 使用客户所有的对乙酰氨基酚颗粒完成直接压片，制成无包衣速释片剂的付费加工服务。 |
 | How much | 对应 1 千克验收合格成品片剂净质量的服务量。 |
-| How well | 同一订单项下可追溯的成品首次工厂放行，由该订单指定的有权验收方予以确认。 |
-| How long or cycle | 单一场址中一个已完成订单的已放行批次，或已核对的同品种批次，自实物接收起至首次工厂放行并获验收。 |
+| How well | 同一订单下，申报散装规格有可追溯的、经授权并获验收的首次工厂放行。 |
+| How long or cycle | 单一场址内一个已完成订单，从具名颗粒接收至同一批次或同一规格的已核对批组首次散装成品放行并获验收。 |
 | reference_flow_link | `accepted_service_out` |
 
 | 字段 | 值 |
 | --- | --- |
 | 参考数量 | 1 |
-| 参考产品流 | 通过验收的常规速释片剂受托加工服务 |
+| 参考产品流 | 通过验收的对乙酰氨基酚无包衣速释片剂加工服务 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
-| 必需限定信息 | 申报的成品片剂品种及适用范围声明; 单一场址及期间; 同一订单与批次的关联; 主要投入及成品的持续所有权; 独立可识别的服务费记录; 经授权的首次工厂放行及正值验收净质量; 可归属的场址公用资源与残余物记录; 适用范围及未解决流身份的披露。 |
+| 必需限定信息 | 颗粒等级、供应商物料编号和批号; 散装片剂成品规格; 直接压片且无包衣; 放行前的散装包装; 单一场址及期间; 同一订单和批次的关联; 颗粒及成品片剂的持续所有权; 独立费用; 经授权的首次散装放行并获验收及正值片剂净质量; 交换覆盖范围和环境去向。 |
 
 ## 4. 计量与单位规则
 
@@ -60,152 +62,431 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| declared_starting_condition | 申报场址在已记录的历史服务之前接收同一订单的主要实物投入，接收后由该场址代客户保管并可追溯。 |
-| starting_condition_role | 有记录的客户所有实物保管投入，单独列示，与付费服务产出区分。 |
-| product_classification_scope | 符合所有权及付费条件，仅限一种已确立的常规非管制、非生物类、非无菌口服固体速释成品片剂。 |
-| recursive_input_rule | 分列接收库存、退回库存与服务参考流。扩展研究时，对另有记录的上游负荷仅关联一次。 |
-| upstream_dataset_requirement | 场址服务数据不包含客户材料的上游历史。开展更宽范围的建模时，应取得单独记录来源的兼容上游数据集，并核查关联以避免重复核算。 |
-| disclosure | 披露接收和放行事件、所有权和服务费证据、实物台账、可归属的场址公用资源覆盖范围、残余物去向及数据缺口。披露限于环境核算所需信息。 |
+| declared_starting_condition | 场址接收并代客户保管单一已识别等级的对乙酰氨基酚直接压片用颗粒，通过供应商物料编号、等级和批号与订单相连。 |
+| starting_condition_role | 有明确名称的对乙酰氨基酚颗粒作为一项实物库存，已随颗粒交付的组分计入该项。 |
+| product_classification_scope | 保留客户所有权并收费的业务中，一种已确立的无包衣对乙酰氨基酚速释散装片剂规格。 |
+| recursive_input_rule | 分列对乙酰氨基酚颗粒接收、未用颗粒退回和服务产出。扩展研究时，颗粒上游负荷只关联一次。 |
+| upstream_dataset_requirement | 仅在扩展研究中关联与来料等级相符的上游数据集。颗粒所含组分及其中已有辅料留在该上游数据集中。 |
+| disclosure | 申报颗粒等级及批次关联、实际路线与散装包装、所有权、费用和放行证据、计量覆盖范围、库存及残余物去向和证据缺口。 |
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| `boundary_qualifying_order` | `factory_service` | 订单须同时证实客户对主要投入及形成的产出拥有持续所有权、已实际完成制造并单独收取可识别的费用，以及成品属于申报的片剂品种。所有权有争议或未经验证、报酬性质不明、缺少场址来源证据，或仅对已制成品提供服务的订单不得纳入。 | `unsd-cpc3-pharmaceutical-service`, `unsd-cpc3-division-88`, `unsd-isic4-pharmaceutical-manufacture`, `sec-patheon-manufacture-exhibit-2005`, `sec-cornerstone-quarterly-2009`, `sec-patheon-service-accounting-2011`, `sec-cadista-title-exhibit-2011` |
-| `boundary_first_release` | `factory_service` | 场址边界始于有记录的客户所有实物保管接收，止于同一订单项下成品批次经授权在场址首次放行并获验收。开票、承运人装载或交付较晚时，仍须保留独立的放行事件标识和日期。无法配对的订单或批次暂不纳入。 | `sec-patheon-manufacture-exhibit-2005`, `sec-patheon-service-accounting-2011` |
-| `boundary_site_ledger` | `factory_service` | 纳入与批组直接关联的历史场址资源记录、实物保管和废物记录。上游材料生产与后续储存、运输及下游活动在场址核算边界之外。可归属的残余物处理单独关联至已核实的去向，并仅纳入一次。 | `ghg-protocol-product-standard` |
+| `boundary_qualifying_order` | `factory_service` | 仅在客户持续拥有已识别的对乙酰氨基酚颗粒及成品片剂、同一订单载明已完成制造的独立费用，且场址批记录证实申报的无包衣速释直接压片路线时，才可纳入该批次。路线或所有权与条件冲突则不适用。证据未经核实时适用性不完整。 | `unsd-cpc3-pharmaceutical-service`, `unsd-cpc3-division-88`, `unsd-isic4-pharmaceutical-manufacture`, `sec-patheon-manufacture-exhibit-2005`, `sec-patheon-service-accounting-2011`, `sec-cadista-title-exhibit-2011`, `fda-perrigo-acetaminophen-inspection-2006` |
+| `boundary_first_release` | `factory_service` | 场址边界始于有记录的颗粒接收，止于同一订单下散装成品片剂首次经授权在工厂放行并获验收。保留独立的放行事件及日期。散装暂存、缺少订单验收记录的质量判定、零售包装、开票、发运或交付均不能代替该节点。 | `sec-patheon-manufacture-exhibit-2005`, `sec-patheon-service-accounting-2011`, `fda-finished-drug-bulk-containers` |
+| `boundary_site_ledger` | `factory_service` | 纳入可归属于批组的库存处理、压片与抽尘、边界内质控抽样、清洗及散装包装。排除上游材料制造、零售包装、后续储存、运输和使用。对在边界内产生的残余物，单独追踪至有记录的去向，每项只关联一次处理。 | `fda-perrigo-acetaminophen-inspection-2006`, `epa-pharmaceutical-effluent-development-1998`, `fda-finished-drug-bulk-containers`, `ghg-protocol-product-standard` |
 
 ## 6. 过程清单结构
 
 ### 过程图
 
-| process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
+| process_id | 过程名称 | 纳入状态 | 纳入条件 | 建模角色 | 定量参考 |
 | --- | --- | --- | --- | --- | --- |
-| `factory_service` | 历史工厂加工服务 | required | 已完成且符合范围的订单，具备直至首次工厂放行并获验收的同一场址配套证据。 | 单一场址核算单元 | `accepted_service_out` |
+| `factory_service` | 直接压片及散装放行 | required | 有同一场址批次与放行证据的合格付费订单。 | 单一前景核算单元 | `accepted_service_out` |
 
-对研究有显著影响的其他公用资源和废物流，应按各自确切身份单独记录。未解决的实物流身份和数量应列为清单缺口，另行保留可取得的汇总质量和环境记录。即使较宽边界的清单尚不完整，有证据支持的验收净质量仍可用于计量参考流。实际场址排放仅在身份、排放介质、数量及批组归属均有独立记录时列入。确认确实未发生某项交换前，应核查计量及去向记录的覆盖范围。
+### 过程：直接压片及散装放行（`factory_service`）
 
-### 过程：历史工厂加工服务（`factory_service`）
+在一个过程中采集物料接收、库存流转、压片班次及抽尘、边界内的质量抽样、设备与地面清洗及散装包装。将活动记录对应同一批次或有证据的计量期间。各条件清单行仅用于其所述交换。场址采用其他已识别材料或存在其他显著交换时，用最适用的采集协议按实际流身份另列清单行。核查确认未发生的交换与证据缺失分开披露。场内返工和现场纯化用水不增加跨界交换。
 
 #### 输入
 
 ##### 产品流
 
-###### 接收并代为保管的主要投入（`principal_solid_in`）
+###### 接收的对乙酰氨基酚颗粒（`principal_solid_in`）
 
-此单一库存项进入申报场址边界时，以客户所有的接收实物入账。
+凭单一有记录的等级、供应商物料编号、接收批号及证明文件识别实物库存。按客户所有权核对接收、领用及后续去向。
 
-- 选定流：申报片剂品种的客户自有主要固体投入
+- 选定流：对乙酰氨基酚直接压片用颗粒
 - 流属性/单位：质量 / kg
-- 数量规则：使用批组可归属的单一主要库存项的有记录接收净质量。
+- 数量规则：按批记录扣除容器皮重后的可归属接收净质量。按交付状态计量颗粒，另行对账期初及期末库存。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`ghg-protocol-product-standard`
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_custody`
+- 来源：`fda-perrigo-acetaminophen-inspection-2006`, `ghg-protocol-product-standard`
 
-###### 计量电网供电（`grid_electricity_in`）
+###### 单独领用的聚维酮（`povidone_in`）
 
-记录为申报计量边界供电的电网电力。
+仅在来料及批次领用记录证实该物料独立供应给合格批次时计入。标签记载或来料颗粒中含该组分均不能证实单独交换。
+
+- 选定流：聚维酮
+- 流属性/单位：质量 / kg
+- 数量规则：记录可归属批次的实测领用质量，扣除有记录的未使用退库量，并保留另有证据的损失。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_issue`
+- 来源：`nlm-perrigo-acetaminophen-tablet-label`, `ghg-protocol-product-standard`
+
+###### 单独领用的预胶化玉米淀粉（`pregelatinized_maize_starch_in`）
+
+仅在来料及批次领用记录证实该物料独立供应给合格批次时计入。标签记载或来料颗粒中含该组分均不能证实单独交换。
+
+- 选定流：预胶化玉米淀粉
+- 流属性/单位：质量 / kg
+- 数量规则：记录可归属批次的实测领用质量，扣除有记录的未使用退库量，并保留另有证据的损失。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_issue`
+- 来源：`nlm-perrigo-acetaminophen-tablet-label`, `nlm-acetaminophen-maize-starch-label`, `ghg-protocol-product-standard`
+
+###### 单独领用的硬脂酸（`stearic_acid_in`）
+
+仅在来料及批次领用记录证实该物料独立供应给合格批次时计入。标签记载或来料颗粒中含该组分均不能证实单独交换。
+
+- 选定流：硬脂酸
+- 流属性/单位：质量 / kg
+- 数量规则：记录可归属批次的实测领用质量，扣除有记录的未使用退库量，并保留另有证据的损失。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_issue`
+- 来源：`nlm-perrigo-acetaminophen-tablet-label`, `ghg-protocol-product-standard`
+
+###### 单独领用的交联羧甲纤维素钠（`croscarmellose_sodium_in`）
+
+仅在来料及批次领用记录证实该物料独立供应给合格批次时计入。标签记载或来料颗粒中含该组分均不能证实单独交换。
+
+- 选定流：交联羧甲纤维素钠
+- 流属性/单位：质量 / kg
+- 数量规则：记录可归属批次的实测领用质量，扣除有记录的未使用退库量，并保留另有证据的损失。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_issue`
+- 来源：`nlm-perrigo-acetaminophen-tablet-label`, `ghg-protocol-product-standard`
+
+###### 单独领用的羧甲淀粉钠（`sodium_starch_glycolate_in`）
+
+仅在来料及批次领用记录证实该物料独立供应给合格批次时计入。标签记载或来料颗粒中含该组分均不能证实单独交换。
+
+- 选定流：羧甲淀粉钠
+- 流属性/单位：质量 / kg
+- 数量规则：记录可归属批次的实测领用质量，扣除有记录的未使用退库量，并保留另有证据的损失。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_issue`
+- 来源：`nlm-perrigo-acetaminophen-tablet-label`, `ghg-protocol-product-standard`
+
+###### 计量的电网电力（`grid_electricity_in`）
+
+在实际仪表覆盖边界内，归属接收、压片、抽尘、边界内清洗及散装包装的读数。
 
 - 选定流：电网电力
 - 流属性/单位：能量 / kWh
-- 数量规则：存在电网供电时，采用场址对应期间经计量且可归属的电量。
+- 数量规则：采用直接计量的可归属千瓦时，或同一仪表同期总量经核实的份额。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_site_utility`
 - 来源：`ghg-protocol-product-standard`
 
-###### 计量市政供水（`mains_water_in`）
+###### 计量的市政供水（`mains_water_in`）
 
-记录申报场址边界内独立计量的市政供水。
+记录可归属于设备及地面清洗，以及为此在边界内制备纯化漂洗水的场址市政供水。
 
 - 选定流：市政供水
 - 流属性/单位：体积 / m3
-- 数量规则：存在市政供水时，采用场址对应期间经计量且可归属的供水体积。
+- 数量规则：采用申报供水及仪表覆盖范围内的可归属读数。场址内制备的纯化水保留为内部流转。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`ghg-protocol-product-standard`
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_site_utility`
+- 来源：`epa-pharmaceutical-effluent-development-1998`, `ghg-protocol-product-standard`
+
+###### 外购纯化漂洗水（`purchased_purified_water_in`）
+
+仅记录跨申报场址边界购入或接收并用于有记录漂洗的纯化水。现场纯化不产生第二项外部用水投入。
+
+- 选定流：纯化水
+- 流属性/单位：体积 / m3
+- 数量规则：按外部交货记录及可归属的计量使用量，将漂洗纯化水记为产品流。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_site_utility`
+- 来源：`epa-pharmaceutical-effluent-development-1998`, `fda-equipment-cleaning-records`, `ghg-protocol-product-standard`
+
+###### 清洗设备领用的水基清洁剂（`proklenz_one_in`）
+
+仅在清洗日志和安全数据表确认该商品库存时使用本卡。按接收状态计量浓缩液，稀释用水按其供水来源另行记录。
+
+- 选定流：ProKlenz ONE 碱性清洁剂浓缩液
+- 流属性/单位：质量 / kg
+- 数量规则：采用可归属清洗事件的实测或对账浓缩液消耗质量。勿用稀释后的溶液质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_issue`
+- 来源：`epa-proklenz-one-label-2011`, `fda-equipment-cleaning-records`, `ghg-protocol-product-standard`
+
+###### 纤维纸板散装桶（`fibre_drum_in`）
+
+仅在接收记录或放行前散装包装记录确认该组件及材质时核算此类桶。
+
+- 选定流：纤维纸板桶
+- 流属性/单位：质量 / kg
+- 数量规则：由供应商皮重资料及批记录取得可归属的干燥组件质量。确有重复使用时，按研究披露的规则及经验证的复用记录分摊实测使用量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging`
+- 来源：`fda-finished-drug-bulk-containers`, `fda-perrigo-acetaminophen-inspection-2006`, `ghg-protocol-product-standard`
+
+###### 独立散装桶内衬（`ldpe_liner_in`）
+
+仅当供应商或散装包装记录证实内衬聚合物材质及边界内可归属的领用或接收件数时计入。
+
+- 选定流：低密度聚乙烯桶内衬
+- 流属性/单位：质量 / kg
+- 数量规则：采用称量内衬质量，或经核实的件数乘实测单件质量。桶的清单行使用不含内衬的皮重。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging`
+- 来源：`fda-container-closure-systems-1999`, `fda-perrigo-acetaminophen-inspection-2006`, `ghg-protocol-product-standard`
+
+###### 领用的散装批次标签（`paper_label_in`）
+
+仅在按批散装包装规格及领用台账证明有可归属纸质标签时计入。
+
+- 选定流：纸质批次标识标签
+- 流属性/单位：质量 / kg
+- 数量规则：采用扣除退库量的领用质量，或经核实件数乘实测单件质量。标签质量与桶及内衬分列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging`
+- 来源：`fda-finished-drug-bulk-containers`, `ghg-protocol-product-standard`
 
 #### 输出
 
 ##### 产品流
 
-###### 已完成的付费加工服务（`accepted_service_out`）
+###### 完成的付费加工（`accepted_service_out`）
 
-以同一订单首次工厂放行并获验收的实物净质量计量已完成服务。
+以同一订单下申报散装规格的首次工厂放行并获验收确定服务参考流。
 
-- 选定流：通过验收的常规速释片剂受托加工服务
+- 选定流：通过验收的对乙酰氨基酚无包衣速释片剂加工服务
 - 流属性/单位：质量 / kg
-- 数量规则：1 千克
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`ghg-protocol-product-standard`
+
+###### 已验收散装片剂的实物核算（`accepted_tablet_transfer_out`）
+
+对已计入服务参考流的批次记录其验收片剂实物质量。本项用于库存对账，不产生第二份服务收益。
+
+- 选定流：无包衣对乙酰氨基酚速释片剂
+- 流属性/单位：质量 / kg
+- 数量规则：采用已关联的首次放行称重记录，扣除经核实的全部包装皮重。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`ghg-protocol-product-standard`
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_order_release`
+- 来源：`fda-perrigo-acetaminophen-inspection-2006`, `ghg-protocol-product-standard`
 
-###### 已验收的客户所有片剂（`accepted_tablet_transfer_out`）
+###### 实际退回的未用对乙酰氨基酚颗粒（`principal_solid_return_out`）
 
-在放行节点记录同一批次的实物台账，该批次已纳入服务参考流。
+要求退回料与接收颗粒为同一实物身份，且有记录表明退回跨越场址边界。场址内部退库留在流转台账。
 
-- 选定流：已验收的常规速释成品片剂
+- 选定流：对乙酰氨基酚直接压片用颗粒
 - 流属性/单位：质量 / kg
-- 数量规则：以同批成品片剂经核对的验收净质量进行实物核算，不重复计入服务量。
+- 数量规则：采用独立退回去向记录中的实际净质量，并保留接收确认。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`ghg-protocol-product-standard`
-
-###### 退回的未使用主要库存（`principal_solid_return_out`）
-
-未使用库存退回应与成品产出及其加工服务费分开记录。
-
-- 选定流：退回客户的未使用自有主要固体投入
-- 流属性/单位：质量 / kg
-- 数量规则：同一库存如未使用即退回客户，应按实测数量单列，并保留保管处置证据。
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`ghg-protocol-product-standard`
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_custody`
+- 来源：`fda-perrigo-acetaminophen-inspection-2006`, `ghg-protocol-product-standard`
 
 ##### 废物流
 
-###### 废弃的完整片剂（`intact_tablet_waste_out`）
+###### 废弃完整片剂（`intact_tablet_waste_out`）
 
-区分实际废弃的完整拒收片剂与仍在保管中的实物。
+将已证实废弃的完整片剂及以完整片剂形态废弃的质控样品，与留样、待判定库存及内部回用物料分开。
 
-- 选定流：废弃的完整常规速释片剂
+- 选定流：废弃的无包衣对乙酰氨基酚片剂
 - 流属性/单位：质量 / kg
-- 数量规则：采用已分开记录且具有废弃及去向证据的完整片剂净质量。待定或留存的片剂继续列于保管台账中。
+- 数量规则：采用分流废物的净质量，并关联批号或样品编号及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`ghg-protocol-product-standard`
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_residual`
+- 来源：`fda-perrigo-acetaminophen-inspection-2006`, `epa-pharmaceutical-effluent-development-1998`, `ghg-protocol-product-standard`
 
-###### 送往处理的废水（`wastewater_to_treatment_out`）
+###### 废弃片剂碎片（`broken_tablet_waste_out`）
 
-具有证据的废水移交应与购入供水及处理清单分开记录。
+分流的片剂碎片有废弃记录时入账。留存或场内返工碎片在发生对外处置前保留在保管台账。
 
-- 选定流：移交处理的废水
+- 选定流：废弃的对乙酰氨基酚片剂碎片
+- 流属性/单位：质量 / kg
+- 数量规则：采用有记录的称重值和处置接收凭证。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_residual`
+- 来源：`epa-pharmaceutical-effluent-development-1998`, `ghg-protocol-product-standard`
+
+###### 废弃未压片颗粒（`discarded_granulate_out`）
+
+将拒收库存或洒落颗粒与完整片剂、抽尘粉尘及退回客户的未用料分开。
+
+- 选定流：废弃的对乙酰氨基酚直接压片用颗粒
+- 流属性/单位：质量 / kg
+- 数量规则：采用实测废弃质量，关联来源批号及有记录的接收去向。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_residual`
+- 来源：`fda-perrigo-acetaminophen-inspection-2006`, `epa-pharmaceutical-effluent-development-1998`, `ghg-protocol-product-standard`
+
+###### 移出场址的收集粉尘（`captured_tableting_dust_out`）
+
+压片或搬运时收集的粉尘仅在废弃跨越边界时计量。留存或返回同批的收集粉尘仍属内部流转。
+
+- 选定流：收集的对乙酰氨基酚压片粉尘
+- 流属性/单位：质量 / kg
+- 数量规则：采用抽尘收集废物的称量净质量、可归属批次或时段及已核实去向。与空气排放分列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_residual`
+- 来源：`epa-pharmaceutical-effluent-development-1998`, `epa-pharmaceutical-sector-notebook-1997`, `ghg-protocol-product-standard`
+
+###### 移交处理的设备清洗废水（`wastewater_to_treatment_out`）
+
+当场址设备及地面清洗废水移交处理时记录该流。有对乙酰氨基酚实测结果时，另作为废水属性保留，不计作工厂直接排向水体的排放。
+
+- 选定流：对乙酰氨基酚片剂设备清洗废水
 - 流属性/单位：体积 / m3
-- 数量规则：采用场址排放仪表或该单一废物流的移交记录所证实的可归属体积，并核实去向。
+- 数量规则：采用计量或经核实的移交体积及接收凭证，识别路径和可证实的预处理。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`ghg-protocol-product-standard`
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_residual`
+- 来源：`epa-pharmaceutical-effluent-development-1998`, `ghg-protocol-product-standard`
+
+###### 废弃纤维纸板桶（`fibre_drum_waste_out`）
+
+用于确认为废物离开场址的用过纸板桶。退回再用容器与废物分列。
+
+- 选定流：废纤维纸板桶
+- 流属性/单位：质量 / kg
+- 数量规则：用包装记录、污染类别及实际处置或回收去向对账其干燥净质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_residual`
+- 来源：`fda-finished-drug-bulk-containers`, `ghg-protocol-product-standard`
+
+###### 废弃散装包装内衬（`ldpe_liner_waste_out`）
+
+仅用于经核实送往处理或回收的内衬流。以内衬污染和去向证据反映其所带药物残留。
+
+- 选定流：废低密度聚乙烯桶内衬
+- 流属性/单位：质量 / kg
+- 数量规则：采用有记录的内衬废物净质量，残留物可计量时另行识别其质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_residual`
+- 来源：`fda-container-closure-systems-1999`, `ghg-protocol-product-standard`
+
+###### 废弃未用标签（`paper_label_waste_out`）
+
+仅在单独废弃标签时记录。已随桶记录的粘附标签仍保留在桶的去向记录中。
+
+- 选定流：废纸质批次标识标签
+- 流属性/单位：质量 / kg
+- 数量规则：采用分开收集的纸质标签废物净质量，并关联接收记录。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_residual`
+- 来源：`fda-finished-drug-bulk-containers`, `ghg-protocol-product-standard`
+
+##### 基本流
+
+###### 工厂排气实测的对乙酰氨基酚（`acetaminophen_air_out`）
+
+仅对有记录的排向室外的排气或逸散排放采用空气介质。室内测量和抽尘废物不能证实环境释放。
+
+- 选定流：对乙酰氨基酚
+- 流属性/单位：质量 / kg
+- 数量规则：采用可归属的实测释放质量，或根据相符时段内可比的分析物浓度及排向室外的空气体积计算。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：依据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_environment`
+- 来源：`epa-pharmaceutical-sector-notebook-1997`, `ghg-protocol-product-standard`
+
+###### 直接淡水排口实测的对乙酰氨基酚（`acetaminophen_water_out`）
+
+仅对申报工厂清单内已知淡水排口的实测释放使用本淡水基本流卡。移交下水道或归于独立关联处理过程的排口均不纳入。
+
+- 选定流：对乙酰氨基酚
+- 流属性/单位：质量 / kg
+- 数量规则：采用可归属的实测分析物质量，或将配对的排水浓度及排放体积换算为千克。记录采样及检出限。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：依据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_environment`
+- 来源：`epa-pharmaceutical-effluent-development-1998`, `ghg-protocol-product-standard`
 
 ## 7. 分配与共产品处理
 
@@ -221,46 +502,50 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_order_release` | `factory_service` | 适用性及参考流分母 | 订单、保管、费用、放行和称重记录摘录 | 订单及批次标识、场址、合格品种声明、投入和成品所有权证据、独立费用编号、接收日、放行权限和事件、净质量及皮重记录 | 核对同一订单和成品批次的受控记录摘录，保留可追溯的净重及首次放行并获验收的记录。 | kg | 每次放行 | 从接收到首次工厂放行并获验收 | 单一申报场址 | 汇总对应批组符合条件且未重复的已放行净质量。 | 已签署的所有权文件、核对后的费用记录、经授权的放行和称重记录 |
-| `cp_custody` | `factory_service` | 实物质量核算 | 保管台账及称重记录 | 订单及批次关联、期初与期末库存、有记录的到货及流转汇总量、验收质量、退回及废弃量、未解释差额 | 对照可追溯的库存和去向记录与验收产出台账，保留各项不同去向及可比的称重范围。 | kg | 每次库存流转和期末核对 | 从接收到首次工厂放行并获验收 | 同一场址和保管边界 | 核对批组各项实物流转，单独保留未解释差额。 | 库存记录、皮重核验、放行编号和去向确认 |
-| `cp_site_utility` | `factory_service` | 计量的场址公用资源投入 | 按资源分别保存的电表与水表记录 | 仪表标识、资源类别、单位、期间、读数、场址覆盖范围、归属数量及适用时记录的份额 | 根据对应批组与仪表覆盖范围核对读数，保留原始单位及同一期间共享仪表的对账记录。 | 电力 kWh；市政供水 m3 | 每个对应的读数期间 | 对应批组的场址活动截至首次放行 | 同一场址及已申报的计量边界 | 按资源分别加总，用可归属数量除以验收净质量。 | 仪表读数、校准或核验依据及共享总量对账 |
-| `cp_residual` | `factory_service` | 残余物移交及处理关联 | 废物称重记录、排放记录与接收凭证 | 批次或可归属期间、单一废物流、计量数量与单位、处置、去向、关联数量及日期 | 将各项移交与有记录的称重或排放记录配对，并核实接收场址及处置证据。 | 废弃完整片剂 kg；废水 m3 | 每次纳入核算的移交 | 批组产生的废物直至有记录的处置 | 申报工厂及接收去向 | 按每个实物流分别加总，处理证据仅关联一次。 | 实测移交记录与接收或处理确认单 |
+| `cp_order_release` | `factory_service` | 适用性及参考流分母 | 订单、批次、放行与称重记录 | 订单和批次关联、场址、来料等级和批号、无包衣直接压片路线、散装容器规格、所有权、费用、接收日、放行权限、验收事件、皮重及净质量 | 从批次谱系及领料记录核对压片、质量判定、散装包装及首次放行验收。保留已签署的所有权、费用和验收记录摘录。汇总未重复的正值验收净质量。排除待定或已拒收的数量。 | kg | 每批及每次放行事件 | 接收至首次散装放行且获验收 | 申报场址 | 未重复的验收片剂净质量 / 1 kg 参考流 | 可追溯的批次、包装、称重及已授权签署的验收记录 |
+| `cp_custody` | `factory_service` | 颗粒接收与退回及片剂质量平衡 | 批次库存及称重记录 | 订单、物料等级、供应商及内部批号、期初期末库存、接收、领用、返工、样品、验收产出、未用料退回客户、皮重、损失或废弃去向及不确定性 | 对账各条独立流转与去向记录编号。追踪每项库存从投料、压片至留存或外部去向的状态，包括质控样品。按批对账原料净库存，再对账压片边界的可归属干固体。留存不计入该批组的可追溯流转或期末余额。 | kg | 每次流转、处置及期末对账 | 接收至首次散装放行并获验收，后续去向证据须关联 | 申报场址的库存及保管边界 | 可归属的库存接收或退回净量 / 1 kg 参考流 | 供应商等级与批号记录或证明、库存记录、签收的退回单据及称重核验 |
+| `cp_issue` | `factory_service` | 单独供应的辅料及清洁剂浓缩液 | 领料、退库及清洗日志 | 物料、等级、供应商批号、净质量、领退料编号、批次或清洗事件、清洁库存品身份、可归属部门及日期 | 采用领料台账，独立核对库存标签或规格。核实独立加入批次或实际清洗事件，区分原浓缩液和稀释液。按确切身份加总扣除有记录退库后的净领用量。避免重复列计颗粒已有组分和清洗稀释用水。 | kg | 每次领料、退库或清洗 | 批组制造及放行前可归属清洗 | 申报场址 | 按物料分列的可归属领用净量 / 1 kg 参考流 | 经核实的领料称重记录及物料规格，包括清洗品安全数据表 |
+| `cp_site_utility` | `factory_service` | 场址供水及电力 | 仪表、供水交付及核验记录 | 供给来源、资源和仪表编号、设备时段覆盖、单位、读数和外部漂洗水领用体积、批组归属与共享分母 | 将有记录的仪表时段或已对账的水交付与使用记录关联批组。共享读数应识别可比较的实测实物分配依据及仪表总量。分别加总并核对各项可归属资源及供应来源。外部供水仅计一次。 | 电力 kWh，水 m3 | 每个对应期间或每次交付和使用 | 配对的放行前活动 | 申报场址及仪表边界 | 按公用资源分列的可归属数量 / 1 kg 参考流 | 已校准读数、交付记录及共享仪表对账 |
+| `cp_packaging` | `factory_service` | 散装包装组件 | 库存及包装记录、组件皮重和复用台账 | 组件材质及编号、接收与领用件数、各组件干皮重、期初期末库存、退库、废弃、复用次数及放行批号 | 核对各组件领用或接收、包装及去向记录。使用件数时应实测该组件单件皮重。对每类组件扣除内部未用退库后汇总。对账复用、随货包装及废物，各组件不重复计量。 | kg | 每次领用、接收、放行和处置 | 首次放行前的接收和使用，关联后续去向 | 申报场址 | 按组件分列的可归属质量 / 1 kg 参考流 | 供应商组件规格及经校准的皮重和包装记录 |
+| `cp_residual` | `factory_service` | 废弃固体及清洗废水移交 | 按批废物称重、移交日志及处理接收凭证 | 废物流身份、批次或期间、净数量和单位、废物分类和污染状况、接收场址、移交编号及处理证据 | 按经核实的实物状态和路径分流。将废物称重或废水移交体积与接收确认配对，留存或回用料计入保管台账。分别汇总各流，仅关联一次接收和处理。未明处理及未称量损失列为缺口。 | 固体 kg，清洗废水 m3 | 每次移交及处理确认 | 边界内产生至有记录的接收去向 | 申报场址及核实的接收去向 | 按废物流分列的可归属数量 / 1 kg 参考流 | 皮重、读表或称重单、移交和处理证据 |
+| `cp_environment` | `factory_service` | 对乙酰氨基酚直接排放 | 排气或排口监测报告 | 排口、分析物、环境介质、采样方法及时段覆盖、检测和定量限、质量或配对的实测浓度及气量或排水体积、批组份额和处理边界 | 确认路径流向所申报环境介质，样品及体积采用同一时段和计量口径。保留低于限值的数据标记。按介质及排口分别加总。收集粉尘和下水道移交分别留在废物台账。 | 按介质记录对乙酰氨基酚 kg | 每段经核实的监测期间 | 可归属的相符排放期间 | 仅限申报工厂的排放点 | 按环境介质分列的可归属对乙酰氨基酚排放量 / 1 kg 参考流 | 监测报告、方法限值、体积记录及已核实的排口归属 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_cohort` | 所有清单行 | 用各交换行可归属的非负数量除以相同批组的正值片剂验收净质量，分子保留交换行原计量单位，分母单位为千克。参考服务的分子采用相同的验收净质量。 | `cp_order_release`, `cp_custody`, `cp_site_utility`, `cp_residual` | 每 1 kg 参考流的交换量 | `ghg-protocol-product-standard` |
-| `reconcile_custody` | `factory_service` | 在可比的净质量边界内，根据验收产出、剩余库存以及各项有记录的退回、废弃和其他实测去向，对账期初和累计接收实物质量。分开库存流转与最终去向的记录号，报告每项剩余差额及测量不确定性。 | `cp_order_release`, `cp_custody`, `cp_residual` | 可追溯的质量对账和未解释差额 | `ghg-protocol-product-standard` |
-| `reconcile_shared_meter` | `grid_electricity_in`, `mains_water_in` | 无法直接归属且配对测量可证实实物份额时，将计量总量乘以该份额。对照同一仪表总量核对所有已分配份额和未分配余量。 | `cp_site_utility` | 各项公用资源的可归属数量与已记录余量 | `ghg-protocol-product-standard` |
+| `normalize_cohort` | 所有清单行 | 各交换流以原有单位记录的可归属非负数量除以同一批组正值片剂验收净质量，分母单位为千克。服务分子采用同一验收净质量。 | `cp_order_release`, `cp_custody`, `cp_issue`, `cp_site_utility`, `cp_packaging`, `cp_residual`, `cp_environment` | 每 1 kg 参考流的交换量 | `ghg-protocol-product-standard` |
+| `reconcile_custody` | `factory_service` | 按颗粒批次对账期初库存加接收量与期末库存、投入生产的净领用量、未用料退回所有方及其他有记录去向。将生产投入的干质量（含单独领用辅料）与验收片剂、留存库存和样品、称重拒收物、收集粉尘以及同一边界内其他实测固体或已量化排放对账。返工和内部库存流转不计入外部交换。保留原始称重值，需要统一至干基时采用实测或经核实的含水校正。记录未知含水量、未解释差额及有记录的测量不确定性。清洗废水体积不能作为固体质量去向。有证据时采用溶解或悬浮的产品总质量。仅测定对乙酰氨基酚的结果可用于其组分平衡，不能代替产品总固体。每项计量损失仅记录一个去向。 | `cp_order_release`, `cp_custody`, `cp_issue`, `cp_residual`, `cp_environment` | 逐批库存及生产固体质量对账 | `fda-perrigo-acetaminophen-inspection-2006`, `epa-pharmaceutical-effluent-development-1998`, `ghg-protocol-product-standard` |
+| `reconcile_shared_meter` | `grid_electricity_in`, `mains_water_in` | 仅在无法直接归属时，将相符计量总量乘以有证据的实物份额。核对各已分配份额与未分配余量等于同一总量。纯化水从外部购买时核对交付、库存和使用量，不将场内制水作为第二供给。 | `cp_site_utility` | 分资源的可归属数量和余量 | `ghg-protocol-product-standard` |
+| `calculate_analyte_release` | `factory_service` | 若无可归属的直接实测质量而有配对数据支持计算，按分析物和介质，分别将同一期间以 kg/m3 计的浓度与以 m3 计的室外排气或排水体积相乘并加总。仅采用经核实的归属。清楚区分检出、低于限值和未测时段。 | `cp_environment` | 各环境介质中有记录的释放量 kg | `epa-pharmaceutical-effluent-development-1998`, `ghg-protocol-product-standard` |
 
 ### 数据质量要求
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `quality_order_match` | `factory_service` | 要求具备一个关联订单及合格品种声明，并证实客户持续拥有所有权、可单独识别的加工费、首次工厂放行且获验收以及正值净质量。 | `cp_order_release` |
-| `quality_utility_match` | `factory_service` | 记录仪表覆盖范围、归属依据及未覆盖的资源或期间。关键证据缺失时保留未核实状态。 | `cp_site_utility` |
-| `quality_disposition_match` | `factory_service` | 对账各项单列的实物去向，并保留实测不确定性、接收凭证及缺口。仅有废物移交记录不足以证实特定处理结果。 | `cp_custody`, `cp_residual` |
+| `quality_order_match` | `factory_service` | 要求同一订单的路线、已核实来料等级和实物库存、持续所有权、独立费用、首次散装放行验收及正值净质量记录。 | `cp_order_release`, `cp_custody` |
+| `quality_utility_match` | `factory_service` | 记录计量及时段覆盖、物料与包装身份、单独领用、实物归属和缺失的物料或期间。未知数量保留为缺口。 | `cp_site_utility`, `cp_issue`, `cp_packaging` |
+| `quality_disposition_match` | `factory_service` | 要求区分各项移交、废物接收方、已确认处理或未核实去向、测量不确定性及直接排口监测证据。每项废水移交或残余物去向只关联一次。 | `cp_custody`, `cp_residual`, `cp_environment` |
 
 ## 9. 校验规则
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| `validation_exact_order` | `factory_service` | 申报品种或实际付费制造超出范围时，判定不适用。持续所有权、独立制造服务费、经授权的首次放行并获验收，或场址与批次的对应关系缺失或矛盾时，保留为不完整。仅有发运日期和发票日期不能代替放行。 | `unsd-cpc3-pharmaceutical-service`, `unsd-cpc3-division-88`, `sec-patheon-manufacture-exhibit-2005`, `sec-patheon-service-accounting-2011` |
-| `validation_positive_mass` | `accepted_service_out` | 关联的服务行如未以批组首次放行的正值验收净质量为基准计量 1 千克服务，则归一化验证失败。检查皮重、拒收、退回及待定项，并拒绝批次或服务的重复计量。 | `ghg-protocol-product-standard` |
-| `validation_reconciled_inventory` | `factory_service` | 要求保留原始单位，在适用时匹配同一场址和报告期间，使用非负交换量，在有记录的测量不确定性内完成实物台账对账，并确保公用资源归属可追溯。流身份未解决、处理去向缺乏证据、存在重大无记录差额或缺少投入时，报告为不完整。未解释差额、未覆盖的仪表或未核实的去向不得记为零。 | `ghg-protocol-product-standard` |
+| `validation_exact_order` | `factory_service` | 产品、直接压片路线、包衣状态或所有权安排与范围不符时，判定不适用。当等级与批次谱系、持续所有权、费用、首次散装放行且获验收、场址或批次证据未经核实时，保留为不完整。仅凭产品标签不能证实制造路线或合格订单。 | `fda-perrigo-acetaminophen-inspection-2006`, `fda-finished-drug-bulk-containers`, `unsd-cpc3-pharmaceutical-service`, `unsd-cpc3-division-88`, `sec-patheon-service-accounting-2011` |
+| `validation_positive_mass` | `accepted_service_out` | 仅当 1 kg 服务以批组首次放行并获验收的正值片剂净质量为基准时，归一化才合格。核查全部包装皮重、独立实物与服务产出行、拒收和退回及待判定批次，以及重复事件。 | `ghg-protocol-product-standard` |
+| `validation_reconciled_inventory` | `factory_service` | 要求在适用时匹配同一订单和期间，采用可追溯的原子交换和非负数量，为库存及固体平衡记录不确定性，并为各残余物确认实际路径。库存或损失无法解释、物料记录缺失、仪表覆盖未披露、去向未核实、辅料重复核算或缺少交换未发生的证据时，报告不完整。工位浓度、可收集粉尘或下水道移交不得计为直接环境排放。 | `fda-perrigo-acetaminophen-inspection-2006`, `epa-pharmaceutical-effluent-development-1998`, `epa-pharmaceutical-sector-notebook-1997`, `ghg-protocol-product-standard` |
 
 ## 10. 发布数据集画像
 
 | 字段 | 值 |
 | --- | --- |
-| dataset_role | 符合条件的某次历史付费服务的场址特定门到门清单。 |
+| dataset_role | 符合条件的一次无包衣对乙酰氨基酚速释散装片剂直接压片付费订单的场址特定门到门清单。 |
 | downstream_use | 用作较宽环境模型的组成部分，客户所有投入和其他边界外阶段另行核算。 |
-| allowed_use | 对相符场址、期间、申报成品品种及有证据支持的合格订单进行环境核算。 |
+| allowed_use | 对相互匹配的订单、场址、期间、物料等级和散装成品规格进行环境核算。 |
 | excluded_use | 产品制造指导、产品使用指导、独立的成品环境足迹，或在没有独立的代表性证据时移用于其他品种、场址、期间或交易模式。 |
-| required_metadata | 非识别性订单和批次代号、场址和期间、品种及范围声明、持续所有权证据、费用编号、首次放行并获验收记录、净质量、公用资源归属及处置证据。 |
-| required_quality_disclosure | 说明实物质量、场址公用资源及处理的覆盖完整性、测量不确定性以及流身份、证据和归属缺口。历史公开披露无法提供可移用的数量范围。 |
-| update_trigger | 所有权模式、计费基础、纳入的场址或成品品种、放行边界、计量覆盖边界、处置或环境记录覆盖范围变化。再次使用前重新评估。 |
+| required_metadata | 非识别性订单及批次代号、颗粒等级与成品规格编号、路线和包装证据、场址及期间、所有权和费用记录、首次散装放行验收及净质量、库存与计量交换量、环境去向和排放介质。 |
+| required_quality_disclosure | 按物料、公用资源及环境路径说明清单覆盖范围、测量不确定性和待补的原生流身份、证据及归属缺口。所引来源可佐证身份和核算边界，无法提供可移用的数量范围。 |
+| update_trigger | 颗粒等级、路线、散装验收及包装、所有权、费用、场址、计量覆盖或环境去向变化时，应在再次使用前重新评估。 |
 
 ## 11. 数据源
 
@@ -270,7 +555,16 @@ sync_with: pcr.en-US.md
 | `unsd-cpc3-division-88` | official_guidance | [联合国统计司 CPC 3.0 第 88 大类](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88) | 实物投入归其他单位、成品不归服务方及以服务费为基础的分类条件。 |
 | `unsd-isic4-pharmaceutical-manufacture` | official_guidance | [联合国统计司 ISIC Rev. 4 第 2100 类](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2100) | 区分制造与独立包装服务的行业分类背景。 |
 | `sec-patheon-manufacture-exhibit-2005` | dataset | [Critical Therapeutics 与 Patheon 签署的制造服务协议附件（2005 年），第 3.1–3.2、4.1、5.4–5.6 节及附表 G 第 3 条和附表 A](https://www.sec.gov/Archives/edgar/data/1145404/000095013505004696/b55537ctexv10w3.txt) | 历史主要投入所有权、加工服务费、放行文件及单独约定的运输风险。 |
-| `sec-cornerstone-quarterly-2009` | dataset | [Cornerstone Therapeutics 季报 10-Q（2009 年），第 16 页](https://www.sec.gov/Archives/edgar/data/1145404/000095013509003667/b75218cte10vq.htm) | 速释成品片剂的实际商业制造，与独立的后段业务相区分。 |
+| `sec-cornerstone-quarterly-2009` | dataset | [Cornerstone Therapeutics 季报 10-Q（2009 年），第 16 页](https://www.sec.gov/Archives/edgar/data/1145404/000095013509003667/b75218cte10vq.htm) | 速释片剂实际商业制造与独立后段服务的历史案例，所涉活性成分不同。 |
 | `sec-patheon-service-accounting-2011` | dataset | [Patheon 致美国证交会工作人员的回复（2011 年），第 9–10 页](https://www.sec.gov/Archives/edgar/data/1400431/000119312511096601/filename7.htm) | 制造方一般服务费会计处理、成品归客户所有及工厂完工模式。 |
 | `sec-cadista-title-exhibit-2011` | dataset | [Cadista 与 Jubilant 签署的受托加工协议附件（2011 年），第 2.1、3.2、5.1 和 6.1(g) 节](https://www.sec.gov/Archives/edgar/data/1521762/000114420411040250/v228012_ex10-29.htm) | 独立交易案例，说明仅凭客户提供材料及收费条件无法证实客户持续拥有成品。 |
 | `ghg-protocol-product-standard` | standard | [温室气体核算体系产品生命周期核算与报告标准，第 7–9 章](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | 原始数据可追溯性、边界记录、优先直接归属及有依据的实物分配。 |
+| `fda-perrigo-acetaminophen-inspection-2006` | official_guidance | [美国 FDA Perrigo 场址检查报告（2006 年），第 9–10、22 和 77 页](https://www.fda.gov/media/79075/download) | 商业用对乙酰氨基酚直接压片用颗粒、接收与批准、压片、散装容器、独立包衣环节、拒收物及批次关联。用于佐证包衣前工序。 |
+| `epa-pharmaceutical-effluent-development-1998` | official_guidance | [美国环保署《药品制造业排放限值技术发展文件》（1998 年），第 3.4.2.4 节，第 3-37 至 3-38 页](https://www.epa.gov/sites/default/files/2015-11/documents/pharmaceutical-manufacturing_dd_1998.pdf#page=78) | 压片粉尘及碎片的不同物料路径，以及设备与地面清洗的废水来源。 |
+| `epa-pharmaceutical-sector-notebook-1997` | official_guidance | [美国环保署《制药行业概况》（1997 年），第 III.B.2 节制剂配制段](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=50000GVZ.TXT) | 配制和包装的颗粒物，以及收集后回用或销毁的区分。该来源未量化任何对乙酰氨基酚排放。 |
+| `fda-finished-drug-bulk-containers` | official_guidance | [美国 FDA 指南第 410.100 节，散装容器中的成品制剂](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-410100-finished-dosage-form-drug-products-bulk-containers-applications-current-good) | 可区分装入纤维纸板桶的散装成品片剂、散装投入物料与后续零售包装。 |
+| `fda-container-closure-systems-1999` | official_guidance | [美国 FDA《人用药品及生物制品的包装容器密闭系统》（1999 年），第 VI.A–B 节](https://www.fda.gov/downloads/drugs/guidances/ucm070551.pdf#page=42) | 固体散装物料用低密度聚乙烯内衬等容器组件，以及散装药品成品容器的规格要求。 |
+| `nlm-perrigo-acetaminophen-tablet-label` | dataset | [美国国立医学图书馆 DailyMed，Perrigo 普通止痛片标签的非活性成分与主展示面板](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=c226205d-7c3c-49af-b3e2-fc7b09ad7857&type=display) | 标签正文或标签图示中具体片剂辅料的候选身份。该标签无法证明来料颗粒配方或压片车间单独领用。 |
+| `nlm-acetaminophen-maize-starch-label` | dataset | [美国国立医学图书馆 DailyMed，普通对乙酰氨基酚片剂标签的非活性成分](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cc0ab7a1-e535-4dc8-962f-c58949fc1737) | 另一个商业产品标签明确列出预胶化玉米淀粉。核算时须以研究批次的实际物料证据确认。 |
+| `fda-equipment-cleaning-records` | official_guidance | [美国 FDA 现行药品生产质量管理规范问答，设备部分第 6–8 题](https://www.fda.gov/drugs/guidances-drugs/questions-and-answers-current-good-manufacturing-practice-requirements-equipment) | 记录设备清洗及相关残留证据，以区分清洗活动与产品清单。 |
+| `epa-proklenz-one-label-2011` | dataset | [美国环保署归档 ProKlenz ONE 产品标签（2011 年），第 2 页](https://www3.epa.gov/pesticides/chem_search/ppls/001043-00122-20110122.pdf#page=2) | 一种可独立识别的制药设备清洗浓缩液商品。是否适用由实际订单的库存及清洗记录确定。 |
