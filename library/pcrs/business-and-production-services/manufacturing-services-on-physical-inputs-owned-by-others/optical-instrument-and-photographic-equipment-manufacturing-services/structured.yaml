@@ -187,6 +187,26 @@ process_inventory:
               source_ids:
                 - pureon-ceria-slurry
             ranges: []
+        - row_id: polyurethane_polyester_pad
+          role: "Polyurethane-impregnated polyester felt polishing pad"
+          name: "Polyurethane-impregnated polyester felt polishing pad"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when supplier and job records identify an actual polyurethane-impregnated polyester felt pad installed for an eligible polishing step. Record the whole pad as supplied, with its model, lot and material specification. Trace each installed pad or cut portion from issue through repeated use, return or retirement. Allocate its new mass once across the actual service provided to all supported jobs, including any work before or after this cohort. Record another observed pad composition on its own exchange."
+          amount:
+            expression: "Divide the measured as-supplied pad mass attributable to the matched cohort by its positive count of first accepted windows."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_polishing_pad
+              source_ids:
+                - pureon-suba-x
+                - jrc-ilcd-2010
+            ranges: []
       waste:
         []
       elementary:
@@ -320,6 +340,26 @@ process_inventory:
               source_ids:
                 - jrc-ilcd-2010
             ranges: []
+        - row_id: spent_polyurethane_polyester_pad
+          role: "Discarded polyurethane-impregnated polyester felt polishing pad"
+          name: "Discarded polyurethane-impregnated polyester felt polishing pad"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use where an identified pad of this composition is retired and actually transferred as waste. Record tared net mass in the condition received for treatment, transfer identifier, receiving operator and evidenced destination. Keep a reusable or held pad in stock. Reconcile any adherent slurry and pad fragments or coatings with the measured waste state. Material separated and recorded in slurry, sludge or wastewater remains at that outlet and is counted once."
+          amount:
+            expression: "Divide the matched cohort share of independently weighed pad waste transferred to treatment in kg by its positive count of first accepted windows."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_polishing_pad
+              source_ids:
+                - pureon-suba-x
+                - jrc-ilcd-2010
+            ranges: []
         - row_id: polishing_sludge
           role: "Dewatered borosilicate polishing sludge"
           name: "Dewatered borosilicate polishing sludge"
@@ -431,6 +471,18 @@ dataset_production:
       site_scope: "shop supply connections and attributable stock points"
       aggregation_rule: "per reference flow"
       quality_evidence: "meter calibration, purchase and formulation records, stock reconciliation and measured allocation basis"
+    - protocol_id: cp_polishing_pad
+      process_id: "shop_finishing"
+      flow_role: "Actual polishing pad issue, use and separate waste transfer"
+      record_type: "Supplier specification, pad tracking and waste ledger"
+      raw_fields: "supplier, pad model and lot, material specification, pad or portion ID, as-supplied tared mass, issue/return and opening/closing condition, job and machine use intervals, measured wear or supported duty driver, reuse and retirement event, tared transferred weight and moisture or adherent residues, waste transfer ID, receiver and treatment evidence"
+      collection_method: "Match pad specification and weighed issue to pad or portion ID, activity of all served jobs, stock state and terminal transfer. Keep unissued and still usable stock visible. Link measured waste mass and its actual state to one outgoing transfer and reconcile any separately routed liquid or sludge."
+      unit: "kg and observed usage unit"
+      frequency: "each issue, use, reuse, return, retirement and transfer"
+      temporal_coverage: "actual pad service life and matching accepted window job cohort, including supported carryover and later transfer records"
+      site_scope: "workshop stores, polishing stations and first waste transfer point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "supplier model specification, calibrated scales and tare, pad and machine/run crosswalk, allocation reconciliation and accountable actual receiving/treatment records"
     - protocol_id: cp_outlet
       process_id: "shop_finishing"
       flow_role: "liquid, glass and environmental outlets"
@@ -461,6 +513,7 @@ dataset_production:
         - cp_glass
         - cp_power
         - cp_water_supplies
+        - cp_polishing_pad
         - cp_outlet
       output: "site exchange amounts per reference flow"
       source_ids:
@@ -474,6 +527,18 @@ dataset_production:
       output: "traced glass balance and uncertainty"
       source_ids:
         - epa-flat-glass-1974
+        - jrc-ilcd-2010
+    - id: k_pad
+      applies_to: "polishing pad supply and retired pad waste"
+      rule: "Trace as-supplied mass to each new pad or cut portion issued into use. Exclude unused stock and returns. Assign exclusive use directly. For a shared pad, multiply its mass once by the cohort's verified physical use divided by comparable use over all served jobs during the pad's service life. Use observed wear or a justified physical duty driver. Carry pending shares and reconcile total mass and shares when life and ownership records close. Link each retired pad or portion to its separately weighed waste transfer once. Attribute that mass using the supported use shares or separately evidenced cause of early retirement. Record verified retained material and keep the pad waste mass distinct from the same mass in other residual routes. Apply k_per_service to each attributable total once."
+      inputs:
+        - cp_polishing_pad
+        - cp_water_supplies
+        - cp_outlet
+        - cp_order_gate
+      output: "Attributable pad supply mass and independently supported pad waste mass, with separately disclosed unresolved quantities"
+      source_ids:
+        - pureon-suba-x
         - jrc-ilcd-2010
     - id: k_liquid
       applies_to: "new water, formulation and liquid outlets"
@@ -528,6 +593,12 @@ validation_rules:
     source_ids:
       - epa-flat-glass-1974
       - jrc-ilcd-2010
+  - rule_id: v_pad
+    applies_to: "Pad supply and separately transferred waste"
+    rule: "Verify actual pad material, traceable model and measured quantity. Reconcile allocations across all uses and distinguish reuse or stored condition from actual waste transfer. Count each new mass and terminal waste transfer once and avoid overlap with slurry, sludge and wastewater. Missing use or fate evidence remains open."
+    source_ids:
+      - pureon-suba-x
+      - jrc-ilcd-2010
   - rule_id: v_reuse
     applies_to: "native identity and comparisons"
     rule: "Before native package reuse verify the actual flow types, identities and compatible properties and units, including the distinct service and physical window. Compare datasets only with equivalent article state, gate, service scope, cohort and allocation and fate coverage."
@@ -579,6 +650,10 @@ data_sources:
     type: "extension_guidance"
     reference: "[Pureon AG, ULTRA-SOL OPTIQ PRO exhibitor notice, 14 April 2026](https://www.optatec-messe.de/en/Product-Innovations/13985-ultra-sol%25C2%25AE-optiq-pro--cerium-oxide-slurry/)"
     used_for: "Example of a commercial borosilicate optical polishing input. Actual formulation and use require independent job evidence."
+  - id: "pureon-suba-x"
+    type: "extension_guidance"
+    reference: "[Pureon, SUBA X technical datasheet, 25 September 2024, p. 1](https://pureon.com/wp-content/uploads/2024/09/SUBA_X_datasheet_en_2024-09-25.pdf#page=1)"
+    used_for: "Example of a polyurethane-impregnated polyester felt pad for precision glass polishing. The actual job establishes model and suitability, usage, retirement and receiving fate."
   - id: "epa-flat-glass-1974"
     type: "official_guidance"
     reference: "[US EPA, Flat Glass Segment Development Document, January 1974](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=10004QJ7.TXT)"
@@ -589,7 +664,7 @@ data_sources:
     used_for: "Unit-process boundaries, subdivision, allocation and quality of inventory evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:38eef96c537ad3fefa986b64a85eb6b453df94d35863a98f3dad103cb0a49c01"
+  source_sha256: "sha256:097131e0374d8592b1b85b5ea0163869676b398b5e552b637639e66e3baf180c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7803"
@@ -640,16 +715,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21499"
+    - unit_id: "normative_23890"
       family: "allocation"
       span:
         start:
-          offset: 21499
-          line: 288
+          offset: 23890
+          line: 318
           column: 1
         end:
-          offset: 23460
-          line: 297
+          offset: 25851
+          line: 327
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | shop_finishing | Subdivide and use direct order records first. Trace directly identified setup, tool consumption, corrections, failed work, inspection and attributed standby to the causing jobs. Include a terminal reject's burdens in a positive cohort where the linked order history establishes causation. Segregate zero-delivery independent jobs and disclose their quantities and treatment. Assign them no per-item dataset. | jrc-ilcd-2010 |\n| a_shared | meters, auxiliary equipment and common supplies | Identify all jobs served within each shared interval. Use contemporaneous measured job loads or a justified physical driver, such as matched logged operating time with observed representative demand for electricity. Reconcile the full interval across directly traced, allocated, idle and unresolved quantities. Use the same documented process for shared materials based on measured stock and withdrawals. The fee and billed count establish the commercial order only. | jrc-ilcd-2010 |\n| a_custody | owner glass and fee service | Retain physical transfers of glass independently from the service output, and keep them trace-linked. Separately account for workshop-purchased inputs, attributable loss and linked customer blank supply. The owner's combined model carries the blank's upstream burden and the service burden once. | unsd-cpc3-2025; jrc-ilcd-2010 |\n| a_outlets | solid and liquid residuals | Follow the recorded owner, state, destination and actual intended use. Link external treatment for waste, including waste delivered to a potential recovery operator. A recovery shipment alone does not show useful output or substitution. Treat any documented multifunctionality under the applicable study allocation hierarchy, with use and displaced function evidenced before any credit. | epa-flat-glass-1974; jrc-ilcd-2010 |\n\n"
       headings:
@@ -668,12 +743,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21499
-              line: 288
+              offset: 23890
+              line: 318
               column: 1
             end:
-              offset: 21539
-              line: 288
+              offset: 23930
+              line: 318
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -688,18 +763,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32167"
+    - unit_id: "normative_36924"
       family: "validation"
       span:
         start:
-          offset: 32167
-          line: 327
+          offset: 36924
+          line: 359
           column: 1
         end:
-          offset: 34000
-          line: 337
+          offset: 39171
+          line: 370
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | order and article | Require an executed distinct-fee job, prior and retained customer title, clear civilian inspection use and first completion into the specified uncoated optical element. Reject evidence that only describes supplier-owned goods, ordinary glass finishing, an excluded job or an already complete or coated article. | unsd-cpc3-2025; unsd-cpc3-48311; advanced-custom-windows |\n| v_denom | finishing_service | Verify the linked output is 1 item per delivered service. Require positive Q before normalization, match count to affirmative inspection and first authorized workshop handback, and reconcile other piece dispositions without duplicates. | advanced-borofloat-windows; jrc-ilcd-2010 |\n| v_evidence | foreground quantities | Reconcile interval, cohort, units and measurement coverage for electricity, inputs and outputs, including auxiliary loads, carryover, rejects and corrections. Require supported drivers and glass basis. Flag unresolved material quantities or unmatched causal burdens. | epa-flat-glass-1974; jrc-ilcd-2010 |\n| v_outlet | actual destinations | Require a documented pathway, quantities and compatible units. Verify transfer treatment links and receiving compartments for direct environmental releases. An unsupported outlet or consequential closure difference makes the inventory incomplete. | epa-flat-glass-1974; jrc-ilcd-2010 |\n| v_reuse | native identity and comparisons | Before native package reuse verify the actual flow types, identities and compatible properties and units, including the distinct service and physical window. Compare datasets only with equivalent article state, gate, service scope, cohort and allocation and fate coverage. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | order and article | Require an executed distinct-fee job, prior and retained customer title, clear civilian inspection use and first completion into the specified uncoated optical element. Reject evidence that only describes supplier-owned goods, ordinary glass finishing, an excluded job or an already complete or coated article. | unsd-cpc3-2025; unsd-cpc3-48311; advanced-custom-windows |\n| v_denom | finishing_service | Verify the linked output is 1 item per delivered service. Require positive Q before normalization, match count to affirmative inspection and first authorized workshop handback, and reconcile other piece dispositions without duplicates. | advanced-borofloat-windows; jrc-ilcd-2010 |\n| v_evidence | foreground quantities | Reconcile interval, cohort, units and measurement coverage for electricity, inputs and outputs, including auxiliary loads, carryover, rejects and corrections. Require supported drivers and glass basis. Flag unresolved material quantities or unmatched causal burdens. | epa-flat-glass-1974; jrc-ilcd-2010 |\n| v_outlet | actual destinations | Require a documented pathway, quantities and compatible units. Verify transfer treatment links and receiving compartments for direct environmental releases. An unsupported outlet or consequential closure difference makes the inventory incomplete. | epa-flat-glass-1974; jrc-ilcd-2010 |\n| v_pad | Pad supply and separately transferred waste | Verify actual pad material, traceable model and measured quantity. Reconcile allocations across all uses and distinguish reuse or stored condition from actual waste transfer. Count each new mass and terminal waste transfer once and avoid overlap with slurry, sludge and wastewater. Missing use or fate evidence remains open. | pureon-suba-x; jrc-ilcd-2010 |\n| v_reuse | native identity and comparisons | Before native package reuse verify the actual flow types, identities and compatible properties and units, including the distinct service and physical window. Compare datasets only with equivalent article state, gate, service scope, cohort and allocation and fate coverage. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -716,12 +791,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32167
-              line: 327
+              offset: 36924
+              line: 359
               column: 1
             end:
-              offset: 32189
-              line: 327
+              offset: 36946
+              line: 359
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -792,119 +867,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_21499"
+      unit_id: "normative_23890"
       source_span:
         start:
-          offset: 21612
-          line: 292
+          offset: 24003
+          line: 322
           column: 1
         end:
-          offset: 22067
-          line: 292
+          offset: 24458
+          line: 322
           column: 456
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_21499"
+      unit_id: "normative_23890"
       source_span:
         start:
-          offset: 22068
-          line: 293
+          offset: 24459
+          line: 323
           column: 1
         end:
-          offset: 22615
-          line: 293
+          offset: 25006
+          line: 323
           column: 548
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_21499"
+      unit_id: "normative_23890"
       source_span:
         start:
-          offset: 22616
-          line: 294
+          offset: 25007
+          line: 324
           column: 1
         end:
-          offset: 22989
-          line: 294
+          offset: 25380
+          line: 324
           column: 374
     - pointer: "/allocation_rules/3"
       rule_id: "a_outlets"
       identity_kind: "explicit"
-      unit_id: "normative_21499"
+      unit_id: "normative_23890"
       source_span:
         start:
-          offset: 22990
-          line: 295
+          offset: 25381
+          line: 325
           column: 1
         end:
-          offset: 23458
-          line: 295
+          offset: 25849
+          line: 325
           column: 469
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_32167"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 32262
-          line: 331
+          offset: 37019
+          line: 363
           column: 1
         end:
-          offset: 32665
-          line: 331
+          offset: 37422
+          line: 363
           column: 404
     - pointer: "/validation_rules/1"
       rule_id: "v_denom"
       identity_kind: "explicit"
-      unit_id: "normative_32167"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 32666
-          line: 332
+          offset: 37423
+          line: 364
           column: 1
         end:
-          offset: 32979
-          line: 332
+          offset: 37736
+          line: 364
           column: 314
     - pointer: "/validation_rules/2"
       rule_id: "v_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_32167"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 32980
-          line: 333
+          offset: 37737
+          line: 365
           column: 1
         end:
-          offset: 33324
-          line: 333
+          offset: 38081
+          line: 365
           column: 345
     - pointer: "/validation_rules/3"
       rule_id: "v_outlet"
       identity_kind: "explicit"
-      unit_id: "normative_32167"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 33325
-          line: 334
+          offset: 38082
+          line: 366
           column: 1
         end:
-          offset: 33645
-          line: 334
+          offset: 38402
+          line: 366
           column: 321
     - pointer: "/validation_rules/4"
-      rule_id: "v_reuse"
+      rule_id: "v_pad"
       identity_kind: "explicit"
-      unit_id: "normative_32167"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 33646
-          line: 335
+          offset: 38403
+          line: 367
           column: 1
         end:
-          offset: 33998
-          line: 335
+          offset: 38816
+          line: 367
+          column: 414
+    - pointer: "/validation_rules/5"
+      rule_id: "v_reuse"
+      identity_kind: "explicit"
+      unit_id: "normative_36924"
+      source_span:
+        start:
+          offset: 38817
+          line: 368
+          column: 1
+        end:
+          offset: 39169
+          line: 368
           column: 353
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -933,27 +1021,27 @@ normative_context:
           column: 246
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21499"
+      unit_id: "normative_23890"
       source_span:
         start:
-          offset: 21499
-          line: 288
+          offset: 23890
+          line: 318
           column: 1
         end:
-          offset: 21539
-          line: 288
+          offset: 23930
+          line: 318
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32167"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 32167
-          line: 327
+          offset: 36924
+          line: 359
           column: 1
         end:
-          offset: 32189
-          line: 327
+          offset: 36946
+          line: 359
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -962,5 +1050,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:38eef96c537ad3fefa986b64a85eb6b453df94d35863a98f3dad103cb0a49c01"
-  generated_content_sha256: "sha256:f223bf918af9d7fe0e155548d8ac8ab853222ce6ec102bbc6eeb24acee928f08"
+    sha256: "sha256:097131e0374d8592b1b85b5ea0163869676b398b5e552b637639e66e3baf180c"
+  generated_content_sha256: "sha256:cd055b23ca8cff6f4303590b350cd18f82e55dba57686f8affbb6ca00360f97a"
