@@ -206,6 +206,60 @@ process_inventory:
                 - american-cylinder-faq
                 - american-cylinder-special
             ranges: []
+        - row_id: owner_polyurethane_piston_seal
+          role: "Principal-supplied molded polyurethane pneumatic piston seal"
+          name: "Principal-supplied molded polyurethane pneumatic piston seal"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a separately issued actual polyurethane piston seal with material and part revision documented. Keep integral piston or seal kit components inside their parent stock item."
+          amount:
+            expression: "Actual attributable net mass in kg divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - parker-p1d-seal-options
+            ranges: []
+        - row_id: owner_polyurethane_body_seal
+          role: "Principal-supplied molded polyurethane pneumatic body seal"
+          name: "Principal-supplied molded polyurethane pneumatic body seal"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when a separately received body-joint seal is verified as polyurethane for the actual eligible cylinder revision. Keep it distinct from the rod seal, piston seal and seals already supplied with the cylinder body."
+          amount:
+            expression: "Actual attributable net mass in kg divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - parker-p1d-seal-options
+            ranges: []
+        - row_id: ar_34_402_assembly_grease
+          role: "Klübersynth AR 34-402 synthetic pneumatic assembly grease"
+          name: "Klübersynth AR 34-402 synthetic pneumatic assembly grease"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the assembly order independently records this supplied formulation and actual usage. Manufacturer suitability is not evidence of approval or use for a particular order. Pre-lubricated bodies use their documented supplied scope."
+          amount:
+            expression: "Actual attributable net mass in kg divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - klueber-synthetic-pneumatic-grease
+            ranges: []
         - row_id: owner_rod_seal
           role: "Principal-supplied pneumatic cylinder rod seal"
           name: "Principal-supplied pneumatic cylinder rod seal"
@@ -422,6 +476,24 @@ process_inventory:
               source_ids:
                 - ec-pef-2021
             ranges: []
+        - row_id: discarded_ar_34_402_grease
+          role: "Separately discarded Klübersynth AR 34-402 grease"
+          name: "Separately discarded Klübersynth AR 34-402 grease"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count only separately weighed identified grease received by a verified waste outlet. Keep unused returned grease, embodied amount and grease already in a separately recorded mixed waste or rejected cylinder disjoint."
+          amount:
+            expression: "Actual attributable net mass in kg divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - klueber-synthetic-pneumatic-grease
+            ranges: []
         - row_id: oily_condensate
           role: "Oily compressed-air condensate sent for treatment"
           name: "Oily compressed-air condensate sent for treatment"
@@ -485,7 +557,7 @@ dataset_production:
       process_id: "cylinder_assembly"
       flow_role: "Principal-owned component custody"
       record_type: "Bill of materials, stock and weighing records"
-      raw_fields: "Part and revision, verified material, quantity, supplier lot, actual net mass, tare, scale, movements, authorized substitutions and ownership"
+      raw_fields: "Part and revision, verified material, quantity, supplier lot, actual net mass, tare, scale, movements, authorized substitutions and ownership; separate seal position, source and configured part revision, nested kit boundary, lubricant grade, opening and closing stock, independently issued mass, unused returns and measured retained or received residue"
       collection_method: "Retrieve calibrated weigh records or weigh on a matched basis; join each received part and substitution to its actual issue, stock movement or fate. Keep reusable packaging outside component mass."
       unit: "kg"
       frequency: "Each receipt, issue, return and stock reconciliation"
@@ -575,6 +647,17 @@ dataset_production:
       output: "Reconciled custody and material ledger, with unexplained difference if present"
       source_ids:
         - ec-pef-2021
+    - id: reconcile_cylinder_grease_and_seals
+      applies_to: "owner_polyurethane_piston_seal; owner_polyurethane_body_seal; ar_34_402_assembly_grease; discarded_ar_34_402_grease"
+      rule: "By BOM position and revision, reconcile independently issued seals with stock, assembly, returns and verified fates. Reconcile attributable net lubricant consumption as actual issued kg less unused returned kg and less any increase in workbench inventory. Add back any measured decrease in workbench inventory. Link supplier data once for the verified grade and known supplier stages. Reconcile applied lubricant between embodied material, documented separate waste and other actual tracked fates. Leave unexplained differences unresolved. Do not infer an airborne release from application or from an end-use leak. Pass amounts to the existing normalization after reconciliation."
+      inputs:
+        - cp_parts
+        - cp_residuals
+        - count_eligible
+      output: "verified distinct attributable kg before normalization"
+      source_ids:
+        - parker-p1d-seal-options
+        - klueber-synthetic-pneumatic-grease
     - id: reconcile_utilities
       applies_to: "electricity and compressed air"
       rule: "Multiply attributable kWh by 3.6 to report MJ. Attribute dedicated readings directly and split remaining shared amounts by each documented beneficiary driver divided by the total of the same nonzero driver in the interval. Reconcile both pools to supply with an explicit loss and unresolved remainder and apply only the actual air supply case to the inventory."
@@ -661,6 +744,14 @@ data_sources:
     type: "literature"
     reference: "[Parker, Express Cylinder Service, bulletin PDE2570LLUK-Service, June 2014](https://www.jjairsystems.co.uk/wp-content/uploads/2015/06/express-parker-cylinder-service.pdf)"
     used_for: "Standard complete pneumatic cylinder assembly and testing by certified distribution partners; no inference of fee or title."
+  - id: "parker-p1d-seal-options"
+    type: "literature"
+    reference: "[Parker P1D Series, PDE2570TCUK](https://www.parker.com/content/dam/Parker-com/Literature/Pneumatics-Division-Europe/PDE-Documents/Cylinders/Pneumatic-Cylinder---P1D-ISO-Series---Catalogue-PDE2570TCUK.pdf), pp. 4 and 53"
+    used_for: "P1D polyurethane material and seal-kit illustrations support actual component conditions; confirm the eligible revision and supplier data."
+  - id: "klueber-synthetic-pneumatic-grease"
+    type: "literature"
+    reference: "[Klüber Lubrication, AR 34-402](https://www.klueber.com/de/en/products-service/products/kluebersynth-ar-34-402/9909/)"
+    used_for: "Confirms one synthetic calcium-soap-thickened pneumatic grade. No site lot, dose or fate established."
   - id: "nason-pneumatic"
     type: "literature"
     reference: "[Nason, ISO pneumatic cylinders](https://www.nasonptc.com/products/cylinders/pneumatic/iso-15552/)"
@@ -683,7 +774,7 @@ data_sources:
     used_for: "Primary foreground measurements, physical allocation and distinct waste fate accounting."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3b5e0adf36684041982e9ce8d357edee70c60106056c43b14cbc7ddf48e131b4"
+  source_sha256: "sha256:e588803bbf3741abed3a360f6069aeeb2c02def34905bcaff4944492df34485a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8191"
@@ -734,16 +825,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24632"
+    - unit_id: "normative_27706"
       family: "allocation"
       span:
         start:
-          offset: 24632
-          line: 344
+          offset: 27706
+          line: 400
           column: 1
         end:
-          offset: 26622
-          line: 353
+          offset: 29696
+          line: 409
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_then_shared | electricity and other measured shared resources | Attribute dedicated amounts directly and partition overlapping parent and submeter readings. Allocate only the remaining shared pool using a measured physical driver reflecting use across all users in the same interval, including unrelated jobs. Show the pool, driver, coverage and any unresolved remainder. | ec-pef-2021; usdoe-compressed-air-2016 |\n| a_air_supply | final assembly and recorded functional checks | Account for on-site compressed air through disjoint direct and attributed compressor and air-treatment electricity once. Use measured air demand on a common volume basis to split a shared pool when it represents physical use, including attributable distribution losses once and identifying unassigned losses. For externally supplied air, link the purchased air exchange to its supplier inventory. Count verified local distribution losses in the air volume reconciliation at the purchase boundary; record additional local electricity only for separate measured local loads outside the supplier inventory. | usdoe-compressed-air-2016; ec-pef-2021 |\n| a_rework | failed attempts and open work | Roll repeat work and retesting into the same identified cylinder's history. Retain eligible closed cohort losses in the numerator; exclude them from Q. Hold unsupported allocations separately and carry open jobs and accepted cylinders awaiting return with their burdens until disposition. | ec-pef-2021 |\n| a_custody | accepted goods, returns and recovery | Keep the service as the single reference flow. Record owner material, unaccepted returns and waste without assigning an additional service output or presuming a credit. Model treatment and any evidence-backed separate recovered product function only once in the linked system and document its handling. | unsd-cpc3-2025; ec-pef-2021 |\n\n"
       headings:
@@ -762,12 +853,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24632
-              line: 344
+              offset: 27706
+              line: 400
               column: 1
             end:
-              offset: 24672
-              line: 344
+              offset: 27746
+              line: 400
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -782,16 +873,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35155"
+    - unit_id: "normative_39440"
       family: "validation"
       span:
         start:
-          offset: 35155
-          line: 384
+          offset: 39440
+          line: 441
           column: 1
         end:
-          offset: 37343
-          line: 394
+          offset: 41628
+          line: 451
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Severity | Rule | Evidence | source_ids |\n| --- | --- | --- | --- | --- | --- |\n| v_eligible | service applicability | error | Reject a service claim if complete new pneumatic-cylinder assembly, separate fee, documented civil use, continuing principal title or one-to-one linkage between agreed acceptance and physical handback is absent. | Order, component receipt, authority and title terms, billing record, test outcome and handback acknowledgement | unsd-cpc3-2025; unsd-isic4-2812; parker-express-2014 |\n| v_count | reference quantity and cohort | error | Require Q to be positive and reconcilable with unique first accepted and handed-back items or traceable disjoint sublots. Reject duplicate service counting, inclusion of unhanded-back or failed units in Q and duplicate charging of open work. | Gate ledger, count and normalization records, period and disposition reconciliation | unsd-cpc3-2025; ec-pef-2021 |\n| v_custody | physical flows and loss records | error | Require consistent net mass and unique material responsibilities. Identify and resolve unexplained material differences beyond the documented tolerance. Keep waste fates separate from custody returns and flag an unmeasured applicable material loss or release as an evidence gap. | Weighing and custody ledgers, residue records, calibration and reconciliation | ec-pef-2021 |\n| v_utility | electricity and compressed air | error | Reject unit-basis mismatches, overlapping electricity readings, duplicated electricity in an off-site air model, or presenting internally generated air as another purchased input. Require explicit treatment of unmatched utility burden. | Meter tree, electricity conversion, matched volume-basis and utility attribution records | usdoe-compressed-air-2016; ec-pef-2021 |\n| v_no_defaults | numbers or identifiers | error | Require a verified source for native flow identity, foreground amounts and any documented conversion. Mark unresolved identities or missing site evidence and withhold affected publication or qualification claims. | Identity verification records, matched measurements and uncertainty disclosure | ec-pef-2021 |\n\n"
       headings:
@@ -810,12 +901,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35155
-              line: 384
+              offset: 39440
+              line: 441
               column: 1
             end:
-              offset: 35177
-              line: 384
+              offset: 39462
+              line: 441
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -886,119 +977,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_then_shared"
       identity_kind: "explicit"
-      unit_id: "normative_24632"
+      unit_id: "normative_27706"
       source_span:
         start:
-          offset: 24745
-          line: 348
+          offset: 27819
+          line: 404
           column: 1
         end:
-          offset: 25170
-          line: 348
+          offset: 28244
+          line: 404
           column: 426
     - pointer: "/allocation_rules/1"
       rule_id: "a_air_supply"
       identity_kind: "explicit"
-      unit_id: "normative_24632"
+      unit_id: "normative_27706"
       source_span:
         start:
-          offset: 25171
-          line: 349
+          offset: 28245
+          line: 405
           column: 1
         end:
-          offset: 25882
-          line: 349
+          offset: 28956
+          line: 405
           column: 712
     - pointer: "/allocation_rules/2"
       rule_id: "a_rework"
       identity_kind: "explicit"
-      unit_id: "normative_24632"
+      unit_id: "normative_27706"
       source_span:
         start:
-          offset: 25883
-          line: 350
+          offset: 28957
+          line: 406
           column: 1
         end:
-          offset: 26232
-          line: 350
+          offset: 29306
+          line: 406
           column: 350
     - pointer: "/allocation_rules/3"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_24632"
+      unit_id: "normative_27706"
       source_span:
         start:
-          offset: 26233
-          line: 351
+          offset: 29307
+          line: 407
           column: 1
         end:
-          offset: 26620
-          line: 351
+          offset: 29694
+          line: 407
           column: 388
     - pointer: "/validation_rules/0"
       rule_id: "v_eligible"
       identity_kind: "explicit"
-      unit_id: "normative_35155"
+      unit_id: "normative_39440"
       source_span:
         start:
-          offset: 35284
-          line: 388
+          offset: 39569
+          line: 445
           column: 1
         end:
-          offset: 35712
-          line: 388
+          offset: 39997
+          line: 445
           column: 429
     - pointer: "/validation_rules/1"
       rule_id: "v_count"
       identity_kind: "explicit"
-      unit_id: "normative_35155"
+      unit_id: "normative_39440"
       source_span:
         start:
-          offset: 35713
-          line: 389
+          offset: 39998
+          line: 446
           column: 1
         end:
-          offset: 36124
-          line: 389
+          offset: 40409
+          line: 446
           column: 412
     - pointer: "/validation_rules/2"
       rule_id: "v_custody"
       identity_kind: "explicit"
-      unit_id: "normative_35155"
+      unit_id: "normative_39440"
       source_span:
         start:
-          offset: 36125
-          line: 390
+          offset: 40410
+          line: 447
           column: 1
         end:
-          offset: 36555
-          line: 390
+          offset: 40840
+          line: 447
           column: 431
     - pointer: "/validation_rules/3"
       rule_id: "v_utility"
       identity_kind: "explicit"
-      unit_id: "normative_35155"
+      unit_id: "normative_39440"
       source_span:
         start:
-          offset: 36556
-          line: 391
+          offset: 40841
+          line: 448
           column: 1
         end:
-          offset: 36980
-          line: 391
+          offset: 41265
+          line: 448
           column: 425
     - pointer: "/validation_rules/4"
       rule_id: "v_no_defaults"
       identity_kind: "explicit"
-      unit_id: "normative_35155"
+      unit_id: "normative_39440"
       source_span:
         start:
-          offset: 36981
-          line: 392
+          offset: 41266
+          line: 449
           column: 1
         end:
-          offset: 37341
-          line: 392
+          offset: 41626
+          line: 449
           column: 361
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1027,27 +1118,27 @@ normative_context:
           column: 246
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24632"
+      unit_id: "normative_27706"
       source_span:
         start:
-          offset: 24632
-          line: 344
+          offset: 27706
+          line: 400
           column: 1
         end:
-          offset: 24672
-          line: 344
+          offset: 27746
+          line: 400
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35155"
+      unit_id: "normative_39440"
       source_span:
         start:
-          offset: 35155
-          line: 384
+          offset: 39440
+          line: 441
           column: 1
         end:
-          offset: 35177
-          line: 384
+          offset: 39462
+          line: 441
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1056,5 +1147,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3b5e0adf36684041982e9ce8d357edee70c60106056c43b14cbc7ddf48e131b4"
-  generated_content_sha256: "sha256:5ecdbf996422731faeb1a41feaf26ce424aec3b70825fdca99cc08581f255db3"
+    sha256: "sha256:e588803bbf3741abed3a360f6069aeeb2c02def34905bcaff4944492df34485a"
+  generated_content_sha256: "sha256:460b265be79927bc7c7b6d1aa9978a025ad43473c972bfef4e8d0b2b16cc5265"

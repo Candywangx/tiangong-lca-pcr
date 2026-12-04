@@ -164,6 +164,48 @@ CPC 3.0 第 88 部分涵盖对他方所有的实物投入进行的外包制造�
 - 证据类型：方法公式（`method_formula`）
 - 来源：american-cylinder-faq; american-cylinder-special
 
+###### 委托方单独供应的模制聚氨酯气缸活塞密封件（`owner_polyurethane_piston_seal`）
+
+仅纳入材质和料号版本有凭证且单独领用的实际聚氨酯活塞密封件。活塞组件或密封套件已有部件随母件记录。
+
+- 选定流：委托方单独供应的模制聚氨酯气缸活塞密封件
+- 流属性/单位：质量 / kg
+- 数量规则：将实际可归属净质量 kg 除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：parker-p1d-seal-options
+
+###### 委托方单独供应的模制聚氨酯气缸缸体密封件（`owner_polyurethane_body_seal`）
+
+仅计有凭证、为该合格气缸版本单独收料的聚氨酯缸体连接处密封件。与活塞杆密封件、活塞密封件和缸体随附密封件分开。
+
+- 选定流：委托方单独供应的模制聚氨酯气缸缸体密封件
+- 流属性/单位：质量 / kg
+- 数量规则：将实际可归属净质量 kg 除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：parker-p1d-seal-options
+
+###### Klübersynth AR 34-402 气动装配用合成润滑脂（`ar_34_402_assembly_grease`）
+
+仅当装配记录独立证明实际领用和耗用了该具体配方时纳入。制造商描述的用途不证明具体订单批准或实际使用。预润滑缸体按有凭证的原供货边界核算。
+
+- 选定流：Klübersynth AR 34-402 气动装配用合成润滑脂
+- 流属性/单位：质量 / kg
+- 数量规则：将实际可归属净质量 kg 除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：klueber-synthetic-pneumatic-grease
+
 ###### 委托方供给的气缸活塞杆密封件（`owner_rod_seal`）
 
 按确认的零件身份和净质量记录实际活塞杆密封件，按材料和型式识别。其他单独进入保管的具体密封件应另列。
@@ -325,6 +367,20 @@ CPC 3.0 第 88 部分涵盖对他方所有的实物投入进行的外包制造�
 - 证据类型：方法公式（`method_formula`）
 - 来源：ec-pef-2021
 
+###### 单独废弃的 Klübersynth AR 34-402 润滑脂（`discarded_ar_34_402_grease`）
+
+仅计经独立称量、身份明确且由核实的废物接收方实际接收的废润滑脂。与未用退回、留存在产品内及已计入混合废物或报废缸体的同一润滑脂分开。
+
+- 选定流：单独废弃的 Klübersynth AR 34-402 润滑脂
+- 流属性/单位：质量 / kg
+- 数量规则：将实际可归属净质量 kg 除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：klueber-synthetic-pneumatic-grease
+
 ###### 送处理的含油压缩空气冷凝液（`oily_condensate`）
 
 仅在记录确认纳入范围的空压供给产生含油冷凝液且实际单独送处理时采用。归集有证据的车间份额，记录接收者和去向。观察到的直接排放按物质和受纳环境另列。
@@ -357,7 +413,7 @@ CPC 3.0 第 88 部分涵盖对他方所有的实物投入进行的外包制造�
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_gate | cylinder_assembly | 合格工单和实物交还 | 工单、所有权、检验及交还记录 | 场址、工单、所有权、服务收费明细及币种、零件版本、民用用途、零件收货、单件或子批、验收依据及结果、签署、授权接收人、保管交接日期 | 联结原始所有权、费用、验收及保管交接记录。以单件标识和原始事件键核对分批交还和重复记录。重试保留在同一单件记录下。 | item | 每次收货、尝试、验收及交还 | 各归属工单截至交还窗口或核实的最终处置的完整历程 | 所声明的车间及实物交接点 | 具备首次合格验收且匹配实际交还，每台仅计一次，得到 Q | 具体所有权条款、计费凭证、已记录的功能结果及授权接收人交还凭证 |
-| cp_parts | cylinder_assembly | 委托方零件保管 | 物料清单、库存及称量记录 | 零件及版本、已核实材料、数量、批号、实际净质量、皮重、秤、流转、授权替代和所有权 | 采用校准称量记录或在匹配基准下称重。逐件关联接收零件及替换件的实际领用、库存变化或去向。零件净质量排除可复用包装。 | kg | 每次收货、领用、退回和库存核对 | 批组完整活动历程及相应期初、期末库存 | 所声明的车间接收、存储和装配点 | 每参考流 | 批次及所有权链、校准读数和核对后的流转标识 |
+| cp_parts | cylinder_assembly | 委托方零件保管 | 物料清单、库存及称量记录 | 零件及版本、已核实材料、数量、批号、实际净质量、皮重、秤、流转、授权替代和所有权；单独密封件的位置、来源及构型版本、套件包含关系，润滑脂等级、期初期末库存、实际单独领用量、未用退回以及计量的留存或接收残余物 | 采用校准称量记录或在匹配基准下称重。逐件关联接收零件及替换件的实际领用、库存变化或去向。零件净质量排除可复用包装。 | kg | 每次收货、领用、退回和库存核对 | 批组完整活动历程及相应期初、期末库存 | 所声明的车间接收、存储和装配点 | 每参考流 | 批次及所有权链、校准读数和核对后的流转标识 |
 | cp_handback_mass | cylinder_assembly | 完整气缸实物交还 | 交还重量和异常台账 | 单件、工单、合格或不合格状态、净质量、皮重、秤、保管转移凭证、接收方 | 为每份已签署的合格交还或其他授权退还匹配气缸净重。区分合格、不合格及待交还件。核对实物变动与独立的服务计数。 | kg | 每次实物交还或经核实的去向变化 | 批组完整历程，包括前期作业与交还窗口 | 所声明的车间实物交接点 | 每参考流 | 校准净重、保管交接凭证和异常记录 |
 | cp_electricity | cylinder_assembly | 专用和共用的实际电耗 | 电表读数和分配台账 | 供电接口、电表层级、相互独立的读数时段、工单、台架和空压系统负荷、驱动量、受益作业及覆盖率 | 核对计量时段和总分表。将专用及共用电耗关联至车间生产与压缩空气供给，保留驱动量及未匹配电耗，再由 kWh 换算 MJ。 | kWh，换算为 MJ | 每个有记录的运行时段 | 与 Q 相同的历程，区分在制和损失 | 车间供电回路、车间作业和测试设备、场内气源站 | 每参考流 | 经核实电表、供给边界、时段匹配、覆盖及驱动量凭证 |
 | cp_air | cylinder_assembly | 场内或外部供应的压缩空气 | 供给记录和空气计量台账 | 供应方或内部来源、计量接口、读数日期、体积及原始仪表基准、共用需求、实测供给损失、同期工单及关联电耗 | 按可归属的车间需求和时段核对计量。保留原体积基准，核实换算后才合并。区分外购气体交换与内部输配，并记录覆盖缺口。 | m3 | 每个计量时段或每份供应凭证 | 与 Q 匹配的活动历程及凭证覆盖范围 | 车间用气点和所属供给设施或外部交接接口 | 每参考流 | 计量校准或气体交接凭证、基准，以及损失与防重计的核对 |
@@ -370,6 +426,7 @@ CPC 3.0 第 88 部分涵盖对他方所有的实物投入进行的外包制造�
 | count_eligible | cylinder_assembly_service | Q 是同一批组内首次经授权验收合格、其后匹配实际交还的气缸去重总件数。归一化前须确认 Q 大于零。 | cp_gate | Q 以及定量参考交换 1 item | unsd-cpc3-2025; parker-express-2014; ec-pef-2021 |
 | normalize_exchanges | 所有清单行 | 先核对所有权、库存、计量和残余物，再将批组内每项可归属交换量除以一次 Q。保留原始值、单位及记录精度。 | Q, cp_parts, cp_handback_mass, cp_electricity, cp_air, cp_residuals | 各行按声明单位计的每参考流数量 | ec-pef-2021 |
 | reconcile_custody | 委托方零件及实际产出质量 | 在共同基准和有依据的测量允许误差内，期初库存加接收量及有记录的新增量，应等于合格和不合格实物交还、未改变零件退回、期末库存、已证实废物及直接释放量之和。将润滑剂等其他新增物单列，报告未解释差额。 | cp_parts, cp_handback_mass, cp_residuals | 已核对的实物保管和材料账，以及未解释差额（如有） | ec-pef-2021 |
+| reconcile_cylinder_grease_and_seals | owner_polyurethane_piston_seal; owner_polyurethane_body_seal; ar_34_402_assembly_grease; discarded_ar_34_402_grease | 按物料清单位号及版本将单独领用密封件与库存、装配、退回及已核实去向核对。以实际领用 kg 扣减未用退回 kg 并扣除工位库存增加量，核对可归属耗用量；工位库存减少时加回相应减量。对经核实等级和已知供给环节只链接一次。将已用润滑脂核对到留存在产品、已记录的独立废物或其他实际去向。未解释差额保留为缺口。不得以装配用量或使用阶段漏损推定空气排放。完成对账后按现有规则归一化。 | cp_parts; cp_residuals; count_eligible | 归一化前各独立流的已核实可归属 kg | parker-p1d-seal-options; klueber-synthetic-pneumatic-grease |
 | reconcile_utilities | 用电及压缩空气 | 将可归属电量 kWh 乘 3.6 得到 MJ。直接归集专用量，按各使用方在该时段的驱动量占同一非零驱动量总计的比例分配共用余量。核对两个归集池的供给总量并单列损失和未解析余量，仅按实际供气方式计入清单。 | cp_electricity, cp_air | 可归属电耗、符合条件的外供空气量及单列的场内活动体积 | usdoe-compressed-air-2016; ec-pef-2021 |
 
 ### 数据质量要求
@@ -412,6 +469,8 @@ CPC 3.0 第 88 部分涵盖对他方所有的实物投入进行的外包制造�
 | american-cylinder-faq | literature | [American Cylinder，常见问题第 5 项](https://www.americancylinder.com/faq.html) | 客户供件装配服务选项的一次证据，并区分承包方代为采购的选项。 |
 | american-cylinder-special | literature | [American Cylinder，定制气缸](https://www.americancylinder.com/special-design-cylinders.html) | 气缸制造背景和增值分总成服务，尚无委托方自有完整气缸具体订单证明。 |
 | parker-express-2014 | literature | [Parker，快速气缸服务公告 PDE2570LLUK-Service，2014 年 6 月](https://www.jjairsystems.co.uk/wp-content/uploads/2015/06/express-parker-cylinder-service.pdf) | 认证经销合作方对常规完整气缸的装配和测试，不据此推断所有权或收费。 |
+| parker-p1d-seal-options | literature | [Parker P1D Series, PDE2570TCUK](https://www.parker.com/content/dam/Parker-com/Literature/Pneumatics-Division-Europe/PDE-Documents/Cylinders/Pneumatic-Cylinder---P1D-ISO-Series---Catalogue-PDE2570TCUK.pdf), pp. 4 and 53 | P1D 聚氨酯材质与密封件图支持相应部件的条件性纳入，须核实实际版本及供给资料。 |
+| klueber-synthetic-pneumatic-grease | literature | [Klüber Lubrication, AR 34-402](https://www.klueber.com/de/en/products-service/products/kluebersynth-ar-34-402/9909/) | 确认一种以钙皂稠化的气动用合成润滑脂，不证明现场使用的批次、用量和去向。 |
 | nason-pneumatic | literature | [Nason，ISO 气动气缸](https://www.nasonptc.com/products/cylinders/pneumatic/iso-15552/) | 独立制造商证实完整气缸的工厂装配和测试。 |
 | camozzi-cylinder-case | literature | [Camozzi Automation UK，全新定制气缸案例](https://www.camozzi.co.uk/case-studies/custom-pneumatic-cylinder-prevents-ps4-3-million-downtime-at-pharmaceutical-manufacturer) | 民用生产线全新气缸的实际组装和发运，具体所有权及费用仍以工单为准。 |
 | hoehn-component-assembly | literature | [HÖHN，零部件总装](https://www.hoehn-praezision.de/en/areas-of-expertise/processes/component-assembly/) | 可使用供给件的完整总装及气动总成装配和测试能力，未列明独立气缸工单。 |
