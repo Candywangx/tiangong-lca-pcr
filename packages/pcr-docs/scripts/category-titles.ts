@@ -1,5 +1,6 @@
 /** Presentation labels only; canonical PCR identities and source text remain unchanged. */
 const zh: Readonly<Record<string,string>> = {
+  "leasing-or-rental-services-without-operator": "不配操作人员的租赁服务",
   "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0": "金融及相关服务、不动产服务和租赁服务",
   "real-estate-services": "不动产服务",
   "construction-services": "施工服务",
