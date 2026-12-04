@@ -311,23 +311,24 @@ process_inventory:
                 - horologic-new-watch-build
             ranges: []
         - row_id: bench_seal_grease
-          role: "Case seal grease consumed during authorized bench assembly"
-          name: "Case seal grease consumed during authorized bench assembly"
+          role: "Silicone-based wristwatch case gasket grease"
+          name: "Silicone-based wristwatch case gasket grease"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use only if the bench applied a documented grease to an eligible seal. Record the product or formulation, batch and fresh application. Keep grease supplied in an already prepared subassembly within its supplier boundary."
+          description: "Use this card when the authorized first-assembly bench actually applies a verified silicone-based grease to the wristwatch case gasket specified for the job. Verify the product grade, batch, silicone base and whole formulation from actual supplier or lot records and match it to the closure specification. Record the grease as supplied. Integral gasket material and movement lubricant remain distinct. Keep grease already present on a supplied gasket or closure subassembly within that supplier boundary. Use a separate formulation identity for any differently formulated grease actually applied."
           amount:
-            expression: "Measure fresh attributable net grease consumed from issue less unused return, including consumed reapplication."
-            value_mode: "foreground_record"
+            expression: "Divide the measured fresh net silicone-based case gasket grease in kg attributed to the closed cohort by its positive count of first accepted assemblies."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
               text: "per reference flow"
-              kind: "process_output"
+              kind: "reference_flow"
             evidence:
-              kind: "source_rule"
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_seal_grease
               source_ids:
                 - lucius-case-seal-material
-                - ghg-product-standard
+                - moebius-silicone-grease-8513
             ranges: []
         - row_id: bench_electricity
           role: "Attributable workshop grid electricity"
@@ -467,6 +468,18 @@ dataset_production:
       site_scope: "Bench and separately defined shared workshop circuit"
       aggregation_rule: "Sum direct plus reconciled assigned shared energy once. Retain the site residual and other jobs' shares."
       quality_evidence: "Meter identifiers and calibration or verification, clock synchronization and meter closure"
+    - protocol_id: cp_seal_grease
+      process_id: "watch_first_assembly"
+      flow_role: "Fresh silicone-based case gasket grease"
+      record_type: "Actual supplier grade, bench issue/return and tare ledger"
+      raw_fields: "product, silicone base and formulation, batch, supplier and owner, build and gasket site, closure specification, application and repeat event, issue and unused return weights or tared container readings, retained stock and identifiable residue"
+      collection_method: "Match the grade and batch to the actual eligible gasket application. Reconcile fresh issues and unused return or container balances by build or recorded group. Record pre-greased subassemblies as received without a fresh site issue."
+      unit: "kg as supplied"
+      frequency: "Each issue, repeat application, stock close and supported measurement interval"
+      temporal_coverage: "Full work history of the same closed eligible cohort over its bench issue windows"
+      site_scope: "Selected bench and its identified grease issue and return points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supplier specification or safety data sheet, tare and scale record, approved closure specification and job or batch crosswalk"
     - protocol_id: cp_material_fate
       process_id: "watch_first_assembly"
       flow_role: "consumables, packaging and residual mass"
@@ -510,6 +523,17 @@ dataset_production:
       output: "Attributable kWh per accepted assembly"
       source_ids:
         - ghg-product-standard
+    - id: calc_seal_grease
+      applies_to: "bench_seal_grease"
+      rule: "Reconcile fresh tared issues less unused returns and any retained usable quantity. Use traceable container stock change over the same builds if direct issue mass cannot be resolved. Include measured fresh grease consumed during attributable repeats and terminal eligible failures. Carry open-build quantities with those builds and record evidenced discarded residue separately from the net input without adding its mass twice. Divide the attributable cohort mass by the same positive count of first accepted assemblies once."
+      inputs:
+        - cp_seal_grease
+        - cp_build_gate
+        - cp_material_fate
+      output: "Mass of silicone-based gasket grease per accepted assembly"
+      source_ids:
+        - lucius-case-seal-material
+        - moebius-silicone-grease-8513
     - id: calc_closed_cohort
       applies_to: "watch_first_assembly"
       rule: "Divide each included exchange total for the same closed cohort by N. Include resources and irreversible losses from eligible terminal failures and repeats. Carry open builds with all burdens. Keep retained and irrevocably lost owner components visible separately for the combined watch model."
@@ -517,6 +541,7 @@ dataset_production:
         - cp_build_gate
         - cp_parts_custody
         - cp_material_fate
+        - cp_seal_grease
         - cp_bench_power
       output: "Measured inventory per accepted assembly and separate owner-part reconciliation"
       source_ids:
@@ -621,10 +646,14 @@ data_sources:
     type: "handbook"
     reference: "<https://www.handson.watch/guides/nh35-casing>"
     used_for: "Example of fitting a separately supplied stem to the selected movement and case, including optional trimming"
+  - id: "moebius-silicone-grease-8513"
+    type: "handbook"
+    reference: "Moebius, Silicone Grease 8513, Description and Application; <https://www.moebius-lubricants.ch/sites/default/files/security_sheet/tinf_8513_en.pdf>"
+    used_for: "Manufacturer technical data identify a silicone-based seal grease and example applications. The example grade supplies no usage amount or compatibility claim for the studied watch."
   - id: "lucius-case-seal-material"
     type: "handbook"
-    reference: "<https://luciusatelier.com/blogs/news/how-to-waterproof-seiko-mod>"
-    used_for: "Example of grease as a possible closure consumable. Apply actual site evidence and the approved first-assembly scope."
+    reference: "Lucius Atelier, How to Lubricate Watch Gaskets; <https://luciusatelier.com/blogs/news/how-to-waterproof-seiko-mod>"
+    used_for: "Example of silicone grease applied to a case gasket. Actual grade, closure compatibility and use must come from the eligible first-assembly job."
   - id: "witschi-dry-seal-test"
     type: "handbook"
     reference: "[Witschi, ProofMaster CP](https://www.witschi.com/en/products/proofmaster-cp/)"
@@ -635,7 +664,7 @@ data_sources:
     used_for: "Attributable system boundary, primary records, subdivision and physical allocation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:355de0531b313c9049b03e63882a63971ab737913ef4ad89ab407e6505374a03"
+  source_sha256: "sha256:cdf779f2555dab4d4a29981a0559306329f5a9c52713d4edb799555b1e62e275"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7956"
@@ -686,16 +715,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24142"
+    - unit_id: "normative_24608"
       family: "allocation"
       span:
         start:
-          offset: 24142
-          line: 306
+          offset: 24608
+          line: 307
           column: 1
         end:
-          offset: 26080
-          line: 315
+          offset: 26546
+          line: 316
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_closed_cohort` | watch_first_assembly | Apply these rules to the same site and agreed check stratum for every numerator and denominator. Follow all eligible attempts to terminal disposition and carry all open work in progress with its burden into the next matched cohort. | ghg-product-standard |\n| `assign_direct_assembly` | watch_first_assembly | Assign directly measured parts use, materials, electricity and waste to their build including repeats and terminal eligible failures. Separate declined, unauthorized or out-of-route work and its burdens. A failed or non-accepted project yields zero accepted units. Close failures in the eligible stratum with their attributable burdens retained in the numerator. | ghg-product-standard |\n| `allocate_measured_shared_power` | bench_electricity | Subdivide first. For any nonnegative shared residual, use logged energized minutes from all served jobs and modes only when measured loads establish comparable intensity. Otherwise submeter or use measured mode-specific power and time as a physical driver. Retain the direct subtotal, shared denominator, excluded loads and reconciliation against the meter. Where coverage or causal allocation fails, record a gap and withhold representative reuse. | ghg-product-standard |\n| `avoid_watch_cooutput_credit` | watch_first_assembly | Supply one service reference. Deliver the assembled owner property and returned parts under custody records. Assign actual scrap burdens under the documented receiving route and keep any verified material recovery modelling explicit. This profile grants zero substitution or revenue credit for scrap and zero scrap or owner-property contribution to the reference count. Segregate a separately marketed output outside this workshop profile. | unsd-cpc3-division88, ghg-product-standard |\n\n"
       headings:
@@ -714,12 +743,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24142
-              line: 306
+              offset: 24608
+              line: 307
               column: 1
             end:
-              offset: 24182
-              line: 306
+              offset: 24648
+              line: 307
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -734,16 +763,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34591"
+    - unit_id: "normative_36835"
       family: "validation"
       span:
         start:
-          offset: 34591
-          line: 345
+          offset: 36835
+          line: 348
           column: 1
         end:
-          offset: 36768
-          line: 355
+          offset: 39012
+          line: 358
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_applicable_evidence` | watch_first_assembly | Apply these gates to the selected study cohort. Each non-applicable conditional check needs a recorded reason. Missing evidence for an applicable required check leaves its result inconclusive and blocks representative reuse. | ghg-product-standard |\n| `validate_first_build_scope` | watch_first_assembly | Reject a cohort presented as in scope when it contains work on a previously assembled watch, an inseparable goods sale, incomplete parts-only work or an ownership mismatch. Require evidence of unused owner-owned principal parts before assembly and separate payment for the completed service. | unsd-cpc3-88746, unsd-cpc3-division88, unsd-cpc3-87220, lucius-watch-assembly |\n| `validate_release_link` | accepted_first_assembly | Require one unique reference item per eligible accepted output, matched to passed documented functional checks and authorized handback to the same owner. Reject duplicate outputs and undocumented implied passes. Where dry seal testing is included verify the authorized stratum and evidence. | lucius-watch-assembly, tmi-nh3-guide, witschi-dry-seal-test |\n| `validate_closed_inventory` | watch_first_assembly | Require a positive count, matched closed numerators and denominator, reconciled part counts and masses, finite nonnegative inventory and traceable electricity. Fail duplicated meter loads, lost retries, mismatched observation intervals and unbalanced custody. Preserve measured zero separately from missing records or unknown downstream treatment. | ghg-product-standard |\n| `validate_profile_claims` | watch_first_assembly | Check flow and provider identity and unit compatibility before any native dataset export. Require known owner-component linkage and a declared background boundary before combined watch modelling. Reject generalizations to a whole-watch footprint, waterproof rating, accuracy certification, warranty, operating life or all 88746 services based only on this service dataset. | unsd-cpc3-88746, unsd-cpc3-watch-goods, tmi-nh3-guide, ghg-product-standard |\n\n"
       headings:
@@ -762,12 +791,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34591
-              line: 345
+              offset: 36835
+              line: 348
               column: 1
             end:
-              offset: 34613
-              line: 345
+              offset: 36857
+              line: 348
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -838,119 +867,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_closed_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_24142"
+      unit_id: "normative_24608"
       source_span:
         start:
-          offset: 24255
-          line: 310
+          offset: 24721
+          line: 311
           column: 1
         end:
-          offset: 24563
-          line: 310
+          offset: 25029
+          line: 311
           column: 309
     - pointer: "/allocation_rules/1"
       rule_id: "assign_direct_assembly"
       identity_kind: "explicit"
-      unit_id: "normative_24142"
+      unit_id: "normative_24608"
       source_span:
         start:
-          offset: 24564
-          line: 311
+          offset: 25030
+          line: 312
           column: 1
         end:
-          offset: 25003
-          line: 311
+          offset: 25469
+          line: 312
           column: 440
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_measured_shared_power"
       identity_kind: "explicit"
-      unit_id: "normative_24142"
+      unit_id: "normative_24608"
       source_span:
         start:
-          offset: 25004
-          line: 312
+          offset: 25470
+          line: 313
           column: 1
         end:
-          offset: 25534
-          line: 312
+          offset: 26000
+          line: 313
           column: 531
     - pointer: "/allocation_rules/3"
       rule_id: "avoid_watch_cooutput_credit"
       identity_kind: "explicit"
-      unit_id: "normative_24142"
+      unit_id: "normative_24608"
       source_span:
         start:
-          offset: 25535
-          line: 313
+          offset: 26001
+          line: 314
           column: 1
         end:
-          offset: 26078
-          line: 313
+          offset: 26544
+          line: 314
           column: 544
     - pointer: "/validation_rules/0"
       rule_id: "validate_applicable_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_34591"
+      unit_id: "normative_36835"
       source_span:
         start:
-          offset: 34686
-          line: 349
+          offset: 36930
+          line: 352
           column: 1
         end:
-          offset: 34993
-          line: 349
+          offset: 37237
+          line: 352
           column: 308
     - pointer: "/validation_rules/1"
       rule_id: "validate_first_build_scope"
       identity_kind: "explicit"
-      unit_id: "normative_34591"
+      unit_id: "normative_36835"
       source_span:
         start:
-          offset: 34994
-          line: 350
+          offset: 37238
+          line: 353
           column: 1
         end:
-          offset: 35423
-          line: 350
+          offset: 37667
+          line: 353
           column: 430
     - pointer: "/validation_rules/2"
       rule_id: "validate_release_link"
       identity_kind: "explicit"
-      unit_id: "normative_34591"
+      unit_id: "normative_36835"
       source_span:
         start:
-          offset: 35424
-          line: 351
+          offset: 37668
+          line: 354
           column: 1
         end:
-          offset: 35832
-          line: 351
+          offset: 38076
+          line: 354
           column: 409
     - pointer: "/validation_rules/3"
       rule_id: "validate_closed_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_34591"
+      unit_id: "normative_36835"
       source_span:
         start:
-          offset: 35833
-          line: 352
+          offset: 38077
+          line: 355
           column: 1
         end:
-          offset: 36260
-          line: 352
+          offset: 38504
+          line: 355
           column: 428
     - pointer: "/validation_rules/4"
       rule_id: "validate_profile_claims"
       identity_kind: "explicit"
-      unit_id: "normative_34591"
+      unit_id: "normative_36835"
       source_span:
         start:
-          offset: 36261
-          line: 353
+          offset: 38505
+          line: 356
           column: 1
         end:
-          offset: 36766
-          line: 353
+          offset: 39010
+          line: 356
           column: 506
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -979,27 +1008,27 @@ normative_context:
           column: 301
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24142"
+      unit_id: "normative_24608"
       source_span:
         start:
-          offset: 24142
-          line: 306
+          offset: 24608
+          line: 307
           column: 1
         end:
-          offset: 24182
-          line: 306
+          offset: 24648
+          line: 307
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34591"
+      unit_id: "normative_36835"
       source_span:
         start:
-          offset: 34591
-          line: 345
+          offset: 36835
+          line: 348
           column: 1
         end:
-          offset: 34613
-          line: 345
+          offset: 36857
+          line: 348
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1008,5 +1037,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:355de0531b313c9049b03e63882a63971ab737913ef4ad89ab407e6505374a03"
-  generated_content_sha256: "sha256:0c6f36588958b7c26f7f3ebca40354bacdf178638053250783a581486285dae4"
+    sha256: "sha256:cdf779f2555dab4d4a29981a0559306329f5a9c52713d4edb799555b1e62e275"
+  generated_content_sha256: "sha256:c984432aabc806ee03dca83abac8b249a55c1b9555ebaaf729ef194a74f26127"
