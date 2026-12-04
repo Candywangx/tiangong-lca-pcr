@@ -180,7 +180,7 @@ process_inventory:
           name: "Monoethanolamine"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use only when site material records identify monoethanolamine as the actual supplied exchange, with mass and purity basis. An alternative reagent or formulated supply requires its own identity and quantity basis."
+          description: "Use only when actual field supply identifies monoethanolamine. Preserve the supplied form, net mass and verified strength. For an aqueous product use a compatible solution or documented active-MEA basis once, and record separately added water separately. Use separate actual identities for other verified formulations. The Asnæs permit records design evidence, not an observed solvent delivery."
           amount:
             expression: "Attributable amount per reference flow."
             value_mode: "foreground_record"
@@ -193,6 +193,44 @@ process_inventory:
               source_ids:
                 - orsted-kalundborg-route
                 - eu-mrr-ccs
+            ranges: []
+        - row_id: capture_sodium_hydroxide_solution
+          role: "Aqueous sodium hydroxide for capture operations"
+          name: "Aqueous sodium hydroxide for capture operations"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only if the covered capture unit actually receives and uses an identified aqueous sodium hydroxide product for solvent reclaiming or pH control. Keep as-supplied mass and actual strength. Use one compatible solution or active-mass basis and measure any added water separately. A design specification does not establish field use."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_capture_chemicals_and_releases
+              source_ids:
+                - dk-epa-asnaes-capture-permit-2024
+            ranges: []
+        - row_id: capture_anhydrous_ammonia_makeup
+          role: "Anhydrous ammonia refrigerant makeup"
+          name: "Anhydrous ammonia refrigerant makeup"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply only for confirmed anhydrous ammonia added to an installed closed refrigeration circuit serving the covered liquefaction or cargo vapour cooling. Record actual makeup from service or stock records. Keep initial installed charge, reusable recovery and routine internal circulation separately in the equipment ledger instead of reporting each as recurring supply."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_capture_chemicals_and_releases
+              source_ids:
+                - dk-epa-asnaes-capture-permit-2024
             ranges: []
       waste:
         []
@@ -239,6 +277,26 @@ process_inventory:
                 - orsted-kalundborg-route
                 - eu-mrr-ccs
             ranges: []
+        - row_id: capture_mea_reclaimer_residue
+          role: "Aqueous monoethanolamine reclaimer residue"
+          name: "Aqueous monoethanolamine reclaimer residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only an independently identified aqueous MEA reclaimer residue sent as a separate waste transfer for actual treatment. Confirm composition, net mass as transferred and receiver. Keep recovered solvent and internal circulation in the plant ledger and exclude any amount already reported as spent solution."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_capture_chemicals_and_releases
+              source_ids:
+                - dk-epa-asnaes-capture-permit-2024
+                - tcm-mea-emissions-2017
+            ranges: []
       elementary:
         - row_id: capture_biogenic_co2_air
           role: "Biogenic carbon dioxide to air"
@@ -257,6 +315,65 @@ process_inventory:
               kind: "source_rule"
               source_ids:
                 - eu-mrr-ccs
+            ranges: []
+        - row_id: capture_mea_air
+          role: "Monoethanolamine from the capture outlet to air"
+          name: "Monoethanolamine from the capture outlet to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for confirmed monoethanolamine released at the actual atmospheric outlet of the covered capture unit. Retain solvent identity, detection limits and vapour or aerosol sampling coverage. Neither total amines nor unassigned solvent loss identifies this release."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_capture_chemicals_and_releases
+              source_ids:
+                - dk-epa-asnaes-capture-permit-2024
+                - tcm-mea-emissions-2017
+            ranges: []
+        - row_id: capture_nh3_stack_air
+          role: "Capture-attributable ammonia from the capture outlet to air"
+          name: "Capture-attributable ammonia from the capture outlet to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for independently substantiated ammonia attributable to the covered capture unit at the actual outlet. Where existing host flue gas contributes ammonia, separate the evidenced carry-through on a comparable operating and analytical basis. Distinguish physical NH3 from ammonia-equivalent reported nitrogen and short-term refrigeration incidents to a different outlet."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_capture_chemicals_and_releases
+              source_ids:
+                - dk-epa-asnaes-capture-permit-2024
+                - tcm-mea-emissions-2017
+            ranges: []
+        - row_id: capture_refrigerant_nh3_air
+          role: "Ammonia from the covered refrigeration circuit to air"
+          name: "Ammonia from the covered refrigeration circuit to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an attributable air release from the actual anhydrous ammonia refrigeration circuit. Require an event measurement or supported charge and recovery balance with the actual air pathway. Keep retained or recovered charge and unrelated or overlapping capture stack ammonia out of this amount."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_capture_chemicals_and_releases
+              source_ids:
+                - dk-epa-asnaes-capture-permit-2024
             ranges: []
   - id: ship_transfer
     label: "Ship transport and delivery at Øygarden"
@@ -281,12 +398,33 @@ process_inventory:
                 - orsted-kalundborg-route
                 - eu-mrr-ccs
             ranges: []
+        - row_id: ship_lng_bunker_fuel
+          role: "Liquefied natural gas bunker fuel"
+          name: "Liquefied natural gas bunker fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use the actual voyage and bunker records to confirm LNG in the vessel and covered fuel consumer. Record attributable supplied fuel mass by specification and origin. Keep separately evidenced pilot or auxiliary marine gas oil independent. Vessel design evidence does not establish the vessel, fuel grade or quantity for any accepted cargo."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_vessel_fuel_and_releases
+              source_ids:
+                - northern-lights-northern-pioneer
+                - epa-port-emission-guidance-2022
+                - eu-maritime-mrv-fuel
+            ranges: []
         - row_id: ship_marine_gas_oil
           role: "Marine gas oil"
           name: "Marine gas oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use the actual voyage and bunkering record if marine gas oil was consumed. Keep any other bunker fuel as a separate exchange and attribute return or positioning activity only once."
+          description: "Use actual voyage, bunkering and engine records for confirmed attributable marine gas oil, including pilot or auxiliary use if observed. Retain actual grade and source. Account for LNG separately and attribute return or positioning only once."
           amount:
             expression: "Attributable amount per reference flow."
             value_mode: "foreground_record"
@@ -353,7 +491,7 @@ process_inventory:
           name: "Fossil carbon dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Use verified direct fossil propulsion emissions or calculate them from the actual matched fuel and an evidenced factor. Exclude this elementary duplicate when selecting a supplier process with the same direct emission already inventoried."
+          description: "Use verified fossil combustion carbon dioxide from the actual propulsion and auxiliary fuel consumers, or the fuel and carbon calculation in Section 8. Keep unoxidized methane and separate bunker losses out of oxidized carbon. Keep the cargo vent and leakage ledger separate. Exclude overlapping foreground emissions if the selected supplier process already covers them."
           amount:
             expression: "Attributable amount per reference flow."
             value_mode: "foreground_record"
@@ -366,6 +504,48 @@ process_inventory:
               source_ids:
                 - northern-lights-certificates
                 - eu-mrr-ccs
+            ranges: []
+        - row_id: ship_lng_exhaust_methane_air
+          role: "Methane slip from onboard LNG fuel use to air"
+          name: "Methane slip from onboard LNG fuel use to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use validated exhaust results for an actual LNG fuel consumer or an applicable factor with matching engine technology, load, mode, fuel and control evidence. Keep unburned methane in exhaust separate from noncombustion LNG fuel losses and from captured CO₂ cargo releases. Document actual carbon origin before linking a native methane flow."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_vessel_fuel_and_releases
+              source_ids:
+                - northern-lights-northern-pioneer
+                - epa-port-emission-guidance-2022
+                - eu-maritime-mrv-fuel
+            ranges: []
+        - row_id: ship_lng_noncombustion_methane_air
+          role: "Methane from evidenced LNG bunker fuel release to air"
+          name: "Methane from evidenced LNG bunker fuel release to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for a verified attributable noncombustion fuel vent, leak or bunkering event within the covered vessel operation. Measure methane mass or calculate it from event gas mass and measured composition on the same basis. Exclude recovered gas, engine exhaust slip and cargo releases. Do not infer release from an unexplained stock difference."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: record_vessel_fuel_and_releases
+              source_ids:
+                - northern-lights-northern-pioneer
+                - epa-port-emission-guidance-2022
+                - eu-maritime-mrv-fuel
             ranges: []
   - id: storage_acceptance
     label: "Receiving, subsea transfer, injection and verification"
@@ -517,6 +697,30 @@ dataset_production:
       site_scope: "Kalundborg load point, cargo tanks and Øygarden receipt"
       aggregation_rule: "Keep serial transfers separate and normalize each attributable burden per reference flow."
       quality_evidence: "Signed transfer records, fuel log and factor provenance, meter calibration and discrepancy resolution"
+    - protocol_id: record_capture_chemicals_and_releases
+      process_id: "capture_condition"
+      flow_role: "Actual chemical supplies, circuit losses and capture outlet releases"
+      record_type: "Chemical issue, maintenance, test and waste transfer records"
+      raw_fields: "Chemical, supplier, recorded form and strength, measured mass, issue, return and stock; solvent run and residue recipient; installed circuit ID and refrigerant makeups, service and recovery; outlet, host contribution, species, sample basis, concentration, flow, interval and reporting limits"
+      collection_method: "Join validated issue and equipment maintenance to the covered operations. Match species measurements after controls and physical flow and document any justified upstream contribution or separately verified leak. Keep returned solvent or refrigerant and actually shipped waste independent of emitted amounts."
+      unit: "kg and mass fraction; original concentration and flow units"
+      frequency: "Per issue, service or sample and operating interval"
+      temporal_coverage: "Same attributable capture and liquefaction period including supported release events"
+      site_scope: "Covered capture equipment, actual atmospheric outlet, refrigeration circuit and receiving interface"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Supply and service records, representative species assays and uncertainty, transfer manifests and circuit reconciliation"
+    - protocol_id: record_vessel_fuel_and_releases
+      process_id: "ship_transfer"
+      flow_role: "Actual bunker fuel and vessel source releases"
+      record_type: "Bunker delivery, tank and consumer meters, voyage and emissions logs"
+      raw_fields: "Vessel ID, consumer and engine technology, leg, fuel specification and provenance, measured fuel quantity and heating basis if used, tank opening and closing, pilot fuel, mode and load, separately measured exhaust slip, bunker vent/leak/recovery, factor or test and supplier coverage"
+      collection_method: "Match fuel tank and engine logs to actual legs, phases and events. Prefer source or event-specific measurements for methane and carbon dioxide. Use only a compatible source- and mode-specific calculation with documented limits. Reconcile all fuel consumers and recorded onboard losses to bunker and stock totals."
+      unit: "kg fuel or emitted substance and original measurement units"
+      frequency: "Per voyage, engine/mode interval, stock cut and actual event"
+      temporal_coverage: "Same eligible loaded leg, attributable return, waiting and positioning periods"
+      site_scope: "Declared ship fuel delivery point, fuel consumer, exhaust and evidenced event release point"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Carrier and bunker receipts, meter reconciliation, engine specifications, factor scope or test, supplier coverage audit"
     - protocol_id: record_storage_and_acceptance
       process_id: "storage_acceptance"
       flow_role: "Storage receipt, injection, monitoring and verified service"
@@ -578,6 +782,27 @@ dataset_production:
         - dea-ccs-requirements
         - northern-lights-certificates
         - gassnova-annual-2025
+    - id: reconcile_capture_chemicals
+      applies_to: "Chemical makeup, residuals and species-specific capture or refrigeration releases"
+      rule: "Reconcile separate stocks and net fresh issues by actual material, grade and aqueous concentration. Carry circulation, retained in-use charge and recovered solvent or refrigerant separately. Require actual treatment evidence for a separately transferred waste. Use validated observed air mass, or sum relevant post-control concentrations multiplied by exhaust volume for matched operating intervals on the same gas basis, converted to kg. Attribute documented capture-side release separately from paired host carry-through where independently supported. Keep physical ammonia distinct from any ammonia-equivalent measure. For a refrigerant release require a measured event or supported equipment balance with verified fate. Do not infer a release from unresolved solvent or equipment differences."
+      inputs:
+        - record_capture_chemicals_and_releases
+        - record_capture_utilities_and_waste
+      output: "Attributable chemical, waste and physical species amounts with distinct outlets or receiving interfaces"
+      source_ids:
+        - dk-epa-asnaes-capture-permit-2024
+        - tcm-mea-emissions-2017
+    - id: reconcile_vessel_bunkers
+      applies_to: "Actual bunker supply and vessel exhaust"
+      rule: "Reconcile opening stock and bunkered quantities by fuel grade with closing stock, returns, metered fuel entering each consumer and measured independent fuel losses. Use actual allocated net fuel supply including any separately evidenced in-scope fuel losses once, and retain the signed unexplained difference. For exhaust activity use fuel actually delivered to the consumer, including its evidenced exhaust slip, excluding separate bunker losses and recoveries. Use measured methane or multiply matched consumer activity by a documented applicable factor with consistent units, actual technology, duty, load and fuel. Independently measure methane in noncombustion fuel events. Document any factor coverage of both pathways and prevent overlap. For combustion carbon dioxide use measured results, or compatible actual fuel-carbon evidence and verified oxidation, accounting for unoxidized carbon once. Separate documented fuel origin and retain actual cargo releases in the cargo ledger. Use matched supply-only fuel backgrounds when separately modeling ship operation. If a compatible carrier process includes this same activity, verify coverage by leg, fuel and release and prevent duplicate inclusion."
+      inputs:
+        - record_vessel_fuel_and_releases
+        - record_ship_custody
+      output: "Attributable supplies and nonoverlapping physical vessel emission masses"
+      source_ids:
+        - northern-lights-northern-pioneer
+        - epa-port-emission-guidance-2022
+        - eu-maritime-mrv-fuel
     - id: normalize_attributable_exchanges
       applies_to: "full-chain inventory"
       rule: "Divide each attributable total for the matched source cohort by its positive accepted storage mass. Keep justified shares of failed and reworked batches, idling, repeated transfer, eligible positioning and clean-up. Defer an unmatched balance until a qualified allocation is supported."
@@ -625,6 +850,13 @@ validation_rules:
       - dea-ccs-contract
       - eu-mrr-ccs
       - northern-lights-certificates
+  - rule_id: validate_ship_and_capture_sources
+    applies_to: "Fuel and capture exchanges and actual coverage"
+    rule: "Verify actual vessel and cargo linkage, fuel and consumer eligibility, solvent and material identities, measured or supported receiving pathways and spatial and temporal coverage. Confirm recorded exhaust, bunker and cargo release amounts are mutually exclusive. Verify host carry-through, refrigeration and capture outlet quantities are separated and background coverage does not duplicate foreground exchanges. A design or proposed voyage remains insufficient to establish completed service or a site dataset."
+    source_ids:
+      - dk-epa-asnaes-capture-permit-2024
+      - northern-lights-northern-pioneer
+      - eu-maritime-mrv-fuel
   - rule_id: validate_claim_boundary
     applies_to: "storage and climate reporting"
     rule: "Confirm the dossier uses acceptance solely as service output evidence. Any separately modeled climate balance requires its own boundary, origin attribution, host and upstream emissions, monitoring and declared claim ownership. Do not infer avoided emissions, permanence performance or a negative emission per kg accepted."
@@ -673,13 +905,33 @@ data_sources:
     type: "literature"
     reference: "[Northern Lights, first CO₂ storage certificates, 8 December 2025](https://norlights.com/news/northern-lights-has-issued-first-co%E2%82%82-storage-certificates/)"
     used_for: "Brevik cargo-specific measured storage evidence and linked lifecycle-emission disclosure, supporting separate transport, injection and accepted storage records"
+  - id: "dk-epa-asnaes-capture-permit-2024"
+    type: "official_guidance"
+    reference: "[Danish Environmental Protection Agency, Asnæs carbon capture environmental permit, 20 December 2024, PDF pp. 93, 96, 100, 114–118 and 158–159](https://mst.dk/media/ayajn1oo/20241220-asv-cc-miljoegodkendelse-_-final-2024-komprimeret.pdf#page=116)"
+    used_for: "Identifies candidate sodium hydroxide solution, aqueous amine design and closed anhydrous-ammonia cooling, with separate host and capture NH3 pathways. No operating amounts are inferred."
+  - id: "tcm-mea-emissions-2017"
+    type: "literature"
+    reference: "[Morken et al., Degradation and Emission Results of Amine Plant Operations from MEA Testing at the CO2 Technology Centre Mongstad, 2017, pp. 1245–1262](https://gassnova.no/app/uploads/sites/5/2022/04/06-Solvent-Degradation-Management-and-Reclaiming.pdf#page=8)"
+    used_for: "Primary plant trial confirms distinct MEA and NH3 methods and disjoint reclaimer and residual handling. Site and solvent trial data are not adopted for Asnæs."
+  - id: "northern-lights-northern-pioneer"
+    type: "literature"
+    reference: "[Northern Lights, Northern Pioneer key specifications](https://norlights.com/news/northern-lights-first-co2-transport-ship-ready-for-delivery/)"
+    used_for: "Carrier identifies LNG fuel for this vessel design. The actual ship and fuel use remain voyage-specific."
+  - id: "epa-port-emission-guidance-2022"
+    type: "official_guidance"
+    reference: "[US EPA, Port Emissions Inventory Guidance, April 2022, §§3.3–3.6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1014J1S.TXT)"
+    used_for: "Supports actual fuel consumer and mode differentiation across ship activity. Factors require applicability evidence."
+  - id: "eu-maritime-mrv-fuel"
+    type: "official_guidance"
+    reference: "[EU Regulation 2015/757, Annex I, ship fuel monitoring methods and release reporting factors](https://eur-lex.europa.eu/eli/reg/2015/757/2025-01-01/eng)"
+    used_for: "Documents fuel delivery, tanks and actual consumer accounting and separate methane slip and fugitive coverage. Does not set a site LCI factor."
   - id: "eu-mrr-ccs"
     type: "official_guidance"
     reference: "[EU Implementing Regulation 2018/2066, consolidation 27 May 2025, Articles 40–46 and 49 and Annex IV §§21–23](https://eur-lex.europa.eu/eli/reg_impl/2018/2066/2025-05-27/eng/pdf)"
     used_for: "Technical context for transferred CO₂, transport endpoints, measurement uncertainty and storage-site releases, subject to the study’s actual approved monitoring method"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2bfc8101161764a819df1d021c5ed921c05b98d61fd290d64b6b66c3ff008f9a"
+  source_sha256: "sha256:7892d0229d880f14087743e057df85a98ce7f9838877a1de199afa5e4cad4fd6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6706"
@@ -730,16 +982,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23390"
+    - unit_id: "normative_32514"
       family: "allocation"
       span:
         start:
-          offset: 23390
-          line: 352
+          offset: 32514
+          line: 487
           column: 1
         end:
-          offset: 25391
-          line: 360
+          offset: 34515
+          line: 495
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_causal_resources` | capture, CHP and shared terminal utilities | Assign directly metered capture auxiliaries to the service. For shared CHP steam, document steam flow, net delivered heat and actual effect on host heat and power. Reconcile to plant energy and assign the same heat extraction once across linked systems. Use direct measurement and operation-specific causal shares of the remaining utilities, with totals and uncertainty. When steam main data, causal attribution or actual host burden changes are material and unavailable, report incomplete coverage. | `orsted-kalundborg-route`, `eu-mrr-ccs` |\n| `allocate_disjoint_transport` | shared voyage, terminals and injection | First separate attributable operations, including positioning, waiting, failed runs and returns. For inseparable voyage movement use reconciled carried CO₂ mass by actual route leg where it represents load service. Attribute fixed/shared terminal and pipe loads using measured occupancy, runtime or throughput for the same interval where causal. Reconcile all source shares and test sensitivity where allocation is material. Use supplier process data once at the same gate. | `northern-lights-certificates`, `eu-mrr-ccs` |\n| `avoid_transfer_and_claim_duplicates` | accepted service, physical CO₂, host products and certificates | Reconcile physical transfers by cargo, source lot and paired gate. Only the verified source share enters the service denominator. Keep co-produced host heat and electricity identified in their own system. Record any independently useful service co-output only with documented purpose and actual use, and justify separate attribution. Keep registry, payment and climate claims as distinct records. Apply no generic avoided emissions, credit, or inferred durability for completing the service. | `dea-ccs-contract`, `northern-lights-certificates`, `eu-mrr-ccs` |\n\n"
       headings:
@@ -758,12 +1010,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23390
-              line: 352
+              offset: 32514
+              line: 487
               column: 1
             end:
-              offset: 23430
-              line: 352
+              offset: 32554
+              line: 487
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -778,18 +1030,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34893"
+    - unit_id: "normative_49177"
       family: "validation"
       span:
         start:
-          offset: 34893
-          line: 391
+          offset: 49177
+          line: 530
           column: 1
         end:
-          offset: 36965
-          line: 400
+          offset: 51950
+          line: 540
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_contract_and_storage_gate` | eligibility and completion | Confirm single wood-chip CHP source, executed whole-chain contract, validated ship and end points, permit and operator records, and independent verification. Treat capture-only, transport-only and commissioning evidence as insufficient for a completed service. | `unsd-cpc3-94450`, `dea-award-2023`, `dea-tender-evaluation`, `orsted-kalundborg-route`, `gassnova-annual-2025` |\n| `validate_amount_and_cutoff` | reference mass, balance and accepted quantities | Recalculate the corrected positive kg denominator from distinct accepted source allocations. Check composition, stock transfer, paired gates, signed corrections and source-attributed injection. Escalate over-attribution or material balance differences outside evidenced uncertainty. Require actual departure, receipt and injection records for the accepted cohort. | `eu-mrr-ccs`, `northern-lights-certificates` |\n| `validate_exchange_identities_and_coverage` | line, ship, storage and model links | Review metered utilities, stage-specific releases, actual fates and supplier coverage including treatment and infrastructure. Verify independent service and physical flow identities with property and units before native linkage. Verify one inventory link for each included activity and record failed, skipped and unresolved checks. Missing verified acceptance, material identity, or cohort evidence prevents qualified reuse. | `dea-ccs-contract`, `eu-mrr-ccs`, `northern-lights-certificates` |\n| `validate_claim_boundary` | storage and climate reporting | Confirm the dossier uses acceptance solely as service output evidence. Any separately modeled climate balance requires its own boundary, origin attribution, host and upstream emissions, monitoring and declared claim ownership. Do not infer avoided emissions, permanence performance or a negative emission per kg accepted. | `dea-ccs-contract`, `northern-lights-certificates`, `eu-mrr-ccs` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_contract_and_storage_gate` | eligibility and completion | Confirm single wood-chip CHP source, executed whole-chain contract, validated ship and end points, permit and operator records, and independent verification. Treat capture-only, transport-only and commissioning evidence as insufficient for a completed service. | `unsd-cpc3-94450`, `dea-award-2023`, `dea-tender-evaluation`, `orsted-kalundborg-route`, `gassnova-annual-2025` |\n| `validate_amount_and_cutoff` | reference mass, balance and accepted quantities | Recalculate the corrected positive kg denominator from distinct accepted source allocations. Check composition, stock transfer, paired gates, signed corrections and source-attributed injection. Escalate over-attribution or material balance differences outside evidenced uncertainty. Require actual departure, receipt and injection records for the accepted cohort. | `eu-mrr-ccs`, `northern-lights-certificates` |\n| `validate_exchange_identities_and_coverage` | line, ship, storage and model links | Review metered utilities, stage-specific releases, actual fates and supplier coverage including treatment and infrastructure. Verify independent service and physical flow identities with property and units before native linkage. Verify one inventory link for each included activity and record failed, skipped and unresolved checks. Missing verified acceptance, material identity, or cohort evidence prevents qualified reuse. | `dea-ccs-contract`, `eu-mrr-ccs`, `northern-lights-certificates` |\n| `validate_ship_and_capture_sources` | Fuel and capture exchanges and actual coverage | Verify actual vessel and cargo linkage, fuel and consumer eligibility, solvent and material identities, measured or supported receiving pathways and spatial and temporal coverage. Confirm recorded exhaust, bunker and cargo release amounts are mutually exclusive. Verify host carry-through, refrigeration and capture outlet quantities are separated and background coverage does not duplicate foreground exchanges. A design or proposed voyage remains insufficient to establish completed service or a site dataset. | `dk-epa-asnaes-capture-permit-2024`; `northern-lights-northern-pioneer`; `eu-maritime-mrv-fuel` |\n| `validate_claim_boundary` | storage and climate reporting | Confirm the dossier uses acceptance solely as service output evidence. Any separately modeled climate balance requires its own boundary, origin attribution, host and upstream emissions, monitoring and declared claim ownership. Do not infer avoided emissions, permanence performance or a negative emission per kg accepted. | `dea-ccs-contract`, `northern-lights-certificates`, `eu-mrr-ccs` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -806,12 +1058,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34893
-              line: 391
+              offset: 49177
+              line: 530
               column: 1
             end:
-              offset: 34915
-              line: 391
+              offset: 49199
+              line: 530
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -869,93 +1121,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_causal_resources"
       identity_kind: "explicit"
-      unit_id: "normative_23390"
+      unit_id: "normative_32514"
       source_span:
         start:
-          offset: 23503
-          line: 356
+          offset: 32627
+          line: 491
           column: 1
         end:
-          offset: 24123
-          line: 356
+          offset: 33247
+          line: 491
           column: 621
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_disjoint_transport"
       identity_kind: "explicit"
-      unit_id: "normative_23390"
+      unit_id: "normative_32514"
       source_span:
         start:
-          offset: 24124
-          line: 357
+          offset: 33248
+          line: 492
           column: 1
         end:
-          offset: 24721
-          line: 357
+          offset: 33845
+          line: 492
           column: 598
     - pointer: "/allocation_rules/2"
       rule_id: "avoid_transfer_and_claim_duplicates"
       identity_kind: "explicit"
-      unit_id: "normative_23390"
+      unit_id: "normative_32514"
       source_span:
         start:
-          offset: 24722
-          line: 358
+          offset: 33846
+          line: 493
           column: 1
         end:
-          offset: 25389
-          line: 358
+          offset: 34513
+          line: 493
           column: 668
     - pointer: "/validation_rules/0"
       rule_id: "validate_contract_and_storage_gate"
       identity_kind: "explicit"
-      unit_id: "normative_34893"
+      unit_id: "normative_49177"
       source_span:
         start:
-          offset: 34988
-          line: 395
+          offset: 49272
+          line: 534
           column: 1
         end:
-          offset: 35434
-          line: 395
+          offset: 49718
+          line: 534
           column: 447
     - pointer: "/validation_rules/1"
       rule_id: "validate_amount_and_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_34893"
+      unit_id: "normative_49177"
       source_span:
         start:
-          offset: 35435
-          line: 396
+          offset: 49719
+          line: 535
           column: 1
         end:
-          offset: 35930
-          line: 396
+          offset: 50214
+          line: 535
           column: 496
     - pointer: "/validation_rules/2"
       rule_id: "validate_exchange_identities_and_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_34893"
+      unit_id: "normative_49177"
       source_span:
         start:
-          offset: 35931
-          line: 397
+          offset: 50215
+          line: 536
           column: 1
         end:
-          offset: 36510
-          line: 397
+          offset: 50794
+          line: 536
           column: 580
     - pointer: "/validation_rules/3"
-      rule_id: "validate_claim_boundary"
+      rule_id: "validate_ship_and_capture_sources"
       identity_kind: "explicit"
-      unit_id: "normative_34893"
+      unit_id: "normative_49177"
       source_span:
         start:
-          offset: 36511
-          line: 398
+          offset: 50795
+          line: 537
           column: 1
         end:
-          offset: 36963
-          line: 398
+          offset: 51495
+          line: 537
+          column: 701
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_claim_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_49177"
+      source_span:
+        start:
+          offset: 51496
+          line: 538
+          column: 1
+        end:
+          offset: 51948
+          line: 538
           column: 453
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -984,27 +1249,27 @@ normative_context:
           column: 267
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23390"
+      unit_id: "normative_32514"
       source_span:
         start:
-          offset: 23390
-          line: 352
+          offset: 32514
+          line: 487
           column: 1
         end:
-          offset: 23430
-          line: 352
+          offset: 32554
+          line: 487
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34893"
+      unit_id: "normative_49177"
       source_span:
         start:
-          offset: 34893
-          line: 391
+          offset: 49177
+          line: 530
           column: 1
         end:
-          offset: 34915
-          line: 391
+          offset: 49199
+          line: 530
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1013,5 +1278,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2bfc8101161764a819df1d021c5ed921c05b98d61fd290d64b6b66c3ff008f9a"
-  generated_content_sha256: "sha256:38c3c9fce0f25f154f1699014c371c3bf66e71dbaeedd0bcd1370178e3b5c1c8"
+    sha256: "sha256:7892d0229d880f14087743e057df85a98ce7f9838877a1de199afa5e4cad4fd6"
+  generated_content_sha256: "sha256:f037cd58bf5e4ba2ae4e582bf57185cd3110499f869b9c1d516904ddf4d83be4"
