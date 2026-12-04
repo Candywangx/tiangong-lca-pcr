@@ -251,7 +251,7 @@ process_inventory:
           name: "Pipeline natural gas for drying and firing"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "The exchange is the supplied pipeline fuel entering thermal operations."
+          description: "Apply the supply and firing rules in Section 8. Retain the matched kiln gas supply separately from actual fired activity and documented noncombustion losses."
           amount:
             expression: "Where pipeline natural gas is used, calculate consumed energy for the matched thermal equipment from metered energy or corrected volume and matched calorific value, on the declared gross or net basis. Account for fuel supply and direct plant releases separately."
             value_mode: "calculated_value"
@@ -310,13 +310,13 @@ process_inventory:
             ranges: []
       elementary:
         - row_id: kiln_co2
-          role: "Carbon dioxide released to air from thermal operations"
-          name: "Carbon dioxide released to air from thermal operations"
+          role: "Fossil carbon dioxide from thermal operations to air"
+          name: "Fossil carbon dioxide from thermal operations to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Thermal conversion can release carbon dioxide from fuel combustion and from carbon in the clay body."
+          description: "Use only the fossil component established by measurements or supported actual fuel carbon and oxidation evidence. Keep any documented fossil organic carbon in the feed separate from fossil fuel attribution in the source ledger. Exclude independently identified mineral carbonate or biogenic carbon dioxide."
           amount:
-            expression: "Where reported, use measured emitted carbon dioxide or supported site-specific carbon accounting. Preserve separate fuel and feed-derived estimates and fossil, mineral or biogenic origin with their evidence. Use separate compatible native flows when the chosen inventory distinguishes those origins and reconcile to any measured total without addition to it."
+            expression: "Attributable emitted mass per 1 kg reference flow."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -324,8 +324,50 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
+              collection_protocol_id: cp_kiln_species
               source_ids:
                 - epa-brick-ap42-1997
+                - ipcc-stationary-combustion-2006
+            ranges: []
+        - row_id: kiln_mineral_co2
+          role: "Carbon dioxide from clay-body carbonate decomposition to air"
+          name: "Carbon dioxide from clay-body carbonate decomposition to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual bodies contain mineral carbonates and evidence supports decomposition in the declared kiln operation. Quantify the attributable process release separately from fuel and organic feed emissions. Use a compatible native representation for the evidenced mineral origin and do not relabel it as burning fossil fuel or as biogenic."
+          amount:
+            expression: "Attributable emitted mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_kiln_species
+              source_ids:
+                - epa-brick-ap42-1997
+                - ipcc-carbonate-process-2006
+            ranges: []
+        - row_id: kiln_biogenic_co2
+          role: "Biogenic carbon dioxide from brick thermal operations to air"
+          name: "Biogenic carbon dioxide from brick thermal operations to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include only the portion supported by actual biogenic carbon provenance and attributable release. Verify the relevant constituent and conversion evidence. Do not classify all organic matter in clay as biogenic or use a stack total as the measured biogenic amount."
+          amount:
+            expression: "Attributable emitted mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_kiln_species
+              source_ids:
+                - epa-brick-ap42-1997
+                - ipcc-stationary-combustion-2006
             ranges: []
         - row_id: kiln_co
           role: "Carbon monoxide released to air from thermal operations"
@@ -360,6 +402,85 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
+              source_ids:
+                - epa-brick-ap42-1997
+            ranges: []
+        - row_id: kiln_nox
+          role: "Kiln nitrogen oxides to air as NO2 equivalent"
+          name: "Kiln nitrogen oxides to air as NO2 equivalent"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use verified thermal-operation NOx reported as NO2-equivalent mass. Record the original method and convention and convert independently measured species only with documented compatible evidence. Keep NOx aggregates separate from species mass where the same constituents are already covered, and from nitrous oxide."
+          amount:
+            expression: "Attributable emitted mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_kiln_species
+              source_ids:
+                - epa-brick-ap42-1997
+                - epa-natural-gas-ap42
+            ranges: []
+        - row_id: kiln_ch4
+          role: "Methane from natural gas firing to air"
+          name: "Methane from natural gas firing to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for substantiated methane from actual gas firing. Include burner exhaust methane during matched start-up or shutdown firing when covered by evidence. Do not include separate upstream supply losses or site purges in combustion emissions. Match measurement or factor to the fuel, device and operating state."
+          amount:
+            expression: "Attributable emitted mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_kiln_species
+              source_ids:
+                - epa-natural-gas-ap42
+                - ipcc-stationary-combustion-2006
+            ranges: []
+        - row_id: kiln_n2o
+          role: "Nitrous oxide from natural gas firing to air"
+          name: "Nitrous oxide from natural gas firing to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for substantiated nitrous oxide from actual gas firing. Match the test or applicable factor to installed equipment, duty and controls. A total nitrogen oxides result, including one expressed as NO2 equivalent, provides no N2O quantity."
+          amount:
+            expression: "Attributable emitted mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_kiln_species
+              source_ids:
+                - epa-natural-gas-ap42
+                - ipcc-stationary-combustion-2006
+            ranges: []
+        - row_id: kiln_hcl
+          role: "Hydrogen chloride from thermal operations to air"
+          name: "Hydrogen chloride from thermal operations to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an independently evidenced post-control air release of HCl from the actual clay-body heating operation. Require a representative HCl-specific stack test or documented site-specific calculation with identified chlorine source and applicable controls. Total feed chlorine, captured chloride, and total halides are not emitted HCl mass."
+          amount:
+            expression: "Attributable emitted mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_kiln_species
               source_ids:
                 - epa-brick-ap42-1997
             ranges: []
@@ -557,6 +678,18 @@ dataset_production:
       site_scope: "inspection line, release point, scales and residual tracking sites"
       aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "traceable QC decision, scale and tare records, signed handoff, metering and receiving documents"
+    - protocol_id: cp_kiln_species
+      process_id: "dry_fire_cool"
+      flow_role: "Kiln fuel activity and emission coverage"
+      record_type: "Burner, fuel and outlet coverage register"
+      raw_fields: "Asset; meter and interval; fuel state and corrected quantity; ignition, firing, low fire and shutdown logs; unused gas fates; fuel specification and origin; heating-value basis; feed lot and composition where relevant; stack source and controls; sampled species, original gas basis, concentration and volume or validated mass; factor applicability and background process boundary"
+      collection_method: "Link metering to actual fuel-fired intervals and retain test, instrument and coverage records. Document fuel and feed at the same operations and assign shared quantities only with causal evidence."
+      unit: "kg of emitted substance, original fuel units, MJ and hours where used"
+      frequency: "By operating interval and representative monitoring window"
+      temporal_coverage: "Matched thermal campaign through startup, operation, shutdown and attributable rework"
+      site_scope: "Actual dryer/kiln, defined burner, treatment and discharge points"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter and operating records, laboratory or verified source evidence, coverage and factor source readback"
     - protocol_id: cp_air
       process_id: "dry_fire_cool"
       flow_role: "Direct emissions and capture evidence"
@@ -625,6 +758,40 @@ dataset_production:
       source_ids:
         - epa-brick-ap42-1997
         - jrc-ceramic-bref-2007
+    - id: calc_active_kiln_fuel
+      applies_to: "Fired activity and supply coverage"
+      rule: "Reconcile fuel supplied to each dryer or kiln by metered interval and burner state. Use the actual fuel fired as activity for combustion factors, including attributable ignition, low fire, hot holding and shutdown only while fuel is fired. Keep unburned purges, vents and supply leaks outside the combustion activity and account for their verified fate separately. Retain original fuel volume or mass, reference conditions, measured gas composition and carbon origin, and the matching net or gross heating value if converted to energy. When separately reporting foreground burner emissions, link fuel supply to the site inlet using a dataset that excludes the same combustion. If a compatible fuel-use dataset includes the operation, document exactly which device, intervals and exchanges it covers and omit duplicate foreground amounts for those emissions. Recovered heat is internal."
+      inputs:
+        - cp_thermal
+        - cp_kiln_species
+      output: "Matched fuel activity and supply or use coverage by asset and interval"
+      source_ids:
+        - epa-brick-ap42-1997
+        - epa-natural-gas-ap42
+        - ipcc-stationary-combustion-2006
+    - id: calc_kiln_species_coverage
+      applies_to: "Additional kiln species and outlet coverage"
+      rule: "Prefer validated post-control emitted mass for each species at the actual outlet. Otherwise multiply representative, compatible stack concentration by exhaust volume for the same interval after aligning units, gas reference conditions and wet/dry, oxygen or dilution basis. If measurement does not cover a combustion contribution, use actual fired activity multiplied by a documented applicable species-specific factor. Match fuel and burner or kiln design, duty, control and factor basis. Use kg per matching fuel unit or kg per energy unit with consistent net or gross basis. Apply source-specific uncertainty to extrapolated operation. Treat combined-stack mass as the total for its covered species and interval. Add separately estimated burner or feed contributions only for demonstrably uncovered sources or periods. Do not infer a release from material use, an unmatched factor, an unexplained balance, or a non-detect. Disclose applicable flows with missing coverage as unresolved."
+      inputs:
+        - cp_air
+        - cp_kiln_species
+      output: "Source- and interval-matched emitted mass in kg and uncovered amounts"
+      source_ids:
+        - epa-brick-ap42-1997
+        - epa-natural-gas-ap42
+        - ipcc-stationary-combustion-2006
+    - id: calc_kiln_carbon_origin
+      applies_to: "Kiln carbon dioxide by origin"
+      rule: "First identify fossil fuel, separately evidenced fossil organic feed, mineral carbonate and evidenced biogenic carbon sources on the same kiln and interval. Use valid origin-resolved observations or a supported carbon balance on the actual inputs, oxidation, retained carbon and other evidenced exits. Convert oxidized carbon mass to CO2 by the molar-mass ratio 44/12 when that is the calculation basis. For mineral feed use verified carbonate composition and reacted fraction or an equivalent site-specific balance that accounts for retained carbonate and removed solids. Compare all supported portions with any matched measured total and retain the unresolved component in the monitoring ledger. Report only the supported disjoint portions, never the combined total plus components. A measured total alone cannot assign origin."
+      inputs:
+        - cp_kiln_species
+        - cp_air
+        - cp_thermal
+      output: "Separately supported carbon dioxide amounts by origin and unresolved stack coverage"
+      source_ids:
+        - epa-brick-ap42-1997
+        - ipcc-carbonate-process-2006
+        - ipcc-stationary-combustion-2006
     - id: normalize_service
       applies_to: "all recorded exchanges"
       rule: "Divide each attributable external exchange amount by A to report its inventory coefficient per 1 kg reference flow. The service reference amount is 1 kg. Disclose independently normalized customer custody quantities separately from attributable exchanges in the service graph."
@@ -670,6 +837,13 @@ validation_rules:
     source_ids:
       - wienerberger-kingsbury-epd
       - jrc-ilcd-detailed-2010
+  - rule_id: verify_kiln_source_coverage
+    applies_to: "Kiln emissions and source boundary"
+    rule: "Check device and interval coverage, fuel fired versus separately evidenced noncombustion fates, test or factor applicability and unit conversion. Verify combined exhaust and fuel supply/use linkage without duplication. Keep unresolved origin or release coverage visible."
+    source_ids:
+      - epa-brick-ap42-1997
+      - epa-natural-gas-ap42
+      - ipcc-stationary-combustion-2006
   - rule_id: validate_inventory
     applies_to: "measured resources and balance"
     rule: "Verify common cohort matching, wet and fired states, utility conversions and shares, actual air media and species or fractions, residual fates and finite nonnegative amounts in the declared directions. Document verified absences separately from missing values. If material balance, causal assignment or coverage remains unresolved, the inventory is incomplete. No universal numeric yield, energy, loss or emission range qualifies a dataset."
@@ -716,6 +890,18 @@ data_sources:
     type: "literature"
     reference: "Wienerberger Limited, Kingsbury Brickworks environmental product declaration for 2022 production, https://manage.epdhub.com/declarations/ceramic-and-clay-products/wienerberger-limited/5282/wienerberger-kingsbury-brickworks-2/"
     used_for: "Actual industrial manufacture, declared masonry-unit grades and specification context. Product-average numbers and factory-specific technical parameters are not used for toll inventory."
+  - id: "epa-natural-gas-ap42"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §1.4 Natural Gas Combustion, corrected October 2026, §§1.4.1–1.4.2 and Tables 1.4-1–2](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf#page=7)"
+    used_for: "Combustion species and factor basis by source and control. Document source applicability before use. Boiler factors alone do not establish kiln values."
+  - id: "ipcc-stationary-combustion-2006"
+    type: "official_guidance"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 2, §§2.3.1–2.3.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11)"
+    used_for: "Supports fuel activity and applicable species-specific factors on compatible bases. No national default is adopted as a kiln-specific value."
+  - id: "ipcc-carbonate-process-2006"
+    type: "official_guidance"
+    reference: "[IPCC 2006 Guidelines, Volume 3, Chapter 2, §§2.5.1–2.5.1.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf#page=33)"
+    used_for: "Identifies carbonate process emissions in ceramics and supports source-specific carbonate composition and activity data, separately from fuel combustion. No generic clay composition or reaction fraction is assumed."
   - id: "epa-brick-ap42-1997"
     type: "official_guidance"
     reference: "US EPA, AP-42 §11.3 Brick and Structural Clay Product Manufacturing, August 1997, §§11.3.1–11.3.3, https://www.epa.gov/sites/default/files/2020-10/documents/c11s03.pdf"
@@ -730,7 +916,7 @@ data_sources:
     used_for: "Subdivision and physically justified allocation, measurable foreground data quality and LCI calculation conventions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9545dd03feffeef9a359599aa4aac5e5f7eef820d5fa0fc21e7dbd44a6ef5d25"
+  source_sha256: "sha256:c8c022deaa58a1a771499fe26974b456c8a46536dffa6bf1cf175efe2d0d76f8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8206"
@@ -781,16 +967,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27398"
+    - unit_id: "normative_32816"
       family: "allocation"
       span:
         start:
-          offset: 27398
-          line: 385
+          offset: 32816
+          line: 476
           column: 1
         end:
-          offset: 29388
-          line: 393
+          offset: 34806
+          line: 484
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| assign_order_load | dedicated resources and runs | Subdivide by operation and meter before allocation. Assign dedicated meter readings, material issues, source releases and receipt-based waste treatment to the order. Keep attributable set-up, start-up, hot holding, failed runs, rework, shutdown and cleaning in the matched cohort. Leave stock carried across periods with its attributable unnormalized burden vector. | `jrc-ilcd-detailed-2010`, `epa-brick-ap42-1997` |\n| allocate_measured_pool | shared equipment and shared releases | Define each residual load pool and its measured interval after deducting direct submeter totals. Prefer a measured causal driver, such as line-specific electricity or measured thermal demand. Where justified against site load data for comparable runs, use occupied carrier area multiplied by time for a shared continuous kiln service pool. Include all jobs drawing on that pool, including own-account jobs and failed ware. Document the basis for unattributed idle load and the effect of plausible alternative drivers on material results. If causal allocation cannot be supported, the dataset is incomplete. | `jrc-ilcd-detailed-2010`, `jrc-ceramic-bref-2007` |\n| distinguish_fates | customer returns and process residuals | Document separately the authorized within-order reuse of eligible rejects, inventory held, unused clay or finished bricks returned under custody, offsite treatment, and deliberate recovery production. Cancel internal return once on consolidation. Link external recycling of a waste to its actual treatment and provider with the disclosed study convention. Do not assign automatic avoided-product credits. An independently valued secondary output calls for a study-specific multifunctionality assessment outside this single-service profile. | `unsd-cpc-3-0-2025`, `jrc-ilcd-detailed-2010`, `jrc-ceramic-bref-2007` |\n\n"
       headings:
@@ -809,12 +995,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27398
-              line: 385
+              offset: 32816
+              line: 476
               column: 1
             end:
-              offset: 27438
-              line: 385
+              offset: 32856
+              line: 476
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -829,18 +1015,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41255"
+    - unit_id: "normative_51291"
       family: "validation"
       span:
         start:
-          offset: 41255
-          line: 425
+          offset: 51291
+          line: 520
           column: 1
         end:
-          offset: 43323
-          line: 434
+          offset: 53784
+          line: 530
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | ownership, fee and route | Reject application without proof of a distinct conversion fee, continuous customer ownership, segregated prepared clay from one grade, and first authorized release of conforming ordinary unglazed non-refractory fired brick of one grade. The activity ends at that factory quality gate. Do not substitute a commodity sale, custody label, or tax category for evidence of the actual order. | `unsd-cpc-3-0-2025`, `unsd-isic-2392`, `accc-clay-brick-toll-2014`, `gujarat-clay-brick-job-work-2022` |\n| validate_reference | quantity and cohort | Require one service reference output of 1 kg with a unique positive finite net released mass A for normalization. Verify tare, condition and lot links. Exclude repeat acceptance, dispatch, holds, rejects and destroyed test pieces from A while retaining their attributable burdens. | `wienerberger-kingsbury-epd`, `jrc-ilcd-detailed-2010` |\n| validate_inventory | measured resources and balance | Verify common cohort matching, wet and fired states, utility conversions and shares, actual air media and species or fractions, residual fates and finite nonnegative amounts in the declared directions. Document verified absences separately from missing values. If material balance, causal assignment or coverage remains unresolved, the inventory is incomplete. No universal numeric yield, energy, loss or emission range qualifies a dataset. | `epa-brick-ap42-1997`, `jrc-ceramic-bref-2007`, `jrc-ilcd-detailed-2010` |\n| validate_binding | native flow and provider | Before using native exchanges, verify each applied flow's identity, compatible property and unit and relevant provider or receiving medium. Require a dedicated valid service identity compatible with the verified mass property and kg. Keep unresolved identities open and preserve custody separately. The qualified physical brick identity cannot serve as the service reference. | `unsd-cpc-3-0-2025`, `jrc-ilcd-detailed-2010` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | ownership, fee and route | Reject application without proof of a distinct conversion fee, continuous customer ownership, segregated prepared clay from one grade, and first authorized release of conforming ordinary unglazed non-refractory fired brick of one grade. The activity ends at that factory quality gate. Do not substitute a commodity sale, custody label, or tax category for evidence of the actual order. | `unsd-cpc-3-0-2025`, `unsd-isic-2392`, `accc-clay-brick-toll-2014`, `gujarat-clay-brick-job-work-2022` |\n| validate_reference | quantity and cohort | Require one service reference output of 1 kg with a unique positive finite net released mass A for normalization. Verify tare, condition and lot links. Exclude repeat acceptance, dispatch, holds, rejects and destroyed test pieces from A while retaining their attributable burdens. | `wienerberger-kingsbury-epd`, `jrc-ilcd-detailed-2010` |\n| verify_kiln_source_coverage | Kiln emissions and source boundary | Check device and interval coverage, fuel fired versus separately evidenced noncombustion fates, test or factor applicability and unit conversion. Verify combined exhaust and fuel supply/use linkage without duplication. Keep unresolved origin or release coverage visible. | `epa-brick-ap42-1997`; `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006` |\n| validate_inventory | measured resources and balance | Verify common cohort matching, wet and fired states, utility conversions and shares, actual air media and species or fractions, residual fates and finite nonnegative amounts in the declared directions. Document verified absences separately from missing values. If material balance, causal assignment or coverage remains unresolved, the inventory is incomplete. No universal numeric yield, energy, loss or emission range qualifies a dataset. | `epa-brick-ap42-1997`, `jrc-ceramic-bref-2007`, `jrc-ilcd-detailed-2010` |\n| validate_binding | native flow and provider | Before using native exchanges, verify each applied flow's identity, compatible property and unit and relevant provider or receiving medium. Require a dedicated valid service identity compatible with the verified mass property and kg. Keep unresolved identities open and preserve custody separately. The qualified physical brick identity cannot serve as the service reference. | `unsd-cpc-3-0-2025`, `jrc-ilcd-detailed-2010` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -857,12 +1043,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41255
-              line: 425
+              offset: 51291
+              line: 520
               column: 1
             end:
-              offset: 41277
-              line: 425
+              offset: 51313
+              line: 520
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -933,93 +1119,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "assign_order_load"
       identity_kind: "explicit"
-      unit_id: "normative_27398"
+      unit_id: "normative_32816"
       source_span:
         start:
-          offset: 27511
-          line: 389
+          offset: 32929
+          line: 480
           column: 1
         end:
-          offset: 27981
-          line: 389
+          offset: 33399
+          line: 480
           column: 471
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_measured_pool"
       identity_kind: "explicit"
-      unit_id: "normative_27398"
+      unit_id: "normative_32816"
       source_span:
         start:
-          offset: 27982
-          line: 390
+          offset: 33400
+          line: 481
           column: 1
         end:
-          offset: 28708
-          line: 390
+          offset: 34126
+          line: 481
           column: 727
     - pointer: "/allocation_rules/2"
       rule_id: "distinguish_fates"
       identity_kind: "explicit"
-      unit_id: "normative_27398"
+      unit_id: "normative_32816"
       source_span:
         start:
-          offset: 28709
-          line: 391
+          offset: 34127
+          line: 482
           column: 1
         end:
-          offset: 29386
-          line: 391
+          offset: 34804
+          line: 482
           column: 678
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_41255"
+      unit_id: "normative_51291"
       source_span:
         start:
-          offset: 41350
-          line: 429
+          offset: 51386
+          line: 524
           column: 1
         end:
-          offset: 41888
-          line: 429
+          offset: 51924
+          line: 524
           column: 539
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_41255"
+      unit_id: "normative_51291"
       source_span:
         start:
-          offset: 41889
-          line: 430
+          offset: 51925
+          line: 525
           column: 1
         end:
-          offset: 42273
-          line: 430
+          offset: 52309
+          line: 525
           column: 385
     - pointer: "/validation_rules/2"
+      rule_id: "verify_kiln_source_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_51291"
+      source_span:
+        start:
+          offset: 52310
+          line: 526
+          column: 1
+        end:
+          offset: 52734
+          line: 526
+          column: 425
+    - pointer: "/validation_rules/3"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_41255"
+      unit_id: "normative_51291"
       source_span:
         start:
-          offset: 42274
-          line: 431
+          offset: 52735
+          line: 527
           column: 1
         end:
-          offset: 42847
-          line: 431
+          offset: 53308
+          line: 527
           column: 574
-    - pointer: "/validation_rules/3"
+    - pointer: "/validation_rules/4"
       rule_id: "validate_binding"
       identity_kind: "explicit"
-      unit_id: "normative_41255"
+      unit_id: "normative_51291"
       source_span:
         start:
-          offset: 42848
-          line: 432
+          offset: 53309
+          line: 528
           column: 1
         end:
-          offset: 43321
-          line: 432
+          offset: 53782
+          line: 528
           column: 474
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1048,27 +1247,27 @@ normative_context:
           column: 212
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27398"
+      unit_id: "normative_32816"
       source_span:
         start:
-          offset: 27398
-          line: 385
+          offset: 32816
+          line: 476
           column: 1
         end:
-          offset: 27438
-          line: 385
+          offset: 32856
+          line: 476
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41255"
+      unit_id: "normative_51291"
       source_span:
         start:
-          offset: 41255
-          line: 425
+          offset: 51291
+          line: 520
           column: 1
         end:
-          offset: 41277
-          line: 425
+          offset: 51313
+          line: 520
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1077,5 +1276,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9545dd03feffeef9a359599aa4aac5e5f7eef820d5fa0fc21e7dbd44a6ef5d25"
-  generated_content_sha256: "sha256:cec2b9d957958e5d35011bbd9218da661bff13801f2e5240c4e8537ede22ec11"
+    sha256: "sha256:c8c022deaa58a1a771499fe26974b456c8a46536dffa6bf1cf175efe2d0d76f8"
+  generated_content_sha256: "sha256:826b37f513a995b03a9d212b3c8ef5f398ac9a932628bdf8f0849c89d3679b99"
