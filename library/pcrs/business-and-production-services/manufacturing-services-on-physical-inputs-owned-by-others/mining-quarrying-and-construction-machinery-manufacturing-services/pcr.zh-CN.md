@@ -333,8 +333,7 @@ sync_with: pcr.en-US.md
 | `share_by_driver` | 单一共享资源池 | 对作业 j 和资源池 p，A_j,p 等于池总量乘以作业动因再除以该池服务所有作业的同一实测动因之和。要求分母有限且为正，直接读数无重叠，资源池经核对。 | 仪表或库存池总量、所有覆盖的作业和实测物理动因 | 采用该资源原始单位的作业归属量 | `nist-machining-inventory-2013`, `eu-pef-2021` |
 | `normalize_quantity` | 单一原子交换 | q = 可归属的同一已结批次交换总量 / N，N 须为有限正数。各单位基准只计算一次。电量由实测 kWh 乘以 3.6 得 MJ。 | 直接量及经核对的合格分配量、原始单位和 N | 每 1 item 参考流的场址用量 | `nist-machining-inventory-2013`, `eu-pef-2021` |
 | `close_steel` | 钢材保管 | 钢材平衡残差 = 期初库存 + 净发料 − 期末库存 − 合格托梁净钢质量 − 未用退回 − 最终拒收钢材处置 − 切屑或其他排放中另有证据的钢质量。记录显著不平衡和不确定性，禁止用残差倒算缺失交换。 | 实测净 kg、库存、一致的污染物占比和向外分支证据 | 独立质量闭合结果和待解决的差额，单位 kg | `crchi-sse-outsourcing-2020`, `eu-pef-2021` |
-
-| `mist_mass` | mist_collector_condensate_waste 与 metalworking_mineral_oil_aerosol_air | 分别计算实测单独交付冷凝液净质量，或实测矿物油气溶胶排放质量。采用浓度时，将经鉴别组分的浓度乘以同一计量基准和时段的排气体积，mg 换算为 kg。两个独立归属质量交由通用归一化规则处理。分别保留捕集、回用、混合转运、组成不明及未检出的状态。不得用加工液平衡差额推断环境排放。 | cp_mist; cp_consumables; cp_residues | 两类可能发生的互斥交换在归一化前的归属质量（kg） | `niosh-metalworking-aerosol`; `eu-pef-2021` |
+| `mist_mass` | mist_collector_condensate_waste 与 metalworking_mineral_oil_aerosol_air | 分别按适用情况计算实测单独交付冷凝液净质量和实测矿物油气溶胶排放质量。采用浓度时，将经鉴别组分的浓度乘以同一计量基准和时段的排气体积，mg 换算为 kg。两个独立归属质量交由通用归一化规则处理。分别保留捕集、回用、混合转运、组成不明及未检出的状态。不得用加工液平衡差额推断环境排放。 | cp_mist; cp_consumables; cp_residues | 两类可分别发生且不重复计量的归属质量（kg），在归一化前分别记录 | `niosh-metalworking-aerosol`; `eu-pef-2021` |
 
 ### 数据质量要求
 
