@@ -161,6 +161,66 @@ Record attributable cable mass by cable specification using net issue weight or 
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `texense-sgda-catalog`
 
+###### M-Bond 610 Adhesive (`m_bond_610_adhesive_in`)
+
+Record the conventional resin formulation only where its container, lot and SDS match an actual issue for qualified force-transducer gauge bonding. Use the resin component mass on a component-level basis; keep any kit total as a custody cross-check.
+
+- Selected flow: M-Bond 610 Adhesive
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_gauge_bond_materials`
+- Sources: mm-610-tds, mm-610-adhesive-sds
+
+###### M-Bond Curing Agent 600-610 (`m_bond_600_610_curing_agent_in`)
+
+Record the actual conventional curing-agent formulation from the labeled receipt and its SDS, when qualified for the same bonded gauge build. Account for the measured curing-agent mass independently of the resin.
+
+- Selected flow: M-Bond Curing Agent 600-610
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_gauge_bond_materials`
+- Sources: mm-610-tds, mm-600-610-agent-sds
+
+###### M-Bond 610 Adhesive LVOC (`m_bond_610_adhesive_lvoc_in`)
+
+Record the LVOC resin formulation when its labeled receipt and SDS match an actual issue and the approved transducer bonding specification. Keep formulation changes as separate lot accounts.
+
+- Selected flow: M-Bond 610 Adhesive LVOC
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_gauge_bond_materials`
+- Sources: mm-610-tds, mm-610-lvoc-sds
+
+###### M-Bond 600-610 Curing Agent LVOC (`m_bond_600_610_curing_agent_lvoc_in`)
+
+Record the separately identified LVOC curing-agent formulation only if verified on the actual job as approved and issued. Keep the issued and returned mass traceable to the curing-agent container.
+
+- Selected flow: M-Bond 600-610 Curing Agent LVOC
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_gauge_bond_materials`
+- Sources: mm-610-tds, mm-600-610-agent-lvoc-sds
+
 ###### Grid electricity (`grid_electricity_in`)
 
 Consolidate attributable site grid consumption, including separate first-verification and rework readings where present. Identify supply geography, interval and actual point of use in the study.
@@ -192,6 +252,83 @@ Use for segregated steel removed from the customer member that actually leaves u
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `eu-pef-method-2021`
+
+###### Segregated uncured M-Bond 610 bonding residue (`m_bond_610_uncured_residue_out`)
+
+Apply when identifiable mixed, uncured residue from the actual M-Bond 610 formulation combination is weighed as a separate waste. Keep different combinations in separate records, with inventory and first verified receiver. For residual unmixed products, document the actual individual formulation on its own waste row when applicable.
+
+- Selected flow: Segregated uncured M-Bond 610 bonding residue
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_gauge_bond_materials`
+- Sources: mm-610-tds, eu-pef-method-2021
+
+###### Segregated cured M-Bond 610 bonding residue (`m_bond_610_cured_residue_out`)
+
+Apply to identifiable cured residue actually separated and weighed as its own waste stream. Leave adhesive retained on an intact instrument or in a mixed discard in that item's actual fate account. Track any separately held material to its verified disposition.
+
+- Selected flow: Segregated cured M-Bond 610 bonding residue
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_gauge_bond_materials`
+- Sources: mm-610-tds, eu-pef-method-2021
+
+##### Elementary flows
+
+###### Tetrahydrofuran to air (`tetrahydrofuran_to_air`)
+
+Apply only when the actual formulation and site evidence link CAS 109-99-9 to bonding or cure at the declared factory and the net amount crossing to air is independently quantified. Ingredient content or a total organic reading provides no species release amount.
+
+- Selected flow: Tetrahydrofuran to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_gauge_bond_air`
+- Sources: mm-610-adhesive-sds, mm-610-lvoc-sds, mm-600-610-agent-lvoc-sds, us-epa-method-18
+
+###### Butanone to air (`butanone_to_air`)
+
+Apply only when the actual formulation and site evidence link CAS 78-93-3 to bonding or cure at the declared factory and the net amount crossing to air is independently quantified. Ingredient content or a total organic reading provides no species release amount.
+
+- Selected flow: Butanone to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_gauge_bond_air`
+- Sources: mm-610-adhesive-sds, mm-610-lvoc-sds, us-epa-method-18
+
+###### Acetone to air (`acetone_to_air`)
+
+Apply only when the actual formulation and site evidence link CAS 67-64-1 to bonding or cure at the declared factory and the net amount crossing to air is independently quantified. Ingredient content or a total organic reading provides no species release amount.
+
+- Selected flow: Acetone to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_gauge_bond_air`
+- Sources: mm-610-lvoc-sds, mm-600-610-agent-lvoc-sds, us-epa-method-18
 
 ### Process: First verification and accepted handback (`factory_release`)
 
@@ -279,6 +416,8 @@ Record the whole rejected article where the actual disposition is treatment as a
 | `cp_order_custody` | `member_receipt` | Eligibility and customer member balance | Contract, invoice and goods receipt | order ID, fee line, owner at each gate, item ID, prior condition, receipt date, steel mass, stock and returns | Join signed terms, distinct fee evidence and receipt inspection to lot/serial records; use tared net mass or verified supplier weights | item, kg | Each covered order and movement | Closed job dates and opening/closing stock cutoffs | Receiving and production stock at the declared factory | Reconcile by job and member ID, retaining customer custody separately | Title and fee records, condition evidence, scale resolution and dated custody register |
 | `cp_conversion_records` | `factory_conversion` | Added supplies, rework and utilities | Parts issue, work order and interval-meter log | order and part IDs, actual issues/returns, stock change, added material masses, meter IDs, covered interval and equipment minutes, rework and reason | Match actual net issues, metered readings, shared drivers and rework to each eligible job | item, kg, kWh, min | Each work event and metered interval | Same matched cohort, including attributable rework and first verification | Declared workstations and parent and child meter coverage | Total by actual material type and nonoverlapping electricity interval, then normalize to accepted service | Meter map and checks, issue slips, time logs and reconciliation of shared energy |
 | `cp_release_and_fate` | `factory_release` | Acceptance, handback and residual destination | Serial release, custody note and disposition ledger | incoming and finished IDs, applicable revision, force-output acceptance evidence and date, handback proof, net instrument mass where measured, corrugated box net mass when used, rejected ID, residual mass, owner, recipient and treatment | Match first verification disposition and handback at item level; reconcile measured or ticketed residual amounts to actual recipient and outcome | item, kg | Each verification, handback, return and waste transfer | Same job or sublot through final reconciliation, with dated late tickets | Factory release gate and first documented destination | Deduplicate first accepted IDs; sum each actual output or residual fate once | Signed release or acceptance packet, custody note and applicable transfer or treatment ticket |
+| cp_gauge_bond_materials | factory_conversion | Qualified bonding formulations and residues | Approved bonding specification, receipt and issue log, tared weights and waste ledger | Order, bonded gauge and specification, as-received product and SDS revision, component lot, tared issue and usable returns, inventory and work in progress, rework, retained mass where measurable, segregated residue by cure state, waste recipient | Reconcile each received formulation and actual net issue. Distinguish internal mixed batches from supply and separately record measured residue and recipient. | kg | Each receipt, issue, return, attributable rework and waste transfer | Same closed cohort, including matched work in progress at the cutoffs | Declared bonding and cure stations, stock and first receiver | per reference flow | As-received label, actual issue and tare, matching variant and accepted build, documented fates |
+| cp_gauge_bond_air | factory_conversion | Species-specific bonding and cure releases to air | Matched process log and emission test | Job and lot, bonding or cure period, outlet, control and bypass status, identified compound, concentration and gas flow on a common basis, sampling coverage, detection limit and uncertainty | Qualify the sampling method, such as Method 18 where its applicability and sensitivity are demonstrated. Quantify the species at the actual boundary after any control and assign results to the matched process periods. Use a suitable separate method for any diffuse release. | kg, mg/m3, m3/h, h | Each representative source and operating state over documented intervals | Same actual bonding and cure batches and matched factory intervals | Actual external air boundary and documented control points | per reference flow | Compound-specific validated method, time and flow match, control and bypass records, uncertainty and limits |
 | `cp_carton_mass` | `factory_release` | Corrugated board box | Packaging issue record and release note | order, handback ID, box specification, number issued and returned, measured net box mass or verified mass per box | Weigh empty boxes or use a documented unit mass for the matching specification; attribute only the boxes leaving at the factory gate | kg | Every packed handback | Same matched production cohort and release dates | Packing station at the declared factory | per reference flow | Packaging issue and custody records, scale check or verified mass specification |
 
 ### Calculation Rules
@@ -287,6 +426,8 @@ Record the whole rejected article where the actual disposition is treatment as a
 | --- | --- | --- | --- | --- | --- |
 | `calc_closed_order_count` | `completed_force_transducer_service`, `accepted_transducer_out` | N = number of unique linked instruments reaching first documented acceptance and factory handback. Normalize each attributable exchange by N only for a closed cohort with N greater than zero. Count repeat releases of the same ID once. | Eligibility fields, verification and custody records, assigned exchange totals | Accepted count N and inventory per reference flow | `unsd-cpc3-measurement-services-2025`; `eu-pef-method-2021` |
 | `calc_steel_custody_balance` | Principal steel and provider additions | Opening steel plus received steel equals closing steel plus retained steel in accepted instruments plus unused or rejected steel returned plus actual steel losses; compare in kg using the same cohort and weighing basis. Keep the steel share of an intact rejected instrument separate in the steel ledger. Reconcile provider additions by net issue, use, residual and stock in their own ledger. | Opening and closing stock, received and net weights, returns, material use and final disposition | Steel and additions balance with documented residual and uncertainty | `eu-pef-method-2021` |
+| calc_gauge_bond_materials | Recorded bonding components and residues | For each issued formulation, reconcile opening stock and actual receipts to unused closing stock, usable returns and actual attributable consumption. Trace consumed material to bonded or rejected articles, segregated cured or uncured residue, other actual waste or verified release. Keep internal mixed batch transfers out of supplies and unresolved amounts open. Divide each attributable exchange by positive closed-cohort N. | cp_gauge_bond_materials, calc_closed_order_count | kg per reference flow for the actual formulation or separate residual | mm-610-tds, eu-pef-method-2021 |
+| calc_gauge_bond_air | Quantified individual gases to air | Use a measured released mass or sum each matched analyte concentration in mg/m3 multiplied by emitted gas volume in m3 on the same reference conditions, then multiply by 10^-6 to obtain kg. Use post-control measurements, separate any quantified diffuse releases and assign only the matched activity. Divide each species mass by positive closed-cohort N. Preserve below-limit and unmeasured coverage explicitly. | cp_gauge_bond_air, calc_closed_order_count | kg of each substance to air per reference flow | us-epa-method-18, eu-pef-method-2021 |
 | `calc_site_electricity` | `grid_electricity_in` | Add exclusive readings and attributable shares of the remaining covered meter intervals. For an allocated interval, divide the in-scope equivalent equipment-time driver by the total comparable driver over that interval, and multiply by the residual reading. Convert kWh to MJ by multiplying by 3.6 only if needed. | Dedicated and parent readings, intervals, verified equipment drivers, declared unit | Attributable energy per reference flow and residual coverage | `eu-pef-method-2021` |
 
 ### Data Quality Requirements
@@ -304,6 +445,7 @@ Record the whole rejected article where the actual disposition is treatment as a
 | `val_route_eligibility` | applicability and records | Reject eligibility where title, distinct conversion fee, prior non-sensing status, completed wired force output, civilian industrial application or first accepted handback lacks matching evidence. Where only repairs or readings were delivered, route the record outside this PCR. | `unsd-cpc3-measurement-services-2025`; `unsd-isic4-measuring-equipment`; `texense-sgda-catalog` |
 | `val_service_count` | reference and normalization | Require one product-output service row for the reference and one independently traceable physical handback per service item. Reconcile unique accepted IDs with N and every normalized quantity. Flag duplicated IDs, unfinished items, omitted rework and denominator zero. | `unsd-cpc3-measurement-services-2025`; `eu-pef-method-2021` |
 | `val_energy_and_fates` | material and energy balances | Check chronology, stock and actual destinations for accepted, returned, rejected and held parts. Compare material residuals to documented measurement uncertainty. Reconcile meter totals and subtract overlap. Flag a missing material fate, unsupported zero, missing build contribution or unexplained difference as incomplete. | `eu-pef-method-2021` |
+| val_gauge_bond_inputs_and_releases | Bonding formulations, residue and measured releases | Match approved formulation and as-received label, SDS and actual issue. Check stock, installed or held material and each actual residual fate without duplicating kit or internal mixture mass. Require an independently supported boundary mass for each chemically identified release. Treat unquantified applicable emissions and unexplained material differences as incomplete evidence. | mm-610-tds, us-epa-method-18, eu-pef-method-2021 |
 | `val_native_and_disclosure` | dataset release | Verify each selected native flow against actual direction, identity, property, unit and geographical scope before a native dataset release; record unresolved items and disclosure separately. The method supplies no generic inventory ranges, certification or use performance. | `eu-pef-method-2021` |
 
 ## 10. Published Dataset Profile
@@ -328,4 +470,10 @@ Record the whole rejected article where the actual disposition is treatment as a
 | pcb-custom-load-2013 | literature | [PCB Load & Torque, Custom Load Solutions, 25 September 2013](https://www.pcb.com/about/press-room/2013-press-releases/13_9_25_pcb_load_and_torque_offer_custom_solutions) | Previously performed instrumentation of customer-supplied bolts for force measurement |
 | texense-sgda-catalog | handbook | [Texense by Texys, Sensors Catalogue, Load/Effort Sensors, SGDA, p. 76](https://catalog.texense.com/texense-catalog.pdf) | Documented manufactured wired measuring article on a supplied part, with its own force signal and per-part calibration |
 | force-logic-custom-manufacture | literature | [Force Logic UK, Custom Load Cell and Force Measurement Solutions](https://www.force-logic.co.uk/custom-solutions/) | Independent offer of manufacture on supplied structural components and complete transducer output distinguished from bonding alone |
+| mm-610-tds | literature | [Micro-Measurements, M-Bond 610 technical data sheet, pp. 78–79](https://docs.micro-measurements.com/?id=2372) | High-precision transducer bonding and separately supplied resin and curing agent. |
+| mm-610-adhesive-sds | literature | [Micro-Measurements, M-Bond 610 Adhesive SDS, sections 1 and 3](https://docs.micro-measurements.com/?id=6501) | Conventional resin product identity and identified ingredients. Use the SDS matching the actual supply. |
+| mm-600-610-agent-sds | literature | [Micro-Measurements, M-Bond Curing Agent 600-610 SDS, section 1](https://docs.micro-measurements.com/?id=3689) | Distinct conventional curing-agent identity. |
+| mm-610-lvoc-sds | literature | [Micro-Measurements, M-Bond 610 Adhesive LVOC SDS, sections 1–3](https://docs.micro-measurements.com/?id=17071) | Distinct LVOC resin identity and identified ingredients. |
+| mm-600-610-agent-lvoc-sds | literature | [Micro-Measurements, M-Bond 600-610 Curing Agent LVOC SDS, sections 1–3](https://docs.micro-measurements.com/?id=17051) | Distinct LVOC curing-agent identity and identified ingredients. |
+| us-epa-method-18 | official_guidance | [US EPA, Method 18, sections 1 and 2](https://www.epa.gov/system/files/documents/2025-04/m-18-04012025_0.pdf) | Example of outlet gas chromatography for applicable gaseous organic compounds, with species-specific sensitivity and method limits. |
 | eu-pef-method-2021 | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02021H2279-20211230) | Inventory quality, subdivision, allocation and treatment principles |
