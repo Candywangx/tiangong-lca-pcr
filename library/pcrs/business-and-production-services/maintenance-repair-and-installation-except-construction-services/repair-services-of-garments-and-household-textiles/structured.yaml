@@ -181,6 +181,24 @@ process_inventory:
               source_ids:
                 - ghgp-product-allocation
             ranges: []
+        - row_id: new_defrix_no1_lubricant
+          role: "JUKI New Defrix Oil No. 1 sewing-machine lubricant"
+          name: "JUKI New Defrix Oil No. 1 sewing-machine lubricant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an actual net operating issue of this named lubricant to a documented machine servicing the covered electric lockstitch work. Match the product receipt, label, machine support record and relevant use interval. Keep on-hand usable stock, returns and any initial fill already accounted for with equipment capital separate."
+          amount:
+            expression: "Supported attributable kg of the named operating lubricant divided by the accepted repair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - juki-lockstitch-lubricant
+            ranges: []
       waste:
         []
       elementary:
@@ -260,6 +278,25 @@ process_inventory:
               source_ids:
                 - ghgp-product-allocation
             ranges: []
+        - row_id: discarded_defrix_no1_lubricant
+          role: "Separately collected spent JUKI New Defrix Oil No. 1 lubricant"
+          name: "Separately collected spent JUKI New Defrix Oil No. 1 lubricant"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only independently identified used oil actually transferred as waste following operation of the documented machine. Preserve service-interval evidence, tared mass, grade or product traceability, contamination and receiving route. Mixed or unidentified oil retains its actual distinct identity. Keep reusable or held oil under its actual custody."
+          amount:
+            expression: "Attributable segregated spent oil net mass actually received as waste divided by the accepted repair count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - juki-lockstitch-lubricant
+                - ghgp-product-allocation
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -321,7 +358,7 @@ dataset_production:
       flow_role: "Consumables and supply packaging"
       record_type: "Needle and tube stock ledger"
       raw_fields: "Needle material, issue and retirement, use interval, measured mass, relevant task shares, tube material and mass, thread use by tube and supplier inventory coverage"
-      collection_method: "Track needle issues and retirement, measure needle and tube mass and trace thread use by tube."
+      collection_method: "Track needle issues and retirement, measure needle and tube mass and trace thread use by tube. If a named sewing-machine lubricant is actually issued for the covered work, record exact product, weighed issue or matched density, asset, support interval, usable reservoir and store stock, returns, shared users and linked coverage. Establish the portion attributable to this cohort."
       unit: "kg"
       frequency: "At needle issue and retirement and as thread use is recorded by tube"
       temporal_coverage: "Recorded needle use intervals and actual tube use for the cohort, including stock carry-over"
@@ -333,7 +370,7 @@ dataset_production:
       flow_role: "Residual generation and handover"
       record_type: "Segregation, stock and receiving ledger"
       raw_fields: "Original and new thread recorded separately, fibre evidence, sharps and paperboard as distinct streams, tare and net mass, opening and closing stocks, receipts, transfers, returns and treatment destination"
-      collection_method: "Segregate by stream and record net mass and custody movements."
+      collection_method: "Segregate by stream and record net mass and custody movements. For independently identified lubricant residues record the tared net amount, held, returned or actually received waste, contaminant and classification evidence, and first receiver. In-scope housekeeping records distinguish material captured on wipes or lint from a separately identified direct release with a supported receiving compartment."
       unit: "kg"
       frequency: "At stock checks and recorded receipts, transfers and returns"
       temporal_coverage: "Account for any collection period extending beyond job handoff."
@@ -369,8 +406,21 @@ dataset_production:
       output: "matched cohort electricity in kWh before normalization"
       source_ids:
         - ghgp-product-allocation
+    - id: reconcile_operating_lubricant
+      applies_to: "new_defrix_no1_lubricant, discarded_defrix_no1_lubricant"
+      rule: "For each machine or validated pool over the same accounting interval, reconcile opening usable oil plus documented additions against closing usable oil, unused returns, transfers to other pools and actual operating use. Verify the supported operating balance and record unexplained differences separately. Separate equipment initial fills already included elsewhere, recovered oil recirculating in the same stock and one-time supplier coverage. Attribute dedicated use directly. For shared equipment allocate the matched supply using an observed causal driver over all users served by that interval, such as measured sewing activity where comparable. Preserve a separate measured first-discard amount, its actual recipient and inventory of held or returned material. Stock difference, surface residue or lint alone establishes no emitted amount. Disclose missing balance or fate evidence."
+      inputs:
+        - supply_ledger
+        - waste_ledger
+        - job_ledger
+        - "matched lubricant stock"
+        - "actual machine-use driver and receiving evidence"
+      output: "Attributable lubricant input and measured discard, in kg before normalization"
+      source_ids:
+        - juki-lockstitch-lubricant
+        - ghgp-product-allocation
     - id: waste_stock_balance
-      applies_to: "discarded_polyester_thread, discarded_steel_needle, discarded_paperboard_tube"
+      applies_to: "discarded_polyester_thread, discarded_steel_needle, discarded_paperboard_tube, discarded_defrix_no1_lubricant"
       rule: "By physical stream, reconcile cohort generation to transfers out plus closing stock less opening stock, adjusting for documented returns, internal stream transfers and noncohort additions without counting the same material twice. Attribute shared residuals from measured contributions. Report unknown destination separately from unknown mass."
       inputs:
         - waste_ledger
@@ -410,6 +460,12 @@ validation_rules:
     source_ids:
       - coats-thread-measurement
       - ghgp-product-allocation
+  - rule_id: validate_actual_machine_support
+    applies_to: "Machine support supplies and witnessed fates"
+    rule: "Check the actual machine, lubricant identity, use interval and reconciled shares across all users before posting an amount. Verify any separate discard at the actual receiver and keep supplier-covered operation, maintenance stock and any independently evidenced direct release distinct. Retain unresolved quantities or receiving paths."
+    source_ids:
+      - juki-lockstitch-lubricant
+      - ghgp-product-allocation
   - rule_id: validate_claims
     applies_to: "seam_repair"
     rule: "Report gaps in quantity, identity, provider or treatment as incomplete, with their consequences for reuse. Treat the acceptance check as evidence at handoff only. A durability claim or avoided-production estimate needs a separate supported study beyond this foreground profile."
@@ -445,9 +501,13 @@ data_sources:
     type: "standard"
     reference: "WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapter 9, accessed 29 November 2026. https://ghgprotocol.org/product-standard"
     used_for: "Subdivision and causal physical allocation principles. Used as method evidence for this foreground profile."
+  - id: "juki-lockstitch-lubricant"
+    type: "handbook"
+    reference: "[JUKI DDL-8700-7 Instruction Manual, Specifications, PDF p. 43](https://juki.com/pub/media/wysiwyg/products/DDL-8700-7_SC920C_M92_manual.pdf#page=43)"
+    used_for: "Identifies JUKI New Defrix Oil No. 1 as one lubricant specified for compatible machines. Record actual supported use at the workshop."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a365a2d2b88ac50c0d4ba4edecf29e39e8f08f41a590b2093b78f78f6cb68d44"
+  source_sha256: "sha256:6d831cece2d9981c527791f3d93269d9e73bee4379ce8c9b58697d3618b8e058"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7090"
@@ -498,16 +558,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16228"
+    - unit_id: "normative_18144"
       family: "allocation"
       span:
         start:
-          offset: 16228
-          line: 212
+          offset: 18144
+          line: 240
           column: 1
         end:
-          offset: 17823
-          line: 220
+          offset: 19739
+          line: 248
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_subdivision` | seam_repair | Assign job-specific issues, power and residuals directly. Split unrelated alterations, other repairs and cleaning from bundled orders by work-order line and measured activity. Attach setup, repeated passes, replacements, abandoned eligible attempts and related wastes to the same cohort. The garment is in customer custody and the accepted seam repair is the sole product output. | ghgp-product-allocation |\n| `shared_physical_drivers` | workshop_electricity, steel_needle, paperboard_tube | Partition metered load first. For remaining shared machine electricity use recorded duty and measured load by operating mode. For stable shared bench lighting use area-time served with comparable load per area. Attribute needle consumption to comparable recorded usage over its service interval and tube use to thread drawn from that tube. Include all relevant users in each driver denominator, reconcile to measured totals and mark unsupported shares incomplete. | ghgp-product-allocation |\n| `residual_treatment` | discarded_polyester_thread, discarded_steel_needle, discarded_paperboard_tube | Account for actual waste collection and treatment. This waste-output profile assigns workshop burdens to the repair service. A recovered material or scrap sale gives no avoided-production credit in this profile. Omit avoided garment manufacture, garment replacement and lifetime-extension credits from the service inventory. | ghgp-product-allocation |\n\n"
       headings:
@@ -526,12 +586,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16228
-              line: 212
+              offset: 18144
+              line: 240
               column: 1
             end:
-              offset: 16268
-              line: 212
+              offset: 18184
+              line: 240
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -546,18 +606,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26045"
+    - unit_id: "normative_29857"
       family: "validation"
       span:
         start:
-          offset: 26045
-          line: 251
+          offset: 29857
+          line: 280
           column: 1
         end:
-          offset: 27686
-          line: 260
+          offset: 31974
+          line: 290
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope_and_output` | accepted_repair | Check one eligible original straight opening, the 10–100 mm intake measurement, both sound cotton plies, specified machine route, intact overlaps, continuous secured stitches without visible distortion, and same-garment handoff. Require exactly 1 item of service output per reference flow. | unsd-cpc3-87230; patagonia-open-seam |\n| `validate_cohort_and_energy` | seam_repair | Match attempts, eligible intake-only jobs and rework to the intake cohort, deduplicate accepts, require a positive closed denominator and reconcile coverage across every relevant power and stock interval. Reject duplicated electricity or allocations missing the other users of the same shared resource. | ghgp-product-allocation |\n| `validate_thread_and_residuals` | seam_repair | Reconcile thread retained and discarded, segregate removed original thread with unknown composition, check the tex conversion and actual packaging scope, and reconcile each waste path to a receiving record or an explicit gap. Check that new thread mass is neither duplicated nor netted against removed original thread. | coats-thread-measurement; ghgp-product-allocation |\n| `validate_claims` | seam_repair | Report gaps in quantity, identity, provider or treatment as incomplete, with their consequences for reuse. Treat the acceptance check as evidence at handoff only. A durability claim or avoided-production estimate needs a separate supported study beyond this foreground profile. | patagonia-open-seam; ghgp-product-allocation |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope_and_output` | accepted_repair | Check one eligible original straight opening, the 10–100 mm intake measurement, both sound cotton plies, specified machine route, intact overlaps, continuous secured stitches without visible distortion, and same-garment handoff. Require exactly 1 item of service output per reference flow. | unsd-cpc3-87230; patagonia-open-seam |\n| `validate_cohort_and_energy` | seam_repair | Match attempts, eligible intake-only jobs and rework to the intake cohort, deduplicate accepts, require a positive closed denominator and reconcile coverage across every relevant power and stock interval. Reject duplicated electricity or allocations missing the other users of the same shared resource. | ghgp-product-allocation |\n| `validate_thread_and_residuals` | seam_repair | Reconcile thread retained and discarded, segregate removed original thread with unknown composition, check the tex conversion and actual packaging scope, and reconcile each waste path to a receiving record or an explicit gap. Check that new thread mass is neither duplicated nor netted against removed original thread. | coats-thread-measurement; ghgp-product-allocation |\n| `validate_actual_machine_support` | Machine support supplies and witnessed fates | Check the actual machine, lubricant identity, use interval and reconciled shares across all users before posting an amount. Verify any separate discard at the actual receiver and keep supplier-covered operation, maintenance stock and any independently evidenced direct release distinct. Retain unresolved quantities or receiving paths. | juki-lockstitch-lubricant; ghgp-product-allocation |\n| `validate_claims` | seam_repair | Report gaps in quantity, identity, provider or treatment as incomplete, with their consequences for reuse. Treat the acceptance check as evidence at handoff only. A durability claim or avoided-production estimate needs a separate supported study beyond this foreground profile. | patagonia-open-seam; ghgp-product-allocation |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -574,12 +634,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26045
-              line: 251
+              offset: 29857
+              line: 280
               column: 1
             end:
-              offset: 26067
-              line: 251
+              offset: 29879
+              line: 280
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -650,93 +710,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_16228"
+      unit_id: "normative_18144"
       source_span:
         start:
-          offset: 16341
-          line: 216
+          offset: 18257
+          line: 244
           column: 1
         end:
-          offset: 16787
-          line: 216
+          offset: 18703
+          line: 244
           column: 447
     - pointer: "/allocation_rules/1"
       rule_id: "shared_physical_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_16228"
+      unit_id: "normative_18144"
       source_span:
         start:
-          offset: 16788
-          line: 217
+          offset: 18704
+          line: 245
           column: 1
         end:
-          offset: 17363
-          line: 217
+          offset: 19279
+          line: 245
           column: 576
     - pointer: "/allocation_rules/2"
       rule_id: "residual_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_16228"
+      unit_id: "normative_18144"
       source_span:
         start:
-          offset: 17364
-          line: 218
+          offset: 19280
+          line: 246
           column: 1
         end:
-          offset: 17821
-          line: 218
+          offset: 19737
+          line: 246
           column: 458
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope_and_output"
       identity_kind: "explicit"
-      unit_id: "normative_26045"
+      unit_id: "normative_29857"
       source_span:
         start:
-          offset: 26140
-          line: 255
+          offset: 29952
+          line: 284
           column: 1
         end:
-          offset: 26520
-          line: 255
+          offset: 30332
+          line: 284
           column: 381
     - pointer: "/validation_rules/1"
       rule_id: "validate_cohort_and_energy"
       identity_kind: "explicit"
-      unit_id: "normative_26045"
+      unit_id: "normative_29857"
       source_span:
         start:
-          offset: 26521
-          line: 256
+          offset: 30333
+          line: 285
           column: 1
         end:
-          offset: 26898
-          line: 256
+          offset: 30710
+          line: 285
           column: 378
     - pointer: "/validation_rules/2"
       rule_id: "validate_thread_and_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_26045"
+      unit_id: "normative_29857"
       source_span:
         start:
-          offset: 26899
-          line: 257
+          offset: 30711
+          line: 286
           column: 1
         end:
-          offset: 27321
-          line: 257
+          offset: 31133
+          line: 286
           column: 423
     - pointer: "/validation_rules/3"
-      rule_id: "validate_claims"
+      rule_id: "validate_actual_machine_support"
       identity_kind: "explicit"
-      unit_id: "normative_26045"
+      unit_id: "normative_29857"
       source_span:
         start:
-          offset: 27322
-          line: 258
+          offset: 31134
+          line: 287
           column: 1
         end:
-          offset: 27684
-          line: 258
+          offset: 31609
+          line: 287
+          column: 476
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_29857"
+      source_span:
+        start:
+          offset: 31610
+          line: 288
+          column: 1
+        end:
+          offset: 31972
+          line: 288
           column: 363
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -765,27 +838,27 @@ normative_context:
           column: 219
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16228"
+      unit_id: "normative_18144"
       source_span:
         start:
-          offset: 16228
-          line: 212
+          offset: 18144
+          line: 240
           column: 1
         end:
-          offset: 16268
-          line: 212
+          offset: 18184
+          line: 240
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26045"
+      unit_id: "normative_29857"
       source_span:
         start:
-          offset: 26045
-          line: 251
+          offset: 29857
+          line: 280
           column: 1
         end:
-          offset: 26067
-          line: 251
+          offset: 29879
+          line: 280
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -794,5 +867,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a365a2d2b88ac50c0d4ba4edecf29e39e8f08f41a590b2093b78f78f6cb68d44"
-  generated_content_sha256: "sha256:5a6ed181a3d18c8e6874aa41bc796bf21c4f9fe620f60a33f186dcb32883a4a0"
+    sha256: "sha256:6d831cece2d9981c527791f3d93269d9e73bee4379ce8c9b58697d3618b8e058"
+  generated_content_sha256: "sha256:8ea3ccaa1364b7b738a5c43dfc09c92b80402138e6b2ba811e24d7e69a68813f"
