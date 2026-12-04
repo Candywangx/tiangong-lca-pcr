@@ -270,6 +270,38 @@ Use when the final rejected article leaves as a distinct waste stream. Track cus
 - Evidence kind: `method_formula`
 - Sources: `crchi-sse-outsourcing-2020`, `eu-pef-2021`
 
+###### Separately transferred water-miscible metalworking fluid mist condensate (`mist_collector_condensate_waste`)
+
+Apply only when the covered collector removes a separately identified condensate from the actual water-miscible cutting fluid and the workshop separately dispatches it as waste. Return to a sump is internal circulation. If the residue leaves mixed in a measured spent-fluid shipment, report that mass once in the actual shipment rather than as this separate transfer.
+
+- Selected flow: Discarded water-miscible metalworking fluid mist condensate
+- Flow property / unit: Mass / kg
+- Amount rule: Measured separate condensate waste mass assigned to the closed cohort divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_mist`
+- Sources: `niosh-metalworking-aerosol`; `eu-pef-2021`
+
+##### Elementary flows
+
+###### Mineral oil in cutting-fluid aerosol released to ambient air (`metalworking_mineral_oil_aerosol_air`)
+
+Use only when the actual cutting fluid contains a documented mineral-oil fraction and independent constituent-specific measurements establish that fraction's aerosol mass at the workshop's actual outdoor outlet. Match the sampled fraction and device state. Keep captured and recirculated mist separate, and do not assign worker breathing-zone samples, gross aerosol mass or fluid loss to this environmental flow.
+
+- Selected flow: Mineral oil aerosol to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified emitted mineral oil aerosol mass attributed to the closed cohort divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_mist`
+- Sources: `niosh-metalworking-aerosol`; `eu-pef-2021`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -290,6 +322,7 @@ Use when the final rejected article leaves as a distinct waste stream. Track cus
 | `cp_water` | `beam_order` | Municipal tap-water input | Water issue or meter ledger | supply, meter interval, makeup volume, existing loop boundary, attributable use and measured mass or density basis when needed | Reconcile documented municipal makeup against site meter and issue records. Keep internal recirculation separate and attribute measured supplied quantity once. | kg | Each attributable fill or accounting period | Matched cohort and reconciled allocation period | Actual workshop water inlet or documented supply pool | per 1 item reference flow | Supply record, verified units, conversion basis and pool reconciliation |
 | `cp_consumables` | `beam_order` | Fresh fluid and attributable tooling | Supply and tool-use ledgers | exact product or formulation identifier, issued and returned amounts, reused quantities, wear or replacement history, period, stock change and job or pool | Match actual records for each material and distinguish job use from purchased, reused, retired or stored quantity. Use direct issues or validated physical records. Keep input and residue accounting distinct. | kg by exchange identity | Each issue, return, material change or tool retirement | Actual consumption period reconciled to cohort | Shop stores and work area | per 1 item reference flow | Inventory record, formulation or procurement evidence, allocation evidence and job key |
 | `cp_residues` | `beam_order` | Chips, fluid and final rejected beam | Weighing and disposition ledger | exact stream, separate mass, contamination status, accumulation period, custody title, waste receiver and treatment flag | Join collection and transfer notes and verify branch-specific mass through calibrated weighing or recorded receiver measurement. Separate each material, destination and steel fraction before matching mass to the job. | kg per stream | Each collection transfer and stock close | Same order or validated shared collection interval | Actual workshop release or treatment handover | per 1 item reference flow | Mass and composition evidence, job attribution and receiving documentation |
+| `cp_mist` | `beam_order` | Collected cutting-fluid condensate and measured outdoor residual aerosol | Collector, fluid issue, waste and sampling records | Order, matched fluid product, sump source, collector and exhaust IDs, active interval, capture and recirculation state, actual separately shipped liquid net mass and receiver, identified mineral-oil aerosol mass or concentration and matching released air volume, size or sampling basis and detection limits | Match cutting operation and verified disposition to the same cohort. Specify actual constituent identity, verified environmental outlet and disjoint waste shipment. | kg or mg/m3 and m3 | Each eligible shipment or matched sampling interval | Declared eligible closed orders | Machining and documented collector, receiver or outdoor outlet | per reference flow | Calibrated mass, material identity, actual treatment and outlet evidence |
 | `cp_coverage` | `beam_order` | Conditional activities and releases | Completeness log | checked activity, release source, named pollutant or flow, compartment, measurement period, detection limit, reason for absence or coverage gap | Compare completed-job logs and environmental records to the declared gate and document gaps. | Exchange-specific source unit | Each cohort and changed route | Same closed cohort or justified monitoring interval | Declared workshop, actual release point and receiving compartment | Keep measured, absent and unquantified exchanges distinct. Reconcile endpoints and log remnant gaps. | Record reference, detection basis, boundary and quality review |
 
 ### Calculation Rules
@@ -300,6 +333,7 @@ Use when the final rejected article leaves as a distinct waste stream. Track cus
 | `share_by_driver` | One shared resource pool | For job j and one pool p, A_j,p = pool quantity multiplied by the job driver divided by the sum of the same measured driver for every job served by the pool. Require a positive finite denominator, nonoverlapping direct readings and a reconciled pool. | Meter or stock pool total, all covered jobs and measured physical driver values | Job-specific amount in the original resource unit | `nist-machining-inventory-2013`, `eu-pef-2021` |
 | `normalize_quantity` | One atomic exchange | q = attributable cohort exchange total / N on the same finite, closed cohort. Compute each unit basis once. Electricity in MJ equals metered kWh times 3.6. | Direct and eligible reconciled allocated amounts, original units and N | Site quantity per 1 item reference | `nist-machining-inventory-2013`, `eu-pef-2021` |
 | `close_steel` | Steel custody | Steel closure residual = opening stock + net issue in − closing stock − accepted beam net steel − unused returns − final rejected steel disposition − separately evidenced steel in chips or other releases. Record significant imbalance and uncertainty. Do not back-calculate an absent exchange from the residual. | Measured net kg, stock, consistent contamination fractions and outward branch evidence | Independent kg closure and unresolved discrepancy | `crchi-sse-outsourcing-2020`, `eu-pef-2021` |
+| `mist_mass` | mist_collector_condensate_waste and metalworking_mineral_oil_aerosol_air | Determine the weighed net condensate actually sent separately and the measured emitted mineral-oil aerosol mass, each where applicable. When mass comes from concentration, multiply the verified fraction concentration by discharged air volume on the same measurement basis and interval, and convert mg to kg. Pass the two distinct cohort masses to ordinary normalization. Retain capture, re-use, mixed shipping, unknown composition and non-detects separately. Never infer ambient mass from a fluid balance residual. | cp_mist; cp_consumables; cp_residues | Two possible distinct cohort quantities in kg before normalization | `niosh-metalworking-aerosol`; `eu-pef-2021` |
 
 ### Data Quality Requirements
 
@@ -344,3 +378,4 @@ Use when the final rejected article leaves as a distinct waste stream. Track cus
 | `jia-erector-2020` | `literature` | [Jia and Li, Key technologies of segment erector for super-large shield machine, Journal of Zhejiang University (Engineering Science), 2020, §2](https://www.zjujournals.com/eng/article/2020/1008-973X/202004022.shtml) | Independent China Railway Engineering Equipment civil tunnel project evidence identifying a dedicated support beam within the segment erector. |
 | `nist-machining-inventory-2013` | `literature` | [NIST Interagency Report 7975, 2013](https://nvlpubs.nist.gov/nistpubs/ir/2013/NIST.IR.7975.pdf) | Retrospective energy, water, tooling, auxiliary and consumable measurement boundaries. |
 | `eu-pef-2021` | `official_guidance` | [European Commission Recommendation (EU) 2021/2279, Environmental Footprint methods](https://eur-lex.europa.eu/eli/reco/2021/2279/oj) | Physical allocation, foreground data quality and cut-off or treatment boundary discipline. |
+| niosh-metalworking-aerosol | official_guidance | [NIOSH Criteria for a Recommended Standard, Occupational Exposure to Metalworking Fluids](https://www.cdc.gov/niosh/media/pdfs/2026/06/98-102_1.pdf), §1.2 and ventilation/control discussion. | Supports liquid aerosol formation, constituent distinction, capture and return or recirculation assessment. Worker-exposure quantities are not emission factors or actual outdoor measurements. |
