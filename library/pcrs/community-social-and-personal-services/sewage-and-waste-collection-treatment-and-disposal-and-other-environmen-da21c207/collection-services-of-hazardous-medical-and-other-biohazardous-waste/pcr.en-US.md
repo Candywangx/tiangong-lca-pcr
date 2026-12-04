@@ -74,7 +74,7 @@ Record the required qualifiers in the dataset metadata or an equivalent evidence
 | `custody_start` | contract and carrier | Use records to distinguish the hospital as generator, the contracted carrier as custodian and the first authorized receiver as accepting party. Keep ownership and contract liability terms separate from custody. Report the collection component when invoices bundle services. | `wwl-nhs-clinical-waste-specification-2025`, `ea-hazardous-waste-producer-records` |
 | `first_acceptance` | carrier and receiver | End the completed collection at the first documented authorized acceptance of the eligible portion. Preserve the accepted waste as a separate waste output. Receiver activities after acceptance, other independently supplied waste services and empty-container provision or servicing are excluded. | `unsd-cpc3-notes-2025`, `nhs-sharps-framework-award-2026`, `ea-hazardous-waste-receiver-records` |
 | `exceptions_and_returns` | failed attempts, partial acceptance and returns | A failed job contributes its attributable resource use and zero accepted mass when no acceptance occurs. Account for any custody transfer back out of the carrier only when documented. For a partial or corrected acceptance, count the verified final eligible portion once. Retain the resources of included retries and closed returns within the same cohort. | `wwl-nhs-clinical-waste-specification-2025`, `ea-hazardous-waste-receiver-records` |
-| `direct_vehicle_emissions` | vehicle use within collection | Account for direct combustion once for each attributable fossil-diesel activity pool in the matched cohort. Quantify direct fossil CO₂ to air as an elementary exchange for directly modeled activity. A verified inclusive provider inventory may cover a pool if it matches the declared collection component, cohort, fuel and boundary, identifies its direct fossil CO₂ coverage and documents included resources and non-overlap with all separate inputs and emissions. Exclude the local combustion exchange for its covered activity. Retain a separate fuel or electricity supply exchange only for an evidenced disjoint scope. Keep unsupported coverage open. | `ipcc-mobile-combustion-2006`, `sfc-glec-framework-2025` |
+| `direct_vehicle_emissions` | vehicle use within collection | Account for exhaust from actual attributed road activities in the matched collection cohort. Assign each pool, duty and separately identified species to matching direct evidence or a verified provider scope, including separately verified supplier fuel coverage. Use an inclusive provider inventory only where it matches the declared collection component, cohort, fuel and boundary and identifies the resources and pollutants it covers. Avoid double counting the same fuel or direct release and retain claimed coverage and any gaps in the evidence ledger. A provider total, invoice or aggregate CO₂e cannot establish pollutant-specific coverage. | `ipcc-mobile-combustion-2006`, `sfc-glec-framework-2025` |
 | `accounting_limit` | evidence and release boundary | Use deidentified extracts of existing account and custody records. Show coarse service region and aggregated reporting periods. Leave contents, site identifiers, locations, schedules and access details outside the dataset. An unexplained custody or mass gap is incomplete evidence. Assign no inferred waste release, zero release or downstream fate from that gap. | `ea-hazardous-waste-producer-records`, `ea-hazardous-waste-receiver-records` |
 
 ## 6. Process Inventory Structure
@@ -93,17 +93,18 @@ Record the required qualifiers in the dataset metadata or an equivalent evidence
 
 ###### Road diesel consumed for the collection service (`road_diesel`)
 
-Include measured road diesel where the carrier's records identify it as consumed within the collection service, including attributable failed jobs and returns. Reconcile purchases to actual consumption and retain the reported fuel grade.
+Include actual upstream road diesel supplying attributable burn and independently documented noncombustion losses for the collection service, including matched failed jobs and returns. Keep unused fuel and unrelated tasks outside the quantity, retain actual fuel grade, and verify fuel supply coverage with each provider-linked pool.
 
 - Selected flow: Road diesel fuel
 - Flow property / unit: Volume / L
-- Amount rule: Divide attributed cohort litres of road diesel consumed by the matched positive accepted cohort mass in kilograms.
+- Amount rule: Divide reconciled attributed upstream-only road diesel litres by the matched positive accepted cohort mass in kilograms.
 - Value mode: Calculated (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `sfc-glec-framework-2025`
+- Collection protocol: `cp_direct_combustion`
+- Sources: `sfc-glec-framework-2025`, `epa-mobile-ghg`, `uk-naei-road-emissions-2024`
 
 ###### Metered electricity supplied for vehicle charging (`vehicle_charging_electricity`)
 
@@ -187,7 +188,7 @@ Include eligible waste in this row only when the existing record establishes ter
 
 ###### Fossil carbon dioxide emitted to air from collection diesel use (`fossil_diesel_co2`)
 
-Use this conditional exchange where directly modeled attributable diesel consumption includes fossil fuel and the direct emissions are outside any verified inclusive provider inventory. Use the unspecified-air compartment for the aggregate vehicle record. The calculation is defined in `diesel_fossil_co2_intensity`.
+Use this conditional exchange for directly modeled fuel-origin fossil CO₂ where the combustion emissions are outside a verified inclusive provider inventory. Confirm actual burned fuel and its fossil carbon basis and keep any supported biogenic and separate reagent carbon disjoint. Use the verified unspecified-air flow for this aggregate vehicle record. Determine the raw mass with the fossil-carbon calculation and normalize through the collection inventory rule.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -198,7 +199,127 @@ Use this conditional exchange where directly modeled attributable diesel consump
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_direct_combustion`
-- Sources: `ipcc-mobile-combustion-2006`
+- Sources: `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `uk-naei-road-emissions-2024`
+
+###### Biogenic carbon dioxide from collection vehicle exhaust (`road_diesel_biogenic_co2`)
+
+Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts. Include actual eligible road duty uncovered by a linked provider inventory.
+
+- Selected flow: Biogenic carbon dioxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust biogenic carbon dioxide kg divided by positive matched accepted net kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_combustion`
+- Sources: `ipcc-mobile-combustion-2006`; `epa-mobile-ghg`; `uk-naei-road-emissions-2024`
+
+###### Methane from collection vehicle exhaust (`road_diesel_ch4`)
+
+Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release. Include actual eligible road duty uncovered by a linked provider inventory.
+
+- Selected flow: Methane from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust methane kg divided by positive matched accepted net kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_combustion`
+- Sources: `ipcc-mobile-combustion-2006`; `epa-mobile-ghg`; `uk-naei-road-emissions-2024`
+
+###### Nitrous oxide from collection vehicle exhaust (`road_diesel_n2o`)
+
+Use a compatible road source measurement or a factor that explicitly covers this vehicle, fuel, aftertreatment and duties. An unrelated engine process or a coverage omission cannot provide an estimate. Include actual eligible road duty uncovered by a linked provider inventory.
+
+- Selected flow: Nitrous oxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust nitrous oxide kg divided by positive matched accepted net kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_combustion`
+- Sources: `ipcc-mobile-combustion-2006`; `epa-mobile-ghg`; `uk-naei-road-emissions-2024`
+
+###### Carbon monoxide from collection vehicle exhaust (`road_diesel_co`)
+
+Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate. Include actual eligible road duty uncovered by a linked provider inventory.
+
+- Selected flow: Carbon monoxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust carbon monoxide kg divided by positive matched accepted net kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_combustion`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`; `epa-light-road-2026`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust (`road_diesel_nox`)
+
+Use only for an aggregate result with documented NO2-equivalent mass, a verified compatible native flow, and known species coverage. The aggregate cannot stand in for molecular NO2 or NO. If independently supported individual species are used in the same source windows, retain one representation for each overlapping portion. Include actual eligible road duty uncovered by a linked provider inventory.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by positive matched accepted net kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_combustion`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`; `epa-light-road-2026`; `epa-road-nox-basis`
+
+###### Sulfur dioxide from collection vehicle exhaust (`road_diesel_so2`)
+
+Use a matched measurement of gaseous SO2 or an applicable method using actual fuel sulfur, actual fuel burned and the partition to emitted SO2. Distinguish particulate sulfate and other sulfur fates. A regulatory fuel sulfur limit or total measured sulfur alone does not establish SO2 mass. Include actual eligible road duty uncovered by a linked provider inventory.
+
+- Selected flow: Sulfur dioxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust sulfur dioxide kg divided by positive matched accepted net kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_combustion`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`; `epa-light-road-2026`; `epa-road-fuel-sulfur`
+
+###### Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust (`road_diesel_pm25`)
+
+Use only a compatible source-specific exhaust aerodynamic PM2.5 result with documented filterable or condensable coverage. Separate brake wear, tyre wear, other road dust and other size fractions when applicable. Do not add overlapping fractions or constituents. Include actual eligible road duty uncovered by a linked provider inventory.
+
+- Selected flow: Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust PM2.5 kg divided by positive matched accepted net kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_combustion`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`; `epa-light-road-2026`; `defra-eft-v15`
+
+###### Ammonia from collection road vehicle exhaust (`road_diesel_nh3`)
+
+Use for measured or matched verified emissions of ammonia from actual road engine operation and exhaust control, including slip from documented selective catalytic reduction if relevant. A purchase or use of urea solution alone does not determine ammonia released. Do not ascribe ammonia from the waste or downstream treatment to the road source.
+
+- Selected flow: Ammonia from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust ammonia kg divided by positive matched accepted net kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_direct_combustion`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`
 
 ## 7. Allocation and Co-product Handling
 
@@ -216,8 +337,9 @@ Use this conditional exchange where directly modeled attributable diesel consump
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_contract_scope` | hospital_sharps_collection | purchase and scope evidence | contract and audited account extract | deidentified contract and job keys, jurisdiction, producer stream declaration, carrier and receiver roles, receiver authorization status, custody and title terms, container responsibility, separately purchased activities | Cross-check the applicable purchase and transfer terms against the existing declarations and record references in an abstracted register. | record | when scope or contractual responsibility changes | terms applicable during the declared cohort | England, recorded at broad service region and role level | Use one applicable version of the terms per job. Separate the collection component from bundled services. | Versioned contract extract and authorization evidence reference |
 | `cp_custody_mass` | hospital_sharps_collection | custody and matched mass ledger | generator declaration, carrier custody and first receiver records | deidentified job and portion keys, eligibility, event sequence, acceptance or return status, measurement unit, recorded net or matched gross and tare, measurement basis and uncertainty, linked corrective record | Match existing job, custody and acceptance records by abstracted keys. Verify the declared mass basis from traceable measurement records and retain exception flags. | kg | each job and each reported custody outcome | defined entry cohort followed to closure | producer, carrier and receiver roles, aggregated service region | Sum portions once per recorded boundary crossing. Retain accepted, returned and unresolved mass separately and count final eligible first acceptance only once. | Matched acceptance record, mass and tare evidence, exception reconciliation |
-| `cp_carrier_resources` | hospital_sharps_collection | attributed carrier resource ledger | fuel consumption, charging and aggregate activity records | deidentified pool and job keys, carrier and vehicle group, resource type and grade, measured quantity and unit, meter boundary, attributable failed and return activity, pool totals and allocation evidence | Reconcile actual consumed fuel and metered electricity with the cohort resource account. Verify the declared accounting boundary and exclude overlaps with other services. | L, kWh | each declared resource accounting period | same jobs through closure, including attributable failed attempts and returns | carrier activity at aggregate service region level | Sum each resource separately, with direct quantities and disjoint attributed shares of shared pools. | Recorded consumption, meter or stock reconciliation, coverage and allocation checks |
-| `cp_direct_combustion` | hospital_sharps_collection | direct vehicle emissions evidence | deidentified emissions, fuel composition and provider inventory records | cohort and disjoint pool keys, reporting period, documented diesel grade, fossil share and its basis, fuel amount and unit, fossil CO₂ measurement and attribution evidence or factor value, unit, source, version, geography, period and direct boundary, conversion basis, inclusive provider covered components and sources | Match existing measurement or documented factor evidence to the attributed fuel records. For the provider option verify the direct fossil CO₂ and resource coverage against account and cohort records. Assign one evidence route per disjoint activity pool. Sum directly modeled fossil CO₂ in kg before normalization and retain covered provider quantities, overlaps and gaps separately. | kg fossil CO₂ and factor-compatible fuel unit | each covered resource accounting period or evidence revision | same attributed jobs and period through closure | aggregated carrier vehicle group and broad service region | per 1 kg reference flow | Matched fuel and emissions records, factor and conversion references, recorded scope and non-overlap reconciliation |
+| `cp_carrier_resources` | hospital_sharps_collection | attributed carrier resource ledger | fuel consumption, charging and aggregate activity records | deidentified pool and job keys, carrier and vehicle group, resource type and grade, measured quantity and unit, meter boundary, attributable failed and return activity, pool totals and allocation evidence | Reconcile supplied fuel, net fuel burned, documented noncombustion losses and electricity with the matched cohort account. Verify unused stocks and returns, contribution of eligible duty and supplier boundary and exclude overlaps. | L, kWh | each declared resource accounting period | same jobs through closure, including attributable failed attempts and returns | carrier activity at aggregate service region level | Sum each resource separately, with direct quantities and disjoint attributed shares of shared pools. | Recorded consumption, meter or stock reconciliation, coverage and allocation checks |
+| `cp_direct_combustion` | hospital_sharps_collection | direct vehicle emissions evidence | deidentified emissions, fuel composition and provider inventory records | deidentified cohort and disjoint pool keys, aggregated reporting period and coarse region, actual light or heavy vehicle group and emission standard or model year, effective control and duty, fuel grade, blend, fossil and biogenic carbon and sulfur basis, supply, opening and closing stock, unused returns, net burn and separately evidenced unburned loss fate, covered aggregate starts and running/idle distances or time and condition, species and compartment with measurement or factor units, scope or version, conversion and provider coverage by activity and compound | Match existing representative mass tests or valid factors to the actual vehicle, mode, fuel, control and attributable activity using deidentified records. Verify included provider resource and species coverage using attributable account evidence. Use one evidence route for each disjoint coverage and record raw emitted masses before normalization and evidence for missingness or overlap. | kg per substance, L, kg, km, h or method-compatible count | each covered resource accounting period or evidence revision | same attributed jobs and period through closure | aggregated carrier vehicle group and broad service region | per 1 kg reference flow | Matched fuel and emissions records, factor and conversion references, recorded scope and non-overlap reconciliation |
+
 
 ### Calculation Rules
 
@@ -225,8 +347,10 @@ Use this conditional exchange where directly modeled attributable diesel consump
 | --- | --- | --- | --- | --- | --- |
 | `eligible_accepted_mass` | collection_service, accepted_sharps_waste | Convert recorded amounts to kg. Use confirmed net or the corresponding gross less matched tare. After documented voids and corrections, sum the positive eligible accepted portions once per first documented authorized acceptance. | cp_contract_scope, cp_custody_mass | positive matched accepted mass in kg | `ea-hazardous-waste-receiver-records` |
 | `custody_mass_balance` | admitted_sharps_waste, accepted_sharps_waste, returned_sharps_waste | For the declared job cohort after closure, subtract accepted and terminal returned eligible mass from first-admitted eligible mass. Compare the residual with the documented combined measurement uncertainty. Require evidence for every custody closure regardless of residual size. Keep an open or otherwise unexplained portion and its associated resources together in an incomplete cohort. | cp_custody_mass | custody reconciliation and net mass residual in kg | `ea-hazardous-waste-producer-records`, `ea-hazardous-waste-receiver-records` |
-| `collection_intensity` | hospital_sharps_collection | For each resource or waste exchange add all attributable quantities for the matched cohort, then divide the total by its positive net accepted kg. Use the same accepted population and closure period across the output and all numerators. | cp_carrier_resources, cp_custody_mass, eligible_accepted_mass | separate amounts per 1 kg reference flow | `sfc-glec-framework-2025`, `ea-hazardous-waste-receiver-records` |
-| `diesel_fossil_co2_intensity` | fossil_diesel_co2 | For each directly modeled pool use evidenced measured fossil CO₂ mass or multiply the matched attributed fuel quantity by a compatible direct fossil CO₂ factor after aligning units. For blends apply the fossil share once, either by converting the quantity to the factor's fossil-fuel basis or by using a factor for the actual blend that already accounts for fossil content. Use documented density or net calorific value only when needed to reconcile the factor basis. Sum the result in kg fossil CO₂ across directly modeled pools and divide by the cohort's matched positive accepted net kg. A verified inclusive provider inventory accounts for its pool once under the boundary rule. | cp_carrier_resources, cp_direct_combustion, eligible_accepted_mass | separate kg fossil CO₂ per 1 kg reference flow for directly modeled pools, with provider coverage recorded separately | `ipcc-mobile-combustion-2006` |
+| `collection_road_fuel_supply_and_burn` | Actual road diesel supply and net burn | Using deidentified vehicle data for the matched cohort, reconcile opening usable fuel plus receipts and transfers in with closing stock, unused returns and transfers out, actual burn and separately evidenced noncombustion losses. Allocate fuel to the actual service duties including failed attempts, returns and retries attributable to the cohort. A dispensed or metered quantity represents burn only when equal on the factor basis after unused returns, unburned drainage, bypass or recirculation and other evidenced unburned losses are removed. For each directly modeled fuel pool, upstream-only supplied litres are attributable burn plus documented attributable unburned loss once. Retain verified unburned loss fate separately and keep unresolved differences and unrelated duty outside the emissions activity record. Use actual separately metered electric duty where applicable, and exclude fuels and direct releases already covered by an inclusive provider for the relevant combinations. | Aggregated vehicle and fuel records, grade and stock reconciliation, covered duty, evidenced losses and fate, charging coverage and provider scope | Raw attributable upstream supply by grade, reconciled net fuel burn and independently recorded loss fates | `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `uk-naei-road-emissions-2024`, `sfc-glec-framework-2025` |
+| `collection_road_exhaust_mass` | Diesel road exhaust by source and pollutant | For an eligible directly modeled activity pool use representative measured exhaust mass for a verified compound or apply a compatible species factor to its matched activity. Match actual light or heavy vehicle class, fuel grade and blend, model year or emission standard and controls, broad geography and period, and represented hot running, loaded or empty duty, start and idle windows. Fuel factors use actual burn only. Distance, start count and time factors use corresponding verified aggregated mode activity, with compatible units and scope. Include an independent increment for starts or idle only where not already covered. Convert computed grams to kg using 1,000 g/kg. For SO2 use actual measured gaseous mass or compatible sulfur-based estimation using actual burned fuel mass, actual sulfur mass fraction and validated conversion to gaseous SO2, disjoint from sulfate and other sulfur paths. Confirm the aggregate NOx reporting convention and particle fraction; retain disjoint chemistry and particulate size coverage. Record attributable NH3 only for compatible evidenced road operations and controls. Fuel-related carbon fractions must share the same basis without overlap, and any separately evidenced reagent-derived carbon quantity stays distinct from fuel. Record unknowns where combined source masses cannot be split. Check each provider scope by covered pool, duty and pollutant. Use only one source representation of each physical release. Retain unresolved species or duties rather than inferring them from all-service fuel or CO2 equivalent. | Deidentified duty quantities, vehicle technology, fuel and controls, source measurement or compatible factors and documented provider coverage | Raw attributable release kg by physical road source, species or valid aggregate and evidence gaps | `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `uk-naei-road-emissions-2024`, `defra-eft-v15`, `epa-road-fuel-sulfur`, `epa-road-nox-basis` |
+| `collection_intensity` | hospital_sharps_collection | For each resource, waste or direct release exchange sum the raw attributable quantities for the matched cohort and divide the total once by its positive net accepted kg. Use the same accepted population and closure period across the output and all numerators. | cp_carrier_resources, cp_custody_mass, eligible_accepted_mass | separate amounts per 1 kg reference flow | `sfc-glec-framework-2025`, `ea-hazardous-waste-receiver-records` |
+| `diesel_fossil_co2_intensity` | fossil_diesel_co2 | For each directly modeled coverage use matched measured fossil CO₂ mass originating from the fuel or multiply compatible direct fossil CO₂ factor by matched actual attributed net fuel burn. For blends apply the fossil share once, either through conversion to the factor's fossil basis or a compatible actual blend factor. When needed use documented compatible density or net calorific value. Reconcile to the same total fuel-carbon basis with evidenced biogenic release where applicable. Sum the raw fossil CO₂ kg across disjoint directly modeled activity and use the same collection intensity normalization once. Keep provider coverage disjoint. | cp_carrier_resources, cp_direct_combustion, eligible_accepted_mass | raw attributable fossil CO₂ kg for directly modeled pools, with provider coverage recorded separately | `ipcc-mobile-combustion-2006` |
 
 ### Data Quality Requirements
 
@@ -246,7 +370,7 @@ Published evidence establishes the category, contract structure and types of cus
 | `scope_match` | study boundary | Require the generator's narrowed stream declaration, documented carrier and receiver roles and evidence of authority for the accepted stream. Exclude aggregate invoices or waste codes as sole proof of eligibility or completion. | `unsd-cpc3-notes-2025`, `ea-defra-healthcare-waste-classification-2025`, `ea-hazardous-waste-receiver-records` |
 | `positive_denominator` | reference flow and inventory basis | Require positive net eligible accepted kilograms based on matched measured records and first authorized acceptance. Flag missing or inconsistent tare, duplicate receipts and unsupported partial allocations. Without positive matched kg, retain the records as evidence only. | `ea-hazardous-waste-receiver-records` |
 | `closure_and_attribution` | exceptions and carrier resources | Reproduce the custody reconciliation and calculate each resource once for the identical cohort. Check zero-acceptance attempts, retries, terminal returns and overlap between attributed pools and direct records. Open or unexplained custody and resource gaps prevent claiming complete coverage. | `wwl-nhs-clinical-waste-specification-2025`, `ea-hazardous-waste-receiver-records`, `sfc-glec-framework-2025` |
-| `combustion_completeness` | attributable diesel activity | Require each in-scope fossil-diesel pool to resolve to quantified fossil CO₂ mass from direct evidence or a verified inclusive provider inventory with matching coverage and documented non-overlap. Reproduce unit conversions and the matched net-kg denominator, confirm the fossil share was applied once, and reconcile fuel-supply and direct-emissions coverage. An unsupported factor, unverified provider total, unresolved overlap or material emissions gap prevents a complete inventory claim. Aggregated CO₂ equivalent alone is insufficient evidence of fossil CO₂ mass. | `ipcc-mobile-combustion-2006`, `sfc-glec-framework-2025` |
+| `combustion_completeness` | attributable diesel activity | Require actual in-scope diesel pools to resolve to separately evidenced carbon-dioxide and material exhaust quantities on matching actual-duty and fuel bases. Check the direct or verified provider evidence separately by activity and substance, including explicit unresolved gaps. Reproduce unit conversions and the matched net-kg denominator, confirm the fossil share was applied once, and reconcile fuel-supply and direct-emissions coverage. An unsupported factor, unverified provider total, unresolved overlap or material emissions gap prevents a complete inventory claim. Aggregated CO₂ equivalent alone is insufficient evidence of fossil CO₂ mass. | `ipcc-mobile-combustion-2006`, `sfc-glec-framework-2025` |
 | `boundary_and_disclosure` | foreground dataset | Require separate service and waste exchanges, disclosure of excluded lifecycle stages and a deidentified aggregate evidence view. Reject inferred releases or downstream credits derived from discrepancies or acceptance alone. | `unsd-cpc3-notes-2025`, `ea-hazardous-waste-receiver-records` |
 
 ## 10. Published Dataset Profile
@@ -274,3 +398,10 @@ Published evidence establishes the category, contract structure and types of cus
 | ea-hazardous-waste-receiver-records | official_guidance | [Environment Agency, Hazardous waste, consignee records](https://www.gov.uk/dispose-hazardous-waste/consignees#records-you-must-keep) | First receiver authorization and acceptance, rejection and mass documentation in England |
 | sfc-glec-framework-2025 | method_factor | [Smart Freight Centre, GLEC Framework v3.2, October 2025](https://smart-freight-centre-media.s3.amazonaws.com/documents/GLEC_FRAMEWORK_v3.2_21_10_25_1.pdf) | Primary transport resource data and the separation of direct and aggregated transport activity. Cohort normalization is defined by this PCR. |
 | ipcc-mobile-combustion-2006 | method_factor | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, volume 2, chapter 3, sections 3.2.1 and 3.2.1.4](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Supports fuel-based direct road combustion accounting, fuel/factor compatibility and the distinction between fossil CO₂, biogenic CO₂ and other combustion emissions. No default factor is adopted. |
+| epa-mobile-ghg | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion. |
+| uk-naei-road-emissions-2024 | official_guidance | [UK National Atmospheric Emissions Inventory, Road Transport Emission Factors for the 2024 NAEI, process methods](https://naei.energysecurity.gov.uk/sites/default/files/2026-04/2024_Road_Transport_Emission_Factor_Note.html) | Explains vehicle-specific activity matching, distinctions between hot and cold-start exhaust and abrasion, and conditional diesel catalyst and sulfur effects. National fleet-weighted factors do not establish the actual service route rates. |
+| defra-eft-v15 | method_factor | [Defra and devolved administrations, Emission Factors Toolkit v15.0, Appendix B](https://laqm.defra.gov.uk/wp-content/uploads/2026/10/EFTv15.0-user-guide-v1.0.pdf) | Supports compatible source regime checks by actual vehicle, road and Euro class and disjoint exhaust and non-exhaust particulate evidence. Use a period-appropriate model with actual fleet inputs. |
+| epa-heavy-road-2026 | method_factor | [US EPA, MOVES6 Heavy-Duty Onroad Exhaust Emission Rates, Table 1-1, §§2–5](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf) | Describes applicable engine, control and mode distinctions for heavy-duty vehicle evidence. A US dataset or averaged factor is not assumed to transfer to an England route. |
+| epa-light-road-2026 | method_factor | [US EPA, MOVES6 Light-Duty Onroad Exhaust Emission Rates, Table 1-1, §§3–5](https://www.epa.gov/system/files/documents/2026-09/420r26008.pdf) | Distinguishes light vehicle and operating mode evidence for site matching, including start and running emissions. Does not establish local legal vehicle class or suitable factor for the observed service. |
+| epa-road-fuel-sulfur | method_factor | [US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9.7](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf) | Documents gaseous sulfur dioxide measurement-factor activity basis and a separate sulfur partition. Verify grade and actual road duty before use. |
+| epa-road-nox-basis | official_guidance | [US EPA, What pollutants are included in oxides of nitrogen in MOVES?](https://www.epa.gov/moves/what-pollutants-are-included-oxides-nitrogen-moves) | Clarifies aggregate NOx coverage and relationship to individually reported nitrogen compounds. Verify the actual conversion and coverage of the chosen model. |

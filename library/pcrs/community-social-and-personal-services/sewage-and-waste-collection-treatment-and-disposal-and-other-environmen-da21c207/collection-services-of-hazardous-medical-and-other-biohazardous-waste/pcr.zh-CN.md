@@ -74,7 +74,7 @@ sync_with: pcr.en-US.md
 | `custody_start` | 合同与承运方 | 以记录区分作为产生方的医院、负责接管的合同承运方和首个有权签收的接收方。所有权与合同责任条款独立于物料交接责任。合并计费时单独报告收集服务部分。 | `wwl-nhs-clinical-waste-specification-2025`、`ea-hazardous-waste-producer-records` |
 | `first_acceptance` | 承运方与接收方 | 合格部分首次由有权接收方签收并载入记录时，收集服务完成。已签收废物作为独立废物产出。排除接收方签收后活动、独立提供的其他废物服务、空容器供应和相关服务。 | `unsd-cpc3-notes-2025`、`nhs-sharps-framework-award-2026`、`ea-hazardous-waste-receiver-records` |
 | `exceptions_and_returns` | 失败尝试、部分签收和退回 | 未签收的失败任务计入可归属资源用量，签收质量为零。承运方移出物料交接范围的事件有记录时才计入。对部分签收或更正后的签收，最终已核验的合格部分只统计一次。纳入的重试和已结案退回所耗资源仍计入原批组。 | `wwl-nhs-clinical-waste-specification-2025`、`ea-hazardous-waste-receiver-records` |
-| `direct_vehicle_emissions` | 收集服务中的车辆使用 | 对匹配批组内每个可归属的化石柴油活动池核算一次直接燃烧排放。对直接建模的活动，将排入空气的化石源二氧化碳量作为基本流。采用服务方清单覆盖活动池时，须核实该清单与声明的收集服务部分、批组、燃料及边界一致，明确覆盖了哪些直接化石源二氧化碳排放，并证明其中的资源和排放与所有另编交换互不重叠。对服务方清单覆盖的活动不再另列直接燃烧交换。仅在有证据支持范围互不重叠时，另外保留燃料或电力供应交换。缺乏支持的覆盖作为未解决项。 | `ipcc-mobile-combustion-2006`、`sfc-glec-framework-2025` |
+| `direct_vehicle_emissions` | 收集服务中的车辆使用 | 核算匹配批组实际归属的道路工况尾气。按活动池、工况及独立物种对应相配直接证据或经核实的服务方范围，单独核实其燃料供应范围。仅在包含式服务方清单与声明的收集组成、批组、燃料及边界相符且明确覆盖的资源及物种时使用。不得将同一燃料或排放计两次，保留覆盖及缺口台账。供应商合计量、发票或合计二氧化碳当量不能确定物种覆盖。 | `ipcc-mobile-combustion-2006`、`sfc-glec-framework-2025` |
 | `accounting_limit` | 证据与释放边界 | 采用既有账目及交接记录的去标识化摘录。披露粗粒度服务区域及汇总的报告期间。数据集排除容器内容、场址标识、地点、时刻表及访问细节。无法解释的交接或质量差异表明证据不完整。不能据此推定发生废物释放、释放量为零或下游归趋。 | `ea-hazardous-waste-producer-records`、`ea-hazardous-waste-receiver-records` |
 
 ## 6. 过程清单结构
@@ -93,17 +93,18 @@ sync_with: pcr.en-US.md
 
 ###### 收集服务消耗的车用柴油（`road_diesel`）
 
-承运方记录能够证明用于收集服务时，纳入实测车用柴油消耗，包括可归属的失败任务和退回。核对采购量与实际消耗量，保留所记录的燃料牌号。
+纳入供给收集服务可归属实际燃烧及独立证实未燃烧损失的上游车用柴油，包括相匹配的失败任务及退回。排除未用油料及不相关任务，保留实际燃料牌号，核实每个链接供应方池的燃料覆盖。
 
 - 选定流：车用柴油
 - 流属性/单位：体积 / L
-- 数量规则：将批组内可归属的车用柴油消耗升数除以同一批组匹配的正值签收千克数。
+- 数量规则：将核对后的可归属仅上游车用柴油升数除以同一批组匹配的正值签收千克数。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：`sfc-glec-framework-2025`
+- 采集协议：`cp_direct_combustion`
+- 来源：`sfc-glec-framework-2025`、`epa-mobile-ghg`、`uk-naei-road-emissions-2024`
 
 ###### 车辆充电所用计量电力（`vehicle_charging_electricity`）
 
@@ -187,7 +188,7 @@ sync_with: pcr.en-US.md
 
 ###### 收集车辆使用柴油排入空气的化石源二氧化碳（`fossil_diesel_co2`）
 
-当直接建模的可归属柴油消耗含化石燃料，且直接排放未被经核实的服务方清单覆盖时纳入此交换。汇总车辆记录采用未细分的空气区室。计算按 `diesel_fossil_co2_intensity` 执行。
+在经核实的包含式服务方清单尚未覆盖相应燃烧排放时，对直接建模的燃料来源化石二氧化碳采用此条件交换。确认实际燃烧量和化石碳基准，与有证据的生物源及单独试剂碳不重叠。汇总车辆清单采用已核实的未细分空气区室流。按化石碳计算得到原始质量，再按收集清单规则归一化。
 
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -198,7 +199,127 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_direct_combustion`
-- 来源：`ipcc-mobile-combustion-2006`
+- 来源：`ipcc-mobile-combustion-2006`、`epa-mobile-ghg`、`uk-naei-road-emissions-2024`
+
+###### 收集车辆尾气排放的生物源二氧化碳（`road_diesel_biogenic_co2`）
+
+仅用于有证据的生物源尾气部分。核实实际燃料混合比例及生物源碳基准。采用互不重叠的碳量，将化石源与生物源部分同一总二氧化碳量核对。 仅纳入链接服务方尚未覆盖的实际合格道路工况。
+
+- 选定流：收集车辆尾气排向空气的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气生物源二氧化碳千克数除以匹配的正值签收净千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_direct_combustion`
+- 来源：`ipcc-mobile-combustion-2006`；`epa-mobile-ghg`；`uk-naei-road-emissions-2024`
+
+###### 收集车辆尾气排放的甲烷（`road_diesel_ch4`）
+
+采用源项专项甲烷测量数据，或采用与实际发动机、燃料和工况匹配的活动量及因子。尾气与非燃烧释放分开。 仅纳入链接服务方尚未覆盖的实际合格道路工况。
+
+- 选定流：收集车辆尾气排向空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气甲烷千克数除以匹配的正值签收净千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_direct_combustion`
+- 来源：`ipcc-mobile-combustion-2006`；`epa-mobile-ghg`；`uk-naei-road-emissions-2024`
+
+###### 收集车辆尾气排放的氧化亚氮（`road_diesel_n2o`）
+
+使用相容的道路源项实测或明确覆盖实际车辆、燃料、尾气后处理及工况的因子。无关发动机过程或缺失的覆盖不能提供估算。 仅纳入链接服务方尚未覆盖的实际合格道路工况。
+
+- 选定流：收集车辆尾气排向空气的氧化亚氮
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气氧化亚氮千克数除以匹配的正值签收净千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_direct_combustion`
+- 来源：`ipcc-mobile-combustion-2006`；`epa-mobile-ghg`；`uk-naei-road-emissions-2024`
+
+###### 收集车辆尾气排放的一氧化碳（`road_diesel_co`）
+
+采用涵盖实际发动机控制装置、冷态或暖态及负载的物种专项尾气证据。其他一氧化碳来源另计。 仅纳入链接服务方尚未覆盖的实际合格道路工况。
+
+- 选定流：收集车辆尾气排向空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气一氧化碳千克数除以匹配的正值签收净千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_direct_combustion`
+- 来源：`uk-naei-road-emissions-2024`；`epa-heavy-road-2026`；`epa-light-road-2026`
+
+###### 收集车辆尾气排放的以二氧化氮计的氮氧化物（`road_diesel_nox`）
+
+仅用于采用有记录的二氧化氮当量质量、已核实相容原生身份且涵盖物种明确的合计结果。合计量不得代替二氧化氮或一氧化氮分子。对同一源项区间若采用有独立证据的单列物种，覆盖重叠部分仅采用一个表征。 仅纳入链接服务方尚未覆盖的实际合格道路工况。
+
+- 选定流：收集车辆尾气排向空气的以二氧化氮计的氮氧化物
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气以二氧化氮计的氮氧化物千克数除以匹配的正值签收净千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_direct_combustion`
+- 来源：`uk-naei-road-emissions-2024`；`epa-heavy-road-2026`；`epa-light-road-2026`；`epa-road-nox-basis`
+
+###### 收集车辆尾气排放的二氧化硫（`road_diesel_so2`）
+
+采用匹配的气态二氧化硫实测，或使用实际油品硫含量、实际燃烧量及进入排放二氧化硫份额的相容方法。区分颗粒硫酸盐及其他硫去向。燃料硫限值或实测总硫本身不足以确定二氧化硫质量。 仅纳入链接服务方尚未覆盖的实际合格道路工况。
+
+- 选定流：收集车辆尾气排向空气的二氧化硫
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气二氧化硫千克数除以匹配的正值签收净千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_direct_combustion`
+- 来源：`uk-naei-road-emissions-2024`；`epa-heavy-road-2026`；`epa-light-road-2026`；`epa-road-fuel-sulfur`
+
+###### 收集车辆尾气排放的粒径不大于 2.5 微米的尾气颗粒物（`road_diesel_pm25`）
+
+仅采用相容的源项专项尾气空气动力学 PM2.5 结果，并记录可过滤或可凝结覆盖。适用时分开制动磨损、轮胎磨损、其他道路扬尘及粒径范围。重叠粒级或组分不得相加。 仅纳入链接服务方尚未覆盖的实际合格道路工况。
+
+- 选定流：收集车辆尾气排向空气的粒径不大于 2.5 微米的尾气颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气粒径不大于 2.5 微米的尾气颗粒物千克数除以匹配的正值签收净千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_direct_combustion`
+- 来源：`uk-naei-road-emissions-2024`；`epa-heavy-road-2026`；`epa-light-road-2026`；`defra-eft-v15`
+
+###### 收集道路车辆尾气排放的氨（`road_diesel_nh3`）
+
+用于实际道路发动机和尾气控制使氨排出的实测或相匹配的经核实排放量，相关时包括有记录的选择性催化还原装置氨逃逸。单凭尿素溶液采购或用量不能确定氨排放量。废物或下游处理的氨不归为道路尾气。
+
+- 选定流：收集车辆尾气排向空气的氨
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气氨千克数除以匹配的正值签收净千克数
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_direct_combustion`
+- 来源：`uk-naei-road-emissions-2024`；`epa-heavy-road-2026`
 
 ## 7. 分配与共产品处理
 
@@ -216,8 +337,9 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_contract_scope` | hospital_sharps_collection | 采购与范围证据 | 合同与经核验账目摘录 | 去标识化的合同与任务键、司法辖区、产生方废物流申报、承运及接收角色、接收许可状态、交接与所有权条款、容器责任、独立采购的活动 | 用既有申报核对适用的采购与交接条款，在摘录台账中保留记录引用。 | 记录 | 范围或合同责任变更时 | 声明批组期间适用的条款 | 英格兰，按粗粒度服务区域及角色记录 | 每项任务采用一个适用版本的条款。从打包服务中区分收集服务部分。 | 带版本的合同摘录和许可凭证引用 |
 | `cp_custody_mass` | hospital_sharps_collection | 交接与匹配质量台账 | 产生方申报、承运方接管记录及首个接收方记录 | 去标识化的任务与物料分项键、合格状态、事件顺序、签收或退回状态、计量单位、净质量或匹配毛质量与皮重、计量基准与不确定性、关联更正记录 | 按抽象关联键匹配既有任务、交接与签收记录。用可追溯计量记录核验声明质量基准，保留例外标记。 | kg | 每项任务及每次记录的交接结果 | 声明的纳入批组直至结案 | 产生方、承运方和接收方角色以及汇总服务区域 | 同一物料分项跨越同一边界时只计一次。分别记录签收、退回和未解决质量，最终合格的首次签收质量只计一次。 | 匹配的签收记录、净质量与皮重依据及例外核对 |
-| `cp_carrier_resources` | hospital_sharps_collection | 承运资源归属台账 | 燃料消耗、充电和汇总活动记录 | 去标识化的资源池与任务键、承运方及车辆组、资源类型和牌号、实测数量与单位、计量边界、可归属的失败和退回活动、资源池总量与分摊依据 | 用批组资源账对账实耗燃料和计量用电，核验声明的核算边界，去除同其他服务的重叠。 | L, kWh | 每个声明的资源核算期间 | 同一任务批组直至结案，包括可归属的失败尝试与退回 | 区域汇总层级的承运活动 | 分别汇总每种资源，包含直接归属量及彼此独立的共用资源分摊量。 | 消耗记录、电表或库存对账、覆盖与分摊核对 |
-| `cp_direct_combustion` | hospital_sharps_collection | 车辆直接排放证据 | 去标识化的排放、燃料组成及服务方清单记录 | 批组及互斥资源池键、报告期、有记录的柴油牌号、化石份额及其基准、燃料用量和单位、化石源二氧化碳实测和归属证据或因子数值、单位、来源、版本、地域、期间与直接排放边界、换算基准、服务方清单涵盖的组成及其来源 | 将既有实测或有凭证的因子资料与已分配燃料记录匹配。采用服务方清单时，根据账目及批组记录核实化石源二氧化碳及资源覆盖。每个互不重叠的活动池采用一种证据路径。归一化前汇总直接建模的化石源二氧化碳千克数，另记服务方覆盖量、重叠及缺口。 | kg 化石源二氧化碳和与因子相容的燃料单位 | 每个有覆盖的资源核算期间或每次证据修订 | 同一归属任务及期间，覆盖至结案 | 汇总车组与粗粒度服务区域 | 每 1 kg 参考流 | 匹配的燃料与排放记录、因子和换算参考、范围与互不重叠的核对记录 |
+| `cp_carrier_resources` | hospital_sharps_collection | 承运资源归属台账 | 燃料消耗、充电和汇总活动记录 | 去标识化的资源池与任务键、承运方及车辆组、资源类型和牌号、实测数量与单位、计量边界、可归属的失败和退回活动、资源池总量与分摊依据 | 采用匹配批组资源账核对燃料供给、净燃烧量、有记录非燃烧损失及计量电量。查明未用库存与退回、合格工况的份额和供应方边界，排除重叠。 | L, kWh | 每个声明的资源核算期间 | 同一任务批组直至结案，包括可归属的失败尝试与退回 | 区域汇总层级的承运活动 | 分别汇总每种资源，包含直接归属量及彼此独立的共用资源分摊量。 | 消耗记录、电表或库存对账、覆盖与分摊核对 |
+| `cp_direct_combustion` | hospital_sharps_collection | 车辆直接排放证据 | 去标识化的排放、燃料组成及服务方清单记录 | 去标识化的批组及互斥资源池键、汇总报告期及粗粒度地理区域、轻型或重型车组及实际排放标准或型号年份、有效控制及工况、油品及混配、化石和生物源碳及硫基准、供给量及期初期末存量、未用退回、实际燃烧及独立证实的未燃烧损失去向、所涵盖汇总启动次数及行驶或怠速距离与时间及条件、物种与环境介质及实测或因子单位、范围或版本、换算及按活动和物种划分的供应方覆盖 | 利用去标识化记录将既有代表性质量测试或有效因子与真实车辆、工况、油品、控制及归属活动量匹配。按能够归属的账目证据核实服务方资源及物种覆盖。各互不重叠覆盖范围采用一条证据途径，保留归一化前原始质量、缺测或覆盖重叠证据。 | 各物种 kg、L、kg、km、h 或方法相容计数 | 每个有覆盖的资源核算期间或每次证据修订 | 同一归属任务及期间，覆盖至结案 | 汇总车组与粗粒度服务区域 | 每 1 kg 参考流 | 匹配的燃料与排放记录、因子和换算参考、范围与互不重叠的核对记录 |
+
 
 ### 计算规则
 
@@ -225,8 +347,10 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `eligible_accepted_mass` | collection_service, accepted_sharps_waste | 将记录质量换算为 kg。采用已确认净质量或对应毛质量扣匹配皮重。处理有记录的作废及更正后，按首次有权签收的记录对合格已签收正值质量去重求和。 | cp_contract_scope, cp_custody_mass | 正值匹配签收质量，单位 kg | `ea-hazardous-waste-receiver-records` |
 | `custody_mass_balance` | admitted_sharps_waste, accepted_sharps_waste, returned_sharps_waste | 声明批组结案后，以首次接管合格质量减去已签收合格质量和终结性退回合格质量。按有记录的合并计量不确定性核对差额。无论差额大小，每项交接结案均须有证据。尚未结案或无法解释的物料分项及其相关资源一并留在不完整批组中。 | cp_custody_mass | 交接对账结果和净质量差额，单位 kg | `ea-hazardous-waste-producer-records`、`ea-hazardous-waste-receiver-records` |
-| `collection_intensity` | hospital_sharps_collection | 对每项资源交换或废物交换，先汇总匹配批组所有可归属数量，再除以该批组的正值签收净千克数。各分子和服务产出均采用同一签收总体和结案范围。 | cp_carrier_resources, cp_custody_mass, eligible_accepted_mass | 每 1 kg 参考流的各项独立交换数量 | `sfc-glec-framework-2025`、`ea-hazardous-waste-receiver-records` |
-| `diesel_fossil_co2_intensity` | fossil_diesel_co2 | 对每个直接建模的活动池使用有依据的实测化石源二氧化碳质量，或在统一单位后用匹配的可归属燃料量乘以相容的直接化石源二氧化碳因子。混合燃料的化石份额只应用一次，可按因子对应的化石燃料基准换算燃料量，或采用已计入化石含量的实际混合燃料因子。仅在核对因子基准需要时采用有记录的密度或低位发热量。汇总直接建模活动池的化石源二氧化碳千克数，再除以批组匹配的正值签收净千克数。经核实的服务方清单按边界规则对其覆盖的活动池核算一次。 | cp_carrier_resources, cp_direct_combustion, eligible_accepted_mass | 直接建模活动池每 1 kg 参考流的独立化石源二氧化碳千克数，另记服务方覆盖情况 | `ipcc-mobile-combustion-2006` |
+| `collection_road_fuel_supply_and_burn` | 实际车用柴油供应及净燃烧量 | 使用匹配批组的车辆去标识化记录，将期初可用油料、入库和转入，与期末库存、未用退回和转出、实际燃烧量及单独证实的非燃烧损失核对。将燃料归至实际服务工况，包括归属的失败尝试、返回与重试。领用或表计量须扣除未用退回、未燃烧排液、旁通或回流及其他有证据的未燃烧损失，并与因子所需基准相符后方可作为燃烧量。直接建模燃料池的仅上游供应升数为归属燃烧量加有记录的归属未燃烧损失，后者仅计一次。单独保留已核实的未燃烧损失去向；未解释差额及不相关工况排除在排放活动之外。适用时采用实测且独立划分的充电工况。包含式服务方清单对有关工况已覆盖的燃料与直接排放不再列入。 | 汇总车辆和燃料数据、品级与库存核对、覆盖工况、有据损失与去向、充电及供应方范围 | 按品级划分的归属上游原始供应量、对账后的实际燃烧量、单独损失去向 | `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `uk-naei-road-emissions-2024`, `sfc-glec-framework-2025` |
+| `collection_road_exhaust_mass` | 按来源及污染物归属的柴油道路尾气 | 合格直接建模的活动池采用有代表性的物种专项实测尾气质量，或以相容物种因子乘相配活动量。匹配实际轻型或重型车辆组、燃料品级及混配、型号年份或排放等级和控制、粗粒度地理与时段及所代表的热态、载重或空载、启动和怠速区间。燃料因子仅用实际燃烧量；距离、启动次数及工时因子用条件相容的已核实分工况汇总数据。启动或怠速的独立增量仅在尚未覆盖时计入。计算量从克按 1,000 g/kg 换算为千克。二氧化硫采用实际气态实测质量，或按实际燃烧质量、真实油品硫质量分数与已验证的气态二氧化硫转化份额核算，排除硫酸盐及硫的其他去向。核实氮氧化物合计报告规则及颗粒物粒径表征，保持组分及粒径覆盖互不重叠。仅列入相容有据的实际道路及控制设备所产生的归属氨。燃料碳份额采用同一基准且不重叠，单独证实的试剂来源碳排放与燃料分开。合计值无法分解时保留缺口。按活动池、工况与物种核对供应方覆盖。每项实物释放只用一种表征。未经证实的物种与工况单列，不从整项服务燃料或二氧化碳当量推定。 | 去标识化的工况数量、车辆技术、油品与控制、源实测或相容因子，以及记录的服务方覆盖 | 按实有道路源项、物种或相容合计量划分的归属原始排放千克数与证据缺口 | `ipcc-mobile-combustion-2006`, `epa-mobile-ghg`, `uk-naei-road-emissions-2024`, `defra-eft-v15`, `epa-road-fuel-sulfur`, `epa-road-nox-basis` |
+| `collection_intensity` | hospital_sharps_collection | 对每项资源、废物或直接排放交换，先汇总匹配批组的可归属原始量，再除以该批组的正值签收净千克数一次。各分子和服务产出均采用同一签收总体和结案范围。 | cp_carrier_resources, cp_custody_mass, eligible_accepted_mass | 每 1 kg 参考流的各项独立交换数量 | `sfc-glec-framework-2025`、`ea-hazardous-waste-receiver-records` |
+| `diesel_fossil_co2_intensity` | fossil_diesel_co2 | 对直接建模的覆盖范围使用匹配的实测燃料来源化石二氧化碳质量，或以相容因子乘匹配的实际归属净燃烧量。混合燃料的化石份额只应用一次，可按因子的化石基准转换或采用相容的实际混合燃料因子。必要时采用有记录的相容密度或低位发热量。适用时在同一总燃料碳基准下与证实的生物源排放对账。汇总互不重叠的直接建模活动化石源二氧化碳原始千克数，按同一收集清单规则归一化一次。供应方覆盖保持独立。 | cp_carrier_resources, cp_direct_combustion, eligible_accepted_mass | 直接建模活动池的原始归属化石源二氧化碳千克数，另行保留供应方覆盖 | `ipcc-mobile-combustion-2006` |
 
 ### 数据质量要求
 
@@ -246,7 +370,7 @@ sync_with: pcr.en-US.md
 | `scope_match` | 研究边界 | 要求产生方对适用细分废物流的申报、承运与接收角色记录及签收方具有相应资格的证据。合计发票或废物类别代码不能单独证明适用性或服务完成。 | `unsd-cpc3-notes-2025`、`ea-defra-healthcare-waste-classification-2025`、`ea-hazardous-waste-receiver-records` |
 | `positive_denominator` | 参考流与清单基准 | 要求以匹配的实测记录和有权接收方首次签收为依据，取得正值合格签收净千克数。标记缺失或不一致的皮重、重复签收和无依据的部分分配。无正值匹配千克数时仅保留证据记录。 | `ea-hazardous-waste-receiver-records` |
 | `closure_and_attribution` | 例外与承运资源 | 复算交接对账结果，并在同一批组内对每种资源只核算一次。核对零签收尝试、重试、终结性退回，以及分摊资源池与直接计入记录是否重叠。存在未结案或无法解释的交接与资源缺口时，不能声明完整覆盖。 | `wwl-nhs-clinical-waste-specification-2025`、`ea-hazardous-waste-receiver-records`、`sfc-glec-framework-2025` |
-| `combustion_completeness` | 可归属的柴油活动 | 要求每个在范围内的化石柴油活动池依据直接证据或经核实的服务方清单取得化石源二氧化碳质量，服务方清单须有匹配覆盖范围及无重叠的记录。复核单位换算与匹配的签收净千克分母，确认化石份额只应用一次，并核对燃料供应及直接排放的覆盖。因子缺乏证据、服务方总量未经核实、重叠未解决或存在重大排放缺口时，不能声明清单完整。汇总的二氧化碳当量不足以证明化石源二氧化碳质量。 | `ipcc-mobile-combustion-2006`、`sfc-glec-framework-2025` |
+| `combustion_completeness` | 可归属的柴油活动 | 要求实际范围内各柴油活动池在匹配工况与燃料基准上分别确定有证据的二氧化碳与重大尾气数量。按活动和物种核对直接证据或经核实的供应方证据，并记录未解决缺口。复核单位换算与匹配的签收净千克分母，确认化石份额只应用一次，并核对燃料供应及直接排放的覆盖。因子缺乏证据、服务方总量未经核实、重叠未解决或存在重大排放缺口时，不能声明清单完整。汇总的二氧化碳当量不足以证明化石源二氧化碳质量。 | `ipcc-mobile-combustion-2006`、`sfc-glec-framework-2025` |
 | `boundary_and_disclosure` | 前景数据集 | 要求分别记录服务和废物交换，披露排除的生命周期阶段，并提供去标识化汇总证据。仅凭差额或签收推定释放或下游抵扣时，校验不通过。 | `unsd-cpc3-notes-2025`、`ea-hazardous-waste-receiver-records` |
 
 ## 10. 发布数据集画像
@@ -274,3 +398,10 @@ sync_with: pcr.en-US.md
 | ea-hazardous-waste-receiver-records | official_guidance | [英格兰环境署，危险废物接收方记录](https://www.gov.uk/dispose-hazardous-waste/consignees#records-you-must-keep) | 英格兰首个接收方的接收资格，以及签收、拒收及质量证明 |
 | sfc-glec-framework-2025 | method_factor | [Smart Freight Centre，GLEC 框架 3.2 版，2025 年 10 月](https://smart-freight-centre-media.s3.amazonaws.com/documents/GLEC_FRAMEWORK_v3.2_21_10_25_1.pdf) | 运输资源的一手数据，以及直接与汇总运输活动的区分。批组归一化由本 PCR 定义。 |
 | ipcc-mobile-combustion-2006 | method_factor | [政府间气候变化专门委员会《2006 年国家温室气体清单指南》第 2 卷第 3 章第 3.2.1 和 3.2.1.4 节](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | 支持按燃料核算道路车辆直接燃烧排放、核对燃料与因子的相容性，以及区分化石源、生物源二氧化碳和其他燃烧排放。本 PCR 未采用默认因子。 |
+| epa-mobile-ghg | official_guidance | [美国环保署，《移动燃烧源直接排放》，第 2.1–2.4 节及第 4 节](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | 道路及非道路二氧化碳、甲烷和氧化亚氮方法、生物源碳与实测活动，以及燃料购入与燃烧量对账。 |
+| uk-naei-road-emissions-2024 | official_guidance | [英国国家大气排放清单《2024 年清单道路交通排放因子》，过程方法](https://naei.energysecurity.gov.uk/sites/default/files/2026-04/2024_Road_Transport_Emission_Factor_Note.html) | 说明车类专项活动匹配、热态及冷启动尾气与磨损的区分，以及有条件的柴油催化与硫影响。全国车队加权因子不确定实际收集线路的排放率。 |
+| defra-eft-v15 | method_factor | [英国环境食品和乡村事务部及地方政府《排放因子工具包》第 15.0 版，附录 B](https://laqm.defra.gov.uk/wp-content/uploads/2026/10/EFTv15.0-user-guide-v1.0.pdf) | 支持按实际车型、道路和欧排放等级核查源项条件，区分尾气与非尾气颗粒物证据。以真实车队输入采用适用时期的模型。 |
+| epa-heavy-road-2026 | method_factor | [美国环保署《MOVES6 重型道路车辆尾气排放率》，表 1-1、第 2–5 节](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf) | 说明重型道路车辆发动机、控制和工况证据的适用区分。不默认将美国数据集或平均因子移用至英格兰线路。 |
+| epa-light-road-2026 | method_factor | [美国环保署《MOVES6 轻型道路车辆尾气排放率》，表 1-1、第 3–5 节](https://www.epa.gov/system/files/documents/2026-09/420r26008.pdf) | 区分用于匹配场址的轻型车辆及运行工况证据，包括启动与运行排放。不确定实际服务的当地车辆类别或适用因子。 |
+| epa-road-fuel-sulfur | method_factor | [美国环保署《MOVES3 道路车辆燃料对尾气排放的影响》，第 9.7 节](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf) | 说明气态二氧化硫核算的活动量基准及单独硫分配处理。使用前核实实际品级及道路工况。 |
+| epa-road-nox-basis | official_guidance | [美国环保署《MOVES 中氮氧化物包含的污染物》](https://www.epa.gov/moves/what-pollutants-are-included-oxides-nitrogen-moves) | 说明氮氧化物合计覆盖与单列含氮组分的关系。核实所用模型的实际换算基准及覆盖。 |
