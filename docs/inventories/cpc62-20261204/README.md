@@ -1,10 +1,10 @@
 # CPC 62 文件清单（2026-12-04）
 
-基线：`ce27c2d98af7ccd95763531b6eb2b11b3b820cfc`，来源 Candywangx/tiangong-lca-pcr 的 main。分支 `codex/cpc62-consolidated-20261204` 保留完整仓库；本目录只是导航清单，不是第二套 PCR、映射或审批事实。
+基线：`ce27c2d98af7ccd95763531b6eb2b11b3b820cfc`，来源 Candywangx/tiangong-lca-pcr 的 main。分支 `letitialnzh/codex/214-cpc-62-pcr` 保留完整仓库；本目录只是导航清单，不是第二套 PCR、映射或审批事实。
 
 CPC 3.0 第 62 类共 **214** 个叶级代码，均有唯一 accepted 映射到不同的原身份 PCR。621：53；622：53；623：53；624：55。
 
-全部保留现有 candidate 方法状态；映射已接受不代表科学审批或发布。此整理不修改正文、ADR、映射、索引、网站代码或上游。
+全部保留现有 candidate 方法状态；映射已接受不代表科学审批或发布。本分支已从 214 份 manifest 删除对 8 个 scaffold 占位模块的全部 1,712 条引用；占位文件本身保留，供其他范围处理。正文、投影、ADR、映射、索引、网站代码和上游均未修改。
 
 ## 文件类别
 
@@ -12,13 +12,12 @@ CPC 3.0 第 62 类共 **214** 个叶级代码，均有唯一 accepted 映射到�
 | --- | ---: | --- |
 | PCR 主文件 | 856 | 每份 manifest.yaml、英文、中文、structured.yaml |
 | CPC 62 ADR | 193 | 当前映射引用 162 份，另含历史及后续决定；当前权威以 mapping 的 decision_ref 为准 |
-| 引用的共用模块 | 8 | manifest.modules 所需模块文件 |
 | 分类与目录依赖 | 12 | CPC 原始及规范化分类、mapping、alias、coverage、catalog、material index |
-| 合计 | 1069 | 不含本目录新增的两份清单 |
+| 合计 | 1061 | 不含本目录新增的两份清单 |
 
 共用分类/目录文件包含其他 CPC 条目，保留整份文件，避免破坏全库绑定。构建器、Schema、CLI、网站及其他共用代码沿用基线，不另行复制或改写。本清单不额外收录审核报告、实验日志和生成网站产物；原仓库基线中的文件仍保留。
 
-核对范围：叶级代码完整性、映射唯一性与 accepted 状态、PCR 身份、四文件、模块存在性及所列文件 SHA-256。未重新进行内容审核、完整 validation 或网站构建。
+核对范围：叶级代码完整性、映射唯一性与 accepted 状态、PCR 身份、四文件、占位模块引用已删除及所列文件 SHA-256。214 份修改后的 manifest 均通过 Schema 检查，除删除 modules 外其他字段完全一致；正文和投影哈希未变。已尝试完整 `npm run validate`，在类型检查阶段因新工作区未安装网站 Next 依赖而中止，不能宣称完整验证通过。未重新进行内容审核或网站构建。
 
 ## 逐份 PCR
 
@@ -435,7 +434,7 @@ CPC 3.0 第 62 类共 **214** 个叶级代码，均有唯一 accepted 映射到�
 - [cpc624-completion-62498-20261201.md](../../../docs/adr/cpc624-completion-62498-20261201.md) — 当前映射直接引用
 - [cpc624-completion-62499-20261201.md](../../../docs/adr/cpc624-completion-62499-20261201.md) — 当前映射直接引用
 
-## 共用模块、分类和目录文件
+## 分类和目录文件
 
 - [classifications/aliases/pcr-id-aliases.yaml](../../../classifications/aliases/pcr-id-aliases.yaml)
 - [classifications/indexes/cpc-3.0-coverage.json](../../../classifications/indexes/cpc-3.0-coverage.json)
@@ -449,13 +448,5 @@ CPC 3.0 第 62 类共 **214** 个叶级代码，均有唯一 accepted 映射到�
 - [classifications/systems/cpc/3.0/raw/source-metadata.yaml](../../../classifications/systems/cpc/3.0/raw/source-metadata.yaml)
 - [library/catalog.yaml](../../../library/catalog.yaml)
 - [library/indexes/pcr-index.yaml](../../../library/indexes/pcr-index.yaml)
-- [library/modules/core/allocation.md](../../../library/modules/core/allocation.md)
-- [library/modules/core/data-quality.md](../../../library/modules/core/data-quality.md)
-- [library/modules/core/inventory-flow-taxonomy.md](../../../library/modules/core/inventory-flow-taxonomy.md)
-- [library/modules/core/pcr-minimum-content.md](../../../library/modules/core/pcr-minimum-content.md)
-- [library/modules/core/reference-flow.md](../../../library/modules/core/reference-flow.md)
-- [library/modules/core/system-boundary.md](../../../library/modules/core/system-boundary.md)
-- [library/modules/core/unit-of-analysis.md](../../../library/modules/core/unit-of-analysis.md)
-- [library/modules/core/validation-rules.md](../../../library/modules/core/validation-rules.md)
 
 逐文件字节数与 SHA-256、PCR ID、完整路径和映射决定见 [inventory.json](inventory.json)。
