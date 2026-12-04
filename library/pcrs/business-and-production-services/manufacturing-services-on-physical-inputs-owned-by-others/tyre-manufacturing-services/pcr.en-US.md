@@ -191,7 +191,7 @@ Use readings for actually grid-supplied buffing, building, vacuum and air, curin
 
 ###### Natural gas (`natural_gas`)
 
-Record only if actual process heat equipment uses natural gas. Preserve metered volume and conversion conditions and use the verified supplier calorific basis. Do not duplicate metered gas and internal heat as external supplies.
+Match metered gas to actual in-boundary firing intervals for the eligible cure equipment. Keep measured or supplied fuel conditions and the supplier calorific basis. Reconcile other metered loads and any unburned quantities separately. Electricity or externally supplied heat has no on-site natural gas combustion exchange. Apply the fuel and combustion coverage rule in calc_cure_flue_air.
 
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
@@ -267,7 +267,7 @@ Use only after actual authorized waste handoff under the service order. Record u
 
 ###### Captured waste tyre buffing rubber (`captured_buffings`)
 
-Weigh segregated worn tread buffings net of bins. Record whether waste is routed to recovery or disposal. Where documented status establishes a separately marketed product instead, use its actual product identity and apply the residual allocation rule.
+Weigh segregated worn tread buffings and associated collected solids net of bins. Identify each captured stream and use only the actual waste or verified product fate. Keep both binned and extraction-collected material out of the measured filterable release to air. Where the material is a verified separately marketed product, use its actual product identity and residual allocation rule.
 
 - Selected flow: Captured waste tyre buffing rubber
 - Flow property / unit: Mass / kg
@@ -293,11 +293,26 @@ Keep offcuts of new pre-cured tread separate from removed old tread and from any
 - Evidence kind: `method_formula`
 - Sources: bandag-process
 
+###### Retired rubber curing envelope waste (`retired_curing_envelope_waste`)
+
+Use for actually retired, identified rubber envelopes transferred as managed waste. Track tagged envelope history, actual retirement, tared discarded mass and first receiver. Keep repairable envelopes, usable spares and pending material on their actual stock or custody records. Attribute only the use-related share of a measured retirement where the envelope served several matched cohorts.
+
+- Selected flow: Retired rubber curing envelope waste
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Collection protocol: `cp_retired_envelope`
+- Sources: bandag-process, ec-pef-2021
+
 ##### Elementary flows
 
 ###### Carbon dioxide, fossil, to air (`direct_fossil_co2`)
 
-Use only for attributable on-site fossil fuel combustion. Record measured or appropriately calculated release using the actual fuel and documented factors. Keep upstream fuel-chain releases in the supplying dataset.
+Use only for the fossil fraction of attributable fuel actually fired in workshop equipment for the matched cure activity. Verify fuel identity and carbon origin, and quantify the fossil release under cp_cure_flue_air. If verified biogenic carbon contributes, record the supported release separately with its actual origin. Use the supplying dataset for upstream fuel supply and apply the recorded combustion coverage once.
 
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
@@ -307,7 +322,98 @@ Use only for attributable on-site fossil fuel combustion. Record measured or app
 - Normalization basis: per 1 item reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `method_formula`
-- Sources: ec-pef-2021
+- Collection protocol: `cp_cure_flue_air`
+- Sources: us-epa-ap42-1-4-gas, ec-pef-2021
+
+###### Methane, fossil, to air (`direct_fossil_ch4`)
+
+Verify and record attributable fossil natural gas fired in the workshop, including documented startup or shutdown where covered. Metered supply leakage and process chemicals are separate sources.
+
+- Selected flow: Methane, fossil, to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Collection protocol: `cp_cure_flue_air`
+- Sources: us-epa-ap42-1-4-gas, ec-pef-2021
+
+###### Nitrous oxide to air (`direct_n2o`)
+
+Verify and record measured or defensibly estimated N2O from the actual in-boundary fired equipment and operating state.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Collection protocol: `cp_cure_flue_air`
+- Sources: us-epa-ap42-1-4-gas, ec-pef-2021
+
+###### Nitrogen oxides as NO2 to air (`direct_nox`)
+
+Verify and record applicable measured or factor-supported NOx on the explicitly reported NO2 mass basis. An aggregate reported this way is a single exchange.
+
+- Selected flow: Nitrogen oxides as NO2 to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Collection protocol: `cp_cure_flue_air`
+- Sources: us-epa-ap42-1-4-gas, ec-pef-2021
+
+###### Carbon monoxide to air (`direct_co`)
+
+Verify and record cO from in-boundary combustion under measured or matched equipment and operating conditions.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Collection protocol: `cp_cure_flue_air`
+- Sources: us-epa-ap42-1-4-gas, ec-pef-2021
+
+###### Sulfur dioxide to air (`direct_so2`)
+
+Verify and record applicable verified combustion SO2, based on site measurement or a justified method using the actual fuel sulfur and source conditions. Resolve unknown sulfur or emission coverage explicitly.
+
+- Selected flow: Sulfur dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Collection protocol: `cp_cure_flue_air`
+- Sources: us-epa-ap42-1-4-gas, ec-pef-2021
+
+###### Filterable particulate matter from retread buffing to air (`released_buffing_filterable_pm`)
+
+Use for filterable particulate that actually reaches external air from the measured buffing operation after any installed control. Keep ducted and independently quantified fugitive releases traceable and distinct. Binned buffings and collector residues go to their recorded material fates. Assign a particle size fraction only to a matching, measured fraction.
+
+- Selected flow: Filterable particulate matter from retread buffing to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 item reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Collection protocol: `cp_buffing_pm`
+- Sources: us-epa-retread-buffing, us-epa-method-5
 
 ## 7. Allocation and Co-product Handling
 
@@ -328,6 +434,9 @@ Use only for attributable on-site fossil fuel combustion. Record measured or app
 | cp_material | cold_retread | Net casing and added material masses | weigh_and_stock_record | tag, incoming and finished net mass, supplier, lot, formulation, issue, unused return, stock change, scale, tare, timestamp | Weigh unmounted casing and retread on calibrated equipment and verify net use by lot with issue, unused stock and residual measurements. | kg | per casing movement, material lot issue and period close | matched jobs including material and WIP carry | intake, stores, build stations and handback | Close stock, additions and removal by material and casing before cohort normalization. | calibration and tare, stock ledger, supplier and lot records, linked custody and fates |
 | cp_utility | cold_retread | Electricity, process heat and shared activity | meter_and_cycle_record | supply, meter relationship, readings and interval, machine draw, startup and idle, cure load, occupied positions and duration, tags, orders | Read meters by interval and compare submeter sums and the site totals. Match curing and auxiliary loads to production logs. Measure each fuel separately and retain its conversion basis. | kWh, MJ, m3 where applicable, h | per meter interval and cure cycle, with period reconciliation | attributable operation and control through handback, including carry | retreading line plus common air, extraction and heat | Assign disjoint direct and supported shared loads and reconcile failed cycles and any unassigned loads. | calibration and meter logs, invoices, batch and runtime records, tested physical drivers |
 | cp_envelope | cold_retread | Reusable curing envelope service | equipment_custody_record | envelope tag and batch, purchase quantity, commissioning and retirement dates, actual load and cycle, reuse, discard and destination | Track actual cycles by envelope and link occupancy to job and batch. Use verified historical completed cycles of the same envelope type and conditions for open envelopes, and reconcile estimates as verified service histories mature. | item, cycle | each use, inventory close and retirement | attributable use across opening and closing envelope stock | curing and envelope storage and cleanup | Assign the purchased envelope supply by attributable use cycles over supported service cycles. Reconcile remaining uses and record end-of-life treatment separately. | purchase and asset register, matched cure logs, retirement and receiving receipts |
+| cp_cure_flue_air | cold_retread | Attributable fuel fired and resulting emissions | Firing and meter log, supply specification, source test or documented factor register | Equipment and meter ID, fuel and carbon origin, volume reference conditions or calorific basis, active firing intervals, failed runs and idling, source and control state, measured species or applicable factor, units and background coverage | Match active firing and fuel to the same cure cohort. Obtain attributable measured outlet mass or use a compatible fuel-based calculation. Verify background coverage and preserve gas supply, flue gas and separate heat supplies on their own boundaries. | kg, MJ or metered gas volume | Each firing and testing interval by equipment and operating state | Matched workshop activity and cohort cutoffs | Fuel supply meter, fired equipment and actual release point | per 1 item reference flow | Meter and fuel evidence, run and control logs, source measurement or documented factor fit and coverage |
+| cp_buffing_pm | cold_retread | Filterable particulate from buffing to outside air | Operation, extraction, capture and outlet test records | Buffing activity, casing or interval ID, control and bypass state, duct ID, matched concentration and gas flow basis, size or measured fraction, uncertainty and test limits, documented fugitive source and separately captured mass | Use an applicable site test at the external outlet after any control. Pair concentration with actual gas volume for the same conditions. Measure applicable fugitive emissions separately by a suitable method and capture removed solids on stock and fate records. | kg, mg/m3, m3/h, h | Each applicable source, representative operating state and matched interval | Same buffing and extraction windows and verified casing cohort | Buffing station, actual external air outlets and separately evidenced fugitive points | per 1 item reference flow | Matched outlet testing, coverage and detection limits, equipment and control logs and weighed captured solids |
+| cp_retired_envelope | cold_retread | Actual waste from reusable curing envelopes | Tagged equipment history, weighing and first disposition receipt | Tag, type, lot, commissioning and retirement, full service cycles and attributable job cycles, opening and closing state, net discarded mass, date and receiver | Link retired envelope mass and recipient to the tagged actual life history. Continue tracking in stock until handoff and distinguish repair or reissue from actual waste. | kg, cycle | Every actual retirement and documented transfer | Matched use history and actual disposition | Envelope register, workshop stock and first receiver | per 1 item reference flow | Tag, verified cycle history, scale and tare, disposition and receiving records |
 | cp_fate | cold_retread | Reject, residual and release fates | segregation_and_fate_record | material or species, tag or batch, count or mass, cause, authorization, status, capture, movement ID, recipient, release method and medium | Count rejected tags and weigh separate buffings and trimmings net of containers. Confirm discard by authorized transfer and recipient. Measure releases or retain supported species-specific estimates separately from captures. | item for casings, kg for materials and releases | each reject, movement, measurement and external handoff | matched jobs and documented treatment | workshop and first verified external destination | Close each physical fate and control pathway once. Retain uncertainties and unresolved quantities separately. | reject and signed return records, weights, receiving and treatment records, release and capture evidence |
 
 ### Calculation Rules
@@ -337,6 +446,9 @@ Use only for attributable on-site fossil fuel combustion. Record measured or app
 | close_casing | custody and denominator | Opening custody plus unique new receipts must equal first accepted same-casing handbacks plus rejected returns plus authorized discard or other separately documented closures plus closing custody. Use mutually exclusive outcomes. Set N to distinct qualifying same-casing first accepted handbacks for the declared type and gate. Resolve duplicated, canceled, substituted and outstanding work without increasing N. | cp_custody, cp_acceptance, cp_fate | reconciled casing ledger and completed count N | washington-michelin-2021, wake-county-retread-2026 |
 | normalize_inventory | all non-reference exchanges | For each exchange separately, add traced opening activity to measured or attributed new quantities for the cohort including eligible failed attempts. Withhold closing carryover and exclude unrelated assignments. Cancel internal moves. Divide the resulting cohort quantity by positive N once. Withhold normalization if N is zero or material closure or attribution is unresolved. | cp_custody, cp_acceptance, cp_material, cp_utility, cp_envelope, cp_fate | exchange amount per 1 item reference flow | ec-pef-2021 |
 | share_supply | electricity and process heat | For each disjoint interval and supply subtract separately assigned direct metering from the encompassing pool. Assign the remainder using each activity's evidenced physical driver divided by the sum for all causal activities, including other orders. Reconcile shares and any unassigned load, accounting for idle and failed cycles. Convert electricity after attribution. | cp_utility, cp_acceptance, cp_custody | attributed supply quantity per interval | ec-pef-2021 |
+| calc_cure_flue_air | On-site fossil CO2 and applicable natural gas combustion species | Use site release mass or multiply active matched fuel consumption by a documented factor covering the actual equipment, fuel, control and state. Match factor and fuel units, including calorific or standard volume basis, and reconcile pilot, failed and shared firing on the same meter. Subdivide compatible site sources where metered. Use upstream-only gas supply with independently inventoried combustion, or use verified gas-use background for the same covered species. Never add both for the same coverage. Follow positive N for normalization and disclose unsupported source, state or species coverage. | cp_cure_flue_air, cp_utility, cp_acceptance | kg of each supported combustion species per reference flow | us-epa-ap42-1-4-gas, ec-pef-2021 |
+| calc_buffing_pm | released_buffing_filterable_pm | Use direct emitted mass, or sum matched measured concentration in mg/m3 times actual discharged gas volume in m3 on the same reference conditions and multiply by 10^-6 for kg. Add separately quantified and nonoverlapping fugitive mass if applicable and divide by positive N. Do not reapply capture or control efficiency to a post-control measurement. Keep collected buffings out of the air mass. | cp_buffing_pm, cp_fate, cp_acceptance | kg filterable particulate to air per reference flow | us-epa-retread-buffing, us-epa-method-5 |
+| calc_retired_envelope_mass | retired_curing_envelope_waste | For each actual retired envelope with verified waste handoff, multiply its measured net waste mass by cohort-attributable service cycles divided by its verified total actual service cycles before retirement. Carry unidentified life or disposal open. Close the attributed masses to the actual measured retirement once across relevant cohorts. Divide attributable waste by positive N. | cp_retired_envelope, cp_envelope, cp_acceptance | kg retired envelope waste per reference flow | bandag-process, ec-pef-2021 |
 | assign_envelope | reusable envelope supply | For each envelope type, divide attributable uses by verified total actual or supported service cycles per envelope. Sum the attributed envelope quantities and pass the cohort total to normalize_inventory. Document estimated remaining uses and reconcile premature failures. | cp_envelope, cp_acceptance | attributed envelope quantity before cohort normalization | bandag-process, ec-pef-2021 |
 | reconcile_material | casing, materials and separated streams | Reconcile opening stock and WIP plus new receipts with closing stock and WIP, unused returns, incorporated materials and evidenced residuals and releases. Compare incoming casing plus net applied materials with finished or rejected body mass, removed streams and evidenced releases. Use consistent net masses and a tolerance justified by measurement uncertainty. Retain unexplained differences as gaps. | cp_material, cp_custody, cp_acceptance, cp_fate | stock, casing and residual balance with uncertainty | bandag-process, ec-pef-2021 |
 
@@ -355,6 +467,7 @@ Use only for attributable on-site fossil fuel combustion. Record measured or app
 | validate_scope | ownership, fee and route | Confirm retained title of casing and returned tyre, actual service fee, pre-cured tread and uncured bonding on one commercial road tyre type, the workshop gate and a defensible split of bundled work. Flag vendor substitution, ambiguous title or a gate following external transport. | unsd-cpc-2025, unsd-isic4-2211, miami-dade-retread-2014, washington-michelin-2021, wake-county-retread-2026 |
 | validate_count | reference and outcome | Match the single 1 item service output to retread_service. Reproduce positive N from first accepted same-casing handbacks and check exclusive receipts, returns, discard and closing states against opening balances. Repeated passes, holds and substitution produce no additional qualifying completion. | washington-michelin-2021, wake-county-retread-2026 |
 | validate_amounts | foreground inventory | Trace quantities to evidence. Reconcile stage, meter and material ledgers and check one cohort and denominator. Include attributable losses, failed and repeat cycles, holding and residual treatment and count each captured stream, release and inherited burden once. Report discrepancies and affected scope. | bandag-process, ec-pef-2021 |
+| validate_firing_buffing_and_envelope | Actual firing, buffing release and retirement | Confirm equipment and fuel actually fired, covered intervals and exclusive background coverage. Verify each combustion species, measured buffing fraction and post-control boundary. Check captured waste, released mass, held envelopes, and actual retirement and receiver on distinct records. Retain unmeasured applicable releases and unresolved retirement as evidence gaps. | us-epa-ap42-1-4-gas, us-epa-retread-buffing, bandag-process |
 | validate_claims | qualification and reuse | Report performed and skipped checks, completeness, limitations and unsupported links. An unresolved material identity, title, denominator, attribution or treatment path precludes a complete inventory claim. Acceptance records establish the service event. Regulatory approval, comparative tyre safety, mileage, lifetime and avoided replacement require separate evidence. | wake-county-retread-2026, unece-r109-2026 |
 
 ## 10. Published Dataset Profile
@@ -381,4 +494,7 @@ Use only for attributable on-site fossil fuel combustion. Record measured or app
 | bandag-process | handbook | Bandag, The Bandag Retreading Process, steps 1–7. https://www.bandag.eu/en/why-retread/the-bandag-retreading-process | Primary description of inspection, buffing, repair, pre-cured tread and uncured bonding, enveloped cure and checks. |
 | michelin-retread-process | handbook | Michelin Commercial Tyres Australia, Retread tyre Technologies, steps 3–9. https://business.michelin.com.au/tyres/retreading-service/what-is-retread | Independent manufacturer evidence for cement where used, preformed tread, envelope curing and final inspection. No supplier performance or savings claims adopted. |
 | unece-r109-2026 | standard | UN Regulation No. 109, commercial vehicle retreaded pneumatic tyres, EU published text 2026/308, §§2–3 and 6. http://data.europa.eu/eli/reg/2026/308/oj | Example of a market-specific specification for marking, inspection and conformity evidence. Apply the specification governing the actual order and jurisdiction. |
+| us-epa-ap42-1-4-gas | official_guidance | [US EPA, AP-42 §1.4 Natural Gas Combustion, §1.4.2 and Tables 1.4-1 and 1.4-2](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf) | Natural gas boiler and furnace emissions, species and mass reporting bases, and the importance of applicable equipment and controls. |
+| us-epa-retread-buffing | official_guidance | [US EPA, AP-42 §4.12 emission factor documentation, §3.4.3](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100RGEV.TXT) | Primary retread buffing source test describes solid rubber particles and the collection device and outlet. Use actual site data for quantities. |
+| us-epa-method-5 | official_guidance | [US EPA, Method 5, §§ 1 and 2](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf) | Example of a stationary-source filterable particulate method where demonstrated applicable to the actual outlet and level. |
 | ec-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279, Annex I, §§4.2 and 4.5. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng | Inventory and multifunctionality guidance, including subdivision and physical allocation. |

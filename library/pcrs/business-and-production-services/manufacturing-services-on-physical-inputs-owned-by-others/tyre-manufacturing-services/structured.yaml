@@ -242,7 +242,7 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record only if actual process heat equipment uses natural gas. Preserve metered volume and conversion conditions and use the verified supplier calorific basis. Do not duplicate metered gas and internal heat as external supplies."
+          description: "Match metered gas to actual in-boundary firing intervals for the eligible cure equipment. Keep measured or supplied fuel conditions and the supplier calorific basis. Reconcile other metered loads and any unburned quantities separately. Electricity or externally supplied heat has no on-site natural gas combustion exchange. Apply the fuel and combustion coverage rule in calc_cure_flue_air."
           amount:
             expression: "Attributed natural gas in MJ when used"
             value_mode: "calculated_value"
@@ -343,7 +343,7 @@ process_inventory:
           name: "Captured waste tyre buffing rubber"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Weigh segregated worn tread buffings net of bins. Record whether waste is routed to recovery or disposal. Where documented status establishes a separately marketed product instead, use its actual product identity and apply the residual allocation rule."
+          description: "Weigh segregated worn tread buffings and associated collected solids net of bins. Identify each captured stream and use only the actual waste or verified product fate. Keep both binned and extraction-collected material out of the measured filterable release to air. Where the material is a verified separately marketed product, use its actual product identity and residual allocation rule."
           amount:
             expression: "Weighed buffings routed as waste in kg"
             value_mode: "calculated_value"
@@ -375,13 +375,33 @@ process_inventory:
               source_ids:
                 - bandag-process
             ranges: []
+        - row_id: retired_curing_envelope_waste
+          role: "Retired rubber curing envelope waste"
+          name: "Retired rubber curing envelope waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for actually retired, identified rubber envelopes transferred as managed waste. Track tagged envelope history, actual retirement, tared discarded mass and first receiver. Keep repairable envelopes, usable spares and pending material on their actual stock or custody records. Attribute only the use-related share of a measured retirement where the envelope served several matched cohorts."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_retired_envelope
+              source_ids:
+                - bandag-process
+                - ec-pef-2021
+            ranges: []
       elementary:
         - row_id: direct_fossil_co2
           role: "Carbon dioxide, fossil, to air"
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Use only for attributable on-site fossil fuel combustion. Record measured or appropriately calculated release using the actual fuel and documented factors. Keep upstream fuel-chain releases in the supplying dataset."
+          description: "Use only for the fossil fraction of attributable fuel actually fired in workshop equipment for the matched cure activity. Verify fuel identity and carbon origin, and quantify the fossil release under cp_cure_flue_air. If verified biogenic carbon contributes, record the supported release separately with its actual origin. Use the supplying dataset for upstream fuel supply and apply the recorded combustion coverage once."
           amount:
             expression: "Measured or supported direct fossil carbon dioxide in kg when present"
             value_mode: "calculated_value"
@@ -391,8 +411,130 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
               source_ids:
+                - us-epa-ap42-1-4-gas
                 - ec-pef-2021
+            ranges: []
+        - row_id: direct_fossil_ch4
+          role: "Methane, fossil, to air"
+          name: "Methane, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Verify and record attributable fossil natural gas fired in the workshop, including documented startup or shutdown where covered. Metered supply leakage and process chemicals are separate sources."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_n2o
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Verify and record measured or defensibly estimated N2O from the actual in-boundary fired equipment and operating state."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_nox
+          role: "Nitrogen oxides as NO2 to air"
+          name: "Nitrogen oxides as NO2 to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Verify and record applicable measured or factor-supported NOx on the explicitly reported NO2 mass basis. An aggregate reported this way is a single exchange."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_co
+          role: "Carbon monoxide to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Verify and record cO from in-boundary combustion under measured or matched equipment and operating conditions."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: direct_so2
+          role: "Sulfur dioxide to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Verify and record applicable verified combustion SO2, based on site measurement or a justified method using the actual fuel sulfur and source conditions. Resolve unknown sulfur or emission coverage explicitly."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_cure_flue_air
+              source_ids:
+                - us-epa-ap42-1-4-gas
+                - ec-pef-2021
+            ranges: []
+        - row_id: released_buffing_filterable_pm
+          role: "Filterable particulate matter from retread buffing to air"
+          name: "Filterable particulate matter from retread buffing to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for filterable particulate that actually reaches external air from the measured buffing operation after any installed control. Keep ducted and independently quantified fugitive releases traceable and distinct. Binned buffings and collector residues go to their recorded material fates. Assign a particle size fraction only to a matching, measured fraction."
+          amount:
+            expression: "Attributable recorded mass per 1 item reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_buffing_pm
+              source_ids:
+                - us-epa-retread-buffing
+                - us-epa-method-5
             ranges: []
 allocation_rules:
   - rule_id: allocate_direct
@@ -476,6 +618,42 @@ dataset_production:
       site_scope: "curing and envelope storage and cleanup"
       aggregation_rule: "Assign the purchased envelope supply by attributable use cycles over supported service cycles. Reconcile remaining uses and record end-of-life treatment separately."
       quality_evidence: "purchase and asset register, matched cure logs, retirement and receiving receipts"
+    - protocol_id: cp_cure_flue_air
+      process_id: "cold_retread"
+      flow_role: "Attributable fuel fired and resulting emissions"
+      record_type: "Firing and meter log, supply specification, source test or documented factor register"
+      raw_fields: "Equipment and meter ID, fuel and carbon origin, volume reference conditions or calorific basis, active firing intervals, failed runs and idling, source and control state, measured species or applicable factor, units and background coverage"
+      collection_method: "Match active firing and fuel to the same cure cohort. Obtain attributable measured outlet mass or use a compatible fuel-based calculation. Verify background coverage and preserve gas supply, flue gas and separate heat supplies on their own boundaries."
+      unit: "kg, MJ or metered gas volume"
+      frequency: "Each firing and testing interval by equipment and operating state"
+      temporal_coverage: "Matched workshop activity and cohort cutoffs"
+      site_scope: "Fuel supply meter, fired equipment and actual release point"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Meter and fuel evidence, run and control logs, source measurement or documented factor fit and coverage"
+    - protocol_id: cp_buffing_pm
+      process_id: "cold_retread"
+      flow_role: "Filterable particulate from buffing to outside air"
+      record_type: "Operation, extraction, capture and outlet test records"
+      raw_fields: "Buffing activity, casing or interval ID, control and bypass state, duct ID, matched concentration and gas flow basis, size or measured fraction, uncertainty and test limits, documented fugitive source and separately captured mass"
+      collection_method: "Use an applicable site test at the external outlet after any control. Pair concentration with actual gas volume for the same conditions. Measure applicable fugitive emissions separately by a suitable method and capture removed solids on stock and fate records."
+      unit: "kg, mg/m3, m3/h, h"
+      frequency: "Each applicable source, representative operating state and matched interval"
+      temporal_coverage: "Same buffing and extraction windows and verified casing cohort"
+      site_scope: "Buffing station, actual external air outlets and separately evidenced fugitive points"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Matched outlet testing, coverage and detection limits, equipment and control logs and weighed captured solids"
+    - protocol_id: cp_retired_envelope
+      process_id: "cold_retread"
+      flow_role: "Actual waste from reusable curing envelopes"
+      record_type: "Tagged equipment history, weighing and first disposition receipt"
+      raw_fields: "Tag, type, lot, commissioning and retirement, full service cycles and attributable job cycles, opening and closing state, net discarded mass, date and receiver"
+      collection_method: "Link retired envelope mass and recipient to the tagged actual life history. Continue tracking in stock until handoff and distinguish repair or reissue from actual waste."
+      unit: "kg, cycle"
+      frequency: "Every actual retirement and documented transfer"
+      temporal_coverage: "Matched use history and actual disposition"
+      site_scope: "Envelope register, workshop stock and first receiver"
+      aggregation_rule: "per 1 item reference flow"
+      quality_evidence: "Tag, verified cycle history, scale and tare, disposition and receiving records"
     - protocol_id: cp_fate
       process_id: "cold_retread"
       flow_role: "Reject, residual and release fates"
@@ -522,6 +700,39 @@ dataset_production:
         - cp_custody
       output: "attributed supply quantity per interval"
       source_ids:
+        - ec-pef-2021
+    - id: calc_cure_flue_air
+      applies_to: "On-site fossil CO2 and applicable natural gas combustion species"
+      rule: "Use site release mass or multiply active matched fuel consumption by a documented factor covering the actual equipment, fuel, control and state. Match factor and fuel units, including calorific or standard volume basis, and reconcile pilot, failed and shared firing on the same meter. Subdivide compatible site sources where metered. Use upstream-only gas supply with independently inventoried combustion, or use verified gas-use background for the same covered species. Never add both for the same coverage. Follow positive N for normalization and disclose unsupported source, state or species coverage."
+      inputs:
+        - cp_cure_flue_air
+        - cp_utility
+        - cp_acceptance
+      output: "kg of each supported combustion species per reference flow"
+      source_ids:
+        - us-epa-ap42-1-4-gas
+        - ec-pef-2021
+    - id: calc_buffing_pm
+      applies_to: "released_buffing_filterable_pm"
+      rule: "Use direct emitted mass, or sum matched measured concentration in mg/m3 times actual discharged gas volume in m3 on the same reference conditions and multiply by 10^-6 for kg. Add separately quantified and nonoverlapping fugitive mass if applicable and divide by positive N. Do not reapply capture or control efficiency to a post-control measurement. Keep collected buffings out of the air mass."
+      inputs:
+        - cp_buffing_pm
+        - cp_fate
+        - cp_acceptance
+      output: "kg filterable particulate to air per reference flow"
+      source_ids:
+        - us-epa-retread-buffing
+        - us-epa-method-5
+    - id: calc_retired_envelope_mass
+      applies_to: "retired_curing_envelope_waste"
+      rule: "For each actual retired envelope with verified waste handoff, multiply its measured net waste mass by cohort-attributable service cycles divided by its verified total actual service cycles before retirement. Carry unidentified life or disposal open. Close the attributed masses to the actual measured retirement once across relevant cohorts. Divide attributable waste by positive N."
+      inputs:
+        - cp_retired_envelope
+        - cp_envelope
+        - cp_acceptance
+      output: "kg retired envelope waste per reference flow"
+      source_ids:
+        - bandag-process
         - ec-pef-2021
     - id: assign_envelope
       applies_to: "reusable envelope supply"
@@ -580,6 +791,13 @@ validation_rules:
     source_ids:
       - bandag-process
       - ec-pef-2021
+  - rule_id: validate_firing_buffing_and_envelope
+    applies_to: "Actual firing, buffing release and retirement"
+    rule: "Confirm equipment and fuel actually fired, covered intervals and exclusive background coverage. Verify each combustion species, measured buffing fraction and post-control boundary. Check captured waste, released mass, held envelopes, and actual retirement and receiver on distinct records. Retain unmeasured applicable releases and unresolved retirement as evidence gaps."
+    source_ids:
+      - us-epa-ap42-1-4-gas
+      - us-epa-retread-buffing
+      - bandag-process
   - rule_id: validate_claims
     applies_to: "qualification and reuse"
     rule: "Report performed and skipped checks, completeness, limitations and unsupported links. An unresolved material identity, title, denominator, attribution or treatment path precludes a complete inventory claim. Acceptance records establish the service event. Regulatory approval, comparative tyre safety, mileage, lifetime and avoided replacement require separate evidence."
@@ -627,13 +845,25 @@ data_sources:
     type: "standard"
     reference: "UN Regulation No. 109, commercial vehicle retreaded pneumatic tyres, EU published text 2026/308, §§2–3 and 6. http://data.europa.eu/eli/reg/2026/308/oj"
     used_for: "Example of a market-specific specification for marking, inspection and conformity evidence. Apply the specification governing the actual order and jurisdiction."
+  - id: "us-epa-ap42-1-4-gas"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §1.4 Natural Gas Combustion, §1.4.2 and Tables 1.4-1 and 1.4-2](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf)"
+    used_for: "Natural gas boiler and furnace emissions, species and mass reporting bases, and the importance of applicable equipment and controls."
+  - id: "us-epa-retread-buffing"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §4.12 emission factor documentation, §3.4.3](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100RGEV.TXT)"
+    used_for: "Primary retread buffing source test describes solid rubber particles and the collection device and outlet. Use actual site data for quantities."
+  - id: "us-epa-method-5"
+    type: "official_guidance"
+    reference: "[US EPA, Method 5, §§ 1 and 2](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf)"
+    used_for: "Example of a stationary-source filterable particulate method where demonstrated applicable to the actual outlet and level."
   - id: "ec-pef-2021"
     type: "official_guidance"
     reference: "European Commission Recommendation (EU) 2021/2279, Annex I, §§4.2 and 4.5. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng"
     used_for: "Inventory and multifunctionality guidance, including subdivision and physical allocation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0d80a37dc3326a79d102cf23e62825f84a7970c403987c7549559e0e721e3d36"
+  source_sha256: "sha256:12b6e96e6beb5eac637bef567f03fe4fd5e6f095f5c5b13cb78d33f18e267ee3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6429"
@@ -684,16 +914,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19689"
+    - unit_id: "normative_25146"
       family: "allocation"
       span:
         start:
-          offset: 19689
-          line: 312
+          offset: 25146
+          line: 418
           column: 1
         end:
-          offset: 21401
-          line: 320
+          offset: 26858
+          line: 426
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_direct | order activity and shared loads | Directly assign measured inputs and loads by order. Subdivide meters before attributing shared energy. Use evidenced physical drivers, such as occupied chamber positions and time for comparable simultaneous loads after checking loading and energy response, or measured machine draw and recorded runtime. Assign startup, standby, compressor and extraction energy to the causal jobs or a documented common pool. Reconcile shares and show sensitivity for material shared loads. | ec-pef-2021 |\n| allocate_failure | rejects, holds and rework | Retain all attributable screening, preparation, material losses, curing and repeat work, including failed attempts. Assign unavoidable common losses across a homogeneous completed cohort when causal evidence supports it. Carry held orders with their attributable quantities. Keep a separate activity ledger and withhold normalization if no services qualify. | washington-michelin-2021, wake-county-retread-2026, ec-pef-2021 |\n| allocate_fates | custody and residuals | Physical returns of customer-owned casings receive no separate service count or co-product allocation. Assign residual treatment and authorized discard to the generating activity. If recovered rubber is independently marketed, document title, status, recipient and value, subdivide where possible and use a defensible physical relationship or justified alternative if multifunctionality remains. Apply the study recycling convention once. Avoid default avoided-product credits. | unsd-cpc-2025, washington-michelin-2021, ec-pef-2021 |\n\n"
       headings:
@@ -712,12 +942,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19689
-              line: 312
+              offset: 25146
+              line: 418
               column: 1
             end:
-              offset: 19729
-              line: 312
+              offset: 25186
+              line: 418
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -732,18 +962,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30710"
+    - unit_id: "normative_40967"
       family: "validation"
       span:
         start:
-          offset: 30710
-          line: 351
+          offset: 40967
+          line: 463
           column: 1
         end:
-          offset: 32487
-          line: 360
+          offset: 43269
+          line: 473
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | ownership, fee and route | Confirm retained title of casing and returned tyre, actual service fee, pre-cured tread and uncured bonding on one commercial road tyre type, the workshop gate and a defensible split of bundled work. Flag vendor substitution, ambiguous title or a gate following external transport. | unsd-cpc-2025, unsd-isic4-2211, miami-dade-retread-2014, washington-michelin-2021, wake-county-retread-2026 |\n| validate_count | reference and outcome | Match the single 1 item service output to retread_service. Reproduce positive N from first accepted same-casing handbacks and check exclusive receipts, returns, discard and closing states against opening balances. Repeated passes, holds and substitution produce no additional qualifying completion. | washington-michelin-2021, wake-county-retread-2026 |\n| validate_amounts | foreground inventory | Trace quantities to evidence. Reconcile stage, meter and material ledgers and check one cohort and denominator. Include attributable losses, failed and repeat cycles, holding and residual treatment and count each captured stream, release and inherited burden once. Report discrepancies and affected scope. | bandag-process, ec-pef-2021 |\n| validate_claims | qualification and reuse | Report performed and skipped checks, completeness, limitations and unsupported links. An unresolved material identity, title, denominator, attribution or treatment path precludes a complete inventory claim. Acceptance records establish the service event. Regulatory approval, comparative tyre safety, mileage, lifetime and avoided replacement require separate evidence. | wake-county-retread-2026, unece-r109-2026 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | ownership, fee and route | Confirm retained title of casing and returned tyre, actual service fee, pre-cured tread and uncured bonding on one commercial road tyre type, the workshop gate and a defensible split of bundled work. Flag vendor substitution, ambiguous title or a gate following external transport. | unsd-cpc-2025, unsd-isic4-2211, miami-dade-retread-2014, washington-michelin-2021, wake-county-retread-2026 |\n| validate_count | reference and outcome | Match the single 1 item service output to retread_service. Reproduce positive N from first accepted same-casing handbacks and check exclusive receipts, returns, discard and closing states against opening balances. Repeated passes, holds and substitution produce no additional qualifying completion. | washington-michelin-2021, wake-county-retread-2026 |\n| validate_amounts | foreground inventory | Trace quantities to evidence. Reconcile stage, meter and material ledgers and check one cohort and denominator. Include attributable losses, failed and repeat cycles, holding and residual treatment and count each captured stream, release and inherited burden once. Report discrepancies and affected scope. | bandag-process, ec-pef-2021 |\n| validate_firing_buffing_and_envelope | Actual firing, buffing release and retirement | Confirm equipment and fuel actually fired, covered intervals and exclusive background coverage. Verify each combustion species, measured buffing fraction and post-control boundary. Check captured waste, released mass, held envelopes, and actual retirement and receiver on distinct records. Retain unmeasured applicable releases and unresolved retirement as evidence gaps. | us-epa-ap42-1-4-gas, us-epa-retread-buffing, bandag-process |\n| validate_claims | qualification and reuse | Report performed and skipped checks, completeness, limitations and unsupported links. An unresolved material identity, title, denominator, attribution or treatment path precludes a complete inventory claim. Acceptance records establish the service event. Regulatory approval, comparative tyre safety, mileage, lifetime and avoided replacement require separate evidence. | wake-county-retread-2026, unece-r109-2026 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -760,12 +990,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30710
-              line: 351
+              offset: 40967
+              line: 463
               column: 1
             end:
-              offset: 30732
-              line: 351
+              offset: 40989
+              line: 463
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -823,93 +1053,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_direct"
       identity_kind: "explicit"
-      unit_id: "normative_19689"
+      unit_id: "normative_25146"
       source_span:
         start:
-          offset: 19802
-          line: 316
+          offset: 25259
+          line: 422
           column: 1
         end:
-          offset: 20346
-          line: 316
+          offset: 25803
+          line: 422
           column: 545
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_failure"
       identity_kind: "explicit"
-      unit_id: "normative_19689"
+      unit_id: "normative_25146"
       source_span:
         start:
-          offset: 20347
-          line: 317
+          offset: 25804
+          line: 423
           column: 1
         end:
-          offset: 20821
-          line: 317
+          offset: 26278
+          line: 423
           column: 475
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_fates"
       identity_kind: "explicit"
-      unit_id: "normative_19689"
+      unit_id: "normative_25146"
       source_span:
         start:
-          offset: 20822
-          line: 318
+          offset: 26279
+          line: 424
           column: 1
         end:
-          offset: 21399
-          line: 318
+          offset: 26856
+          line: 424
           column: 578
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_30710"
+      unit_id: "normative_40967"
       source_span:
         start:
-          offset: 30805
-          line: 355
+          offset: 41062
+          line: 467
           column: 1
         end:
-          offset: 31244
-          line: 355
+          offset: 41501
+          line: 467
           column: 440
     - pointer: "/validation_rules/1"
       rule_id: "validate_count"
       identity_kind: "explicit"
-      unit_id: "normative_30710"
+      unit_id: "normative_40967"
       source_span:
         start:
-          offset: 31245
-          line: 356
+          offset: 41502
+          line: 468
           column: 1
         end:
-          offset: 31641
-          line: 356
+          offset: 41898
+          line: 468
           column: 397
     - pointer: "/validation_rules/2"
       rule_id: "validate_amounts"
       identity_kind: "explicit"
-      unit_id: "normative_30710"
+      unit_id: "normative_40967"
       source_span:
         start:
-          offset: 31642
-          line: 357
+          offset: 41899
+          line: 469
           column: 1
         end:
-          offset: 32023
-          line: 357
+          offset: 42280
+          line: 469
           column: 382
     - pointer: "/validation_rules/3"
-      rule_id: "validate_claims"
+      rule_id: "validate_firing_buffing_and_envelope"
       identity_kind: "explicit"
-      unit_id: "normative_30710"
+      unit_id: "normative_40967"
       source_span:
         start:
-          offset: 32024
-          line: 358
+          offset: 42281
+          line: 470
           column: 1
         end:
-          offset: 32485
-          line: 358
+          offset: 42805
+          line: 470
+          column: 525
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_claims"
+      identity_kind: "explicit"
+      unit_id: "normative_40967"
+      source_span:
+        start:
+          offset: 42806
+          line: 471
+          column: 1
+        end:
+          offset: 43267
+          line: 471
           column: 462
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -938,27 +1181,27 @@ normative_context:
           column: 193
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19689"
+      unit_id: "normative_25146"
       source_span:
         start:
-          offset: 19689
-          line: 312
+          offset: 25146
+          line: 418
           column: 1
         end:
-          offset: 19729
-          line: 312
+          offset: 25186
+          line: 418
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30710"
+      unit_id: "normative_40967"
       source_span:
         start:
-          offset: 30710
-          line: 351
+          offset: 40967
+          line: 463
           column: 1
         end:
-          offset: 30732
-          line: 351
+          offset: 40989
+          line: 463
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -967,5 +1210,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0d80a37dc3326a79d102cf23e62825f84a7970c403987c7549559e0e721e3d36"
-  generated_content_sha256: "sha256:47d73860a5875d98620f4003ad78951c0fb260f3d185dbdfd89c0b4116713605"
+    sha256: "sha256:12b6e96e6beb5eac637bef567f03fe4fd5e6f095f5c5b13cb78d33f18e267ee3"
+  generated_content_sha256: "sha256:d14411431bc1680df4fcb822cb1790b06cb97102c8114692cfbd6b44c4cedfa2"
