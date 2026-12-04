@@ -226,8 +226,47 @@ process_inventory:
               source_ids:
                 - jrc-fdm-bref-2019
             ranges: []
+        - row_id: captured_flour_dust_to_treatment
+          role: "Captured wheat flour intake dust sent for treatment"
+          name: "Captured wheat flour dust sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record identified flour dust captured from this intake and actually sent to waste treatment. Track reused, returned and stored material by actual fate."
+          amount:
+            expression: "Divide attributable net mass by positive accepted as-released powder mass A of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: record_flour_intake_dust
+              source_ids:
+                - jrc-fdm-bref-2019
+                - hb-wheat-flour-silo-filtration
+            ranges: []
       elementary:
-        []
+        - row_id: flour_intake_dust_to_air
+          role: "Filterable flour-intake particulate to outdoor air"
+          name: "Filterable particulate matter to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include verified outdoor release from pre-milled wheat flour unloading, bin venting or feeding to wet fractionation. Use the actual outlet or evidenced fugitive source after any capture, with the tested particle fraction."
+          amount:
+            expression: "Divide attributable net mass by positive accepted as-released powder mass A of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: record_flour_intake_dust
+              source_ids:
+                - jrc-fdm-bref-2019
+                - hb-wheat-flour-silo-filtration
+            ranges: []
   - id: drying_release
     label: "Starch dewatering, drying and bulk release"
     inputs:
@@ -318,7 +357,7 @@ process_inventory:
           name: "Filterable particulate matter to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record a source-tested or otherwise justified attributable emission at the dryer or bulk loading outlet, with size definition and compartment. Keep filter capture in the physical residue or rework ledger."
+          description: "Record a source-tested or otherwise justified attributable emission at the dryer or bulk loading outlet, with size definition and compartment. Keep filter capture in the physical residue or rework ledger and reconcile shared outlet coverage under flour_intake_dust_fate."
           amount:
             expression: "Attributable amount per 1 kg reference flow."
             value_mode: "foreground_record"
@@ -376,7 +415,7 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record purchased steam where supplied to the declared boundary and adjust for the documented return interface. If heat is generated on site, separate actual fuels, plant inputs and releases and cancel internal steam transfers when consolidating."
+          description: "Record purchased steam where supplied to the declared boundary and adjust for the documented return interface. Keep onsite steam internal and reconcile actual gas-fired heat with separately metered purchased steam under onsite_gas_supply_balance."
           amount:
             expression: "Attributable amount per 1 kg reference flow."
             value_mode: "foreground_record"
@@ -388,6 +427,25 @@ process_inventory:
               kind: "source_rule"
               source_ids:
                 - jrc-fdm-bref-2019
+            ranges: []
+        - row_id: onsite_natural_gas
+          role: "Pipeline natural gas for onsite heat"
+          name: "Pipeline natural gas"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Include documented pipeline gas used for eligible onsite heat and documented attributable nonburn losses. Identify the actual device, fuel composition and heating basis. Record other evidenced fuels separately."
+          amount:
+            expression: "Divide attributable supply in MJ by positive accepted as-released powder mass A of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: record_onsite_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
             ranges: []
       waste:
         []
@@ -434,7 +492,63 @@ process_inventory:
                 - jrc-fdm-bref-2019
             ranges: []
       elementary:
-        []
+        - row_id: onsite_gas_fossil_co2
+          role: "Fossil carbon dioxide from onsite gas firing"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual firing releases and verified fossil fuel carbon. Account separately for any evidenced non-fossil fraction."
+          amount:
+            expression: "Divide attributable net mass by positive accepted as-released powder mass A of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: record_onsite_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: onsite_gas_methane
+          role: "Methane from onsite gas firing"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use representative measured firing exhaust or a compatible factor. Separately trace documented nonburn gas loss and fate."
+          amount:
+            expression: "Divide attributable net mass by positive accepted as-released powder mass A of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: record_onsite_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: onsite_gas_nitrous_oxide
+          role: "Nitrous oxide from onsite gas firing"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured N2O or a compatible equipment-, duty- and control-specific factor for actual firing. Keep N2O distinct from NOx."
+          amount:
+            expression: "Divide attributable net mass by positive accepted as-released powder mass A of the same cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: record_onsite_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
 allocation_rules:
   - rule_id: allocate_service_scope
     applies_to: "work order and customer handover"
@@ -540,6 +654,30 @@ dataset_production:
       site_scope: "dryer, powder handling and actual release points"
       aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "source test, exhaust record, capture balance and method uncertainty"
+    - protocol_id: record_flour_intake_dust
+      process_id: "intake_fractionation"
+      flow_role: "Flour intake dust capture and outdoor release"
+      record_type: "Intake, outlet monitoring and residue records"
+      raw_fields: "material and lots, source point, capture controls, outdoor outlet and duty, particle fraction and measured mass or paired concentration and flow, captured mass and fate"
+      collection_method: "Match actual outdoor source, stage, interval and fraction. Weigh captured material and verify fate."
+      unit: "kg release and waste and original concentration and flow"
+      frequency: "Representative operation and each dispatch"
+      temporal_coverage: "Matched release cohort"
+      site_scope: "Actual intake equipment, capture and outdoor sources"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Outlet and capture weights, particle basis and destination evidence"
+    - protocol_id: record_onsite_gas
+      process_id: "site_utilities_residues"
+      flow_role: "Actual gas supply, firing and emissions"
+      record_type: "Supplier, burner meter and operating log, measured release or factor records"
+      raw_fields: "actual gas grade, composition and carbon origin, device, outlet and cohort, reference conditions or heating value, active firing and load, controls, nonburn fate and emissions coverage"
+      collection_method: "Reconcile supply and firing, purge, bypass and return. Match outlet measurement or compatible factor."
+      unit: "MJ or documented standard m³ and kg released"
+      frequency: "Each operating and monitoring interval"
+      temporal_coverage: "Same release cohort and traceable carryover"
+      site_scope: "Actual heat equipment and outlet"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Fuel and meter records, duty, emissions coverage and factor fit"
   calculation_rules:
     - id: eligible_release
       applies_to: "toll_starch_service_out"
@@ -587,6 +725,39 @@ dataset_production:
       source_ids:
         - jrc-fdm-bref-2019
         - eu-pef-method-2021
+    - id: flour_intake_dust_fate
+      applies_to: "flour_intake_dust_to_air; captured_flour_dust_to_treatment"
+      rule: "For verified outdoor sources use measured mass or multiply compatible representative concentration, flow and time and convert to kg. Track net capture by reuse, return, storage or dispatch. Count each fraction at a shared outlet once, checking dryer and bulk loading coverage and disclosing unresolved portions. Normalize by positive A."
+      inputs:
+        - record_flour_intake_dust
+        - record_air
+        - eligible_release
+      output: "Attributable outdoor release and captured waste dispatch, in kg"
+      source_ids:
+        - jrc-fdm-bref-2019
+        - hb-wheat-flour-silo-filtration
+    - id: onsite_gas_supply_balance
+      applies_to: "onsite_natural_gas"
+      rule: "Reconcile opening stock, supply, actual burn, other uses, attributable nonburn losses, returns and ending stock by fuel and device. Use burner readings as burn only with evidenced firing and reconciled downstream purge, bypass and returns. Supply includes attributable burn and documented attributable nonburn losses. Trace loss fate separately. Keep onsite steam internal and meter purchased steam at the external delivery interface."
+      inputs:
+        - record_onsite_gas
+        - record_utilities
+        - eligible_release
+      output: "Attributable supply MJ and actual burn by device and interval"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - jrc-fdm-bref-2019
+    - id: onsite_gas_release_load
+      applies_to: "Actual onsite combustion emissions"
+      rule: "Prefer representative net measured mass by species, outlet and interval, or integrate concentration and flow across compatible wet or dry, temperature and pressure and applicable oxygen bases. For gaps multiply actual fuel burned by a factor matched to device, fuel, duty and control, converting to its standard volume or heating-value basis. Use a boiler factor for a dryer only when applicability is substantiated. Count measured common-outlet coverage once and use a supply-only background when modelling onsite combustion separately. Report other supported material species and uncertainty separately. Normalize by positive A."
+      inputs:
+        - record_onsite_gas
+        - onsite_gas_supply_balance
+        - eligible_release
+      output: "Attributable release kg by species, device and operating state"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - jrc-fdm-bref-2019
   data_quality_requirements:
     - id: quality_custody_release
       applies_to: "eligibility and representativeness"
@@ -638,6 +809,14 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission JRC, Food, Drink and Milk Industries BREF, JRC118627, 2019, §14.2.2 and Figure 14.6; §14.3](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf)"
     used_for: "Wheat flour separation, starch refining, separate gluten and solubles routes and utility and release evidence requirements"
+  - id: "hb-wheat-flour-silo-filtration"
+    type: "literature"
+    reference: "[HB-Technik, wheat flour silo and air separation filter options](https://www.hb-technik.at/en/products/silo-systems/indoor-silo-angular-fluidized-bed)"
+    used_for: "Example equipment configuration. Actual installation, releases and disposition require site evidence."
+  - id: "epa-ap42-natural-gas-combustion"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §1.4.3 and Tables 1.4-1 and 1.4-2"
+    used_for: "Actual gas combustion species and factors when equipment, fuel, operation and control are compatible."
   - id: "vito-starch-pcr-2015"
     type: "literature"
     reference: "[Boonen and Vercalsteren for Starch Europe, Product Category Rules for Starch Industry Products, 2015, Annex A pp. 20 and 24 and Annex B §4.5.3](https://starch.eu/wp-content/uploads/2015/05/PCR-for-starch-industry-products-report-2015.pdf)"
@@ -648,7 +827,7 @@ data_sources:
     used_for: "Reference and system boundary principles and treatment of multifunctionality"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2aca79317904af32e2eef8bf07988d9ef93c3d2c5a621878f1afee944f145229"
+  source_sha256: "sha256:7dd6316b9a8e1ed6617075b8380119b6c5f90c7304473a9205c9658b1f638cc4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6212"
@@ -699,16 +878,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21253"
+    - unit_id: "normative_26149"
       family: "allocation"
       span:
         start:
-          offset: 21253
-          line: 346
+          offset: 26149
+          line: 440
           column: 1
         end:
-          offset: 23223
-          line: 354
+          offset: 28119
+          line: 448
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_service_scope` | work order and customer handover | Attribute all activities within one combined work order to its one contracted service. Keep wet gluten and solubles transfers in the custody ledger. Do not split that fee-based service using sale prices of goods or assign substitution credits for their return. If one branch is separately contracted, establish its scope, activity and verified handover from the agreement before assigning any separate share. | `unsd-cpc3-manufacturing-services-2025`; `eu-pef-method-2021` |\n| `allocate_subdivide` | dedicated equipment and multi-customer utility meters | Assign branch-specific loads, such as starch drying, directly using submeters, batch records or separate run intervals. Allocate the remaining shared utility or treatment load using an evidenced driver for that load, such as metered kg of steam, measured power and run time or matched wastewater pollutant load. Reconcile to the same interval total for all users and disclose the unassigned balance. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n| `allocate_common_fractionation` | joint activities when useful fractions are modelled separately | Where the customer needs separate product inventories or the agreement documents distinct co-services, subdivide first. For inseparable burdens, apply a demonstrated physical relationship at the split. If measured dry-solids shares of useful fractions are used, justify the causal proxy for the burden and test sensitivity. Exclude waste and added water from those shares. Record useful purpose, measured fraction, basis, split point, closure of shares and uncertainty. Escalate unsupported attribution. Ensure the combined goods model uses either the undivided service with documented subsequent allocation or its apportioned shares once. | `vito-starch-pcr-2015`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -727,12 +906,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21253
-              line: 346
+              offset: 26149
+              line: 440
               column: 1
             end:
-              offset: 21293
-              line: 346
+              offset: 26189
+              line: 440
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -747,16 +926,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33001"
+    - unit_id: "normative_41463"
       family: "validation"
       span:
         start:
-          offset: 33001
-          line: 387
+          offset: 41463
+          line: 486
           column: 1
         end:
-          offset: 34660
-          line: 395
+          offset: 43122
+          line: 494
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligibility` | applicability and release | Verify pre-milled wheat flour, the wet fractionation and drying route, retained customer title and the separately charged processing service. Require a positive, calibrated, net release quantity with measured moisture, grade acceptance and unique work order linkage. Reject slurry acceptance or a goods invoice as support for this reference. | `unsd-cpc3-manufacturing-services-2025`; `jrc-fdm-bref-2019`; `vito-starch-pcr-2015` |\n| `validate_mass_cohort` | quantities and disposition | Check that the cohort and inventory match and use the as-released denominator consistently. Verify each moisture or solids fraction is supported for the associated stream, reconcile as-received mass, water and solids balances, and investigate out-of-tolerance results, missing fraction flows and double-counted rework. Require separate disposition evidence for wet gluten, wheat solubles and each off-site residue. | `jrc-fdm-bref-2019`; `vito-starch-pcr-2015`; `eu-pef-method-2021` |\n| `validate_shared_links` | utilities, treatment and emissions | Verify driver shares reconcile to their matched metering totals and that dedicated drying burdens were assigned before sharing. Check the linkage register prevents duplicate flour supply, conversion, steam, waste or receiver treatment. Distinguish wastewater at transfer from actual environmental releases. Keep missing observations and unverifiable identities visible for review. A missing record gives no evidence of zero. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -775,12 +954,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33001
-              line: 387
+              offset: 41463
+              line: 486
               column: 1
             end:
-              offset: 33023
-              line: 387
+              offset: 41485
+              line: 486
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -838,80 +1017,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_service_scope"
       identity_kind: "explicit"
-      unit_id: "normative_21253"
+      unit_id: "normative_26149"
       source_span:
         start:
-          offset: 21366
-          line: 350
+          offset: 26262
+          line: 444
           column: 1
         end:
-          offset: 21904
-          line: 350
+          offset: 26800
+          line: 444
           column: 539
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_21253"
+      unit_id: "normative_26149"
       source_span:
         start:
-          offset: 21905
-          line: 351
+          offset: 26801
+          line: 445
           column: 1
         end:
-          offset: 22431
-          line: 351
+          offset: 27327
+          line: 445
           column: 527
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_common_fractionation"
       identity_kind: "explicit"
-      unit_id: "normative_21253"
+      unit_id: "normative_26149"
       source_span:
         start:
-          offset: 22432
-          line: 352
+          offset: 27328
+          line: 446
           column: 1
         end:
-          offset: 23221
-          line: 352
+          offset: 28117
+          line: 446
           column: 790
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_33001"
+      unit_id: "normative_41463"
       source_span:
         start:
-          offset: 33096
-          line: 391
+          offset: 41558
+          line: 490
           column: 1
         end:
-          offset: 33581
-          line: 391
+          offset: 42043
+          line: 490
           column: 486
     - pointer: "/validation_rules/1"
       rule_id: "validate_mass_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_33001"
+      unit_id: "normative_41463"
       source_span:
         start:
-          offset: 33582
-          line: 392
+          offset: 42044
+          line: 491
           column: 1
         end:
-          offset: 34122
-          line: 392
+          offset: 42584
+          line: 491
           column: 541
     - pointer: "/validation_rules/2"
       rule_id: "validate_shared_links"
       identity_kind: "explicit"
-      unit_id: "normative_33001"
+      unit_id: "normative_41463"
       source_span:
         start:
-          offset: 34123
-          line: 393
+          offset: 42585
+          line: 492
           column: 1
         end:
-          offset: 34658
-          line: 393
+          offset: 43120
+          line: 492
           column: 536
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -940,27 +1119,27 @@ normative_context:
           column: 227
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21253"
+      unit_id: "normative_26149"
       source_span:
         start:
-          offset: 21253
-          line: 346
+          offset: 26149
+          line: 440
           column: 1
         end:
-          offset: 21293
-          line: 346
+          offset: 26189
+          line: 440
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33001"
+      unit_id: "normative_41463"
       source_span:
         start:
-          offset: 33001
-          line: 387
+          offset: 41463
+          line: 486
           column: 1
         end:
-          offset: 33023
-          line: 387
+          offset: 41485
+          line: 486
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -969,5 +1148,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2aca79317904af32e2eef8bf07988d9ef93c3d2c5a621878f1afee944f145229"
-  generated_content_sha256: "sha256:eb9261dc0a1805888d00e0ecd2486fa8f286ebd909a95f46c806cd44e138458a"
+    sha256: "sha256:7dd6316b9a8e1ed6617075b8380119b6c5f90c7304473a9205c9658b1f638cc4"
+  generated_content_sha256: "sha256:7cb153f9d90661bf32202f457e87c924b92f52621f256b50fbe6e27ebe8986e6"
