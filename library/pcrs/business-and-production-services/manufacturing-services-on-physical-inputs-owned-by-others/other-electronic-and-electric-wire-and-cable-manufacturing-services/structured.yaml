@@ -36,6 +36,12 @@ system_boundary:
       source_ids:
         - us-epa-wire-lci-2008
         - eu-ilcd-general-lca-2010
+    - rule_id: boundary_line_air
+      applies_to: "PVC coating and marking"
+      rule: "Identify actual process and building outlets used during the order, including separately evidenced fugitive discharge. Separate insulation extrusion from printing, drying and associated cleaning and from out-of-scope drawing, compounding, calendering, jacketing, combustion and other production. Recorded internal air, captured residues and retained materials require their own fates."
+      source_ids:
+        - epa-ap42-pvc-wire-faq
+        - tceq-encore-wire-emissions
 boundary_abstraction:
   declared_starting_condition: "Accepted intake of already-drawn bare copper conductor and prepared principal insulation compound owned by the commissioning customer, with grade and owner lot identified."
   starting_condition_role: "Physical material inputs to a fee-based conversion. Record quantities and custody separately from the billed service."
@@ -190,6 +196,64 @@ process_inventory:
               source_ids:
                 - us-epa-wire-lci-2008
                 - eu-ilcd-general-lca-2010
+            ranges: []
+        - row_id: mek_wire_marking_ink
+          role: "2-Butanone-based PVC wire marking ink"
+          name: "2-Butanone-based PVC wire marking ink"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for an in-scope printer using a documented 2-butanone-based wire ink. Match ink product and lot to the printer and work order. Record separately purchased makeup or cleaning fluid separately. For another ink, use its actual product identity."
+          amount:
+            expression: "Stock-adjusted ink mass attributable to the cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_marking_fluids
+              source_ids:
+                - videojet-v4202-wire-ink
+            ranges: []
+        - row_id: mek_marking_cleaner
+          role: "2-Butanone-based wire marker cleaning fluid"
+          name: "2-Butanone-based wire marker cleaning fluid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for separately issued cleaner with verified 2-butanone-based formulation for the included wire marking activity. Record actual supplied product and concentration. Use the actual identified product for another cleaner. Exclude material already counted as ink or makeup fluid."
+          amount:
+            expression: "Stock-adjusted cleaning fluid mass attributable to the cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_marking_fluids
+              source_ids:
+                - videojet-v4202-wire-ink
+                - tceq-encore-wire-emissions
+            ranges: []
+        - row_id: mek_marking_makeup
+          role: "2-Butanone-based wire marking makeup fluid"
+          name: "2-Butanone-based wire marking makeup fluid"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for a separately issued 2-butanone-based makeup fluid matched to the actual printer and formulation. Account for the physical supplied product once. Ink circulated inside the printer does not create another input."
+          amount:
+            expression: "Stock-adjusted makeup fluid mass attributable to the cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_marking_fluids
+              source_ids:
+                - videojet-v4202-wire-ink
             ranges: []
       waste:
         []
@@ -351,8 +415,88 @@ process_inventory:
                 - us-epa-wire-lci-2008
                 - eu-ilcd-general-lca-2010
             ranges: []
+        - row_id: spent_mek_marking_ink
+          role: "Discarded 2-butanone-based PVC wire marking ink"
+          name: "Discarded 2-butanone-based PVC wire marking ink"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for a separately segregated ink waste actually transferred. Identify each container and receiving treatment. If mixed with cleaning waste at handoff, model one identified mixed waste instead and retain component quantities only in the ledger."
+          amount:
+            expression: "Verified mass of segregated waste ink transferred for the cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_marking_fluids
+              source_ids:
+                - tceq-encore-wire-emissions
+            ranges: []
+        - row_id: spent_mek_marking_cleaner
+          role: "Spent 2-butanone cleaning liquid from wire marking"
+          name: "Spent 2-butanone cleaning liquid from wire marking"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately managed spent liquid generated by the identified 2-butanone cleaning operation. Weigh actual handoff and document composition. Keep retained or recovered liquid separate and account for any mixed handoff only once."
+          amount:
+            expression: "Verified mass of segregated spent cleaning liquid transferred for the cohort divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_marking_fluids
+              source_ids:
+                - tceq-encore-wire-emissions
+            ranges: []
       elementary:
-        []
+        - row_id: pvc_extrusion_nmvoc_air
+          role: "Non-methane volatile organic compounds from PVC wire insulation to air"
+          name: "Non-methane volatile organic compounds to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for a measured or validated non-methane volatile organic compound mass from the actual wire coating line and processed PVC compound grade, on a basis compatible with this elementary flow. Heated additives can contribute. Record separately evidenced species individually when chosen, with no overlap with the aggregate. PVC identity alone establishes neither vinyl chloride release nor thermal degradation products."
+          amount:
+            expression: "Attributable released NMVOC mass from PVC insulation extrusion on a compatible basis divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_line_air
+              source_ids:
+                - epa-ap42-pvc-wire-faq
+                - tceq-encore-wire-emissions
+                - epa-method-18
+                - epa-voc-test-bases
+            ranges: []
+        - row_id: marking_mek_air
+          role: "2-Butanone from wire marking to air"
+          name: "2-Butanone to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use where measured or substantiated emission from in-scope marking, drying or associated cleaning is traceable to the actual 2-butanone-containing product and environmental outlet. Input formulation establishes presence in the material only. For another supported air constituent use its own elementary exchange. Separate or physically apportion a common vent against extrusion and unrelated operations."
+          amount:
+            expression: "Attributable mass of 2-butanone actually released to air from marking divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_line_air
+              source_ids:
+                - videojet-v4202-wire-ink
+                - tceq-encore-wire-emissions
+                - epa-method-18
+            ranges: []
 allocation_rules:
   - rule_id: allocation_direct_then_driver
     applies_to: "shared equipment and facility resources"
@@ -435,6 +579,30 @@ dataset_production:
       site_scope: "release station and spool custody record"
       aggregation_rule: "sum single-use packaging and attributable reusable spool share by material"
       quality_evidence: "scales, packaging records, verified reuse or return history"
+    - protocol_id: cp_marking_fluids
+      process_id: "toll_wire_insulation"
+      flow_role: "Marking fluids and waste"
+      record_type: "Lot use, stock and handoff records"
+      raw_fields: "printer and job, supplier product and batch, composition evidence, opening and closing stock and printer hold-up, issues, unused returns, separate ink, makeup and cleaning issues, material retained on wire, recovery and waste IDs and net mass"
+      collection_method: "Match actual formulations and stock measurements to printer activity and jobs. Subtract unused usable returns and closing hold-up from attributable opening stock and issues. Track recirculation internally. Record separately received fluid and actual segregated or mixed waste handoffs with treatment receipts. Reconcile stock-adjusted supplies with retention, recovery, verified air release, waste and unresolved difference."
+      unit: "kg by actual formulation and waste"
+      frequency: "each issue, run-state change, cleanup, stock close or waste handoff"
+      temporal_coverage: "accepted cohort including attributable setup and corrections, with traced carryovers"
+      site_scope: "marking and cleaning station, stock, recovery and first waste receiver"
+      aggregation_rule: "per 1 m reference flow"
+      quality_evidence: "lot, composition, tare, calibration and waste transfer evidence"
+    - protocol_id: cp_line_air
+      process_id: "toll_wire_insulation"
+      flow_role: "Wire extrusion and marking releases"
+      record_type: "Source test, operation log or compatible factor and activity record"
+      raw_fields: "grade and lot, exact source, outlet and receiving air compartment, product and formulation, controls and operating state, concentration or factor basis, sampling method, detection limit, gas flow and wet/dry and temperature/pressure basis, run duration or processed mass, coverage across coactivity and fugitive paths"
+      collection_method: "Link grade, source, job and production state to matched site measurements or documented source-matched measurements underlying an applicable factor. For shared streams measure separately or validate a physical partition against the complete outlet. Document sampling recovery and deficiencies for covered constituents and phases. Keep extruder and marking releases, inlet/capture and outdoor emissions, shared and excluded shares separate."
+      unit: "kg by pollutant or compatible aggregate, with source units retained"
+      frequency: "each measured or factored run state, control-state change and relevant batch"
+      temporal_coverage: "attributable periods within the cohort, including relevant startup, rework and cleanup"
+      site_scope: "actual final air outlet and evidenced fugitive paths, associated source equipment"
+      aggregation_rule: "per 1 m reference flow"
+      quality_evidence: "source test and applicable factor provenance, controls and allocation coverage, limits and uncertainty"
   calculation_rules:
     - id: calc_unique_length
       applies_to: "reference_product"
@@ -467,6 +635,41 @@ dataset_production:
       source_ids:
         - us-epa-wire-lci-2008
         - eu-ilcd-general-lca-2010
+    - id: calc_marking_fluid_balance
+      applies_to: "marking fluids and residues"
+      rule: "Reconcile attributable opening material and issues against unused returns, closing stocks, retained amount on wire, recovery, measured transferred waste and supported releases. Count internal recirculation only as a movement. Use compound mass when balancing a volatile constituent. If the material has a supported closed constituent balance, calculate the air amount only for the verified volatile portion and exclude all retained, captured or transferred amounts. Document other losses and leave an unexplained difference unresolved."
+      inputs:
+        - cp_marking_fluids
+        - cp_line_air
+        - "verified composition and outlet evidence"
+      output: "kg by actual supplied material, transferred waste or released constituent"
+      source_ids:
+        - tceq-encore-wire-emissions
+        - videojet-v4202-wire-ink
+    - id: calc_air_source_mass
+      applies_to: "actual extrusion and marking air emissions"
+      rule: "For each matched run interval multiply representative post-control mass concentration by gas volume on the same temperature, pressure and moisture basis, using flow rate times matched duration if needed. Alternatively multiply actual source activity by a compatible release factor verified for the grade or formulation, operation, controls and run state. Factor based on processed mass uses actual feed processed, including attributable startup and rework, with all repeated passes reconciled to logged operation. A generation factor requires evidenced capture, recovery or removal and separate uncovered fractions. Sum final outlet and separately documented fugitive release once. Assign actual emitted mass to the accepted cohort before calc_normalized_inventory."
+      inputs:
+        - cp_line_air
+        - cp_marking_fluids
+        - cp_title_release
+      output: "attributable kg by air exchange, with source and interval provenance"
+      source_ids:
+        - epa-ap42-pvc-wire-faq
+        - tceq-encore-wire-emissions
+        - epa-method-18
+    - id: calc_air_speciation
+      applies_to: "aggregate and compound reporting"
+      rule: "Report compatible NMVOC mass or its identified constituent coverage for the same source interval, with no overlap. Use an aggregate residual only if constituent and aggregate masses share the same outlet, time, analytical scope and mass basis and their nonnegative difference is supported within uncertainty. A response expressed as carbon or calibration gas requires documented compound coverage and response to convert to actual mass. Uncompounded pipe, PVC compounding or calendering tests and total polymer mass loss do not quantify this line's releases. Keep unmatched composition, source coverage and limits unresolved."
+      inputs:
+        - cp_line_air
+        - "source test method"
+        - "formulation and reviewed basis conversions"
+      output: "non-overlapping emissions or evidence gap by source and interval"
+      source_ids:
+        - epa-ap42-pvc-wire-faq
+        - epa-method-18
+        - epa-voc-test-bases
     - id: calc_normalized_inventory
       applies_to: "all foreground inventory rows"
       rule: "Divide each attributed non-reference exchange total by Q once. Use each exchange's own numerator unit and retain utility and residual splits. Include the closed cohort's attributable setup, unsuccessful attempts, testing and rework and its net documented carryover under the allocation rule."
@@ -551,9 +754,29 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission JRC, ILCD Handbook, General guide for LCA, JRC48157, 2010](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157)"
     used_for: "General foreground collection, boundary and subdivision and allocation principles."
+  - id: "epa-ap42-pvc-wire-faq"
+    type: "official_guidance"
+    reference: "[U.S. EPA, AP-42 Chapter 4 evaporation loss FAQ, wire coating by PVC extrusion](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-chapter-4-evaporation-loss-sources-frequent)"
+    used_for: "Wire-specific consideration of formulation and testing. Uncompounded PVC pipe testing is inapplicable. Laboratory mass loss alone does not establish emissions by compound or actual ambient release."
+  - id: "tceq-encore-wire-emissions"
+    type: "literature"
+    reference: "[Encore Wire, Attachment 5A, F (Extruders) and G (Printing Inks and Solvents), pp. 59–60](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&Rendition=Web&dID=1218561#page=59)"
+    used_for: "First-party site accounting describes heated PVC plasticizer and ink/cleanup source pathways. It covers broader operations and site-specific assumptions. No quantitative parameter is transferred."
+  - id: "videojet-v4202-wire-ink"
+    type: "handbook"
+    reference: "[Videojet V4202 technical data sheet, applications and specifications, pp. 1–2](https://global.videojet.com/wp-content/uploads/dam/pdf/NA%20-%20English/Specification-Sheet/ss-ink-v4202-us.pdf#page=2)"
+    used_for: "Documents a 2-butanone-based PVC wire ink, makeup fluid and one cleaner option among several. Verify actual site products, composition and releases independently."
+  - id: "epa-method-18"
+    type: "official_guidance"
+    reference: "[U.S. EPA Method 18, gaseous organic compounds by gas chromatography, §§1–2](https://www.epa.gov/emc/method-18-volatile-organic-compounds-gas-chromatography)"
+    used_for: "Compound-specific measurement when the target and sampling conditions fit the method; the site must also establish gas flow and coverage."
+  - id: "epa-voc-test-bases"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Response to Questions Regarding VOC, Methods 18, 25 and 25A, pp. 3–4](https://www.epa.gov/sites/default/files/2015-07/documents/20001221.pdf#page=4)"
+    used_for: "Distinguishes compound mass from as-carbon or calibration gas response. Requires supported composition and method response for any conversion to VOC mass."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c5fdeb44accc03d50e37b2e2bf90790931241ff2305215f198f2758edfe94b69"
+  source_sha256: "sha256:959004621757519ebcfa43035175ad36600a4fab1b8fecaa03e66be196109c78"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6540"
@@ -564,10 +787,10 @@ normative_context:
           line: 58
           column: 1
         end:
-          offset: 9312
-          line: 77
+          offset: 9805
+          line: 78
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted intake of already-drawn bare copper conductor and prepared principal insulation compound owned by the commissioning customer, with grade and owner lot identified. |\n| starting_condition_role | Physical material inputs to a fee-based conversion. Record quantities and custody separately from the billed service. |\n| product_classification_scope | First primary insulation of a new unassembled single-conductor copper wire under a separately paid manufacturing order. |\n| recursive_input_rule | Record the already-drawn conductor and prepared compound as incoming material. Preserve traceable intermediate segments, rework and recirculation as internal movements. |\n| upstream_dataset_requirement | Identify material production, energy and water providers and treatment pathways relevant to study scope. When the customer model already supplies the burdens for the same copper or compound lot, link the quantities and include the upstream inventory once. |\n| disclosure | Declare separation from other operations, ownership at receipt and release, site and period, release status and accepted segments, packaging and utility coverage, and the destination or held status of each residual. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_title_and_gate` | eligibility and release | Match written service terms and the separate charge to owner-issued principal materials and retained output title. End the conversion inventory at the first authorized conforming spool release. Keep the physical wire transfer and service output linked by order, lot and release ID. | `unsd-cpc3-notes-2025`; `new-england-wire-toll`; `new-england-wire-custom-orders` |\n| `boundary_conversion` | site operations | Include attributable in-plant handling, preparation and startup, insulation and cooling, ordinary lot inspection and testing, actual in-scope rework, winding, marking and release packaging where used. Separate drawing, compounding, cable assembly or jacketing, and other products on shared equipment. | `unsd-isic4-insulated-wire`; `us-epa-wire-lci-2008` |\n| `boundary_residuals` | residuals and releases | Record waste at actual handoff to treatment or recycling, with ownership and evidence of the receiver. Reconcile held stock and internal reuse separately. Classify piped or hauled process wastewater sent to a treatment provider as a technosphere transfer. Record directly discharged substances by individual substance and receiving compartment from applicable site evidence. Record direct air emissions only through evidence for the declared line and period. | `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted intake of already-drawn bare copper conductor and prepared principal insulation compound owned by the commissioning customer, with grade and owner lot identified. |\n| starting_condition_role | Physical material inputs to a fee-based conversion. Record quantities and custody separately from the billed service. |\n| product_classification_scope | First primary insulation of a new unassembled single-conductor copper wire under a separately paid manufacturing order. |\n| recursive_input_rule | Record the already-drawn conductor and prepared compound as incoming material. Preserve traceable intermediate segments, rework and recirculation as internal movements. |\n| upstream_dataset_requirement | Identify material production, energy and water providers and treatment pathways relevant to study scope. When the customer model already supplies the burdens for the same copper or compound lot, link the quantities and include the upstream inventory once. |\n| disclosure | Declare separation from other operations, ownership at receipt and release, site and period, release status and accepted segments, packaging and utility coverage, and the destination or held status of each residual. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_title_and_gate` | eligibility and release | Match written service terms and the separate charge to owner-issued principal materials and retained output title. End the conversion inventory at the first authorized conforming spool release. Keep the physical wire transfer and service output linked by order, lot and release ID. | `unsd-cpc3-notes-2025`; `new-england-wire-toll`; `new-england-wire-custom-orders` |\n| `boundary_conversion` | site operations | Include attributable in-plant handling, preparation and startup, insulation and cooling, ordinary lot inspection and testing, actual in-scope rework, winding, marking and release packaging where used. Separate drawing, compounding, cable assembly or jacketing, and other products on shared equipment. | `unsd-isic4-insulated-wire`; `us-epa-wire-lci-2008` |\n| `boundary_residuals` | residuals and releases | Record waste at actual handoff to treatment or recycling, with ownership and evidence of the receiver. Reconcile held stock and internal reuse separately. Classify piped or hauled process wastewater sent to a treatment provider as a technosphere transfer. Record directly discharged substances by individual substance and receiving compartment from applicable site evidence. Record direct air emissions only through evidence for the declared line and period. | `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |\n| `boundary_line_air` | PVC coating and marking | Identify actual process and building outlets used during the order, including separately evidenced fugitive discharge. Separate insulation extrusion from printing, drying and associated cleaning and from out-of-scope drawing, compounding, calendering, jacketing, combustion and other production. Recorded internal air, captured residues and retained materials require their own fates. | `epa-ap42-pvc-wire-faq`; `tceq-encore-wire-emissions` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -604,16 +827,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20136"
+    - unit_id: "normative_26984"
       family: "allocation"
       span:
         start:
-          offset: 20136
-          line: 281
+          offset: 26984
+          line: 389
           column: 1
         end:
-          offset: 22160
-          line: 289
+          offset: 29008
+          line: 397
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct_then_driver` | shared equipment and facility resources | Assign metered, weighed or traced quantities to the conversion cohort directly wherever subdivision is available. For the remaining shared load, use a causal driver supported by concurrent records, such as metered representative line load by operating state and recorded duty. Reconcile individual shares to the same meter interval, including other work and unassigned load. Reject an unsupported share based solely on throughput, floor area or price. | `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |\n| `allocation_rework` | setup, scrap and rework | Retain attributable start-up, test pieces, failed material and rework in the numerator of the closed cohort while counting only the first release of each accepted segment. For unreleased work carried into a later cohort, debit separately traced material and activity from the sending cohort and carry them forward once. Keep any unseparated shared burden in its original cohort and disclose the limit. A wholly failed run has no service output. Assign its burden to the same documented campaign if attributable or retain it separately with a disclosed reason. | `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |\n| `allocation_custody_and_recovery` | wire and residual handoffs | Store accepted wire as the physical embodiment of the service. Avoid allocating the same conversion burden between its length and its physical transfer or counting the burden twice in a linked owner model. Keep reusable owner stock and waste returns separate. An external recycler receipt alone does not establish a useful co-product or a substitution credit. For an independently useful documented co-output, identify its function and recipient, test subdivision and disclose any separately justified allocation. | `unsd-cpc3-notes-2025`; `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |\n\n"
       headings:
@@ -632,12 +855,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20136
-              line: 281
+              offset: 26984
+              line: 389
               column: 1
             end:
-              offset: 20176
-              line: 281
+              offset: 27024
+              line: 389
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -652,16 +875,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31221"
+    - unit_id: "normative_43319"
       family: "validation"
       span:
         start:
-          offset: 31221
-          line: 318
+          offset: 43319
+          line: 431
           column: 1
         end:
-          offset: 33021
-          line: 327
+          offset: 45119
+          line: 440
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_transaction` | in-scope conversion | Verify a separate manufacturing fee, retained customer ownership of conductor, principal insulation and output, and evidence for one new unassembled civilian wire grade. Hold scope when title, grade or the boundary of separately classified work is unresolved. | `unsd-cpc3-notes-2025`; `unsd-isic4-insulated-wire`; `new-england-wire-toll` |\n| `validate_length_and_tare` | normalization | Reproduce positive Q from unique spool and segment release evidence. Compare counter and release records, and reconcile rework lineage and sample, reject and hold exclusions. Reproduce accepted kg and any linear mass from the matched gross, tare and accepted length. Reject unverified standard spool length or theoretical mass as substitutes. | `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |\n| `validate_activity_and_fates` | numerator coverage | Verify matched reporting periods, non-overlapping shared shares, separate copper and resin balances, packaging and distinct waste fates. Review unexplained differences against documented measurement uncertainty. Treat missing material coverage as unresolved and identify evidenced zeros and omitted flows separately. | `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |\n| `validate_dataset_release` | interoperable inventory | Require matched native exchange identities, applicability, quality and provider evidence. Verify the linkage of owner material provision and finished wire receipt to the service so the same manufacturing or upstream inventory is included once. Hold release for unresolved material inputs, outputs, waste fate or release coverage. | `unsd-cpc3-notes-2025`; `eu-ilcd-general-lca-2010` |\n\n"
       headings:
@@ -680,12 +903,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31221
-              line: 318
+              offset: 43319
+              line: 431
               column: 1
             end:
-              offset: 31243
-              line: 318
+              offset: 43341
+              line: 431
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -740,96 +963,109 @@ normative_context:
           offset: 9310
           line: 75
           column: 564
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_line_air"
+      identity_kind: "explicit"
+      unit_id: "normative_6540"
+      source_span:
+        start:
+          offset: 9311
+          line: 76
+          column: 1
+        end:
+          offset: 9803
+          line: 76
+          column: 493
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct_then_driver"
       identity_kind: "explicit"
-      unit_id: "normative_20136"
+      unit_id: "normative_26984"
       source_span:
         start:
-          offset: 20249
-          line: 285
+          offset: 27097
+          line: 393
           column: 1
         end:
-          offset: 20833
-          line: 285
+          offset: 27681
+          line: 393
           column: 585
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_20136"
+      unit_id: "normative_26984"
       source_span:
         start:
-          offset: 20834
-          line: 286
+          offset: 27682
+          line: 394
           column: 1
         end:
-          offset: 21498
-          line: 286
+          offset: 28346
+          line: 394
           column: 665
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_custody_and_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_20136"
+      unit_id: "normative_26984"
       source_span:
         start:
-          offset: 21499
-          line: 287
+          offset: 28347
+          line: 395
           column: 1
         end:
-          offset: 22158
-          line: 287
+          offset: 29006
+          line: 395
           column: 660
     - pointer: "/validation_rules/0"
       rule_id: "validate_transaction"
       identity_kind: "explicit"
-      unit_id: "normative_31221"
+      unit_id: "normative_43319"
       source_span:
         start:
-          offset: 31316
-          line: 322
+          offset: 43414
+          line: 435
           column: 1
         end:
-          offset: 31705
-          line: 322
+          offset: 43803
+          line: 435
           column: 390
     - pointer: "/validation_rules/1"
       rule_id: "validate_length_and_tare"
       identity_kind: "explicit"
-      unit_id: "normative_31221"
+      unit_id: "normative_43319"
       source_span:
         start:
-          offset: 31706
-          line: 323
+          offset: 43804
+          line: 436
           column: 1
         end:
-          offset: 32150
-          line: 323
+          offset: 44248
+          line: 436
           column: 445
     - pointer: "/validation_rules/2"
       rule_id: "validate_activity_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_31221"
+      unit_id: "normative_43319"
       source_span:
         start:
-          offset: 32151
-          line: 324
+          offset: 44249
+          line: 437
           column: 1
         end:
-          offset: 32577
-          line: 324
+          offset: 44675
+          line: 437
           column: 427
     - pointer: "/validation_rules/3"
       rule_id: "validate_dataset_release"
       identity_kind: "explicit"
-      unit_id: "normative_31221"
+      unit_id: "normative_43319"
       source_span:
         start:
-          offset: 32578
-          line: 325
+          offset: 44676
+          line: 438
           column: 1
         end:
-          offset: 33019
-          line: 325
+          offset: 45117
+          line: 438
           column: 442
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -858,27 +1094,27 @@ normative_context:
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20136"
+      unit_id: "normative_26984"
       source_span:
         start:
-          offset: 20136
-          line: 281
+          offset: 26984
+          line: 389
           column: 1
         end:
-          offset: 20176
-          line: 281
+          offset: 27024
+          line: 389
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31221"
+      unit_id: "normative_43319"
       source_span:
         start:
-          offset: 31221
-          line: 318
+          offset: 43319
+          line: 431
           column: 1
         end:
-          offset: 31243
-          line: 318
+          offset: 43341
+          line: 431
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -887,5 +1123,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c5fdeb44accc03d50e37b2e2bf90790931241ff2305215f198f2758edfe94b69"
-  generated_content_sha256: "sha256:0e09fd01c49ef56103bfe699acba7b162a665ccde8b89cdeec42d21c39bd7efa"
+    sha256: "sha256:959004621757519ebcfa43035175ad36600a4fab1b8fecaa03e66be196109c78"
+  generated_content_sha256: "sha256:aa1ef50a8f940b3c0c21a267d4600fb39ee1648e57c56f6b09dd6339a49c51eb"
