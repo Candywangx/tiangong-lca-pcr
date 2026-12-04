@@ -98,31 +98,31 @@ Part and residual cards apply only to the named physical exchange when observed.
 
 ###### Diesel fuel (`dispatch_diesel`)
 
-Diesel powers a provider vehicle on some service routes.
+For actual diesel dispatch, identify the purchased grade or blend as supplied, supply geography and the source interval. Keep separate from gasoline.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Volume / L
-- Amount rule: Include metered or reconciled diesel consumed on attributable provider-vehicle legs, idle and returns when the vehicle uses diesel. Record grade and supply geography.
+- Amount rule: Include attributable reconciled litres actually burned plus separately documented attributable unburned losses. Include each supplied blend or its evidenced constituent supplies once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
-- Sources: `ghg-protocol-product-standard-2011`
+- Sources: `epa-mobile-combustion-2023`; `ghg-protocol-product-standard-2011`
 
 ###### Motor gasoline (`dispatch_petrol`)
 
-Gasoline is recorded as a distinct fuel and supply chain.
+For actual gasoline dispatch, identify the purchased grade or blend as supplied, supply geography and the source interval. Keep separate from diesel.
 
 - Selected flow: Motor gasoline
 - Flow property / unit: Volume / L
-- Amount rule: Include gasoline consumed on attributable legs only for gasoline-powered dispatch. Keep it distinct from diesel.
+- Amount rule: Include attributable reconciled litres actually burned plus separately documented attributable unburned losses. Include each supplied blend or its evidenced constituent supplies once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
-- Sources: `ghg-protocol-product-standard-2011`
+- Sources: `epa-mobile-combustion-2023`; `ghg-protocol-product-standard-2011`
 
 ###### Low-voltage grid electricity for service-vehicle charging (`dispatch_charging`)
 
@@ -144,45 +144,115 @@ This charging exchange covers the service vehicle's grid draw.
 
 ###### Fossil carbon dioxide to air (`dispatch_fossil_co2`)
 
-Combustion operation can release fossil carbon dioxide at the tailpipe.
+Use the fossil share of the actual fuel carbon or a compatible origin-resolved measurement. Preserve supported total CO2 and disclose any unresolved origin split.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: For combustion dispatch with separately modelled fuel supply, record attributable fossil tailpipe carbon dioxide based on actual fuel and compatible documented factors. Omit a duplicate exhaust exchange where a verified vehicle operation model already contains it.
+- Amount rule: Supported attributable tailpipe mass divided by N for separately modelled operation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
-- Sources: `ghg-protocol-product-standard-2011`
+- Sources: `epa-mobile-combustion-2023`
 
 ###### Methane to air from vehicle exhaust (`dispatch_methane`)
 
-Record exhaust methane as its own air exchange.
+Use a compatible measured or calculated tailpipe CH4 mass. Account for evaporative releases separately where identified and supported.
 
 - Selected flow: Methane to air from vehicle exhaust
 - Flow property / unit: Mass / kg
-- Amount rule: Use the supported methane exhaust quantity for the matching fuel and vehicle operation. Omit a duplicate exchange where the operation model already contains it.
+- Amount rule: Supported attributable tailpipe mass divided by N for separately modelled operation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
-- Sources: `ghg-protocol-product-standard-2011`
+- Sources: `epa-mobile-combustion-2023`
 
 ###### Nitrous oxide to air from vehicle exhaust (`dispatch_nitrous_oxide`)
 
-Record exhaust nitrous oxide as its own air exchange.
+Use a compatible measured or calculated tailpipe N2O mass. Track separately from NOx.
 
 - Selected flow: Nitrous oxide to air from vehicle exhaust
 - Flow property / unit: Mass / kg
-- Amount rule: Use the supported nitrous oxide exhaust quantity for the matching fuel and vehicle operation. Omit a duplicate exchange where the operation model already contains it.
+- Amount rule: Supported attributable tailpipe mass divided by N for separately modelled operation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
-- Sources: `ghg-protocol-product-standard-2011`
+- Sources: `epa-mobile-combustion-2023`
+
+###### Biogenic carbon dioxide from road tailpipe to air (`dispatch_biogenic_co2`)
+
+Use the documented biogenic carbon content of the actual burned fuel blend, such as bioethanol in gasoline or biodiesel in diesel, or a compatible origin-resolved measurement. Keep the fossil share separate.
+
+- Selected flow: Biogenic carbon dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Carbon monoxide from road tailpipe to air (`dispatch_carbon_monoxide`)
+
+Use measured or calculated CO mass matched to the attributable vehicle and operating phases.
+
+- Selected flow: Carbon monoxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Nitrogen oxides from road tailpipe to air (`dispatch_nox`)
+
+Match the supported mass convention, such as mass as NO2, to the actual factor, result and selected flow. Use an aggregate or identified constituents only once for their common coverage.
+
+- Selected flow: Nitrogen oxides from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Primary road tailpipe particulate matter ≤ 2.5 µm to air (`dispatch_exhaust_pm25`)
+
+Use a compatible primary exhaust PM2.5 mass and size cut. Separate brake and tyre wear and resuspended dust. Do not add overlapping particulate size fractions or totals.
+
+- Selected flow: Primary road tailpipe particulate matter ≤ 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Sulfur dioxide from road tailpipe to air (`dispatch_sulfur_dioxide`)
+
+Use measured SO2 mass or a compatible source-specific estimate. For a fuel sulfur balance verify sulfur content in actual burned fuel, the emitted gaseous share and S-to-SO2 basis. Exclude sulfur counted as particulate sulfate.
+
+- Selected flow: Sulfur dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-road-fuel-sulfur`
 
 ### Process: On-site repair, check and handoff (`repair`)
 
@@ -397,7 +467,7 @@ Keep primary ledgers linked by site, work order, asset ID, activity and date. Pr
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_order_gate` | `repair` | Service eligibility, custody and acceptance | Work order, inspection and authorized handoff ledger | Fee line and owner declaration; site; cart tag and construction; withdrawal condition; fault; work and attempt IDs; applicable check criteria; measured or observed outcomes; gate timestamp and authorized acceptor; final outcome | Match receipts, asset tags and booked work to actual repair records. Obtain dated records of the effective rolling and safety check and confirm the same asset in the first authorized handoff. Record open, failed, repeat and disposal states. | item; dated event | Every cart and attempt, check and handoff | Opening, period events and justified closing evidence for the matched cohort | Declared store, its disclosed repair area and physical custody interface | Deduplicate qualifying handoffs by cart ID, track all attempted cart IDs independently and reconcile all closing statuses. | Contract and fee records, original tags, signed or access-controlled acceptance and exception log |
 | `cp_parts` | `repair` | Part use, provenance and transfers | Delivery, vendor specification, stock, issue and installation ledger | Supplier, part number and batch; part type, new or reused; customer or provider stock; composition as supplied; net mass and count; stock issue and return; installed, scrapped and held parts; cart ID and destination | Read invoices, batch and component records and stock movements, confirm actual installation or other fate per attempt. Weigh net items or use matched measured piece masses. Document source and prior status for reused parts and verify where they came from. | item by distinct part, kg net | Each receipt, issue, return, use or disposition | Opening and closing stock and all movements through matched closure | Store or vehicle repair stock and any identified supplier or owner transfer point | Keep parts separate by specification and phase and reconcile issues and returns. Include failed-attempt consumption. Avoid counting a whole assembly and its internal parts twice. | Vendor records, scales and tare, sample coverage, stock reconciliation and cart-tagged work orders |
-| `cp_dispatch` | `dispatch` | Vehicle activity, fuel and charging | Dispatch itinerary, time, odometer, telematics, fuel and charger ledger | Vehicle identity and energy type, base and stops, timestamp, route/leg ID, km, drive and idle time, measured fuel or charging, charging region and loss basis, shared activities and service duty, empty legs and returns, unit and factor provenance if used | Record route-level position or odometer, exact stops and activities, measurements and calibration or reconciled fuel records. Match charge meter and source to vehicle use. Reconcile beginning and closing energy stocks if only fills or charges are metered. For a documented model, record geographic, fuel, duty and boundary compatibility and split upstream supply from tailpipe operation without overlap. | km; min; L by fuel; kWh at charge point; kg by identified emission | Each leg, stop, idle interval and refill or charge | Actual outward, shared, repeat and return legs, matched to reporting cohort | Provider base, all connected service stops and vehicle or charger footprint | Subdivide and assign direct legs first, allocate shared activity against all its recipients and reconcile fuel or charge totals against the route ledger. Track supported emissions by substance. | Dispatch records, receipts, telematics, charging logs, calibration, coverage match and documented allocation and emission model |
+| `cp_dispatch` | `dispatch` | Vehicle activity, fuel and charging | Dispatch itinerary, time, odometer, telematics, fuel and charger ledger | Vehicle identity and energy type, base and stops, timestamp, route/leg ID, km, drive and idle time, measured fuel or charging, charging region and loss basis, shared activities and service duty, empty legs and returns, unit and factor provenance if used | Record route-level position or odometer, exact stops and activities, measurements and calibration or reconciled fuel records. Match charge meter and source to vehicle use. Reconcile beginning and closing energy stocks if only fills or charges are metered. For a documented model, record geographic, fuel, duty and boundary compatibility and split upstream supply from tailpipe operation without overlap. Reconcile the matched fuel stock opening, deliveries, transfers and closing balance, verifying separately actual burned quantity and attributable documented unburned losses and their fates. Exclude unused returned or carried-forward fuel. Disclose unexplained differences. Match measurements or factors to actual vehicle class and model year, powertrain and fitted controls, fuel grade and blend, activity phase and local conditions. Use time, distance, starts, burned fuel or other units only where required by the applicable factor. Convert a volume or energy basis using verified fuel properties as needed. | km; min; L by fuel; kWh at charge point; kg by identified emission | Each leg, stop, idle interval and refill or charge | Actual outward, shared, repeat and return legs, matched to reporting cohort | Provider base, all connected service stops and vehicle or charger footprint | Subdivide and assign direct legs first, allocate shared activity against all its recipients and reconcile fuel or charge totals against the route ledger. Track supported emissions by substance. | Dispatch records, receipts, telematics, charging logs, calibration, coverage match and documented allocation and emission model |
 | `cp_site_energy` | `repair` | Portable tool energy and support utilities | Meter and equipment duty record | Utility type, site and meter, recorded unit, time, opening and closing readings, served area, device, load and operating duty, parent reads, attributable cleanup and shared charge | Meter actual tool and charging energy when applicable. Record matched opening and closing readings, shared duty, and how supplementary loads are treated. Document evidenced manual-only operation and any material unmetered loads. | kWh for electricity; native units for observed additional utilities | Each visit or measured interval, including rework | Matched operating and standby intervals within the cohort | Store repair footprint, portable equipment and identifiable support boundary | Reconcile submeters with parent totals. Allocate genuinely shared use by evidenced cause and count it once. | Timestamped readings and calibration, equipment log, meter map and clear absent versus unmeasured status |
 | `cp_residuals` | `repair` | Removed items, custody and disposition | Removed-part, failed-cart, stock and waste manifest ledger | Cart ID or lot, removed item ID, quantity, net weight, composition, condition, storage, approved fate, owner decision, dispatch date, transporter, recipient, ticket and treatment evidence | Track the actual outcome from removal or failed disposition, separating retained/reused, owner return, supplier return and observed treatment. Weigh net items by distinct material, item and actual fate. Verify transfer and receiving evidence and flag unverified downstream fate. | item; kg net by item and fate | Each removal, storage movement, item release or waste pickup | Matched period through documented closure, including stock carried past cutoff | Repair area, holding area, owner handoff and attributable transfer chain | Reconcile exclusive fates and closing stock; sum by physical item and route. Link carts and loose parts without overlap and include attributable waste transport or treatment only once. | Calibrated weights, owner release for disposal, receiving tickets, stock ledger and identity match |
 
@@ -408,6 +478,7 @@ Keep primary ledgers linked by site, work order, asset ID, activity and date. Pr
 | `count_accepted_carts` | repair service and inventory denominator | Count distinct eligible cart IDs with actual repair and the first passing rolling and safety check followed by authorized same-cart handoff. Exclude unresolved and terminally failed outcomes. No intensity is calculated for a zero denominator. | Matched work order, cart ID, repair and check events, handoff and final status from `cp_order_gate` | N, count of accepted service items | `unsd-cpc-shopping-cart-repair-2025`, `carriage-trade-shopping-cart-service`, `casterhq-onsite-wheel-caster-repair`, `wanzl-retail-service-turnkey` |
 | `normalize_actual_exchanges` | all inventory rows | For each exchange, divide the reconciled direct plus attributable shared quantity by N. Preserve native numerator units. Include failed and repeated work matched to the cohort and keep asset custody quantities separate from the reference service. | N, opening and closing balances, direct totals and documented shared contributions | Quantity per reference flow by atomic exchange | `ghg-protocol-product-standard-2011` |
 | `dispatch_share` | vehicle and crew mobilization | Sum dedicated resource quantities plus each shared leg's measured resource multiplied by the cohort's recorded causal driver divided by that leg's total driver across all served activities. For direct fuel inventory use compatible operation factors for supported emissions only, and remove any duplicate tailpipe or energy already covered by a linked operation dataset. | Route totals, dedicated and shared legs, actual fuel or charging, chosen driver, factor and life-cycle coverage evidence from `cp_dispatch` | Attributable fuel, charge or transport operation and nonoverlapping emission quantities | `casterhq-onsite-wheel-caster-repair`, `ghg-protocol-product-standard-2011` |
+| `dispatch_tailpipe` | dispatch_fossil_co2, dispatch_methane, dispatch_nitrous_oxide, dispatch_biogenic_co2, dispatch_carbon_monoxide, dispatch_nox, dispatch_exhaust_pm25, dispatch_sulfur_dioxide | For each actual combustion segment, use compatible measured released mass or sum each disjoint supported activity × species-specific factor. Use actual burned fuel alone for fuel-based factors. Separate start, running and applicable idle coverage to avoid overlap. Record each amount by species and receiving compartment. A battery-electric leg has no fuel tailpipe, and mixed powertrains use the actual source mode. Use a complete vehicle operation dataset covering fuel and use once per covered segment, or combine supply-only data with attributed foreground use. Track material quantities and unsupported emissions as gaps. Record zero only with supporting evidence. | cp_dispatch, actual attributable fuel and covered activity, documented factor or measured mass, actual release and provider coverage | Attributable kg by species and receiving compartment before division by N | `epa-mobile-combustion-2023`, `epa-moves6-road`, `epa-road-fuel-sulfur` |
 | `reconcile_assets_and_parts` | asset IDs, part stocks, residuals and custody | Match opening plus receipts to closing hold plus accepted return, failed return and authorized disposal. Match parts by SKU and subassembly to installed, waste, non-waste returns and closing stock. Reconcile net masses at the same configuration and measurement basis, including added and removed parts, and keep measurement uncertainty and unexplained differences visible. | Intake and release events, part counts and masses, opening and closing stock, each distinct approved fate from `cp_order_gate`, `cp_parts` and `cp_residuals` | Custody and parts balance by ID, part, state and fate, with differences | `carriage-trade-shopping-cart-service`, `wanzl-retail-service-turnkey`, `ghg-protocol-product-standard-2011` |
 | `reconcile_energy` | site utility and charging | Compute interval consumption from matched readings and retain their source units. Add independently metered loads only outside the parent footprint, and reconcile shared recipient quantities to the shared load. Apply the documented unit conversion only as needed. | Time-aligned readings, served footprint, load and duty driver, routing and charging records from `cp_site_energy` and `cp_dispatch` | Attributable nonoverlapping utilities in stated units with unresolved remainder | `ghg-protocol-product-standard-2011` |
 
@@ -426,6 +497,7 @@ Keep primary ledgers linked by site, work order, asset ID, activity and date. Pr
 | `validate_scope_and_gate` | completed service eligibility | Require scoped paid work on a customer-owned and identified nondriven fabricated-steel supermarket cart withdrawn for a passive wheel or caster fault. Require actual restoration work, passing effective rolling and safety checks and authorized handoff at the same store for the same item. Tonnes, part counts, prices, batch averages, duplicated claims, exchanged carts and no-repair inspections cannot establish this output. | `unsd-cpc-shopping-cart-repair-2025`, `carriage-trade-shopping-cart-service`, `casterhq-onsite-wheel-caster-repair`, `wanzl-retail-service-turnkey` |
 | `validate_cohort` | denominator and intensity | Require N greater than zero. Agree accepted IDs against the work and handoff ledgers, exclude failed, held or scrapped carts, and reconcile the burdens of attempted services, rework and carryover. Verify joins on store, contract, asset, event and period. A service with missing acceptance is unresolved. | `carriage-trade-shopping-cart-service`, `ghg-protocol-product-standard-2011` |
 | `validate_inventory_balance` | resources, disposition and asset linkage | Verify atomic identities and units before linking; confirm native service identity separately. Reconcile parts and transfer fates, net mass, meters and dispatch legs within documented tolerance and no overlap of return travel, parts embedded in assemblies, utilities or treatment. No presumed zero data gap or assumed scrap credit. | `casterhq-onsite-wheel-caster-repair`, `wanzl-retail-service-turnkey`, `ghg-protocol-product-standard-2011` |
+| `validate_dispatch_combustion` | Attributable dispatch combustion and energy boundary | Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. | `epa-mobile-combustion-2023`, `epa-moves6-road`, `epa-road-fuel-sulfur` |
 | `validate_valid_use` | data coverage and claims | Verify assumptions and background compatibility, document allocation, evidence completeness and skipped checks. Review significant unresolved quantities, fates or native identities before relying on the dataset. A check at handoff establishes the recorded service gate. General product safety certification, lifetime extension, avoided new cart manufacture and comparative environmental claims require independent evidence and an appropriate additional study. | `carriage-trade-shopping-cart-service`, `wanzl-retail-service-turnkey`, `ghg-protocol-product-standard-2011` |
 
 ## 10. Published Dataset Profile
@@ -449,3 +521,6 @@ Keep primary ledgers linked by site, work order, asset ID, activity and date. Pr
 | casterhq-onsite-wheel-caster-repair | literature | [CasterHQ, Shopping Cart Wheel & Caster Repair](https://casterhq.com/pages/shopping-cart-wheel-caster-repair) | Direct provider account of separately priced field work on running gear, itemized parts and separation from parts-only sales. Pricing describes scope and is not an output measure. |
 | wanzl-retail-service-turnkey | literature | [Wanzl, Service & Turnkey Solutions, printed pp. 4–5](https://www.wanzl.com/Downloads/Prospekte/Sonstiges/1828_WanzlRetail_Service%26Turnkey_Solutions_US.pdf) | OEM descriptions of inspection, wheel and caster replacement, washing and scrap pickup as distinct operations. These offer no evidence of any particular cart's release. |
 | ghg-protocol-product-standard-2011 | standard | [WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chs. 6–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | General grounding for scope, boundary, collection, data quality and physical allocation choices. Cart-specific eligibility, accounting and measurement rules require site evidence. |
+| epa-mobile-combustion-2023 | method_factor | [US EPA, Direct Emissions from Mobile Combustion Sources, December 2023, §§1–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O. |
+| epa-moves6-road | method_factor | [US EPA, Overview of the Motor Vehicle Emission Simulator (MOVES6), §§1.1 and 3.1–3.4](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear. |
+| epa-road-fuel-sulfur | method_factor | [US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9, continued in MOVES6](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112) | On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources. |
