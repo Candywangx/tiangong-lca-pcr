@@ -143,6 +143,70 @@ Retain measured electricity attributable to the green end, including receiving a
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `corrim-western-plywood-2025`
 
+###### Hydraulic oil for covered green-end equipment (`green_peeling_hydraulic_oil`)
+
+Record actual newly issued oil for an installed hydraulic circuit serving eligible peeling or clipping. Verify the actual fluid formulation and grade, retained charge and net use. Keep other site equipment, such as conditioning, dryers and panel production, out of this exchange.
+
+- Selected flow: Green-end hydraulic oil
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable net mass by positive first-accepted net green veneer volume of the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `record_green_end_maintenance`
+- Sources: `raute-r7-hybrid-veneer-machinery`; `corrim-western-plywood-2025`
+
+###### Replacement rotary peeling knife blade (`replacement_rotary_peeling_knife`)
+
+Use for an identified replaceable knife actually issued and used in the eligible rotary lathe. Verify the blade article, grade, part mass and actual service life. Track a resharpened blade as the same part on return.
+
+- Selected flow: Replacement rotary peeling knife blade
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable net mass by positive first-accepted net green veneer volume of the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `record_green_end_maintenance`
+- Sources: `raute-r7-hybrid-veneer-machinery`
+
+#### Outputs
+
+##### Waste flows
+
+###### Used green-end hydraulic oil sent to treatment (`green_peeling_used_hydraulic_oil`)
+
+Use for drained or demonstrably collected used oil separately dispatched to a documented treatment or recovery receiver. Keep retained and reused charge, unused returns and separately managed mixtures distinct.
+
+- Selected flow: Used green-end hydraulic oil sent for treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable net mass by positive first-accepted net green veneer volume of the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `record_green_end_maintenance`
+- Sources: `raute-r7-hybrid-veneer-machinery`; `epa-used-industrial-hydraulic-oil`
+
+###### Retired rotary peeling knife sent as waste (`discarded_rotary_peeling_knife`)
+
+Use for actual separate terminal waste or recovery dispatch of decommissioned peeling blades. Verify net part mass and receiving route. A sharpening or reusable return has its own non-terminal record.
+
+- Selected flow: Discarded rotary peeling knife blade
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable net mass by positive first-accepted net green veneer volume of the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `record_green_end_maintenance`
+- Sources: `raute-r7-hybrid-veneer-machinery`
+
 ### Process: First green handoff and residual disposition (`green_veneer_release`)
 
 #### Outputs
@@ -269,6 +333,7 @@ Retain these records for the same closed order, traceable sublot or consistently
 | `record_green_end_electricity` | `green_veneer_peeling` | Covered line and support electricity | Interval meters and machine activity | Parent and child IDs, meter multipliers, time and kWh, power state and occupied time by order, supply geography and voltage | Capture synchronized readings and trace the meter tree. Measure equipment power by state to allocate shared load. Record cleaning, standby and rework periods. | kWh, kW, h | Each operating or allocation interval | Same cohort, with cutoffs reconciled to releases | Receiving, line, stacking, handing over and ancillary electric loads | per reference flow | Meter calibration, interval totals, share justification and supplier evidence |
 | `record_green_acceptance` | `green_veneer_release` | Accepted volume, grade, moisture and custody | Inspector record and signed handoff | Order and lot, unique sheet or nonoverlapping stack ID, accepted count, individual or sampled net dimensions and area, grade, defects, moisture basis and readings, mass and tare, timestamp and receiver | Measure net dimensions in the green state with calibrated instruments. Use a documented sampling design for grouped sheets and retain variation. Sample actual moisture and match unique acceptance to the material handoff. | m, m2, m3, kg, dry-basis moisture fraction | Each release and associated sample | First handoffs from the covered cohort | Green inspection and transfer point before dryer | per reference flow | Signed inspection and handoff, gauge and moisture checks, traceability to source lot |
 | `record_rework_wood_fates` | `green_veneer_release` | Wood reconciliation, rework and residuals | Batch traveller, scale ticket, stock record and receiving evidence | Original lot and stage, rework operations and resulting grade, opening and closing work in process, exit type, tared mass, moisture basis, title, destination and treatment responsibility | Match every rework to the original lot and tally stocks at consistent cutoffs. Weigh and sample separated residuals and record actual fate. Tie material held after the period to stock or later transfer. | kg and dry-basis moisture fraction | Each rework or movement and stock cutoff | Same production and release cohort | Green line, residual storage and transfer points | per reference flow | Rework history, scale and moisture evidence, recipient docket and reconciliation |
+| record_green_end_maintenance | green_veneer_peeling | Hydraulic fluid and blade service life and terminal fate | Oil and part specifications, issue and service logs, weighing and receipts | eligible device and circuit, order and service intervals, oil grade and lot, temperature and density, opening and closing stores and charge, additions, drain, reuse, collected loss, blade ID and net mass, installations, sharpening and retirement, documented receiver and fate | Link actual issue, operation, reuse and dispatch to specific equipment and orders. Reconcile oil quantities and blade masses and lifetime. | kg with original fluid volume, temperature and density and blade activity units | Each issue, maintenance, change, transfer and stock cutoff | Matched eligible cohort, tool and oil carryover | Actual green peeling or clipping equipment and waste interface | per reference flow | Oil and equipment data, service-life and charge records, measurements and reception evidence |
 
 ### Calculation Rules
 
@@ -277,6 +342,8 @@ Retain these records for the same closed order, traceable sublot or consistently
 | `normalize_green_release` | Reference denominator and all foreground exchanges | Sum the net green accepted volume V from uniquely accepted handoffs within the declared stratum. Require V greater than zero. Divide the attributable total of each exchange for the matching cohort by V. Include setup, attributable idle, failed work and corrections with cohort stock reconciliation. Keep clipped pieces outside the accepted specification, rejected sheets and pending stacks out of V. | Cohort lot joins, accepted net dimensions or area and thickness, quantity, release, stock, rework and attributed exchange totals | Gate inventory per 1 m3 reference flow | `corrim-western-plywood-2025`; `usda-fpl-plymap-1990` |
 | `close_dry_wood_balance` | Wood intake, outputs and stock | Convert representative tared net wet masses to dry wood mass by moisture stratum. Compare opening wood stock and work in process plus receipts with closing stocks plus accepted material, unused returns, usable transfers, rejects and other actual losses and exits. Carry retained material once. Cancel internal transfers and disclose signed differences, tolerances and uncertainty. | Measured wet mass, paired moisture, opening and closing stocks, disposition and release records | Signed dry wood reconciliation by cohort | `corrim-western-plywood-2025`; `usda-wood-moisture-2021` |
 | `close_line_electricity` | Direct and shared electricity | Sum disjoint attributable branch kWh and the evidenced shares of each residual parent load for the cohort. Reconcile to parent totals including the excluded operations and other orders, then use the same V for the covered service. | Synchronized meters, operating-state power, occupancy, accepted volume | Cohort electricity and kWh per 1 m3 reference flow | `corrim-western-plywood-2025`; `usda-fpl-plymap-1990` |
+| reconcile_green_hydraulic_oil | green_peeling_hydraulic_oil; green_peeling_used_hydraulic_oil | Close fresh stocks and circuit opening and closing charge, actual net additions, drains, reuse, returns and documented loss fates separately. Convert volume using the actual fluid density at the recorded temperature. Use an evidenced physical driver for shared use and carry retained charge and associated burdens across periods. Include used oil as waste only on a separately evidenced actual transfer and track mixed waste on its actual route. Keep unexplained differences distinct from independently verified environmental releases. Normalize through normalize_green_release by positive matched V. | record_green_end_maintenance; record_green_acceptance | Attributable oil supply and verified waste transfer in kg | raute-r7-hybrid-veneer-machinery; epa-used-industrial-hydraulic-oil |
+| attribute_rotary_knife_life | replacement_rotary_peeling_knife; discarded_rotary_peeling_knife | Reconcile actual blades by part ID against inventory, installation, sharpening, reuse and final dispatch. Assign measured part mass to jobs using evidenced actual peeling activity over the blade's observed service life, carrying in-service parts and shares across reporting cutoffs. Sharpening return creates neither a new part nor waste. Record only actual net terminal transfers with verified receiver. Avoid overlap with capital equipment or sharpening services. Normalize through normalize_green_release with positive matched V. | record_green_end_maintenance; record_green_acceptance | Attributable blade supply and actual separate retired mass in kg | raute-r7-hybrid-veneer-machinery; corrim-western-plywood-2025 |
 
 ### Data Quality Requirements
 
@@ -313,6 +380,8 @@ Retain these records for the same closed order, traceable sublot or consistently
 | --- | --- | --- | --- |
 | unsd-cpc3-veneer-services-2025 | official_guidance | [UNSD CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473 and 477](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | Division 88 customer ownership and fee criteria, veneer service subclass and separation from stock manufacturing |
 | unsd-isic4-veneer-panels | official_guidance | [UNSD ISIC Rev. 4, Class 1621](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/1621) | Manufacture of veneer sheets as a distinct activity within veneer and panel manufacturing |
+| raute-r7-hybrid-veneer-machinery | handbook | [Raute, Veneer Peeling Line R7-Hybrid brochure, p. 2](https://www.raute.com/en/lines-and-machines/lines/veneer-peeling/veneer-peeling-line-r7-hybrid/?pdf=brochure#page=2) | Manufacturer documents hydraulic and electrical design and replaceable knives. Verify actual equipment, materials and disposition. |
+| epa-used-industrial-hydraulic-oil | official_guidance | [US EPA, what is used oil, reference table](https://www.epa.gov/hw/reference-table-question-what-used-oil) | Managed used industrial hydraulic fluid example. Actual classification and receiving route require site evidence. |
 | corrim-western-plywood-2025 | literature | [Puettmann, CORRIM, Life Cycle Assessment of Softwood Plywood Production – Western Region, 2025, §§5.4.1–5.4.4 and Tables 9–10](https://corrim.org/wp-content/uploads/2025/05/LCA-Report-Western-Plywood-Report-Final.pdf) | Separation of block conditioning, green peeling and clipping, drying and panel operations, and identification of wood and electricity flows |
 | usda-fpl-plymap-1990 | literature | [Spelter, USDA Forest Products Laboratory, PLYMAP, FPL-GTR-65, Introduction and pp. 9–12](https://research.fs.usda.gov/download/treesearch/9658.pdf) | Green-end process distinction, clipping and stacking records and separation from drying |
 | usda-wood-moisture-2021 | handbook | [Bergman, USDA Forest Products Laboratory, Wood Handbook, FPL-GTR-282, Chapter 13](https://research.fs.usda.gov/treesearch/62261) | Moisture basis, sampling, oven-dry determination and instrument limitations |
