@@ -13,11 +13,49 @@ CPC 3.0 第 62 类共 **214** 个叶级代码，均有唯一 accepted 映射到�
 | PCR 主文件 | 856 | 每份 manifest.yaml、英文、中文、structured.yaml |
 | CPC 62 ADR | 193 | 当前映射引用 162 份，另含历史及后续决定；当前权威以 mapping 的 decision_ref 为准 |
 | 分类与目录依赖 | 12 | CPC 原始及规范化分类、mapping、alias、coverage、catalog、material index |
-| 合计 | 1061 | 不含本目录新增的两份清单 |
+| v14 搜索压缩及测试 | 24 | 原 PR #43 涉及的 19 个文件及 5 个共享编码/运行依赖 |
+| 合计 | 1085 | 不含本目录新增的两份清单 |
 
 共用分类/目录文件包含其他 CPC 条目，保留整份文件，避免破坏全库绑定。构建器、Schema、CLI、网站及其他共用代码沿用基线，不另行复制或改写。本清单不额外收录审核报告、实验日志和生成网站产物；原仓库基线中的文件仍保留。
 
 核对范围：叶级代码完整性、映射唯一性与 accepted 状态、PCR 身份、四文件、占位模块引用已删除及所列文件 SHA-256。214 份修改后的 manifest 均通过 Schema 检查，除删除 modules 外其他字段完全一致；正文和投影哈希未变。已尝试完整 `npm run validate`，在类型检查阶段因新工作区未安装网站 Next 依赖而中止，不能宣称完整验证通过。未重新进行内容审核或网站构建。
+
+## v14 搜索压缩（已随分支继承）
+
+原始来源：[Candy PR #43](https://github.com/Candywangx/tiangong-lca-pcr/pull/43)，提交 `1ada8d0dee7fc0bab37795c01174a3da6301b540`。本分支已经包含该提交的历史及其后续 main 修复，不重复 cherry-pick，也不以旧文件覆盖新版修复。
+
+v14 对每个 logical shard 的 map 外层词条按字典序规范化，使用排序词典前缀编码和单调词编号差分，再以 Brotli 压缩。每个词的分数槽、文档列表及其内部顺序保持，旧插入排列不保留；规范化后逐字节还原与原搜索语义等价须分别核验。v14 保留每语言完整 manifest＋全部包合计 4,000,000 B gzip / 20,000,000 B raw 限制，以及其单包展开限制。
+
+**当前生产生成器沿用 Candy main 的 v15 按需搜索；本次登记 v14 文件不切换默认架构。**这些是当前受维护的共享文件，其中部分也承载 v15/v16 及其他版本的兼容逻辑；此表不是能独立移植的闭包，也不表示将 v15 一并作为 v14 的技术要求。若向尚未采用 v15 的上游移植，应基于其源版本提取 v14 改动并重新验证，不能整份覆盖这些共享文件。
+
+本轮仅补充文件清单和哈希，没有重新运行压缩、测试或网站构建。旧的 #43 或 #222 数值不作为当前 214 份合并语料的新测量。
+
+| 文件 | 角色 |
+| --- | --- |
+| [docs/pcr-documentation-site-contract.md](../../../docs/pcr-documentation-site-contract.md) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/lib/search-arithmetic.ts](../../../packages/pcr-docs/lib/search-arithmetic.ts) | 共享编码/运行依赖 |
+| [packages/pcr-docs/lib/search-brotli.ts](../../../packages/pcr-docs/lib/search-brotli.ts) | 共享编码/运行依赖 |
+| [packages/pcr-docs/lib/search-pack.ts](../../../packages/pcr-docs/lib/search-pack.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/lib/search-sorted.ts](../../../packages/pcr-docs/lib/search-sorted.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/lib/search-terms.ts](../../../packages/pcr-docs/lib/search-terms.ts) | 共享编码/运行依赖 |
+| [packages/pcr-docs/lib/search-wire.ts](../../../packages/pcr-docs/lib/search-wire.ts) | 共享编码/运行依赖 |
+| [packages/pcr-docs/lib/search-worker.ts](../../../packages/pcr-docs/lib/search-worker.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/lib/types.ts](../../../packages/pcr-docs/lib/types.ts) | 共享编码/运行依赖 |
+| [packages/pcr-docs/scripts/browser-assets.ts](../../../packages/pcr-docs/scripts/browser-assets.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/fixtures/search-pack-worker.ts](../../../packages/pcr-docs/scripts/fixtures/search-pack-worker.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/generate.test.ts](../../../packages/pcr-docs/scripts/generate.test.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/generate.ts](../../../packages/pcr-docs/scripts/generate.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/hosting-contract.ts](../../../packages/pcr-docs/scripts/hosting-contract.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/search-assets.test.ts](../../../packages/pcr-docs/scripts/search-assets.test.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/search-brotli.ts](../../../packages/pcr-docs/scripts/search-brotli.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/search-capacity-audit.ts](../../../packages/pcr-docs/scripts/search-capacity-audit.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/search-layout-pool.ts](../../../packages/pcr-docs/scripts/search-layout-pool.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/search-layout-worker.ts](../../../packages/pcr-docs/scripts/search-layout-worker.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/search-layout.test.ts](../../../packages/pcr-docs/scripts/search-layout.test.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/search-layout.ts](../../../packages/pcr-docs/scripts/search-layout.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/search-pack-v14.test.ts](../../../packages/pcr-docs/scripts/search-pack-v14.test.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/search-pack-worker.test.ts](../../../packages/pcr-docs/scripts/search-pack-worker.test.ts) | 原 #43 修改文件（当前版本） |
+| [packages/pcr-docs/scripts/search-v5-corpus-audit.ts](../../../packages/pcr-docs/scripts/search-v5-corpus-audit.ts) | 原 #43 修改文件（当前版本） |
 
 ## 逐份 PCR
 
