@@ -484,6 +484,24 @@ process_inventory:
               source_ids:
                 - jrc-fdm-bref-2019
             ranges: []
+        - row_id: sanitation_sodium_hydroxide_solution
+          role: "Aqueous sodium hydroxide cleaning solution"
+          name: "Aqueous sodium hydroxide cleaning solution"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this input when purchase and issue records identify aqueous sodium hydroxide cleaning solution supplied for in-scope line or reusable-container sanitation. Verify the actual product, lot and strength using supplier documentation. Record the net as-supplied solution mass. Keep its carrier water within the supplied product and count added site water separately in the applicable water ledger. Classify any other separately issued cleaner by its documented formulation."
+          amount:
+            expression: "Attributable net as-supplied cleaning solution mass (kg) divided by the matched first accepted net frozen diced carrot mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
       waste:
         []
       elementary:
@@ -581,6 +599,18 @@ dataset_production:
       site_scope: "Wash, peel, blanch, cooling, freezing, sanitation and treatment interfaces"
       aggregation_rule: "Sum external inputs and output destinations separately. Cancel recirculation and avoid counting combined drains and their feeds twice."
       quality_evidence: "Meter bounds, water balance, sampling method and discharge records"
+    - protocol_id: cp_sanitation_chemicals
+      process_id: "factory_support"
+      flow_role: "Sanitation chemical supply, reuse and fate"
+      record_type: "Issue, stock and cleaning ledger"
+      raw_fields: "Cleaned line or container ID, beneficiary lots, dates, product ID and lot, as-supplied quantity and documented strength basis, opening/closing stock, returns, reused solution, receiving drain, recovered or separately transferred quantity and destination"
+      collection_method: "Join supplier evidence and actual issue/return or inventory records to completed cleaning and affected lots. Trace reuse and destination by cleaning event and verify conversion data if purchase and issue units differ."
+      unit: "kg as supplied, with original measurement unit retained"
+      frequency: "Per cleaning issue, reuse or transfer and matched stock closure"
+      temporal_coverage: "Same sanitation and shared-load interval assigned to accepted cohorts"
+      site_scope: "Declared production line and reusable containers through actual drain or waste handover"
+      aggregation_rule: "Track each separately supplied formulation and destination. Allocate shared cleaning over the actual benefited loads on a documented physical basis."
+      quality_evidence: "Supplier specification or safety data sheet, weighed issues or verified density, stock and drainage/transfer evidence"
     - protocol_id: cp_plant_energy
       process_id: "factory_support"
       flow_role: "Electricity, purchased steam heat and shared duty"
@@ -639,6 +669,19 @@ dataset_production:
       output: "Attributable external water, routed wastewater and supported constituent loads"
       source_ids:
         - jrc-fdm-bref-2019
+    - id: reconcile_sanitation_supply
+      applies_to: "Externally supplied cleaning product and spent solution"
+      rule: "Use reconciled actual issue less unused returns and unconsumed carryover, or use opening stock plus receipts less unused returns to supplier and closing stock. Separate non-cohort use and identify documented losses. Count the cohort-attributable supply loss once with its documented fate, and assign shared use over the actual benefited loads. Count internal recirculation or reuse once at the external supply interface. Convert volume to mass with verified density for the supplied product at the documented conditions when needed. Trace recovery, separate transfer and drain discharge as distinct actual destinations. Use matched outlet measurement for any discharge load under the water-ledger rule."
+      inputs:
+        - "Product identity"
+        - "actual issues or receipts"
+        - returns
+        - "stock and carryover"
+        - "verified density if needed"
+        - "cleaning/use records and destination evidence"
+      output: "Attributable net kg of supplied product for first-release normalization, with disposition recorded separately"
+      source_ids:
+        - jrc-fdm-bref-2019
     - id: calc_shared_load
       applies_to: "Unsubmetered portion of an attributable utility or release"
       rule: "After subtracting directly measured assignments, multiply the shared residual by the cohort's documented driver divided by the driver total across all loads in the same meter window. Preserve idle load and noncovered process shares."
@@ -683,6 +726,11 @@ validation_rules:
     source_ids:
       - codex-quick-frozen-vegetables-2022
       - eu-pef-method-2021
+  - rule_id: validate_sanitation_source
+    applies_to: "Sanitation chemicals and spent solution"
+    rule: "Verify the actual formulation, measured basis and beneficiary interval of every counted supply. Reconcile issue, stock, unused return, reuse, documented loss and destination. Record unresolved differences and missing outlet evidence explicitly. Establish chemical identity and quantity at the measured outlet before recording the corresponding direct release. Use one treatment or discharge path for each spent quantity."
+    source_ids:
+      - jrc-fdm-bref-2019
   - rule_id: validate_balances_and_fates
     applies_to: "Material, water, energy, refrigerant and rejects"
     rule: "Reconcile stocks, measured state, retained moisture, reject/rework history, each residual destination, water routing and utility/charge balance. Investigate unexplained differences against site measurement uncertainty. Require evidence for any transition from waste to useful material or from charge loss to elementary release."
@@ -710,8 +758,8 @@ data_sources:
     used_for: "Division 88 fee and title criteria, subclass 88130 and separation from primary-market preparation and packing-only services"
   - id: "jrc-fdm-bref-2019"
     type: "official_guidance"
-    reference: "[European Commission JRC, Food, Drink and Milk Industries BREF, JRC118627, §§8.2.1–8.2.2, 8.2.12, 8.3.5.3 and 19.2.6.1](https://publications.jrc.ec.europa.eu/repository/handle/JRC118627)"
-    used_for: "Carrot preparation, frozen vegetable route, stage energy, water and peeling residuals, and mechanical blast freezing. Published figures describe different equipment and boundaries and supply no service intensity."
+    reference: "[European Commission JRC, Food, Drink and Milk Industries BREF, JRC118627, §2.3.3.2.4 (printed p. 23), §§8.2.1–8.2.2, 8.2.12, 8.3.5.3 and 19.2.6.1](https://publications.jrc.ec.europa.eu/repository/handle/JRC118627)"
+    used_for: "Carrot preparation, frozen vegetable route, stage energy, water and peeling residuals, and mechanical blast freezing. Published figures describe different equipment and boundaries and supply no service intensity. Section 2.3.3.2.4 identifies sodium hydroxide as a possible cleaning chemical for food processing equipment."
   - id: "codex-quick-frozen-vegetables-2022"
     type: "standard"
     reference: "[Codex Alimentarius CXS 320-2015, amended 2022, Annex on Carrots §§1.1 and 1.2.2(i)](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B320-2015%252FCXS_320e.pdf)"
@@ -722,7 +770,7 @@ data_sources:
     used_for: "Functional unit and reference flow, subdivision and physical allocation, and primary site evidence principles"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:52bdb75287afbfb69134ef1e217703e42aa5b4a38b14670b67ecbab89d72b808"
+  source_sha256: "sha256:dca809b0ad3e237c94c35f1830eb059cce74cbf3f9b1ad084939d276da1d1457"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6258"
@@ -773,16 +821,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23312"
+    - unit_id: "normative_24389"
       family: "allocation"
       span:
         start:
-          offset: 23312
-          line: 397
+          offset: 24389
+          line: 411
           column: 1
         end:
-          offset: 24986
-          line: 405
+          offset: 26063
+          line: 419
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_shared_utilities` | Shared steam, electricity, water and treatment | Use direct submetering and subdivision first. Allocate the remaining shared quantity using a documented physical driver over all loads in the same interval. Use measured thermal duty for shared refrigeration where available. A time-based proxy requires comparable load modes and documented standby and defrost attribution. Reconcile all shares to the supplier meter and report unallocated quantities and uncertainty. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n| `allocation_rework_and_waste` | Service, physical handover and process losses | Use one paid service reference. The customer handover supplies a material balance, so it receives no second share of service resources. Keep all attributable rejected production, repeat processing and treatment in the cohort burden. Count successful internal rework once at first acceptance and cancel its internal transfers on consolidation. | `unsd-cpc3-fruit-vegetable-services-2025`; `eu-pef-method-2021` |\n| `allocation_peel_disposition` | Carrot peel and raw trim | Distinguish treatment-bound waste from material with verified separate useful function, acceptance and destination. If there is a co-function, subdivide recovery operations first. Justify any shared allocation with the study's method, a relevant physical relationship and a sensitivity check. A waste transfer or possible use alone establishes no co-function or credit. No default share or avoided burden applies. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -801,12 +849,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23312
-              line: 397
+              offset: 24389
+              line: 411
               column: 1
             end:
-              offset: 23352
-              line: 397
+              offset: 24429
+              line: 411
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -821,18 +869,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33947"
+    - unit_id: "normative_37269"
       family: "validation"
       span:
         start:
-          offset: 33947
-          line: 436
+          offset: 37269
+          line: 452
           column: 1
         end:
-          offset: 35729
-          line: 445
+          offset: 39571
+          line: 462
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_fee_title_route` | Applicability, title, line and endpoints | Require documented service fee and customer ownership of raw and processed carrots, accepted factory intake, and evidence of the stated site route and release. Exclude jobs whose route, title or gate differs from scope. | `unsd-cpc3-fruit-vegetable-services-2025`; `jrc-fdm-bref-2019` |\n| `validate_unique_denominator` | Reference flow, first release and matched calculation | Check a single reference link and positive measured net accepted kg for the same identified lots used for the attributed numerators. Require tare, contracted dice grade and measured release temperature/state with signed acceptance. Challenge replayed, held, rejected and unresolved lots. | `codex-quick-frozen-vegetables-2022`; `eu-pef-method-2021` |\n| `validate_balances_and_fates` | Material, water, energy, refrigerant and rejects | Reconcile stocks, measured state, retained moisture, reject/rework history, each residual destination, water routing and utility/charge balance. Investigate unexplained differences against site measurement uncertainty. Require evidence for any transition from waste to useful material or from charge loss to elementary release. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n| `validate_linkage_and_completeness` | Downstream assembly and open evidence items | Check single service linkage and one count of material supply and treatment. Require native identity compatibility and compatible site records before claiming a complete dataset. Document each unresolved flow, missing quantity, omission or proxy and its coverage effect. | `unsd-cpc3-fruit-vegetable-services-2025`; `eu-pef-method-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_fee_title_route` | Applicability, title, line and endpoints | Require documented service fee and customer ownership of raw and processed carrots, accepted factory intake, and evidence of the stated site route and release. Exclude jobs whose route, title or gate differs from scope. | `unsd-cpc3-fruit-vegetable-services-2025`; `jrc-fdm-bref-2019` |\n| `validate_unique_denominator` | Reference flow, first release and matched calculation | Check a single reference link and positive measured net accepted kg for the same identified lots used for the attributed numerators. Require tare, contracted dice grade and measured release temperature/state with signed acceptance. Challenge replayed, held, rejected and unresolved lots. | `codex-quick-frozen-vegetables-2022`; `eu-pef-method-2021` |\n| `validate_sanitation_source` | Sanitation chemicals and spent solution | Verify the actual formulation, measured basis and beneficiary interval of every counted supply. Reconcile issue, stock, unused return, reuse, documented loss and destination. Record unresolved differences and missing outlet evidence explicitly. Establish chemical identity and quantity at the measured outlet before recording the corresponding direct release. Use one treatment or discharge path for each spent quantity. | `jrc-fdm-bref-2019` |\n| `validate_balances_and_fates` | Material, water, energy, refrigerant and rejects | Reconcile stocks, measured state, retained moisture, reject/rework history, each residual destination, water routing and utility/charge balance. Investigate unexplained differences against site measurement uncertainty. Require evidence for any transition from waste to useful material or from charge loss to elementary release. | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |\n| `validate_linkage_and_completeness` | Downstream assembly and open evidence items | Check single service linkage and one count of material supply and treatment. Require native identity compatibility and compatible site records before claiming a complete dataset. Document each unresolved flow, missing quantity, omission or proxy and its coverage effect. | `unsd-cpc3-fruit-vegetable-services-2025`; `eu-pef-method-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -849,12 +897,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33947
-              line: 436
+              offset: 37269
+              line: 452
               column: 1
             end:
-              offset: 33969
-              line: 436
+              offset: 37291
+              line: 452
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -912,93 +960,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_23312"
+      unit_id: "normative_24389"
       source_span:
         start:
-          offset: 23425
-          line: 401
+          offset: 24502
+          line: 415
           column: 1
         end:
-          offset: 23970
-          line: 401
+          offset: 25047
+          line: 415
           column: 546
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rework_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_23312"
+      unit_id: "normative_24389"
       source_span:
         start:
-          offset: 23971
-          line: 402
+          offset: 25048
+          line: 416
           column: 1
         end:
-          offset: 24463
-          line: 402
+          offset: 25540
+          line: 416
           column: 493
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_peel_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_23312"
+      unit_id: "normative_24389"
       source_span:
         start:
-          offset: 24464
-          line: 403
+          offset: 25541
+          line: 417
           column: 1
         end:
-          offset: 24984
-          line: 403
+          offset: 26061
+          line: 417
           column: 521
     - pointer: "/validation_rules/0"
       rule_id: "validate_fee_title_route"
       identity_kind: "explicit"
-      unit_id: "normative_33947"
+      unit_id: "normative_37269"
       source_span:
         start:
-          offset: 34042
-          line: 440
+          offset: 37364
+          line: 456
           column: 1
         end:
-          offset: 34402
-          line: 440
+          offset: 37724
+          line: 456
           column: 361
     - pointer: "/validation_rules/1"
       rule_id: "validate_unique_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_33947"
+      unit_id: "normative_37269"
       source_span:
         start:
-          offset: 34403
-          line: 441
+          offset: 37725
+          line: 457
           column: 1
         end:
-          offset: 34843
-          line: 441
+          offset: 38165
+          line: 457
           column: 441
     - pointer: "/validation_rules/2"
+      rule_id: "validate_sanitation_source"
+      identity_kind: "explicit"
+      unit_id: "normative_37269"
+      source_span:
+        start:
+          offset: 38166
+          line: 458
+          column: 1
+        end:
+          offset: 38685
+          line: 458
+          column: 520
+    - pointer: "/validation_rules/3"
       rule_id: "validate_balances_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_33947"
+      unit_id: "normative_37269"
       source_span:
         start:
-          offset: 34844
-          line: 442
+          offset: 38686
+          line: 459
           column: 1
         end:
-          offset: 35302
-          line: 442
+          offset: 39144
+          line: 459
           column: 459
-    - pointer: "/validation_rules/3"
+    - pointer: "/validation_rules/4"
       rule_id: "validate_linkage_and_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_33947"
+      unit_id: "normative_37269"
       source_span:
         start:
-          offset: 35303
-          line: 443
+          offset: 39145
+          line: 460
           column: 1
         end:
-          offset: 35727
-          line: 443
+          offset: 39569
+          line: 460
           column: 425
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1027,27 +1088,27 @@ normative_context:
           column: 212
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23312"
+      unit_id: "normative_24389"
       source_span:
         start:
-          offset: 23312
-          line: 397
+          offset: 24389
+          line: 411
           column: 1
         end:
-          offset: 23352
-          line: 397
+          offset: 24429
+          line: 411
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33947"
+      unit_id: "normative_37269"
       source_span:
         start:
-          offset: 33947
-          line: 436
+          offset: 37269
+          line: 452
           column: 1
         end:
-          offset: 33969
-          line: 436
+          offset: 37291
+          line: 452
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1056,5 +1117,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:52bdb75287afbfb69134ef1e217703e42aa5b4a38b14670b67ecbab89d72b808"
-  generated_content_sha256: "sha256:39dfa5fc93d7175c9d9eca661eada8bd5ae6b5a7c7dab71bb524f411493dd1a1"
+    sha256: "sha256:dca809b0ad3e237c94c35f1830eb059cce74cbf3f9b1ad084939d276da1d1457"
+  generated_content_sha256: "sha256:d0f192d83ccd8044d0ae77ff38ff05ea8e6862ab1a28a670800a0958ca3d59c4"
