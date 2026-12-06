@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Index} from 'flexsearch';
+import {randomBytes} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
-import {planDemandSearch} from './search-demand-build.ts';
+import {evaluateDemandSearchWarnings, planDemandSearch} from './search-demand-build.ts';
 import {DemandSearchSession, rankSearchResults} from '../lib/search-demand-client.ts';
 import {DemandBudget, SEARCH_DEMAND_LIMITS, boundedSearchBytes, decodeDemandFile, readDemandManifest, demandQueryTerms} from '../lib/search-demand.ts';
 import {encodeSearchEntries, SEARCH_SCORE_SLOTS} from '../lib/search-wire.ts';
@@ -164,4 +165,35 @@ test('final assets must equal all original terms, posting ID order and full reco
   fs.unlinkSync(path.join(root,'en-US.json.gz'));
   await assert.rejects(verify(wires),/ENOENT/,'Reference absence must fail the production verification gate');
  }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test('evaluateDemandSearchWarnings reports metrics reaching 90% of SEARCH_DEMAND_LIMITS and stays silent below threshold', async () => {
+  const {layout} = await fixture('en-US');
+  assert.deepEqual(evaluateDemandSearchWarnings(layout), []);
+  const nearManifest = 'x'.repeat(Math.ceil(SEARCH_DEMAND_LIMITS.manifestBytes * 0.91));
+  const synthetic = {
+    ...layout,
+    manifestText: nearManifest,
+    files: [
+      {
+        payload: layout.files[0]!.payload,
+        descriptor: {
+          ...layout.files[0]!.descriptor,
+          bytes: Math.ceil(SEARCH_DEMAND_LIMITS.fileBytes * 0.92),
+          expandedBytes: Math.ceil(SEARCH_DEMAND_LIMITS.expandedBytes * 0.95),
+        },
+      },
+    ],
+  };
+  const warnings = evaluateDemandSearchWarnings(synthetic);
+  const metrics = warnings.map(w => w.metric).sort();
+  assert.ok(metrics.includes('manifestBytes'));
+  assert.ok(metrics.includes('fileBytes'));
+  assert.ok(metrics.includes('expandedBytes'));
+  assert.ok(warnings.every(w => w.language === 'en-US' && w.ratio >= 0.9));
+  const gzipWarnings = evaluateDemandSearchWarnings(
+    {...layout, manifestText: randomBytes(90_000).toString('base64')},
+    0.9,
+  );
+  assert.ok(gzipWarnings.some(w => w.metric === 'manifestGzipBytes'));
 });

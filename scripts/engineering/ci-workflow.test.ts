@@ -78,6 +78,9 @@ test('data path retains global checks, exact generated content and sealed cross-
  for(const required of ['ci-plan.ts verify','npm run typecheck:all'])assert.ok(commands.includes(required));
  assert.match(text(step('contracts','Validate complete library contracts').run),/npm run lint/u);
  assert.match(text(step('contracts','Verify changed canonical records').run),/ci-content.ts/u);
+ const incWeb=step('contracts','Incrementally generate and verify changed PCR web content');
+ assert.equal(incWeb.if,"needs.plan.outputs.mode == 'pr-data'");
+ assert.match(text(incWeb.run),/verify-changed-pcrs\.ts/u);
  assert.equal(object(step('contracts','Preserve content qualification evidence').with).path,'${{ runner.temp }}/pcr-content-contracts/');
  assert.match(text(step('test-shards','Bind the actual pinned npm entry for direct shard children').run),/npm_execpath=/u);
  for(const name of ['sealed-distribution','sealed-web']){assert.equal(job(name).needs,'documentation');assert.equal(job(name).if,undefined);}

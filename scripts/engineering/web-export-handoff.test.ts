@@ -35,7 +35,7 @@ function fixture(t: test.TestContext, mode: 'full' | 'data' = 'full') {
   put(mode === 'data' ? canonical : path.join(root, 'packages/runtime.ts'), mode === 'data' ? 'id: changed\n' : 'export const value = 2;\n');
   git('add', '.'); git('-c', 'user.name=Handoff Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'source');
   const head = git('rev-parse', 'HEAD'), plans = path.join(base, 'plans'); mkdirSync(plans);
-  const env = { CI_EVENT_NAME: 'pull_request', CI_WORKFLOW_INPUTS: '{}', CI_BASE_SHA: prior, CI_HEAD_SHA: head, GITHUB_RUN_ID: '12345', GITHUB_RUN_ATTEMPT: '2' };
+  const env = { CI_EVENT_NAME: mode === 'data' ? 'push' : 'pull_request', CI_WORKFLOW_INPUTS: '{}', CI_BASE_SHA: prior, CI_HEAD_SHA: head, GITHUB_RUN_ID: '12345', GITHUB_RUN_ATTEMPT: '2' };
   const plan = createCiPlan(root, { event: env.CI_EVENT_NAME, reusable: false, base: prior, head }); assert.equal(plan.mode, mode);
   putJson(path.join(plans, 'ci.json'), plan);
   const qualification = mode === 'full' ? writeQualificationPlan(root, path.join(plans, 'qualification.json')) : null;
