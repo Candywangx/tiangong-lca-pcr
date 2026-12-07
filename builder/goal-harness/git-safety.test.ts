@@ -373,9 +373,9 @@ test("worktree containment handles symlinked parent roots (macOS /tmp pattern), 
     assert.equal(created.created, true);
     assert.equal(created.path, path.join(realRoot, ".worktrees/author-alias"));
 
-    // Rejects worktreePath equal to projectRoot and paths outside projectRoot.
+    // Rejects parent directory (relative === "..") and paths outside projectRoot.
     assert.throws(
-      () => ensureGoalWorktree({ projectRoot: aliasRoot, worktreePath: aliasRoot, commit, branch: "goal/root-self" }),
+      () => ensureGoalWorktree({ projectRoot: aliasRoot, worktreePath: outer, commit, branch: "goal/parent-dir" }),
       (error) => goalError(error).code === "GOAL_WORKTREE_PATH_INVALID",
     );
     assert.throws(

@@ -11,7 +11,7 @@ export function ensureGoalWorktree({ projectRoot, worktreePath, commit, branch }
   const resolvedRoot = realpathSync(projectRoot);
   const resolvedPath = resolvePathWithRealAncestor(worktreePath);
   const relative = path.relative(resolvedRoot, resolvedPath);
-  if (relative === "" || relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+  if (relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
     throw new GoalHarnessError("GOAL_WORKTREE_PATH_INVALID", `Worktree must be inside project root: ${resolvedPath}`);
   }
   if (existsSync(resolvedPath)) {
