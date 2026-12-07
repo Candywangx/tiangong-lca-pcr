@@ -1,7 +1,4 @@
-import {tryBuildBinarySearch} from './search-binary-build.ts';
-import {readBinaryManifest,readBinaryDependencies,unpackBinaryFile} from '../lib/search-binary.ts';
-import {normalizeSearchWire} from "../lib/search-sorted.ts";
-import {decodeBrotliSearchPack} from "./search-brotli.ts";
+import {planDemandSearch, evaluateDemandSearchWarnings, type DemandLayout} from "./search-demand-build.ts";
 import {requiresRawManifest,rawManifestBytes}from'../lib/raw-manifest.ts';
 import {createRawManifest,createRawBinding}from'./raw-manifest-export.ts';
 import {writeRawHttpIndex}from'./raw-http-export.ts';
@@ -43,8 +40,6 @@ import {
   sha256,
 } from "./markdown.ts";
 import { SUMMARY_LIMIT, catalogSummary, documentSummary } from "./summaries.ts";
-import { unpackSearchFile, readSearchManifest } from "../lib/search-pack.ts";
-import { planSearchPacks, planSearchPacksAsync, type SearchLayout } from "./search-layout.ts";
 import { SearchLayoutPool } from "./search-layout-pool.ts";
 import { buildSearchLogicalWires } from "./search-layout-worker.ts";
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -884,7 +879,7 @@ async function generate() {
   sourceAnchors.clear();
   sourceRoutes.clear();
   modified.clear();
-  const searchBudgetFailures: string[] = [];
+  const searchRoots: Record<string, {sourceCommit:string;sha256:string;bytes:number}> = {};
   const languageEntries = [...searches.entries()].map(([language, docs]) => {
     docs.forEach((doc, i) => {
       doc.record.id = String(i);
@@ -892,7 +887,7 @@ async function generate() {
     return { language, docs, recordCount: docs.length };
   });
   searches.clear();
-  let plannedSearches: Array<{ language: string; recordCount: number; logicalWires: string[]; layout: SearchLayout }>;
+  let plannedSearches: Array<{ language: string; recordCount: number; logicalWires: string[]; layout: DemandLayout }>;
   if (generateWorkers > 1 && languageEntries.length > 0) {
     const searchPool = new SearchLayoutPool(2);
     try {
@@ -900,7 +895,7 @@ async function generate() {
         languageEntries.map(async (entry) => {
           const logicalWires = await searchPool.buildWires(entry.docs, entry.language);
           entry.docs.length = 0;
-          const layout = await planSearchPacksAsync(logicalWires, commit, entry.language, searchPool);
+          const layout = planDemandSearch(logicalWires, commit, entry.language);
           return { language: entry.language, recordCount: entry.recordCount, logicalWires, layout };
         }),
       );
@@ -912,34 +907,14 @@ async function generate() {
     for (const entry of languageEntries) {
       const logicalWires = await buildSearchLogicalWires(entry.docs, entry.language);
       entry.docs.length = 0;
-      const layout = planSearchPacks(logicalWires, commit, entry.language);
+      const layout = planDemandSearch(logicalWires, commit, entry.language);
       plannedSearches.push({ language: entry.language, recordCount: entry.recordCount, logicalWires, layout });
     }
   }
   for (const { language, recordCount, logicalWires, layout } of plannedSearches) {
-    if(layout.gzipBytes>4_000_000||layout.manifest.schemaVersion===14){
-      const binary=tryBuildBinarySearch(logicalWires,commit,language);
-      if(binary&&binary.gzipBytes<layout.gzipBytes){
-        const fetchAsset=async(asset:{url:string})=>{const file=binary.files.find(f=>f.descriptor.url===asset.url);if(!file)throw Error('Missing binary search artifact.');return file.payload;};
-        const dependencies=await readBinaryDependencies(binary.manifest,fetchAsset,sha256,decodeBrotliSearchPack);
-        for(const file of binary.manifest.files){const restored=await unpackBinaryFile(binary.manifest,file,await fetchAsset(file),dependencies,sha256,decodeBrotliSearchPack);const expected=logicalWires.slice(file.firstLogicalShard,file.firstLogicalShard+file.logicalShardCount).map(normalizeSearchWire);if(JSON.stringify(restored.map(v=>JSON.stringify(v)))!==JSON.stringify(expected))throw Error('Binary search source equivalence failed.');}
-        for(const f of binary.files)write('public'+f.descriptor.url.slice('/generated'.length),Buffer.from(f.payload));
-        write('public/search/'+language+'/manifest.json',binary.manifestText);
-        const asset={url:`/generated/search/${language}/manifest.json`,bytes:Buffer.byteLength(binary.manifestText),gzipBytes:gzipSync(binary.manifestText,{level:9}).length,records:0,sha256:sha256(binary.manifestText)};
-        readBinaryManifest(binary.manifest,language);
-        const shards=binary.files.map(f=>({...f.descriptor,records:binary.manifest.files.find(p=>p.url===f.descriptor.url)?.records??0}));
-        report.search.push({language,records:recordCount,rawBytes:binary.rawBytes,gzipBytes:binary.gzipBytes,shards,manifest:asset,logicalShardCount:logicalWires.length});
-        console.log(JSON.stringify({event:'search-index-size',language,rawBytes:binary.rawBytes,gzipBytes:binary.gzipBytes,shards:logicalWires.length,physicalFiles:shards.length,records:recordCount,schemaVersion:16}));
-        continue;
-      }
-    }
     const shards = layout.manifest.files, logicalShardCount = logicalWires.length;
+    write("search-reference/" + language + ".json.gz", gzipSync(JSON.stringify({sourceCommit:commit,language,wires:logicalWires}),{level:9}));
     for (const {descriptor, payload} of layout.files) {
-      const sourceWires = logicalWires.slice(descriptor.firstLogicalShard, descriptor.firstLogicalShard + descriptor.logicalShardCount);
-      const expected = layout.manifest.schemaVersion === 14 ? sourceWires.map(normalizeSearchWire) : sourceWires;
-      const restored = await unpackSearchFile(layout.manifest, descriptor, Buffer.from(payload), sha256, decodeBrotliSearchPack);
-      if (restored.length !== expected.length || restored.some((data, index) => JSON.stringify(data) !== expected[index]))
-        throw new Error("Search transport does not restore exact logical bytes");
       write("public" + descriptor.url.slice("/generated".length), payload);
     }
     const searchManifest = layout.manifestText;
@@ -948,10 +923,12 @@ async function generate() {
     const rawBytes = shards.reduce((sum, shard) => sum + shard.bytes, manifestAsset.bytes);
     const gzipBytes = shards.reduce((sum, shard) => sum + shard.gzipBytes, manifestAsset.gzipBytes);
     if (rawBytes !== layout.rawBytes || gzipBytes !== layout.gzipBytes) throw new Error("Search layout accounting mismatch");
-    console.log(JSON.stringify({event: "search-index-size", language, rawBytes, gzipBytes, shards: logicalShardCount, physicalFiles: shards.length, records: recordCount}));
-    if (rawBytes > 20_000_000 || gzipBytes > 4_000_000)
-      searchBudgetFailures.push("Search exceeds the per-language browser budget: " + language + " (raw " + rawBytes + "/20000000; gzip " + gzipBytes + "/4000000)");
-    else readSearchManifest(JSON.parse(searchManifest), language);
+    const searchWarnings = evaluateDemandSearchWarnings(layout);
+    for (const warning of searchWarnings) {
+      console.log(JSON.stringify({event: "search-budget-warning", ...warning}));
+    }
+    console.log(JSON.stringify({event: "search-index-size", language, rawBytes, gzipBytes, shards: logicalShardCount, physicalFiles: shards.length, records: recordCount, warningCount: searchWarnings.length}));
+    searchRoots[language] = {sourceCommit: commit, sha256: manifestAsset.sha256, bytes: manifestAsset.bytes};
     report.search.push({
       language,
       records: recordCount,
@@ -962,10 +939,7 @@ async function generate() {
       logicalShardCount,
     });
   }
-  if (searchBudgetFailures.length) {
-    json("search-budget-diagnostics.json", {sourceCommit: commit, search: report.search});
-    throw new Error(searchBudgetFailures.join("; "));
-  }
+  write("public/search-roots.mjs", "export default " + JSON.stringify(searchRoots) + ";\n");
   const indexableByKindSlug = new Map<string, DocPage[]>();
   for (const page of manifest.pages) {
     if (!page.indexable) continue;
