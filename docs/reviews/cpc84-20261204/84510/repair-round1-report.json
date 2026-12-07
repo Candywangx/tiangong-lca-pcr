@@ -1,0 +1,166 @@
+{
+  "at": "2026-12-07T04:52:00.700315+00:00",
+  "status": "frozen_for_primary_repair_acceptance",
+  "scope": "Only R1–R3 and necessary bilingual/projection synchronization; original author-report.json and primary evidence untouched",
+  "before": {
+    "four_files": ".reports/cpc84-20261204/84510/repair-round1-before",
+    "hashes": ".reports/cpc84-20261204/84510/repair-round1-before/hashes.json"
+  },
+  "after_sha256": {
+    "manifest.yaml": "779a3d973eaa195920fd8e378d7ac084cc2bfa106e3f39b8cc59c69d84076e6e",
+    "pcr.en-US.md": "59a81af946428428d1e5bbf21c443cd33abe30afcaf8a305b354a4eed0858f61",
+    "pcr.zh-CN.md": "034dcbeb69816623347b579a520da57a206d2cfc97f5cf5afdb140f27a1dcdc2",
+    "structured.yaml": "71a8901bbb3f04395459c7d685ea2c4be443dc8befb6dd5c0d28c3bf5eb4aeb8"
+  },
+  "response": {
+    "R1": "cp_water collection method now calls full sanitary wastewater solution kg a waste output/transfer to external treatment; existing outputs.waste card and direction preserved.",
+    "R2": "cooling_water EN/ZH title and selected flow renamed Tap water for library cooling / 图书馆冷却自来水; row ID and unverified blank identity preserved.",
+    "R3": "noncooling_vapour limited to evidenced actual evaporation to air. Material-contained/transferred water separated as stock/transfer in cp_water/calc_water, only actual evaporation contributes to vapour."
+  },
+  "locations": {
+    "en-US": {
+      "R1_cp_water": [
+        1733
+      ],
+      "R2_cooling_water": [
+        1109
+      ],
+      "R3_vapour": [
+        1226
+      ],
+      "R3_calc_water": [
+        1749
+      ]
+    },
+    "zh-CN": {
+      "R1_cp_water": [
+        1733
+      ],
+      "R2_cooling_water": [
+        1109
+      ],
+      "R3_vapour": [
+        1226
+      ],
+      "R3_calc_water": [
+        1749
+      ]
+    }
+  },
+  "actual_projection": {
+    "cp_water": {
+      "protocol_id": "cp_water",
+      "process_id": "facilities",
+      "flow_role": "non-cooling water, wastewater and evaporation",
+      "record_type": "whole/submeters, solution/composition and treatment/stock records",
+      "raw_fields": "disjoint non-cooling subsystem inlets/outlets/stocks; original m3/kg solution, temperature/composition/density and water fraction; mains versus material-bound/reused inputs, cooling and supplier coverage; sanitary external-treatment kg, vapour, contained/retained/transferred water, actual direct release/pollutants/medium, unknown gaps; share",
+      "collection_method": "Define non-overlapping whole/subsystem boundary. Convert m3 to solution kg once with actual finite positive density then water-component kg by evidenced fraction[0,1]; retain whole wastewater solution kg as a waste output/transfer to external treatment. Keep material-contained water as separate stock/transfer, not vapour unless actual evaporation is evidenced. All water components reconcile with stock/evaporation/other transfers; do not assume all tap water drains or reuse creates new external water. Actual direct releases regardless permission require specific medium/pollutant cards, unknown remains gap not zero/freshwater",
+      "unit": "kg; m3",
+      "frequency": "each actual transfer/use and monthly/observed-period balance",
+      "temporal_coverage": "True work/copy/source and selected observation/service windows; all-period complete events or labelled partial same-W ratio; samples/gaps explicit",
+      "site_scope": "All selected collection/material/profile and actual premises/owned/provider/user resources",
+      "aggregation_rule": "per reference flow",
+      "quality_evidence": "Original census/contract/duty logs, calibration, material/BOM and complete pool/provider/cohort reconciliation"
+    },
+    "calc_water": {
+      "id": "calc_water",
+      "applies_to": "sanitary_water; sanitary_wastewater; noncooling_vapour",
+      "rule": "For disjoint non-cooling water subsystem, convert original m3 once to solution kg by actual temperature/composition density>0, then water-component kg=solution kg×evidenced fraction[0,1]. Opening+all external water-component inputs=closing+water in external-treatment wastewater+vapour+actual contained/exported/other evidenced outlets, all kg; internal reuse cancels. Material-contained water is a separate stock/transfer and enters vapour only to the extent of evidenced actual evaporation. Keep complete solution kg for sanitary waste transfer, not only water, no assumption all inlet becomes drain. Whole/submeter cooling and supplier-covered water not duplicated. Actual direct release/pollutants need specific medium/cards regardless permission, unknown quantity/medium remains gap not zero/freshwater. Each actual exchange×one share/D.",
+      "inputs": [
+        "cp_water",
+        "cp_function"
+      ],
+      "output": "specific kg exchange per reference flow",
+      "source_ids": [
+        "ifla-green-libraries-2026"
+      ]
+    },
+    "cooling_water": {
+      "direction": "inputs",
+      "kind": "product",
+      "row_id": "cooling_water",
+      "role": "Tap water for library cooling",
+      "name": "Tap water for library cooling",
+      "flow_type": "product",
+      "property_unit": "Mass / kg",
+      "description": "Actual external makeup water, preserve whole solution mass and evidenced water-component fraction; calc_cooling.",
+      "amount": {
+        "expression": "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8.",
+        "value_mode": "calculated_value",
+        "specificity": "site_specific",
+        "basis": {
+          "text": "per reference flow",
+          "kind": "reference_flow"
+        },
+        "evidence": {
+          "kind": "calculated_from_collection",
+          "collection_protocol_id": "cp_cooling",
+          "source_ids": [
+            "ifla-green-libraries-2026"
+          ]
+        },
+        "ranges": []
+      }
+    },
+    "noncooling_vapour": {
+      "direction": "outputs",
+      "kind": "elementary",
+      "row_id": "noncooling_vapour",
+      "role": "Water vapour to air from non-cooling library use",
+      "name": "Water vapour to air from non-cooling library use",
+      "flow_type": "elementary",
+      "property_unit": "Mass / kg",
+      "description": "Only actual measured/balanced water evaporation to air from the specified non-cooling scope. Water contained in materials or transferred with them remains a separate stock/transfer in cp_water/calc_water, not vapour unless it actually evaporates; unknown remains gap; calc_water.",
+      "amount": {
+        "expression": "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8.",
+        "value_mode": "calculated_value",
+        "specificity": "site_specific",
+        "basis": {
+          "text": "per reference flow",
+          "kind": "reference_flow"
+        },
+        "evidence": {
+          "kind": "calculated_from_collection",
+          "collection_protocol_id": "cp_water",
+          "source_ids": [
+            "ifla-green-libraries-2026"
+          ]
+        },
+        "ranges": []
+      }
+    },
+    "sanitary_wastewater_direction": "outputs.waste"
+  },
+  "double_sync": {
+    "exit_codes": [
+      0,
+      0
+    ],
+    "logs": [
+      "repair-round1-sync-A.log",
+      "repair-round1-sync-B.log"
+    ],
+    "all_four_hashes_unchanged_after_second_sync": true
+  },
+  "check": {
+    "exit_code": 1,
+    "raw_stderr": "repair-round1-check.stderr.json",
+    "problems": [
+      "library/pcrs/business-and-production-services/telecommunications-broadcasting-and-information-supply-services/library-services/pcr.en-US.md: Reference Flow Definition is missing product_flow_ref.uuid."
+    ],
+    "warnings": 56,
+    "measurement_status": "pass",
+    "coverage": {
+      "languages": 2,
+      "inventory_rows": 200,
+      "performed": 503,
+      "skipped": 0
+    },
+    "complete": true
+  },
+  "git_diff_check": {
+    "exit_code": 0,
+    "log": "repair-round1-diff-check.txt"
+  },
+  "unchanged_gaps": "Scientific approval pending; final service UUID absent; other unverified identities remain unverified."
+}

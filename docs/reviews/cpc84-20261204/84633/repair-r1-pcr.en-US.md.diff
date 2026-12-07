@@ -1,0 +1,83 @@
+--- reviewer-initial/pcr.en-US.md
++++ repaired/pcr.en-US.md
+@@ -96,7 +96,7 @@
+ | delivery | Network and access delivery | required | Actual analogue/digital cable, satellite, MDS or terrestrial supply route | foreground_production | 1 Item(s) |
+ | operations | Owned operating resources | conditional | All own or supplier-uncovered support, headend, network and CPE stages | foreground_production | 1 Item(s) |
+ | capital | Equipment, installation stock and physical end-of-life | conditional | Actual owned or uncovered capital/repair/end-of-life stages | foreground_production | 1 Item(s) |
+-| viewing | Downstream viewing extension | optional | Only explicitly declared real viewing; never substitute for the basic access supply boundary | foreground_production | 1 Item(s) |
++| viewing | Downstream viewing extension | optional | Only explicitly declared real viewing; never substitute for the discretionary access supply boundary | foreground_production | 1 Item(s) |
+ | supply | Qualified household access supply | required | All reference periods with actual fulfilment closure | foreground_production | 1 Item(s) |
+ 
+ 
+@@ -108,7 +108,7 @@
+ 
+ ###### Discretionary-package channel feed supply (`channel_feed`)
+ 
+-Calculation links: calc_content; calc_pool.
++Calculation links: calc_native_supply; calc_content; calc_pool.
+ 
+ Purchased identified feeds with an evidenced original-production, assembly, storage and delivery boundary. Record the actual finite licensed supply and attributed upstream burden; licence expenditure alone is not physical production inventory. Replace only the supplier-covered stages.
+ 
+@@ -127,7 +127,7 @@
+ 
+ ###### Electricity, alternating current (`production_electricity`)
+ 
+-Calculation links: calc_content; calc_pool.
++Calculation links: calc_energy; calc_content; calc_pool.
+ 
+ Own or uncovered original production uses its actual historical production window, including pre-production, editing, retries and idle resources. Meter original electricity before allocating content reuse; never use the current household period as the historical equipment window.
+ 
+@@ -144,7 +144,7 @@
+ 
+ ###### Television production camera (`production_camera`)
+ 
+-Calculation links: calc_content; calc_pool.
++Calculation links: calc_mass_bridge; calc_asset; calc_content; calc_pool.
+ 
+ Own historical production camera manufacture, initial freight and model end-of-life use actual configuration mass and historical equipment service share. Record actual repairs separately. Camera share and content-reuse share apply to different objects, once each.
+ 
+@@ -178,7 +178,7 @@
+ 
+ ###### Passenger-car vehicle travel service (`production_travel`)
+ 
+-Calculation links: calc_content; calc_pool.
++Calculation links: calc_native_supply; calc_content; calc_pool.
+ 
+ Actual uncovered crew/project travel, with actual route, occupancy and service boundary; no prescribed distance.
+ 
+@@ -195,7 +195,7 @@
+ 
+ ###### Hotel accommodation service (`production_hotel`)
+ 
+-Calculation links: calc_content; calc_pool.
++Calculation links: calc_native_supply; calc_content; calc_pool.
+ 
+ Actual uncovered production accommodation only, with supplier boundary and real guests/nights.
+ 
+@@ -212,7 +212,7 @@
+ 
+ ###### Prepared meal service (`production_meal`)
+ 
+-Calculation links: calc_content; calc_pool.
++Calculation links: calc_native_supply; calc_content; calc_pool.
+ 
+ Actual uncovered production catering with meal specification and physical supplier LCI; price is not an emission factor. Where food carries water across the assessed physical boundary, cp_water separately records its actual native mass bridge and water fraction as a carrier-water transfer; this is neither vapour nor an additional duplicate meal exchange.
+ 
+@@ -239,7 +239,7 @@
+ 
+ ##### Elementary flows
+ 
+-### Process: Initial connection and reconnection (`connection`)
++### Process: Actual additional activation and attributed base connection (`connection`)
+ 
+ #### Inputs
+ 
+@@ -1103,7 +1103,7 @@
+ | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
+ | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+ | cp_fulfilment | supply | Actual household supplied periods | Contract plus performance/closure record | channel set/revision; quality; rights; geography; port; concurrency; start/end/timezone/calendar; outages; restoration; mandatory support; complete/failed/partial/unknown | Calculation links: calc_period; calc_closed_cohort; calc_calendar. Use calc_period, calc_closed_cohort and calc_calendar; Join actual network/CPE/rights/quality records and contractual calendar; independent invoice reconciliation does not replace performance evidence. Attribution procedure: Count only same-signature fulfilled N_K; retain failed/partial resources and bridge WIP/carry Use calc_period, calc_closed_cohort or explicitly calc_calendar; | Item(s); s | Per household period and event | Every actual member and mandatory support terminal window | All actual supplier/owned sites, networks and household ports within the stage; historical production sites retained | per declared reference flow | Calibrated records, source/coverage/terminal-state checks and complete all-use reconciliation; unsupported entries remain unresolved |
+-| cp_content | content | Acquired and own channel resources | Feed manifest; historical production and stock record | feed/version; original H window; raw resources; equipment; reuse/beneficiaries; holding; opening/closing stock; supplier stage coverage | Calculation links: calc_content; calc_pool. Read supplier physical LCI or meter full native production in its true historical window; actual travel/water/waste and additions are atomic. Attribution procedure: Apply calc_content then pool attribution; final division by N_K once only | Native unit per atomic row | Per version, historical production and holding interval | Complete actual production plus content holding/beneficiary calendars | All actual supplier/owned sites, networks and household ports within the stage; historical production sites retained | per declared reference flow | Calibrated records, source/coverage/terminal-state checks and complete all-use reconciliation; unsupported entries remain unresolved |
++| cp_content | content | Acquired and own channel resources | Feed manifest; historical production and stock record | feed/version; original H window; raw resources; equipment; reuse/beneficiaries; holding; opening/closing stock; supplier stage coverage; historical native energy readings, modes and fuel stocks; actual asset stock-change slices, held intervals, measured M, lifetime L and complete all-use denominators; supplier configured service h, vehicle-km, guest-night, meal and native-reference-unit records | Calculation links: calc_native_supply; calc_energy; calc_mass_bridge; calc_asset; calc_content; calc_pool. In true historical H, collect applicable native energy, stock, mass, lifetime, all-use and supplier-native records using cp_energy and cp_assets detail where relevant; establish native energy and equipment mass/service attribution before calc_content reuse of the resulting historical content inventory, then pool attribution and final N_K once each. Equipment and content shares concern different objects; this adds no allocation or normalization pass. Read supplier physical LCI or meter full native production in its true historical window; actual travel/water/waste and additions are atomic. Attribution procedure: Apply calc_content then pool attribution; final division by N_K once only | Native unit per atomic row | Per version, historical production and holding interval | Complete actual production plus content holding/beneficiary calendars | All actual supplier/owned sites, networks and household ports within the stage; historical production sites retained | per declared reference flow | Calibrated records, source/coverage/terminal-state checks and complete all-use reconciliation; unsupported entries remain unresolved |
+ | cp_connection | connection | Actual additional activation and base event share | Historical work order and materials/event record | event/household/port; original times; initial/reconnect; attempts; travel; cable/item mass; tested quality; beneficiary/carry ledger | Calculation links: calc_connection; calc_shared_access; calc_mass_bridge; calc_pool. Trace actual event through finished/failed state and required follow-up; supplier complete stage or native resources once. Attribution procedure: Keep all event resources; calc_connection attributes finite beneficiary shares before N_K division | Item(s); kg; m; vehicle-km | Each event and actual follow-up | Its actual historical event window, not each later month | All actual supplier/owned sites, networks and household ports within the stage; historical production sites retained | per declared reference flow | Calibrated records, source/coverage/terminal-state checks and complete all-use reconciliation; unsupported entries remain unresolved |
+ | cp_supply | delivery | Externally supplied physical stages | Supplier physical inventory and delivered-stage record | provider/stage; actual route; calendar; complete/partial LCI; capital/operation/repair/EOL; included utilities; rights/support closure | Calculation links: calc_native_supply; calc_shared_access; calc_pool. Obtain compatible physical LCI, full resource denominator and evidence of actual stage supply; unavailable coverage remains a gap. Attribution procedure: Replace exactly evidenced stages once; no inference of fulfilled household output from LCI Use calc_native_supply, calc_shared_access and calc_pool; | Stage-specific actual native unit | Each supplier stage and coverage change | Actual supplied calendar with required support closure | All actual supplier/owned sites, networks and household ports within the stage; historical production sites retained | per declared reference flow | Calibrated records, source/coverage/terminal-state checks and complete all-use reconciliation; unsupported entries remain unresolved |
+ | cp_energy | operations | Owned electricity, heat and fuel | Meter/submeter, stock and mode log | stage/meter; start/end; mode; standby/reservation; kWh/MJ/fuel mass; overhead scope; all-use totals | Calculation links: calc_energy; calc_shared_access; calc_pool. Calibrated whole-scope readings or measured power-time integration; separate self-generation and supplier-included resources. Attribution procedure: Reconcile totals; calc_energy then calc_pool, complete N_K once | MJ; kg; W; s | Each measured mode/window and stock change | Full actual calendar, including idle, failures and historical windows where relevant | All actual supplier/owned sites, networks and household ports within the stage; historical production sites retained | per declared reference flow | Calibrated records, source/coverage/terminal-state checks and complete all-use reconciliation; unsupported entries remain unresolved |

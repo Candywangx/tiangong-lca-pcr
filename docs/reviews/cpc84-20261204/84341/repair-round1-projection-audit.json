@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-07T02:41:11.435514+00:00",
+  "water_discharge": {
+    "row_id": "water_discharge",
+    "role": "Liquid water to surface freshwater from cooling",
+    "name": "Liquid water to surface freshwater from cooling",
+    "flow_type": "elementary",
+    "property_unit": "Mass / kg",
+    "description": "Actual evidenced direct release to surface freshwater in water-component kg, irrespective of permission/compliance status, including unauthorized or accidental releases. Record compliance separately if relevant. Unknown amount or receiving compartment stays an explicit unresolved release/balance gap, never zero or automatically this freshwater flow. Other receiving bodies and actual solutes/pollutants need separate elementary cards; external wastewater treatment transfer remains a waste flow; calc_cooling.",
+    "amount": {
+      "expression": "Attributable amount per reference flow using the linked collection protocol and row-specific calculation in section 8.",
+      "value_mode": "calculated_value",
+      "specificity": "site_specific",
+      "basis": {
+        "text": "per reference flow",
+        "kind": "reference_flow"
+      },
+      "evidence": {
+        "kind": "calculated_from_collection",
+        "collection_protocol_id": "cp_cooling",
+        "source_ids": [
+          "itu-l1410-2024"
+        ]
+      },
+      "ranges": []
+    }
+  },
+  "calc_cooling": {
+    "id": "calc_cooling",
+    "applies_to": "all cooling cards",
+    "rule": "For every water inlet/outlet/stock convert measured m3 once to solution kg by actual evidenced temperature/composition density>0, then component-water kg=solution kg×evidenced water fraction[0,1]. Water balance: component opening+all component inputs=component closing+vapour+liquid drift+water in treatment blowdown+direct-water discharge+other evidenced water outlets; all terms kg. Waste solution product/waste amount retains whole solution kg, not only water. Record every actual water/pollutant release irrespective of permit/compliance status, including unauthorized or accidental releases; compliance is separate metadata and cannot remove physical balance terms. Unknown amount/medium remains an explicit unresolved release/balance gap, never zero or an assumed freshwater destination. Pollutant/solute outputs and actual other receiving bodies need separate elementary cards; external-treatment wastewater is a waste transfer, not direct freshwater discharge. R134a release=opening equipment+cylinder stock+all external receipts/precharged imports-closing stock-external precharged exports-waste exports-usable-product exports-other evidenced external transfers. Factory precharge already represented in equipment manufacture LCI appears only as contained-charge stock movement, never a second R134a purchase; independently modelled missing charge must have evidence of equipment-stage non-overlap. External precharged equipment exports include only charge still inside equipment; separately recovered gas goes to usable-product OR waste bulk export once, not also that equipment export. Internal recovery/recharge cancels; classify every physical batch once. Each actual exchange×one share/D; negative/unclosed/unknown residual remains review, no default loss fractions/credits.",
+    "inputs": [
+      "cp_cooling",
+      "cp_package"
+    ],
+    "output": "specific kg exchange per reference flow",
+    "source_ids": [
+      "itu-l1410-2024",
+      "epa-refrigerant-2020"
+    ]
+  },
+  "validate_lifecycle": {
+    "rule_id": "validate_lifecycle",
+    "applies_to": "supplier, hardware, utility and claims",
+    "rule": "Verify full supplier substitution once, actual capital calendar intersection and native measured EOL mass/cohort/time mode, initial deployment versus true repair/recovery, no uninstall-as-e-waste. Keep water component kg versus whole solution, vapour/drift/direct receiving water/pollutants versus external-treatment waste distinct. Actual evidenced releases are included regardless of permit/compliance, including unauthorized/accidental events; compliance metadata cannot filter the inventory. Unknown amount/medium remains an unresolved balance/flow gap, not zero or automatically surface freshwater. Whole R134a equipment-plus-store balance counts factory precharge embodied in equipment LCI only as stock, not second bulk input; equipment-contained export and recovered usable/waste bulk are mutually exclusive, internal transfer cancels. Negative/unclosed/unknown balances do not pass. No universal kWh/GB/LOC/copy, automatic avoided media/hardware/recycling or scientific approval from mechanical checks.",
+    "source_ids": [
+      "itu-l1410-2024",
+      "epa-refrigerant-2020"
+    ]
+  },
+  "reviewed_related": "cp_cooling, water_vapour, water_drift, cooling_blowdown and quality_accounts remain consistent full physical scopes; unchanged. Unknown medium is not mapped to surface freshwater by assumption.",
+  "locations": {
+    "en-US": {
+      "water_discharge_card": [
+        1013
+      ],
+      "calc_cooling": [
+        1443
+      ],
+      "validate_lifecycle": [
+        1463
+      ]
+    },
+    "zh-CN": {
+      "water_discharge_card": [
+        1013
+      ],
+      "calc_cooling": [
+        1443
+      ],
+      "validate_lifecycle": [
+        1463
+      ]
+    }
+  }
+}
