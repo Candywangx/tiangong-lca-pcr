@@ -9,7 +9,7 @@ sync_with: pcr.en-US.md
 
 ## 1. 范围与适用性
 
-保留原 PCR ID 并复用现有方法原地升级。已接受限定范围的 CPC 映射；科学审批、翻译审阅和发布分别按各自状态记录。 分类审阅与接受记录：docs/adr/cpc-multidiv-83143-20261207.md。
+保留原 PCR ID 并复用现有方法原地升级。已接受限定范围的 CPC 映射；科学审批、翻译审阅和发布分别按各自状态记录。 分类审阅与接受记录：docs/adr/2026-11-27-review-149-existing-methods-original-ids.md。
 
 本PCR覆盖已完成软件原件的制作：能够产生声明计算结果的指令，形成可识别、可作为知识产权保护和许可的原件资产。它覆盖系统及应用原件，包括游戏及开发工具，不限定编程语言，也不要求物理载体。参考对象为制作的原件，而非客户复制品。为他人按合同制作的软件不属于此类别。
 
@@ -19,23 +19,23 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 规范标识（canonical_pcr_id） | pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.software-originals |
-| 分类引用（classification_refs） | CPC 3.0 83143; exact; 限定范围映射已接受; docs/adr/cpc-multidiv-83143-20261207.md |
-| 涵盖产品（covered_products） | 具有已识别功能及原件验收的系统/应用软件原件资产，包括游戏及开发工具 |
-| 排除产品（excluded_products） | 为他人制作的合同软件；纯数据资产；研发原件；复制品/下载；SaaS；纯许可服务 |
-| 代表产品（representative_product） | 一个固定、已验收、具有源代码及构建来源记录的软件原件版本 |
-| 生产路线（production_route） | 需求/架构 → 实现/集成 → 构建/验证 → 原件验收/保存；实际共享基础设施 |
-| 市场状态（market_state） | 可按声明条件复制/复用的原件资产；不假定未来复制品或用户数量 |
+| canonical_pcr_id | pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.software-originals |
+| classification_refs | CPC 3.0 83143; exact; 限定范围映射已接受; docs/adr/2026-11-27-review-149-existing-methods-original-ids.md |
+| covered_products | 具有已识别功能及原件验收的系统/应用软件原件资产，包括游戏及开发工具 |
+| excluded_products | 为他人制作的合同软件；纯数据资产；研发原件；复制品/下载；SaaS；纯许可服务 |
+| representative_product | 一个固定、已验收、具有源代码及构建来源记录的软件原件版本 |
+| production_route | 需求/架构 → 实现/集成 → 构建/验证 → 原件验收/保存；实际共享基础设施 |
+| market_state | 可按声明条件复制/复用的原件资产；不假定未来复制品或用户数量 |
 
 ## 3. 参考流
 
 | 字段 | 值 |
 | --- | --- |
-| 参考对象 | 提供一个具备声明计算功能及复用范围的已完成软件原件 |
-| 数量要求 | 一个已验收原件资产，归档文件或平台构建数量不增加计数 |
-| 性能要求 | 由原始验收记录定义实际版本特定功能/平台验收、完整性及完备性 |
-| 使用寿命或周期 | 一个声明制作周期，从项目开始/基线至原件验收移交；不假定运行寿命 |
-| 参考流链接（reference_flow_link） | `software_original_output` |
+| What | 提供一个具备声明计算功能及复用范围的已完成软件原件 |
+| How much | 一个已验收原件资产，归档文件或平台构建数量不增加计数 |
+| How well | 由原始验收记录定义实际版本特定功能/平台验收、完整性及完备性 |
+| How long or cycle | 一个声明制作周期，从项目开始/基线至原件验收移交；不假定运行寿命 |
+| reference_flow_link | `software_original_output` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -50,7 +50,7 @@ item/件为公开Item(s)的显示别名，保留物品数量属性及单位组�
 
 ## 4. 计量与单位规则
 
-| 规则编号 | 适用对象 | 必需流属性 | 必需单位 | 规则 |
+| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_original_count` | 参考产品 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` | item | 通过cp_original计数一个已完成原件；固定参考产出为1件。计数不等于用户、权利转让、文件或下载数量。 |
 | `electricity_unit` | 电力交换 | 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留公开能量属性。计量kWh并按electricity_conversion换算MJ；不设GB到kWh因子。 |
@@ -62,14 +62,14 @@ item/件为公开Item(s)的显示别名，保留物品数量属性及单位组�
 
 | 字段 | 值 |
 | --- | --- |
-| 声明起始条件（declared_starting_condition） | 有记录的项目决定及实际源代码/组件基线；首次原件制作或明确界定的后续修订 |
-| 起始条件角色（starting_condition_role） | 将既有已完成原件及一般研究与当前原件实测制作期间分离 |
-| 产品分类范围（product_classification_scope） | 软件原件资产；排除为他人委托制作的软件及下载/复制品产出 |
-| 递归投入规则（recursive_input_rule） | 每个购入同类别原件按上游数据集及已记录复用份额计入一次；不在本前景递归重新开发其来源链 |
-| 上游数据集要求（upstream_dataset_requirement） | 兼容的场址/电压电力、配置特定设备制造、购入原件/组件及实际供应商交付数据集；披露缺失边界 |
-| 披露要求（disclosure） | 原件身份；基线及制作日期；全部团队/场址/供应商范围；分配键；所含设备/冷却；排除的下游复制品及运行；未解决数据 |
+| declared_starting_condition | 有记录的项目决定及实际源代码/组件基线；首次原件制作或明确界定的后续修订 |
+| starting_condition_role | 将既有已完成原件及一般研究与当前原件实测制作期间分离 |
+| product_classification_scope | 软件原件资产；排除为他人委托制作的软件及下载/复制品产出 |
+| recursive_input_rule | 每个购入同类别原件按上游数据集及已记录复用份额计入一次；不在本前景递归重新开发其来源链 |
+| upstream_dataset_requirement | 兼容的场址/电压电力、配置特定设备制造、购入原件/组件及实际供应商交付数据集；披露缺失边界 |
+| disclosure | 原件身份；基线及制作日期；全部团队/场址/供应商范围；分配键；所含设备/冷却；排除的下游复制品及运行；未解决数据 |
 
-| 规则编号 | 适用对象 | 规则 | 来源 |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | `boundary_original` | 原件制作 | 纳入项目可归属的需求、架构、实现、集成、构建、测试、返工、发布验收、源代码/制品保存及一次原件交付。纳入属于该验收原件的失败尝试。不假定特定语言、算法、训练步骤或部署架构。 | `un-cpc-software-originals`; `gsf-sci-1-1`; `nist-ssdf-1-1` |
 | `boundary_separate_copies` | 下游活动 | 排除后续复制、公众下载、发行活动、客户安装、用户运行、订阅托管及验收后维护及移交后的持续归档存储。下游复制品模型可在明确复用群体分配下使用原件数据集，但不得向每次下载分摊整个原件负荷。初次原件移交须与持续下载/网络交付区分。 | `un-cpc-software-originals`; `un-cpc-system-downloads`; `un-cpc-application-downloads` |
@@ -80,7 +80,7 @@ item/件为公开Item(s)的显示别名，保留物品数量属性及单位组�
 
 ### 过程图
 
-| 过程编号（process_id） | 过程名称 | 纳入状态 | 纳入条件 | 建模角色 | 定量参考 |
+| process_id | 过程名称 | 纳入状态 | 纳入条件 | 建模角色 | 定量参考 |
 | --- | --- | --- | --- | --- | --- |
 | `requirements` | 需求与架构 | required | 声明的软件原件 | 原件制作前景 | 每声明的参考流 |
 | `implementation` | 实现与集成 | required | 声明的软件原件 | 原件制作前景 | 每声明的参考流 |
@@ -536,7 +536,7 @@ item/件为公开Item(s)的显示别名，保留物品数量属性及单位组�
 
 ## 7. 分配与共产品处理
 
-| 规则编号 | 适用对象 | 规则 | 来源 |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | `allocation_direct` | 活动及原件版本 | 在分配前分离可识别的项目/版本作业与电表。保留可归属于本原件的失败、分支和返工。共享平台工作采用实测可归属活动与声明复用范围，核对全部资源总量并报告剩余/未分配工作。不默认按收入、代码行数、下载量或用户数分摊。 | `gsf-sci-1-1` |
 | `allocation_equipment` | 制造份额 | 采用设备特定净质量、可追溯上游制造、实测项目预留时段与资源份额。份额为预留时间除以有证据的在用寿命，再乘以预留资源除以可用总资源。不假定四年寿命、固定利用率或通用设备。披露不确定性，并避免再次计入供应商服务数据集已含的设备制造。 | `gsf-sci-1-1` |
@@ -546,17 +546,17 @@ item/件为公开Item(s)的显示别名，保留物品数量属性及单位组�
 
 ### 数据采集协议
 
-| 协议编号（protocol_id） | 过程编号（process_id） | 流角色（flow_role） | 记录类型（record_type） | 原始字段（raw_fields） | 采集方法（collection_method） | 单位（unit） | 频率（frequency） | 时间覆盖（temporal_coverage） | 场址范围（site_scope） | 汇总规则（aggregation_rule） | 质量证据（quality_evidence） |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_original` | mastering | software_original_output | acceptance_record | 资产标识；版本；哈希；发布日期；功能；平台；源代码/制品清单；组件来源；验收决定；复用权；原件数量 | 根据固定仓库及制品清单核对原件验收；计数一个已完成原件，而非文件或复制品。记录首次制作与增量修订范围。 | item | 验收时 | 完整声明制作期间 | 全部参与团队/场址 | 每声明的参考流 | 验收签署；哈希；来源；权利记录 |
-| `cp_energy` | requirements; implementation; verification; mastering | 活动用电 | meter_record | 原件标识；过程标识；作业标识；电表标识；时段；场址；电压；kWh；预留资源；分配键；附加设施覆盖 | 使用校准分表记录或已核对供应商原始遥测。关联设计工作站、集成、构建/测试及验收/归档作业。独立于流量计量网络/存储设施能量；预留闲置及冷却电量只计入一次。 | kWh | 每电表时段/作业 | 完整制作期间，包含失败运行 | 每工作站/供应商/数据中心场址 | 每声明的参考流 | 校准；电表总量；作业日志；供应商边界；归属核对 |
+| `cp_energy` | requirements; implementation; verification; mastering | activity electricity | meter_record | 原件标识；过程标识；作业标识；电表标识；时段；场址；电压；kWh；预留资源；分配键；附加设施覆盖 | 使用校准分表记录或已核对供应商原始遥测。关联设计工作站、集成、构建/测试及验收/归档作业。独立于流量计量网络/存储设施能量；预留闲置及冷却电量只计入一次。 | kWh | 每电表时段/作业 | 完整制作期间，包含失败运行 | 每工作站/供应商/数据中心场址 | 每声明的参考流 | 校准；电表总量；作业日志；供应商边界；归属核对 |
 | `cp_components` | implementation; verification | prior_original_input; external_test_report | supplier_record | 交付标识；组件/报告版本；原件标识；数量；验收；上游数据集；复用群体；覆盖范围 | 读取实际采购/复用及测试活动交付记录，核对验收及供应商清单边界；保留供应商原始单位和已审计归属。 | item | 每次交付 | 声明制作期间 | 实际供应商及项目 | 每声明的参考流 | 合同；版本；验收报告；上游清单及无重复检查 |
 | `cp_hardware` | infrastructure | portable_computer_share; integrated_computer_share; server_computer_share | device_record | 设备标识；配置；设备净质量；称重记录；上游制造；预留时段；在用寿命；预留资源；资源总量 | 采用校准设备称重或同配置可追溯供应商净质量记录。保留观察到的安装/退役证据，或有明确依据的预计在用寿命及预留日志。按一致设备容量定义计算资源份额。 | kg | 每设备/配置及预留变化 | 制作期间；设备在用寿命证据 | 自有设备或独立展开的供应商设备 | 每声明的参考流 | 秤/供应商记录；配置；寿命依据；容量及预留核对 |
 | `cp_water` | infrastructure | cooling_tap_water; cooling_blowdown | utility_record | 场址；系统；原件标识；投入水质量；排污水质量；体积计量时密度/状态；蒸发；库存；盐/添加剂；接收供应商 | 读取实际冷却供给/排水计量及供应商/密度证据。按同一核对后的冷却活动边界归属开发工作负荷；记录化学组成及实际水平衡，不假定排水或用水强度。 | kg | 每公用工程时段 | 完整适用制作期间 | 实际冷却设施 | 每声明的参考流 | 计量表；密度/状态证据；供水水质；处理去向；平衡残差 |
 
 ### 计算规则
 
-| 规则编号 | 适用对象 | 公式或规则 | 输入 | 输出 | 来源 |
+| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `electricity_conversion` | 全部电力行 | MJ = 实测可归属 kWh × 3.6；保留kWh及电网/电压记录。单位换算前须独立计量/核对共享资源归属。 | cp_energy | MJ，每声明的参考流 | `gsf-sci-1-1` |
 | `hardware_attribution` | portable_computer_share; integrated_computer_share; server_computer_share | 归属设备 kg = 实测设备净 kg ×（项目预留时间 / 有证据的在用寿命）×（项目预留资源 / 设备总资源）。采用一致时间单位、严格为正且有证据的在用寿命及容量，预留时间/资源份额须处于零至一之间；跨项目核对份额，总和不得超过可用资源。寿命或资源证据缺失时记录为未解决，不取默认值。 | cp_hardware | kg，每声明的参考流 | `gsf-sci-1-1` |
@@ -564,7 +564,7 @@ item/件为公开Item(s)的显示别名，保留物品数量属性及单位组�
 
 ### 数据质量要求
 
-| 要求编号（requirement_id） | 适用对象 | 质量要求 | 证据 |
+| requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_identity` | 参考原件 | 固定资产/版本、功能、平台构建、完整性、验收测试、组件来源、复用权及增量/首次制作范围。不设普遍代码长度、安全性或软件寿命阈值。 | cp_original及实际测试/权利证据 |
 | `quality_coverage` | 全部阶段 | 覆盖完整声明项目期间的真实开发场址及外包作业。保留失败运行和返工。披露缺失数据、电表粒度、共享闲置分配、供应商覆盖及设施排除；数据缺口不是零。 | 作业/活动台账；电表；供应商清单 |
@@ -572,7 +572,7 @@ item/件为公开Item(s)的显示别名，保留物品数量属性及单位组�
 
 ## 9. 校验规则
 
-| 规则编号 | 适用对象 | 规则 | 来源 |
+| rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | `validate_identity` | 参考产出 | 要求一个已完成原件参考件，具有版本/哈希、声明功能/平台、验收证据、组件来源及复制/复用条件。参考名称须与 software_original_output 一致。拒绝以一项许可、收入单位、下载、用户年、GB、kg或委托开发服务替代。 | `un-cpc-software-originals`; `nist-ssdf-1-1` |
 | `validate_measurement` | 每个清单行 | 核对每个交换属于同一原件、期间及声明参考流；审计能量换算、电表覆盖、设备份额及水平衡。核对电网国家、供电电压与每个电力UUID；替换不适用身份并保留实际实测交换。核实供应商边界，防止电力、设备、原件及服务投入重复。 | `gsf-sci-1-1` |
@@ -582,17 +582,17 @@ item/件为公开Item(s)的显示别名，保留物品数量属性及单位组�
 
 | 字段 | 值 |
 | --- | --- |
-| 数据集角色（dataset_role） | 针对一个已验收软件资产/版本的声明原件制作前景数据集 |
-| 下游用途（downstream_use） | secondary_dataset; background_dataset |
-| 允许用途（allowed_use） | 在明确兼容功能/版本范围及下游分配下作为原件开发投入复用；仅在等价原件功能和边界下比较 |
-| 排除用途（excluded_use） | 全生命周期软件服务；无复制品分配的每下载影响；普遍行业平均；委托定制开发；批准/安全/合规声明 |
-| 必需元数据（required_metadata） | 参考限定信息；实际原始场址/期间；阶段覆盖；设备及供应商数据集；分配与复用群体；条件行；遗漏交换 |
-| 必需质量披露（required_quality_disclosure） | 实测/建模划分；电表及供应商覆盖；缺失数据及身份；在用寿命/资源份额不确定性；排除及平衡残差 |
-| 更新触发条件（update_trigger） | 新验收原件/版本范围实质变化；开发或设备/云架构变化；复用范围改变；供应商/计量证据修正 |
+| dataset_role | 针对一个已验收软件资产/版本的声明原件制作前景数据集 |
+| downstream_use | secondary_dataset; background_dataset |
+| allowed_use | 在明确兼容功能/版本范围及下游分配下作为原件开发投入复用；仅在等价原件功能和边界下比较 |
+| excluded_use | 全生命周期软件服务；无复制品分配的每下载影响；普遍行业平均；委托定制开发；批准/安全/合规声明 |
+| required_metadata | 参考限定信息；实际原始场址/期间；阶段覆盖；设备及供应商数据集；分配与复用群体；条件行；遗漏交换 |
+| required_quality_disclosure | 实测/建模划分；电表及供应商覆盖；缺失数据及身份；在用寿命/资源份额不确定性；排除及平衡残差 |
+| update_trigger | 新验收原件/版本范围实质变化；开发或设备/云架构变化；复用范围改变；供应商/计量证据修正 |
 
 ## 11. 数据源
 
-| 数据源编号 | 类型 | 参考文献 | 用途 |
+| 来源标识 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | `un-cpc-software-originals` | official_guidance | UNSD, CPC Version 3.0, subclass 83143, Explanatory note. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/83143 | 原件资产身份及委托开发排除；分类不是清单因子 |
 | `un-cpc-system-downloads` | official_guidance | UNSD, CPC Version 3.0, subclass 84341, Explanatory note. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/84341 | 区分可下载系统软件复制品 |

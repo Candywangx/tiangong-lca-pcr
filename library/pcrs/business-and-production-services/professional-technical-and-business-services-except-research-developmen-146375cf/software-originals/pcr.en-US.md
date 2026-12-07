@@ -9,7 +9,7 @@ sync_with: pcr.zh-CN.md
 
 ## 1. Scope and Applicability
 
-The existing PCR ID is retained and its existing methodology upgraded in place. The scoped CPC mapping is accepted; scientific approval, translation review and publication retain their separately recorded states. Classification review and acceptance: docs/adr/cpc-multidiv-83143-20261207.md.
+The existing PCR ID is retained and its existing methodology upgraded in place. The scoped CPC mapping is accepted; scientific approval, translation review and publication retain their separately recorded states. Classification review and acceptance: docs/adr/2026-11-27-review-149-existing-methods-original-ids.md.
 
 This PCR covers creation of completed software originals: instructions capable of producing a declared computing result, embodied in an identifiable original asset that can be protected and licensed as intellectual property. It covers system and application originals, including games and development tools, without restricting a programming language or requiring a physical carrier. The reference is the original produced, not a customer copy. Software produced under contract for others is outside this category.
 
@@ -20,7 +20,7 @@ Data assets/databases without a software-original output, general R&D results, d
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.software-originals |
-| classification_refs | CPC 3.0 83143; exact; accepted scoped mapping; docs/adr/cpc-multidiv-83143-20261207.md |
+| classification_refs | CPC 3.0 83143; exact; accepted scoped mapping; docs/adr/2026-11-27-review-149-existing-methods-original-ids.md |
 | covered_products | Completed system/application software original assets, including games and developer tools, with identified functionality and original acceptance |
 | excluded_products | Contract software for others; data-only assets; R&D originals; copies/downloads; SaaS; licence-only services |
 | representative_product | One frozen, accepted software original version with documented source and build provenance |
