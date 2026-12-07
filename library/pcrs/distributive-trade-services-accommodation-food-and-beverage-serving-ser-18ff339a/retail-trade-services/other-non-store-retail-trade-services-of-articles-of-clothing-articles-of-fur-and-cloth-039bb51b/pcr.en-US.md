@@ -508,7 +508,7 @@ Conditional actual carrier, weighed as received with composition/state and recei
 | --- | --- | --- | --- |
 | unsd-624 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/624 | Market-stall route admitted; no numerical inventory |
 | unsd-62433 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62433 | Apparel retail leaf; narrower scope, not all leaf goods |
-| greenwich-tees | dataset | https://greenwichmarket.london/guide/detail/department-of-works/ | First-party finished printed T-shirt example only; cotton specification not generalised |
-| greenwich-stalls | dataset | https://greenwichmarket.london/guide/?zones=market-stalls | Exact trader entry is marked market-stalls; surrounding shop entries are not route evidence |
+| greenwich-tees | web_evidence | https://greenwichmarket.london/guide/detail/department-of-works/ | First-party finished printed T-shirt example only; cotton specification not generalised |
+| greenwich-stalls | web_evidence | https://greenwichmarket.london/guide/?zones=market-stalls | Exact trader entry is marked market-stalls; surrounding shop entries are not route evidence |
 | ghg-product-allocation | standard | GHG Protocol 2011 Product Life Cycle Accounting and Reporting Standard, chapter 9; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | Subdivision/direct attribution, causal physical basis first, intrinsic nonphysical common-gate economic allocation and all-output consistency. Specific drivers, twelve-month window and complete-vector application here are candidate PCR policy, not empirical validation or a legal mandate. |
 

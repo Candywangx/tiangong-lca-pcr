@@ -529,4 +529,4 @@ service_scopes及support_owner规则固定已含阶段、实际原生来源与�
 | un-specialized-622 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/622 | 专业门店渠道层级；实际场址准入仍须原门店证据 |
 | un-retail-62 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62 | 区分专业非专业远程其他非门店零售；不主张整叶覆盖 |
 | webb-mower-manual | handbook | Webb WEER33 Original Instructions 18 10 18, manufacturer PDF pp.1-3,7,9-10; https://webbgardenpower.co.uk/wp-content/uploads/2020/12/WEER33-1938122002-Instruction-Manual-v3-18-10-2018.pdf | 独立第二品牌市电有线轮式旋刀步行割草机及包装组件组装例证；无型号额定值质量尺寸包装数量默认采用 |
-| showroom-counter | dataset | https://jbhostetter.com/departments/power-equipment/riding-push-mowers/ | 一手展厅柜台咨询家庭有线割草机供应及托管Beverly G.家庭购买叙述；部分真实渠道证据，不是已合格准确原箱g交易或独立收据 |
+| showroom-counter | web_evidence | https://jbhostetter.com/departments/power-equipment/riding-push-mowers/ | 一手展厅柜台咨询家庭有线割草机供应及托管Beverly G.家庭购买叙述；部分真实渠道证据，不是已合格准确原箱g交易或独立收据 |

@@ -322,10 +322,10 @@ UNSD 62475 指向 3532 类商品，范围远超本皂路线；父级 624 明确�
 | --- | --- | --- | --- |
 | unsd-624 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/624 | 父级明确含市场摊位；仅分类，无数量因子 |
 | unsd-62475 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62475 | 叶对应更宽3532，较窄映射理由 |
-| freshsuds-faq | dataset | https://freshsudssoapery.ca/pages/faq | 原始生产商冷制熟化无香型及实际市场路线；退款仍保留实物反证；营销不等于完整配方 |
-| soapfromgo | dataset | https://www.soapfromgo.com/ | 原始生产商包装熟化皂及具名市场；其加精油配方在范围外，不转移因子 |
-| mika-stall | dataset | https://perthcityfarm.org.au/mika-soap/ | 原始市场经营者皂摊包装及无包装案例，不证明研究配方 |
-| soaping-process | dataset | https://thesoapingcompany.nl/en/soap-kitchen/ | 原始生产商氢氧化钠冷皂化保留甘油、切割熟化批次包装；不采用配方时长数值 |
+| freshsuds-faq | web_evidence | https://freshsudssoapery.ca/pages/faq | 原始生产商冷制熟化无香型及实际市场路线；退款仍保留实物反证；营销不等于完整配方 |
+| soapfromgo | web_evidence | https://www.soapfromgo.com/ | 原始生产商包装熟化皂及具名市场；其加精油配方在范围外，不转移因子 |
+| mika-stall | web_evidence | https://perthcityfarm.org.au/mika-soap/ | 原始市场经营者皂摊包装及无包装案例，不证明研究配方 |
+| soaping-process | web_evidence | https://thesoapingcompany.nl/en/soap-kitchen/ | 原始生产商氢氧化钠冷皂化保留甘油、切割熟化批次包装；不采用配方时长数值 |
 | ghg-product-standard | standard | https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 2011服务单位边界和物理分配一般原则PDF29-33/64-65；具体驱动为作者方法，无数值转移 |
 | freshsuds-product | dataset | https://freshsudssoapery.ca/collections/sensitive-skin/products.json | 原始生产商产品响应：无香与加香款并存；营销配料不完整，不采用配方质量或假定包装 |
 | fao-leap-feed-2016 | handbook | FAO 2016, Environmental performance of animal feeds supply chains，第9.2及11.3.4–11.3.5节；https://www.fao.org/4/i6433e/i6433e.pdf | 油籽压榨／原料分离先直归生产单位及分离后操作，代表性物理依据不可用时共同关口共产品经济分配，质量／能量敏感性单列。不采用香皂配方、默认份额或通用有机质量分配。 |

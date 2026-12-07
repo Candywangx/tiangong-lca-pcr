@@ -304,9 +304,9 @@ W为原研究零售批次r在产生门的实际整载体净kg；与原台数、�
 | unsd-624 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/624 | 市场摊位及其他纳入路线；无数值因子 |
 | unsd-623 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/623 | 远程原始订单区分 |
 | unsd-46114 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/46114 | 完整发电机组；不同于光伏46113 |
-| haughton-show | dataset | https://haughton.com.au/blog/honda-eu20i-generators-at-the-caravan-camping-show-in-adelaide-2016/ | 2016年卖方摊位配置及类别供应；仅陈列不足；无数量默认值 |
-| buyer-show | dataset | https://www.mygenerator.com.au/blog/selecting-generator-for-your-caravan | Gary 第一人称原始评论：摊位原始购买付款带回供自用房车；自述，无收据 |
-| mickeyblu-testimonials | dataset | https://mickeybluaustralia.com.au/testimonials/ | 卖方托管 Rockhampton2020 及 Newcastle 原始展会购买供自用房车船的客户叙述；预加燃油送货反证；无经审计批次 |
+| haughton-show | web_evidence | https://haughton.com.au/blog/honda-eu20i-generators-at-the-caravan-camping-show-in-adelaide-2016/ | 2016年卖方摊位配置及类别供应；仅陈列不足；无数量默认值 |
+| buyer-show | web_evidence | https://www.mygenerator.com.au/blog/selecting-generator-for-your-caravan | Gary 第一人称原始评论：摊位原始购买付款带回供自用房车；自述，无收据 |
+| mickeyblu-testimonials | web_evidence | https://mickeybluaustralia.com.au/testimonials/ | 卖方托管 Rockhampton2020 及 Newcastle 原始展会购买供自用房车船的客户叙述；预加燃油送货反证；无经审计批次 |
 | westinghouse-packaging | handbook | https://www.glencoairpower.com.au/wp-content/uploads/IHG-Catalogue-2020-07-01.pdf | 制造商2020目录第13页逐台包装封闭的零售发电机实践；非通用燃油状态 |
 | ghg-product-standard | standard | https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 2011年第6至9章单位边界细分及物理分配原则；详细规则为本PCR起草，未采用因子 |
 | fhwa-hcas | official_guidance | https://www.fhwa.dot.gov/policy/hcas/final/execsum.cfm | FHWA1997联邦道路成本分配研究执行摘要，2000年项目成本分配节。成本责任资料支持容量/荷载/病害区分，不是直接环境LCI分配标准；candidate PCR应用明确声明。 |

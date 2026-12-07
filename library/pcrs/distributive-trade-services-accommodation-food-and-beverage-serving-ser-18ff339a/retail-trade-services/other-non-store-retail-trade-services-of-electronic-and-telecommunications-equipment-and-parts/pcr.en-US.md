@@ -293,7 +293,7 @@ Actual generated carrier weighed excluding the weighing container; record exact 
 | unsd-47222 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/47222 | Goods identity for cellular/wireless telephones |
 | ashfield-handsets | official_guidance | https://www.ashfield.gov.uk/markets-and-town-centres/idlewells-market/ | Operator actual all-makes phone buying/selling and broader repair/tablet scope; no factory-new measured lot |
 | knutsford-stall | official_guidance | https://www.knutsfordtowncouncil.gov.uk/knutsford-mobile-opens-in-knutsford-market-hall | 2023 actual stall opening/phone offer; advertised new does not prove factory-new |
-| leicester-operator | dataset | https://www.leicestermarket.co.uk/new-traders/ | Operator counterevidence: refuses new phone applications during redevelopment |
+| leicester-operator | web_evidence | https://www.leicestermarket.co.uk/new-traders/ | Operator counterevidence: refuses new phone applications during redevelopment |
 | leicester-council | official_guidance | https://www.leicester.gov.uk/business-and-licences/business-start-and-growth-leicester/trading-leicester-market | Conflicting operator-admission evidence; verify actual site entitlement |
 | bromley-exclusion | official_guidance | https://www.bromley.gov.uk/licences/street-trading-licence/2 | Site counterevidence: market expressly prohibits electronics/phones |
 | ghg-product-standard | standard | https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 2011 service-unit/boundary/subdivision/physical-allocation principles; detailed drivers authored, no numeric transfer |

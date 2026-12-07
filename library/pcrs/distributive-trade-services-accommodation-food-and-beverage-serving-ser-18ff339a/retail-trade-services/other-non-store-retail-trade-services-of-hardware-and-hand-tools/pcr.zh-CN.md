@@ -292,7 +292,7 @@ UNSD 62465 包括 4292 类商品（手工具及可换工具、机器刀具等）
 | --- | --- | --- | --- |
 | unsd-624 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/624 | UN CPC3.0 明确包括市场摊位；仅分类，无因子; 网页原始材料获取于2026-12-01 |
 | unsd-62465 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62465 | UN 叶的4292包括手工具及可换工具；442为机床及其零件附件，须声明较窄类别; 网页原始材料获取于2026-12-01 |
-| tynemouth-stalls | dataset | https://tynemouthmarkets.com/stalls/ | 市场经营者原始目录：全新二手手工具动力工具、实际摊位布置废物责任；仅路线及反证，无实测清单或固定尺寸因子; 网页原始材料获取于2026-12-01 |
+| tynemouth-stalls | web_evidence | https://tynemouthmarkets.com/stalls/ | 市场经营者原始目录：全新二手手工具动力工具、实际摊位布置废物责任；仅路线及反证，无实测清单或固定尺寸因子; 网页原始材料获取于2026-12-01 |
 | ghg-product-standard | standard | https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 2011 范围服务单位分配原则，PDF29-33/64-65；详细物理驱动为作者方法，不作数量迁移; 保留 PDF 原始材料获取于2026-10-28；2026-12-01 独立提取核读相关页 |
 | fhwa-hcas-1997 | official_guidance | FHWA1997 Highway Cost Allocation Study, Executive Summary, Allocation of2000 Federal Highway Program Costs — https://www.fhwa.dot.gov/policy/hcas/final/execsum.cfm | 基础容量与载荷增量、维护/修复病害贡献区分；原文为费用责任指南，不是全清单标准。本PCR明确要求实际工程组件拆分，非载荷车公里全清单法为候选约定，不以费用份额换资源。 |
 | fhwa-tmg-esal-2022 | official_guidance | FHWA2022 Traffic Monitoring Guide, AppendixF §§F.1–F.3.2 — https://www.fhwa.dot.gov/policyinformation/tmguide/tmg_2022/appendix-f.cfm | 实际轴组/载荷谱/动态称重及有效域匹配ESAL/LEF输入；轴重含车辆与货物，匹配车道/方向覆盖。不采用表中示例、通用幂指数或未验证路面模型。 |

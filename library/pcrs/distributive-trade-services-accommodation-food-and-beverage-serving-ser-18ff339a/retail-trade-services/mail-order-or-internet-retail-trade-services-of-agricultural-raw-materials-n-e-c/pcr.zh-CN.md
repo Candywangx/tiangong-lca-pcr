@@ -687,6 +687,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | un-leaf | official_guidance | UNSD CPC Version 3.0 subclass 62319 说明; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62319 | 列举范围含天然蜂蜜0291；不声明覆盖整个分类叶。 |
 | un-parent | official_guidance | UNSD CPC Version 3.0 group 623 说明; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/623 | 新货远程订单接受及送达顾客门口范围。 |
-| rrh-home | dataset | Really Raw Honey 制造商网站产品说明; https://www.reallyrawhoney.com/ | 厂家描述美国野花、完全未经加工且保留天然所含成分的蜂蜜；不推定质量、实测现场或LCI。 |
-| rrh-jar | dataset | Really Raw Honey, 2 lb. 10 oz. Jar of RRH; 当前产品目录中的产品 ID 623; https://www.reallyrawhoney.com/product/2-lb-10oz-plastic-jar-12ct-case/ | 当前单塑料罐及网上购物车身份；旧URL、宣传重量/尺寸与当前实际订单/标签分别准入核对。 |
-| rrh-returns | dataset | Really Raw Honey, Refund and Returns Policy; https://www.reallyrawhoney.com/refund_returns/ | 购买日起退回窗口、实际未用/原状态/原包装/证明条件、原价与特价退款范围、缺陷换货及邮寄退回流程；不得因支付方自动排除资源。 |
+| rrh-home | web_evidence | Really Raw Honey 制造商网站产品说明; https://www.reallyrawhoney.com/ | 厂家描述美国野花、完全未经加工且保留天然所含成分的蜂蜜；不推定质量、实测现场或LCI。 |
+| rrh-jar | web_evidence | Really Raw Honey, 2 lb. 10 oz. Jar of RRH; 当前产品目录中的产品 ID 623; https://www.reallyrawhoney.com/product/2-lb-10oz-plastic-jar-12ct-case/ | 当前单塑料罐及网上购物车身份；旧URL、宣传重量/尺寸与当前实际订单/标签分别准入核对。 |
+| rrh-returns | web_evidence | Really Raw Honey, Refund and Returns Policy; https://www.reallyrawhoney.com/refund_returns/ | 购买日起退回窗口、实际未用/原状态/原包装/证明条件、原价与特价退款范围、缺陷换货及邮寄退回流程；不得因支付方自动排除资源。 |

@@ -508,7 +508,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | unsd-624 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/624 | 允许市集摊位路径；无数值清单 |
 | unsd-62433 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62433 | 服装零售叶；较窄范围，不涵盖全部叶商品 |
-| greenwich-tees | dataset | https://greenwichmarket.london/guide/detail/department-of-works/ | 仅一手成品印花T恤实例；不泛化棉规格 |
-| greenwich-stalls | dataset | https://greenwichmarket.london/guide/?zones=market-stalls | 确切商户条目标记market-stalls；周围商店条目不是路径证据 |
+| greenwich-tees | web_evidence | https://greenwichmarket.london/guide/detail/department-of-works/ | 仅一手成品印花T恤实例；不泛化棉规格 |
+| greenwich-stalls | web_evidence | https://greenwichmarket.london/guide/?zones=market-stalls | 确切商户条目标记market-stalls；周围商店条目不是路径证据 |
 | ghg-product-allocation | standard | GHG Protocol 2011 Product Life Cycle Accounting and Reporting Standard，第9章；https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 细分／直归、因果物理依据优先、固有非物理共同关口经济分配及全部产出一致。具体驱动、十二个月窗口及全向量应用是候选 PCR 政策，不是实证验证或法律要求。 |
 

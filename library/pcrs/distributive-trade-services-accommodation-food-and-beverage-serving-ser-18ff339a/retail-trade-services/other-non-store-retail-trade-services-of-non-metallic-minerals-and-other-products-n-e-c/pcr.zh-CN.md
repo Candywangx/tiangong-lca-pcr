@@ -296,8 +296,8 @@ UNSD3.0 的62499明确包含货物组163，组624明确允许市场摊位。1631
 | unsd-163 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/163 | 组163含未加工半宝石及其他矿物；不得自动指定石英子类 |
 | unsd-16390 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/16390 | 实际注释将HS2022 2506.10纳入16390；不能假定工业石英身份 |
 | unsd-16310 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/16310 | 未加工简单成形半宝石货物标题；类别身份须原始状态用途 |
-| buyer-flea | dataset | https://www.mineral-auctions.com/dealers.shtml | Mike Kiem历史第一人称跳蚤市场购买小紫水晶晶簇及收藏；无已测清单或完整状态保证 |
-| show-retail | dataset | https://www.xpopress.com/show/profile/1/east-coast-gem-mineral-fossil-show | 公众零售相对批发及石英卖方证据；混合展会也含排除物及赠品 |
+| buyer-flea | web_evidence | https://www.mineral-auctions.com/dealers.shtml | Mike Kiem历史第一人称跳蚤市场购买小紫水晶晶簇及收藏；无已测清单或完整状态保证 |
+| show-retail | web_evidence | https://www.xpopress.com/show/profile/1/east-coast-gem-mineral-fossil-show | 公众零售相对批发及石英卖方证据；混合展会也含排除物及赠品 |
 | coleman-quartz | handbook | https://colemanquartz.com/pages/quartzsite-mineral-show | 一手卖方天然单晶晶簇及上游用水草酸清洗未切割实践；未来建筑内供应不是临时摊位证明 |
 | quartzcity | handbook | https://quartzcitymines.com/ | 一手天然石英类别与清洗站；直播在线销售反证，排除原始摊位订单 |
 | ghg-product | standard | https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 2011年服务单位边界细分物理分配原则；本PCR方法为前瞻声明协议，未采用来源因子 |
