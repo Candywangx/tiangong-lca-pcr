@@ -105,7 +105,7 @@ function clean(value: unknown): string {
 
 function unit(value: unknown): string {
   const text = clean(value);
-  return ({ "千克": "kg", "公斤": "kg", "件": "item", "个": "item" } as Record<string, string>)[text] ?? text;
+  return ({ "千克": "kg", "公斤": "kg", "Item(s)": "item", "件": "item", "个": "item" } as Record<string, string>)[text] ?? text;
 }
 
 function quantity(value: unknown): string | null {
