@@ -62,12 +62,12 @@ reference_flows:
   []
 measurement_rules:
   - id: mu_reference
-    applies_to: "Reference and every normalized row"
+    applies_to: "reference_service"
     required_property_ref:
       name: "Number of items"
       uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
     required_unit: "Item(s)"
-    rule: "Reference output fixed at 1; raw cohort rows q/Q exactly once, Q finite positive; unknown/zero Q blocks"
+    rule: "Only the reference output and compatible accepted cohort count Q use Number of items; reference output is fixed1 Item(s), Q finite positive, and unknown/zero Q blocks. This count requirement does not change any other inventory numerator property or unit."
   - id: mu_power
     applies_to: "Electricity rows"
     required_property_ref:
@@ -764,7 +764,7 @@ dataset_production:
   calculation_rules:
     - id: cr_normalize
       applies_to: "All rows"
-      rule: "For each compatible original cohort Q>0 finite, q_norm=q_allocated/Q once; reference_service=1. No second normalization after expansion. Supplier is called with q_allocated/S then its environmental result/Q."
+      rule: "For each compatible original cohort Q>0 finite, q_norm=q_allocated/Q once; reference_service=1. No second normalization after expansion. Supplier is called with q_allocated/S then its environmental result/Q. Each inventory numerator retains its declared native flow property and unit, such as MJ, kg or m3. Q is only the shared reference-output denominator; it does not convert those numerators to Item(s). Normalize already-expanded environmental vectors separately by coordinate in their own units."
       inputs:
         - q_allocated
         - Q
@@ -881,18 +881,18 @@ data_sources:
     used_for: "Service functional reference, transparent boundary/exclusions and allocation principles only. Carbon framework; no universal asset life, service recipe, treatment yield or all-impact certification. Detailed stock/asset/event rules are candidate authored implementation with foreground records"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2c7eae29450238f0feeba4b815aac9f0b58b05ab268f6a0832de1af6a2b878a6"
+  source_sha256: "sha256:85b05075f72e522cb0059336fab57a9cb0fcea0283f5915b1ef9f50ca09fd947"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5849"
+    - unit_id: "normative_5983"
       family: "system_boundary"
       span:
         start:
-          offset: 5849
+          offset: 5983
           line: 59
           column: 1
         end:
-          offset: 7612
+          offset: 7746
           line: 77
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted brief and existing evidence/physical asset/stock state with retained historical burden and duties |\n| starting_condition_role | Documented starting information and histories, never burden-free reset |\n| product_classification_scope | Standalone landscape architectural advice and qualified testimony only |\n| recursive_input_rule | Record purchased same-category advice as one bounded input with verified supplier scope; expand its supplier once, do not copy supplier foreground; add actual excluded resources separately |\n| upstream_dataset_requirement | Compatible verified native input reference S, geography/time/technology and inclusions; unresolved supplier is a disclosed gap |\n| disclosure | Service gate and finite duties; site resources; stock/asset/event states; supplier overlaps; direct disturbances/emissions; generated/pending/completed waste; scenario versions and omissions |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| sb_scope | Include actual contract-attributable preparation, investigation, ecology/test resources, report/testimony delivery and finite follow-up. Do not import whole landscape project construction/operation or ecological benefits. No fictitious perpetual intellectual-property or waste lifetime share. | un-cpc3-2025; ghg-product-2011 |\n| sb_extend | Inspect every actual process, including remote/hybrid office, site disturbance, travel, heat/water, fuels/chemicals and waste. Add each actual missing atomic flow with owned protocol; record unquantified materiality/route gaps. Known absence needs evidence; unknown is not zero. Supplier package overlaps are removed. | ghg-product-2011 |\n\n"
@@ -912,11 +912,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5849
+              offset: 5983
               line: 59
               column: 1
             end:
-              offset: 5870
+              offset: 6004
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -932,15 +932,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23653"
+    - unit_id: "normative_23787"
       family: "allocation"
       span:
         start:
-          offset: 23653
+          offset: 23787
           line: 403
           column: 1
         end:
-          offset: 25081
+          offset: 25215
           line: 410
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| al_pool | Prefer subdivision/direct attribution. For an unavoidable positive pool A, finite nonnegative causal drivers d_i for all beneficiaries including successful, failed/reworked and idle/reserved work give a_i=A*d_i/sum(d); denominator finite positive. A known zero pool bypasses division after state validation. Unknown/negative/nonfinite data blocks. Failed/idle accounts must settle to evidenced responsible accepted-output cohorts or remain explicit unresolved responsibility, never a terminal zero-output sink. Nonphysical fallback requires justification and sensitivity. | ghg-product-2011 |\n| al_once | Allocate native physical resources before eligible supplier expansion q_native/S, only for upstream product/service INPUTS. S is a finite positive compatible supplier reference quantity, never a carried-vector symbol. Native manufacture-eligible, already-posted manufacture and already-expanded carried vectors are mutually exclusive stages/portions. Physical transfers of posted/carried stock or assets are nonexpandable; carried environmental vectors post directly once with no new supplier call. Normalize aggregate allocated result by original Q once. Waste generation and direct emissions make zero supplier calls; actual specific treatment is a separate input. Reference output stays one. | ghg-product-2011 |\n\n"
@@ -960,11 +960,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23653
+              offset: 23787
               line: 403
               column: 1
             end:
-              offset: 23693
+              offset: 23827
               line: 403
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -980,15 +980,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48410"
+    - unit_id: "normative_48837"
       family: "validation"
       span:
         start:
-          offset: 48410
+          offset: 48837
           line: 465
           column: 1
         end:
-          offset: 49271
+          offset: 49698
           line: 473
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| vr_scope | Verify standalone scope versus83232 bundle; accepted output and all qualifiers, Q finite positive, one normalized reference; service strata not falsely equated | un-cpc3-2025; ghg-product-2011 |\n| vr_balance | Audit atomic actual flows, process-owned protocol/units, all-beneficiary responsibility, supplier input eligibility and S, conserved stock/asset stages, signed vectors and finite event versions; unknown is not zero | ghg-product-2011 |\n| vr_waste | Verify generated/stored/dispatched/received/completed/pending states, original Q and single scenario replacement. Actual route chemistry/technology and completed-input S must match; missing identity, downstream fate or supplier boundary remains explicit incomplete scope and requires review | ghg-product-2011 |\n\n"
@@ -1008,11 +1008,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48410
+              offset: 48837
               line: 465
               column: 1
             end:
-              offset: 48432
+              offset: 48859
               line: 465
               column: 23
           text: "## 9. Validation Rules"
@@ -1032,141 +1032,141 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_scope"
       identity_kind: "explicit"
-      unit_id: "normative_5849"
+      unit_id: "normative_5983"
       source_span:
         start:
-          offset: 6917
+          offset: 7051
           line: 74
           column: 1
         end:
-          offset: 7257
+          offset: 7391
           line: 74
           column: 341
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_extend"
       identity_kind: "explicit"
-      unit_id: "normative_5849"
+      unit_id: "normative_5983"
       source_span:
         start:
-          offset: 7258
+          offset: 7392
           line: 75
           column: 1
         end:
-          offset: 7610
+          offset: 7744
           line: 75
           column: 353
     - pointer: "/allocation_rules/0"
       rule_id: "al_pool"
       identity_kind: "explicit"
-      unit_id: "normative_23653"
+      unit_id: "normative_23787"
       source_span:
         start:
-          offset: 23747
+          offset: 23881
           line: 407
           column: 1
         end:
-          offset: 24351
+          offset: 24485
           line: 407
           column: 605
     - pointer: "/allocation_rules/1"
       rule_id: "al_once"
       identity_kind: "explicit"
-      unit_id: "normative_23653"
+      unit_id: "normative_23787"
       source_span:
         start:
-          offset: 24352
+          offset: 24486
           line: 408
           column: 1
         end:
-          offset: 25079
+          offset: 25213
           line: 408
           column: 728
     - pointer: "/validation_rules/0"
       rule_id: "vr_scope"
       identity_kind: "explicit"
-      unit_id: "normative_48410"
+      unit_id: "normative_48837"
       source_span:
         start:
-          offset: 48486
+          offset: 48913
           line: 469
           column: 1
         end:
-          offset: 48693
+          offset: 49120
           line: 469
           column: 208
     - pointer: "/validation_rules/1"
       rule_id: "vr_balance"
       identity_kind: "explicit"
-      unit_id: "normative_48410"
+      unit_id: "normative_48837"
       source_span:
         start:
-          offset: 48694
+          offset: 49121
           line: 470
           column: 1
         end:
-          offset: 48944
+          offset: 49371
           line: 470
           column: 251
     - pointer: "/validation_rules/2"
       rule_id: "vr_waste"
       identity_kind: "explicit"
-      unit_id: "normative_48410"
+      unit_id: "normative_48837"
       source_span:
         start:
-          offset: 48945
+          offset: 49372
           line: 471
           column: 1
         end:
-          offset: 49269
+          offset: 49696
           line: 471
           column: 325
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5849"
+      unit_id: "normative_5983"
       source_span:
         start:
-          offset: 5849
+          offset: 5983
           line: 59
           column: 1
         end:
-          offset: 5870
+          offset: 6004
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5849"
+      unit_id: "normative_5983"
       source_span:
         start:
-          offset: 5898
+          offset: 6032
           line: 63
           column: 1
         end:
-          offset: 6863
+          offset: 6997
           line: 70
           column: 208
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23653"
+      unit_id: "normative_23787"
       source_span:
         start:
-          offset: 23653
+          offset: 23787
           line: 403
           column: 1
         end:
-          offset: 23693
+          offset: 23827
           line: 403
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48410"
+      unit_id: "normative_48837"
       source_span:
         start:
-          offset: 48410
+          offset: 48837
           line: 465
           column: 1
         end:
-          offset: 48432
+          offset: 48859
           line: 465
           column: 23
 projection_metadata:
@@ -1176,5 +1176,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2c7eae29450238f0feeba4b815aac9f0b58b05ab268f6a0832de1af6a2b878a6"
-  generated_content_sha256: "sha256:ba1dee3554303d3c2c7df3347e94e31543c29446fc41004e0c39a55647a08844"
+    sha256: "sha256:85b05075f72e522cb0059336fab57a9cb0fcea0283f5915b1ef9f50ca09fd947"
+  generated_content_sha256: "sha256:2330a80248b1efc44686b2ba75b738263c670e307baa882ca36c2c65ab1d5515"

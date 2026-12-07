@@ -880,9 +880,9 @@ dataset_production:
       process_id: "treatment"
       flow_role: "paper_treatment; paper_recycling; battery_recycling; sewage_treatment; treatment_electricity"
       record_type: "generation-linked custody, operator completion and settlement records"
-      raw_fields: "generation/lot ID; material/chemistry; original cohort/Q; common interval start/end; generator opening/closing stored; transit opening/closing by transfer leg; operator opening/closing untreated; generation/dispatch/arrival/completed/reject-return dispatch/documented outputs-losses/signed unknown residual [kg or m3]; paired forward/reverse transfer IDs; basis moisture/density; operator technology and dates; electricity [kWh]; actual and scenario component vectors/version/posting IDs ; paper/battery branch: received kg and completed-input kg on the same chemistry/moisture basis; sewage branch: measured whole wet received m3 and actual completed-treatment m3, composition/density; own-electricity branch: metered kWh and MJ conversion, supplier coverage; branch-compatible supplier reference S and actual completed/received bridge r"
-      collection_method: "Read generation records, weighbridge/flowmeter custody and actual operator processing certificates plus treatment-period evidence; prove exact chemistry/route and downstream residues. Distinguish pickup/receipt from completion. Meter uncovered own operations and causal lot drivers; obtain supplier coverage for utilities, chemicals and each species. Trace rejects/handling losses to new records. Distinguish completed-input paper/battery kg, whole wet sewage completed m3 and own-operation electricity MJ row by row, each with a compatible functional/chemical basis and finite positive supplier S. A received-basis supplier requires an evidenced same-branch, same-unit completed/received ratio r and boundary bridge; pending input is not completed, and sewage H2O kg never substitutes for whole wet m3. Convert metered own-electricity kWh to MJ times 3.6, remove supplier-included overlap, and never apply a treatment-kg denominator to electricity. Mandatory aggregation derivation: treatment_chain; allocate current operational quantity among actual lots; retain each lot original Q; replace corresponding scenario once; no asset-lifetime split"
-      unit: "paper/battery: kg completed input and same-basis received kg; sewage: whole wet m3 completed and received; own electricity: kWh times 3.6 to MJ; environmental vectors: original coordinate units"
+      raw_fields: "generation/lot ID; material/chemistry; original cohort/Q; common interval start/end; generator opening/closing stored; transit opening/closing by transfer leg; operator opening/closing untreated; generation/dispatch/arrival/completed/reject-return dispatch/documented outputs-losses/signed unknown residual [kg or m3]; paired forward/reverse transfer IDs; basis moisture/density; operator technology and dates; electricity [kWh]; actual and scenario component vectors/version/posting IDs ; paper/battery branch: received kg and completed-input kg on the same chemistry/moisture basis; sewage branch: measured whole wet received m3 and actual completed-treatment m3, composition/density; own-electricity branch: metered kWh and MJ conversion, supplier coverage; branch-compatible supplier reference S and q_completed for the exact completed scope; traced q_ref_for_completed; r=q_ref_for_completed/q_completed"
+      collection_method: "Read generation records, weighbridge/flowmeter custody and actual operator processing certificates plus treatment-period evidence; prove exact chemistry/route and downstream residues. Distinguish pickup/receipt from completion. Meter uncovered own operations and causal lot drivers; obtain supplier coverage for utilities, chemicals and each species. Trace rejects/handling losses to new records. Distinguish completed-input paper/battery kg, whole wet sewage completed m3 and own-operation electricity MJ row by row, each with a compatible functional/chemical basis and finite positive supplier S. A received-basis supplier requires evidence for the same branch, material/moisture/composition, native unit and exact completed scope. q_completed is the actual completed input for that scope; q_ref_for_completed is only its precisely traced supplier-reference quantity, never the whole received lot. For q_completed>0 both quantities must be finite positive: consistently define r=q_ref_for_completed/q_completed and expand supplier_activity=(q_completed*r)/S once, then normalize once by original Q. A whole-lot completed/received fraction must have a different symbol; it is neither r nor automatically an invertible substitute for r. Any non-unit bridge requires independently justified scope/basis evidence and cannot charge pending input. Known q_completed=0 gives zero treatment-supplier activity without ratio division, while actual receipt/storage/other resources remain separately recorded; unknown completion is not zero. Sewage H2O kg never substitutes for whole wet m3. Convert metered own-electricity kWh to MJ times 3.6, remove supplier-included overlap, and never apply a treatment-kg denominator to electricity. Mandatory aggregation derivation: treatment_chain; allocate current operational quantity among actual lots; retain each lot original Q; replace corresponding scenario once; no asset-lifetime split"
+      unit: "paper/battery: kg completed input and same-basis received kg; sewage: whole wet m3 completed and received; own electricity: kWh times 3.6 to MJ; environmental vectors: original coordinate units ; r: traced supplier-reference unit per same completed-input unit"
       frequency: "every custody event and completed treatment batch; reconcile every version"
       temporal_coverage: "original generation through actual final treatment, even after current service period"
       site_scope: "each storage/transporter/receiving and actual treatment site"
@@ -1017,7 +1017,7 @@ data_sources:
     used_for: "Paper-grade terminology only: chemical-pulp-based woodfree grade, no assertion of zero mechanical pulp, procurement fact, fixed recipe or environmental factor."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5ab05ac8f4d7f844d2cad3310fef272c666ba459d97e283939dab2dec6b52bbb"
+  source_sha256: "sha256:d8f96dfa387fcd73e74ce26624dd978a6844fc8be6e62e26912c4bb7145a7169"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8031"
@@ -1116,15 +1116,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_97729"
+    - unit_id: "normative_98851"
       family: "validation"
       span:
         start:
-          offset: 97729
+          offset: 98851
           line: 788
           column: 1
         end:
-          offset: 101059
+          offset: 102181
           line: 799
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| qualify_service | accepted_service | Reject unsupported residual classification, mixed incompatible function, missing acceptance/duty dates, nonpositive Q or counting failures as output. Enforce strata-specific scope and a complete actual process map. | un-cpc3-2025; ghg-product-2011 |\n| measure_and_expand | all inventory rows | Check each row has one atomic exchange, process-owned protocol, exact native unit, measured conversion, attribution before expansion and one normalization. Preserve blank unresolved UUIDs and missing ranges. No count-compatible surrogate service or factor inferred from identity. | ghg-product-2011 |\n| conserve_histories | facilities | Reconcile stock physical quantities and all posted/carried vector portions. Reconcile K0/B0 plus additions to historical/current postings and remainder for every asset/component phase. Capacity revision is prospective; retirement residual and unposted unused loss cannot disappear. | ghg-product-2011 |\n| settle_original_scope | treatment, duties | Verify original generating responsibility/Q, custody balances and true completion evidence, chemistry/operator compatibility, actual versus pending scope, finite duty expiry and unique scenario replacement/delta receipts. Current operational loads do not inherit asset-lifetime shares. Unresolved residuals, routes or duties prevent completeness. | ghg-product-2011 |\n| no_outcome_credit | all processes | Do not infer beneficial client/regional/tourism outcomes, avoided emissions, recovered-product credits or complete multi-impact validation from a GHG method. Record source limitations, uncertainties and exclusions; separate any expanded consequential comparison. | un-cpc3-2025; ghg-product-2011 |\n| finite_bounds | all processes | All Q values used for normalization must be finite and strictly positive. Native activity x, driver d, stock/custody masses, capacities N, draws and native remainders must be finite and nonnegative with measured units. For active allocation require finite strictly positive sum(d); 0 activity with all 0 drivers bypasses division and posts 0. Positive activity with zero/unknown/nonfinite driver denominator stays unresolved, without numerical shares. For a phase with positive draw require finite N>0 and 0<=sum(d)<=N; cumulative f and native draw must stay within remaining capacity/share, with f in [0,1]. Zero draw bypasses division and leaves the exact remainder unchanged even when N=0. Exhausted capacity permits no new draw until a documented prospective remaining-capacity revision is opened, or stays unresolved; historical postings never change. Validate every supplier-native amount and vector coordinate independently: coordinates must be finite; each allocated coordinate with f in [0,1] lies between min(0,R_i) and max(0,R_i), preserving its documented sign convention, and all postings plus remainder conserve R_i. Signed supplier removals are not invented credits. Native stocks remain >=0; signed balance differences and unknown residuals remain explicit findings, not clamped amounts. Document coordinate-specific numerical/measurement tolerances and investigate violations; missing numerators/denominators/units never become numeric 0. | ghg-product-2011 |\n\n"
@@ -1144,11 +1144,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 97729
+              offset: 98851
               line: 788
               column: 1
             end:
-              offset: 97751
+              offset: 98873
               line: 788
               column: 23
           text: "## 9. Validation Rules"
@@ -1298,79 +1298,79 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "qualify_service"
       identity_kind: "explicit"
-      unit_id: "normative_97729"
+      unit_id: "normative_98851"
       source_span:
         start:
-          offset: 97824
+          offset: 98946
           line: 792
           column: 1
         end:
-          offset: 98112
+          offset: 99234
           line: 792
           column: 289
     - pointer: "/validation_rules/1"
       rule_id: "measure_and_expand"
       identity_kind: "explicit"
-      unit_id: "normative_97729"
+      unit_id: "normative_98851"
       source_span:
         start:
-          offset: 98113
+          offset: 99235
           line: 793
           column: 1
         end:
-          offset: 98457
+          offset: 99579
           line: 793
           column: 345
     - pointer: "/validation_rules/2"
       rule_id: "conserve_histories"
       identity_kind: "explicit"
-      unit_id: "normative_97729"
+      unit_id: "normative_98851"
       source_span:
         start:
-          offset: 98458
+          offset: 99580
           line: 794
           column: 1
         end:
-          offset: 98796
+          offset: 99918
           line: 794
           column: 339
     - pointer: "/validation_rules/3"
       rule_id: "settle_original_scope"
       identity_kind: "explicit"
-      unit_id: "normative_97729"
+      unit_id: "normative_98851"
       source_span:
         start:
-          offset: 98797
+          offset: 99919
           line: 795
           column: 1
         end:
-          offset: 99210
+          offset: 100332
           line: 795
           column: 414
     - pointer: "/validation_rules/4"
       rule_id: "no_outcome_credit"
       identity_kind: "explicit"
-      unit_id: "normative_97729"
+      unit_id: "normative_98851"
       source_span:
         start:
-          offset: 99211
+          offset: 100333
           line: 796
           column: 1
         end:
-          offset: 99546
+          offset: 100668
           line: 796
           column: 336
     - pointer: "/validation_rules/5"
       rule_id: "finite_bounds"
       identity_kind: "explicit"
-      unit_id: "normative_97729"
+      unit_id: "normative_98851"
       source_span:
         start:
-          offset: 99547
+          offset: 100669
           line: 797
           column: 1
         end:
-          offset: 101057
+          offset: 102179
           line: 797
           column: 1511
   diagnostics:
@@ -1412,14 +1412,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_97729"
+      unit_id: "normative_98851"
       source_span:
         start:
-          offset: 97729
+          offset: 98851
           line: 788
           column: 1
         end:
-          offset: 97751
+          offset: 98873
           line: 788
           column: 23
 projection_metadata:
@@ -1429,5 +1429,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5ab05ac8f4d7f844d2cad3310fef272c666ba459d97e283939dab2dec6b52bbb"
-  generated_content_sha256: "sha256:b3db22aee5fd604c29b04cf01919ba4bc40dbd09172fbf455aa74aaec6adfbb0"
+    sha256: "sha256:d8f96dfa387fcd73e74ce26624dd978a6844fc8be6e62e26912c4bb7145a7169"
+  generated_content_sha256: "sha256:9ceddb66c255f983ea31f48f097d645945b9fbc3da0edf522d1e53e18ab1cecd"

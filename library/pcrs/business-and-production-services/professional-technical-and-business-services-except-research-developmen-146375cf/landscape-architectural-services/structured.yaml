@@ -666,8 +666,8 @@ dataset_production:
       process_id: "p_design"
       flow_role: "Segregated uncoated printing-paper waste"
       record_type: "primary measurement/reconciliation record"
-      raw_fields: "generation batch/date; original generator/cohort/Q; paper grade/ink/contamination; kg from print spoilage and unused loss; stock linkage; custody stage masses/dates; receiver; actual route; completion/version IDs"
-      collection_method: "Link waste weights/grade to generating print or stock-loss records; distinguish stored, dispatched, in transit, received-pending and completed input; treatment is paper_sorting when evidenced."
+      raw_fields: "generation batch/date; original generator/cohort/Q; paper grade/ink/contamination; kg from print spoilage and unused loss; stock linkage; custody stage masses/dates; receiver; actual route; completion/version IDs; common interval start/end; same original input/moisture basis; G/T/O opening and closing; generation; dispatch_G; receipt_O; return_received_G; each other_in/other_out with paired IDs; internal versus external transfers; pre-completion loss amount and evidenced fate; process stock/auxiliary inputs and outputs if relevant; signed unresolved residual; immutable original Q"
+      collection_method: "Link waste weights/grade to generating print or stock-loss records; distinguish stored, dispatched, in transit, received-pending and completed input; treatment is paper_sorting when evidenced. Reconcile each dated custody leg using the complete generator/transit/operator equations; pair returns exactly once and retain external transfers and pre-completion losses separately from completed input. Do not infer a species or compartment from a residual, and do not reset original Q when custody or accounting period changes."
       unit: "kg"
       frequency: "each job, lot, interval or completion"
       temporal_coverage: "Original cohort plus historic stocks/assets and finite pending duties"
@@ -678,8 +678,8 @@ dataset_production:
       process_id: "p_design"
       flow_role: "Segregated solid polylactic acid print scrap"
       record_type: "primary measurement/reconciliation record"
-      raw_fields: "generation batch/date; original cohort/Q; PLA grade/contaminants; supports/failures/unused-loss kg; retained model kg; custody stage masses/dates; route/operator; completion and pending/version evidence"
-      collection_method: "Reconcile calibrated scrap weights with filament/model mass ledger and custody IDs; no inferred composting, degradation, air fate or default recovery yield."
+      raw_fields: "generation batch/date; original cohort/Q; PLA grade/contaminants; supports/failures/unused-loss kg; retained model kg; custody stage masses/dates; route/operator; completion and pending/version evidence; common interval start/end; same original input/moisture basis; G/T/O opening and closing; generation; dispatch_G; receipt_O; return_received_G; each other_in/other_out with paired IDs; internal versus external transfers; pre-completion loss amount and evidenced fate; process stock/auxiliary inputs and outputs if relevant; signed unresolved residual; immutable original Q"
+      collection_method: "Reconcile calibrated scrap weights with filament/model mass ledger and custody IDs; no inferred composting, degradation, air fate or default recovery yield. Reconcile each dated custody leg using the complete generator/transit/operator equations; pair returns exactly once and retain external transfers and pre-completion losses separately from completed input. Do not infer a species or compartment from a residual, and do not reset original Q when custody or accounting period changes."
       unit: "kg"
       frequency: "each job, lot, interval or completion"
       temporal_coverage: "Original cohort plus historic stocks/assets and finite pending duties"
@@ -714,8 +714,8 @@ dataset_production:
       process_id: "p_close"
       flow_role: "Dry mechanical sorting and baling of segregated uncoated printing-paper waste"
       record_type: "primary measurement/reconciliation record"
-      raw_fields: "original generator/cohort/Q; grade/contamination; generation/storage/dispatch/receipt dates and kg; actual technology/operator; completion date/input kg; bale/reject measured kg; downstream route/evidence; completed-input S; prior scenario/posting/version IDs"
-      collection_method: "Verify completed batch/operator weigh records: entry is compatible waste at dry sorting line, exit is paper bales and segregated rejects. Transport, pulping and reject disposal need separate evidenced coverage/routes or explicit gaps; no credit/default yield."
+      raw_fields: "original generator/cohort/Q; grade/contamination; generation/storage/dispatch/receipt dates and kg; actual technology/operator; completion date/input kg; bale/reject measured kg; downstream route/evidence; completed-input S; prior scenario/posting/version IDs; common interval start/end; same original input/moisture basis; G/T/O opening and closing; generation; dispatch_G; receipt_O; return_received_G; each other_in/other_out with paired IDs; internal versus external transfers; pre-completion loss amount and evidenced fate; process stock/auxiliary inputs and outputs if relevant; signed unresolved residual; immutable original Q"
+      collection_method: "Verify completed batch/operator weigh records: entry is compatible waste at dry sorting line, exit is paper bales and segregated rejects. Transport, pulping and reject disposal need separate evidenced coverage/routes or explicit gaps; no credit/default yield. Reconcile each dated custody leg using the complete generator/transit/operator equations; pair returns exactly once and retain external transfers and pre-completion losses separately from completed input. Do not infer a species or compartment from a residual, and do not reset original Q when custody or accounting period changes."
       unit: "kg"
       frequency: "each job, lot, interval or completion"
       temporal_coverage: "Original cohort plus historic stocks/assets and finite pending duties"
@@ -793,12 +793,17 @@ dataset_production:
         - ghg-product-2011
     - id: c_events
       applies_to: "cp_events; paper_waste; pla_waste"
-      rule: "Preserve actual and pending versions separately; replace matched forecasts once. Generated waste=stored+in-transit+received-pending+completed-input for an identified batch, with cumulative dispatch/receipt as separate transfer logs, not additional quantities. Completed treatment input links measured exit outputs/fates; missing downstream routes remain gaps."
+      rule: "Preserve actual and pending versions separately and replace matched forecasts once. For every original waste lot retain its generating cohort and original finite positive Q. Use the same interval [t0,t1) and the same declared material, moisture/composition and input basis throughout the custody ledger. G, T and O denote mutually exclusive generator storage, transit and operator-pending states. dispatch_G counts only G-to-T transfers, receipt_O only T-to-O receipts, and return_received_G only actual T-to-G returns. Direct G-to-O or O-to-G legs use only the paired other_in/other_out terms and never these three dedicated counters. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Record each direct receipt, return, reject, cross-custodian transfer and evidenced pre-completion loss explicitly in the appropriate other_in/other_out term, with paired event IDs: an operator return via transit is O other_out/T other_in and then T return_received_G/G return_received_G, not an additional generation or a duplicated direct return. Direct generator-to-operator transfers use paired G other_out/O other_in. Each other_out term distinguishes internal transfers from actual boundary exits and pre-completion losses; retain the specific evidenced fate and continuing original-cohort responsibility for each exit. Sum the three ledgers only after cancelling paired internal transfers: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Dispatch/receipt logs are not additional final quantities, returned material is not generated twice, and processing a lot through successive downstream stages does not multiply this ledger completion. All measured stocks/flows must be finite nonnegative; retain each signed unresolved residual separately as a blocking reconciliation gap, never as inferred air, completed treatment or a balancing quantity. completed_input is the actual original input whose specifically named operation completed during this interval, not received quantity, pre-completion loss, or recovered-product yield. Keep treatment-stage physical inputs, water/reagents, process stocks, products, residues and species-specific losses in a separate actual process balance; if partial processing changes the material, retain original-input status equivalents separately from measured physical masses and disclose unresolved conversion. Only cumulative quantities measured from the same evidenced zero-opening lot origin may omit total_open. All custody, completion, scenario replacements and any transferred follow-on duties retain original Q; no unsupported credit or disappearance of burden is allowed.  Waste-generation output remains generation/original Q; only evidenced actual completion invokes a compatible completed-input supplier. Keep treatment products, residues and downstream routes separate; unknown is not zero."
       inputs:
-        - "original generator/Q"
-        - "custody/completion"
-        - "actual/scenario/version"
-        - resources
+        - "original lot/Q"
+        - "common interval"
+        - "G/T/O openings and closings"
+        - "generation/dispatch/receipt/returns"
+        - "other inputs/outputs"
+        - "pre-completion losses and fates"
+        - "completed input"
+        - "paired event/version"
+        - "actual/pending resources"
       output: "once-only actual burden and explicit pending scope"
       source_ids:
         - ghg-product-2011
@@ -851,7 +856,7 @@ data_sources:
     used_for: "Functional service unit, transparent boundary/exclusions and allocation hierarchy only. GHG framework does not certify all impacts or prescribe these candidate resource ledgers, landscape practices, capacities or numerical examples."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:24f00ec3f9e6411efc03c77322c579f8ed5197645b5df0b400bfdcffcfcad511"
+  source_sha256: "sha256:dd9bb7bf6374fb7551a91c26e6c0a6b4c497720ce3c4ae680ba83a79c8191102"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5683"
@@ -950,16 +955,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53407"
+    - unit_id: "normative_59374"
       family: "validation"
       span:
         start:
-          offset: 53407
-          line: 445
+          offset: 59374
+          line: 451
           column: 1
         end:
-          offset: 54370
-          line: 453
+          offset: 60337
+          line: 459
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_basis | reference and normalization | Reject missing qualifiers, Q<=0/nonfinite, incompatible service units or supplier S, duplicate normalization and unverified identities as complete validation. Report unperformed/inconclusive checks. | `ghg-product-2011` |\n| v_histories | allocation and ledgers | Check a_shared/a_assets/a_stocks/a_events, positive denominators, original histories, physical/vector conservation, all beneficiaries, retirement and forecasts. Unknown or invalid operands block use; no arbitrary defaults. | `ghg-product-2011` |\n| v_routes | conditional routes and disclosures | Verify actual technology/chemistry, process-owned row protocols and source roles in both languages. Custody receipt is not completed treatment. Preserve pending and downstream gaps; no zero burden or client benefit is inferred. | `un-cpc-2025`; `ghg-product-2011` |\n\n"
       headings:
@@ -978,12 +983,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53407
-              line: 445
+              offset: 59374
+              line: 451
               column: 1
             end:
-              offset: 53429
-              line: 445
+              offset: 59396
+              line: 451
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1106,41 +1111,41 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "v_basis"
       identity_kind: "explicit"
-      unit_id: "normative_53407"
+      unit_id: "normative_59374"
       source_span:
         start:
-          offset: 53502
-          line: 449
+          offset: 59469
+          line: 455
           column: 1
         end:
-          offset: 53765
-          line: 449
+          offset: 59732
+          line: 455
           column: 264
     - pointer: "/validation_rules/1"
       rule_id: "v_histories"
       identity_kind: "explicit"
-      unit_id: "normative_53407"
+      unit_id: "normative_59374"
       source_span:
         start:
-          offset: 53766
-          line: 450
+          offset: 59733
+          line: 456
           column: 1
         end:
-          offset: 54052
-          line: 450
+          offset: 60019
+          line: 456
           column: 287
     - pointer: "/validation_rules/2"
       rule_id: "v_routes"
       identity_kind: "explicit"
-      unit_id: "normative_53407"
+      unit_id: "normative_59374"
       source_span:
         start:
-          offset: 54053
-          line: 451
+          offset: 60020
+          line: 457
           column: 1
         end:
-          offset: 54368
-          line: 451
+          offset: 60335
+          line: 457
           column: 316
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1181,15 +1186,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53407"
+      unit_id: "normative_59374"
       source_span:
         start:
-          offset: 53407
-          line: 445
+          offset: 59374
+          line: 451
           column: 1
         end:
-          offset: 53429
-          line: 445
+          offset: 59396
+          line: 451
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1198,5 +1203,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:24f00ec3f9e6411efc03c77322c579f8ed5197645b5df0b400bfdcffcfcad511"
-  generated_content_sha256: "sha256:c9f83df73b703cf48beea3dd551cb1b3e946e77116f676d62efced750b214793"
+    sha256: "sha256:dd9bb7bf6374fb7551a91c26e6c0a6b4c497720ce3c4ae680ba83a79c8191102"
+  generated_content_sha256: "sha256:ff79cb337b9714b02cf26a85b18eb3d4a6c2bea3f735ee029e181a68020d695f"
