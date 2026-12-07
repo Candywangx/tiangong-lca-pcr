@@ -614,6 +614,16 @@ export function syncStructured(options: BuilderOptions): string[] {
       const markdownPath = path.join(workspaceDir, PCR_EN_FILE);
       const markdown = readRequiredText(markdownPath, "canonical Markdown file");
       const projection = parsePcrMarkdownToStructured(markdown);
+      if (projection.projectionIssues.length > 0) {
+        throw operationError(
+          "PCR sync generated projection validation failed",
+          root,
+          paths.pcrDir,
+          projection.projectionIssues.map(
+            (issue) => `process ${issue.processId} flow "${issue.role || issue.name || issue.rowId}" ${issue.message}`,
+          ),
+        );
+      }
       const structuredText = structuredProjectionYaml(projection, { sourceMarkdown: markdown });
       const schemaProblems = structuredSchemaProblems(structuredText, "generated structured projection");
       if (schemaProblems.length > 0) {

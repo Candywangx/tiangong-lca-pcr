@@ -54,6 +54,15 @@ export interface CalculationRule {
 }
 export interface DataQualityRequirement { id: string; applies_to: string; requirement: string; evidence: string; }
 export interface DataSource { id: string; type: string; reference: string; used_for: string; }
+export interface ProjectionIssue {
+  processId: string;
+  rowId: string;
+  role: string;
+  name: string;
+  field: "direction" | "flow_type";
+  value: string;
+  message: string;
+}
 export interface PcrMarkdownProjection {
   productCategoryIdentity: FlatFields | null; functionalUnit: FlatFields | null;
   systemBoundary: { rules: NormativeRule[] }; boundaryAbstraction: FlatFields | null;
@@ -64,6 +73,7 @@ export interface PcrMarkdownProjection {
   dataQualityRequirements: DataQualityRequirement[]; validationRules: NormativeRule[];
   publishedDatasetProfile: FlatFields | null; dataSources: DataSource[];
   normativeContext: NormativeProjectionContext;
+  projectionIssues: ProjectionIssue[];
 }
 interface ParsedBullet { indent: number; key: string; value: string; }
 type FlowCardFields = Record<string, string | FlatFields>;
@@ -164,7 +174,7 @@ function controlledValue(value: unknown) {
   return stripInlineCode(value);
 }
 
-function normalizeDirection(value: unknown) {
+function normalizeDirection(value: unknown): InventoryDirection | "" {
   const raw = controlledValue(value).trim().toLowerCase();
   const normalized = normalizeStructuredId(raw);
   if (
@@ -181,10 +191,10 @@ function normalizeDirection(value: unknown) {
   ) {
     return "outputs";
   }
-  return normalized;
+  return "";
 }
 
-function normalizeFlowType(value: unknown) {
+function normalizeFlowType(value: unknown): InventoryFlowType | "" {
   const raw = controlledValue(value).trim().toLowerCase();
   const normalized = normalizeStructuredId(raw);
   if (["product", "product_flow", "product_flows"].includes(normalized)) {
@@ -205,7 +215,7 @@ function normalizeFlowType(value: unknown) {
   if (["基本流", "环境流"].includes(raw)) {
     return "elementary";
   }
-  return normalized;
+  return "";
 }
 
 function normalizeFlowCardKey(value: unknown) {
@@ -705,6 +715,7 @@ export function parsePcrMarkdownToStructured(markdown: string): PcrMarkdownProje
   const dataQualityRequirements: DataQualityRequirement[] = [];
   let publishedDatasetProfile: FlatFields | null = null;
   const dataSources: DataSource[] = [];
+  const projectionIssues: ProjectionIssue[] = [];
   let section = "";
   let subSection = "";
   let currentProcess: ProcessInventoryEntry | null = null;
@@ -791,38 +802,69 @@ export function parsePcrMarkdownToStructured(markdown: string): PcrMarkdownProje
     if (flowCard && section === "process_inventory" && currentProcess && direction && flowType) {
       const { fields, description, nextIndex } = parseFlowCardFields(lines, index + 1);
       const flowTitle = parseTitledId(flowCard[1]);
-      const rowDirection = normalizeDirection(fields.direction ?? "") || direction;
-      const rowFlowType = normalizeFlowType(fields.flow_type ?? "") || flowType;
-      const row: InventoryFlow = {
-        row_id: flowTitle.id,
-        role: stripInlineCode(fields.role ?? flowTitle.label),
-        name: labelWithoutUuid(fields.selected_flow ?? fields.flow ?? ""),
-        flow_type: rowFlowType,
-        uuid: extractFirstUuid(fields.selected_flow ?? fields.flow ?? fields.uuid ?? ""),
-        property_unit: stripInlineCode(fields.flow_property_unit ?? fields.property_unit ?? ""),
-        description,
-        amount: {
-          expression: stripInlineCode(fields.amount ?? fields.amount_expression ?? ""),
-          value_mode: normalizeStructuredId(controlledValue(fields.value_mode ?? "")),
-          specificity: normalizeStructuredId(controlledValue(fields.specificity ?? "")),
-          basis: {
-            text: stripInlineCode(fields.basis ?? ""),
-            kind: normalizeStructuredId(controlledValue(fields.basis_kind ?? "")),
+      const role = stripInlineCode(fields.role ?? flowTitle.label);
+      const name = labelWithoutUuid(fields.selected_flow ?? fields.flow ?? "");
+      const explicitDirection = typeof fields.direction === "string" ? fields.direction.trim() : "";
+      const normalizedDirection = explicitDirection ? normalizeDirection(explicitDirection) : "";
+      const explicitFlowType = typeof fields.flow_type === "string" ? fields.flow_type.trim() : "";
+      const normalizedFlowType = explicitFlowType ? normalizeFlowType(explicitFlowType) : "";
+      let hasFlowCardError = false;
+      if (explicitDirection && !normalizedDirection) {
+        const invalidValue = controlledValue(explicitDirection).trim() || explicitDirection;
+        projectionIssues.push({
+          processId: currentProcess.id,
+          rowId: flowTitle.id,
+          role,
+          name,
+          field: "direction",
+          value: invalidValue,
+          message: `has invalid direction "${invalidValue}"`,
+        });
+        hasFlowCardError = true;
+      }
+      if (explicitFlowType && !normalizedFlowType) {
+        const invalidValue = controlledValue(explicitFlowType).trim() || explicitFlowType;
+        projectionIssues.push({
+          processId: currentProcess.id,
+          rowId: flowTitle.id,
+          role,
+          name,
+          field: "flow_type",
+          value: invalidValue,
+          message: `has invalid flow_type "${invalidValue}"`,
+        });
+        hasFlowCardError = true;
+      }
+      if (!hasFlowCardError) {
+        const rowDirection: InventoryDirection = normalizedDirection || direction;
+        const rowFlowType: InventoryFlowType = normalizedFlowType || flowType;
+        const row: InventoryFlow = {
+          row_id: flowTitle.id,
+          role,
+          name,
+          flow_type: rowFlowType,
+          uuid: extractFirstUuid(fields.selected_flow ?? fields.flow ?? fields.uuid ?? ""),
+          property_unit: stripInlineCode(fields.flow_property_unit ?? fields.property_unit ?? ""),
+          description,
+          amount: {
+            expression: stripInlineCode(fields.amount ?? fields.amount_expression ?? ""),
+            value_mode: normalizeStructuredId(controlledValue(fields.value_mode ?? "")),
+            specificity: normalizeStructuredId(controlledValue(fields.specificity ?? "")),
+            basis: {
+              text: stripInlineCode(fields.basis ?? ""),
+              kind: normalizeStructuredId(controlledValue(fields.basis_kind ?? "")),
+            },
+            evidence: {
+              kind: normalizeStructuredId(controlledValue(fields.evidence_kind ?? "")),
+              collection_protocol_id: normalizeStructuredId(
+                fields.collection_protocol_id ?? fields.protocol_id ?? "",
+              ),
+              source_ids: extractSourceIds(fields.source_ids ?? fields.sources ?? ""),
+            },
+            ranges: parseRangeEntries(fields),
           },
-          evidence: {
-            kind: normalizeStructuredId(controlledValue(fields.evidence_kind ?? "")),
-            collection_protocol_id: normalizeStructuredId(
-              fields.collection_protocol_id ?? fields.protocol_id ?? "",
-            ),
-            source_ids: extractSourceIds(fields.source_ids ?? fields.sources ?? ""),
-          },
-          ranges: parseRangeEntries(fields),
-        },
-      };
-      if ((rowDirection === "inputs" || rowDirection === "outputs") && (rowFlowType === "product" || rowFlowType === "waste" || rowFlowType === "elementary")) {
+        };
         currentProcess[rowDirection][rowFlowType].push(row);
-      } else {
-        currentProcess.inputs.product.push(row);
       }
       index = nextIndex - 1;
       continue;
@@ -902,5 +944,6 @@ export function parsePcrMarkdownToStructured(markdown: string): PcrMarkdownProje
     publishedDatasetProfile,
     dataSources,
     normativeContext: normative.context,
+    projectionIssues,
   };
 }

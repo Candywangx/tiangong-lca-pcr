@@ -2,14 +2,14 @@ import {item,goalError} from "./fixtures/assertions.ts";
 import {jsonRecord,records} from "./domain.ts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { lstatSync, mkdirSync, mkdtempSync, realpathSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { lstatSync, mkdirSync, mkdtempSync, realpathSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 
 import { createSyntheticBaseline } from "./synthetic-baseline.ts";
 import { captureExpectedFiles, captureExpectedFilesFromCommit, landFilesCas } from "./landing.ts";
-import { ensureGoalWorktree } from "./worktrees.ts";
+import { ensureGoalWorktree, ensureWorkspaceDependencies } from "./worktrees.ts";
 
 function git(root:string, args:string[]) {
   return execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
@@ -253,5 +253,161 @@ test("CAS landing resumes an interrupted prepared journal without overwriting a 
   } finally {
     rmSync(root, { recursive: true, force: true });
     rmSync(source, { recursive: true, force: true });
+  }
+});
+
+test("CAS landing detects dangling symlinks in destination/source and unlinks expected dangling symlinks on delete", { skip: process.platform === "win32" ? "Creating symbolic links requires host privileges" : false }, () => {
+  const root = fixtureRepo();
+  const source = realpathSync(mkdtempSync(path.join(tmpdir(), "tiangong-goal-dangling-source-")));
+  try {
+    const relative = "library/pcrs/category/item/dangling.txt";
+    const destination = path.join(root, relative);
+    const missingTarget = path.join(root, "does-not-exist-target");
+
+    // 1. Dangling symlink at destination is classified as symlink (not missing) and triggers CAS conflict against expected missing.
+    const expectedMissing = captureExpectedFiles(root, [relative]);
+    assert.equal(item(expectedMissing[relative]).kind, "missing");
+    symlinkSync(missingTarget, destination);
+    const actualDangling = captureExpectedFiles(root, [relative]);
+    assert.equal(item(actualDangling[relative]).kind, "symlink");
+    mkdirSync(path.dirname(path.join(source, relative)), { recursive: true });
+    writeFileSync(path.join(source, relative), "fresh content\n");
+    assert.throws(
+      () => landFilesCas({
+        projectRoot: root,
+        sourceRoot: source,
+        paths: [relative],
+        expected: expectedMissing,
+        stateDir: path.join(root, "state/dangling-conflict"),
+        snapshotId: "snapshot-dangling-conflict",
+      }),
+      (error) => goalError(error).code === "GOAL_LAND_CAS_CONFLICT",
+    );
+
+    // 2. Dangling symlink in sourceRoot is rejected as GOAL_LAND_SOURCE_INVALID instead of silently treated as missing.
+    rmSync(path.join(source, relative));
+    symlinkSync(path.join(source, "absent-source-target"), path.join(source, relative));
+    assert.throws(
+      () => landFilesCas({
+        projectRoot: root,
+        sourceRoot: source,
+        paths: [relative],
+        expected: actualDangling,
+        stateDir: path.join(root, "state/dangling-source"),
+        snapshotId: "snapshot-dangling-source",
+      }),
+      (error) => goalError(error).code === "GOAL_LAND_SOURCE_INVALID",
+    );
+    rmSync(path.join(source, relative));
+
+    // 3. When source deletes the path and destination is an expected dangling symlink, landFilesCas unlinks it.
+    const deleted = landFilesCas({
+      projectRoot: root,
+      sourceRoot: source,
+      paths: [relative],
+      expected: actualDangling,
+      stateDir: path.join(root, "state/dangling-delete"),
+      snapshotId: "snapshot-dangling-delete",
+    });
+    assert.equal(deleted.status, "landed");
+    assert.equal(item(captureExpectedFiles(root, [relative])[relative]).kind, "missing");
+
+    // 4. Recovery journal deletion also unlinks an expected dangling symlink.
+    symlinkSync(missingTarget, destination);
+    const recoverExpected = captureExpectedFiles(root, [relative]);
+    const recoverState = path.join(root, "state/dangling-recover");
+    const operationDir = path.join(recoverState, "landings/snapshot-dangling-recover");
+    mkdirSync(operationDir, { recursive: true });
+    writeFileSync(path.join(operationDir, "journal.json"), `${JSON.stringify({
+      schema_version: 1,
+      snapshot_id: "snapshot-dangling-recover",
+      status: "applying",
+      paths: [relative],
+      expected: recoverExpected,
+      sources: [{ repoPath: relative, absolutePath: path.join(source, relative), fingerprint: { kind: "missing", sha256: null, size: 0 } }],
+    }, null, 2)}\n`);
+    const recovered = landFilesCas({
+      projectRoot: root,
+      sourceRoot: source,
+      paths: [relative],
+      expected: recoverExpected,
+      stateDir: recoverState,
+      snapshotId: "snapshot-dangling-recover",
+    });
+    assert.equal(recovered.status, "recovered_landing");
+    assert.equal(item(captureExpectedFiles(root, [relative])[relative]).kind, "missing");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(source, { recursive: true, force: true });
+  }
+});
+
+test("worktree containment handles symlinked parent roots (macOS /tmp pattern), rejects escapes, and catches dangling node_modules symlinks", { skip: process.platform === "win32" ? "Creating symbolic links requires host privileges" : false }, () => {
+  const outer = realpathSync(mkdtempSync(path.join(tmpdir(), "tiangong-goal-worktree-alias-")));
+  const realRoot = path.join(outer, "real-repo");
+  const aliasParent = path.join(outer, "alias-parent");
+  const aliasRoot = path.join(aliasParent, "repo");
+  try {
+    mkdirSync(realRoot, { recursive: true });
+    git(realRoot, ["init", "-q"]);
+    git(realRoot, ["config", "user.name", "Goal Test"]);
+    git(realRoot, ["config", "user.email", "goal@example.invalid"]);
+    writeFileSync(path.join(realRoot, "tracked.txt"), "base\n");
+    writeFileSync(path.join(realRoot, ".gitignore"), "node_modules/\n.worktrees/\n");
+    git(realRoot, ["add", "."]);
+    git(realRoot, ["commit", "-qm", "base"]);
+    const commit = git(realRoot, ["rev-parse", "HEAD"]);
+    mkdirSync(path.join(realRoot, "node_modules/ajv"), { recursive: true });
+    writeFileSync(path.join(realRoot, "node_modules/ajv/package.json"), "{}\n");
+
+    mkdirSync(aliasParent, { recursive: true });
+    symlinkSync(realRoot, aliasRoot);
+
+    // Valid worktree path via symlinked parent root succeeds even before .worktrees exists.
+    const created = ensureGoalWorktree({
+      projectRoot: aliasRoot,
+      worktreePath: path.join(aliasRoot, ".worktrees/author-alias"),
+      commit,
+      branch: "goal/author-alias",
+    });
+    assert.equal(created.created, true);
+    assert.equal(created.path, path.join(realRoot, ".worktrees/author-alias"));
+
+    // Rejects parent directory (relative === "..") and paths outside projectRoot.
+    assert.throws(
+      () => ensureGoalWorktree({ projectRoot: aliasRoot, worktreePath: outer, commit, branch: "goal/parent-dir" }),
+      (error) => goalError(error).code === "GOAL_WORKTREE_PATH_INVALID",
+    );
+    assert.throws(
+      () => ensureGoalWorktree({ projectRoot: aliasRoot, worktreePath: path.join(outer, "outside-wt"), commit, branch: "goal/outside" }),
+      (error) => goalError(error).code === "GOAL_WORKTREE_PATH_INVALID",
+    );
+
+    // Rejects symlinked worktree parent that escapes projectRoot.
+    const outsideDir = path.join(outer, "escape-target");
+    mkdirSync(outsideDir);
+    symlinkSync(outsideDir, path.join(realRoot, ".worktrees/escape-link"));
+    assert.throws(
+      () => ensureGoalWorktree({ projectRoot: aliasRoot, worktreePath: path.join(aliasRoot, ".worktrees/escape-link/child"), commit, branch: "goal/escape" }),
+      (error) => goalError(error).code === "GOAL_WORKTREE_PATH_INVALID",
+    );
+
+    // Dangling symlink in worktree/node_modules/<pkg> throws GOAL_WORKTREE_DEPENDENCY_CONFLICT instead of EEXIST.
+    rmSync(path.join(created.path, "node_modules/ajv"));
+    symlinkSync(path.join(outer, "nonexistent-pkg"), path.join(created.path, "node_modules/ajv"));
+    assert.throws(
+      () => ensureWorkspaceDependencies({ projectRoot: realRoot, worktreePath: created.path }),
+      (error) => goalError(error).code === "GOAL_WORKTREE_DEPENDENCY_CONFLICT",
+    );
+
+    // Dangling symlink as worktree/node_modules throws GOAL_WORKTREE_DEPENDENCY_PATH_INVALID.
+    rmSync(path.join(created.path, "node_modules"), { recursive: true, force: true });
+    symlinkSync(path.join(outer, "nonexistent-nm"), path.join(created.path, "node_modules"));
+    assert.throws(
+      () => ensureWorkspaceDependencies({ projectRoot: realRoot, worktreePath: created.path }),
+      (error) => goalError(error).code === "GOAL_WORKTREE_DEPENDENCY_PATH_INVALID",
+    );
+  } finally {
+    rmSync(outer, { recursive: true, force: true });
   }
 });

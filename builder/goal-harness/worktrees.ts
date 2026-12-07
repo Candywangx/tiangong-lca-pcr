@@ -1,15 +1,17 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, symlinkSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, realpathSync, symlinkSync, type Stats } from "node:fs";
 import path from "node:path";
 
+import { errorCode } from "./domain.ts";
 import { GoalHarnessError } from "./errors.ts";
 
 interface WorktreeOptions { projectRoot: string; worktreePath: string; commit: string; branch: string }
 export interface GoalWorktree { created: boolean; path: string; commit: string; branch: string }
 export function ensureGoalWorktree({ projectRoot, worktreePath, commit, branch }: WorktreeOptions): GoalWorktree {
   const resolvedRoot = realpathSync(projectRoot);
-  const resolvedPath = path.resolve(worktreePath);
-  if (path.relative(resolvedRoot, resolvedPath).startsWith("..")) {
+  const resolvedPath = resolvePathWithRealAncestor(worktreePath);
+  const relative = path.relative(resolvedRoot, resolvedPath);
+  if (relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
     throw new GoalHarnessError("GOAL_WORKTREE_PATH_INVALID", `Worktree must be inside project root: ${resolvedPath}`);
   }
   if (existsSync(resolvedPath)) {
@@ -42,14 +44,17 @@ export function ensureGoalWorktree({ projectRoot, worktreePath, commit, branch }
 
 export function ensureWorkspaceDependencies({ projectRoot, worktreePath }: Pick<WorktreeOptions, "projectRoot" | "worktreePath">): { available: boolean; linked: string[] } {
   const sourceRoot = path.join(projectRoot, "node_modules");
-  if (!existsSync(sourceRoot)) return { available: false, linked: [] };
-  const sourceStat = lstatSync(sourceRoot);
+  const sourceStat = lstatOrNull(sourceRoot);
+  if (sourceStat === null) return { available: false, linked: [] };
   if (!sourceStat.isDirectory() || sourceStat.isSymbolicLink()) {
     throw new GoalHarnessError("GOAL_WORKTREE_DEPENDENCY_SOURCE_INVALID", `Project dependency root must be a real directory: ${sourceRoot}`);
   }
   const targetRoot = path.join(worktreePath, "node_modules");
-  if (!existsSync(targetRoot)) mkdirSync(targetRoot, { mode: 0o755 });
-  const targetStat = lstatSync(targetRoot);
+  let targetStat = lstatOrNull(targetRoot);
+  if (targetStat === null) {
+    mkdirSync(targetRoot, { mode: 0o755 });
+    targetStat = lstatSync(targetRoot);
+  }
   if (!targetStat.isDirectory() || targetStat.isSymbolicLink()) {
     throw new GoalHarnessError("GOAL_WORKTREE_DEPENDENCY_PATH_INVALID", `Worktree dependency root must be a real directory: ${targetRoot}`);
   }
@@ -57,8 +62,18 @@ export function ensureWorkspaceDependencies({ projectRoot, worktreePath }: Pick<
   for (const entry of readdirSync(sourceRoot, { withFileTypes: true })) {
     const source = path.join(sourceRoot, entry.name);
     const target = path.join(targetRoot, entry.name);
-    if (existsSync(target)) {
-      if (!lstatSync(target).isSymbolicLink() || realpathSync(target) !== realpathSync(source)) {
+    const entryStat = lstatOrNull(target);
+    if (entryStat !== null) {
+      if (!entryStat.isSymbolicLink()) {
+        throw new GoalHarnessError("GOAL_WORKTREE_DEPENDENCY_CONFLICT", `Dependency mirror entry is not the expected link: ${target}`);
+      }
+      let targetRealPath: string;
+      try {
+        targetRealPath = realpathSync(target);
+      } catch {
+        throw new GoalHarnessError("GOAL_WORKTREE_DEPENDENCY_CONFLICT", `Dependency mirror entry is not the expected link: ${target}`);
+      }
+      if (targetRealPath !== realpathSync(source)) {
         throw new GoalHarnessError("GOAL_WORKTREE_DEPENDENCY_CONFLICT", `Dependency mirror entry is not the expected link: ${target}`);
       }
       continue;
@@ -67,6 +82,33 @@ export function ensureWorkspaceDependencies({ projectRoot, worktreePath }: Pick<
     linked.push(entry.name);
   }
   return { available: true, linked };
+}
+
+function lstatOrNull(targetPath: string): Stats | null {
+  try {
+    return lstatSync(targetPath);
+  } catch (error) {
+    if (errorCode(error) === "ENOENT") return null;
+    throw error;
+  }
+}
+
+function resolvePathWithRealAncestor(inputPath: string): string {
+  const segments: string[] = [];
+  let current = path.resolve(inputPath);
+  for (;;) {
+    try {
+      return path.join(realpathSync(current), ...segments);
+    } catch (error) {
+      if (errorCode(error) !== "ENOENT") throw error;
+      const parent = path.dirname(current);
+      if (parent === current) {
+        throw new GoalHarnessError("GOAL_WORKTREE_PATH_INVALID", `Worktree path has no existing ancestor: ${inputPath}`);
+      }
+      segments.unshift(path.basename(current));
+      current = parent;
+    }
+  }
 }
 
 function git(root: string, args: readonly string[]): string {
