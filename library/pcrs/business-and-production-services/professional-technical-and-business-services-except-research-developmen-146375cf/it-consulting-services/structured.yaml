@@ -845,8 +845,8 @@ dataset_production:
       process_id: "treatment"
       flow_role: "laptop_waste"
       record_type: "retirement waste register"
-      raw_fields: "device id; actual measured kg; original beneficiary/cohort/Q; generation time; storage; dispatch; receipt; completed amount; manufacture ledger separate"
-      collection_method: "Weigh retired notebook waste and trace original generating responsibility; reconcile custody intervals, never infer treatment from a transfer receipt."
+      raw_fields: "device id; actual measured kg; original beneficiary/cohort/Q; generation time; storage; dispatch; receipt; completed amount; manufacture ledger separate; physical processing control volume and common interval; actual_feed with dates and original-lot links; separately completed original input; physical process opening/closing including WIP and held treated products/residues; actual auxiliary/other physical inputs and outputs; original-input pending equivalents and evidenced conversion; unfinished-work resources; once-only supplier-stage coverage ; each G/T/O opening/closing and directed paired transfers; historical eligible receipts separate from current receipts"
+      collection_method: "Weigh retired notebook waste and trace original generating responsibility; reconcile custody intervals, never infer treatment from a transfer receipt. Use actual feed in the physical process ledger, separately reconciling completed original input and pending status including WIP; completion of historical WIP requires no new feed in the current interval."
       unit: "kg"
       frequency: "each retirement/custody event"
       temporal_coverage: "complete contract and relevant historical/settlement periods"
@@ -857,8 +857,8 @@ dataset_production:
       process_id: "treatment"
       flow_role: "paper_waste"
       record_type: "paper waste register"
-      raw_fields: "grade/contamination; weighed kg; original stock/cohort/Q; generation; stored/dispatch/receipt/completed; loss fate uncertainty"
-      collection_method: "Weigh discarded paper and reconcile cp_site_paper; retain original Q for prior stored waste and unknown fates as gaps."
+      raw_fields: "grade/contamination; weighed kg; original stock/cohort/Q; generation; stored/dispatch/receipt/completed; loss fate uncertainty; physical processing control volume and common interval; actual_feed with dates and original-lot links; separately completed original input; physical process opening/closing including WIP and held treated products/residues; actual auxiliary/other physical inputs and outputs; original-input pending equivalents and evidenced conversion; unfinished-work resources; once-only supplier-stage coverage ; each G/T/O opening/closing and directed paired transfers; historical eligible receipts separate from current receipts"
+      collection_method: "Weigh discarded paper and reconcile cp_site_paper; retain original Q for prior stored waste and unknown fates as gaps. Use actual feed in the physical process ledger, separately reconciling completed original input and pending status including WIP; completion of historical WIP requires no new feed in the current interval."
       unit: "kg"
       frequency: "each generation/custody event"
       temporal_coverage: "complete contract and relevant historical/settlement periods"
@@ -869,8 +869,8 @@ dataset_production:
       process_id: "treatment"
       flow_role: "electronics_treatment; paper_recycling"
       record_type: "operator completion"
-      raw_fields: "waste lot/chemistry; original cohort/Q; operator/technology; dispatch/received/completed kg and dates; supplier input basis; pending; scenario version; once-only replacement/delta; supplier reference S/unit; supplier configuration/stages; complete U_S; native expansion eligibility"
-      collection_method: "Match actual operator completion certificate and mass balance to route-specific supplier boundary; receiving-only certificates cannot establish completed treatment."
+      raw_fields: "waste lot/chemistry; original cohort/Q; operator/technology; dispatch/received/completed kg and dates; supplier input basis; pending; scenario version; once-only replacement/delta; supplier reference S/unit; supplier configuration/stages; complete U_S; native expansion eligibility; physical processing control volume and common interval; actual_feed with dates and original-lot links; separately completed original input; physical process opening/closing including WIP and held treated products/residues; actual auxiliary/other physical inputs and outputs; original-input pending equivalents and evidenced conversion; unfinished-work resources; once-only supplier-stage coverage ; each G/T/O opening/closing and directed paired transfers; historical eligible receipts separate from current receipts"
+      collection_method: "Match actual operator completion certificate and mass balance to route-specific supplier boundary; receiving-only certificates cannot establish completed treatment. Use actual feed in the physical process ledger, separately reconciling completed original input and pending status including WIP; completion of historical WIP requires no new feed in the current interval."
       unit: "kg"
       frequency: "each operator completion and settlement"
       temporal_coverage: "complete contract and relevant historical/settlement periods"
@@ -932,12 +932,20 @@ dataset_production:
       source_ids: []
     - id: calc_treatment
       applies_to: "laptop_waste; paper_waste; electronics_treatment; paper_recycling"
-      rule: "Physical waste custody outputs cannot call a second treatment supplier when the completed-service input already accounts for treatment. For each original lot, opening storage+generation=closing onsite+in transit+received not completed+completed+other evidenced fate. Completed mass cannot exceed route-eligible receipt. Match received-input or completed-input supplier reference explicitly. Prior waste keeps original Q; actual/scenario replacement or versioned delta occurs once at original cohort. Current event resource responsibility is not an automatic lifetime share."
+      rule: "Physical waste custody outputs do not call a second same-stage treatment supplier when completed-service input already accounts for it. Match the received-input or completed-input supplier reference and evidenced bridge explicitly; settle actual/scenario replacement or one versioned delta to the original cohort once. Current event resources do not automatically use lifetime fractions. For every original lot use the same interval, material/moisture and original-input basis. G, T and O are generator storage, transit and operator pending status including unfinished processing. opening_storage means G_open+T_open+O_open, never onsite storage alone; closing_storage is G_close+T_close+O_close. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Pair each dated internal leg once: return through transit is O other_out/T other_in then T return_received_G/G return_received_G; direct O-to-G return is O other_out/G other_in, and direct G-to-O delivery is G other_out/O other_in instead of the dedicated transit counters. Split other_out into internal transfers, external exits and independently evidenced pre-completion losses; retain fate and responsibility. Dedicated counters and other_in/out never repeat the same event. After cancelling internal pairs use total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. All actual stocks/flows are finite nonnegative; unresolved signed residuals are blocking gaps, not air, consumption or completed treatment. Original-input status equivalents and actual process physical masses follow the separate processing rule below. Completion may come from historical eligible receipt and pending opening, even when current receipt is zero. Cumulative lot completion is bounded by traced original route-eligible input, after its other fates and pending stock are reconciled; period completion is not bounded only by current-period receipt. Keep original generating Q through every interval and actual/scenario settlement. Use one declared physical processing control volume and interval. Record actual_feed as the material crossing into that control volume during the interval, independently of completed_input, the original input whose named operation actually completed. Reconcile physical_process_open+actual_feed+auxiliary_in+other_physical_in=physical_process_close+products_out+residues_out+species_losses_out+other_physical_out. Physical closing includes unfinished material and held treated products/residues; output terms contain only actual exits, not production still held in closing stock. An equivalent stock-change form uses delta_process_stock=physical_process_close-physical_process_open and actual_feed on the input side. Use compatible physical mass/constituent/moisture bases, with each auxiliary water/reagent/gas and fate separately evidenced; energy retains its own units. completed_input is a completion-status quantity, never a substitute for actual_feed in this physical balance. Operator pending status includes both not-yet-fed and unfinished processing portions in evidenced original-input equivalents. Keep those equivalents separate from measured physical stocks, auxiliary mass and retained completed products; define and verify the conversion when composition changes, or retain a blocking reconciliation gap. Trace original portions so internal feed, completed output and transformation losses are not removed twice from the status ledger. A completed-input treatment supplier still uses evidenced completed_input/S, with the compatible positive supplier reference S (R_s where so named), then original Q once; actual-feed quantity is not a new supplier denominator or a completed treatment claim. Resources actually used on unfinished work remain recorded to the original cohort and reconciled against later supplier coverage, without omission or duplicate posting. Historical in-process stock can complete with zero new feed; a completed-sub-batch whole-cycle balance may be used only with an explicitly isolated sub-batch, matching inputs/outputs and evidenced zero process opening/closing, separately from the interval ledger."
       inputs:
         - "lot kg"
         - "custody/completion"
         - "operator boundary"
         - "original Q"
+        - "physical processing control volume and common interval"
+        - "actual_feed with dates and original-lot links"
+        - "separately completed original input"
+        - "physical process opening/closing including WIP and held treated products/residues"
+        - "actual auxiliary/other physical inputs and outputs"
+        - "original-input pending equivalents and evidenced conversion"
+        - "unfinished-work resources"
+        - "once-only supplier-stage coverage"
       output: "completed actual and separate pending scenario"
       source_ids: []
   data_quality_requirements:
@@ -994,7 +1002,7 @@ data_sources:
     used_for: "Only software-resource system boundary,reserved energy and hardware time/resource share principles; GHG-only scope,not full-service all-impact LCA or universal parameters. Quantities,supplier q_native/S conversion,conserved histories,finite duties and treatment completion are authored candidate foreground protocols,not SCI prescriptions."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d73dbd7fe46eb59d5adea9553fa8537f4c537800ba23e6d27ab77fddd8b3c7b9"
+  source_sha256: "sha256:4a6c1ec34039171e9ce4ac0c3c5496c2bc08fbcdda37becde896a6cc592ab7dd"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4801"
@@ -1093,16 +1101,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_66107"
+    - unit_id: "normative_73373"
       family: "validation"
       span:
         start:
-          offset: 66107
-          line: 581
+          offset: 73373
+          line: 587
           column: 1
         end:
-          offset: 68061
-          line: 590
+          offset: 75327
+          line: 596
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | complete package | Require finite original Q>0 and one accepted function/quality/duration declaration, unique output link consulting_output, compatible subcontract references, full stratum disclosure and no excluded bundled design/development or business-strategy substitution. | `unsd-cpc-2025` |\n| validate_resource | complete package | Reconcile meters, reservation intervals and supplier coverage; validate original and remaining physical/native quantities separately from finite signed environmental vectors. Physical quantities/capacities/drivers are finite nonnegative and positive pools have complete beneficiaries and positive denominators. Apply alloc_asset and alloc_revision state/history guards, componentwise vector conservation and known-zero branches before division; native_draw<=N and u<=C constrain different dimensions. Never apply a nonnegative or scalar-size test to signed vector components. Every final failed/idle responsibility reaches original positive-Q cohorts or remains an explicit gap. |  |\n| validate_completion | complete package | Follow-up and treatment events retain immutable original Q, native resources, actual performer/operator and once-only scenario/actual settlement. Storage/dispatch/receipt cannot prove completion. Show pending coverage separately; no claimed complete footprint while a material resource/identity/route is unresolved. |  |\n| validate_emission | complete package | Do not copy combustion CO2 formula to non-CO2 species. Actual direct releases require chemical/species, compartment, measured/model basis and uncertainty. Refrigerant accounting separates unused, circuit and recovered compartments with paired transfers, actual new supply, evidenced air/non-air fates and unknowns; recovered charge is not new manufacture and circuit residual is not automatically air. |  |\n\n"
       headings:
@@ -1121,12 +1129,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 66107
-              line: 581
+              offset: 73373
+              line: 587
               column: 1
             end:
-              offset: 66129
-              line: 581
+              offset: 73395
+              line: 587
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1275,54 +1283,54 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_66107"
+      unit_id: "normative_73373"
       source_span:
         start:
-          offset: 66202
-          line: 585
+          offset: 73468
+          line: 591
           column: 1
         end:
-          offset: 66522
-          line: 585
+          offset: 73788
+          line: 591
           column: 321
     - pointer: "/validation_rules/1"
       rule_id: "validate_resource"
       identity_kind: "explicit"
-      unit_id: "normative_66107"
+      unit_id: "normative_73373"
       source_span:
         start:
-          offset: 66523
-          line: 586
+          offset: 73789
+          line: 592
           column: 1
         end:
-          offset: 67247
-          line: 586
+          offset: 74513
+          line: 592
           column: 725
     - pointer: "/validation_rules/2"
       rule_id: "validate_completion"
       identity_kind: "explicit"
-      unit_id: "normative_66107"
+      unit_id: "normative_73373"
       source_span:
         start:
-          offset: 67248
-          line: 587
+          offset: 74514
+          line: 593
           column: 1
         end:
-          offset: 67611
-          line: 587
+          offset: 74877
+          line: 593
           column: 364
     - pointer: "/validation_rules/3"
       rule_id: "validate_emission"
       identity_kind: "explicit"
-      unit_id: "normative_66107"
+      unit_id: "normative_73373"
       source_span:
         start:
-          offset: 67612
-          line: 588
+          offset: 74878
+          line: 594
           column: 1
         end:
-          offset: 68059
-          line: 588
+          offset: 75325
+          line: 594
           column: 448
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1363,15 +1371,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_66107"
+      unit_id: "normative_73373"
       source_span:
         start:
-          offset: 66107
-          line: 581
+          offset: 73373
+          line: 587
           column: 1
         end:
-          offset: 66129
-          line: 581
+          offset: 73395
+          line: 587
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1380,5 +1388,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d73dbd7fe46eb59d5adea9553fa8537f4c537800ba23e6d27ab77fddd8b3c7b9"
-  generated_content_sha256: "sha256:f76a30167411f66f62e5ebe4c7f8131b0b5fb0aea0d4d7ad2d79e172f04b1b2c"
+    sha256: "sha256:4a6c1ec34039171e9ce4ac0c3c5496c2bc08fbcdda37becde896a6cc592ab7dd"
+  generated_content_sha256: "sha256:32460cb800bf6dfd2eebe49df9ef8e42fb8ebe345e4d86ac01cc6193896ff528"

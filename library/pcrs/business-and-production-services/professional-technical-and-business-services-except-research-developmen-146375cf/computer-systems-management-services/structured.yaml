@@ -1113,8 +1113,8 @@ dataset_production:
       process_id: "treatment"
       flow_role: "server_treatment"
       record_type: "primary activity and audited ledger"
-      raw_fields: "operator permit/technology; server chemistry/configuration; received kg; depolluted and completed kg; separated output masses; hazardous removals; original Q; S; downstream gaps; common [t0,t1) interval; original lot/generation cohort/Q; G/T/O opening and closing waste-input kg; period generation/dispatch/receipt/completed-input kg; dated paired transfer/return/external-transfer IDs; separately evidenced losses/fates; treatment outputs and pending downstream scope"
-      collection_method: "Read operator batch completion and output balance; receipt alone is insufficient. Bind exact included stages and completed-input supplier inventory before c_waste and c_normalize."
+      raw_fields: "operator permit/technology; server chemistry/configuration; received kg; depolluted and completed kg; separated output masses; hazardous removals; original Q; S; downstream gaps; common [t0,t1) interval; original lot/generation cohort/Q; G/T/O opening and closing waste-input kg; period generation/dispatch/receipt/completed-input kg; dated paired transfer/return/external-transfer IDs; separately evidenced losses/fates; treatment outputs and pending downstream scope; physical processing control volume and common interval; actual_feed with dates and original-lot links; separately completed original input; physical process opening/closing including WIP and held treated products/residues; actual auxiliary/other physical inputs and outputs; original-input pending equivalents and evidenced conversion; unfinished-work resources; once-only supplier-stage coverage"
+      collection_method: "Read operator batch completion and output balance; receipt alone is insufficient. Bind exact included stages and completed-input supplier inventory before c_waste and c_normalize. Use actual feed in the physical process ledger, separately reconciling completed original input and pending status including WIP; completion of historical WIP requires no new feed in the current interval."
       unit: "kg"
       frequency: "each event/meter interval and annual reconciliation"
       temporal_coverage: "full year, original histories and finite duties to settlement"
@@ -1125,8 +1125,8 @@ dataset_production:
       process_id: "treatment"
       flow_role: "r134a_treatment"
       record_type: "primary activity and audited ledger"
-      raw_fields: "R134a batch identity; feed received/completed kg; reactor technology; measured destruction and offgas; scrubber outputs; original Q; S; downstream exclusions; common [t0,t1) interval; original lot/generation cohort/Q; G/T/O opening and closing waste-input kg; period generation/dispatch/receipt/completed-input kg; dated paired transfer/return/external-transfer IDs; separately evidenced losses/fates; treatment outputs and pending downstream scope"
-      collection_method: "Read actual destruction certificate with mass/technology and offgas/residue boundary; supplier must distinguish receipt from completed treatment and disclose unresolved downstream routes."
+      raw_fields: "R134a batch identity; feed received/completed kg; reactor technology; measured destruction and offgas; scrubber outputs; original Q; S; downstream exclusions; common [t0,t1) interval; original lot/generation cohort/Q; G/T/O opening and closing waste-input kg; period generation/dispatch/receipt/completed-input kg; dated paired transfer/return/external-transfer IDs; separately evidenced losses/fates; treatment outputs and pending downstream scope; physical processing control volume and common interval; actual_feed with dates and original-lot links; separately completed original input; physical process opening/closing including WIP and held treated products/residues; actual auxiliary/other physical inputs and outputs; original-input pending equivalents and evidenced conversion; unfinished-work resources; once-only supplier-stage coverage"
+      collection_method: "Read actual destruction certificate with mass/technology and offgas/residue boundary; supplier must distinguish receipt from completed treatment and disclose unresolved downstream routes. Use actual feed in the physical process ledger, separately reconciling completed original input and pending status including WIP; completion of historical WIP requires no new feed in the current interval."
       unit: "kg"
       frequency: "each event/meter interval and annual reconciliation"
       temporal_coverage: "full year, original histories and finite duties to settlement"
@@ -1233,7 +1233,7 @@ dataset_production:
         - itu-ict-lca-2024
     - id: c_waste
       applies_to: "waste_server; waste_r134a; server_treatment; r134a_treatment"
-      rule: "For each original waste lot/generating cohort and original Q, fix the same [t0,t1) reconciliation interval and record measured opening and closing waste-input mass at generator G, transit T and operator O. Use G_open+generation+returns_to_G+other_G_in=G_close+dispatch_G+other_G_out; T_open+dispatch_G+other_T_in=T_close+receipt_O+returns_to_G+other_T_out; O_open+receipt_O+other_O_in=O_close+completed_input+other_O_out. Record every return/external transfer/known loss separately with dated paired IDs; a return to transit is O_out/T_in, not also a direct return to G. All internal transfers cancel once at the common boundary; external transfers/losses retain specific evidenced fates. Closing G/T/O are pending stocks, not additional generated mass; completion is a period flow in original qualified input kg, not product/residue output mass. In a separate treatment-stage mass balance include completed original feed, all auxiliary reagent/water/gas inputs, opening/closing process stocks, actual products, residues and emissions; retain every unresolved downstream fate. Never mix cumulative lifetime dispatch/receipt with period flows or closing snapshots. Historical material keeps its original generating Q through every custody state; do not use current Q. Native treatment calls only actual completed-input kg with compatible finite positive S; a received-input supplier requires an explicit bridge to completion/outstanding duty, never receipt-as-completion. Actual replaces only matching scenario/forecast once or posts one documented version delta; retain all pending quantities, responsibility and open routes. No default credit."
+      rule: "For each original waste lot/generating cohort and original Q, fix the same [t0,t1) reconciliation interval and record same-basis original waste-input masses at generator G and transit T, and evidenced original-input pending equivalents at operator O including not-yet-fed and unfinished processing; these status equivalents do not replace transformed physical process masses. Use G_open+generation+returns_to_G+other_G_in=G_close+dispatch_G+other_G_out; T_open+dispatch_G+other_T_in=T_close+receipt_O+returns_to_G+other_T_out; O_open+receipt_O+other_O_in=O_close+completed_input+other_O_out. Record every return/external transfer/known loss separately with dated paired IDs; a return to transit is O_out/T_in, not also a direct return to G. All internal transfers cancel once at the common boundary; external transfers/losses retain specific evidenced fates. Closing G/T/O are pending stocks, not additional generated mass; completion is a period flow in original qualified input kg, not product/residue output mass. The separate treatment-stage physical balance uses actual feed, physical process stocks and material inputs/outputs as defined below, retaining unresolved downstream fates. Never mix cumulative lifetime dispatch/receipt with period flows or closing snapshots. Historical material keeps its original generating Q through every custody state; do not use current Q. Native treatment calls only actual completed-input kg with compatible finite positive S; a received-input supplier requires an explicit bridge to completion/outstanding duty, never receipt-as-completion. Actual replaces only matching scenario/forecast once or posts one documented version delta; retain all pending quantities, responsibility and open routes. No default credit. Use one declared physical processing control volume and interval. Record actual_feed as the material crossing into that control volume during the interval, independently of completed_input, the original input whose named operation actually completed. Reconcile physical_process_open+actual_feed+auxiliary_in+other_physical_in=physical_process_close+products_out+residues_out+species_losses_out+other_physical_out. Physical closing includes unfinished material and held treated products/residues; output terms contain only actual exits, not production still held in closing stock. An equivalent stock-change form uses delta_process_stock=physical_process_close-physical_process_open and actual_feed on the input side. Use compatible physical mass/constituent/moisture bases, with each auxiliary water/reagent/gas and fate separately evidenced; energy retains its own units. completed_input is a completion-status quantity, never a substitute for actual_feed in this physical balance. Operator pending status includes both not-yet-fed and unfinished processing portions in evidenced original-input equivalents. Keep those equivalents separate from measured physical stocks, auxiliary mass and retained completed products; define and verify the conversion when composition changes, or retain a blocking reconciliation gap. Trace original portions so internal feed, completed output and transformation losses are not removed twice from the status ledger. A completed-input treatment supplier still uses evidenced completed_input/S, with the compatible positive supplier reference S (R_s where so named), then original Q once; actual-feed quantity is not a new supplier denominator or a completed treatment claim. Resources actually used on unfinished work remain recorded to the original cohort and reconciled against later supplier coverage, without omission or duplicate posting. Historical in-process stock can complete with zero new feed; a completed-sub-batch whole-cycle balance may be used only with an explicitly isolated sub-batch, matching inputs/outputs and evidenced zero process opening/closing, separately from the interval ledger."
       inputs:
         - "original Q"
         - generation
@@ -1241,6 +1241,14 @@ dataset_production:
         - completion
         - S
         - versions
+        - "physical processing control volume and common interval"
+        - "actual_feed with dates and original-lot links"
+        - "separately completed original input"
+        - "physical process opening/closing including WIP and held treated products/residues"
+        - "actual auxiliary/other physical inputs and outputs"
+        - "original-input pending equivalents and evidenced conversion"
+        - "unfinished-work resources"
+        - "once-only supplier-stage coverage"
       output: "actual treatment and separate pending ledger"
       source_ids:
         - itu-ict-lca-2024
@@ -1307,7 +1315,7 @@ data_sources:
     used_for: "Bounded software infrastructure energy, reserved time/resources and supporting-systems climate-method context; not full-impact LCA; no illustrative life, universal vCPU default, factors or duplicate PUE adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:16cc9a378be7c3675b6544bdb6561a35abbc308177f6f799494525fdb12324d8"
+  source_sha256: "sha256:5dad59cb9bc96406bb90a36e22b969972f2f5e97b34976295681efc1cf12c454"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5622"
@@ -1406,16 +1414,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_82707"
+    - unit_id: "normative_87516"
       family: "validation"
       span:
         start:
-          offset: 82707
-          line: 715
+          offset: 87516
+          line: 721
           column: 1
         end:
-          offset: 84049
-          line: 725
+          offset: 88858
+          line: 731
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | service_output | Reference fixed1; Q finite positive/homogeneous, complete qualifiers and operational acceptance; failed/cancelled outputs excluded from good Q but real responsibility retained. | un-cpc-2025; itu-ict-lca-2024 |\n| v_conserve | all rows | Every resource pool weights sum1; native/carried/finalized states mutually exclusive and conserved; no asset capacity overdraw; stock/refrigerant compartment closure; actual/forecast duties and waste settle once. Unknowns, invalid operands, positive pool zero denominator or zero-output responsibility sinks make results incomplete. | itu-ict-lca-2024 |\n| v_supply | upstream and outputs | Verify each native input supplier S finite positive and compatible; allocate then expand then normalize once; elementary/waste outputs zero supplier calls; no duplicate hardware/software/energy/PUE/network/treatment. | itu-ict-lca-2024; sci-software-1-1 |\n| v_treatment | treatment; finite duties | Separate generation/custody/receipt/completion; historical Q never becomes current Q; verify operator technology/stages/products/residuals/downstream gaps. Outstanding duties or unknown fates remain pending/manual_review; receipt never proves treatment completion. | itu-ict-lca-2024 |\n\n\n"
       headings:
@@ -1434,12 +1442,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 82707
-              line: 715
+              offset: 87516
+              line: 721
               column: 1
             end:
-              offset: 82729
-              line: 715
+              offset: 87538
+              line: 721
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1562,54 +1570,54 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_82707"
+      unit_id: "normative_87516"
       source_span:
         start:
-          offset: 82802
-          line: 719
+          offset: 87611
+          line: 725
           column: 1
         end:
-          offset: 83045
-          line: 719
+          offset: 87854
+          line: 725
           column: 244
     - pointer: "/validation_rules/1"
       rule_id: "v_conserve"
       identity_kind: "explicit"
-      unit_id: "normative_82707"
+      unit_id: "normative_87516"
       source_span:
         start:
-          offset: 83046
-          line: 720
+          offset: 87855
+          line: 726
           column: 1
         end:
-          offset: 83425
-          line: 720
+          offset: 88234
+          line: 726
           column: 380
     - pointer: "/validation_rules/2"
       rule_id: "v_supply"
       identity_kind: "explicit"
-      unit_id: "normative_82707"
+      unit_id: "normative_87516"
       source_span:
         start:
-          offset: 83426
-          line: 721
+          offset: 88235
+          line: 727
           column: 1
         end:
-          offset: 83717
-          line: 721
+          offset: 88526
+          line: 727
           column: 292
     - pointer: "/validation_rules/3"
       rule_id: "v_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_82707"
+      unit_id: "normative_87516"
       source_span:
         start:
-          offset: 83718
-          line: 722
+          offset: 88527
+          line: 728
           column: 1
         end:
-          offset: 84046
-          line: 722
+          offset: 88855
+          line: 728
           column: 329
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1650,15 +1658,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_82707"
+      unit_id: "normative_87516"
       source_span:
         start:
-          offset: 82707
-          line: 715
+          offset: 87516
+          line: 721
           column: 1
         end:
-          offset: 82729
-          line: 715
+          offset: 87538
+          line: 721
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1667,5 +1675,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:16cc9a378be7c3675b6544bdb6561a35abbc308177f6f799494525fdb12324d8"
-  generated_content_sha256: "sha256:f98a53087a11752c650b478f8fdc0e0bab237373d7d1d0d39282ec9af2661a6f"
+    sha256: "sha256:5dad59cb9bc96406bb90a36e22b969972f2f5e97b34976295681efc1cf12c454"
+  generated_content_sha256: "sha256:8d799ab3044d3cd791ce18e8c597670aeb4cdf7c779aa0d7bca305cf97d0e3b0"

@@ -84,7 +84,7 @@ measurement_rules:
       name: "native item or mass"
       uuid: ""
     required_unit: "Item(s) or kg per individual row"
-    rule: "Preserve original production N0 or chemical batch mass and posting state; vector components retain their own units. No arbitrary per-server mass or universal life."
+    rule: "Keep physical asset N0, each manufacture portion's original native equivalent N_initial, or original chemical lot mass and posting state separately; vector components retain their own units. No arbitrary per-server mass or universal life."
 process_map:
   - id: hosting_ops
     name: "Hosting infrastructure and delivery"
@@ -722,7 +722,7 @@ allocation_rules:
       - itu-l1410-2024
   - rule_id: asset_history
     applies_to: "foreground_burden_allocation"
-    rule: "For each manufacture portion retain original N0 and production reference, phases, original capacity C0, all historical recipients and postings, remaining capacity C and remaining native eligible N or carried vector V. A portion is mutually exclusively finalized, unexpanded native eligible, or already-expanded carried vector. Native draw=N_remaining*d/C; carried draw=V_remaining*d/C directly in its component units; d must not exceed C; native manufacture draw cannot exceed remaining N, and carried vector draw obeys the componentwise fraction/conservation rule below. C and original N0 are distinct. Physical stock/asset transfers with finalized or carried manufacture are nonexpandable. Different actual manufacture phases may have different states, with disjoint ledgers. Before any draw, original N0 and C0 must be known finite nonnegative physical quantities, and remaining N and C known finite nonnegative in their declared phase units. Initial C0=0 permits no capacity-based draw; positive remaining burden requires evidenced prospective capacity establishment/revision or retirement settlement. Each phase begins at C0 and every later capacity version must reconcile remaining C to that version's authorized capacity minus all subsequent draws; never rewrite original C0 or historical use. For an actual draw require finite C>0 and finite 0<=d<=C. Reject unknown, negative or nonfinite C0/N0/C/N/d physical operands; unknown is an unresolved gap, not zero. Known d=0 produces zero native/vector draw without division and preserves balances; C=0,d=0 with native N=0 and carried vector V=0 is exhausted/no-draw, with no 0/0 calculation. C=0 with remaining burden blocks draw until evidenced prospective revision or retirement settlement. Environmental V components must be finite but may be signed: multiply each by f=d/C in [0,1], update V_remaining=(1-f)*V_remaining and preserve component sign and exact conservation; do not require environmental components nonnegative or compare their signed numeric order as physical stock. Native physical N remains nonnegative and cannot be overdrawn. For each native portion enforce 0<=N_remaining<=N0 and N0=sum(historical finalized native-equivalent draws)+N_remaining; for a carried portion enforce original V0=sum(historical posted vectors)+V_remaining component by component. A current remaining C exceeding the active evidenced capacity version less its subsequent draws is invalid; unknown history cannot establish a valid bound."
+    rule: "Retain original physical asset quantity N0 and configuration; for each manufacture portion separately retain its original native manufacturing equivalent N_initial, own unit/supplier stage and production reference, phases, original capacity C0, all historical recipients and postings, remaining capacity C and remaining native eligible N or carried vector V. A portion is mutually exclusively finalized, unexpanded native eligible, or already-expanded carried vector. Native draw=N_remaining*d/C; carried draw=V_remaining*d/C directly in its component units; d must not exceed C; native manufacture draw cannot exceed remaining N, and carried vector draw obeys the componentwise fraction/conservation rule below. C, physical N0 and original manufacturing equivalent N_initial are distinct. Physical stock/asset transfers with finalized or carried manufacture are nonexpandable. Different actual manufacture phases may have different states, with disjoint ledgers. Before any draw, physical N0, original manufacturing equivalent N_initial and C0 must be known finite nonnegative in their own units, and remaining N and C known finite nonnegative in their declared phase units. Initial C0=0 permits no capacity-based draw; positive remaining burden requires evidenced prospective capacity establishment/revision or retirement settlement. Each phase begins at C0 and every later capacity version must reconcile remaining C to that version's authorized capacity minus all subsequent draws; never rewrite original C0 or historical use. For an actual draw require finite C>0 and finite 0<=d<=C. Reject unknown, negative or nonfinite C0/N0/N_initial/C/N/d operands; unknown is an unresolved gap, not zero. Known d=0 produces zero native/vector draw without division and preserves balances; C=0,d=0 with native N=0 and carried vector V=0 is exhausted/no-draw, with no 0/0 calculation. C=0 with remaining burden blocks draw until evidenced prospective revision or retirement settlement. Environmental V components must be finite but may be signed: multiply each by f=d/C in [0,1], update V_remaining=(1-f)*V_remaining and preserve component sign and exact conservation; do not require environmental components nonnegative or compare their signed numeric order as physical stock. Native manufacturing-equivalent N remains nonnegative and cannot be overdrawn. For each native portion enforce 0<=N_remaining<=N_initial and N_initial=sum(historical finalized native-equivalent draws)+N_remaining; for a carried portion enforce original V0=sum(historical posted vectors)+V_remaining component by component. A current remaining C exceeding the active evidenced capacity version less its subsequent draws is invalid; unknown history cannot establish a valid bound. Physical N0 comes from asset count/configuration records; N_initial comes from the original supplier requirement and traced boundary of that manufacture portion. Do not assume equality or compare unlike units; a link needs compatible conversion and portion evidence. N_initial is the full original portion, not the current eligible remainder after historical postings; history plus current remaining reconciles that original value. An already-expanded portion continues only through V0 vector conservation and never creates an extra expansion through N_initial."
     source_ids:
       - itu-l1410-2024
   - rule_id: prospective_capacity
@@ -788,8 +788,8 @@ dataset_production:
       process_id: "hosting_ops"
       flow_role: "server_manufacture"
       record_type: "resource and event ledger"
-      raw_fields: "server_manufacture serial/configuration; supplier reference; N0; phase C; capacity drawn; beneficiaries; past native/vector postings; remaining; retirements"
-      collection_method: "Inspect asset/stock register and compatible manufacture dataset; exclude already-covered SSD/switch from server boundary"
+      raw_fields: "server_manufacture serial/configuration; supplier reference; N0; phase C; capacity drawn; beneficiaries; past native/vector postings; remaining; retirements ; physical N0/configuration and unit; original manufacture-portion N_initial/unit/supplier stage/provenance; historical native-equivalent draws; N_remaining; evidenced portion-to-physical link"
+      collection_method: "Inspect asset/stock register and compatible manufacture dataset; exclude already-covered SSD/switch from server boundary Reconcile physical assets separately from original N_initial under asset_history; physical N0 is not a substitute for this portion's native conservation bound."
       unit: "Item(s)"
       frequency: "Each meter interval, asset draw or event as applicable"
       temporal_coverage: "Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained"
@@ -800,8 +800,8 @@ dataset_production:
       process_id: "hosting_ops"
       flow_role: "ssd_manufacture"
       record_type: "resource and event ledger"
-      raw_fields: "ssd_manufacture serial/configuration; supplier reference; N0; phase C; capacity drawn; beneficiaries; past native/vector postings; remaining; retirements"
-      collection_method: "Inspect asset/stock register and compatible manufacture dataset; exclude already-covered SSD/switch from server boundary"
+      raw_fields: "ssd_manufacture serial/configuration; supplier reference; N0; phase C; capacity drawn; beneficiaries; past native/vector postings; remaining; retirements ; physical N0/configuration and unit; original manufacture-portion N_initial/unit/supplier stage/provenance; historical native-equivalent draws; N_remaining; evidenced portion-to-physical link"
+      collection_method: "Inspect asset/stock register and compatible manufacture dataset; exclude already-covered SSD/switch from server boundary Reconcile physical assets separately from original N_initial under asset_history; physical N0 is not a substitute for this portion's native conservation bound."
       unit: "Item(s)"
       frequency: "Each meter interval, asset draw or event as applicable"
       temporal_coverage: "Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained"
@@ -812,8 +812,8 @@ dataset_production:
       process_id: "hosting_ops"
       flow_role: "switch_manufacture"
       record_type: "resource and event ledger"
-      raw_fields: "switch_manufacture serial/configuration; supplier reference; N0; phase C; capacity drawn; beneficiaries; past native/vector postings; remaining; retirements"
-      collection_method: "Inspect asset/stock register and compatible manufacture dataset; exclude already-covered SSD/switch from server boundary"
+      raw_fields: "switch_manufacture serial/configuration; supplier reference; N0; phase C; capacity drawn; beneficiaries; past native/vector postings; remaining; retirements ; physical N0/configuration and unit; original manufacture-portion N_initial/unit/supplier stage/provenance; historical native-equivalent draws; N_remaining; evidenced portion-to-physical link"
+      collection_method: "Inspect asset/stock register and compatible manufacture dataset; exclude already-covered SSD/switch from server boundary Reconcile physical assets separately from original N_initial under asset_history; physical N0 is not a substitute for this portion's native conservation bound."
       unit: "Item(s)"
       frequency: "Each meter interval, asset draw or event as applicable"
       temporal_coverage: "Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained"
@@ -824,8 +824,8 @@ dataset_production:
       process_id: "hosting_ops"
       flow_role: "backup_battery_manufacture"
       record_type: "resource and event ledger"
-      raw_fields: "backup_battery_manufacture serial/configuration; supplier reference; N0; phase C; capacity drawn; beneficiaries; past native/vector postings; remaining; retirements"
-      collection_method: "Inspect asset/stock register and compatible manufacture dataset; exclude already-covered SSD/switch from server boundary"
+      raw_fields: "backup_battery_manufacture serial/configuration; supplier reference; N0; phase C; capacity drawn; beneficiaries; past native/vector postings; remaining; retirements ; physical N0/configuration and unit; original manufacture-portion N_initial/unit/supplier stage/provenance; historical native-equivalent draws; N_remaining; evidenced portion-to-physical link"
+      collection_method: "Inspect asset/stock register and compatible manufacture dataset; exclude already-covered SSD/switch from server boundary Reconcile physical assets separately from original N_initial under asset_history; physical N0 is not a substitute for this portion's native conservation bound."
       unit: "Item(s)"
       frequency: "Each meter interval, asset draw or event as applicable"
       temporal_coverage: "Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained"
@@ -1004,8 +1004,8 @@ dataset_production:
       process_id: "support_work"
       flow_role: "laptop_manufacture"
       record_type: "resource and event ledger"
-      raw_fields: "serial/configuration; N0; manufacture supplier; original capacity; historical postings; remaining capacity/burden; event use; retirement"
-      collection_method: "Inspect support equipment register; allocate manufacture separately from operational electricity and preserved carried vectors"
+      raw_fields: "serial/configuration; N0; manufacture supplier; original capacity; historical postings; remaining capacity/burden; event use; retirement ; physical N0/configuration and unit; original manufacture-portion N_initial/unit/supplier stage/provenance; historical native-equivalent draws; N_remaining; evidenced portion-to-physical link"
+      collection_method: "Inspect support equipment register; allocate manufacture separately from operational electricity and preserved carried vectors Reconcile physical assets separately from original N_initial under asset_history; physical N0 is not a substitute for this portion's native conservation bound."
       unit: "Item(s)"
       frequency: "Each meter interval, asset draw or event as applicable"
       temporal_coverage: "Original annual cohort plus finite follow-up; historical stock/asset and pending treatment versions retained"
@@ -1110,13 +1110,16 @@ dataset_production:
         - itu-l1410-2024
     - id: capacity_draw
       applies_to: "assets"
-      rule: "Known finite nonnegative C0/N0/C/N; unknown, negative or nonfinite physical operands block calculation. Known d=0 returns zero draw without division; exhausted C=0,N=0,V=0 never computes0/0. Every positive draw requires finite C>0 and finite0<d<=C; f=d/C; native_draw=N_remaining*f; vector_draw=V_remaining*f; C_new=C-d; N_new=N_remaining*(1-f); V_new=V_remaining*(1-f). V components must be finite and may be signed; zero capacity with remaining burden requires evidenced revision or retirement first."
+      rule: "Known finite nonnegative C0/N0/N_initial/C/N; unknown, negative or nonfinite physical operands block calculation. Known d=0 returns zero draw without division; exhausted C=0,N=0,V=0 never computes0/0. Every positive draw requires finite C>0 and finite0<d<=C; f=d/C; native_draw=N_remaining*f; vector_draw=V_remaining*f; C_new=C-d; N_new=N_remaining*(1-f); V_new=V_remaining*(1-f). V components must be finite and may be signed; zero capacity with remaining burden requires evidenced revision or retirement first. Native manufacturing-equivalent conservation uses original N_initial under asset_history, never physical N0 as its substitute; each operand retains its own phase unit."
       inputs:
         - d
         - C
         - N_remaining
         - V_remaining
         - Q
+        - N_initial
+        - "physical N0"
+        - "stage units"
       output: "separate native count or vector component draw"
       source_ids:
         - itu-l1410-2024
@@ -1156,7 +1159,7 @@ dataset_production:
       evidence: "Process-owned protocols and supplier phase matrix"
     - id: history_completeness
       applies_to: "assets, chemical stock and duties"
-      requirement: "Preserve original Q, N0, phases, past postings, current remaining, reserved/failed responsibility and event-version lineage."
+      requirement: "Preserve original Q, N0, phases, past postings, current remaining, reserved/failed responsibility and event-version lineage. Separately retain original physical N0, manufacture-portion N_initial and its native history/remainder without assuming equality."
       evidence: "Reconciled ledgers and versioned records"
     - id: identity_limits
       applies_to: "all rows"
@@ -1171,7 +1174,7 @@ validation_rules:
       - ghg-product-2011
   - rule_id: balance_gate
     applies_to: "foreground_dataset_conformance"
-    rule: "Require pool conservation, no zero-output final sink, C/d/remaining bounds, manufacture history conservation, compartment mass/fate balances, once-only supplier expansion and original-Q settlement. Unknown identities, fates, suppliers or support scope prevent complete validation. Validate original C0/N0 and versioned remaining C/N as known finite nonnegative physical quantities; unknown, negative and nonfinite C0/N0/C/N/d operands block capacity calculation. Check finite C>0 and finite 0<=d<=C before division, zero-draw/no-division and exhausted C=0,N=0,V=0 handling; block zero-capacity positive-residual draws pending evidenced revision/retirement. Check signed finite vector components by f in [0,1] and component conservation, not a nonnegative-emission assumption."
+    rule: "Require pool conservation, no zero-output final sink, C/d/remaining bounds, manufacture history conservation, compartment mass/fate balances, once-only supplier expansion and original-Q settlement. Unknown identities, fates, suppliers or support scope prevent complete validation. Validate original capacity C0, physical N0, manufacture-portion N_initial and versioned remaining C/N as known finite nonnegative quantities in their own units; unknown, negative and nonfinite C0/N0/N_initial/C/N/d operands block capacity calculation. Check finite C>0 and finite 0<=d<=C before division, zero-draw/no-division and exhausted C=0,N=0,V=0 handling; block zero-capacity positive-residual draws pending evidenced revision/retirement. Check signed finite vector components by f in [0,1] and component conservation, not a nonnegative-emission assumption. Check N_initial=historical native-equivalent draws+current native remainder; physical N0 is reconciled only in the separate configuration/physical ledger."
     source_ids:
       - itu-l1410-2024
   - rule_id: completion_gate
@@ -1202,18 +1205,18 @@ data_sources:
     used_for: "Function/quantity/quality/duration; disclosure and allocation hierarchy; GHG scope only, not complete multi-impact factor evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a69da0c628c090c9ecc02d68210fb9100ec9252657329f8f9a7bc69c13f84561"
+  source_sha256: "sha256:b5f36a50c8737189c9776de6234f4970ca0254e4d4ae9ee192c101e25e43905e"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5522"
+    - unit_id: "normative_5597"
       family: "system_boundary"
       span:
         start:
-          offset: 5522
+          offset: 5597
           line: 60
           column: 1
         end:
-          offset: 8226
+          offset: 8301
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original contract, site, infrastructure ownership, stock histories, supplier coverage and existing carried burdens |\n| starting_condition_role | Activity attribution and history boundary; not burden-free infrastructure |\n| product_classification_scope | UN website hosting including unmanaged and bundled managed strata |\n| recursive_input_rule | A purchased managed-hosting input may replace only its verified covered functions. Retain supplier identity, reference S and disjoint residual boundary; stop recursion at that verified dataset, never at a flow name. |\n| upstream_dataset_requirement | Supplier reference quantity/unit, geography/time, hardware manufacture/life allocation, energy generation/delivery losses, cooling/power/backup, networks, software/support and waste coverage; blanks remain gaps |\n| disclosure | Report every provider/function/phase inclusion or evidenced exclusion; these candidate rules request screening and do not declare universal capital or treatment defaults |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| hosting_boundary | Include attributable server/storage/network manufacture, deployment, migration/testing, operation, backups, redundancy, security, software development/maintenance, management, office/support and actual travel/logistics. Client-owned software responsibilities remain explicit; client ownership is not itself evidence of zero attributed hardware. Screen building and cooling/power infrastructure manufacture with separate disclosure and sensitivity if excluded. | itu-l1410-2024; un-cpc3-2025 |\n| supplier_partition | For every purchased service mark included and excluded resource/phase fields. Metered foreground equipment energy, facility overhead and purchased full hosting cannot overlap. A complete-server supplier already covering its SSD forbids an additional SSD manufacture posting; use verified disjoint configuration boundaries, never arbitrary subtraction from a supplier vector. PUE is not an extra flow if whole-facility electricity is already recorded. Supplier non-disclosure remains unresolved, not zero. | itu-l1410-2024 |\n| route_completeness | Cards below are specific candidate routes, not a universal recipe. Confirm actual hardware configurations, fuel and refrigerant chemistry, batteries, water, waste routes and support travel. Add individual cards/protocols for other actual species/routes (e.g. a different refrigerant, NOx or wastewater discharge) before claiming completeness; never hide them in an aggregate flow. Missing actual identities or fates remain scoped gaps. | itu-l1410-2024 |\n\n"
@@ -1233,11 +1236,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5522
+              offset: 5597
               line: 60
               column: 1
             end:
-              offset: 5543
+              offset: 5618
               line: 60
               column: 22
           text: "## 5. System Boundary"
@@ -1253,18 +1256,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36061"
+    - unit_id: "normative_36136"
       family: "allocation"
       span:
         start:
-          offset: 36061
+          offset: 36136
           line: 542
           column: 1
         end:
-          offset: 42601
+          offset: 43499
           line: 554
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_order | Subdivide measured activities first, then justify pool-specific physical drivers. For each positive pool P, weights w_j must be finite nonnegative with finite D=sum(w_j)>0; attributed P_j=P*w_j/D and sum P_j=P. Known zero P bypasses division; unknown P or D is not zero. Use consistent recipients for associated inventory. Subscription, transaction, traffic or capacity drivers need measured causal/functional justification and sensitivity; no single CPU/GB driver represents every hosting resource. | itu-l1410-2024; ghg-product-2011 |\n| idle_and_failures | Split load-dependent work from fixed/reserved capacity and overhead. Include redundancy, powered idle, unused reserved capacity, failed builds/migrations, cancelled deployment and rework. Assign their resources to actual accepted responsible cohorts by documented contracts, reservation windows and causal failure responsibility. A zero-output job is never the final burden sink; if no finite positive responsible Q is evidenced, retain an unresolved responsibility gap. Do not shift all idle to busy users or allocate every shared resource by bytes without evidence. | itu-l1410-2024 |\n| asset_history | For each manufacture portion retain original N0 and production reference, phases, original capacity C0, all historical recipients and postings, remaining capacity C and remaining native eligible N or carried vector V. A portion is mutually exclusively finalized, unexpanded native eligible, or already-expanded carried vector. Native draw=N_remaining*d/C; carried draw=V_remaining*d/C directly in its component units; d must not exceed C; native manufacture draw cannot exceed remaining N, and carried vector draw obeys the componentwise fraction/conservation rule below. C and original N0 are distinct. Physical stock/asset transfers with finalized or carried manufacture are nonexpandable. Different actual manufacture phases may have different states, with disjoint ledgers. Before any draw, original N0 and C0 must be known finite nonnegative physical quantities, and remaining N and C known finite nonnegative in their declared phase units. Initial C0=0 permits no capacity-based draw; positive remaining burden requires evidenced prospective capacity establishment/revision or retirement settlement. Each phase begins at C0 and every later capacity version must reconcile remaining C to that version's authorized capacity minus all subsequent draws; never rewrite original C0 or historical use. For an actual draw require finite C>0 and finite 0<=d<=C. Reject unknown, negative or nonfinite C0/N0/C/N/d physical operands; unknown is an unresolved gap, not zero. Known d=0 produces zero native/vector draw without division and preserves balances; C=0,d=0 with native N=0 and carried vector V=0 is exhausted/no-draw, with no 0/0 calculation. C=0 with remaining burden blocks draw until evidenced prospective revision or retirement settlement. Environmental V components must be finite but may be signed: multiply each by f=d/C in [0,1], update V_remaining=(1-f)*V_remaining and preserve component sign and exact conservation; do not require environmental components nonnegative or compare their signed numeric order as physical stock. Native physical N remains nonnegative and cannot be overdrawn. For each native portion enforce 0<=N_remaining<=N0 and N0=sum(historical finalized native-equivalent draws)+N_remaining; for a carried portion enforce original V0=sum(historical posted vectors)+V_remaining component by component. A current remaining C exceeding the active evidenced capacity version less its subsequent draws is invalid; unknown history cannot establish a valid bound. | itu-l1410-2024 |\n| prospective_capacity | Revise remaining capacity only prospectively using new documented evidence; conserve remaining N/V and preserve all prior draws and original Q. If C=0 while burden remains, no new draw is permitted before evidenced prospective revision or retirement settlement. At actual retirement settle every remaining portion to evidenced original responsible output cohorts; disclose an unresolved gap rather than write off residual or manufacture a zero-output sink. No default service life or inferred machine mass. | itu-l1410-2024 |\n| once_only_expansion | Only eligible upstream product/service INPUTS can call a compatible supplier: L_i=(q_native,i/S_i)*E_i, with finite positive S_i in the same flow/property/unit and declared complete supplier boundary; q_native,i is after allocation and divided once by original Q. E_i is the supplier inventory vector per S_i, distinct from carried vector V. Post V_allocated/Q directly once; never pass V through q_native/S. Direct elementary emissions, waste generation outputs, reference output and physical movements with finalized/carried manufacture make zero supplier calls. Actual completed treatment is a separate product-service input. Do not select suppliers by names or unit compatibility alone. | itu-l1410-2024 |\n| chemical_history | Separate unused virgin stock, circuit charge, reusable recovered stock, sample/storage, waste and evidenced emissions by chemistry. Preserve manufacture already posted, native eligible portions and carried vectors for consumed or irreversibly lost stock. Recovered recharge is a paired physical transfer with zero new manufacture. Balance additions and all exits/closing stocks; unknown residual is an uncertainty/gap rather than assumed air emission. Direct species emissions use species-specific measurements/models; a CO2 carbon formula cannot supply NOx/N2O or refrigerant emissions. | itu-l1410-2024 |\n| event_obligations | Finite contractual support and actual waste treatment are event obligations with original cohort Q and actual resource ownership; never durable asset-lifetime shares. Internal follow-up is a nonexchange event register linked to actual support electricity/equipment and protocols, not a purchased session. Track actual, pending and scenario versions by event/portion keys. Replace matched forecasts with actuals or post a versioned delta once; retain pending scope separately. Treatment generation, storage, dispatch, receipt and completion are different events; custody alone does not establish completed treatment. Prior stored waste keeps historical generating Q. Match supplier completed-input/received-input reference and residual responsibility. No unproven recycling credit. | itu-l1410-2024; ghg-product-2011 |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_order | Subdivide measured activities first, then justify pool-specific physical drivers. For each positive pool P, weights w_j must be finite nonnegative with finite D=sum(w_j)>0; attributed P_j=P*w_j/D and sum P_j=P. Known zero P bypasses division; unknown P or D is not zero. Use consistent recipients for associated inventory. Subscription, transaction, traffic or capacity drivers need measured causal/functional justification and sensitivity; no single CPU/GB driver represents every hosting resource. | itu-l1410-2024; ghg-product-2011 |\n| idle_and_failures | Split load-dependent work from fixed/reserved capacity and overhead. Include redundancy, powered idle, unused reserved capacity, failed builds/migrations, cancelled deployment and rework. Assign their resources to actual accepted responsible cohorts by documented contracts, reservation windows and causal failure responsibility. A zero-output job is never the final burden sink; if no finite positive responsible Q is evidenced, retain an unresolved responsibility gap. Do not shift all idle to busy users or allocate every shared resource by bytes without evidence. | itu-l1410-2024 |\n| asset_history | Retain original physical asset quantity N0 and configuration; for each manufacture portion separately retain its original native manufacturing equivalent N_initial, own unit/supplier stage and production reference, phases, original capacity C0, all historical recipients and postings, remaining capacity C and remaining native eligible N or carried vector V. A portion is mutually exclusively finalized, unexpanded native eligible, or already-expanded carried vector. Native draw=N_remaining*d/C; carried draw=V_remaining*d/C directly in its component units; d must not exceed C; native manufacture draw cannot exceed remaining N, and carried vector draw obeys the componentwise fraction/conservation rule below. C, physical N0 and original manufacturing equivalent N_initial are distinct. Physical stock/asset transfers with finalized or carried manufacture are nonexpandable. Different actual manufacture phases may have different states, with disjoint ledgers. Before any draw, physical N0, original manufacturing equivalent N_initial and C0 must be known finite nonnegative in their own units, and remaining N and C known finite nonnegative in their declared phase units. Initial C0=0 permits no capacity-based draw; positive remaining burden requires evidenced prospective capacity establishment/revision or retirement settlement. Each phase begins at C0 and every later capacity version must reconcile remaining C to that version's authorized capacity minus all subsequent draws; never rewrite original C0 or historical use. For an actual draw require finite C>0 and finite 0<=d<=C. Reject unknown, negative or nonfinite C0/N0/N_initial/C/N/d operands; unknown is an unresolved gap, not zero. Known d=0 produces zero native/vector draw without division and preserves balances; C=0,d=0 with native N=0 and carried vector V=0 is exhausted/no-draw, with no 0/0 calculation. C=0 with remaining burden blocks draw until evidenced prospective revision or retirement settlement. Environmental V components must be finite but may be signed: multiply each by f=d/C in [0,1], update V_remaining=(1-f)*V_remaining and preserve component sign and exact conservation; do not require environmental components nonnegative or compare their signed numeric order as physical stock. Native manufacturing-equivalent N remains nonnegative and cannot be overdrawn. For each native portion enforce 0<=N_remaining<=N_initial and N_initial=sum(historical finalized native-equivalent draws)+N_remaining; for a carried portion enforce original V0=sum(historical posted vectors)+V_remaining component by component. A current remaining C exceeding the active evidenced capacity version less its subsequent draws is invalid; unknown history cannot establish a valid bound. Physical N0 comes from asset count/configuration records; N_initial comes from the original supplier requirement and traced boundary of that manufacture portion. Do not assume equality or compare unlike units; a link needs compatible conversion and portion evidence. N_initial is the full original portion, not the current eligible remainder after historical postings; history plus current remaining reconciles that original value. An already-expanded portion continues only through V0 vector conservation and never creates an extra expansion through N_initial. | itu-l1410-2024 |\n| prospective_capacity | Revise remaining capacity only prospectively using new documented evidence; conserve remaining N/V and preserve all prior draws and original Q. If C=0 while burden remains, no new draw is permitted before evidenced prospective revision or retirement settlement. At actual retirement settle every remaining portion to evidenced original responsible output cohorts; disclose an unresolved gap rather than write off residual or manufacture a zero-output sink. No default service life or inferred machine mass. | itu-l1410-2024 |\n| once_only_expansion | Only eligible upstream product/service INPUTS can call a compatible supplier: L_i=(q_native,i/S_i)*E_i, with finite positive S_i in the same flow/property/unit and declared complete supplier boundary; q_native,i is after allocation and divided once by original Q. E_i is the supplier inventory vector per S_i, distinct from carried vector V. Post V_allocated/Q directly once; never pass V through q_native/S. Direct elementary emissions, waste generation outputs, reference output and physical movements with finalized/carried manufacture make zero supplier calls. Actual completed treatment is a separate product-service input. Do not select suppliers by names or unit compatibility alone. | itu-l1410-2024 |\n| chemical_history | Separate unused virgin stock, circuit charge, reusable recovered stock, sample/storage, waste and evidenced emissions by chemistry. Preserve manufacture already posted, native eligible portions and carried vectors for consumed or irreversibly lost stock. Recovered recharge is a paired physical transfer with zero new manufacture. Balance additions and all exits/closing stocks; unknown residual is an uncertainty/gap rather than assumed air emission. Direct species emissions use species-specific measurements/models; a CO2 carbon formula cannot supply NOx/N2O or refrigerant emissions. | itu-l1410-2024 |\n| event_obligations | Finite contractual support and actual waste treatment are event obligations with original cohort Q and actual resource ownership; never durable asset-lifetime shares. Internal follow-up is a nonexchange event register linked to actual support electricity/equipment and protocols, not a purchased session. Track actual, pending and scenario versions by event/portion keys. Replace matched forecasts with actuals or post a versioned delta once; retain pending scope separately. Treatment generation, storage, dispatch, receipt and completion are different events; custody alone does not establish completed treatment. Prior stored waste keeps historical generating Q. Match supplier completed-input/received-input reference and residual responsibility. No unproven recycling credit. | itu-l1410-2024; ghg-product-2011 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1281,11 +1284,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36061
+              offset: 36136
               line: 542
               column: 1
             end:
-              offset: 36101
+              offset: 36176
               line: 542
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1301,18 +1304,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_74582"
+    - unit_id: "normative_78343"
       family: "validation"
       span:
         start:
-          offset: 74582
-          line: 624
+          offset: 78343
+          line: 628
           column: 1
         end:
-          offset: 75977
-          line: 632
+          offset: 79963
+          line: 636
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| qualifier_gate | Reject functional comparison until annual interval, software ownership, bundle functions, security/reliability/traffic acceptance and finite positive Q are known. | un-cpc3-2025; ghg-product-2011 |\n| balance_gate | Require pool conservation, no zero-output final sink, C/d/remaining bounds, manufacture history conservation, compartment mass/fate balances, once-only supplier expansion and original-Q settlement. Unknown identities, fates, suppliers or support scope prevent complete validation. Validate original C0/N0 and versioned remaining C/N as known finite nonnegative physical quantities; unknown, negative and nonfinite C0/N0/C/N/d operands block capacity calculation. Check finite C>0 and finite 0<=d<=C before division, zero-draw/no-division and exhausted C=0,N=0,V=0 handling; block zero-capacity positive-residual draws pending evidenced revision/retirement. Check signed finite vector components by f in [0,1] and component conservation, not a nonnegative-emission assumption. | itu-l1410-2024 |\n| completion_gate | Separate actual versus pending/scenario by event and portion; recheck supplier S and full coverage before each expansion. Receipt does not establish completed treatment. No scientific or translation approval follows from parser or arithmetic checks. | itu-l1410-2024 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| qualifier_gate | Reject functional comparison until annual interval, software ownership, bundle functions, security/reliability/traffic acceptance and finite positive Q are known. | un-cpc3-2025; ghg-product-2011 |\n| balance_gate | Require pool conservation, no zero-output final sink, C/d/remaining bounds, manufacture history conservation, compartment mass/fate balances, once-only supplier expansion and original-Q settlement. Unknown identities, fates, suppliers or support scope prevent complete validation. Validate original capacity C0, physical N0, manufacture-portion N_initial and versioned remaining C/N as known finite nonnegative quantities in their own units; unknown, negative and nonfinite C0/N0/N_initial/C/N/d operands block capacity calculation. Check finite C>0 and finite 0<=d<=C before division, zero-draw/no-division and exhausted C=0,N=0,V=0 handling; block zero-capacity positive-residual draws pending evidenced revision/retirement. Check signed finite vector components by f in [0,1] and component conservation, not a nonnegative-emission assumption. Check N_initial=historical native-equivalent draws+current native remainder; physical N0 is reconciled only in the separate configuration/physical ledger. | itu-l1410-2024 |\n| completion_gate | Separate actual versus pending/scenario by event and portion; recheck supplier S and full coverage before each expansion. Receipt does not establish completed treatment. No scientific or translation approval follows from parser or arithmetic checks. | itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1329,12 +1332,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 74582
-              line: 624
+              offset: 78343
+              line: 628
               column: 1
             end:
-              offset: 74604
-              line: 624
+              offset: 78365
+              line: 628
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1353,220 +1356,220 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "hosting_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_5522"
+      unit_id: "normative_5597"
       source_span:
         start:
-          offset: 6686
+          offset: 6761
           line: 75
           column: 1
         end:
-          offset: 7199
+          offset: 7274
           line: 75
           column: 514
     - pointer: "/system_boundary/rules/1"
       rule_id: "supplier_partition"
       identity_kind: "explicit"
-      unit_id: "normative_5522"
+      unit_id: "normative_5597"
       source_span:
         start:
-          offset: 7200
+          offset: 7275
           line: 76
           column: 1
         end:
-          offset: 7746
+          offset: 7821
           line: 76
           column: 547
     - pointer: "/system_boundary/rules/2"
       rule_id: "route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_5522"
+      unit_id: "normative_5597"
       source_span:
         start:
-          offset: 7747
+          offset: 7822
           line: 77
           column: 1
         end:
-          offset: 8224
+          offset: 8299
           line: 77
           column: 478
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_order"
       identity_kind: "explicit"
-      unit_id: "normative_36061"
+      unit_id: "normative_36136"
       source_span:
         start:
-          offset: 36155
+          offset: 36230
           line: 546
           column: 1
         end:
-          offset: 36712
+          offset: 36787
           line: 546
           column: 558
     - pointer: "/allocation_rules/1"
       rule_id: "idle_and_failures"
       identity_kind: "explicit"
-      unit_id: "normative_36061"
+      unit_id: "normative_36136"
       source_span:
         start:
-          offset: 36713
+          offset: 36788
           line: 547
           column: 1
         end:
-          offset: 37321
+          offset: 37396
           line: 547
           column: 609
     - pointer: "/allocation_rules/2"
       rule_id: "asset_history"
       identity_kind: "explicit"
-      unit_id: "normative_36061"
+      unit_id: "normative_36136"
       source_span:
         start:
-          offset: 37322
+          offset: 37397
           line: 548
           column: 1
         end:
-          offset: 39846
+          offset: 40744
           line: 548
-          column: 2525
+          column: 3348
     - pointer: "/allocation_rules/3"
       rule_id: "prospective_capacity"
       identity_kind: "explicit"
-      unit_id: "normative_36061"
+      unit_id: "normative_36136"
       source_span:
         start:
-          offset: 39847
+          offset: 40745
           line: 549
           column: 1
         end:
-          offset: 40397
+          offset: 41295
           line: 549
           column: 551
     - pointer: "/allocation_rules/4"
       rule_id: "once_only_expansion"
       identity_kind: "explicit"
-      unit_id: "normative_36061"
+      unit_id: "normative_36136"
       source_span:
         start:
-          offset: 40398
+          offset: 41296
           line: 550
           column: 1
         end:
-          offset: 41131
+          offset: 42029
           line: 550
           column: 734
     - pointer: "/allocation_rules/5"
       rule_id: "chemical_history"
       identity_kind: "explicit"
-      unit_id: "normative_36061"
+      unit_id: "normative_36136"
       source_span:
         start:
-          offset: 41132
+          offset: 42030
           line: 551
           column: 1
         end:
-          offset: 41759
+          offset: 42657
           line: 551
           column: 628
     - pointer: "/allocation_rules/6"
       rule_id: "event_obligations"
       identity_kind: "explicit"
-      unit_id: "normative_36061"
+      unit_id: "normative_36136"
       source_span:
         start:
-          offset: 41760
+          offset: 42658
           line: 552
           column: 1
         end:
-          offset: 42599
+          offset: 43497
           line: 552
           column: 840
     - pointer: "/validation_rules/0"
       rule_id: "qualifier_gate"
       identity_kind: "explicit"
-      unit_id: "normative_74582"
+      unit_id: "normative_78343"
       source_span:
         start:
-          offset: 74658
-          line: 628
+          offset: 78419
+          line: 632
           column: 1
         end:
-          offset: 74874
-          line: 628
+          offset: 78635
+          line: 632
           column: 217
     - pointer: "/validation_rules/1"
       rule_id: "balance_gate"
       identity_kind: "explicit"
-      unit_id: "normative_74582"
+      unit_id: "normative_78343"
       source_span:
         start:
-          offset: 74875
-          line: 629
+          offset: 78636
+          line: 633
           column: 1
         end:
-          offset: 75686
-          line: 629
-          column: 812
+          offset: 79672
+          line: 633
+          column: 1037
     - pointer: "/validation_rules/2"
       rule_id: "completion_gate"
       identity_kind: "explicit"
-      unit_id: "normative_74582"
+      unit_id: "normative_78343"
       source_span:
         start:
-          offset: 75687
-          line: 630
+          offset: 79673
+          line: 634
           column: 1
         end:
-          offset: 75975
-          line: 630
+          offset: 79961
+          line: 634
           column: 289
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5522"
+      unit_id: "normative_5597"
       source_span:
         start:
-          offset: 5522
+          offset: 5597
           line: 60
           column: 1
         end:
-          offset: 5543
+          offset: 5618
           line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5522"
+      unit_id: "normative_5597"
       source_span:
         start:
-          offset: 5571
+          offset: 5646
           line: 64
           column: 1
         end:
-          offset: 6632
+          offset: 6707
           line: 71
           column: 187
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36061"
+      unit_id: "normative_36136"
       source_span:
         start:
-          offset: 36061
+          offset: 36136
           line: 542
           column: 1
         end:
-          offset: 36101
+          offset: 36176
           line: 542
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_74582"
+      unit_id: "normative_78343"
       source_span:
         start:
-          offset: 74582
-          line: 624
+          offset: 78343
+          line: 628
           column: 1
         end:
-          offset: 74604
-          line: 624
+          offset: 78365
+          line: 628
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1575,5 +1578,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a69da0c628c090c9ecc02d68210fb9100ec9252657329f8f9a7bc69c13f84561"
-  generated_content_sha256: "sha256:70912d10c7d2c11d5de3a7065ace635c484645493306753b2002b78ae8471f1b"
+    sha256: "sha256:b5f36a50c8737189c9776de6234f4970ca0254e4d4ae9ee192c101e25e43905e"
+  generated_content_sha256: "sha256:0d6f626ad994517f330eda96678677e238d3d7cdd94fcf6b64af2f4fbf3a3dd2"
