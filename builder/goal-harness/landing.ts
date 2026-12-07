@@ -12,6 +12,7 @@ import {
   renameSync,
   unlinkSync,
   writeFileSync,
+  type Stats,
 } from "node:fs";
 import path from "node:path";
 
@@ -24,7 +25,7 @@ import { assertReconciliationInputs } from "./reconciliation.ts";
 import { listCommittedRepositoryValidations, repositoryCoordinatorStateDir } from "./repository-coordinator.ts";
 import { listViewerPublications, verifyPublishedViewerArtifact, writeViewerLandingProvenance } from "./viewer-publication.ts";
 
-import { record, records, strings, text, field, isRecord, errorMessage, jsonRecord } from "./domain.ts";
+import { record, records, strings, text, field, isRecord, errorCode, errorMessage, jsonRecord } from "./domain.ts";
 import type { GoalConfig, GoalSnapshot, UnknownRecord } from "./domain.ts";
 import type { CommittedRepositoryValidation } from "./repository-coordinator.ts";
 export interface FileFingerprint extends UnknownRecord {kind:string;sha256:string|null;size:number}
@@ -247,8 +248,9 @@ export function landFilesCas({ projectRoot, sourceRoot, sourceCommit = null, pat
     if (sourceFingerprints) {
       return { repoPath, absolutePath, fingerprint: fingerprintAt(sourceFingerprints,repoPath) };
     }
-    if (!existsSync(absolutePath)) return { repoPath, absolutePath, fingerprint: { kind: "missing", sha256: null, size: 0 } };
-    if (!lstatSync(absolutePath).isFile()) {
+    const stat = lstatOrNull(absolutePath);
+    if (stat === null) return { repoPath, absolutePath, fingerprint: { kind: "missing", sha256: null, size: 0 } };
+    if (!stat.isFile()) {
       throw new GoalHarnessError("GOAL_LAND_SOURCE_INVALID", `Landing source is not a regular file: ${repoPath}`);
     }
     return { repoPath, absolutePath, fingerprint: fingerprint(absolutePath) };
@@ -271,7 +273,7 @@ export function landFilesCas({ projectRoot, sourceRoot, sourceCommit = null, pat
       }
     }
     const existing = resolveRepoPath(projectRoot, source.repoPath, { allowSensitive: true });
-    if (existsSync(existing)) {
+    if (lstatOrNull(existing)?.isFile()) {
       const backup = resolveRepoPath(backupDir, source.repoPath, { allowSensitive: true });
       mkdirSync(path.dirname(backup), { recursive: true });
       copyFileSync(existing, backup);
@@ -286,7 +288,7 @@ export function landFilesCas({ projectRoot, sourceRoot, sourceCommit = null, pat
       const staged = resolveRepoPath(stageDir, repoPath, { allowSensitive: true });
       const source=sourceAt(sources,repoPath);
       if (source.fingerprint.kind === "missing") {
-        if (existsSync(destination)) unlinkSync(destination);
+        if (lstatOrNull(destination) !== null) unlinkSync(destination);
         continue;
       }
       mkdirSync(path.dirname(destination), { recursive: true });
@@ -332,7 +334,7 @@ export function recoverLandingJournal({projectRoot,operationDir,journalPath,jour
     const source = sourceAt(journal.sources ?? [],repoPath);
     if (sameFingerprint(fingerprint(destination), source.fingerprint)) continue;
     if (source.fingerprint.kind === "missing") {
-      if (existsSync(destination)) unlinkSync(destination);
+      if (lstatOrNull(destination) !== null) unlinkSync(destination);
       continue;
     }
     mkdirSync(path.dirname(destination), { recursive: true });
@@ -361,11 +363,22 @@ function readCommitFile(root:string,commit:string,repoPath:string):Buffer {
   });
 }
 
+function lstatOrNull(absolutePath:string):Stats|null {
+  try {
+    return lstatSync(absolutePath);
+  } catch (error) {
+    if (errorCode(error) === "ENOENT") {
+      return null;
+    }
+    throw error;
+  }
+}
+
 function fingerprint(absolutePath:string):FileFingerprint {
-  if (!existsSync(absolutePath)) {
+  const stat = lstatOrNull(absolutePath);
+  if (stat === null) {
     return { kind: "missing", sha256: null, size: 0 };
   }
-  const stat = lstatSync(absolutePath);
   if (!stat.isFile()) {
     return { kind: stat.isSymbolicLink() ? "symlink" : "other", sha256: null, size: stat.size };
   }

@@ -1,6 +1,8 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { lookup as dnsLookup } from "node:dns/promises";
 import { closeSync, constants, fstatSync, openSync, readFileSync } from "node:fs";
+import { isIP } from "node:net";
 import path from "node:path";
 
 import { GoalHarnessError, classifyFinding } from "./errors.ts";
@@ -19,7 +21,9 @@ export interface UuidReadOptions extends AuditWindow {uuid:string;tiangongCliRoo
 export interface PublicUuidAudit extends UnknownRecord {uuid:string;response_sha256:string;classifications:{id:string;label:string}[];flow_type:string;unit_group_uuid:string;unit_group_name_en:string;reference_unit:string}
 interface ReportUuidOptions extends Omit<UuidReadOptions,"uuid"> {report:unknown;collect?:boolean}
 interface SourceProgress extends UnknownRecord {start_after?:string|null;completed?:UnknownRecord[]}
-export interface SourceOptions extends AuditWindow {report:unknown;stateDir?:string|null;fetchImpl?:(locator:string,options:RequestInit)=>unknown;timeoutMs?:number;collect?:boolean;priorProgress?:SourceProgress|null}
+export interface SourceLookupAddress {address:string;family?:number}
+export type SourceLookupFn = (hostname:string)=>Promise<readonly SourceLookupAddress[]>|readonly SourceLookupAddress[];
+export interface SourceOptions extends AuditWindow {report:unknown;stateDir?:string|null;fetchImpl?:(locator:string,options:RequestInit)=>unknown;lookupImpl?:SourceLookupFn;timeoutMs?:number;collect?:boolean;priorProgress?:SourceProgress|null}
 interface Diagnostics extends UnknownRecord { started_at:string;ended_at:string|null;elapsed_ms:number|null;remaining_budget_ms_at_entry:number|null;remaining_budget_ms_at_exit:number|null;io_budget_ms:number;abort_source:string|null;http_status:number|null;media_type:string|null;bytes_read:number;response_complete:boolean;response_sha256:string|null;response_sha256_scope:string|null;identity_rejection_reason:string|null }
 export interface CollectionOptions<I,R> { items:readonly I[];subject:(item:I)=>string;checkId:string;phase:string;deadline:number;now:()=>number;startAfter?:string|null|undefined;applicable?:(item:I)=>boolean;reuse?:(item:I)=>R[]|null;completion?:(item:I,values:R[])=>UnknownRecord|null;priority?:(item:I)=>number;run:(item:I)=>R[] }
 export interface EvidenceProgress extends UnknownRecord {next_subject:string|null;start_after:string|null;completed:UnknownRecord[];new_completed:number}
@@ -39,6 +43,9 @@ interface Finding extends GoalFinding {details:UnknownRecord}
 const checkedItem=<I>(value:I|undefined):I=>{if(value===undefined)throw new TypeError("Missing evidence item");return value;};
 
 const REUSABLE_COMMON_UUID_PATTERN = /^(?:alternating current|electricity(?:,.*)?|natural gas(?: .*)?|liquefied petroleum gas|lpg|diesel(?: fuel)?|steam(?:,.*)?|hot water|process water|drinking water|industrial oxygen|industrial nitrogen|carbon dioxide(?: \(fossil\))?|methane|nitrous oxide|sodium hydroxide|sodium hypochlorite|peracetic acid|(?:refrigerant|polyethylene film|pet tray|corrugated paperboard)(?:,.*)?)$/iu;
+const MAX_SOURCE_REDIRECTS = 5;
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+const defaultSourceLookup: SourceLookupFn = (hostname) => dnsLookup(hostname, { all: true, verbatim: true });
 
 export function mergeVerifiedCommonUuids(existing:UnknownRecord[] = [], audited:UnknownRecord[] = []) {
   const merged = new Map(existing
@@ -241,7 +248,7 @@ function sleepSync(milliseconds:number) {
 
 export function verifySourceLocators(options:SourceOptions & {collect:true}):Promise<CollectedEvidence<UnknownRecord>>;
 export function verifySourceLocators(options:SourceOptions & {collect?:false}):Promise<UnknownRecord[]>;
-export async function verifySourceLocators({ report: reportInput, stateDir = null, fetchImpl = globalThis.fetch, timeoutMs = 30_000,
+export async function verifySourceLocators({ report: reportInput, stateDir = null, fetchImpl = globalThis.fetch, lookupImpl, timeoutMs = 30_000,
   collect = false, phase = "harvest", deadline = Infinity, now = Date.now, startAfter = null, priorProgress = null }:SourceOptions):Promise<UnknownRecord[]|CollectedEvidence<UnknownRecord>> {
   const report=evidenceReport(reportInput);
   if (collect) return collectEvidenceItemsAsync<SourceClaim,UnknownRecord>({ items: report.sources ?? [], subject: item => item.source_id,
@@ -255,7 +262,8 @@ export async function verifySourceLocators({ report: reportInput, stateDir = nul
     },
     completion: (item, values) => ({ binding: sourceBinding(item, phase), content_sha256: checkedItem(values[0]).content_sha256 }),
     applicable: source => source.discovery_only !== true,
-    run: source => verifySourceLocators({ report: { sources: [source] }, stateDir, fetchImpl, timeoutMs, phase, deadline, now }) });
+    run: source => verifySourceLocators({ report: { sources: [source] }, stateDir, fetchImpl, ...(lookupImpl === undefined ? {} : { lookupImpl }), timeoutMs, phase, deadline, now }) });
+  const effectiveLookup: SourceLookupFn | null = lookupImpl ?? (fetchImpl === globalThis.fetch ? defaultSourceLookup : null);
   const audits = [];
   for (const source of report.sources ?? []) {
     if (source.discovery_only === true) continue;
@@ -298,6 +306,7 @@ export async function verifySourceLocators({ report: reportInput, stateDir = nul
     };
     const controller = new AbortController();
     let timeout:ReturnType<typeof setTimeout>|undefined, timerError:GoalHarnessError|undefined, httpError:GoalHarnessError|undefined, response:SourceResponse|undefined, content:Buffer;
+    let currentUrl = locator;
     try {
       const scheduledAt = now();
       const remainingAtSchedule = sourceRemainingBudget(deadline, scheduledAt);
@@ -315,10 +324,46 @@ export async function verifySourceLocators({ report: reportInput, stateDir = nul
         });
         controller.abort(timerError);
       }, ioBudget);
-      response = sourceResponse(await abortable(fetchImpl(locator, { method: "GET", redirect: "follow", signal: controller.signal, headers: { "user-agent": "tiangong-pcr-goal-harness/1.0" } }), controller.signal));
-      diagnostics.http_status = sourceHttpStatus(response.status);
-      diagnostics.media_type = sourceMediaType(response.headers.get('content-type'));
-      reviewTimeRemaining(deadline, { now, phase, subjectId: source.source_id });
+      for (let redirects = 0; ; redirects += 1) {
+        await assertPublicSourceUrl(currentUrl, { lookupImpl: effectiveLookup, signal: controller.signal, sourceId: source.source_id });
+        response = sourceResponse(await abortable(fetchImpl(currentUrl, { method: "GET", redirect: "manual", signal: controller.signal, headers: { "user-agent": "tiangong-pcr-goal-harness/1.0" } }), controller.signal));
+        diagnostics.http_status = sourceHttpStatus(response.status);
+        diagnostics.media_type = sourceMediaType(response.headers.get('content-type'));
+        reviewTimeRemaining(deadline, { now, phase, subjectId: source.source_id });
+        if (REDIRECT_STATUSES.has(response.status)) {
+          if (response.body) Promise.resolve(response.body.getReader().cancel()).catch(() => {});
+          if (redirects >= MAX_SOURCE_REDIRECTS) {
+            throw new GoalHarnessError("GOAL_SOURCE_LOCATOR_INVALID", `Source locator exceeded maximum redirects (${MAX_SOURCE_REDIRECTS}): ${source.source_id}`, {
+              phase: "source_fetch", origin: "harness_review", failure_kind: "author_claim", retryable: false, status: response.status, rejection_reason: "too_many_redirects",
+            });
+          }
+          const location = response.headers.get("location");
+          if (!location || !location.trim()) {
+            throw new GoalHarnessError("GOAL_SOURCE_LOCATOR_INVALID", `Source redirect response is missing Location header: ${source.source_id}`, {
+              phase: "source_fetch", origin: "harness_review", failure_kind: "author_claim", retryable: false, status: response.status, rejection_reason: "missing_redirect_location",
+            });
+          }
+          let nextUrl: URL;
+          try {
+            nextUrl = new URL(location.trim(), currentUrl);
+          } catch {
+            throw new GoalHarnessError("GOAL_SOURCE_LOCATOR_INVALID", `Source redirect target is not a valid URL: ${source.source_id}`, {
+              phase: "source_fetch", origin: "harness_review", failure_kind: "author_claim", retryable: false, status: response.status, rejection_reason: "invalid_redirect_url",
+            });
+          }
+          if (!["http:", "https:"].includes(nextUrl.protocol)) {
+            throw new GoalHarnessError("GOAL_SOURCE_LOCATOR_INVALID", `Source redirect target must use HTTP(S): ${source.source_id}`, {
+              phase: "source_fetch", origin: "harness_review", failure_kind: "author_claim", retryable: false, status: response.status, rejection_reason: "unsupported_redirect_protocol",
+            });
+          }
+          currentUrl = nextUrl.href;
+          if (/openalex\.org|api\.openalex\.org|scholar\.google|search\?/iu.test(currentUrl)) {
+            throw new GoalHarnessError("GOAL_SOURCE_DISCOVERY_ONLY", `Discovery/search locator cannot be final evidence: ${source.source_id}`, { source_id: source.source_id, locator: sourceLocatorOrigin(currentUrl) });
+          }
+          continue;
+        }
+        break;
+      }
       if (!response.ok) {
         const status = response.status;
         const retryable = status === 429 || status >= 500;
@@ -342,13 +387,16 @@ export async function verifySourceLocators({ report: reportInput, stateDir = nul
         error = windowError();
       } else if (timerError) error = timerError;
       else if (nested(error,"name") === 'AbortError') diagnostics.abort_source = 'unproven_abort';
+      const blockedLocator = nested(error, "code") === "GOAL_SOURCE_LOCATOR_INVALID" || nested(error, "code") === "GOAL_SOURCE_DISCOVERY_ONLY";
       const machineCode = sourceMachineCode(error);
       const reliable = sourceTransportKind(machineCode) !== null;
       const observedHttpFailure = httpError !== undefined && error === httpError;
       const observedRequestTimeout = error === timerError && diagnostics.abort_source === 'harness_request_timeout';
-      const fallbackAllowed = observedHttpFailure
-        ? [401, 403, 404, 408, 410, 429, 500, 502, 503, 504].includes(response?.status ?? 0)
-        : observedRequestTimeout || reliable;
+      const fallbackAllowed = blockedLocator
+        ? false
+        : observedHttpFailure
+          ? [401, 403, 404, 408, 410, 429, 500, 502, 503, 504].includes(response?.status ?? 0)
+          : observedRequestTimeout || reliable;
       let cached;
       try {
         cached = fallbackAllowed && source.original_text_verified === true && stateDir
@@ -361,7 +409,7 @@ export async function verifySourceLocators({ report: reportInput, stateDir = nul
       }
       const details = { subject_id:source.source_id, source_id:source.source_id, locator:sourceLocatorOrigin(locator),
         source_fetch_diagnostics: finishDiagnostics() };
-      if (diagnostics.abort_source === 'harness_review_window' || observedRequestTimeout || observedHttpFailure) {
+      if (diagnostics.abort_source === 'harness_review_window' || observedRequestTimeout || observedHttpFailure || blockedLocator) {
         throw new GoalHarnessError(stringCode(error) ?? "GOAL_UUID_DIRECT_READ_FAILED", errorMessage(error), { ...recordOrEmpty(field(error,"details")), ...details });
       }
       if (nested(error,"code") === 'GOAL_SOURCE_ORIGINAL_TEXT_TOO_LARGE') {
@@ -399,7 +447,7 @@ export async function verifySourceLocators({ report: reportInput, stateDir = nul
       });
     }
     const contentSha256 = `sha256:${createHash('sha256').update(content).digest('hex')}`;
-    const audit = { source_id:source.source_id, locator, resolved_url:response.url || locator, http_status:response.status,
+    const audit = { source_id:source.source_id, locator, resolved_url:response.url || currentUrl, http_status:response.status,
       content_type:contentType, original_text_claimed_verified:source.original_text_verified === true,
       original_identity_verified:identifiable && !challenge, content_kind:kind, checked_at:new Date().toISOString(), content_sha256:contentSha256, content_byte_length:content.byteLength,
       source_fetch_diagnostics:finishDiagnostics() };
@@ -705,16 +753,148 @@ function normalizeFlowType(value:unknown) {
   return String(value ?? "").toLowerCase().replace(/\s+flow$/u, "").trim();
 }
 
+function isRestrictedIpv4(address:string):boolean {
+  const parts = address.split(".");
+  if (parts.length !== 4) return true;
+  const octets = parts.map((part) => (/^(?:0|[1-9]\d{0,2})$/u.test(part) ? Number(part) : -1));
+  const [a = -1, b = -1, c = -1, d = -1] = octets;
+  if (a < 0 || a > 255 || b < 0 || b > 255 || c < 0 || c > 255 || d < 0 || d > 255) return true;
+  if (a === 0 || a === 10 || a === 127 || a >= 224) return true;
+  if (a === 100 && b >= 64 && b <= 127) return true;
+  if (a === 169 && b === 254) return true;
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  if (a === 192 && b === 168) return true;
+  if (a === 192 && b === 0 && (c === 0 || c === 2)) return true;
+  if (a === 192 && b === 88 && c === 99) return true;
+  if (a === 198 && (b === 18 || b === 19)) return true;
+  if (a === 198 && b === 51 && c === 100) return true;
+  if (a === 203 && b === 0 && c === 113) return true;
+  return false;
+}
+
+function parseIpv6Groups(address:string):number[]|null {
+  if (address.includes("%")) return null;
+  let input = address.toLowerCase();
+  const lastColon = input.lastIndexOf(":");
+  if (lastColon !== -1 && input.slice(lastColon + 1).includes(".")) {
+    const ipv4Part = input.slice(lastColon + 1);
+    if (isIP(ipv4Part) !== 4) return null;
+    const [o0 = 0, o1 = 0, o2 = 0, o3 = 0] = ipv4Part.split(".").map(Number);
+    input = `${input.slice(0, lastColon)}:${((o0 << 8) | o1).toString(16)}:${((o2 << 8) | o3).toString(16)}`;
+  }
+  const halves = input.split("::");
+  if (halves.length > 2) return null;
+  const left = halves[0] ? halves[0].split(":") : [];
+  const right = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
+  const missing = halves.length === 2 ? 8 - (left.length + right.length) : 0;
+  if (missing < 0 || (halves.length === 1 && left.length !== 8)) return null;
+  const rawGroups = halves.length === 2
+    ? [...left, ...Array.from({ length: missing }, () => "0"), ...right]
+    : left;
+  if (rawGroups.length !== 8) return null;
+  const groups:number[] = [];
+  for (const group of rawGroups) {
+    if (!/^[0-9a-f]{1,4}$/u.test(group)) return null;
+    groups.push(parseInt(group, 16));
+  }
+  return groups;
+}
+
+function isRestrictedIpv6(address:string):boolean {
+  const groups = parseIpv6Groups(address);
+  if (!groups) return true;
+  const [g0 = 0, g1 = 0, g2 = 0, g3 = 0, g4 = 0, g5 = 0, g6 = 0, g7 = 0] = groups;
+  if (g0 === 0 && g1 === 0 && g2 === 0 && g3 === 0 && g4 === 0 && g5 === 0) return true;
+  if (g0 === 0 && g1 === 0 && g2 === 0 && g3 === 0 && g4 === 0 && g5 === 0xffff) {
+    return isRestrictedIpv4(`${g6 >> 8}.${g6 & 0xff}.${g7 >> 8}.${g7 & 0xff}`);
+  }
+  if ((g0 === 0 && g1 === 0 && g2 === 0 && g3 === 0 && g4 === 0xffff && g5 === 0) ||
+      (g0 === 0x0064 && g1 === 0xff9b && g2 === 0 && g3 === 0 && g4 === 0 && g5 === 0)) {
+    return isRestrictedIpv4(`${g6 >> 8}.${g6 & 0xff}.${g7 >> 8}.${g7 & 0xff}`);
+  }
+  if (g0 === 0x0064 && g1 === 0xff9b && g2 === 0x0001) return true;
+  if (g0 === 0x0100 && g1 === 0 && g2 === 0 && g3 === 0) return true;
+  if (g0 === 0x2001 && (g1 === 0x0db8 || g1 === 0x0000 || (g1 === 0x0002 && g2 === 0x0000) || (g1 & 0xfff0) === 0x0010 || (g1 & 0xfff0) === 0x0020)) return true;
+  if (g0 === 0x2002) {
+    return isRestrictedIpv4(`${g1 >> 8}.${g1 & 0xff}.${g2 >> 8}.${g2 & 0xff}`);
+  }
+  if ((g0 & 0xfe00) === 0xfc00 || (g0 & 0xffc0) === 0xfe80 || (g0 & 0xffc0) === 0xfec0 || (g0 & 0xff00) === 0xff00) return true;
+  return false;
+}
+
+function isRestrictedIpAddress(address:string):boolean {
+  const trimmed = address.trim().replace(/^\[|\]$/gu, "");
+  const family = isIP(trimmed);
+  if (family === 4) return isRestrictedIpv4(trimmed);
+  if (family === 6) return isRestrictedIpv6(trimmed);
+  return true;
+}
+
+function disallowedHostReason(rawHostname:string):string|null {
+  const stripped = rawHostname.trim().replace(/^\[|\]$/gu, "").replace(/\.+$/u, "").toLowerCase();
+  if (!stripped) return "empty_host";
+  if (
+    stripped === "localhost" ||
+    stripped.endsWith(".localhost") ||
+    stripped === "ip6-localhost" ||
+    stripped === "ip6-loopback" ||
+    stripped.endsWith(".local") ||
+    stripped.endsWith(".internal")
+  ) {
+    return "local_hostname";
+  }
+  if (isIP(stripped) !== 0) {
+    return isRestrictedIpAddress(stripped) ? "restricted_ip" : null;
+  }
+  return null;
+}
+
+async function assertPublicSourceUrl(
+  targetUrl:string,
+  { lookupImpl, signal, sourceId }: {lookupImpl:SourceLookupFn|null;signal?:AbortSignal;sourceId:string},
+):Promise<void> {
+  const url = new URL(targetUrl);
+  const strippedHost = url.hostname.trim().replace(/^\[|\]$/gu, "").replace(/\.+$/u, "").toLowerCase();
+  const hostReason = disallowedHostReason(url.hostname);
+  if (hostReason !== null) {
+    throw new GoalHarnessError("GOAL_SOURCE_LOCATOR_INVALID", `Source target host is not a public network destination: ${sourceId}`, {
+      phase: "source_fetch", origin: "harness_review", failure_kind: "author_claim", retryable: false, rejection_reason: hostReason,
+    });
+  }
+  if (isIP(strippedHost) !== 0 || lookupImpl === null) return;
+  const addresses = await abortable(lookupImpl(strippedHost), signal);
+  if (!Array.isArray(addresses) || addresses.length === 0) {
+    throw new GoalHarnessError("GOAL_SOURCE_LOCATOR_INVALID", `Source host did not resolve to any public address: ${sourceId}`, {
+      phase: "source_fetch", origin: "harness_review", failure_kind: "author_claim", retryable: false, rejection_reason: "dns_no_addresses",
+    });
+  }
+  for (const entry of addresses) {
+    const addr = typeof entry?.address === "string" ? entry.address : "";
+    if (isRestrictedIpAddress(addr)) {
+      throw new GoalHarnessError("GOAL_SOURCE_LOCATOR_INVALID", `Source host resolved to a restricted network address: ${sourceId}`, {
+        phase: "source_fetch", origin: "harness_review", failure_kind: "author_claim", retryable: false, rejection_reason: "dns_restricted_ip",
+      });
+    }
+  }
+}
+
 function normalizeLocator(value:unknown) {
   const locator = String(value ?? "").trim();
   if (/^10\.\d{4,9}\//u.test(locator)) return `https://doi.org/${locator}`;
+  let url: URL;
   try {
-    const url = new URL(locator);
+    url = new URL(locator);
     if (!["http:", "https:"].includes(url.protocol)) throw new Error("unsupported protocol");
-    return url.href;
   } catch {
     throw new GoalHarnessError("GOAL_SOURCE_LOCATOR_INVALID", 'Source locator must be an HTTP(S) URL or DOI.', { phase: "tool_decode", origin: "tool_transport", failure_kind: "unknown", retryable: false });
   }
+  const hostReason = disallowedHostReason(url.hostname);
+  if (hostReason !== null) {
+    throw new GoalHarnessError("GOAL_SOURCE_LOCATOR_INVALID", "Source locator host is not a public network destination.", {
+      phase: "tool_decode", origin: "harness_review", failure_kind: "author_claim", retryable: false, rejection_reason: hostReason,
+    });
+  }
+  return url.href;
 }
 
 function sourceLocatorOrigin(locator:string) {

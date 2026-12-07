@@ -133,3 +133,158 @@ test('verified classification labels preserve established accent and punctuation
  assert.equal(auditReportedUuids({report:{uuid_audits:[{...claim(),classification:'Píg iron'}]},runner:()=>direct,supportRunner:support}).length,1);
  assert.throws(()=>auditReportedUuids({report:{uuid_audits:[{...claim(),classification:'Pig iron'}]},runner:()=>direct,supportRunner:support}),code('GOAL_UUID_DIRECT_AUDIT_MISMATCH'));
 });
+
+for(const restrictedLocator of [
+ 'http://127.0.0.1/internal',
+ 'http://169.254.169.254/latest/meta-data/',
+ 'http://10.0.0.1/private',
+ 'http://172.16.0.1/private',
+ 'http://192.168.1.1/private',
+ 'http://0.0.0.0/local',
+ 'http://100.64.0.1/cgnat',
+ 'http://192.0.2.1/testnet',
+ 'http://192.88.99.1/relay',
+ 'http://198.18.0.1/bench',
+ 'http://198.51.100.1/testnet2',
+ 'http://203.0.113.1/testnet3',
+ 'http://224.0.0.1/multicast',
+ 'http://240.0.0.1/reserved',
+ 'http://[::1]/loopback',
+ 'http://[::]/unspecified',
+ 'http://[fe80::1]/link-local',
+ 'http://[fc00::1]/ula',
+ 'http://[fd12:3456::1]/ula',
+ 'http://[ff02::1]/multicast',
+ 'http://[::ffff:127.0.0.1]/mapped-loopback',
+ 'http://[::ffff:169.254.169.254]/mapped-metadata',
+ 'http://[64:ff9b::10.0.0.1]/nat64-private',
+ 'http://[64:ff9b:1::1]/nat64-local',
+ 'http://[100::1]/discard',
+ 'http://[2001:db8::1]/doc',
+ 'http://[2002:7f00:1::1]/6to4-loopback',
+ 'http://localhost/admin',
+ 'http://sub.localhost/admin',
+ 'http://service.local/internal',
+ 'http://metadata.google.internal/computeMetadata/v1/',
+]){
+ test(`SSRF protection rejects restricted locator before fetch: ${restrictedLocator}`,async()=>{
+  await assert.rejects(
+   verifySourceLocators({report:{sources:[{...source(),locator:restrictedLocator}]},fetchImpl:()=>assert.fail('Restricted locator must not be fetched.')}),
+   code('GOAL_SOURCE_LOCATOR_INVALID'),
+  );
+ });
+}
+
+test('SSRF protection validates DNS answers via injectable lookupImpl and passes redirect: manual',async()=>{
+ for(const badAddresses of [
+  [],
+  [{address:'127.0.0.1',family:4}],
+  [{address:'169.254.169.254',family:4}],
+  [{address:'::1',family:6}],
+  [{address:'::ffff:10.0.0.5',family:6}],
+  [{address:'93.184.216.34',family:4},{address:'192.168.1.5',family:4}],
+  [{address:'fe80::1%eth0',family:6}],
+  [{address:'not-an-ip'}],
+ ]){
+  await assert.rejects(
+   verifySourceLocators({
+    report:{sources:[source()]},
+    lookupImpl:async()=>badAddresses,
+    fetchImpl:()=>assert.fail('Host resolving to restricted IP must not be fetched.'),
+   }),
+   code('GOAL_SOURCE_LOCATOR_INVALID'),
+  );
+ }
+
+ const seenOptions:RequestInit[]=[];
+ const result=await verifySourceLocators({
+  report:{sources:[source()]},
+  lookupImpl:async()=>[{address:'93.184.216.34',family:4},{address:'2606:2800:220:1:248:1893:25c8:1946',family:6}],
+  fetchImpl:(_url,options)=>{seenOptions.push(options);return response();},
+ });
+ assert.equal(result.length,1);
+ assert.equal(seenOptions[0]?.redirect,'manual');
+});
+
+test('SSRF protection manually follows bounded public redirects and rejects redirects to private IPs or unsafe targets',async()=>{
+ const visited:string[]=[];
+ const okRedirect=await verifySourceLocators({
+  report:{sources:[source()]},
+  lookupImpl:async()=>[{address:'93.184.216.34',family:4}],
+  fetchImpl:(url,options)=>{
+   assert.equal(options.redirect,'manual');
+   visited.push(url);
+   if(url==='https://standards.example/sampling'){
+    return {ok:false,status:302,headers:new Map([['location','https://cdn.standards.example/final']]),body:null};
+   }
+   return response();
+  },
+ });
+ assert.deepEqual(visited,['https://standards.example/sampling','https://cdn.standards.example/final']);
+ assert.equal(okRedirect[0]?.resolved_url,'https://cdn.standards.example/final');
+
+ for(const target of [
+  'http://127.0.0.1/secret',
+  'http://169.254.169.254/latest/meta-data/',
+  'http://[::ffff:127.0.0.1]/secret',
+  'file:///etc/passwd',
+ ]){
+  let calls=0;
+  await assert.rejects(
+   verifySourceLocators({
+    report:{sources:[source()]},
+    fetchImpl:()=>{
+     calls++;
+     if(calls===1)return {ok:false,status:302,headers:new Map([['location',target]]),body:null};
+     return assert.fail(`Redirect to unsafe target ${target} must not be fetched.`);
+    },
+   }),
+   code('GOAL_SOURCE_LOCATOR_INVALID'),
+  );
+  assert.equal(calls,1);
+ }
+
+ let dnsRedirectCalls=0;
+ await assert.rejects(
+  verifySourceLocators({
+   report:{sources:[source()]},
+   lookupImpl:async hostname=>hostname==='internal.example'?[{address:'10.0.0.2',family:4}]:[{address:'93.184.216.34',family:4}],
+   fetchImpl:()=>{
+    dnsRedirectCalls++;
+    if(dnsRedirectCalls===1)return {ok:false,status:307,headers:new Map([['location','https://internal.example/metadata']]),body:null};
+    return assert.fail('Redirect to DNS-private host must not be fetched.');
+   },
+  }),
+  code('GOAL_SOURCE_LOCATOR_INVALID'),
+ );
+ assert.equal(dnsRedirectCalls,1);
+
+ await assert.rejects(
+  verifySourceLocators({
+   report:{sources:[source()]},
+   fetchImpl:()=>({ok:false,status:302,headers:new Map(),body:null}),
+  }),
+  code('GOAL_SOURCE_LOCATOR_INVALID'),
+ );
+
+ await assert.rejects(
+  verifySourceLocators({
+   report:{sources:[source()]},
+   fetchImpl:()=>({ok:false,status:302,headers:new Map([['location','https://openalex.org/W123']]),body:null}),
+  }),
+  code('GOAL_SOURCE_DISCOVERY_ONLY'),
+ );
+
+ let hops=0;
+ await assert.rejects(
+  verifySourceLocators({
+   report:{sources:[source()]},
+   fetchImpl:url=>{
+    hops++;
+    return {ok:false,status:302,headers:new Map([['location',`${url}/next`]]),body:null};
+   },
+  }),
+  code('GOAL_SOURCE_LOCATOR_INVALID'),
+ );
+ assert.equal(hops,6);
+});
