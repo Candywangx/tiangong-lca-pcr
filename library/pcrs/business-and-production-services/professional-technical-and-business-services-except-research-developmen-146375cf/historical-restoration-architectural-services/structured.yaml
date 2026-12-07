@@ -346,7 +346,7 @@ allocation_rules:
       - ghg-product-2011
   - rule_id: allocation_stock_waste
     applies_to: "paper_stock; paper_waste; paper_recycling"
-    rule: "Separate physical stock balance from manufacture posting/carry histories: opening+new receipts=use+irreversible loss+closing by grade. Consumed or irreversibly lost new eligible material invokes manufacture once; previously posted/carry stock has no new manufacture call. Carried vector portions consumed/lost settle to original responsible cohort; retained vector stays with stock. Physical waste fate remains separate and cannot be called air without evidence. Track generation, storage, dispatch, receipt and actual completion independently; old waste retains original Q/responsibility and does not acquire current asset-lifetime shares."
+    rule: "Separate physical stock balance from manufacture posting/carry histories: use the complete grade-specific physical transfer equation below. Consumed or irreversibly lost new eligible material invokes manufacture once; previously posted/carry stock has no new manufacture call. Carried vector portions consumed/lost settle to original responsible cohort; retained vector stays with stock. Physical waste fate remains separate and cannot be called air without evidence. Track generation, storage, dispatch, receipt and actual completion independently; old waste retains original Q/responsibility and does not acquire current asset-lifetime shares. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss."
     source_ids:
       - ghg-product-2011
 dataset_production:
@@ -439,8 +439,8 @@ dataset_production:
       process_id: "heritage_work"
       flow_role: "paper_stock"
       record_type: "primary ledger"
-      raw_fields: "grade; supplier; batch; opening stock; incoming mass; printed accepted sheets; spoiled sheets; moisture/grammage/area conversion; closing stock; irreversible loss; per-stage posted/carry status; task responsibility"
-      collection_method: "Weigh each lot or use measured sheet area and supplier grammage with unit conversion; reconcile opening+receipts=consumption+loss+closing by grade. Mandatory aggregation derivation: Attribute actual native totals or carried vector to original responsible cohort; divide by original Q once; output fixed one."
+      raw_fields: "grade; supplier; batch; opening stock; incoming mass; printed accepted sheets; spoiled sheets; moisture/grammage/area conversion; closing stock; irreversible loss; per-stage posted/carry status; task responsibility; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual"
+      collection_method: "Weigh each lot or use measured sheet area and supplier grammage with unit conversion; reconcile the complete grade-specific stock/transfer balance in allocation_stock_waste. Mandatory aggregation derivation: Attribute actual native totals or carried vector to original responsible cohort; divide by original Q once; output fixed one. For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt."
       unit: "kg"
       frequency: "each event and closing reconciliation"
       temporal_coverage: "commission plus original histories and finite event closure"
@@ -563,7 +563,7 @@ data_sources:
     used_for: "Service reference, boundary disclosure and subdivision/physical allocation principles. Detailed conserved ledgers/examples are authored candidate rules; no universal capital inclusion, resource factor or full-standard compliance claimed."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9d019d14d49a6bafda926b6c11b581e09816e49d7f0e5648c918aee55b3737a3"
+  source_sha256: "sha256:d7a73413ee95d7fc20ac4edb6c47976e1fe5ad2ed8b89cdba13c889c4827e7ee"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5129"
@@ -622,10 +622,10 @@ normative_context:
           line: 293
           column: 1
         end:
-          offset: 20668
+          offset: 22347
           line: 301
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_pool | all inventory rows | Subdivide/directly assign first. For a positive shared native pool P, collect finite nonnegative causal drivers d_i for every beneficiary including failed/reworked/idle activity; D=sum(d_i)>0, p_i=P*d_i/D and sum(p_i)=P. Known zero pools bypass division; unknown drivers/pools are not zero. Reconcile any intermediate failure/idle account to actual responsible output cohorts or disclose unresolved final responsibility. Allocation precedes supplier expansion and final normalization. | ghg-product-2011 |\n| allocation_asset | desktop_asset | For each original manufacture stage, keep mutually exclusive finalized, unexpanded native-eligible or expanded carried-vector status. Physical original N0 and remaining R are finite nonnegative with 0<=R<=N0 and N0=posted+R reconciled to immutable history. Capacity C and draw d are finite with C>0 and 0<=d<=C before any positive draw; post R*d/C native equivalents or carried vector B*d/C, never both. Update R and C; finite signed vector components conserve B separately. Validate invalid states before a zero-burden bypass. Zero capacity with burden requires an evidenced prospective capacity revision or retirement settlement; never rewrite past draws. Retirement residual goes to actual responsible beneficiaries, including failed/idle, not disappearing stock. | ghg-product-2011 |\n| allocation_stock_waste | paper_stock; paper_waste; paper_recycling | Separate physical stock balance from manufacture posting/carry histories: opening+new receipts=use+irreversible loss+closing by grade. Consumed or irreversibly lost new eligible material invokes manufacture once; previously posted/carry stock has no new manufacture call. Carried vector portions consumed/lost settle to original responsible cohort; retained vector stays with stock. Physical waste fate remains separate and cannot be called air without evidence. Track generation, storage, dispatch, receipt and actual completion independently; old waste retains original Q/responsibility and does not acquire current asset-lifetime shares. | ghg-product-2011 |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_pool | all inventory rows | Subdivide/directly assign first. For a positive shared native pool P, collect finite nonnegative causal drivers d_i for every beneficiary including failed/reworked/idle activity; D=sum(d_i)>0, p_i=P*d_i/D and sum(p_i)=P. Known zero pools bypass division; unknown drivers/pools are not zero. Reconcile any intermediate failure/idle account to actual responsible output cohorts or disclose unresolved final responsibility. Allocation precedes supplier expansion and final normalization. | ghg-product-2011 |\n| allocation_asset | desktop_asset | For each original manufacture stage, keep mutually exclusive finalized, unexpanded native-eligible or expanded carried-vector status. Physical original N0 and remaining R are finite nonnegative with 0<=R<=N0 and N0=posted+R reconciled to immutable history. Capacity C and draw d are finite with C>0 and 0<=d<=C before any positive draw; post R*d/C native equivalents or carried vector B*d/C, never both. Update R and C; finite signed vector components conserve B separately. Validate invalid states before a zero-burden bypass. Zero capacity with burden requires an evidenced prospective capacity revision or retirement settlement; never rewrite past draws. Retirement residual goes to actual responsible beneficiaries, including failed/idle, not disappearing stock. | ghg-product-2011 |\n| allocation_stock_waste | paper_stock; paper_waste; paper_recycling | Separate physical stock balance from manufacture posting/carry histories: use the complete grade-specific physical transfer equation below. Consumed or irreversibly lost new eligible material invokes manufacture once; previously posted/carry stock has no new manufacture call. Carried vector portions consumed/lost settle to original responsible cohort; retained vector stays with stock. Physical waste fate remains separate and cannot be called air without evidence. Track generation, storage, dispatch, receipt and actual completion independently; old waste retains original Q/responsibility and does not acquire current asset-lifetime shares. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss. | ghg-product-2011 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -662,16 +662,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35007"
+    - unit_id: "normative_38021"
       family: "validation"
       span:
         start:
-          offset: 35007
-          line: 345
+          offset: 38021
+          line: 350
           column: 1
         end:
-          offset: 35718
-          line: 352
+          offset: 38732
+          line: 357
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | service_output | Require actual legal constraint evidence, compatible protected scope, phase and delivery acceptance; neither source classification nor an LCA proves permission or conservation quality. | un-cpc3-2025; venice-1964 |\n| validate_account | all inventory rows | Reject unknown/negative/nonfinite physical operands, nonpositive Q or S, overdraws, double expansion and disappearance of failure/idle burden. Reconcile native totals, finite signed vectors, asset/stock balances and event versions separately. Report pending routes and unsupported identities as gaps. | ghg-product-2011 |\n\n"
       headings:
@@ -690,12 +690,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35007
-              line: 345
+              offset: 38021
+              line: 350
               column: 1
             end:
-              offset: 35029
-              line: 345
+              offset: 38043
+              line: 350
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -786,34 +786,34 @@ normative_context:
           line: 299
           column: 1
         end:
-          offset: 20666
+          offset: 22345
           line: 299
-          column: 733
+          column: 2412
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_35007"
+      unit_id: "normative_38021"
       source_span:
         start:
-          offset: 35102
-          line: 349
+          offset: 38116
+          line: 354
           column: 1
         end:
-          offset: 35352
-          line: 349
+          offset: 38366
+          line: 354
           column: 251
     - pointer: "/validation_rules/1"
       rule_id: "validate_account"
       identity_kind: "explicit"
-      unit_id: "normative_35007"
+      unit_id: "normative_38021"
       source_span:
         start:
-          offset: 35353
-          line: 350
+          offset: 38367
+          line: 355
           column: 1
         end:
-          offset: 35716
-          line: 350
+          offset: 38730
+          line: 355
           column: 364
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -854,15 +854,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35007"
+      unit_id: "normative_38021"
       source_span:
         start:
-          offset: 35007
-          line: 345
+          offset: 38021
+          line: 350
           column: 1
         end:
-          offset: 35029
-          line: 345
+          offset: 38043
+          line: 350
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -871,5 +871,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9d019d14d49a6bafda926b6c11b581e09816e49d7f0e5648c918aee55b3737a3"
-  generated_content_sha256: "sha256:0753c8b5e369bec4115e95d12b4a232a3e19c0cbeb771d3e30e10d34da0e4803"
+    sha256: "sha256:d7a73413ee95d7fc20ac4edb6c47976e1fe5ad2ed8b89cdba13c889c4827e7ee"
+  generated_content_sha256: "sha256:49025ba44375568b44610ba3814dbe2941703641e0947951888f822e7c85ab93"

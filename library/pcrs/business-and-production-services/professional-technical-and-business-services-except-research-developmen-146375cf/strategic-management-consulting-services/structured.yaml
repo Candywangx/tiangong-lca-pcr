@@ -545,8 +545,8 @@ dataset_production:
       process_id: "p04"
       flow_role: "office_wastewater; paper_waste; laptop_waste"
       record_type: "Waste custody and event ledger"
-      raw_fields: "stream/lot id; physical kg or Item(s); generating assignment and original Q; opening stored waste; generation; closing storage; dispatch; destination/technology; receiver receipt; actual completion/certificate; pending/scenario id/version; prior actual/scenario postings; treatment native service N/R/unit and covered stages; overlap; retrospective delta link"
-      collection_method: "Weigh/count and reconcile custody; distinguish delivery to a receiver from actual treatment. Use operator evidence for actual chemistry/technology; link each waste output to one downstream treatment record, never both duplicate service expansion and full treatment. Mandatory aggregation derivation: Apply calc_waste with original Q; prior stored waste is not reassigned to current outputs; no invented future lifetime obligation."
+      raw_fields: "stream/lot id; physical kg or Item(s); generating assignment and original Q; opening stored waste; generation; closing storage; dispatch; destination/technology; receiver receipt; actual completion/certificate; pending/scenario id/version; prior actual/scenario postings; treatment native service N/R/unit and covered stages; overlap; retrospective delta link; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Weigh/count and reconcile custody; distinguish delivery to a receiver from actual treatment. Use operator evidence for actual chemistry/technology; link each waste output to one downstream treatment record, never both duplicate service expansion and full treatment. Mandatory aggregation derivation: Apply calc_waste with original Q; prior stored waste is not reassigned to current outputs; no invented future lifetime obligation. For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "kg; Item(s); treatment-reference units"
       frequency: "Generation, dispatch, receipt, completion and update"
       temporal_coverage: "Current and inherited waste events"
@@ -610,13 +610,27 @@ dataset_production:
         - ghg-product-2011
     - id: calc_waste
       applies_to: "office_wastewater; paper_waste; laptop_waste"
-      rule: "Custody: opening stored + generated = dispatched + closing stored, with documented transformations and losses. Receipt and completed treatment are separate statuses, each bounded by its matched dispatch/receipt. Link compatible treatment native N/R to an evidenced actual downstream operation once and retain original generating Q. Pending events have no claimed completion. A declared scenario remains separately labelled; on actual evidence replace it or post one versioned actual-minus-prior delta, not scenario plus full actual. Current treatment receives no unsupported lifetime capacity share; later costs or settlement do not change the generating Q."
+      rule: "Link compatible treatment native N/R to an evidenced actual downstream operation once and retain original generating Q. Pending events have no claimed completion. A declared scenario remains separately labelled; on actual evidence replace it or post one versioned actual-minus-prior delta, not scenario plus full actual. Current treatment receives no unsupported lifetime capacity share; later costs or settlement do not change the generating Q. For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation."
       inputs:
         - "custody events"
         - "matched completion"
         - "prior postings"
         - "original Q"
         - cp_waste
+        - "original lot/Q"
+        - "common interval and material/moisture/input basis"
+        - "G/T/O openings and closings"
+        - generation
+        - dispatch_G
+        - receipt_O
+        - return_received_G
+        - "each directed other_in/out with event/counterparty IDs"
+        - "internal/external classification"
+        - "pre-completion loss and evidenced fate"
+        - "actual completion"
+        - "process feed/stocks/auxiliary inputs and outputs"
+        - "original-input conversion"
+        - "unresolved residual"
       output: "physical waste and once-only downstream treatment attribution"
       source_ids:
         - ghg-product-2011
@@ -686,7 +700,7 @@ data_sources:
     used_for: "General service magnitude/duration/quality, attribution, partial-boundary disclosure, exclusions and allocation hierarchy. Supports principles only; category collection methods and synthetic examples are authored here, not observed industry data."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3f43278d2462db94e6edf45a54ea779e0ffa7aac838a1e2cbed0ae47b856fe16"
+  source_sha256: "sha256:7ba2cffa0419d0efec605e521826f932e24f4c530eca2f57908189e81c26d98b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6706"
@@ -785,16 +799,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45983"
+    - unit_id: "normative_50656"
       family: "validation"
       span:
         start:
-          offset: 45983
-          line: 423
+          offset: 50656
+          line: 429
           column: 1
         end:
-          offset: 47149
-          line: 432
+          offset: 51822
+          line: 438
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | strategic_service | Require all qualifiers, accepted equivalent scope and Q > 0; one unique product output links to the reference. Unsupported service identity, incomplete duties and unmatched comparison scopes remain explicit gaps. | un-cpc3-2025; ghg-product-2011 |\n| validate_quantities | all inventory rows | Check process-owned protocol, native property/unit and R compatibility; require complete shares and one Q normalization after allocation/expansion. Reproduce both native and expanded conservation, including non-unit R and Q. Reject duplicate provider resources and automatic recommendation credits. | ghg-product-2011 |\n| validate_history | assets, stock and downstream events | Original = historical + current + remaining in native and vector ledgers; retirement has no future use capacity. Reconcile physical stock/unused loss, original generating Q, matched receipts/completion and versioned scenario replacement/delta. A missing history, unsupported route or unbalanced quantity cannot be marked conforming. | ghg-product-2011 |\n\n\n"
       headings:
@@ -813,12 +827,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45983
-              line: 423
+              offset: 50656
+              line: 429
               column: 1
             end:
-              offset: 46005
-              line: 423
+              offset: 50678
+              line: 429
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -915,41 +929,41 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_45983"
+      unit_id: "normative_50656"
       source_span:
         start:
-          offset: 46078
-          line: 427
+          offset: 50751
+          line: 433
           column: 1
         end:
-          offset: 46368
-          line: 427
+          offset: 51041
+          line: 433
           column: 291
     - pointer: "/validation_rules/1"
       rule_id: "validate_quantities"
       identity_kind: "explicit"
-      unit_id: "normative_45983"
+      unit_id: "normative_50656"
       source_span:
         start:
-          offset: 46369
-          line: 428
+          offset: 51042
+          line: 434
           column: 1
         end:
-          offset: 46733
-          line: 428
+          offset: 51406
+          line: 434
           column: 365
     - pointer: "/validation_rules/2"
       rule_id: "validate_history"
       identity_kind: "explicit"
-      unit_id: "normative_45983"
+      unit_id: "normative_50656"
       source_span:
         start:
-          offset: 46734
-          line: 429
+          offset: 51407
+          line: 435
           column: 1
         end:
-          offset: 47146
-          line: 429
+          offset: 51819
+          line: 435
           column: 413
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -990,15 +1004,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45983"
+      unit_id: "normative_50656"
       source_span:
         start:
-          offset: 45983
-          line: 423
+          offset: 50656
+          line: 429
           column: 1
         end:
-          offset: 46005
-          line: 423
+          offset: 50678
+          line: 429
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1007,5 +1021,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3f43278d2462db94e6edf45a54ea779e0ffa7aac838a1e2cbed0ae47b856fe16"
-  generated_content_sha256: "sha256:75fa23cac235463d4b79a71bda16b89e7d771e378afd927d6449a8130509b0c5"
+    sha256: "sha256:7ba2cffa0419d0efec605e521826f932e24f4c530eca2f57908189e81c26d98b"
+  generated_content_sha256: "sha256:e14c3add5afb370c86fe63e90ae33a9f7134598c1f9ef1de28ebb5d04663bc66"

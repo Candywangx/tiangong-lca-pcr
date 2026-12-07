@@ -487,8 +487,8 @@ dataset_production:
       process_id: "issue"
       flow_role: "Monochrome electrophotographic A4 printing service on uncoated chemical-pulp paper"
       record_type: "primary log plus reconciliation"
-      raw_fields: "job ID; A4 sheets; simplex/duplex; gram weight; paper grade; toner technology; reject sheets; contractor inclusions; delivered/unused stocks; S"
-      collection_method: "Reconcile print counter, delivered batches, reject bin and contractor invoice; weigh waste independently, never assume grams per sheet. Mandatory aggregation derivation: attribute before expansion; sum once; per reference flow using original Q; preserve source-unit subtotals"
+      raw_fields: "job ID; A4 sheets; simplex/duplex; gram weight; paper grade; toner technology; reject sheets; contractor inclusions; delivered/unused stocks; S; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual"
+      collection_method: "Reconcile print counter, delivered batches, reject bin and contractor invoice; weigh waste independently, never assume grams per sheet. Mandatory aggregation derivation: attribute before expansion; sum once; per reference flow using original Q; preserve source-unit subtotals For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt."
       unit: "Item(s)"
       frequency: "each event and monthly close"
       temporal_coverage: "full contract, original history and finite-duty interval"
@@ -604,10 +604,21 @@ dataset_production:
         - ghg-product-2011
     - id: calc_stock
       applies_to: "waste_paper, printing"
-      rule: "opening+new=used+irreversible_unused_loss+closing, separately by physical identity and unit; loss reaches generating cohort even unused. Manufacture already posted is not re-expanded; carried vector share posts once; only unexpanded eligible acquisition can call supplier. Loss is not automatically an air emission."
+      rule: "Use the complete transfer equation below separately by physical identity and unit; loss reaches generating cohort even unused. Manufacture already posted is not re-expanded; carried vector share posts once; only unexpanded eligible acquisition can call supplier. Loss is not automatically an air emission. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss."
       inputs:
         - cp_printing
         - cp_waste_paper
+        - "declared stock boundary and interval"
+        - purchase_receipts
+        - "unused_transfer_in/out"
+        - actual_consumption
+        - irreversible_unused_loss
+        - "all covered closing stocks"
+        - "paired counterparty/event IDs"
+        - "original portion/status/Q"
+        - "native-equivalent and vector-coordinate transfer amounts and units"
+        - "counterparty receipt"
+        - "unresolved residual"
       output: "stock and manufacture-state balances"
       source_ids:
         - ghg-product-2011
@@ -696,7 +707,7 @@ data_sources:
     used_for: "Carbon-method support for magnitude/duration/quality, transparent attributable boundaries and allocation hierarchy. This PCR authors the service-cohort, stock, asset and event ledgers; these are candidate extensions, not verbatim standard prescriptions or all-impact completeness proof."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:74338e01ebf7a55330aff477cc577af3b49abf148a3166363ec460d230221809"
+  source_sha256: "sha256:50c24d805136b94f80bd72c4592a5b03f05eb9c07681baf525103e0b3f494331"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5286"
@@ -795,16 +806,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46517"
+    - unit_id: "normative_49814"
       family: "validation"
       span:
         start:
-          offset: 46517
-          line: 431
+          offset: 49814
+          line: 436
           column: 1
         end:
-          offset: 47461
-          line: 439
+          offset: 50758
+          line: 444
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| reference_qualifiers | Require declared accepted function, compatible strata, original finite positive Q, dates and duty endpoints. No title/count-only comparability or regulatory compliance inference. | un-cpc3-2025; ghg-product-2011 |\n| balances | Check all stock/asset phase and custody balances, finite physical operands and signed vector conservation; unknown is not zero. Block overdraw, C=0 with remaining burden, missing retirement responsibility and final failure sinks. | ghg-product-2011 |\n| once_only | Check owned protocols, units, supplier S>0/boundary, input-only eligibility, manufacture state exclusion, allocation-before-expansion and single Q normalization. Match actual/scenario replacements and original cohort; receipt-only treatment is pending. Disclose all skipped/gap scope and prohibit complete claims until resolved. | ghg-product-2011 |\n\n"
       headings:
@@ -823,12 +834,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46517
-              line: 431
+              offset: 49814
+              line: 436
               column: 1
             end:
-              offset: 46539
-              line: 431
+              offset: 49836
+              line: 436
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -925,41 +936,41 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "reference_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_46517"
+      unit_id: "normative_49814"
       source_span:
         start:
-          offset: 46593
-          line: 435
+          offset: 49890
+          line: 440
           column: 1
         end:
-          offset: 46831
-          line: 435
+          offset: 50128
+          line: 440
           column: 239
     - pointer: "/validation_rules/1"
       rule_id: "balances"
       identity_kind: "explicit"
-      unit_id: "normative_46517"
+      unit_id: "normative_49814"
       source_span:
         start:
-          offset: 46832
-          line: 436
+          offset: 50129
+          line: 441
           column: 1
         end:
-          offset: 47095
-          line: 436
+          offset: 50392
+          line: 441
           column: 264
     - pointer: "/validation_rules/2"
       rule_id: "once_only"
       identity_kind: "explicit"
-      unit_id: "normative_46517"
+      unit_id: "normative_49814"
       source_span:
         start:
-          offset: 47096
-          line: 437
+          offset: 50393
+          line: 442
           column: 1
         end:
-          offset: 47459
-          line: 437
+          offset: 50756
+          line: 442
           column: 364
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1000,15 +1011,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46517"
+      unit_id: "normative_49814"
       source_span:
         start:
-          offset: 46517
-          line: 431
+          offset: 49814
+          line: 436
           column: 1
         end:
-          offset: 46539
-          line: 431
+          offset: 49836
+          line: 436
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1017,5 +1028,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:74338e01ebf7a55330aff477cc577af3b49abf148a3166363ec460d230221809"
-  generated_content_sha256: "sha256:bbcc75bfa27ee2677f749954cb61c865026afb639d2389bac6861554db7a5ff6"
+    sha256: "sha256:50c24d805136b94f80bd72c4592a5b03f05eb9c07681baf525103e0b3f494331"
+  generated_content_sha256: "sha256:0b52dab070425319e22e8a8f810b469331393013d924b11b657f7397c550818b"

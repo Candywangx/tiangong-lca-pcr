@@ -807,8 +807,8 @@ dataset_production:
       process_id: "treatment"
       flow_role: "laptop_waste"
       record_type: "foreground_record"
-      raw_fields: "waste ID, asset history, original cohort/Q, battery removal, weigh kg, storage/dispatch/receipt/completion dates and masses, operator/route"
-      collection_method: "Calibrated weighing and custody chain; preserve historical generator Q; no default recycling credit"
+      raw_fields: "waste ID, asset history, original cohort/Q, battery removal, weigh kg, storage/dispatch/receipt/completion dates and masses, operator/route; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Calibrated weighing and custody chain; preserve historical generator Q; no default recycling credit For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "kg"
       frequency: "per event and interval close"
       temporal_coverage: "actual cohort start/end plus linked history/duty completion"
@@ -819,8 +819,8 @@ dataset_production:
       process_id: "treatment"
       flow_role: "battery_waste"
       record_type: "foreground_record"
-      raw_fields: "battery ID, confirmed LFP chemistry, kg, original Q, safety/storage, dispatch, receipt and actual completion, route and operator"
-      collection_method: "Weigh separated battery and verify specialist operator completion; no route implied by waste label"
+      raw_fields: "battery ID, confirmed LFP chemistry, kg, original Q, safety/storage, dispatch, receipt and actual completion, route and operator; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Weigh separated battery and verify specialist operator completion; no route implied by waste label For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "kg"
       frequency: "per event and interval close"
       temporal_coverage: "actual cohort start/end plus linked history/duty completion"
@@ -831,8 +831,8 @@ dataset_production:
       process_id: "treatment"
       flow_role: "laptop_treatment"
       record_type: "foreground_record"
-      raw_fields: "waste ID, original Q, operator, manual-dismantling technology and downstream separated-fraction boundary, completed input kg, supplier reference S, yield, completion certificate, scenario version"
-      collection_method: "Match manual-dismantling completed-input evidence to the original battery-free computer lot, downstream separated-fraction boundary and supplier reference; custody receipt alone insufficient"
+      raw_fields: "waste ID, original Q, operator, manual-dismantling technology and downstream separated-fraction boundary, completed input kg, supplier reference S, yield, completion certificate, scenario version; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Match manual-dismantling completed-input evidence to the original battery-free computer lot, downstream separated-fraction boundary and supplier reference; custody receipt alone insufficient For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "kg"
       frequency: "per event and interval close"
       temporal_coverage: "actual cohort start/end plus linked history/duty completion"
@@ -843,8 +843,8 @@ dataset_production:
       process_id: "treatment"
       flow_role: "battery_treatment"
       record_type: "foreground_record"
-      raw_fields: "battery waste ID, confirmed LFP chemistry, original Q, integrated hydrometallurgical route/operator including battery preprocessing, completed battery input kg, supplier S, pending mass, scenario version"
-      collection_method: "Verify completed LFP battery inputs to integrated hydrometallurgy including battery preprocessing and lot reconciliation; reject other chemistries, black-mass-only inputs or other routes"
+      raw_fields: "battery waste ID, confirmed LFP chemistry, original Q, integrated hydrometallurgical route/operator including battery preprocessing, completed battery input kg, supplier S, pending mass, scenario version; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Verify completed LFP battery inputs to integrated hydrometallurgy including battery preprocessing and lot reconciliation; reject other chemistries, black-mass-only inputs or other routes For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "kg"
       frequency: "per event and interval close"
       temporal_coverage: "actual cohort start/end plus linked history/duty completion"
@@ -904,7 +904,7 @@ dataset_production:
         - gsf-sci-1-1
     - id: c_waste
       applies_to: "waste lots"
-      rule: "G=stored+dispatched (cumulative reconciled flows, no double stock); dispatched=received+in_transit; received=completed+pending_at_operator+documented losses. Each actual fate must balance species/mass. Completed-input supplier call is completed_kg/S; normalize using original generating Q."
+      rule: "For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation. Keep actual and pending/scenario states separate; actual evidence replaces its matched forecast or posts one delta, never adds both. Only evidenced completion calls a compatible treatment supplier using its own positive compatible reference quantity, then normalizes once by original Q."
       inputs:
         - G
         - "custody kg"
@@ -912,6 +912,20 @@ dataset_production:
         - fate
         - "original Q"
         - S
+        - "original lot/Q"
+        - "common interval and material/moisture/input basis"
+        - "G/T/O openings and closings"
+        - generation
+        - dispatch_G
+        - receipt_O
+        - return_received_G
+        - "each directed other_in/out with event/counterparty IDs"
+        - "internal/external classification"
+        - "pre-completion loss and evidenced fate"
+        - "actual completion"
+        - "process feed/stocks/auxiliary inputs and outputs"
+        - "original-input conversion"
+        - "unresolved residual"
       output: "actual treatment plus explicit pending/scenario"
       source_ids:
         - gsf-sci-1-1
@@ -964,7 +978,7 @@ data_sources:
     used_for: "Bounded software GHG method for actual reserved compute/support infrastructure/energy/hardware time-resource shares/compatible functional units; not all-impact LCA; illustrative life/mass/shares not adopted as defaults"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:87c1374b9bc1975099dddc21038bc0787f7fed00b077ace4fa4cf0c1563276e3"
+  source_sha256: "sha256:3fcb69fab54883ba819d5439189ee9bd51755a0abe0bac000b382cc1c762a5a8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4266"
@@ -1063,16 +1077,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51975"
+    - unit_id: "normative_58785"
       family: "validation"
       span:
         start:
-          offset: 51975
-          line: 553
+          offset: 58785
+          line: 559
           column: 1
         end:
-          offset: 54118
-          line: 562
+          offset: 60928
+          line: 568
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule |\n| --- | --- |\n| v_reference | Verify service function, application stratum, quantity, quality/acceptance criteria, duration, client environment, deliverable version, actual route, duty window and classification exclusions. Q must be finite positive; failed runs and tool counts are not service units. Unconfirmed reference flow UUID blocks identity-complete reuse. |\n| v_closure | Require per-row process ownership, protocol, native units, raw records, source role and actual presence/absence. Supplier S and supplier expansion apply only to eligible upstream product/service input native quantities; waste outputs, reference output and direct elementary outputs must not call suppliers, and carried vectors post directly once; check every numerator, driver, denominator, interval and capacity for finiteness and compatible dimensions. Reject negative physical/native draw, overcapacity, duplicate manufacture/energy or unknown treated as zero; finite signed vector components/draws are permitted and must obey a_asset_phases componentwise conservation, not nonnegative or scalar-size tests. Every positive shared pool has complete beneficiaries and a positive denominator. |\n| v_duties_waste | Reconcile every finite duty and every waste lot from original cohort/Q to actual completion, scenario and pending status. Generation, storage, dispatch, receipt and treatment completion are distinct; received kg alone cannot call completed-input treatment. Actual replaces scenario or posts delta exactly once. Current operational treatment never acquires a generic durable lifetime share; historical stored waste retains original Q. |\n| v_completeness | Disclose identity, route, quantity, supplier and responsibility gaps; scientific/methodology and translation review are separate. A parser/check success is not environmental validation. Candidate defaults, illustrative examples and SCI GHG-only results cannot substitute for actual data or whole-LCA coverage. For non-CO2 releases use species-specific measured/modelled chemistry and fates; CO2-equivalent is not a direct elementary CO2 exchange. |\n\n"
       headings:
@@ -1091,12 +1105,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51975
-              line: 553
+              offset: 58785
+              line: 559
               column: 1
             end:
-              offset: 51997
-              line: 553
+              offset: 58807
+              line: 559
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1232,54 +1246,54 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_51975"
+      unit_id: "normative_58785"
       source_span:
         start:
-          offset: 52032
-          line: 557
+          offset: 58842
+          line: 563
           column: 1
         end:
-          offset: 52384
-          line: 557
+          offset: 59194
+          line: 563
           column: 353
     - pointer: "/validation_rules/1"
       rule_id: "v_closure"
       identity_kind: "explicit"
-      unit_id: "normative_51975"
+      unit_id: "normative_58785"
       source_span:
         start:
-          offset: 52385
-          line: 558
+          offset: 59195
+          line: 564
           column: 1
         end:
-          offset: 53193
-          line: 558
+          offset: 60003
+          line: 564
           column: 809
     - pointer: "/validation_rules/2"
       rule_id: "v_duties_waste"
       identity_kind: "explicit"
-      unit_id: "normative_51975"
+      unit_id: "normative_58785"
       source_span:
         start:
-          offset: 53194
-          line: 559
+          offset: 60004
+          line: 565
           column: 1
         end:
-          offset: 53648
-          line: 559
+          offset: 60458
+          line: 565
           column: 455
     - pointer: "/validation_rules/3"
       rule_id: "v_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_51975"
+      unit_id: "normative_58785"
       source_span:
         start:
-          offset: 53649
-          line: 560
+          offset: 60459
+          line: 566
           column: 1
         end:
-          offset: 54116
-          line: 560
+          offset: 60926
+          line: 566
           column: 468
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1320,15 +1334,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51975"
+      unit_id: "normative_58785"
       source_span:
         start:
-          offset: 51975
-          line: 553
+          offset: 58785
+          line: 559
           column: 1
         end:
-          offset: 51997
-          line: 553
+          offset: 58807
+          line: 559
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1337,5 +1351,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:87c1374b9bc1975099dddc21038bc0787f7fed00b077ace4fa4cf0c1563276e3"
-  generated_content_sha256: "sha256:b598af298d439a6b532af7aa4f2b078af9d63a2577f965cfd57f6a870917c585"
+    sha256: "sha256:3fcb69fab54883ba819d5439189ee9bd51755a0abe0bac000b382cc1c762a5a8"
+  generated_content_sha256: "sha256:97f89ee844449c496d4719800730d1d42cd5c13e72fa8b602ab48547e700e6bd"

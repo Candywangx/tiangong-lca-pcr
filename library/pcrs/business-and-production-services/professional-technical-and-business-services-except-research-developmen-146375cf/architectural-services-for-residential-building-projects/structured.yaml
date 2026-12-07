@@ -545,8 +545,8 @@ dataset_production:
       process_id: "p_design"
       flow_role: "paper_input"
       record_type: "traceable foreground record"
-      raw_fields: "paper grade; supplier lot; opening kg; receipts kg; used kg; lost kg; closing kg; prior finalized native shares; carried signed vector; included printing consumables"
-      collection_method: "Weigh issued and returned paper on calibrated scale; reconcile warehouse balance and drawing print logs. Add separate actual ink/toner cards if printing occurs and supplier boundary excludes them; absent composition remains a gap. Mandatory aggregation derivation: Reconcile native paper_input cohort amount and compatible supplier boundary; allocate before expansion; divide once by original Q; preserve actual/scenario versions."
+      raw_fields: "paper grade; supplier lot; opening kg; receipts kg; used kg; lost kg; closing kg; prior finalized native shares; carried signed vector; included printing consumables; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual"
+      collection_method: "Weigh issued and returned paper on calibrated scale; reconcile warehouse balance and drawing print logs. Add separate actual ink/toner cards if printing occurs and supplier boundary excludes them; absent composition remains a gap. Mandatory aggregation derivation: Reconcile native paper_input cohort amount and compatible supplier boundary; allocate before expansion; divide once by original Q; preserve actual/scenario versions. For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt."
       unit: "kg"
       frequency: "Each measured event and closing reconciliation"
       temporal_coverage: "Original commission cohort and actual event dates"
@@ -557,8 +557,8 @@ dataset_production:
       process_id: "p_design"
       flow_role: "model_board"
       record_type: "traceable foreground record"
-      raw_fields: "model ID; board grade; received kg; model kg; offcut kg; returned kg; coatings or adhesive chemistry; stock history"
-      collection_method: "Weigh board and offcuts on calibrated scale and inspect model bill of materials. Actual coatings, adhesives, plastics and cutting emissions each need separate chemical/physical cards and fate evidence. Mandatory aggregation derivation: Reconcile native model_board cohort amount and compatible supplier boundary; allocate before expansion; divide once by original Q; preserve actual/scenario versions."
+      raw_fields: "model ID; board grade; received kg; model kg; offcut kg; returned kg; coatings or adhesive chemistry; stock history; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual"
+      collection_method: "Weigh board and offcuts on calibrated scale and inspect model bill of materials. Actual coatings, adhesives, plastics and cutting emissions each need separate chemical/physical cards and fate evidence. Mandatory aggregation derivation: Reconcile native model_board cohort amount and compatible supplier boundary; allocate before expansion; divide once by original Q; preserve actual/scenario versions. For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt."
       unit: "kg"
       frequency: "Each measured event and closing reconciliation"
       temporal_coverage: "Original commission cohort and actual event dates"
@@ -713,8 +713,8 @@ dataset_production:
       process_id: "p_design"
       flow_role: "drawing_sheets"
       record_type: "traceable foreground record"
-      raw_fields: "commission; paper lot; delivered sheet paper kg; return kg; printing chemistry; acceptance date; original Q"
-      collection_method: "Weigh accepted drawing-sheet paper mass on calibrated scale or reconcile traceable paper-lot weights; separate ink/toner and model-board masses. Mandatory aggregation derivation: Delivered physical paper is part of the service package; reconcile issued paper, waste and retained stock; normalize once by original Q without new manufacture expansion."
+      raw_fields: "commission; paper lot; delivered sheet paper kg; return kg; printing chemistry; acceptance date; original Q; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual"
+      collection_method: "Weigh accepted drawing-sheet paper mass on calibrated scale or reconcile traceable paper-lot weights; separate ink/toner and model-board masses. Mandatory aggregation derivation: Delivered physical paper is part of the service package; reconcile issued paper, waste and retained stock; normalize once by original Q without new manufacture expansion. For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt."
       unit: "kg"
       frequency: "Each delivery and return"
       temporal_coverage: "Original commission and delivery dates"
@@ -745,7 +745,7 @@ dataset_production:
         - ghg-product-2011
     - id: cal_stock
       applies_to: "paper_input, model_board, drawing_sheets"
-      rule: "For each lot, opening+receipts=used+irreversible_loss+closing in kg. Split manufacture by finalized/native/carried status before withdrawal. Only eligible native used+lost kg call the compatible supplier; allocated carried vector posts directly. Previously finalized manufacture is not reposted; it remains in original history. Include unused irreversible loss with a named responsible cohort, not only material reaching deliverables."
+      rule: "Use the complete lot-level kg stock/transfer equation below. Split manufacture by finalized/native/carried status before withdrawal. Only eligible native used+lost kg call the compatible supplier; allocated carried vector posts directly. Previously finalized manufacture is not reposted; it remains in original history. Include unused irreversible loss with a named responsible cohort, not only material reaching deliverables. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss."
       inputs:
         - opening
         - receipts
@@ -753,6 +753,17 @@ dataset_production:
         - irreversible_loss
         - closing
         - "status history"
+        - "declared stock boundary and interval"
+        - purchase_receipts
+        - "unused_transfer_in/out"
+        - actual_consumption
+        - irreversible_unused_loss
+        - "all covered closing stocks"
+        - "paired counterparty/event IDs"
+        - "original portion/status/Q"
+        - "native-equivalent and vector-coordinate transfer amounts and units"
+        - "counterparty receipt"
+        - "unresolved residual"
       output: "native manufacture and carried portions; physical balance"
       source_ids:
         - ghg-product-2011
@@ -847,7 +858,7 @@ data_sources:
     used_for: "Limited general service functional-unit and attributable boundary/allocation principles; no universal architecture inventory, empirical ranges, treatment recipes, capacity/life or approval of authored algorithms"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d720159d7d57b1dfba366c90f2c948ece3edecff47fb043f35ca8e302c8fce6b"
+  source_sha256: "sha256:42ee430a835928309df986ed82e915c7acf28123a2f31ab6637e587665c7929b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5187"
@@ -946,16 +957,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_65013"
+    - unit_id: "normative_69354"
       family: "validation"
       span:
         start:
-          offset: 65013
-          line: 517
+          offset: 69354
+          line: 522
           column: 1
         end:
-          offset: 66038
-          line: 525
+          offset: 70379
+          line: 530
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_scope | Reject missing residential type, stages, acceptance, finite contract duties or reference qualifiers; reject substitution of one dwelling or client building area for the commission without explicit conversion. | `un-cpc3-2025`; `ghg-product-2011` |\n| validate_ledgers | Block nonfinite/negative physical counts or drivers, nonpositive Q/S, overdraw, stale/rewritten histories, double manufacture or lost irreversible stock loss. Require conserved finite signed vectors, original histories and responsible output cohorts. | `ghg-product-2011` |\n| validate_treatment | Reject treatment inferred from receipt, unmatched technologies, default yields/credits, operational acquisition of lifetime waste shares, or actual added to its forecast. Preserve known incomplete/unknown fate as unresolved and preserve manual_review check status. Native input expansion is allowed only for compatible upstream input rows. | `ghg-product-2011` |\n\n"
       headings:
@@ -974,12 +985,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 65013
-              line: 517
+              offset: 69354
+              line: 522
               column: 1
             end:
-              offset: 65035
-              line: 517
+              offset: 69376
+              line: 522
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1063,41 +1074,41 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_65013"
+      unit_id: "normative_69354"
       source_span:
         start:
-          offset: 65089
-          line: 521
+          offset: 69430
+          line: 526
           column: 1
         end:
-          offset: 65355
-          line: 521
+          offset: 69696
+          line: 526
           column: 267
     - pointer: "/validation_rules/1"
       rule_id: "validate_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_65013"
+      unit_id: "normative_69354"
       source_span:
         start:
-          offset: 65356
-          line: 522
+          offset: 69697
+          line: 527
           column: 1
         end:
-          offset: 65650
-          line: 522
+          offset: 69991
+          line: 527
           column: 295
     - pointer: "/validation_rules/2"
       rule_id: "validate_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_65013"
+      unit_id: "normative_69354"
       source_span:
         start:
-          offset: 65651
-          line: 523
+          offset: 69992
+          line: 528
           column: 1
         end:
-          offset: 66036
-          line: 523
+          offset: 70377
+          line: 528
           column: 386
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1138,15 +1149,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_65013"
+      unit_id: "normative_69354"
       source_span:
         start:
-          offset: 65013
-          line: 517
+          offset: 69354
+          line: 522
           column: 1
         end:
-          offset: 65035
-          line: 517
+          offset: 69376
+          line: 522
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1155,5 +1166,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d720159d7d57b1dfba366c90f2c948ece3edecff47fb043f35ca8e302c8fce6b"
-  generated_content_sha256: "sha256:35bd3ca0c0bb77012244ef48b9487e08ece05588e674bd5a70b8f1bf9a60104b"
+    sha256: "sha256:42ee430a835928309df986ed82e915c7acf28123a2f31ab6637e587665c7929b"
+  generated_content_sha256: "sha256:1126a50c52e47d2ca7a6158bfaf8f31d170395f8eb55cf0c449fbc125b33758b"

@@ -44,7 +44,7 @@ system_boundary:
         - ghg-product-2011
     - rule_id: b_waste
       applies_to: "close"
-      rule: "Record waste generation G, opening stored O, dispatch D, custodian receipt H, actual treatment T and closing stock separately by original cohort Q. Custody chain reconciles location inventories, and O+G=T+closing all-location stock only with documented other transfers. Receipt is not completion. Stored earlier waste retains its historical Q. Treatment input uses completed-input compatible S; a received-input supplier needs an evidenced conversion and complete pending inventory or remains incompatible. Actual treatment never acquires durable lifetime shares."
+      rule: "Record waste generation G, opening stored O, dispatch D, custodian receipt H, actual treatment T and closing stock separately by original cohort Q. Use the complete custody equations below, including actual external exits and pre-completion losses. Receipt is not completion. Stored earlier waste retains its historical Q. Treatment input uses completed-input compatible S; a received-input supplier needs an evidenced conversion and complete pending inventory or remains incompatible. Actual treatment never acquires durable lifetime shares. For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation."
       source_ids:
         - ghg-product-2011
 boundary_abstraction:
@@ -465,7 +465,7 @@ allocation_rules:
       - ghg-product-2011
   - rule_id: a_stock
     applies_to: "paper and PLA"
-    rule: "Reconcile opening+new=consumed+irreversible loss+closing by lot and physical unit. Each manufacturing portion is exactly finalized, unexpanded-native eligible, or already-expanded carried vector. Consume/loss of finalized stock adds zero manufacture; eligible stock calls its supplier once; carried stock posts its carried vector once. Irreversible unused loss follows the responsible cohort and physical fate; no omitted burden, new manufacture on recovery, or inferred air emission. Physical waste and treatment are additional distinct records, not a second manufacture."
+    rule: "Use the complete lot/physical-unit stock transfer equation in stock. Each manufacturing portion is exactly finalized, unexpanded-native eligible, or already-expanded carried vector. Consume/loss of finalized stock adds zero manufacture; eligible stock calls its supplier once; carried stock posts its carried vector once. Irreversible unused loss follows the responsible cohort and physical fate; no omitted burden, new manufacture on recovery, or inferred air emission. Physical waste and treatment are additional distinct records, not a second manufacture."
     source_ids:
       - ghg-product-2011
 dataset_production:
@@ -522,8 +522,8 @@ dataset_production:
       process_id: "design"
       flow_role: "Uncoated woodfree printing paper"
       record_type: "Foreground originals and evidenced calculation"
-      raw_fields: "lot; grade; grammage; area; sheets; opening/new/closing kg; previously posted portions; carried vector; printed retained/waste/loss kg ; original cohort Q; period/version; uncertainty; missing operands; compatible supplier S/native unit; provider configuration/boundary/version; finalized/native/carried exclusions"
-      collection_method: "Weigh stock and rejects or convert documented sheet area and grammage; reconcile lot ledger and original manufacture state."
+      raw_fields: "lot; grade; grammage; area; sheets; opening/new/closing kg; previously posted portions; carried vector; printed retained/waste/loss kg ; original cohort Q; period/version; uncertainty; missing operands; compatible supplier S/native unit; provider configuration/boundary/version; finalized/native/carried exclusions; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual"
+      collection_method: "Weigh stock and rejects or convert documented sheet area and grammage; reconcile lot ledger and original manufacture state. For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt."
       unit: "kg"
       frequency: "Each event and cohort settlement"
       temporal_coverage: "Contract start through actual finite completion, retaining original histories"
@@ -534,8 +534,8 @@ dataset_production:
       process_id: "design"
       flow_role: "Polylactic acid filament"
       record_type: "Foreground originals and evidenced calculation"
-      raw_fields: "spool_lot; PLA grade; additives; opening/new/closing kg; prints; supports; failed prints; loss fate; posted history; carried vector ; original cohort Q; period/version; uncertainty; missing operands; compatible supplier S/native unit; provider configuration/boundary/version; finalized/native/carried exclusions"
-      collection_method: "Weigh spools, models and segregated scrap on calibrated scales; link printer runs and loss evidence."
+      raw_fields: "spool_lot; PLA grade; additives; opening/new/closing kg; prints; supports; failed prints; loss fate; posted history; carried vector ; original cohort Q; period/version; uncertainty; missing operands; compatible supplier S/native unit; provider configuration/boundary/version; finalized/native/carried exclusions; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual"
+      collection_method: "Weigh spools, models and segregated scrap on calibrated scales; link printer runs and loss evidence. For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt."
       unit: "kg"
       frequency: "Each event and cohort settlement"
       temporal_coverage: "Contract start through actual finite completion, retaining original histories"
@@ -618,8 +618,8 @@ dataset_production:
       process_id: "close"
       flow_role: "Waste uncoated woodfree printing paper"
       record_type: "Foreground originals and evidenced calculation"
-      raw_fields: "waste_lot; paper grade; generated/stored/dispatched/received/completed kg; contamination; custodian; origin cohort Q ; original cohort Q; period/version; uncertainty; missing operands"
-      collection_method: "Weigh segregated paper and reconcile custody transfer and treatment completion records without equating receipt to completion."
+      raw_fields: "waste_lot; paper grade; generated/stored/dispatched/received/completed kg; contamination; custodian; origin cohort Q ; original cohort Q; period/version; uncertainty; missing operands; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Weigh segregated paper and reconcile custody transfer and treatment completion records without equating receipt to completion. For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "kg"
       frequency: "Each event and cohort settlement"
       temporal_coverage: "Contract start through actual finite completion, retaining original histories"
@@ -630,8 +630,8 @@ dataset_production:
       process_id: "close"
       flow_role: "Waste polylactic acid"
       record_type: "Foreground originals and evidenced calculation"
-      raw_fields: "waste_lot; PLA/additive identity; models/support/failed kg; generated/stored/dispatched/received/completed kg; non-air/air fate evidence; original Q ; original cohort Q; period/version; uncertainty; missing operands"
-      collection_method: "Weigh labelled PLA fractions and use custody/completion records; do not infer air emission from missing mass."
+      raw_fields: "waste_lot; PLA/additive identity; models/support/failed kg; generated/stored/dispatched/received/completed kg; non-air/air fate evidence; original Q ; original cohort Q; period/version; uncertainty; missing operands; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Weigh labelled PLA fractions and use custody/completion records; do not infer air emission from missing mass. For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "kg"
       frequency: "Each event and cohort settlement"
       temporal_coverage: "Contract start through actual finite completion, retaining original histories"
@@ -642,8 +642,8 @@ dataset_production:
       process_id: "close"
       flow_role: "Waste paper sorting and hydropulping service"
       record_type: "Foreground originals and evidenced calculation"
-      raw_fields: "operator; route; inlet clean-paper kg; completed batch; pulp/reject/water outputs; S completed kg; origin Q; pending forecasts; replacement version ; original cohort Q; period/version; uncertainty; missing operands; compatible supplier S/native unit; provider configuration/boundary/version; finalized/native/carried exclusions"
-      collection_method: "Read operator batch completion and mass balance, not collection receipt only; assess all excluded onward routes as explicit gaps."
+      raw_fields: "operator; route; inlet clean-paper kg; completed batch; pulp/reject/water outputs; S completed kg; origin Q; pending forecasts; replacement version ; original cohort Q; period/version; uncertainty; missing operands; compatible supplier S/native unit; provider configuration/boundary/version; finalized/native/carried exclusions; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Read operator batch completion and mass balance, not collection receipt only; assess all excluded onward routes as explicit gaps. For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "kg"
       frequency: "Each event and cohort settlement"
       temporal_coverage: "Contract start through actual finite completion, retaining original histories"
@@ -654,8 +654,8 @@ dataset_production:
       process_id: "close"
       flow_role: "Waste PLA controlled incineration service"
       record_type: "Foreground originals and evidenced calculation"
-      raw_fields: "operator; permit/technology; completed input PLA kg; flue/ash outputs; included energy recovery; excluded ash route; S completed kg; origin Q; forecast/version ; original cohort Q; period/version; uncertainty; missing operands; compatible supplier S/native unit; provider configuration/boundary/version; finalized/native/carried exclusions"
-      collection_method: "Use actual batch completion and operator inventory/boundary evidence; unresolved ash or emissions remain a route gap."
+      raw_fields: "operator; permit/technology; completed input PLA kg; flue/ash outputs; included energy recovery; excluded ash route; S completed kg; origin Q; forecast/version ; original cohort Q; period/version; uncertainty; missing operands; compatible supplier S/native unit; provider configuration/boundary/version; finalized/native/carried exclusions; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Use actual batch completion and operator inventory/boundary evidence; unresolved ash or emissions remain a route gap. For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "kg"
       frequency: "Each event and cohort settlement"
       temporal_coverage: "Contract start through actual finite completion, retaining original histories"
@@ -711,11 +711,22 @@ dataset_production:
         - ghg-product-2011
     - id: stock
       applies_to: "paper, pla"
-      rule: "Check opening+new=used+irreversible_loss+closing; reconcile finalized/native/carried portions separately and attribute every consumed/lost portion once with documented physical fate."
+      rule: "Apply the complete stock transfer equation below; reconcile finalized/native/carried portions separately and attribute every consumed/lost portion once with documented physical fate. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss."
       inputs:
         - "lot quantities"
         - "posting history"
         - "fate evidence"
+        - "declared stock boundary and interval"
+        - purchase_receipts
+        - "unused_transfer_in/out"
+        - actual_consumption
+        - irreversible_unused_loss
+        - "all covered closing stocks"
+        - "paired counterparty/event IDs"
+        - "original portion/status/Q"
+        - "native-equivalent and vector-coordinate transfer amounts and units"
+        - "counterparty receipt"
+        - "unresolved residual"
       output: "stock and manufacture balances"
       source_ids:
         - ghg-product-2011
@@ -799,7 +810,7 @@ data_sources:
     used_for: "General GHG-accounting principles for service function/magnitude/duration/quality, process maps, transparent boundaries and allocation. Detailed protocols/conservation are authored candidate methods, not architectural intensities, default lives, full-impact compliance or empirical route data. Overhead/capital scope must be independently disclosed."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:40cc85c134980cb1546fdc10608d7d6c3e06ddaff8c28705631c381d88a8d6a0"
+  source_sha256: "sha256:cb2d63990bff2d9329d130d243dfd737315466c5bcacc11d0623b5cae1122c21"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5556"
@@ -810,10 +821,10 @@ normative_context:
           line: 68
           column: 1
         end:
-          offset: 10260
+          offset: 13016
           line: 90
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Evidenced brief, existing information and original resource histories at actual contract start |\n| starting_condition_role | Defines foreground service start, does not erase upstream manufacture or unfinished responsibility |\n| product_classification_scope | All nine non-residential strata and actual stage bundle; classification does not determine material exchanges |\n| recursive_input_rule | Purchased same-category subcontract recursively adopted once at exact boundary/S, without duplicate internal resources |\n| upstream_dataset_requirement | Verify product/technology/geography/period/configuration/native units; only eligible unexpanded amounts call suppliers, carried vectors post directly |\n| disclosure | Declare actual duties, shared scope, original histories, missing identities, pending events/fates and partial/scenario scope |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_scope | all contracts | Cover all nine functional strata across providers and separately supplied stages or bundles. Record advisory/pre-design, surveys, designs, construction documents, tender/site responsibilities, models, trials and finite follow-up actually contracted. Pure stand-alone architectural advice belongs to its separate category; advice bundled with this non-residential project is included. Historical-character legal restoration, residential projects, urban/site-master planning, landscape architecture and construction execution are separate categories. Mixed projects need a justified split, never a whole-building default. | `un-cpc3-2025` |\n| b_boundary | foreground and suppliers | Use upstream acquisition plus actual service delivery and finite contracted completion/retention events. Include actual survey/site work, computing, printing, models, travel, waste and attributable shared office resources, disclosing optional overhead/capital scope. Client construction, occupancy, building operational energy, land occupation and avoided impacts are not automatic architectural-service exchanges; a building LCA is a separately declared study. Area is a qualifier or evidenced driver, not automatically a material input. | `ghg-product-2011` |\n| b_routes | conditional inventory | Cards are actual conditional routes, not a limit on the category. For each contract screen every stage and function; add a specific card and owned protocol for every actual omitted flow, e.g. a different material, transport mode, purchased survey, storage, wastewater treatment, refrigerant or species emission. Unknown presence, chemistry or downstream fate is an explicit completeness gap, never zero. Do not claim that potable-water intake proves sewer volume or that stock loss proves air release. | `ghg-product-2011` |\n| b_recursive | subdesign and cloud | For eligible upstream product/service INPUTS only, after allocation use q_native/S times compatible supplier inventory V_S, with finite positive S in the same native unit and exact function, technology, geography, period and inclusions. V_S is an environmental vector, not a native quantity. Direct elementary outputs, waste generation, reference output, physical stock movements and already expanded vectors make zero supplier calls. Record exclusions to prevent a second expansion of cloud energy, subcontract materials or previously posted manufacture. | `ghg-product-2011` |\n| b_follow | finite follow-up events | A finite internal clarification, correction, site visit or specified retention duty is a nonexchange event register: original accepted cohort, original positive Q, exact deliverable/dates, actual performing rows/protocols, pending estimate and version. Attribute its electricity, cloud, material and travel to that original cohort. Do not replace internal work with bought support sessions, generic IP-original amortization or lifetime asset fractions. Actuals replace matched forecast records once or post a versioned delta; unmet events remain pending. | `ghg-product-2011` |\n| b_waste | close | Record waste generation G, opening stored O, dispatch D, custodian receipt H, actual treatment T and closing stock separately by original cohort Q. Custody chain reconciles location inventories, and O+G=T+closing all-location stock only with documented other transfers. Receipt is not completion. Stored earlier waste retains its historical Q. Treatment input uses completed-input compatible S; a received-input supplier needs an evidenced conversion and complete pending inventory or remains incompatible. Actual treatment never acquires durable lifetime shares. | `ghg-product-2011` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Evidenced brief, existing information and original resource histories at actual contract start |\n| starting_condition_role | Defines foreground service start, does not erase upstream manufacture or unfinished responsibility |\n| product_classification_scope | All nine non-residential strata and actual stage bundle; classification does not determine material exchanges |\n| recursive_input_rule | Purchased same-category subcontract recursively adopted once at exact boundary/S, without duplicate internal resources |\n| upstream_dataset_requirement | Verify product/technology/geography/period/configuration/native units; only eligible unexpanded amounts call suppliers, carried vectors post directly |\n| disclosure | Declare actual duties, shared scope, original histories, missing identities, pending events/fates and partial/scenario scope |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_scope | all contracts | Cover all nine functional strata across providers and separately supplied stages or bundles. Record advisory/pre-design, surveys, designs, construction documents, tender/site responsibilities, models, trials and finite follow-up actually contracted. Pure stand-alone architectural advice belongs to its separate category; advice bundled with this non-residential project is included. Historical-character legal restoration, residential projects, urban/site-master planning, landscape architecture and construction execution are separate categories. Mixed projects need a justified split, never a whole-building default. | `un-cpc3-2025` |\n| b_boundary | foreground and suppliers | Use upstream acquisition plus actual service delivery and finite contracted completion/retention events. Include actual survey/site work, computing, printing, models, travel, waste and attributable shared office resources, disclosing optional overhead/capital scope. Client construction, occupancy, building operational energy, land occupation and avoided impacts are not automatic architectural-service exchanges; a building LCA is a separately declared study. Area is a qualifier or evidenced driver, not automatically a material input. | `ghg-product-2011` |\n| b_routes | conditional inventory | Cards are actual conditional routes, not a limit on the category. For each contract screen every stage and function; add a specific card and owned protocol for every actual omitted flow, e.g. a different material, transport mode, purchased survey, storage, wastewater treatment, refrigerant or species emission. Unknown presence, chemistry or downstream fate is an explicit completeness gap, never zero. Do not claim that potable-water intake proves sewer volume or that stock loss proves air release. | `ghg-product-2011` |\n| b_recursive | subdesign and cloud | For eligible upstream product/service INPUTS only, after allocation use q_native/S times compatible supplier inventory V_S, with finite positive S in the same native unit and exact function, technology, geography, period and inclusions. V_S is an environmental vector, not a native quantity. Direct elementary outputs, waste generation, reference output, physical stock movements and already expanded vectors make zero supplier calls. Record exclusions to prevent a second expansion of cloud energy, subcontract materials or previously posted manufacture. | `ghg-product-2011` |\n| b_follow | finite follow-up events | A finite internal clarification, correction, site visit or specified retention duty is a nonexchange event register: original accepted cohort, original positive Q, exact deliverable/dates, actual performing rows/protocols, pending estimate and version. Attribute its electricity, cloud, material and travel to that original cohort. Do not replace internal work with bought support sessions, generic IP-original amortization or lifetime asset fractions. Actuals replace matched forecast records once or post a versioned delta; unmet events remain pending. | `ghg-product-2011` |\n| b_waste | close | Record waste generation G, opening stored O, dispatch D, custodian receipt H, actual treatment T and closing stock separately by original cohort Q. Use the complete custody equations below, including actual external exits and pre-completion losses. Receipt is not completion. Stored earlier waste retains its historical Q. Treatment input uses completed-input compatible S; a received-input supplier needs an evidenced conversion and complete pending inventory or remains incompatible. Actual treatment never acquires durable lifetime shares. For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation. | `ghg-product-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -850,18 +861,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24404"
+    - unit_id: "normative_27160"
       family: "allocation"
       span:
         start:
-          offset: 24404
+          offset: 27160
           line: 377
           column: 1
         end:
-          offset: 27572
+          offset: 30314
           line: 387
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | all resource pools | Subdivide and directly assign first. Do not allocate design cost by client floor area automatically. For unavoidable positive pools, every physical driver is finite nonnegative and total D is finite positive; shares d_i/D include all actual beneficiaries, failed attempts, rework and occupied idle capacity. Known zero pool bypasses division; unknown, negative/nonfinite values or positive pool with D=0 block calculation. Environmental vectors may have finite signed components and conserve componentwise. | `ghg-product-2011` |\n| a_failure | failed, rework and idle accounts | Intermediate no-output accounts must settle to actual responsible accepted output cohorts under evidenced responsibility shares, including cross-category beneficiaries. An unresolved final failure has no accepted denominator and remains a disclosed gap; never normalize by zero or discard it. Q is original finite positive accepted service-package count for each homogeneous cohort. Normalize once after direct assignment, shared allocation, carry and event attribution. | `ghg-product-2011` |\n| a_assets | workstation and scanner | For each original manufacturing stage record physical N0>=0, finalized fraction/history, unexpanded native remainder R and separately already-expanded remaining vector B. Validate finite 0<=R<=N0 and reconcile mutually exclusive stage histories before any zero bypass. Physical asset transfers are nonexpandable. For finite C>0 and 0<=d<=C, native draw n=R*d/C and carried draw b=B*d/C; decrease corresponding remainder and C, with all beneficiaries including failed/idle. Do not both expand n and post its already-expanded equivalent. Signed B is conserved separately from nonnegative counts. | `ghg-product-2011` |\n| a_asset_change | asset history and retirement | Capacity revisions are prospective and evidenced: keep all prior draws, remaining R/B and original N0 unchanged, revise only future C. Reject draw beyond remaining C or burden. C=0 with remaining R or B requires justified prospective revision before use or retirement settlement to responsible output cohorts, never historical restatement. Valid exhausted zero burden may bypass division; unknown is not exhausted. Retirement posts the entire residual to evidenced responsible cohorts or remains an unresolved gap. Do not add forecast future treatment as an asset-lifetime manufacturing share. | `ghg-product-2011` |\n| a_stock | paper and PLA | Reconcile opening+new=consumed+irreversible loss+closing by lot and physical unit. Each manufacturing portion is exactly finalized, unexpanded-native eligible, or already-expanded carried vector. Consume/loss of finalized stock adds zero manufacture; eligible stock calls its supplier once; carried stock posts its carried vector once. Irreversible unused loss follows the responsible cohort and physical fate; no omitted burden, new manufacture on recovery, or inferred air emission. Physical waste and treatment are additional distinct records, not a second manufacture. | `ghg-product-2011` |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | all resource pools | Subdivide and directly assign first. Do not allocate design cost by client floor area automatically. For unavoidable positive pools, every physical driver is finite nonnegative and total D is finite positive; shares d_i/D include all actual beneficiaries, failed attempts, rework and occupied idle capacity. Known zero pool bypasses division; unknown, negative/nonfinite values or positive pool with D=0 block calculation. Environmental vectors may have finite signed components and conserve componentwise. | `ghg-product-2011` |\n| a_failure | failed, rework and idle accounts | Intermediate no-output accounts must settle to actual responsible accepted output cohorts under evidenced responsibility shares, including cross-category beneficiaries. An unresolved final failure has no accepted denominator and remains a disclosed gap; never normalize by zero or discard it. Q is original finite positive accepted service-package count for each homogeneous cohort. Normalize once after direct assignment, shared allocation, carry and event attribution. | `ghg-product-2011` |\n| a_assets | workstation and scanner | For each original manufacturing stage record physical N0>=0, finalized fraction/history, unexpanded native remainder R and separately already-expanded remaining vector B. Validate finite 0<=R<=N0 and reconcile mutually exclusive stage histories before any zero bypass. Physical asset transfers are nonexpandable. For finite C>0 and 0<=d<=C, native draw n=R*d/C and carried draw b=B*d/C; decrease corresponding remainder and C, with all beneficiaries including failed/idle. Do not both expand n and post its already-expanded equivalent. Signed B is conserved separately from nonnegative counts. | `ghg-product-2011` |\n| a_asset_change | asset history and retirement | Capacity revisions are prospective and evidenced: keep all prior draws, remaining R/B and original N0 unchanged, revise only future C. Reject draw beyond remaining C or burden. C=0 with remaining R or B requires justified prospective revision before use or retirement settlement to responsible output cohorts, never historical restatement. Valid exhausted zero burden may bypass division; unknown is not exhausted. Retirement posts the entire residual to evidenced responsible cohorts or remains an unresolved gap. Do not add forecast future treatment as an asset-lifetime manufacturing share. | `ghg-product-2011` |\n| a_stock | paper and PLA | Use the complete lot/physical-unit stock transfer equation in stock. Each manufacturing portion is exactly finalized, unexpanded-native eligible, or already-expanded carried vector. Consume/loss of finalized stock adds zero manufacture; eligible stock calls its supplier once; carried stock posts its carried vector once. Irreversible unused loss follows the responsible cohort and physical fate; no omitted burden, new manufacture on recovery, or inferred air emission. Physical waste and treatment are additional distinct records, not a second manufacture. | `ghg-product-2011` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -878,11 +889,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24404
+              offset: 27160
               line: 377
               column: 1
             end:
-              offset: 24444
+              offset: 27200
               line: 377
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -898,16 +909,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51228"
+    - unit_id: "normative_61442"
       family: "validation"
       span:
         start:
-          offset: 51228
-          line: 448
+          offset: 61442
+          line: 458
           column: 1
         end:
-          offset: 53074
-          line: 458
+          offset: 63288
+          line: 468
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_service | completed | Require one specified accepted service package, all nine-stratum scope respected, exact functional/complexity and stage qualifiers, original Q>0, same-quality comparisons and no substitution of square metres or count support for service identity. | `un-cpc3-2025`; `ghg-product-2011` |\n| v_inventory | all rows | Require each actual exchange to have atomic identity, process-owned protocol, native unit, source role, supplier S/boundary if eligible, stock/asset histories and complete physical fate. Absent UUIDs and unsupported units remain unresolved. Screen all actual additional flows before any complete claim. | `un-cpc3-2025`; `ghg-product-2011` |\n| v_conserve | all cohorts | Reconcile native quantities and signed vectors separately, all beneficiaries, no-output responsibility, capacity and stock balances, event versions, original Q and single normalization. Direct emissions need species-specific measured/model evidence and compartment; no generic CO2 formula for non-CO2 species. | `un-cpc3-2025`; `ghg-product-2011` |\n| v_treatment | close | Reconcile generation/custody/completion/pending by cohort. Match treatment technology and completed-input S; record excluded downstream routes, no default yields or credits. Earlier scenario is replaced or corrected once by matched actuals; never sum full actual and full forecast. | `un-cpc3-2025`; `ghg-product-2011` |\n| v_limits | dataset | Disclose candidate methodological choices, missing identities, additional route gaps, data quality and partial/scenario scope. No source here supplies architectural inventory factors, legal design approval, building lifetime, universal allocation, scientific or translation approval. | `un-cpc3-2025`; `ghg-product-2011` |\n\n"
       headings:
@@ -926,12 +937,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51228
-              line: 448
+              offset: 61442
+              line: 458
               column: 1
             end:
-              offset: 51250
-              line: 448
+              offset: 61464
+              line: 458
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1022,138 +1033,138 @@ normative_context:
           line: 88
           column: 1
         end:
-          offset: 10258
+          offset: 13014
           line: 88
-          column: 607
+          column: 3363
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_24404"
+      unit_id: "normative_27160"
       source_span:
         start:
-          offset: 24517
+          offset: 27273
           line: 381
           column: 1
         end:
-          offset: 25080
+          offset: 27836
           line: 381
           column: 564
     - pointer: "/allocation_rules/1"
       rule_id: "a_failure"
       identity_kind: "explicit"
-      unit_id: "normative_24404"
+      unit_id: "normative_27160"
       source_span:
         start:
-          offset: 25081
+          offset: 27837
           line: 382
           column: 1
         end:
-          offset: 25623
+          offset: 28379
           line: 382
           column: 543
     - pointer: "/allocation_rules/2"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_24404"
+      unit_id: "normative_27160"
       source_span:
         start:
-          offset: 25624
+          offset: 28380
           line: 383
           column: 1
         end:
-          offset: 26279
+          offset: 29035
           line: 383
           column: 656
     - pointer: "/allocation_rules/3"
       rule_id: "a_asset_change"
       identity_kind: "explicit"
-      unit_id: "normative_24404"
+      unit_id: "normative_27160"
       source_span:
         start:
-          offset: 26280
+          offset: 29036
           line: 384
           column: 1
         end:
-          offset: 26946
+          offset: 29702
           line: 384
           column: 667
     - pointer: "/allocation_rules/4"
       rule_id: "a_stock"
       identity_kind: "explicit"
-      unit_id: "normative_24404"
+      unit_id: "normative_27160"
       source_span:
         start:
-          offset: 26947
+          offset: 29703
           line: 385
           column: 1
         end:
-          offset: 27570
+          offset: 30312
           line: 385
-          column: 624
+          column: 610
     - pointer: "/validation_rules/0"
       rule_id: "v_service"
       identity_kind: "explicit"
-      unit_id: "normative_51228"
+      unit_id: "normative_61442"
       source_span:
         start:
-          offset: 51323
-          line: 452
+          offset: 61537
+          line: 462
           column: 1
         end:
-          offset: 51634
-          line: 452
+          offset: 61848
+          line: 462
           column: 312
     - pointer: "/validation_rules/1"
       rule_id: "v_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_51228"
+      unit_id: "normative_61442"
       source_span:
         start:
-          offset: 51635
-          line: 453
+          offset: 61849
+          line: 463
           column: 1
         end:
-          offset: 52003
-          line: 453
+          offset: 62217
+          line: 463
           column: 369
     - pointer: "/validation_rules/2"
       rule_id: "v_conserve"
       identity_kind: "explicit"
-      unit_id: "normative_51228"
+      unit_id: "normative_61442"
       source_span:
         start:
-          offset: 52004
-          line: 454
+          offset: 62218
+          line: 464
           column: 1
         end:
-          offset: 52381
-          line: 454
+          offset: 62595
+          line: 464
           column: 378
     - pointer: "/validation_rules/3"
       rule_id: "v_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_51228"
+      unit_id: "normative_61442"
       source_span:
         start:
-          offset: 52382
-          line: 455
+          offset: 62596
+          line: 465
           column: 1
         end:
-          offset: 52726
-          line: 455
+          offset: 62940
+          line: 465
           column: 345
     - pointer: "/validation_rules/4"
       rule_id: "v_limits"
       identity_kind: "explicit"
-      unit_id: "normative_51228"
+      unit_id: "normative_61442"
       source_span:
         start:
-          offset: 52727
-          line: 456
+          offset: 62941
+          line: 466
           column: 1
         end:
-          offset: 53072
-          line: 456
+          offset: 63286
+          line: 466
           column: 346
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1182,27 +1193,27 @@ normative_context:
           column: 142
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24404"
+      unit_id: "normative_27160"
       source_span:
         start:
-          offset: 24404
+          offset: 27160
           line: 377
           column: 1
         end:
-          offset: 24444
+          offset: 27200
           line: 377
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51228"
+      unit_id: "normative_61442"
       source_span:
         start:
-          offset: 51228
-          line: 448
+          offset: 61442
+          line: 458
           column: 1
         end:
-          offset: 51250
-          line: 448
+          offset: 61464
+          line: 458
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1211,5 +1222,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:40cc85c134980cb1546fdc10608d7d6c3e06ddaff8c28705631c381d88a8d6a0"
-  generated_content_sha256: "sha256:65a63acee681bb0180123783a397ca1d389fd9edbef0897e000ea14b126ac257"
+    sha256: "sha256:cb2d63990bff2d9329d130d243dfd737315466c5bcacc11d0623b5cae1122c21"
+  generated_content_sha256: "sha256:0d5189a7ca895bda9d3a9f47b16b704efa088a657fe98f69b17261e75c6a6249"

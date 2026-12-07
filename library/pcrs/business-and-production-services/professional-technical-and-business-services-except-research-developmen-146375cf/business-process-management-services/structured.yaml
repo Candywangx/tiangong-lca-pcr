@@ -695,7 +695,7 @@ allocation_rules:
       - ghg-product-2011
   - rule_id: a_stock
     applies_to: "all inventory rows"
-    rule: "Keep physical withdrawals/losses visible even if their manufacture was previously posted. Lot-level opening+receipts=consumed+irreversible unused loss+closing. Separate previously posted manufacture from unposted manufacture equivalents and carried vectors; attribute unposted consumed and irreversibly lost stock once. Do not repeatedly manufacture carried stock or erase unused loss."
+    rule: "Keep physical withdrawals/losses visible even if their manufacture was previously posted. Use the complete lot-level transfer balance in c_conservation. Separate previously posted manufacture from unposted manufacture equivalents and carried vectors; attribute unposted consumed and irreversibly lost stock once. Do not repeatedly manufacture carried stock or erase unused loss."
     source_ids:
       - ghg-product-2011
   - rule_id: a_event
@@ -713,8 +713,8 @@ dataset_production:
       process_id: "p01"
       flow_role: "All listed p01 rows; source/event membership retained"
       record_type: "Primary operational and source-event ledger"
-      raw_fields: "source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence"
-      collection_method: "Migration acceptance and paper stock/induction records; materials lots separate posted and unposted manufacture; retain transition failures Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q"
+      raw_fields: "source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual"
+      collection_method: "Migration acceptance and paper stock/induction records; materials lots separate posted and unposted manufacture; retain transition failures Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt."
       unit: "Item(s); kg"
       frequency: "Per event and matched period close"
       temporal_coverage: "Contract period plus relevant prior source and finite later event intervals"
@@ -737,8 +737,8 @@ dataset_production:
       process_id: "p03"
       flow_role: "All listed p03 rows; source/event membership retained"
       record_type: "Primary operational and source-event ledger"
-      raw_fields: "source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence"
-      collection_method: "Original N0/R_s/V_s/B0/C0; source F0/F_post/F_rem and U_rem/B_rem; phase C_rem/x_b/f_b/u_b; exact final posting ID/original recipient/original Q versus unassigned carry; physical installed/deployed/replaced/retired counts separate from expandable equivalents; independent component source and all beneficiary histories; prior use/postings and remaining capacity/burden at phase start/end; prospective revision and retirement owner/original Q; charge/fuel/water tanks, additions, recoveries, losses, exports and closing stock; species-specific exhaust evidence Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q"
+      raw_fields: "source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Original N0/R_s/V_s/B0/C0; source F0/F_post/F_rem and U_rem/B_rem; phase C_rem/x_b/f_b/u_b; exact final posting ID/original recipient/original Q versus unassigned carry; physical installed/deployed/replaced/retired counts separate from expandable equivalents; independent component source and all beneficiary histories; prior use/postings and remaining capacity/burden at phase start/end; prospective revision and retirement owner/original Q; charge/fuel/water tanks, additions, recoveries, losses, exports and closing stock; species-specific exhaust evidence Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "Item(s); kg"
       frequency: "Per event and matched period close"
       temporal_coverage: "Contract period plus relevant prior source and finite later event intervals"
@@ -761,8 +761,8 @@ dataset_production:
       process_id: "p05"
       flow_role: "All listed p05 rows; source/event membership retained"
       record_type: "Primary operational and source-event ledger"
-      raw_fields: "source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence"
-      collection_method: "Matched interval/cohort producer opening/generation/dispatch/closing; transit opening/dispatch/receipt/closing; operator untreated opening/receipt/completed/closing; route/composition, actual auxiliaries and transformation outputs/losses/internal inventory; original generator Q; finite duty ID/owner/original Q/interval/status; purchased-versus-internal flag; scenario and actual source/dataset version, R_s/V_s and nonoverlapping resource boundary/derivation; performing row IDs/source event IDs; current-cohort exclusion or attribution-transfer record; prior posting/unique actual replacement-or-delta/remaining duty Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q"
+      raw_fields: "source/event/lot ID; row_id; owner; contract/cohort and original Q; original/prior/opening/current/closing quantities; native unit/conversion; supplier R_s/V_s/coverage; interval/site; allocation driver/share; previous posting and evidence; original lot/Q; common interval and material/moisture/input basis; G/T/O openings and closings; generation; dispatch_G; receipt_O; return_received_G; each directed other_in/out with event/counterparty IDs; internal/external classification; pre-completion loss and evidenced fate; actual completion; process feed/stocks/auxiliary inputs and outputs; original-input conversion; unresolved residual"
+      collection_method: "Matched interval/cohort producer opening/generation/dispatch/closing; transit opening/dispatch/receipt/closing; operator untreated opening/receipt/completed/closing; route/composition, actual auxiliaries and transformation outputs/losses/internal inventory; original generator Q; finite duty ID/owner/original Q/interval/status; purchased-versus-internal flag; scenario and actual source/dataset version, R_s/V_s and nonoverlapping resource boundary/derivation; performing row IDs/source event IDs; current-cohort exclusion or attribution-transfer record; prior posting/unique actual replacement-or-delta/remaining duty Mandatory aggregation derivation: Attribute native quantity by source/interval first; preserve all other beneficiaries; divide by matched accepted Q once using c_normalize; historical/event corrections use original Q For applicable waste lots use the complete G/T/O custody equations; pair return legs once, separate exits/pre-completion loss from actual completion, and keep pending status equivalents separate from measured treatment-process physical balances."
       unit: "Item(s); kg"
       frequency: "Per event and matched period close"
       temporal_coverage: "Contract period plus relevant prior source and finite later event intervals"
@@ -807,13 +807,38 @@ dataset_production:
         - ghg-product-2011
     - id: c_conservation
       applies_to: "p01; p03; p05"
-      rule: "Stock: opening+receipts=consumed+unused loss+closing. Asset: B0=prior postings+current postings+remaining; use revised remaining capacity prospectively. Custody: producer opening+generated=dispatch+closing; transit opening+dispatch=receipt+closing; operator untreated opening+receipt=completed+closing. Transformation: completed+auxiliary inputs+internal opening=recovered products+residuals+species emissions+internal closing; no double subtraction from untreated stock."
+      rule: "Asset: B0=prior postings+current postings+remaining; use revised remaining capacity prospectively.  For each original waste lot keep its generating cohort and original finite positive Q, one common interval [t0,t1) and a declared compatible material/moisture/input basis. G_store, T_transit and O_pending are mutually exclusive generator, transit and operator-pending states. Reconcile G_open+generation+return_received_G+other_in_G=G_close+dispatch_G+other_out_G; T_open+dispatch_G+other_in_T=T_close+receipt_O+return_received_G+other_out_T; O_open+receipt_O+other_in_O=O_close+completed_input+other_out_O. Every direct transfer, rejection, return and pre-completion loss has dated event IDs and an explicit direction: an operator return via transit is O other_out/T other_in, then T return_received_G/G return_received_G. A direct operator-to-generator return uses O other_out/G other_in instead; direct generator-to-operator delivery uses G other_out/O other_in. A dedicated dispatch, receipt or return_received_G event is never repeated in other_in/other_out. Split other_out into paired internal transfers, actual boundary exits and independently evidenced pre-completion losses with specific fate and continuing responsibility. Cancel paired internal legs only once before summing: total_open+generation+external_in=total_close+completed_input+external_out+pre_completion_loss. Gross repeated dispatch/receipt is not new generation or completion. Stocks and actual flows are finite nonnegative; retain signed unexplained residuals as blocking gaps, not inferred air, completed input or balancing quantities. completed_input is actual original input whose specifically named operation completed, not receipt, pretreatment loss or recovered-product yield. If partial processing changes physical composition, keep O_pending in evidenced original-input status equivalents including unfinished process portions, separately from measured physical stocks; an unresolved conversion blocks reconciliation. Separately reconcile the actual treatment process: physical opening stock+actual feed+auxiliary water+each other material input=physical closing stock+products+residues+species-specific releases/losses, on matched mass/constituent/moisture bases; energy retains its own units. Process feed can differ from completed input during the interval. Treatment products, residues and releases are not additional pre-completion losses or second deductions from pending status, and supplier-covered releases are not posted twice. Omitting openings requires an evidenced zero-opening lot origin over the whole cumulative interval; simple forward-only equations additionally require no reverse/other flows. Retain original Q through custody, scenario replacement and any transferred follow-on duties; successive downstream stages cannot multiply completion of the same named operation. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss."
       inputs:
         - "source events"
         - "opening/closing"
         - cp_p01
         - cp_p03
         - cp_p05
+        - "original lot/Q"
+        - "common interval and material/moisture/input basis"
+        - "G/T/O openings and closings"
+        - generation
+        - dispatch_G
+        - receipt_O
+        - return_received_G
+        - "each directed other_in/out with event/counterparty IDs"
+        - "internal/external classification"
+        - "pre-completion loss and evidenced fate"
+        - "actual completion"
+        - "process feed/stocks/auxiliary inputs and outputs"
+        - "original-input conversion"
+        - "unresolved residual"
+        - "declared stock boundary and interval"
+        - purchase_receipts
+        - "unused_transfer_in/out"
+        - actual_consumption
+        - irreversible_unused_loss
+        - "all covered closing stocks"
+        - "paired counterparty/event IDs"
+        - "original portion/status/Q"
+        - "native-equivalent and vector-coordinate transfer amounts and units"
+        - "counterparty receipt"
+        - "unresolved residual"
       output: "Closed source, stock and custody ledgers"
       source_ids:
         - ghg-product-2011
@@ -870,7 +895,7 @@ data_sources:
     used_for: "General service function, boundary/exclusion and allocation hierarchy. Candidate detailed protocols are author designs; no BPM factor, universal cut-off or full LCA certification."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4385ad4322db102c011053732656b5c7c4111f68062bc7622c9648ecf379aafc"
+  source_sha256: "sha256:e9355416d49f2193a2034cf985b047797036da5647282721fc24d3472ba1fc27"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5472"
@@ -929,10 +954,10 @@ normative_context:
           line: 543
           column: 1
         end:
-          offset: 41862
+          offset: 41855
           line: 555
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `a_driver` | all inventory rows | Subdivide metered and contracted duties first. Allocate remaining shared resources with measured causal service drivers (IT resource-time, staff task-time, site area-time, actual equipment duty); cover all served clients, failed/idle reservations and nonselected services. Shares sum to one for each source/interval; do not silently discard failed work or allocate by money without justified sensitivity. | ghg-product-2011 |\n| `a_supplier` | all inventory rows | For ordinary compatible purchased input i, after attribution n_i, supplier vector V_s is per R_s native units: burden=(n_i/R_s)*V_s; final result is burden/Q. For historical stocks/assets, retain physical n_i separately and expand only unposted manufacture-equivalent u_i or an already carried vector under a_asset/a_stock. Native card n_i/Q is not an environmental vector or multiplier. Direct emissions, waste custody and accepted output have no supplier expansion. Use supplier-covered boundaries once. | ghg-product-2011 |\n| `a_asset` | all inventory rows | For each actual reusable source/component retain N0, R_s, V_s and B0=(N0/R_s)*V_s. Scalar source share starts F0=1, independent of vector components, including zeros. Final prior assignments total F_post; carried-but-unassigned remainder F_rem=1-F_post, native equivalent U_rem=N0*F_rem and vector B_rem=F_rem*B0. In a phase with positive evidenced remaining capacity C_rem, beneficiary b uses x_b capacity units and receives f_b=F_rem*x_b/C_rem, u_b=N0*f_b and B_b=f_b*B0. Include all served, failed and idle-reservation beneficiaries. Closing F_rem_new=F_rem-sum(f_b), U_rem_new=N0*F_rem_new, B_rem_new=F_rem_new*B0 and C_rem_new=C_rem-sum(x_b). Prospective capacity revision changes only future C_rem, preserving scalar/native/vector remainder and all final postings. At retirement assign remaining source share once using evidenced original-beneficiary weights g_b summing to one: f_ret_b=F_rem*g_b, u_ret_b=N0*f_ret_b and B_ret_b=f_ret_b*B0, then close all remainders to zero. Original receipt/recipient and original accepted Q accompany every final assignment/correction; missing or zero recipient Q leaves an explicit unnormalized review ledger, never division by zero or transfer to present customers. Already-final-posted means assigned to a named original recipient with posting ID and no remaining manufacture burden; carried-but-unassigned means still held by the identified source ledger, not a new receipt. Product cards p03_server/p03_ups carry only new attributable manufacture-equivalents u_i/Q; physical equipment counts remain nonexpandable memo fields. Either expand u_i using the original R_s/V_s OR allocate B_b from carried vector; do not expand both. A new battery/replacement/maintenance source has its own N0, F/C history and posting recipients; never inherit server history. No invented asset or lifetime. | ghg-product-2011 |\n| `a_stock` | all inventory rows | Keep physical withdrawals/losses visible even if their manufacture was previously posted. Lot-level opening+receipts=consumed+irreversible unused loss+closing. Separate previously posted manufacture from unposted manufacture equivalents and carried vectors; attribute unposted consumed and irreversibly lost stock once. Do not repeatedly manufacture carried stock or erase unused loss. | ghg-product-2011 |\n| `a_event` | all inventory rows | Only actual finite contractual event duties may carry later support/retention/closure scenarios. Bind event, responsible owner, original cohort/Q, interval, quantity/route, status, scenario version, prior posting and remaining duty. On actual completion replace the matched scenario or post its versioned delta once; no lifetime fractions or invented general durable waste exception. | ghg-product-2011 |\n\nThese detailed conservation/stock/event protocols are candidate author designs informed by general completeness/allocation principles, not claimed quotations or specific prescriptions of the GHG source. No financial flows, client productivity gains or recyclate substitution credits are environmental exchanges.\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `a_driver` | all inventory rows | Subdivide metered and contracted duties first. Allocate remaining shared resources with measured causal service drivers (IT resource-time, staff task-time, site area-time, actual equipment duty); cover all served clients, failed/idle reservations and nonselected services. Shares sum to one for each source/interval; do not silently discard failed work or allocate by money without justified sensitivity. | ghg-product-2011 |\n| `a_supplier` | all inventory rows | For ordinary compatible purchased input i, after attribution n_i, supplier vector V_s is per R_s native units: burden=(n_i/R_s)*V_s; final result is burden/Q. For historical stocks/assets, retain physical n_i separately and expand only unposted manufacture-equivalent u_i or an already carried vector under a_asset/a_stock. Native card n_i/Q is not an environmental vector or multiplier. Direct emissions, waste custody and accepted output have no supplier expansion. Use supplier-covered boundaries once. | ghg-product-2011 |\n| `a_asset` | all inventory rows | For each actual reusable source/component retain N0, R_s, V_s and B0=(N0/R_s)*V_s. Scalar source share starts F0=1, independent of vector components, including zeros. Final prior assignments total F_post; carried-but-unassigned remainder F_rem=1-F_post, native equivalent U_rem=N0*F_rem and vector B_rem=F_rem*B0. In a phase with positive evidenced remaining capacity C_rem, beneficiary b uses x_b capacity units and receives f_b=F_rem*x_b/C_rem, u_b=N0*f_b and B_b=f_b*B0. Include all served, failed and idle-reservation beneficiaries. Closing F_rem_new=F_rem-sum(f_b), U_rem_new=N0*F_rem_new, B_rem_new=F_rem_new*B0 and C_rem_new=C_rem-sum(x_b). Prospective capacity revision changes only future C_rem, preserving scalar/native/vector remainder and all final postings. At retirement assign remaining source share once using evidenced original-beneficiary weights g_b summing to one: f_ret_b=F_rem*g_b, u_ret_b=N0*f_ret_b and B_ret_b=f_ret_b*B0, then close all remainders to zero. Original receipt/recipient and original accepted Q accompany every final assignment/correction; missing or zero recipient Q leaves an explicit unnormalized review ledger, never division by zero or transfer to present customers. Already-final-posted means assigned to a named original recipient with posting ID and no remaining manufacture burden; carried-but-unassigned means still held by the identified source ledger, not a new receipt. Product cards p03_server/p03_ups carry only new attributable manufacture-equivalents u_i/Q; physical equipment counts remain nonexpandable memo fields. Either expand u_i using the original R_s/V_s OR allocate B_b from carried vector; do not expand both. A new battery/replacement/maintenance source has its own N0, F/C history and posting recipients; never inherit server history. No invented asset or lifetime. | ghg-product-2011 |\n| `a_stock` | all inventory rows | Keep physical withdrawals/losses visible even if their manufacture was previously posted. Use the complete lot-level transfer balance in c_conservation. Separate previously posted manufacture from unposted manufacture equivalents and carried vectors; attribute unposted consumed and irreversibly lost stock once. Do not repeatedly manufacture carried stock or erase unused loss. | ghg-product-2011 |\n| `a_event` | all inventory rows | Only actual finite contractual event duties may carry later support/retention/closure scenarios. Bind event, responsible owner, original cohort/Q, interval, quantity/route, status, scenario version, prior posting and remaining duty. On actual completion replace the matched scenario or post its versioned delta once; no lifetime fractions or invented general durable waste exception. | ghg-product-2011 |\n\nThese detailed conservation/stock/event protocols are candidate author designs informed by general completeness/allocation principles, not claimed quotations or specific prescriptions of the GHG source. No financial flows, client productivity gains or recyclate substitution credits are environmental exchanges.\n\n"
       headings:
         - kind: "heading"
           span:
@@ -969,16 +994,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58602"
+    - unit_id: "normative_67057"
       family: "validation"
       span:
         start:
-          offset: 58602
-          line: 593
+          offset: 67057
+          line: 603
           column: 1
         end:
-          offset: 59841
-          line: 602
+          offset: 68296
+          line: 612
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `v_function` | all inventory rows | Reject missing bundled operational responsibility, workload/SLA/period/acceptance or unmatched Q. Advice-only and standalone specialist service cannot silently enter this reference. | unsd-cpc3-2025; ghg-product-2011 |\n| `v_inventory` | all inventory rows | Reject mixed exchange labels, unsupported UUIDs, unowned rows, incompatible R_s units or duplicated supplier coverage. Missing species/field duties are unresolved, not zero. | unsd-cpc3-2025; ghg-product-2011 |\n| `v_ledger` | all inventory rows | Require all source/stock/custody/transformation balances, all beneficiaries and prior postings. Keep original Q, event version and unique settlement for historical corrections, finite duties and retirement; dispatch/receipt cannot close treatment. | unsd-cpc3-2025; ghg-product-2011 |\n| `v_review` | all inventory rows | Disclose unavailable identity/supplier/foreground evidence and methodological uncertainty; unsupported selected-check relationships remain manual_review. Authored candidate and aligned translation imply no scientific approval or publication. | unsd-cpc3-2025; ghg-product-2011 |\n\n"
       headings:
@@ -997,12 +1022,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58602
-              line: 593
+              offset: 67057
+              line: 603
               column: 1
             end:
-              offset: 58624
-              line: 593
+              offset: 67079
+              line: 603
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1119,20 +1144,20 @@ normative_context:
           line: 550
           column: 1
         end:
-          offset: 41107
+          offset: 41100
           line: 550
-          column: 442
+          column: 435
     - pointer: "/allocation_rules/4"
       rule_id: "a_event"
       identity_kind: "explicit"
       unit_id: "normative_37637"
       source_span:
         start:
-          offset: 41108
+          offset: 41101
           line: 551
           column: 1
         end:
-          offset: 41547
+          offset: 41540
           line: 551
           column: 440
     - pointer: "/allocation_rules/5"
@@ -1141,64 +1166,64 @@ normative_context:
       unit_id: "normative_37637"
       source_span:
         start:
-          offset: 41549
+          offset: 41542
           line: 553
           column: 1
         end:
-          offset: 41860
+          offset: 41853
           line: 553
           column: 312
     - pointer: "/validation_rules/0"
       rule_id: "v_function"
       identity_kind: "explicit"
-      unit_id: "normative_58602"
+      unit_id: "normative_67057"
       source_span:
         start:
-          offset: 58697
-          line: 597
+          offset: 67152
+          line: 607
           column: 1
         end:
-          offset: 58953
-          line: 597
+          offset: 67408
+          line: 607
           column: 257
     - pointer: "/validation_rules/1"
       rule_id: "v_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_58602"
+      unit_id: "normative_67057"
       source_span:
         start:
-          offset: 58954
-          line: 598
+          offset: 67409
+          line: 608
           column: 1
         end:
-          offset: 59203
-          line: 598
+          offset: 67658
+          line: 608
           column: 250
     - pointer: "/validation_rules/2"
       rule_id: "v_ledger"
       identity_kind: "explicit"
-      unit_id: "normative_58602"
+      unit_id: "normative_67057"
       source_span:
         start:
-          offset: 59204
-          line: 599
+          offset: 67659
+          line: 609
           column: 1
         end:
-          offset: 59524
-          line: 599
+          offset: 67979
+          line: 609
           column: 321
     - pointer: "/validation_rules/3"
       rule_id: "v_review"
       identity_kind: "explicit"
-      unit_id: "normative_58602"
+      unit_id: "normative_67057"
       source_span:
         start:
-          offset: 59525
-          line: 600
+          offset: 67980
+          line: 610
           column: 1
         end:
-          offset: 59839
-          line: 600
+          offset: 68294
+          line: 610
           column: 315
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1239,15 +1264,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58602"
+      unit_id: "normative_67057"
       source_span:
         start:
-          offset: 58602
-          line: 593
+          offset: 67057
+          line: 603
           column: 1
         end:
-          offset: 58624
-          line: 593
+          offset: 67079
+          line: 603
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1256,5 +1281,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4385ad4322db102c011053732656b5c7c4111f68062bc7622c9648ecf379aafc"
-  generated_content_sha256: "sha256:bdaf5d95dccc6776ebcc413af528856e952fdc9f9f66a14b9b4228775add6fc0"
+    sha256: "sha256:e9355416d49f2193a2034cf985b047797036da5647282721fc24d3472ba1fc27"
+  generated_content_sha256: "sha256:f4b04f1bee6ecb8337c06fa31c377cbff16c36738e5604cd60b0aebc9cfc57bb"

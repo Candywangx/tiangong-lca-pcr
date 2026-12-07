@@ -736,8 +736,8 @@ dataset_production:
       process_id: "execution"
       flow_role: "paper_input; toner_input; banner_input; event_electricity; paper_waste; banner_waste"
       record_type: "Primary activity and conserved ledger"
-      raw_fields: "event/content id; contract responsibility; batch composition; gross/tare/net mass; stock opening/additions/return/loss/closing; portion id; physical_expandable=false activity-only quantities; provider_call_quantity; carried_vector_to_post; history_finalized/native_unexpanded/vector_carried state; eligible unexpanded native equivalent; posted/carried vector; event meter start/end; all beneficiaries; waste lot; Q_g; duration"
-      collection_method: "Weigh each material batch; verify PET chemistry and toner net fill; reconcile issue-return ledgers and event meter time windows; inspect actual media/content/event duties, distinguishing finished supplier products from direct manufacture. Repeated banner has its own cp_execution-owned asset subledger with all asset_conserve fields. Mandatory aggregation derivation: reconcile material and vector balances; allocate every current event slice to all beneficiaries, then per reference flow; waste records retain Q_g"
+      raw_fields: "event/content id; contract responsibility; batch composition; gross/tare/net mass; stock opening/additions/return/loss/closing; portion id; physical_expandable=false activity-only quantities; provider_call_quantity; carried_vector_to_post; history_finalized/native_unexpanded/vector_carried state; eligible unexpanded native equivalent; posted/carried vector; event meter start/end; all beneficiaries; waste lot; Q_g; duration; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual"
+      collection_method: "Weigh each material batch; verify PET chemistry and toner net fill; reconcile issue-return ledgers and event meter time windows; inspect actual media/content/event duties, distinguishing finished supplier products from direct manufacture. Repeated banner has its own cp_execution-owned asset subledger with all asset_conserve fields. Mandatory aggregation derivation: reconcile material and vector balances; allocate every current event slice to all beneficiaries, then per reference flow; waste records retain Q_g For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt."
       unit: "kg; kWh; MJ; event-hour; banner use"
       frequency: "each batch and event; inventory reconciliation at close"
       temporal_coverage: "production, setup, operation, failed batches, teardown, storage and contractual corrections"
@@ -748,8 +748,8 @@ dataset_production:
       process_id: "resources"
       flow_role: "office_electricity; district_heat; tap_water; wastewater; r134a_supply; r134a_release"
       record_type: "Primary activity and conserved ledger"
-      raw_fields: "site/home-office/venue id; meter interval and readings; energy carrier; device work time; occupancy and conditioned area-time; water density/temperature; discharge destinations; R134a identity; virgin-store V0/V1/receipts/actual-charge; circuit C0/C1/actual virgin and recovered charge; recovered-store R0/R1; paired equipment/recovery transfers; separately evidenced air/nonair/unknown fates; stock representation states; original manufacturing U, historical P, carried C, eligible native equivalent and portion id; duty-event id, row inclusion key and version; all intermediate and final responsible beneficiaries"
-      collection_method: "Read calibrated meters, separate cloud and event inclusions, reconcile residual facility loads; measure water and discharge or documented density/balance; read refrigerant original supply, actual charging, circuit and recovery records with paired transfers and fate evidence; do not turn unexplained residual into air or purchases into charging. Inspect linked duty-event row keys before including resources; no assumed leak percentage. Subdivision precedes causal driver allocation. Mandatory aggregation derivation: convert compatible units, conserve all site slices, native_allocate then per reference flow; wastewater original Q_g preserved"
+      raw_fields: "site/home-office/venue id; meter interval and readings; energy carrier; device work time; occupancy and conditioned area-time; water density/temperature; discharge destinations; R134a identity; virgin-store V0/V1/receipts/actual-charge; circuit C0/C1/actual virgin and recovered charge; recovered-store R0/R1; paired equipment/recovery transfers; separately evidenced air/nonair/unknown fates; stock representation states; original manufacturing U, historical P, carried C, eligible native equivalent and portion id; duty-event id, row inclusion key and version; all intermediate and final responsible beneficiaries; declared stock boundary and interval; purchase_receipts; unused_transfer_in/out; actual_consumption; irreversible_unused_loss; all covered closing stocks; paired counterparty/event IDs; original portion/status/Q; native-equivalent and vector-coordinate transfer amounts and units; counterparty receipt; unresolved residual"
+      collection_method: "Read calibrated meters, separate cloud and event inclusions, reconcile residual facility loads; measure water and discharge or documented density/balance; read refrigerant original supply, actual charging, circuit and recovery records with paired transfers and fate evidence; do not turn unexplained residual into air or purchases into charging. Inspect linked duty-event row keys before including resources; no assumed leak percentage. Subdivision precedes causal driver allocation. Mandatory aggregation derivation: convert compatible units, conserve all site slices, native_allocate then per reference flow; wastewater original Q_g preserved For applicable consumable lots apply the complete stock transfer equation; unused outbound material is not current consumption/loss and retains its original burden state with counterparty receipt."
       unit: "kWh; MJ; m3 with density kg/m3; kg R134a; m2-hour"
       frequency: "each meter interval and refrigerant service event"
       temporal_coverage: "full service interval including preparation, idle and finite support"
@@ -856,13 +856,24 @@ dataset_production:
         - ghg-product-2011
     - id: stock_conserve
       applies_to: "paper_input; toner_input; banner_input; r134a_supply"
-      rule: "Per original portion preserve exactly one representation state: history_finalized (no added manufacture), native_unexpanded (eligible native equivalent for one supplier call), or vector_carried (already expanded vector posted directly). Physical movement always has physical_expandable=false and is activity-only/nonexpandable and cannot itself trigger manufacturing expansion. State transitions preserve the original portion id; split mixed states and no simultaneous native and vector calls for the same portion. Per homogeneous batch: S_close = S_open + additions + returns - withdrawals - loss; consumption = withdrawals - returns, with returns counted once on a consistent gross ledger. Each quantity portion has original vector U, historical posted vector P and carried unposted C, U=P+C. Allocate carried C to consumed, irreversibly lost and closing quantities by traceable batch shares, so C_open+C_add = C_consumed+C_lost+C_close. Native consumption/loss remain visible even when their manufacture is already in P. No duplicate manufacture when adding carried stock to the current inventory."
+      rule: "Per original portion preserve exactly one representation state: history_finalized (no added manufacture), native_unexpanded (eligible native equivalent for one supplier call), or vector_carried (already expanded vector posted directly). Physical movement always has physical_expandable=false and is activity-only/nonexpandable and cannot itself trigger manufacturing expansion. State transitions preserve the original portion id; split mixed states and no simultaneous native and vector calls for the same portion. Use the complete declared-boundary stock equation below; distinguish returned-to-stock material from outward unused supplier returns and transfers. Each quantity portion has original vector U, historical posted vector P and carried unposted C, U=P+C. Allocate carried C to consumed, irreversibly lost and closing quantities by traceable batch shares, so C_open+C_add+C_transfer_in = C_consumed+C_lost+C_transfer_out+C_close. Native consumption/loss remain visible even when their manufacture is already in P. No duplicate manufacture when adding carried stock to the current inventory. Declare the stock control volume, covered stores/users/transit, lot and common interval, with one compatible physical unit. Usable material still held within that boundary is closing stock, not consumed. Use mutually exclusive gross categories: opening+purchase_receipts+unused_transfer_in=actual_consumption+irreversible_unused_loss+unused_transfer_out+closing. unused_transfer_in includes unused returns from outside; unused_transfer_out includes unused supplier returns and outward reallocations. Neither is consumption, irreversible loss, waste generation or a new manufacture call. Do not also include those same events in purchase_receipts or in netted issues. For work-area issue/return records derive actual consumption from traced use and all ending stock; internal movements cancel once, and gross withdrawals minus returns alone cannot count external unused transfers as consumption. Retain dated paired counterparty/event IDs and each portion's original manufacturing status, history, units and responsible cohort/Q. Transfer unposted native equivalents and carried-vector coordinates with the unused portion rather than releasing them to current service. For each unposted native or vector coordinate separately: opening+receipts+transfer_in=posted_for_consumption_or_loss+transfer_out+closing; posted history stays immutable. Original remaining balances include traced transferred balances as well as locally held balances. This does not authorize new supplier expansion, an automatic credit/refund, or silent loss of responsibility. Unknown transfer status or signed reconciliation residual is an explicit blocking gap, never an inferred consumption or loss."
       inputs:
         - "batch quantities"
         - "original U"
         - "posted P"
         - "carried C"
         - "cp_execution or cp_resources"
+        - "declared stock boundary and interval"
+        - purchase_receipts
+        - "unused_transfer_in/out"
+        - actual_consumption
+        - irreversible_unused_loss
+        - "all covered closing stocks"
+        - "paired counterparty/event IDs"
+        - "original portion/status/Q"
+        - "native-equivalent and vector-coordinate transfer amounts and units"
+        - "counterparty receipt"
+        - "unresolved residual"
       output: "consumed/lost native quantity and remaining unposted vector"
       source_ids:
         - ghg-product-2011
@@ -946,7 +957,7 @@ data_sources:
     used_for: "PDF30/33 functional magnitude-duration-quality and service reference; PDF38/44 boundary/disclosure; PDF64/65 subdivision and causal allocation. General GHG principles only; detailed PCR ledgers/collection methods are authored candidate extensions; no default service burden, equipment life, treatment duty or full LCA approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8f804ffdb7971d2b620e6bf6b5b0e987d4b100d954db23f2254d872acf4d9969"
+  source_sha256: "sha256:81bad3ceeff388b3b6d51658ce7b07497ba509b710d4deca141444b3dc2f40c4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5083"
@@ -1045,16 +1056,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_75909"
+    - unit_id: "normative_79737"
       family: "validation"
       span:
         start:
-          offset: 75909
-          line: 646
+          offset: 79737
+          line: 651
           column: 1
         end:
-          offset: 78083
-          line: 656
+          offset: 81911
+          line: 661
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| function_gate | pr_service | Require comparable documented assignment stratum, stakeholder audience, deliverables, magnitude, quality and duration, positive Q, signed acceptance and complete finite duty register. A UUID for number does not prove public relations service identity. Missing product UUID remains blocking for publication. | ghg-product-2011 |\n| ledger_gate | all inventory rows | Require each applicable row with process-owned protocol, native unit, supporting fields, actual records or explicit estimate/gap, allocation closure across all beneficiaries and matched supplier N/R. Preserve native versus expanded layers and normalize once. Reject negative/nonfinite native pools, drivers, capacities or quantities, positive pool with zero denominator, use beyond evidenced remaining capacity, unbounded/inconsistent native or vector remainder, duplicate expansion of physical/vector-carried stock, unsupported unit conversions, duplicate cloud/venue/asset manufacture and retroactive asset history changes. Zero pools bypass division; zero remaining manufacture draws nothing; positive remainder at zero capacity requires prospective revision or retirement settlement. Unknown responsibility, capacity or denominator stays a gap. | ghg-product-2011 |\n| treatment_gate | treatment; all waste rows | Require generation/storage/transit/receipt/completion closure, route/chemistry evidence, historical Q_g, stock posted/carried reconciliation and one actual/scenario settlement. Dispatch/receipt without completion remains pending. A scenario is disclosed separately with uncertainty; it cannot masquerade as observed treatment. | ghg-product-2011 |\n| completeness_gate | all processes | Screen every functional stratum and actual route for missing non-office activities, direct fuel/species releases, assets, future duties and stakeholder travel. Unknown identity, primary quantity, supplier boundary, legal route or comparison equivalence remains explicit manual review. Do not declare full LCA or methodology approval from structural checks. | ghg-product-2011 |\n\n\n"
       headings:
@@ -1073,12 +1084,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 75909
-              line: 646
+              offset: 79737
+              line: 651
               column: 1
             end:
-              offset: 75931
-              line: 646
+              offset: 79759
+              line: 651
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1201,54 +1212,54 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "function_gate"
       identity_kind: "explicit"
-      unit_id: "normative_75909"
+      unit_id: "normative_79737"
       source_span:
         start:
-          offset: 76004
-          line: 650
+          offset: 79832
+          line: 655
           column: 1
         end:
-          offset: 76362
-          line: 650
+          offset: 80190
+          line: 655
           column: 359
     - pointer: "/validation_rules/1"
       rule_id: "ledger_gate"
       identity_kind: "explicit"
-      unit_id: "normative_75909"
+      unit_id: "normative_79737"
       source_span:
         start:
-          offset: 76363
-          line: 651
+          offset: 80191
+          line: 656
           column: 1
         end:
-          offset: 77269
-          line: 651
+          offset: 81097
+          line: 656
           column: 907
     - pointer: "/validation_rules/2"
       rule_id: "treatment_gate"
       identity_kind: "explicit"
-      unit_id: "normative_75909"
+      unit_id: "normative_79737"
       source_span:
         start:
-          offset: 77270
-          line: 652
+          offset: 81098
+          line: 657
           column: 1
         end:
-          offset: 77664
-          line: 652
+          offset: 81492
+          line: 657
           column: 395
     - pointer: "/validation_rules/3"
       rule_id: "completeness_gate"
       identity_kind: "explicit"
-      unit_id: "normative_75909"
+      unit_id: "normative_79737"
       source_span:
         start:
-          offset: 77665
-          line: 653
+          offset: 81493
+          line: 658
           column: 1
         end:
-          offset: 78080
-          line: 653
+          offset: 81908
+          line: 658
           column: 416
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1289,15 +1300,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_75909"
+      unit_id: "normative_79737"
       source_span:
         start:
-          offset: 75909
-          line: 646
+          offset: 79737
+          line: 651
           column: 1
         end:
-          offset: 75931
-          line: 646
+          offset: 79759
+          line: 651
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1306,5 +1317,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8f804ffdb7971d2b620e6bf6b5b0e987d4b100d954db23f2254d872acf4d9969"
-  generated_content_sha256: "sha256:1e6267ad945b1e8758cccb704a5e4f62a00e1c10a1ef8537e2de04b5c2efd6b2"
+    sha256: "sha256:81bad3ceeff388b3b6d51658ce7b07497ba509b710d4deca141444b3dc2f40c4"
+  generated_content_sha256: "sha256:44493e536b08576ce315fa1a50d263a35b21ea52759941877db39585d011b3f3"
