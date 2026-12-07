@@ -18,12 +18,14 @@ sync_with: pcr.en-US.md
 | canonical_pcr_id | pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.specialized-store-retail-trade-services-of-games-and-toys |
 | classification_refs | CPC3.0 62253; narrower; Specialized store retail trade services, of games and toys |
 | covered_products | 含原配可重复使用收纳盒的原厂密封完整非电子互锁塑料积木玩具套装，实体专门柜台零售；实际同质g及实体专门柜台路线，不设字面品牌/型号门槛 |
-| excluded_products | 其他玩具结构/电子/散件路线；开封/修理/演示品销售；批发/网购/配送；服务设备；零售新增包装/打印 |
+| excluded_products | 其他玩具结构/电子/散件路线；开封/修理/演示品销售；批发/网购/配送；由空间供暖、制冷、外购热、燃烧或制冷剂设施服务的门店路线（详见 plant_gate）；零售新增包装/打印 |
 | representative_product | LEGO Classic10698 大号创意积木盒，完整原地区及批次物料清单；目录790组件，非790次服务；仅为证据案例，不是通用产品/数量/LCI或实际现场默认值 |
 | production_route | 实际收货、封条和型号检验、货架、人工柜台、顾客自提，以及受控退回、失败和支持 |
 | market_state | 原厂密封完整原套装，实际供应商配置；随附收纳盒始终属于商品 |
 
 ## 3. 参考流
+
+本参考流为增量零售服务：成功交付商品的制造负担另行组合，零售方负责的失败商品按 responsibility 纳入。本结果不是含商品制造的产品结果；plant_gate 中无供暖／制冷及无零售新增包装等路线限制仍为必要条件。
 
 | 字段 | 值 |
 | --- | --- |

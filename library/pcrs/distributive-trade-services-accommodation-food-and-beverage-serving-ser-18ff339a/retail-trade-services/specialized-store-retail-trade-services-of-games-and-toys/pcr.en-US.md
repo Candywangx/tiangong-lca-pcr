@@ -18,12 +18,14 @@ This candidate methodology covers factory-sealed complete non-electronic interlo
 | canonical_pcr_id | pcr.distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a.retail-trade-services.specialized-store-retail-trade-services-of-games-and-toys |
 | classification_refs | CPC3.0 62253; narrower; Specialized store retail trade services, of games and toys |
 | covered_products | factory-sealed complete non-electronic interlocking plastic construction-brick toy sets with included reusable storage box, specialist physical-counter retail; actual homogeneous g and physical specialist-counter route, no literal brand/model gate |
-| excluded_products | Other toy construction/electronic/loose-piece routes; opened/repaired/demo sales; wholesale/online/delivery; serving plant; retail added packing/printing |
+| excluded_products | Other toy construction/electronic/loose-piece routes; opened/repaired/demo sales; wholesale/online/delivery; store routes served by space heating/cooling, purchased heat, combustion or refrigerant plant (as specified in plant_gate); retail added packing/printing |
 | representative_product | LEGO Classic10698 Large Creative Brick Box, complete original regional/lot BOM;790 elements per catalogue, not790 services; evidence example only, no universal product/quantity/LCI or actual site default |
 | production_route | Actual receiving; seal/model inspection; shelf; attended counter; customer collection; controlled return/failure/support |
 | market_state | Factory-sealed complete original set, actual supplier configuration; included storage box stays merchandise |
 
 ## 3. Reference Flow
+
+This reference flow is an incremental retail service: successful goods manufacture is coupled separately, while retailer-responsible failed goods are included under responsibility. It is not a goods-inclusive product result. The no-heating/cooling and no-added-packing route restrictions in plant_gate remain mandatory.
 
 | Field | Value |
 | --- | --- |
