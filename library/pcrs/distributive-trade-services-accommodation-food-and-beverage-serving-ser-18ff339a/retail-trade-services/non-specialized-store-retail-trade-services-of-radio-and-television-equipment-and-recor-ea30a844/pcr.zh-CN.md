@@ -357,7 +357,7 @@ F责任存在时；原包只计一次实际原厂附件/电池；须供应方完
 
 | 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
-| philips-tar1506-2024 | official_guidance | Philips TAR1506/00 Portable Radio, issue 2024-10-14, v5.2.7, pages 1–2; https://www.documents.philips.com/assets/20241014/1f55ad86fb9f4159af28b20900bb715c.pdf | 仅AAA证据案例；原包/附件/供电规格，不是准入门槛、实测清单、BOM或原厂电池包含证明 |
-| panasonic-rfp50d-manual | official_guidance | Panasonic RF-P50D FM-AM 2 Band Receiver Operating Instructions, TQBM0066 L1216CH0, pages 1–2; https://www.panasonic.com/content/dam/panasonic/au/en/support_manual/home-entertainment/RF-P50D_operating-instructions.pdf | 独立AA接收机案例；该区域说明书标明不含电池并随附一只耳机，说明配置须逐案采集。不证明原厂BOM、门店符合性，不默认标称质量/播放时长或统一保修期限 |
+| philips-tar1506-2024 | web_evidence | Philips TAR1506/00 Portable Radio, issue 2024-10-14, v5.2.7, pages 1–2; https://www.documents.philips.com/assets/20241014/1f55ad86fb9f4159af28b20900bb715c.pdf | 仅AAA证据案例；原包/附件/供电规格，不是准入门槛、实测清单、BOM或原厂电池包含证明 |
+| panasonic-rfp50d-manual | handbook | Panasonic RF-P50D FM-AM 2 Band Receiver Operating Instructions, TQBM0066 L1216CH0, pages 1–2; https://www.panasonic.com/content/dam/panasonic/au/en/support_manual/home-entertainment/RF-P50D_operating-instructions.pdf | 独立AA接收机案例；该区域说明书标明不含电池并随附一只耳机，说明配置须逐案采集。不证明原厂BOM、门店符合性，不默认标称质量/播放时长或统一保修期限 |
 | ghg-product-2011 | official_guidance | GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–7 and 9; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 选用分析单位、边界透明及分配原则；本文可执行路线/账方法为声明的前景设计选择，无完整符合性声称 |
 | un-cpc3-62142 | official_guidance | UNSD CPC 3.0子类62142说明及商品子类47311（非车用收音机）；https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62142 ; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/47311 | 仅分类范围，不是服务数量或整叶等同 |

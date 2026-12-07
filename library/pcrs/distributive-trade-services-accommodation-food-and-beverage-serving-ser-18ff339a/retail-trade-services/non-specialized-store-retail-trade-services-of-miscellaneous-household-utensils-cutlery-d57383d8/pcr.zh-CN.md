@@ -307,5 +307,5 @@ sync_with: pcr.en-US.md
 | 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
 | unsd-cpc-62145 | official_guidance | UNSD CPC Version 3.0 subclass62145 explanatory note; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62145 | 分类背景：家用塑料/玻璃/陶瓷/金属货物；不声称覆盖整个叶节点 |
-| ikea-oftast-30258913 | official_guidance | IKEA OFTAST白色25cm盘货号30258913制造商规格; https://www.ikea.com/se/en/p/oftast-plate-white-30258913/ | 具体单盘材质/尺寸身份及损伤/护理区分；不是前景实测质量、量值、完整BOM或生命周期因子 |
-| arc-luminarc-opal | official_guidance | Arc/Luminarc 2026制造商目录，素白OPAL钢化平底正餐/甜点盘系列；https://media.arc-intl.com/wp-content/uploads/Luminarc-2026-Catalog.pdf | 另一制造商乳白钢化平盘及尺寸/型号变体案例；不证明单件门店销售配置、完整BOM、前景数量、通用制造清单或合规 |
+| ikea-oftast-30258913 | web_evidence | IKEA OFTAST白色25cm盘货号30258913制造商规格; https://www.ikea.com/se/en/p/oftast-plate-white-30258913/ | 具体单盘材质/尺寸身份及损伤/护理区分；不是前景实测质量、量值、完整BOM或生命周期因子 |
+| arc-luminarc-opal | web_evidence | Arc/Luminarc 2026制造商目录，素白OPAL钢化平底正餐/甜点盘系列；https://media.arc-intl.com/wp-content/uploads/Luminarc-2026-Catalog.pdf | 另一制造商乳白钢化平盘及尺寸/型号变体案例；不证明单件门店销售配置、完整BOM、前景数量、通用制造清单或合规 |

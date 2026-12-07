@@ -530,6 +530,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | un-cpc-623 | official_guidance | United Nations Statistics Division, CPC 3.0 group 623, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/623 ; retrieved 2026-11-23 | 全新商品远程接单及顾客门口渠道边界，不是数值因子 |
 | un-cpc-62325 | official_guidance | United Nations Statistics Division, CPC 3.0 subclass 62325, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62325 ; 已归档原始读取记录 2026-11-23 | 商品组234/235/236，仅支持更窄烘焙子集 |
-| walkers-product | official_guidance | Walker’s Shortbread, Shortbread Fingers 250g, https://www.walkersshortbread.com/shortbread-fingers-250g/ ; retrieved 2026-11-23 | 第一方产品12根厚酥饼名义规格、配方及阴凉干燥说明；实际批次标签须解决版次，不作实测质量物料或清单 |
-| walkers-delivery | official_guidance | Walker’s Shortbread, Delivery Information, https://www.walkersshortbread.com/delivery-information/ ; retrieved 2026-11-23 | SHOP住宅配送渠道及重复尝试证据，配送天数价格承运广告不是实际活动或因子 |
-| walkers-terms | official_guidance | Walker’s Shortbread, Terms & Conditions, https://www.walkersshortbread.com/terms-conditions/ ; retrieved 2026-11-23 | 收单确认与发货接受区别、实际退货索赔起算点及顾客条款；归档下单版次，不得出法律合规结论 |
+| walkers-product | web_evidence | Walker’s Shortbread, Shortbread Fingers 250g, https://www.walkersshortbread.com/shortbread-fingers-250g/ ; retrieved 2026-11-23 | 第一方产品12根厚酥饼名义规格、配方及阴凉干燥说明；实际批次标签须解决版次，不作实测质量物料或清单 |
+| walkers-delivery | web_evidence | Walker’s Shortbread, Delivery Information, https://www.walkersshortbread.com/delivery-information/ ; retrieved 2026-11-23 | SHOP住宅配送渠道及重复尝试证据，配送天数价格承运广告不是实际活动或因子 |
+| walkers-terms | web_evidence | Walker’s Shortbread, Terms & Conditions, https://www.walkersshortbread.com/terms-conditions/ ; retrieved 2026-11-23 | 收单确认与发货接受区别、实际退货索赔起算点及顾客条款；归档下单版次，不得出法律合规结论 |

@@ -674,6 +674,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | un-cpc-mail | official_guidance | United Nations Statistics Division, CPC3.0第623组, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/623 | 新货远程订购并送达顾客门口的父级边界 |
 | un-cpc-meat | official_guidance | United Nations Statistics Division, CPC3.0第62323子类, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62323 | 第211组肉及肉制品分类范围；不赋予整个分类叶类方法覆盖 |
-| wildplanet-chicken | official_guidance | Wild Planet Foods, Premium Organic Roasted Chicken Breast with Rib Meat No Salt Added, https://wildplanetfoods.com/products/low-sodium-canned-chicken | 具体罐头、原料配方、名义5oz、六罐一次性网上选择及配送条款；不是实测数量或LCI |
-| wildplanet-returns | official_guidance | Wild Planet Foods, Shipping and Returns, https://wildplanetfoods.com/pages/shipping-and-returns | 原购买日起的实际退货条款、正价和折后订单限制、受损联系及退运费处理；实际适用版本须冻结 |
-| wildplanet-faq | official_guidance | Wild Planet Foods, FAQs, https://wildplanetfoods.com/pages/faqs | 常温耐储及鸡肉上游原料可能鲜或冻的语境；含糊高温时长不作为连续验收限值 |
+| wildplanet-chicken | web_evidence | Wild Planet Foods, Premium Organic Roasted Chicken Breast with Rib Meat No Salt Added, https://wildplanetfoods.com/products/low-sodium-canned-chicken | 具体罐头、原料配方、名义5oz、六罐一次性网上选择及配送条款；不是实测数量或LCI |
+| wildplanet-returns | web_evidence | Wild Planet Foods, Shipping and Returns, https://wildplanetfoods.com/pages/shipping-and-returns | 原购买日起的实际退货条款、正价和折后订单限制、受损联系及退运费处理；实际适用版本须冻结 |
+| wildplanet-faq | web_evidence | Wild Planet Foods, FAQs, https://wildplanetfoods.com/pages/faqs | 常温耐储及鸡肉上游原料可能鲜或冻的语境；含糊高温时长不作为连续验收限值 |

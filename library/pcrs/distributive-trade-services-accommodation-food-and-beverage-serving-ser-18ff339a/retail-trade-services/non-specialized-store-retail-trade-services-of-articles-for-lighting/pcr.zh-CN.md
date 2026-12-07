@@ -424,10 +424,10 @@ sync_with: pcr.en-US.md
 
 | 数据源编号 | 类型 | 参考文献 | 用途 |
 | --- | --- | --- | --- |
-| ikea-tertial-70355455 | official_guidance | 宜家，TERTIAL 白色工作灯703.554.55，产品细节、材料及尺寸，https://www.ikea.com/nl/en/p/tertial-work-lamp-white-70355455/ ；检索于2026-10-28。 | 确切代表灯具及灯泡排除；仅定性部件与规格证据。非完整BOM、实测净质量、门店测试、寿命或清单。 |
-| ikea-solhetta-80591447 | official_guidance | 宜家，SOLHETTA E27 LED470流明2700K805.914.47 透明，https://www.ikea.gr/en/products/solhetta-led-bulb-e27-470-lumen-2700-k/80591447/ ；检索于2026-10-28。 | 历史独立透明演示灯泡案例规格；2.2W及宣传25000h不是门店测量或默认寿命。玻璃材料条目不是完整灯泡BOM。 |
+| ikea-tertial-70355455 | web_evidence | 宜家，TERTIAL 白色工作灯703.554.55，产品细节、材料及尺寸，https://www.ikea.com/nl/en/p/tertial-work-lamp-white-70355455/ ；检索于2026-10-28。 | 确切代表灯具及灯泡排除；仅定性部件与规格证据。非完整BOM、实测净质量、门店测试、寿命或清单。 |
+| ikea-solhetta-80591447 | web_evidence | 宜家，SOLHETTA E27 LED470流明2700K805.914.47 透明，https://www.ikea.gr/en/products/solhetta-led-bulb-e27-470-lumen-2700-k/80591447/ ；检索于2026-10-28。 | 历史独立透明演示灯泡案例规格；2.2W及宣传25000h不是门店测量或默认寿命。玻璃材料条目不是完整灯泡BOM。 |
 | ghg-product-standard-2011 | standard | WRI/WBCSD，产品生命周期核算与报告标准2011，第6、7、9章，https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf ；查阅于2026-10-28。 | 分析单位、明确边界与细分及物理分配概念；PCR方程、额外资产范围及前景协议为已声明方法设计，并非来源规定数值因子或完整符合。 |
 | jrc-retail-bemp-2013 | official_guidance | 欧盟委员会JRC，零售业最佳环境管理实践，EUR25998EN2013，执行摘要投入产出图及照明2.1.6.7节，https://susproc.jrc.ec.europa.eu/activities/emas/documents/RetailTradeSector.pdf ；查阅于2026-10-28。 | 零售公用工程、照明、包装、运输及废物相关性；未采用百分比、绩效基准或通用默认量。 |
 | un-cpc3-62143 | official_guidance | 联合国统计司，CPC3.0 子类62143，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62143 ；查阅于2026-11-26。 | 仅支持官方非专营门店照明贸易分类及关联465组，不证明现场或全叶方法覆盖。 |
 | un-cpc3-465 | official_guidance | 联合国统计司，CPC3.0 465组，https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/465 ；查阅于2026-11-26。 | 照明设备货物分组支持较窄类别归属，不提供清单因子或通用 BOM。 |
-| dcw-gras201 | official_guidance | DCW editions，Lampe Gras N201 官方产品页，https://dcw-editions.com/en/products/lampe-gras-201 ；查阅于2026-11-26。 | 仅为独立钢制关节臂夹灯及 E14 结构案例。材料额定条目不是完整 BOM、工艺清单、实测前景质量，也不证明实际不含灯泡包装和门店路线准入。 |
+| dcw-gras201 | web_evidence | DCW editions，Lampe Gras N201 官方产品页，https://dcw-editions.com/en/products/lampe-gras-201 ；查阅于2026-11-26。 | 仅为独立钢制关节臂夹灯及 E14 结构案例。材料额定条目不是完整 BOM、工艺清单、实测前景质量，也不证明实际不含灯泡包装和门店路线准入。 |

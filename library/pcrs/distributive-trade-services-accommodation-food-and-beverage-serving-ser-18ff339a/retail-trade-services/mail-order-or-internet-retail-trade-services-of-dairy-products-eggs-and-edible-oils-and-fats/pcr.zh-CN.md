@@ -813,5 +813,5 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | un-cpc623 | official_guidance | UN Statistics Division. CPC Version 3.0, group 623. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/623 ; 读取于2026-11-23 | 新货远程接单并送达门口的分类关口 |
 | un-cpc62322 | official_guidance | UN Statistics Division. CPC Version 3.0, subclass 62322. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62322 ; 原件读取于2026-11-23 | 216植物油范围；并不证明覆盖全叶 |
-| latourangelle-california-oil | official_guidance | La Tourangelle. California Extra Virgin Olive Oil. https://latourangelle.com/products/california-extra-virgin-olive-oil ; 读取于2026-11-23 | 实际500 mL产品变体和厂家产品状态；非LCI、交易或实测质量证据 |
-| latourangelle-shipping | official_guidance | La Tourangelle. Shipping and Return Policy. https://latourangelle.com/pages/shipping-and-return-policy ; 读取于2026-11-23 | 官方网店发运、区域外取消退款及30天通知条款；未明确起算点、实际方式、时间和现场数量 |
+| latourangelle-california-oil | web_evidence | La Tourangelle. California Extra Virgin Olive Oil. https://latourangelle.com/products/california-extra-virgin-olive-oil ; 读取于2026-11-23 | 实际500 mL产品变体和厂家产品状态；非LCI、交易或实测质量证据 |
+| latourangelle-shipping | web_evidence | La Tourangelle. Shipping and Return Policy. https://latourangelle.com/pages/shipping-and-return-policy ; 读取于2026-11-23 | 官方网店发运、区域外取消退款及30天通知条款；未明确起算点、实际方式、时间和现场数量 |

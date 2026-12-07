@@ -792,9 +792,9 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | un-62212 | official_guidance | UNSD CPC3.0 62212; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/62212 | 仅0193/0196范围；2026-10-30检索 |
 | un-622 | official_guidance | UNSD CPC3.0 622; https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/622 | 专门窄品类及常见辅助路线；2026-10-30检索 |
-| palm-product | official_guidance | The Palm Centre, Spathiphyllum Sweet Chico SPW-1; https://palmcentre.co.uk/products/indoor-plants/aroids/spathiphyllum-sweet-chico/ | 零售商一手13厘米原盆规格示例；非现场库存/BOM/LCI；排除矛盾Sweet Rocco段；2026-10-30检索 |
-| palm-contact | official_guidance | The Palm Centre, Contact; https://palmcentre.co.uk/contact/ | 实体苗圃及独立网购联系方式；不声称该SKU门店成交；2026-10-30检索 |
-| palm-instore | official_guidance | The Palm Centre, Items available in store only; https://palmcentre.co.uk/our-nursery/in-store-only/ | 大规格植物实体店辅助路线一手证据；确切目标SKU路线仍须现场证据；2026-11-01检索 |
+| palm-product | web_evidence | The Palm Centre, Spathiphyllum Sweet Chico SPW-1; https://palmcentre.co.uk/products/indoor-plants/aroids/spathiphyllum-sweet-chico/ | 零售商一手13厘米原盆规格示例；非现场库存/BOM/LCI；排除矛盾Sweet Rocco段；2026-10-30检索 |
+| palm-contact | web_evidence | The Palm Centre, Contact; https://palmcentre.co.uk/contact/ | 实体苗圃及独立网购联系方式；不声称该SKU门店成交；2026-10-30检索 |
+| palm-instore | web_evidence | The Palm Centre, Items available in store only; https://palmcentre.co.uk/our-nursery/in-store-only/ | 大规格植物实体店辅助路线一手证据；确切目标SKU路线仍须现场证据；2026-11-01检索 |
 | rhs-chico | extension_guidance | RHS, Spathiphyllum Sweet Chico; https://www.rhs.org.uk/plants/147540/spathiphyllum-sweet-chico/details | 活体栽培品种、散射光及浇水/施肥语境；非实测速率或固定现场条件；2026-10-30检索 |
 | rhs-care | extension_guidance | RHS, How to grow peace lilies; https://www.rhs.org.uk/plants/peace-lilies/how-to-grow-peace-lilies | 浇水、排水、湿度及施肥适用性；非零生理或默认水因子；2026-10-30检索 |
 | licor-custom | method_factor | LI-COR, Jason Hupp, Using Custom Chambers with the LI-6800 (2022); https://www.licor.com/support/LI-6800/topics/chamber-custom-note.html | 流通CO2/H2O原理、完整箱体设计、吸附/凝结/时延/精度风险；PCR来源至房间方法为须独立验证的明确作者设计，不是仪器商认可；2026-10-30检索 |
