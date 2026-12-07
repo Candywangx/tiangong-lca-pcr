@@ -140,6 +140,20 @@ test("native Item(s) reference output is recognized while quantity and unit mism
   }
 });
 
+test("count-unit aliases preserve bilingual output quantities without accepting mass or different counts", () => {
+  const input = pair({ referenceAmount: "1", referenceUnit: "Item(s)", outputExpression: "1 Item(s)",
+    basis: "per reference flow", outputBasis: "per reference flow",
+    expression: "Metered energy per reference flow", collectionBasis: "per reference flow" });
+  for (const alias of ["件", "item"]) {
+    const chinese = input.chinese.replace("- Amount rule: 1 Item(s)", `- Amount rule: 1 ${alias}`);
+    assert.equal(checkMeasurementConsistency({ ...input, chinese }).status, "pass", alias);
+  }
+  for (const amount of ["2 件", "1 kg", "1 件 or 1 kg"]) {
+    const chinese = input.chinese.replace("- Amount rule: 1 Item(s)", `- Amount rule: ${amount}`);
+    assert.notEqual(checkMeasurementConsistency({ ...input, chinese }).status, "pass", amount);
+  }
+});
+
 function sharedProductIdentity(referenceLink: string | null = "finished_baler", duplicateLink = false) {
   const input = pair({ referenceAmount: "1", basis: "per reference flow", outputBasis: "per reference flow", expression: "Metered energy per reference flow", collectionBasis: "per reference flow" });
   const uuid = "d07bf4c9-7cd0-46ad-a6b3-2fd11fe08f98";
