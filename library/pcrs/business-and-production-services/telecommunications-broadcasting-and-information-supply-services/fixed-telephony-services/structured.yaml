@@ -11,7 +11,7 @@ product_category_identity:
   market_state: "Service delivered over the declared observation year; actual circuit/IP technology and quality specified"
 functional_unit:
   what: "Declared fixed telephony access/use or individually sold fixed calling feature at one fixed endpoint"
-  how_much: "One endpoint serviceyear; declare actual call minutes by direction/destination, SMS/MMS counts and data/video traffic where supplied"
+  how_much: "One endpoint serviceyear; declare actual call minutes by direction/destination, SMS/MMS counts and data/video traffic where supplied; this complete defined annual SDU is counted as 1 Item(s)."
   how_well: "Declare geographic coverage, concurrent channels, codec/quality, availability, emergency calling capability and supplied features; compare only functionally equivalent profiles"
   how_long_or_cycle: "One declared calendar year; partial-year connections converted by active provisioned days using the actual days in that year"
   reference_flow_link: "fixed_service"
@@ -45,10 +45,10 @@ reference_flow_definition:
     name: "Fixed telephony service"
     uuid: ""
   flow_property_ref:
-    uuid: ""
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
   unit_group_ref:
-    uuid: ""
-  reference_unit: "serviceyear"
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "Item(s)"
   required_qualifiers:
     - "observation year and geography"
     - "endpoint/customer type"
@@ -67,9 +67,9 @@ measurement_rules:
   - id: reference_duration
     applies_to: "fixed_service"
     required_property_ref:
-      name: "Service duration"
-      uuid: ""
-    required_unit: "serviceyear"
+      name: "Number of items"
+      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+    required_unit: "Item(s)"
     rule: "D = sum of valid endpoint connection-days / actual days in observation year; exclude cancelled/unprovisioned periods, retain zero-call active endpoints; collect cp_service."
   - id: energy_conversion
     applies_to: "electricity rows"
@@ -522,17 +522,17 @@ process_inventory:
           role: "Fixed telephony service"
           name: "Fixed telephony service"
           flow_type: "product"
-          property_unit: "Service duration / serviceyear"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
           description: "1 serviceyear of the declared fixed endpoint and service component, with declared actual annual usage and quality."
           amount:
-            expression: "1 serviceyear"
-            value_mode: "calculated_value"
+            expression: "1 Item(s)"
+            value_mode: "fixed_value"
             specificity: "site_specific"
             basis:
               text: "per reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "calculated_from_collection"
+              kind: "method_formula"
               collection_protocol_id: cp_service
               source_ids:
                 - itu-l1410-2024
@@ -673,7 +673,7 @@ dataset_production:
       record_type: "provisioning and usage records"
       raw_fields: "endpoint id; active dates; component; minutes; destinations; messages; bytes; quality; outages"
       collection_method: "Reconcile provisioning, billing and switching logs, anonymized at source"
-      unit: "serviceyear; min; count; GB"
+      unit: "Item(s); min; count; GB"
       frequency: "daily records, monthly reconciliation"
       temporal_coverage: "complete observation year and disclosed representative sampling"
       site_scope: "all owned/leased network sites and endpoints in the declared service population"
@@ -829,19 +829,19 @@ data_sources:
     used_for: "ICT lifecycle/service boundary and annual functional basis; conditional physical allocation; PCR operationalizes with foreground protocols and supplies no numerical defaults"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f229a93509942040b5d7b3181962c01981317019bb545ba384d429da5698628a"
+  source_sha256: "sha256:f484a3023c78a5654d2a9e84201ab09f1dad53996263c4bc44519f79ac777f81"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4853"
+    - unit_id: "normative_5758"
       family: "system_boundary"
       span:
         start:
-          offset: 4853
-          line: 57
+          offset: 5758
+          line: 59
           column: 1
         end:
-          offset: 7464
-          line: 76
+          offset: 8369
+          line: 78
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Verified equipment/infrastructure stock and supplier services used to deliver the declared endpoint service in the observation year |\n| starting_condition_role | Foreground activity collection boundary, with upstream manufacture and energy supply linked separately |\n| product_classification_scope | CPC 3.0 84120 |\n| recursive_input_rule | Purchased fixed telephony inputs enter once as supplier-specific service inputs with compatible duration/traffic and non-overlapping network segments; do not recursively recreate the same PCR or treat the input as burden-free |\n| upstream_dataset_requirement | Require geographically/technologically compatible electricity, equipment/cable manufacture, transport, carrier/local-loop services and actual waste treatment; record scope gaps |\n| disclosure | Report endpoint and far-end boundary, all owned/leased segments, CPE/terminal share, capital life, support activities, exclusions and overlap reconciliation |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_lifecycle` | all service components | Include attributable raw-material/production burdens of deployed ICT goods and outside plant, operation and support, installation/repair transport and end-of-life. Link upstream datasets instead of assuming existing capital has no burden. Civil works/buildings and cooling/power infrastructure require an explicit inclusion decision and sensitivity if omitted; no full-lifecycle claim where material stages remain missing. | `itu-l1410-2024` |\n| `boundary_network` | network and endpoints | Include fixed access standby and line powering, core transport/switching, call-control, voicemail and supplied SMS/MMS/video platforms, attributable sales/billing/support and CPE/end-user goods. Include destination/termination through supplier datasets or declare a bounded network segment; never silently omit interconnection. Separate standalone Internet/mobile products at allocation. | `itu-l1410-2024` |\n| `boundary_extend` | actual route extensions | Cards below are a minimum disaggregated structure, not an exhaustive bill of materials. Add one specific card for each actual omitted switch/OLT/cable/pole/duct/concrete item, support server, chemical, fuel, battery chemistry, cooling refrigerant, water, wastewater, waste and elementary emission. Use actual names and properties; conditional absence needs evidence, missing data is not zero. Supplier service and expanded exchanges must not overlap. | `itu-l1410-2024` |\n\n"
       headings:
@@ -860,12 +860,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4853
-              line: 57
+              offset: 5758
+              line: 59
               column: 1
             end:
-              offset: 4874
-              line: 57
+              offset: 5779
+              line: 59
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -880,16 +880,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29082"
+    - unit_id: "normative_30039"
       family: "allocation"
       span:
         start:
-          offset: 29082
-          line: 534
+          offset: 30039
+          line: 536
           column: 1
         end:
-          offset: 30659
-          line: 542
+          offset: 31616
+          line: 544
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_separate` | shared networks | First separate dedicated meters, assets and activities. Shared resources use documented physical usage relationships with all service shares summing to one. Circuit access uses attributable access/active time; packet transport uses measured data traffic; CPE uses active use time, traffic or allocated bandwidth as appropriate. Attribute the load-independent fixed access baseline rather than making zero-call active lines burden-free. | `itu-l1410-2024` |\n| `allocation_components` | service components and platforms | Use platform subscriptions/users or measured transactions for call-feature/data-centre support where causally appropriate. Isolate feature-only products and bundled voice/data/video/SMS/MMS shares without counting the full access network for each component. Disclose active-time definition, traffic overhead and excluded services; do not use a universal GB intensity or revenue split by default. Test alternative keys when material. | `itu-l1410-2024` |\n| `allocation_capital` | assets and retirement | Allocate production by documented physical lifetime and the service share over the observation period; report uncertainty and refurbishment. Allocate end-of-life on the same declared lifetime basis or an explicitly reconciled cohort basis. Do not count both annualized retirement and actual retirement for the same asset. No automatic avoided-production or recycling credit. | `itu-l1410-2024` |\n\n"
       headings:
@@ -908,12 +908,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29082
-              line: 534
+              offset: 30039
+              line: 536
               column: 1
             end:
-              offset: 29122
-              line: 534
+              offset: 30079
+              line: 536
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -928,16 +928,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37794"
+    - unit_id: "normative_38747"
       family: "validation"
       span:
         start:
-          offset: 37794
-          line: 573
+          offset: 38747
+          line: 575
           column: 1
         end:
-          offset: 39319
-          line: 581
+          offset: 40272
+          line: 583
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_function` | fixed_service | Require all reference qualifiers and one reference output. D and the actual days in the declared observation year must be finite and strictly positive. Reject scope mixing of fixed telephony, standalone Internet, mobile service or private lines; feature-only and payphone profiles must be separately declared. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `validate_accounts` | inventory and allocation | Require a consistent per-reference-flow denominator, finite nonnegative physical quantities, traced conversion units and finite shares in [0,1] summing to one for each shared resource. Every divisor, including D, physical lifetime, days in the observation year and each allocation-weight total, must be finite and strictly positive. A missing or nonfinite quantity, missing allocation evidence, or zero/nonpositive lifetime or divisor must fail validation or remain explicitly pending review; never substitute a default or report a pass. Reconcile network segments and capital/waste accounting; missing data must not be encoded as measured zero. | `itu-l1410-2024` |\n| `validate_completion` | data package | Require original activity evidence, supplier boundaries and disclosed lifecycle/identity gaps. A mechanical PCR check does not establish scientific approval, numerical plausibility, complete TIDAS schema validation or comparability of unlike service profiles. | `itu-l1410-2024` |\n\n"
       headings:
@@ -956,12 +956,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37794
-              line: 573
+              offset: 38747
+              line: 575
               column: 1
             end:
-              offset: 37816
-              line: 573
+              offset: 38769
+              line: 575
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -980,168 +980,168 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_lifecycle"
       identity_kind: "explicit"
-      unit_id: "normative_4853"
+      unit_id: "normative_5758"
       source_span:
         start:
-          offset: 5993
-          line: 72
+          offset: 6898
+          line: 74
           column: 1
         end:
-          offset: 6486
-          line: 72
+          offset: 7391
+          line: 74
           column: 494
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_network"
       identity_kind: "explicit"
-      unit_id: "normative_4853"
+      unit_id: "normative_5758"
       source_span:
         start:
-          offset: 6487
-          line: 73
+          offset: 7392
+          line: 75
           column: 1
         end:
-          offset: 6942
-          line: 73
+          offset: 7847
+          line: 75
           column: 456
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_extend"
       identity_kind: "explicit"
-      unit_id: "normative_4853"
+      unit_id: "normative_5758"
       source_span:
         start:
-          offset: 6943
-          line: 74
+          offset: 7848
+          line: 76
           column: 1
         end:
-          offset: 7462
-          line: 74
+          offset: 8367
+          line: 76
           column: 520
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_separate"
       identity_kind: "explicit"
-      unit_id: "normative_29082"
+      unit_id: "normative_30039"
       source_span:
         start:
-          offset: 29195
-          line: 538
+          offset: 30152
+          line: 540
           column: 1
         end:
-          offset: 29695
-          line: 538
+          offset: 30652
+          line: 540
           column: 501
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_components"
       identity_kind: "explicit"
-      unit_id: "normative_29082"
+      unit_id: "normative_30039"
       source_span:
         start:
-          offset: 29696
-          line: 539
+          offset: 30653
+          line: 541
           column: 1
         end:
-          offset: 30212
-          line: 539
+          offset: 31169
+          line: 541
           column: 517
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_capital"
       identity_kind: "explicit"
-      unit_id: "normative_29082"
+      unit_id: "normative_30039"
       source_span:
         start:
-          offset: 30213
-          line: 540
+          offset: 31170
+          line: 542
           column: 1
         end:
-          offset: 30657
-          line: 540
+          offset: 31614
+          line: 542
           column: 445
     - pointer: "/validation_rules/0"
       rule_id: "validate_function"
       identity_kind: "explicit"
-      unit_id: "normative_37794"
+      unit_id: "normative_38747"
       source_span:
         start:
-          offset: 37889
-          line: 577
+          offset: 38842
+          line: 579
           column: 1
         end:
-          offset: 38277
-          line: 577
+          offset: 39230
+          line: 579
           column: 389
     - pointer: "/validation_rules/1"
       rule_id: "validate_accounts"
       identity_kind: "explicit"
-      unit_id: "normative_37794"
+      unit_id: "normative_38747"
       source_span:
         start:
-          offset: 38278
-          line: 578
+          offset: 39231
+          line: 580
           column: 1
         end:
-          offset: 38995
-          line: 578
+          offset: 39948
+          line: 580
           column: 718
     - pointer: "/validation_rules/2"
       rule_id: "validate_completion"
       identity_kind: "explicit"
-      unit_id: "normative_37794"
+      unit_id: "normative_38747"
       source_span:
         start:
-          offset: 38996
-          line: 579
+          offset: 39949
+          line: 581
           column: 1
         end:
-          offset: 39317
-          line: 579
+          offset: 40270
+          line: 581
           column: 322
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4853"
+      unit_id: "normative_5758"
       source_span:
         start:
-          offset: 4853
-          line: 57
+          offset: 5758
+          line: 59
           column: 1
         end:
-          offset: 4874
-          line: 57
+          offset: 5779
+          line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4853"
+      unit_id: "normative_5758"
       source_span:
         start:
-          offset: 4902
-          line: 61
+          offset: 5807
+          line: 63
           column: 1
         end:
-          offset: 5920
-          line: 68
+          offset: 6825
+          line: 70
           column: 174
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29082"
+      unit_id: "normative_30039"
       source_span:
         start:
-          offset: 29082
-          line: 534
+          offset: 30039
+          line: 536
           column: 1
         end:
-          offset: 29122
-          line: 534
+          offset: 30079
+          line: 536
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37794"
+      unit_id: "normative_38747"
       source_span:
         start:
-          offset: 37794
-          line: 573
+          offset: 38747
+          line: 575
           column: 1
         end:
-          offset: 37816
-          line: 573
+          offset: 38769
+          line: 575
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1150,5 +1150,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f229a93509942040b5d7b3181962c01981317019bb545ba384d429da5698628a"
-  generated_content_sha256: "sha256:0ad888dcc837b9815a6e5a895a07a9c572222d4796907f3d0faa9a16eff71655"
+    sha256: "sha256:f484a3023c78a5654d2a9e84201ab09f1dad53996263c4bc44519f79ac777f81"
+  generated_content_sha256: "sha256:1f342ef788a67834574d119609f46e3db05248357456625dd0de373e598de7ac"

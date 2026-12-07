@@ -1,0 +1,66 @@
+--- before/pcr.en-US.md
++++ after/pcr.en-US.md
+@@ -30,7 +30,7 @@
+ | Field | Value |
+ | --- | --- |
+ | What | Declared fixed telephony access/use or individually sold fixed calling feature at one fixed endpoint |
+-| How much | One endpoint serviceyear; declare actual call minutes by direction/destination, SMS/MMS counts and data/video traffic where supplied |
++| How much | One endpoint serviceyear; declare actual call minutes by direction/destination, SMS/MMS counts and data/video traffic where supplied This complete defined annual SDU is counted as1 Item(s). |
+ | How well | Declare geographic coverage, concurrent channels, codec/quality, availability, emergency calling capability and supplied features; compare only functionally equivalent profiles |
+ | How long or cycle | One declared calendar year; partial-year connections converted by active provisioned days using the actual days in that year |
+ | reference_flow_link | `fixed_service` |
+@@ -39,18 +39,20 @@
+ | --- | --- |
+ | Reference amount | 1 |
+ | Reference product flow | Fixed telephony service |
+-| Reference flow property | Service duration |
+-| Reference unit group | Service-year |
+-| Reference unit | serviceyear |
++| Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
++| Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
++| Reference unit | Item(s) |
+ | Required qualifiers | observation year and geography; endpoint/customer type; sold component; access/core technology; connection days; channel count; actual traffic and destinations; quality/availability; device and infrastructure boundary; allocation keys; supplier boundary |
+ 
+ A serviceyear is the declared accounting unit for one endpoint annual service, including readiness and actual use. Do not replace the annual reference by a call minute without a separate usage conversion and disclosure of access standby. Annual service use follows `itu-l1410-2024` §7.2.2.4.
++
++The reference counts one complete already-defined annual service-delivery unit (SDU) as1 Item(s). serviceyear is only the shorthand for that same entity, functional profile, quality stratum and actual-calendar annual SDU; it is not a generic platform time unit and does not establish cross-profile equivalence. All existing D=eligible entity intervals/actual year duration formulas and temporal windows remain unchanged; fractional D is the equivalent count of that same annual SDU. Every1 serviceyear in calculation/validation means that same annual SDU, namely1 Item(s), with no365-day,8760-hour or other fixed-duration conversion. The official Count property/group verifies only counting scale, not the final product UUID or a serviceyear time identity.
+ 
+ ## 4. Measurement and Unit Rules
+ 
+ | rule_id | Applies to | Required property | Required unit | Rule |
+ | --- | --- | --- | --- | --- |
+-| `reference_duration` | `fixed_service` | Service duration | serviceyear | D = sum of valid endpoint connection-days / actual days in observation year; exclude cancelled/unprovisioned periods, retain zero-call active endpoints; collect cp_service. |
++| `reference_duration` | `fixed_service` | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | D = sum of valid endpoint connection-days / actual days in observation year; exclude cancelled/unprovisioned periods, retain zero-call active endpoints; collect cp_service. |
+ | `energy_conversion` | electricity rows | Energy | kWh | Use delivered-meter energy. The selected electricity flow is only for AC end-use supply below 1 kV and its native amount is in MJ: 1 kWh = 3.6 MJ. Replace with a separately verified flow for other supply voltages; convert the kWh inventory to native MJ exactly once on linking. Do not apply facility overhead twice or count line power again at the terminal. |
+ | `traffic_units` | traffic and supplier records | Duration; data quantity | min; GB | Keep billable and connected minutes distinct; declare byte versus bit and decimal versus binary units, measured transport segment and codec overhead. Do not convert traffic directly to energy with an unevidenced universal factor. |
+ 
+@@ -424,13 +426,13 @@
+ 1 serviceyear of the declared fixed endpoint and service component, with declared actual annual usage and quality.
+ 
+ - Selected flow: Fixed telephony service
+-- Flow property / unit: Service duration / serviceyear
+-- Amount rule: 1 serviceyear
+-- Value mode: Calculated value (`calculated_value`)
+-- Specificity: Site-specific (`site_specific`)
+-- Normalization basis: per reference flow
+-- Basis kind: Reference flow (`reference_flow`)
+-- Evidence kind: Calculated from collection (`calculated_from_collection`)
++- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
++- Amount rule: 1 Item(s)
++- Value mode: Calculated value (`fixed_value`)
++- Specificity: Site-specific (`site_specific`)
++- Normalization basis: per reference flow
++- Basis kind: Reference flow (`reference_flow`)
++- Evidence kind: Calculated from collection (`method_formula`)
+ - Collection protocol: `cp_service`
+ - Sources: `itu-l1410-2024`
+ 
+@@ -545,7 +547,7 @@
+ 
+ | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
+ | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+-| `cp_service` | service_delivery | reference service | provisioning and usage records | endpoint id; active dates; component; minutes; destinations; messages; bytes; quality; outages | Reconcile provisioning, billing and switching logs, anonymized at source | serviceyear; min; count; GB | daily records, monthly reconciliation | complete observation year and disclosed representative sampling | all owned/leased network sites and endpoints in the declared service population | per reference flow | raw logs, calibration, reconciliation, supplier scope and gap register |
++| `cp_service` | service_delivery | reference service | provisioning and usage records | endpoint id; active dates; component; minutes; destinations; messages; bytes; quality; outages | Reconcile provisioning, billing and switching logs, anonymized at source | Item(s); min; count; GB | daily records, monthly reconciliation | complete observation year and disclosed representative sampling | all owned/leased network sites and endpoints in the declared service population | per reference flow | raw logs, calibration, reconciliation, supplier scope and gap register |
+ | `cp_energy` | fixed_network; customer_equipment; service_delivery | electricity | meter and device measurement | meter id; kWh; interval; voltage; device modes; site overhead; service share | Read calibrated utility/submeters; representative endpoint power logging covers active and standby modes; reconcile meter hierarchy | kWh | interval readings, monthly totals | complete observation year and disclosed representative sampling | all owned/leased network sites and endpoints in the declared service population | per reference flow | raw logs, calibration, reconciliation, supplier scope and gap register |
+ | `cp_assets` | fixed_network; customer_equipment; service_delivery | equipment and outside plant | asset register and supplier records | asset id/model; installed count/length; supplier boundary; service life; use dates; refurbishment; service share | Reconcile engineering inventory and installed asset ledger; verify measured dimensions, specific configuration, actual retirement and manufacturer data | item; m; year | annual stock and event updates | complete observation year and disclosed representative sampling | all owned/leased network sites and endpoints in the declared service population | per reference flow | raw logs, calibration, reconciliation, supplier scope and gap register |
+ | `cp_supplier` | fixed_network; service_delivery | leased access and termination | supplier activity and boundary records | supplier; segment; circuit-days; minutes; destination; included life stages; service share | Reconcile contracts, traffic settlement and supplier primary inventory; map every network segment once | circuit-year; min | monthly | complete observation year and disclosed representative sampling | all owned/leased network sites and endpoints in the declared service population | per reference flow | raw logs, calibration, reconciliation, supplier scope and gap register |

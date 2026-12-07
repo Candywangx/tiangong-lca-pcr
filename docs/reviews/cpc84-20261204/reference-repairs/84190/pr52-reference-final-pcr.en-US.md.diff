@@ -1,0 +1,66 @@
+--- before/pcr.en-US.md
++++ after/pcr.en-US.md
+@@ -42,7 +42,7 @@
+ | Field | Value |
+ | --- | --- |
+ | What | Exactly one profile-specific service entity bound to its normative profile_capacity_resale, profile_tracking_telemetry, profile_radar_operations, profile_satellite_terminal or profile_notification_application rule, with profile_homogeneity enforced |
+-| How much | One profile-specific entity-year with actual service activity and available/reserved capacity disclosed separately |
++| How much | One profile-specific entity-year with actual service activity and available/reserved capacity disclosed separately; this complete defined annual SDU is counted as 1 Item(s). |
+ | How well | Profile-specific coverage, accuracy, detection/latency, throughput, delivery state and availability; only equivalent functional profiles may be compared |
+ | How long or cycle | One specified calendar year in the declared timezone; clipped per-entity same-quality interval unions retain actual hours/fractional days, including reserved idle and contract-valid outages |
+ | reference_flow_link | `other_telecom_service` |
+@@ -51,18 +51,20 @@
+ | --- | --- |
+ | Reference amount | 1 |
+ | Reference product flow | Other telecommunications service, specified functional profile |
+-| Reference flow property | Profile-specific service duration |
+-| Reference unit group | Profile-specific calendar entity-year |
+-| Reference unit | serviceyear |
++| Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
++| Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
++| Reference unit | Item(s) |
+ | Required qualifiers | one profile id and entity definition; year/geography/timezone and homogeneous quality stratum; contract/resale/agency role; function and quality; valid days; available/reserved and active hours; actual traffic/observations/notification state; carrier/asset boundaries; capital life; allocation; exclusions |
+ 
+ serviceyear is this PCR accounting unit for the selected entity; it is not a generic hour, card, message or fixed365-day unit. Annual ICT service use is the framework; actual quantities/quality are mandatory. Supplemental per-minute, per-GB, per-observation or per-notification averages must keep the same profile/population/year and a positive observed denominator; no universal conversion between those functions is allowed.
++
++The reference counts one complete already-defined annual service-delivery unit (SDU) as 1 Item(s). serviceyear is only the shorthand for that same entity, functional profile, quality stratum and actual-calendar annual SDU; it is not a generic platform time unit and does not establish cross-profile equivalence. All existing D=eligible entity intervals/actual year duration formulas and temporal windows remain unchanged; fractional D is the equivalent count of that same annual SDU. Every 1 serviceyear in calculation/validation means that same annual SDU, namely 1 Item(s), without a fixed-duration conversion. The official Count property/group verifies only counting scale, not the final product UUID or a serviceyear time identity.
+ 
+ ## 4. Measurement and Unit Rules
+ 
+ | rule_id | Applies to | Required property | Required unit | Rule |
+ | --- | --- | --- | --- | --- |
+-| `service_basis` | other_telecom_service | Profile-specific service duration | serviceyear | D is the sum, over distinct entities in one selected profile and homogeneous quality stratum, of the duration of the union of eligible contract/reservation timestamp intervals clipped to the declared calendar year, divided by that actual year duration. Use consistent hours or fractional days, an explicit reporting timezone and UTC endpoints. Include reserved idle and outages within contract validity; D is not achieved uptime. Parallel sessions or duplicate reservations never create additional entity-time. Keep actual activity separate; unredeemed prepaid credit is not a physical output and unused purchased capacity is not burden-free. |
++| `service_basis` | other_telecom_service | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | D is the sum, over distinct entities in one selected profile and homogeneous quality stratum, of the duration of the union of eligible contract/reservation timestamp intervals clipped to the declared calendar year, divided by that actual year duration. Use consistent hours or fractional days, an explicit reporting timezone and UTC endpoints. Include reserved idle and outages within contract validity; D is not achieved uptime. Parallel sessions or duplicate reservations never create additional entity-time. Keep actual activity separate; unredeemed prepaid credit is not a physical output and unused purchased capacity is not burden-free. |
+ | `traffic_state_units` | purchased bearers and activity records | Duration; data quantity; number | h; min; GB; count | Keep reserved h, active h, connected/billable min, unique logical notifications, actual SMS segments/attempts and validated observations distinct. 1 GB =10^9 bytes; 1 byte =8 bits, GiB =2^30 bytes. Declare interface/layer, uplink/downlink, headers/retries and duplicates; no billed allowance, peak RF power or card price is converted to delivered quantity or kWh by assumption. |
+ | `electricity_identity` | electricity cards | Net calorific value | kWh | Selected verified flow is AC supply below1 kV only; other supply levels need their own verified identity. Native reference is MJ; 1 kWh =3.6 MJ. Convert once on linking, and do not double-count meter hierarchy, standby, rectifier/charger or cooling losses. |
+ 
+@@ -185,13 +187,13 @@
+ One declared profile-specific service entity-year with the prescribed capacity, activity, availability and quality metadata; profiles are never mixed into a common comparable service.
+ 
+ - Selected flow: Other telecommunications service, specified functional profile
+-- Flow property / unit: Service duration / serviceyear
+-- Amount rule: 1 serviceyear
+-- Value mode: Calculated value (`calculated_value`)
+-- Specificity: Site-specific (`site_specific`)
+-- Normalization basis: per reference flow
+-- Basis kind: Reference flow (`reference_flow`)
+-- Evidence kind: Calculated from collection (`calculated_from_collection`)
++- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
++- Amount rule: 1 Item(s)
++- Value mode: Fixed value (`fixed_value`)
++- Specificity: Site-specific (`site_specific`)
++- Normalization basis: per reference flow
++- Basis kind: Reference flow (`reference_flow`)
++- Evidence kind: Method formula (`method_formula`)
+ - Collection protocol: `cp_service`
+ - Sources: `unsd-cpc3-2025`; `itu-l1410-2024`
+ 
+@@ -1371,7 +1373,7 @@
+ 
+ | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
+ | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+-| `cp_service` | service_management; tracking_telemetry; radar_operations; satellite_terminal; notification_platform | profile, valid time and service delivery | contracts and operational logs | profile/entity id; homogeneous quality stratum; resale/agency role; interval ids and actual start/end timestamps; reporting timezone and local-year/UTC boundaries; overlap/session deduplication; reservation/active/outage time; mission/pass/scan/coverage; telemetry/track outputs; notification id/trigger/channel/unique-recipient/state/attempt/segment/latency; quality | Reconcile contract responsibility, commissioning and actual station/application logs; construct per-entity same-quality eligible interval unions, clip to the declared timezone year and retain fractional durations, reserved idle and contract-valid outages; do not substitute uptime or count concurrent sessions twice; retain acknowledged versus unknown states and matched record population, with privacy-safe identifiers | serviceyear; h; min; GB; count | each operation/event, monthly reconciliation | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
++| `cp_service` | service_management; tracking_telemetry; radar_operations; satellite_terminal; notification_platform | profile, valid time and service delivery | contracts and operational logs | profile/entity id; homogeneous quality stratum; resale/agency role; interval ids and actual start/end timestamps; reporting timezone and local-year/UTC boundaries; overlap/session deduplication; reservation/active/outage time; mission/pass/scan/coverage; telemetry/track outputs; notification id/trigger/channel/unique-recipient/state/attempt/segment/latency; quality | Reconcile contract responsibility, commissioning and actual station/application logs; construct per-entity same-quality eligible interval unions, clip to the declared timezone year and retain fractional durations, reserved idle and contract-valid outages; do not substitute uptime or count concurrent sessions twice; retain acknowledged versus unknown states and matched record population, with privacy-safe identifiers | Item(s); h; min; GB; count | each operation/event, monthly reconciliation | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
+ | `cp_supplier` | network_procurement | reserved and variable upstream service | provider primary inventory and settlement | provider/segment/endpoints; capacity/bandwidth/class; reservation UTC dates/h; actual native min/GB/segments; layer/retries; included baseline/variable stages; manufacture/space launch/operation/retirement scope; share | Reconcile actual wholesale contracts/reservations and carrier records; identify whole versus disjoint component datasets and each physical segment once. Money and plan allowance do not establish physical input or full lifecycle | h; min; GB; segment | reservation/event records, monthly settlement | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
+ | `cp_energy` | service_management; tracking_telemetry; radar_operations; satellite_terminal; notification_platform | resource/mode electricity | calibrated meter and power logs | meter/site/device; kWh; operating mode; duty cycle; standby/idle; interval; cooling/rectifier boundary; share | Use non-overlapping interval meters and representative actual-mode power sampling; peak RF transmitter ratings alone cannot determine wall electricity | kWh; h | interval/season/mode measurements | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |
+ | `cp_assets` | service_management; tracking_telemetry; radar_operations; satellite_terminal; notification_platform; utilities_retirement | installed physical stock and calendar life | asset register and supplier lifecycle records | asset/model/configuration; physical count/net mass; installation/retirement dates; in-service calendar duration including off/idle; calendar useful life; assembly boundary; shared role; share | Reconcile engineering stock, measured dimensions/mass and manufacturer/provider scope; retain evidence for useful life, replacement/refurbishment and physically identical shared components | item; kg; year | annual inventory and each stock event | complete declared observation year and disclosed representative sampling | all selected-profile entities and actual owned/provider sites | per reference flow | original logs, calibration, contracts, supplier scope, stock reconciliation and gap records |

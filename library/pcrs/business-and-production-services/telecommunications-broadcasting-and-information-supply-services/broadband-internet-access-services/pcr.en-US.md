@@ -30,7 +30,7 @@ Include actual ISP-bundled email, customer webpage space, simple web-design tool
 | Field | Value |
 | --- | --- |
 | What | Direct fixed broadband Internet access for one defined connection and actual bundle, with route_dsl/route_coax/route_fibre/route_fixed_radio/route_satellite and bundle_scope rules |
-| How much | One connection-year; disclose reserved capacity and observed Internet up/down traffic or explicit unavailability; data allowance is not delivered traffic |
+| How much | One connection-year; disclose reserved capacity and observed Internet up/down traffic or explicit unavailability; data allowance is not delivered traffic; this complete defined annual SDU is counted as 1 Item(s). |
 | How well | Declare classification speed basis, actual down/up throughput, latency/loss, availability/coverage, contention, fixed endpoint, bundle/terminal boundary and route mix |
 | How long or cycle | Declared local calendar year with UTC endpoints and actual elapsed duration; partial-day contracts use clipped per-connection same-quality interval unions |
 | reference_flow_link | `broadband_service` |
@@ -39,18 +39,20 @@ Include actual ISP-bundled email, customer webpage space, simple web-design tool
 | --- | --- |
 | Reference amount | 1 |
 | Reference product flow | Fixed broadband Internet access service |
-| Reference flow property | Connection service duration |
-| Reference unit group | Actual-calendar connection-year |
-| Reference unit | serviceyear |
+| Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
+| Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
+| Reference unit | Item(s) |
 | Required qualifiers | year/timezone/geography; connection id and homogeneous quality stratum; fixed versus mobile service entitlement; classification speed basis; route/CPE/core/space/provider scope; bundle/upgrades; valid interval unions; reserved/idle/outage; observed traffic/layer or unavailable flag; quality; capital life/allocation/retirement |
 
 The annual service is primary. serviceyear is a declared actual-calendar connection accounting unit, not fixed365-day time. A supplementary per-GB average is permitted only for credible same-year/same-population/same-interface traffic, with a positive finite denominator and disclosed counting semantics. No universal or marginal kWh/GB factor, no average at zero traffic and no silent traffic imputation.
+
+The reference counts one complete already-defined annual service-delivery unit (SDU) as 1 Item(s). serviceyear is only the shorthand for that same entity, functional profile, quality stratum and actual-calendar annual SDU; it is not a generic platform time unit and does not establish cross-profile equivalence. All existing D=eligible entity intervals/actual year duration formulas and temporal windows remain unchanged; fractional D is the equivalent count of that same annual SDU. Every 1 serviceyear in calculation/validation means that same annual SDU, namely 1 Item(s), without a fixed-duration conversion. The official Count property/group verifies only counting scale, not the final product UUID or a serviceyear time identity.
 
 ## 4. Measurement and Unit Rules
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| `annual_basis` | broadband_service | Connection duration | serviceyear | For each distinct connection e in one quality stratum q, union eligible contract/reservation timestamp intervals and intersect with reporting year Y. D=sum_e duration(union(intervals[e,q]) intersectY)/duration(Y), using consistent actual hours/seconds after timezone-to-UTC conversion. Retain fractions, leap/calendar changes, idle/reserved and contract-valid outages; D is not achieved uptime. Concurrent sessions, home devices or duplicate account records do not add connection-years. |
+| `annual_basis` | broadband_service | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | For each distinct connection e in one quality stratum q, union eligible contract/reservation timestamp intervals and intersect with reporting year Y. D=sum_e duration(union(intervals[e,q]) intersectY)/duration(Y), using consistent actual hours/seconds after timezone-to-UTC conversion. Retain fractions, leap/calendar changes, idle/reserved and contract-valid outages; D is not achieved uptime. Concurrent sessions, home devices or duplicate account records do not add connection-years. |
 | `traffic_units` | optional traffic intensity | Data quantity | GB | 1 GB=10^9 bytes;1 byte=8 bits;GiB=2^30 bytes. Count up/down once at a named subscriber WAN/access interface and protocol layer, with original unit, headers/retries, resets, sampling and local-LAN/managed/bundle distinctions retained. Do not sum access/core/wholesale copies, use purchased allowance or claim unique application payload from IP counters alone. |
 | `electricity_units` | electricity cards | Net calorific value | kWh | Verified flow is actual AC end-use supply below1 kV only. Native unit MJ;1 kWh=3.6 MJ, converted once on linking. Other supply tiers need their own verified flow. Meter hierarchy and rectifier/charger/cooling losses must not be duplicated. |
 
@@ -142,13 +144,13 @@ Actual account, authentication and technical-support hardware, not one physical 
 One connection-year of the declared fixed Internet access, quality stratum, actual bundle and route or evidenced equivalent-quality route mix; not sold data allowance.
 
 - Selected flow: Fixed broadband Internet access service
-- Flow property / unit: Service duration / serviceyear
-- Amount rule: 1 serviceyear
-- Value mode: Calculated value (`calculated_value`)
+- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
+- Amount rule: 1 Item(s)
+- Value mode: Fixed value (`fixed_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_service`
 - Sources: `unsd-cpc3-2025`; `itu-l1410-2024`
 
@@ -1736,7 +1738,7 @@ Actual fossil generator CO2 measured or derived from evidenced carbon/oxidation;
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_service` | provisioning | connection time, quality, routes and bundle | contracts, provisioning and performance logs | connection/premise id; fixed-service entitlement; quality/bundle stratum; original downstream classification speed/unit/basis; interval start/end; reporting timezone/year UTC bounds; idle/outage; route/mix; actual throughput/latency/loss; bundle/upgrades; WAN traffic counter/layer/reset/retry/up/down bytes or unavailable | Union same-connection same-stratum valid contract/reservation intervals clipped to local year via UTC, retaining fractional time and outages. Reconcile actual subscriber WAN counters, not allowance, with calibrated quality sampling and bundle implementation | serviceyear; h; bit/s; byte; GB | interval/day/event, monthly reconciliation | complete declared observation year, disclosed representative sampling | all selected connections/routes and actual owned/provider resources | per reference flow | original logs, unit definitions, calibration, supplier scope, reconciliations and gap register |
+| `cp_service` | provisioning | connection time, quality, routes and bundle | contracts, provisioning and performance logs | connection/premise id; fixed-service entitlement; quality/bundle stratum; original downstream classification speed/unit/basis; interval start/end; reporting timezone/year UTC bounds; idle/outage; route/mix; actual throughput/latency/loss; bundle/upgrades; WAN traffic counter/layer/reset/retry/up/down bytes or unavailable | Union same-connection same-stratum valid contract/reservation intervals clipped to local year via UTC, retaining fractional time and outages. Reconcile actual subscriber WAN counters, not allowance, with calibrated quality sampling and bundle implementation | Item(s); h; bit/s; byte; GB | interval/day/event, monthly reconciliation | complete declared observation year, disclosed representative sampling | all selected connections/routes and actual owned/provider resources | per reference flow | original logs, unit definitions, calibration, supplier scope, reconciliations and gap register |
 | `cp_energy` | provisioning; access_network; customer_equipment; core_delivery; owned_space_link; bundled_services | actual mode/resource electricity | calibrated meter/device logs | site/device/meter; kWh; mode-hours; standby/idle; charger/rectifier/cooling boundaries; stock and share | Use non-overlapping interval meters and representative mode sampling; reconcile site/device hierarchy and grid versus generator supply; nameplate power is not measured annual consumption | kWh; h | interval/season/mode samples | complete declared observation year, disclosed representative sampling | all selected connections/routes and actual owned/provider resources | per reference flow | original logs, unit definitions, calibration, supplier scope, reconciliations and gap register |
 | `cp_assets` | access_network; customer_equipment; core_delivery; owned_space_link; bundled_services; provisioning; utilities_retirement | specific physical stock and calendar life | engineering/asset and supplier records | asset/model/configuration/id; net count/mass/length; installation/retirement dates; calendar life; observation-year in-service intersection; integrated constituent boundary; actual quality/route/share | Reconcile installed engineering inventory, actual configuration/physical measurement and manufacture life evidence; identify the same component once across shared kit, virtual functions and provider inventories | item; kg; m; calendar time | annual stocks and each change | complete declared observation year, disclosed representative sampling | all selected connections/routes and actual owned/provider resources | per reference flow | original logs, unit definitions, calibration, supplier scope, reconciliations and gap register |
 | `cp_suppliers` | supplier_network | access/transit/space reservation and traffic | contracts, primary provider inventory and settlement | provider/segment/endpoints; native h/GB and capacity class; actual reserved UTC intervals; traffic layer/up/down; whole/baseline/variable scope; hardware/energy/cooling/launch/retirement coverage; overlap/share | Reconcile actual contract units and reserved zero-use periods with primary provider lifecycle. A bill is not a lifecycle inventory; native bandwidth-time units need a separate atomic card and evidence, no arbitrary conversion | h; GB | reservation/traffic events, monthly | complete declared observation year, disclosed representative sampling | all selected connections/routes and actual owned/provider resources | per reference flow | original logs, unit definitions, calibration, supplier scope, reconciliations and gap register |

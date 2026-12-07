@@ -1,0 +1,581 @@
+--- before/structured.yaml
++++ after/structured.yaml
+@@ -11,7 +11,7 @@
+   market_state: "Access capacity/readiness and actual service use delivered during the declared observation year"
+ functional_unit:
+   what: "Direct fixed broadband Internet access for one defined connection and actual bundle, with route_dsl/route_coax/route_fibre/route_fixed_radio/route_satellite and bundle_scope rules"
+-  how_much: "One connection-year; disclose reserved capacity and observed Internet up/down traffic or explicit unavailability; data allowance is not delivered traffic"
++  how_much: "One connection-year; disclose reserved capacity and observed Internet up/down traffic or explicit unavailability; data allowance is not delivered traffic; this complete defined annual SDU is counted as 1 Item(s)."
+   how_well: "Declare classification speed basis, actual down/up throughput, latency/loss, availability/coverage, contention, fixed endpoint, bundle/terminal boundary and route mix"
+   how_long_or_cycle: "Declared local calendar year with UTC endpoints and actual elapsed duration; partial-day contracts use clipped per-connection same-quality interval unions"
+   reference_flow_link: "broadband_service"
+@@ -73,10 +73,10 @@
+     name: "Fixed broadband Internet access service"
+     uuid: ""
+   flow_property_ref:
+-    uuid: ""
++    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+   unit_group_ref:
+-    uuid: ""
+-  reference_unit: "serviceyear"
++    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
++  reference_unit: "Item(s)"
+   required_qualifiers:
+     - "year/timezone/geography"
+     - "connection id and homogeneous quality stratum"
+@@ -95,9 +95,9 @@
+   - id: annual_basis
+     applies_to: "broadband_service"
+     required_property_ref:
+-      name: "Connection duration"
+-      uuid: ""
+-    required_unit: "serviceyear"
++      name: "Number of items"
++      uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
++    required_unit: "Item(s)"
+     rule: "For each distinct connection e in one quality stratum q, union eligible contract/reservation timestamp intervals and intersect with reporting year Y. D=sum_e duration(union(intervals[e,q]) intersectY)/duration(Y), using consistent actual hours/seconds after timezone-to-UTC conversion. Retain fractions, leap/calendar changes, idle/reserved and contract-valid outages; D is not achieved uptime. Concurrent sessions, home devices or duplicate account records do not add connection-years."
+   - id: traffic_units
+     applies_to: "optional traffic intensity"
+@@ -217,17 +217,17 @@
+           role: "Fixed broadband Internet access service"
+           name: "Fixed broadband Internet access service"
+           flow_type: "product"
+-          property_unit: "Service duration / serviceyear"
++          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Units of items 5beb6eed-33a9-47b8-9ede-1dfe8f679159 / Item(s)"
+           description: "One connection-year of the declared fixed Internet access, quality stratum, actual bundle and route or evidenced equivalent-quality route mix; not sold data allowance."
+           amount:
+-            expression: "1 serviceyear"
+-            value_mode: "calculated_value"
+-            specificity: "site_specific"
+-            basis:
+-              text: "per reference flow"
+-              kind: "reference_flow"
+-            evidence:
+-              kind: "calculated_from_collection"
++            expression: "1 Item(s)"
++            value_mode: "fixed_value"
++            specificity: "site_specific"
++            basis:
++              text: "per reference flow"
++              kind: "reference_flow"
++            evidence:
++              kind: "method_formula"
+               collection_protocol_id: cp_service
+               source_ids:
+                 - unsd-cpc3-2025
+@@ -2201,7 +2201,7 @@
+       record_type: "contracts, provisioning and performance logs"
+       raw_fields: "connection/premise id; fixed-service entitlement; quality/bundle stratum; original downstream classification speed/unit/basis; interval start/end; reporting timezone/year UTC bounds; idle/outage; route/mix; actual throughput/latency/loss; bundle/upgrades; WAN traffic counter/layer/reset/retry/up/down bytes or unavailable"
+       collection_method: "Union same-connection same-stratum valid contract/reservation intervals clipped to local year via UTC, retaining fractional time and outages. Reconcile actual subscriber WAN counters, not allowance, with calibrated quality sampling and bundle implementation"
+-      unit: "serviceyear; h; bit/s; byte; GB"
++      unit: "Item(s); h; bit/s; byte; GB"
+       frequency: "interval/day/event, monthly reconciliation"
+       temporal_coverage: "complete declared observation year, disclosed representative sampling"
+       site_scope: "all selected connections/routes and actual owned/provider resources"
+@@ -2512,19 +2512,19 @@
+     used_for: "Chemical stock/transfer record principles; water-component conservation is authored, no default leak/GWP factors"
+ normative_context:
+   normalization: "utf8-lf-v1"
+-  source_sha256: "sha256:2dffaa50c91c5aae335f364da31c528ae05fb8da7d51b483752f962808c44abb"
++  source_sha256: "sha256:ebd7a4410ec8553bcacd159452a690d6aec06ec2c3ed24343c569692562c8efe"
+   identity_scope: "projection_snapshot"
+   units:
+-    - unit_id: "normative_5996"
++    - unit_id: "normative_6868"
+       family: "system_boundary"
+       span:
+         start:
+-          offset: 5996
+-          line: 57
++          offset: 6868
++          line: 59
+           column: 1
+         end:
+-          offset: 10597
+-          line: 81
++          offset: 11469
++          line: 83
+           column: 1
+       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Declared fixed access contract, installed/provider stock and actual bundle during the observation year |\n| starting_condition_role | Foreground activity boundary linked to actual upstream lifecycle datasets |\n| product_classification_scope | CPC 3.0 84222 |\n| recursive_input_rule | Purchased same-category access enters once with provider/native unit/segment/stage scope; do not recursively recreate this PCR or add its embedded owned assets again |\n| upstream_dataset_requirement | Compatible access/transit/satellite/bundle service, electricity, equipment/cable/civil manufacture, launch where owned, maintenance and actual retirement/treatment |\n| disclosure | Fixed premise/service entitlement, all access/core/space/CPE/user/bundle boundaries, ownership, native units, lifecycle stages, idle/allocation and gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_lifecycle` | all routes | Include attributable material/production, civil installation, equipment/network/CPE use, software/operator support, maintenance/transport and retirement. Purchased full services must cover or disclose their real capital/energy/treatment and satellite manufacture/launch/operation/retirement. Existing, rented and idle resources are not zero by assumption. Missing stages block a complete-lifecycle claim. | `itu-l1410-2024` |\n| `route_dsl` | DSL | DSL means the actual copper subscriber segment, customer DSL modem and network DSLAM/port configuration, plus real backhaul/core. Shared fixed telephony and civil infrastructure need evidenced allocation. Mixed fibre/copper routes preserve each actual segment; do not force all-FTTH modelling. | `itu-l1410-2024` |\n| `route_coax` | coax/HFC | Cable Internet includes the actual cable modem, coax/HFC nodes/amplifiers and CMTS or its actual distributed/virtual hardware. Fibre feeder is included when present. Separate TV/voice and fixed Internet shares; integrated CPE and complete CMTS/node packages are not double-counted. CableLabs supports roles, not a mandatory DOCSIS version or performance default. | `cablelabs-cm-ossi-2025` |\n| `route_fibre` | fibre/FTTx | Actual FTTx path includes optical distribution and ONU/ONT, network OLT or actual point-to-point termination, and passive splitter only where used. FTTB/FTTC final copper/Ethernet and powered nodes remain explicit. GPON is one technical topology example, not a requirement for every fibre service or a prescribed split ratio/rate. | `itu-g9841-2008`; `itu-l1410-2024` |\n| `route_fixed_radio` | fixed wireless | Actual fixed endpoint radio path includes base/sector, subscriber terminal, antenna/power and backhaul. Classify fixed-service entitlement and physical scope, not merely a cellular chipset or stationary use. Separately purchased mobile fallback retains its mobile identity and must not turn the fixed category into mobile84133 or erase its burden. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `route_satellite` | fixed satellite | Fixed satellite direct Internet access includes actual fixed CPE dish/modem/power, gateway and space link. Use a full purchased satellite lifecycle OR disjoint actual owned gateway/spacecraft/launch/retirement, never both whole inventories. Orbital energy is not fictitious grid kWh; orbital retirement is not assumed municipal e-waste. Distinguish direct Internet access from a different-purpose data link or mobile service. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| `bundle_scope` | all actual bundles/upgrades | Include actual email, webpage space, simple web-design tools, chat, virus/spyware/firewall software and technical support, free or paid, plus actual remote/other Internet access, international roaming and extra mailboxes. Record implementation, account/storage/compute and terminal work. Exclude duplicated standalone services or unrelated content/application production. Roaming labels do not waive mobile84133 exclusion. | `unsd-cpc3-2025` |\n| `route_completeness` | actual deployment and quality | Select actual route/CPE and a homogeneous quality/bundle stratum; a declared equivalent-function route mix needs complete physical weights and quality disclosure. Add one atomic card for every real omitted pole/duct/active Ethernet/remote node/terminal/chemical/fuel/waste/emission. Whole supplier packages replace embedded owned stock; missing data is not zero. Direct liquid discharge needs separate elementary water/pollutant cards and actual receiving compartment. | `itu-l1410-2024` |\n\n"
+       headings:
+@@ -2543,12 +2543,12 @@
+         - kind: "heading"
+           span:
+             start:
+-              offset: 5996
+-              line: 57
++              offset: 6868
++              line: 59
+               column: 1
+             end:
+-              offset: 6017
+-              line: 57
++              offset: 6889
++              line: 59
+               column: 22
+           text: "## 5. System Boundary"
+           depth: 2
+@@ -2563,16 +2563,16 @@
+               line: 2
+               column: 1
+           markdown: "---\n"
+-    - unit_id: "normative_113351"
++    - unit_id: "normative_114275"
+       family: "allocation"
+       span:
+         start:
+-          offset: 113351
+-          line: 1724
++          offset: 114275
++          line: 1726
+           column: 1
+         end:
+-          offset: 115366
+-          line: 1733
++          offset: 116290
++          line: 1735
+           column: 1
+       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | shared routes and resources | Use direct contracts/meters/assets first. Allocate access standby/coverage, port reservation and idle baseline using evidenced time/capacity, and variable/core traffic with a justified physical load key. Keep fixed telephony/TV/mobile and other services disjoint. Shares reconcile to one resource total; one service share then one division by D. No tariff/revenue or universal GB factor by default. | `itu-l1410-2024` |\n| allocation_supplier | owned versus supplied inventory | Choose whole supplied service OR documented disjoint duration baseline/traffic/asset components. Preserve zero-use reserved commitments, mailbox/storage/compute idle and actual space lifecycle. Do not add its embedded local server/equipment electricity/capital, CPE kit constituents or same network segment twice. | `itu-l1410-2024` |\n| allocation_calendar | capital and user devices | Annualize physical stock by observation-year in-service calendar intersection/life, including off/sleep/idle, not historical age or active hours. Device activity is a separate evidenced share. Declare the EOL temporal mode per asset/cohort: annual-equivalent lifecycle EOL uses the same stock/time/life basis as manufacture; the actual-year retirement ledger is separate dated evidence and enters lifecycle results only with an explicit coherent manufacturing/cohort temporal reconciliation. Never add the two modes or interpret zero events as zero lifecycle EOL. | `itu-l1410-2024` |\n| allocation_no_credit | recovery and environmental claims | Internal recovered refrigerant is not a second external output/input. Classify usable R134a product versus waste once per batch; no automatic avoided-production, recycling, avoided-travel or orbital-debris credit. Comparison requires matched function, quality, bundle, traffic basis and terminal/lifecycle boundaries. | `itu-l1410-2024` |\n\n"
+       headings:
+@@ -2591,12 +2591,12 @@
+         - kind: "heading"
+           span:
+             start:
+-              offset: 113351
+-              line: 1724
++              offset: 114275
++              line: 1726
+               column: 1
+             end:
+-              offset: 113391
+-              line: 1724
++              offset: 114315
++              line: 1726
+               column: 41
+           text: "## 7. Allocation and Co-product Handling"
+           depth: 2
+@@ -2611,16 +2611,16 @@
+               line: 2
+               column: 1
+           markdown: "---\n"
+-    - unit_id: "normative_138372"
++    - unit_id: "normative_139292"
+       family: "validation"
+       span:
+         start:
+-          offset: 138372
+-          line: 1777
++          offset: 139292
++          line: 1779
+           column: 1
+         end:
+-          offset: 141228
+-          line: 1787
++          offset: 142148
++          line: 1789
+           column: 1
+       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_function | broadband_service | Require one1 serviceyear output, all qualifiers, fixed service/CPC original>=256kbit/s classification evidence, actual route/bundle and homogeneous quality scope. D uses same-connection same-quality valid interval unions, includes reserved idle/outage and never sums sessions. Mobile84133 cannot be selected solely by a bundle roaming label. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| validate_finite | all physical calculations | Raw physical quantities are finite nonnegative; resource shares, water/carbon/oxidation fractions finite in[0,1], with each resource allocation summing to one. D, actual year duration, every calendar useful life, density, allocation total and every divisor must be finite strictly positive. Missing/nonfinite/zero-negative divisors or unsupported weight/unit conversion fail or remain explicit review, never default/pass. | `itu-l1410-2024` |\n| validate_accounts | supplier/assets/utility/EOL | Verify one service share/normalization, observation-year capital intersection, no complete/constituent/provider duplication, all actual CPE and access-node retirement with matched net mass, and traceable space retirement. Keep water component versus solution, drift versus vapour, direct discharge versus wastewater transfer, usable refrigerant versus waste and complete chemical balance distinct. Negative/unclosed balances do not pass. | `itu-l1410-2024`; `epa-refrigerant-2020` |\n| validate_intensity | annual versus per-GB claims | Annual service is primary. A per-GB result requires positive finite credible same-year traffic and identical population/interface/quality/bundle/lifecycle scope. No observed traffic means no per-GB claim, not invented zero energy. Report identity and material-stage gaps; a PCR check is not TIDAS validation, scientific approval or proof of unmatched study comparability. | `itu-l1410-2024`; `itu-admin-handbook-2020` |\n| validate_eol_transport | mass, time and transport stage checks | Reject cable-as-item conversion, default unit/linear weights, double net-weighing/proxy mass and duplicate supplier or assembly EOL. EOL fate fractions are finite in[0,1] with a reconciled sum including nonrecovered/in-situ outcomes; external waste is not all stock by assumption. Require one declared annual-equivalent or actual-event mode and coherent manufacture/cohort/time coverage; future scenarios cannot be labelled current events and a zero event ledger cannot delete lifecycle EOL. Require stage/date/project-linked transport, appropriate once-only T/L for initial/lifetime stages, no second amortization of genuine Y repair/event transport, and no duplicate recovery/return/mobilization. Missing evidence fails or remains explicit review. | `itu-l1410-2024` |\n\n"
+       headings:
+@@ -2639,12 +2639,12 @@
+         - kind: "heading"
+           span:
+             start:
+-              offset: 138372
+-              line: 1777
++              offset: 139292
++              line: 1779
+               column: 1
+             end:
+-              offset: 138394
+-              line: 1777
++              offset: 139314
++              line: 1779
+               column: 23
+           text: "## 9. Validation Rules"
+           depth: 2
+@@ -2663,272 +2663,272 @@
+     - pointer: "/system_boundary/rules/0"
+       rule_id: "boundary_lifecycle"
+       identity_kind: "explicit"
+-      unit_id: "normative_5996"
++      unit_id: "normative_6868"
+       source_span:
+         start:
+-          offset: 7001
+-          line: 72
++          offset: 7873
++          line: 74
+           column: 1
+         end:
+-          offset: 7464
+-          line: 72
++          offset: 8336
++          line: 74
+           column: 464
+     - pointer: "/system_boundary/rules/1"
+       rule_id: "route_dsl"
+       identity_kind: "explicit"
+-      unit_id: "normative_5996"
++      unit_id: "normative_6868"
+       source_span:
+         start:
+-          offset: 7465
+-          line: 73
++          offset: 8337
++          line: 75
+           column: 1
+         end:
+-          offset: 7801
+-          line: 73
++          offset: 8673
++          line: 75
+           column: 337
+     - pointer: "/system_boundary/rules/2"
+       rule_id: "route_coax"
+       identity_kind: "explicit"
+-      unit_id: "normative_5996"
++      unit_id: "normative_6868"
+       source_span:
+         start:
+-          offset: 7802
+-          line: 74
++          offset: 8674
++          line: 76
+           column: 1
+         end:
+-          offset: 8221
+-          line: 74
++          offset: 9093
++          line: 76
+           column: 420
+     - pointer: "/system_boundary/rules/3"
+       rule_id: "route_fibre"
+       identity_kind: "explicit"
+-      unit_id: "normative_5996"
++      unit_id: "normative_6868"
+       source_span:
+         start:
+-          offset: 8222
+-          line: 75
++          offset: 9094
++          line: 77
+           column: 1
+         end:
+-          offset: 8622
+-          line: 75
++          offset: 9494
++          line: 77
+           column: 401
+     - pointer: "/system_boundary/rules/4"
+       rule_id: "route_fixed_radio"
+       identity_kind: "explicit"
+-      unit_id: "normative_5996"
++      unit_id: "normative_6868"
+       source_span:
+         start:
+-          offset: 8623
+-          line: 76
++          offset: 9495
++          line: 78
+           column: 1
+         end:
+-          offset: 9050
+-          line: 76
++          offset: 9922
++          line: 78
+           column: 428
+     - pointer: "/system_boundary/rules/5"
+       rule_id: "route_satellite"
+       identity_kind: "explicit"
+-      unit_id: "normative_5996"
++      unit_id: "normative_6868"
+       source_span:
+         start:
+-          offset: 9051
+-          line: 77
++          offset: 9923
++          line: 79
+           column: 1
+         end:
+-          offset: 9555
+-          line: 77
++          offset: 10427
++          line: 79
+           column: 505
+     - pointer: "/system_boundary/rules/6"
+       rule_id: "bundle_scope"
+       identity_kind: "explicit"
+-      unit_id: "normative_5996"
++      unit_id: "normative_6868"
+       source_span:
+         start:
+-          offset: 9556
+-          line: 78
++          offset: 10428
++          line: 80
+           column: 1
+         end:
+-          offset: 10048
+-          line: 78
++          offset: 10920
++          line: 80
+           column: 493
+     - pointer: "/system_boundary/rules/7"
+       rule_id: "route_completeness"
+       identity_kind: "explicit"
+-      unit_id: "normative_5996"
++      unit_id: "normative_6868"
+       source_span:
+         start:
+-          offset: 10049
+-          line: 79
++          offset: 10921
++          line: 81
+           column: 1
+         end:
+-          offset: 10595
+-          line: 79
++          offset: 11467
++          line: 81
+           column: 547
+     - pointer: "/allocation_rules/0"
+       rule_id: "allocation_direct"
+       identity_kind: "explicit"
+-      unit_id: "normative_113351"
++      unit_id: "normative_114275"
+       source_span:
+         start:
+-          offset: 113464
+-          line: 1728
++          offset: 114388
++          line: 1730
+           column: 1
+         end:
+-          offset: 113935
+-          line: 1728
++          offset: 114859
++          line: 1730
+           column: 472
+     - pointer: "/allocation_rules/1"
+       rule_id: "allocation_supplier"
+       identity_kind: "explicit"
+-      unit_id: "normative_113351"
++      unit_id: "normative_114275"
+       source_span:
+         start:
+-          offset: 113936
+-          line: 1729
++          offset: 114860
++          line: 1731
+           column: 1
+         end:
+-          offset: 114328
+-          line: 1729
++          offset: 115252
++          line: 1731
+           column: 393
+     - pointer: "/allocation_rules/2"
+       rule_id: "allocation_calendar"
+       identity_kind: "explicit"
+-      unit_id: "normative_113351"
++      unit_id: "normative_114275"
+       source_span:
+         start:
+-          offset: 114329
+-          line: 1730
++          offset: 115253
++          line: 1732
+           column: 1
+         end:
+-          offset: 114964
+-          line: 1730
++          offset: 115888
++          line: 1732
+           column: 636
+     - pointer: "/allocation_rules/3"
+       rule_id: "allocation_no_credit"
+       identity_kind: "explicit"
+-      unit_id: "normative_113351"
++      unit_id: "normative_114275"
+       source_span:
+         start:
+-          offset: 114965
+-          line: 1731
++          offset: 115889
++          line: 1733
+           column: 1
+         end:
+-          offset: 115364
+-          line: 1731
++          offset: 116288
++          line: 1733
+           column: 400
+     - pointer: "/validation_rules/0"
+       rule_id: "validate_function"
+       identity_kind: "explicit"
+-      unit_id: "normative_138372"
++      unit_id: "normative_139292"
+       source_span:
+         start:
+-          offset: 138467
+-          line: 1781
++          offset: 139387
++          line: 1783
+           column: 1
+         end:
+-          offset: 138889
+-          line: 1781
++          offset: 139809
++          line: 1783
+           column: 423
+     - pointer: "/validation_rules/1"
+       rule_id: "validate_finite"
+       identity_kind: "explicit"
+-      unit_id: "normative_138372"
++      unit_id: "normative_139292"
+       source_span:
+         start:
+-          offset: 138890
+-          line: 1782
++          offset: 139810
++          line: 1784
+           column: 1
+         end:
+-          offset: 139380
+-          line: 1782
++          offset: 140300
++          line: 1784
+           column: 491
+     - pointer: "/validation_rules/2"
+       rule_id: "validate_accounts"
+       identity_kind: "explicit"
+-      unit_id: "normative_138372"
++      unit_id: "normative_139292"
+       source_span:
+         start:
+-          offset: 139381
+-          line: 1783
++          offset: 140301
++          line: 1785
+           column: 1
+         end:
+-          offset: 139915
+-          line: 1783
++          offset: 140835
++          line: 1785
+           column: 535
+     - pointer: "/validation_rules/3"
+       rule_id: "validate_intensity"
+       identity_kind: "explicit"
+-      unit_id: "normative_138372"
++      unit_id: "normative_139292"
+       source_span:
+         start:
+-          offset: 139916
+-          line: 1784
++          offset: 140836
++          line: 1786
+           column: 1
+         end:
+-          offset: 140388
+-          line: 1784
++          offset: 141308
++          line: 1786
+           column: 473
+     - pointer: "/validation_rules/4"
+       rule_id: "validate_eol_transport"
+       identity_kind: "explicit"
+-      unit_id: "normative_138372"
++      unit_id: "normative_139292"
+       source_span:
+         start:
+-          offset: 140389
+-          line: 1785
++          offset: 141309
++          line: 1787
+           column: 1
+         end:
+-          offset: 141226
+-          line: 1785
++          offset: 142146
++          line: 1787
+           column: 838
+   diagnostics:
+     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+-      unit_id: "normative_5996"
++      unit_id: "normative_6868"
+       source_span:
+         start:
+-          offset: 5996
+-          line: 57
++          offset: 6868
++          line: 59
+           column: 1
+         end:
+-          offset: 6017
+-          line: 57
++          offset: 6889
++          line: 59
+           column: 22
+     - code: "NON_RULE_TABLE"
+       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+-      unit_id: "normative_5996"
++      unit_id: "normative_6868"
+       source_span:
+         start:
+-          offset: 6045
+-          line: 61
++          offset: 6917
++          line: 63
+           column: 1
+         end:
+-          offset: 6928
+-          line: 68
++          offset: 7800
++          line: 70
+           column: 170
+     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+-      unit_id: "normative_113351"
++      unit_id: "normative_114275"
+       source_span:
+         start:
+-          offset: 113351
+-          line: 1724
++          offset: 114275
++          line: 1726
+           column: 1
+         end:
+-          offset: 113391
+-          line: 1724
++          offset: 114315
++          line: 1726
+           column: 41
+     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+-      unit_id: "normative_138372"
++      unit_id: "normative_139292"
+       source_span:
+         start:
+-          offset: 138372
+-          line: 1777
++          offset: 139292
++          line: 1779
+           column: 1
+         end:
+-          offset: 138394
+-          line: 1777
++          offset: 139314
++          line: 1779
+           column: 23
+ projection_metadata:
+   contract_version: "2"
+@@ -2937,5 +2937,5 @@
+     path: "pcr.en-US.md"
+     normalization: "utf8-lf-v1"
+     hash_algorithm: "sha256"
+-    sha256: "sha256:2dffaa50c91c5aae335f364da31c528ae05fb8da7d51b483752f962808c44abb"
+-  generated_content_sha256: "sha256:914d90f4684ed104e2f439f58c26178a932c3e4dca9b1531f398ce9bc23022dd"
++    sha256: "sha256:ebd7a4410ec8553bcacd159452a690d6aec06ec2c3ed24343c569692562c8efe"
++  generated_content_sha256: "sha256:22496a5eadddb458f61560d216656ba8ac21593be12b1d60a7b9a85b6c1f7ac4"

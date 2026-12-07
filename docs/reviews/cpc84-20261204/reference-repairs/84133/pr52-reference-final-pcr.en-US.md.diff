@@ -1,0 +1,66 @@
+--- before/pcr.en-US.md
++++ after/pcr.en-US.md
+@@ -30,7 +30,7 @@
+ | Field | Value |
+ | --- | --- |
+ | What | Access to a mobile network for the declared mobile-data service, excluding separate voice/text products |
+-| How much | One provisioned subscription availability-year and its actual delivered uplink/downlink payload in decimal GB; a shared/tethered SIM remains one subscription, distinct SIMs require disjoint device shares |
++| How much | One provisioned subscription availability-year and its actual delivered uplink/downlink payload in decimal GB; a shared/tethered SIM remains one subscription, distinct SIMs require disjoint device shares; this complete defined annual SDU is counted as 1 Item(s). |
+ | How well | Declare mobility/coverage, technology bands, throughput distribution, latency/loss, congestion, availability and service restrictions; offered peak rate is not measured throughput |
+ | How long or cycle | One specified calendar year; convert partial-year provisioning using actual valid days / actual days in that year |
+ | reference_flow_link | `mobile_data_service` |
+@@ -39,18 +39,20 @@
+ | --- | --- |
+ | Reference amount | 1 |
+ | Reference product flow | Mobile data network access service, except text services |
+-| Reference flow property | Subscription service duration |
+-| Reference unit group | Subscription availability-year |
+-| Reference unit | serviceyear |
++| Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
++| Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
++| Reference unit | Item(s) |
+ | Required qualifiers | year/geography; subscription and device type; terrestrial/satellite route; technology/roaming; valid subscription days; actual up/down payload GB; counter protocol layer and interface; headers/retransmission treatment; quality/availability; idle occupancy and allocation; owned/provider lifecycle and terminal boundaries |
+ 
+ serviceyear is this declared annual service accounting unit; do not substitute a fixed 365-day time unit for a calendar year. Annual service use with realistic traffic is the primary basis (`itu-l1410-2024` §7.2.2.4). Any per-GB result is a separately labelled average of this same service/period and measured traffic. It cannot describe marginal traffic, zero-traffic access or another load/coverage scenario.
++
++The reference counts one complete already-defined annual service-delivery unit (SDU) as 1 Item(s). serviceyear is only the shorthand for that same entity, functional profile, quality stratum and actual-calendar annual SDU; it is not a generic platform time unit and does not establish cross-profile equivalence. All existing D=eligible entity intervals/actual year duration formulas and temporal windows remain unchanged; fractional D is the equivalent count of that same annual SDU. Every 1 serviceyear in calculation/validation means that same annual SDU, namely 1 Item(s), without a fixed-duration conversion. The official Count property/group verifies only counting scale, not the final product UUID or a serviceyear time identity.
+ 
+ ## 4. Measurement and Unit Rules
+ 
+ | rule_id | Applies to | Required property | Required unit | Rule |
+ | --- | --- | --- | --- | --- |
+-| `service_duration` | mobile_data_service | Subscription duration | serviceyear | D = valid provisioned subscription-days / actual days in the declared calendar year. Include provisioned zero-traffic days and separately report outages, suspended service and idle reservation. Tariff validity or a purchased allowance alone does not prove service delivery. |
++| `service_duration` | mobile_data_service | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | D = valid provisioned subscription-days / actual days in the declared calendar year. Include provisioned zero-traffic days and separately report outages, suspended service and idle reservation. Tariff validity or a purchased allowance alone does not prove service delivery. |
+ | `traffic_accounting` | all data counters | Data quantity | GB | 1 GB = 10^9 bytes; 1 byte = 8 bits. Convert GiB using 2^30 bytes and label it explicitly. Record uplink and downlink separately and sum once at one declared end-user access interface/layer. Identify IP-payload versus application-payload counters, included headers and compression. Exclude failed delivery/duplicate lower-layer retransmissions from successful payload; retain those transmissions as network workload. Do not infer payload from billed GB, speed × year or sold allowance. Successful-payload de-duplication and retransmission treatment are this PCR foreground accounting convention, requiring validated counters under cp_service; they are not prescribed by the ITU administrative handbook. |
+ | `energy_units` | electricity rows | Net calorific value | kWh | The selected electricity identity is AC supply below 1 kV; replace it for other supply tiers. Its native reference unit is MJ; 1 kWh = 3.6 MJ. Convert exactly once when linking native-unit datasets and avoid duplicate grid losses, charger losses or facility overhead. |
+ 
+@@ -629,13 +631,13 @@
+ One subscription availability-year with the declared actual delivered bidirectional payload, technology/coverage and quality profile; not purchased GB allowance.
+ 
+ - Selected flow: Mobile data network access service, except text services
+-- Flow property / unit: Service duration / serviceyear
+-- Amount rule: 1 serviceyear
+-- Value mode: Calculated value (`calculated_value`)
+-- Specificity: Site-specific (`site_specific`)
+-- Normalization basis: per reference flow
+-- Basis kind: Reference flow (`reference_flow`)
+-- Evidence kind: Calculated from collection (`calculated_from_collection`)
++- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
++- Amount rule: 1 Item(s)
++- Value mode: Fixed value (`fixed_value`)
++- Specificity: Site-specific (`site_specific`)
++- Normalization basis: per reference flow
++- Basis kind: Reference flow (`reference_flow`)
++- Evidence kind: Method formula (`method_formula`)
+ - Collection protocol: `cp_service`
+ - Sources: `itu-l1410-2024`
+ 
+@@ -934,7 +936,7 @@
+ 
+ | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
+ | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+-| `cp_service` | provider_support | annual availability and payload | provisioning, traffic and quality counters | subscription id; validity days; outages; terrestrial/satellite/roaming; up/down bytes; interface/layer; headers; duplicate/retry/drop bytes; quality | Reconcile pseudonymized subscription/provisioning logs with validated network/end-user counters and sampled quality tests; distinguish delivered payload from billable volume and internal workload | serviceyear; byte; GB; ms | interval/day counters, monthly reconciliation | complete observation year; sample gaps and representative periods disclosed | all declared routes, owned/provider sites and matched subscriber/device population | per reference flow | original records, counter definitions, calibration, supplier boundaries and reconciliation/gap log |
++| `cp_service` | provider_support | annual availability and payload | provisioning, traffic and quality counters | subscription id; validity days; outages; terrestrial/satellite/roaming; up/down bytes; interface/layer; headers; duplicate/retry/drop bytes; quality | Reconcile pseudonymized subscription/provisioning logs with validated network/end-user counters and sampled quality tests; distinguish delivered payload from billable volume and internal workload | Item(s); byte; GB; ms | interval/day counters, monthly reconciliation | complete observation year; sample gaps and representative periods disclosed | all declared routes, owned/provider sites and matched subscriber/device population | per reference flow | original records, counter definitions, calibration, supplier boundaries and reconciliation/gap log |
+ | `cp_energy` | terrestrial_access; satellite_access; packet_core; user_terminal; provider_support | electricity by mode/resource | metering and device logging | meter id; site/device; kWh; mode-hours; load/traffic; sleep schedule; charger/overhead boundary; share | Use calibrated interval utility/submeters, non-overlapping meter hierarchy and representative device power logging; retain sample weighting and uncertainty | kWh; h | interval reads and seasonal/usage sampling | complete observation year; sample gaps and representative periods disclosed | all declared routes, owned/provider sites and matched subscriber/device population | per reference flow | original records, counter definitions, calibration, supplier boundaries and reconciliation/gap log |
+ | `cp_assets` | terrestrial_access; satellite_access; packet_core; user_terminal; provider_support | equipment and civil/material stock | asset ledger and supplier inventory | asset id/model; count/net mass/length; commissioning/retirement; useful life; configuration; manufacture scope; in-service calendar dates/duration including powered-off idle; share | Reconcile installed engineering stock, device-use studies and supplier-specific lifecycle data; verify physical quantity and life evidence, not cost-to-mass assumptions | item; kg; m; year | annual stocks plus installation/retirement events | complete observation year; sample gaps and representative periods disclosed | all declared routes, owned/provider sites and matched subscriber/device population | per reference flow | original records, counter definitions, calibration, supplier boundaries and reconciliation/gap log |
+ | `cp_suppliers` | terrestrial_access; satellite_access; packet_core | roaming/transit/satellite supply | settlement and provider activity records | provider; exact segment; byte layer/interface; traffic by direction; service share; lifecycle stages; included equipment/energy | Reconcile interconnect/roaming settlement with primary provider inventory; bridge different counter layers using evidenced overhead, preserve exclusions and map each segment once | byte; GB | monthly and annual settlement | complete observation year; sample gaps and representative periods disclosed | all declared routes, owned/provider sites and matched subscriber/device population | per reference flow | original records, counter definitions, calibration, supplier boundaries and reconciliation/gap log |
