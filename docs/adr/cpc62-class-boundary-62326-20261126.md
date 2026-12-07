@@ -59,13 +59,38 @@ Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptanc
 
 This PR retains the decision and methodological rationale above, including the historical decision-maker and decision time. Historical source archives, author/reviewer logs and test receipts are retained locally and are deliberately not bundled in this PR. References to those records above are provenance locators, not repository links or a claim that the evidence is delivered with this branch. Independent reconstruction of the historical review requires those separately retained records. The unmodified ADR was retained locally with SHA-256 `2ce796008283e645880a45fd9618692877549a1ac5834c4c0e99232815f6edd7`.
 
-The following hashes identify the current four canonical files, including subsequent repairs and Chinese translation edits; they do not retroactively change the historical approval or assert a new review.
+The following hashes identify the historical four-file handoff snapshot retained
+in commit [`4b4b65d82`](https://github.com/Candywangx/tiangong-lca-pcr/commit/4b4b65d8267a406a813c382a8ff21dcf140d66fb).
+Every file link is pinned to that commit and matches the recorded exact bytes.
+These are historical handoff hashes; they do not assert byte equality with later
+PR delivery files, retroactively change the historical approval or assert a new review.
 
-| Current file | SHA-256 |
+| Historical handoff file | SHA-256 |
 | --- | --- |
-| [manifest.yaml](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/manifest.yaml) | `c36c8b01008e9808bc974614fe36c0736c6dc773038c9ecc7f5f1a0ff78b16e0` |
-| [pcr.en-US.md](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/pcr.en-US.md) | `44525ec59d319c809226946209afff55c36213016c1abe43ee212321c68f125e` |
-| [pcr.zh-CN.md](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/pcr.zh-CN.md) | `8358361bcbeafe7c89ad36c8a7d78e13db7cf8953edd100aa516104cb10380c3` |
-| [structured.yaml](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/structured.yaml) | `89603346e10bcc6a7f436e8ff82369de24fd596cdeac236ad116fa164a7eacdb` |
+| [manifest.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/manifest.yaml) | `c36c8b01008e9808bc974614fe36c0736c6dc773038c9ecc7f5f1a0ff78b16e0` |
+| [pcr.en-US.md](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/pcr.en-US.md) | `44525ec59d319c809226946209afff55c36213016c1abe43ee212321c68f125e` |
+| [pcr.zh-CN.md](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/pcr.zh-CN.md) | `8358361bcbeafe7c89ad36c8a7d78e13db7cf8953edd100aa516104cb10380c3` |
+| [structured.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/structured.yaml) | `89603346e10bcc6a7f436e8ff82369de24fd596cdeac236ad116fa164a7eacdb` |
 
 Candidate/authored_methodology, Chinese aligned and existing row-specific unresolved identities are unchanged. No new scientific, external translation or publication approval is asserted. Tests, full validation and website search-capacity testing were not run for this branch preparation, at the user's request.
+
+## 2026-12-07 delivery snapshot after the historical handoff
+
+The files below differ from the historical handoff bytes. Their links and hashes
+identify the delivery baseline at commit
+[`161d506fe`](https://github.com/Candywangx/tiangong-lca-pcr/commit/161d506fe40fe879f06f866d9f56dfb1cbe5c850), before this documentation-only correction.
+Any file omitted from this table still matches its historical handoff hash at
+that delivery baseline. Subsequent edits need an explicitly identified version;
+these pinned snapshots do not claim to follow future branch changes.
+
+Manifest cleanup and later source-type or boundary-wording repairs are subsequent
+delivery changes. The original decision-maker, decision time and historical
+hashes above are preserved; this table does not backdate approval of later
+bytes or grant new scientific, external translation or publication approval.
+
+| Delivery baseline file | Exact-byte SHA-256 |
+| --- | --- |
+| [manifest.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/161d506fe40fe879f06f866d9f56dfb1cbe5c850/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/manifest.yaml) | `0cb42794a88b1be038a360a2c2028e960dc990a2e83934eb9792b2ba96050d15` |
+| [pcr.en-US.md](https://github.com/Candywangx/tiangong-lca-pcr/blob/161d506fe40fe879f06f866d9f56dfb1cbe5c850/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/pcr.en-US.md) | `1e3d17cf62659644feb0eacba18f3fa3beba1034f75a9f0558028398eefc3470` |
+| [pcr.zh-CN.md](https://github.com/Candywangx/tiangong-lca-pcr/blob/161d506fe40fe879f06f866d9f56dfb1cbe5c850/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/pcr.zh-CN.md) | `42424cefc0b3e28f1743fe91207ca2d52267508e5dda622d2830ade39e7fd75d` |
+| [structured.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/161d506fe40fe879f06f866d9f56dfb1cbe5c850/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-beverages/structured.yaml) | `2275eed8424f8b645d66e5af78aa209924be0a2513cde3522829829efcc218d1` |

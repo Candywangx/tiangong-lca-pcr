@@ -59,13 +59,35 @@ Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptanc
 
 This PR retains the decision and methodological rationale above, including the historical decision-maker and decision time. Historical source archives, author/reviewer logs and test receipts are retained locally and are deliberately not bundled in this PR. References to those records above are provenance locators, not repository links or a claim that the evidence is delivered with this branch. Independent reconstruction of the historical review requires those separately retained records. The unmodified ADR was retained locally with SHA-256 `8d9e9a2c23f9db00def51ff062a60b131dd10e2077ad4b59f4d285689673c1e6`.
 
-The following hashes identify the current four canonical files, including subsequent repairs and Chinese translation edits; they do not retroactively change the historical approval or assert a new review.
+The following hashes identify the historical four-file handoff snapshot retained
+in commit [`4b4b65d82`](https://github.com/Candywangx/tiangong-lca-pcr/commit/4b4b65d8267a406a813c382a8ff21dcf140d66fb).
+Every file link is pinned to that commit and matches the recorded exact bytes.
+These are historical handoff hashes; they do not assert byte equality with later
+PR delivery files, retroactively change the historical approval or assert a new review.
 
-| Current file | SHA-256 |
+| Historical handoff file | SHA-256 |
 | --- | --- |
-| [manifest.yaml](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-coffee-tea-and-spices/manifest.yaml) | `ef9f544af4c27145312fd11141d590898c099e794bff74d528d0ca4af9a0212f` |
-| [pcr.en-US.md](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-coffee-tea-and-spices/pcr.en-US.md) | `e119edd03e42e7ad0f7a1b7f7d458e1298b545acac93f6ce5eb37c8a1ac4ad72` |
-| [pcr.zh-CN.md](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-coffee-tea-and-spices/pcr.zh-CN.md) | `182b235e9ea7d3a3bcaa6098ee9680c7e5d9cbafaa63d3d94a051e864a0f75c6` |
-| [structured.yaml](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-coffee-tea-and-spices/structured.yaml) | `c799eddd24a77a086a3b8665ab4ba7d773de953610002de1014190feb16fe768` |
+| [manifest.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-coffee-tea-and-spices/manifest.yaml) | `ef9f544af4c27145312fd11141d590898c099e794bff74d528d0ca4af9a0212f` |
+| [pcr.en-US.md](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-coffee-tea-and-spices/pcr.en-US.md) | `e119edd03e42e7ad0f7a1b7f7d458e1298b545acac93f6ce5eb37c8a1ac4ad72` |
+| [pcr.zh-CN.md](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-coffee-tea-and-spices/pcr.zh-CN.md) | `182b235e9ea7d3a3bcaa6098ee9680c7e5d9cbafaa63d3d94a051e864a0f75c6` |
+| [structured.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-coffee-tea-and-spices/structured.yaml) | `c799eddd24a77a086a3b8665ab4ba7d773de953610002de1014190feb16fe768` |
 
 Candidate/authored_methodology, Chinese aligned and existing row-specific unresolved identities are unchanged. No new scientific, external translation or publication approval is asserted. Tests, full validation and website search-capacity testing were not run for this branch preparation, at the user's request.
+
+## 2026-12-07 delivery snapshot after the historical handoff
+
+The files below differ from the historical handoff bytes. Their links and hashes
+identify the delivery baseline at commit
+[`161d506fe`](https://github.com/Candywangx/tiangong-lca-pcr/commit/161d506fe40fe879f06f866d9f56dfb1cbe5c850), before this documentation-only correction.
+Any file omitted from this table still matches its historical handoff hash at
+that delivery baseline. Subsequent edits need an explicitly identified version;
+these pinned snapshots do not claim to follow future branch changes.
+
+Manifest cleanup and later source-type or boundary-wording repairs are subsequent
+delivery changes. The original decision-maker, decision time and historical
+hashes above are preserved; this table does not backdate approval of later
+bytes or grant new scientific, external translation or publication approval.
+
+| Delivery baseline file | Exact-byte SHA-256 |
+| --- | --- |
+| [manifest.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/161d506fe40fe879f06f866d9f56dfb1cbe5c850/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-coffee-tea-and-spices/manifest.yaml) | `e06b201b5bea0a7800c9cb93ffd087be0ad2f20c7ee1c99ba617667e938d6227` |

@@ -59,13 +59,38 @@ Candidate/authored_methodology and zh-CN aligned are retained. Mapping acceptanc
 
 This PR retains the decision and methodological rationale above, including the historical decision-maker and decision time. Historical source archives, author/reviewer logs and test receipts are retained locally and are deliberately not bundled in this PR. References to those records above are provenance locators, not repository links or a claim that the evidence is delivered with this branch. Independent reconstruction of the historical review requires those separately retained records. The unmodified ADR was retained locally with SHA-256 `d60cccb6f2a61b8542b56290d136d90566e9c9ea61a190ab992863eacaa5b7fa`.
 
-The following hashes identify the current four canonical files, including subsequent repairs and Chinese translation edits; they do not retroactively change the historical approval or assert a new review.
+The following hashes identify the historical four-file handoff snapshot retained
+in commit [`4b4b65d82`](https://github.com/Candywangx/tiangong-lca-pcr/commit/4b4b65d8267a406a813c382a8ff21dcf140d66fb).
+Every file link is pinned to that commit and matches the recorded exact bytes.
+These are historical handoff hashes; they do not assert byte equality with later
+PR delivery files, retroactively change the historical approval or assert a new review.
 
-| Current file | SHA-256 |
+| Historical handoff file | SHA-256 |
 | --- | --- |
-| [manifest.yaml](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/manifest.yaml) | `cf967eba40881caccb51e8948dd60f35797342c9e9ccea045785ece6941b92f2` |
-| [pcr.en-US.md](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/pcr.en-US.md) | `322a6b44ed80b9d26d5d3ca61cc6054d6b80fcc6ff481601c3b2b9174c3e01e4` |
-| [pcr.zh-CN.md](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/pcr.zh-CN.md) | `d367919edd7f74fa65a24e5cdc25a7dea83ff87513ec5ca735c08adad52a8be1` |
-| [structured.yaml](../../library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/structured.yaml) | `fa71087a8e3669bbdf5dc87d40bc0240c5a3b25beab932f39a9ec34cbad89a0e` |
+| [manifest.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/manifest.yaml) | `cf967eba40881caccb51e8948dd60f35797342c9e9ccea045785ece6941b92f2` |
+| [pcr.en-US.md](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/pcr.en-US.md) | `322a6b44ed80b9d26d5d3ca61cc6054d6b80fcc6ff481601c3b2b9174c3e01e4` |
+| [pcr.zh-CN.md](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/pcr.zh-CN.md) | `d367919edd7f74fa65a24e5cdc25a7dea83ff87513ec5ca735c08adad52a8be1` |
+| [structured.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/4b4b65d8267a406a813c382a8ff21dcf140d66fb/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/structured.yaml) | `fa71087a8e3669bbdf5dc87d40bc0240c5a3b25beab932f39a9ec34cbad89a0e` |
 
 Candidate/authored_methodology, Chinese aligned and existing row-specific unresolved identities are unchanged. No new scientific, external translation or publication approval is asserted. Tests, full validation and website search-capacity testing were not run for this branch preparation, at the user's request.
+
+## 2026-12-07 delivery snapshot after the historical handoff
+
+The files below differ from the historical handoff bytes. Their links and hashes
+identify the delivery baseline at commit
+[`161d506fe`](https://github.com/Candywangx/tiangong-lca-pcr/commit/161d506fe40fe879f06f866d9f56dfb1cbe5c850), before this documentation-only correction.
+Any file omitted from this table still matches its historical handoff hash at
+that delivery baseline. Subsequent edits need an explicitly identified version;
+these pinned snapshots do not claim to follow future branch changes.
+
+Manifest cleanup and later source-type or boundary-wording repairs are subsequent
+delivery changes. The original decision-maker, decision time and historical
+hashes above are preserved; this table does not backdate approval of later
+bytes or grant new scientific, external translation or publication approval.
+
+| Delivery baseline file | Exact-byte SHA-256 |
+| --- | --- |
+| [manifest.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/161d506fe40fe879f06f866d9f56dfb1cbe5c850/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/manifest.yaml) | `e3e0c8f3e21fcf0d5089c6fee3cfdd4993bb4b1b40d6141352808fe798d3cef8` |
+| [pcr.en-US.md](https://github.com/Candywangx/tiangong-lca-pcr/blob/161d506fe40fe879f06f866d9f56dfb1cbe5c850/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/pcr.en-US.md) | `690be7bf69dd5e668f9dca9891525d06bb5f95989e887d43a960831e984d63d5` |
+| [pcr.zh-CN.md](https://github.com/Candywangx/tiangong-lca-pcr/blob/161d506fe40fe879f06f866d9f56dfb1cbe5c850/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/pcr.zh-CN.md) | `946bdd079c9f53f5b03004baafb8d48fc95cc2505ed11c0045060274e4cfcc2a` |
+| [structured.yaml](https://github.com/Candywangx/tiangong-lca-pcr/blob/161d506fe40fe879f06f866d9f56dfb1cbe5c850/library/pcrs/distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a/retail-trade-services/mail-order-or-internet-retail-trade-services-of-sugar-confectionery-and-bakery-products/structured.yaml) | `0fc84827a4c0a9e696e213d0be7057b617dda5b29f40bfb899ef2edeaee76373` |
