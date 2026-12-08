@@ -125,9 +125,6 @@ jobs:
       - name: Verify changed canonical records
         if: needs.plan.outputs.mode != 'docs-only'
         run: node scripts/engineering/ci-content.ts "$RUNNER_TEMP/pcr-plan/ci.json" "$RUNNER_TEMP/pcr-content-contracts/selected-content.json"
-      - name: Incrementally generate and verify changed PCR web content
-        if: needs.plan.outputs.mode == 'pr-data'
-        run: node packages/pcr-docs/scripts/verify-changed-pcrs.ts "$RUNNER_TEMP/pcr-plan/ci.json" "$RUNNER_TEMP/pcr-content-contracts/incremental-web.json"
       - name: Verify emitted TypeScript engineering tests
         if: needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'pr-code'
         run: npm run test:engineering:compiled

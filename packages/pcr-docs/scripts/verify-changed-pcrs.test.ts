@@ -88,7 +88,7 @@ function buildRepoFixture(t: import("node:test").TestContext) {
 test("verifyChangedPcrs incrementally renders and verifies changed PCRs and rejects invalid inputs", async (t) => {
   const f = buildRepoFixture(t);
   const plan = createCiPlan(f.root, { event: "pull_request", reusable: false, base: f.base, head: f.head });
-  assert.equal(plan.mode, "pr-data");
+  assert.equal(plan.mode, "full");
 
   const result = await verifyChangedPcrs(f.root, plan);
   assert.equal(result.status, "passed");
@@ -141,21 +141,43 @@ test("verifyChangedPcrs fails closed on unresolved relative links and supports C
   const script = fileURLToPath(
     new URL(import.meta.url.endsWith(".js") ? "./verify-changed-pcrs.js" : "./verify-changed-pcrs.ts", import.meta.url),
   );
+  const env = {
+    ...process.env,
+    CI_EVENT_NAME: "pull_request",
+    CI_WORKFLOW_INPUTS: "{}",
+    CI_FORCE_FULL: "false",
+    CI_BASE_SHA: f.base,
+    CI_HEAD_SHA: f.head,
+  };
   const cli = spawnSync(process.execPath, [script, planPath, outPath], {
     cwd: f.root,
-    env: {
-      ...process.env,
-      CI_EVENT_NAME: "pull_request",
-      CI_WORKFLOW_INPUTS: "{}",
-      CI_BASE_SHA: f.base,
-      CI_HEAD_SHA: f.head,
-    },
+    env,
     encoding: "utf8",
   });
   assert.equal(cli.status, 0, cli.stderr);
   const parsed = JSON.parse(readFileSync(outPath, "utf8")) as { status: string; verifiedPcrs: string[] };
   assert.equal(parsed.status, "passed");
   assert.deepEqual(parsed.verifiedPcrs, [f.sampleDir]);
+
+  const fullEnv = { ...env, CI_FORCE_FULL: "true" };
+  const fullOutPath = path.join(f.root, "full-incremental-web.json");
+  const mismatch = spawnSync(process.execPath, [script, planPath, fullOutPath], {
+    cwd: f.root, env: fullEnv, encoding: "utf8",
+  });
+  assert.equal(mismatch.status, 1);
+  assert.match(mismatch.stderr, /CI plan changed/u);
+  const fullPlanPath = path.join(f.root, "full-ci.json");
+  const fullPlan = createCiPlan(f.root, {
+    event: "pull_request", reusable: false, base: f.base, head: f.head, forceFull: true,
+  });
+  writeFileSync(fullPlanPath, `${JSON.stringify(fullPlan)}\n`);
+  const fullCli = spawnSync(process.execPath, [script, fullPlanPath, fullOutPath], {
+    cwd: f.root, env: fullEnv, encoding: "utf8",
+  });
+  assert.equal(fullCli.status, 0, fullCli.stderr);
+  const fullParsed = JSON.parse(readFileSync(fullOutPath, "utf8")) as { status: string; mode: string };
+  assert.equal(fullParsed.status, "passed");
+  assert.equal(fullParsed.mode, "full");
 
   // Usage error returns non-zero
   const badCli = spawnSync(process.execPath, [script], { cwd: f.root, encoding: "utf8" });

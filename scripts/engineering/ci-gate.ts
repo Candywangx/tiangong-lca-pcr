@@ -6,14 +6,12 @@ export const CI_JOBS = ['plan','contracts','test-shards','web-build','documentat
 const laneJobs: Record<CiPlan['mode'], ReadonlySet<string>> = {
   full: new Set(CI_JOBS),
   data: new Set(['plan','contracts','web-build','documentation','sealed-distribution','sealed-web']),
-  'pr-data': new Set(['plan','contracts']),
   'pr-code': new Set(['plan','contracts','test-shards']),
   'docs-only': new Set(['plan','contracts']),
 };
 const laneCoverage: Record<CiPlan['mode'], string> = {
   full: 'fresh-source-bound-measurement-required-and-passed',
   data: 'not-measured-data-only-lane',
-  'pr-data': 'not-measured-pr-data-incremental-lane',
   'pr-code': 'not-measured-pr-code-lane',
   'docs-only': 'not-measured-docs-only-lane',
 };
