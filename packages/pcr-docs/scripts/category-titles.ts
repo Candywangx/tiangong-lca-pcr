@@ -26,6 +26,8 @@ const zh: Readonly<Record<string,string>> = {
   "broadcast-content-originals": "广播内容原作",
   "business-and-production-services": "商务和生产服务",
   "coal-and-peat": "煤和泥炭",
+  "education-services": "教育服务",
+  "public-administration-and-other-services-provided-to-the-community-as-a-01837dcb": "公共行政及向全社会提供的其他服务",
   "community-social-and-personal-services": "社区、社会和个人服务",
   constructions: "建筑物和工程结构",
   "constructions-and-construction-services": "建筑工程和施工服务",

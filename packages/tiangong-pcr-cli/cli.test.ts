@@ -44,7 +44,7 @@ const cpcCoverageIndex = json(
 const wheatSeedPcrId =
   "pcr.agriculture-forestry-and-fishery-products.products-of-agriculture-horticulture-and-market-gardening.wheat-seed";
 const scaffoldPcrId =
-  "pcr.community-social-and-personal-services.education-services.primary-education-services";
+  "pcr.community-social-and-personal-services.services-provided-by-extraterritorial-organizations-and-bodies.services-provided-by-extraterritorial-organizations-and-bodies";
 
 function runCli(args: readonly string[]): string {
   return execFileSync(process.execPath, [cliPath, "--root", repoRoot, ...args], {
@@ -372,7 +372,7 @@ test("resolve accepts exactly one selector and does not auto-follow retired PCR 
   assert.equal(redirected.pcr, null);
   assert.equal(record(redirected.redirect).source_pcr_id, scaffoldPcrId);
   assert.equal(record(record(redirected.redirect).target).kind, "classification_coverage");
-  match(redirected.next_command, /resolve --classification cpc:3\.0:92200/);
+  match(redirected.next_command, /resolve --classification cpc:3\.0:99000/);
   match(redirected.next_command, /--root /);
   assert.equal(record(redirected.redirect).next_command, redirected.next_command);
   assert.ok(array(redirected.next_steps).some((step) => string(step).includes("not automatically selected")));
@@ -486,7 +486,7 @@ test("show returns the stable retired-id redirect code before content lookup", (
     (error) => {
       assert.equal(String(childError(error).stdout), "");
       match(String(childError(error).stderr), /\[PCR_LEGACY_ID_REDIRECT\]/);
-      match(String(childError(error).stderr), /resolve --classification cpc:3\.0:92200/);
+      match(String(childError(error).stderr), /resolve --classification cpc:3\.0:99000/);
       match(String(childError(error).stderr), /--root /);
       return true;
     },

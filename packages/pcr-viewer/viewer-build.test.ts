@@ -2303,7 +2303,10 @@ function viewerCoverageSummary({ system = "cpc", version = "3.0" } = {}) {
 function copyFixturePcr({ root, relativePath }: {root:string;relativePath:string}) {
   const target = path.join(root, relativePath);
   mkdirSync(path.dirname(target), { recursive: true });
-  cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+  const source = relativePath === scaffoldPcrPath
+    ? path.join(repoRoot, "packages/pcr-core/fixtures/empty-primary-education")
+    : path.join(repoRoot, relativePath);
+  cpSync(source, target, { recursive: true });
 }
 
 function createViewerFixture({ includeScaffold = false, includeCoral = false } = {}) {

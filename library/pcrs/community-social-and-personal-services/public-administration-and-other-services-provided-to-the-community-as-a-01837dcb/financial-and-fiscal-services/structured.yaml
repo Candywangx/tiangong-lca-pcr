@@ -1,10 +1,1341 @@
-schema_version: 1
-status: scaffold
-classification_seed:
-  system: CPC
-  version: "3.0"
-  code: "91112"
-  title: "Financial and fiscal services"
-reference_flows: []
-inventory_patterns: []
-qa_rules: []
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.financial-and-fiscal-services"
+  classification_refs: "CPC 3.0 91112 Financial and fiscal services (narrower scope)"
+  covered_products: "Public acceptance of an original individual income tax return submitted electronically"
+  excluded_products: "Taxpayer or commercial preparation, private financial and payment services, legislative administration, planning or statistical services, and all other tax operations outside the declared route"
+  representative_product: "Original individual electronic return with its first standard acceptance acknowledgment"
+  production_route: "Authority endpoint receipt, submission and return validation, and issue of the return-level acknowledgment"
+  market_state: "Completed non-market statutory filing acceptance service"
+functional_unit:
+  what: "Public electronic acceptance for processing of one original individual income tax return"
+  how_much: "One unique return accepted on the standard route"
+  how_well: "Authority format and filing checks completed, with the first auditably available return-level acknowledgment carrying standard accepted status"
+  how_long_or_cycle: "From arrival at the authority's declared endpoint to first availability of the return-level acknowledgment. Declare the applicable service timing criteria and measured turnaround for the modeled route."
+  reference_flow_link: "accepted_return"
+system_boundary:
+  rules:
+    - rule_id: fiscal_boundary
+      applies_to: "service"
+      rule: "Trace authority-controlled endpoint reception, validation queues and execution, acknowledgment generation and publication, and their required signing, monitoring and security functions. Include participating contracted facilities and networks from the same handoff. Stop service operations at first acknowledgment availability. Account for shared infrastructure and managed use during that boundary."
+      source_ids:
+        - irs-mef-4164-2025
+        - itu-l1410-2024
+    - rule_id: infrastructure_boundary
+      applies_to: "hosted and operator infrastructure"
+      rule: "Include attributable data-centre IT electricity, cooling and power losses, backup power and testing, standby and failover capacity, storage and internal traffic, operator workstations and facilities, applicable consumables and releases, and the attributable manufacture, maintenance and end-of-life of equipment and facilities. Include required route development and maintenance, test environments and attributable logistics or duty travel. Track direct and supplier-managed resources using the same coverage map."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: separate_later_use
+      applies_to: "all stages"
+      rule: "Subdivide later posting, payment, assessment, refunds, enforcement and long-term retention if they share the application or assets. Receipt-level format and filing validation remains inside the boundary. Apply the declared first availability event consistently even if a submitter retrieves the acknowledgment later."
+      source_ids:
+        - irs-mef-4164-2025
+        - itu-l1410-2024
+boundary_abstraction:
+  declared_starting_condition: "Original individual income tax submissions arrive at the revenue authority or its designated contractor's declared electronic receipt endpoint. Document the earliest durable receipt or separately logged gateway event, including measurable unsuccessful arrivals."
+  starting_condition_role: "Authority-side starting event for the filing route and a separate workload record for inbound traffic and transmission-level failures"
+  product_classification_scope: "Operational public taxation service within CPC 3.0 subclass 91112. Executive and legislative administration and whole-of-government planning or statistical outputs are outside the declared service."
+  recursive_input_rule: "A purchased delegated intake or validation service for this route is an intermediate. Link one verified provider inventory at the handoff, or subdivide the provider process and collect its exchanges. Apply the completed return count once for the entire route."
+  upstream_dataset_requirement: "Link representative supply and treatment inventories for purchased energy, water, transport, consumables, deployed equipment and facility shares, wastes and contracted services. Preserve site, period, route, coverage and life-cycle stage metadata for each link."
+  disclosure: "Record the receipt and acknowledgment event definitions, route and reporting window, hosting and networks, in-scope human support, reserve sites, provider coverage, capital scope, and boundaries at excluded preparation and further tax processing."
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Public acceptance of an original individual income tax e-return"
+    uuid: ""
+  flow_property_ref:
+    uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
+  unit_group_ref:
+    uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
+  reference_unit: "item"
+  required_qualifiers:
+    - "authority and jurisdiction"
+    - "supported form family and tax period"
+    - "original individual electronic filing route and rule version"
+    - "receipt endpoint and first standard acknowledgment event"
+    - "completion window and time zone"
+    - "processing and hosting locations"
+    - "applicable timing criteria and observed turnaround"
+    - "route coverage and outcome mix including noncompleting workload"
+reference_flows:
+  []
+measurement_rules:
+  - id: accepted_count
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Number of accepted returns"
+      uuid: ""
+    required_unit: "item"
+    rule: "Count one uniquely matched original return at the first available standard accepted acknowledgment. A transmission or batch can carry multiple returns. Receipts, repeated downloads, duplicate submissions, rejected outcomes and exception outcomes contribute no additional units."
+  - id: aligned_measurement
+    applies_to: "all inventory rows"
+    required_property_ref:
+      name: "Exchange-specific physical quantity"
+      uuid: ""
+    required_unit: "row unit"
+    rule: "Retain native meter, equipment, supplier and waste units with any documented conversion. Normalize the included quantity per reference flow using the same population and reporting boundary for numerator and denominator."
+process_map:
+  - id: intake
+    name: "Authority gateway intake"
+    inclusion: "required"
+    inclusion_condition: "All covered electronic submissions"
+    role: "Receive, authenticate, log, unpack and route transmissions, and record gateway errors and return candidates"
+    quantitative_reference: "Transmission attempts, bytes and candidate returns by class and interval"
+  - id: validate
+    name: "Receipt-level return validation"
+    inclusion: "required"
+    inclusion_condition: "All return candidates in the covered route"
+    role: "Execute format and filing rules, queue and recover failures, and write outcome records"
+    quantitative_reference: "Attempt counts, compute time and transient storage occupancy by class and interval"
+  - id: acknowledge
+    name: "Return acknowledgment"
+    inclusion: "required"
+    inclusion_condition: "Each completed validation outcome"
+    role: "Publish acknowledgment or negative status at the authorized endpoint and record first availability"
+    quantitative_reference: "One accepted return per reference flow, with separate outcomes and retry counts for workload"
+  - id: hosting
+    name: "Hosting, storage and network operations"
+    inclusion: "required"
+    inclusion_condition: "All authority-controlled or contracted operations serving the route"
+    role: "Account for allocated physical host, network and standby operations for the three transaction stages, including pre-acknowledgment log and storage workloads"
+    quantitative_reference: "Host and network inventory per reference flow"
+  - id: support
+    name: "Route operations and development support"
+    inclusion: "required"
+    inclusion_condition: "Support required to deliver and maintain the route"
+    role: "Account for attributable staffed incident review, software development and maintenance, offices, operator equipment and consumables"
+    quantitative_reference: "Traceable staff work hours and support inventory per reference flow"
+  - id: capital
+    name: "Equipment and facility life cycle"
+    inclusion: "required"
+    inclusion_condition: "Assets support an in-scope process"
+    role: "Link lifetime manufacture or construction, installation, replacement, maintenance and retirement for each asset or supplier-covered asset pool"
+    quantitative_reference: "Assigned fraction of each service-bearing asset per reference flow"
+process_inventory:
+  - id: intake
+    label: "Authority gateway intake"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: validate
+    label: "Receipt-level return validation"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+  - id: acknowledge
+    label: "Return acknowledgment"
+    inputs:
+      product:
+        []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: accepted_return
+          role: "Public acceptance of an original individual income tax e-return"
+          name: "Public acceptance of an original individual income tax e-return"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "The authority has made the first standard acceptance acknowledgment available for one unique original return."
+          amount:
+            expression: "1 item"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_outcomes
+              source_ids:
+                - irs-mef-4164-2025
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+  - id: hosting
+    label: "Hosting, storage and network operations"
+    inputs:
+      product:
+        - row_id: host_grid_power
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Electricity supplied to the hosting meter boundary powers processing, storage, cooling and standby."
+          amount:
+            expression: "Allocated grid-meter consumption including attributable cooling and power-system losses. Subtract separate site generation and other metered pools from any overlapping total."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: host_diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Standby generator fuel enters the host's onsite power system."
+          amount:
+            expression: "If diesel backup supplies the site, use fuel burned during tests and duty as derived from delivery, stocks and run logs. Record generator output as internal electricity."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: host_cooling_water
+          role: "Potable mains water"
+          name: "Potable mains water"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Mains water enters cooling equipment as make-up water."
+          amount:
+            expression: "If used, allocate metered mains water entering the cooling make-up boundary. Reconcile consumption, blowdown and other measured losses."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: host_network
+          role: "Managed packet data transmission"
+          name: "Managed packet data transmission"
+          flow_type: "product"
+          property_unit: "Data quantity / GB"
+          description: "A supplier provides in-scope managed packet transmission, from the declared handoff onward."
+          amount:
+            expression: "For contracted packet links inside the handoff, use allocated traffic measured on the covered links. Link the provider profile for those segments and disclose reserved-capacity contributions and excluded overlaps."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_network
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: host_refrigerant_charge
+          role: "HFC-134a refrigerant"
+          name: "HFC-134a refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "This refrigerant enters the cooling equipment during attributable service events."
+          amount:
+            expression: "If installed, record purchased HFC-134a transferred into attributable cooling equipment. Distinguish initial charge already in capital inventory from maintenance charge and reconcile additions, recovery, retained mass and losses."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: host_blowdown
+          role: "Cooling tower blowdown to wastewater treatment"
+          name: "Cooling tower blowdown to wastewater treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m³"
+          description: "Cooling tower blowdown leaves the site for wastewater treatment."
+          amount:
+            expression: "If sent to treatment, allocate the measured blowdown volume crossing the site boundary and record its destination. Direct environmental discharge requires a separate inventory by released constituent and medium."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: host_refrigerant_recovery
+          role: "Recovered HFC-134a sent for treatment"
+          name: "Recovered HFC-134a sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Recovered HFC-134a leaves for contracted treatment."
+          amount:
+            expression: "If HFC-134a is recovered and handed to a waste operator, use weighed cylinder records and treatment manifests. Reused material kept on site stays in the charge balance."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        - row_id: host_diesel_co2
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Diesel combustion releases fossil carbon dioxide at the generator exhaust."
+          amount:
+            expression: "If diesel is burned onsite, use measured fossil carbon dioxide or estimate from allocated fuel burned and a documented fuel-specific factor."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: host_diesel_ch4
+          role: "Methane to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Diesel combustion can release methane from the generator exhaust."
+          amount:
+            expression: "If diesel is burned onsite, use measured methane or estimate from allocated fuel burned and a documented factor for that equipment."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: host_diesel_n2o
+          role: "Nitrous oxide to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Diesel combustion can release nitrous oxide from the generator exhaust."
+          amount:
+            expression: "If diesel is burned onsite, use measured nitrous oxide or estimate from allocated fuel burned and a documented factor for that equipment."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: host_hfc134a_air
+          role: "HFC-134a to air"
+          name: "HFC-134a to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Loss from the specified refrigerant circuit is a direct atmospheric release."
+          amount:
+            expression: "If this refrigerant is present, use documented losses during in-scope cooling operation and service. Reconcile original charge, additions, recovery and retained mass for the same equipment."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_site
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+  - id: support
+    label: "Route operations and development support"
+    inputs:
+      product:
+        - row_id: support_grid_power
+          role: "Grid electricity"
+          name: "Grid electricity"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Shared office and development electricity serves staffed operation of the fiscal route."
+          amount:
+            expression: "Use metered electricity assigned to operators' workplaces, development, testing and staffed handling. Remove any host or network loads already included elsewhere."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: support_district_heat
+          role: "District heat"
+          name: "District heat"
+          flow_type: "product"
+          property_unit: "Energy / kWh"
+          description: "Purchased district heat supplies occupied support workplaces."
+          amount:
+            expression: "If metered district heat supplies occupied support space, retain billed thermal energy and the allocation by relevant occupied area and time."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: support_potable_water
+          role: "Potable mains water"
+          name: "Potable mains water"
+          flow_type: "product"
+          property_unit: "Volume / m³"
+          description: "Mains water enters the support building for the relevant occupancy."
+          amount:
+            expression: "Allocate metered mains supply to the authority or contractor occupancy and activity serving the filing route."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: support_office_paper
+          role: "Uncoated office printing paper"
+          name: "Uncoated office printing paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Route operators may consume uncoated office paper before the modeled endpoint."
+          amount:
+            expression: "When used for the covered route, calculate mass consumed from store issue and stock records with a documented sheet mass if needed."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: support_passenger_rail
+          role: "Passenger transport by electric train"
+          name: "Passenger transport by electric train"
+          flow_type: "product"
+          property_unit: "Transport service / passenger-km"
+          description: "A rail operator supplies transport for attributable duty travel."
+          amount:
+            expression: "If needed for route duties, multiply documented electric train distance by the passengers in scope. Separate other modes and private travel."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: support_sanitary_wastewater
+          role: "Sanitary wastewater sent to municipal treatment"
+          name: "Sanitary wastewater sent to municipal treatment"
+          flow_type: "waste"
+          property_unit: "Volume / m³"
+          description: "Operations workplaces transfer attributable sanitary wastewater for municipal treatment."
+          amount:
+            expression: "Account for attributable sanitary wastewater to the treatment handoff from discharge metering or a documented water balance."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: support_waste_paper
+          role: "Discarded office printing paper"
+          name: "Discarded office printing paper"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Discarded office paper leaves for separately documented treatment."
+          amount:
+            expression: "If office paper is discarded, determine its attributable mass from sorted collection and handover records. Link actual treatment."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+  - id: capital
+    label: "Equipment and facility life cycle"
+    inputs:
+      product:
+        - row_id: capital_server
+          role: "Rack-mounted computing server"
+          name: "Rack-mounted computing server"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Server production and other nonoverlapping asset life-cycle stages support the authority workload."
+          amount:
+            expression: "Allocate installed servers by reconciled lifetime service share. Use a matching configuration and remove profile components accounted for in separate assets."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_drive
+          role: "Data centre hard disk drive"
+          name: "Data centre hard disk drive"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "A separately inventoried mechanical drive supports temporary data storage."
+          amount:
+            expression: "If inventoried separately, allocate individual hard disk drives using asset records and reconciled lifetime storage duty. Omit overlap with a complete server or storage appliance profile."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_switch
+          role: "Ethernet network switch"
+          name: "Ethernet network switch"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Authority-controlled Ethernet switching supports traffic within the service boundary."
+          amount:
+            expression: "Allocate authority-side switches using reconciled lifetime traffic or reserved capacity where representative. Exclude equipment already covered by the network profile."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_ups_battery
+          role: "Sealed lead-acid UPS battery"
+          name: "Sealed lead-acid UPS battery"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "A separately inventoried lead-acid battery supports continuity during power interruptions."
+          amount:
+            expression: "If installed, allocate sealed lead-acid UPS battery units including replacements over modeled service lives. Exclude units already covered in a complete UPS system profile."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_chiller
+          role: "Water-cooled electric chiller"
+          name: "Water-cooled electric chiller"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "A water-cooled electric chiller serves the installed host cooling system."
+          amount:
+            expression: "For this installed configuration, allocate the chiller using its reconciled lifetime duty or reserved cooling capacity. Exclude operating electricity and maintenance already separately modeled."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_generator
+          role: "Stationary diesel generator set"
+          name: "Stationary diesel generator set"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "The installed generator provides standby capacity to hosting equipment."
+          amount:
+            expression: "If used at a covered facility, allocate the installed generator's separately modeled manufacture, maintenance and retirement by reconciled lifetime service reservation. Account for operating fuel under hosting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_laptop
+          role: "Operator notebook computer"
+          name: "Operator notebook computer"
+          flow_type: "product"
+          property_unit: "Count / item"
+          description: "Operator and developer notebook computers support the filing application."
+          amount:
+            expression: "For operator or developer use, allocate matching notebook equipment phases using documented lifetime activity share. Count operating electricity under support."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_dc_floor
+          role: "Constructed data centre floor space"
+          name: "Constructed data centre floor space"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "Data centre floor space houses attributable servers, network and support systems."
+          amount:
+            expression: "Allocate relevant construction, maintenance and end-of-life of the identified floor area over the facility service life. Reconcile shared capacity and remove any bundled infrastructure already covered."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_office_floor
+          role: "Constructed office floor space"
+          name: "Constructed office floor space"
+          flow_type: "product"
+          property_unit: "Area / m²"
+          description: "Office floor space houses the relevant operations and software staff."
+          amount:
+            expression: "Use occupied area-hours over building life for representative support functions and exclude equipment, energy or other separately inventoried exchanges."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: capital_waste_server
+          role: "Discarded rack-mounted server"
+          name: "Discarded rack-mounted server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Retired server units leave for a separately modeled waste treatment route."
+          amount:
+            expression: "If retirement is separately inventoried, use verified masses and treat discarded servers according to actual consignment. Include the reconciled retirement share once and exclude intact reuse distinguished in the asset ledger."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_waste_battery
+          role: "Spent sealed lead-acid UPS battery"
+          name: "Spent sealed lead-acid UPS battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Spent lead-acid UPS batteries leave for independently documented waste treatment."
+          amount:
+            expression: "For separate waste accounting, use the actual mass and treatment consignment of installed lead-acid batteries after replacement. Remove treatment already included in a cradle-to-retirement profile."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+allocation_rules:
+  - rule_id: attempt_allocation
+    applies_to: "intake, validation and acknowledgment"
+    rule: "Assign directly tagged activity to its route whenever traceable. Include attributable in-route resubmissions, rejected attempts and duplicate traffic, including attempts that never yield an accepted return. For traffic with unknown route identity, retain an explicit unresolved pool. Allocate shared pre-routing traffic only with a documented causal activity split and uncertainty, and reject a material unresolvable share. Route specialized exception adjudication separately when it begins. A negative or exception result produces no reference output."
+    source_ids:
+      - irs-mef-4164-2025
+      - itu-l1410-2024
+  - rule_id: pool_allocation
+    applies_to: "shared operational resources"
+    rule: "Submeter or subdivide first. For each residual interval and meter boundary subtract directly assigned quantities before allocating. For variable loads prefer measured workload energy, metered compute or storage use, and measured packet traffic or verified access time for networks as applicable. Use committed capacity-time or identified reservation for baseline and standby loads, including idle intervals. Allocate cooling or UPS losses against synchronized IT load when the relationship is verified, with a separate baseline driver if needed. For shared offices use occupied area-hours or staff-hours tied to the relevant activity. Use transaction count for a shared workload pool only after showing comparable transactions and load relation."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: asset_allocation
+    applies_to: "facilities and equipment"
+    rule: "Allocate the physical life-cycle quantity of each asset or homogeneous asset cohort across all users and its entire service life. Use a demand-relevant lifetime driver such as reserved equipment-capacity-hours or occupied area-hours, with observed history and a documented estimate of future use. Include transferred second-life service if it is included in the asset lifetime model. Account for dedicated reserves and assign unreserved idle periods to their documented beneficiaries or expose a separate residual with a defensible disposition. Reconcile in-window, other-period and other-service shares to the lifetime total. Treat replacement assets and decommissioning once, and keep operating exchanges and separately modeled maintenance out of duplicated asset datasets."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: separate_products
+    applies_to: "filing route and shared pools"
+    rule: "The completed service is the single product. Receipts, acknowledgments already counted, rejected results, taxes owed or received, and refunds are not additional product outputs or allocation drivers. Treat distinct public services as other recipients of shared physical burdens. Route discarded assets and materials to actual treatment, and document any reuse accounting consistently with the linked inventory."
+    source_ids:
+      - irs-mef-4164-2025
+      - itu-l1410-2024
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_gateway
+      process_id: "intake"
+      flow_role: "Receipt and ingress workload"
+      record_type: "gateway event ledger"
+      raw_fields: "coded batch and attempt identifiers, route tag, timestamp and time zone, transfer bytes, transmission status, declared form mix"
+      collection_method: "Reconcile gateway and intake queue records, including failures before per-return logging. Keep identifier linkage inside the authority."
+      unit: "attempts and bytes"
+      frequency: "Each attempt"
+      temporal_coverage: "Study window and needed edge intervals"
+      site_scope: "All participating authority and delegated intake endpoints"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Route totals reconciled to ingress, with unknown batches separately identified"
+    - protocol_id: cp_validate
+      process_id: "validate"
+      flow_role: "Validation and transient storage workload"
+      record_type: "job and queue ledger"
+      raw_fields: "coded return and attempt identifiers, form and tax period, rule version, outcome, node, run or queue time, compute time, occupied byte-hours and failover tag"
+      collection_method: "Join gateway candidates to application jobs and terminal statuses. Retain rerun and recovery workloads separately for reconciliation."
+      unit: "attempts, compute-hours, byte-hours"
+      frequency: "Each event and metering interval"
+      temporal_coverage: "Same window and edge intervals as cp_gateway"
+      site_scope: "All primary and failover runtime sites"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Completed, rejected, exception, duplicate and pending records reconcile to inputs after job-level deduplication"
+    - protocol_id: cp_outcomes
+      process_id: "acknowledge"
+      flow_role: "Unique standard acceptances"
+      record_type: "authority acknowledgment ledger"
+      raw_fields: "pseudonymous return lineage, attempt and acknowledgment event identifiers, original flag, form family, status, timestamp and time zone, authority rule set and first-availability signal"
+      collection_method: "Reconcile application outcomes with authorized publication logs. Count the earliest available standard accepted acknowledgment per qualifying return across channels and retries. Export only aggregate counts and secured audit references."
+      unit: "item"
+      frequency: "Each acknowledgment event"
+      temporal_coverage: "Same window, with an edge ledger for prior acceptance and work that crosses the endpoint cut"
+      site_scope: "All participating publication endpoints under the same declared authority"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Outcome totals, deduplication checks, and first-availability and cross-window reconciliation"
+    - protocol_id: cp_site
+      process_id: "hosting"
+      flow_role: "Operational electricity, fuels, water and direct releases"
+      record_type: "interval meters, equipment, fuel and maintenance logs"
+      raw_fields: "site zone, equipment and dependency identifiers, meter hierarchy, energy and water units, fuel purchase and stocks, generator run and fuel records, refrigerant type and service balances, wastewater destination, driver values for all services"
+      collection_method: "Reconcile synchronized utility and equipment meters to bills; derive direct releases from measured records, mass balance or documented physical factors for actual fuel and equipment; account separately for standby, peak, normal and recovery loads."
+      unit: "kWh, kg, m³ and native units"
+      frequency: "Corresponding meter intervals and each service or fuel event"
+      temporal_coverage: "Same window as outcomes; account for boundary-crossing work and seasonal variation"
+      site_scope: "Primary, redundant and contracted hosts, associated cooling and electrical infrastructure"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter map and balances, regional energy origin, quantities by source pool, evidence for loss and release estimates"
+    - protocol_id: cp_network
+      process_id: "hosting"
+      flow_role: "Contracted authority-side managed network service"
+      record_type: "provider coverage and usage records"
+      raw_fields: "segment and handoff, in/out bytes and access time, location, timestamps, reserve share, upstream dataset boundary and unit"
+      collection_method: "Match network telemetry with provider records. Include only required links after the declared receipt handoff, including outbound delivery to the authority's publication endpoint. Remove overlaps with site equipment and electricity already counted."
+      unit: "GB, access hours and supplier unit"
+      frequency: "Periodic, with peak, ordinary and failover coverage"
+      temporal_coverage: "Same reported window, aligned to provider periods with an explained adjustment"
+      site_scope: "Authority or contractor-controlled network segments"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Segment reconciliation and provider-confirmed asset and energy scope"
+    - protocol_id: cp_support
+      process_id: "support"
+      flow_role: "Staffed service support and development"
+      record_type: "work tickets, space and energy meters, purchasing, travel and waste records"
+      raw_fields: "activity, staff-hours, occupied area-hours, site, electricity and heat, water, trip mode and distance, consumed material mass, waste stream and route"
+      collection_method: "Trace work tickets to the filing service and apportion office loads with synchronized activity and occupancy. Reconcile purchased materials to consumption and waste to handover. Keep development or maintenance allocations tied to supported release or service-period beneficiaries."
+      unit: "hours, m²-hours, kWh, kg, m³, passenger-km"
+      frequency: "Per event and utility interval"
+      temporal_coverage: "Observed window and documented service share for development outside it"
+      site_scope: "Authority and delegated operator workplaces and in-scope duty travel"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Timesheet and functional activity reconciliation, utility, travel and waste records"
+    - protocol_id: cp_assets
+      process_id: "capital"
+      flow_role: "Lifetime equipment and facilities"
+      record_type: "asset register, facility drawings and supplier life-cycle inventories"
+      raw_fields: "asset type, quantity and configuration, installed and retired dates, ownership and locations, replacements and repair events, lifetime and driver ledger covering every service and period, profile-stage coverage and retirement evidence"
+      collection_method: "Match inventory and service ownership by asset or homogeneous cohort. Estimate future service using documented lifetime and demand evidence, reconcile all shares and update on material changes. Link representative production, maintenance and retirement inventories without overlapping operational rows."
+      unit: "item or m² and asset-specific driver units"
+      frequency: "On acquisition, reallocation, repair, replacement and retirement, with interval usage review"
+      temporal_coverage: "Whole modeled lifetime and identified in-window service share"
+      site_scope: "All dedicated and shared supplier or authority sites and assets"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Asset balance, measured use versus forecast, stage coverage and evidence supporting any idle residual"
+  calculation_rules:
+    - id: count_completions
+      applies_to: "accepted_return"
+      rule: "N is the count of distinct qualifying original returns whose first standard accepted acknowledgment availability falls in the declared reporting window. Resolve prior completions, replays and pending outcomes in the edge ledger."
+      inputs:
+        - cp_gateway
+        - cp_validate
+        - cp_outcomes
+      output: "N in item"
+      source_ids:
+        - irs-mef-4164-2025
+    - id: distribute_pool
+      applies_to: "shared operating exchanges"
+      rule: "For each interval and atomic exchange, K is the metered pool, D the sum of measured directly assigned quantities, and d the causal driver. The amount assigned to service s is its direct amount plus (K − D) × d_s / sum(d_all). Include all users of the same residual meter scope. When no residual exists, use the direct amount. Attribute reserve and off-peak base loads with their own driver, and keep any named, explained residual visible in the reconciliation."
+      inputs:
+        - cp_site
+        - cp_network
+        - cp_support
+        - cp_gateway
+        - cp_validate
+      output: "In-scope quantity by exchange, pool and interval"
+      source_ids:
+        - itu-l1410-2024
+    - id: distribute_asset
+      applies_to: "lifetime exchanges"
+      rule: "For asset a with life-cycle inventory L_a for the modeled cohort, multiply by H_a,in / H_a,life using the same driver for both. H_a,in is the covered service's share in the measured period and H_a,life is the reconciled total across all services, all periods and explicitly accounted residuals. Document retirements, forecast assumptions and sensitivities. For an asset-count input, multiply the fraction by the physical asset count represented by the life-cycle inventory."
+      inputs:
+        - cp_assets
+        - cp_site
+        - cp_support
+      output: "Period-attributable physical asset or life-cycle exchange quantity"
+      source_ids:
+        - itu-l1410-2024
+    - id: normalize_service
+      applies_to: "all non-reference exchanges"
+      rule: "Sum the included allocated quantity for each exchange and divide by N. Carry directly traceable workload to the window when its outcome is issued, including closed unsuccessful attempts. Carry traceable work still pending at the cutoff as work in progress. Keep shared site operations and reserved capacity in the period in which they are measured. Keep confirmed in-route activity that cannot be linked to an outcome, such as some gateway rejections, in the window when it occurred. Reconcile by original meter interval, opening and closing in-progress work, and outcome period. Disclose material cross-period effects and sensitivities. Reject N ≤ 0 or a material unexplained imbalance. Preserve numerator units and use only documented dimensional conversions."
+      inputs:
+        - cp_outcomes
+        - cp_site
+        - cp_network
+        - cp_support
+        - cp_assets
+        - cp_gateway
+        - cp_validate
+      output: "Exchange quantity per reference flow"
+      source_ids:
+        - irs-mef-4164-2025
+        - itu-l1410-2024
+  data_quality_requirements:
+    - id: cohort_integrity
+      applies_to: "reference count and route workloads"
+      requirement: "Demonstrate reproducible junctions between gateway, job and acknowledgment logs, metric separation by form and authority, and closure of pending, exception, duplicate and final rejection totals. Disclose outcome mix and network or compute activity during peak filing, ordinary and standby intervals, including any unobserved period."
+      evidence: "Timestamp reconciliation and aggregated outcome tables with retained lineage evidence"
+    - id: inventory_coverage
+      applies_to: "sites and suppliers"
+      requirement: "Reconcile geography and ownership across inbound endpoint, hosting, support, backups, and outbound acknowledgment. Distinguish measured, allocated, estimated, verified absent and unresolved exchanges. Use aligned supplier coverage and meter boundaries to check completeness and avoid double counts."
+      evidence: "Supplier coverage statements, meter tree, equipment/asset register, absence evidence and uncertainty analysis"
+    - id: privacy_quality
+      applies_to: "foreground data"
+      requirement: "Keep tax return content and taxpayer identifiers in their authorized custody. Publish aggregated workload and outcomes, boundary definitions and auditable pseudonymous or aggregate verification evidence."
+      evidence: "Access-limited source audit and aggregate reconciliation"
+validation_rules:
+  - rule_id: reject_wrong_output
+    applies_to: "reference flow"
+    rule: "Reject when the service is not assigned to a public revenue authority or authorized operator, lacks proof of an equivalent original individual e-file route, or counts unvalidated transmissions, duplicate or later downloads, rejected or exception outcomes, or other forms as the reference output."
+    source_ids:
+      - irs-mef-4164-2025
+      - unsd-cpc3-2025
+  - rule_id: reject_inconsistent_window
+    applies_to: "service records"
+    rule: "Reject N ≤ 0, mixed or missing windows, unaligned stage records, unresolved material unknown-route workload, missing peak or standby coverage for the claimed period, and materially unreconciled boundary work. Check dates, status and returns against the authority's authoritative definitions."
+    source_ids:
+      - irs-mef-4164-2025
+      - itu-l1410-2024
+  - rule_id: reject_bad_inventory
+    applies_to: "physical exchanges"
+    rule: "Reject missing material direct or supplier exchanges, unspecified unit conversions, unverified absent flows, negative quantities without an explained balance or an explicitly documented treatment credit, or meter and service inventory overlap. Reject positive residual pools with no defensible driver and any asset ledger with nonpositive lifetime denominator or shares unmatched to the entire asset total."
+    source_ids:
+      - itu-l1410-2024
+  - rule_id: reject_false_comparison
+    applies_to: "downstream claims"
+    rule: "Compare datasets only with equivalent acceptance endpoint, rule and form scope, geography/time representation, and documented treatment of attempts, standby, providers and capital. Reject interpretation as whole return completion or avoided taxpayer activity."
+    source_ids:
+      - irs-mef-4164-2025
+      - itu-l1410-2024
+published_dataset_profile:
+  dataset_role: "secondary_dataset"
+  downstream_use: "Provider-side inventory for a public original individual electronic tax return intake and receipt-level acceptance activity"
+  allowed_use: "Join once to a larger tax-administration model at the declared authoritative start and end events, with comparable functional and coverage qualifiers"
+  excluded_use: "Taxpayer preparation, paper filing, full fiscal administration, tax posting or settlement, refund, exception adjudication, audit and government policy; individual return-level inference or claims of avoided burden"
+  required_metadata: "Authority and jurisdiction, tax period, form scope, endpoint, event and status definitions, timing coverage, hosting/service geography, N and outcome mix, reference unit and linked inventory stage boundaries"
+  required_quality_disclosure: "Peak and off-peak representation, exclusions and omissions, measurements versus estimates, outsourced coverage, resource units, allocation drivers, capital lifetimes, sensitivities and residuals"
+  update_trigger: "Changes to filing rules, eligible scope, acknowledgment semantics, authority or supplier boundary, platform/hosting, seasonal workload, physical allocation, or asset life assumptions"
+data_sources:
+  - id: "unsd-cpc3-2025"
+    type: "official_guidance"
+    reference: "UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, p. 489, subclasses 91111–91113. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Classification of operational taxation and separation of neighbouring administrative outputs"
+  - id: "irs-mef-4164-2025"
+    type: "official_guidance"
+    reference: "US Internal Revenue Service, Publication 4164, Rev. December 2025, §§5.5–5.6 and §6, pp. 168, 171–172. https://www.irs.gov/pub/irs-pdf/p4164.pdf"
+    used_for: "Observed filing route, standard acceptance, separate transmission and return acknowledgments, and cut before subsequent processing"
+  - id: "itu-l1410-2024"
+    type: "standard"
+    reference: "ITU-T Recommendation L.1410 (11/2024), §§7.2.3.3–7.2.3.5, 7.2.4 and 7.3.3.9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "ICT service, networks, data centre and operator scope, physical allocation and overlap controls. This PCR specifies its own fiscal stages, outcome rule and allocation drivers."
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:0074ed900f073bc72fbc0ee286e7cbfaf68aa3aa992d0f911b4b9709d4c368d7"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_4972"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 4972
+          line: 54
+          column: 1
+        end:
+          offset: 8124
+          line: 73
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original individual income tax submissions arrive at the revenue authority or its designated contractor's declared electronic receipt endpoint. Document the earliest durable receipt or separately logged gateway event, including measurable unsuccessful arrivals. |\n| starting_condition_role | Authority-side starting event for the filing route and a separate workload record for inbound traffic and transmission-level failures |\n| product_classification_scope | Operational public taxation service within CPC 3.0 subclass 91112. Executive and legislative administration and whole-of-government planning or statistical outputs are outside the declared service. |\n| recursive_input_rule | A purchased delegated intake or validation service for this route is an intermediate. Link one verified provider inventory at the handoff, or subdivide the provider process and collect its exchanges. Apply the completed return count once for the entire route. |\n| upstream_dataset_requirement | Link representative supply and treatment inventories for purchased energy, water, transport, consumables, deployed equipment and facility shares, wastes and contracted services. Preserve site, period, route, coverage and life-cycle stage metadata for each link. |\n| disclosure | Record the receipt and acknowledgment event definitions, route and reporting window, hosting and networks, in-scope human support, reserve sites, provider coverage, capital scope, and boundaries at excluded preparation and further tax processing. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| fiscal_boundary | service | Trace authority-controlled endpoint reception, validation queues and execution, acknowledgment generation and publication, and their required signing, monitoring and security functions. Include participating contracted facilities and networks from the same handoff. Stop service operations at first acknowledgment availability. Account for shared infrastructure and managed use during that boundary. | irs-mef-4164-2025, itu-l1410-2024 |\n| infrastructure_boundary | hosted and operator infrastructure | Include attributable data-centre IT electricity, cooling and power losses, backup power and testing, standby and failover capacity, storage and internal traffic, operator workstations and facilities, applicable consumables and releases, and the attributable manufacture, maintenance and end-of-life of equipment and facilities. Include required route development and maintenance, test environments and attributable logistics or duty travel. Track direct and supplier-managed resources using the same coverage map. | itu-l1410-2024 |\n| separate_later_use | all stages | Subdivide later posting, payment, assessment, refunds, enforcement and long-term retention if they share the application or assets. Receipt-level format and filing validation remains inside the boundary. Apply the declared first availability event consistently even if a submitter retrieves the acknowledgment later. | irs-mef-4164-2025, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 64
+          text: "# Public acceptance of original individual income tax e-returns"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 4972
+              line: 54
+              column: 1
+            end:
+              offset: 4993
+              line: 54
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_34390"
+      family: "allocation"
+      span:
+        start:
+          offset: 34390
+          line: 594
+          column: 1
+        end:
+          offset: 37320
+          line: 603
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| attempt_allocation | intake, validation and acknowledgment | Assign directly tagged activity to its route whenever traceable. Include attributable in-route resubmissions, rejected attempts and duplicate traffic, including attempts that never yield an accepted return. For traffic with unknown route identity, retain an explicit unresolved pool. Allocate shared pre-routing traffic only with a documented causal activity split and uncertainty, and reject a material unresolvable share. Route specialized exception adjudication separately when it begins. A negative or exception result produces no reference output. | irs-mef-4164-2025, itu-l1410-2024 |\n| pool_allocation | shared operational resources | Submeter or subdivide first. For each residual interval and meter boundary subtract directly assigned quantities before allocating. For variable loads prefer measured workload energy, metered compute or storage use, and measured packet traffic or verified access time for networks as applicable. Use committed capacity-time or identified reservation for baseline and standby loads, including idle intervals. Allocate cooling or UPS losses against synchronized IT load when the relationship is verified, with a separate baseline driver if needed. For shared offices use occupied area-hours or staff-hours tied to the relevant activity. Use transaction count for a shared workload pool only after showing comparable transactions and load relation. | itu-l1410-2024 |\n| asset_allocation | facilities and equipment | Allocate the physical life-cycle quantity of each asset or homogeneous asset cohort across all users and its entire service life. Use a demand-relevant lifetime driver such as reserved equipment-capacity-hours or occupied area-hours, with observed history and a documented estimate of future use. Include transferred second-life service if it is included in the asset lifetime model. Account for dedicated reserves and assign unreserved idle periods to their documented beneficiaries or expose a separate residual with a defensible disposition. Reconcile in-window, other-period and other-service shares to the lifetime total. Treat replacement assets and decommissioning once, and keep operating exchanges and separately modeled maintenance out of duplicated asset datasets. | itu-l1410-2024 |\n| separate_products | filing route and shared pools | The completed service is the single product. Receipts, acknowledgments already counted, rejected results, taxes owed or received, and refunds are not additional product outputs or allocation drivers. Treat distinct public services as other recipients of shared physical burdens. Route discarded assets and materials to actual treatment, and document any reuse accounting consistently with the linked inventory. | irs-mef-4164-2025, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 64
+          text: "# Public acceptance of original individual income tax e-returns"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 34390
+              line: 594
+              column: 1
+            end:
+              offset: 34430
+              line: 594
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_47699"
+      family: "validation"
+      span:
+        start:
+          offset: 47699
+          line: 634
+          column: 1
+        end:
+          offset: 49367
+          line: 643
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| reject_wrong_output | reference flow | Reject when the service is not assigned to a public revenue authority or authorized operator, lacks proof of an equivalent original individual e-file route, or counts unvalidated transmissions, duplicate or later downloads, rejected or exception outcomes, or other forms as the reference output. | irs-mef-4164-2025, unsd-cpc3-2025 |\n| reject_inconsistent_window | service records | Reject N ≤ 0, mixed or missing windows, unaligned stage records, unresolved material unknown-route workload, missing peak or standby coverage for the claimed period, and materially unreconciled boundary work. Check dates, status and returns against the authority's authoritative definitions. | irs-mef-4164-2025, itu-l1410-2024 |\n| reject_bad_inventory | physical exchanges | Reject missing material direct or supplier exchanges, unspecified unit conversions, unverified absent flows, negative quantities without an explained balance or an explicitly documented treatment credit, or meter and service inventory overlap. Reject positive residual pools with no defensible driver and any asset ledger with nonpositive lifetime denominator or shares unmatched to the entire asset total. | itu-l1410-2024 |\n| reject_false_comparison | downstream claims | Compare datasets only with equivalent acceptance endpoint, rule and form scope, geography/time representation, and documented treatment of attempts, standby, providers and capital. Reject interpretation as whole return completion or avoided taxpayer activity. | irs-mef-4164-2025, itu-l1410-2024 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 229
+              line: 8
+              column: 1
+            end:
+              offset: 292
+              line: 8
+              column: 64
+          text: "# Public acceptance of original individual income tax e-returns"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 47699
+              line: 634
+              column: 1
+            end:
+              offset: 47721
+              line: 634
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "fiscal_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_4972"
+      source_span:
+        start:
+          offset: 6666
+          line: 69
+          column: 1
+        end:
+          offset: 7133
+          line: 69
+          column: 468
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "infrastructure_boundary"
+      identity_kind: "explicit"
+      unit_id: "normative_4972"
+      source_span:
+        start:
+          offset: 7134
+          line: 70
+          column: 1
+        end:
+          offset: 7731
+          line: 70
+          column: 598
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "separate_later_use"
+      identity_kind: "explicit"
+      unit_id: "normative_4972"
+      source_span:
+        start:
+          offset: 7732
+          line: 71
+          column: 1
+        end:
+          offset: 8122
+          line: 71
+          column: 391
+    - pointer: "/allocation_rules/0"
+      rule_id: "attempt_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_34390"
+      source_span:
+        start:
+          offset: 34503
+          line: 598
+          column: 1
+        end:
+          offset: 35156
+          line: 598
+          column: 654
+    - pointer: "/allocation_rules/1"
+      rule_id: "pool_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_34390"
+      source_span:
+        start:
+          offset: 35157
+          line: 599
+          column: 1
+        end:
+          offset: 35972
+          line: 599
+          column: 816
+    - pointer: "/allocation_rules/2"
+      rule_id: "asset_allocation"
+      identity_kind: "explicit"
+      unit_id: "normative_34390"
+      source_span:
+        start:
+          offset: 35973
+          line: 600
+          column: 1
+        end:
+          offset: 36815
+          line: 600
+          column: 843
+    - pointer: "/allocation_rules/3"
+      rule_id: "separate_products"
+      identity_kind: "explicit"
+      unit_id: "normative_34390"
+      source_span:
+        start:
+          offset: 36816
+          line: 601
+          column: 1
+        end:
+          offset: 37318
+          line: 601
+          column: 503
+    - pointer: "/validation_rules/0"
+      rule_id: "reject_wrong_output"
+      identity_kind: "explicit"
+      unit_id: "normative_47699"
+      source_span:
+        start:
+          offset: 47794
+          line: 638
+          column: 1
+        end:
+          offset: 48168
+          line: 638
+          column: 375
+    - pointer: "/validation_rules/1"
+      rule_id: "reject_inconsistent_window"
+      identity_kind: "explicit"
+      unit_id: "normative_47699"
+      source_span:
+        start:
+          offset: 48169
+          line: 639
+          column: 1
+        end:
+          offset: 48547
+          line: 639
+          column: 379
+    - pointer: "/validation_rules/2"
+      rule_id: "reject_bad_inventory"
+      identity_kind: "explicit"
+      unit_id: "normative_47699"
+      source_span:
+        start:
+          offset: 48548
+          line: 640
+          column: 1
+        end:
+          offset: 49019
+          line: 640
+          column: 472
+    - pointer: "/validation_rules/3"
+      rule_id: "reject_false_comparison"
+      identity_kind: "explicit"
+      unit_id: "normative_47699"
+      source_span:
+        start:
+          offset: 49020
+          line: 641
+          column: 1
+        end:
+          offset: 49365
+          line: 641
+          column: 346
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_4972"
+      source_span:
+        start:
+          offset: 4972
+          line: 54
+          column: 1
+        end:
+          offset: 4993
+          line: 54
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_4972"
+      source_span:
+        start:
+          offset: 5021
+          line: 58
+          column: 1
+        end:
+          offset: 6593
+          line: 65
+          column: 264
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_34390"
+      source_span:
+        start:
+          offset: 34390
+          line: 594
+          column: 1
+        end:
+          offset: 34430
+          line: 594
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_47699"
+      source_span:
+        start:
+          offset: 47699
+          line: 634
+          column: 1
+        end:
+          offset: 47721
+          line: 634
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:0074ed900f073bc72fbc0ee286e7cbfaf68aa3aa992d0f911b4b9709d4c368d7"
+  generated_content_sha256: "sha256:624e1277639ab8eb1a48174754d162ef6a7ec09b851eb169cb223e65324eb5a4"

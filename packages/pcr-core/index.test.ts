@@ -55,6 +55,8 @@ const abaloneRelativePcrPath =
   "library/pcrs/agriculture-forestry-and-fishery-products/fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products/farmed-abalone-live-fresh-or-chilled";
 const scaffoldRelativePcrPath =
   "library/pcrs/community-social-and-personal-services/education-services/primary-education-services";
+// Frozen test data: the canonical primary-education record can gain methodology.
+const scaffoldSourcePath = path.join(repoRoot, "packages/pcr-core/fixtures/empty-primary-education");
 const pilot99000PcrId =
   "pcr.community-social-and-personal-services.services-provided-by-extraterritorial-organizations-and-bodies.services-provided-by-extraterritorial-organizations-and-bodies";
 const pilot99000RelativePcrPath =
@@ -91,7 +93,7 @@ test("catalog scopes separate material methodology from legacy scaffold referenc
     for (const relativePath of [wheatRelativePcrPath, scaffoldRelativePcrPath]) {
       const target = path.join(root, relativePath);
       mkdirSync(path.dirname(target), { recursive: true });
-      cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+      cpSync(relativePath === scaffoldRelativePcrPath ? scaffoldSourcePath : path.join(repoRoot, relativePath), target, { recursive: true });
     }
 
     const all = listPcrs({ root, refresh: true });
@@ -168,7 +170,7 @@ test("material scope does not read excluded legacy artifacts before manifest-onl
     for (const relativePath of [wheatRelativePcrPath, scaffoldRelativePcrPath]) {
       const target = path.join(root, relativePath);
       mkdirSync(path.dirname(target), { recursive: true });
-      cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+      cpSync(relativePath === scaffoldRelativePcrPath ? scaffoldSourcePath : path.join(repoRoot, relativePath), target, { recursive: true });
     }
 
     const legacyManifestPath = path.join(legacyDir, "manifest.yaml");
@@ -267,7 +269,7 @@ test("PCR readiness distinguishes authored guidance from empty scaffolds", () =>
     for (const relativePath of [wheatRelativePcrPath, scaffoldRelativePcrPath]) {
       const target = path.join(root, relativePath);
       mkdirSync(path.dirname(target), { recursive: true });
-      cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+      cpSync(relativePath === scaffoldRelativePcrPath ? scaffoldSourcePath : path.join(repoRoot, relativePath), target, { recursive: true });
     }
     const authored = getPcrReadiness({ root, pcrId: wheatSeedPcrId, refresh: true });
     const scaffold = getPcrReadiness({ root, pcrId: scaffoldPcrId });
@@ -1365,12 +1367,12 @@ test("buildGuidance returns structured rules for Agent data package construction
 
 test("buildGuidance redirects retired scaffold ids before attempting content access", () => {
   assert.throws(
-    () => buildGuidance({ root: repoRoot, pcrId: scaffoldPcrId }),
+    () => buildGuidance({ root: repoRoot, pcrId: pilot99000PcrId }),
     (error) => {
       assert.equal(field(error, "code"), "PCR_LEGACY_ID_REDIRECT");
-      assert.equal(errorDetails(error).source_pcr_id, scaffoldPcrId);
+      assert.equal(errorDetails(error).source_pcr_id, pilot99000PcrId);
       assert.equal(record(errorDetails(error).target).kind, "classification_coverage");
-      assert.match(string(errorDetails(error).next_command), /resolve --classification cpc:3\.0:92200/);
+      assert.match(string(errorDetails(error).next_command), /resolve --classification cpc:3\.0:99000/);
       return true;
     },
   );
@@ -1663,10 +1665,10 @@ test("read context rejects catalog drift between parsing declarations and captur
 
 test("validation redirects retired scaffold ids before attempting content access", () => {
   assert.throws(
-    () => validateDatasetAgainstGuidance({ root: repoRoot, pcrId: scaffoldPcrId, dataset: {} }),
+    () => validateDatasetAgainstGuidance({ root: repoRoot, pcrId: pilot99000PcrId, dataset: {} }),
     (error) => {
       assert.equal(field(error, "code"), "PCR_LEGACY_ID_REDIRECT");
-      assert.equal(errorDetails(error).source_pcr_path, scaffoldRelativePcrPath);
+      assert.equal(errorDetails(error).source_pcr_path, pilot99000RelativePcrPath);
       assert.equal(errorDetails(error).reason, "empty_scaffold_migration");
       return true;
     },
@@ -1800,7 +1802,7 @@ function writeCoverageFixture(root: string): void {
   for (const relativePath of [wheatRelativePcrPath, scaffoldRelativePcrPath]) {
     const target = path.join(root, relativePath);
     mkdirSync(path.dirname(target), { recursive: true });
-    cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+    cpSync(relativePath === scaffoldRelativePcrPath ? scaffoldSourcePath : path.join(repoRoot, relativePath), target, { recursive: true });
   }
   const mappingDir = path.join(root, "classifications/mappings");
   mkdirSync(mappingDir, { recursive: true });
@@ -1952,7 +1954,7 @@ function writePcrAliasFixture(root: string): void {
   for (const relativePath of [wheatRelativePcrPath, scaffoldRelativePcrPath]) {
     const target = path.join(root, relativePath);
     mkdirSync(path.dirname(target), { recursive: true });
-    cpSync(path.join(repoRoot, relativePath), target, { recursive: true });
+    cpSync(relativePath === scaffoldRelativePcrPath ? scaffoldSourcePath : path.join(repoRoot, relativePath), target, { recursive: true });
   }
   const decisionPath = path.join(root, "docs/decisions/retired-id.md");
   mkdirSync(path.dirname(decisionPath), { recursive: true });

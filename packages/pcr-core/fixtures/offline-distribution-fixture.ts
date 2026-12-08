@@ -16,8 +16,9 @@ function document(value: unknown): Record<string, unknown> { assert.ok(isUnknown
 function entries(value: unknown): Record<string, unknown>[] { assert.ok(Array.isArray(value)); return value.map(document); }
 
 /** A bounded source tree, passed through the production catalog and SQLite builders.
- * Canonical PCR/module bytes are copied unchanged; only classification membership
- * is reduced. The fixture never claims to qualify the complete repository corpus. */
+ * Material PCR/module bytes are copied unchanged; legacy state uses retained test
+ * bytes so canonical authoring cannot turn this fixture into another material record.
+ * Classification membership is reduced; this does not qualify the full corpus. */
 export function createOfflineDistributionFixture(t: TestContext): { root: string; sourceCommit: string } {
   const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'pcr-offline-source-')));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -25,7 +26,10 @@ export function createOfflineDistributionFixture(t: TestContext): { root: string
     const target = path.join(root, relative); mkdirSync(path.dirname(target), { recursive: true }); writeFileSync(target, content);
   };
   const copy = (relative: string): void => {
-    const target = path.join(root, relative); mkdirSync(path.dirname(target), { recursive: true }); cpSync(path.join(repositoryRoot, relative), target, { recursive: true });
+    const source = relative.startsWith(`${legacyPath}/`)
+      ? path.join(repositoryRoot, 'packages/pcr-core/fixtures/empty-primary-education', path.basename(relative))
+      : path.join(repositoryRoot, relative);
+    const target = path.join(root, relative); mkdirSync(path.dirname(target), { recursive: true }); cpSync(source, target, { recursive: true });
   };
   for (const directory of [`${cropRoot}/wheat-seed`, `${cropRoot}/wheat-other`, legacyPath]) {
     for (const filename of ['manifest.yaml', 'pcr.en-US.md', 'pcr.zh-CN.md', 'structured.yaml']) copy(`${directory}/${filename}`);
