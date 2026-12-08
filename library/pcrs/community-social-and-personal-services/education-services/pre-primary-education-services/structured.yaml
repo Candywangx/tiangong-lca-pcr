@@ -64,7 +64,7 @@ reference_flow_definition:
     uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
   unit_group_ref:
     uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
-  reference_unit: "Item(s)"
+  reference_unit: "item"
   required_qualifiers:
     - "Facility and room cohort"
     - "curriculum and education level"
@@ -83,7 +83,7 @@ measurement_rules:
     required_property_ref:
       name: "Number of items"
       uuid: ""
-    required_unit: "Item(s)"
+    required_unit: "item"
     rule: "One delivery unit equals 60 eligible child-minutes. Intersect each child's documented presence with the education session actually delivered and the interval from the third birthday up to the sixth birthday. Deduplicate and merge overlaps across rooms and activity records before summing. Keep fractional delivered units until final reporting."
   - id: numerator_quantity
     applies_to: "attributable physical exchanges"
@@ -105,7 +105,7 @@ process_map:
     inclusion: "required"
     inclusion_condition: ""
     role: "Provide and document eligible classroom and outdoor sessions."
-    quantitative_reference: "1 Item(s)"
+    quantitative_reference: "1 item"
   - id: facility
     name: "Room climate, lighting and water supply"
     inclusion: "required"
@@ -208,10 +208,10 @@ process_inventory:
           role: "Delivered pre-primary classroom education attendance unit"
           name: "Delivered pre-primary classroom education attendance unit"
           flow_type: "product"
-          property_unit: "Number of items / Item(s)"
+          property_unit: "Number of items / item"
           description: "Actual, non-overlapping eligible child attendance within the delivered group curriculum. A delivery unit represents 60 eligible child-minutes."
           amount:
-            expression: "1 Item(s)"
+            expression: "1 item"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -735,7 +735,7 @@ process_inventory:
           role: "Stainless-steel playground slide"
           name: "Stainless-steel playground slide"
           flow_type: "product"
-          property_unit: "Number of items / Item(s)"
+          property_unit: "Number of items / item"
           description: "Attributed count from the register of installed stainless-steel slides, with manufacturing and retirement inventory tied to the actual design."
           amount:
             expression: "Attributable physical quantity divided by eligible delivered units."
@@ -755,7 +755,7 @@ process_inventory:
           role: "Plywood classroom shelf"
           name: "Plywood classroom shelf"
           flow_type: "product"
-          property_unit: "Number of items / Item(s)"
+          property_unit: "Number of items / item"
           description: "Attributed count from the furniture register where the item uses the named material and has a compatible life-cycle profile."
           amount:
             expression: "Attributable physical quantity divided by eligible delivered units."
@@ -774,7 +774,7 @@ process_inventory:
           role: "Air-to-water heat pump"
           name: "Air-to-water heat pump"
           flow_type: "product"
-          property_unit: "Number of items / Item(s)"
+          property_unit: "Number of items / item"
           description: "Attributed number of units of this heat pump type, where installed. Keep operational electricity and service fills separate from asset manufacture."
           amount:
             expression: "Attributable physical quantity divided by eligible delivered units."
@@ -1225,18 +1225,18 @@ data_sources:
     used_for: "Relevance of infrastructure and allocation hierarchy; the classroom denominator, activity drivers and reconciliation are specific to this PCR"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d960a687d36a5ace285f4d421f96ea33700b9e62fdfce05d80d228fec60853d4"
+  source_sha256: "sha256:7a1b6dfd35e7f6b49942a22c200f9d7b0d75b05839808d16a062a4ca82363d85"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5378"
+    - unit_id: "normative_5372"
       family: "system_boundary"
       span:
         start:
-          offset: 5378
+          offset: 5372
           line: 57
           column: 1
         end:
-          offset: 8898
+          offset: 8892
           line: 78
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An identified institution prepares an eligible classroom programme in a documented room and playground configuration, supported by records for acquired materials, utilities and assets. |\n| starting_condition_role | Foreground collection begins with programme and facility preparation and ends with completed eligible attendance and attribution of service residues. Include upstream supplies and asset life cycles and downstream treatment of residues. |\n| product_classification_scope | Institution-based, curriculum-led pre-primary group education, including integrated routines within the delivered educational schedule. |\n| recursive_input_rule | Consolidate a subcontracted eligible session using verified supplier quantities or the underlying activities once. Count its attendance only in the consolidated delivery model and reconcile it against operator and supplier records. |\n| upstream_dataset_requirement | Match commodity, equipment, delivery and treatment datasets to actual route, geography, period and physical unit. Separate any utility, freight or treatment already included by a supplier. |\n| disclosure | Disclose curriculum and observed session eligibility, time and room allocation, included routines and transport, inventory sources, asset life and exclusions, and unverified quantities. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `include_classroom` | educational delivery | Include programme planning, classroom preparation, learning materials, classroom and outdoor learning, room turnover, and integrated meals, rest, hygiene and accommodations when delivered. Identify pre-primary sessions independently from services that share their rooms, timetables or staff. | `un-cpc3-2025`, `sfusd-tk`, `fairsite-preschool`, `djusd-spark` |\n| `include_site` | facility and playground | Include attributable heating, cooling, ventilation, lighting, water, cleaning and maintenance during both occupied and vacant periods. Include the attributable manufacture, delivery, installation, maintenance, replacement and retirement of relevant building, playground, HVAC and classroom assets, whether owned or leased. Record any asset omission with relevance screening and sensitivity. | `kousovista-kindergarten-2025`, `ec-pef-2021` |\n| `include_supply` | supplies and food | Include upstream provision and freight for actually consumed materials, food and other operator-provided inputs. Where parents provide food, include site storage, service and treatment and disclose the excluded upstream household-supplied food. Treat kitchen activities and leftovers as programme inputs and wastes where evidenced. | `sfusd-tk`, `ec-pef-2021` |\n| `include_transport` | logistics and transport | Include operator-provided or contracted pupil transport serving the eligible programme, including attributable empty legs. Household travel and ordinary staff commuting are outside this product boundary. Disclose transport modes, excluded travel and shared route attribution. | `ec-pef-2021` |\n| `include_treatment` | emissions and residues | Record on-site combustion and refrigerant release as direct elementary flows when present. Transfer collected waste and sewered wastewater to their verified routes. Include attributable collection and actual treatment once, at the modelled discharge point for each elementary release. | `kousovista-kindergarten-2025`, `ec-pef-2021` |\n\n"
@@ -1256,11 +1256,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5378
+              offset: 5372
               line: 57
               column: 1
             end:
-              offset: 5399
+              offset: 5393
               line: 57
               column: 22
           text: "## 5. System Boundary"
@@ -1276,15 +1276,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35905"
+    - unit_id: "normative_35881"
       family: "allocation"
       span:
         start:
-          offset: 35905
+          offset: 35881
           line: 695
           column: 1
         end:
-          offset: 39642
+          offset: 39618
           line: 706
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_programmes` | eligible classroom and other uses | Identify each co-located programme, including primary school, before- and after-care and non-school community use. Trace dedicated assets, supplies and submetered resources directly to the programmes served. Retain all measured use in the reconciliation, including use outside the study scope. | `djusd-spark`, `ec-pef-2021` |\n| `share_facility` | residual common metered totals | Subtract directly assigned quantities first. For remaining variable thermal or lighting use, prefer verified zone load and operating schedules. Otherwise use serviced area × relevant scheduled system hours where a check against the loads shows this is representative. For shared water, use fixture activity or documented water-user visits where consumption behaves similarly. Separate idle and standby pools and assign their use by reserved serviced area and time, or direct evidence of the programmes causing that load. Reconcile the residual, all programme shares and any measured discrepancy to the original meter. | `ec-pef-2021`, `kousovista-kindergarten-2025` |\n| `share_activity` | cleaning, meals, and transport | Trace cleaning to cleaned area and cleaning events for each service, meals to comparable portions or measured ingredient and serving loads, and mixed bus journeys to passenger-distance by route segment. For each dedicated or pooled empty leg, use evidenced route ownership or the associated loaded route shares. Where child attendance is absent but a trip still occurs, retain its quantity by the reserved service route or fleet assignment. Do not drop unused trips from the numerator. | `sfusd-tk`, `djusd-spark`, `ec-pef-2021` |\n| `share_assets` | buildings, play equipment, furniture and HVAC | Allocate each identified asset cohort across its full evidenced useful life and all programmes. Use reserved serviced area and time for rooms and building fabric, or task and use records for dedicated and shared equipment. Include idle reservation in the beneficiaries' shares and account separately for evidenced uses outside the eligible service. Reconcile all period and programme shares of each asset to its complete life-cycle quantity. Record each routine maintenance exchange either in the current period's operating inventory or in the linked asset profile, according to the selected boundary and coverage. Treat a replacement as a separate linked cohort only where its embedded burden is outside the original cohort profile. | `ec-pef-2021`, `kousovista-kindergarten-2025` |\n| `separate_exports` | exported electricity and routed wastes | If on-site generation exports electricity, record measured import, self-use and export separately, subdivide export-related equipment and generation first, then allocate any unresolved generation infrastructure by verified lifetime delivered electricity shares. Assign attributable self-use to site loads. Never net export against gross import or assign an avoided-electricity credit here. Link actual waste treatment and any verified recovery without a second avoided-product credit. | `ec-pef-2021`, `kousovista-kindergarten-2025` |\n| `reject_invalid_share` | all allocated exchanges | Require a finite positive driver total, finite nonnegative components on the same boundary and basis, and shares that close to one within reported measurement precision. Investigate missing beneficiaries, unmeasured residuals, conflicting units and zero denominators before use. Retain the evidence for any alternative physical driver and a sensitivity check when the choice materially affects the result. | `ec-pef-2021` |\n\n"
@@ -1304,11 +1304,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35905
+              offset: 35881
               line: 695
               column: 1
             end:
-              offset: 35945
+              offset: 35921
               line: 695
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1324,15 +1324,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51877"
+    - unit_id: "normative_51853"
       family: "validation"
       span:
         start:
-          offset: 51877
+          offset: 51853
           line: 743
           column: 1
         end:
-          offset: 53980
+          offset: 53956
           line: 754
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_product` | scope and qualifiers | Require the actual group curriculum, delivered schedule and classroom setting in the eligible age band. Reject combined education and childcare or primary-school attendance with no reliable schedule and attribution split. | `un-cpc3-2025`, `sfusd-tk`, `djusd-spark` |\n| `validate_denominator` | completed attendance units | Require a finite positive verified D. Reject enrolment, classrooms, capacity, gross site hours, contracted slots or costs as the reference denominator. Require documented coverage for the same site, programme and reporting cycle as the numerator. | `sfusd-tk`, `fairsite-preschool`, `ec-pef-2021` |\n| `validate_shares` | allocation and overlapping records | Require causal drivers and reconciled totals. Reject duplicate charge from main meters and submeters, overlapping programmes assigned the same measured amount, unsupported zero fills, mixed-unit drivers, and missing or nonpositive driver totals. | `ec-pef-2021`, `kousovista-kindergarten-2025` |\n| `validate_asset` | service life and equipment | Reject zero, negative, unverified or inconsistent service life; overlapping cohort coverage; missing other-user or idle shares; and a life-cycle schedule that fails to reconcile to the asset basis. | `ec-pef-2021`, `kousovista-kindergarten-2025` |\n| `validate_flows` | physical inventory | Require one specific exchange per flow with consistent property, unit, material or substance and route. Reject double-counted utility supply or emissions, wastewater treatment and disposal; disclose unresolved identities, treatments and relevant input gaps. | `ec-pef-2021` |\n| `validate_comparison` | downstream reuse | Restrict comparison to compatible scope, age and curriculum strata, session and staffing structure, occupancy, climate, transport and asset assumptions. Environmental comparisons of eligible attendance cannot substantiate learning equivalence or outcomes. | `un-cpc3-2025`, `ec-pef-2021`, `kousovista-kindergarten-2025` |\n\n"
@@ -1352,11 +1352,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51877
+              offset: 51853
               line: 743
               column: 1
             end:
-              offset: 51899
+              offset: 51875
               line: 743
               column: 23
           text: "## 9. Validation Rules"
@@ -1376,271 +1376,271 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "include_classroom"
       identity_kind: "explicit"
-      unit_id: "normative_5378"
+      unit_id: "normative_5372"
       source_span:
         start:
-          offset: 6873
+          offset: 6867
           line: 72
           column: 1
         end:
-          offset: 7279
+          offset: 7273
           line: 72
           column: 407
     - pointer: "/system_boundary/rules/1"
       rule_id: "include_site"
       identity_kind: "explicit"
-      unit_id: "normative_5378"
+      unit_id: "normative_5372"
       source_span:
         start:
-          offset: 7280
+          offset: 7274
           line: 73
           column: 1
         end:
-          offset: 7765
+          offset: 7759
           line: 73
           column: 486
     - pointer: "/system_boundary/rules/2"
       rule_id: "include_supply"
       identity_kind: "explicit"
-      unit_id: "normative_5378"
+      unit_id: "normative_5372"
       source_span:
         start:
-          offset: 7766
+          offset: 7760
           line: 74
           column: 1
         end:
-          offset: 8168
+          offset: 8162
           line: 74
           column: 403
     - pointer: "/system_boundary/rules/3"
       rule_id: "include_transport"
       identity_kind: "explicit"
-      unit_id: "normative_5378"
+      unit_id: "normative_5372"
       source_span:
         start:
-          offset: 8169
+          offset: 8163
           line: 75
           column: 1
         end:
-          offset: 8512
+          offset: 8506
           line: 75
           column: 344
     - pointer: "/system_boundary/rules/4"
       rule_id: "include_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_5378"
+      unit_id: "normative_5372"
       source_span:
         start:
-          offset: 8513
+          offset: 8507
           line: 76
           column: 1
         end:
-          offset: 8896
+          offset: 8890
           line: 76
           column: 384
     - pointer: "/allocation_rules/0"
       rule_id: "separate_programmes"
       identity_kind: "explicit"
-      unit_id: "normative_35905"
+      unit_id: "normative_35881"
       source_span:
         start:
-          offset: 36018
+          offset: 35994
           line: 699
           column: 1
         end:
-          offset: 36406
+          offset: 36382
           line: 699
           column: 389
     - pointer: "/allocation_rules/1"
       rule_id: "share_facility"
       identity_kind: "explicit"
-      unit_id: "normative_35905"
+      unit_id: "normative_35881"
       source_span:
         start:
-          offset: 36407
+          offset: 36383
           line: 700
           column: 1
         end:
-          offset: 37128
+          offset: 37104
           line: 700
           column: 722
     - pointer: "/allocation_rules/2"
       rule_id: "share_activity"
       identity_kind: "explicit"
-      unit_id: "normative_35905"
+      unit_id: "normative_35881"
       source_span:
         start:
-          offset: 37129
+          offset: 37105
           line: 701
           column: 1
         end:
-          offset: 37713
+          offset: 37689
           line: 701
           column: 585
     - pointer: "/allocation_rules/3"
       rule_id: "share_assets"
       identity_kind: "explicit"
-      unit_id: "normative_35905"
+      unit_id: "normative_35881"
       source_span:
         start:
-          offset: 37714
+          offset: 37690
           line: 702
           column: 1
         end:
-          offset: 38564
+          offset: 38540
           line: 702
           column: 851
     - pointer: "/allocation_rules/4"
       rule_id: "separate_exports"
       identity_kind: "explicit"
-      unit_id: "normative_35905"
+      unit_id: "normative_35881"
       source_span:
         start:
-          offset: 38565
+          offset: 38541
           line: 703
           column: 1
         end:
-          offset: 39163
+          offset: 39139
           line: 703
           column: 599
     - pointer: "/allocation_rules/5"
       rule_id: "reject_invalid_share"
       identity_kind: "explicit"
-      unit_id: "normative_35905"
+      unit_id: "normative_35881"
       source_span:
         start:
-          offset: 39164
+          offset: 39140
           line: 704
           column: 1
         end:
-          offset: 39640
+          offset: 39616
           line: 704
           column: 477
     - pointer: "/validation_rules/0"
       rule_id: "validate_product"
       identity_kind: "explicit"
-      unit_id: "normative_51877"
+      unit_id: "normative_51853"
       source_span:
         start:
-          offset: 51972
+          offset: 51948
           line: 747
           column: 1
         end:
-          offset: 52285
+          offset: 52261
           line: 747
           column: 314
     - pointer: "/validation_rules/1"
       rule_id: "validate_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_51877"
+      unit_id: "normative_51853"
       source_span:
         start:
-          offset: 52286
+          offset: 52262
           line: 748
           column: 1
         end:
-          offset: 52640
+          offset: 52616
           line: 748
           column: 355
     - pointer: "/validation_rules/2"
       rule_id: "validate_shares"
       identity_kind: "explicit"
-      unit_id: "normative_51877"
+      unit_id: "normative_51853"
       source_span:
         start:
-          offset: 52641
+          offset: 52617
           line: 749
           column: 1
         end:
-          offset: 52995
+          offset: 52971
           line: 749
           column: 355
     - pointer: "/validation_rules/3"
       rule_id: "validate_asset"
       identity_kind: "explicit"
-      unit_id: "normative_51877"
+      unit_id: "normative_51853"
       source_span:
         start:
-          offset: 52996
+          offset: 52972
           line: 750
           column: 1
         end:
-          offset: 53293
+          offset: 53269
           line: 750
           column: 298
     - pointer: "/validation_rules/4"
       rule_id: "validate_flows"
       identity_kind: "explicit"
-      unit_id: "normative_51877"
+      unit_id: "normative_51853"
       source_span:
         start:
-          offset: 53294
+          offset: 53270
           line: 751
           column: 1
         end:
-          offset: 53611
+          offset: 53587
           line: 751
           column: 318
     - pointer: "/validation_rules/5"
       rule_id: "validate_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_51877"
+      unit_id: "normative_51853"
       source_span:
         start:
-          offset: 53612
+          offset: 53588
           line: 752
           column: 1
         end:
-          offset: 53978
+          offset: 53954
           line: 752
           column: 367
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5378"
+      unit_id: "normative_5372"
       source_span:
         start:
-          offset: 5378
+          offset: 5372
           line: 57
           column: 1
         end:
-          offset: 5399
+          offset: 5393
           line: 57
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5378"
+      unit_id: "normative_5372"
       source_span:
         start:
-          offset: 5427
+          offset: 5421
           line: 61
           column: 1
         end:
-          offset: 6800
+          offset: 6794
           line: 68
           column: 203
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35905"
+      unit_id: "normative_35881"
       source_span:
         start:
-          offset: 35905
+          offset: 35881
           line: 695
           column: 1
         end:
-          offset: 35945
+          offset: 35921
           line: 695
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51877"
+      unit_id: "normative_51853"
       source_span:
         start:
-          offset: 51877
+          offset: 51853
           line: 743
           column: 1
         end:
-          offset: 51899
+          offset: 51875
           line: 743
           column: 23
 projection_metadata:
@@ -1650,5 +1650,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d960a687d36a5ace285f4d421f96ea33700b9e62fdfce05d80d228fec60853d4"
-  generated_content_sha256: "sha256:025b795b4cbf5a7e9f4f459ed8dbcbcea312951783c8bcc00f4d167c1befcb5f"
+    sha256: "sha256:7a1b6dfd35e7f6b49942a22c200f9d7b0d75b05839808d16a062a4ca82363d85"
+  generated_content_sha256: "sha256:a46292cd15d13ce8e5433294e2803c36440455ccb179941cb45d6d3ac37f7941"

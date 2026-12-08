@@ -41,7 +41,7 @@ England's Key Stage 3 is an evidenced implementation of ISCED 2: the OECD maps i
 | Reference product flow | Delivered lower secondary general subject-teaching unit |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| Reference unit | Item(s) |
+| Reference unit | item |
 | Required qualifiers | Jurisdiction and verified education stage and orientation; campus and programme year groups; formal subject timetable and curriculum; reported actual subject-class duration and attendance coverage; science laboratory and workshop mode and actual minute shares; planned versus delivered group rotations and closure coverage; reporting period and scope of included support; utility zones and shared programmes; asset stock and equipment routes; assessment and progression framework. |
 
 Declare the delivered subject and mode composition as percentages of the same eligible minutes in the denominator. Keep the science laboratory and design/technology practical parts separately visible from theory in the corresponding subjects. Identical reference amounts do not establish comparable subject baskets.
@@ -51,7 +51,7 @@ Declare the delivered subject and mode composition as percentages of the same el
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `taught_intervals` | pupil presence and lessons | Time | pupil-min | Intersect presence and registration validity with the actual eligible taught interval and its subject and mode. Clip shortened or interrupted delivery, late arrival and early departure. Deduplicate intervals per pupil across class lists, support records, and sites. When a practical rotation splits a class, assign each participant to the setting actually attended. A co-taught interval contributes once. |
-| `delivery_scaling` | programme quantity and reported mix | Number of items | Item(s) | Sum verified eligible pupil-minutes across disjoint subject-by-mode cells. Divide the total by 1,000 to obtain delivered units. Each observed cell's share equals its minutes divided by the same total. Keep fractional units and shares. Do not use planned timetable minutes, morning/afternoon register flags alone, capacity or enrolment as delivered minutes. |
+| `delivery_scaling` | programme quantity and reported mix | Number of items | item | Sum verified eligible pupil-minutes across disjoint subject-by-mode cells. Divide the total by 1,000 to obtain delivered units. Each observed cell's share equals its minutes divided by the same total. Keep fractional units and shares. Do not use planned timetable minutes, morning/afternoon register flags alone, capacity or enrolment as delivered minutes. |
 | `practical_use_units` | materials, ventilation and equipment | Exchange-specific property | Site-measured physical unit | Record chemicals by supplied identity, formulation mass or volume and concentration. For actual dosing or stock withdrawal keep the measured unit and disclose any composition-based conversion. Track material stock and process waste separately from equipment runtime and electricity. |
 | `cycle_alignment` | inventory and normalized exchanges | Exchange-specific property | Quantity per reference flow | Use physical quantities attributable to the same programme and annual observation window as the delivery denominator. Use the whole cycle, including preparation, closure and retained standby. A partial-period dataset fails full-cycle coverage and must be explicitly scoped. |
 
@@ -82,7 +82,7 @@ Declare the delivered subject and mode composition as percentages of the same el
 
 | process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
-| `subject_delivery` | Departmental teaching and assessment | required | | Deliver the general timetable across subject rooms and curriculum settings. | 1 Item(s) |
+| `subject_delivery` | Departmental teaching and assessment | required | | Deliver the general timetable across subject rooms and curriculum settings. | 1 item |
 | `science_practicals` | Science preparation, practicals and cleanup | required | | Account for actual lab sections, reagent stock, generated and retained residues. | Per reference flow |
 | `design_workshop` | Design, technology and food practical rotations | required | | Account for pupil models, work materials, shop capture and food-teaching quantities where applicable. | Per reference flow |
 | `campus_services` | General and specialist environmental services | required | | Account for metered utilities, specialist extraction, cleaning and direct building emissions. | Per reference flow |
@@ -134,8 +134,8 @@ Copy paper physically consumed by teaching handouts and curriculum assessment. R
 One reference unit represents 1,000 verified eligible pupil-minutes. Report the associated subject-by-mode mix.
 
 - Selected flow: Delivered lower secondary general subject-teaching unit
-- Flow property / unit: Number of items / Item(s)
-- Amount rule: 1 Item(s)
+- Flow property / unit: Number of items / item
+- Amount rule: 1 item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -547,7 +547,7 @@ Unrecovered R-32 loss to air, calculated per confirmed unit and linked zone.
 Identify a catering profile for the actual purchased meal and its declared composition, delivery and site scope. Keep separately provided drinks and packaging separate where not included.
 
 - Selected flow: Prepared hot school lunch portion
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -617,7 +617,7 @@ Use the verified installed quantity, measured geometry and compatible concrete d
 Allocate this installed asset where verified. Identify fume cupboard assembly, duct and fan scope once, apart from actual electricity and air conditioning.
 
 - Selected flow: Ducted laboratory fume cupboard
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -632,7 +632,7 @@ Allocate this installed asset where verified. Identify fume cupboard assembly, d
 Registered equipment with collection and filtration where installed. Keep emissions evidence and replacement media separate from the original asset scope.
 
 - Selected flow: Woodworking dust extraction unit
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -647,7 +647,7 @@ Registered equipment with collection and filtration where installed. Keep emissi
 If installed, record the actual machine service life, uses and retirement. Import only asset phases not already reflected in supplier inventory.
 
 - Selected flow: Enclosed laser cutting machine
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Attributable annual exchange quantity per delivered subject-teaching unit.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -695,7 +695,7 @@ The cards specify potential exchanges, each requiring local identity and route e
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_period_attendance` | `subject_delivery` | subject-mode instruction and presence | timetable, teacher and pupil attendance logs | academic level, timetable version, pupil pseudonym, grade, department, room, taught start and end, attendance interval, practical or theory, combined instruction, cancellations, late arrival, departure and transfers | Intersect actual delivery with valid attendance and roster, using period records and recorded exceptions. Termly check timetable coverage and source limitations. Record conflicts and use only anonymized validated aggregates outside the school. | pupil-minute, Item(s) | by taught period, reconcile each term | full declared cycle, including non-delivery events | every subject, host room and external classroom contributing eligible time | per reference flow | department-confirmed subject map, teacher and pupil attendance reconciliation, cancellations and exceptions |
+| `cp_period_attendance` | `subject_delivery` | subject-mode instruction and presence | timetable, teacher and pupil attendance logs | academic level, timetable version, pupil pseudonym, grade, department, room, taught start and end, attendance interval, practical or theory, combined instruction, cancellations, late arrival, departure and transfers | Intersect actual delivery with valid attendance and roster, using period records and recorded exceptions. Termly check timetable coverage and source limitations. Record conflicts and use only anonymized validated aggregates outside the school. | pupil-minute, item | by taught period, reconcile each term | full declared cycle, including non-delivery events | every subject, host room and external classroom contributing eligible time | per reference flow | department-confirmed subject map, teacher and pupil attendance reconciliation, cancellations and exceptions |
 | `cp_subject_store` | `subject_delivery` | paper and prepared instructional supply | stock issue and print record | product/SKU, grade or department, delivered mass or count, actual issue, returned stock, quantity conversion, date and supplier | Cross-check departmental orders and stores movement against paper, copy and classroom distribution records. Measure or verify net unit weight for count conversion. | kg by product, copy count as driver | issue or copy event, term closes | continuous cycle | classrooms, print room and accountable supplier locations | per reference flow | stock balance, print reports, measured pack content and installed equipment mapping |
 | `cp_science_lab` | `science_practicals` | science inventory and batch preparation | laboratory technician issue and stock ledger | reagent specification, chemical identity, concentration, stock withdrawals, leftover returns, prep room, batch or work ticket, section, approved period, actual apparatus use and cancelled preparation | Verify school chemical inventory and records, collect physical issue and return and identify supplier stabilization, package and dilution coverage separately. Document rinsing and waste destinations through the receiving records. | kg or L by reagent, L water, apparatus-hours as driver | each batch or logged session, term stocktake | same year, including prep and cancelled sessions | preparation room, science lab, receiving and storage points | per reference flow | labelled goods, balance of issued and tracked returned or spent material, lab technician records |
 | `cp_workshop` | `design_workshop` | stock, project material and machine use | workshop job and preparation record | project type, programme, grade, class, actual supplied materials, material dimensions and measured mass, returns, remaining workpieces, machine on-time, capture system and food recipe where applicable | Match unique stock issues and actual sections to machine or food preparation logs. Track net completion, retained projects, reusable pieces and waste routes. Register mixed collections on their measured route. | kg, m3 or m2 each material; runtime hours or cycles | each cutting, job issue or teaching batch | full cycle, including work postponed or cancelled | specialist workroom and shared fabrication/food spaces | per reference flow | measured thickness or specification, project register, usage logs and residual labels |

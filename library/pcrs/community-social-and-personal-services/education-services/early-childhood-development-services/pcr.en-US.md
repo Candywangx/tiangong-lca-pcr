@@ -43,7 +43,7 @@ Excluded outputs are pre-primary instruction for ages 3–5, custodial day-care 
 | Reference product flow | Delivered center-based infant and toddler development education attendance unit |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| Reference unit | Item(s) |
+| Reference unit | item |
 | Required qualifiers | Center and classroom cohort; age at attendance and age bands; curriculum and evidence of implementation; schedule and actual attendance method; group size and educator ratio; delivery and support inclusions; operating year and location; meter and asset boundaries; shared programme splits; transport boundary. |
 
 Declare the qualifiers in the dataset metadata, process notes, exchange comment, or an equivalent field of the foreground data package.
@@ -52,7 +52,7 @@ Declare the qualifiers in the dataset metadata, process notes, exchange comment,
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| `attendance_hours` | reference product | Number of items | Item(s) | For each child and date, intersect the check-in to check-out intervals with the eligible classroom session actually delivered and the period before the child's 36-month birthday. Remove overlaps, merge duplicate attendance, sum eligible child-minutes and divide by 60 child-minutes per delivery unit. Preserve the fractional result without rounding per child or session. One delivery unit corresponds to one child-hour of actual eligible attendance, regardless of how the 60 eligible minutes are distributed across records. Room operating hours, child places, staff hours and enrolment are separate records. |
+| `attendance_hours` | reference product | Number of items | item | For each child and date, intersect the check-in to check-out intervals with the eligible classroom session actually delivered and the period before the child's 36-month birthday. Remove overlaps, merge duplicate attendance, sum eligible child-minutes and divide by 60 child-minutes per delivery unit. Preserve the fractional result without rounding per child or session. One delivery unit corresponds to one child-hour of actual eligible attendance, regardless of how the 60 eligible minutes are distributed across records. Room operating hours, child places, staff hours and enrolment are separate records. |
 | `utility_units` | utility records | Recorded physical property | kWh, m3, kg | Keep metered commodities separate. Preserve the meter multiplier and interval. State the natural-gas standard conditions where applicable and the measured conversion basis if using heating values. Keep water as volume unless a documented density conversion is required. |
 | `inventory_ratio` | inventory exchanges | Exchange-specific property | Quantity per reference flow | Divide the attributable quantity for the same site and observation period by the total eligible delivery unit count for the same period. Sum quantities and attendance before division when combining compatible cohorts. |
 
@@ -83,7 +83,7 @@ Declare the qualifiers in the dataset metadata, process notes, exchange comment,
 
 | process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
-| `classroom-provision` | Curriculum preparation and learning delivery | required | | Plan and deliver eligible classroom learning and record attendance. | 1 Item(s) |
+| `classroom-provision` | Curriculum preparation and learning delivery | required | | Plan and deliver eligible classroom learning and record attendance. | 1 item |
 | `facility-operation` | Classroom environment and utilities | required | | Maintain learning rooms and common support areas, including heating, cooling, ventilation and lighting. | Per reference flow |
 | `hygiene-laundry` | Diapering, sanitation and bedding laundry | required | | Account for classroom hygiene, handwashing, cleaning and on-site or contracted laundry where used. | Per reference flow |
 | `feeding` | Integrated meal and bottle service | conditional | Food or drink is provided, prepared or served during eligible attendance. | Account for ingredients, serving, refrigeration, washing and food waste. | Per reference flow |
@@ -138,8 +138,8 @@ For short-lived programme copies, use net consumption. Record a long-lived copy 
 One delivered attendance unit represents 60 eligible child-minutes. Preserve fractional units from actual records and aggregate before normalization.
 
 - Selected flow: Delivered center-based infant and toddler development education attendance unit
-- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- Amount rule: 1 Item(s)
+- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / item
+- Amount rule: 1 item
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
 - Normalization basis: per reference flow
@@ -910,7 +910,7 @@ Use this distinct collected stream for the residual mass after removing separate
 | `physical_pool_share` | shared operational quantities | Deduct reconciled direct uses from the metered or purchased pool exactly once. Multiply the remaining shared total by the cohort's measured driver divided by the sum of the same driver over all beneficiaries. Include tracked residual use in the pool balance; retain readiness loads. Require nonnegative shares and verify allocated quantities plus explicitly unassigned remainder equal the original pool within documented measurement uncertainty. | Measured pool and direct uses, programme physical drivers | Attributable operational quantity per atomic exchange for the reporting period | `ec-pef-2021` |
 | `whole_life_share` | capital quantities and retirement | For each independently tracked asset or component burden pool B, compute period-cohort quantity B × X / L, with X the cohort's physical driver for this period and L the sum of the same driver over all nonoverlapping lifetime intervals, all beneficiaries and any unassigned residual. Require L positive, X between zero and L, total shares across all cells equal to one, and duplicate-stage check against upstream profiles. | `cp_assets`, `cp_asset_end`, full lifetime driver schedule | Attributable period amount per durable asset or component exchange | `ec-pef-2021` |
 | `refrigerant_balance` | refrigerant flows | Determine direct loss as opening charge plus documented additions less closing charge, measured removals and verified transfers out. Reconcile measured losses with the same ledger, inspect negative balances, and use actual blend composition if individual releases are required. | `cp_refrigerants` | Lost mass by refrigerant identity | `ec-pef-2021` |
-| `normalise_attendance` | all attributable quantities | Divide each attributable period quantity by H after completing attribution and physical balances. Use the same site, period and cohort on both sides of the division. For compatible aggregation, divide the sum of attributable period quantities by the sum of H. | Eligible attendance H and attributable period quantities | Inventory quantities per 1 Item(s), equal to 1 eligible child-hour | `ec-pef-2021` |
+| `normalise_attendance` | all attributable quantities | Divide each attributable period quantity by H after completing attribution and physical balances. Use the same site, period and cohort on both sides of the division. For compatible aggregation, divide the sum of attributable period quantities by the sum of H. | Eligible attendance H and attributable period quantities | Inventory quantities per 1 item, equal to 1 eligible child-hour | `ec-pef-2021` |
 
 ### Data Quality Requirements
 
@@ -926,7 +926,7 @@ Use this distinct collected stream for the residual mass after removing separate
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
 | `validate_subclass` | scope | Require the documented under-36-month cohort, planned educational content and actual center-based delivery. Reject undifferentiated childcare, mixed ages or mixed programmes when eligible intervals and their resource attribution cannot be recovered. | `un-cpc3-2025`, `hhs-head-start-2025` |
-| `validate_attendance` | reference output | Require positive, finite and supported H from unique eligible child-minutes, reconciliation to room schedules and duration, and exactly one declared output of 1 Item(s), defined as 60 eligible child-minutes. Reject unsupported, missing, negative, duplicate or overlapping attendance, or conflicting cohort age. Investigate any attendance outside verified delivery or above recorded room capacity. | `hhs-head-start-2025`, `cdss-options-inspection` |
+| `validate_attendance` | reference output | Require positive, finite and supported H from unique eligible child-minutes, reconciliation to room schedules and duration, and exactly one declared output of 1 item, defined as 60 eligible child-minutes. Reject unsupported, missing, negative, duplicate or overlapping attendance, or conflicting cohort age. Investigate any attendance outside verified delivery or above recorded room capacity. | `hhs-head-start-2025`, `cdss-options-inspection` |
 | `validate_boundaries` | inventory completeness | Verify each actual branch, support operation and treatment route. Reject missing material quantities, missing controlled input identities at dataset use, duplicate purchased-service components or ignored shared meter and treatment balances. Trace wet waste and supplied clean product on their own bases. | `cdc-ece-hygiene-2024`, `cdss-options-inspection`, `ec-pef-2021` |
 | `validate_capital` | asset ledger | Require a positive supported lifetime denominator, finite fractions within zero and one, total lifetime shares of one for every component burden pool, and treatment or onward stock reconciliation. Reject missing lifetime intervals, unexplained residuals, duplicated capital profiles or replacement burdens, and treatment counted twice. | `ec-pef-2021` |
 

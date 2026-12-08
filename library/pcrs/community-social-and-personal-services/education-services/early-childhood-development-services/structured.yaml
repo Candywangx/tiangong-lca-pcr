@@ -67,7 +67,7 @@ reference_flow_definition:
     uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
   unit_group_ref:
     uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
-  reference_unit: "Item(s)"
+  reference_unit: "item"
   required_qualifiers:
     - "Center and classroom cohort"
     - "age at attendance and age bands"
@@ -87,7 +87,7 @@ measurement_rules:
     required_property_ref:
       name: "Number of items"
       uuid: ""
-    required_unit: "Item(s)"
+    required_unit: "item"
     rule: "For each child and date, intersect the check-in to check-out intervals with the eligible classroom session actually delivered and the period before the child's 36-month birthday. Remove overlaps, merge duplicate attendance, sum eligible child-minutes and divide by 60 child-minutes per delivery unit. Preserve the fractional result without rounding per child or session. One delivery unit corresponds to one child-hour of actual eligible attendance, regardless of how the 60 eligible minutes are distributed across records. Room operating hours, child places, staff hours and enrolment are separate records."
   - id: utility_units
     applies_to: "utility records"
@@ -109,7 +109,7 @@ process_map:
     inclusion: "required"
     inclusion_condition: ""
     role: "Plan and deliver eligible classroom learning and record attendance."
-    quantitative_reference: "1 Item(s)"
+    quantitative_reference: "1 item"
   - id: facility_operation
     name: "Classroom environment and utilities"
     inclusion: "required"
@@ -199,10 +199,10 @@ process_inventory:
           role: "Delivered center-based infant and toddler development education attendance unit"
           name: "Delivered center-based infant and toddler development education attendance unit"
           flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / Item(s)"
+          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
           description: "One delivered attendance unit represents 60 eligible child-minutes. Preserve fractional units from actual records and aggregate before normalization."
           amount:
-            expression: "1 Item(s)"
+            expression: "1 item"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
@@ -1428,7 +1428,7 @@ dataset_production:
       rule: "Divide each attributable period quantity by H after completing attribution and physical balances. Use the same site, period and cohort on both sides of the division. For compatible aggregation, divide the sum of attributable period quantities by the sum of H."
       inputs:
         - "Eligible attendance H and attributable period quantities"
-      output: "Inventory quantities per 1 Item(s), equal to 1 eligible child-hour"
+      output: "Inventory quantities per 1 item, equal to 1 eligible child-hour"
       source_ids:
         - ec-pef-2021
   data_quality_requirements:
@@ -1457,7 +1457,7 @@ validation_rules:
       - hhs-head-start-2025
   - rule_id: validate_attendance
     applies_to: "reference output"
-    rule: "Require positive, finite and supported H from unique eligible child-minutes, reconciliation to room schedules and duration, and exactly one declared output of 1 Item(s), defined as 60 eligible child-minutes. Reject unsupported, missing, negative, duplicate or overlapping attendance, or conflicting cohort age. Investigate any attendance outside verified delivery or above recorded room capacity."
+    rule: "Require positive, finite and supported H from unique eligible child-minutes, reconciliation to room schedules and duration, and exactly one declared output of 1 item, defined as 60 eligible child-minutes. Reject unsupported, missing, negative, duplicate or overlapping attendance, or conflicting cohort age. Investigate any attendance outside verified delivery or above recorded room capacity."
     source_ids:
       - hhs-head-start-2025
       - cdss-options-inspection
@@ -1508,18 +1508,18 @@ data_sources:
     used_for: "Functional unit, relevant transport and capital disclosure, and subdivision followed by physically causal allocation. The PCR specifies the foreground attendance and lifetime rules for this service."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:04b15cda5c26e72cff7360dddf3beac96bdc9d3695cfaafcd7fd14f34dd0aeff"
+  source_sha256: "sha256:3236053b3d13d08c328b3947f25d2caad70e97711c00986bbb36e02bf5e53651"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6083"
+    - unit_id: "normative_6077"
       family: "system_boundary"
       span:
         start:
-          offset: 6083
+          offset: 6077
           line: 59
           column: 1
         end:
-          offset: 9969
+          offset: 9963
           line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Classroom-based developmental programme preparing to deliver eligible sessions from an identified center, with metered utilities, acquired classroom inputs and a traceable room and equipment stock. |\n| starting_condition_role | Foreground activity collection starts with programme and site preparation. Include upstream production and delivery of attributable goods and utilities, the life cycle of used assets, and downstream treatment of attributable residues. |\n| product_classification_scope | Intentional, age-appropriate group learning at a center for children younger than 36 months, including integrated daily routines within delivered learning sessions. |\n| recursive_input_rule | For a subcontracted eligible classroom interval, account for the supplier's verified service inventory once, or directly model its underlying exchanges once. Exclude the interval from the operator's own delivered-hours denominator unless the operator is reporting the consolidated service. |\n| upstream_dataset_requirement | Match commodities, asset composition or full asset profiles, food and purchased services to actual geography, date, technology and unit. Check whether supplier boundaries include delivery, utility generation, refrigeration, maintenance or treatment. |\n| disclosure | Disclose site and reporting period, eligible room and session boundaries, actual ages and curriculum, colocated services, treatment routes, optional activities, asset coverage, excluded household activity and foreground evidence gaps. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_curriculum` | provision | Include preparation, educator planning and documentation, classroom learning, integrated rest, feeding and toileting, room turnover and supporting utilities. Include the operation attributable to keeping the room ready during closures. Record process groups as contributions to the single service output. | `un-cpc3-2025`, `hhs-head-start-2025`, `options-infant-toddler`, `cdss-options-inspection` |\n| `boundary_carriers` | material supply and facilities | Include upstream materials, electricity and fuels, water supply, on-site fuel combustion and direct refrigerant losses when present. Include the attributable life cycle of rooms, durable equipment, replacement and final treatment, including leased assets. | `hhs-head-start-2025`, `cdss-options-inspection`, `ec-pef-2021` |\n| `boundary_routines` | meal and hygiene | Account for operator-supplied food actually consumed or discarded within the programme, plus its preparation and cleaning. Include diapers, wipes and laundry attributable to the centre, including brought-in articles consumed or treated by the service when evidenced. Identify home-prepared food brought by participants and document the supplied ingredient data or assess coverage for missing data. | `hhs-head-start-2025`, `cdss-options-inspection`, `cdc-ece-hygiene-2024` |\n| `boundary_transport` | logistics | Include attributable delivery of materials and operator-managed journeys serving eligible sessions, including empty return legs attributable to the service. Independent household travel, personal staff commuting and household use outside the center are outside this declared product boundary. Disclose these exclusions for comparisons. | `ec-pef-2021` |\n| `boundary_residues` | residues and asset retirement | Track separately the wastewater discharge, putrescible food, used diapers, recycling and residual disposal streams, and asset recovery routes. Use actual collection and treatment contracts, including the relevant journey. Record an elementary emission only at its actual direct release or inside the linked treatment inventory. | `cdss-options-inspection`, `cdc-ece-hygiene-2024`, `ec-pef-2021` |\n\n"
@@ -1539,11 +1539,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6083
+              offset: 6077
               line: 59
               column: 1
             end:
-              offset: 6104
+              offset: 6098
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -1559,15 +1559,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46341"
+    - unit_id: "normative_46326"
       family: "allocation"
       span:
         start:
-          offset: 46341
+          offset: 46326
           line: 874
           column: 1
         end:
-          offset: 49868
+          offset: 49853
           line: 884
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | exclusive quantities and overlapping services | Subdivide by attributable room, activity, time, actual issues or submeter. A clock minute for one child counts once in the service delivering it. Separately classify pre-primary attendance, care-only sessions and unrelated uses of shared space. Treat feeding and hygiene inside an eligible integrated session as support rather than separate outputs; allocate separately delivered services to their own outputs. | `un-cpc3-2025`, `hhs-head-start-2025`, `ec-pef-2021` |\n| `allocate_shared` | common operations | Partition each shared pool by a verified physical cause. Prefer measured electricity, heat, or water demand by zone or task. For otherwise comparable rooms, use conditioned zone area times actual conditioning time for building baseload, supported by zone schedules and load checks. For shared laundry and kitchen use actual dry loads, equipment cycles or recipe issues, depending on the measured flow. Allocate preparation, turnover and closed-hour standing loads to beneficiary programmes using their attributable room reservation or zone service. Keep building bound or utilities allocated away from the cohort visible in the balance. | `cdss-options-inspection`, `ec-pef-2021` |\n| `allocate_assets` | each durable asset or independently replaced component | Assemble the full quantities for acquisition or construction, delivery, installation, maintenance and replacement, and retirement for each asset or component. Use causally relevant lifetime drivers in nonoverlapping intervals across every user, e.g. reserved conditioned area-hours for the building, assigned child-place-hours for cribs, verified reservation time for shared play fixtures or device use-hours for tablets. Assign dedicated standby and idle reservation to the beneficiary programme. Track truly unassigned periods as a separate residual and report their impact and cause. For each component and burden pool the sum of lifetime driver shares over all programmes, activities, sites or onward use and unassigned residual equals one. Use an evidenced lifetime scenario for future periods and test sensitivity to remaining life and utilization. | `cdss-options-inspection`, `hhs-head-start-2025`, `ec-pef-2021` |\n| `allocate_asset_replacement` | asset retirement, reuse and replacement | Model separately identifiable replacements over their own years and beneficiaries, or include them in a complete component profile once. Retain historical and projected uses when an asset changes programme, is leased, or gets a second user. Report which programme or residual bears early retirement and reconcile treatment or onward stock transfer to one complete original. Use mass fractions for material treatment routes and document the chosen recycling convention without a duplicate avoided-production credit. | `ec-pef-2021` |\n| `allocate_denominators` | reporting cohort and burden pools | Reject zero or missing eligible attendance and impossible, missing or unclosed allocation drivers. Do not replace the denominator with enrolled places or paid hours. If some classes are vacant, canceled or only partly attended, retain their consumed readiness resources in the appropriate shares. A separate child development outcome, fee, grant or staff headcount cannot allocate a physical burden without measured causal support. | `ec-pef-2021`, `cdss-options-inspection` |\n\n"
@@ -1587,11 +1587,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46341
+              offset: 46326
               line: 874
               column: 1
             end:
-              offset: 46381
+              offset: 46366
               line: 874
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1607,18 +1607,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_63159"
+    - unit_id: "normative_63141"
       family: "validation"
       span:
         start:
-          offset: 63159
+          offset: 63141
           line: 924
           column: 1
         end:
-          offset: 64890
+          offset: 64869
           line: 933
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_subclass` | scope | Require the documented under-36-month cohort, planned educational content and actual center-based delivery. Reject undifferentiated childcare, mixed ages or mixed programmes when eligible intervals and their resource attribution cannot be recovered. | `un-cpc3-2025`, `hhs-head-start-2025` |\n| `validate_attendance` | reference output | Require positive, finite and supported H from unique eligible child-minutes, reconciliation to room schedules and duration, and exactly one declared output of 1 Item(s), defined as 60 eligible child-minutes. Reject unsupported, missing, negative, duplicate or overlapping attendance, or conflicting cohort age. Investigate any attendance outside verified delivery or above recorded room capacity. | `hhs-head-start-2025`, `cdss-options-inspection` |\n| `validate_boundaries` | inventory completeness | Verify each actual branch, support operation and treatment route. Reject missing material quantities, missing controlled input identities at dataset use, duplicate purchased-service components or ignored shared meter and treatment balances. Trace wet waste and supplied clean product on their own bases. | `cdc-ece-hygiene-2024`, `cdss-options-inspection`, `ec-pef-2021` |\n| `validate_capital` | asset ledger | Require a positive supported lifetime denominator, finite fractions within zero and one, total lifetime shares of one for every component burden pool, and treatment or onward stock reconciliation. Reject missing lifetime intervals, unexplained residuals, duplicated capital profiles or replacement burdens, and treatment counted twice. | `ec-pef-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_subclass` | scope | Require the documented under-36-month cohort, planned educational content and actual center-based delivery. Reject undifferentiated childcare, mixed ages or mixed programmes when eligible intervals and their resource attribution cannot be recovered. | `un-cpc3-2025`, `hhs-head-start-2025` |\n| `validate_attendance` | reference output | Require positive, finite and supported H from unique eligible child-minutes, reconciliation to room schedules and duration, and exactly one declared output of 1 item, defined as 60 eligible child-minutes. Reject unsupported, missing, negative, duplicate or overlapping attendance, or conflicting cohort age. Investigate any attendance outside verified delivery or above recorded room capacity. | `hhs-head-start-2025`, `cdss-options-inspection` |\n| `validate_boundaries` | inventory completeness | Verify each actual branch, support operation and treatment route. Reject missing material quantities, missing controlled input identities at dataset use, duplicate purchased-service components or ignored shared meter and treatment balances. Trace wet waste and supplied clean product on their own bases. | `cdc-ece-hygiene-2024`, `cdss-options-inspection`, `ec-pef-2021` |\n| `validate_capital` | asset ledger | Require a positive supported lifetime denominator, finite fractions within zero and one, total lifetime shares of one for every component burden pool, and treatment or onward stock reconciliation. Reject missing lifetime intervals, unexplained residuals, duplicated capital profiles or replacement burdens, and treatment counted twice. | `ec-pef-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1635,11 +1635,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 63159
+              offset: 63141
               line: 924
               column: 1
             end:
-              offset: 63181
+              offset: 63163
               line: 924
               column: 23
           text: "## 9. Validation Rules"
@@ -1659,232 +1659,232 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_curriculum"
       identity_kind: "explicit"
-      unit_id: "normative_6083"
+      unit_id: "normative_6077"
       source_span:
         start:
-          offset: 7787
+          offset: 7781
           line: 74
           column: 1
         end:
-          offset: 8224
+          offset: 8218
           line: 74
           column: 438
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_carriers"
       identity_kind: "explicit"
-      unit_id: "normative_6083"
+      unit_id: "normative_6077"
       source_span:
         start:
-          offset: 8225
+          offset: 8219
           line: 75
           column: 1
         end:
-          offset: 8605
+          offset: 8599
           line: 75
           column: 381
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_routines"
       identity_kind: "explicit"
-      unit_id: "normative_6083"
+      unit_id: "normative_6077"
       source_span:
         start:
-          offset: 8606
+          offset: 8600
           line: 76
           column: 1
         end:
-          offset: 9123
+          offset: 9117
           line: 76
           column: 518
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_transport"
       identity_kind: "explicit"
-      unit_id: "normative_6083"
+      unit_id: "normative_6077"
       source_span:
         start:
-          offset: 9124
+          offset: 9118
           line: 77
           column: 1
         end:
-          offset: 9514
+          offset: 9508
           line: 77
           column: 391
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_residues"
       identity_kind: "explicit"
-      unit_id: "normative_6083"
+      unit_id: "normative_6077"
       source_span:
         start:
-          offset: 9515
+          offset: 9509
           line: 78
           column: 1
         end:
-          offset: 9967
+          offset: 9961
           line: 78
           column: 453
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_direct"
       identity_kind: "explicit"
-      unit_id: "normative_46341"
+      unit_id: "normative_46326"
       source_span:
         start:
-          offset: 46454
+          offset: 46439
           line: 878
           column: 1
         end:
-          offset: 46991
+          offset: 46976
           line: 878
           column: 538
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_shared"
       identity_kind: "explicit"
-      unit_id: "normative_46341"
+      unit_id: "normative_46326"
       source_span:
         start:
-          offset: 46992
+          offset: 46977
           line: 879
           column: 1
         end:
-          offset: 47715
+          offset: 47700
           line: 879
           column: 724
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_assets"
       identity_kind: "explicit"
-      unit_id: "normative_46341"
+      unit_id: "normative_46326"
       source_span:
         start:
-          offset: 47716
+          offset: 47701
           line: 880
           column: 1
         end:
-          offset: 48717
+          offset: 48702
           line: 880
           column: 1002
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_asset_replacement"
       identity_kind: "explicit"
-      unit_id: "normative_46341"
+      unit_id: "normative_46326"
       source_span:
         start:
-          offset: 48718
+          offset: 48703
           line: 881
           column: 1
         end:
-          offset: 49325
+          offset: 49310
           line: 881
           column: 608
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_denominators"
       identity_kind: "explicit"
-      unit_id: "normative_46341"
+      unit_id: "normative_46326"
       source_span:
         start:
-          offset: 49326
+          offset: 49311
           line: 882
           column: 1
         end:
-          offset: 49866
+          offset: 49851
           line: 882
           column: 541
     - pointer: "/validation_rules/0"
       rule_id: "validate_subclass"
       identity_kind: "explicit"
-      unit_id: "normative_63159"
+      unit_id: "normative_63141"
       source_span:
         start:
-          offset: 63254
+          offset: 63236
           line: 928
           column: 1
         end:
-          offset: 63577
+          offset: 63559
           line: 928
           column: 324
     - pointer: "/validation_rules/1"
       rule_id: "validate_attendance"
       identity_kind: "explicit"
-      unit_id: "normative_63159"
+      unit_id: "normative_63141"
       source_span:
         start:
-          offset: 63578
+          offset: 63560
           line: 929
           column: 1
         end:
-          offset: 64072
+          offset: 64051
           line: 929
-          column: 495
+          column: 492
     - pointer: "/validation_rules/2"
       rule_id: "validate_boundaries"
       identity_kind: "explicit"
-      unit_id: "normative_63159"
+      unit_id: "normative_63141"
       source_span:
         start:
-          offset: 64073
+          offset: 64052
           line: 930
           column: 1
         end:
-          offset: 64496
+          offset: 64475
           line: 930
           column: 424
     - pointer: "/validation_rules/3"
       rule_id: "validate_capital"
       identity_kind: "explicit"
-      unit_id: "normative_63159"
+      unit_id: "normative_63141"
       source_span:
         start:
-          offset: 64497
+          offset: 64476
           line: 931
           column: 1
         end:
-          offset: 64888
+          offset: 64867
           line: 931
           column: 392
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6083"
+      unit_id: "normative_6077"
       source_span:
         start:
-          offset: 6083
+          offset: 6077
           line: 59
           column: 1
         end:
-          offset: 6104
+          offset: 6098
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6083"
+      unit_id: "normative_6077"
       source_span:
         start:
-          offset: 6132
+          offset: 6126
           line: 63
           column: 1
         end:
-          offset: 7714
+          offset: 7708
           line: 70
           column: 252
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46341"
+      unit_id: "normative_46326"
       source_span:
         start:
-          offset: 46341
+          offset: 46326
           line: 874
           column: 1
         end:
-          offset: 46381
+          offset: 46366
           line: 874
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_63159"
+      unit_id: "normative_63141"
       source_span:
         start:
-          offset: 63159
+          offset: 63141
           line: 924
           column: 1
         end:
-          offset: 63181
+          offset: 63163
           line: 924
           column: 23
 projection_metadata:
@@ -1894,5 +1894,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:04b15cda5c26e72cff7360dddf3beac96bdc9d3695cfaafcd7fd14f34dd0aeff"
-  generated_content_sha256: "sha256:246a26754ef849880f90050f17a3902c3e2af8a432c206fa46badb57488ba5d7"
+    sha256: "sha256:3236053b3d13d08c328b3947f25d2caad70e97711c00986bbb36e02bf5e53651"
+  generated_content_sha256: "sha256:dc3d785fe4a930bad0c195d8d41b3db70ee2009a1181d47ae3bfd4da6894176c"

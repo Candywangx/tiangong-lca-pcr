@@ -41,7 +41,7 @@ Children aged three through five at attendance are within this route. Exclude un
 | Reference product flow | Delivered pre-primary classroom education attendance unit |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| Reference unit | Item(s) |
+| Reference unit | item |
 | Required qualifiers | Facility and room cohort; curriculum and education level; age bands at attendance; session schedule and actual attendance coverage; group size and educator ratio; integrated meals and routines; reporting period and location; shared rooms and programme splits; asset and transport boundary. |
 
 Declare the qualifiers in the dataset metadata, process notes, exchange comment or equivalent foreground documentation.
@@ -50,7 +50,7 @@ Declare the qualifiers in the dataset metadata, process notes, exchange comment 
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| `eligible_attendance` | reference product | Number of items | Item(s) | One delivery unit equals 60 eligible child-minutes. Intersect each child's documented presence with the education session actually delivered and the interval from the third birthday up to the sixth birthday. Deduplicate and merge overlaps across rooms and activity records before summing. Keep fractional delivered units until final reporting. |
+| `eligible_attendance` | reference product | Number of items | item | One delivery unit equals 60 eligible child-minutes. Intersect each child's documented presence with the education session actually delivered and the interval from the third birthday up to the sixth birthday. Deduplicate and merge overlaps across rooms and activity records before summing. Keep fractional delivered units until final reporting. |
 | `numerator_quantity` | attributable physical exchanges | Flow-specific property | Exchange unit | Preserve actual meter commodity and units. Use the correct meter multiplier and gas reference conditions. Scale purchased classroom and cleaning supplies by physical use and document any count-to-mass conversion against batch-specific net contents. |
 | `same_period` | foreground quantity and attendance | Exchange-specific property | Quantity per reference flow | Divide each eligible programme quantity by eligible units for that site and period. Collect full occupied and idle intervals, or disclose an incomplete period and withhold use as a representative full-cycle dataset. |
 
@@ -81,7 +81,7 @@ Declare the qualifiers in the dataset metadata, process notes, exchange comment 
 
 | process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
-| `classroom` | Curriculum preparation and class delivery | required | | Provide and document eligible classroom and outdoor sessions. | 1 Item(s) |
+| `classroom` | Curriculum preparation and class delivery | required | | Provide and document eligible classroom and outdoor sessions. | 1 item |
 | `facility` | Room climate, lighting and water supply | required | | Condition and operate classrooms and shared site areas. | Per reference flow |
 | `hygiene` | Classroom hygiene and waste handoff | required | | Supply hygiene and turnover, and route facility and classroom residues. | Per reference flow |
 | `meal` | Meals in the programme day | conditional | Meals or snacks are prepared or served in an eligible programme. | Account for physical food supply, service and discards. | Per reference flow |
@@ -148,8 +148,8 @@ Net mass of formulated adhesive issued and used where the product label identifi
 Actual, non-overlapping eligible child attendance within the delivered group curriculum. A delivery unit represents 60 eligible child-minutes.
 
 - Selected flow: Delivered pre-primary classroom education attendance unit
-- Flow property / unit: Number of items / Item(s)
-- Amount rule: 1 Item(s)
+- Flow property / unit: Number of items / item
+- Amount rule: 1 item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -561,7 +561,7 @@ Attributed mass of installed fired clay brick where the asset inventory confirms
 Attributed count from the register of installed stainless-steel slides, with manufacturing and retirement inventory tied to the actual design.
 
 - Selected flow: Stainless-steel playground slide
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Attributable physical quantity divided by eligible delivered units.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -576,7 +576,7 @@ Attributed count from the register of installed stainless-steel slides, with man
 Attributed count from the furniture register where the item uses the named material and has a compatible life-cycle profile.
 
 - Selected flow: Plywood classroom shelf
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Attributable physical quantity divided by eligible delivered units.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -591,7 +591,7 @@ Attributed count from the furniture register where the item uses the named mater
 Attributed number of units of this heat pump type, where installed. Keep operational electricity and service fills separate from asset manufacture.
 
 - Selected flow: Air-to-water heat pump
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Attributable physical quantity divided by eligible delivered units.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

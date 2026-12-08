@@ -41,7 +41,7 @@ Develop the inventory by campus, grade, and school year. Leonard R. Flynn Elemen
 | Reference product flow | Delivered primary pupil-grade-year equivalent |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| Reference unit | Item(s) |
+| Reference unit | item |
 | Required qualifiers | Campus and local primary grade; adopted curriculum for literacy and mathematics and other subject scope; official instructional calendar and grade minutes; verified actual attendance and coverage; scheduled and delivered assessment approach; grade enrolment and class organization; climate with year and facility zones; included support from the campus and district including meal and transport scope; shared grades and excluded programmes; asset service-life assumptions. |
 
 In the foreground records, declare the full grade-year duration, actual qualified instructional minutes, and attendance-equivalent delivered units separately. Describe cross-grade datasets as a documented, consistent mix of eligible grade units and report its component quantities.
@@ -82,7 +82,7 @@ In the foreground records, declare the full grade-year duration, actual qualifie
 
 | process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
-| `grade_delivery` | Grade teaching and assessment | required | | Teach scheduled subjects and determine delivered grade-year equivalents. | 1 Item(s) |
+| `grade_delivery` | Grade teaching and assessment | required | | Teach scheduled subjects and determine delivered grade-year equivalents. | 1 item |
 | `campus_service` | Campus thermal, electric and water service | required | | Operate classrooms and shared spaces; track measured utility and on-site emission pathways. | Per reference flow |
 | `school_meals` | School food service and meal cleanup | conditional | The school provides food, storage or serving during the programme day. | Account for received and prepared meals, associated packaging and wastes. | Per reference flow |
 | `custodial` | Custodial operations and separated waste routes | required | | Record cleaning supplies and reconcile material, water and waste pathways. | Per reference flow |
@@ -164,8 +164,8 @@ Net consumed solid writing supplies of the stated product in the mapped grade, m
 One normalized delivery unit represents one planned grade duration of eligible verified pupil instruction distributed over the counted cohort.
 
 - Selected flow: Delivered primary pupil-grade-year equivalent
-- Flow property / unit: Number of items / Item(s)
-- Amount rule: 1 Item(s)
+- Flow property / unit: Number of items / item
+- Amount rule: 1 item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -347,7 +347,7 @@ Direct loss of identified R-134a unrecovered from installed systems, calculated 
 Track a defined purchased prepared lunch, with meal specification, dispatch, deliveries and leftovers, for the contracted-meal route.
 
 - Selected flow: Prepared school lunch portion
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -577,7 +577,7 @@ Documented assembly area by installed specification for a building model that ac
 Attributed life-cycle fraction of school-operated laptops used for teaching or assessment, tracked by device asset and scheduled use.
 
 - Selected flow: Portable laptop computer
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -592,7 +592,7 @@ Attributed life-cycle fraction of school-operated laptops used for teaching or a
 Furniture register count and actual construction for the specified desk design where used. Trace changes of grade ownership.
 
 - Selected flow: Plywood-top school desk
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -611,7 +611,7 @@ Furniture register count and actual construction for the specified desk design w
 Retired laptops handed to the confirmed e-waste route. Record redeployed devices as transferred service capacity rather than discarded devices.
 
 - Selected flow: Discarded laptop computer
-- Flow property / unit: Number of items / Item(s)
+- Flow property / unit: Number of items / item
 - Amount rule: Annual grade-attributed quantity per delivered pupil-grade-year equivalent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -724,7 +724,7 @@ Each listed material, utility, emission and waste stream is conditional on the d
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_grade_calendar` | `grade_delivery` | full-grade calendar and eligible delivery | instructional calendar and attendance record | approved days and instructional minutes by grade, breaks, delivered blocks, pupil pseudonym, grade, enrolment interval, present/not-present and partial-day exception, programme, transfers and cancellations, assessment schedule | Reconstruct taught time from approved instructional schedule, actual school events, signed attendance data and short-day or cancellation records. Resolve uncertain cells at school; supply only anonymized grade aggregates to the data package. | scheduled grade min, delivered pupil-min, Item(s) | daily and on calendar change; validate by term | one complete declared grade year | relevant teaching rooms, approved curricular activities and consolidating providers | per reference flow | approved timetable, delivered-day log, attendance exception and duplicate checks |
+| `cp_grade_calendar` | `grade_delivery` | full-grade calendar and eligible delivery | instructional calendar and attendance record | approved days and instructional minutes by grade, breaks, delivered blocks, pupil pseudonym, grade, enrolment interval, present/not-present and partial-day exception, programme, transfers and cancellations, assessment schedule | Reconstruct taught time from approved instructional schedule, actual school events, signed attendance data and short-day or cancellation records. Resolve uncertain cells at school; supply only anonymized grade aggregates to the data package. | scheduled grade min, delivered pupil-min, item | daily and on calendar change; validate by term | one complete declared grade year | relevant teaching rooms, approved curricular activities and consolidating providers | per reference flow | approved timetable, delivered-day log, attendance exception and duplicate checks |
 | `cp_teaching_stock` | `grade_delivery` | grade consumables, tests and distributed support | procurement and issue ledger | material identity, delivered quantities, beginning/ending stock, transfers, grade allocations, reusable status, print information and actual mass, ICT service coverage where applicable | Trace directed stock issue and reconcile shared stock and copy records. Measure physical contents of representative packs or use verified specifications. Record district facility and hosted service claims with their physical usage and scope. | kg by material, sheets or use-minutes as driver | each issue, reconcile at terms and year-end | same academic cycle, including teacher planning periods | grade rooms, library or assessment stores and relevant district operations | per reference flow | records of issue and return, metered printing, material labels and coverage of purchased services |
 | `cp_campus_meters` | `campus_service` | measured utility and space use | meter, bill and usage diary | meter ID and unit, period reads, multiplier, thermal zones, detailed loads, reserve and actual room bookings, climate and control settings, school and nonschool days, water end uses | Reconcile billing and building-meter intervals to a single ledger, then work downward to submeters, end-use checks and room attribution. Mark bills spanning school terms and breaks. Identify separately metered occupiers, exported generation and kitchen loads. | kWh, m3, zone-area hours, fixture events | interval measurements where available and one billing reconciliation per month | continuous annual cycle with term and break periods separated | grade zones and all common areas and services upstream of each main meter | per reference flow | meter topology and calibration, bills, sampled zone load, weather and control assumptions |
 | `cp_hvac` | `campus_service` | refrigerant charge and losses | HVAC service record | tag, refrigerant composition, opening and closing in-unit mass, additions, recovery, transfer, disposal and served zones | Pair maintenance tickets with asset registry and service dates, then construct a separate charge balance for each confirmed refrigerant and connected equipment group. | kg by chemical or registered formulation | installation, recharge, repair, retirement and year-end | annual cycle and equipment changes applied to the correct period | school equipment with served zones and central plant | per reference flow | nameplate, fill and recovery weights, contractor declaration and recharge balance |
