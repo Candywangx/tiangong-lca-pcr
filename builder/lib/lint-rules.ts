@@ -378,6 +378,10 @@ function validatePcrProjection(
   markdown = "",
 ): void {
   const relativePath = toRepoRelative(root, markdownPath);
+  for (const issue of projection.projectionIssues) {
+    const context = `${relativePath}: process ${issue.processId} flow "${issue.role || issue.name || issue.rowId}"`;
+    problems.push(`${context} ${issue.message}`);
+  }
   const rows = inventoryRows(projection.processInventory);
   if (!material && rows.length === 0 && projection.processMap.length === 0) {
     return;
@@ -422,6 +426,8 @@ function validatePcrProjection(
     }
     if (!FLOW_TYPE_VALUES.has(row.flow_type)) {
       problems.push(`${context} has invalid flow_type "${row.flow_type}"`);
+    } else if (row.flow_type !== flowType) {
+      problems.push(`${context} has mismatched flow_type "${row.flow_type}" in "${flowType}" group`);
     }
     if (material && isCollectionFlowName(row.name)) {
       const finding =
@@ -644,7 +650,15 @@ function inspectChineseMarkdown(root: string, markdownPath: string, markdown: st
     }
   }
 
-  return envelope.body.trim() ? parsePcrMarkdownToStructured(markdown) : null;
+  if (!envelope.body.trim()) {
+    return null;
+  }
+  const chineseProjection = parsePcrMarkdownToStructured(markdown);
+  for (const issue of chineseProjection.projectionIssues) {
+    const context = `${relativePath}: process ${issue.processId} flow "${issue.role || issue.name || issue.rowId}"`;
+    problems.push(`${context} ${issue.message}`);
+  }
+  return chineseProjection;
 }
 
 function validateBilingualRuleAlignment(

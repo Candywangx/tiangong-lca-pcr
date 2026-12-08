@@ -1,4 +1,4 @@
-import {planDemandSearch, type DemandLayout} from "./search-demand-build.ts";
+import {planDemandSearch, evaluateDemandSearchWarnings, type DemandLayout} from "./search-demand-build.ts";
 import {requiresRawManifest,rawManifestBytes}from'../lib/raw-manifest.ts';
 import {createRawManifest,createRawBinding}from'./raw-manifest-export.ts';
 import {writeRawHttpIndex}from'./raw-http-export.ts';
@@ -937,7 +937,11 @@ async function generate() {
     const rawBytes = shards.reduce((sum, shard) => sum + shard.bytes, manifestAsset.bytes);
     const gzipBytes = shards.reduce((sum, shard) => sum + shard.gzipBytes, manifestAsset.gzipBytes);
     if (rawBytes !== layout.rawBytes || gzipBytes !== layout.gzipBytes) throw new Error("Search layout accounting mismatch");
-    console.log(JSON.stringify({event: "search-index-size", language, rawBytes, gzipBytes, shards: logicalShardCount, physicalFiles: shards.length, records: recordCount}));
+    const searchWarnings = evaluateDemandSearchWarnings(layout);
+    for (const warning of searchWarnings) {
+      console.log(JSON.stringify({event: "search-budget-warning", ...warning}));
+    }
+    console.log(JSON.stringify({event: "search-index-size", language, rawBytes, gzipBytes, shards: logicalShardCount, physicalFiles: shards.length, records: recordCount, warningCount: searchWarnings.length}));
     searchRoots[language] = {sourceCommit: commit, sha256: manifestAsset.sha256, bytes: manifestAsset.bytes};
     report.search.push({
       language,

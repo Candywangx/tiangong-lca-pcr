@@ -62,7 +62,7 @@ sys.exit(1 if failed else 0)
   put(path.join(root,'scripts/vendor/workspace-seo/check.py'),checker);save(path.join(root,'scripts/vendor/workspace-seo/manifest.json'),{schema:1,generated:true,source_repository:'tiangong-lca/workspace',source_path:'scripts/seo/check.py',source_commit:'a'.repeat(40),sha256:createHash('sha256').update(checker).digest('hex')});
   git('add','.');git('commit','--no-gpg-sign','-qm','synthetic source');const base=git('rev-parse','HEAD');
   if(mode==='data'){appendFileSync(path.join(root,'library/pcrs/domain/category/item/manifest.yaml'),'# changed canonical fixture\n');git('add','.');git('commit','--no-gpg-sign','-qm','canonical data fixture');}
-  const head=git('rev-parse','HEAD'),env={GITHUB_SHA:head,CI_HEAD_SHA:head,CI_EVENT_NAME:mode==='full'?'workflow_call':'pull_request',CI_WORKFLOW_INPUTS:mode==='full'?JSON.stringify({product_tag:''}):'{}',...(mode==='data'?{CI_BASE_SHA:base}:{}),GITHUB_RUN_ID:'101',GITHUB_RUN_ATTEMPT:'2'};
+  const head=git('rev-parse','HEAD'),env={GITHUB_SHA:head,CI_HEAD_SHA:head,CI_EVENT_NAME:mode==='full'?'workflow_call':'push',CI_WORKFLOW_INPUTS:mode==='full'?JSON.stringify({product_tag:''}):'{}',...(mode==='data'?{CI_BASE_SHA:base}:{}),GITHUB_RUN_ID:'101',GITHUB_RUN_ATTEMPT:'2'};
   save(path.join(planDirectory,'ci.json'),createCiPlan(root,{event:env.CI_EVENT_NAME,reusable:mode==='full',head,...(mode==='data'?{base}:{})}));
   if(mode==='full')writeQualificationPlan(root,path.join(planDirectory,'qualification.json'));
   const identity=readProductIdentity(root),counts={pcrs:1,pages:2,languages:2,sourceBytes:100};

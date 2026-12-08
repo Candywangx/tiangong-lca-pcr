@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export type QualificationMode = 'full' | 'data' | 'pr-code' | 'docs-only';
+export type QualificationMode = 'full' | 'data' | 'pr-data' | 'pr-code' | 'docs-only';
 export interface QualificationDecision {
   readonly mode: QualificationMode;
   readonly reason: string;
@@ -62,8 +62,12 @@ export function classifyQualification(context: ChangeContext): QualificationDeci
   if (!paths.length) return full('empty-diff');
   if (paths.some(p => p.includes('\\') || /[\u0000-\u0020\u007f]/u.test(p)
     || path.posix.isAbsolute(p) || p.split('/').some(part => part === '..' || part === '.' || part === ''))) return full('unrecognized-path');
-  if (changedPcrs.length && paths.every(p => canonical.test(p) || derived.has(p)
-    || /^docs\/adr\/[0-9]{4}-[a-z0-9-]+\.md$/u.test(p))) {
+  const isDataPath = (p: string): boolean => canonical.test(p) || derived.has(p)
+    || /^docs\/adr\/[0-9]{4}-[a-z0-9-]+\.md$/u.test(p);
+  if (context.event === 'pull_request' && changedPcrs.length && paths.every(p => isDataPath(p) || isDocsOnlyPath(p))) {
+    return { mode: 'pr-data', reason: 'pr-canonical-records-and-bounded-derived-data', changedPaths: paths, changedPcrs };
+  }
+  if (changedPcrs.length && paths.every(isDataPath)) {
     return { mode: 'data', reason: 'canonical-records-and-bounded-derived-data', changedPaths: paths, changedPcrs };
   }
   // PR-only reduced lanes never apply to main pushes, reusable releases, ADRs, web/docs-app,

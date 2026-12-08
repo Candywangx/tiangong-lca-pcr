@@ -3,6 +3,9 @@ import type { NormativeRule } from "../../packages/pcr-core/src/compiler/normati
 import { renderYaml } from "../../packages/pcr-core/src/yaml-lite.ts";
 import { buildProjectionMetadata, PROJECTION_SOURCE_PATH, sha256Fingerprint } from "../../packages/pcr-core/src/projection-integrity.ts";
 
+const YAML_12_CORE_NON_STRING_PATTERN =
+  /^(?:~|null|true|false|[-+]?(?:0o[0-7]+|0x[0-9a-f]+|(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][-+]?[0-9]+)?|\.inf)|\.nan)$/iu;
+
 function yamlScalar(value: unknown): string {
   if (value === null || value === undefined || value === "") {
     return "\"\"";
@@ -12,7 +15,13 @@ function yamlScalar(value: unknown): string {
 
 function yamlPlainOrQuoted(value: unknown): string {
   const normalized = String(value ?? "");
-  if (/^[A-Za-z0-9_.-]+$/u.test(normalized)) {
+  if (
+    normalized.length > 0 &&
+    !normalized.startsWith("-") &&
+    !normalized.startsWith(".") &&
+    /^[A-Za-z0-9_.-]+$/u.test(normalized) &&
+    !YAML_12_CORE_NON_STRING_PATTERN.test(normalized)
+  ) {
     return normalized;
   }
   return yamlScalar(normalized);
@@ -156,7 +165,7 @@ export function structuredProjectionYaml(projection: PcrMarkdownProjection, { so
     lines.push("  []");
   } else {
     for (const processEntry of projection.processMap) {
-      lines.push("  - id: " + processEntry.id);
+      lines.push("  - id: " + yamlPlainOrQuoted(processEntry.id));
       yamlKeyValue(lines, 4, "name", processEntry.name);
       yamlKeyValue(lines, 4, "inclusion", processEntry.inclusion);
       yamlKeyValue(lines, 4, "inclusion_condition", processEntry.inclusion_condition);
@@ -170,7 +179,7 @@ export function structuredProjectionYaml(projection: PcrMarkdownProjection, { so
     lines.push("  []");
   } else {
     for (const processEntry of projection.processInventory) {
-      lines.push("  - id: " + processEntry.id);
+      lines.push("  - id: " + yamlPlainOrQuoted(processEntry.id));
       yamlKeyValue(lines, 4, "label", processEntry.label);
       for (const direction of ["inputs", "outputs"] as const) {
         lines.push(`    ${direction}:`);

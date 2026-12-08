@@ -9,19 +9,22 @@ import { classifyQualification, createCiPlan, isReusableContext, verifyCiPlan } 
 const pcr = 'library/pcrs/machinery/general/machine/pcr.en-US.md';
 const decision = (paths: readonly string[], options: Partial<{event:string;reusable:boolean;verifiedDiff:boolean;forceFull:boolean}> = {}) => classifyQualification({event:'pull_request',reusable:false,verifiedDiff:true,paths,...options});
 
-test('only bounded canonical data and associated derived data use the data lane', () => {
+test('only bounded canonical data and associated derived data use pr-data on PRs and data on main push', () => {
   const value = decision([pcr,pcr,pcr.replace('en-US','zh-CN'),'library/catalog.yaml','library/indexes/pcr-index.yaml',
     'classifications/mappings/cpc-3.0-to-pcr.yaml','classifications/indexes/cpc-3.0-coverage.json','classifications/aliases/pcr-id-aliases.yaml','docs/adr/0300-accept-machine-mapping.md']);
-  assert.equal(value.mode,'data');assert.equal(value.changedPaths.length,8);
+  assert.equal(value.mode,'pr-data');assert.equal(value.changedPaths.length,8);
   assert.deepEqual(value.changedPcrs,['library/pcrs/machinery/general/machine']);
+  assert.equal(decision([pcr,'AGENTS.md','README.md','.docpact/config.yaml','docs/authoring-guide.md']).mode,'pr-data');
   assert.equal(decision([pcr.replace('pcr.en-US.md','manifest.yaml')],{event:'push'}).mode,'data');
+  assert.equal(decision([pcr,'AGENTS.md'],{event:'push'}).mode,'full');
+  assert.equal(decision([pcr],{forceFull:true}).mode,'full');
 });
 
 test('unknown, mixed, shared, executable, history and optional-language changes select full', () => {
   for (const name of ['package.json','package-lock.json','.github/workflows/validate.yml','scripts/engineering/ci-plan.ts',
     'builder/lib/markdown-projection.ts','library/modules/core/allocation.md','classifications/systems/cpc/3.0/source.csv',
     pcr.replace('en-US','de-DE'),pcr.replace('pcr.en-US.md','revision/pcr.en-US.md'),
-    pcr.replace('pcr.en-US.md','release-history.yaml'),'docs/authoring-guide.md','README.md','unknown']) {
+    pcr.replace('pcr.en-US.md','release-history.yaml'),'unknown']) {
     assert.equal(decision([pcr,name]).mode,'full',name);
   }
   assert.equal(decision(['library/catalog.yaml']).reason,'no-selected-canonical-record');
@@ -78,7 +81,7 @@ function repository(t: import('node:test').TestContext) {
 }
 
 test('actual Git diff binds added/deleted records and refuses head/source drift', t => {
-  const f=repository(t);const plan=createCiPlan(f.root,f.context);assert.equal(plan.mode,'data');
+  const f=repository(t);const plan=createCiPlan(f.root,f.context);assert.equal(plan.mode,'pr-data');
   assert.deepEqual(verifyCiPlan(f.root,plan,f.context),plan);
   assert.throws(()=>verifyCiPlan(f.root,{...plan,mode:'full'},f.context),/changed/);
   assert.throws(()=>verifyCiPlan(f.root,{...plan,extra:true},f.context),/changed/);
@@ -89,7 +92,8 @@ test('actual Git diff binds added/deleted records and refuses head/source drift'
   writeFileSync(path.join(f.root,pcr),'drift\n');assert.throws(()=>createCiPlan(f.root,f.context));
   f.git('checkout','--',pcr);f.git('rm',pcr);f.git('commit','-qm','delete');
   const deleted=createCiPlan(f.root,{...f.context,base:f.head,head:f.git('rev-parse','HEAD')});
-  assert.equal(deleted.mode,'data');assert.deepEqual(deleted.changedPaths,[pcr]);
+  assert.equal(deleted.mode,'pr-data');assert.deepEqual(deleted.changedPaths,[pcr]);
+  assert.equal(createCiPlan(f.root,{...f.context,event:'push',base:f.head,head:f.git('rev-parse','HEAD')}).mode,'data');
 });
 
 test('missing history, new branch and nonancestor bases fail back to full', t => {
