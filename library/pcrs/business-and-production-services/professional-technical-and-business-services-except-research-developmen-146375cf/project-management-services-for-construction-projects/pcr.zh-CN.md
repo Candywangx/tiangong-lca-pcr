@@ -112,7 +112,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -140,7 +140,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -168,7 +168,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -202,7 +202,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -230,7 +230,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -258,7 +258,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -292,7 +292,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -322,7 +322,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -350,7 +350,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -378,7 +378,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -412,7 +412,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -444,7 +444,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -478,7 +478,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 
@@ -502,7 +502,7 @@ sync_with: pcr.en-US.md
 
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
 
-- 数量规则：1 Item(s)
+- 数量规则：1 件
 
 - 数值来源模式：前景记录（`foreground_record`）
 
@@ -510,7 +510,7 @@ sync_with: pcr.en-US.md
 
 - 归一化基准：每个声明的参考流
 
-- 基准类型：process_output
+- 基准类型：reference_flow
 
 - 证据类型：collected_record
 

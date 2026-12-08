@@ -112,7 +112,7 @@ Office management, finance/design coordination and tender-control electricity; s
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -140,7 +140,7 @@ Actual scheduling/document-control computation; storage and network must have di
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -168,7 +168,7 @@ Only actual purchased compatible management scope; internal closeout work is nev
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -202,7 +202,7 @@ Actual management cabin/inspection-device use; exclude contractor construction p
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -230,7 +230,7 @@ Conditional on actual finance/tender/site/closeout rail journeys; other actual m
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -258,7 +258,7 @@ Actual management travel accommodation; cancelled bookings are not occupied nigh
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -292,7 +292,7 @@ Eligible unexpanded native manufacturing draw only, not physical movement of a p
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -322,7 +322,7 @@ Actual management printing; woodfree is chemical-pulp-based, not an assumed comp
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -350,7 +350,7 @@ Conditional on separately collected office or management-cabin supplied potable 
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -378,7 +378,7 @@ Conditional on actual metered purchased hot-water heat; physical heat-network co
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -412,7 +412,7 @@ Only with actual operator evidence: entry sorted accepted paper, pulping and scr
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -444,7 +444,7 @@ Generation output only: no supplier expansion; separate onsite, dispatched, rece
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -478,7 +478,7 @@ Actual internal defect-log, handover and finite contractual follow-up work; even
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 
@@ -510,7 +510,7 @@ Completed contractual management output, not a claim that the physical project h
 
 - Normalization basis: per declared reference flow
 
-- Basis kind: process_output
+- Basis kind: reference_flow
 
 - Evidence kind: collected_record
 

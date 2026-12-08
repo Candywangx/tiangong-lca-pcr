@@ -114,7 +114,7 @@ Meter the actual prepare circuit, including startup, calibration, failed tests a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prepare_electricity`
 - Sources: `ghg-product-2011`
@@ -133,7 +133,7 @@ Conditional configured asset; native eligible manufacture draw only. Physical mo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_saw`
 - Sources: `ghg-product-2011`
@@ -152,7 +152,7 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_coupon`
 - Sources: `ghg-product-2011`
@@ -171,7 +171,7 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pmma_coupon`
 - Sources: `ghg-product-2011`
@@ -190,7 +190,7 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cotton_specimen`
 - Sources: `ghg-product-2011`
@@ -209,7 +209,7 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pine_specimen`
 - Sources: `ghg-product-2011`
@@ -228,7 +228,7 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glass_specimen`
 - Sources: `ghg-product-2011`
@@ -247,7 +247,7 @@ Only when acquired specifically for this service and upstream manufacture remain
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concrete_specimen`
 - Sources: `ghg-product-2011`
@@ -266,7 +266,7 @@ Conditional actual preparation or thermal material; no universal recipe. Include
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sic_paper`
 - Sources: `ghg-product-2011`
@@ -285,7 +285,7 @@ Conditional actual preparation or thermal material; no universal recipe. Include
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol`
 - Sources: `ghg-product-2011`
@@ -304,7 +304,7 @@ Conditional actual preparation or thermal material; no universal recipe. Include
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distilled_water`
 - Sources: `ghg-product-2011`
@@ -329,7 +329,7 @@ Only ethanol actually emitted to the declared air compartment; no supplier call.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_air`
 - Sources: `ghg-product-2011`
@@ -354,7 +354,7 @@ Meter the actual mechanical circuit, including startup, calibration, failed test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_electricity`
 - Sources: `ghg-product-2011`
@@ -373,7 +373,7 @@ Conditional configured asset; native eligible manufacture draw only. Physical mo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_load_frame`
 - Sources: `nist-metal-mechanical-2012`
@@ -392,7 +392,7 @@ Conditional configured asset; native eligible manufacture draw only. Physical mo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardness_tester`
 - Sources: `nist-metal-mechanical-2012`
@@ -411,7 +411,7 @@ Conditional configured asset; native eligible manufacture draw only. Physical mo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_impact_tester`
 - Sources: `nist-metal-mechanical-2012`
@@ -430,7 +430,7 @@ Conditional configured asset; native eligible manufacture draw only. Physical mo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fatigue_rig`
 - Sources: `nist-metal-mechanical-2012`
@@ -457,7 +457,7 @@ Meter the actual electrical circuit, including startup, calibration, failed test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrical_electricity`
 - Sources: `ghg-product-2011`
@@ -476,7 +476,7 @@ Conditional configured asset; native eligible manufacture draw only. Physical mo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conductivity_meter`
 - Sources: `ghg-product-2011`
@@ -503,7 +503,7 @@ Meter the actual thermal circuit, including startup, calibration, failed tests a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_electricity`
 - Sources: `ghg-product-2011`
@@ -522,7 +522,7 @@ Conditional configured asset; native eligible manufacture draw only. Physical mo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_furnace`
 - Sources: `ghg-product-2011`
@@ -541,7 +541,7 @@ Conditional actual preparation or thermal material; no universal recipe. Include
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_argon`
 - Sources: `ghg-product-2011`
@@ -560,7 +560,7 @@ Conditional actual preparation or thermal material; no universal recipe. Include
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_nitrogen`
 - Sources: `ghg-product-2011`
@@ -587,7 +587,7 @@ Meter the actual radiometric circuit, including startup, calibration, failed tes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_radiometric_electricity`
 - Sources: `ghg-product-2011`
@@ -606,7 +606,7 @@ Conditional configured asset; native eligible manufacture draw only. Physical mo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gamma_spectrometer`
 - Sources: `ghg-product-2011`
@@ -625,7 +625,7 @@ Conditional configured asset; native eligible manufacture draw only. Physical mo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cs137_reference`
 - Sources: `ghg-product-2011`
@@ -652,7 +652,7 @@ Meter the actual report circuit, including startup, calibration, failed tests an
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_report_electricity`
 - Sources: `ghg-product-2011`
@@ -671,7 +671,7 @@ Conditional configured asset; native eligible manufacture draw only. Physical mo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_desktop`
 - Sources: `ghg-product-2011`
@@ -694,7 +694,7 @@ One accepted service reference, including the declared specimen set, test proper
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output`
 - Sources: `un-cpc3-2025`
@@ -719,7 +719,7 @@ Only if operator evidence confirms dry sorting and cold shearing, excluding melt
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_sort_shear`
 - Sources: `ghg-product-2011`
@@ -742,7 +742,7 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_coupon_waste`
 - Sources: `ghg-product-2011`
@@ -761,7 +761,7 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pmma_coupon_waste`
 - Sources: `ghg-product-2011`
@@ -780,7 +780,7 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cotton_specimen_waste`
 - Sources: `ghg-product-2011`
@@ -799,7 +799,7 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pine_specimen_waste`
 - Sources: `ghg-product-2011`
@@ -818,7 +818,7 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glass_specimen_waste`
 - Sources: `ghg-product-2011`
@@ -837,7 +837,7 @@ Only measured material newly designated as waste; retained or returned nonwaste 
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concrete_specimen_waste`
 - Sources: `ghg-product-2011`
@@ -856,7 +856,7 @@ Gross-mixture waste mass with measured ethanol fraction and contaminant identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ethanol_waste`
 - Sources: `ghg-product-2011`

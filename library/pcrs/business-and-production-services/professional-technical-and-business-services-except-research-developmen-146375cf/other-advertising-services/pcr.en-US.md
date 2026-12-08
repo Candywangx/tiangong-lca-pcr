@@ -22,7 +22,7 @@ GHG Product Standard 2011 supports general service magnitude/duration/quality, t
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.other-advertising-services |
-| classification_refs | CPC3.0 83619; context only, no accepted mapping is created |
+| classification_refs | CPC3.0 83619; classification context only. This field does not authorize a mapping; accepted relations are owned by classifications/mappings/. |
 | covered_products | Aerial advertising, free-sample/material delivery, point-of-sale demonstration/presentation, sales promotion without order-taking |
 | excluded_products | Modelling agencies; independent mailing; distinct full campaign/direct-marketing/media-space services outside actual bundled input scope |
 | representative_product | One completed contracted promotion service with declared stratum; example: dry roasted ground coffee samples and printed leaflets at point of sale |

@@ -416,7 +416,7 @@ process_inventory:
           name: "Jet A-1 aviation turbine fuel"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Mandatory quantity determination: Actual controlled Jet A-1 aviation turbine fuel supply portions physically consumed or irreversibly lost, including unused loss and allocated mobilization/idle/rework. Under cp_jet_fuel, calc_stock, calc_pool and calc_once, only unexpanded native-eligible consumed plus lost kg calls a compatible upstream fuel supplier. Exclude already-posted and carried manufacture from q_native; carried vector posts directly once and those physical movements are nonexpandable. Reconcile consumed, actually combusted, unused irreversible loss, returned and closing quantities separately. Combustion and direct species use only actually combusted fuel, never supply loss. Purchased-provider fuel already included is excluded. This row records Jet A-1 aviation turbine fuel at the declared process boundary. Use tank/refuelling mass balances and calibrated meters/scales by equipment and trip; record consumed, actually combusted, unused irreversibly lost, returned and closing kg separately. Trace each supply portion to native-eligible, already-posted or carried manufacture; record loss destination or explicit unknown-fate gap. Convert litres only with actual grade density/temperature. Only actually combusted fuel enters combustion/species calculations; loss is not assumed combustion or air. No assumed rate, density, carbon fraction or fuel type."
+          description: "Mandatory quantity determination: Actual controlled Jet A-1 aviation turbine fuel supply portions physically consumed or irreversibly lost, including unused loss and allocated mobilization/idle/rework. Under cp_jet_fuel, calc_stock, calc_pool and calc_once, only unexpanded native-eligible consumed plus lost kg calls a compatible upstream fuel supplier. Exclude already-posted and carried manufacture from q_native; carried vector posts directly once and those physical movements are nonexpandable. Reconcile consumed, actually combusted, unused irreversible loss, returned and closing quantities separately. Combustion and direct species use only actually combusted fuel, never supply loss. Purchased-provider fuel already included is excluded. Record batch-specific fossil/biogenic carbon origin under cp_jet_fuel; Jet A-1 grade alone does not establish all-fossil fuel (easa-saf-qualification). This row records Jet A-1 aviation turbine fuel at the declared process boundary. Use tank/refuelling mass balances and calibrated meters/scales by equipment and trip; record consumed, actually combusted, unused irreversibly lost, returned and closing kg separately. Trace each supply portion to native-eligible, already-posted or carried manufacture; record loss destination or explicit unknown-fate gap. Convert litres only with actual grade density/temperature. Only actually combusted fuel enters combustion/species calculations; loss is not assumed combustion or air. No assumed rate, density, carbon fraction or fuel type."
           amount:
             expression: "Actual attributable quantity determined by the mandatory quantity rule in this flow card; reported per declared reference flow."
             value_mode: "foreground_record"
@@ -447,7 +447,7 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Identity qualifier: this binding is to emissions to air, unspecified; it is not a long-term, indoor, urban-ground-level, high-stack or stratospheric-specific flow. Retain actual location, height, timing and species evidence; rebind if the actual study requires a more specific compartment. Mandatory quantity determination: Actual controlled-combustion CO2 only, under cp_fossil_co2, calc_emission and calc_once; no supplier call and no fuel-supply direct-emission duplication. Other species and fates require individual cards. This row records Carbon dioxide, fossil, to air at the declared process boundary. Integrate compatible species concentration and exhaust volume, or use an actual species/engine/fuel-specific documented model. This row is fossil CO2 only; total NOx cannot establish species-specific NO2 and CO2 carbon balance is not a formula for NO2. Unknown fuel loss is not assumed air emission."
+          description: "Identity qualifier: this binding is to emissions to air, unspecified; it is not a long-term, indoor, urban-ground-level, high-stack or stratospheric-specific flow. Retain actual location, height, timing and species evidence; rebind if the actual study requires a more specific compartment. Mandatory quantity determination: Actual controlled-combustion fossil-origin CO2 only, partitioned by origin under cp_fossil_co2 and calc_emission before calc_once; no supplier call and no fuel-supply direct-emission duplication. Do not infer fossil origin from fuel grade or assign total CO2 to this row. Biogenic CO2 and other species/fates require separate atomic cards/protocols; unresolved origins and identities remain explicit completeness gaps. This row records Carbon dioxide, fossil, to air at the declared process boundary. Integrate compatible species concentration and exhaust volume, or use an actual species/engine/fuel-specific documented model. This row is fossil CO2 only. A measured total-CO2 concentration/flow integral requires an evidenced fossil share of the net CO2 after capture; a model uses origin-specific fuel carbon, conversion and capture under calc_emission. Do not assume equal origin-specific oxidation/capture or subtract capture again from measured net exhaust. Unknown origin is a gap, not an assumed zero or all-fossil value. Total NOx cannot establish species-specific NO2 and CO2 carbon balance is not a formula for NO2. Unknown fuel loss is not assumed air emission."
           amount:
             expression: "Actual attributable quantity determined by the mandatory quantity rule in this flow card; reported per declared reference flow."
             value_mode: "foreground_record"
@@ -989,7 +989,7 @@ dataset_production:
       process_id: "acquire"
       flow_role: "Fossil diesel fuel"
       record_type: "foreground_record"
-      raw_fields: "fuel grade; batch; controlled vehicle/vessel/aircraft/generator id; opening tank kg; receipts kg; consumed kg; actually combusted kg; unused irreversibly lost kg; returned kg; closing tank kg; measured refuels; loss destination or unknown fate; density and temperature if litres; engine hours; distance; operating states; original Q; original manufacture quantity and history; consumed and lost native-eligible kg; consumed and lost already-posted kg; consumed and lost carried kg; signed carried V components and units; remaining manufacture portions; supplier S and included boundary"
+      raw_fields: "fuel grade; batch; controlled vehicle/vessel/aircraft/generator id; opening tank kg; receipts kg; consumed kg; actually combusted kg; unused irreversibly lost kg; returned kg; closing tank kg; measured refuels; loss destination or unknown fate; density and temperature if litres; engine hours; distance; operating states; original Q; original manufacture quantity and history; consumed and lost native-eligible kg; consumed and lost already-posted kg; consumed and lost carried kg; signed carried V components and units; remaining manufacture portions; supplier S and included boundary; fossil/biogenic origin evidence; total/fossil carbon kg per kg actual fuel; blend composition without equating volume share to carbon share"
       collection_method: "Use tank/refuelling mass balances and calibrated meters/scales by equipment and trip; record consumed, actually combusted, unused irreversibly lost, returned and closing kg separately. Trace each supply portion to native-eligible, already-posted or carried manufacture; record loss destination or explicit unknown-fate gap. Convert litres only with actual grade density/temperature. Only actually combusted fuel enters combustion/species calculations; loss is not assumed combustion or air. No assumed rate, density, carbon fraction or fuel type. Mandatory aggregation calculation: Retain native cohort amounts; allocate then report per reference flow via calc_once; finalized/carried physical logs are nonexpandable"
       unit: "kg"
       frequency: "each activity/event"
@@ -1001,7 +1001,7 @@ dataset_production:
       process_id: "acquire"
       flow_role: "Jet A-1 aviation turbine fuel"
       record_type: "foreground_record"
-      raw_fields: "fuel grade; batch; controlled vehicle/vessel/aircraft/generator id; opening tank kg; receipts kg; consumed kg; actually combusted kg; unused irreversibly lost kg; returned kg; closing tank kg; measured refuels; loss destination or unknown fate; density and temperature if litres; engine hours; distance; operating states; original Q; original manufacture quantity and history; consumed and lost native-eligible kg; consumed and lost already-posted kg; consumed and lost carried kg; signed carried V components and units; remaining manufacture portions; supplier S and included boundary"
+      raw_fields: "fuel grade; batch; controlled vehicle/vessel/aircraft/generator id; opening tank kg; receipts kg; consumed kg; actually combusted kg; unused irreversibly lost kg; returned kg; closing tank kg; measured refuels; loss destination or unknown fate; density and temperature if litres; engine hours; distance; operating states; original Q; original manufacture quantity and history; consumed and lost native-eligible kg; consumed and lost already-posted kg; consumed and lost carried kg; signed carried V components and units; remaining manufacture portions; supplier S and included boundary; fossil/biogenic origin evidence; total/fossil carbon kg per kg actual fuel; blend composition without equating volume share to carbon share"
       collection_method: "Use tank/refuelling mass balances and calibrated meters/scales by equipment and trip; record consumed, actually combusted, unused irreversibly lost, returned and closing kg separately. Trace each supply portion to native-eligible, already-posted or carried manufacture; record loss destination or explicit unknown-fate gap. Convert litres only with actual grade density/temperature. Only actually combusted fuel enters combustion/species calculations; loss is not assumed combustion or air. No assumed rate, density, carbon fraction or fuel type. Mandatory aggregation calculation: Retain native cohort amounts; allocate then report per reference flow via calc_once; finalized/carried physical logs are nonexpandable"
       unit: "kg"
       frequency: "each activity/event"
@@ -1097,8 +1097,8 @@ dataset_production:
       process_id: "acquire"
       flow_role: "Carbon dioxide, fossil, to air"
       record_type: "foreground_record"
-      raw_fields: "equipment id; fuel batch; actual consumed fuel; stack or engine test; measured CO2 concentration and dry/wet basis; exhaust flow; interval; correction conditions; species-specific compatible factor if modelled; carbon fraction and oxidation/capture only for CO2; air compartment; original Q; uncertainty"
-      collection_method: "Integrate compatible species concentration and exhaust volume, or use an actual species/engine/fuel-specific documented model. This row is fossil CO2 only; total NOx cannot establish species-specific NO2 and CO2 carbon balance is not a formula for NO2. Unknown fuel loss is not assumed air emission. Mandatory aggregation calculation: Retain native cohort amounts; allocate then report per reference flow via calc_once; finalized/carried physical logs are nonexpandable"
+      raw_fields: "equipment id; fuel batch and origin evidence; actual combusted fuel kg; stack/engine test; measured CO2 concentration and dry/wet basis; exhaust flow; interval and correction conditions; compatible species-specific model if used; total/fossil carbon mass fractions; fraction of fossil carbon forming CO2 before capture; origin-specific formed/captured/net CO2; net exhaust fossil share if measured; capture boundary and remaining carbon fates; air compartment; original Q; uncertainty"
+      collection_method: "Integrate compatible species concentration and exhaust volume, or use an actual species/engine/fuel-specific documented model. This row is fossil CO2 only. A measured total-CO2 concentration/flow integral requires an evidenced fossil share of the net CO2 after capture; a model uses origin-specific fuel carbon, conversion and capture under calc_emission. Do not assume equal origin-specific oxidation/capture or subtract capture again from measured net exhaust. Unknown origin is a gap, not an assumed zero or all-fossil value. Total NOx cannot establish species-specific NO2 and CO2 carbon balance is not a formula for NO2. Unknown fuel loss is not assumed air emission. Mandatory aggregation calculation: Retain native cohort amounts; allocate then report per reference flow via calc_once; finalized/carried physical logs are nonexpandable"
       unit: "kg"
       frequency: "each activity/event"
       temporal_coverage: "original cohort and all linked later intervals"
@@ -1201,7 +1201,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_emission
       applies_to: "fossil_co2; no2_air"
-      rule: "Integrate measured species-specific concentration times compatible exhaust flow over intervals with unit/condition conversion, or actual documented compatible species-specific factor times matching activity. For CO2 only, q_air_CO2 = m_fuel*w_C*f_oxidized*44/12 - measured_captured_CO2, where m_fuel is actual combusted fuel kg, w_C is its measured carbon mass fraction, and f_oxidized is the evidenced fraction of fuel carbon oxidized to CO2; reconcile retained/non-CO2/non-air carbon and capture separately, with no invented factor. Never copy this to NO2."
+      rule: "Integrate species-specific measured concentration times compatible exhaust flow with unit/condition conversion, or use an actual documented species-specific compatible factor times matching activity. For fossil CO2 only, q_fossil_air = m_combusted*w_C_fossil*f_fossil_to_CO2*44/12 - captured_fossil_CO2: m_combusted is actual combusted fuel kg, w_C_fossil is evidenced fossil-carbon kg per kg actual fuel, and f_fossil_to_CO2 is the evidenced fraction of that fossil carbon forming CO2 before capture. Require 0<=w_C_fossil<=w_C_total<=1 and 0<=f_fossil_to_CO2<=1; matched captured_fossil_CO2 is between zero and formed fossil CO2 for the same equipment/interval. Alternatively use measured net exhaust CO2 times its evidenced fossil-origin share, without a second capture deduction or assuming this share equals the fuel-carbon share. Reconcile fossil/biogenic CO2, other species, residues/non-air carbon and capture separately. Add a separate atomic biogenic-CO2 card/protocol where applicable and disclose unresolved identity. Unknown origin or conversion remains a gap; invent neither zero nor an all-fossil default. Never apply this CO2 equation to NO2."
       inputs:
         - "species identity"
         - concentration
@@ -1319,11 +1319,15 @@ data_sources:
     used_for: "Complete PDF426–428: parent834/8342, full83421 and83411/83422 neighbours. Classification only, not LCA boundary formulas, inventory recipe, quantities, factors or law."
   - id: "ghg-product-2011"
     type: "standard"
-    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard,2011; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
-    used_for: "Full selected PDF29–31,33,38–40,44,62–66: function/quality/duration, boundary/exclusion/capital disclosure, allocation hierarchy and recycling transparency. GHG principles only, not all-impact compliance, surveying technical standards, defaults or prescribed treatment. Detailed cards/protocols and conservation algorithms are authored candidate policy."
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard,2011; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf  Also PDF p.88, section11.2, origin-separated reporting."
+    used_for: "Full selected PDF29–31,33,38–40,44,62–66: function/quality/duration, boundary/exclusion/capital disclosure, allocation hierarchy and recycling transparency. GHG principles only, not all-impact compliance, surveying technical standards, defaults or prescribed treatment. Detailed cards/protocols and conservation algorithms are authored candidate policy.  Supports separate biogenic/non-biogenic reporting; origin-specific stoichiometry is an authored candidate calculation, not a source emission factor or proof of fuel origin."
+  - id: "easa-saf-qualification"
+    type: "official_guidance"
+    reference: "EASA, What are Sustainable Aviation Fuels?, section Standardisation process for qualification of new SAF production pathways; https://www.easa.europa.eu/en/domains/environment/eaer/sustainable-aviation-fuels/what-are-sustainable-aviation-fuels"
+    used_for: "Qualified ASTM D7566 blends can be redeclared ASTM D1655 Jet A/Jet A-1. Fuel grade alone does not prove fossil-carbon origin; no blend share, emission factor or oxidation/capture rate is prescribed."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2759129d311e3058c50d49ddb40087a2797fa0cd6ba655172b13b17737344282"
+  source_sha256: "sha256:77c7a704236fb5d84de5ed2c3eb72f08f98c43e5d6404b36c3dbc6eba73ed2e3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6289"
@@ -1374,15 +1378,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47517"
+    - unit_id: "normative_48257"
       family: "allocation"
       span:
         start:
-          offset: 47517
+          offset: 48257
           line: 615
           column: 1
         end:
-          offset: 53400
+          offset: 54140
           line: 630
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocate_pool | all shared inputs | First subdivide actual controlled and purchased scopes. Allocate cohort-native resources using evidenced physical drivers representing actual use/reservation/coverage, including failed, rework, mobilization and idle responsibility. For a positive pool all drivers are finite nonnegative and their sum is finite positive; known-zero pool bypasses division after state validation; unknown is not zero. Unsupported physical relationships require justified alternatives and sensitivity, not an invented equal split. | ghg-product-2011 |\n| allocate_failure | failed/idle activity | Attach final responsibility to actual accepted-output cohorts using causally supported records, even if the failed acquisition itself has zero output. An intermediate zero-output account is not a final sink. If no responsible output or evidenced separate final responsibility can be established, retain a gap; do not hide it in Q or discard it. | ghg-product-2011 |\n| allocate_manufacture | each asset or stock manufacture portion | Each original manufacture stage/portion is exclusively finalized/posting-complete, native-eligible unexpanded or already-expanded carried vector. Payment status is irrelevant. Physical asset movement and stock consumption/return logs for finalized/carried portions cause zero new manufacture calls. Do not sum alternate representations of the same manufacture. | ghg-product-2011 |\n| allocate_asset | desktop; total_station; survey_uav; sounder; survey_boat; survey_aircraft; survey_van | Before every branch validate finite nonnegative original N0, native remaining R, capacity C and actual driver d, 0≤R≤N0, 0≤d≤C, reconciled original histories and finite signed carried vector V. d=0 preserves R,V,C and history without division, including C=0 with remaining burden. Positive d requires C>0. For an eligible native portion D=R*d/C, R_next=R-D; for an alternative carried portion D_V=V*d/C, V_next=V-D_V; both C_next=C-d. Known-zero burden/vector bypasses division after validation but positive use still decrements capacity. Every driver includes all responsible beneficiaries. | ghg-product-2011 |\n| allocate_revision | asset phases and retirement | Record evidenced prospective capacity revision by changing C only, preserving N0, finalized history, remaining R and every signed V component. Positive use at zero capacity with remaining burden needs revision before draw or retirement settlement. Retirement allocates remaining R or V to evidenced original beneficiaries and Q, including failures/idle, without rewriting earlier shares. Unknown responsibility remains a gap. Actual retirement/waste/treatment is separately recorded; no default life or lifetime waste-obligation fraction. | ghg-product-2011 |\n| allocate_stock | diesel; jet_fuel; steel_pin; timber_stake; concrete_marker | Physical opening = original receipts minus historically physically consumed, lost and returned quantities, not minus merely finalized manufacture. Reconcile opening + receipts = installed/consumed + newly discarded/lost + returns/transfers + closing on the same material basis. Split each consumed or irreversibly lost portion into finalized, native-eligible or carried manufacture histories; native eligible quantity may call a compatible supplier once; carried vector posts directly once. Count unused irreversible loss; do not recreate manufacture already posted. Unknown fate stays explicit and is not automatically air. | ghg-product-2011 |\n| allocate_once | all inventory rows | Allocate native quantities to responsible cohorts first. Only eligible upstream product/service INPUTS expand as (q_native/S)*E_S with finite positive compatible native supplier reference S and environmental vector E_S per S. Direct elementary emissions and waste-generation outputs call no supplier. Actual treatment is a separate specific product input. Add direct and carried cohort vectors, then divide original finite positive accepted Q exactly once. S and signed carried V are distinct; normalized display is equivalent reporting, never a second division. | ghg-product-2011 |\n| allocate_waste | waste and treatment | Preserve original generating cohort/Q through storage, dispatch, receipt and completion, including historically stored waste. Same-period onsite closing = onsite opening + new generation - dispatch; transit closing = transit opening + dispatch - receipt; operator pending closing = operator opening + receipt - actual completion. Record other actual returns/transfers/losses separately. Receipt alone does not prove completed treatment; completed-input supplier S cannot scale received/pending input. No generic durable lifetime fraction for operational waste. | ghg-product-2011 |\n| allocate_duty | finite internal follow-up and actual treatment events | Keep a nonexchange event register with original cohort/Q, contractual scope, finite end, responsible provider, actual performing resource row/protocol ids, resource quantities, evidence and version. Internal work uses actual internal electricity/asset/fuel/travel rows, never a purchased support-session proxy. Pending forecasts remain separately labelled; matched actuals replace forecast records or post one versioned delta once. Future duties are finite events, not asset-lifetime fractions. Do not add forecast plus actual or transfer responsibility to new unrelated Q. | ghg-product-2011 |\n| allocate_outlets | marking remnants and recycling | No automatic co-product value, disposal yield or avoided steel/material credit. Preserve actual outlet ownership, properties and downstream routes; disclose justified allocation/recycling choices and sensitivity. Physical custody closure alone does not establish environmental completeness. | ghg-product-2011 |\n\n"
@@ -1402,11 +1406,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47517
+              offset: 48257
               line: 615
               column: 1
             end:
-              offset: 47557
+              offset: 48297
               line: 615
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1422,16 +1426,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_99429"
+    - unit_id: "normative_102211"
       family: "validation"
       span:
         start:
-          offset: 99429
-          line: 706
+          offset: 102211
+          line: 708
           column: 1
         end:
-          offset: 100915
-          line: 715
+          offset: 103697
+          line: 717
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | complete dataset | Require all qualifiers, original finite positive compatible Q and exactly one survey_output of1 Item(s). Preserve functional strata and signed acceptance. Identity gaps remain explicit; no claim of scientific or methodology approval. | ghg-product-2011 |\n| validate_once | complete dataset | Verify input-only eligible q_native/S expansion, non-unit S compatibility, original Q once, and no output supplier calls. Separate carried vectors, finalized histories and nonexpandable physical movements; avoid provider-inclusive overlaps. | ghg-product-2011 |\n| validate_conservation | complete dataset | Check domains before every zero/native/carried branch, conserved N0/R/V histories and capacity revisions, positive-use limits, retirement responsibility, failed/idle final allocation and physical stock portions including irreversible unused loss. Unknown/negative/nonfinite physical states block completeness. | ghg-product-2011 |\n| validate_events | complete dataset | Independently close onsite/transit/operator accounts with nonzero opening where present; preserve generating Q. Receipt is not completion. Link finite internal events to actual resource protocols, pending scope and once-only actual replacements. Missing waste technology/outlet fates, unmeasured emissions and missing identity or evidence remain incomplete. | ghg-product-2011 |\n\n"
       headings:
@@ -1450,12 +1454,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 99429
-              line: 706
+              offset: 102211
+              line: 708
               column: 1
             end:
-              offset: 99451
-              line: 706
+              offset: 102233
+              line: 708
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1513,184 +1517,184 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_pool"
       identity_kind: "explicit"
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 47630
+          offset: 48370
           line: 619
           column: 1
         end:
-          offset: 48200
+          offset: 48940
           line: 619
           column: 571
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_failure"
       identity_kind: "explicit"
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 48201
+          offset: 48941
           line: 620
           column: 1
         end:
-          offset: 48610
+          offset: 49350
           line: 620
           column: 410
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_manufacture"
       identity_kind: "explicit"
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 48611
+          offset: 49351
           line: 621
           column: 1
         end:
-          offset: 49059
+          offset: 49799
           line: 621
           column: 449
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_asset"
       identity_kind: "explicit"
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 49060
+          offset: 49800
           line: 622
           column: 1
         end:
-          offset: 49779
+          offset: 50519
           line: 622
           column: 720
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_revision"
       identity_kind: "explicit"
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 49780
+          offset: 50520
           line: 623
           column: 1
         end:
-          offset: 50391
+          offset: 51131
           line: 623
           column: 612
     - pointer: "/allocation_rules/5"
       rule_id: "allocate_stock"
       identity_kind: "explicit"
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 50392
+          offset: 51132
           line: 624
           column: 1
         end:
-          offset: 51117
+          offset: 51857
           line: 624
           column: 726
     - pointer: "/allocation_rules/6"
       rule_id: "allocate_once"
       identity_kind: "explicit"
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 51118
+          offset: 51858
           line: 625
           column: 1
         end:
-          offset: 51740
+          offset: 52480
           line: 625
           column: 623
     - pointer: "/allocation_rules/7"
       rule_id: "allocate_waste"
       identity_kind: "explicit"
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 51741
+          offset: 52481
           line: 626
           column: 1
         end:
-          offset: 52363
+          offset: 53103
           line: 626
           column: 623
     - pointer: "/allocation_rules/8"
       rule_id: "allocate_duty"
       identity_kind: "explicit"
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 52364
+          offset: 53104
           line: 627
           column: 1
         end:
-          offset: 53032
+          offset: 53772
           line: 627
           column: 669
     - pointer: "/allocation_rules/9"
       rule_id: "allocate_outlets"
       identity_kind: "explicit"
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 53033
+          offset: 53773
           line: 628
           column: 1
         end:
-          offset: 53398
+          offset: 54138
           line: 628
           column: 366
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_99429"
+      unit_id: "normative_102211"
       source_span:
         start:
-          offset: 99524
-          line: 710
+          offset: 102306
+          line: 712
           column: 1
         end:
-          offset: 99820
-          line: 710
+          offset: 102602
+          line: 712
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validate_once"
       identity_kind: "explicit"
-      unit_id: "normative_99429"
+      unit_id: "normative_102211"
       source_span:
         start:
-          offset: 99821
-          line: 711
+          offset: 102603
+          line: 713
           column: 1
         end:
-          offset: 100119
-          line: 711
+          offset: 102901
+          line: 713
           column: 299
     - pointer: "/validation_rules/2"
       rule_id: "validate_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_99429"
+      unit_id: "normative_102211"
       source_span:
         start:
-          offset: 100120
-          line: 712
+          offset: 102902
+          line: 714
           column: 1
         end:
-          offset: 100495
-          line: 712
+          offset: 103277
+          line: 714
           column: 376
     - pointer: "/validation_rules/3"
       rule_id: "validate_events"
       identity_kind: "explicit"
-      unit_id: "normative_99429"
+      unit_id: "normative_102211"
       source_span:
         start:
-          offset: 100496
-          line: 713
+          offset: 103278
+          line: 715
           column: 1
         end:
-          offset: 100913
-          line: 713
+          offset: 103695
+          line: 715
           column: 418
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1719,27 +1723,27 @@ normative_context:
           column: 193
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47517"
+      unit_id: "normative_48257"
       source_span:
         start:
-          offset: 47517
+          offset: 48257
           line: 615
           column: 1
         end:
-          offset: 47557
+          offset: 48297
           line: 615
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_99429"
+      unit_id: "normative_102211"
       source_span:
         start:
-          offset: 99429
-          line: 706
+          offset: 102211
+          line: 708
           column: 1
         end:
-          offset: 99451
-          line: 706
+          offset: 102233
+          line: 708
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1748,5 +1752,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2759129d311e3058c50d49ddb40087a2797fa0cd6ba655172b13b17737344282"
-  generated_content_sha256: "sha256:fe74c9fc15fe28f3d7e7f48e867cfee0589c184d32edc9fb65a8946ab2d341ff"
+    sha256: "sha256:77c7a704236fb5d84de5ed2c3eb72f08f98c43e5d6404b36c3dbc6eba73ed2e3"
+  generated_content_sha256: "sha256:5e90ce56e037ef34f7f52764ccf0bbcf4ed06d010717f807a162b85e0d90e414"

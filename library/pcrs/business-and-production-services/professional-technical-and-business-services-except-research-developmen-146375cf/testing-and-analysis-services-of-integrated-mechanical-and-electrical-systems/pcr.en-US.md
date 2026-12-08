@@ -98,7 +98,7 @@ Actual electrical energy crosses the foreground test/analysis boundary, includin
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_electricity`
 - Sources: `ghg-product-2011`
@@ -113,7 +113,7 @@ This row represents a matched whole-bench manufacturing input only when its unex
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rig_manufacture`
 - Sources: `ghg-product-2011`
@@ -130,7 +130,7 @@ Supplied deionized water enters the actual test route; returned/recirculated wat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_di_water`
 - Sources: `ghg-product-2011`
@@ -145,7 +145,7 @@ Fresh pure isopropanol enters the evidenced contact-cleaning route; physical sto
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ipa_supply`
 - Sources: `ghg-product-2011`
@@ -164,7 +164,7 @@ Newly designated spent aqueous isopropanol leaves the generating process for the
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spent_ipa`
 - Sources: `ghg-product-2011`
@@ -185,7 +185,7 @@ Species-specific measured isopropanol is released to the declared air compartmen
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ipa_air`
 - Sources: `ghg-product-2011`
@@ -206,7 +206,7 @@ The delivered accepted assessment is the sole service reference output. fixed re
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assessment_output`
 - Sources: `ghg-product-2011`
@@ -227,7 +227,7 @@ The operator delivers actual completed vacuum-distillation treatment of identifi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ipa_treatment`
 - Sources: `ghg-product-2011`

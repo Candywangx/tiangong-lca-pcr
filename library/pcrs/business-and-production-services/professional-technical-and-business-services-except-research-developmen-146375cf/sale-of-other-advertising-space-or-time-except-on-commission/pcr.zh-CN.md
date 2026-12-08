@@ -109,7 +109,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_contract_electricity`
 - 来源: `itu-l1410-2024`
@@ -126,7 +126,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_desktop`
 - 来源: `itu-l1410-2024`
@@ -141,11 +141,11 @@ sync_with: pcr.en-US.md
 
 - 选定流: 其他广告空间/时间直接销售服务包
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345`; 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
-- 数量规则: 1 Item(s)
+- 数量规则: 1 件
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_package`
 - 来源: `un-cpc-3-2025`
@@ -168,7 +168,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_display_electricity`
 - 来源: `itu-l1410-2024`
@@ -185,7 +185,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_lcd`
 - 来源: `jrc-displays-2020`
@@ -202,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_lightguide_input`
 - 来源: `jrc-displays-2020`
@@ -223,7 +223,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_lightguide_waste`
 - 来源: `jrc-displays-2020`
@@ -240,7 +240,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_display_waste`
 - 来源: `jrc-displays-2020`
@@ -263,7 +263,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_followup_electricity`
 - 来源: `itu-l1410-2024`
@@ -286,7 +286,7 @@ sync_with: pcr.en-US.md
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
 - 归一化基准: 每参考流
-- 基准类型: 过程输出 (`process_output`)
+- 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集计算 (`calculated_from_collection`)
 - 采集协议: `cp_display_dismantling`
 - 来源: `jrc-displays-2020`

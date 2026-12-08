@@ -1081,7 +1081,7 @@ dataset_production:
         - ghg-product-2011
     - id: calc_reference
       applies_to: "all inventory rows"
-      rule: "I_ref=(sum((q_native/S)*B)+sum(D_V)+direct)/Q; Q is finite positive accepted deliveries of the same original responsible cohort. Complete native allocation first; divide Q once; reference output is fixed at 1. Physical inventory amounts report on the same Q without re-expanding carried quantities."
+      rule: "I_ref=(sum((q_native/S)*B)+sum(D_V)+direct)/Q; Q is finite positive accepted deliveries of the same original responsible cohort. Complete native allocation first; divide Q once; reference output is fixed at 1. Physical inventory amounts report on the same Q without re-expanding carried quantities. This sum is the cumulative inventory of the original cohort: retain previously finalized contributions assigned to this same Q exactly once; reconcile later incremental updates with, rather than substitute them for, that history. Do not add finalized history again when already included in a sum term. Contributions assigned to other cohorts stay outside Q."
       inputs:
         - "expanded cohort vector"
         - "carried D_V"
@@ -1153,7 +1153,7 @@ data_sources:
     used_for: "Process concept of observation, communication, analysis, prediction, dissemination and quality limits; not universal grids, timesteps, intensities, asset lives or skill requirements."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dd725f5437dab1e99ee5aeb75d62bb4df5df91cdeec10dcb076295be75fc9a38"
+  source_sha256: "sha256:0613ba5d48552e8088cc6161de0cf222acee97ee2811ced96a66319ddb82b8fb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6061"
@@ -1252,15 +1252,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_71568"
+    - unit_id: "normative_71926"
       family: "validation"
       span:
         start:
-          offset: 71568
+          offset: 71926
           line: 678
           column: 1
         end:
-          offset: 73259
+          offset: 73617
           line: 688
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | reference_service | Require all nine semantically matched qualifiers, finite positive original Q, unique reference output and actual acceptance; count support cannot stand in for service identity. | `ghg-product-2011` |\n| validate_ledgers | all inventory rows | Check finiteness/nonnegativity/capacity bounds before every asset branch, original stage histories, stock use/loss and exclusive manufacturing modes, preventing native/carried/finalized duplication. Known zero may bypass division; unknown must block. | `ghg-product-2011` |\n| validate_routes | all inventory rows | Check one specific exchange per card, process-owned protocol and compatible unit; add cards for actual extra routes. Each supplier S is finite positive and boundary-compatible; only eligible product/service inputs expand. Actual waste treatment requires completion evidence and original Q. | `ghg-product-2011` |\n| validate_fate_duty | helium_air; sonde_waste; balloon_waste; sonde_treatment; support_power; archive | Verify gas, onsite/transit/operator compartments and finite duties separately; air releases need species/fate evidence and unknown is not air. Match actual/scenario replacement or versioned delta once and bind internal duties to actual resources; retain all pending and unresolved downstream scope. | `ghg-product-2011` |\n| validate_truth | all inventory rows | Checks, projection and bilingual alignment do not establish acceptance, scientific/translation approval or publication; missing evidence and inconclusive relationships remain review-required. | `ghg-product-2011` |\n\n"
@@ -1280,11 +1280,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 71568
+              offset: 71926
               line: 678
               column: 1
             end:
-              offset: 71590
+              offset: 71948
               line: 678
               column: 23
           text: "## 9. Validation Rules"
@@ -1460,66 +1460,66 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_71568"
+      unit_id: "normative_71926"
       source_span:
         start:
-          offset: 71663
+          offset: 72021
           line: 682
           column: 1
         end:
-          offset: 71905
+          offset: 72263
           line: 682
           column: 243
     - pointer: "/validation_rules/1"
       rule_id: "validate_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_71568"
+      unit_id: "normative_71926"
       source_span:
         start:
-          offset: 71906
+          offset: 72264
           line: 683
           column: 1
         end:
-          offset: 72221
+          offset: 72579
           line: 683
           column: 316
     - pointer: "/validation_rules/2"
       rule_id: "validate_routes"
       identity_kind: "explicit"
-      unit_id: "normative_71568"
+      unit_id: "normative_71926"
       source_span:
         start:
-          offset: 72222
+          offset: 72580
           line: 684
           column: 1
         end:
-          offset: 72575
+          offset: 72933
           line: 684
           column: 354
     - pointer: "/validation_rules/3"
       rule_id: "validate_fate_duty"
       identity_kind: "explicit"
-      unit_id: "normative_71568"
+      unit_id: "normative_71926"
       source_span:
         start:
-          offset: 72576
+          offset: 72934
           line: 685
           column: 1
         end:
-          offset: 73002
+          offset: 73360
           line: 685
           column: 427
     - pointer: "/validation_rules/4"
       rule_id: "validate_truth"
       identity_kind: "explicit"
-      unit_id: "normative_71568"
+      unit_id: "normative_71926"
       source_span:
         start:
-          offset: 73003
+          offset: 73361
           line: 686
           column: 1
         end:
-          offset: 73257
+          offset: 73615
           line: 686
           column: 255
   diagnostics:
@@ -1657,14 +1657,14 @@ normative_context:
           column: 255
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_71568"
+      unit_id: "normative_71926"
       source_span:
         start:
-          offset: 71568
+          offset: 71926
           line: 678
           column: 1
         end:
-          offset: 71590
+          offset: 71948
           line: 678
           column: 23
 projection_metadata:
@@ -1674,5 +1674,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dd725f5437dab1e99ee5aeb75d62bb4df5df91cdeec10dcb076295be75fc9a38"
-  generated_content_sha256: "sha256:590a8ccc6c983ed8af3ca1e299ce7b7865babdea5238f54f012fe394337ebe5c"
+    sha256: "sha256:0613ba5d48552e8088cc6161de0cf222acee97ee2811ced96a66319ddb82b8fb"
+  generated_content_sha256: "sha256:32e15f152ca5947539b1e193c6e43440878d12a2a15466c5dd3bd91c66fbd80d"

@@ -111,7 +111,7 @@ Use distinct meter/time boundaries; a purchased supplier dataset already includi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plan_power`
 - Sources: ghg-product-2011
@@ -128,7 +128,7 @@ Record CPU, RAM, storage, display/peripherals inclusion and original manufacture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_asset`
 - Sources: ghg-product-2011
@@ -145,7 +145,7 @@ Conditional paper handling/blank stock resource, not an assumed printing recipe;
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper`
 - Sources: ghg-product-2011
@@ -170,7 +170,7 @@ Use distinct meter/time boundaries; a purchased supplier dataset already includi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_execute_power`
 - Sources: ghg-product-2011
@@ -187,7 +187,7 @@ Conditional exact delivered poster exemplar; record actual grammage, dimensions,
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_poster`
 - Sources: ghg-product-2011
@@ -204,7 +204,7 @@ Specific media input only when bundled; supplier paper/print/distribution inclus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_newspaper`
 - Sources: ghg-product-2011
@@ -221,7 +221,7 @@ Separate production from transmission and do not infer electricity from seconds.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tv`
 - Sources: ghg-product-2011
@@ -238,7 +238,7 @@ A supplier input may use a verified delivery count; impressions never automatica
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_digital`
 - Sources: ghg-product-2011
@@ -255,7 +255,7 @@ Only bundled photography; record studio/location, deliverables, equipment/lighti
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_photo`
 - Sources: ghg-product-2011
@@ -280,7 +280,7 @@ Use distinct meter/time boundaries; a purchased supplier dataset already includi
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_followup_power`
 - Sources: ghg-product-2011
@@ -297,7 +297,7 @@ Record CPU, RAM, storage, display/peripherals inclusion and original manufacture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_followup_asset`
 - Sources: ghg-product-2011
@@ -318,7 +318,7 @@ Acceptance does not silently settle pending finite duties; disclose unfinished d
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_campaign`
 - Sources: un-cpc-2025, ghg-product-2011
@@ -341,7 +341,7 @@ Scope: receiving inspection, dry mechanical size reduction and output segregatio
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment`
 - Sources: ghg-product-2011
@@ -362,7 +362,7 @@ Record physical destination for lost/unused sheets; unknown fate is a gap, not a
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_waste`
 - Sources: ghg-product-2011
@@ -379,7 +379,7 @@ Reuse/return/archive are nonwaste custody; inked-poster treatment is not the cle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_poster_waste`
 - Sources: ghg-product-2011

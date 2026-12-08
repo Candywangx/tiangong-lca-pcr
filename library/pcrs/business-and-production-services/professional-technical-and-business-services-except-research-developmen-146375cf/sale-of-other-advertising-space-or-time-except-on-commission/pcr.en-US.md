@@ -109,7 +109,7 @@ Allocate actual qualification/verification electricity, excluding cp_followup in
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_contract_electricity`
 - Sources: `itu-l1410-2024`
@@ -126,7 +126,7 @@ Eligible native manufacturing draw only from cp_desktop; carried vectors post se
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_desktop`
 - Sources: `itu-l1410-2024`
@@ -145,7 +145,7 @@ Eligible native manufacturing draw only from cp_desktop; carried vectors post se
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_package`
 - Sources: `un-cpc-3-2025`
@@ -168,7 +168,7 @@ Actual display on/standby/testing/failed/idle attributable electricity under cp_
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_display_electricity`
 - Sources: `itu-l1410-2024`
@@ -185,7 +185,7 @@ Only actual applicable monitor configuration eligible native manufacturing draw 
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lcd`
 - Sources: `jrc-displays-2020`
@@ -202,7 +202,7 @@ Actual same-grade replacement board eligible manufacture from useful incorporati
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lightguide_input`
 - Sources: `jrc-displays-2020`
@@ -223,7 +223,7 @@ Newly waste-designated separated board gross kg under cp_lightguide_waste, inclu
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lightguide_waste`
 - Sources: `jrc-displays-2020`
@@ -240,7 +240,7 @@ Newly discarded actual whole monitor gross kg and included components under cp_d
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_display_waste`
 - Sources: `jrc-displays-2020`
@@ -263,7 +263,7 @@ Only actual finite internal follow-up resource interval in cp_followup_electrici
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_followup_electricity`
 - Sources: `itu-l1410-2024`
@@ -286,7 +286,7 @@ Actual completed input gross kg only, operator entry after receipt through docum
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_display_dismantling`
 - Sources: `jrc-displays-2020`

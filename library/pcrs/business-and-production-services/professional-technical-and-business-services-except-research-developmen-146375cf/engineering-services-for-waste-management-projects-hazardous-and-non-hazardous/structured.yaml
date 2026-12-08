@@ -284,9 +284,9 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Identity qualifier: this binding is to emissions to air, unspecified; it is not a long-term, indoor, urban-ground-level, high-stack or stratospheric-specific flow. Retain actual location, height, timing and species evidence; rebind if the actual study requires a more specific compartment. Use measured diesel consumed times measured/documented carbon fraction times actual oxidation fraction times 44/12; retain carbon to non-air residues. CH4, N2O and other species require separate species-specific measured/model basis and cards; CO2 formula cannot represent them."
+          description: "Identity qualifier: this binding is to emissions to air, unspecified; it is not a long-term, indoor, urban-ground-level, high-stack or stratospheric-specific flow. Retain actual location, height, timing and species evidence; rebind if the actual study requires a more specific compartment. Use actually combusted diesel mass m_combusted, measured/documented fossil-carbon mass per kg of that actual fuel w_C_fossil, and the evidenced fraction of that fossil carbon converted to CO2 before capture f_fossil_to_CO2: q_fossil_air = m_combusted*w_C_fossil*f_fossil_to_CO2*44/12 - captured_fossil_CO2. Require 0<=w_C_fossil<=w_C_total<=1 and 0<=f_fossil_to_CO2<=1; captured_fossil_CO2 must be evidenced for the same equipment and interval and lie between zero and the formed fossil CO2. If measured net exhaust CO2 is used instead, multiply it by an evidenced fossil-origin share of that net CO2; do not assume the fuel-carbon share equals the exhaust share. Do not deduct capture twice. Retain separate fossil/biogenic carbon balances for CO2, other species, residues and non-air fates. Fuel name alone proves neither origin nor complete oxidation. If biogenic CO2 occurs, add a separate atomic emission card/protocol and disclose any unresolved identity before claiming completeness; unknown origin or conversion remains an evidence gap, not an assumed zero or all-fossil value. CH4, N2O and other species need their own measured/modelled basis and cards; this formula does not represent them."
           amount:
-            expression: "Use measured diesel consumed times measured/documented carbon fraction times actual oxidation fraction times 44/12; retain carbon to non-air residues. CH4, N2O and other species require separate species-specific measured/model basis and cards; CO2 formula cannot represent them."
+            expression: "Use actually combusted diesel mass m_combusted, measured/documented fossil-carbon mass per kg of that actual fuel w_C_fossil, and the evidenced fraction of that fossil carbon converted to CO2 before capture f_fossil_to_CO2: q_fossil_air = m_combusted*w_C_fossil*f_fossil_to_CO2*44/12 - captured_fossil_CO2. Require 0<=w_C_fossil<=w_C_total<=1 and 0<=f_fossil_to_CO2<=1; captured_fossil_CO2 must be evidenced for the same equipment and interval and lie between zero and the formed fossil CO2. If measured net exhaust CO2 is used instead, multiply it by an evidenced fossil-origin share of that net CO2; do not assume the fuel-carbon share equals the exhaust share. Do not deduct capture twice. Retain separate fossil/biogenic carbon balances for CO2, other species, residues and non-air fates. Fuel name alone proves neither origin nor complete oxidation. If biogenic CO2 occurs, add a separate atomic emission card/protocol and disclose any unresolved identity before claiming completeness; unknown origin or conversion remains an evidence gap, not an assumed zero or all-fossil value. CH4, N2O and other species need their own measured/modelled basis and cards; this formula does not represent them."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -494,7 +494,7 @@ dataset_production:
       process_id: "field"
       flow_role: "Diesel fuel for field-investigation van"
       record_type: "Foreground measurement and register"
-      raw_fields: "fuel receipts; opening/closing tank; litres; density and temperature; route; km; vehicle load; passengers/jobs; combustion boundary"
+      raw_fields: "fuel grade/batch and origin evidence; total and fossil-carbon kg per kg actual fuel; blend composition without equating volume share to carbon share; fuel receipts; opening/closing tank; consumed and actually combusted kg; unused loss and fate; litres; density and temperature; route; km; vehicle load; passengers/jobs; combustion boundary"
       collection_method: "Reconcile tank and purchase logs; allocate actual shared route by justified driver before expansion; retain empty return responsibility."
       unit: "kg"
       frequency: "Each event/run and period reconciliation"
@@ -530,8 +530,8 @@ dataset_production:
       process_id: "field"
       flow_role: "Carbon dioxide, fossil, to air"
       record_type: "Foreground measurement and register"
-      raw_fields: "diesel kg; carbon fraction; oxidation fraction; test/model source; air compartment; carbon residue; other species coverage"
-      collection_method: "Link fuel balance to actual engine/test applicability and uncertainty; no generic emission factor is supplied."
+      raw_fields: "actually combusted diesel kg; batch and origin evidence; total/fossil carbon mass fractions; fossil carbon-to-CO2 fraction; origin-specific formed/captured/net CO2; measured net exhaust fossil share if used; test/model source and interval; air compartment; fossil/biogenic carbon residues and other species; unresolved-origin coverage"
+      collection_method: "Link the actual-combustion balance and fuel-origin evidence to the fossil-only CO2 rule; verify origin-specific conversion, capture, measured-net alternative and remaining carbon fates without double deduction. Unknown origin or fate blocks completeness; no generic emission factor is supplied."
       unit: "kg"
       frequency: "Each event/run and period reconciliation"
       temporal_coverage: "Original cohort interval plus actual finite duties"
@@ -676,11 +676,11 @@ data_sources:
     used_for: "Full category and adjacent exclusions only; no lifecycle boundary, treatment factor, technology approval or service amount."
   - id: "ghg-product-2011"
     type: "standard"
-    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), PDF pp.30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
-    used_for: "Functional service magnitude/duration/quality, disclosed boundary/exclusions and allocation principles only. Atomic cards, ledgers and numerical examples are authored candidate policies, not empirical source recipes; no whole-standard compliance claimed."
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), PDF pp.30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf  Also PDF p.88, section11.2, origin-separated reporting."
+    used_for: "Functional service magnitude/duration/quality, disclosed boundary/exclusions and allocation principles only. Atomic cards, ledgers and numerical examples are authored candidate policies, not empirical source recipes; no whole-standard compliance claimed.  Supports separate biogenic/non-biogenic reporting; origin-specific stoichiometry is an authored candidate calculation, not a source emission factor or proof of fuel origin."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5502b5ebd424286b9b53054623c6cef0dbceddcf41f0504a1b387e82284e443b"
+  source_sha256: "sha256:5ec842461ec1e07d32edf7ab5134c9ad1f4b27c8ac5262a56de09f8b2a32fde4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4687"
@@ -731,15 +731,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24665"
+    - unit_id: "normative_26509"
       family: "allocation"
       span:
         start:
-          offset: 24665
+          offset: 26509
           line: 359
           column: 1
         end:
-          offset: 26860
+          offset: 28704
           line: 367
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_pool | shared activity | First subdivide actual engineering jobs. Where unavoidable, justify a causal measured driver (equipment occupancy or staff activity) before economic allocation, disclose alternatives and include all responsible beneficiaries including failed, idle and rework cohorts. For positive pool P use finite nonnegative w_i with finite sum(w_i)>0; P_i=P*w_i/sum(w_i). Known P=0 bypasses division; unknown is not zero. Resolve failed/idle responsibility to actual output cohorts; a zero-output account is not a final sink. Do not divide by unknown or zero Q. | ghg-product-2011 |\n| a_asset | desktop_draw, pump_draw | For every asset original stage, retain N0, finalized history, remaining unexpanded native burden R OR finite signed carried vector V, phase capacity C and draw d, beneficiaries and retirement responsibility. Before EVERY branch validate finite nonnegative N0,R,C,d, 0<=R<=N0, 0<=d<=C and reconciled history; validate signed V separately. Valid d=0 preserves R,V,C and history without division even C=0 and R>0. Positive d needs C>0. Mutually exclusive native branch D=R*d/C; R_next=R-D or carried branch D_V=V*d/C; V_next=V-D_V; both C_next=C-d. Zero known burden bypasses division after validation but positive use still decreases C. Do not expand carried/finalized manufacture again. Revise prospective capacity only with evidence, preserving past charges; settle retirement residual to actual responsible cohorts, never erase it. |  |\n| a_stock | naoh_solution | Stock ledger separates historically physically consumed stock from current physical stock, and each manufacture portion as finalized, eligible unexpanded native or carried vector. For one consistent gross-solution basis, opening+new=consumption+transfer+irreversible loss+closing; track NaOH component mass using measured fractions separately. Previously posted manufacture never reappears; carried vector accompanies consumed or irreversibly lost portions once. Keep unused irreversibly lost stock responsibility; unknown fate is a gap, not presumed air or safe disposal. |  |\n\n"
@@ -759,11 +759,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24665
+              offset: 26509
               line: 359
               column: 1
             end:
-              offset: 24705
+              offset: 26549
               line: 359
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -779,16 +779,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43253"
+    - unit_id: "normative_46307"
       family: "validation"
       span:
         start:
-          offset: 43253
-          line: 416
+          offset: 46307
+          line: 418
           column: 1
         end:
-          offset: 44289
-          line: 423
+          offset: 47343
+          line: 425
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_identity | all rows | Require one accepted assignment with full qualifiers and unambiguous boundary; every applicable row has a specific identity, process-owned protocol, compatible unit, collection coverage and actual source. Unresolved UUIDs, supplier scopes, missing route cards, physical fates and unknown duties remain explicit blockers to completeness; candidate status grants no scientific, regulatory or translation approval. |  |\n| v_conservation | all processes | Check native/carried/finalized exclusivity, original Q, all pool beneficiaries, capacity/history/retirement conservation, gross-mixture and component balances, species-specific air/non-air fates, waste timing and once-only settlement. Test zero draw, zero pool, zero remaining burden, unknown/negative/nonfinite inputs and positive non-unit supplier reference. Reconcile both languages and separate measured, estimated, pending and not_applicable statuses. |  |\n\n"
       headings:
@@ -807,12 +807,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43253
-              line: 416
+              offset: 46307
+              line: 418
               column: 1
             end:
-              offset: 43275
-              line: 416
+              offset: 46329
+              line: 418
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -896,67 +896,67 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_pool"
       identity_kind: "explicit"
-      unit_id: "normative_24665"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 24778
+          offset: 26622
           line: 363
           column: 1
         end:
-          offset: 25376
+          offset: 27220
           line: 363
           column: 599
     - pointer: "/allocation_rules/1"
       rule_id: "a_asset"
       identity_kind: "explicit"
-      unit_id: "normative_24665"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 25377
+          offset: 27221
           line: 364
           column: 1
         end:
-          offset: 26252
+          offset: 28096
           line: 364
           column: 876
     - pointer: "/allocation_rules/2"
       rule_id: "a_stock"
       identity_kind: "explicit"
-      unit_id: "normative_24665"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 26253
+          offset: 28097
           line: 365
           column: 1
         end:
-          offset: 26858
+          offset: 28702
           line: 365
           column: 606
     - pointer: "/validation_rules/0"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43253"
+      unit_id: "normative_46307"
       source_span:
         start:
-          offset: 43348
-          line: 420
+          offset: 46402
+          line: 422
           column: 1
         end:
-          offset: 43790
-          line: 420
+          offset: 46844
+          line: 422
           column: 443
     - pointer: "/validation_rules/1"
       rule_id: "v_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_43253"
+      unit_id: "normative_46307"
       source_span:
         start:
-          offset: 43791
-          line: 421
+          offset: 46845
+          line: 423
           column: 1
         end:
-          offset: 44287
-          line: 421
+          offset: 47341
+          line: 423
           column: 497
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -985,27 +985,27 @@ normative_context:
           column: 188
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24665"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 24665
+          offset: 26509
           line: 359
           column: 1
         end:
-          offset: 24705
+          offset: 26549
           line: 359
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43253"
+      unit_id: "normative_46307"
       source_span:
         start:
-          offset: 43253
-          line: 416
+          offset: 46307
+          line: 418
           column: 1
         end:
-          offset: 43275
-          line: 416
+          offset: 46329
+          line: 418
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1014,5 +1014,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5502b5ebd424286b9b53054623c6cef0dbceddcf41f0504a1b387e82284e443b"
-  generated_content_sha256: "sha256:344c66df4ec7556fd9990d89d96483da1d22424b46d2d3650855e7a21e8bff20"
+    sha256: "sha256:5ec842461ec1e07d32edf7ab5134c9ad1f4b27c8ac5262a56de09f8b2a32fde4"
+  generated_content_sha256: "sha256:f805a059a2cb095b6272f5d80484e02d8372dfade82ff938e9b3017a57ec6640"

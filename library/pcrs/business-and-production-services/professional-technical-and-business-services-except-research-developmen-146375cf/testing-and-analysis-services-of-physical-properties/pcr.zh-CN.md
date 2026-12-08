@@ -114,7 +114,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_prepare_electricity`
 - 来源：`ghg-product-2011`
@@ -133,7 +133,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_saw`
 - 来源：`ghg-product-2011`
@@ -152,7 +152,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_steel_coupon`
 - 来源：`ghg-product-2011`
@@ -171,7 +171,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_pmma_coupon`
 - 来源：`ghg-product-2011`
@@ -190,7 +190,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cotton_specimen`
 - 来源：`ghg-product-2011`
@@ -209,7 +209,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_pine_specimen`
 - 来源：`ghg-product-2011`
@@ -228,7 +228,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_glass_specimen`
 - 来源：`ghg-product-2011`
@@ -247,7 +247,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concrete_specimen`
 - 来源：`ghg-product-2011`
@@ -266,7 +266,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_sic_paper`
 - 来源：`ghg-product-2011`
@@ -285,7 +285,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_ethanol`
 - 来源：`ghg-product-2011`
@@ -304,7 +304,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_distilled_water`
 - 来源：`ghg-product-2011`
@@ -329,7 +329,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_ethanol_air`
 - 来源：`ghg-product-2011`
@@ -354,7 +354,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_mechanical_electricity`
 - 来源：`ghg-product-2011`
@@ -373,7 +373,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_load_frame`
 - 来源：`nist-metal-mechanical-2012`
@@ -392,7 +392,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_hardness_tester`
 - 来源：`nist-metal-mechanical-2012`
@@ -411,7 +411,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_impact_tester`
 - 来源：`nist-metal-mechanical-2012`
@@ -430,7 +430,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_fatigue_rig`
 - 来源：`nist-metal-mechanical-2012`
@@ -457,7 +457,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_electrical_electricity`
 - 来源：`ghg-product-2011`
@@ -476,7 +476,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conductivity_meter`
 - 来源：`ghg-product-2011`
@@ -503,7 +503,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_thermal_electricity`
 - 来源：`ghg-product-2011`
@@ -522,7 +522,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_furnace`
 - 来源：`ghg-product-2011`
@@ -541,7 +541,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_argon`
 - 来源：`ghg-product-2011`
@@ -560,7 +560,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_liquid_nitrogen`
 - 来源：`ghg-product-2011`
@@ -587,7 +587,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_radiometric_electricity`
 - 来源：`ghg-product-2011`
@@ -606,7 +606,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_gamma_spectrometer`
 - 来源：`ghg-product-2011`
@@ -625,7 +625,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cs137_reference`
 - 来源：`ghg-product-2011`
@@ -652,7 +652,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_report_electricity`
 - 来源：`ghg-product-2011`
@@ -671,7 +671,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_desktop`
 - 来源：`ghg-product-2011`
@@ -694,7 +694,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_output`
 - 来源：`un-cpc3-2025`
@@ -719,7 +719,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_steel_sort_shear`
 - 来源：`ghg-product-2011`
@@ -742,7 +742,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_steel_coupon_waste`
 - 来源：`ghg-product-2011`
@@ -761,7 +761,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_pmma_coupon_waste`
 - 来源：`ghg-product-2011`
@@ -780,7 +780,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cotton_specimen_waste`
 - 来源：`ghg-product-2011`
@@ -799,7 +799,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_pine_specimen_waste`
 - 来源：`ghg-product-2011`
@@ -818,7 +818,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_glass_specimen_waste`
 - 来源：`ghg-product-2011`
@@ -837,7 +837,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concrete_specimen_waste`
 - 来源：`ghg-product-2011`
@@ -856,7 +856,7 @@ content_maturity: authored_methodology
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
 - 归一化基准：每个声明的参考流
-- 基准类型：过程输出 (`process_output`)
+- 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_ethanol_waste`
 - 来源：`ghg-product-2011`

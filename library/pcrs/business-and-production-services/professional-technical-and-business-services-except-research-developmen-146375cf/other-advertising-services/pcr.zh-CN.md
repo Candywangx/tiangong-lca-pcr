@@ -22,7 +22,7 @@ GHG《产品生命周期核算与报告标准》2011支持服务规模、持续�
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.business-and-production-services.professional-technical-and-business-services-except-research-developmen-146375cf.other-advertising-services |
-| classification_refs | CPC3.0 83619；仅作背景，不建立已接受映射 |
+| classification_refs | CPC3.0 83619；仅提供分类背景。本字段不授予映射接受状态；已接受关系由 classifications/mappings/ 管理。 |
 | covered_products | 航空广告、免费样品或材料递送、销售点示范与展示、不接收订单的销售促进 |
 | excluded_products | 模特经纪；独立邮件处理；不在实际捆绑投入范围内的完整广告活动、直接营销及媒体时空服务 |
 | representative_product | 一个声明功能层的已完成约定促销服务；例如销售点的干燥烘焙研磨咖啡样品及纸传单 |
@@ -270,11 +270,11 @@ cp_leaflet采集成品传单净质量、等级及供应方印刷纳入范围。w
 
 ##### 产品流
 
-###### 清洁未涂布印刷纸干式机械破碎服务 (`paper_shredding`)
+###### 清洁的已印刷未涂布纸干式机械破碎服务 (`paper_shredding`)
 
 仅适用于干式破碎，从接收干纸进料至称量干纸碎片及分别实测粉尘或残渣；仅在供应方有记录时纳入实际破碎机用电及封闭捕尘。除非有记录否则排除运输，并排除制浆、脱墨、最终回收或处置。采用已完成投入基准的供应参考S；接收凭据不足。碎片及粉尘下游路线在取得证据前保持明确缺口。cp_paper_treatment。
 
-- 选定流：清洁未涂布印刷纸干式机械破碎服务
+- 选定流：清洁的已印刷未涂布纸干式机械破碎服务
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66`; 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：仅适用于干式破碎，从接收干纸进料至称量干纸碎片及分别实测粉尘或残渣；仅在供应方有记录时纳入实际破碎机用电及封闭捕尘。除非有记录否则排除运输，并排除制浆、脱墨、最终回收或处置。采用已完成投入基准的供应参考S；接收凭据不足。碎片及粉尘下游路线在取得证据前保持明确缺口。cp_paper_treatment。
 - 数值来源模式：`foreground_record`
