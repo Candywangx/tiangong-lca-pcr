@@ -1628,3 +1628,10 @@ methodology are unchanged by this routing reconciliation.
 The same-source optional `config/site-browser-targets.json` array supplies additional semantic paths to sealed CI qualification. It adds checks to the ordinary sample set, never replaces them. The browser receipt records its SHA-256 and required download count; the sealer verifies that count.
 
 V14 sorted packs accept at most 256 logical members, consistently enforced by the layout planner, encoder, browser/Node reader and capacity audit. V12/v13 retain 56. Every candidate cut still charges the complete restored logical bytes against the unchanged 20,000,000-byte bound, and the manifest-inclusive gzip budget remains 4,000,000 bytes per language.
+
+
+## Ninety-one original-ID restorations
+
+The user-directed 91-record relocation preserves both former document roots for every moved PCR, adding 182 exact identity moves. All 879 prior entry points and complete anchor requirements remain; 52 logical chapter aliases are mirrored under the restored roots. The current inventory contains 488 identity moves and 1,113 routes. The bounded identity list admits at most 600 rows; the 2,000-route limit, one-megabyte source-file limit and all build/search/website resource limits remain unchanged. Overflow, duplicate, missing-root, cross-language and cycle rejection remain enforced. The original 306-move digest and the historical 278-move qualification remain separately pinned.
+
+One packed-source evidence row is rebound to the original PCR path and its ID-only modified source hash; the original document/route/hash is retained in the migration audit. Its complete anchors remain in the published ledger at the old URL and at the mirrored logical URL. The published baseline locator remains historical provenance. PCR prose, source UUIDs, methodological boundaries and existing immutable release artifacts are unchanged. This routing correction does not authorize production deployment or methodology promotion.
