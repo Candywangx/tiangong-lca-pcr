@@ -1263,11 +1263,18 @@ by the documentation build.
 
 Projection v2 adds source units and ancestor context to exact structured downloads and complete record JSON. Canonical language bodies remain the displayed methodological source; flat structured summaries do not independently establish applicability. Historical projection v1 remains readable and is not rewritten by export. The [semantic projection contract](semantic-projection-contract.md) governs these fields; publication and translation approval remain separate.
 
-Chinese catalog presentation labels cover every domain and subdomain in the
-material index and every existing top-level/second-level directory under `library/pcrs/`, including legacy categories
-before their first material promotion. Service labels are Chinese translations of the UNSD CPC 3.0 English structure;
-they are not an official Chinese edition. A corpus-backed contract rejects missing Chinese category labels;
-this presentation dictionary never rewrites canonical titles, IDs or source files.
+English catalog presentation labels preserve the exact titles of all 10 sections
+and 71 divisions in the pinned CPC 3.0 classification source, including punctuation,
+capitalization and titles whose retained directory keys are truncated and hash-suffixed.
+Chinese project translations cover that same complete category set, including all
+CPC section 9 divisions before their first material promotion, together with every
+domain and subdomain in the material index and every existing top-level/second-level
+directory under `library/pcrs/`, including legacy categories. These labels do not
+claim to be an official Chinese edition. Source-backed tests compare every English
+label with the classification hierarchy and reject missing Chinese labels. The
+material-corpus check also retains Chinese coverage for non-CPC grouping directories.
+This presentation dictionary never rewrites canonical titles, IDs or source files,
+and other semantic grouping slugs retain their existing fallback.
 
 The child build environment preserves existing Node runtime/instrumentation
 options and appends the required 4096 MiB heap setting last. The same rule applies
