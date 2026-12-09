@@ -242,7 +242,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Only an actual documented compatible treatment or cleaning route; weigh withdrawals and closing stock, useful use, process spoilage and irreversible unused loss. This card is not a conservation recipe."
           amount:
-            expression: "Only an actual documented compatible treatment or cleaning route; weigh withdrawals and closing stock, useful use, process spoilage and irreversible unused loss. This card is not a conservation recipe."
+            expression: "Only an actual documented compatible treatment or cleaning route; weigh withdrawals and closing stock, useful use, process spoilage and irreversible unused loss. This card is not a conservation recipe. Execute the mandatory carried-stock accounting branch in this row’s named collection protocol: classify actual useful/spoiled/irreversibly lost original physical portions by native/carried/finalized state; post only the pre-existing attributable carried D_V and retain closing/transfer quantity-vector balances. Unknown portion mapping prevents a complete result; no manufacture call on V."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -261,7 +261,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Conditional actual ethanol supply, with CAS 64-17-5, concentration, solvent grade and component-versus-gross basis recorded; incompatible mixture identities need separate cards. No universal solvent recommendation."
           amount:
-            expression: "Conditional actual ethanol supply, with CAS 64-17-5, concentration, solvent grade and component-versus-gross basis recorded; incompatible mixture identities need separate cards. No universal solvent recommendation."
+            expression: "Conditional actual ethanol supply, with CAS 64-17-5, concentration, solvent grade and component-versus-gross basis recorded; incompatible mixture identities need separate cards. No universal solvent recommendation. Execute the mandatory carried-stock accounting branch in this row’s named collection protocol: classify actual useful/spoiled/irreversibly lost original physical portions by native/carried/finalized state; post only the pre-existing attributable carried D_V and retain closing/transfer quantity-vector balances. Unknown portion mapping prevents a complete result; no manufacture call on V."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -280,7 +280,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Conditional documented onsite inkjet reproduction. Measure actual grade including coating, dry mass, useful substrate, substrate incorporated in printed spoilage and unprinted irreversible loss separately."
           amount:
-            expression: "Conditional documented onsite inkjet reproduction. Measure actual grade including coating, dry mass, useful substrate, substrate incorporated in printed spoilage and unprinted irreversible loss separately."
+            expression: "Conditional documented onsite inkjet reproduction. Measure actual grade including coating, dry mass, useful substrate, substrate incorporated in printed spoilage and unprinted irreversible loss separately. Execute the mandatory carried-stock accounting branch in this row’s named collection protocol: classify actual useful/spoiled/irreversibly lost original physical portions by native/carried/finalized state; post only the pre-existing attributable carried D_V and retain closing/transfer quantity-vector balances. Unknown portion mapping prevents a complete result; no manufacture call on V."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -299,7 +299,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Conditional documented monochrome pigment route, actual formulation identity and gross ink mass; no inferred pigment fraction. Whole cartridge housing/charge and returns require separate manufacturing ledgers or an explicit gap."
           amount:
-            expression: "Conditional documented monochrome pigment route, actual formulation identity and gross ink mass; no inferred pigment fraction. Whole cartridge housing/charge and returns require separate manufacturing ledgers or an explicit gap."
+            expression: "Conditional documented monochrome pigment route, actual formulation identity and gross ink mass; no inferred pigment fraction. Whole cartridge housing/charge and returns require separate manufacturing ledgers or an explicit gap. Execute the mandatory carried-stock accounting branch in this row’s named collection protocol: classify actual useful/spoiled/irreversibly lost original physical portions by native/carried/finalized state; post only the pre-existing attributable carried D_V and retain closing/transfer quantity-vector balances. Unknown portion mapping prevents a complete result; no manufacture call on V."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -495,8 +495,8 @@ dataset_production:
       process_id: "physical_work"
       flow_role: "deionized water"
       record_type: "stock_record"
-      raw_fields: "cohort ID and Q; batch and actual grade; opening; receipts; closing; useful use; process spoilage; irreversible unused loss; parent manufacture stage; finalized history with beneficiary and Q; native/carried shares and V; posting ID; calibrated balance; actual fate"
-      collection_method: "Weigh water containers with calibrated balance; do not use an electricity meter. Document actual physical-restoration compatibility and all water-containing outputs or exact unresolved fates. Mandatory cohort-numerator and original-account operations (retained in full and still required): Apply stock_balance; include eligible use plus spoilage plus unused loss once, with original manufacture state."
+      raw_fields: "cohort ID and Q; batch and actual grade; opening; receipts; closing; useful use; process spoilage; irreversible unused loss; parent manufacture stage; finalized history with beneficiary and Q; native/carried shares and V; posting ID; calibrated balance; actual fate; original manufacturing subportion ID and exclusive native/carried/finalized state for each actual useful/spoiled/irreversibly lost physical draw; carried source remaining physical M and actual basis/unit; immutable original quantity-to-vector basis and ordered signed V with component identities/units; homogeneous proportional-draw evidence or original specific-portion vector map; per-beneficiary actual m and original cohort ID/Q and unique posting key; all-beneficiary disjoint draw total; D_V and M_next/V_next; retained closing and paired transfer quantity/vector states; source/destination debit-credit links; mapping/history/unit review gap"
+      collection_method: "Weigh water containers with calibrated balance; do not use an electricity meter. Document actual physical-restoration compatibility and all water-containing outputs or exact unresolved fates. Mandatory cohort-numerator and original-account operations (retained in full and still required): Apply stock_balance; include eligible use plus spoilage plus unused loss once, with original manufacture state. Execute the full carried-stock branch of stock_balance on each original physical subportion: bind actual useful/spoiled/irreversibly lost m to only its existing attributable V, preserve retained M_next/V_next, and reconcile all beneficiaries and paired quantity/vector transfers. Validate homogeneous guards or the evidenced specific-portion map; unknown mapping/history/units and unexplained zero-quantity residual require methodology review, never whole-lot premature finalization or a complete result."
       unit: "kg"
       frequency: "each actual batch"
       temporal_coverage: "opening through closing and losses"
@@ -507,8 +507,8 @@ dataset_production:
       process_id: "physical_work"
       flow_role: "ethanol supply"
       record_type: "stock_record"
-      raw_fields: "cohort ID and Q; CAS; grade; measured concentration; component or gross-mixture basis; opening; receipt; closing; useful use; process spoilage; irreversible unused loss; original manufacture N0; finalized beneficiary and Q; posting ID; native/carried state and V; actual loss fate; supplier S and inclusions"
-      collection_method: "Use calibrated mass measurements and certificate of composition; convert gross mixture to component only with measured fraction; pair refills and returns. Housing and whole-product manufacture require separate measured linkage. Mandatory cohort-numerator and original-account operations (retained in full and still required): stock_balance on one compatible basis; unknown loss fate cannot be called evaporation."
+      raw_fields: "cohort ID and Q; CAS; grade; measured concentration; component or gross-mixture basis; opening; receipt; closing; useful use; process spoilage; irreversible unused loss; original manufacture N0; finalized beneficiary and Q; posting ID; native/carried state and V; actual loss fate; supplier S and inclusions; original manufacturing subportion ID and exclusive native/carried/finalized state for each actual useful/spoiled/irreversibly lost physical draw; carried source remaining physical M and actual basis/unit; immutable original quantity-to-vector basis and ordered signed V with component identities/units; homogeneous proportional-draw evidence or original specific-portion vector map; per-beneficiary actual m and original cohort ID/Q and unique posting key; all-beneficiary disjoint draw total; D_V and M_next/V_next; retained closing and paired transfer quantity/vector states; source/destination debit-credit links; mapping/history/unit review gap"
+      collection_method: "Use calibrated mass measurements and certificate of composition; convert gross mixture to component only with measured fraction; pair refills and returns. Housing and whole-product manufacture require separate measured linkage. Mandatory cohort-numerator and original-account operations (retained in full and still required): stock_balance on one compatible basis; unknown loss fate cannot be called evaporation. Execute the full carried-stock branch of stock_balance on each original physical subportion: bind actual useful/spoiled/irreversibly lost m to only its existing attributable V, preserve retained M_next/V_next, and reconcile all beneficiaries and paired quantity/vector transfers. Validate homogeneous guards or the evidenced specific-portion map; unknown mapping/history/units and unexplained zero-quantity residual require methodology review, never whole-lot premature finalization or a complete result."
       unit: "kg"
       frequency: "each actual batch"
       temporal_coverage: "original stock history through use and loss"
@@ -519,8 +519,8 @@ dataset_production:
       process_id: "physical_work"
       flow_role: "coated paper"
       record_type: "stock_record"
-      raw_fields: "cohort ID and Q; batch; coating and dry grade; opening; receipt; closing; useful substrate; substrate in printed spoilage; unprinted irreversible loss; original manufacture stage; finalized beneficiary ID and Q; native/carried V; prior posting; S and inclusions"
-      collection_method: "Weigh dry coated sheets; distinguish substrate quantities from gross ink-bearing waste; retain shared printer energy and manufacture as separate actual resources or gaps. Mandatory cohort-numerator and original-account operations (retained in full and still required): stock_balance; printing substrate use includes useful plus spoiled printed substrate."
+      raw_fields: "cohort ID and Q; batch; coating and dry grade; opening; receipt; closing; useful substrate; substrate in printed spoilage; unprinted irreversible loss; original manufacture stage; finalized beneficiary ID and Q; native/carried V; prior posting; S and inclusions; original manufacturing subportion ID and exclusive native/carried/finalized state for each actual useful/spoiled/irreversibly lost physical draw; carried source remaining physical M and actual basis/unit; immutable original quantity-to-vector basis and ordered signed V with component identities/units; homogeneous proportional-draw evidence or original specific-portion vector map; per-beneficiary actual m and original cohort ID/Q and unique posting key; all-beneficiary disjoint draw total; D_V and M_next/V_next; retained closing and paired transfer quantity/vector states; source/destination debit-credit links; mapping/history/unit review gap"
+      collection_method: "Weigh dry coated sheets; distinguish substrate quantities from gross ink-bearing waste; retain shared printer energy and manufacture as separate actual resources or gaps. Mandatory cohort-numerator and original-account operations (retained in full and still required): stock_balance; printing substrate use includes useful plus spoiled printed substrate. Execute the full carried-stock branch of stock_balance on each original physical subportion: bind actual useful/spoiled/irreversibly lost m to only its existing attributable V, preserve retained M_next/V_next, and reconcile all beneficiaries and paired quantity/vector transfers. Validate homogeneous guards or the evidenced specific-portion map; unknown mapping/history/units and unexplained zero-quantity residual require methodology review, never whole-lot premature finalization or a complete result."
       unit: "kg"
       frequency: "each actual batch"
       temporal_coverage: "opening and final stock with spoilage"
@@ -531,8 +531,8 @@ dataset_production:
       process_id: "physical_work"
       flow_role: "aqueous black pigment ink"
       record_type: "stock_record"
-      raw_fields: "cohort ID and Q; formulation and black pigment; gross mass and measured fractions if any; opening; receipt; closing; useful deposited ink; spoilage-deposited ink; irreversible unused loss; cartridge serial; housing gross mass and residual charge linked same serial discard stage; refills and returns; original manufacture state; finalized beneficiary ID and Q; posting links; supplier S and inclusions"
-      collection_method: "Weigh gross formulation before/after on calibrated balance. Do not derive whole-cartridge manufacture from pigment consumption; preserve distinct charge/housing manufacture and physical inventories. Mandatory cohort-numerator and original-account operations (retained in full and still required): stock_balance; unknown charge housing or loss remains explicit resource/fate gap."
+      raw_fields: "cohort ID and Q; formulation and black pigment; gross mass and measured fractions if any; opening; receipt; closing; useful deposited ink; spoilage-deposited ink; irreversible unused loss; cartridge serial; housing gross mass and residual charge linked same serial discard stage; refills and returns; original manufacture state; finalized beneficiary ID and Q; posting links; supplier S and inclusions; original manufacturing subportion ID and exclusive native/carried/finalized state for each actual useful/spoiled/irreversibly lost physical draw; carried source remaining physical M and actual basis/unit; immutable original quantity-to-vector basis and ordered signed V with component identities/units; homogeneous proportional-draw evidence or original specific-portion vector map; per-beneficiary actual m and original cohort ID/Q and unique posting key; all-beneficiary disjoint draw total; D_V and M_next/V_next; retained closing and paired transfer quantity/vector states; source/destination debit-credit links; mapping/history/unit review gap"
+      collection_method: "Weigh gross formulation before/after on calibrated balance. Do not derive whole-cartridge manufacture from pigment consumption; preserve distinct charge/housing manufacture and physical inventories. Mandatory cohort-numerator and original-account operations (retained in full and still required): stock_balance; unknown charge housing or loss remains explicit resource/fate gap. Execute the full carried-stock branch of stock_balance on each original physical subportion: bind actual useful/spoiled/irreversibly lost m to only its existing attributable V, preserve retained M_next/V_next, and reconcile all beneficiaries and paired quantity/vector transfers. Validate homogeneous guards or the evidenced specific-portion map; unknown mapping/history/units and unexplained zero-quantity residual require methodology review, never whole-lot premature finalization or a complete result."
       unit: "kg"
       frequency: "each actual cartridge or refill"
       temporal_coverage: "original charge through closing or same-serial discard"
@@ -628,7 +628,7 @@ dataset_production:
         - ghg-product-2011
     - id: stock_balance
       applies_to: "deionized_water; ethanol; paper; black_ink"
-      rule: "Physical opening + receipts + measured net transfers = closing + useful use + process spoilage + irreversible unused loss. All physical stock operands are finite nonnegative except explicitly signed measured transfers. Track one compatible basis and separate physical custody from manufacture posted before. Split original manufacturing portions into finalized, eligible unexpanded native, or already-expanded carried vector, never overlapping. Eligible q_native includes manufacturing portions of useful use plus spoilage plus irreversible unused loss; carried vector posts directly once; finalized portions keep original beneficiary history once without new calls. Transfer useful stock into a reusable asset preserves parent serial/stage and quantity mapping, never cloning R or charging full manufacture merely at commissioning."
+      rule: "Physical opening + receipts + measured net transfers = closing + useful use + process spoilage + irreversible unused loss. All physical stock operands are finite nonnegative except explicitly signed measured transfers. Track one compatible basis and separate physical custody from manufacture posted before. Split original manufacturing portions into finalized, eligible unexpanded native, or already-expanded carried vector, never overlapping. Eligible q_native includes manufacturing portions of useful use plus spoilage plus irreversible unused loss; carried vector posts directly once; finalized portions keep original beneficiary history once without new calls. Transfer useful stock into a reusable asset preserves parent serial/stage and quantity mapping, never cloning R or charging full manufacture merely at commissioning. For each actual useful-use, process-spoilage and irreversible-unused-loss draw, first identify its original lot/manufacturing subportion and mutually exclusive native, carried or already-finalized physical portion. Keep the native rule above and immutable earlier finalized histories. For a carried source portion record remaining physical quantity M on the same measured mass/component/moisture basis, its finite signed ordered vector V with component identities/units and immutable original quantity/vector basis, each actual attributed draw m and all beneficiaries, original cohort IDs/Q and unique posting keys. Only the pre-existing vector attributable to the actual carried consumed/lost portion enters that beneficiary; no new posting may finalize unused closing or transferred stock merely by relabeling it, while already-finalized still-stocked history stays unchanged. For an evidenced homogeneous original portion whose unchanged quantity/vector basis supports proportional drawing, validate finite M,m>=0 and m<=M before every branch. Valid m=0 preserves M,V without division, even M=0; unexplained residual V at M=0 requires methodology review, never a zero-result inference. Positive m requires M>0: D_V=(m/M)*V componentwise; M_next=M-m; V_next=V-D_V. Zero V still decrements M for valid positive m. Reconcile disjoint useful/spoiled/lost draws and all beneficiaries sequentially; their summed m cannot exceed source M or duplicate V. Signed environmental components are not nonnegative physical quantities. An evidenced heterogeneous/specific-portion map may instead draw exactly the existing vector of the actual consumed/lost original subportion and retain its physical/vector remainder; never impose mass averaging on mixtures or substitute gross solution for component mass. Missing trustworthy portion mapping, incompatible units or inconsistent histories is a methodology-review gap preventing a complete branch/cumulative result. Paired returns/transfers move matched quantity and attributable vector by source debit/destination credit, retaining original portion lineage/basis and unique keys, with zero manufacture calls, no cloned vector and no supplier re-expansion of V. Consumable M is physical stock, not freely revisable asset capacity C; prospective C-only revisions cannot dilute consumable burdens. Keep asset_draw unchanged and normalize original Q once only under expand_once."
       inputs:
         - opening
         - receipts
@@ -638,7 +638,16 @@ dataset_production:
         - "process spoilage"
         - "irreversible unused loss"
         - "original stage and posting links"
-      output: "physical closure and eligible cohort-native amount or carried vector"
+        - "original subportion/state"
+        - M
+        - m
+        - "V component identities/units and immutable basis"
+        - "homogeneous evidence or specific-portion map"
+        - "all-beneficiary draws"
+        - "original beneficiary ID/Q and unique posting keys"
+        - "paired transfer quantity/vector"
+        - "review gaps"
+      output: "physical closure and eligible cohort-native amount or carried vector; attributable carried D_V; retained M_next/V_next and transferred quantity/vector; explicit methodology-review state"
       source_ids:
         - ghg-product-2011
     - id: custody_balance
@@ -718,7 +727,7 @@ validation_rules:
       - ghg-product-2011
   - rule_id: validate_accounts
     applies_to: "foreground_dataset_conformance"
-    rule: "Check actual parsed field and operand completeness, protocol process ownership and property/unit compatibility, native versus carried exclusivity, historical beneficiary/posting uniqueness, finite draw guards, stock use/spoilage/unused losses and all custody compartments. Audit actual/pending replacement keys and resource inclusion gaps; unsupported relationships require manual review. Do not certify full LCA from a represented subtotal."
+    rule: "Check actual parsed field and operand completeness, protocol process ownership and property/unit compatibility, native versus carried exclusivity, historical beneficiary/posting uniqueness, finite draw guards, stock use/spoilage/unused losses and all custody compartments. Audit actual/pending replacement keys and resource inclusion gaps; unsupported relationships require manual review. Do not certify full LCA from a represented subtotal. For carried consumables verify original physical portion-to-vector attribution for every actual draw, all-beneficiary quantity/vector residuals, and paired transfers; reject premature finalization of unused closing/transfer stock. Unknown mapping, incompatible basis, unexplained zero-quantity vector or inconsistent history requires methodology review and prevents a complete result."
     source_ids:
       - ghg-product-2011
 published_dataset_profile:
@@ -740,7 +749,7 @@ data_sources:
     used_for: "General service functional-unit, boundary and allocation framework. Detailed guard/ledger/event rules are authored candidate policy and foreground protocols; this source does not provide chemistry, equipment life or environmental factors."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d4f48bc8072a48afc2663e665878ecb59f24633b99f2feab0eae81fcf5b4e502"
+  source_sha256: "sha256:2b37d9acd8bac5cc7d0bd1bb401134ac8e27706ca4d5f8b78e8eddb62b9e2bf8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5443"
@@ -791,15 +800,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23434"
+    - unit_id: "normative_24994"
       family: "allocation"
       span:
         start:
-          offset: 23434
+          offset: 24994
           line: 353
           column: 1
         end:
-          offset: 24121
+          offset: 25681
           line: 359
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_attribution | Subdivide actual direct resources first. If unavoidable, allocate homogeneous shared pools by documented physical causal drivers covering every beneficiary; economic allocation requires justified fallback and sensitivity. Never allocate a positive pool to zero/unknown total drivers. Apply allocate_pool then asset_draw/stock_balance and expand_once. Failed/idle burdens must ultimately reach actual responsible output cohorts or remain unresolved, never vanish into a zero-output sink. No waste credit or avoided restoration claim by default. | ghg-product-2011 |\n\n"
@@ -819,11 +828,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23434
+              offset: 24994
               line: 353
               column: 1
             end:
-              offset: 23474
+              offset: 25034
               line: 353
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -839,18 +848,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52058"
+    - unit_id: "normative_62149"
       family: "validation"
       span:
         start:
-          offset: 52058
-          line: 418
+          offset: 62149
+          line: 420
           column: 1
         end:
-          offset: 52864
-          line: 425
+          offset: 63340
+          line: 427
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_reference | Require original finite positive Q, one reference output, complete qualifiers, signed acceptance and bilingual identity. Product UUID gaps are unresolved, not validated by count support. | un-cpc-2025; ghg-product-2011 |\n| validate_accounts | Check actual parsed field and operand completeness, protocol process ownership and property/unit compatibility, native versus carried exclusivity, historical beneficiary/posting uniqueness, finite draw guards, stock use/spoilage/unused losses and all custody compartments. Audit actual/pending replacement keys and resource inclusion gaps; unsupported relationships require manual review. Do not certify full LCA from a represented subtotal. | ghg-product-2011 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_reference | Require original finite positive Q, one reference output, complete qualifiers, signed acceptance and bilingual identity. Product UUID gaps are unresolved, not validated by count support. | un-cpc-2025; ghg-product-2011 |\n| validate_accounts | Check actual parsed field and operand completeness, protocol process ownership and property/unit compatibility, native versus carried exclusivity, historical beneficiary/posting uniqueness, finite draw guards, stock use/spoilage/unused losses and all custody compartments. Audit actual/pending replacement keys and resource inclusion gaps; unsupported relationships require manual review. Do not certify full LCA from a represented subtotal. For carried consumables verify original physical portion-to-vector attribution for every actual draw, all-beneficiary quantity/vector residuals, and paired transfers; reject premature finalization of unused closing/transfer stock. Unknown mapping, incompatible basis, unexplained zero-quantity vector or inconsistent history requires methodology review and prevents a complete result. | ghg-product-2011 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -867,12 +876,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52058
-              line: 418
+              offset: 62149
+              line: 420
               column: 1
             end:
-              offset: 52080
-              line: 418
+              offset: 62171
+              line: 420
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -917,42 +926,42 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_23434"
+      unit_id: "normative_24994"
       source_span:
         start:
-          offset: 23528
+          offset: 25088
           line: 357
           column: 1
         end:
-          offset: 24119
+          offset: 25679
           line: 357
           column: 592
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_52058"
+      unit_id: "normative_62149"
       source_span:
         start:
-          offset: 52134
-          line: 422
+          offset: 62225
+          line: 424
           column: 1
         end:
-          offset: 52377
-          line: 422
+          offset: 62468
+          line: 424
           column: 244
     - pointer: "/validation_rules/1"
       rule_id: "validate_accounts"
       identity_kind: "explicit"
-      unit_id: "normative_52058"
+      unit_id: "normative_62149"
       source_span:
         start:
-          offset: 52378
-          line: 423
+          offset: 62469
+          line: 425
           column: 1
         end:
-          offset: 52862
-          line: 423
-          column: 485
+          offset: 63338
+          line: 425
+          column: 870
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -980,27 +989,27 @@ normative_context:
           column: 184
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23434"
+      unit_id: "normative_24994"
       source_span:
         start:
-          offset: 23434
+          offset: 24994
           line: 353
           column: 1
         end:
-          offset: 23474
+          offset: 25034
           line: 353
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52058"
+      unit_id: "normative_62149"
       source_span:
         start:
-          offset: 52058
-          line: 418
+          offset: 62149
+          line: 420
           column: 1
         end:
-          offset: 52080
-          line: 418
+          offset: 62171
+          line: 420
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1009,5 +1018,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d4f48bc8072a48afc2663e665878ecb59f24633b99f2feab0eae81fcf5b4e502"
-  generated_content_sha256: "sha256:1d0937d08b5df6adb744d25356fed7c0bd7e074ce4f32c150a10fc58f5544361"
+    sha256: "sha256:2b37d9acd8bac5cc7d0bd1bb401134ac8e27706ca4d5f8b78e8eddb62b9e2bf8"
+  generated_content_sha256: "sha256:53e2cf61aa87e91badb86759878aebe400941a93267656de48eb7ec5e8e9d5c3"

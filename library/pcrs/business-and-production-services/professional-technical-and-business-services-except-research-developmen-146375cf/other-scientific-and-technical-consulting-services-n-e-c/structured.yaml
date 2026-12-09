@@ -201,7 +201,7 @@ process_inventory:
           name: "Uncoated woodfree chemical-pulp-based office paper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Eligible manufacture q_p includes useful use, process spoilage and irreversible unused loss on paper-substrate kg basis, after separating finalized/carried portions. No assumed pulp fraction or ink mass. Original cohort quantity and guard instruction (mandatory, retained verbatim): Eligible manufacture q_p includes useful use, process spoilage and irreversible unused loss on paper-substrate kg basis, after separating finalized/carried portions. No assumed pulp fraction or ink mass. This row must execute original calculation rules calc_stock, calc_total under owned protocol cp_paper; every original calculation-table exact scope, operand, unit and output remains mandatory. These are ordinary cohort-numerator and total accounting rules, not item-to-mass conversion; the finite measurement check does not automatically verify complex formulas, guards, history or scientific applicability."
+          description: "Eligible manufacture q_p includes useful use, process spoilage and irreversible unused loss on paper-substrate kg basis, after separating finalized/carried portions. No assumed pulp fraction or ink mass. Original cohort quantity and guard instruction (mandatory, retained verbatim): Eligible manufacture q_p includes useful use, process spoilage and irreversible unused loss on paper-substrate kg basis, after separating finalized/carried portions. No assumed pulp fraction or ink mass. This row must execute original calculation rules calc_stock, calc_total under owned protocol cp_paper; every original calculation-table exact scope, operand, unit and output remains mandatory. These are ordinary cohort-numerator and total accounting rules, not item-to-mass conversion; the finite measurement check does not automatically verify complex formulas, guards, history or scientific applicability. Consumed carried-paper linkage for this row: execute the complete calc_stock carried branch through cp_paper, linking each measured useful/spoiled/irreversibly lost quantity to its original manufacturing subportion and unchanged quantity/signed-vector basis. Only that actual subportion existing D_V may post now; retain remaining source M/V or move it through matched paired transfers. Unused balances cannot be relabelled into premature whole-lot finalization. M and m are compatible paper-substrate kg, never ink or gross waste mass; unknown or untrustworthy splits require methodology review and no complete branch claim."
           amount:
             expression: "Derived per-reference exchange display a_display=a_cohort/Q_original, where a_cohort is only this card’s eligible cohort physical numerator; carried environmental vectors post directly and do not become this physical input. Raw quantities and guards follow this same row’s mandatory description and owned protocol; never feed the separately stored display back into native supplier expansion or divide Q again."
             value_mode: "calculated_value"
@@ -419,8 +419,8 @@ dataset_production:
       process_id: "p_advice"
       flow_role: "unprinted paper stock"
       record_type: "Primary activity and history"
-      raw_fields: "current reporting cohort ID; original Q; source and interval ownership; actual process and supplier inclusions; property and unit; geography and time; unique posting key; grade; measured composition if used; lot ID; reconciled remaining eligible native manufacture R and original-lot receipt/return/transfer/adjustment history; actual eligible native q_p and native R_next on the same substrate mass basis; opening physical stock; historically physically consumed amount separately from finalized manufacture; new receipts; useful use; process spoilage; irreversible unused loss; closing stock; measured paired returns/transfers; each portion native/finalized/carried original beneficiary ID/Q/posting/vector basis; finite positive compatible supplier S and dataset version; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version"
-      collection_method: "Weigh unprinted stock; lot and manufacture-stage reconciliation Original cohort aggregation operation (mandatory, retained verbatim): Opening+receipts+signed transfers=use+spoilage+irreversible loss+closing; compatible substrate basis; reconcile original-lot native receipts/returns/transfers/adjustments and mutually exclusive manufacture states before the draw; validate finite 0<=q_p<=R and reduce R_next=R-q_p one-for-one; no independent service-capacity C or C-only revision applies to consumable paper The aggregation_rule column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; protocol unit remains the physical numerator unit, and raw a_cohort is not divided by Q before collection or supplier expansion. calc_stock, calc_total and their original exact scopes, operands and guards are mandatory; expand only eligible upstream native input q_native/S, add direct/carried/this-reporting-cohort prior vectors once each, then divide the final environmental vector by original Q once. Never feed display records back as native quantities or divide them by Q a second time."
+      raw_fields: "current reporting cohort ID; original Q; source and interval ownership; actual process and supplier inclusions; property and unit; geography and time; unique posting key; grade; measured composition if used; lot ID; reconciled remaining eligible native manufacture R and original-lot receipt/return/transfer/adjustment history; actual eligible native q_p and native R_next on the same substrate mass basis; opening physical stock; historically physically consumed amount separately from finalized manufacture; new receipts; useful use; process spoilage; irreversible unused loss; closing stock; measured paired returns/transfers; each portion native/finalized/carried original beneficiary ID/Q/posting/vector basis; finite positive compatible supplier S and dataset version; native cohort numerator a_cohort and original field/calculation provenance; separately stored derived display a_display and original Q_original and generation version; carried source/subportion IDs and unchanged original physical quantity/vector/reference basis; remaining M in paper-substrate kg; finite signed ordered V with component identities and units; disjoint m_use/m_spoil/m_loss by actual manufacturing subportion; all beneficiary original cohort IDs/Q and unique draw keys; homogeneous evidence or exact heterogeneous subportion-vector map; M_next/V_next; retained/paired-transfer quantity and vector; source/destination/direction/time/parent/segment keys; finite/zero/overdraw/mapping review evidence"
+      collection_method: "Weigh unprinted stock; lot and manufacture-stage reconciliation Original cohort aggregation operation (mandatory, retained verbatim): Opening+receipts+signed transfers=use+spoilage+irreversible loss+closing; compatible substrate basis; reconcile original-lot native receipts/returns/transfers/adjustments and mutually exclusive manufacture states before the draw; validate finite 0<=q_p<=R and reduce R_next=R-q_p one-for-one; no independent service-capacity C or C-only revision applies to consumable paper The aggregation_rule column declares only the final reference-flow denominator of separately stored derived a_display=a_cohort/Q_original; protocol unit remains the physical numerator unit, and raw a_cohort is not divided by Q before collection or supplier expansion. calc_stock, calc_total and their original exact scopes, operands and guards are mandatory; expand only eligible upstream native input q_native/S, add direct/carried/this-reporting-cohort prior vectors once each, then divide the final environmental vector by original Q once. Never feed display records back as native quantities or divide them by Q a second time.  Weigh and trace each actual consumed/lost physical subportion against its original manufacture vector. Execute calc_stock M/m guards, homogeneous componentwise draw or evidenced heterogeneous map, all-beneficiary disjoint draws, M_next/V_next and paired returns/transfers. Unused retained/transferred quantities cannot be newly finalized to the current cohort; preserve original finalized history and require methodology review for missing maps, never zero or desktop C substitution."
       unit: "kg"
       frequency: "Each event and reconciliation period"
       temporal_coverage: "Actual dated interval through duty deadline"
@@ -512,7 +512,7 @@ dataset_production:
         - gsf-sci-1-1-0
     - id: calc_stock
       applies_to: "paper"
-      rule: "opening+receipts+signed_adjustments=use+spoilage+unused_loss+closing; native q_p=eligible use+eligible spoilage+eligible unused_loss; after original-lot and manufacture-state reconciliation validate finite 0<=q_p<=R on the same substrate mass basis and set R_next=R-q_p one-for-one; paper has no independent service-capacity C and no C-only revision; carried vectors separately; physical finalized portions generate zero new manufacture."
+      rule: "opening+receipts+signed_adjustments=use+spoilage+unused_loss+closing; native q_p=eligible use+eligible spoilage+eligible unused_loss; after original-lot and manufacture-state reconciliation validate finite 0<=q_p<=R on the same substrate mass basis and set R_next=R-q_p one-for-one; paper has no independent service-capacity C and no C-only revision; carried vectors separately; physical finalized portions generate zero new manufacture. Carried paper branch: before posting, classify each actual useful-use, process-spoilage and irreversible-unused-loss physical subportion by original lot/manufacture portion and exclusive native/carried/finalized state. Bind each carried source portion to remaining physical M in paper-substrate kg, its finite signed ordered V with component identities/units and unchanged original quantity/vector/reference basis, original beneficiary/cohort/Q and unique posting keys. Record disjoint actual beneficiary draws m=m_use+m_spoil+m_loss and retained/transfer states. Only the existing vector attributable to the actual consumed/lost original subportion may enter the current cohort; a current posting cannot finalize unused closing or transfer balances by relabelling. Original already-finalized still-stocked histories remain unchanged. Validate finite nonnegative M,m and m<=M with compatible basis and reconciled history before any draw; signed V is not a nonnegative physical count. For an evidenced homogeneous original portion supporting proportional drawing, m=0 preserves M,V without division even at M=0; positive m requires M>0. Componentwise D_V=(m/M)*V, M_next=M-m, V_next=V-D_V; known zero V still decrements M for valid positive m. All beneficiaries have disjoint source-portion draws whose sum cannot exceed available M or duplicate V. Alternatively an evidenced heterogeneous/specific-portion map draws exactly the existing vector of the actual consumed/lost original subportion and retains its physical/vector remainder, without imposing a mass average. Missing trustworthy mapping, incompatible units, inconsistent histories or M=0 with unexplained residual V requires methodology review and prevents a complete result for this branch, never a zero result. Paired returns/transfers debit source and credit destination with the same matched physical quantity/vector, original portion lineage and basis, parent/segment IDs and unique keys; no supplier re-expansion, manufacturing call or cloned V. Physical consumable M cannot be revised as desktop service capacity C. Post eligible D_V directly once in calc_total, which alone divides original Q once; actual waste generation and treatment remain separate."
       inputs:
         - opening
         - receipts
@@ -529,7 +529,17 @@ dataset_production:
         - native_R_next
         - cohort_ID
         - Q
-      output: "Cohort-native paper kg, remaining native manufacture R_next and physical balance"
+        - "carried source-portion ID"
+        - "M and substrate-kg unit"
+        - "ordered V and original basis"
+        - "m_use/m_spoil/m_loss"
+        - "all-beneficiary draw ledger"
+        - "homogeneous evidence or heterogeneous map"
+        - M_next
+        - V_next
+        - "paired transfers"
+        - "methodology-review status"
+      output: "Cohort-native paper kg, remaining native manufacture R_next and physical balance, direct D_V, each carried-source M_next/V_next and explicit review gaps"
       source_ids:
         - ghg-product-2011
     - id: calc_custody
@@ -642,7 +652,7 @@ data_sources:
     used_for: "Actual computing resource-boundary, reserved energy and hardware time/resource-share concepts only. GHG software scope; no universal life, provider factors, consulting identity or treatment technology evidence; illustrative source numbers not adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3fdfdf679a0c7f621b57bf08f7aaffeb6187f791ea01cf26360d13c34f4abcdb"
+  source_sha256: "sha256:a58c10f2a088bc4b99ad9ff2bae1593b2c1ab75520cec5dd13aa15762821b001"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6712"
@@ -693,16 +703,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24983"
+    - unit_id: "normative_25610"
       family: "allocation"
       span:
         start:
-          offset: 24983
-          line: 281
+          offset: 25610
+          line: 283
           column: 1
         end:
-          offset: 27911
-          line: 290
+          offset: 28538
+          line: 292
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_pool | shared resources | Subdivide first. For a positive shared pool record complete finite nonnegative all-beneficiary drivers w_j and positive total W; q_j=pool × w_j/W. Known-zero pool bypasses division after validating state; unknown is not zero. Include failed, idle, rework and abandoned tasks through their evidenced responsible output cohorts or disclose an unresolved gap; zero-output intermediate accounts are not final sinks. Physical causality is preferred; fees alone are not equivalent function. | ghg-product-2011 |\n| allocation_assets | reusable assets and their stock-to-asset commissioning | For reusable assets and their stock-to-reusable-asset commissioning only; consumables such as paper are excluded. Preserve original parent/serial stage N0, remaining native R, capacity C, actual draw d and immutable posting history. Validate finite nonnegative N0/R/C/d, R≤N0 and d≤C, reconciled finalized portions and finite signed V before every branch. Valid d=0 preserves R/V/C/history even at C=0. Positive d requires C>0. Mutually exclusive native D=R×d/C with R_next=R-D, or carried D_V=V×d/C with V_next=V-D_V; C_next=C-d. Known-zero burden bypasses division after validation but positive use decrements capacity. Supplier S is distinct from V. | ghg-product-2011; gsf-sci-1-1-0 |\n| allocation_history | history revisions and retirement | Manufacture portions are mutually exclusive finalized, eligible unexpanded native, or expanded carried. Finalized physical movement makes zero new calls; reporting-cohort prior vector is retained once with beneficiary ID/original Q/posting key/basis. Missing prior basis blocks cumulative total. For reusable assets only, capacity revision changes prospective C alone and preserves N0/R/every V/history; no cloning R at commissioning. Consumable paper follows calc_stock: no independently revisable capacity C applies, and remaining eligible native manufacture R decreases one-for-one by actual eligible q_p on the same substrate mass basis after original-lot and manufacture-state reconciliation. Reusable-asset retirement settles remaining R or V to actual responsible output cohorts or records unresolved responsibility; never both settle and reuse the same residual. | ghg-product-2011 |\n| allocation_expansion | input expansion and final total | Eligible upstream product/service INPUT only: finite native q≥0 divided once by finite positive compatible supplier S, multiplied by its environmental vector E_supplier_j. Add direct elementary, carried and reporting-cohort prior vectors once, then divide original Q once. Reference output and waste generation make zero supplier calls. Internal finite follow-up is a nonexchange event linked to actual performing resource rows; no fictitious purchased support exchange. | ghg-product-2011 |\n\n"
       headings:
@@ -721,12 +731,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24983
-              line: 281
+              offset: 25610
+              line: 283
               column: 1
             end:
-              offset: 25023
-              line: 281
+              offset: 25650
+              line: 283
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -741,16 +751,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54651"
+    - unit_id: "normative_60377"
       family: "validation"
       span:
         start:
-          offset: 54651
-          line: 342
+          offset: 60377
+          line: 346
           column: 1
         end:
-          offset: 55850
-          line: 351
+          offset: 61576
+          line: 355
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_reference | reference and qualification | Require all ten qualifiers, original finite positive Q, one fixed reference output and declared equivalent quality/duties. | ghg-product-2011 |\n| validation_ledger | all quantities and resources | Check native/carried/finalized exclusivity, finite guards, cohort beneficiary histories, capacity conservation, shared-pool closure, stock loss and event-resource inclusion. No silent gap-to-zero conversion; preserve manual-review findings. | ghg-product-2011 |\n| validation_settlement | waste and later duties | Check all three custody openings and nonnegative balances, signed paired adjustments, original ID/Q, completed-input S, matched pending scope and unique incremental keys. Do not use fees, receipt or booking as physical completion. | ghg-product-2011 |\n| validation_limits | result use | One final original-Q normalization; verified projection does not approve methodology. Missing actual routes, supplier identity, history or fate limit completeness and comparison. Synthetic examples never supply measured defaults. | ghg-product-2011 |\n\n"
       headings:
@@ -769,12 +779,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54651
-              line: 342
+              offset: 60377
+              line: 346
               column: 1
             end:
-              offset: 54673
-              line: 342
+              offset: 60399
+              line: 346
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -832,106 +842,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_pool"
       identity_kind: "explicit"
-      unit_id: "normative_24983"
+      unit_id: "normative_25610"
       source_span:
         start:
-          offset: 25096
-          line: 285
+          offset: 25723
+          line: 287
           column: 1
         end:
-          offset: 25640
-          line: 285
+          offset: 26267
+          line: 287
           column: 545
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_assets"
       identity_kind: "explicit"
-      unit_id: "normative_24983"
+      unit_id: "normative_25610"
       source_span:
         start:
-          offset: 25641
-          line: 286
+          offset: 26268
+          line: 288
           column: 1
         end:
-          offset: 26408
-          line: 286
+          offset: 27035
+          line: 288
           column: 768
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_history"
       identity_kind: "explicit"
-      unit_id: "normative_24983"
+      unit_id: "normative_25610"
       source_span:
         start:
-          offset: 26409
-          line: 287
+          offset: 27036
+          line: 289
           column: 1
         end:
-          offset: 27358
-          line: 287
+          offset: 27985
+          line: 289
           column: 950
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_expansion"
       identity_kind: "explicit"
-      unit_id: "normative_24983"
+      unit_id: "normative_25610"
       source_span:
         start:
-          offset: 27359
-          line: 288
+          offset: 27986
+          line: 290
           column: 1
         end:
-          offset: 27909
-          line: 288
+          offset: 28536
+          line: 290
           column: 551
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference"
       identity_kind: "explicit"
-      unit_id: "normative_54651"
+      unit_id: "normative_60377"
       source_span:
         start:
-          offset: 54746
-          line: 346
+          offset: 60472
+          line: 350
           column: 1
         end:
-          offset: 54944
-          line: 346
+          offset: 60670
+          line: 350
           column: 199
     - pointer: "/validation_rules/1"
       rule_id: "validation_ledger"
       identity_kind: "explicit"
-      unit_id: "normative_54651"
+      unit_id: "normative_60377"
       source_span:
         start:
-          offset: 54945
-          line: 347
+          offset: 60671
+          line: 351
           column: 1
         end:
-          offset: 55259
-          line: 347
+          offset: 60985
+          line: 351
           column: 315
     - pointer: "/validation_rules/2"
       rule_id: "validation_settlement"
       identity_kind: "explicit"
-      unit_id: "normative_54651"
+      unit_id: "normative_60377"
       source_span:
         start:
-          offset: 55260
-          line: 348
+          offset: 60986
+          line: 352
           column: 1
         end:
-          offset: 55562
-          line: 348
+          offset: 61288
+          line: 352
           column: 303
     - pointer: "/validation_rules/3"
       rule_id: "validation_limits"
       identity_kind: "explicit"
-      unit_id: "normative_54651"
+      unit_id: "normative_60377"
       source_span:
         start:
-          offset: 55563
-          line: 349
+          offset: 61289
+          line: 353
           column: 1
         end:
-          offset: 55848
-          line: 349
+          offset: 61574
+          line: 353
           column: 286
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -960,27 +970,27 @@ normative_context:
           column: 144
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24983"
+      unit_id: "normative_25610"
       source_span:
         start:
-          offset: 24983
-          line: 281
+          offset: 25610
+          line: 283
           column: 1
         end:
-          offset: 25023
-          line: 281
+          offset: 25650
+          line: 283
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54651"
+      unit_id: "normative_60377"
       source_span:
         start:
-          offset: 54651
-          line: 342
+          offset: 60377
+          line: 346
           column: 1
         end:
-          offset: 54673
-          line: 342
+          offset: 60399
+          line: 346
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -989,5 +999,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3fdfdf679a0c7f621b57bf08f7aaffeb6187f791ea01cf26360d13c34f4abcdb"
-  generated_content_sha256: "sha256:8c79e13755e6208f41f6d48318a9fdcfa4f050441d5ea881a1f0395da660eaa9"
+    sha256: "sha256:a58c10f2a088bc4b99ad9ff2bae1593b2c1ab75520cec5dd13aa15762821b001"
+  generated_content_sha256: "sha256:24599992f3b354b76b206b3e58ac4e1b45ee715117fd8cde07b9e5bada2e02d2"
