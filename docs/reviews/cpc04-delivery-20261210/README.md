@@ -1,6 +1,6 @@
 # CPC 04352 / 04933 / 04934 delivery
 
-Target: `Candywangx/tiangong-lca-pcr:main`, integrated over `901006a99bb5ee6572acce24360a02ef8d6b3f66`. Upgrade exactly three existing scaffold records in their original directories and IDs. All terminal boundaries are product classes spanning brands; none is defined by one brand or model.
+Target: `Candywangx/tiangong-lca-pcr:main`, initially integrated over `901006a99bb5ee6572acce24360a02ef8d6b3f66`, then reconciled with main `fc80587af0c8722086f0e78fea7b9ef9eed0ceba`. Upgrade exactly three existing scaffold records in their original directories and IDs. All terminal boundaries are product classes spanning brands; none is defined by one brand or model.
 
 | CPC | Inventory rows per language | Selected verified UUID rows | Explicitly unverified rows | Mapping |
 | --- | ---: | ---: | ---: | --- |
@@ -32,3 +32,7 @@ Public official response/request/receipt evidence and historical validation obse
 The three selected default PCR checks pass with complete bounded measurement coverage. The target baseline reproduces all three projections byte-for-byte, and aliases/catalog plus product-chain checks pass. TypeScript projects compile on the packaging source. Full local qualification is not claimed: the original shared worktree had50 existing migration-blocker paths, and a non-Git-root packaging directory is deliberately rejected by the full-validation Git-root guard. The guard was not disabled. Fresh real-checkout PR CI remains required.
 
 All mappings from the current Candy main are retained byte-for-byte and in order; only the three reviewed edges are appended. Derivatives are regenerated using Candy baseline tools rather than copied from the unrelated dirty workspace. No unrelated PCR, first-party executable, dependency, workflow or source-classification file is changed.
+
+## Main reconciliation
+
+[Conflict resolution and fresh checks](merge-resolution-20261210.json) record the five shared-file conflicts. Preserve all 2719 existing accepted mappings exactly and append the same three reviewed edges (2722 total). Aliases, catalog, material index and coverage index were regenerated and checked on the merged source. All 12 author files retain their previous hashes; all three default PCR checks pass. The earlier integration observations above remain historical. Full worktree validation again stops at existing migration inventory violations outside this PR; fresh PR CI is required.
