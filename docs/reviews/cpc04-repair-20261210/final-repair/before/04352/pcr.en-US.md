@@ -1,0 +1,773 @@
+---
+pcr_id: pcr.agriculture-forestry-and-fishery-products.fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products.farmed-cold-water-shrimps-and-prawns-pandalus-spp-crangon-crangon-live-fresh-or-chilled
+language: en-US
+status: candidate
+content_maturity: authored_methodology
+translation_status: canonical
+sync_with: pcr.zh-CN.md
+---
+
+# Farmed cold-water shrimps and prawns: conditional live, fresh and chilled production method
+
+## 1. Scope and Applicability
+
+This category method covers Pandalus spp. and Crangon crangon produced through actual aquaculture and released raw, live, fresh or chilled, whole or raw dressed. It applies across farms, brands and product sizes, not one supplier or model. Live lots are whole animals; raw deheading/peeling belongs only to fresh/chilled lots. Frozen, thawed-from-frozen, cooked, dried, salted, brined, ornamental, wild-caught harvest and other shrimp taxa are excluded. CPC 04352 defines a possible category, not evidence of a commercial production route. [cpc30-04352]
+
+EUMOFA states that common shrimp and Northern prawn have no aquaculture production; this observation is not extended to every Pandalus species. AWI CranGo describes exploratory closed-facility Crangon husbandry/feed work in 2024–2025 and insufficient evidence for a meaningful cultivation/profitability assessment. It supplies no validated commercial recipe or marketable terminal product. Apply this method only after documenting real species-specific farming intervention, ownership, grow-out, survival and saleable terminal state. A trial with no saleable output is a failed/experimental cohort, not a positive-output industry dataset. Do not substitute warm-water penaeid aquaculture, wild holding alone, a presumed RAS system or a universal feed/density/temperature/yield range. The process design below is a conditional foreground collection specification, not a claim that these inputs constitute typical production. [eumofa-coldwater; awi-crango]
+
+## 2. Product Category Identity
+
+| Field | Value |
+| --- | --- |
+| canonical_pcr_id | pcr.agriculture-forestry-and-fishery-products.fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products.farmed-cold-water-shrimps-and-prawns-pandalus-spp-crangon-crangon-live-fresh-or-chilled |
+| classification_refs | CPC 3.0 04352; narrower conditional food-grade subclass; non-food terminal uses are not covered; classification context is not production proof |
+| covered_products | Farmed Pandalus spp. and Crangon crangon, raw live whole, fresh or chilled whole/raw dressed |
+| excluded_products | Wild harvest; other taxa; frozen/thawed; cooked; dried; salted/brined; ornamental; unevidenced hypothetical commercial output |
+| representative_product | A traceable species/state/form cohort at an evidenced farm; no commercial representative supplier established |
+| production_route | Verified seed provision and farming intervention; grow-out; harvest; optional raw dressing; live holding or chilling; first saleable release |
+| market_state | Live whole or raw fresh/chilled, with head/shell form, temperature and dispatch gate declared; no shelf-life promise |
+
+## 3. Reference Flow
+
+| Field | Value |
+| --- | --- |
+| What | Provide raw farmed cold-water shrimp of a declared species/state/form for food |
+| How much | 1 kg newly released net saleable wet shrimp mass |
+| How well | Verified aquaculture origin and food-quality release; net mass excludes packaging, ice and free/carrying water; no whole/peeled nutritional equivalence |
+| How long or cycle | One identified cohort or predeclared homogeneous reporting-period pool through first release; retain complete actual cycles, failures and declared holding intervals |
+| reference_flow_link | released_shrimp |
+
+| Field | Value |
+| --- | --- |
+| Reference amount | 1 |
+| Reference product flow | Farmed cold-water shrimps and prawns (Pandalus spp., Crangon crangon), live, fresh or chilled |
+| Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
+| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
+| Reference unit | kg |
+| Required qualifiers | species and taxonomic verification; aquaculture intervention/ownership and seed provenance; site and cohort; trial/commercial status; route and equipment; live/fresh/chilled state; whole/headless/peeled form; time and temperature; drainage and net Q; food-release evidence; sold co-products and wastes; complete cycle and failed cohorts; inventory and inherited burden reconciliation; actual input formulations; discharge species/compartments; upstream supplier compatibility; unresolved UUID and representativeness restrictions |
+
+Required qualifiers travel with dataset metadata or equivalent package fields. The product flow UUID remains blank: generic wild marine biomass, frozen cold-water shrimp, white shrimp and other farmed shrimp search candidates do not establish this identity. Mass identity does not prove origin, species, edible status or provider compatibility.
+
+## 4. Measurement and Unit Rules
+
+| rule_id | Applies to | Required property | Required unit | Rule |
+| --- | --- | --- | --- | --- |
+| net_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q is total kg of newly first-released net saleable wet shrimp in the declared cohort or homogeneous site/species/state/form/technology reporting pool; keep each underlying cohort identifiable. Calibrated gross-minus-tare weighing follows a documented reproducible drainage protocol. Exclude boxes, liners, ice and free/carrying water; exclude removed heads/shells from a dressed output but retain them in its mass balance. Count-to-mass conversion requires measured lot-specific net mass. |
+| one_basis | all inventory rows | Mass, energy or transport service | kg, MJ or t*km | All final cards use per 1 kg reference flow. Preserve raw physical amounts first; select either physical quantities or separately attributed burden-view quantities as defined in §8 and divide by the same pooled Q exactly once. Reference output is 1 kg. Failed attempts enter a predeclared positive-output reporting pool; an entire zero-Q pool is disclosed without normalization. |
+| unit_conversion | all inventory rows | Mass, energy or transport service | kg, MJ or t*km | Preserve raw units and meter totals; 1 kWh = 3.6 MJ. Convert volume with documented material-specific density and gas conditions. Freight uses actual kg/1000 × km as t*km, never kg alone. Do not confuse totals/rates, feed wet/dry bases, elemental/ion masses or formulation/active ingredient masses. |
+
+## 5. System Boundary
+
+### Boundary Abstraction
+
+| Field | Value |
+| --- | --- |
+| declared_starting_condition | Traceable seed/broodstock supply and actual installed farm assets; bought seed retains upstream culture or collection burdens |
+| starting_condition_role | foreground_starting_condition |
+| product_classification_scope | CPC 3.0 04352; narrower conditional food-grade subclass only; non-food terminal uses excluded; actual-route evidence remains required |
+| recursive_input_rule | Purchased same-category shrimp carry inherited cohort burdens. Internal transfers cancel; no burden-free input, recursive new production or double-counted supplier hatchery |
+| upstream_dataset_requirement | Verify species, route, product state, geography, technology, period and boundary; missing supplier inventory is explicit and blocks an unqualified cradle-to-gate claim |
+| disclosure | Production evidence; conditional equipment and input activation; first-release gate; stock/WIP/FG inherited burdens; actual waste and emission fate; exclusions and gaps |
+
+| rule_id | applies_to | rule | source_ids |
+| --- | --- | --- | --- |
+| b_actual | category | Require actual farming and saleable-state evidence before use. Neither CPC existence nor research husbandry establishes commercial representativeness; retain experimental and zero-output trials separately. | cpc30-04352; eumofa-coldwater; awi-crango |
+| b_complete | production_to_release | This PCR selects seed supply through first saleable release, covering actual integrated hatchery/nursery, grow-out, harvest, optional raw dressing, hygiene, holding/chilling and packaging. Include input production and inbound transport. Chapter 7 of the GHG Product Standard supports attributable-process completeness and disclosure of included capital/non-attributable processes; it does not mandate capital inclusion. This PCR selects actual asset manufacture, construction, maintenance and end treatment with documented service shares and no default capital cutoff. Codex supports husbandry/hygiene only. | ghg-product-standard-2011; codex-fish-practice |
+| b_atomic | all_exchanges | Activate a listed conditional card only when present. Before using a real route, add each additional specific chemical, medicine, live feed, fuel, heat supply/return, building material, replacement part, packaging component, transport mode, waste stream and emission species as a separate exchange with its own collection and fate. The example tank, pump, feeds and R134a are not a verified recipe. Direct and treatment routes are mutually reconciled; do not count both upstream provider and duplicated embedded foreground emissions. |  |
+| b_gate | cohort_and_reporting_pool | This PCR selects the first saleable-release gate as a disclosed partial production boundary, not a full-life-cycle or GHG-standard conformity claim. Count each new release once; keep opening/closing live stock, WIP and FG physical quantities and inherited burdens separately. Define a homogeneous site/species/state/form/technology reporting-period pool in advance, including all successful and failed attempts and startup/idle services serving it. When pooled Q > 0, include failed-attempt inputs/services in the same numerator; never select only successful tanks. A standalone or whole pool with Q=0 is reported without division. Preserve losses and stock crossings; prior production or reinspection cannot increase Q. Distribution after the first gate, retail, cooking, use and consumer packaging disposal require a separately identified extension. GHG chapter 7 supports explicit boundary/exclusion disclosure; this gate and pooling design are PCR choices. | ghg-product-standard-2011 |
+
+## 6. Process Inventory Structure
+
+### Process Map
+
+| process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
+| --- | --- | --- | --- | --- | --- |
+| assets | Installed asset services | required | All actual assets; listed tank/pump conditional on installation | foreground_production | released_shrimp |
+| grow | Verified grow-out and water management | required | Actual species-specific farm; no assumed culture recipe | foreground_production | released_shrimp |
+| dress | Harvest and optional raw dressing | required | Harvest always; raw deheading/peeling only for declared non-live lots | foreground_production | released_shrimp |
+| release | Live holding or chilling and first release | required | Actual separate live or fresh/chilled lot; no freezing | foreground_production | released_shrimp |
+
+Each card is one atomic physical exchange. Product-state/species alternatives describe separate lots, not a mixture to be treated as one interchangeable output. Final quantities share the same declared cohort/reporting-pool denominator; internal transfers cancel in a consolidated model. No numerical industry ranges, feed conversion factors, survival assumptions, equipment lives or emission factors are supplied.
+
+### Process: Installed asset services (`assets`)
+
+#### Inputs
+
+##### Product flows
+
+###### High-density polyethylene rearing tank (`tank`)
+
+Include only when installed; record the complete purchased tank once and attribute its cradle-to-end-of-life burden by documented service use. Do not also count its resin as another input.
+
+- Selected flow: High-density polyethylene rearing tank
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Service-equivalent tank mass for the reporting pool divided once by Q; collect under cp_tank; retain the whole physical asset register separately
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tank`
+- Sources: ghg-product-standard-2011
+
+###### Stainless-steel centrifugal pump (`pump`)
+
+Include only an actual complete pump; its production, maintenance and disposal service is attributed separately from metered operating electricity.
+
+The native Pump identity covers complete fluid-pumping equipment, including centrifugal pumps; it does not establish stainless-steel grade, duty, lifetime, actual manufacture or a matching provider. Retain this card’s stainless-steel centrifugal specification and verify the actual complete article independently.
+
+- Selected flow: Pump `bbd91be4-dc00-44c2-8bc1-f67ee79174a7`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Service-equivalent pump mass for the reporting pool divided once by Q; collect under cp_pump; retain the whole physical asset register separately
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_pump`
+- Sources: ghg-product-standard-2011
+
+### Process: Verified grow-out and water management (`grow`)
+
+#### Inputs
+
+##### Product flows
+
+###### Cold-water shrimp juveniles for stocking (`juvenile`)
+
+Record the actual single species and cohort. Bought juveniles retain hatchery and broodstock burdens; wild seed requires its real collection burden and is not proof that harvest is aquaculture. Integrated hatchery records are expanded into separate actual exchanges.
+
+- Selected flow: Cold-water shrimp juveniles for stocking
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_juvenile; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_juvenile`
+- Sources: codex-fish-practice
+
+###### Dry formulated crustacean feed (`dry_feed`)
+
+Conditional on actual use; one as-supplied formulation is one exchange. Disclose ingredient supply inventory, moisture and feed losses; no warm-water shrimp feed conversion ratio is assumed.
+
+- Selected flow: Dry formulated crustacean feed
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_dry_feed; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_dry_feed`
+- Sources: codex-fish-practice
+
+###### Live Artemia nauplii (`artemia`)
+
+Conditional on verified use as live feed, not a presumed requirement. Exclude carrying water from biomass mass; retain its production burden.
+
+The native Artemia identity is generic aquatic-culture biomass and does not specify a nauplius stage, drained-live supply state or a supplier. This card remains restricted to measured live nauplii; verify stage, source and carrying-water exclusion independently, without treating the UUID as production evidence.
+
+- Selected flow: Artemia `92299b39-8365-40a9-922e-b0fddd5236b2`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_artemia; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_artemia`
+- Sources:
+
+###### Electricity, alternating current (`grow_electricity`)
+
+Meter pumping, aeration, filtration, temperature control and integrated nursery loads actually present; no recirculation technology is presumed.
+
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_grow_electricity; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_grow_electricity`
+- Sources:
+
+###### Outsourced road freight, refrigerated diesel truck (`inbound_reefer`)
+
+Conditional only on an actual outsourced inbound leg using a refrigerated diesel truck. A distinct service exchange preserves tonne-distance; it is not a mass input. Keep supplier-included legs and own-fleet operations separate; this card does not establish any route distance or provider factor.
+
+- Selected flow: Outsourced road freight, refrigerated diesel truck
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / t*km
+- Amount rule: Actual reporting-pool freight service in t*km divided once by Q; collect under cp_inbound_reefer
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_inbound_reefer`
+- Sources: ghg-product-standard-2011
+
+###### Sodium bicarbonate (`bicarbonate`)
+
+Conditional on an actual buffering treatment; record whole product mass and purity. Other real additives or medicines require their own specific rows before modelling.
+
+This is the named chemical’s product/Mass identity only; actual purity, preparation, food/animal-use suitability and supplier inventory remain separately verified.
+
+- Selected flow: Sodium bicarbonate `4aef6625-223e-4097-8b0d-97eb9a3e1cb1`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_bicarbonate; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_bicarbonate`
+- Sources: codex-fish-practice
+
+###### Compressed oxygen (`oxygen`)
+
+Conditional on actual oxygen supplementation; oxygen supplied is not an environmental oxygen resource extraction.
+
+- Selected flow: Compressed oxygen
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_oxygen; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_oxygen`
+- Sources:
+
+###### Tap water (`grow_water`)
+
+Record actual purchased cleaning or makeup water; distinguish it from seawater abstraction and internal circulation.
+
+The native tap-water row identifies treated supply water on a mass basis; it does not certify site water quality or establish treatment, distribution, geography or a provider.
+
+- Selected flow: Tap water `d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_grow_water; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_grow_water`
+- Sources: codex-fish-practice
+
+##### Elementary flows
+
+###### Water, seawater, from sea (`seawater_in`)
+
+Conditional on direct marine abstraction; purchased treated seawater is a product input instead. Never count recirculated water as repeated abstraction.
+
+The native sea-water record is an elementary resource from water, referenced by Mass; it identifies external marine abstraction only and cannot be reversed into a seawater-discharge UUID.
+
+- Selected flow: sea water `172a3db9-6556-11dd-ad8b-0800200c9a66`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_seawater_in; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_seawater_in`
+- Sources:
+
+#### Outputs
+
+##### Product flows
+
+###### Farmed cold-water shrimp, live whole, at harvest (`grown_transfer`)
+
+Internal harvest transfer is matched to dress_input; it is not another reference product or newly created upstream supply.
+
+- Selected flow: Farmed cold-water shrimp, live whole, at harvest
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_grown_transfer; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_grown_transfer`
+- Sources:
+
+##### Waste flows
+
+###### Dead cold-water shrimp biomass (`mortality`)
+
+Record mortalities removed for treatment separately from harvested product and shell waste; retain their incurred growing burden.
+
+- Selected flow: Dead cold-water shrimp biomass
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_mortality; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_mortality`
+- Sources: codex-fish-practice
+
+###### Wet aquaculture settling sludge (`sludge`)
+
+Conditional on sludge removal; record wet mass, solids, nutrient contents and treatment, separately from dissolved releases.
+
+The native generic sludge interface explicitly leaves moisture, composition, contaminants, hazard status and receiving treatment to the producing/consuming process. It confirms a physical waste/Mass interface only, not aquaculture composition or a treatment provider; keep this card’s wet settling-sludge scope and measurements.
+
+- Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_sludge; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_sludge`
+- Sources:
+
+##### Elementary flows
+
+###### Ammonium ion, to seawater (`ammonium`)
+
+Conditional on a documented direct marine discharge of this chemical species. Use measured paired intake/outfall loads; a total N or P result alone cannot establish this species or compartment.
+
+The native ammonium identity is CAS 14798-03-9, Mass, emissions to sea water. It does not identify total nitrogen, ammonia gas, freshwater discharge or ammonium chloride; the measured NH4+ species and marine compartment remain required.
+
+- Selected flow: ammonium `08a91e70-3ddc-11dd-97d5-0050c2490048`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_ammonium; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_ammonium`
+- Sources:
+
+###### Orthophosphate ion, to seawater (`phosphate`)
+
+Conditional on a documented direct marine discharge of this chemical species. Use measured paired intake/outfall loads; a total N or P result alone cannot establish this species or compartment.
+
+The native phosphate identity is CAS 14265-44-2, Mass, emissions to sea water. Use only the matching measured PO4 ion basis; total phosphorus, organic phosphate and freshwater discharge are not interchangeable with this exchange.
+
+- Selected flow: phosphate `08a91e70-3ddc-11dd-978a-0050c2490048`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_phosphate; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_phosphate`
+- Sources:
+
+###### Water, seawater, to sea (`seawater_out`)
+
+Record direct water return only; nutrients are separate species rows. Offsite wastewater treatment uses a waste exchange and its provider, not a simultaneous direct-release route.
+
+- Selected flow: Water, seawater, to sea
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_seawater_out; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_seawater_out`
+- Sources:
+
+### Process: Harvest and optional raw dressing (`dress`)
+
+#### Inputs
+
+##### Product flows
+
+###### Electricity, alternating current (`dress_electricity`)
+
+Meter actual harvest, grading, raw dressing and cleaning loads; shared meters require a measured service attribution.
+
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_dress_electricity; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_dress_electricity`
+- Sources:
+
+###### Tap water (`dress_water`)
+
+Record actual wash and raw-dressing water and its discharge destination.
+
+The native tap-water row identifies treated supply water on a mass basis; actual food-contact water quality, supply boundary and provider compatibility require separate evidence.
+
+- Selected flow: Tap water `d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_dress_water; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_dress_water`
+- Sources: codex-fish-practice
+
+###### Farmed cold-water shrimp, live whole, at harvest (`dress_input`)
+
+Paired internal receipt from grown_transfer; bought harvest shrimp requires inherited production burden and verified aquaculture provenance.
+
+- Selected flow: Farmed cold-water shrimp, live whole, at harvest
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_dress_input; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_dress_input`
+- Sources:
+
+###### Sodium metabisulfite (`metabisulfite`)
+
+Conditional on a documented permitted anti-melanosis treatment. No dose or residue limit is invented; current destination requirements and residue verification are separate obligations.
+
+- Selected flow: Sodium metabisulfite
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_metabisulfite; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_metabisulfite`
+- Sources: codex-fish-practice
+
+#### Outputs
+
+##### Product flows
+
+###### Farmed cold-water shrimp, raw, before first release (`prepared_transfer`)
+
+One declared lot is either whole or raw dressed; live release requires whole live animals. Record measured yield and keep each state separate.
+
+- Selected flow: Farmed cold-water shrimp, raw, before first release
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_prepared_transfer; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_prepared_transfer`
+- Sources:
+
+##### Waste flows
+
+###### Raw cold-water shrimp heads (`heads`)
+
+Conditional on actual generation and waste status; a traceably sold co-product is recorded separately as a product with the same physical identity and reviewed allocation.
+
+- Selected flow: Raw cold-water shrimp heads
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_heads; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_heads`
+- Sources:
+
+###### Raw cold-water shrimp shells (`shells`)
+
+Conditional on actual generation and waste status; a traceably sold co-product is recorded separately as a product with the same physical identity and reviewed allocation.
+
+- Selected flow: Raw cold-water shrimp shells
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_shells; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_shells`
+- Sources:
+
+###### Rejected raw cold-water shrimp (`rejects`)
+
+Conditional on actual generation and waste status; a traceably sold co-product is recorded separately as a product with the same physical identity and reviewed allocation.
+
+- Selected flow: Rejected raw cold-water shrimp
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_rejects; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_rejects`
+- Sources:
+
+###### Raw shrimp washing wastewater (`wastewater`)
+
+Conditional on offsite treatment; declare actual dissolved and suspended load and the treatment provider. Direct emissions use independently identified species/compartments instead.
+
+- Selected flow: Raw shrimp washing wastewater
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_wastewater; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_wastewater`
+- Sources:
+
+### Process: Live holding or chilling and first release (`release`)
+
+#### Inputs
+
+##### Product flows
+
+###### Electricity, alternating current (`cold_electricity`)
+
+Meter actual chilling or live-holding and pre-release cold storage; cooling shrimp is not freezing.
+
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_cold_electricity; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_cold_electricity`
+- Sources:
+
+###### Farmed cold-water shrimp, raw, before first release (`release_input`)
+
+Match prepared_transfer to the identical lot and product form; internal stage transfer cancels on consolidation.
+
+- Selected flow: Farmed cold-water shrimp, raw, before first release
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_release_input; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_release_input`
+- Sources:
+
+###### 1,1,1,2-Tetrafluoroethane, refrigerant supply (`r134a_supply`)
+
+Conditional only on R134a equipment actually installed. Record external refrigerant manufacture/supply independently of elementary leakage. Retain initial charged kg in the physical equipment register; if the complete equipment provider already includes that initial charge manufacture, do not duplicate it here. Otherwise assign its upstream supply using the same lifetime-service share as that equipment. Include actual externally supplied maintenance refrigerant separately; recovered onsite material is an internal transfer with its actual recovery processing, not new virgin supply.
+
+The native record supplies chemical R134a by Mass at plant, not an emission or assumed makeup amount. It does not establish actual purity, supplier geography, regenerated content, charging losses or a compatible upstream provider; retain the separate initial-charge and maintenance-supply accounting.
+
+- Selected flow: refrigerant, R134a (tetrafluoroethane) `210b4222-adda-4097-9e79-f2c9a6c172e4`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Service-attributed unembedded initial supply plus actual external maintenance supply, divided once by Q; collect under cp_r134a_supply; preserve the physical charge ledger
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_r134a_supply`
+- Sources: ghg-product-standard-2011
+
+###### Purchased water ice (`ice`)
+
+Conditional on purchased ice for fresh/chilled product; ice is excluded from product mass. Onsite ice uses its own water and electricity inputs instead.
+
+The native Ice identity is mechanically refrigerated industrial water ice, suitable only as a physical product identity here; actual source water, food-contact suitability, refrigeration process and provider must be checked independently.
+
+- Selected flow: Ice `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_ice; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_ice`
+- Sources: codex-fish-practice
+
+###### Expanded polystyrene insulated box (`eps`)
+
+Conditional on actual packaging; retain box manufacture and producer-controlled packaging waste treatment.
+
+- Selected flow: Expanded polystyrene insulated box
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_eps; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_eps`
+- Sources:
+
+###### Low-density polyethylene liner (`liner`)
+
+Conditional on the actual liner; it is separate from the insulated box and never counted in shrimp net mass.
+
+- Selected flow: Low-density polyethylene liner
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_liner; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_liner`
+- Sources:
+
+#### Outputs
+
+##### Product flows
+
+###### Farmed cold-water shrimps and prawns (Pandalus spp., Crangon crangon), live, fresh or chilled (`released_shrimp`)
+
+One separate species/state/form cohort, or its predeclared homogeneous reporting pool, at first documented saleable release. The reference product UUID is unresolved; a wild resource, frozen product or warm-water shrimp is not a substitute.
+
+- Selected flow: Farmed cold-water shrimps and prawns (Pandalus spp., Crangon crangon), live, fresh or chilled
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
+- Value mode: Fixed reference (`fixed_value`)
+- Specificity: Product-specific (`product_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_released_shrimp`
+- Sources: cpc30-04352; codex-fish-practice
+
+##### Elementary flows
+
+###### 1,1,1,2-Tetrafluoroethane, to air (`r134a`)
+
+Conditional only on equipment actually charged with R134a; no refrigerant choice or default leakage rate is prescribed. Other installed refrigerants require separate species cards.
+
+The native HFC-134a elementary record is CAS 811-97-2, Mass, emissions to air unspecified; it is not a product-supply flow. The record supplies no official Chinese baseName, so retain HFC-134a as its native display rather than inventing one. The dataset must still declare the actual air-release context.
+
+- Selected flow: HFC-134a `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: Unallocated physical exchange of the declared reporting pool divided once by its net saleable mass Q; collect under cp_r134a; keep burden allocation in the separate linked view
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_r134a`
+- Sources:
+
+## 7. Allocation and Co-product Handling
+
+| rule_id | applies_to | rule | source_ids |
+| --- | --- | --- | --- |
+| a_separate | all_processes | Keep an unallocated physical ledger of every purchase, transfer, stock, product, co-product, waste and emission; never multiply physical heads/shells, transfers or waste masses by economic/service shares to force a balance. Assign upstream and common-process burden vectors separately by direct metering/subdivision first, then justified causal drivers; if allocation is unavoidable use documented physical relationships, or economic/other justified relationships when these cannot be established. Record factors and ensure applicable shares sum to one. Physical-inventory and attributed-LCI views are alternative linked views, never additive totals. GHG chapter 9 supports this burden-allocation hierarchy; the separate-ledger implementation and asset service driver are PCR choices. | ghg-product-standard-2011 |
+| a_dress | dressing_coproducts | Retain actual unallocated masses and waste/product status of heads, shells and rejects. For valuable co-products, preserve their burden vector and the chosen physical or justified economic allocation basis; if causal evidence is insufficient, disclose that gap and report mass/economic sensitivities without claiming universal causality. Use same-period net prices and measured sale quantities. Allocation changes attributed burdens only, not the raw dressing mass balance or measured yield. The Asian study supplies a sensitivity precedent, not a cold-water shrimp factor. | ghg-product-standard-2011; asian-aquaculture-2015 |
+| a_loss | all_losses | Retain the physical mortality/waste masses and their incurred production/treatment burdens; no production burden is allocated to valueless waste as though it were a saleable co-product. GHG chapter 9 supports retaining waste treatment in the product system. This attributional PCR additionally selects no assumed avoided-feed, sequestration, nutrient-removal or substitution credit; those restrictions are PCR choices, not a claim that the source prescribes every possible LCA scenario. Disclose separate consequential scenarios. | ghg-product-standard-2011 |
+
+## 8. Foreground Data Collection, Calculation, and Quality Rules
+
+### Data Collection Protocols
+
+The aggregation label is the final reporting destination only. Maintain (1) the complete unallocated physical/stock/yield ledger and (2) its linked upstream/common-burden vector with separate service/co-product factors. The physical view reports actual transfer, head/shell, waste and emission quantities; the attributed-LCI view applies factors only to eligible burdens, never overwriting those physical records. Do not add the two views together. Asset and initial-charge service-equivalent quantities are explicitly derived from the separate physical asset register. Only the final normalization divides by the same pooled Q.
+
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| cp_tank | assets | tank | foreground_record | asset ID; whole net mass m; installation/retirement; documented total lifetime service H_life; reporting-pool service H_pool including failed attempts; duty basis; measured completed service; expected remaining service evidence; replacements; supplier included materials/initial charge/end treatment | Weigh or obtain traceable whole-asset mass; meter service on one justified basis throughout. For operating assets, H_life = recorded past service + evidenced remaining service; retain estimate source, uncertainty and sensitivity, reconcile at retirement. Share=H_pool/H_life; service-equivalent kg=m×share; no whole tank plus resin duplication. | kg | installation; each service interval; replacement; retirement | full lifetime register and complete reporting pool | identified tank and all users/pools | per reference flow | weighing, supplier boundary, service logs, lifetime assumption and sensitivity; cumulative shares ≤1; explain unused/retired capacity |
+| cp_pump | assets | pump | foreground_record | pump ID; whole net mass m; duty/load; installation/retirement; matched-load lifetime service H_life; reporting-pool service H_pool including failed attempts; maintenance; replacement; upstream boundary | Obtain whole-pump mass and meter service at matched load; use justified load-weighted hours where loads vary. H_life combines recorded past and evidenced remaining service, with uncertainty and retirement true-up. Service-equivalent kg=m×H_pool/H_life. Operating electricity remains separately metered; parts already inside the whole provider are not counted again. | kg | installation; each service interval; replacement; retirement | full lifetime register and complete reporting pool | identified pump and all users/pools | per reference flow | asset bill, service/load logs, supplier inventory, lifetime denominator evidence and sensitivity; cumulative shares ≤1 |
+| cp_juvenile | grow | juvenile | foreground_record | species; cohort; origin; stock number; measured wet mass; supplier hatchery inventory; internal hatchery activities | Species/provenance records and count plus representative calibrated weighing; require actual growth/intervention and ownership records. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_dry_feed | grow | dry_feed | foreground_record | formulation; lot; opening stock; receipts; closing stock; returns; spilled feed; dry matter | Reconcile feed weigh-out and inventory records; distinguish dry and moist feed bases and record medicated feed separately. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_artemia | grow | artemia | foreground_record | supplier; live-feed lot; drained wet biomass; carrier water; live-feed production inventory | Weigh representative drained live-feed samples and reconcile feeding logs; document drainage method and variability. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_grow_electricity | grow | grow_electricity | foreground_record | meter ID; opening/closing kWh; timestamps; operation; shared-service driver; supplier voltage and mix | Read calibrated submeter totals; separate purchased-ice embodied energy and keep original units; convert kWh to MJ once. | MJ | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_dress_electricity | dress | dress_electricity | foreground_record | meter ID; opening/closing kWh; timestamps; operation; shared-service driver; supplier voltage and mix | Read calibrated submeter totals; separate purchased-ice embodied energy and keep original units; convert kWh to MJ once. | MJ | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_cold_electricity | release | cold_electricity | foreground_record | meter ID; opening/closing kWh; timestamps; operation; shared-service driver; supplier voltage and mix | Read calibrated submeter totals; separate purchased-ice embodied energy and keep original units; convert kWh to MJ once. | MJ | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_bicarbonate | grow | bicarbonate | foreground_record | chemical lot; receipts; inventory change; dose; assay; water treatment purpose | Reconcile dosing logs and product labels; record residual fate without assuming complete discharge. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_oxygen | grow | oxygen | foreground_record | oxygen purity; cylinder weights or gas total; pressure; temperature; residual cylinder contents | Weigh cylinder change or use calibrated gas totals with documented gas-state conversion to kg. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_grow_water | grow | grow_water | foreground_record | meter total; batch; water quality; supply; density when volume converted | Read calibrated water meter; retain m3 raw total and measured or supplier density at known conditions for kg conversion. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_dress_water | dress | dress_water | foreground_record | meter total; batch; water quality; supply; density when volume converted | Read calibrated water meter; retain m3 raw total and measured or supplier density at known conditions for kg conversion. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_seawater_in | grow | seawater_in | foreground_record | abstraction location; meter total; salinity; temperature; density; discharge location | Meter external intake only; use site-specific density for mass conversion and retain water-source compartment. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_grown_transfer | grow | grown_transfer | foreground_record | cohort; harvest lot; drained live whole wet mass; internal transfer ID | Calibrated harvest weighing; preserve deaths, unharvested stock and pending-release burden vectors. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_mortality | grow | mortality | foreground_record | mortality date; species; wet mass; destination; treatment receipt | Daily mortality removal weighing and treatment reconciliation; estimate sampling uncertainty where direct weighing is impracticable. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_sludge | grow | sludge | foreground_record | sludge wet mass; dry solids; N; P; destination; treatment contract | Weigh removed sludge and sample solids/nutrients; record actual receiver and avoid repeated treatment inventory. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_ammonium | grow | ammonium | foreground_record | intake/outfall flow totals; time-matched NH4+ mass; lab nitrogen basis; detection limits | Flow-weighted paired laboratory samples and external discharge totals; calculate net attributable species load, retaining negative balances for investigation. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_phosphate | grow | phosphate | foreground_record | intake/outfall flow totals; time-matched PO4 species mass; lab phosphorus basis; detection limits | Flow-weighted paired laboratory samples and external discharge totals; calculate net attributable species load, retaining negative balances for investigation. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_seawater_out | grow | seawater_out | foreground_record | outfall; discharged volume; temperature; salinity; density; receiving compartment | Meter outfall water; reconcile intake, evaporation, product uptake, solids removal and stock changes. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_dress_input | dress | dress_input | foreground_record | transfer ID; species; lot; source; drained mass; inherited burdens | Match harvest and reception weigh tickets; investigate discrepancies before consolidation. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_metabisulfite | dress | metabisulfite | foreground_record | lot; purity; bath volume; dose; replenishment; residual bath; spent bath destination | Weigh each actual addition and retain label, authorization and residue test; spent treatment liquor must have its own actual fate. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_prepared_transfer | dress | prepared_transfer | foreground_record | lot; live/fresh/chilled state; head/shell form; prepared wet mass; time; temperature | Weigh prepared product after declared drainage and match release_input; no whole-to-peeled default yield. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_heads | dress | heads | foreground_record | lot; wet mass; dry matter; legal/economic status; recipient; treatment or sale | Separately weigh this stream; retain disposition, revenue and treatment receipts and reconcile raw dressing mass balance. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_shells | dress | shells | foreground_record | lot; wet mass; dry matter; legal/economic status; recipient; treatment or sale | Separately weigh this stream; retain disposition, revenue and treatment receipts and reconcile raw dressing mass balance. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_rejects | dress | rejects | foreground_record | lot; wet mass; dry matter; legal/economic status; recipient; treatment or sale | Separately weigh this stream; retain disposition, revenue and treatment receipts and reconcile raw dressing mass balance. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_wastewater | dress | wastewater | foreground_record | wastewater volume; density; suspended solids; N; P; sulfite if used; treatment receipt | Meter or weigh discharge and sample composition; allocate treatment by receiver-specific inventory, with missing species explicit. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_release_input | release | release_input | foreground_record | lot; transfer ID; net wet mass; state; product form | Match prepared-product and release records; do not create product by reinspection. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_ice | release | ice | foreground_record | ice receipts; issue mass; closing stock; producer; ice melt | Reconcile purchased ice delivery and use weights; upstream ice production is counted once. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_eps | release | eps | foreground_record | box design; unit mass; boxes issued; rejects; reused cycles | Weigh empty boxes and reconcile issue/reuse records; no assumed reuse life. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_liner | release | liner | foreground_record | film polymer; liner mass; liners issued; rejects | Weigh representative empty liners and reconcile package bill of materials. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_r134a | release | r134a | foreground_record | equipment ID; R134a identity; C_start; new initial/topup additions I_new; reused additions I_reused; circuit transfers in/out; recovered mass R_removed; C_end; handling losses; provider embedded-charge/operating-emission scope | Reconcile each circuit: leakage = C_start + I_new + I_reused + transfer_in − C_end − R_removed − transfer_out. Measure store/circuit transfers separately; investigate negative closure. Add handling loss only when independently measured and outside this circuit balance. Purchases are not emissions; recovered material is an internal stock/recovery transfer, not negative leakage. Initial charge embedded in an asset changes supply attribution only, never this physical leakage balance. | kg | each charging/recovery/service event and period close | complete circuit and store balances for reporting pool | identified R134a equipment and cohort services | per reference flow | technician mass records, calibrated cylinder weighing, recovery receipts, provider overlap audit and uncertainty |
+| cp_released_shrimp | release | released_shrimp | foreground_record | species; aquaculture proof; cohort; raw form; release timestamp; calibrated gross/tare; drainage; net Q; quality release; WIP; FG | Weigh accepted raw shrimp with calibrated scales after repeatable declared drainage; for live whole lots subtract measured container and carrying water without harming animals. Keep species/state/form separate. | kg | each event; meter interval; cohort close | complete actual cohorts in reporting pool including startup, idle, losses and failures | identified supplier/site/asset and homogeneous species/state/form reporting pool with underlying cohort IDs | per reference flow | calibration, signed primary record, traceability, sampling uncertainty and reconciliation |
+| cp_r134a_supply | release | r134a_supply | foreground_record | equipment ID; initial I0; charge included in provider yes/no/evidence; H_pool; lifetime total H_life with recorded past and evidenced remaining same-basis service; denominator uncertainty/retirement true-up; opening/closing store kg; external receipts/returns; maintenance issues; recovered internal issues; handling losses; supplier manufacture/reclamation boundary | Weigh cylinders and reconcile stores, charges and recovery. Tag initial manufacture as embedded or separately included only from supplier evidence; retain actual external supply and internal recovered quantities separately. Allocate only the one-time unembedded initial supply by equipment service, not the actual circuit leakage. | kg | purchase; fill; return; recovery; pool close | initial equipment register and whole reporting pool | identified R134a equipment and external provider | per reference flow | purchase/charge records, provider inventory and initial-charge audit, cylinder calibration, store/circuit reconciliation |
+| cp_inbound_reefer | grow | inbound_reefer | foreground_record | leg ID; supplier/site; origin/destination; dispatch/receipt; carried gross cargo kg; actual km; truck diesel technology; temperature setting/log; refrigeration energy scope; load factor; empty return; upstream-included flag; outsourced/own tag; provider native service unit | Match delivery/dispatch weights and route/telematics distance. Compute actual t*km per leg and retain load/cold-chain/provider boundary; reconcile upstream coverage and own fleet to avoid duplicated service. Unknown provider load or temperature terms remain a data-quality gap. | t*km | each inbound leg | all relevant inbound legs for complete reporting pool | actual supplier-to-site refrigerated diesel truck legs | per reference flow | weigh tickets, waybills, temperature/route logs, service invoice and upstream provider overlap check |
+
+### Calculation Rules
+
+| rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
+| --- | --- | --- | --- | --- | --- |
+| calc_normalize | all inventory rows | Physical quantity p_i = X_i / Q, where X_i is the complete unallocated native-unit exchange for the declared reporting pool, with physical stock reconciliation. The linked attributed inventory uses z_i = Y_i / Q, where Y_i is the eligible upstream/common burden vector after recorded allocation, never a replacement for physical X_i. Asset/initial-charge service-equivalent inputs use the separately derived native quantity S_j as their model numerator; the physical whole-asset register remains unchanged. Q is newly first-released net saleable kg of the same homogeneous pool. Normalize each selected view once when Q>0; product output is 1 kg; paired physical transfers cancel. Include failed-attempt records in positive-Q pools and never divide a zero-Q pool. | X_i; Y_i; S_j; Q; cp_released_shrimp | separate physical and attributed results per reference flow | ghg-product-standard-2011 |
+| calc_yield | dress_input; prepared_transfer; heads; shells; rejects | Record raw input, prepared wet product, heads, shells, rejects and water gain/loss separately. Yield = prepared net shrimp / raw whole shrimp, using paired measured masses and a declared drainage basis. Neither whole-to-peeled nor species-to-species equivalence is assumed. | cp_dress_input; cp_prepared_transfer; cp_heads; cp_shells; cp_rejects | lot-specific raw dressing yield and reconciled mass balance |  |
+| calc_discharge | ammonium; phosphate | Integrate time-matched outfall flow × measured species concentration minus incoming-water species load over the same period. Keep analytical element/species basis, molar-mass conversion and dissolved/particulate distinction explicit. No automatic nutrient fraction, zero-emission assumption, beneficial removal credit or total-N-to-NH4 substitution. Add other actual species separately. | cp_ammonium; cp_phosphate; cp_seawater_in; cp_seawater_out | net attributable species mass before normalization |  |
+| calc_asset_service | tank; pump | For asset j, whole measured mass m_j is retained in the asset register. On one justified service basis, H_life,j = recorded past service + evidenced remaining service, or final actual lifetime service at retirement; h_j = H_pool,j/H_life,j; S_j = m_j×h_j kg before final normalization. H_pool includes startup/idle availability and failed attempts assigned to this pool on the same chosen basis. Use matched-load operating hours for load-driven wear or evidenced occupied/available service for capacity-driven assets; never mix numerator/denominator bases. Split heterogeneous assets; maintain cumulative shares ≤1, reconcile retirement/unused capacity and examine denominator uncertainty. No default lifetime or numeric service assumption is supplied. Do not also model constituent materials already included in the complete-asset provider. | cp_tank; cp_pump | service-equivalent asset kg and linked burden vector before one Q normalization | ghg-product-standard-2011 |
+| calc_refrigerant_supply | r134a_supply; r134a | Retain initial charge I0 and operating supply separately. Supply-model numerator = I0_unembedded×H_pool/H_life + U_pool, where I0_unembedded=0 only when evidence shows manufacture of that initial charge is already in the capital provider; otherwise include its upstream manufacture once by the same equipment-service share. U_pool is actual externally supplied maintenance refrigerant issued from stock, reconciled as opening store + external receipts − closing store − external returns, with separately recorded non-use transfers/losses. Reused onsite recovered charge is an internal transfer; actual recovery processing remains recorded. Circuit additions, physical leakage and recovered outputs follow cp_r134a, not the manufacture-attribution share. Audit embedded provider operation/end-treatment emissions and remove only evidenced overlaps; an unknown provider boundary remains incomplete. | cp_r134a_supply; cp_r134a; equipment lifetime-service record | R134a upstream supply kg distinct from physical circuit leakage kg | ghg-product-standard-2011 |
+| calc_inbound_freight | inbound_reefer | For each actual refrigerated-diesel-truck leg, T_leg = carried cargo kg / 1000 × actual leg distance km; sum these unnormalized t*km only for the declared reporting pool. Cargo includes actual transported product/material, packing and other hauled mass, not just net shrimp. Retain vehicle/load factor, empty-return allocation, temperature control and provider service boundary; select a matching t*km provider with those conditions. If its billed native unit is hours, vehicle-km or another service, create that separate unit-consistent card instead of converting without evidence. Supplier-included, outsourced and own-vehicle legs are mutually exclusive ledger tags: do not add service already embedded upstream; own vehicles use actual specific fuel, electricity, refrigerant and emission rows instead of the outsourced provider. No distance, load factor or emission factor is prescribed. | cp_inbound_reefer | actual freight t*km before one Q normalization | ghg-product-standard-2011 |
+
+### Data Quality Requirements
+
+| requirement_id | Applies to | Requirement | Evidence |
+| --- | --- | --- | --- |
+| dq_route | category | A real species-specific grow-out and first saleable state is mandatory; identify experimental scale and lack of commercial representativeness. Source evidence cannot establish an absent farm. | ownership, intervention, growth, harvest, quality-release and sale records |
+| dq_complete | all inventory rows | Reconcile full-cycle purchased inventories, capital service, live stock, WIP, finished goods, water, product losses and waste fate. Missing exchanges remain explicit and prevent a complete-inventory claim. Preserve failed cohorts. | stock and mass/energy ledgers with reconciliation tolerances justified by instrument uncertainty |
+| dq_identity | all inventory rows | Only direct-read-confirmed UUIDs may be used; empty product/auxiliary UUIDs remain unresolved. Retain exact official Chinese flow names for confirmed identities. Verify provider route and unit compatibility independently. | identity evidence and dataset-level supplier compatibility record |
+| dq_health | released_shrimp | Actual receiving-market food, animal-health, treatment-residue and traceability requirements must be independently checked. Historical Codex guidance supplies a qualitative hygiene screen, not current legal approval or shelf-life certification. Record temperature/time and live viability separately. | codex-fish-practice |
+
+## 9. Validation Rules
+
+| rule_id | applies_to | rule | source_ids |
+| --- | --- | --- | --- |
+| v_applicable | category | Reject unsupported farmed origin, other taxa, wild harvest, mere wild holding, frozen/thawed or processed states. Require an evidenced live whole or raw fresh/chilled terminal lot and disclose the commercial-route evidence gap. | cpc30-04352; eumofa-coldwater; awi-crango |
+| v_mass | released_shrimp | Check Q > 0, net kg, separate species/state/form, reference output 1 kg, same denominator in all cards/protocols and single normalization. Check raw dressing mass balance, recorded yield, excluded ice/water/packaging and retained loss burden. |  |
+| v_boundary | all inventory rows | Check each activated actual exchange, upstream evidence, stock vectors and waste/emission fate. Internal transfer totals match; no duplicated hatchery, ice energy, transport, treatment or first-release count. Conditional absence requires recorded justification, not a zero substituted for unknown. |  |
+| v_coverage | model | Report checked and skipped scope, unresolved UUIDs, missing supplier inventory, measurement uncertainty and representativeness. Engineering checks do not establish scientific approval or publication readiness. |  |
+
+## 10. Published Dataset Profile
+
+| Field | Value |
+| --- | --- |
+| dataset_role | Conditional foreground aquaculture production through first saleable release |
+| downstream_use | secondary_dataset; background_dataset |
+| allowed_use | Only a verified matching species/state/form/route; preserve primary evidence and declared experimental/commercial scale |
+| excluded_use | Industry-average commercial supply without evidence; wild/other species; frozen/cooked products; nutrition or food-safety certification; unqualified cradle-to-gate completeness with missing upstream data |
+| required_metadata | All qualifiers; collection period; provenance; gate; Q; route; equipment; treatment; allocation; supplier matches; evidence and uncertainty |
+| required_quality_disclosure | Unresolved reference and auxiliary UUIDs; source limitations; missing exchanges; scale; trial failures; emission species gaps; allocation sensitivities; no universal ranges |
+| update_trigger | Verified species-specific farm/market evidence; new saleable state; route or supplier change; better identity; revised measurement, food guidance or scientific review |
+
+## 11. Data Sources
+
+| Source id | Type | Reference | Used for |
+| --- | --- | --- | --- |
+| cpc30-04352 | official_guidance | UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF p.48. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | Classification boundary only, including in-shell or not; not production evidence |
+| eumofa-coldwater | official_guidance | European Commission EUMOFA, Coldwater Shrimps (Crangon and Pandalus), Aquaculture production, accessed 9 December 2026. https://fishery-aquaculture-market-observatory.ec.europa.eu/de/node/60 | Counterevidence: no aquaculture production of common shrimp/Northern prawn; not proof for every Pandalus taxon or future supply |
+| awi-crango | official_guidance | Alfred Wegener Institute, CranGo: Evaluation of sustainable farming of the brown shrimp in local aquaculture, project March 2024–March 2025. https://www.awi.de/en/science/special-groups/aquaculture/aquaculture-research/projects/crango.html | Primary research-project scope and evidence limitations for Crangon closed-facility trials; no commercial recipe or yield |
+| codex-fish-practice | official_guidance | FAO/WHO, Code of Practice for Fish and Fishery Products, CAC/RCP 52-2003, revisions through 2011 and amendments 2011/2013; §§4, 6 and 14. https://www.fao.org/input/download/standards/10273/CXP_052e.pdf | Historical general aquaculture and raw handling/temperature/traceability screen only. Intensive/semi-intensive aquaculture scope does not prove these species are cultured; raw peeling guidance mainly addresses warm-water prawns. No dose, thermal target, yield or legal approval imported |
+| asian-aquaculture-2015 | literature | Henriksson et al. (2015), Comparison of Asian Aquaculture Products by Use of Statistically Supported Life Cycle Assessment, Environmental Science & Technology 49, 14176–14183, PDF p.3. https://doi.org/10.1021/acs.est.5b04634 | Mass/economic co-product allocation sensitivity precedent only; Asian product mix is not cold-water shrimp process or quantitative evidence |
+| ghg-product-standard-2011 | standard | WRI/WBCSD (2011), Product Life Cycle Accounting and Reporting Standard, chapter 7 §§7.2–7.3.5, printed pp.32–36 and 42 (PDF pp.34–38,44); chapter 9 §§9.2–9.3.2, printed pp.61–65 (PDF pp.63–67). https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | Authoritative GHG inventory boundary/disclosure, allocation and valueless-waste treatment principles only. Capital/non-attributable inclusion is permitted with disclosure; this PCR chooses capital inclusion, first-release partial boundary, two-ledger implementation, asset-service formula and failed-pool design. No full-standard conformity, all-impact completeness or shrimp-production evidence is established. |

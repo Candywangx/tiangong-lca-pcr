@@ -1,0 +1,60 @@
+{
+  "reviewer": "primary Codex session",
+  "review_kind": "one comprehensive initial bilingual content review",
+  "pcr_code": "04934",
+  "reviewed_files": {
+    "library/pcrs/agriculture-forestry-and-fishery-products/fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products/farmed-seaweeds-and-other-algae-fresh-frozen-or-dried-whether-or-not-ground-unfit-for-h-4d354344/pcr.zh-CN.md": "ef25618ca5aba1f74d85fb631c3ea47e3f8f9fe30f994cc6c2e1a8054b8f2f90",
+    "library/pcrs/agriculture-forestry-and-fishery-products/fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products/farmed-seaweeds-and-other-algae-fresh-frozen-or-dried-whether-or-not-ground-unfit-for-h-4d354344/pcr.en-US.md": "b567711b8dda90d1fe77b70cde05d740c45bc8c343719c97f56fcdec306fb183",
+    "library/pcrs/agriculture-forestry-and-fishery-products/fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products/farmed-seaweeds-and-other-algae-fresh-frozen-or-dried-whether-or-not-ground-unfit-for-h-4d354344/manifest.yaml": "1f49c51fb305d233dde337f8702fb4c41b2ff4bb85a72317a7d80f641c347282",
+    "library/pcrs/agriculture-forestry-and-fishery-products/fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products/farmed-seaweeds-and-other-algae-fresh-frozen-or-dried-whether-or-not-ground-unfit-for-h-4d354344/structured.yaml": "cd54b2900260d2d13ed74c8e07745caad08b4d9275747d43c2f8b5be06115fc7"
+  },
+  "covered_dimensions": [
+    "original category and cross-brand scope",
+    "macroalgal, microalgal and trophic-route conditions",
+    "all bilingual chapters and all 47 inventory cards",
+    "process connectivity, stage and final wet/dry balances",
+    "collection, calculation, allocation, assets, freight and refrigerant accounting",
+    "actual nonfood/unfit distinction and wild Algae rejection",
+    "external method source support and official support UUID receipts",
+    "projection, unresolved declarations and bounded measurement result"
+  ],
+  "accepted_observations": [
+    "The category is independent of brands/models and separates actual unfit status from nonfood destination.",
+    "Macroalgal and microalgal inputs, nutrient salts, assets, energy carriers, refrigerant supply/leakage and residual species are individually named rather than combined selectors.",
+    "Whole biomass excludes extracts and converted products; water, salts, dry solids, trophic routes and carbon origins have explicit limits.",
+    "The wild-classified native Algae record was correctly rejected as exact farmed-product identity; all flow UUIDs remain blank and are individually tracked.",
+    "DOE production and logistics originals were independently read by the primary reviewer and their actual sections support conditional operations without a universal recipe or numerical inventory.",
+    "Initial pcr:check passes with complete bounded measurement coverage; missing ranges are warnings, not invented defaults."
+  ],
+  "findings": [
+    {
+      "id": "R34-1",
+      "priority": "P1",
+      "location": "Process inventory; cp_release/cp_exchange; calc_solids/calc_normalize",
+      "problem": "The text requires paired internal transfers, but propagation, cultivation, harvesting and conditioning all have empty product-output groups and later stages lack biomass inputs. Only release emits the final biomass. The declared five-stage chain is physically disconnected, and stage biomass/solids measurements have no explicit sampling/transfer fields. The all-row after-allocation formula also needs to preserve original physical balances.",
+      "required_repair": "Add actual conditional, atomic stage product-output/input pairs for the nursery/culture/harvest/conditioning/release chain, including a documented bypass for fresh output that skips conditioning. Distinguish actual macroalgal tissue and microalgal suspension where they are different physical flows. Link a stage-mass protocol with batch IDs, paired mass/state/solids, carrier/free water, stock/loss records and sampling. Reconcile original unallocated physical quantities first; keep burden attribution separate, cancel transfers only on consolidation and normalize once to net final output."
+    },
+    {
+      "id": "R34-2",
+      "priority": "P1",
+      "location": "conditioning/cultivation water balance and elementary output groups",
+      "problem": "Drying and actual seawater/freshwater abstraction are named routes, but there is no explicit evaporated-water output or direct water-return exchange. The current waste-liquor rows cover material sent to treatment, not all direct physical return/evaporation. This prevents the stated water balance from being reproduced for these activated routes.",
+      "required_repair": "Add separately conditional water-vapour-to-air and actual direct receiving-water return cards with origin/compartment and mass-balance protocols. Keep treatment-bound wastewater, recycled internal water, final water return and dissolved nutrient species separate and mutually reconciled; no guessed emission factor, loss ratio or default uptake credit. Ensure all added UUID gaps are tracked."
+    },
+    {
+      "id": "R34-3",
+      "priority": "P2",
+      "location": "cp_assets; cp_exchange/road_freight; cp_emissions/r134a_input; calculation rules",
+      "problem": "Generic collection methods do not specify the asset lifetime-service quantity formula or carried mass/distance needed for freight t*km. Refrigerant purchase is routed only to the emission protocol, whose raw fields omit purchase/initial-charge supplier inventory boundaries. These are distinct measurement relationships even if the finite checker accepts the common denominator.",
+      "required_repair": "Provide explicit asset mass and documented lifetime-throughput/service-share formula, transport mass/distance/provider-unit and leg-boundary calculation, and separate purchased/initial/makeup refrigerant quantity from measured leakage and recovered transfers. Record raw fields and units, exclude double-counted supplier transport, asset components and initial refrigerant charge, and retain uncertain life/provider information explicitly."
+    },
+    {
+      "id": "R34-4",
+      "priority": "P2",
+      "location": "Chinese title/manifest and human-facing tables",
+      "problem": "The title and product display use 非供人食用, which can express intended use rather than the required unfit status. Literal gate renderings such as 所选门/生产者门 are unclear. Ordinary table labels/values such as Applies to, Formula or rule, lot and references, each atomic input and each species also remain English.",
+      "required_repair": "Align the Chinese title/category terminology with 不适于人类食用, use clear 出厂边界/声明交付边界 wording for gate, and translate ordinary human-facing table labels and values. Preserve stable IDs, controlled tokens, source IDs, UUIDs and scientific units; do not change the original PCR identity."
+    }
+  ],
+  "disposition": "return findings to original pcr04934 author; primary acceptance deferred until repaired items and exact final hashes are verified"
+}
