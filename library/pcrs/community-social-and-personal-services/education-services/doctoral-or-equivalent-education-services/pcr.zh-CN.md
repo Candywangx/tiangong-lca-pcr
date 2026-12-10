@@ -249,11 +249,11 @@ sync_with: pcr.en-US.md
 - 采集协议：`verified_edd_travel_legs`
 - 来源：`glasgow-edd-programme`, `glasgow-pgr-regulations`, `eu-pef-2021`
 
-###### 教育博士参与所必需的酒店客房服务（`edd_required_overnight_stay`）
+###### 教育博士参与所必需的酒店住宿（间夜）（`edd_required_overnight_stay`）
 
 仅在项目或考核活动需要且已核实实际酒店房间住宿时启用，采用实际占用房晚和实际共住者。入账前核查交通或场地服务中是否已包含住宿。
 
-- 选定流：教育博士参与所必需的酒店客房服务
+- 选定流：教育博士参与所必需的酒店住宿（间夜）
 - 流属性/单位：住宿使用量 / room-night
 - 数量规则：每参考流所归属的实物量。
 - 数值来源模式：前景记录（`foreground_record`）

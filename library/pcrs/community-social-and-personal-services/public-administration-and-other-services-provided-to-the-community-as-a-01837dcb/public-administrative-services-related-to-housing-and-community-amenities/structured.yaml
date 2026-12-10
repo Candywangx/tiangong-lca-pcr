@@ -719,8 +719,8 @@ dataset_production:
       process_id: "first_issue"
       flow_role: "First authorized potable-water determination"
       record_type: "authoritative issue register and dispatch/notification records"
-      raw_fields: "stable linked case key, parcel/project scope, new-service flag, category, water-only disposition or separated evidence, issue date/time, delivery or official availability event, route and corrections"
-      collection_method: "Join the signed or authenticated record to a first electronic release, known external receipt or first paper dispatch under authority protocol. Deduplicate copies and record distinct cases and excluded paperwork."
+      raw_fields: "stable linked case key, parcel/project scope, new-service flag, category, water-only disposition or separated evidence, signing or authentication date/time, separately recorded first external availability date/time and supporting record, route and corrections"
+      collection_method: "Join the signed or authenticated record to a dated first external portal release, verifiable external receipt or first paper dispatch under authority protocol. Establish the reporting period from the evidenced first external availability event. Treat cases with unverified first availability as uncounted until the event is verified. Deduplicate copies and record distinct cases and excluded paperwork."
       unit: "item"
       frequency: "Each first issue or qualifying correction"
       temporal_coverage: "From official intake to first signed decision availability"
@@ -790,7 +790,7 @@ dataset_production:
   calculation_rules:
     - id: count_first_issue
       applies_to: "issued_water_determination"
-      rule: "N is the number of distinct qualifying authority/case/approved-project scopes with linked new domestic potable service, standard positive result, existing mains without change and authenticated first release. Preserve one output for each linked case irrespective of parcel, copy or work handoff. Require a positive and evidenced N."
+      rule: "N is the number of distinct qualifying authority/case/approved-project scopes with linked new domestic potable service, standard positive result, existing mains without change and verified first external availability of the signed determination in the reporting period. Preserve one output for each linked case irrespective of parcel, copy or work handoff. Require a positive and evidenced N."
       inputs:
         - cp_intake
         - cp_review
@@ -917,7 +917,7 @@ data_sources:
   - id: "spu-wac-2018"
     type: "official_guidance"
     reference: "Seattle Hearing Examiner, Exhibit 4, signed WAC 20181384, 24 October 2018, PDF p. 2. https://web6.seattle.gov/Examiner/case/document/12720#page=2"
-    used_for: "Actual standard positive approval with no changes to distribution mains, followed by a separate service ordering stage. Occurrence rather than inventory evidence."
+    used_for: "Evidence of receipt and signed standard approval on 24 October 2018, unchanged distribution mains, and a separate subsequent service ordering stage. First external availability requires separate dated evidence."
   - id: "spu-wtr440-2026"
     type: "standard"
     reference: "Seattle Public Utilities Director's Rule WTR-440, Requirements for Water Service, effective 1 January 2026, §§VI–VII, especially PDF pp. 5–6. https://www.seattle.gov/documents/Departments/SPU/AboutUs/Policies-Directors-Rules/WTR/WTR-440_Requirements-Water-Service.pdf"
@@ -940,18 +940,18 @@ data_sources:
     used_for: "ICT service delivery and separate host, provider and equipment boundary categories. No quantitative provider defaults adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6befa10cc436303f1246307fa066a88830f31607517ada6c57118d400c05f164"
+  source_sha256: "sha256:928843570d96ac7391d595174d7ba3f518faf0df5dc1000be763e7a4efff60b6"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6760"
+    - unit_id: "normative_7043"
       family: "system_boundary"
       span:
         start:
-          offset: 6760
+          offset: 7043
           line: 59
           column: 1
         end:
-          offset: 10543
+          offset: 10826
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First official receipt of a new domestic potable-water request or qualifying referral by the competent authority, linked to one identifiable case and scope. |\n| starting_condition_role | Opens the authority’s case ledger and permits matching early incomplete submissions, duplicate referrals and pre-issue review to the same delivery lineage. |\n| product_classification_scope | Application of public water-supply regulation to a new residential service case, within CPC 3.0 subclass 91123. |\n| recursive_input_rule | For an authorized reviewer, shared GIS or ICT provider, take the in-scope supporting supply once through the underlying inventory or a matched supplier service boundary. An intermediate case file or duplicated departmental register remains part of the same service. |\n| upstream_dataset_requirement | Link attributable energy, purchased hosting or communications, business travel, paper and consumables, infrastructure manufacture and maintenance, and waste handling to profiles that match technology, location, time and stage coverage. |\n| disclosure | State water-only eligibility, observed first-issue event, case lineages and exclusions, decision role of existing data, distinct site and supplier scopes, shared resource and asset shares, and any conditional travel or paper route that was actually used. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| authority_gate | eligible case | Include intake, case identity and completeness checks, service area and main eligibility, domestic demand and capacity checks, ordinary standard conditions, clarification, correction, signing and first release. Stages include necessary authority staff work and attributable resources. Initial decision preparation excludes applicant pre-lodgement and unrelated pre-application advice. | spu-development-2019, spu-wac-2018 |\n| water_split | joint certificate and referrals | Where a competent department bundles water, drainage, wastewater or building work, require evidence of a separately identifiable potable-water decision, distinct stages and a causal resource split for common work before applicability. Do not infer a separate product from a heading, ratio of pages, fee or the 2018 example. Include the water authority’s receipt and first release across the referral handoff. Exclude distinct work by the building and fire authorities. | spu-development-2019, spu-wtr440-2026, spu-wac-portal, eu-pef-2021 |\n| excluded_physical | water-system activity | Existing main, pressure, hydrant and demand records remain administrative inputs to the decision. Include use and case-specific verification of those records, plus ordinary duty travel if proved. Exclude separate fire-flow tests or capacity engineering projects, upgrades, meter and connection installation, extraction, treatment, pumping, use and later water operation. Stop at the first authorized release. Exclude appeal, changes reopening the project, long-term archiving and service orders after issue. | unsd-cpc3-2025, spu-development-2019, spu-wac-2018 |\n| resource_gate | support across case stages | Cover case-specific desktop and hydraulic-record retrieval, workflow and GIS systems, communications and record delivery, office resources, utilities, conditional paper and material evidence handling, and attributable business travel. Attribute only incremental contracted work or physically apportioned agency/provider resources within the case window. Separate in-scope operational asset use and relevant capital stages from ongoing utility operations or supplier inventories already embedded. | spu-development-2019, spu-ghg-2022, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -971,11 +971,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6760
+              offset: 7043
               line: 59
               column: 1
             end:
-              offset: 6781
+              offset: 7064
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -991,15 +991,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31799"
+    - unit_id: "normative_32082"
       family: "allocation"
       span:
         start:
-          offset: 31799
+          offset: 32082
           line: 507
           column: 1
         end:
-          offset: 33969
+          offset: 34252
           line: 515
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_shared | case operations and co-delivery | Assign direct measurements to eligible actions and stage lineage first. From each well-defined shared period pool remove directly assigned quantities, divide the remaining quantity by physical driver totals across all beneficiaries and apply the eligible share. Document each split or exclusion for concurrent drainage, wastewater, building, fire or construction decisions and other work. Where a material shared quantity cannot be separated, the combined case or pool is unavailable for this narrow unit. | spu-wtr440-2026, eu-pef-2021 |\n| lifecycle_shares | shared assets and purchased platforms | Use a consistent physical lifetime driver by asset and phase and multiply relevant per-asset manufacture, replacement, maintenance and retirement inventories by the eligible share. Match device-hours for workstation or assigned equipment, comparable capacity-time for hosting, and occupied or assigned zone area-time for office space. Document service dates, replacement, shared use, attributable reserve/idle capacity and expected remaining life. Reconcile period case / other uses / assigned idle to total covered use and reconcile the full lifetime ledger including past, study and forecast use. Remove embedded capital and operating stages supplied elsewhere before adding separate quantities. | eu-pef-2021, itu-l1410-2024 |\n| nonoutput_work | declined, incomplete and carried cases | Keep negative, existing-only, contract, still-open, canceled, repeated and inseparable combined case work visible in the receipt and resource ledger. Link and include pre-issue work and corrections of the same case that later delivers the eligible outcome. Do not charge directly traceable work of another outcome to a positive case. Allocate genuinely shared administration across all beneficiaries, track carry-in and carry-out explicitly, and reconcile unassigned residuals. Preserve one output even if internally rerouted or reissued for unchanged scope. | spu-development-2019, spu-wtr440-2026, eu-pef-2021 |\n\n"
@@ -1019,11 +1019,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31799
+              offset: 32082
               line: 507
               column: 1
             end:
-              offset: 31839
+              offset: 32122
               line: 507
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1039,15 +1039,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47406"
+    - unit_id: "normative_48000"
       family: "validation"
       span:
         start:
-          offset: 47406
+          offset: 48000
           line: 549
           column: 1
         end:
-          offset: 48932
+          offset: 49526
           line: 557
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_first_issue | reference product | Reject a dataset unless there is evidence of competent authority and an eligible first released standard approval for new residential domestic service on existing mains without a system change. Reject a generic request, an unissued favorable recommendation, unchanged existing-service or no-service approval, expired reissue, contract or refusal. Reject a mixed case without separately traceable water decision and resource shares. | spu-development-2019, spu-wac-2018, spu-wtr440-2026 |\n| valid_case_count | case and normalization | Require nonzero reconciled N from deduplicated first issues and matching activity records across periods. Reject page, dwelling, parcel, fee, contracted volume or case activity as a substitute count. Reject the same authority case in two cohorts and cases without traceable linkage to the issue event. | spu-development-2019, spu-wac-2018, eu-pef-2021 |\n| valid_scope_and_shares | inventory and allocations | Reject material unassigned quantities, time/asset scope gaps and duplicated authority-supplier burdens. Require same-scope shared and lifetime denominators, tracked negative/outside/carryover uses, embedded stage reconciliation and disclosed unknowns and positive absence evidence. Do not include residential consumption, mains operations or independent construction in this administrative product. | spu-ghg-2022, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1067,11 +1067,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47406
+              offset: 48000
               line: 549
               column: 1
             end:
-              offset: 47428
+              offset: 48022
               line: 549
               column: 23
           text: "## 9. Validation Rules"
@@ -1091,180 +1091,180 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "authority_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6760"
+      unit_id: "normative_7043"
       source_span:
         start:
-          offset: 8273
+          offset: 8556
           line: 74
           column: 1
         end:
-          offset: 8731
+          offset: 9014
           line: 74
           column: 459
     - pointer: "/system_boundary/rules/1"
       rule_id: "water_split"
       identity_kind: "explicit"
-      unit_id: "normative_6760"
+      unit_id: "normative_7043"
       source_span:
         start:
-          offset: 8732
+          offset: 9015
           line: 75
           column: 1
         end:
-          offset: 9321
+          offset: 9604
           line: 75
           column: 590
     - pointer: "/system_boundary/rules/2"
       rule_id: "excluded_physical"
       identity_kind: "explicit"
-      unit_id: "normative_6760"
+      unit_id: "normative_7043"
       source_span:
         start:
-          offset: 9322
+          offset: 9605
           line: 76
           column: 1
         end:
-          offset: 9930
+          offset: 10213
           line: 76
           column: 609
     - pointer: "/system_boundary/rules/3"
       rule_id: "resource_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6760"
+      unit_id: "normative_7043"
       source_span:
         start:
-          offset: 9931
+          offset: 10214
           line: 77
           column: 1
         end:
-          offset: 10541
+          offset: 10824
           line: 77
           column: 611
     - pointer: "/allocation_rules/0"
       rule_id: "direct_shared"
       identity_kind: "explicit"
-      unit_id: "normative_31799"
+      unit_id: "normative_32082"
       source_span:
         start:
-          offset: 31912
+          offset: 32195
           line: 511
           column: 1
         end:
-          offset: 32502
+          offset: 32785
           line: 511
           column: 591
     - pointer: "/allocation_rules/1"
       rule_id: "lifecycle_shares"
       identity_kind: "explicit"
-      unit_id: "normative_31799"
+      unit_id: "normative_32082"
       source_span:
         start:
-          offset: 32503
+          offset: 32786
           line: 512
           column: 1
         end:
-          offset: 33293
+          offset: 33576
           line: 512
           column: 791
     - pointer: "/allocation_rules/2"
       rule_id: "nonoutput_work"
       identity_kind: "explicit"
-      unit_id: "normative_31799"
+      unit_id: "normative_32082"
       source_span:
         start:
-          offset: 33294
+          offset: 33577
           line: 513
           column: 1
         end:
-          offset: 33967
+          offset: 34250
           line: 513
           column: 674
     - pointer: "/validation_rules/0"
       rule_id: "valid_first_issue"
       identity_kind: "explicit"
-      unit_id: "normative_47406"
+      unit_id: "normative_48000"
       source_span:
         start:
-          offset: 47501
+          offset: 48095
           line: 553
           column: 1
         end:
-          offset: 48030
+          offset: 48624
           line: 553
           column: 530
     - pointer: "/validation_rules/1"
       rule_id: "valid_case_count"
       identity_kind: "explicit"
-      unit_id: "normative_47406"
+      unit_id: "normative_48000"
       source_span:
         start:
-          offset: 48031
+          offset: 48625
           line: 554
           column: 1
         end:
-          offset: 48430
+          offset: 49024
           line: 554
           column: 400
     - pointer: "/validation_rules/2"
       rule_id: "valid_scope_and_shares"
       identity_kind: "explicit"
-      unit_id: "normative_47406"
+      unit_id: "normative_48000"
       source_span:
         start:
-          offset: 48431
+          offset: 49025
           line: 555
           column: 1
         end:
-          offset: 48930
+          offset: 49524
           line: 555
           column: 500
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6760"
+      unit_id: "normative_7043"
       source_span:
         start:
-          offset: 6760
+          offset: 7043
           line: 59
           column: 1
         end:
-          offset: 6781
+          offset: 7064
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6760"
+      unit_id: "normative_7043"
       source_span:
         start:
-          offset: 6809
+          offset: 7092
           line: 63
           column: 1
         end:
-          offset: 8200
+          offset: 8483
           line: 70
           column: 272
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31799"
+      unit_id: "normative_32082"
       source_span:
         start:
-          offset: 31799
+          offset: 32082
           line: 507
           column: 1
         end:
-          offset: 31839
+          offset: 32122
           line: 507
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47406"
+      unit_id: "normative_48000"
       source_span:
         start:
-          offset: 47406
+          offset: 48000
           line: 549
           column: 1
         end:
-          offset: 47428
+          offset: 48022
           line: 549
           column: 23
 projection_metadata:
@@ -1274,5 +1274,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6befa10cc436303f1246307fa066a88830f31607517ada6c57118d400c05f164"
-  generated_content_sha256: "sha256:662b854c27cf474c39243816993fa4e3913c15a1df6ca14a6f4275e1b1c30e98"
+    sha256: "sha256:928843570d96ac7391d595174d7ba3f518faf0df5dc1000be763e7a4efff60b6"
+  generated_content_sha256: "sha256:cc0e4a3d2472ef4416f632bf91e8b1e77a3622df2e35ba4b92012892ee7e2c86"

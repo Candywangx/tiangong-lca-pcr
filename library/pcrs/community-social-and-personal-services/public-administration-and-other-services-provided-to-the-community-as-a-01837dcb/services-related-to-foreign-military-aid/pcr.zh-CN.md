@@ -9,7 +9,9 @@ sync_with: pcr.en-US.md
 
 ## 1. 范围与适用性
 
-本 PCR 涵盖欧盟理事会在欧洲和平基金（EPF）框架下作出一项初始非致命对外军事援助融资决定的公共行政服务。参考产品为一项有权理事会通过并在《欧盟官方公报》（OJ）首次正式发布的原始融资法令。边界包括关联个案的提报处理、有记录的行政及法律复核、授权和归档、首份权威发布。该公共行政服务是 CPC 3.0 子类 91230 的较窄范围。
+本 PCR 涵盖欧盟理事会在欧洲和平基金（EPF）框架下作出一项初始非致命对外军事援助融资决定的公共行政服务。参考产品为一项有权理事会通过并在《欧盟官方公报》（OJ）首次正式发布的原始融资法令。边界包括关联个案的提报处理、有记录的行政及法律复核、授权和归档、首份权威发布。
+
+欧盟理事会自身行政产出的 CPC 3.0 归属待裁定。91230 的解释说明涵盖政府办理对外军事援助的行政服务，99000 的说明明确包括欧盟提供的服务。分别记录签发机关、发布机构、出资成员国及受领方。成员国出资本身不足以确定行政产出的提供主体。决定原件与《官方公报》证明通过和发布，CPC 归属需依据两条说明查证提供主体。
 
 在 (CFSP) 2021/2136 号决定的历史个案中，序言第 7 点记载请求信函的日期为 2021 年 10 月 11 日。2021 年 11 月 25 日的理事会公档 ST 13522/21 证实存在筹备版本。该法令在 2021 年 12 月 2 日通过，第 8 条确定同日生效。首次正式发布的证据为 2021 年 12 月 3 日《官方公报》L 432 第 63–66 页刊头。请求信日期无法确定最早实际办理日期。公共登记版本、法令生效日期和首次正式发布是不同的证据坐标。它们均不能确定实际审阅时长、表决或会议方式、翻译人员数量、出版处理工作或物量。
 
@@ -20,7 +22,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.services-related-to-foreign-military-aid |
-| classification_refs | CPC 3.0 91230，较窄范围 |
+| classification_refs | 欧盟理事会自身产出的 CPC 3.0 归属待裁定（91230 与 99000 待审）。 |
 | covered_products | 欧盟理事会在 EPF 框架下依法通过并首次正式发布的一项初始非致命外援融资法令。 |
 | excluded_products | 独立外交事务、非军事援助、一般机构政策、修订或勘误、保密活动、下游资金或实物实施、采购和军事行动。 |
 | representative_product | 首次刊载于 OJ L 432 的 (CFSP) 2021/2136 号理事会原始决定。 |
@@ -74,7 +76,7 @@ sync_with: pcr.en-US.md
 | request_and_legal_review | 请求、提报和实际筹备 | 纳入合资格案件有记录的行政办理、关联提报及有记录的法律、财务或语言复核、更正以及有权法令记录准备。依据非敏感证据识别实际机构或委托活动。公开记录的草案仅显示文书进展。整体经贸或外交行动，以及援助物项信息均在范围外。 | epf-framework-2021, epf-act-2021-2136, council-13522-2021 |
 | council_and_archive | 通过和初次认证归档 | 有据时纳入有权理事会决定的实际办公室处理及首次归档。根据匹配的认证案卷找到已通过法令及生效日期。按语言工作记录纳入确实额外提供的服务或翻译及文书范围。不得从一般规范或公报法令反推表决方式、会议内部访问或参加人员。 | epf-framework-2021, council-rules-2021, epf-act-2021-2136, council-13522-2021 |
 | publication_gate | 首次权威公报发布 | 纳入确实为首次权威公报发布所需的获批记录转交、核验和出版处理。确定实际发布渠道及公报期次。将版本、语言服务和出版运营匹配，各呈现版本不另计产出。排除一般公共推广、重复发行、首发后传播及后续修订。 | council-rules-2021, epf-act-2021-2136 |
-| nonoverlapping_support | 行政服务的实物支持 | 纳入边界终点前可观察的机构或受委托办公、语言、协作、出版、资本及废物交换。将办公和出版方运营与下游实施、转移、行动及受援方活动分开。每项物理交换采用一套有记录的供给覆盖。 | unsd-cpc-3-2025, eu-pef-2021, itu-l1410-2024 |
+| nonoverlapping_support | 行政服务的实物支持 | 纳入边界终点前可观察的机构或受委托办公、语言、协作、出版、资本及废物交换。将办公和出版方运营与下游实施、转移、行动及受援方活动分开。每项物理交换采用一套有记录的供给覆盖。 | eu-pef-2021, itu-l1410-2024 |
 
 ## 6. 过程清单结构
 
@@ -453,6 +455,7 @@ sync_with: pcr.en-US.md
 | epf-framework-2021 | standard | http://publications.europa.eu/resource/cellar/b02dc8bf-8c43-11eb-b85c-01aa75ed71a1.0006.01/DOC_1 | 原始理事会决定 (CFSP) 2021/509，PDF 第 32–35 页，第 56–62 条相关公共行政背景。用于历史法定请求、提报、权限和援助措施通过与后续实施之间的边界。 |
 | council-13522-2021 | official_guidance | https://data.consilium.europa.eu/doc/document/ST-13522-2021-INIT/en/pdf | 理事会公开登记 ST 13522/21 的副本，PDF 第 1 页，日期 2021 年 11 月 25 日。仅作历史个案版本核对。公档原件与首次正式发布有别。 |
 | council-rules-2021 | standard | http://publications.europa.eu/resource/cellar/69c37033-566a-11eb-b59f-01aa75ed71a1.0006.02/DOC_1 | 理事会议事规则决定 2009/937/EU 截至 2021 年 1 月 1 日的汇编，PDF 第 10–12 页，第 14–15 及 17 条关于语言、签署和官方公报发布。用于确认文书角色，不能据此确定个案实际路径。 |
-| unsd-cpc-3-2025 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | CPC 3.0 初步版本解释说明 PDF 第 495 页，91230 子类包括外国军事援助拨款与贷款的公共行政。 |
+| unsd-cpc-3-91230 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/91230 | 对外军事援助的政府行政服务范围，包括拨款与贷款管理。 |
+| unsd-cpc-3-99000 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/99000 | 域外组织和机构的服务提供主体范围，明确包括欧盟。 |
 | eu-pef-2021 | method_factor | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | 欧盟建议 (EU) 2021/2279 附件 I §§4.4.3–4.5。用于实际实物输入、行政资本边界及相容使用量分配的一般依据。 |
 | itu-l1410-2024 | standard | https://www.itu.int/rec/T-REC-L.1410-202411-I/en | ITU-T L.1410 2024 年 11 月版 §§7.1.5、7.2.3.5、7.3.3.9。提供一般信息通信资本及运营边界、按实物用量分配的方法。不提供个案技术或资源数据。 |

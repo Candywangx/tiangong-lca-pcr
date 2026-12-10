@@ -495,7 +495,7 @@ process_inventory:
           name: "Uncoated office printing paper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include actual papers for authorised issue if present. Reconcile pages, format and grammage or direct weighed mass. Keep legitimately issued documents out of the producer waste amount."
+          description: "Include attributable paper actually used for authorised issue. Use direct weighing or calculate mass from the physical sheet counts by size and grammage under cp_media. Record issued and discarded sheets separately. Only actually discarded sheets enter the producer waste amount."
           amount:
             expression: "Attributable recorded or calculated quantity from cp_media per reference flow."
             value_mode: "calculated_value"
@@ -825,14 +825,14 @@ dataset_production:
       process_id: "joint_issuance"
       flow_role: "Physical issue materials and waste"
       record_type: "Material issue and disposal reconciliation"
-      raw_fields: "report or notice ID, volume and format, grammage and mass, toner, opening and closing stock, recipients, waste and treatment"
-      collection_method: "Reconcile actual material use, document transfers and disposal. If a supplier profile includes materials or treatment, remove the overlapping line. Distinguish publicly supplied paper from waste."
+      raw_fields: "report or notice ID, paper size or sheet dimensions, actual sheet counts and grammage by stock or directly weighed mass, print mode and pages per side where needed, toner, opening and closing stock, recipients, discarded sheets and treatment"
+      collection_method: "Weigh the paper directly or sum physical sheet count × area per sheet (m²) × grammage (g/m²) for each stock and divide by 1,000 to obtain kg. If only document page counts are available, use print job records for single- or double-sided printing, pages per side and number of copies, and account for blank sheets, reprints and spoiled sheets to reconstruct physical sheet counts. If the physical count cannot be verified, weigh the paper or record a data gap. Reconcile stock, actual use, document transfer and disposal. Record discarded sheets separately from issued and unused sheets and remove material or treatment already covered in a supplier profile."
       unit: "kg"
       frequency: "Each batch, issue or account period"
       temporal_coverage: "Preparation and first issue"
       site_scope: "Authority and contracted print/distribution inventory"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Purchases, weighing or physical conversion basis, waste records"
+      quality_evidence: "Purchase or print job records, direct weighing or sheet count, dimensions and grammage evidence, waste records"
     - protocol_id: cp_office
       process_id: "shared_support"
       flow_role: "Common administrative operating resources"
@@ -984,7 +984,7 @@ data_sources:
     used_for: "ITU-T L.1410, edition 11/2024. §§7.2.3.5 and 7.3.3.9. Method context for digital services, network boundaries and equipment, without case factors."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:239146b6ff77c1650fa7a0b86e3f19b1f32d0066ba0b0992af0cb42d4b49c372"
+  source_sha256: "sha256:d489e88134d1d488a32f882216f5de66284bbbd68929d6800c5385a84c42d08a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6379"
@@ -1035,15 +1035,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34551"
+    - unit_id: "normative_34648"
       family: "allocation"
       span:
         start:
-          offset: 34551
+          offset: 34648
           line: 546
           column: 1
         end:
-          offset: 37329
+          offset: 37426
           line: 556
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| subdivide_joint | authority, workshop, vendor and cooperating body | Subdivide direct and separately metered work to the actual docket and stage before sharing. Deduplicate the underlying invoice, employee trip, model job, transcript or signature across co-lead records. A contractor or coordinating agency charge does not add a second physical inventory for the same task. | joint-rod-2020, eu-pef-2021 |\n| joint_pool_share | venues, transport, processing and shared estate | For each resource pool allocate Q × x / X, where x is compatible use for this docket and X is the positive total for all matching beneficiaries in the same measured units and period. If X is zero or remains unverified, retain the measured pool and report the allocation gap. Use venue area and occupancy time, actual participant or vehicle use, machine time or matching end-use measurements as relevant. Retain unrelated, abandoned and still-open users. Reconcile idle, unassigned and shared work with all assigned shares. No division by stakeholder count, number of agencies or project cost as a default proxy. | eu-pef-2021, itu-l1410-2024 |\n| contracted_study_share | shared baseline review and incremental commissioned evidence | Tag studies and compute jobs to their documented tasks. Attribute commissioning, changes or new runs and surveys only for work actually needed by the linked docket. Split multi-docket work by measured tasks or independently supportable workload drivers. Reused observations and simulated system energy and water quantities do not enter the physical inventory. | joint-rod-2020, eu-pef-2021 |\n| assets_over_life | computers, meeting systems, office and venue infrastructure | Attribute relevant manufacture, maintenance, replacement and end-of-life exchanges using compatible shares of complete asset-life use. Include other roles, dockets and unassigned capacity in the same lifetime ledger. Reconcile operating electricity and disposal to avoid a second entry where a capital or supplier profile already contains them. | eu-pef-2021, itu-l1410-2024 |\n| cohort_bridge | first issue cohort and incomplete work | Reconcile start-of-period open dockets plus newly started cases against jointly issued, closed without issue and end-of-period open dockets. Link work spanning periods to its own case. For non-output work, retain its own ledger and include an attributable share in a closed service cohort only when it belongs to that cohort and is absent from other accounts. Output eligibility never filters a shared resource denominator. If the eligible output count is zero, report quantities and withhold a unit result. | joint-rod-2020, eu-pef-2021 |\n\n"
@@ -1063,11 +1063,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34551
+              offset: 34648
               line: 546
               column: 1
             end:
-              offset: 34591
+              offset: 34688
               line: 546
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1083,15 +1083,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47217"
+    - unit_id: "normative_47939"
       family: "validation"
       span:
         start:
-          offset: 47217
+          offset: 47939
           line: 590
           column: 1
         end:
-          offset: 48389
+          offset: 49111
           line: 598
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_first_issue | reference flow | Require one ROD for the same eligible docket and system, signatures of participating decision authorities and recorded first issuance. Do not substitute a Final EIS, press notice or later publication as the completed output. | joint-rod-2020, federal-register-2020 |\n| validate_identifiable_scope | study and consultation | Confirm actual attendance or supported remote modality, incremental field and computing activity and unique provider coverage. Refuse routine generation, water flow, unrelated restoration or estimated study inputs derived from system operation metrics. Preserve observed zero separately from unresolved. | joint-rod-2020, bpa-final-eis-vol1-2020, eu-pef-2021 |\n| validate_denominators | allocation and data usability | Check compatible resource coverage, cohort status, full shared users, reconciled assets and nonzero reference count. Resolve flow identities before validated dataset use. Document material exclusions, temporal comparison boundaries and remaining uncertainty. | eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1111,11 +1111,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47217
+              offset: 47939
               line: 590
               column: 1
             end:
-              offset: 47239
+              offset: 47961
               line: 590
               column: 23
           text: "## 9. Validation Rules"
@@ -1187,105 +1187,105 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_joint"
       identity_kind: "explicit"
-      unit_id: "normative_34551"
+      unit_id: "normative_34648"
       source_span:
         start:
-          offset: 34664
+          offset: 34761
           line: 550
           column: 1
         end:
-          offset: 35071
+          offset: 35168
           line: 550
           column: 408
     - pointer: "/allocation_rules/1"
       rule_id: "joint_pool_share"
       identity_kind: "explicit"
-      unit_id: "normative_34551"
+      unit_id: "normative_34648"
       source_span:
         start:
-          offset: 35072
+          offset: 35169
           line: 551
           column: 1
         end:
-          offset: 35786
+          offset: 35883
           line: 551
           column: 715
     - pointer: "/allocation_rules/2"
       rule_id: "contracted_study_share"
       identity_kind: "explicit"
-      unit_id: "normative_34551"
+      unit_id: "normative_34648"
       source_span:
         start:
-          offset: 35787
+          offset: 35884
           line: 552
           column: 1
         end:
-          offset: 36268
+          offset: 36365
           line: 552
           column: 482
     - pointer: "/allocation_rules/3"
       rule_id: "assets_over_life"
       identity_kind: "explicit"
-      unit_id: "normative_34551"
+      unit_id: "normative_34648"
       source_span:
         start:
-          offset: 36269
+          offset: 36366
           line: 553
           column: 1
         end:
-          offset: 36728
+          offset: 36825
           line: 553
           column: 460
     - pointer: "/allocation_rules/4"
       rule_id: "cohort_bridge"
       identity_kind: "explicit"
-      unit_id: "normative_34551"
+      unit_id: "normative_34648"
       source_span:
         start:
-          offset: 36729
+          offset: 36826
           line: 554
           column: 1
         end:
-          offset: 37327
+          offset: 37424
           line: 554
           column: 599
     - pointer: "/validation_rules/0"
       rule_id: "validate_first_issue"
       identity_kind: "explicit"
-      unit_id: "normative_47217"
+      unit_id: "normative_47939"
       source_span:
         start:
-          offset: 47312
+          offset: 48034
           line: 594
           column: 1
         end:
-          offset: 47620
+          offset: 48342
           line: 594
           column: 309
     - pointer: "/validation_rules/1"
       rule_id: "validate_identifiable_scope"
       identity_kind: "explicit"
-      unit_id: "normative_47217"
+      unit_id: "normative_47939"
       source_span:
         start:
-          offset: 47621
+          offset: 48343
           line: 595
           column: 1
         end:
-          offset: 48038
+          offset: 48760
           line: 595
           column: 418
     - pointer: "/validation_rules/2"
       rule_id: "validate_denominators"
       identity_kind: "explicit"
-      unit_id: "normative_47217"
+      unit_id: "normative_47939"
       source_span:
         start:
-          offset: 48039
+          offset: 48761
           line: 596
           column: 1
         end:
-          offset: 48387
+          offset: 49109
           line: 596
           column: 349
   diagnostics:
@@ -1315,26 +1315,26 @@ normative_context:
           column: 217
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34551"
+      unit_id: "normative_34648"
       source_span:
         start:
-          offset: 34551
+          offset: 34648
           line: 546
           column: 1
         end:
-          offset: 34591
+          offset: 34688
           line: 546
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47217"
+      unit_id: "normative_47939"
       source_span:
         start:
-          offset: 47217
+          offset: 47939
           line: 590
           column: 1
         end:
-          offset: 47239
+          offset: 47961
           line: 590
           column: 23
 projection_metadata:
@@ -1344,5 +1344,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:239146b6ff77c1650fa7a0b86e3f19b1f32d0066ba0b0992af0cb42d4b49c372"
-  generated_content_sha256: "sha256:332b6065335a720f7bf26b0e5dca5b2cdf01c3dbf4572ae08e8212b40cc3ffc3"
+    sha256: "sha256:d489e88134d1d488a32f882216f5de66284bbbd68929d6800c5385a84c42d08a"
+  generated_content_sha256: "sha256:b0d744db2e976df7a3a1b709b0a061ed29ee52058ab0a5f4eab7e00f5a468e42"

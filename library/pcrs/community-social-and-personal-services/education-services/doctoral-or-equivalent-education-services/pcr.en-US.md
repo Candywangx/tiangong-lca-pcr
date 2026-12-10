@@ -249,11 +249,11 @@ Apply only to observed flights necessary for attributable degree or examiner pro
 - Collection protocol: `verified_edd_travel_legs`
 - Sources: `glasgow-edd-programme`, `glasgow-pgr-regulations`, `eu-pef-2021`
 
-###### Required hotel room service for EdD participation (`edd_required_overnight_stay`)
+###### Required hotel accommodation for EdD participation (room-night) (`edd_required_overnight_stay`)
 
 Enable for actual verified hotel room stays necessary for programme or examination activity, using occupied room-nights and actual shared occupants. Check any bundled lodging in travel or venue service before adding this exchange.
 
-- Selected flow: Required hotel room service for EdD participation
+- Selected flow: Required hotel accommodation for EdD participation (room-night)
 - Flow property / unit: Accommodation use / room-night
 - Amount rule: Attributable physical quantity per reference flow.
 - Value mode: Foreground record (`foreground_record`)

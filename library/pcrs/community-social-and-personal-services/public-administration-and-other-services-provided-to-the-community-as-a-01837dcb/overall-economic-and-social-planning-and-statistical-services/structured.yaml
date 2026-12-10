@@ -509,16 +509,16 @@ process_inventory:
           name: "Cooling-tower blowdown wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "When water-cooled hosting produces this discharge, collect the volume and convert to mass only with a documented applicable density, or use the verified treatment inventory in its declared volume unit. Track discharge destination and treatment separately from evaporated water."
+          description: "When water-cooled hosting produces this discharge, record its attributable mass in kg. Use a measured mass or convert measured volume with a documented density applicable to the same stream and conditions. Track discharge destination and treatment separately from evaporated water."
           amount:
-            expression: "Attributable quantity per reference flow from cp_compute."
-            value_mode: "foreground_record"
+            expression: "Attributable discharge mass in kg per reference flow, based on cp_compute records."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
               text: "per reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "collected_record"
+              kind: "calculated_from_collection"
               collection_protocol_id: cp_compute
               source_ids:
                 - eu-dc-2024
@@ -747,16 +747,16 @@ process_inventory:
           name: "Office sanitary wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "When modelled as a separate treatment stream, use allocated sanitary discharge and actual treatment route. A volume-to-mass conversion requires documented density if the model uses kg."
+          description: "When modelled as a separate treatment stream, record the attributable sanitary discharge in kg and use the actual treatment route. Use a measured mass or convert measured volume with a documented density applicable to the same stream and conditions."
           amount:
-            expression: "Attributable quantity per reference flow from cp_facility."
-            value_mode: "foreground_record"
+            expression: "Attributable discharge mass in kg per reference flow, based on cp_facility records."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
               text: "per reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "collected_record"
+              kind: "calculated_from_collection"
               collection_protocol_id: cp_facility
               source_ids:
                 - ec-pef-2021
@@ -900,7 +900,7 @@ dataset_production:
       process_id: "process"
       flow_role: "dedicated and bundled ICT"
       record_type: "job, meter and provider records"
-      raw_fields: "job and release identifiers, queue and reruns, site and interval, IT and facility meter readings, water quality/submeter, purchased units, active and idle capacity, provider boundaries"
+      raw_fields: "job and release identifiers, queue and reruns, site and interval, IT and facility meter readings, water quality/submeter, blowdown mass or volume with documented applicable density and discharge destination, purchased units, active and idle capacity, provider boundaries"
       collection_method: "Assign observable workload energy by job and stage. Match residual electricity and cooling-water drivers to the same site and intervals. Reconcile bundled compute and storage to supplier inventories and screen embedded energy, equipment and direct releases."
       unit: "kWh, m3, kg, vCPU-h, GB-h"
       frequency: "Per interval, job or bill"
@@ -912,7 +912,7 @@ dataset_production:
       process_id: "support"
       flow_role: "shared room services and waste"
       record_type: "utility and treatment records"
-      raw_fields: "building and thermal zone, time, utility counters, directly charged loads, occupancy, person-hours or occupied area-time, waste mass or discharge quantity, handler"
+      raw_fields: "building and thermal zone, time, utility counters, directly charged loads, occupancy, person-hours or occupied area-time, waste mass, sanitary discharge mass or volume with documented applicable density, handler"
       collection_method: "Deduct individually metered consumption before distributing residuals. Match occupied area-time to space conditioning and presence to office sanitation. Identify actual treatment from manifests."
       unit: "kWh, MJ, m3, kg"
       frequency: "Meter interval and waste collection"
@@ -976,6 +976,14 @@ dataset_production:
         - cp_tour
       output: "direct exhaust mass"
       source_ids: []
+    - id: c_wastewater_mass
+      applies_to: "cooling_blowdown, office_wastewater"
+      rule: "Determine the mass of each discharge separately from measured kg or multiply metered volume in m³ by documented stream-specific density in kg/m³. Match stream, conditions, site and period. Use matched data and drivers to attribute the mass to the release before normalization under c_one_release. If a verified treatment inventory requires volume and a compatible mass linkage cannot be established, use a separately declared alternative volume exchange or dataset with a matching treatment interface. Apply the same attribution and release normalization to the alternative and use it once in place of the kg row for that discharge. If neither representation is supported, report the evidence gap."
+      inputs:
+        - cp_compute
+        - cp_facility
+      output: "attributable wastewater mass in kg for the canonical rows"
+      source_ids: []
     - id: c_lifetime
       applies_to: "laptop_share, server_share, office_building_share, field_vehicle_share"
       rule: "Multiply the scoped quantity of equivalent asset stock by the share of the positive complete lifetime physical driver attributed to the release. Split observed and forecast driver values. Represent unused capacity consistently with the chosen use or reservation denominator, then close all allocation shares to the asset total without expensing it again in the current period."
@@ -1009,7 +1017,7 @@ validation_rules:
       - statcan-lfs-nov-2025
   - rule_id: v_pool
     applies_to: "Resources and mass, energy or count relationships"
-    rule: "Reject nonfinite values, negative physical use, nonpositive or mismatched denominators, allocations above the measured pool, a lifetime ledger that exceeds the complete asset, or unrelated assets grouped without equivalence. Test that release and outside shares reconcile, and that facility, provider and output representations do not duplicate physical flows."
+    rule: "Reject nonfinite values, negative physical use, nonpositive or mismatched denominators, allocations above the measured pool, a lifetime ledger that exceeds the complete asset, or unrelated assets grouped without equivalence. Test that release and outside shares reconcile, and that facility, provider and output representations do not duplicate physical flows. Reject volume entered in either kg wastewater row and overlapping mass and volume representations of one discharge."
     source_ids:
       - ec-pef-2021
       - eu-dc-2024
@@ -1050,7 +1058,7 @@ data_sources:
     used_for: "Facility and IT energy boundaries, water definitions and facility efficiency metrics. Technical methods only."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c46d7442bc0135f8bce7927839855ae73cb17d73f4d5fc7e4d36109fd24017b6"
+  source_sha256: "sha256:37154ada4724fccff47124d33f59abc5bb7d921a8d086874423704b3daf91b35"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5745"
@@ -1101,15 +1109,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32487"
+    - unit_id: "normative_32624"
       family: "allocation"
       span:
         start:
-          offset: 32487
+          offset: 32624
           line: 611
           column: 1
         end:
-          offset: 35984
+          offset: 36121
           line: 622
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_one_product | Output and add-on statistics | Directly assign core release work and add-on work where task/job records or meters permit subdivision. The release’s tables, indicators, language versions and formats share one release key. An independently specified supplement with its own deliverable remains a separate service. Keep its work in the denominator of any shared resource pool and retain the residual share outside this release. | statcan-lfs-method, ec-pef-2021 |\n| a_shared_contacts | Co-collected core and supplements | Use attributable interview minutes including documented follow-up and mode-specific handling to split shared operator/device runtime across the core and distinct supplements. Use actual job energy for separable estimation. Assign opening contact overhead to the services served by that contact using supported interview-workload shares. Preserve unresolved common overhead in the reconciliation and disclose its allocation basis. Do not allocate by survey person weights, response rates, publication views or revenue. | statcan-lfs-method, ec-pef-2021 |\n| a_tours | Shared field tours | Trace solely attributable legs first, including empty return or failed stops. Partition truly shared legs by logged leg distance apportioned among documented survey purposes using the activity that caused the leg. If multi-stop route attribution is ambiguous, record a reproducible routing allocation and test reasonable alternatives. Reconcile the allocated distances and energy to the full tour, including the portion outside this release. | ec-pef-2021 |\n| a_hosts | Hosting and supplier coverage | Tag workloads to preparation, collection, estimation or staging, then prefer matched workload energy or measured dedicated resources. For a disaggregated hosting facility, allocate residual facility electricity using workload shares of measured IT electricity within the same pool and interval. Apply a cooling-water share only if the driver reflects the same cooling circuit and water type. Do not turn total facility energy into grid electricity where fuels or other supplies are included. For bundled work, reconcile supplier coverage of upstream inputs, direct operations, hardware and retirement before adding uncovered exchanges. | eu-dc-2024, ec-pef-2021 |\n| a_residual | Shared rooms and durable assets | For an undivided pool use a causal numerator and full eligible driver denominator. Attribute shared site utilities separately from project-metered use. For each durable asset, divide release driver use by lifetime driver use over all releases, supplements and other purposes, including independently justified idle or reserved capacity treatment. Retain remaining lifetime shares for those other services, future use or a justified overhead pool. Reconcile realised and remaining shares to the complete asset and disclose retirement, replacement, forecast and sensitivity assumptions. Count the equipment and treatment share once per asset. | ec-pef-2021 |\n| a_no_credit | Data and end-of-life disposition | Results may inform policy but carry no avoided policy impacts. Show tangible wastes as treatment flows and identify recipients. Use no speculative credits for reuse of labour data or the resale or recovery of equipment. Any programme-specific treatment convention must be explicitly identified and applied consistently. | ec-pef-2021 |\n\n"
@@ -1129,11 +1137,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32487
+              offset: 32624
               line: 611
               column: 1
             end:
-              offset: 32527
+              offset: 32664
               line: 611
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1149,18 +1157,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45338"
+    - unit_id: "normative_46458"
       family: "validation"
       span:
         start:
-          offset: 45338
-          line: 654
+          offset: 46458
+          line: 655
           column: 1
         end:
-          offset: 47222
-          line: 663
+          offset: 48458
+          line: 664
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | Reference and authority | Reject a missing or duplicated core release key, a nonpublic or draft output, independent supplement-only output, a missing target universe or geography, or a package lacking the declared labour-force outputs or authority clearance. Do not use the sample size or number of published series as output. | un-cpc3-2025, statcan-lfs-method, statcan-lfs-nov-2025 |\n| v_timing | Temporal boundary and efforts | Reject unmatched activity windows, omitted material follow-up or preparation and unexplained missing routes. A signed-off delayed release can only close on actual public availability. An abandoned wave counts zero items. Preserve its spent effort and carry it forward only when later completion of the same wave is documented. Keep other abandoned effort separately reported without dilution into unrelated releases. | statcan-lfs-method, statcan-lfs-nov-2025 |\n| v_pool | Resources and mass, energy or count relationships | Reject nonfinite values, negative physical use, nonpositive or mismatched denominators, allocations above the measured pool, a lifetime ledger that exceeds the complete asset, or unrelated assets grouped without equivalence. Test that release and outside shares reconcile, and that facility, provider and output representations do not duplicate physical flows. | ec-pef-2021, eu-dc-2024 |\n| v_gaps | Verification and confidentiality | Record an evidenced absence for zero, identify material missing evidence as unavailable, and withhold a complete inventory claim where primary quantities or upstream coverage remain unresolved. Publish only aggregated activity evidence or redacted references. Keep respondent identities, confidential addresses and microdata out of the LCA dataset. | statcan-lfs-method, ec-pef-2021 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | Reference and authority | Reject a missing or duplicated core release key, a nonpublic or draft output, independent supplement-only output, a missing target universe or geography, or a package lacking the declared labour-force outputs or authority clearance. Do not use the sample size or number of published series as output. | un-cpc3-2025, statcan-lfs-method, statcan-lfs-nov-2025 |\n| v_timing | Temporal boundary and efforts | Reject unmatched activity windows, omitted material follow-up or preparation and unexplained missing routes. A signed-off delayed release can only close on actual public availability. An abandoned wave counts zero items. Preserve its spent effort and carry it forward only when later completion of the same wave is documented. Keep other abandoned effort separately reported without dilution into unrelated releases. | statcan-lfs-method, statcan-lfs-nov-2025 |\n| v_pool | Resources and mass, energy or count relationships | Reject nonfinite values, negative physical use, nonpositive or mismatched denominators, allocations above the measured pool, a lifetime ledger that exceeds the complete asset, or unrelated assets grouped without equivalence. Test that release and outside shares reconcile, and that facility, provider and output representations do not duplicate physical flows. Reject volume entered in either kg wastewater row and overlapping mass and volume representations of one discharge. | ec-pef-2021, eu-dc-2024 |\n| v_gaps | Verification and confidentiality | Record an evidenced absence for zero, identify material missing evidence as unavailable, and withhold a complete inventory claim where primary quantities or upstream coverage remain unresolved. Publish only aggregated activity evidence or redacted references. Keep respondent identities, confidential addresses and microdata out of the LCA dataset. | statcan-lfs-method, ec-pef-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1177,12 +1185,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45338
-              line: 654
+              offset: 46458
+              line: 655
               column: 1
             end:
-              offset: 45360
-              line: 654
+              offset: 46480
+              line: 655
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1253,132 +1261,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_one_product"
       identity_kind: "explicit"
-      unit_id: "normative_32487"
+      unit_id: "normative_32624"
       source_span:
         start:
-          offset: 32600
+          offset: 32737
           line: 615
           column: 1
         end:
-          offset: 33078
+          offset: 33215
           line: 615
           column: 479
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared_contacts"
       identity_kind: "explicit"
-      unit_id: "normative_32487"
+      unit_id: "normative_32624"
       source_span:
         start:
-          offset: 33079
+          offset: 33216
           line: 616
           column: 1
         end:
-          offset: 33690
+          offset: 33827
           line: 616
           column: 612
     - pointer: "/allocation_rules/2"
       rule_id: "a_tours"
       identity_kind: "explicit"
-      unit_id: "normative_32487"
+      unit_id: "normative_32624"
       source_span:
         start:
-          offset: 33691
+          offset: 33828
           line: 617
           column: 1
         end:
-          offset: 34181
+          offset: 34318
           line: 617
           column: 491
     - pointer: "/allocation_rules/3"
       rule_id: "a_hosts"
       identity_kind: "explicit"
-      unit_id: "normative_32487"
+      unit_id: "normative_32624"
       source_span:
         start:
-          offset: 34182
+          offset: 34319
           line: 618
           column: 1
         end:
-          offset: 34889
+          offset: 35026
           line: 618
           column: 708
     - pointer: "/allocation_rules/4"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_32487"
+      unit_id: "normative_32624"
       source_span:
         start:
-          offset: 34890
+          offset: 35027
           line: 619
           column: 1
         end:
-          offset: 35595
+          offset: 35732
           line: 619
           column: 706
     - pointer: "/allocation_rules/5"
       rule_id: "a_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_32487"
+      unit_id: "normative_32624"
       source_span:
         start:
-          offset: 35596
+          offset: 35733
           line: 620
           column: 1
         end:
-          offset: 35982
+          offset: 36119
           line: 620
           column: 387
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_45338"
+      unit_id: "normative_46458"
       source_span:
         start:
-          offset: 45433
-          line: 658
+          offset: 46553
+          line: 659
           column: 1
         end:
-          offset: 45830
-          line: 658
+          offset: 46950
+          line: 659
           column: 398
     - pointer: "/validation_rules/1"
       rule_id: "v_timing"
       identity_kind: "explicit"
-      unit_id: "normative_45338"
+      unit_id: "normative_46458"
       source_span:
         start:
-          offset: 45831
-          line: 659
+          offset: 46951
+          line: 660
           column: 1
         end:
-          offset: 46337
-          line: 659
+          offset: 47457
+          line: 660
           column: 507
     - pointer: "/validation_rules/2"
       rule_id: "v_pool"
       identity_kind: "explicit"
-      unit_id: "normative_45338"
+      unit_id: "normative_46458"
       source_span:
         start:
-          offset: 46338
-          line: 660
+          offset: 47458
+          line: 661
           column: 1
         end:
-          offset: 46789
-          line: 660
-          column: 452
+          offset: 48025
+          line: 661
+          column: 568
     - pointer: "/validation_rules/3"
       rule_id: "v_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_45338"
+      unit_id: "normative_46458"
       source_span:
         start:
-          offset: 46790
-          line: 661
+          offset: 48026
+          line: 662
           column: 1
         end:
-          offset: 47220
-          line: 661
+          offset: 48456
+          line: 662
           column: 431
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1407,27 +1415,27 @@ normative_context:
           column: 203
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32487"
+      unit_id: "normative_32624"
       source_span:
         start:
-          offset: 32487
+          offset: 32624
           line: 611
           column: 1
         end:
-          offset: 32527
+          offset: 32664
           line: 611
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45338"
+      unit_id: "normative_46458"
       source_span:
         start:
-          offset: 45338
-          line: 654
+          offset: 46458
+          line: 655
           column: 1
         end:
-          offset: 45360
-          line: 654
+          offset: 46480
+          line: 655
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1436,5 +1444,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c46d7442bc0135f8bce7927839855ae73cb17d73f4d5fc7e4d36109fd24017b6"
-  generated_content_sha256: "sha256:1f373983065b20923c1cfbf3db4ee4ab7822f8f8945be4352775f501eaba4df7"
+    sha256: "sha256:37154ada4724fccff47124d33f59abc5bb7d921a8d086874423704b3daf91b35"
+  generated_content_sha256: "sha256:0f14530c57422dc9e918f46c6ccb2eb7c7c3cead3e05aa0190e2d5c86b37dec4"

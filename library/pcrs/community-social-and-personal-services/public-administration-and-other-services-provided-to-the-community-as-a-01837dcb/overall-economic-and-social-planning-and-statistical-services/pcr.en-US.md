@@ -380,16 +380,16 @@ When billed and modelled separately from compute, integrate occupied capacity th
 
 ###### Cooling-tower blowdown wastewater (`cooling_blowdown`)
 
-When water-cooled hosting produces this discharge, collect the volume and convert to mass only with a documented applicable density, or use the verified treatment inventory in its declared volume unit. Track discharge destination and treatment separately from evaporated water.
+When water-cooled hosting produces this discharge, record its attributable mass in kg. Use a measured mass or convert measured volume with a documented density applicable to the same stream and conditions. Track discharge destination and treatment separately from evaporated water.
 
 - Selected flow: Cooling-tower blowdown wastewater
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable quantity per reference flow from `cp_compute`.
-- Value mode: `foreground_record`
+- Amount rule: Attributable discharge mass in kg per reference flow, based on `cp_compute` records.
+- Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
-- Evidence kind: `collected_record`
+- Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_compute`
 - Sources: `eu-dc-2024`
 
@@ -565,16 +565,16 @@ For a separately modelled field car, allocate its production and end-of-life sha
 
 ###### Office sanitary wastewater (`office_wastewater`)
 
-When modelled as a separate treatment stream, use allocated sanitary discharge and actual treatment route. A volume-to-mass conversion requires documented density if the model uses kg.
+When modelled as a separate treatment stream, record the attributable sanitary discharge in kg and use the actual treatment route. Use a measured mass or convert measured volume with a documented density applicable to the same stream and conditions.
 
 - Selected flow: Office sanitary wastewater
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable quantity per reference flow from `cp_facility`.
-- Value mode: `foreground_record`
+- Amount rule: Attributable discharge mass in kg per reference flow, based on `cp_facility` records.
+- Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
-- Evidence kind: `collected_record`
+- Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_facility`
 - Sources: `ec-pef-2021`
 
@@ -630,8 +630,8 @@ Record physical disposition mass and route if the laptops reach treatment within
 | cp_access | collect | voice call and data transfer | telecom and gateway record | provider, date, mode, call duration or bytes, purpose, release and supplement tags, offered boundaries and region | Use billed or metered call minutes and tagged transfer totals. Preserve data-volume convention and distinguish calls, network transfer, storage and compute. Account for provider-covered work only once. | min, GB | Per call or transfer record | first contact through first-release verification | provider region and recorded endpoints | per reference flow | provider service metrics, completeness and boundary |
 | cp_mail | collect | addressed invitation inputs | materials issue and postal receipts | issued paper mass or sheet area and grammage, spoiled sheets, letters lodged and returned, dates, class, destination, provider coverage | Reconcile weighed mass or sheet calculation and actual lodged mail. Tie repeat invitations and bundling omissions to postal evidence. | kg, item | Per batch or dispatch | release-linked invitation and follow-up windows | each print and postal provider | per reference flow | issue slip, weighing record and receipt reconciliation |
 | cp_tour | field | route, energy and direct exhaust | trip, fleet and carrier records | tour and leg identifiers, all purposes including nonresponse and return, origin/destination zone, distance, vehicle technology, fuel or charging quantities, exhaust factor with units and source, purchased passenger distance | Reconcile vehicle fuel and charging records to tours and allocate mixed-purpose legs by logged distance. Use matching scoped factors for separately modelled exhaust. For purchased travel obtain passenger distance and coverage instead of duplicating vehicle inputs. | L, kWh, passenger-km, kg | Per tour and reconciliation period | survey-specific preparation, attempts, revisits and return before gate | all survey and shared tour areas | per reference flow | odometer or itinerary, energy reconciliation, factor provenance |
-| cp_compute | process | dedicated and bundled ICT | job, meter and provider records | job and release identifiers, queue and reruns, site and interval, IT and facility meter readings, water quality/submeter, purchased units, active and idle capacity, provider boundaries | Assign observable workload energy by job and stage. Match residual electricity and cooling-water drivers to the same site and intervals. Reconcile bundled compute and storage to supplier inventories and screen embedded energy, equipment and direct releases. | kWh, m3, kg, vCPU-h, GB-h | Per interval, job or bill | sample system setup through release verification | local or provider data centre, and staging services | per reference flow | job-to-meter crosswalk, facility boundaries and provider coverage |
-| cp_facility | support | shared room services and waste | utility and treatment records | building and thermal zone, time, utility counters, directly charged loads, occupancy, person-hours or occupied area-time, waste mass or discharge quantity, handler | Deduct individually metered consumption before distributing residuals. Match occupied area-time to space conditioning and presence to office sanitation. Identify actual treatment from manifests. | kWh, MJ, m3, kg | Meter interval and waste collection | actual release work within matching bill periods | sites and premises serving the release | per reference flow | zone meter records, occupancy and treatment receipts |
+| cp_compute | process | dedicated and bundled ICT | job, meter and provider records | job and release identifiers, queue and reruns, site and interval, IT and facility meter readings, water quality/submeter, blowdown mass or volume with documented applicable density and discharge destination, purchased units, active and idle capacity, provider boundaries | Assign observable workload energy by job and stage. Match residual electricity and cooling-water drivers to the same site and intervals. Reconcile bundled compute and storage to supplier inventories and screen embedded energy, equipment and direct releases. | kWh, m3, kg, vCPU-h, GB-h | Per interval, job or bill | sample system setup through release verification | local or provider data centre, and staging services | per reference flow | job-to-meter crosswalk, facility boundaries and provider coverage |
+| cp_facility | support | shared room services and waste | utility and treatment records | building and thermal zone, time, utility counters, directly charged loads, occupancy, person-hours or occupied area-time, waste mass, sanitary discharge mass or volume with documented applicable density, handler | Deduct individually metered consumption before distributing residuals. Match occupied area-time to space conditioning and presence to office sanitation. Identify actual treatment from manifests. | kWh, MJ, m3, kg | Meter interval and waste collection | actual release work within matching bill periods | sites and premises serving the release | per reference flow | zone meter records, occupancy and treatment receipts |
 | cp_assets | support | owned asset and treatment share | asset register and life estimate | asset and model, manufacture and end-of-life datasets, start and expected retirement, lifetime driver and version, measured uses by service, unused capacity and refresh forecast | Group only functionally equivalent assets with the same basis. Reconcile realised plus forecast capacity over all projects and explicitly handle unassigned capacity. Use supplier or retirement evidence. Reconcile direct treatment once. | item, h, km, m2, kg | Asset register update and release closure | complete lifetime and release-specific usage intersection | owned or disaggregated endpoints, host and transport assets | per reference flow | purchase, utilization, lifetime scenario and disposition evidence |
 
 ### Calculation Rules
@@ -642,6 +642,7 @@ Record physical disposition mass and route if the laptops reach treatment within
 | c_driver | shared operating pools | Deduct direct assignments from the measured pool first. Multiply the nonnegative remainder by the release’s matching driver divided by the same pool’s positive driver total. Totals must include all programme and outside uses. Reconcile every assignment to the measured parent pool. | cp_endpoint, cp_access, cp_tour, cp_compute, cp_facility | assigned physical quantity | ec-pef-2021 |
 | c_host | disaggregated data centre | Attribute grid electricity as metered workload IT grid electricity plus its supported share of residual facility grid electricity. For a compatible all-electric pool the facility meter already includes IT load. Apply a measured PUE only to matching IT energy if the equivalent facility total otherwise has not been counted. Apply a WUE only to its matching IT energy and water definition. Total input WUE cannot yield a potable cooling-only amount without additional disaggregation. | cp_compute | grid electricity and cooling-water input | eu-dc-2024 |
 | c_exhaust | gasoline_co2, diesel_co2 | Multiply assigned fuel amount by a traceable source factor matching fuel blend, elementary species, fossil fraction, engine or geographical scope and inventory units. Use required density or energy conversions with documented bases and account for exhaust once. Enforce the source factor’s conditions rather than a generic tailpipe estimate. | cp_tour | direct exhaust mass |  |
+| c_wastewater_mass | cooling_blowdown, office_wastewater | Determine the mass of each discharge separately from measured kg or multiply metered volume in m³ by documented stream-specific density in kg/m³. Match stream, conditions, site and period. Use matched data and drivers to attribute the mass to the release before normalization under c_one_release. If a verified treatment inventory requires volume and a compatible mass linkage cannot be established, use a separately declared alternative volume exchange or dataset with a matching treatment interface. Apply the same attribution and release normalization to the alternative and use it once in place of the kg row for that discharge. If neither representation is supported, report the evidence gap. | cp_compute, cp_facility | attributable wastewater mass in kg for the canonical rows |  |
 | c_lifetime | laptop_share, server_share, office_building_share, field_vehicle_share | Multiply the scoped quantity of equivalent asset stock by the share of the positive complete lifetime physical driver attributed to the release. Split observed and forecast driver values. Represent unused capacity consistently with the chosen use or reservation denominator, then close all allocation shares to the asset total without expensing it again in the current period. | cp_assets | assigned asset-stock share | ec-pef-2021 |
 
 ### Data Quality Requirements
@@ -657,7 +658,7 @@ Record physical disposition mass and route if the laptops reach treatment within
 | --- | --- | --- | --- |
 | v_scope | Reference and authority | Reject a missing or duplicated core release key, a nonpublic or draft output, independent supplement-only output, a missing target universe or geography, or a package lacking the declared labour-force outputs or authority clearance. Do not use the sample size or number of published series as output. | un-cpc3-2025, statcan-lfs-method, statcan-lfs-nov-2025 |
 | v_timing | Temporal boundary and efforts | Reject unmatched activity windows, omitted material follow-up or preparation and unexplained missing routes. A signed-off delayed release can only close on actual public availability. An abandoned wave counts zero items. Preserve its spent effort and carry it forward only when later completion of the same wave is documented. Keep other abandoned effort separately reported without dilution into unrelated releases. | statcan-lfs-method, statcan-lfs-nov-2025 |
-| v_pool | Resources and mass, energy or count relationships | Reject nonfinite values, negative physical use, nonpositive or mismatched denominators, allocations above the measured pool, a lifetime ledger that exceeds the complete asset, or unrelated assets grouped without equivalence. Test that release and outside shares reconcile, and that facility, provider and output representations do not duplicate physical flows. | ec-pef-2021, eu-dc-2024 |
+| v_pool | Resources and mass, energy or count relationships | Reject nonfinite values, negative physical use, nonpositive or mismatched denominators, allocations above the measured pool, a lifetime ledger that exceeds the complete asset, or unrelated assets grouped without equivalence. Test that release and outside shares reconcile, and that facility, provider and output representations do not duplicate physical flows. Reject volume entered in either kg wastewater row and overlapping mass and volume representations of one discharge. | ec-pef-2021, eu-dc-2024 |
 | v_gaps | Verification and confidentiality | Record an evidenced absence for zero, identify material missing evidence as unavailable, and withhold a complete inventory claim where primary quantities or upstream coverage remain unresolved. Publish only aggregated activity evidence or redacted references. Keep respondent identities, confidential addresses and microdata out of the LCA dataset. | statcan-lfs-method, ec-pef-2021 |
 
 ## 10. Published Dataset Profile

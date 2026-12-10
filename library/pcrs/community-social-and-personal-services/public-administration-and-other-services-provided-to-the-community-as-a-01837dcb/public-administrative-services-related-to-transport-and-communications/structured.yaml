@@ -399,7 +399,7 @@ process_inventory:
           name: "Uncoated office printing paper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use only actual print stock for report output, through measured mass or matched format, page count and grammage. Record report paper transferred to the master separately from print waste."
+          description: "Record the attributable paper actually consumed. Weigh the consumed stock or use the physical sheet count, the area of each stock format and its grammage. Count the sheets used for the delivered report and other in-scope copies and reconcile print waste separately by destination."
           amount:
             expression: "Attributable recorded or calculated quantity from cp_media per reference flow."
             value_mode: "calculated_value"
@@ -465,7 +465,7 @@ process_inventory:
           name: "Discarded uncoated office printing paper"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Use attributable actual waste from printing or file handling, with the observed treatment route. A delivered report is part of the service output and its paper is not authority waste at the study gate."
+          description: "Use attributable actual waste from printing or file handling, including spoiled print sheets, with the observed treatment route. Record a waste sheet once in the waste balance. Paper delivered to the master stays with the service output."
           amount:
             expression: "Attributable recorded or calculated quantity from cp_media per reference flow."
             value_mode: "calculated_value"
@@ -760,8 +760,8 @@ dataset_production:
       process_id: "first_report"
       flow_role: "Physical report and paper waste"
       record_type: "Print and material reconciliation"
-      raw_fields: "case or print pool, copies, stocks, format, grammage, actual paper issued, toner use, waste, channel and destination"
-      collection_method: "Meter print use or trace quantity and material specification. Compare opening and closing stock, paper actually issued and waste. Keep the paper supplied to the master within the embodied report inventory and out of the authority waste count."
+      raw_fields: "case or print pool, copy count, stock format and sheet area, grammage, weighed mass or physical sheet counts, simplex/duplex settings and pages per side when reconstructing sheets, waste sheets or waste mass, toner use, delivery channel and destinations"
+      collection_method: "Use weighing, a verified physical sheet count, or a reconstruction from the print record. Reconcile opening stock and receipts with closing stock, delivered and retained sheets, and recorded waste. Keep paper supplied to the master in the report inventory and out of the authority waste count."
       unit: "kg"
       frequency: "Each issue or defined meter period"
       temporal_coverage: "Report preparation to first supply"
@@ -834,9 +834,16 @@ dataset_production:
       output: "Allocated capital and end-of-life quantities"
       source_ids:
         - eu-pef-2021
+    - id: print_paper_mass
+      applies_to: "first_report_paper, discarded_report_paper"
+      rule: "Use directly weighed mass when supported by the print and stock records. Otherwise calculate mass in kg by stock format as the physical sheet count multiplied by single-sheet area in m² and grammage in g/m², divided by 1,000. If only document page counts are available, reconstruct the physical sheet count from job-level copy counts, single- or double-sided settings, pages imposed per side, and any blank or inserted pages and partial sheets. Track spoiled and test sheets separately by format and disposition, and include consumed waste sheets once in input stock. Exclude stock returned unused. If the required print settings, counts or weighings are unavailable, disclose the gap."
+      inputs:
+        - cp_media
+      output: "Attributable kg of printing paper consumed and kg sent to waste treatment, separately"
+      source_ids: []
     - id: material_reconcile
       applies_to: "owned field and report materials"
-      rule: "Reconcile beginning stock and receipts to end stock plus uses and recorded disposal by material. Distinguish report paper transferred to the master from discarded paper and reusable kit still in service. Represent overlapping supplier materials and waste once."
+      rule: "Reconcile beginning stock and receipts to end stock plus uses and recorded disposal by material, using the separate paper mass results for use and waste. Distinguish report paper transferred to the master from discarded paper and reusable kit still in service. Represent overlapping supplier materials and waste once."
       inputs:
         - cp_media
         - cp_field
@@ -896,6 +903,10 @@ validation_rules:
     source_ids:
       - eu-pef-2021
       - mca-accounts-2024-25
+  - rule_id: validate_print_stock
+    applies_to: "first_report_paper, discarded_report_paper"
+    rule: "Verify measured mass or reconstruction from actual physical sheets by stock format. Reject page counts treated as sheet counts without job evidence. Check delivered, retained and discarded quantities against paper consumed, with spoilage and supplier scope reconciled."
+    source_ids: []
 published_dataset_profile:
   dataset_role: "secondary_dataset"
   downstream_use: "Inventory of one evidenced inspection completion and first statutory report provision."
@@ -947,7 +958,7 @@ data_sources:
     used_for: "Commission Recommendation (EU) 2021/2279 Annex I §§4.4.3–4.5. Transport, relevant infrastructure and causal allocation based on documented physical relationships."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:cf8edf858311d9aa86131d0b8bade470825715f1f2a9e174cb8400a3ab5689fe"
+  source_sha256: "sha256:5166219fa42699ed05839e47ac34b34f5e9cd8e2a4768898ccad8a29d0b0d35f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6135"
@@ -998,15 +1009,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30998"
+    - unit_id: "normative_31127"
       family: "allocation"
       span:
         start:
-          offset: 30998
+          offset: 31127
           line: 509
           column: 1
         end:
-          offset: 33531
+          offset: 33660
           line: 519
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| split_before_share | shared port run, field visit or multi-purpose inspection | Subdivide independently measured activities and distinct services first. Retain the genuine user set for each unsplit pool, including other inspections and administration, separate revisits and external users where they share the pool. Apply an evidenced causal driver. Without one, disclose the unassigned resource and data gap. | eu-pef-2021, mca-accounts-2024-25 |\n| shared_leg | inspector duty travel and transfer | Reconstruct actual segmented outward and return movements, occupancy and the actual uses of each shared leg. Record a dedicated purchased movement once. Use a matching passenger or vehicle basis, assigning deadhead when it is included in the supplier scope. A vehicle-distance record does not get multiplied by passenger count. If one run serves other cases or a separate revisit, retain those users in the same compatible driver. | eu-pef-2021, mca-accounts-2024-25 |\n| common_work | premises, field kit and reporting systems | Allocate pool quantity Q by Q × x / X where x is the case use and X is total compatible use on the same provider, time and unit basis. Use metered end use, device time, relevant occupied-space time or substantiated resource-specific workload. Include incomplete and ineligible users before applying output eligibility. Identify shared idle use explicitly and reconcile all assigned and unassigned shares to Q. | eu-pef-2021, mca-accounts-2024-25 |\n| lifetime_use | reusable office and field assets | Attribute manufacture, maintenance and end of life using documented compatible use across the same asset life. Include relevant case time, other uses, replacement, retirement and unassigned capacity in the asset reconciliation. Keep operation separately only if absent from the capital inventory. | eu-pef-2021 |\n| case_balance | closed cohort, unfinished and failed cases | Track each started inspection. Keep case work pending until resolved under the same lineage. Record abandoned non-output work separately and include its attributable workload in a closed cohort only if it belongs to that population and has not been included elsewhere. Where no eligible report is issued, report physical quantities and leave the per-report result undefined. Do not shift work to an unrelated port window or the next issued report for the vessel. | eu-pef-2021, mca-msn1832-2021, uk-psc-si-2026 |\n\n"
@@ -1026,11 +1037,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30998
+              offset: 31127
               line: 509
               column: 1
             end:
-              offset: 31038
+              offset: 31167
               line: 509
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1046,18 +1057,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42790"
+    - unit_id: "normative_44020"
       family: "validation"
       span:
         start:
-          offset: 42790
-          line: 553
+          offset: 44020
+          line: 554
           column: 1
         end:
-          offset: 43973
-          line: 561
+          offset: 45547
+          line: 563
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_output | reference flow | Both language reference definitions and the output row represent 1 item of the first report provided in the same qualifying case. Require case first-provision evidence. Public summaries, release and deficiency totals provide no substitute. | uk-psc-si-2011-reg7, mca-despina-k-2024, paris-mou-detention-june-2024, uk-psc-si-2026 |\n| validate_transfers | case transfers and physical activities | Reconcile the same case record across processes. Require a traceable provider, correct port, stage, unit and evidence for each physical activity. Separate observed absence from missing data and avoid overlap between authority, supplier and ship records. | eu-pef-2021, mca-mgn711-2026 |\n| validate_pools | allocation and data usability | Require compatible driver and resource scopes, full users before attribution and no zero divisor. Resolve product and inventory identities before validated dataset use. Disclose material exclusions and align method, access route, inspection depth and outcome mix before comparison. | eu-pef-2021, mca-accounts-2024-25 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| valid_output | reference flow | Both language reference definitions and the output row represent 1 item of the first report provided in the same qualifying case. Require case first-provision evidence. Public summaries, release and deficiency totals provide no substitute. | uk-psc-si-2011-reg7, mca-despina-k-2024, paris-mou-detention-june-2024, uk-psc-si-2026 |\n| validate_transfers | case transfers and physical activities | Reconcile the same case record across processes. Require a traceable provider, correct port, stage, unit and evidence for each physical activity. Separate observed absence from missing data and avoid overlap between authority, supplier and ship records. | eu-pef-2021, mca-mgn711-2026 |\n| validate_pools | allocation and data usability | Require compatible driver and resource scopes, full users before attribution and no zero divisor. Resolve product and inventory identities before validated dataset use. Disclose material exclusions and align method, access route, inspection depth and outcome mix before comparison. | eu-pef-2021, mca-accounts-2024-25 |\n| validate_print_stock | first_report_paper, discarded_report_paper | Verify measured mass or reconstruction from actual physical sheets by stock format. Reject page counts treated as sheet counts without job evidence. Check delivered, retained and discarded quantities against paper consumed, with spoilage and supplier scope reconciled. |  |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1074,12 +1085,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42790
-              line: 553
+              offset: 44020
+              line: 554
               column: 1
             end:
-              offset: 42812
-              line: 553
+              offset: 44042
+              line: 554
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1150,107 +1161,120 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "split_before_share"
       identity_kind: "explicit"
-      unit_id: "normative_30998"
+      unit_id: "normative_31127"
       source_span:
         start:
-          offset: 31111
+          offset: 31240
           line: 513
           column: 1
         end:
-          offset: 31560
+          offset: 31689
           line: 513
           column: 450
     - pointer: "/allocation_rules/1"
       rule_id: "shared_leg"
       identity_kind: "explicit"
-      unit_id: "normative_30998"
+      unit_id: "normative_31127"
       source_span:
         start:
-          offset: 31561
+          offset: 31690
           line: 514
           column: 1
         end:
-          offset: 32081
+          offset: 32210
           line: 514
           column: 521
     - pointer: "/allocation_rules/2"
       rule_id: "common_work"
       identity_kind: "explicit"
-      unit_id: "normative_30998"
+      unit_id: "normative_31127"
       source_span:
         start:
-          offset: 32082
+          offset: 32211
           line: 515
           column: 1
         end:
-          offset: 32589
+          offset: 32718
           line: 515
           column: 508
     - pointer: "/allocation_rules/3"
       rule_id: "lifetime_use"
       identity_kind: "explicit"
-      unit_id: "normative_30998"
+      unit_id: "normative_31127"
       source_span:
         start:
-          offset: 32590
+          offset: 32719
           line: 516
           column: 1
         end:
-          offset: 32954
+          offset: 33083
           line: 516
           column: 365
     - pointer: "/allocation_rules/4"
       rule_id: "case_balance"
       identity_kind: "explicit"
-      unit_id: "normative_30998"
+      unit_id: "normative_31127"
       source_span:
         start:
-          offset: 32955
+          offset: 33084
           line: 517
           column: 1
         end:
-          offset: 33529
+          offset: 33658
           line: 517
           column: 575
     - pointer: "/validation_rules/0"
       rule_id: "valid_output"
       identity_kind: "explicit"
-      unit_id: "normative_42790"
+      unit_id: "normative_44020"
       source_span:
         start:
-          offset: 42885
-          line: 557
+          offset: 44115
+          line: 558
           column: 1
         end:
-          offset: 43249
-          line: 557
+          offset: 44479
+          line: 558
           column: 365
     - pointer: "/validation_rules/1"
       rule_id: "validate_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_42790"
+      unit_id: "normative_44020"
       source_span:
         start:
-          offset: 43250
-          line: 558
+          offset: 44480
+          line: 559
           column: 1
         end:
-          offset: 43600
-          line: 558
+          offset: 44830
+          line: 559
           column: 351
     - pointer: "/validation_rules/2"
       rule_id: "validate_pools"
       identity_kind: "explicit"
-      unit_id: "normative_42790"
+      unit_id: "normative_44020"
       source_span:
         start:
-          offset: 43601
-          line: 559
+          offset: 44831
+          line: 560
           column: 1
         end:
-          offset: 43971
-          line: 559
+          offset: 45201
+          line: 560
           column: 371
+    - pointer: "/validation_rules/3"
+      rule_id: "validate_print_stock"
+      identity_kind: "explicit"
+      unit_id: "normative_44020"
+      source_span:
+        start:
+          offset: 45202
+          line: 561
+          column: 1
+        end:
+          offset: 45545
+          line: 561
+          column: 344
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -1278,27 +1302,27 @@ normative_context:
           column: 196
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30998"
+      unit_id: "normative_31127"
       source_span:
         start:
-          offset: 30998
+          offset: 31127
           line: 509
           column: 1
         end:
-          offset: 31038
+          offset: 31167
           line: 509
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42790"
+      unit_id: "normative_44020"
       source_span:
         start:
-          offset: 42790
-          line: 553
+          offset: 44020
+          line: 554
           column: 1
         end:
-          offset: 42812
-          line: 553
+          offset: 44042
+          line: 554
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1307,5 +1331,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:cf8edf858311d9aa86131d0b8bade470825715f1f2a9e174cb8400a3ab5689fe"
-  generated_content_sha256: "sha256:a756904f11677645dab32c84d6fe4343ad060c66ab8b9d526214e5a3600160df"
+    sha256: "sha256:5166219fa42699ed05839e47ac34b34f5e9cd8e2a4768898ccad8a29d0b0d35f"
+  generated_content_sha256: "sha256:5c9cab6f8d7ca1b363f65e937973e2543e29a11972b70f58cc5cea8206fe0822"
