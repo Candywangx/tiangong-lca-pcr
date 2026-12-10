@@ -11,18 +11,22 @@ sync_with: pcr.en-US.md
 
 ## 1. 范围与适用性
 
+分类准入要求成品单面PU涂层可由肉眼辨认，不能仅依据颜色变化；并须在记录的15°C至30°C温度下，能够手工绕直径7mm圆柱弯曲而不断裂。保留试样观察、实际温度和弯曲结果。排除完全嵌入塑料的织物、两面均有肉眼可见塑料涂层的产品、织物仅起增强作用的泡沫塑料，以及第59章注释2(a)的其他排除项；不能仅因实施了涂布操作就将不可见处理的织物纳入。须证明其满足HS5903，而不是普通织物或第39章产品。温度和圆柱尺寸是分类检查条件，不是涂布或干燥工艺参数。来源：`unsd-cpc3-white-2026`；`wco-coated-textiles-2022`。
+
 本制造画像覆盖以机织连续长丝 PET 布为基材、直接施加一道无颜料、非发泡的水性脂肪族聚酯型 PU 涂层，经电干燥及冷却得到的干燥卷装布。采用外购已配制分散体，可按实际需要用工艺水稀释；来料布已完成此前湿加工并可直接涂覆。代表产品为供后续制包使用、牌号明确的涂层卷装布；这是生产参考，不是防水性、安全性或寿命保证。
 
 CPC3.0 官方解释仅列出27997标题，没有详细工艺说明。分类语境本身不能证明适用性。溶剂型 PU、湿法凝固/DMF、反应性双组分涂层、另加交联剂、颜料或发泡配方、PVC 塑溶胶、橡胶、热熔或膜复合、涂覆毡及非织造布、合成革、轮胎帘子布、医疗用品、服装和制成帐篷均不在本画像范围内。纤维制造、PET 聚合、织造、上游染整、消费与报废属于独立阶段。实质不同路线须经审查扩展，不能宣称27997全部覆盖。来源：`unsd-cpc3-notes-2025`；`jrc-textiles-bref-2023`；`covestro-dln-w50`。
 
 PALTEX 的 2020 年制造商文章独立描述了水性 PU 涂层机织聚酯布。该资料仅支持历史市场示例，不能证明本画像的单层配方、电干燥机、当前供应商配方或定量性能；这些条件须由实际前景记录确认。来源：`paltex-pu-woven-2020`。
 
+满足本方法声明的实体产品、分类和路线条件的各制造者及品牌均可适用。引用品牌及型号仅作示例，不是适用前提。
+
 ## 2. 产品类别识别
 
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.textile-articles-other-than-apparel.textile-fabrics-impregnated-coated-or-covered-n-e-c |
-| classification_refs | CPC3.0:27997; narrower |
+| classification_refs | CPC 3.0:27997；narrower；已接受限定范围分类映射；docs/adr/pcr91-nine-classification-review-20261209.md |
 | covered_products | 牌号明确的单层水性 PU 直接涂覆机织连续长丝 PET 卷装布 |
 | excluded_products | 其他纤维、非织造布/毡、PVC、橡胶、溶剂/湿法凝固、膜复合、发泡/颜料/交联路线及制成品 |
 | representative_product | 水性 PU 直接涂覆机织聚酯布 |
@@ -473,6 +477,8 @@ PALTEX 的 2020 年制造商文章独立描述了水性 PU 涂层机织聚酯布
 | validate_balances | all processes | 要求材料、水及能源对账，包含不重叠电表、内部退料、返工、库存变化及条件流证据。实测废水不等于淡水排放；捕集冷凝水不等于空气排放。 |  |
 | validate_identity | UUID-bearing rows | 复核实际流类型、组成、供应路线、公开参考属性、单位组、即时环境介质/子介质及官方中文流名。披露空身份，不得强配通用防水织物或纯树脂到输出/PUD 投入。 |  |
 | validate_complete | dataset claim | 要求每项真实化学品、公用工程、包装、废物及基本流物种均为具体交换并匹配采集协议。条件行缺失须有证据；不确定或跳过的排放检查不能称为完整校验。 | jrc-textiles-bref-2023 |
+| `classification_gate_27997` | dataset | 分类准入要求成品单面PU涂层可由肉眼辨认，不能仅依据颜色变化；并须在记录的15°C至30°C温度下，能够手工绕直径7mm圆柱弯曲而不断裂。保留试样观察、实际温度和弯曲结果。排除完全嵌入塑料的织物、两面均有肉眼可见塑料涂层的产品、织物仅起增强作用的泡沫塑料，以及第59章注释2(a)的其他排除项；不能仅因实施了涂布操作就将不可见处理的织物纳入。须证明其满足HS5903，而不是普通织物或第39章产品。温度和圆柱尺寸是分类检查条件，不是涂布或干燥工艺参数。来源：`unsd-cpc3-white-2026`；`wco-coated-textiles-2022`。 | `unsd-cpc3-white-2026`; `wco-coated-textiles-2022` |
+
 
 ## 10. 发布数据集画像
 
@@ -494,3 +500,5 @@ PALTEX 的 2020 年制造商文章独立描述了水性 PU 涂层机织聚酯布
 | jrc-textiles-bref-2023 | official_guidance | European Commission JRC,Best Available Techniques Reference Document for the Textiles Industry,EUR31316EN,2023,section2.10.1 printed p.116/PDF151; section2.10.3 printed pp.124–126/PDF159–161. https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2023-01/TXT_BREF_2023_for_publishing%20ISSN%201831-9424_final_1_revised.pdf | 直接涂覆与复合工艺类型；依配方而定的排放筛查。其历史引用示例不是通用必然排放物种、因子、当前合规或定量运行默认值 |
 | covestro-dln-w50 | handbook | Covestro,Impranil DLN W50,official product page,Product description,Applications,Form supplied,Film properties and Disclaimer; undated live page,retrieved2026-10-06. https://solutions.covestro.com/en/products/impranil/impranil-dln-w-50_000000000057821292 | 实际水性脂肪族聚酯型 PU 材料及包/箱涂层应用示例；不是工厂配方、PET 基材证明、薄膜至布料性能转移或寿命依据。实际固含量及配方须采集 |
 | paltex-pu-woven-2020 | handbook | PALTEX, Recommended Textile – PU Coating, 9 December 2020, Woven constructions and Polyester examples; official page retained 2026-10-06. https://www.paltex.com.tw/recommended-textile-pu-coating/ | 历史机织聚酯水性 PU 市场示例；不采用其宣传的纤维规格、涂层性能、当前配方或电干燥配置。 |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code27997; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |
+| wco-coated-textiles-2022 | official_guidance | WCO HS2022 Chapter59, Note2(a), PDFpage1; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1159_2022e.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |
