@@ -15,3 +15,5 @@ Validation: 90 default PCR checks pass; 01962 retains the upstream PCR_MEASUREME
 See [migration and prior decisions](migration-report.json), [fresh validation](validation-summary.json), and [identity ADR](../../adr/pcr91-upstream-restore-original-ids-20261210.md).
 
 Whole-library lint completes with zero problems and 57,764 retained warnings; module/vocab/alias/catalog/product-chain checks pass. The raw complete report is retained compressed and hash-bound. Standard diff whitespace inspection reports only the two inherited terminal blank lines in the 34210 bodies; those bytes are retained under the identity-only preservation requirement.
+
+The later [01962 measurement repair](../01962-measurement-repair-20261210/README.md) closes its inherited CI blocker; initial failure receipts and identity-only observations above remain historical.

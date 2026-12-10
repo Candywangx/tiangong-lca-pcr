@@ -1,5 +1,7 @@
 # PR58 and 01962 acceptance on the upstream restoration branch
 
+This directory records the historical snapshot at 89e3319ee66d552a6cdd2f6715921cce9d759d2d. The preserved 01962 measurement failure below was subsequently repaired; see the [current measurement repair](../01962-measurement-repair-20261210/README.md). Original receipts remain bound to their historical source.
+
 Branch: letitialnzh/codex/restore-original-pcr-ids-and-accepted-mappings in Candywangx/tiangong-lca-pcr. This single additional commit follows the [91-ID restoration snapshot](../pcr91-upstream-original-id-20261210/README.md) at eb5e97164bd882b67fc8d0e2d0af897974e3ee75. Its upstream base remains 89d99286dcb3a7db62752f4e9e601f0d10dcbec1. No PR is created.
 
 Port [PR58](https://github.com/Candywangx/tiangong-lca-pcr/pull/58) at e297e687d645dc9dbfd499879aaaecb6e967a081: all nine repaired PCRs retain their original IDs and the exact final PR58 four-file bytes. The official response/receipt archive and binding review retain their hashes. Apply only the three measurement-parser/docs/test patches, preserving other upstream code. Source review files remain historical observations of their stated Candy commits and mapping totals.
