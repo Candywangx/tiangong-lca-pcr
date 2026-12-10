@@ -37,10 +37,12 @@ system_boundary:
         - cra-ccb-payment
     - rule_id: scope_item_and_carryover
       applies_to: "first payment and unsuccessful issue records"
-      rule: "In a mixed instalment or catch-up payment identify the original CCB family award once. A duplicate, cancellation before effective issue, or confirmed void attempt has no separate output. Preserve physical preparation, corrections and release attempts for the same case through the effective gate. Maintain individual non-output and carryover ledgers and distinguish later true eligibility changes from an issuance error."
+      rule: "Use the verified recipient and corresponding approved CCB entitlement record to link mixed instalments, catch-up payments and issue attempts to the original case. When a shared-custody filing updates one recipient’s existing entitlement and opens a newly approved case for the other recipient, record the update as maintenance and retain the other case through its verified first issue. Preserve actual preparation, corrections and release attempts for the same case through the effective gate. Maintain separate non-output and carryover ledgers and distinguish subsequent eligibility changes from issuance errors."
       source_ids:
         - oag-ccb-report-4
         - cra-ccb-service-standards
+        - canada-income-tax-act-eligible-individual
+        - canada-income-tax-act-shared-custody-payment
 boundary_abstraction:
   declared_starting_condition: "CRA receives the authorised CCB partner submission or the case's actual online or paper application."
   starting_condition_role: "Attribute partner transmission only when dedicated to CCB and separable. Exclude the original vital-registration service and applicant activity before receipt."
@@ -60,7 +62,7 @@ reference_flow_definition:
   reference_unit: "item"
   required_qualifiers:
     - "CCB programme and applicable rule period"
-    - "custodian-linked new family entitlement episode"
+    - "de-identified link to the verified eligible recipient and that recipient’s newly approved CCB entitlement record"
     - "actual intake pathway and changes"
     - "initial eligibility authorisation and first-issue statuses"
     - "actual issuer and payment channel including batch relationship"
@@ -74,7 +76,7 @@ measurement_rules:
       name: "New approved family cases with a valid first payment issuance"
       uuid: ""
     required_unit: "item"
-    rule: "Count one first valid release per newly approved family entitlement. Group children, repeated filings and instalment or catch-up components under the same entitlement. Death, custody or household updates to an existing entitlement are not outputs of this PCR. Repeated or invalid payment attempts produce no additional output."
+    rule: "Count one first valid release for each distinct pair of verified eligible recipient and newly approved CCB entitlement record. Group children, repeat filings and instalment or catch-up components under the same entitlement. In shared custody, count the verified first valid release for each independently approved recipient case. Record custody, death or household changes to an existing entitlement as maintenance and reconcile repeat or invalid issue attempts to the original case."
   - id: preparation_vs_release
     applies_to: "CRA batch and issuer confirmation"
     required_property_ref:
@@ -641,8 +643,8 @@ dataset_production:
       process_id: "ccb_application"
       flow_role: "intake"
       record_type: "Channel and partner log"
-      raw_fields: "Family episode key, authority, actual receipt and validation timestamp, channel, active activity and scoped traffic"
-      collection_method: "Link all authorised entries and repeats. Separate registration from the dedicated partner transfer and log actual active handling by route."
+      raw_fields: "De-identified recipient key and linked CCB entitlement record, new case or existing entitlement update status, authority, actual receipt and validation timestamp, channel, active activity and scoped traffic"
+      collection_method: "Link all authorised entries and repeats to the verified recipient’s case. Reconcile shared-custody submissions separately for each recipient. Separate registration from the dedicated partner transfer and log actual active handling by route."
       unit: "item, min or GB by record"
       frequency: "Per received case and route event"
       temporal_coverage: "Receipt and any duplicate entry reconciliation"
@@ -653,7 +655,7 @@ dataset_production:
       process_id: "ccb_initial_approval"
       flow_role: "linked initial decision"
       record_type: "Dated initial case determination"
-      raw_fields: "Case link, positive state, actual pre-issue review and processing, activity minutes, separate later validation flag"
+      raw_fields: "Recipient and entitlement link, initial approval or existing entitlement update status, actual pre-issue review and processing, activity minutes, separate later validation flag"
       collection_method: "Reconcile the positive authorisation and distinguish active pre-issue validation from activities after issue. Use stated deadlines only as context."
       unit: "item or min by record"
       frequency: "Each recorded determination and actual clarification"
@@ -677,7 +679,7 @@ dataset_production:
       process_id: "ccb_issue"
       flow_role: "issued unit, electronic processing"
       record_type: "Issuing ledger, transaction status and applicable handoff"
-      raw_fields: "Family case and correlated batch, payment channel, actual valid release, first and reversal flags, supplier activity count"
+      raw_fields: "Recipient and approved entitlement pair and correlated batch, payment channel, actual valid release, first and reversal flags, supplier activity count"
       collection_method: "Check actual released electronic payment under the competent authority or valid physical cheque with actual dispatch handoff. Reconcile invalid or superseded attempts and retain workload telemetry. Do not disclose person-level identifiers, bank records or amounts in the study."
       unit: "item"
       frequency: "Each initial release and correction status"
@@ -747,8 +749,8 @@ dataset_production:
       quality_evidence: "Physical inventory, demonstrated life and supplier overlap check"
   calculation_rules:
     - id: count_approved_first_issues
-      applies_to: "family episode with a linked first release"
-      rule: "N is the number of distinct newly approved cases with earliest authoritative valid first issue in the close-out window. Preserve the official instruction, actual electronic release or paper handoff, operator dates and channel. Recompute a provisionally counted event if confirmed void. Adjust records in their proper window and never count the same episode twice."
+      applies_to: "verified eligible recipient and approved CCB entitlement with a linked first release"
+      rule: "For each distinct pair of eligible recipient and newly approved entitlement record, find the earliest authoritative valid first issue and count the pair in N if that issue falls in the close-out window. Apply the test separately to each independently approved shared-custody recipient. Classify changes to an existing recipient’s entitlement as maintenance. Preserve the official instruction, actual electronic release or cheque handoff, operator dates and channel. If an event is confirmed void, recompute the count in the corresponding window and count the earliest verified valid release once."
       inputs:
         - cp_application
         - cp_approval
@@ -757,6 +759,8 @@ dataset_production:
       source_ids:
         - oag-ccb-report-4
         - cra-ccb-payment
+        - canada-income-tax-act-eligible-individual
+        - canada-income-tax-act-shared-custody-payment
     - id: provider_batch_share
       applies_to: "measured heterogeneous batch or provider pool"
       rule: "F_case = F_pool × D_case / D_all. First split physically distinguishable electronic and physical operations and separately scoped office or production activities. Require compatible D_all greater than zero with no-output, recurring and outside-scope work included when they use the same pool. Document leftover and uncertain amounts for the pool; do not allocate by benefit payments or route percentages."
@@ -800,8 +804,8 @@ dataset_production:
   data_quality_requirements:
     - id: trace_first_family_issue
       applies_to: "eligibility, issuer and release"
-      requirement: "Check the initial case key, approving and issuing records and competent release evidence. Confirm distinct dates, channel and episode link. Remove personal identifiers and avoid private receipt assumptions."
-      evidence: "Privacy-safe authoritative records for actual dates and states"
+      requirement: "Reconcile the de-identified recipient and initial entitlement record with the approval and authoritative issue or dispatch evidence. For shared custody, verify each recipient’s case history and distinguish a newly approved entitlement from a change to one already in payment. Confirm the dates and actual channel against the issuer records."
+      evidence: "Privacy-safe authoritative records for recipient and entitlement linkage, dates and states"
     - id: provider_work_and_disjoint_scope
       applies_to: "CRA, PSPC and supplier work or material lines"
       requirement: "Use actual workload, media, energy and inventory boundary evidence. Retain elapsed time separately and distinguish pre-release processing from post-release risk work. Disclose inseparable or unknown exchange scope and validate allocation totals."
@@ -813,7 +817,7 @@ dataset_production:
 validation_rules:
   - rule_id: eligible_first_release_only
     applies_to: "reference product"
-    rule: "Require approved new family CCB and actual valid first issue linked to dated authority records. Reject programme aggregation, future instalments, replacement duplicates, failed records and notices with no effective release."
+    rule: "Require an independently verifiable eligible recipient and newly approved CCB entitlement pair with its first actual valid issue linked to dated authorisation and issuer evidence. For shared custody, reconcile each eligible recipient’s case separately, including any update to an existing entitlement for the same child. Reject child-only or household-only keys, existing entitlement updates, programme aggregates, later instalments, duplicate replacements, failed records and notices without effective release."
     source_ids: []
   - rule_id: physical_cf_reconciliation
     applies_to: "all-use physical inventory and supplier boundary"
@@ -828,14 +832,22 @@ published_dataset_profile:
   downstream_use: "Compare physically verified first-issue administration for like programme coverage and route treatment."
   allowed_use: "Specific Canadian CRA first-family-case approval and issue, with observed partner and issuer stages."
   excluded_use: "Other family benefits, overall application throughput, subsequent awards and cycles, transfers in dollars, childcare and private receipt estimates."
-  required_metadata: "Programme and date scope, auditable de-identified linkage, actual routes, first issue proof, provider and batching scope, asset and resource coverage."
+  required_metadata: "Programme and date scope, auditable de-identified recipient and entitlement linkage, actual routes, first issue proof, provider and batching scope, asset and resource coverage."
   required_quality_disclosure: "Data sourcing and aggregation, stage and branch uncertainty, reconciled output and no-output cases, actual physical scope and unresolved assets or loads."
   update_trigger: "Changes in eligibility routing, issuers and proof of release, physical capacity or data, or changes to partner and postal service boundaries."
 data_sources:
   - id: "oag-ccb-report-4"
     type: "official_guidance"
     reference: "https://open.canada.ca/data/dataset/3425acd7-dc78-4e42-a7ef-c8e6f669e7ed/resource/c74f6f4c-abc0-409b-a5cb-7d6badae173c/download/parl_oag_202102_04_e.pdf"
-    used_for: "Report 4, physical PDF pp. 10, 12, 15–16 and 18, §§4.18–4.19, 4.30, 4.43–4.47 and 4.55–4.57. Observed application routes, first payments, post-issue risk checks and CRA to PSPC workflow."
+    used_for: "Report 4, physical PDF pp. 9–10, 12–16 and 18, §§4.17–4.19, 4.28, 4.30, 4.34–4.36 and Exhibit 4.2, §§4.43–4.47 and 4.55–4.57. Observed application routes, custody changes and verification, first payments, post-issue risk checks and CRA to PSPC workflow."
+  - id: "canada-income-tax-act-eligible-individual"
+    type: "official_guidance"
+    reference: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-122.6.html"
+    used_for: "Income Tax Act §122.6 definitions of eligible individual and shared-custody parent. Verify which study-period provisions apply."
+  - id: "canada-income-tax-act-shared-custody-payment"
+    type: "official_guidance"
+    reference: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-122.61.html"
+    used_for: "Income Tax Act §122.61(1.1), calculation of CCB for an eligible individual in shared custody. Link each approval and actual first release to the corresponding recipient’s entitlement."
   - id: "cra-ccb-payment"
     type: "official_guidance"
     reference: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html"
@@ -866,21 +878,21 @@ data_sources:
     used_for: "ITU-T L.1410 §§7.1.5, 7.2.3.5 and 7.3.3.9, scoped ICT service, meter and user support."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e2b109ae3f41332f02af8f076db6f6628842590a1a059ad5d56aca3999501776"
+  source_sha256: "sha256:0b3353d76b943b81390d4f82207e007f858fa6aa227e3137a443b203a8624f68"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6190"
+    - unit_id: "normative_7115"
       family: "system_boundary"
       span:
         start:
-          offset: 6190
-          line: 61
+          offset: 7115
+          line: 63
           column: 1
         end:
-          offset: 9571
-          line: 81
+          offset: 10779
+          line: 83
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | CRA receives the authorised CCB partner submission or the case's actual online or paper application. |\n| starting_condition_role | Attribute partner transmission only when dedicated to CCB and separable. Exclude the original vital-registration service and applicant activity before receipt. |\n| product_classification_scope | Public administration of a new family child allowance case ending at first confirmed issue. |\n| recursive_input_rule | Use verified actual route and subordinate or commissioned service scope. Internal dossier and agency-to-agency transfer rows serve linkage and never create separate market products. |\n| upstream_dataset_requirement | Match supplier location, technology, coverage of issuance and mail handoff and study period. Prevent duplication where print, mail or payment services already cover material and energy exchanges. |\n| disclosure | Report case acceptance proof, rule version, actual pathways and exceptions, date distinctions, provider roles, unresolved cohort and physical inventory quality, using privacy-safe data. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| partner_and_applicant_paths | provincial or territorial interface, online and paper intake | Observe authorised partner submission and validation at the CCB interface, or actual online entry or provider logging and conversion of paper receipt. Model only attributable transmission and actual partner or CRA work. Join duplicate submissions and route switching before normalization. | oag-ccb-report-4, cra-ccb-audit-response |\n| approval_and_release_authority | CRA checks and first authorisation | Include initial eligibility checks, clarifications, determination, actual review and calculation needed before release. Treat later risk-based validation and any recovery or ongoing monitoring as outside the initial output scope. Verification that a previously attributed event was in fact void is an outcome reconciliation, with subsequent risk operations remaining outside the numerator. | oag-ccb-report-4, cra-ccb-payment |\n| real_issuer_route | actual CRA and PSPC release or evidenced alternative | Link the initial award to the actual instruction and authoritative event. Include case-attributable PSPC handling of received instructions, print and actual dispatch work under the paper route where evidenced, or verified electronically executed release work. Include a manual issuance exception only where the provider confirms its actual route and covered work. Stop at valid issuer release or actual cheque handoff to postal dispatch. Later delivery or bank use is outside the foreground and any paired supplier coverage must be disclosed. | oag-ccb-report-4, cra-ccb-payment |\n| scope_item_and_carryover | first payment and unsuccessful issue records | In a mixed instalment or catch-up payment identify the original CCB family award once. A duplicate, cancellation before effective issue, or confirmed void attempt has no separate output. Preserve physical preparation, corrections and release attempts for the same case through the effective gate. Maintain individual non-output and carryover ledgers and distinguish later true eligibility changes from an issuance error. | oag-ccb-report-4, cra-ccb-service-standards |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | CRA receives the authorised CCB partner submission or the case's actual online or paper application. |\n| starting_condition_role | Attribute partner transmission only when dedicated to CCB and separable. Exclude the original vital-registration service and applicant activity before receipt. |\n| product_classification_scope | Public administration of a new family child allowance case ending at first confirmed issue. |\n| recursive_input_rule | Use verified actual route and subordinate or commissioned service scope. Internal dossier and agency-to-agency transfer rows serve linkage and never create separate market products. |\n| upstream_dataset_requirement | Match supplier location, technology, coverage of issuance and mail handoff and study period. Prevent duplication where print, mail or payment services already cover material and energy exchanges. |\n| disclosure | Report case acceptance proof, rule version, actual pathways and exceptions, date distinctions, provider roles, unresolved cohort and physical inventory quality, using privacy-safe data. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| partner_and_applicant_paths | provincial or territorial interface, online and paper intake | Observe authorised partner submission and validation at the CCB interface, or actual online entry or provider logging and conversion of paper receipt. Model only attributable transmission and actual partner or CRA work. Join duplicate submissions and route switching before normalization. | oag-ccb-report-4, cra-ccb-audit-response |\n| approval_and_release_authority | CRA checks and first authorisation | Include initial eligibility checks, clarifications, determination, actual review and calculation needed before release. Treat later risk-based validation and any recovery or ongoing monitoring as outside the initial output scope. Verification that a previously attributed event was in fact void is an outcome reconciliation, with subsequent risk operations remaining outside the numerator. | oag-ccb-report-4, cra-ccb-payment |\n| real_issuer_route | actual CRA and PSPC release or evidenced alternative | Link the initial award to the actual instruction and authoritative event. Include case-attributable PSPC handling of received instructions, print and actual dispatch work under the paper route where evidenced, or verified electronically executed release work. Include a manual issuance exception only where the provider confirms its actual route and covered work. Stop at valid issuer release or actual cheque handoff to postal dispatch. Later delivery or bank use is outside the foreground and any paired supplier coverage must be disclosed. | oag-ccb-report-4, cra-ccb-payment |\n| scope_item_and_carryover | first payment and unsuccessful issue records | Use the verified recipient and corresponding approved CCB entitlement record to link mixed instalments, catch-up payments and issue attempts to the original case. When a shared-custody filing updates one recipient’s existing entitlement and opens a newly approved case for the other recipient, record the update as maintenance and retain the other case through its verified first issue. Preserve actual preparation, corrections and release attempts for the same case through the effective gate. Maintain separate non-output and carryover ledgers and distinguish subsequent eligibility changes from issuance errors. | oag-ccb-report-4, cra-ccb-service-standards, canada-income-tax-act-eligible-individual, canada-income-tax-act-shared-custody-payment |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -897,12 +909,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6190
-              line: 61
+              offset: 7115
+              line: 63
               column: 1
             end:
-              offset: 6211
-              line: 61
+              offset: 7136
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -917,16 +929,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27299"
+    - unit_id: "normative_28507"
       family: "allocation"
       span:
         start:
-          offset: 27299
-          line: 458
+          offset: 28507
+          line: 460
           column: 1
         end:
-          offset: 29072
-          line: 467
+          offset: 30280
+          line: 469
           column: 1
       markdown: "## 7. Allocation and Co-product Treatment\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| case_before_batch_sharing | actual intake, approval and corrections | Assign dedicated exchanges by case key first. Record partner data transfer, online intake and paper handling separately from payment channel. Include actual repeat efforts in the linked case. Keep identifiable unsuccessful or open application workloads in their own accounts rather than shifting them into the eligible numerator. | oag-ccb-report-4, cra-ccb-service-standards, eu-pef-2021 |\n| all_issuer_batch_uses | CRA to issuer batches and physical dispatch | Allocate shared production against complete compatible physical activity at the same provider and time window. Use comparable print units or measured machine time for print batches. Include recurring payments, other represented benefits, rejects and actual replacement, incomplete or invalid uses. Neither funds, incompatible item counts nor calendar days allocate resources. | oag-ccb-report-4, eu-pef-2021 |\n| shared_accommodation_and_ict | provider operations and facilities | Use direct actual workload or occupied area-hours for matching office space, measured compute or transmitted usage for hosts and actual print activity for production. Reconcile all users, across programmes and unresolved work as applicable, and reconcile electricity and bundled supplier boundaries. | eu-pef-2021, itu-l1410-2024 |\n| capex_multi_provider | shared office, processing and print capital | Use total measured or evidenced full-life comparable utilisation as basis, across users. Distinguish CRA, PSPC and external assets. Assign each profile once and report useful life, repair treatment and gaps. | eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
@@ -945,12 +957,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27299
-              line: 458
+              offset: 28507
+              line: 460
               column: 1
             end:
-              offset: 27340
-              line: 458
+              offset: 28548
+              line: 460
               column: 42
           text: "## 7. Allocation and Co-product Treatment"
           depth: 2
@@ -965,18 +977,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39340"
+    - unit_id: "normative_41355"
       family: "validation"
       span:
         start:
-          offset: 39340
-          line: 501
+          offset: 41355
+          line: 503
           column: 1
         end:
-          offset: 40325
-          line: 509
+          offset: 42628
+          line: 511
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | severity |\n| --- | --- | --- | --- |\n| eligible_first_release_only | reference product | Require approved new family CCB and actual valid first issue linked to dated authority records. Reject programme aggregation, future instalments, replacement duplicates, failed records and notices with no effective release. | error |\n| physical_cf_reconciliation | all-use physical inventory and supplier boundary | Require the compatible all-use denominator, distinct providers and disjoint inventory or supplier profiles. Reject use of dollars or elapsed days as exchange amounts, double counting or a unit result when N is zero. | error |\n| scope_and_privacy | programme, period and case evidence | Keep post-issue risk validation separate from initial administration. Require output-cohort and route evidence without disclosure of personal case details. Aggregate application service statistics cannot satisfy case evidence. | error |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | severity |\n| --- | --- | --- | --- |\n| eligible_first_release_only | reference product | Require an independently verifiable eligible recipient and newly approved CCB entitlement pair with its first actual valid issue linked to dated authorisation and issuer evidence. For shared custody, reconcile each eligible recipient’s case separately, including any update to an existing entitlement for the same child. Reject child-only or household-only keys, existing entitlement updates, programme aggregates, later instalments, duplicate replacements, failed records and notices without effective release. | error |\n| physical_cf_reconciliation | all-use physical inventory and supplier boundary | Require the compatible all-use denominator, distinct providers and disjoint inventory or supplier profiles. Reject use of dollars or elapsed days as exchange amounts, double counting or a unit result when N is zero. | error |\n| scope_and_privacy | programme, period and case evidence | Keep post-issue risk validation separate from initial administration. Require output-cohort and route evidence without disclosure of personal case details. Aggregate application service statistics cannot satisfy case evidence. | error |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -993,12 +1005,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39340
-              line: 501
+              offset: 41355
+              line: 503
               column: 1
             end:
-              offset: 39362
-              line: 501
+              offset: 41377
+              line: 503
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1017,194 +1029,194 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "partner_and_applicant_paths"
       identity_kind: "explicit"
-      unit_id: "normative_6190"
+      unit_id: "normative_7115"
       source_span:
         start:
-          offset: 7438
-          line: 76
+          offset: 8363
+          line: 78
           column: 1
         end:
-          offset: 7866
-          line: 76
+          offset: 8791
+          line: 78
           column: 429
     - pointer: "/system_boundary/rules/1"
       rule_id: "approval_and_release_authority"
       identity_kind: "explicit"
-      unit_id: "normative_6190"
+      unit_id: "normative_7115"
       source_span:
         start:
-          offset: 7867
-          line: 77
+          offset: 8792
+          line: 79
           column: 1
         end:
-          offset: 8366
-          line: 77
+          offset: 9291
+          line: 79
           column: 500
     - pointer: "/system_boundary/rules/2"
       rule_id: "real_issuer_route"
       identity_kind: "explicit"
-      unit_id: "normative_6190"
+      unit_id: "normative_7115"
       source_span:
         start:
-          offset: 8367
-          line: 78
+          offset: 9292
+          line: 80
           column: 1
         end:
-          offset: 9024
-          line: 78
+          offset: 9949
+          line: 80
           column: 658
     - pointer: "/system_boundary/rules/3"
       rule_id: "scope_item_and_carryover"
       identity_kind: "explicit"
-      unit_id: "normative_6190"
+      unit_id: "normative_7115"
       source_span:
         start:
-          offset: 9025
-          line: 79
+          offset: 9950
+          line: 81
           column: 1
         end:
-          offset: 9569
-          line: 79
-          column: 545
+          offset: 10777
+          line: 81
+          column: 828
     - pointer: "/allocation_rules/0"
       rule_id: "case_before_batch_sharing"
       identity_kind: "explicit"
-      unit_id: "normative_27299"
+      unit_id: "normative_28507"
       source_span:
         start:
-          offset: 27413
-          line: 462
+          offset: 28621
+          line: 464
           column: 1
         end:
-          offset: 27875
-          line: 462
+          offset: 29083
+          line: 464
           column: 463
     - pointer: "/allocation_rules/1"
       rule_id: "all_issuer_batch_uses"
       identity_kind: "explicit"
-      unit_id: "normative_27299"
+      unit_id: "normative_28507"
       source_span:
         start:
-          offset: 27876
-          line: 463
+          offset: 29084
+          line: 465
           column: 1
         end:
-          offset: 28357
-          line: 463
+          offset: 29565
+          line: 465
           column: 482
     - pointer: "/allocation_rules/2"
       rule_id: "shared_accommodation_and_ict"
       identity_kind: "explicit"
-      unit_id: "normative_27299"
+      unit_id: "normative_28507"
       source_span:
         start:
-          offset: 28358
-          line: 464
+          offset: 29566
+          line: 466
           column: 1
         end:
-          offset: 28759
-          line: 464
+          offset: 29967
+          line: 466
           column: 402
     - pointer: "/allocation_rules/3"
       rule_id: "capex_multi_provider"
       identity_kind: "explicit"
-      unit_id: "normative_27299"
+      unit_id: "normative_28507"
       source_span:
         start:
-          offset: 28760
-          line: 465
+          offset: 29968
+          line: 467
           column: 1
         end:
-          offset: 29070
-          line: 465
+          offset: 30278
+          line: 467
           column: 311
     - pointer: "/validation_rules/0"
       rule_id: "eligible_first_release_only"
       identity_kind: "explicit"
-      unit_id: "normative_39340"
+      unit_id: "normative_41355"
       source_span:
         start:
-          offset: 39433
-          line: 505
+          offset: 41448
+          line: 507
           column: 1
         end:
-          offset: 39718
-          line: 505
-          column: 286
+          offset: 42021
+          line: 507
+          column: 574
     - pointer: "/validation_rules/1"
       rule_id: "physical_cf_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_39340"
+      unit_id: "normative_41355"
       source_span:
         start:
-          offset: 39719
-          line: 506
+          offset: 42022
+          line: 508
           column: 1
         end:
-          offset: 40026
-          line: 506
+          offset: 42329
+          line: 508
           column: 308
     - pointer: "/validation_rules/2"
       rule_id: "scope_and_privacy"
       identity_kind: "explicit"
-      unit_id: "normative_39340"
+      unit_id: "normative_41355"
       source_span:
         start:
-          offset: 40027
-          line: 507
+          offset: 42330
+          line: 509
           column: 1
         end:
-          offset: 40323
-          line: 507
+          offset: 42626
+          line: 509
           column: 297
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6190"
+      unit_id: "normative_7115"
       source_span:
         start:
-          offset: 6190
-          line: 61
+          offset: 7115
+          line: 63
           column: 1
         end:
-          offset: 6211
-          line: 61
+          offset: 7136
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6190"
+      unit_id: "normative_7115"
       source_span:
         start:
-          offset: 6239
-          line: 65
+          offset: 7164
+          line: 67
           column: 1
         end:
-          offset: 7365
-          line: 72
+          offset: 8290
+          line: 74
           column: 203
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27299"
+      unit_id: "normative_28507"
       source_span:
         start:
-          offset: 27299
-          line: 458
+          offset: 28507
+          line: 460
           column: 1
         end:
-          offset: 27340
-          line: 458
+          offset: 28548
+          line: 460
           column: 42
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39340"
+      unit_id: "normative_41355"
       source_span:
         start:
-          offset: 39340
-          line: 501
+          offset: 41355
+          line: 503
           column: 1
         end:
-          offset: 39362
-          line: 501
+          offset: 41377
+          line: 503
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1213,5 +1225,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e2b109ae3f41332f02af8f076db6f6628842590a1a059ad5d56aca3999501776"
-  generated_content_sha256: "sha256:6b3c06cfbe59d01e34359901e91268047540201b47369a19d52821385932fafa"
+    sha256: "sha256:0b3353d76b943b81390d4f82207e007f858fa6aa227e3137a443b203a8624f68"
+  generated_content_sha256: "sha256:df3b7f538b548550d993970b076408fbe3cd3345cd62e151ded3540dcd51dbb6"

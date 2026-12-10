@@ -13,7 +13,7 @@ sync_with: pcr.en-US.md
 
 PSC 说明原任职机构的法定员额冗余优先权依据《公共服务就业法》第 40 条，在其他机构的规章优先权另依《公共服务就业条例》第 5 条。合格优先权独立于 PIMS 产生，先于激活而成立，即使日期相同。本人同意授权办理登记及激活，并不授予法定优先权。正式声明、门户草稿、提交完成件或空缺岗位识别和通知均不是参考产出。同一员额冗余案件产生的两类优先权不能双计为两次首次激活。
 
-PSC 的 PIMS 2023–24 财年公开 CSV 在员额冗余员工类别列 15 笔新增优先权及 9 笔任命。技术说明以优先权记录核计新登记，而非不重复人数，并说明登记收到后可能至下一财年才激活。上述数字证明行政活动发生，但无法计量首次激活或 2025 年 4 月 1 日指令下该较窄路径的产出。PSC 较晚年度报告也分列人员调整后报告的员额冗余人数、登记总量和任命总量。采用个案对应版本的实际激活凭证及活动实测。排除军方或加拿大皇家骑警优先权路径、就业保险、实际任命、招聘交付、发薪及裁减编制决定。
+PSC 的 CFPPSC_PIMS01 公开 CSV 在 2023–24 财年的员额冗余员工类别列出 15 笔新增优先权及 9 笔任命。PIMS 通用技术说明按优先权数统计新登记，并将其与去重人数区分。另列的公共服务总量数据集 CFPPSC_PIMS02 在结转注释中记载，部分于 3 月下旬收到的登记在新财年开始后激活。用 CSV 数值说明已报告的登记和任命活动。依据 2025 年 4 月 1 日指令核算此较窄路径的首次激活时，采用经核实的个案记录。PSC 较晚年度报告也分列人员调整后报告的员额冗余人数、登记总量和任命总量。采用个案对应版本的实际激活凭证及活动实测。排除军方或加拿大皇家骑警优先权路径、就业保险、实际任命、招聘交付、发薪及裁减编制决定。
 
 ## 2. 产品类别识别
 
@@ -532,8 +532,8 @@ PSC 的 PIMS 2023–24 财年公开 CSV 在员额冗余员工类别列 15 笔新
 | psc-general-priority-guide | official_guidance | https://www.canada.ca/en/public-service-commission/services/information-priority-administration/public-service-commission-guide-priority-administration/public-service-commission-guide-priority-administration-part-general-information-applicable-priority-entitlement-types.html | PSC《优先权管理指南》第一部 §§1.4.1–1.4.2，同意、主管证明及必要时登记和激活前有据 PSC 会商与影响决定。 |
 | psc-priority-program-changes-2018 | official_guidance | https://www.canada.ca/en/public-service-commission/corporate/about-us/letters-heads-human-resources/priority-entitlements-program-changes.html | PSC 有关 2018 年 2 月 15 日项目变化的历史通知。独立于 2025 年版本证明员额冗余专用主管证明及隐私同意更新。历史适用性仍需个案时期记录。 |
 | psc-priority-portal-manual | official_guidance | https://www.canada.ca/en/public-service-commission/services/information-priority-administration/priority-portal/priority-portal-user-manual/priority-portal-user-manual-priority-persons.html | PSC《优先权门户用户手册》，登记情景及草稿、待批准和已激活状态，初始提交与确实激活的区别。没有采用平台配置信息。 |
-| psc-pims-data-methodology | official_guidance | https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/ar-ra/2016/pims-sgip/pims-sgip-documentation-eng.pdf | PSC PIMS 数据集技术说明 PDF 第 1–2 页，CFPPSC_PIMS01，优先权与不同人员的区别及跨财年激活结转。 |
-| psc-pims-2023-24 | official_guidance | https://open.canada.ca/data/dataset/83dcf122-d050-4def-8456-d23b718c6b22/resource/91947b62-867e-43b6-9bdd-a10d3b375b8d/download/medically-released-and-surplus-employees-2023-2024.csv | 开放政府 PSC PIMS 原始 CSV 第 52–53 行，2023–24 财年员额冗余员工类，9 笔任命及 15 笔新增权利。统计类别分立，不能推得激活数或人数。 |
+| psc-pims-data-methodology | official_guidance | https://www.canada.ca/content/dam/psc-cfp/documents/data-donnees/ar-ra/2016/pims-sgip/pims-sgip-documentation-eng.pdf | PSC PIMS 数据集技术说明第 1–2 页。第 1 页将通用的新登记数定义为优先权数，并列明 CFPPSC_PIMS01 为新增优先权和任命统计系列。第 2 页的 CFPPSC_PIMS02 结转注释记载跨财年激活。 |
+| psc-pims-2023-24 | official_guidance | https://open.canada.ca/data/dataset/83dcf122-d050-4def-8456-d23b718c6b22/resource/91947b62-867e-43b6-9bdd-a10d3b375b8d/download/medically-released-and-surplus-employees-2023-2024.csv | PSC CFPPSC_PIMS01 原始 CSV 第 52–53 行，2023–24 财年员额冗余员工类别。两行分别报告 9 笔任命及 15 笔新增优先权。 |
 | psc-annual-report-2025-26 | official_guidance | https://www.canada.ca/en/public-service-commission/services/publications/annual-reports/annual-report-2025-2026.html | PSC 2025–26 财年年度报告，具有优先权的人员。人员调整下的员额冗余人数、优先权新登记和任命属不同发布指标。 |
 | psc-sustainability-2024-25 | official_guidance | https://www.canada.ca/en/public-service-commission/services/publications/2024-2025-departmental-sustainable-development-strategy-report.html | PSC 2024–25 部门可持续发展报告，目标 12，实录共享设备群及节能设备换代。机构数字不能证实逐场所或案卷数据。 |
 | eu-pef-2021 | standard | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | 经勘误的欧盟建议 2021/2279 附件 I §§3.2.1、4.4.3–4.4.4 及 4.5，参考单位、实物运输及资本和共享活动方法；不采用数值默认。 |

@@ -11,7 +11,7 @@ sync_with: pcr.en-US.md
 
 本 PCR 适用于加拿大政府驻外机构就一个合格紧急领事案件首次授权、签发并正式提供一份限用紧急旅行文件的服务。所选服务适用于在加拿大境外、处境紧急且无法取得临时护照的加拿大公民。签发机构按生效签发规则记录获准旅行目的，例如直接返回加拿大、返回居住国，或前往提供完整护照服务的加拿大驻外机构。
 
-加拿大全球事务部（GAC）报告 2024–25 财年签发了 1,663 份紧急旅行文件，与临时护照及新护照单独列报。同一报告的一项匿名案例记载，申办人返回大使馆完成办理，大使馆在后续旅行协助前实际签发了一份紧急旅行文件。这两项资料分别证明服务发生及案例顺序，均不能确立首次可取得时点、签发方式、实物数量或其他案件实际活动。使用经核实的同期案件记录确定这些事实。
+加拿大全球事务部（GAC）报告 2024–25 财年签发了 1,663 份紧急旅行文件，与临时护照及新护照单独列报。报告中的墨西哥匿名案例记载，旅客于次日返回大使馆，开始申请新护照。领事官员后来告知旅客还须于次日返馆完成旅行文件办理手续。其后紧急旅行文件获签发，领事官员随后在机场提供协助。年度统计用于说明报告期签发数量，案例用于核实有记载的事件顺序。根据各研究案件经核实的记录确定文件首次可取得的时间、签发方式、实物数量及可归属活动。
 
 边界始于签发机构或可追踪的转介收件服务首次正式接收所关联的紧急文件请求，止于首次经授权移交或有记录的交付、使授权受领人实际可取得。计入驻外机构逐案核实及其委托支持。排除普通与临时护照、境内护照机关产出、其他境内或外国机关文件、副本及重发、独立领事关怀、边境或过境处理、实际旅客出行及撤离。联合案件的先期福利协助与后续机场陪同在界外。若其中有独立、有据且直接属于该文件签发前认定的任务，仅计入该任务。
 
@@ -559,7 +559,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | unsd-cpc3-2025 | official_guidance | 联合国统计司《产品总分类 3.0 解释性说明》，2025 年 6 月 30 日，PDF 第 494 页，91210。 https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 驻外外交及领事机构的公共行政和运营。 |
 | ircc-document-types | official_guidance | 加拿大移民、难民及公民事务部《护照及其他旅行文件的类型》，紧急旅行文件、临时护照部分。 https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/document-types.html | 境外授权机关，以及紧急且无法取得临时护照的加拿大公民的限用资格。公开形态不能提供材料清单或设备假设。 |
-| gac-consular-2024-25 | official_guidance | 加拿大全球事务部《加拿大 2024–25 财年年度领事数据报告》，护照与领事案件、身心关怀匿名案例。 https://international.canada.ca/en/global-affairs/corporate/reports/consular/data-2024-2025 | 实际 1,663 份紧急旅行文件，与普通及临时护照分列。匿名案例记录后续旅客协助前驻外大使馆实际签发紧急文件。无研究所需作业清单或首次可取得审计。 |
+| gac-consular-2024-25 | official_guidance | 加拿大全球事务部《加拿大 2024–25 财年年度领事数据报告》，护照与领事案件、身心关怀匿名案例。 https://international.canada.ca/en/global-affairs/corporate/reports/consular/data-2024-2025 | 年度报告列出签发紧急旅行文件 1,663 份，新护照及临时护照分别统计。墨西哥个案记录旅客返馆开始申请、后来收到再次返馆完成手续的要求，以及紧急旅行文件在机场协助前获签发。 |
 | gac-consular-2025-26 | official_guidance | 加拿大全球事务部《加拿大 2025–26 财年年度领事数据报告》，护照与紧急旅行文件资格说明。 https://international.canada.ca/en/global-affairs/corporate/reports/consular/data-2025-2026 | 后续报告期佐证不同签发类别及驻外机构资格认定。未假设服务时长或逐份签发因子。 |
 | ircc-passport-evaluation | official_guidance | 加拿大移民、难民及公民事务部《护照计划评估 2013 至 2018 年》，PDF 第 14 页，加拿大公民旅行文件类别表。 https://www.canada.ca/content/dam/ircc/documents/pdf/english/corporate/reports-statistics/evaluations/e3-2018-evalation-of-passport-program-accessible-english-pdf.pdf | 历史上的临时护照与紧急旅行文件为不同路径。另行核查现行或研究案件期间的资格。 |
 | canada-consular-charter | official_guidance | 加拿大政府《加拿大领事服务宪章》，协助加拿大境外公民与紧急联系或响应部分。 https://travel.gc.ca/assistance/consular-services/canadian-consular-services-charter | 领事服务点与转介，包括紧急值守及反应中心。提供驻外支持语境及各服务区别。 |

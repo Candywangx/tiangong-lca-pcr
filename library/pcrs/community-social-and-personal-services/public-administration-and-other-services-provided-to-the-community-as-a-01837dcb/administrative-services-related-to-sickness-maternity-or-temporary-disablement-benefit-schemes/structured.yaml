@@ -745,7 +745,7 @@ dataset_production:
       flow_role: "Payable approval, actual attempts and first executed disbursement"
       record_type: "EDD release, payment operator status and check dispatch reconciliation"
       raw_fields: "Case key and award version; channel; first instruction and status; execution confirmation or dispatch; hold, void and unsuccessful retry flags; confirmed first outcome date; payor, provider and workload; no benefit money amount needed beyond positive indicator"
-      collection_method: "Match case-specific positive payment release with channel validation and acceptable execution evidence, or effective original check issuance and dispatch. Record retries and fallback as separate physical effort in the same case before first execution. Keep later settlement, spend, adjustment and duplicated release out of the initial count. Batch processing can be measured, but count only distinct eligible accepted by-channel claim executions."
+      collection_method: "Match case-specific positive payment release with channel validation and acceptable execution evidence, or effective original check issuance and dispatch. Record retries and fallback as separate physical effort in the same case before first execution. Keep later settlement, spend, adjustment and duplicated release out of the initial count. Measure batch processing where observed. Link actual channel and fallback events with the same original claim key and count its earliest verified positive execution once across channels."
       unit: "item; transaction; task-hour"
       frequency: "Each observed case event or reconciled interval"
       temporal_coverage: "Approved initial payment preparation through evidenced first positive execution"
@@ -827,10 +827,10 @@ dataset_production:
   calculation_rules:
     - id: eligible_first_paid_count
       applies_to: "Original eligible State Plan disability claims"
-      rule: "N = count of distinct eligible original claim keys with the first verified actual positive EDD State Plan DI payment execution in the declared cohort, deduplicating continuations, reissues and first instructions that never executed."
+      rule: "N is the study denominator. Count each distinct eligible original claim once if its first verified positive State Plan DI payment falls within the declared cohort. Match actual direct-deposit, debit-card funding or effective mailed-check dispatch evidence to the claim key. Reconcile duplicate records, fallback channels, unsuccessful instructions, continuations and reissues against the original claim before counting."
       inputs:
         - "Linked deidentified claim"
-        - "authority decision and accepted first execution or official effective check dispatch"
+        - "authority decision and route-specific confirmation of first execution or effective check dispatch"
       output: "Eligible first benefits paid, item"
       source_ids:
         - edd-di-fund-forecast-may2026
@@ -932,7 +932,7 @@ validation_rules:
       - itu-l1410-2024
   - rule_id: validate_period_and_privacy
     applies_to: "Evidence edition, cohort and confidentiality"
-    rule: "Use exact supported time, actual adopted payment channel and roles for the tested DI claim cohort. Exclude 2025–27 forecast-designated values as measured denominators. Keep beneficiary records, condition narratives, wage or bank account data and access or transaction credentials outside the published inventory."
+    rule: "Use the applicable rule period and verify actual payment channel and provider roles for the DI claim cohort. Require that N is reconciled to eligible original-claim keys and authoritative evidence of the first positive execution over the observed channels. Use Table 2 actuals and forecasts as programme context. Keep beneficiary records, condition narratives, wage or bank account data and access or transaction credentials outside the published inventory."
     source_ids:
       - edd-di-fund-forecast-may2026
       - edd-di-benefits-and-payments
@@ -954,7 +954,7 @@ data_sources:
   - id: "edd-di-fund-forecast-may2026"
     type: "official_guidance"
     reference: "https://edd.ca.gov/siteassets/files/unemployment/pdf/may-2026-di-fund-forecast.pdf"
-    used_for: "EDD DI Fund report, May 2026, PDF pp. 1, 6. Table 2 actual 2024 State Plan First Claims Paid = 687,865 and not PFL; 2025–27 (F) are not observed counts used by this PCR. No case quantity or single cause count."
+    used_for: "May 2026 EDD DI Fund report, PDF p. 6, Table 2 and footnote (1), and p. 9 glossary. Programme context for the actual 2024 State Plan First Claims Paid total of 687,865, excluding PFL, and the 2025–27 forecasts. The glossary describes first payments as mailed. Establish cohort and channel coverage from actual issue records."
   - id: "edd-di-benefits-and-payments"
     type: "official_guidance"
     reference: "https://edd.ca.gov/en/disability/faqs-benefits-payments"
@@ -993,18 +993,18 @@ data_sources:
     used_for: "ITU-T L.1410 (11/2024), §§7.2.3.5 and 7.3.3.9, appropriate disjoint use and supplier stages for ICT equipment and services without assuming DI uses a particular configuration."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2c798bfb34089039155202fbd3761bbac1812d6f1d7222bbead5cd911b060974"
+  source_sha256: "sha256:cdbc1fb7a0a8482118679e4146b8229e9e636b788c21263f78d8ddc501509200"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7457"
+    - unit_id: "normative_7400"
       family: "system_boundary"
       span:
         start:
-          offset: 7457
+          offset: 7400
           line: 59
           column: 1
         end:
-          offset: 12370
+          offset: 12313
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Earliest official EDD receipt of case-linked initial State Plan DI application material for the subsequently identified original claim. |\n| starting_condition_role | Starts attributed intake, application completeness checks and administrative use of evidence. Independent production of wage, medical and other facts before the linked submission is outside. |\n| product_classification_scope | CPC 3.0 91310 public social security administration for loss of income due to sickness, childbirth or temporary disablement. Scope is EDD State Plan DI limited to verified non-occupational temporary inability including an eligible DI pregnancy/childbirth condition. Separate PFL, health provision, permanent disability, workers’ compensation, and 91330 unemployment. |\n| recursive_input_rule | Carry forward one original claim linkage and its necessary masked evidence and authorization dossiers. Model wage checks, review of signed clinical certification and approved payment operations as distinct administrative tasks. Exclude the source diagnosis, treatment and underlying employment and salary production. Use payment vendor's actual scoped service or disjoint underpinning operations and assets once. |\n| upstream_dataset_requirement | Use real regional site measurements, observed intake and communication, payment-platform and external postal or execution service, actual carrier media, equipment and treatment with clear resource ownership. Choose disjoint technology, geography and provider stages. |\n| disclosure | Only report deidentified identifiers or aggregated data, case route and programme edition, exact authority payment gate, period, physical provider scope, disjoint lifetimes and uncertainty. Disclose no personal medical, wage, card, account or payment credential information. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| linked_receipt | First linked administrative intake | Include electronic or physical receipt and logged scanning, completeness review, EDD case establishment, actual notice and communication support. State linked paper, digital or mixed route without requiring a fixed timing from applicant submission. Only the EDD or directly instructed physical document support is counted. Do not include the claimant's own independent preparation or upstream medical visits. | unsd-cpc3-2025, edd-di-benefits-and-payments, edd-di-claim-process, edd-de2501-2024, edd-document-management-2024 |\n| admin_decision | Administrative evidence check, benefit assessment and approval | Include recorded EDD validation of submitted evidence, actual link/reconciliation of required wage and external records, classification of State Plan vs other routes, follow-up for incomplete evidence, and original payable decision. Compute notices are administrative estimate communications. Keep diagnostic, clinical certification production, treatment and employment records production outside. Where traceable, attributable in-agency corrections before the first qualifying release remain in the same case. Independent appeals are distinct. | edd-di-benefits-and-payments, edd-di-claim-process, edd-de2501-2024 |\n| payment_execution | Actual positive first payment execution | Within the recorded initial channel require actual payer/processor release and operational confirmation of a transmitted deposit or paid/funded card event, or documented check issuance and dispatch by the authorized payment office. For a rejected direct deposit route or a failed card load before execution, track all attributable work and retain the first verified alternate execution as the only output. An unfunded new card may be preparatory only; card manufacture or mailing only enters when verified as an actual attributable activity before the first payment gate. A subsequent financial posting, cashing, lost-check replacement after dispatch and continued benefits do not add to initial output. | edd-di-benefits-and-payments, edd-di-claim-process, edd-benefit-payment-options, edd-direct-deposit, edd-deposit-launch-2024 |\n| separate_support | Distinct in-gate operational and supplier contributions | Include actual claim processing, notice and first payment execution support, with measured tables for portal, scanning, mail, site, shared assets and matched supplier roles. Disclose relevant regional material or utility delivery, financial operator ICT and distinct printing/mailing stages. Exclude payroll tax collection, payment-system services to other programmes or periods, after-payment retention and independent healthcare or banking. Actual benefit money is evidence that a payment occurred but never an activity basis or inventory exchange. | edd-di-fund-forecast-may2026, edd-benefit-payment-options, edd-document-management-2024, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1024,11 +1024,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7457
+              offset: 7400
               line: 59
               column: 1
             end:
-              offset: 7478
+              offset: 7421
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -1044,15 +1044,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35519"
+    - unit_id: "normative_35462"
       family: "allocation"
       span:
         start:
-          offset: 35519
+          offset: 35462
           line: 488
           column: 1
         end:
-          offset: 38531
+          offset: 38474
           line: 497
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| assign_operator_work | Direct and supplier casework | Attribute measured EDD and instructed payment, print, delivery or ICT work to qualifying case purposes and discrete stages. Deduplicate an agency activity recorded by both the EDD and partner. Use actual contracted payment execution inventory or its nonoverlapping physical stages. Exclude benefit dollars, personal accounts and downstream using benefits. Include certified-document administrative receipt and review only; no independently supplied diagnosis and treatment burden. | edd-di-benefits-and-payments, edd-di-claim-process, edd-benefit-payment-options, eu-pef-2021, itu-l1410-2024 |\n| whole_shared_resources | Office, document management and payment shared resources | Resolve directly attributable tasks, actual meters and known service outputs first. Partition remaining shared loads using measured staff workload, occupied area-time, observed scanning pages or throughput where workloads are compatible, tracked mail payload or operator processing workload and actual provider service telemetry. Match periods, provider scope and all users including other programmes, no-output branches, continued payment and standby use or measurable idle shares. Keep non-DI and post-gate shares outside the final sum. Total statistics, fund value, waiting time and total benefit filings alone do not supply a compatible physical denominator. | edd-di-fund-forecast-may2026, edd-di-claim-process, edd-document-management-2024, eu-pef-2021, itu-l1410-2024 |\n| cohort_and_carryover | Inactive, denied and payment retry cases across periods | Trace actual EDD administration in the eligible service family even for denied, withdrawn and cancelled cases and failed attempts. No completed first executed payments means zero outputs for those branches. For the first-execution cohort carry in linked earlier actual work and attributed physical share. If using an observation interval instead, reconcile opening and closing pending work, failed pre-execution and nonoutput outcomes under consistent units and retain attributable no-output work in the closed family only once. Material unobserved resources or no positive first-payment count prohibit deriving a normalized outcome. | edd-di-fund-forecast-may2026, edd-di-claim-process, edd-direct-deposit, eu-pef-2021 |\n| allocated_lifecycle | Lifetime assets and distinctly scoped operator services | Use actual physical equipment hours or recorded compatible scanner/print throughput for relevant whole-life stage burdens, with complete useful-life denominator and all shared programmes/users. Use documented comparable whole-life capacity or occupancy-time for provider infrastructure and spaces if their stage is needed. Split manufacture, replacement, upkeep, energy and end-of-life and explicitly reconcile supplier stage coverage. | edd-document-management-2024, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1072,11 +1072,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35519
+              offset: 35462
               line: 488
               column: 1
             end:
-              offset: 35559
+              offset: 35502
               line: 488
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1092,18 +1092,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53389"
+    - unit_id: "normative_53614"
       family: "validation"
       span:
         start:
-          offset: 53389
+          offset: 53614
           line: 532
           column: 1
         end:
-          offset: 55610
+          offset: 55980
           line: 541
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference_execution | Original qualifying State Plan DI payment event | Require State Plan and qualifying temporary non-occupational scope, original linked positive eligibility state and actual first executed payment. Exclude separately denominated reissues or automatic continuation, PFL, permanent disability, unemployment benefits, workers’ compensation and treatment. Only the administrative event is counted; private grant value and wage replacement amounts are out of the inventory. | unsd-cpc3-2025, edd-di-fund-forecast-may2026, edd-di-claim-process, edd-de2501-2024 |\n| validate_claim_and_route | Internal handoffs, medical evidence and delivery roles | Check the two linked internal case dossiers, actual original and alternate handling phases and anonymized first-payment proof. A condition is verified only as administrative scope and evidence status. Clinical examination, diagnosis, independent employer data production, and applicant account details remain outside. | edd-di-claim-process, edd-benefit-payment-options, edd-direct-deposit |\n| validate_physical_accounting | Matched atoms, full-life resources and actual closed-case pool | Check actual media types and route capacities, complete shared physical pool and separable stock/treatment, and resource continuity across actual pending, rejected/replaced and closed first payments. Any materially unmeasured physical basis prevents claiming qualified per-case results. Preserve unresolved rows and ranges rather than insert typical defaults. | edd-document-management-2024, edd-di-fund-forecast-may2026, eu-pef-2021, itu-l1410-2024 |\n| validate_period_and_privacy | Evidence edition, cohort and confidentiality | Use exact supported time, actual adopted payment channel and roles for the tested DI claim cohort. Exclude 2025–27 forecast-designated values as measured denominators. Keep beneficiary records, condition narratives, wage or bank account data and access or transaction credentials outside the published inventory. | edd-di-fund-forecast-may2026, edd-di-benefits-and-payments, edd-benefit-payment-options, edd-deposit-launch-2024 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference_execution | Original qualifying State Plan DI payment event | Require State Plan and qualifying temporary non-occupational scope, original linked positive eligibility state and actual first executed payment. Exclude separately denominated reissues or automatic continuation, PFL, permanent disability, unemployment benefits, workers’ compensation and treatment. Only the administrative event is counted; private grant value and wage replacement amounts are out of the inventory. | unsd-cpc3-2025, edd-di-fund-forecast-may2026, edd-di-claim-process, edd-de2501-2024 |\n| validate_claim_and_route | Internal handoffs, medical evidence and delivery roles | Check the two linked internal case dossiers, actual original and alternate handling phases and anonymized first-payment proof. A condition is verified only as administrative scope and evidence status. Clinical examination, diagnosis, independent employer data production, and applicant account details remain outside. | edd-di-claim-process, edd-benefit-payment-options, edd-direct-deposit |\n| validate_physical_accounting | Matched atoms, full-life resources and actual closed-case pool | Check actual media types and route capacities, complete shared physical pool and separable stock/treatment, and resource continuity across actual pending, rejected/replaced and closed first payments. Any materially unmeasured physical basis prevents claiming qualified per-case results. Preserve unresolved rows and ranges rather than insert typical defaults. | edd-document-management-2024, edd-di-fund-forecast-may2026, eu-pef-2021, itu-l1410-2024 |\n| validate_period_and_privacy | Evidence edition, cohort and confidentiality | Use the applicable rule period and verify actual payment channel and provider roles for the DI claim cohort. Require that N is reconciled to eligible original-claim keys and authoritative evidence of the first positive execution over the observed channels. Use Table 2 actuals and forecasts as programme context. Keep beneficiary records, condition narratives, wage or bank account data and access or transaction credentials outside the published inventory. | edd-di-fund-forecast-may2026, edd-di-benefits-and-payments, edd-benefit-payment-options, edd-deposit-launch-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1120,11 +1120,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53389
+              offset: 53614
               line: 532
               column: 1
             end:
-              offset: 53411
+              offset: 53636
               line: 532
               column: 23
           text: "## 9. Validation Rules"
@@ -1144,206 +1144,206 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "linked_receipt"
       identity_kind: "explicit"
-      unit_id: "normative_7457"
+      unit_id: "normative_7400"
       source_span:
         start:
-          offset: 9437
+          offset: 9380
           line: 74
           column: 1
         end:
-          offset: 10019
+          offset: 9962
           line: 74
           column: 583
     - pointer: "/system_boundary/rules/1"
       rule_id: "admin_decision"
       identity_kind: "explicit"
-      unit_id: "normative_7457"
+      unit_id: "normative_7400"
       source_span:
         start:
-          offset: 10020
+          offset: 9963
           line: 75
           column: 1
         end:
-          offset: 10720
+          offset: 10663
           line: 75
           column: 701
     - pointer: "/system_boundary/rules/2"
       rule_id: "payment_execution"
       identity_kind: "explicit"
-      unit_id: "normative_7457"
+      unit_id: "normative_7400"
       source_span:
         start:
-          offset: 10721
+          offset: 10664
           line: 76
           column: 1
         end:
-          offset: 11617
+          offset: 11560
           line: 76
           column: 897
     - pointer: "/system_boundary/rules/3"
       rule_id: "separate_support"
       identity_kind: "explicit"
-      unit_id: "normative_7457"
+      unit_id: "normative_7400"
       source_span:
         start:
-          offset: 11618
+          offset: 11561
           line: 77
           column: 1
         end:
-          offset: 12368
+          offset: 12311
           line: 77
           column: 751
     - pointer: "/allocation_rules/0"
       rule_id: "assign_operator_work"
       identity_kind: "explicit"
-      unit_id: "normative_35519"
+      unit_id: "normative_35462"
       source_span:
         start:
-          offset: 35632
+          offset: 35575
           line: 492
           column: 1
         end:
-          offset: 36281
+          offset: 36224
           line: 492
           column: 650
     - pointer: "/allocation_rules/1"
       rule_id: "whole_shared_resources"
       identity_kind: "explicit"
-      unit_id: "normative_35519"
+      unit_id: "normative_35462"
       source_span:
         start:
-          offset: 36282
+          offset: 36225
           line: 493
           column: 1
         end:
-          offset: 37144
+          offset: 37087
           line: 493
           column: 863
     - pointer: "/allocation_rules/2"
       rule_id: "cohort_and_carryover"
       identity_kind: "explicit"
-      unit_id: "normative_35519"
+      unit_id: "normative_35462"
       source_span:
         start:
-          offset: 37145
+          offset: 37088
           line: 494
           column: 1
         end:
-          offset: 37949
+          offset: 37892
           line: 494
           column: 805
     - pointer: "/allocation_rules/3"
       rule_id: "allocated_lifecycle"
       identity_kind: "explicit"
-      unit_id: "normative_35519"
+      unit_id: "normative_35462"
       source_span:
         start:
-          offset: 37950
+          offset: 37893
           line: 495
           column: 1
         end:
-          offset: 38529
+          offset: 38472
           line: 495
           column: 580
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_execution"
       identity_kind: "explicit"
-      unit_id: "normative_53389"
+      unit_id: "normative_53614"
       source_span:
         start:
-          offset: 53484
+          offset: 53709
           line: 536
           column: 1
         end:
-          offset: 54071
+          offset: 54296
           line: 536
           column: 588
     - pointer: "/validation_rules/1"
       rule_id: "validate_claim_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_53389"
+      unit_id: "normative_53614"
       source_span:
         start:
-          offset: 54072
+          offset: 54297
           line: 537
           column: 1
         end:
-          offset: 54549
+          offset: 54774
           line: 537
           column: 478
     - pointer: "/validation_rules/2"
       rule_id: "validate_physical_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_53389"
+      unit_id: "normative_53614"
       source_span:
         start:
-          offset: 54550
+          offset: 54775
           line: 538
           column: 1
         end:
-          offset: 55099
+          offset: 55324
           line: 538
           column: 550
     - pointer: "/validation_rules/3"
       rule_id: "validate_period_and_privacy"
       identity_kind: "explicit"
-      unit_id: "normative_53389"
+      unit_id: "normative_53614"
       source_span:
         start:
-          offset: 55100
+          offset: 55325
           line: 539
           column: 1
         end:
-          offset: 55608
+          offset: 55978
           line: 539
-          column: 509
+          column: 654
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7457"
+      unit_id: "normative_7400"
       source_span:
         start:
-          offset: 7457
+          offset: 7400
           line: 59
           column: 1
         end:
-          offset: 7478
+          offset: 7421
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7457"
+      unit_id: "normative_7400"
       source_span:
         start:
-          offset: 7506
+          offset: 7449
           line: 63
           column: 1
         end:
-          offset: 9364
+          offset: 9307
           line: 70
           column: 292
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35519"
+      unit_id: "normative_35462"
       source_span:
         start:
-          offset: 35519
+          offset: 35462
           line: 488
           column: 1
         end:
-          offset: 35559
+          offset: 35502
           line: 488
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53389"
+      unit_id: "normative_53614"
       source_span:
         start:
-          offset: 53389
+          offset: 53614
           line: 532
           column: 1
         end:
-          offset: 53411
+          offset: 53636
           line: 532
           column: 23
 projection_metadata:
@@ -1353,5 +1353,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2c798bfb34089039155202fbd3761bbac1812d6f1d7222bbead5cd911b060974"
-  generated_content_sha256: "sha256:9d2d94139a0a408f39f1304e7c8b910a3381da06103f7f2943ea8e978d0ad35b"
+    sha256: "sha256:cdbc1fb7a0a8482118679e4146b8229e9e636b788c21263f78d8ddc501509200"
+  generated_content_sha256: "sha256:ff107b0517ad4bd301b162265fff542d20c817eb016f89713cddc41e0f2986bc"

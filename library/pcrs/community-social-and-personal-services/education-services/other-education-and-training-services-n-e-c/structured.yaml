@@ -12,7 +12,7 @@ product_category_identity:
 functional_unit:
   what: "Provide one regulated CBT training passage to a learner and issue its first valid DL196 original"
   how_much: "One distinct complete trainee course episode with a first original issued"
-  how_well: "Verify ATB and authorized instructor, matched evidence of satisfactory completion across the five elements, and first valid original issue for the same distinct course passage"
+  how_well: "Verify the approved ATB, satisfactory completion of all five elements including the applicable Element E practical riding requirement, and first valid original DL196 completed and signed by the authorized instructor who conducted Element E for that episode."
   how_long_or_cycle: "From first attributable course preparation or enrolment through actual first valid issue after full course completion, joining all continuations of the same course"
   reference_flow_link: "first_valid_dl196_for_course"
 system_boundary:
@@ -27,14 +27,14 @@ system_boundary:
         - dvsa-atb-practice-sites
     - rule_id: full_course_all_elements
       applies_to: "Five authorized instructional elements"
-      rule: "Include attributable classroom, approved off-road site and supervised on-road teaching activities and prerequisite or final in-course checks. Use actual instructor and trainee use, with teaching and supervision energy on documented vehicles. Match the same course across split sessions and keep actual route-class and site-use measurements without enumerating manoeuvres."
+      rule: "Include attributable classroom, approved off-road site and supervised on-road teaching with all required in-course checks. Under the cited DVSA edition (§§4.6 and 4.12), each trainee must receive at least two hours of practical on-road riding in Element E, including experienced and repeat trainees. Verify actual riding time for that trainee across the same course, separating it from theory and other activity. Collect actual activity, vehicle use and energy by role for the inventory. The minimum establishes course eligibility."
       source_ids:
         - dvsa-atb-authorized-training
         - dvsa-atb-course-delivery
         - dvsa-atb-practice-sites
     - rule_id: complete_and_issue_once
       applies_to: "Satisfactory completion and original handover"
-      rule: "Link documented satisfactory completion of all applicable elements with first valid original DL196 issuance by the competent instructor on behalf of the ATB. Include contemporaneous original record creation and handover, as well as identifiable supplied form media. The boundary ends before later regulator batch reporting, archival administration, replacement-only work and independent examinations. The physical treatment of actual consumed original media can be assigned as a separate lifecycle stage."
+      rule: "Link verified satisfactory completion of all applicable elements and the Element E duration check to the first valid original DL196. The authorized instructor who conducted Element E completes and signs the original for the ATB. Include original record creation, handover and identifiable form media. The boundary ends at first valid issue. Account for actual original-media treatment as a separate lifecycle stage where applicable."
       source_ids:
         - dvsa-atb-dl196
         - dvsa-atb-course-delivery
@@ -70,7 +70,8 @@ reference_flow_definition:
     - "verified ATB and authorized instructor status"
     - "pseudonymized trainee and distinct course episode"
     - "evidence of satisfactory completion of every required element"
-    - "actual first valid original DL196 issue linked to this episode"
+    - "actual Element E riding time per trainee and applicable guidance edition"
+    - "matching pseudonymized Element E instructor and first-original DL196 signatory for this episode"
     - "continuation vs retake vs duplicate status"
     - "measured instructor and learner practical resource scope"
     - "vehicle role technology and energy unit"
@@ -84,7 +85,7 @@ measurement_rules:
       name: "Distinct qualifying trainee course count"
       uuid: ""
     required_unit: "item"
-    rule: "Require a complete verified trainee-course key and actual initial valid DL196 issue for that course. Distinguish retake from further sessions on the same unfinished passage and from certificate-only work. A separate valid fully repeated course can count once regardless of earlier courses. Do not count document sheets, ordered stock, partial training, unsuccessful course or replacement."
+    rule: "Require a complete verified trainee-course key and the Element E duration and first-original signatory checks in section 5 for that course. Distinguish retake from further sessions on the same unfinished passage and from certificate-only work. A separate valid fully repeated course can count once regardless of earlier courses. Do not count document sheets, ordered stock, partial training, unsuccessful course or replacement."
   - id: activities_and_vehicle_units
     applies_to: "Teaching, practical activity and fleet resources"
     required_property_ref:
@@ -115,14 +116,14 @@ process_map:
   - id: cbt_road_stage
     name: "Later theory and supervised road instruction"
     inclusion: "required"
-    inclusion_condition: "Actual linked theory and supervised road training required to complete the episode"
-    role: "Measure actual preparation and road use by vehicle and course, then attest satisfactory completion"
+    inclusion_condition: "Linked later theory and Element E practical on-road training for the episode, with at least two actual hours of practical on-road riding per trainee under the cited edition"
+    role: "Record the Element E instructor and actual riding time per trainee. Measure actual preparation and road use separately by vehicle and course."
     quantitative_reference: "One verified satisfactorily completed course record"
   - id: cbt_issue_original
     name: "First valid original DL196 issue"
     inclusion: "required"
-    inclusion_condition: "Verified satisfactory course and valid contemporaneous initial original issue"
-    role: "Link completion to first original and reconcile controlled stock and records"
+    inclusion_condition: "Verified satisfactory course and first valid original completed and signed by the authorized instructor who conducted Element E"
+    role: "Match the instructor and course to the signed first original and reconcile controlled stock and records"
     quantitative_reference: "One complete trainee passage including original DL196 issue"
   - id: cbt_shared_support
     name: "Course-specific materials and shared supporting services"
@@ -356,7 +357,7 @@ process_inventory:
           name: "Attested full CBT course completion record"
           flow_type: "product"
           property_unit: "Number of items / item"
-          description: "Transfer the authorized confirmed whole-course completion used in original first issue. Session attendance and completed training status are different records."
+          description: "Transfer the verified all-element completion, actual Element E riding time per trainee and pseudonymized instructor link used for original first issue. Session attendance and completed training status are different records."
           amount:
             expression: "Attributable quantity from cp_road per reference flow."
             value_mode: "calculated_value"
@@ -403,7 +404,7 @@ process_inventory:
           name: "Attested full CBT course completion record"
           flow_type: "product"
           property_unit: "Number of items / item"
-          description: "Match the all-element confirmation with the first valid original issue for that episode. Reject a bare certificate record with no linked course evidence."
+          description: "Match the verified completion and Element E instructor with the completed and signed first valid original for that episode."
           amount:
             expression: "Attributable quantity from cp_road per reference flow."
             value_mode: "calculated_value"
@@ -469,7 +470,7 @@ process_inventory:
           name: "Completed Great Britain motorcycle compulsory basic training passage with first original DL196 issued"
           flow_type: "product"
           property_unit: "Number of items / item"
-          description: "Record one anchored trainee-course passage at issue of its first valid original DL196 and reconcile all verified sessions. A separately completed full retake has its own valid original; a duplicate is linked back without a new output."
+          description: "Record one anchored trainee-course passage at issue of its first valid original DL196 after the duration and signatory checks. Reconcile all verified sessions. A separately completed full retake has its own valid original; a duplicate is linked back without a new output."
           amount:
             expression: "1 item"
             value_mode: "fixed_value"
@@ -886,26 +887,26 @@ dataset_production:
       process_id: "cbt_road_stage"
       flow_role: "Theoretical preparation and actual supervised road delivery"
       record_type: "Matched road training activity and all-element completion ledger"
-      raw_fields: "Traceable course lineage, actual preparation, instructor and learner work and vehicle roles, broad use setting, verified attendance and duration, duty status and work for repeat or incomplete segments"
-      collection_method: "Link all required satisfactory completions to the same trainee-course key and appropriate instructor authority. Measure actual observed road and teaching use by role; distinguish movement and stationary instruction without exposing manoeuvres or route details."
+      raw_fields: "Pseudonymized trainee-course key and Element E instructor key, applicable guidance edition, actual per-trainee Element E riding time by session, separate theory and preparation time, vehicle roles, actual distance and energy evidence, repeat or incomplete state"
+      collection_method: "Link satisfactory completion of all elements to the same course. Sum verified practical on-road riding time for the trainee across nonoverlapping Element E sessions and verify it reaches two hours under the cited edition. Measure actual physical workloads separately by role."
       unit: "item; instructor-hour; learner-hour; vehicle-hour; km"
       frequency: "Each evidenced session/event or matching measured interval"
       temporal_coverage: "Actual later theory through observed satisfactory whole-course completion"
       site_scope: "Approved teaching settings and defined broad road-use classification"
       aggregation_rule: "per reference flow"
-      quality_evidence: "All-element completion proof, masked vehicle role and observed work"
+      quality_evidence: "All-element completion, verified practical road-time record and masked Element E instructor link"
     - protocol_id: cp_certificate
       process_id: "cbt_issue_original"
       flow_role: "First original DL196 and controlled media"
       record_type: "Masked course certification and controlled form inventory ledger"
-      raw_fields: "Completed course identification, actual offered/issued original, authority and issue/cohort dates, linked contemporaneous amendment, supplied set type, retained, void, duplicate and disposal status"
-      collection_method: "Match first actually issued valid original and completed episode. Keep a distinct all-element retake separate, but link replacements, invalid prior paperwork and copies to the original. Use actual controlled material consumption and retain real certificates in protected records rather than the public dataset."
+      raw_fields: "Completed course key, first actual original and issue date, pseudonymized Element E instructor and original signatory keys and authority, linked amendments, supplied set type, retained, void, duplicate and disposal status"
+      collection_method: "Verify that the authorized instructor who conducted Element E for the completed course also completed and signed its first valid original. Keep a distinct all-element retake separate and link replacement, invalid and duplicate forms to the original. Use actual controlled material consumption and keep real certificates in protected records."
       unit: "item; form-set; sheet; kg"
       frequency: "Each evidenced session/event or matching measured interval"
       temporal_coverage: "First issue work and attributable original media lifecycle stages"
       site_scope: "ATB and authorized instructor with evidenced upstream form provider"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Competent first issue and actual form/retention/void balance"
+      quality_evidence: "Matched Element E instructor and first-original signatory, valid issue and actual form/retention/void balance"
     - protocol_id: cp_fleet_energy
       process_id: "cbt_shared_support"
       flow_role: "Actual phase-specific vehicle use and energy"
@@ -1005,9 +1006,13 @@ dataset_production:
   calculation_rules:
     - id: count_matched_course_issue
       applies_to: "Completed trainee-course passages"
-      rule: "N = count of distinct eligible trainee-course keys with verified all-element completion and actual first valid original DL196 issue within the cohort. An original for a separately completed retake can qualify even if that trainee already appears in another episode. Exclude repeated sessions, copy sheets, document swaps, replacement-only outputs and other administrative or test products."
+      rule: "N = count of distinct eligible trainee-course keys within the cohort that pass all-element completion, applicable Element E practical riding duration and first valid original issuance by the matched Element E instructor. Include separately verified whole-course retakes. Associate continuations and additional paperwork with the same completed course."
       inputs:
-        - "Anonymized linked course completion and valid original issue records"
+        - "Anonymized completion"
+        - "actual Element E riding time"
+        - "applicable guidance edition"
+        - "instructor and signature link"
+        - "and first valid original issue records"
       output: "Resulting eligible original CBT course outputs, item"
       source_ids:
         - dvsa-atb-course-delivery
@@ -1071,8 +1076,8 @@ dataset_production:
   data_quality_requirements:
     - id: quality_completed_course
       applies_to: "Distinct trainee episode and first-valid proof"
-      requirement: "Check approved body and authorized instructor at the applicable period, all required classroom and practical elements and linked first valid original issue. A trainee identifier alone, batch issue date or serial count cannot distinguish two fully completed episodes from a duplicate or interrupted continuation."
-      evidence: "Controlled course and original issue lineage, anonymized"
+      requirement: "Verify the approved provider, all required elements, actual Element E practical riding time against the applicable threshold, and the authorized Element E instructor’s signature on the first original. Retain the applicable guidance edition with the course record. Use the trainee-course lineage to distinguish a full retake, interrupted continuation and duplicate."
+      evidence: "Anonymized course, practical riding times, instructor authority and first-original signature linkage"
     - id: quality_practical_energy
       applies_to: "Actual vehicle and premises resource profile"
       requirement: "Use actual type, fuel/charging, duty, supplier and approved-site phase. Distinguish measured values, documented zero, nonapplicable and open amounts. Measure or document separate learner/instructor work; no standard distance, energy, copies, materials or elapsed hours inferred from a law or the consultation."
@@ -1084,7 +1089,7 @@ dataset_production:
 validation_rules:
   - rule_id: validate_reference_gate
     applies_to: "ATB course and original certificate"
-    rule: "Verify one trainee plus one distinct all-element satisfactory course lineage under approved operator and scope and initial valid issue linked to that completion. Require actual entire retraining and separate first original if a retake is counted. Match amended, void and replacement paperwork to the original before counting."
+    rule: "Verify one trainee and one distinct satisfactory all-element course under the approved ATB. For the cited edition require at least two hours of actual practical on-road riding per trainee in Element E. Match the authorized Element E instructor to the completion and signature on the first valid DL196 original. Hold cases with unresolved duration or signatory evidence outside N until verified. A retake requires its own fully completed course and first original."
     source_ids:
       - dvsa-atb-authorized-training
       - dvsa-atb-course-delivery
@@ -1137,11 +1142,11 @@ data_sources:
   - id: "dvsa-atb-course-delivery"
     type: "official_guidance"
     reference: "https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/4-providing-compulsory-basic-training-cbt-courses"
-    used_for: "DVSA ATB Manual Chapter 4 §§4.4–4.7, five required elements and fully satisfactory completion before issue even if previously trained. Statutory duration does not supply actual workloads."
+    used_for: "DVSA ATB Manual chapter 4 §§4.4–4.7 and 4.12. Five required elements and at least two hours of practical on-road training per trainee in Element E, including previously trained trainees. Physical inventory uses observed workloads."
   - id: "dvsa-atb-dl196"
     type: "official_guidance"
     reference: "https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/5-certificates-of-completion-dl196s"
-    used_for: "DVSA ATB Manual Chapter 5 §§5.1, 5.3–5.10 and 5.16–5.19. Required first original after success, controlled paper stock, issuer, retained evidence and duplicates. Copy quantities determined from actual stock and issued form."
+    used_for: "DVSA ATB Manual chapter 5 §§5.1, 5.3–5.10 and 5.16–5.19. Section 5.10 requires the Element E instructor to complete and sign the original. Use actual controlled form issue, stock, retained copies and duplicate status."
   - id: "dvsa-cbt-consultation-2026"
     type: "official_guidance"
     reference: "https://www.gov.uk/government/consultations/improving-moped-and-motorcycle-training-testing-and-licensing/improving-moped-and-motorcycle-training-testing-and-licensing"
@@ -1156,21 +1161,21 @@ data_sources:
     used_for: "ITU-T L.1410 November 2024 §§7.2.3.5 and 7.3.3.9. ICT device, service and provider boundaries only; no prescribed ATB equipment or quantitative default."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4ffac699418735790ad14015a0e4196a2e0814f059db8c22efdda6e62fbf9f54"
+  source_sha256: "sha256:7ddaabd94c9bc5bd7d0812e9ea9443d6bbe0460d76148823ccfe90f0addd070d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6584"
+    - unit_id: "normative_6895"
       family: "system_boundary"
       span:
         start:
-          offset: 6584
+          offset: 6895
           line: 57
           column: 1
         end:
-          offset: 10553
+          offset: 10952
           line: 77
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First attributable ATB course preparation or official enrolment for the distinct qualifying episode. |\n| starting_condition_role | Marks the beginning of the represented provider's delivery. Learner commute and provisional licence application remain outside. Earlier unrelated courses remain separate. |\n| product_classification_scope | CPC 3.0 92919 specifically includes training for motorcycle driving licences. This method represents required basic learning, separate from recreational riding instruction under 92912, full licensing and independent tests. |\n| recursive_input_rule | Carry the same observed course records into approved-site practice, road instruction and original issuance. Add separately commissioned practice venue, equipment or training inputs only within the actual provider scope and ownership or user boundary. |\n| upstream_dataset_requirement | Use the actual time and broad region for venue power, vehicle technologies, energy supply, consumables, protective equipment and asset lifetimes. Attribute only purchased or delivered stages with compatible data and no overlapping vehicle use, direct emission or shared asset packages. |\n| disclosure | Declare guide edition, approved provider/course attributes, anonymized completion and issuance lineage, observed stage roles and physical methods. No public trainee identifiers, certificate serials, exact practice routes or riding instructions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| regulated_training_provider | Provider eligibility and operative course scope | Represent a DVSA-regulated CBT course supplied by an ATB with appropriately certified CBT instructors. Use observed provider responsibility and approved practice site. General driving-instructor credential, registration of provider, licence grant and DVSA examination are separate services. Include actual in-course assessment as part of instruction. Do not treat proposed consultation changes as enacted. | unsd-cpc3-2025, dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites |\n| full_course_all_elements | Five authorized instructional elements | Include attributable classroom, approved off-road site and supervised on-road teaching activities and prerequisite or final in-course checks. Use actual instructor and trainee use, with teaching and supervision energy on documented vehicles. Match the same course across split sessions and keep actual route-class and site-use measurements without enumerating manoeuvres. | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites |\n| complete_and_issue_once | Satisfactory completion and original handover | Link documented satisfactory completion of all applicable elements with first valid original DL196 issuance by the competent instructor on behalf of the ATB. Include contemporaneous original record creation and handover, as well as identifiable supplied form media. The boundary ends before later regulator batch reporting, archival administration, replacement-only work and independent examinations. The physical treatment of actual consumed original media can be assigned as a separate lifecycle stage. | dvsa-atb-dl196, dvsa-atb-course-delivery, dvsa-cbt-consultation-2026 |\n| disjoint_assets_and_use | Own, shared, learner and supplied physical support | Include observed training-stage use of motorcycles, fuel or charge, approved site and room, clothing or helmet actually used, controlled paper, communications and supporting equipment. Attribute learner-supplied vehicle or kit only to in-course use, separately from provider-owned account or rental already bundled in delivery. Exclude attendee transport to the course and independent riding before or after it. | dvsa-atb-course-delivery, dvsa-atb-practice-sites, dvsa-atb-dl196, eu-pef-2021, itu-l1410-2024 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | First attributable ATB course preparation or official enrolment for the distinct qualifying episode. |\n| starting_condition_role | Marks the beginning of the represented provider's delivery. Learner commute and provisional licence application remain outside. Earlier unrelated courses remain separate. |\n| product_classification_scope | CPC 3.0 92919 specifically includes training for motorcycle driving licences. This method represents required basic learning, separate from recreational riding instruction under 92912, full licensing and independent tests. |\n| recursive_input_rule | Carry the same observed course records into approved-site practice, road instruction and original issuance. Add separately commissioned practice venue, equipment or training inputs only within the actual provider scope and ownership or user boundary. |\n| upstream_dataset_requirement | Use the actual time and broad region for venue power, vehicle technologies, energy supply, consumables, protective equipment and asset lifetimes. Attribute only purchased or delivered stages with compatible data and no overlapping vehicle use, direct emission or shared asset packages. |\n| disclosure | Declare guide edition, approved provider/course attributes, anonymized completion and issuance lineage, observed stage roles and physical methods. No public trainee identifiers, certificate serials, exact practice routes or riding instructions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| regulated_training_provider | Provider eligibility and operative course scope | Represent a DVSA-regulated CBT course supplied by an ATB with appropriately certified CBT instructors. Use observed provider responsibility and approved practice site. General driving-instructor credential, registration of provider, licence grant and DVSA examination are separate services. Include actual in-course assessment as part of instruction. Do not treat proposed consultation changes as enacted. | unsd-cpc3-2025, dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites |\n| full_course_all_elements | Five authorized instructional elements | Include attributable classroom, approved off-road site and supervised on-road teaching with all required in-course checks. Under the cited DVSA edition (§§4.6 and 4.12), each trainee must receive at least two hours of practical on-road riding in Element E, including experienced and repeat trainees. Verify actual riding time for that trainee across the same course, separating it from theory and other activity. Collect actual activity, vehicle use and energy by role for the inventory. The minimum establishes course eligibility. | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites |\n| complete_and_issue_once | Satisfactory completion and original handover | Link verified satisfactory completion of all applicable elements and the Element E duration check to the first valid original DL196. The authorized instructor who conducted Element E completes and signs the original for the ATB. Include original record creation, handover and identifiable form media. The boundary ends at first valid issue. Account for actual original-media treatment as a separate lifecycle stage where applicable. | dvsa-atb-dl196, dvsa-atb-course-delivery, dvsa-cbt-consultation-2026 |\n| disjoint_assets_and_use | Own, shared, learner and supplied physical support | Include observed training-stage use of motorcycles, fuel or charge, approved site and room, clothing or helmet actually used, controlled paper, communications and supporting equipment. Attribute learner-supplied vehicle or kit only to in-course use, separately from provider-owned account or rental already bundled in delivery. Exclude attendee transport to the course and independent riding before or after it. | dvsa-atb-course-delivery, dvsa-atb-practice-sites, dvsa-atb-dl196, eu-pef-2021, itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1187,11 +1192,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6584
+              offset: 6895
               line: 57
               column: 1
             end:
-              offset: 6605
+              offset: 6916
               line: 57
               column: 22
           text: "## 5. System Boundary"
@@ -1207,15 +1212,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38563"
+    - unit_id: "normative_39243"
       family: "allocation"
       span:
         start:
-          offset: 38563
+          offset: 39243
           line: 608
           column: 1
         end:
-          offset: 41228
+          offset: 41908
           line: 617
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| subdivide_observed_delivery | Instructor and learner duty by teaching stage | Subdivide resource pools by actual classroom, approved site, road and original issuance stage. Directly tag private supervised vehicle work, allocated shared instruction and observed dedicated site or document inputs. Separate lender and renter mode and learner-supplied or ATB-owned resources. If the same delivery is documented by ATB and an external supplier, reconcile one included exchange and disclose who owns each stage. | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites, eu-pef-2021 |\n| shared_physical_denominators | Group instruction, fuel and premises | Use a compatible physical driver for each shared pool, such as actual supported learner-hours sharing a single instructor, compatible working vehicle-hours or validated comparable mileage for measured energy, or actual occupied area-time for a venue. Collect the complete relevant group or period on the same basis, including other courses, uses and relevant idle/base loads. Use participant count only if active exposure and service are equivalent and observed. Do not use the consultation figures, licence counts or course price as a share. | dvsa-atb-course-delivery, dvsa-atb-practice-sites, eu-pef-2021, itu-l1410-2024 |\n| incomplete_course_cohort | Unfinished and no-output work with period bridge | Keep actual eligible preparations, no-show resource use, withdrawals and unsatisfactory or absent first issue in a dated cohort ledger. Retain comparable closed no-output physical work in the declared service-family numerator. Bridge pending and multi-session activity without counting an output early. A verified distinct complete retake has its own lineage; prior unfinished efforts and certificate-only replacements do not form its extra outputs or duplicate the prior physical work. | dvsa-atb-course-delivery, dvsa-atb-dl196, dvsa-cbt-consultation-2026, eu-pef-2021 |\n| asset_and_supplier_lifetimes | Vehicle, site, gear and ICT lifetimes | Attribute distinct manufacturing and relevant maintenance, replacement and end-of-life with the same physical-use driver during the actual case and over the complete useful life, including non-CBT and idle uses as applicable. Use actual consumed parts at net observable change, appropriate asset scope and separately documented treatment. If a lease, vehicle-use package or data service includes a stage, do not add the same production, energy or treatment again. | dvsa-atb-practice-sites, eu-pef-2021, itu-l1410-2024 |\n\n"
@@ -1235,11 +1240,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38563
+              offset: 39243
               line: 608
               column: 1
             end:
-              offset: 38603
+              offset: 39283
               line: 608
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1255,18 +1260,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58576"
+    - unit_id: "normative_59607"
       family: "validation"
       span:
         start:
-          offset: 58576
+          offset: 59607
           line: 655
           column: 1
         end:
-          offset: 60735
+          offset: 61904
           line: 664
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference_gate | ATB course and original certificate | Verify one trainee plus one distinct all-element satisfactory course lineage under approved operator and scope and initial valid issue linked to that completion. Require actual entire retraining and separate first original if a retake is counted. Match amended, void and replacement paperwork to the original before counting. | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-dl196 |\n| validate_stage_and_scope | Training resources and distinct regulatory service | Match three internal record transfers and actual opening, practical and road teaching, controlled first issue and attributable support. Check that supervised education differs from a formal licence exam or issue and from independent leisure practice. Verify actual learner/instructor vehicles, facilities and supplied service without requiring any road lesson specifics. | unsd-cpc3-2025, dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites, dvsa-atb-dl196 |\n| validate_physical_pools | Measured capital, operating, paper and emissions | Reconcile role-tagged measured fuels, charging electricity and meters, chemical grade and stage emissions, actual paper stocks and destination, and road vehicle capital and gear by scope. Evaluate a physically comparable all-use and full-life denominator and remove overlap between suppliers, meters and use-phase processes. Note any materially unresolved exchange requiring collection. | dvsa-atb-course-delivery, dvsa-atb-dl196, eu-pef-2021, itu-l1410-2024 |\n| validate_reported_repeats | Historical national report and study population | Verify consultation Topic 6 source and footnote 7, the timeframe and reported rider basis. Do not use the printed ratio or certificate count for the narrower denominator or case burdens. Reconcile observed unsuccessful, pending, resumed and separate retake statuses without generating a reference unit before actual qualifying issue. | dvsa-cbt-consultation-2026, dvsa-atb-course-delivery, dvsa-atb-dl196 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference_gate | ATB course and original certificate | Verify one trainee and one distinct satisfactory all-element course under the approved ATB. For the cited edition require at least two hours of actual practical on-road riding per trainee in Element E. Match the authorized Element E instructor to the completion and signature on the first valid DL196 original. Hold cases with unresolved duration or signatory evidence outside N until verified. A retake requires its own fully completed course and first original. | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-dl196 |\n| validate_stage_and_scope | Training resources and distinct regulatory service | Match three internal record transfers and actual opening, practical and road teaching, controlled first issue and attributable support. Check that supervised education differs from a formal licence exam or issue and from independent leisure practice. Verify actual learner/instructor vehicles, facilities and supplied service without requiring any road lesson specifics. | unsd-cpc3-2025, dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites, dvsa-atb-dl196 |\n| validate_physical_pools | Measured capital, operating, paper and emissions | Reconcile role-tagged measured fuels, charging electricity and meters, chemical grade and stage emissions, actual paper stocks and destination, and road vehicle capital and gear by scope. Evaluate a physically comparable all-use and full-life denominator and remove overlap between suppliers, meters and use-phase processes. Note any materially unresolved exchange requiring collection. | dvsa-atb-course-delivery, dvsa-atb-dl196, eu-pef-2021, itu-l1410-2024 |\n| validate_reported_repeats | Historical national report and study population | Verify consultation Topic 6 source and footnote 7, the timeframe and reported rider basis. Do not use the printed ratio or certificate count for the narrower denominator or case burdens. Reconcile observed unsuccessful, pending, resumed and separate retake statuses without generating a reference unit before actual qualifying issue. | dvsa-cbt-consultation-2026, dvsa-atb-course-delivery, dvsa-atb-dl196 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1283,11 +1288,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58576
+              offset: 59607
               line: 655
               column: 1
             end:
-              offset: 58598
+              offset: 59629
               line: 655
               column: 23
           text: "## 9. Validation Rules"
@@ -1307,206 +1312,206 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "regulated_training_provider"
       identity_kind: "explicit"
-      unit_id: "normative_6584"
+      unit_id: "normative_6895"
       source_span:
         start:
-          offset: 8192
+          offset: 8503
           line: 72
           column: 1
         end:
-          offset: 8779
+          offset: 9090
           line: 72
           column: 588
     - pointer: "/system_boundary/rules/1"
       rule_id: "full_course_all_elements"
       identity_kind: "explicit"
-      unit_id: "normative_6584"
+      unit_id: "normative_6895"
       source_span:
         start:
-          offset: 8780
+          offset: 9091
           line: 73
           column: 1
         end:
-          offset: 9305
+          offset: 9776
           line: 73
-          column: 526
+          column: 686
     - pointer: "/system_boundary/rules/2"
       rule_id: "complete_and_issue_once"
       identity_kind: "explicit"
-      unit_id: "normative_6584"
+      unit_id: "normative_6895"
       source_span:
         start:
-          offset: 9306
+          offset: 9777
           line: 74
           column: 1
         end:
-          offset: 9959
+          offset: 10358
           line: 74
-          column: 654
+          column: 582
     - pointer: "/system_boundary/rules/3"
       rule_id: "disjoint_assets_and_use"
       identity_kind: "explicit"
-      unit_id: "normative_6584"
+      unit_id: "normative_6895"
       source_span:
         start:
-          offset: 9960
+          offset: 10359
           line: 75
           column: 1
         end:
-          offset: 10551
+          offset: 10950
           line: 75
           column: 592
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_observed_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_38563"
+      unit_id: "normative_39243"
       source_span:
         start:
-          offset: 38676
+          offset: 39356
           line: 612
           column: 1
         end:
-          offset: 39281
+          offset: 39961
           line: 612
           column: 606
     - pointer: "/allocation_rules/1"
       rule_id: "shared_physical_denominators"
       identity_kind: "explicit"
-      unit_id: "normative_38563"
+      unit_id: "normative_39243"
       source_span:
         start:
-          offset: 39282
+          offset: 39962
           line: 613
           column: 1
         end:
-          offset: 39979
+          offset: 40659
           line: 613
           column: 698
     - pointer: "/allocation_rules/2"
       rule_id: "incomplete_course_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_38563"
+      unit_id: "normative_39243"
       source_span:
         start:
-          offset: 39980
+          offset: 40660
           line: 614
           column: 1
         end:
-          offset: 40632
+          offset: 41312
           line: 614
           column: 653
     - pointer: "/allocation_rules/3"
       rule_id: "asset_and_supplier_lifetimes"
       identity_kind: "explicit"
-      unit_id: "normative_38563"
+      unit_id: "normative_39243"
       source_span:
         start:
-          offset: 40633
+          offset: 41313
           line: 615
           column: 1
         end:
-          offset: 41226
+          offset: 41906
           line: 615
           column: 594
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_gate"
       identity_kind: "explicit"
-      unit_id: "normative_58576"
+      unit_id: "normative_59607"
       source_span:
         start:
-          offset: 58671
+          offset: 59702
           line: 659
           column: 1
         end:
-          offset: 59137
+          offset: 60306
           line: 659
-          column: 467
+          column: 605
     - pointer: "/validation_rules/1"
       rule_id: "validate_stage_and_scope"
       identity_kind: "explicit"
-      unit_id: "normative_58576"
+      unit_id: "normative_59607"
       source_span:
         start:
-          offset: 59138
+          offset: 60307
           line: 660
           column: 1
         end:
-          offset: 59706
+          offset: 60875
           line: 660
           column: 569
     - pointer: "/validation_rules/2"
       rule_id: "validate_physical_pools"
       identity_kind: "explicit"
-      unit_id: "normative_58576"
+      unit_id: "normative_59607"
       source_span:
         start:
-          offset: 59707
+          offset: 60876
           line: 661
           column: 1
         end:
-          offset: 60246
+          offset: 61415
           line: 661
           column: 540
     - pointer: "/validation_rules/3"
       rule_id: "validate_reported_repeats"
       identity_kind: "explicit"
-      unit_id: "normative_58576"
+      unit_id: "normative_59607"
       source_span:
         start:
-          offset: 60247
+          offset: 61416
           line: 662
           column: 1
         end:
-          offset: 60733
+          offset: 61902
           line: 662
           column: 487
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6584"
+      unit_id: "normative_6895"
       source_span:
         start:
-          offset: 6584
+          offset: 6895
           line: 57
           column: 1
         end:
-          offset: 6605
+          offset: 6916
           line: 57
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6584"
+      unit_id: "normative_6895"
       source_span:
         start:
-          offset: 6633
+          offset: 6944
           line: 61
           column: 1
         end:
-          offset: 8119
+          offset: 8430
           line: 68
           column: 262
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38563"
+      unit_id: "normative_39243"
       source_span:
         start:
-          offset: 38563
+          offset: 39243
           line: 608
           column: 1
         end:
-          offset: 38603
+          offset: 39283
           line: 608
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58576"
+      unit_id: "normative_59607"
       source_span:
         start:
-          offset: 58576
+          offset: 59607
           line: 655
           column: 1
         end:
-          offset: 58598
+          offset: 59629
           line: 655
           column: 23
 projection_metadata:
@@ -1516,5 +1521,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4ffac699418735790ad14015a0e4196a2e0814f059db8c22efdda6e62fbf9f54"
-  generated_content_sha256: "sha256:1df9dffc41741ede07c829e5e83fb5b8a0297aab5fc19d7e9f466f0251f1bc3e"
+    sha256: "sha256:7ddaabd94c9bc5bd7d0812e9ea9443d6bbe0460d76148823ccfe90f0addd070d"
+  generated_content_sha256: "sha256:75b3aff8c37260ec2905ad5ea401e273bdebaa220a411ebe02988a6ff979f57f"

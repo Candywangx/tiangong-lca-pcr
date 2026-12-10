@@ -4,28 +4,28 @@ source_markdown: pcr.en-US.md
 product_category_identity:
   canonical_pcr_id: "pcr.community-social-and-personal-services.public-administration-and-other-services-provided-to-the-community-as-a-01837dcb.executive-and-legislative-services"
   classification_refs: "CPC 3.0 91111, narrower legislative administration scope (unsd-cpc3-2025)"
-  covered_products: "Administrative delivery of a completed in-person plenary sitting of one legislative chamber, with its required official record"
+  covered_products: "Administrative delivery of a completed in-person plenary sitting of one legislative chamber, with the official handoff of its required record"
   excluded_products: "Separate committee or parallel hall business, remote-only or hybrid sittings, executive administration, financial and fiscal services, overall planning and statistical services, elections, public tours, legislative outcomes, and standalone publication and broadcasting services"
   representative_product: "Completed in-person legislative plenary sitting administration"
-  production_route: "Docket and chamber preparation → supported in-person proceedings → official record acceptance and first release"
-  market_state: "Delivered public service with one identifiable completed sitting and the chamber's required published or formally filed record"
+  production_route: "Docket and chamber preparation → supported in-person proceedings → official record approval and handoff under sb_handoff"
+  market_state: "Delivered public service with one identifiable completed sitting and documented handoff of the chamber’s required official record under sb_handoff"
 functional_unit:
   what: "Administer one in-person plenary sitting of the declared legislative chamber and deliver its required official record"
   how_much: "1 completed sitting"
-  how_well: "The sitting has an official opening and close, and its record has been approved and released or formally filed under the chamber's standing procedure"
-  how_long_or_cycle: "From attributable preparation through first official issue or filing. Record elapsed opening-to-close time, suspension intervals, active proceedings and attributable setup and closeout separately"
+  how_well: "The sitting has an official opening and close, and the approved record has reached official handoff under the chamber’s standing procedure as defined in sb_handoff"
+  how_long_or_cycle: "From attributable preparation through the official record handoff under sb_handoff. Record elapsed opening-to-close time, suspension intervals, active proceedings and attributable setup and closeout separately"
   reference_flow_link: "sitting_service"
 system_boundary:
   rules:
     - rule_id: sb_chamber_cycle
       applies_to: "Administrative delivery"
-      rule: "Include agenda and division preparation, clerk and presiding support, chamber setup and restoration, dedicated access control and cleaning, actual legislative proceedings, recording or interpretation when required, editing, quality check and first official release or filing. Include resource use during suspensions while the chamber remains reserved. Identify actual preheating and cooldown by operating records."
+      rule: "Include agenda and division preparation, clerk and presiding support, chamber setup and restoration, dedicated access control and cleaning, actual legislative proceedings, recording or interpretation when required, editing, quality check and official record handoff under sb_handoff. Include resource use during suspensions while the chamber remains reserved. Identify actual preheating and cooldown by operating records."
       source_ids:
         - ca-commons-sitting-362
         - uk-commons-accounts-2025
     - rule_id: sb_handoff
       applies_to: "Official record"
-      rule: "End delivery at first controlled release or filing of the required accepted record. Include editing and failed render or delivery attempts before acceptance and attributable staging up to handoff. Report post-handoff audience streaming, downloads, long-term archive access and separate onward distribution outside the boundary. Include an audio or video feed only where required for administration or official record production up to the controlled handoff."
+      rule: "End delivery at the first authorised release of the approved record when the chamber’s standing procedure requires release for delivery. End at the first formal filing of the approved record when that procedure designates filing itself as completed delivery. Use the documented time of the applicable event. Include editing, failed render or delivery attempts and attributable staging through handoff. Report post-handoff audience streaming, downloads, long-term archive access and separate onward distribution outside the boundary. Include an audio or video feed only where required for administration or official record production up to the controlled handoff."
       source_ids:
         - ca-commons-sitting-362
         - uk-commons-accounts-2025
@@ -67,8 +67,9 @@ reference_flow_definition:
     - "suspension and closing times"
     - "preparation and closeout windows"
     - "declared occupancy and active duration profile"
-    - "required record"
-    - "language and release or filing timestamp"
+    - "required record and language"
+    - "applicable standing procedure"
+    - "handoff route and timestamp"
     - "production and distribution handoff"
     - "accounting period and seasonal coverage"
     - "shared plant"
@@ -83,7 +84,7 @@ measurement_rules:
       name: "Number of items"
       uuid: ""
     required_unit: "item"
-    rule: "Count unique completed sittings with their required official record using cp_register. The unit item represents one Item(s) in the referenced unit group. Compare duration and function within like strata. Hours, participants, speeches and pages are explanatory drivers."
+    rule: "Count unique completed sittings with a verified official record handoff under sb_handoff using cp_register. The unit item represents one Item(s) in the referenced unit group. Compare duration and function within like strata. Hours, participants, speeches and pages are explanatory drivers."
   - id: energy_meter_basis
     applies_to: "electricity, gas and purchased heat"
     required_property_ref:
@@ -112,9 +113,9 @@ process_map:
     role: "Legislative proceedings and facilities"
     quantitative_reference: "1 completed sitting"
   - id: issue_record
-    name: "Official record preparation and release"
+    name: "Official record preparation and handoff"
     inclusion: "required"
-    inclusion_condition: "Actual capture, editing, staging and first issue or filing"
+    inclusion_condition: "Actual capture, editing, staging and official handoff under sb_handoff"
     role: "Official record delivery and reference output"
     quantitative_reference: "1 completed sitting"
   - id: supply_capital
@@ -494,7 +495,7 @@ process_inventory:
                 - uk-commons-accounts-2025
             ranges: []
   - id: issue_record
-    label: "Official record preparation and release"
+    label: "Official record preparation and handoff"
     inputs:
       product:
         - row_id: record_electricity
@@ -502,7 +503,7 @@ process_inventory:
           name: "Grid electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Include the segregated capture, edit, render, check and pre-release storage load, with attributed cooling. Prevent overlap with chamber electricity and the hosting supplier."
+          description: "Include the segregated capture, edit, render, check and storage load up to official handoff, with attributed cooling. Prevent overlap with chamber electricity and the hosting supplier."
           amount:
             expression: "Collection-protocol attribution and positive completed-sitting denominator"
             value_mode: "calculated_value"
@@ -517,11 +518,11 @@ process_inventory:
                 - uk-commons-accounts-2025
             ranges: []
         - row_id: record_hosting
-          role: "Managed pre-release digital record hosting"
-          name: "Managed pre-release digital record hosting"
+          role: "Managed digital record hosting before official handoff"
+          name: "Managed digital record hosting before official handoff"
           flow_type: "product"
           property_unit: "Number of items / item"
-          description: "Include only actual outsourced staging through the first issue or filing. One contract unit represents a declared staging job with an explicit retention window, compute and storage scope and energy/asset coverage. Require use-linked supplier inventory or subdivided activity data."
+          description: "Include only actual outsourced staging through official handoff under sb_handoff. One contract unit represents a declared staging job with an explicit retention window, compute and storage scope and energy/asset coverage. Require use-linked supplier inventory or subdivided activity data."
           amount:
             expression: "Collection-protocol attribution and positive completed-sitting denominator"
             value_mode: "calculated_value"
@@ -546,7 +547,7 @@ process_inventory:
           name: "Completed in-person legislative plenary sitting administration"
           flow_type: "product"
           property_unit: "Number of items / item"
-          description: "Release one service output for one unique completed sitting. Bind its official issue or filing to the sitting register. Subsequent copies and multi-format releases remain parts of the same output."
+          description: "Count one service output for each unique completed sitting at the official handoff under sb_handoff. Link the documented handoff to the sitting register. Subsequent copies and multi-format releases remain parts of the same output."
           amount:
             expression: "1 item"
             value_mode: "fixed_value"
@@ -695,12 +696,12 @@ dataset_production:
     - protocol_id: cp_register
       process_id: "issue_record"
       flow_role: "Completed service, eligibility and timing"
-      record_type: "Sitting register and issued record"
-      raw_fields: "chamber and event ID, mode, venue, status, zone schedule, opening/suspension/close, staffing/occupancy profile, timezone, record version and disposition"
-      collection_method: "Join official minutes and authorised issue record by chamber and sitting ID. Mark late issues, corrections and cancellations; ensure full count coverage."
+      record_type: "Sitting register and official handoff record"
+      raw_fields: "chamber and event ID, mode, venue, status, zone schedule, opening/suspension/close, staffing/occupancy profile, timezone, approved record version, applicable standing procedure, handoff route and timestamp"
+      collection_method: "Join the official minutes to the authorised release or qualifying filing record by chamber and sitting ID. Check the event against sb_handoff. Mark late handoffs, corrections and cancellations and reconcile the count."
       unit: "item, min, persons"
       frequency: "Every scheduled sitting and closure"
-      temporal_coverage: "Full accounting window, including recess and the linked preparation and release tails"
+      temporal_coverage: "Full accounting window, including recess and the linked preparation and handoff tails"
       site_scope: "One declared chamber, alternate venues identified"
       aggregation_rule: "per declared reference flow"
       quality_evidence: "Register and official record, time and season reconciliation, exception ledger"
@@ -712,7 +713,7 @@ dataset_production:
       collection_method: "Subdivide direct load and allocate only the relevant shared pool to work orders, using actual usage and consistently logged idle state."
       unit: "kWh"
       frequency: "At available meter interval / per job"
-      temporal_coverage: "Same issue-linked cohort"
+      temporal_coverage: "Same handoff-linked cohort"
       site_scope: "Preparation workrooms and assigned devices"
       aggregation_rule: "per declared reference flow"
       quality_evidence: "Time-matched instruments, bookings and parent reconciliation"
@@ -724,7 +725,7 @@ dataset_production:
       collection_method: "Use measured stock/consumption or grade-specific count-to-mass. For toner document attributable use and reconcile common cartridges."
       unit: "kg"
       frequency: "Every in-scope print run; stock period close"
-      temporal_coverage: "Same issue-linked cohort"
+      temporal_coverage: "Same handoff-linked cohort"
       site_scope: "Allocated print locations or supplier"
       aggregation_rule: "per declared reference flow"
       quality_evidence: "Mass or batch specifications, test records and stock balance"
@@ -784,7 +785,7 @@ dataset_production:
       collection_method: "Verify ordered event-specific actual trips, convert passenger journeys to passenger-kilometres, and add separate activity rows for other verified transport modes or freight."
       unit: "pkm"
       frequency: "Each actual trip"
-      temporal_coverage: "Same issue-linked cohort"
+      temporal_coverage: "Same handoff-linked cohort"
       site_scope: "Ordered supporting activities and observed routes"
       aggregation_rule: "per declared reference flow"
       quality_evidence: "Route evidence and exclusion of attendance and commuting"
@@ -828,11 +829,11 @@ dataset_production:
       process_id: "issue_record"
       flow_role: "Record production power"
       record_type: "Device or circuit meters, render and job logs"
-      raw_fields: "meter IDs, work durations, processing and storage scope, peak and idle power, usage and cooling, issue cut-off"
+      raw_fields: "meter IDs, work durations, processing and storage scope, peak and idle power, usage and cooling, official handoff cut-off"
       collection_method: "Assign measured capture, editing and staging load to accepted record chain, including retries. Calibrate time-weighted proxy where needed. Reconcile excluded external hosting and chamber imports."
       unit: "kWh"
-      frequency: "Meter interval and every issue job"
-      temporal_coverage: "From capture through first issue or filing"
+      frequency: "Meter interval and every record job"
+      temporal_coverage: "From capture through official handoff"
       site_scope: "Local recording, editing and hosting interfaces"
       aggregation_rule: "per declared reference flow"
       quality_evidence: "Meter calibration, log and platform reconciliation"
@@ -844,7 +845,7 @@ dataset_production:
       collection_method: "Link the attributable service amount to physical activities and the supplied inventory. If boundaries cannot be verified, carry an explicit material coverage gap."
       unit: "item, CPU-h, GB-h"
       frequency: "Each contracted record job"
-      temporal_coverage: "Actual attributable staging through first issue"
+      temporal_coverage: "Actual attributable staging through official handoff"
       site_scope: "Supplier site and customer delivery point"
       aggregation_rule: "per declared reference flow"
       quality_evidence: "Contract and matched activity, power and capital coverage"
@@ -863,7 +864,7 @@ dataset_production:
   calculation_rules:
     - id: normalize_sitting
       applies_to: "all inventory rows"
-      rule: "Choose a chamber, eligible service stratum and covered cohort. Count N unique completed sittings under cp_register, each paired with its required official record. For each exchange pool, let A be the period total assigned solely to the N eligible sittings after matching direct, shared and readiness components. Inventory amount = A divided by N in the exchange's physical unit per sitting. Use the same completed cohort for numerator and denominator, even if related resource use spans a period boundary. For the linked reference output report 1 item."
+      rule: "Choose a chamber, eligible service stratum and covered cohort. Count N unique completed sittings under cp_register, each linked to its verified official record handoff under sb_handoff. For each exchange pool, let A be the period total assigned solely to the N eligible sittings after matching direct, shared and readiness components. Inventory amount = A divided by N in the exchange's physical unit per sitting. Use the same completed cohort for numerator and denominator, even if related resource use spans a period boundary. For the linked reference output report 1 item."
       inputs:
         - cp_register
         - "matched physical totals"
@@ -909,8 +910,8 @@ dataset_production:
   data_quality_requirements:
     - id: dq_register
       applies_to: "Count and function"
-      requirement: "Every output is supported by an official chamber register and its official issue or filing. Declare gaps, include qualifying short sittings, and separate hybrid meetings by eligibility."
-      evidence: "Register, disposition ledger, event linkage"
+      requirement: "Support each output with the official chamber register, applicable standing procedure and documented handoff under sb_handoff. Declare gaps, include qualifying short sittings, and separate hybrid meetings by eligibility."
+      evidence: "Register, standing procedure, handoff record and event linkage"
     - id: dq_period
       applies_to: "Readiness, inventory and normalization"
       requirement: "Cover a representative operating period including sitting and non-sitting conditions and seasonal heating and cooling if a representative average is requested. State the sampling frame and separate strata when needed, use observed stratum counts for weighted aggregation, and retain accounting windows, receipt timing and scope."
@@ -922,7 +923,7 @@ dataset_production:
 validation_rules:
   - rule_id: val_count
     applies_to: "Reference output and denominator"
-    rule: "Reject zero or missing completed count, ambiguous chamber and date/time zone, unsatisfied official-record requirement, duplicate sittings, unlinked resource periods and hybrid or other out-of-scope outputs. Detect an unresolved shared record spanning facilities before counting it. Distinguish custody of the written record from downstream distribution."
+    rule: "Reject zero or missing completed count, ambiguous chamber and date/time zone, unverified official record handoff under sb_handoff, duplicate sittings, unlinked resource periods and hybrid or other out-of-scope outputs. Detect an unresolved shared record spanning facilities before counting it. Distinguish custody of the written record from downstream distribution."
     source_ids:
       - ca-commons-sitting-362
   - rule_id: val_closure
@@ -956,7 +957,7 @@ published_dataset_profile:
   excluded_use: "Whole parliamentary-estate or national government footprint, political outcome appraisal, policy effects, independent broadcast, separate committees, and extrapolation to remote or hybrid operation"
   required_metadata: "Declared reference, identifiers, regime and cohort, process boundaries, facility and supplier interfaces, inventories and period, measurement and allocations, treatment and capital lifespan evidence"
   required_quality_disclosure: "Reconciliation and exclusions, disabled or missing flows, supplier stages, quality and uncertainty of proxy meters and capital life and utilization, positive count and comparable service limitations"
-  update_trigger: "New venue or plant service, changes in sitting mode, required official record, publishing interfaces, energy supplier, shared capacity, outsourced scope or relevant equipment changes"
+  update_trigger: "New venue or plant service, changes in sitting mode, required official record, handoff procedure or publishing interfaces, energy supplier, shared capacity, outsourced scope or relevant equipment changes"
 data_sources:
   - id: "unsd-cpc3-2025"
     type: "official_guidance"
@@ -976,21 +977,21 @@ data_sources:
     used_for: "Subdivision then causally justified allocation. Specific chamber drivers and lifetime ledgers are PCR rules."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c20256f77c104fb13fed096b868d6f23f4d0e84d81b3298a50c1399d1e4c75a3"
+  source_sha256: "sha256:6ddb1f54df44c2e2f6efcfa2ee8bf36d663495a33e17b410d5ea5dec96aca868"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5941"
+    - unit_id: "normative_6136"
       family: "system_boundary"
       span:
         start:
-          offset: 5941
+          offset: 6136
           line: 58
           column: 1
         end:
-          offset: 9248
+          offset: 9658
           line: 78
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified public chamber has an authorised calendar, a planned legislative agenda and allocated venue support |\n| starting_condition_role | Provider prepares and delivers the sitting with a verifiable administrative docket and official record |\n| product_classification_scope | In-person plenary sitting administration for one legislative chamber |\n| recursive_input_rule | Treat contracted sitting support as a compatible upstream service or split it into physical inputs. Count the actual contracted function once. Previous sittings and their outcomes are context. |\n| upstream_dataset_requirement | Match electricity, fuels, water, materials, supplier services, waste treatment, and capital manufacture, installation, replacements and retirement to their actual interfaces, geography, period and technology |\n| disclosure | Distinguish direct collection, attributed shared operations, supplier life-cycle inventory, and capital scenarios. Describe responsibility, missing stages, actual treatment routes and coverage before downstream use. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_chamber_cycle` | Administrative delivery | Include agenda and division preparation, clerk and presiding support, chamber setup and restoration, dedicated access control and cleaning, actual legislative proceedings, recording or interpretation when required, editing, quality check and first official release or filing. Include resource use during suspensions while the chamber remains reserved. Identify actual preheating and cooldown by operating records. | `ca-commons-sitting-362`, `uk-commons-accounts-2025` |\n| `sb_handoff` | Official record | End delivery at first controlled release or filing of the required accepted record. Include editing and failed render or delivery attempts before acceptance and attributable staging up to handoff. Report post-handoff audience streaming, downloads, long-term archive access and separate onward distribution outside the boundary. Include an audio or video feed only where required for administration or official record production up to the controlled handoff. | `ca-commons-sitting-362`, `uk-commons-accounts-2025` |\n| `sb_support` | Estate and support services | Include the attributable electricity, heating, cooling, ventilation, sanitary water and waste, event-specific logistics ordered by the provider, and sitting-specific paid support. Separate independent tenant, tourism, commercial catering, member travel to attend, commuting, parallel legislative and executive activities. Split shared seats, rooms, utility plants and digital infrastructure by their own service drivers. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `sb_whole_life` | Capital and treatments | Include attributable building, fit-out and installed or rented equipment production, installation, actual or projected refurbishment and replacement, and end-of-life treatment. Link water supply, sewer and waste treatment to recorded routes. Classify a result with missing material lifecycle burdens or unverifiable attributable supplier activity as a partial inventory with explicit gaps. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified public chamber has an authorised calendar, a planned legislative agenda and allocated venue support |\n| starting_condition_role | Provider prepares and delivers the sitting with a verifiable administrative docket and official record |\n| product_classification_scope | In-person plenary sitting administration for one legislative chamber |\n| recursive_input_rule | Treat contracted sitting support as a compatible upstream service or split it into physical inputs. Count the actual contracted function once. Previous sittings and their outcomes are context. |\n| upstream_dataset_requirement | Match electricity, fuels, water, materials, supplier services, waste treatment, and capital manufacture, installation, replacements and retirement to their actual interfaces, geography, period and technology |\n| disclosure | Distinguish direct collection, attributed shared operations, supplier life-cycle inventory, and capital scenarios. Describe responsibility, missing stages, actual treatment routes and coverage before downstream use. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_chamber_cycle` | Administrative delivery | Include agenda and division preparation, clerk and presiding support, chamber setup and restoration, dedicated access control and cleaning, actual legislative proceedings, recording or interpretation when required, editing, quality check and official record handoff under `sb_handoff`. Include resource use during suspensions while the chamber remains reserved. Identify actual preheating and cooldown by operating records. | `ca-commons-sitting-362`, `uk-commons-accounts-2025` |\n| `sb_handoff` | Official record | End delivery at the first authorised release of the approved record when the chamber’s standing procedure requires release for delivery. End at the first formal filing of the approved record when that procedure designates filing itself as completed delivery. Use the documented time of the applicable event. Include editing, failed render or delivery attempts and attributable staging through handoff. Report post-handoff audience streaming, downloads, long-term archive access and separate onward distribution outside the boundary. Include an audio or video feed only where required for administration or official record production up to the controlled handoff. | `ca-commons-sitting-362`, `uk-commons-accounts-2025` |\n| `sb_support` | Estate and support services | Include the attributable electricity, heating, cooling, ventilation, sanitary water and waste, event-specific logistics ordered by the provider, and sitting-specific paid support. Separate independent tenant, tourism, commercial catering, member travel to attend, commuting, parallel legislative and executive activities. Split shared seats, rooms, utility plants and digital infrastructure by their own service drivers. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `sb_whole_life` | Capital and treatments | Include attributable building, fit-out and installed or rented equipment production, installation, actual or projected refurbishment and replacement, and end-of-life treatment. Link water supply, sewer and waste treatment to recorded routes. Classify a result with missing material lifecycle burdens or unverifiable attributable supplier activity as a partial inventory with explicit gaps. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1007,11 +1008,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5941
+              offset: 6136
               line: 58
               column: 1
             end:
-              offset: 5962
+              offset: 6157
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -1027,15 +1028,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30744"
+    - unit_id: "normative_31249"
       family: "allocation"
       span:
         start:
-          offset: 30744
+          offset: 31249
           line: 507
           column: 1
         end:
-          offset: 34012
+          offset: 34517
           line: 517
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_direct_first` | Operating inventories | Use meter or work-order subdivision first. Tag raw intervals, materials, transfers and service events by chamber and role. Deduct directly assigned quantities from each matched parent pool before splitting its remainder. Never add an attributed child load to the same parent load. Account for every balance with the meter's or record's documented uncertainty. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_variable` | Common building and digital pools | Partition by matching site, zone, period and operating regime. Allocate variable cooling and heating by measured delivered thermal energy or a calibrated load model. For common lighting or ventilation use controlled zone power or energy weighted by enabled intervals. Use person-hours of all users only for occupancy-driven water or sanitary services after checking the relationship with metering. Use measured workload energy, or calibrated resource-time and cooling for digital shared processing. Count each denominator across all beneficiary uses, including other chambers, committees and visitors where served. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_readiness` | Standing load and unsuccessful work | Keep background plant demand, protective conditioning, shutdown periods and common staging in explicitly identified pools. Assign standing load by evidenced reserved service capacity or load responsibility, with all other uses and unassigned idle capacity retained in the parent reconciliation. For dedicated readiness assigned to this service class, spread its measured load, including eligible cancellations, across the completed sittings in the covered class. Keep unrelated idle load outside the sitting numerator with a documented disposition. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_capital` | Construction, fit-out, equipment and replacement | For each distinct asset cohort and life-cycle component, use the expected full supported service life with observed elapsed use and evidenced remaining use. Follow capacity reserved over time for dedicated or shared zones and workload/capacity time for equipment; separate service classes, non-plenary uses and unassigned idle capacity. Document any allocation of idle shares to beneficiaries and keep a balancing remainder for outside uses. Reconcile all assigned shares plus that remainder to 1 over the complete useful life, including previous, current and future periods. Apply independent service lives to replacements and prevent overlap with maintenance, purchased services and waste treatment. | `eu-jrc-ilcd-2010`, `uk-commons-accounts-2025` |\n| `alloc_no_credits` | Output and discards | Report one reference service. Agendas, records, decision notices and vote counts inside the boundary are components of that service. Keep purchased provider outputs and separately sold services distinct. Record recovered paper and other discards as routed waste with treatment once. No default revenue allocation, avoided-production credit or monetary share is allowed for the target service. | `eu-jrc-ilcd-2010`, `ca-commons-sitting-362` |\n\n"
@@ -1055,11 +1056,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30744
+              offset: 31249
               line: 507
               column: 1
             end:
-              offset: 30784
+              offset: 31289
               line: 507
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1075,18 +1076,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47465"
+    - unit_id: "normative_48198"
       family: "validation"
       span:
         start:
-          offset: 47465
+          offset: 48198
           line: 555
           column: 1
         end:
-          offset: 50032
+          offset: 50779
           line: 565
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_count` | Reference output and denominator | Reject zero or missing completed count, ambiguous chamber and date/time zone, unsatisfied official-record requirement, duplicate sittings, unlinked resource periods and hybrid or other out-of-scope outputs. Detect an unresolved shared record spanning facilities before counting it. Distinguish custody of the written record from downstream distribution. | `ca-commons-sitting-362` |\n| `val_closure` | Utilities, operations and allocation | Reject material mismatches between child and parent, negative residuals or flows presented as valid without investigated correction, time-zone or meter overlap, a missing driver with a material shared pool, and allocation driven by total parliamentary budgets or annual estate totals divided solely by chamber sittings. Reconcile occupied, reserved and idle conditions across all beneficiaries, direct quantities and documented exclusions. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_asset` | Whole-life status | Reject a claim of complete lifecycle inventory if material components or supplier stages, expected life and utilization evidence, retirement or replacement boundary, or lifetime share reconciliation is absent. Reject non-finite, negative or above-one shares and a material overlap with other assets, supplier inventories or waste processing. Maintain a documented tolerance grounded in recorded uncertainty without leaving a material residual. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_flows` | Physical flow and treatment | Reject corporate impact totals as physical exchanges and unreconciled energy, water or refrigerant balances. Check the heating basis, electrical delivery geography, gas stack species, water intake and wastewater route, mass and treatment of individual waste streams, and the traceable supplier and treatment boundaries. Require disjoint sources for controlled emissions and background factors. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_comparison` | Comparative use | Compare only declared equivalent administrative functions, record scope, operating mode, chamber venue, duration and occupancy strata, utility seasonality and ancillary services, boundary and capital coverage. Document remaining differences and their influence. The inventory cannot establish comparative performance of policies, elected members or legislative outcomes. | `ca-commons-sitting-362`, `uk-commons-accounts-2025` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_count` | Reference output and denominator | Reject zero or missing completed count, ambiguous chamber and date/time zone, unverified official record handoff under `sb_handoff`, duplicate sittings, unlinked resource periods and hybrid or other out-of-scope outputs. Detect an unresolved shared record spanning facilities before counting it. Distinguish custody of the written record from downstream distribution. | `ca-commons-sitting-362` |\n| `val_closure` | Utilities, operations and allocation | Reject material mismatches between child and parent, negative residuals or flows presented as valid without investigated correction, time-zone or meter overlap, a missing driver with a material shared pool, and allocation driven by total parliamentary budgets or annual estate totals divided solely by chamber sittings. Reconcile occupied, reserved and idle conditions across all beneficiaries, direct quantities and documented exclusions. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_asset` | Whole-life status | Reject a claim of complete lifecycle inventory if material components or supplier stages, expected life and utilization evidence, retirement or replacement boundary, or lifetime share reconciliation is absent. Reject non-finite, negative or above-one shares and a material overlap with other assets, supplier inventories or waste processing. Maintain a documented tolerance grounded in recorded uncertainty without leaving a material residual. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_flows` | Physical flow and treatment | Reject corporate impact totals as physical exchanges and unreconciled energy, water or refrigerant balances. Check the heating basis, electrical delivery geography, gas stack species, water intake and wastewater route, mass and treatment of individual waste streams, and the traceable supplier and treatment boundaries. Require disjoint sources for controlled emissions and background factors. | `uk-commons-accounts-2025`, `eu-jrc-ilcd-2010` |\n| `val_comparison` | Comparative use | Compare only declared equivalent administrative functions, record scope, operating mode, chamber venue, duration and occupancy strata, utility seasonality and ancillary services, boundary and capital coverage. Document remaining differences and their influence. The inventory cannot establish comparative performance of policies, elected members or legislative outcomes. | `ca-commons-sitting-362`, `uk-commons-accounts-2025` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1103,11 +1104,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47465
+              offset: 48198
               line: 555
               column: 1
             end:
-              offset: 47487
+              offset: 48220
               line: 555
               column: 23
           text: "## 9. Validation Rules"
@@ -1127,232 +1128,232 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_chamber_cycle"
       identity_kind: "explicit"
-      unit_id: "normative_5941"
+      unit_id: "normative_6136"
       source_span:
         start:
-          offset: 7172
+          offset: 7367
           line: 73
           column: 1
         end:
-          offset: 7691
+          offset: 7896
           line: 73
-          column: 520
+          column: 530
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_handoff"
       identity_kind: "explicit"
-      unit_id: "normative_5941"
+      unit_id: "normative_6136"
       source_span:
         start:
-          offset: 7692
+          offset: 7897
           line: 74
           column: 1
         end:
-          offset: 8241
+          offset: 8651
           line: 74
-          column: 550
+          column: 755
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_support"
       identity_kind: "explicit"
-      unit_id: "normative_5941"
+      unit_id: "normative_6136"
       source_span:
         start:
-          offset: 8242
+          offset: 8652
           line: 75
           column: 1
         end:
-          offset: 8760
+          offset: 9170
           line: 75
           column: 519
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_whole_life"
       identity_kind: "explicit"
-      unit_id: "normative_5941"
+      unit_id: "normative_6136"
       source_span:
         start:
-          offset: 8761
+          offset: 9171
           line: 76
           column: 1
         end:
-          offset: 9246
+          offset: 9656
           line: 76
           column: 486
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_direct_first"
       identity_kind: "explicit"
-      unit_id: "normative_30744"
+      unit_id: "normative_31249"
       source_span:
         start:
-          offset: 30857
+          offset: 31362
           line: 511
           column: 1
         end:
-          offset: 31316
+          offset: 31821
           line: 511
           column: 460
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_variable"
       identity_kind: "explicit"
-      unit_id: "normative_30744"
+      unit_id: "normative_31249"
       source_span:
         start:
-          offset: 31317
+          offset: 31822
           line: 512
           column: 1
         end:
-          offset: 32039
+          offset: 32544
           line: 512
           column: 723
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_readiness"
       identity_kind: "explicit"
-      unit_id: "normative_30744"
+      unit_id: "normative_31249"
       source_span:
         start:
-          offset: 32040
+          offset: 32545
           line: 513
           column: 1
         end:
-          offset: 32699
+          offset: 33204
           line: 513
           column: 660
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_capital"
       identity_kind: "explicit"
-      unit_id: "normative_30744"
+      unit_id: "normative_31249"
       source_span:
         start:
-          offset: 32700
+          offset: 33205
           line: 514
           column: 1
         end:
-          offset: 33523
+          offset: 34028
           line: 514
           column: 824
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_no_credits"
       identity_kind: "explicit"
-      unit_id: "normative_30744"
+      unit_id: "normative_31249"
       source_span:
         start:
-          offset: 33524
+          offset: 34029
           line: 515
           column: 1
         end:
-          offset: 34010
+          offset: 34515
           line: 515
           column: 487
     - pointer: "/validation_rules/0"
       rule_id: "val_count"
       identity_kind: "explicit"
-      unit_id: "normative_47465"
+      unit_id: "normative_48198"
       source_span:
         start:
-          offset: 47560
+          offset: 48293
           line: 559
           column: 1
         end:
-          offset: 47993
+          offset: 48740
           line: 559
-          column: 434
+          column: 448
     - pointer: "/validation_rules/1"
       rule_id: "val_closure"
       identity_kind: "explicit"
-      unit_id: "normative_47465"
+      unit_id: "normative_48198"
       source_span:
         start:
-          offset: 47994
+          offset: 48741
           line: 560
           column: 1
         end:
-          offset: 48541
+          offset: 49288
           line: 560
           column: 548
     - pointer: "/validation_rules/2"
       rule_id: "val_asset"
       identity_kind: "explicit"
-      unit_id: "normative_47465"
+      unit_id: "normative_48198"
       source_span:
         start:
-          offset: 48542
+          offset: 49289
           line: 561
           column: 1
         end:
-          offset: 49072
+          offset: 49819
           line: 561
           column: 531
     - pointer: "/validation_rules/3"
       rule_id: "val_flows"
       identity_kind: "explicit"
-      unit_id: "normative_47465"
+      unit_id: "normative_48198"
       source_span:
         start:
-          offset: 49073
+          offset: 49820
           line: 562
           column: 1
         end:
-          offset: 49563
+          offset: 50310
           line: 562
           column: 491
     - pointer: "/validation_rules/4"
       rule_id: "val_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_47465"
+      unit_id: "normative_48198"
       source_span:
         start:
-          offset: 49564
+          offset: 50311
           line: 563
           column: 1
         end:
-          offset: 50030
+          offset: 50777
           line: 563
           column: 467
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5941"
+      unit_id: "normative_6136"
       source_span:
         start:
-          offset: 5941
+          offset: 6136
           line: 58
           column: 1
         end:
-          offset: 5962
+          offset: 6157
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5941"
+      unit_id: "normative_6136"
       source_span:
         start:
-          offset: 5990
+          offset: 6185
           line: 62
           column: 1
         end:
-          offset: 7099
+          offset: 7294
           line: 69
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30744"
+      unit_id: "normative_31249"
       source_span:
         start:
-          offset: 30744
+          offset: 31249
           line: 507
           column: 1
         end:
-          offset: 30784
+          offset: 31289
           line: 507
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47465"
+      unit_id: "normative_48198"
       source_span:
         start:
-          offset: 47465
+          offset: 48198
           line: 555
           column: 1
         end:
-          offset: 47487
+          offset: 48220
           line: 555
           column: 23
 projection_metadata:
@@ -1362,5 +1363,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c20256f77c104fb13fed096b868d6f23f4d0e84d81b3298a50c1399d1e4c75a3"
-  generated_content_sha256: "sha256:7b2b4a3a63418c0e59959431844334809a7cf0e75391ea16388fdf8ad4cd8dcc"
+    sha256: "sha256:6ddb1f54df44c2e2f6efcfa2ee8bf36d663495a33e17b410d5ea5dec96aca868"
+  generated_content_sha256: "sha256:d2839e14b8e5c968fb485b30797d66526a4951b9c8461695615db9ffab305ec6"

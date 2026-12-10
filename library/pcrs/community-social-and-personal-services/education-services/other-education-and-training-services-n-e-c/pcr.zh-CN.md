@@ -9,7 +9,7 @@ sync_with: pcr.en-US.md
 
 ## 1. 范围与适用性
 
-本 PCR 涵盖英格兰、苏格兰或威尔士一名学员合格完成一轮独立摩托车或轻便摩托车强制基础训练（CBT），并由获批培训机构（ATB）通过获授权摩托车教员首次签发有效 DL196 原件。始于 ATB 首次关联的课程准备或报名。纳入规定五个课程环节的实际教学和课内评估，以及该课实际原件交付。DVSA 监管该制度，ATB 提供培训。DL196 证明课程完成，与独立摩托车考试及驾驶执照签发分开。
+本 PCR 涵盖英格兰、苏格兰或威尔士一名学员合格完成一轮独立摩托车或轻便摩托车强制基础训练（CBT），并由获批培训机构（ATB）通过实施 Element E（实际道路骑行训练）的获授权教员填写、签署并首次签发有效 DL196 原件。始于 ATB 首次关联的课程准备或报名。纳入规定五个课程环节的实际教学和课内评估，以及该课实际原件交付。DVSA 监管该制度，ATB 提供培训。DL196 证明课程完成，与独立摩托车考试及驾驶执照签发分开。
 
 同一学员同一轮课程跨多个场次或接续日只计一次。参考产出为培训及其 DL196 原件签发。另行核实的重修只有在独立课程案系下重新合格完成全部必修环节、并签发该轮首份有效原件时，才形成又一件产出。重复练习、中断后续办、文书更正、存档副本、同一轮的补发或复本均不增加参考件。未达标准、未完成及未到课活动在实际发生时分开留作实物作业凭证。
 
@@ -33,7 +33,7 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | What | 向学员提供一轮受监管 CBT 培训并签发该课首份有效 DL196 原件 |
 | How much | 一人一轮独立完整课程已签发首份原件 |
-| How well | 核实 ATB 及授权教员、五个环节合格完成的匹配凭证，以及同一独立课程首份有效原件签发 |
+| How well | 核实获批 ATB、五个环节均合格完成（含适用的 Element E 实际道路骑行要求），以及该轮 Element E 的获授权教员填写和签署的首份有效 DL196 原件。 |
 | How long or cycle | 从首次可归属备课或报名至全课完成后实际首次有效签发，同一轮各续办阶段合并 |
 | reference_flow_link | `first_valid_dl196_for_course` |
 
@@ -44,13 +44,13 @@ sync_with: pcr.en-US.md
 | 参考流属性 | 数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 计数单位 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | item |
-| 必需限定信息 | 大不列颠 DVSA 制度及案组期间; 经证 ATB 与获授权教员状态; 匿名学员及独立课程轮次; 各必修环节合格完成凭证; 关联该轮的实际首份有效 DL196 原件签发; 同课接续与重修及复本的区别; 实测师生实践作业范围; 车辆角色技术及能源单位; 供方与场地及寿命边界 |
+| 必需限定信息 | 大不列颠 DVSA 制度及案组期间; 经证 ATB 与获授权教员状态; 匿名学员及独立课程轮次; 各必修环节合格完成凭证; 各学员 Element E 实际道路骑行时间及适用手册版本; 同轮 Element E 教员与首份有效 DL196 原件签署人的匿名匹配; 同课接续与重修及复本的区别; 实测师生实践作业范围; 车辆角色技术及能源单位; 供方与场地及寿命边界 |
 
 ## 4. 计量与单位规则
 
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
-| count_course_and_original | 完整课程案系及有效初次签发 | 合格独立学员课程轮次 | item | 须有完整经证学员课程键及该课实际首次有效 DL196 签发。重修须区别于原未完成轮次新增场次及纯证书办理。另一轮有效完整重修可计一次，既往课程不改变该计数。文件页、订购证书、部分培训、未达标课程及补发不计。 |
+| count_course_and_original | 完整课程案系及有效初次签发 | 合格独立学员课程轮次 | item | 须有完整经证学员课程键及该课按第 5 节核实 Element E 时长及首份有效 DL196 原件的签署与签发。重修须区别于原未完成轮次新增场次及纯证书办理。另一轮有效完整重修可计一次，既往课程不改变该计数。文件页、订购证书、部分培训、未达标课程及补发不计。 |
 | activities_and_vehicle_units | 教学、实训与车队资源 | 实测占用或作业时长、车辆距离或活动时间及实际燃料或电力 | row unit | 按相容单位实测课时、设备、场所占用、按环境分类的车辆使用及实际能源。区分教员车和各学员车。采用表计或核对实际燃料、充电供能，不以课程规定时长、课程表、里程单值或费用替代耗用。 |
 | count_certificate_stock | 原件签发及证书实物介质 | 实有受控表单耗用及材料平衡 | row unit | 课程件数与实际耗用的受控表单套、留存联和作废耗材分开。用清单核实实际版式、重量或页张覆盖及相应阶段和处置。不预设联数，也不将法定留档作额外教学。 |
 
@@ -70,8 +70,8 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | regulated_training_provider | 供方资格及适用课程范围 | 代表由配有相应获证 CBT 教员的 ATB 提供、受 DVSA 监管的 CBT 课程。用实证供方职责及获批实践场地。一般驾驶教员资格、供方注册、执照签发及 DVSA 考试为分立服务。课内实有考核纳入教学，不将咨询提议视为已生效。 | unsd-cpc3-2025, dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites |
-| full_course_all_elements | 五个合规教学环节 | 纳入可归属课堂、获批封闭场地及教员监督道路教学，含前置和结课课内核查。采用实有师生作业及有据车辆教学监督能源。分场时匹配同轮课程，保留实际训练场景与场所实测，不列骑行动作。 | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites |
-| complete_and_issue_once | 合格完成及原件交付 | 把有据全部适用环节合格完成与合格教员代表 ATB 首次有效签发 DL196 原件匹配。纳入同期原件制作、交付及可辨供应表单介质。后续监管批量报告、归档管理、纯补发和独立考试在外。实际原件材料处理可作为分立材料阶段核算。 | dvsa-atb-dl196, dvsa-atb-course-delivery, dvsa-cbt-consultation-2026 |
+| full_course_all_elements | 五个合规教学环节 | 纳入可归属的课堂、获批封闭场地及监督道路教学和规定课内核查。按所引 DVSA 手册第 4.6 和 4.12 节，Element E 每名学员至少接受两小时实际道路骑行训练，有经验或重修的学员同样适用。核对同轮各学员实际骑行时间，区分理论和其他活动。按角色采集实际作业、用车及能源量入清单。最低时长用于判断课程是否合格。 | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites |
+| complete_and_issue_once | 合格完成及原件交付 | 将全部适用环节合格完成及 Element E 时长核验与首份有效 DL196 原件关联。实施 Element E 的获授权教员代表 ATB 填写并签署原件。纳入同期原件制作、交付及可辨供应表单介质。边界止于首次有效签发。适用时，实际耗用的原件介质处理作为分立寿命阶段核算。 | dvsa-atb-dl196, dvsa-atb-course-delivery, dvsa-cbt-consultation-2026 |
 | disjoint_assets_and_use | 自有、共享、自带及外供实物支持 | 纳入实有培训阶段摩托车、燃料或充电、获批场所和教室、实际衣物或头盔、受控纸张、通信及辅助设备使用。学员自带车辆或装备仅归课堂内使用，与供方自有台账或教学内已打包租赁分立。排除学员往返课程交通及课前后自主骑行。 | dvsa-atb-course-delivery, dvsa-atb-practice-sites, dvsa-atb-dl196, eu-pef-2021, itu-l1410-2024 |
 
 ## 6. 过程清单结构
@@ -82,8 +82,8 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | cbt_entry_theory | 课程报名及起始教学 | required | 关联经证 ATB 课程、学员和起始活动 | 记录可归属报名与起始理论及课程关联 | 一份关联课程起始记录 |
 | cbt_approved_site_training | 获批场地非道路教学 | required | 经证进度及获批实践范围实际教学 | 实测相关实践场次师生车辆及获批场所使用 | 一份关联获批场地环节完成记录 |
-| cbt_road_stage | 后续理论与监督道路教学 | required | 实有且关联该课程完成所需的理论及受监督道路训练 | 实际计量准备和道路使用并认证课程合格完成 | 一份经证合格课程记录 |
-| cbt_issue_original | 首次有效 DL196 原件签发 | required | 经证合格课程及有效首份原件实签 | 将完成与首份原件关联并核对受控耗材和凭证 | 一人次完整课程含 DL196 原件签发 |
+| cbt_road_stage | 后续理论与监督道路教学 | required | 该轮关联后续理论及 Element E 实际道路骑行训练，按所引版本每名学员至少接受两小时实际道路骑行训练 | 记录 Element E 教员及每名学员实有骑行时间。按车辆及课程分别实测准备与道路使用。 | 一份经证合格课程记录 |
+| cbt_issue_original | 首次有效 DL196 原件签发 | required | 经证合格完成及实施 Element E 的获授权教员填写、签署的首份有效原件 | 将教员和课程与已签署的首份原件匹配并核对受控耗材和凭证 | 一人次完整课程含 DL196 原件签发 |
 | cbt_shared_support | 课程专用介质及共享支持服务 | required | 实测可归属供方、学员或受托实物资源 | 记录分立实有设施、供方、防护装备、ICT 和资本阶段份额 | 每轮已完成课程的可归属实物流 |
 
 三个内部记录交接按同一学员课程轮次和适用版配对，在合并清单抵销。原子流按实有车辆、场景及供方纳入。适用时另列实质且独立有据的燃料、直接排放、材料或处理，排除分立外供数据已覆盖阶段。
@@ -255,7 +255,7 @@ sync_with: pcr.en-US.md
 
 ###### 有据确认的 CBT 全课完成记录 （`attested_full_course_complete`）
 
-移交首次签发原件使用的授权全课完成确认。到课记录与培训完成状态分开。
+移交首次签发原件所用的各环节合格确认、各学员 Element E 实际道路骑行时间及教员匿名关联记录。到课记录与培训完成状态分开。
 
 - 选定流：有据确认的 CBT 全课完成记录
 - 流属性/单位：数量 / 件
@@ -293,7 +293,7 @@ sync_with: pcr.en-US.md
 
 ###### 有据确认的 CBT 全课完成记录 （`received_full_course_complete`）
 
-将全部环节确认与该轮首份有效原件签发匹配。孤立无课程凭证的证书记载不采用。
+将该轮课程的合格确认及 Element E 教员与已填写并签署的首份有效原件匹配。
 
 - 选定流：有据确认的 CBT 全课完成记录
 - 流属性/单位：数量 / 件
@@ -342,7 +342,7 @@ sync_with: pcr.en-US.md
 
 ###### 完成大不列颠摩托车强制基础训练并首次签发 DL196 原件的一人次课程 （`first_valid_dl196_for_course`）
 
-在首份有效 DL196 原件签发时记录一件已锚定学员课程并核对所有有据场次。另行完成全课的重修有其独立有效原件；同课复本关联原案且无新产出。
+核实时长与签署人后，在首份有效 DL196 原件签发时记录一轮已核实的学员课程。核对所有有据场次。另行完成全课的重修有其独立有效原件；同课复本关联原案且无新产出。
 
 - 选定流：完成大不列颠摩托车强制基础训练并首次签发 DL196 原件的一人次课程
 - 流属性/单位：数量 / 件
@@ -622,8 +622,8 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_entry | cbt_entry_theory | ATB 起始课程活动及学员轮次 | 匿名报名及教员作业台账 | 匿名学员和课程键、ATB 及教员资格、实有起始理论、教员备课及学员作业时间、日期、场次序号和状态 | 将首次可归属备课或报名与实有教学匹配同一独立轮次。跟踪退课及未发证开课，不推定完成。 | item; instructor-hour; learner-hour | 每个有据场次或事件，或匹配的实测区间 | 首次关联备课或报名至起始教课 | 获批培训机构及有据实有教学环境 | 每参考流 | 匿名轮次和供方教员权限及实测时间 |
 | cp_offroad | cbt_approved_site_training | 获批场地教学及实际训练资源 | 获批场地、学员与设备时量台账 | 环节、场地批准、占用及实测时数、未完成或接续状态、师生车辆角色、实际训练用量及匹配组成 | 记录实有练习及达成环节，不录训练动作或线路细节。匹配各场次、实物因子及同轮接续，缺规定环节不计完成。 | item; vehicle-hour; km; m²·h | 每个有据场次或事件，或匹配的实测区间 | 获批场地教学期及同轮关联续训场次 | 实际经 DVSA 批准的实践场地类别 | 每参考流 | 批准及实有车辆场所使用记录 |
-| cp_road | cbt_road_stage | 理论准备及实际监督道路教学 | 匹配道路教学活动及全环节完成台账 | 可追溯课程案系、实际准备、师生作业及车辆角色、使用环境大类、经证考勤时长、责任状态及重复或未完成环节作业 | 用同一学员课程键及适格教员权限关联各规定环节合格完成。按角色实测道路及教学耗用；区分行驶和静态教学，不展示动作或线路细节。 | item; instructor-hour; learner-hour; vehicle-hour; km | 每个有据场次或事件，或匹配的实测区间 | 实际后续理论至实证全课合格 | 获准教学场景及广义道路使用类别 | 每参考流 | 全环节完成凭证、匿名车角色和实测活动 |
-| cp_certificate | cbt_issue_original | DL196 首份原件及受控介质 | 匿名课程证书及受控表单库存台账 | 已完成课程标识、实际交付或签发原件、权限及签发和案组日期、关联同期更正、供应表单套型、留存作废复本及处置状态 | 匹配首份实际有效原件与完成轮次。独立五环节重修单列，补换、先前无效表单及联份关联原案。采用实际受控介质耗用；真实证书只留受保护个案记录。 | item; form-set; sheet; kg | 每个有据场次或事件，或匹配的实测区间 | 首发作业及可归属原件介质寿命阶段 | ATB 和授权教员及有据上游表单供方 | 每参考流 | 适格首发及实际表单留存作废平衡 |
+| cp_road | cbt_road_stage | 理论准备及实际监督道路教学 | 匹配道路教学活动及全环节完成台账 | 匿名学员课程键及 Element E 教员键、适用手册版本、各学员分场次 Element E 实际骑行时间、分列理论及准备时间、车辆角色、实际距离和能源凭证、重复或未完成状态 | 将各环节合格完成与同一轮课程关联。加总该学员该轮不重叠的已核实 Element E 实际道路骑行时间，按所引版本核实是否达到两小时。按角色分别计量实际实物作业。 | item; instructor-hour; learner-hour; vehicle-hour; km | 每个有据场次或事件，或匹配的实测区间 | 实际后续理论至实证全课合格 | 获准教学场景及广义道路使用类别 | 每参考流 | 各环节完成、经核实的实际道路骑行时间及 Element E 教员匿名关联记录 |
+| cp_certificate | cbt_issue_original | DL196 首份原件及受控介质 | 匿名课程证书及受控表单库存台账 | 已完成课程键、实际首份原件和签发日、匿名 Element E 教员键、原件签署人键和权限、关联更正、供应套型、留存、作废、复本及处置状态 | 核实该轮 Element E 的获授权教员填写并签署了首份有效原件。独立五环节重修单列，补换、无效和复本表单关联原案。采用实际介质耗用，真实证书留在受保护案卷。 | item; form-set; sheet; kg | 每个有据场次或事件，或匹配的实测区间 | 首发作业及可归属原件介质寿命阶段 | ATB 和授权教员及有据上游表单供方 | 每参考流 | Element E 教员和首份原件签署人的匹配、有效签发及实际表单留存作废平衡 |
 | cp_fleet_energy | cbt_shared_support | 分阶段实有车辆使用及能源 | 车辆角色用量、油箱平衡或充电表计 | 角色、车种质量类别、实际牌号配比或电力、实测里程和使用时数、分配环节、期初加注期末燃料、供电表计 kWh 及其测点、独立覆盖供方能源 | 先确定实有相容燃料或电量再归属阶段。标记场地和道路用量，区分师生车辆。共用充注按完整关联期核对，含界外及空闲使用。不仅凭距离或大纲时长推定耗用。 | L; kWh; km; vehicle-hour | 每个有据场次或事件，或匹配的实测区间 | 课堂内实训教学运行及相容测量区间 | 实有训练车队或独立经证外供车辆及能源 | 每参考流 | 匹配表计或物料收支、实际车辆类别并无阶段重复 |
 | cp_tailpipe | cbt_shared_support | 实际课程车辆直接排放 | 实测燃料或排放研究及经证技术阶段覆盖 | 燃料种类、化石份额或适用系数资料、发动机与运行类别、实测合格 L 及单位或实测质量、阶段及供应过程覆盖 | 采用实测或实际有效系数及单位支持的相容燃烧模型。该流 CO₂ 只含化石碳。适用时另列相关生物源或其他污染物及非尾气磨损。供方数据已包含的用车不重复。 | kg; L | 每个有据场次或事件，或匹配的实测区间 | 所代表实际运行期间及设备范围 | 训练场地或受监督道路使用，按大类 | 每参考流 | 实证测量或匹配因子，明确上游至运行及尾气范围 |
 | cp_venue | cbt_shared_support | 教室、获批场地及用电 | 场所实物占用与计量记录 | 实际环境、相容面积及占用小时、非充电表计与声明分区、全部用户和空闲时间、分立业主或受托场地阶段及面层全寿命用量 | 直接实测或分配实有面积时间及相容能耗池。分开充电能源和打包场地，实有面层资本阶段纳入时另归。课程要求的最低量不得用作实际实物量。 | m²·h; m²; kWh | 每个有据场次或事件，或匹配的实测区间 | 实有场地占用、关联表计区间及资产有据有用寿命区间 | 实有获批场所、教室和有据供方 | 每参考流 | 实物表计或占用量、有效全用户基准及场地授权 |
@@ -637,7 +637,7 @@ sync_with: pcr.en-US.md
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| count_matched_course_issue | 完成的学员课程轮次 | N = 案组内所有环节经证完成且实际已签发首份有效 DL196 原件的独立合格学员课程键数。即使学员曾参加其他轮次，其另行完成的重修原件也可计。重复场次、存根联、换发、纯补证及其他行政或测试产品排除。 | 关联匿名课程完成与有效原件签发记录 | 合格 CBT 原课程产出件数 | dvsa-atb-course-delivery, dvsa-atb-dl196, dvsa-cbt-consultation-2026 |
+| count_matched_course_issue | 完成的学员课程轮次 | N = 案组内通过各环节完成、适用的 Element E 实际骑行时长及由对应 Element E 教员首次有效签发原件核验的独立学员课程键数。经证另行完成全课的重修可以计入。同堂接续和额外文书关联同一轮已完成课程。 | 匿名完成记录、Element E 实际骑行时间、适用手册版本、教员与签名关联及首份有效原件签发记录 | 合格 CBT 原课程产出件数 | dvsa-atb-course-delivery, dvsa-atb-dl196, dvsa-cbt-consultation-2026 |
 | fuel_charge_and_direct_emissions | 相容实有车辆能源及排放 | 在同一车辆及同燃料牌号期间，实物耗用 = 期初燃料 + 有据注入 − 期末燃料 − 已分列转出。实测量在合格场地和道路与其他用途间只分一次，未解损耗分列。充电归属始自声明测点，核对分配充电、非教学用量、损耗和共有非充电负荷。缺直接质量实测时，化石 CO₂ = 合格实有燃烧燃料 × 相容范围内经证化石 CO₂ 系数。研究不能证实的实质中间量或其他排放保留未决。 | 油箱数据、表计能量、各角色阶段量、燃料属性和实有因子或实测范围 | 按训练环境和角色的合格车辆能源及分立直接排放量 | dvsa-atb-course-delivery, eu-pef-2021 |
 | certificate_media_balance | 实有受控与普通表单介质 | 同介质期初未用库存 + 外部实收 = 期末未用库存 + 净领用 + 披露差额。净领用与实际交付、留存、在用或废弃联份对应且不重复。仅在退回未用介质实际返库且先前已记领用时冲回。条件有据时纸张千克量 = 实测张数 × 实证每张平方米 × 克重 / 1000。表单套数与培训完成件数独立。 | 实物介质及联份库存、实有耗用及有据处置 | 物料平衡及适用的未决介质量 | dvsa-atb-dl196, eu-pef-2021 |
 | allocate_actual_and_lifetime_shares | 匹配场地、教学、供方及资产阶段 | 归属流量 = 分立实测池或寿命阶段量 × 合格物理作业 / 所有用途相容作业总量。例行流用同区间实物活动，资产阶段用全寿命。逐互斥期间计实有 m² × 占用 h 或 GB × 占用 h。明确物理池界外组成，核对未决余量后再视为可分配。 | 相容完整群组或寿命量、匹配角色地区期间及真实资源量 | 具唯一角色或阶段归属的数量 | dvsa-atb-practice-sites, dvsa-atb-course-delivery, eu-pef-2021, itu-l1410-2024 |
@@ -648,7 +648,7 @@ sync_with: pcr.en-US.md
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| quality_completed_course | 独立学员轮次及首份有效凭证 | 核对适用期间获批机构及合适授权教员、所有规定课堂及实训环节和关联首份有效原件签发。仅用学员键、批量发证日或编号数不能区分两轮完整课程和复本或中断续训。 | 匿名受控课程及原始签发案系 |
+| quality_completed_course | 独立学员轮次及首份有效凭证 | 核实获批机构、各规定环节、Element E 实际骑行时间是否达到适用门槛，以及获授权的 Element E 教员是否签署首份原件。在课程档案保留适用手册版本。按学员课程案系区分完整重修、中断接续与复本。 | 匿名课程、实训骑行时间、教员权限与首份原件签名关联凭证 |
 | quality_practical_energy | 实有车辆和场所资源特性 | 采用实际车型、燃料充电、任务、供方及获批场地阶段。实测值、有据零、不适用和未决量分列。实测或记录师生分立作业；不从法规或咨询导出标准距离、能源、联数、材料及耗时。 | 具日期表计、库存、作业量或来源凭证及供方边界数据 |
 | quality_consultation_limit | 发生佐证与候选版本 | 咨询引用内部 DL196 回报，报告 2023 年 3 月至 2025 年 3 月有 77,000 名学员重修。报告层声明与实有合格课程产出分开，不用提议修订现行条件。文载比例和证书总量不能形成研究系数或经独立核验案组。 | 议题 6、脚注 7、适用手册及实际匿名 ATB 记录 |
 
@@ -656,7 +656,7 @@ sync_with: pcr.en-US.md
 
 | rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
-| validate_reference_gate | ATB 课程和原始证书 | 核验一个学员、一轮独立且各环节合格的课程案系，供方及范围获批且初次有效签发与该完成关联。重修计数须实际完成另一全课并各有独立首份原件。更正、作废和补换表单须核对原案后计数。 | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-dl196 |
+| validate_reference_gate | ATB 课程和原始证书 | 核实一名学员在获批 ATB 完成一轮独立且各环节合格的课程。按所引版本核查 Element E 每名学员至少两小时实际道路骑行。核实获授权的 Element E 教员填写并签署首份有效 DL196 原件。时长或签署人证据未决的课程待核实后方可计入 N。重修须另行完成全课并有独立首份原件。 | dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-dl196 |
 | validate_stage_and_scope | 训练资源及分立监管服务 | 匹配三处内部记录传递及实际起始、实训、道路教学、受控首发和可归属支持。核实监督教学与正式驾照考试或签发及独立休闲练习的区别。核实师生实车、场所和外供服务，不要求道路课操作细节。 | unsd-cpc3-2025, dvsa-atb-authorized-training, dvsa-atb-course-delivery, dvsa-atb-practice-sites, dvsa-atb-dl196 |
 | validate_physical_pools | 实测资产、运行、纸及排放 | 核对按角色实测燃料、充电及表计、化学品级及阶段排放、实有纸张库存和去向、道路车辆资产及装备范围。审查相容全用途与全寿命物理分母，消除供方、表计与使用阶段重叠。注明须采集的实质未决流。 | dvsa-atb-course-delivery, dvsa-atb-dl196, eu-pef-2021, itu-l1410-2024 |
 | validate_reported_repeats | 历史全国报告及研究群 | 核对咨询议题 6 原件、脚注 7、期间及其报告学员口径。文载比率和证书量不能用于更窄分母或个案负荷。实有未达标、在办、接续及独立重修各状态核对，实际合格签发前不形成参考件。 | dvsa-cbt-consultation-2026, dvsa-atb-course-delivery, dvsa-atb-dl196 |
@@ -680,8 +680,8 @@ sync_with: pcr.en-US.md
 | unsd-cpc3-2025 | official_guidance | https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 冻结联合国原件 PDF 第 505 页。CPC 3.0 92919 明列摩托车驾照培训，区别 92912 休闲运动教学。 |
 | dvsa-atb-authorized-training | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/1-introduction | DVSA ATB 手册第 1 章引言。CBT 由获授权摩托车 ATB 的相应获证教员交付；供方与监管边界。 |
 | dvsa-atb-practice-sites | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/3-getting-your-site-approved-for-compulsory-basic-training-cbt | DVSA ATB 手册第 3 章 3.1 节及实践场地审批上下文。实际实物面积和活动须研究现场观察。 |
-| dvsa-atb-course-delivery | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/4-providing-compulsory-basic-training-cbt-courses | DVSA ATB 手册第 4 章 4.4–4.7 节，五个必修环节及即使曾受训也须全部合格才发证。法规时长不提供实际作业量。 |
-| dvsa-atb-dl196 | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/5-certificates-of-completion-dl196s | DVSA ATB 手册第 5 章 5.1、5.3–5.10 和 5.16–5.19 节。合格须首发原件，受控纸张、签发人、存档与复本。联数按实际存货和发出表单核验。 |
+| dvsa-atb-course-delivery | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/4-providing-compulsory-basic-training-cbt-courses | DVSA ATB 手册第 4 章第 4.4–4.7 和 4.12 节。五个必修环节，Element E 每名学员至少两小时实际道路骑行训练，曾受训者同样适用。实物清单采用实测作业量。 |
+| dvsa-atb-dl196 | official_guidance | https://www.gov.uk/guidance/running-a-motorcycle-approved-training-body-atb/5-certificates-of-completion-dl196s | DVSA ATB 手册第 5 章第 5.1、5.3–5.10 和 5.16–5.19 节。第 5.10 节要求 Element E 教员填写及签署原件。采用实有受控表单发放、存货、留存联及复本状态。 |
 | dvsa-cbt-consultation-2026 | official_guidance | https://www.gov.uk/government/consultations/improving-moped-and-motorcycle-training-testing-and-licensing/improving-moped-and-motorcycle-training-testing-and-licensing | 2026 年政府咨询议题 6 及脚注 7。按内部 DL196 回报，出版文本报告 2023 年 3 月至 2025 年 3 月有 77,000 名学员重修 CBT。不采用附带的比例与证书量。 |
 | eu-pef-2021 | standard | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230 | 建议 2021/2279 更正版附件 I 第 3.2.1、4.4.3–4.4.4 和 4.5 节。服务单位、运输与资本边界和物理分配；不导入实际课程量。 |
 | itu-l1410-2024 | standard | https://www.itu.int/rec/T-REC-L.1410-202411-I/en | ITU-T L.1410 2024 年 11 月第 7.2.3.5 和 7.3.3.9 节。仅用 ICT 设备、服务和供方范围，不规定 ATB 设备或默认量。 |

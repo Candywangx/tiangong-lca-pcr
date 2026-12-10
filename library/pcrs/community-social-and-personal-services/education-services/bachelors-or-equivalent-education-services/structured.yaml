@@ -12,14 +12,14 @@ product_category_identity:
 functional_unit:
   what: "Teaching and assessment of the applicable Edinburgh College Professional Photography BA (Hons) top-up, including the actual final project and assessed portfolio or other required submission forms."
   how_much: "One complete top-up pathway delivered to one eligible learner."
-  how_well: "Reconcile actual teaching and participation in all applicable approved modules and supported practical work, and actual completion of assessment activity through the final submission and assessment as prescribed. Record a learner’s grade, degree award and graduation separately. Accept alternative submission modes or make-up activity where actually approved and supplied with matched evidence."
+  how_well: "Verify actual admission to the applicable intake, then reconcile actual teaching and participation in all applicable approved modules and supported practical work, and actual completion of assessment activity through the final submission and assessment as prescribed. Record a learner’s grade, degree award and graduation separately. Accept alternative submission modes or make-up activity where actually approved and supplied with matched evidence."
   how_long_or_cycle: "One actual academic-year cycle of the one-year top-up with attributable preparation, breaks, photographic project work and final assessment close-out. Identify any tracked later reassessment independently of award date."
   reference_flow_link: "delivered_photography_ba_topup"
 system_boundary:
   rules:
     - rule_id: separate_degree_stages
       applies_to: "Entry, actual modules and assessment"
-      rule: "Exclude HND instruction and admission material, later graduation activities and postgraduate study. Include attributable planning and supplied photography modules, feedback, supervised or approved external project work and required assessment. Match each approved alternate project or resubmission to actual activity and responsibility."
+      rule: "Verify the college’s admission decision for the applicable intake. For CR1BHPPA26 the published entry requirements are a Photography HND with grade A or B in Graded Unit 2 or an international equivalent, a portfolio and a successful interview. Prior HND instruction, admission materials and assessment, later graduation activities and postgraduate study fall outside the teaching inventory. Include attributable planning and supplied photography modules, feedback, supervised or approved external project work and required assessment. Match each approved alternate project or resubmission to actual activity and responsibility."
       source_ids:
         - edi-photography-ba
         - scotland-isced-levels
@@ -38,7 +38,7 @@ system_boundary:
         - edinburgh-photo-class-2026
         - eu-pef-2021
 boundary_abstraction:
-  declared_starting_condition: "An eligible learner enters the named one-year top-up. Trace attributable course planning, space and equipment preparation, and production inputs procured for actual teaching or required projects."
+  declared_starting_condition: "A learner with verified admission enters the named one-year top-up. Trace attributable course planning, space and equipment preparation, and production inputs procured for actual teaching or required projects."
   starting_condition_role: "Follow delivery, critique and supervision, authorized photographic work, proofing, submission and assessment through programme close-out and verified physical waste fate. Close the reference service at applicable assessment. Attribute only documented educational validation tasks supporting delivery."
   product_classification_scope: "The one-year Edinburgh College BA (Hons) Professional Photography top-up at ISCED 6. Prior HND, other courses using the same photography facilities and later study remain outside."
   recursive_input_rule: "Link matched upstream utilities, material and equipment supplies, required off-site travel, actual purchased printing or storage and waste services. Check service datasets for included electricity, substrate, travel and equipment use before opening the subprocess again. Separate actual supplied academic uses from independent orders."
@@ -57,7 +57,8 @@ reference_flow_definition:
   required_qualifiers:
     - "named provider and validation arrangement"
     - "approved programme edition and study dates"
-    - "cohort and actual assessment modes"
+    - cohort
+    - "verified admission status and actual assessment modes"
     - "studio lab and external locations"
     - "educational and independent uses"
     - "actual equipment and print route"
@@ -73,7 +74,7 @@ measurement_rules:
       name: "Number of items"
       uuid: ""
     required_unit: "item"
-    rule: "Count one copy of the complete applicable pathway for each distinct verified learner. Score, produced images, acquired credits, booked seats and borrowed equipment cannot be converted to this count."
+    rule: "Count one copy of the complete applicable pathway for each distinct learner with verified admission to the applicable intake and actual complete delivery. Score, produced images, acquired credits, booked seats and borrowed equipment cannot be converted to this count."
   - id: record_studio_energy
     applies_to: "Studios, editing and digital print electricity"
     required_property_ref:
@@ -462,8 +463,8 @@ dataset_production:
       process_id: "degree_instruction"
       flow_role: "Actual delivered pathway"
       record_type: "Approved programme and participation or assessment records"
-      raw_fields: "De-identified learner, eligibility award, programme edition, module session and actual date, approved brief, actual participation and assessed outputs, assessments and resubmissions, incomplete and withdrawal status"
-      collection_method: "Link the learner’s approved curriculum to instructor records, completed practical briefs and documented assessment submissions. Reconcile any authorised alternative and project activity and distinguish admission portfolio, pass marks, conferrals and attendance at ceremonies."
+      raw_fields: "De-identified learner, verified college admission status for the applicable intake, programme edition, module session and actual date, approved brief, actual participation and assessed outputs, assessments and resubmissions, incomplete and withdrawal status"
+      collection_method: "Verify the college’s recorded admission decision for the cohort. Link the learner’s approved curriculum to instructor records, completed practical briefs and documented assessment submissions. Reconcile any authorised alternative and project activity and distinguish admission portfolio, pass marks, conferrals and attendance at ceremonies."
       unit: "item, recorded activity hours where useful"
       frequency: "Each taught or assessed component, closed at cohort cycle or actual resubmission"
       temporal_coverage: "Academic year with applicable preparation, break and assessment dates"
@@ -533,9 +534,10 @@ dataset_production:
   calculation_rules:
     - id: compute_eligible_topup_count
       applies_to: "Complete delivered top-up units"
-      rule: "D is the count of distinct learners receiving the documented complete applicable taught and assessed pathway, including the approved final project and its required assessed materials. Reconcile each unique learner and occurrences to the declared cycle. Qualification admission, marks, attendance at a ceremony, and creative outputs do not determine D."
+      rule: "D is the count of distinct admitted learners receiving the documented complete applicable taught and assessed pathway, including the approved final project and its required assessed materials. Reconcile each unique learner and occurrences to the declared cycle. Qualification admission, marks, attendance at a ceremony, and creative outputs do not determine D."
       inputs:
         - "De-identified learner"
+        - "verified college admission decision"
         - edition
         - "section/site actual records and actual final project submissions and assessment"
       output: "Integer reference pathways, D"
@@ -581,8 +583,8 @@ dataset_production:
   data_quality_requirements:
     - id: trace_identity_and_delivery
       applies_to: "Actual pathway and portfolio"
-      requirement: "Verify supplied approved modules and linked required assessment activities, applicable admission status, project dates, physical or digital work, and custody or retained disposition. Distinguish learner-level and aggregate records."
-      evidence: "Course provider dates and approved edition, unique project file links, session logs, assessable activity and assessor records."
+      requirement: "Verify supplied approved modules and linked required assessment activities, the college’s recorded admission decision for the applicable intake, project dates, physical or digital work, and custody or retained disposition. Distinguish learner-level and aggregate records."
+      evidence: "College admission decision, course dates and approved edition, unique project file links, session logs, assessable activity and assessor records."
     - id: state_site_and_operator
       applies_to: "Facilities, actual resources and operator responsibilities"
       requirement: "Document process ownership and who procures, supplies, measures, stores and treats resources. Show real separation of the college, learner, actual host and external provider boundaries. Verify data of material supply, international geography where relevant, and shared attribution. An equipment listing or estate target provides no observed quantity."
@@ -594,7 +596,7 @@ dataset_production:
 validation_rules:
   - rule_id: validate_sighthill_scope
     applies_to: "Classification and provider scope"
-    rule: "Require the approved Edinburgh College Sighthill BA (Hons) Professional Photography top-up and documented applicable cohort. Distinguish ISCED 6 from prior HND at short-cycle level, postgraduate study and stand-alone commercial or leisure photography. Reject assumption of specific edition or equipment use from historical cohort evidence."
+    rule: "Require the approved Edinburgh College Sighthill BA (Hons) Professional Photography top-up and documented applicable cohort. Verify actual admission using the college’s decision for that intake. Distinguish ISCED 6 from prior HND at short-cycle level, postgraduate study and stand-alone commercial or leisure photography. Reject assumption of specific edition or equipment use from historical cohort evidence."
     source_ids:
       - un-cpc-3-2025
       - scotland-isced-levels
@@ -602,7 +604,7 @@ validation_rules:
       - edinburgh-photo-class-2026
   - rule_id: validate_topup_normalization
     applies_to: "Reference output and observation scope"
-    rule: "Reject zero, missing, negative, nonfinite or fractional D, absent required applicable instruction or assessments, and repeated counts for learner, work version or resubmission. No award, images or scheduled time substitutes for delivered and assessed activities."
+    rule: "Reject zero, missing, negative, nonfinite or fractional D, unverified admission, absent required applicable instruction or assessments, and repeated counts for learner, work version or resubmission. No award, images or scheduled time substitutes for delivered and assessed activities."
     source_ids:
       - edi-photography-ba
       - edinburgh-photo-class-2026
@@ -625,7 +627,7 @@ published_dataset_profile:
   downstream_use: "Model a comparable bounded academic top-up under the declared teaching practice and production conditions."
   allowed_use: "Represent actual completed instructed and assessed top-up with one learner reference and measured or appropriately allocated project resources."
   excluded_use: "Independent degree ceremony, prior HND, later study, stand-alone photography course, commissioned photographic work and public display independent of assessment."
-  required_metadata: "Actual course edition and date span, venues and contracted operations, delivery, project and assessment form, print and equipment scope, records for market or exhibit separation, participant travel and causal allocations."
+  required_metadata: "Actual course edition, verified admission status and date span, venues and contracted operations, delivery, project and assessment form, print and equipment scope, records for market or exhibit separation, participant travel and causal allocations."
   required_quality_disclosure: "Cohort completion provenance, measurement by source, shared roles and full-lifetime shares, comparability and weight of actual exclusions or gaps."
   update_trigger: "Reassess if the validating institution, curriculum, actual location, portfolio form, studio or material resource use, allocation, operator relationships or the reference cohort changes materially."
 data_sources:
@@ -639,8 +641,8 @@ data_sources:
     used_for: "Official level correspondence for the named award."
   - id: "edi-photography-ba"
     type: "official_guidance"
-    reference: "[Edinburgh College BA (Hons) Professional Photography course](https://www.edinburghcollege.ac.uk/courses/browse/ba-hons-professional-photography-cr1bhppa26), CR1BHPPA26, Course overview, What you will learn and How the course is assessed"
-    used_for: "Named one-year Sighthill top-up, Kingston validation, approved curriculum description, studio and equipment availability and logistics. It does not establish actual use."
+    reference: "[Edinburgh College BA (Hons) Professional Photography course](https://www.edinburghcollege.ac.uk/courses/browse/ba-hons-professional-photography-cr1bhppa26), CR1BHPPA26, Course overview, Entry requirements, What you will learn and How the course is assessed"
+    used_for: "Named one-year Sighthill top-up, Kingston validation, approved curriculum and intake-specific admission criteria, studio and equipment availability and logistics. It does not establish actual use."
   - id: "edinburgh-photo-class-2026"
     type: "official_guidance"
     reference: "[Edinburgh College Graduation Class of 2026](https://www.edinburghcollege.ac.uk/class-of-2026), BA (Hons) Professional Photography (Kingston University London) section"
@@ -655,21 +657,21 @@ data_sources:
     used_for: "General transport data, capital relevance, subdivision and physical allocation principles. No foreground amount for this pathway."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:39cebae7756f7005213ec3b8550ac5271451d5fbfbb0caefc88f510141a446f8"
+  source_sha256: "sha256:57bb86b2fd70e557e3a8d14154171e576894f5c4cf034c5274a046d63c879242"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6684"
+    - unit_id: "normative_7050"
       family: "system_boundary"
       span:
         start:
-          offset: 6684
+          offset: 7050
           line: 61
           column: 1
         end:
-          offset: 10162
+          offset: 10833
           line: 80
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An eligible learner enters the named one-year top-up. Trace attributable course planning, space and equipment preparation, and production inputs procured for actual teaching or required projects. |\n| starting_condition_role | Follow delivery, critique and supervision, authorized photographic work, proofing, submission and assessment through programme close-out and verified physical waste fate. Close the reference service at applicable assessment. Attribute only documented educational validation tasks supporting delivery. |\n| product_classification_scope | The one-year Edinburgh College BA (Hons) Professional Photography top-up at ISCED 6. Prior HND, other courses using the same photography facilities and later study remain outside. |\n| recursive_input_rule | Link matched upstream utilities, material and equipment supplies, required off-site travel, actual purchased printing or storage and waste services. Check service datasets for included electricity, substrate, travel and equipment use before opening the subprocess again. Separate actual supplied academic uses from independent orders. |\n| upstream_dataset_requirement | Use actual energy carrier and supply locations, site records, print process and paper grade, asset reach and replacement, transport mode and destination, and verified waste recipient. No default consumables or unit amounts follow from the course’s facility description. |\n| disclosure | Identify the governing edition, actual class and assessment cycle, operator and ownership for each site and asset, authorized independent study and travel, physical portfolio fate, shared production for other users, and material limits. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_degree_stages` | Entry, actual modules and assessment | Exclude HND instruction and admission material, later graduation activities and postgraduate study. Include attributable planning and supplied photography modules, feedback, supervised or approved external project work and required assessment. Match each approved alternate project or resubmission to actual activity and responsibility. | `edi-photography-ba`, `scotland-isced-levels`, `edinburgh-photo-class-2026` |\n| `split_shoot_and_assessment` | Studio, location and production episodes | Match shoot preparation, briefing, setup, capture, reset, digital selection, retouching, proofing, printing and final submission to actual records and sites. Include only supported required learner or affiliate activities and actual resource use. Follow project travel by actual mode, route, travel distance, group and separate purposes. A booked slot or an available drive-in studio is insufficient evidence of an actual shoot or transport route. | `edi-photography-ba`, `edi-sighthill-estate` |\n| `document_output_uses` | Assessed portfolio, public display and separate market work | Record physical and digital portfolio form, required submission and fate. Treat a retained assessment work, academic critique and assessed presentation as educational activity. Verify separately delivered photography, print, licence, client job or public event and its records before defining a co-product. Do not assume public display, sales or independent production from the course page or graduate roster. | `edi-photography-ba`, `edinburgh-photo-class-2026`, `eu-pef-2021` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A learner with verified admission enters the named one-year top-up. Trace attributable course planning, space and equipment preparation, and production inputs procured for actual teaching or required projects. |\n| starting_condition_role | Follow delivery, critique and supervision, authorized photographic work, proofing, submission and assessment through programme close-out and verified physical waste fate. Close the reference service at applicable assessment. Attribute only documented educational validation tasks supporting delivery. |\n| product_classification_scope | The one-year Edinburgh College BA (Hons) Professional Photography top-up at ISCED 6. Prior HND, other courses using the same photography facilities and later study remain outside. |\n| recursive_input_rule | Link matched upstream utilities, material and equipment supplies, required off-site travel, actual purchased printing or storage and waste services. Check service datasets for included electricity, substrate, travel and equipment use before opening the subprocess again. Separate actual supplied academic uses from independent orders. |\n| upstream_dataset_requirement | Use actual energy carrier and supply locations, site records, print process and paper grade, asset reach and replacement, transport mode and destination, and verified waste recipient. No default consumables or unit amounts follow from the course’s facility description. |\n| disclosure | Identify the governing edition, actual class and assessment cycle, operator and ownership for each site and asset, authorized independent study and travel, physical portfolio fate, shared production for other users, and material limits. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_degree_stages` | Entry, actual modules and assessment | Verify the college’s admission decision for the applicable intake. For CR1BHPPA26 the published entry requirements are a Photography HND with grade A or B in Graded Unit 2 or an international equivalent, a portfolio and a successful interview. Prior HND instruction, admission materials and assessment, later graduation activities and postgraduate study fall outside the teaching inventory. Include attributable planning and supplied photography modules, feedback, supervised or approved external project work and required assessment. Match each approved alternate project or resubmission to actual activity and responsibility. | `edi-photography-ba`, `scotland-isced-levels`, `edinburgh-photo-class-2026` |\n| `split_shoot_and_assessment` | Studio, location and production episodes | Match shoot preparation, briefing, setup, capture, reset, digital selection, retouching, proofing, printing and final submission to actual records and sites. Include only supported required learner or affiliate activities and actual resource use. Follow project travel by actual mode, route, travel distance, group and separate purposes. A booked slot or an available drive-in studio is insufficient evidence of an actual shoot or transport route. | `edi-photography-ba`, `edi-sighthill-estate` |\n| `document_output_uses` | Assessed portfolio, public display and separate market work | Record physical and digital portfolio form, required submission and fate. Treat a retained assessment work, academic critique and assessed presentation as educational activity. Verify separately delivered photography, print, licence, client job or public event and its records before defining a co-product. Do not assume public display, sales or independent production from the course page or graduate roster. | `edi-photography-ba`, `edinburgh-photo-class-2026`, `eu-pef-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -686,11 +688,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6684
+              offset: 7050
               line: 61
               column: 1
             end:
-              offset: 6705
+              offset: 7071
               line: 61
               column: 22
           text: "## 5. System Boundary"
@@ -706,15 +708,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21237"
+    - unit_id: "normative_21908"
       family: "allocation"
       span:
         start:
-          offset: 21237
+          offset: 21908
           line: 287
           column: 1
         end:
-          offset: 24078
+          offset: 24749
           line: 296
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_market_and_learning` | Independent output from a coursework production | Use actual job, custody, licence and contract evidence to identify the assessed submission, distinct client work and separately supplied public exhibit. Divide independently recorded shoot sessions, camera use, edits, printing and associated support by task records first. For inseparable shared activity with a verified distinct output, substantiate allocation with a causal physical driver using all beneficiaries, such as distinct operator time or measured imaging sessions. Do not split by assessed image count without physical justification. If no defensible causal split or separated quantity exists, document the gap and withhold a complete result for the affected shared scope. | `edi-photography-ba`, `edinburgh-photo-class-2026`, `eu-pef-2021` |\n| `assign_studio_operation` | Metered production and shared studio services | Assign direct circuit, equipment and job loads first. Allocate matched residual lighting, room or HVAC loads by serviced zone and time or another verified causal factor. Include real setup, reset, standby, unused bookings and academic breaks when they contribute to the declared pool. Reconcile tenant, student, commercial and unexplained portions to the corresponding measured total. Exclude overlap between powered studio equipment and mains, or purchased services and disaggregated inputs. | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |\n| `assign_shared_lifetime` | Rooms, camera bodies and other durable equipment | Assess capital relevance under the stated study method. For material included assets allocate the inventory over full lifetime with complete use by all activities, using actual equipment wear-related hours or validated serviced area-time where appropriate. Separate asset stocks with differing maintenance and replacement lives. Include relevant upkeep and retirement treatment and reconcile assigned shares and documented idle treatment. Do not divide full asset inventory by one studio term or one BA top-up intake. | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |\n| `distribute_partial_course_effort` | Unfinished or postponed pathways and resubmissions | Within a declared cohort inventory count actual shared burdens attributable to failed, cancelled, inactive, withdrawn or deferred work once. A dedicated separable supply outside the declared complete-delivery pool requires paired numerator removal and separate reporting. No unfulfilled teaching or assessment can yield a completed unit. Actual makeup or later reassessment must be attributed once in the cohort period or via a documented linked extension. | `edi-photography-ba`, `eu-pef-2021` |\n\n"
@@ -734,11 +736,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21237
+              offset: 21908
               line: 287
               column: 1
             end:
-              offset: 21277
+              offset: 21948
               line: 287
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -754,18 +756,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34962"
+    - unit_id: "normative_35845"
       family: "validation"
       span:
         start:
-          offset: 34962
+          offset: 35845
           line: 326
           column: 1
         end:
-          offset: 36879
+          offset: 37854
           line: 335
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_sighthill_scope` | Classification and provider scope | Require the approved Edinburgh College Sighthill BA (Hons) Professional Photography top-up and documented applicable cohort. Distinguish ISCED 6 from prior HND at short-cycle level, postgraduate study and stand-alone commercial or leisure photography. Reject assumption of specific edition or equipment use from historical cohort evidence. | `un-cpc-3-2025`, `scotland-isced-levels`, `edi-photography-ba`, `edinburgh-photo-class-2026` |\n| `validate_topup_normalization` | Reference output and observation scope | Reject zero, missing, negative, nonfinite or fractional D, absent required applicable instruction or assessments, and repeated counts for learner, work version or resubmission. No award, images or scheduled time substitutes for delivered and assessed activities. | `edi-photography-ba`, `edinburgh-photo-class-2026` |\n| `validate_ownership_use` | Load, output and shared services reconciliation | Reject overlap in metering and purchased service boundaries, inconsistent physical units, duplicated transport legs, unproven market co-products, or unidentified material residuals. Review division of genuinely shared activities and compatible physical denominators before applying them. | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |\n| `validate_nondefault_assumptions` | Missing, excluded and zero resource amounts | Distinguish verified zero, inapplicable, excluded and missing. Withhold a complete study result when material quantities or shares at the school, learner, off-campus, shared facility or contracted producer boundaries cannot be measured or credibly bounded. Reject calculations that use a single cohort or service period as the full asset life. | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_sighthill_scope` | Classification and provider scope | Require the approved Edinburgh College Sighthill BA (Hons) Professional Photography top-up and documented applicable cohort. Verify actual admission using the college’s decision for that intake. Distinguish ISCED 6 from prior HND at short-cycle level, postgraduate study and stand-alone commercial or leisure photography. Reject assumption of specific edition or equipment use from historical cohort evidence. | `un-cpc-3-2025`, `scotland-isced-levels`, `edi-photography-ba`, `edinburgh-photo-class-2026` |\n| `validate_topup_normalization` | Reference output and observation scope | Reject zero, missing, negative, nonfinite or fractional D, unverified admission, absent required applicable instruction or assessments, and repeated counts for learner, work version or resubmission. No award, images or scheduled time substitutes for delivered and assessed activities. | `edi-photography-ba`, `edinburgh-photo-class-2026` |\n| `validate_ownership_use` | Load, output and shared services reconciliation | Reject overlap in metering and purchased service boundaries, inconsistent physical units, duplicated transport legs, unproven market co-products, or unidentified material residuals. Review division of genuinely shared activities and compatible physical denominators before applying them. | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |\n| `validate_nondefault_assumptions` | Missing, excluded and zero resource amounts | Distinguish verified zero, inapplicable, excluded and missing. Withhold a complete study result when material quantities or shares at the school, learner, off-campus, shared facility or contracted producer boundaries cannot be measured or credibly bounded. Reject calculations that use a single cohort or service period as the full asset life. | `edi-photography-ba`, `edi-sighthill-estate`, `eu-pef-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -782,11 +784,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34962
+              offset: 35845
               line: 326
               column: 1
             end:
-              offset: 34984
+              offset: 35867
               line: 326
               column: 23
           text: "## 9. Validation Rules"
@@ -806,193 +808,193 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "separate_degree_stages"
       identity_kind: "explicit"
-      unit_id: "normative_6684"
+      unit_id: "normative_7050"
       source_span:
         start:
-          offset: 8534
+          offset: 8914
           line: 76
           column: 1
         end:
-          offset: 9018
+          offset: 9689
           line: 76
-          column: 485
+          column: 776
     - pointer: "/system_boundary/rules/1"
       rule_id: "split_shoot_and_assessment"
       identity_kind: "explicit"
-      unit_id: "normative_6684"
+      unit_id: "normative_7050"
       source_span:
         start:
-          offset: 9019
+          offset: 9690
           line: 77
           column: 1
         end:
-          offset: 9591
+          offset: 10262
           line: 77
           column: 573
     - pointer: "/system_boundary/rules/2"
       rule_id: "document_output_uses"
       identity_kind: "explicit"
-      unit_id: "normative_6684"
+      unit_id: "normative_7050"
       source_span:
         start:
-          offset: 9592
+          offset: 10263
           line: 78
           column: 1
         end:
-          offset: 10160
+          offset: 10831
           line: 78
           column: 569
     - pointer: "/allocation_rules/0"
       rule_id: "separate_market_and_learning"
       identity_kind: "explicit"
-      unit_id: "normative_21237"
+      unit_id: "normative_21908"
       source_span:
         start:
-          offset: 21350
+          offset: 22021
           line: 291
           column: 1
         end:
-          offset: 22190
+          offset: 22861
           line: 291
           column: 841
     - pointer: "/allocation_rules/1"
       rule_id: "assign_studio_operation"
       identity_kind: "explicit"
-      unit_id: "normative_21237"
+      unit_id: "normative_21908"
       source_span:
         start:
-          offset: 22191
+          offset: 22862
           line: 292
           column: 1
         end:
-          offset: 22825
+          offset: 23496
           line: 292
           column: 635
     - pointer: "/allocation_rules/2"
       rule_id: "assign_shared_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_21237"
+      unit_id: "normative_21908"
       source_span:
         start:
-          offset: 22826
+          offset: 23497
           line: 293
           column: 1
         end:
-          offset: 23487
+          offset: 24158
           line: 293
           column: 662
     - pointer: "/allocation_rules/3"
       rule_id: "distribute_partial_course_effort"
       identity_kind: "explicit"
-      unit_id: "normative_21237"
+      unit_id: "normative_21908"
       source_span:
         start:
-          offset: 23488
+          offset: 24159
           line: 294
           column: 1
         end:
-          offset: 24076
+          offset: 24747
           line: 294
           column: 589
     - pointer: "/validation_rules/0"
       rule_id: "validate_sighthill_scope"
       identity_kind: "explicit"
-      unit_id: "normative_34962"
+      unit_id: "normative_35845"
       source_span:
         start:
-          offset: 35057
+          offset: 35940
           line: 330
           column: 1
         end:
-          offset: 35560
+          offset: 36513
           line: 330
-          column: 504
+          column: 574
     - pointer: "/validation_rules/1"
       rule_id: "validate_topup_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_34962"
+      unit_id: "normative_35845"
       source_span:
         start:
-          offset: 35561
+          offset: 36514
           line: 331
           column: 1
         end:
-          offset: 35954
+          offset: 36929
           line: 331
-          column: 394
+          column: 416
     - pointer: "/validation_rules/2"
       rule_id: "validate_ownership_use"
       identity_kind: "explicit"
-      unit_id: "normative_34962"
+      unit_id: "normative_35845"
       source_span:
         start:
-          offset: 35955
+          offset: 36930
           line: 332
           column: 1
         end:
-          offset: 36385
+          offset: 37360
           line: 332
           column: 431
     - pointer: "/validation_rules/3"
       rule_id: "validate_nondefault_assumptions"
       identity_kind: "explicit"
-      unit_id: "normative_34962"
+      unit_id: "normative_35845"
       source_span:
         start:
-          offset: 36386
+          offset: 37361
           line: 333
           column: 1
         end:
-          offset: 36877
+          offset: 37852
           line: 333
           column: 492
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6684"
+      unit_id: "normative_7050"
       source_span:
         start:
-          offset: 6684
+          offset: 7050
           line: 61
           column: 1
         end:
-          offset: 6705
+          offset: 7071
           line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6684"
+      unit_id: "normative_7050"
       source_span:
         start:
-          offset: 6733
+          offset: 7099
           line: 65
           column: 1
         end:
-          offset: 8461
+          offset: 8841
           line: 72
           column: 254
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21237"
+      unit_id: "normative_21908"
       source_span:
         start:
-          offset: 21237
+          offset: 21908
           line: 287
           column: 1
         end:
-          offset: 21277
+          offset: 21948
           line: 287
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34962"
+      unit_id: "normative_35845"
       source_span:
         start:
-          offset: 34962
+          offset: 35845
           line: 326
           column: 1
         end:
-          offset: 34984
+          offset: 35867
           line: 326
           column: 23
 projection_metadata:
@@ -1002,5 +1004,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:39cebae7756f7005213ec3b8550ac5271451d5fbfbb0caefc88f510141a446f8"
-  generated_content_sha256: "sha256:ac68d6823c3a157ebd7af6125c0cbe50930f2975c751a0d242b6265da24a31df"
+    sha256: "sha256:57bb86b2fd70e557e3a8d14154171e576894f5c4cf034c5274a046d63c879242"
+  generated_content_sha256: "sha256:5d6024e6c5b88c426e43d071127916790668347098e235206232fae4d33e46f6"
