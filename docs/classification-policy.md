@@ -111,6 +111,7 @@ successful result with `mapping: null` and `pcr: null`; an unknown coordinate or
 
 `classifications/aliases/pcr-id-aliases.yaml` is a deterministic generated registry, not a mapping file and not a PCR
 catalog. Its entries preserve old CPC leaf-derived ids as terminal `classification_coverage` locators.
+A schema-valid material record at its original leaf identity remains a PCR even without an accepted classification edge. Alias generation reads that manifest through no-follow managed paths and omits it from retired locators; missing records and retained empty scaffolds still receive locators. This does not accept a mapping.
 Every source id and historical source path is unique; aliases may not collide with material ids, chain, cycle, or
 point at an unknown coverage leaf. Rebuild with `npm run aliases:build` and verify with `npm run aliases:check`; do not
 hand-edit the registry. `library/catalog.yaml` pins its canonical path, exact-byte SHA-256, and entry count; runtime

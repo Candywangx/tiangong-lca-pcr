@@ -19,7 +19,7 @@ import {
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { assertClassificationMapping } from "../lib/schema-contracts.ts";
+import { assertClassificationMapping, assertManifest } from "../lib/schema-contracts.ts";
 import { assertPcrIdAliases } from "../../packages/pcr-core/src/contracts.ts";
 import {
   assertManagedRealPathContained,
@@ -37,7 +37,7 @@ export const CPC_3_ACCEPTED_MAPPING_PATH = "classifications/mappings/cpc-3.0-to-
 export const PCR_ID_ALIAS_DECISION_REF =
   "docs/adr/0003-retire-cpc-leaf-derived-pcr-identities.md";
 
-export function createPcrIdAliasRegistry({ leafSlugs, mapping: rawMapping }: {leafSlugs:unknown;mapping:unknown}) {
+export function createPcrIdAliasRegistry({ leafSlugs, mapping: rawMapping, sourceManifest }: {leafSlugs:unknown;mapping:unknown;sourceManifest?:(leaf:LeafSlugIdentity)=>unknown}) {
   assertLeafSlugInventory(leafSlugs);
   assertClassificationMapping(rawMapping, {
     entityKind: "classification mapping",
@@ -80,6 +80,18 @@ export function createPcrIdAliasRegistry({ leafSlugs, mapping: rawMapping }: {le
     if (accepted?.pcr_id === leaf.pcr_id) {
       continue;
     }
+    // Withdrawing a classification edge does not retire an authored PCR identity.
+    const manifest = sourceManifest?.(leaf);
+    if (manifest !== undefined) {
+      assertManifest(manifest, { entityKind: "retained PCR manifest", source: `${leaf.pcr_dir}/manifest.yaml` });
+      if (!isUnknownRecord(manifest) || manifest.id !== leaf.pcr_id) {
+        throw new Error(`retained PCR manifest does not match leaf identity ${leaf.pcr_id}`);
+      }
+      const scaffold = manifest.status === "scaffold";
+      const empty = manifest.content_maturity === "empty_scaffold";
+      if (scaffold !== empty) throw new Error(`retained PCR has invalid lifecycle identity ${leaf.pcr_id}`);
+      if (!scaffold) continue;
+    }
     aliases.push({
       source_pcr_id: leaf.pcr_id,
       source_pcr_path: leaf.pcr_dir,
@@ -111,7 +123,16 @@ export function createPcrIdAliasRegistry({ leafSlugs, mapping: rawMapping }: {le
 export function buildOrCheckPcrIdAliases(root = REPOSITORY_ROOT, { checkOnly = false } = {}) {
   const leafSlugs: unknown = JSON.parse(readManagedUtf8(root, CPC_3_LEAF_SLUGS_PATH));
   const mapping = parseYaml(readManagedUtf8(root, CPC_3_ACCEPTED_MAPPING_PATH));
-  const registry = createPcrIdAliasRegistry({ leafSlugs, mapping });
+  const registry = createPcrIdAliasRegistry({ leafSlugs, mapping, sourceManifest: (leaf) => {
+    const relativePath = `${leaf.pcr_dir}/manifest.yaml`;
+    try {
+      assertPathChain(root, relativePath, { finalKind: "file" });
+    } catch (error) {
+      if (errorCode(error) === "ENOENT") return undefined;
+      throw error;
+    }
+    return parseYaml(readManagedUtf8(root, relativePath));
+  } });
   const content = renderYaml(registry);
 
   if (checkOnly) {
