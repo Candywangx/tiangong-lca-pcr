@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tiangong-lca.org/schemas/pcr/v1/batch-ledger.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "root",
+    "manifest",
+    "baseline",
+    "integration_worktree",
+    "slots",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "root": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "manifest": {
+      "$ref": "https://tiangong-lca.org/schemas/pcr/v1/batch-manifest.schema.json"
+    },
+    "baseline": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "integration_worktree": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "slots": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^author-[1-9][0-9]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "slot_heads": {
+      "type": "object",
+      "propertyNames": { "pattern": "^author-[1-9][0-9]*$" },
+      "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{40}$" }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "pcr_path",
+          "pcr_id",
+          "cpc_codes",
+          "action",
+          "mapping_type",
+          "rationale",
+          "reuse_search",
+          "state",
+          "reason"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "pcr_path": {
+            "type": "string",
+            "pattern": "^library/pcrs/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+$"
+          },
+          "pcr_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "cpc_codes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9]{5}$"
+            }
+          },
+          "action": {
+            "enum": [
+              "create_new",
+              "promote_legacy",
+              "map_existing"
+            ]
+          },
+          "mapping_type": {
+            "enum": [
+              "exact",
+              "broader",
+              "narrower",
+              "proxy"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reuse_search": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "authoring",
+              "check_passed",
+              "factual_passed",
+              "manual_review",
+              "integrated"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "slot": {
+            "type": "string",
+            "pattern": "^author-[1-9][0-9]*$"
+          },
+          "base_commit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "author_commit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "integration_commit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "machine": {
+            "$ref": "https://tiangong-lca.org/schemas/pcr/v1/pcr-machine-receipt.schema.json"
+          },
+          "factual": {
+            "$ref": "https://tiangong-lca.org/schemas/pcr/v1/pcr-factual-review.schema.json"
+          },
+          "integrated_binding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pcr_path",
+              "workspace",
+              "files"
+            ],
+            "properties": {
+              "pcr_path": {
+                "type": "string",
+                "pattern": "^library/pcrs/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+$"
+              },
+              "workspace": {
+                "enum": [
+                  "current",
+                  "revision"
+                ]
+              },
+              "files": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "manifest.yaml",
+                  "pcr.en-US.md",
+                  "pcr.zh-CN.md",
+                  "structured.yaml"
+                ],
+                "properties": {
+                  "manifest.yaml": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "pcr.en-US.md": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "pcr.zh-CN.md": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "structured.yaml": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              }
+            }
+          },
+          "integration_checks": {
+            "enum": [
+              [
+                "aliases:build",
+                "catalog:build",
+                "validate"
+              ],
+              [
+                "aliases:build",
+                "catalog:build",
+                "validate",
+                "docs:build"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "pending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_ids",
+        "base",
+        "tree",
+        "checks"
+      ],
+      "properties": {
+        "base": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "tree": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "checks": {
+          "enum": [
+            [
+              "aliases:build",
+              "catalog:build",
+              "validate"
+            ],
+            [
+              "aliases:build",
+              "catalog:build",
+              "validate",
+              "docs:build"
+            ]
+          ]
+        },
+        "candidate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commit", "worktree"],
+          "properties": {
+            "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+            "worktree": { "type": "string", "pattern": "\\S" }
+          }
+        },
+        "task_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -11,6 +11,10 @@ import {
   buildOrCheckPcrIdAliases,
   createPcrIdAliasRegistry,
 } from "./build-pcr-id-aliases.ts";
+import {
+  assertManagedRealPathContained,
+  readManagedUtf8File,
+} from "../../packages/pcr-core/src/managed-file-read.ts";
 import { renderYaml } from "../../packages/pcr-core/src/yaml-lite.ts";
 
 function leaf(code: string, slug: string) {
@@ -104,7 +108,7 @@ test("alias registry rejects duplicate leaf-derived identities", () => {
   );
 });
 
-test("build and check keep the checked-in alias registry deterministic", (t) => {
+test("build and check preserve unmapped material identities while retaining legacy locators", (t) => {
   const root = mkdtempSync(path.join(tmpdir(), "tiangong-pcr-alias-build-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const sourceLeaf = leaf("100", "unmapped");
@@ -144,9 +148,146 @@ test("build and check keep the checked-in alias registry deterministic", (t) => 
   );
   assert.doesNotThrow(() => buildOrCheckPcrIdAliases(root, { checkOnly: true }));
 
+  const manifestPath = path.join(root, sourceLeaf.pcr_dir, "manifest.yaml");
+  mkdirSync(path.dirname(manifestPath), { recursive: true });
+  const candidate = {
+    schema_version: 1, id: sourceLeaf.pcr_id,
+    title: { "en-US": "Retained method", "zh-CN": null },
+    pcr_kind: "product_category_rule", status: "candidate", content_maturity: "authored_methodology",
+  };
+  writeFileSync(manifestPath, renderYaml(candidate));
+  const retained = buildOrCheckPcrIdAliases(root);
+  assert.equal(retained.registry.aliases.length, 0);
+  assert.doesNotThrow(() => buildOrCheckPcrIdAliases(root, { checkOnly: true }));
+  const retainedBytes = readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8");
+  for (const invalid of [{ ...candidate, id: "pcr.domain.subdomain.other" }, { ...candidate, status: "scaffold" }]) {
+    writeFileSync(manifestPath, renderYaml(invalid));
+    assert.throws(() => buildOrCheckPcrIdAliases(root));
+    assert.equal(readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8"), retainedBytes);
+  }
+  rmSync(manifestPath);
+  const outsideManifest = path.join(root, "outside-manifest.yaml");
+  writeFileSync(outsideManifest, renderYaml(candidate));
+  symlinkSync(outsideManifest, manifestPath);
+  assert.throws(() => buildOrCheckPcrIdAliases(root), /symbolic link/);
+  assert.equal(readFileSync(path.join(root, PCR_ID_ALIASES_PATH), "utf8"), retainedBytes);
+  rmSync(manifestPath);
+  writeFileSync(manifestPath, renderYaml({ ...candidate, status: "scaffold", content_maturity: "empty_scaffold" }));
+  assert.equal(buildOrCheckPcrIdAliases(root).registry.aliases.length, 1);
+
   writeFileSync(path.join(root, PCR_ID_ALIASES_PATH), "schema_version: 1\n");
   assert.throws(
     () => buildOrCheckPcrIdAliases(root, { checkOnly: true }),
     /is stale; run npm run aliases:build/u,
+  );
+});
+
+test("alias build/check and shared managed file reader enforce realpath root boundaries and reject symlinks", { skip: process.platform === "win32" ? "Creating symbolic links requires host privileges" : false }, (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "tiangong-pcr-alias-safe-read-"));
+  const outside = mkdtempSync(path.join(tmpdir(), "tiangong-pcr-alias-outside-"));
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(outside, { recursive: true, force: true });
+  });
+
+  const outsideFile = path.join(outside, "leaf-slugs.json");
+  writeFileSync(outsideFile, `${JSON.stringify(inventory([leaf("100", "unmapped")]), null, 2)}\n`);
+  mkdirSync(path.dirname(path.join(root, CPC_3_LEAF_SLUGS_PATH)), { recursive: true });
+  symlinkSync(outsideFile, path.join(root, CPC_3_LEAF_SLUGS_PATH));
+
+  assert.throws(
+    () => buildOrCheckPcrIdAliases(root),
+    /could not safely read .*symbolic link/u,
+  );
+
+  // Direct managed-file-read boundary checks
+  assert.throws(
+    () => readManagedUtf8File({ root, filePath: outsideFile, label: "outside fixture" }),
+    /escapes the repository root/u,
+  );
+  assert.throws(
+    () => readManagedUtf8File({ root, filePath: path.join(root, "missing.yaml"), label: "missing fixture" }),
+    /Missing missing fixture/u,
+  );
+  const dirAsFile = path.join(root, "dir-as-file");
+  mkdirSync(dirAsFile);
+  assert.throws(
+    () => readManagedUtf8File({ root, filePath: dirAsFile, label: "dir fixture" }),
+    /must be a regular file/u,
+  );
+  const fileAsParent = path.join(root, "file-parent");
+  writeFileSync(fileAsParent, "not-a-dir");
+  assert.throws(
+    () => readManagedUtf8File({ root, filePath: path.join(fileAsParent, "child.yaml"), label: "child fixture" }),
+    /parent must be a directory/u,
+  );
+  const badUtf8 = path.join(root, "invalid-utf8.txt");
+  writeFileSync(badUtf8, Buffer.from([0xff, 0xfe]));
+  assert.throws(
+    () => readManagedUtf8File({ root, filePath: badUtf8, label: "utf8 fixture" }),
+    /must contain valid UTF-8/u,
+  );
+
+  // Direct realpath boundary containment checks
+  assert.doesNotThrow(() =>
+    assertManagedRealPathContained({
+      resolvedRoot: root,
+      resolvedFilePath: badUtf8,
+      displayPath: "invalid-utf8.txt",
+      label: "inside fixture",
+    }),
+  );
+  assert.throws(
+    () =>
+      assertManagedRealPathContained({
+        resolvedRoot: root,
+        resolvedFilePath: outsideFile,
+        displayPath: "../leaf-slugs.json",
+        label: "escaped fixture",
+      }),
+    /real path escapes the repository root/u,
+  );
+  assert.throws(
+    () =>
+      assertManagedRealPathContained({
+        resolvedRoot: root,
+        resolvedFilePath: root,
+        displayPath: ".",
+        label: "root-self fixture",
+      }),
+    /real path escapes the repository root/u,
+  );
+
+  // Write-side realpath/symlink containment on alias registry output directory
+  const writeRoot = mkdtempSync(path.join(tmpdir(), "tiangong-pcr-alias-write-safe-"));
+  t.after(() => rmSync(writeRoot, { recursive: true, force: true }));
+  const sourceLeaf = leaf("100", "unmapped");
+  for (const relativePath of [CPC_3_LEAF_SLUGS_PATH, CPC_3_ACCEPTED_MAPPING_PATH]) {
+    mkdirSync(path.dirname(path.join(writeRoot, relativePath)), { recursive: true });
+  }
+  writeFileSync(
+    path.join(writeRoot, CPC_3_LEAF_SLUGS_PATH),
+    `${JSON.stringify(inventory([sourceLeaf]), null, 2)}\n`,
+  );
+  writeFileSync(path.join(writeRoot, CPC_3_ACCEPTED_MAPPING_PATH), renderYaml(mapping([])));
+  writeFileSync(
+    path.join(writeRoot, "classifications/systems/cpc/3.0/normalized/leaves.json"),
+    `${JSON.stringify({
+      classification_system: "CPC",
+      classification_version: "3.0",
+      leaves: [{ code: sourceLeaf.code }],
+    }, null, 2)}\n`,
+  );
+  const decisionPath = path.join(
+    writeRoot,
+    "docs/adr/0003-retire-cpc-leaf-derived-pcr-identities.md",
+  );
+  mkdirSync(path.dirname(decisionPath), { recursive: true });
+  writeFileSync(decisionPath, "# Fixture alias decision\n");
+  mkdirSync(path.join(writeRoot, "library/pcrs"), { recursive: true });
+  symlinkSync(outside, path.join(writeRoot, "classifications/aliases"));
+  assert.throws(
+    () => buildOrCheckPcrIdAliases(writeRoot),
+    /managed output parent is not a canonical directory/u,
   );
 });

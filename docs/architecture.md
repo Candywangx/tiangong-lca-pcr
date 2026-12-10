@@ -26,9 +26,9 @@ checkPaths:
   - .github/ISSUE_TEMPLATE/**
   - classifications/**
   - library/modules/**
-lastReviewedAt: 2026-11-30
-lastReviewedCommit: 37768735da9c4e6ee306500c5d5204cf42f0a974
-lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion."
+lastReviewedAt: "2026-12-08"
+lastReviewedCommit: "3c467a487ad756bb6cd27cc81890d506097220bd"
+lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion. Fork review history: Reviewed dataset-flow CLI envelope/version discovery and explicit errors, root plus docs dependency attachment, npm-major preflight before integration writes, and Chinese presentation labels for all existing PCR categories. Exact-byte evidence, minimal mapping diffs and PCR identity/publication boundaries remain unchanged. Reviewed fork PR #46 corrections: pinned detached docs candidates and interruption recovery, recorded author-slot HEAD protection, optional historical Viewer v1 fields without new generation, and action-specific strict/UUID/material receipt gates. Existing PCR identity, source bytes and publication authority are unchanged. Reviewed the user-authorized Candywangx rollback of pr-data: canonical PCR PRs require full pre-merge qualification, main-push data and non-PCR reduced lanes remain, and CI fixtures isolate forced-full context. Search warnings, PCR identities and publication boundaries are unchanged."
 ---
 
 # PCR 资料库架构
@@ -342,10 +342,24 @@ Builder 的通用检查层复用参考数量、清单基准、采集协议和计
 通过后才能自动判合格，缺换算为错误，无法确定的关系为待审核；若同时有过期投影等明确错误，先报错误。
 机器重量 M 可以是后续数据生产时测量的变量，PCR 必须规定其测量方法、净重/配置范围和换算关系。
 
-新建且尚未启动的 Goal 作者任务固定 `authoring_contract_version: 2`：作者定稿凭据决定，程序保留
-草稿并从凭据组装拒绝字段，执行真实检查后生成绑定任务、turn、提交和文件哈希的报告。作者提交
-引用，独立验收重新读取并核验，恢复验收也不跳过校验。旧任务保留原协议和修复次数，生产推广由
-主调度选择自然空出的槽位试用。详细字段与命令见 `builder/docs/tools/goal-harness.md`。
+批量生产由聊天主 AI 当 Controller：先查现有 PCR、accepted mappings 和共享原文，再按已审定的
+语义方法族 Wave Manifest 显式分配干净作者 worktree。`builder/batch/` 维护原子写入账本与状态，
+不抓会话、不轮询、不合成脏基线、不发布 Viewer。新建工位会在真实的 node_modules 目录内逐项
+软链来源工位已安装的根依赖和 packages/pcr-docs/node_modules，保持 Git 干净。整合前先核对
+实际 npm 主版本与 packageManager，环境不符在写文件前立即退出。Mapping 增量插入仅渲染
+新边，保留已有条目的字节和顺序，避免全表重排。新建和升级任务硬性要求
+`pcr:check --strict --verify-uuids --check-materials`，只有不改四文件的 map_existing 可复用 strict-only 章。
+机器章与独立事实审稿单绑定同一组四文件 SHA-256；verify、status 的 eligible 与 integrate 使用同一规则。
+复用工位前核对账本预期 HEAD，额外作者提交会阻止重置。干净分支合稿器在
+`builder/lib/batch-integrator.ts`，复用 accepted-edge Schema、coverage 来源验证、aliases/catalog 构建
+及完整 validate。多个待合入任务按审定清单顺序组成一包，整包预检后逐篇安装、严格检查并生成
+authoritative ADR；每包只跑一次 aliases/catalog/validate。`--with-docs` 先创建独立 detached 候选提交，
+让 docs:build 核对磁盘与 HEAD；通过且树不变后才安全推进集成分支。失败保留候选现场和旧 baseline。
+一个提交统一推进账本，pending 绑定整包 task_ids、候选提交和实际已完成的检查序列，恢复不可拆包。ADR 内嵌双章与
+四文件指纹，并说明作者 commit 是不单独推送的本地来源，公开复核使用合入字节与内嵌证据。
+status 用固定 Wave 总数对账已入库、可入库、进行中、待开始、暂缓，单列暂缓 CPC/原因和失效证据。
+失败保留现场，缺章、改字和越界提交不能放行。
+七维挑刺规程可脱离批次使用，详见 `builder/docs/workflows/factual-review-pcr.md`。
 
 PCR production 可以使用公共证据和领域常识初始化候选过程结构，但最终 UUID 和关键定量规则
 必须来自 Tiangong lookup 或可引用 evidence。lookup trace、session path、API key 和 access
@@ -422,9 +436,11 @@ npm run viewer:build -- <accepted source identity and passed validation evidence
 ```
 
 viewer 是只读预览界面。它可以帮助浏览、搜索和检查 Markdown/guidance/source，但不能编辑 PCR。
+历史 v1 snapshot manifest 可含只读兼容字段 `goal_id` / `harness_snapshot_id`；读取和历史链验证保留兼容，
+新快照不生成这两个字段，Viewer 不依赖批次或退役 Harness。
 split Viewer 部署只接受 `material` scope；底层兼容数据读取接口仍可显式选择 `legacy` 或 `all`。
 Classification coverage 作为独立 read model 展示，不把 legacy scaffold 重新包装成方法学。
-bootstrap 的来源元数据只携带明确的 snapshot、Goal、commit、tree、时间及验证证据字段；它不能
+bootstrap 的来源元数据只携带明确的 snapshot、commit、tree、时间及验证证据字段；它不能
 指定仓库根、产物目录、生成器配置或执行钩子。额外元数据不会成为发布配置，内部暂存路径始终由构建器控制。
 构建器先在同级临时目录准备完整输出，再替换目标。自定义非空目录只有带有 viewer build marker
 时才允许替换；仓库根、package source 和其他受保护路径会在 realpath 解析后被拒绝。local server
@@ -528,6 +544,7 @@ current/latest 一致性。
 通过固定 `validate` aggregate job 执行所选资格门禁：full mode 包含完整八分片测试、独立全库
 可重复构建及新鲜源绑定 coverage；受限 data mode 保留全库合同、变更 PCR 的语义及 exact
 projection 检查，以及完整新构建的 tool/SQLite/web seal、四平台离线安装和浏览器验收。
+Candywangx 分支撤销 `pr-data` 快速通道：凡修改 canonical PCR current 文件的 PR（包括新增、scaffold 升级及删除）均在合并前执行 full。上述 data mode 仅供符合白名单的 main push 使用。
 Data mode 明确声明 full code coverage 未测量，不能复用旧测试或 coverage receipt。共享模块、
 未知路径及 runtime/toolchain 变更选择 full；所有 reusable release invocation 也必须选择 full。
 精确 allowlist、分片证据和完整 attempt 重试规则由
@@ -592,10 +609,6 @@ YAML 的共享边界已迁入 `packages/pcr-core/src/yaml-lite.ts`：完整解�
 该阶段保留方法学原文、发布状态和版本；Markdown 条件/动作保真仍由 PCR #63 单独交付。
 
 规范投影 v2 由严格 TypeScript Markdown 编译器生成，保留 H2 完整原文、根/一级标题前言、来源位置及规则绑定。core 在消费时重新生成并验证，防止仅修改哈希掩盖上下文丢失。旧 v1 快照保留原始字节和哈希，消费层以独立 provenance 补齐来源上下文。完整要求见 [语义投影契约](semantic-projection-contract.md)。网站与 AI 消费继续作为独立派生出口；正式上线由统一产品发布验收。
-
-### Typed consumer dependencies in installed Goal runtimes
-
-Verified Goal runtime overlays include the consumer core TypeScript modules, its compiler/generated dependencies and schemas. Installing a new runtime on an older task baseline must transfer the complete approved dependency graph; a file extension change must not silently omit a module. Canonical PCR content remains outside the runtime overlay and comes from the selected task/integration baseline.
 
 ## Material method module packages
 

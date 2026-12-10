@@ -8,7 +8,7 @@ import type {BackendSnapshotManifest,SnapshotSourceVerifier as SourceVerifier,Sn
 interface Entry extends UnknownRecord {id:string;path:string}
 interface CoverageInput extends CoverageEntry {coordinate:{system:string;version:string};pcr_id:string|null}
 type BodyObserver=(event:{pcr_id:string;kind:"guidance"|"markdown";language?:string})=>void;
-export interface ViewerPublishOptions {root?:string|undefined;artifactStore?:unknown;snapshotId?:unknown;goalId?:unknown;harnessSnapshotId?:unknown;sequence?:unknown;sourceRef?:unknown;integrationCommit?:unknown;baseCommit?:unknown;treeHash?:unknown;capturedAt?:unknown;validatedAt?:unknown;validationSummary?:unknown;bootstrap?:boolean;changedPcrIds?:readonly unknown[]|undefined;renamedFrom?:Readonly<Record<string,unknown>>;generatorContractSha256?:string|null;generatorContractRoot?:string;sourceVerifier?:SourceVerifier|null;onPcrBodyRead?:BodyObserver|null;onPcrArtifactRead?:PcrReadContextOptions["onPcrArtifactRead"];onAliasValidation?:PcrReadContextOptions["onAliasValidation"];forceStaleLock?:boolean;failurePhase?:unknown;onPublicationPhase?:((phase:string,store:ViewerSnapshotStore)=>void)|null;uiBundleRef?:string|null;uiBundleUrl?:string|null}
+export interface ViewerPublishOptions {root?:string|undefined;artifactStore?:unknown;snapshotId?:unknown;sequence?:unknown;sourceRef?:unknown;integrationCommit?:unknown;baseCommit?:unknown;treeHash?:unknown;capturedAt?:unknown;validatedAt?:unknown;validationSummary?:unknown;bootstrap?:boolean;changedPcrIds?:readonly unknown[]|undefined;renamedFrom?:Readonly<Record<string,unknown>>;generatorContractSha256?:string|null;generatorContractRoot?:string;sourceVerifier?:SourceVerifier|null;onPcrBodyRead?:BodyObserver|null;onPcrArtifactRead?:PcrReadContextOptions["onPcrArtifactRead"];onAliasValidation?:PcrReadContextOptions["onAliasValidation"];forceStaleLock?:boolean;failurePhase?:unknown;onPublicationPhase?:((phase:string,store:ViewerSnapshotStore)=>void)|null;uiBundleRef?:string|null;uiBundleUrl?:string|null}
 interface ViewerCommandOptions extends ViewerPublishOptions {changedPcrIds?:unknown[];outDir?:string;scope?:PcrCatalogScope;format?:string;forceStaleDeploymentLock?:boolean}
 interface ViewerBuildOptions {root?:string|undefined;outDir?:string;scope?:unknown;acceptedIntegrationHead?:unknown;sourceVerifier?:SourceVerifier|null;deploymentFailurePhase?:unknown;forceStaleDeploymentLock?:boolean;deploymentStaleLockMs?:number}
 interface ViewerMirrorOptions {artifactStore?:unknown;outDir?:string;sourceVerifier?:SourceVerifier|null;deploymentFailurePhase?:unknown;forceStaleDeploymentLock?:boolean;deploymentStaleLockMs?:number}
@@ -18,15 +18,11 @@ function record(value:unknown,label="Viewer source"):UnknownRecord {if(!isUnknow
 function entries(value:unknown):UnknownRecord[] {if(!Array.isArray(value)||!value.every(isUnknownRecord))throw new ViewerBuilderError("VIEWER_SOURCE_INVALID","Viewer entries must be objects.");return value;}
 function entry(value:unknown):Entry {const result=record(value);if(typeof result.id!=="string"||typeof result.path!=="string")throw new ViewerBuilderError("VIEWER_SOURCE_INVALID","Viewer entry identity must be text.");return result as Entry;}
 import {
-  closeSync,
-  constants as fsConstants,
   cpSync,
   existsSync,
-  fstatSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
-  openSync,
   readFileSync,
   realpathSync,
   readdirSync,
@@ -37,7 +33,6 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { TextDecoder } from "node:util";
 
 import {
   buildGuidance,
@@ -51,6 +46,7 @@ import {
   readPcrMarkdown,
   withPcrReadContextSession,
 } from "../../pcr-core/src/index.ts";
+import { readManagedUtf8File } from "../../pcr-core/src/managed-file-read.ts";
 import { parseYaml } from "../../pcr-core/src/yaml-lite.ts";
 import { VIEWER_DATA_SCHEMA_VERSION } from "../static/viewer-core.ts";
 import { canonicalBytes, createViewerSnapshotSchemaRegistry, sha256Ref, viewerSchemaContractSha256 } from "./snapshot-format.ts";
@@ -68,9 +64,6 @@ const defaultOutDir = path.join(packageRoot, "dist");
 const staticDir = path.join(packageRoot, "static");
 const languages = ["en-US", "zh-CN"];
 const viewerScopes: ReadonlySet<string> = new Set(PCR_CATALOG_SCOPES);
-const MANAGED_READ_FLAGS =
-  fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW | fsConstants.O_NONBLOCK;
-const FATAL_UTF8_DECODER = new TextDecoder("utf-8", { fatal: true });
 export const VIEWER_BUILD_MARKER = VIEWER_DEPLOYMENT_MARKER;
 export { recoverViewerDeployment, resolveViewerDeploymentGeneration };
 export const VIEWER_INCREMENTAL_GENERATOR_VERSION = "viewer-incremental-v1";
@@ -401,8 +394,6 @@ export function publishViewerSnapshot({
   root = repoRoot,
   artifactStore,
   snapshotId,
-  goalId,
-  harnessSnapshotId,
   sequence,
   sourceRef,
   integrationCommit,
@@ -462,8 +453,6 @@ export function publishViewerSnapshot({
   if (previousManifest && sequence === previousManifest.sequence) {
     const sameIdentity =
       previousManifest.snapshot_id === snapshotId &&
-      previousManifest.goal_id === goalId &&
-      previousManifest.harness_snapshot_id === harnessSnapshotId &&
       previousManifest.generator_contract_sha256 === generatorRef &&
       previousManifest.capture.source_ref === sourceRef &&
       previousManifest.capture.integration_commit === integrationCommit &&
@@ -499,8 +488,6 @@ export function publishViewerSnapshot({
   });
   const result = store.publish({
     snapshotId,
-    goalId,
-    harnessSnapshotId,
     capturedAt,
     validatedAt,
     validationSummary,
@@ -648,7 +635,7 @@ function requireAcceptedIntegrationHead(value: unknown) {
     );
   }
   const required = [
-    "snapshotId", "goalId", "harnessSnapshotId", "sequence", "sourceRef",
+    "snapshotId", "sequence", "sourceRef",
     "integrationCommit", "baseCommit", "treeHash", "capturedAt", "validatedAt",
   ];
   if (required.some((key) => value[key] === undefined || value[key] === null || value[key] === "")) {
@@ -1484,120 +1471,12 @@ function readRequiredJsonFile({ root, filePath, label }: FileReadOptions) {
 }
 
 function readRequiredRealFile({ root, filePath, label }: FileReadOptions) {
-  const resolvedRoot = path.resolve(root);
-  const resolvedFilePath = path.resolve(filePath);
-  const relativePath = path.relative(resolvedRoot, resolvedFilePath);
-  if (
-    !relativePath ||
-    path.isAbsolute(relativePath) ||
-    relativePath === ".." ||
-    relativePath.startsWith(`..${path.sep}`)
-  ) {
-    throw new Error(`${label} escapes the PCR repository root: ${resolvedFilePath}`);
-  }
-
-  const displayPath = toPosix(relativePath);
-  assertManagedPathChain({
-    resolvedRoot,
-    relativePath,
-    displayPath,
+  return readManagedUtf8File({
+    root,
+    filePath,
     label,
-  });
-  assertManagedRealPathContained({
-    resolvedRoot,
-    resolvedFilePath,
-    displayPath,
-    label,
-  });
-
-  let fileDescriptor;
-  try {
-    fileDescriptor = openSync(resolvedFilePath, MANAGED_READ_FLAGS);
-  } catch (error) {
-    if (errorCode(error) === "ENOENT") {
-      throw new Error(`Missing ${label}: ${displayPath}`, { cause: error });
-    }
-    if (errorCode(error) === "ELOOP") {
-      throw new Error(`${label} must not be a symbolic link: ${displayPath}`, { cause: error });
-    }
-    throw error;
-  }
-
-  try {
-    const stat = fstatSync(fileDescriptor);
-    if (!stat.isFile()) {
-      throw new Error(`${label} must be a regular file: ${displayPath}`);
-    }
-    const currentStat = assertManagedPathChain({
-      resolvedRoot,
-      relativePath,
-      displayPath,
-      label,
-    });
-    assertManagedRealPathContained({
-      resolvedRoot,
-      resolvedFilePath,
-      displayPath,
-      label,
-    });
-    if (stat.dev !== currentStat.dev || stat.ino !== currentStat.ino) {
-      throw new Error(`${label} changed while it was being opened: ${displayPath}`);
-    }
-    const bytes = readFileSync(fileDescriptor);
-    try {
-      return FATAL_UTF8_DECODER.decode(bytes);
-    } catch (error) {
-      throw new Error(`${label} must contain valid UTF-8: ${displayPath}`, { cause: error });
-    }
-  } finally {
-    closeSync(fileDescriptor);
-  }
-}
-
-function assertManagedPathChain({ resolvedRoot, relativePath, displayPath, label }: {resolvedRoot:string;relativePath:string;displayPath:string;label:string}) {
-  const segments = relativePath.split(path.sep);
-  let currentPath = resolvedRoot;
-  let finalStat;
-  for (const [index, segment] of segments.entries()) {
-    currentPath = path.join(currentPath, segment);
-    let stat;
-    try {
-      stat = lstatSync(currentPath);
-    } catch (error) {
-      if (errorCode(error) === "ENOENT") {
-        throw new Error(`Missing ${label}: ${displayPath}`, { cause: error });
-      }
-      throw error;
-    }
-    if (stat.isSymbolicLink()) {
-      throw new Error(`${label} path contains a symbolic link: ${displayPath}`);
-    }
-    const finalSegment = index === segments.length - 1;
-    if (finalSegment && !stat.isFile()) {
-      throw new Error(`${label} must be a regular file: ${displayPath}`);
-    }
-    if (!finalSegment && !stat.isDirectory()) {
-      throw new Error(`${label} parent must be a directory: ${displayPath}`);
-    }
-    if (finalSegment) {
-      finalStat = stat;
-    }
-  }
-  if(!finalStat)throw new Error(`${label} has no managed path segments`);
-  return finalStat;
-}
-
-function assertManagedRealPathContained({
-  resolvedRoot,
-  resolvedFilePath,
-  displayPath,
-  label,
-}: {resolvedRoot:string;resolvedFilePath:string;displayPath:string;label:string}) {
-  const realRoot = realpathSync(resolvedRoot);
-  const realFilePath = realpathSync(resolvedFilePath);
-  if (realFilePath !== realRoot && !isAncestor(realRoot, realFilePath)) {
-    throw new Error(`${label} real path escapes the PCR repository root: ${displayPath}`);
-  }
+    rootLabel: "the PCR repository root",
+  }).text;
 }
 
 function toPosix(value: string) {
@@ -1639,12 +1518,8 @@ function cliOptions(argv: string[]) {
     } else if (token === "--snapshot-id") {
       options.snapshotId = requiredOptionValue(argv, index, token);
       index += 1;
-    } else if (token === "--goal-id") {
-      options.goalId = requiredOptionValue(argv, index, token);
-      index += 1;
-    } else if (token === "--harness-snapshot-id") {
-      options.harnessSnapshotId = requiredOptionValue(argv, index, token);
-      index += 1;
+
+
     } else if (token === "--sequence") {
       options.sequence = Number(requiredOptionValue(argv, index, token));
       index += 1;
@@ -1784,7 +1659,7 @@ function renderViewerCommandHelp(command: string) {
 Build a split Viewer deployment for one explicitly accepted validated integration snapshot.
 
 Required source and validation options:
-  --snapshot-id <id> --goal-id <id> --harness-snapshot-id <id>
+  --snapshot-id <id>
   --sequence <number> --source-ref <ref>
   --integration-commit <hash> --base-commit <hash> --tree-hash <hash>
   --captured-at <UTC> --validated-at <UTC> --checks <positive-number>
@@ -1797,8 +1672,6 @@ Output options:
 function acceptedHeadFromCliOptions(options: ViewerCommandOptions) {
   const candidate = {
     snapshotId: options.snapshotId,
-    goalId: options.goalId,
-    harnessSnapshotId: options.harnessSnapshotId,
     sequence: options.sequence,
     sourceRef: options.sourceRef,
     integrationCommit: options.integrationCommit,
@@ -1814,8 +1687,6 @@ function acceptedHeadFromCliOptions(options: ViewerCommandOptions) {
 function assertUpdateCliOptions(options: ViewerCommandOptions) {
   const required: readonly (readonly [keyof ViewerCommandOptions,string])[] = [
     ["snapshotId", "--snapshot-id"],
-    ["goalId", "--goal-id"],
-    ["harnessSnapshotId", "--harness-snapshot-id"],
     ["sequence", "--sequence"],
     ["sourceRef", "--source-ref"],
     ["integrationCommit", "--integration-commit"],

@@ -17,7 +17,9 @@ export interface SnapshotValidationSummary { status: "passed"; checks: number }
 export type SnapshotCatalogScope = "material" | "all" | "legacy";
 export interface BackendSnapshotManifest {
   schema_version: 1; kind: "viewer-snapshot-manifest"; snapshot_id: string;
-  goal_id: string; harness_snapshot_id: string; captured_at: string; validated_at: string;
+  /** Historical v1 read compatibility only; publishers never populate these fields. */
+  readonly goal_id?: string; readonly harness_snapshot_id?: string;
+  captured_at: string; validated_at: string;
   validation_summary: SnapshotValidationSummary; catalog_scope: SnapshotCatalogScope;
   previous_snapshot_id: string | null; previous_manifest_ref: SnapshotRef | null;
   sequence: number; generator_version: string; generator_contract_sha256: SnapshotRef;
@@ -74,8 +76,7 @@ export interface SnapshotStoreOptions {
   sourceVerifier?: SnapshotSourceVerifier | null; staleLockMs?: number;
 }
 export interface SnapshotPublishInput extends UnknownRecord {
-  snapshotId?: unknown; goalId?: unknown; harnessSnapshotId?: unknown;
-  capturedAt?: unknown; validatedAt?: unknown; validationSummary?: unknown;
+  snapshotId?: unknown; capturedAt?: unknown; validatedAt?: unknown; validationSummary?: unknown;
   catalogScope?: unknown; sequence?: unknown; generatorContractSha256?: unknown;
   source?: unknown; uiBundleUrl?: unknown; pcrEntries?: unknown; aliasEntries?: unknown;
   coverageEntries?: unknown; pinnedSources?: unknown; failurePhase?: unknown;

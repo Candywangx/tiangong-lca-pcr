@@ -9,6 +9,10 @@ import { isValidUtcTimestamp } from "./lifecycle-policy.ts";
 
 const BUILDER_SCHEMA_FILES = [
   "catalog.schema.json",
+  "batch-manifest.schema.json",
+  "batch-ledger.schema.json",
+  "pcr-machine-receipt.schema.json",
+  "pcr-factual-review.schema.json",
   "classification-mapping.schema.json",
   "cpc-product-chain.schema.json",
   "pcr-manifest.schema.json",

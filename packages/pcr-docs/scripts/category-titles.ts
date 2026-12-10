@@ -1,5 +1,8 @@
 /** Presentation labels only; canonical PCR identities and source text remain unchanged. */
 const zh: Readonly<Record<string,string>> = {
+  "leasing-or-rental-services-without-operator": "不配操作人员的租赁服务",
+  "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0": "金融及相关服务、不动产服务和租赁服务",
+  "real-estate-services": "不动产服务",
   "construction-services": "施工服务",
   "electricity-gas-and-water-distribution-on-own-account": "电力、燃气和水的自营分配服务",
   "postal-and-courier-services": "邮政和快递服务",
@@ -47,9 +50,6 @@ const zh: Readonly<Record<string,string>> = {
   "electricity-town-gas-steam-and-hot-water": "电力、城市燃气、蒸汽和热水",
   "fabricated-metal-products-except-machinery-and-equipment":
     "金属制品（机械设备除外）",
-  "financial-and-related-services": "金融及相关服务",
-  "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0":
-    "金融及相关服务、房地产服务、出租和租赁服务",
   "fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products":
     "鱼、甲壳类、软体动物及其他水生无脊椎动物产品",
   "food-products-beverages-and-tobacco-textiles-apparel-and-leather-products":
@@ -62,7 +62,6 @@ const zh: Readonly<Record<string,string>> = {
   "grain-mill-products-starches-and-starch-products-other-food-products":
     "谷物加工品、淀粉及淀粉制品和其他食品",
   "knitted-or-crocheted-fabrics-wearing-apparel": "针织或钩编织物及服装",
-  "legal-and-accounting-services": "法律和会计服务",
   "leather-and-leather-products-footwear": "皮革、皮革制品及鞋类",
   "live-animals-and-animal-products-excluding-meat":
     "活体动物及动物产品（肉类除外）",
@@ -88,19 +87,144 @@ const zh: Readonly<Record<string,string>> = {
   "research-and-development-services": "研发服务",
   "recreational-cultural-and-sporting-services": "娱乐、文化和体育服务",
   "special-purpose-machinery": "专用机械",
-  "support-services": "支持服务",
   "telecommunications-broadcasting-and-information-supply-services":
     "电信、广播和信息提供服务",
   "textile-articles-other-than-apparel": "服装以外的纺织制品",
   "tobacco-products": "烟草制品",
   "wastes-or-scraps": "废物或废料",
   "yarn-and-thread-woven-and-tufted-textile-fabrics": "纱线、机织和簇绒织物",
+  "maintenance-repair-and-installation-except-construction-services":
+    "维护、修理和安装服务（建筑施工除外）",
+  "other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72":
+    "其他制造服务、出版印刷与复制服务及材料回收服务",
+  "sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207":
+    "污水和废物的收集、处理和处置及其他环境保护服务",
+  "support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7":
+    "农业、狩猎、林业、渔业、采矿和公用事业的支持及运营服务",
+  "manufacturing-services-on-physical-inputs-owned-by-others":
+    "使用他人拥有的实物投入提供的制造服务",
+  "financial-and-related-services": "金融及相关服务",
+  "legal-and-accounting-services": "法律和会计服务",
+  "support-services": "支持服务",
+  "public-administration-and-other-services-provided-to-the-community-as-a-01837dcb": "公共行政及面向全社会的其他服务；强制性社会保障服务",
+  "education-services": "教育服务",
+  "human-health-and-social-care-services": "卫生和社会照护服务",
+  "services-of-membership-organizations": "会员组织服务",
+  "other-services": "其他服务",
+  "domestic-services": "家庭服务",
+  "services-provided-by-extraterritorial-organizations-and-bodies": "域外组织和机构提供的服务",
 };
-const en: Readonly<Record<string,string>> = {
+/** Exact English titles from the pinned CPC 3.0 source, for all sections and divisions. */
+const en: Readonly<Record<string, string>> = {
+  "agriculture-forestry-and-fishery-products": "Agriculture, forestry and fishery products",
+  "products-of-agriculture-horticulture-and-market-gardening":
+    "Products of agriculture, horticulture and market gardening",
+  "live-animals-and-animal-products-excluding-meat":
+    "Live animals and animal products (excluding meat)",
+  "forestry-and-logging-products": "Forestry and logging products",
+  "fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products":
+    "Fish, crustaceans, molluscs and other aquatic invertebrates products",
+  "ores-and-minerals-electricity-gas-and-water": "Ores and minerals; electricity, gas and water",
+  "coal-and-peat": "Coal and peat",
+  "crude-petroleum-and-natural-gas": "Crude petroleum and natural gas",
+  "uranium-and-thorium-ores-and-concentrates": "Uranium and thorium ores and concentrates",
+  "metal-ores": "Metal ores",
+  "stone-sand-and-clay": "Stone, sand and clay",
+  "other-minerals": "Other minerals",
+  "electricity-town-gas-steam-and-hot-water": "Electricity, town gas, steam and hot water",
+  "natural-water": "Natural water",
+  "food-products-beverages-and-tobacco-textiles-apparel-and-leather-products":
+    "Food products, beverages and tobacco; textiles, apparel and leather products",
+  "meat-fish-fruits-vegetables-oils-and-fats": "Meat, fish, fruits, vegetables, oils and fats",
+  "dairy-products-and-egg-products": "Dairy products and egg products",
+  "grain-mill-products-starches-and-starch-products-other-food-products":
+    "Grain mill products, starches and starch products; other food products",
+  "beverages": "Beverages",
+  "tobacco-products": "Tobacco products",
+  "yarn-and-thread-woven-and-tufted-textile-fabrics":
+    "Yarn and thread; woven and tufted textile fabrics",
+  "textile-articles-other-than-apparel": "Textile articles other than apparel",
+  "knitted-or-crocheted-fabrics-wearing-apparel": "Knitted or crocheted fabrics; wearing apparel",
+  "leather-and-leather-products-footwear": "Leather and leather products; footwear",
+  "other-transportable-goods-except-metal-products-machinery-and-equipment":
+    "Other transportable goods, except metal products, machinery and equipment",
+  "products-of-wood-cork-straw-and-plaiting-materials":
+    "Products of wood, cork, straw and plaiting materials",
+  "pulp-paper-and-paper-products-printed-matter-and-related-articles":
+    "Pulp, paper and paper products; printed matter and related articles",
+  "coke-oven-products-refined-petroleum-products-nuclear-fuel":
+    "Coke oven products; refined petroleum products; nuclear fuel",
+  "basic-chemicals": "Basic chemicals",
+  "other-chemical-products-man-made-fibres": "Other chemical products; man-made fibres",
+  "rubber-and-plastics-products": "Rubber and plastics products",
+  "glass-and-glass-products-and-other-non-metallic-products-n-e-c":
+    "Glass and glass products and other non-metallic products n.e.c.",
+  "furniture-other-transportable-goods-n-e-c": "Furniture; other transportable goods n.e.c.",
+  "wastes-or-scraps": "Wastes or scraps",
+  "metal-products-machinery-and-equipment": "Metal products, machinery and equipment",
+  "basic-metals": "Basic metals",
+  "fabricated-metal-products-except-machinery-and-equipment":
+    "Fabricated metal products, except machinery and equipment",
+  "general-purpose-machinery": "General-purpose machinery",
+  "special-purpose-machinery": "Special-purpose machinery",
+  "office-accounting-and-computing-machinery": "Office, accounting and computing machinery",
+  "electrical-machinery-and-apparatus": "Electrical machinery and apparatus",
+  "radio-television-and-communication-equipment-and-apparatus":
+    "Radio, television and communication equipment and apparatus",
+  "medical-appliances-precision-and-optical-instruments-watches-and-clocks":
+    "Medical appliances, precision and optical instruments, watches and clocks",
+  "transport-equipment": "Transport equipment",
+  "constructions-and-construction-services": "Constructions and construction services",
+  "constructions": "Constructions",
+  "construction-services": "Construction services",
+  "distributive-trade-services-accommodation-food-and-beverage-serving-ser-18ff339a":
+    "Distributive trade services; accommodation, food and beverage serving services; transport services; and electricity, gas and water distribution services",
+  "wholesale-trade-services-not-on-a-fee-or-contract-basis":
+    "Wholesale trade services, not on a fee or contract basis",
+  "retail-trade-services": "Retail trade services",
+  "accommodation-food-and-beverage-services": "Accommodation, food and beverage services",
+  "passenger-transport-services": "Passenger transport services",
+  "freight-transport-services": "Freight transport services",
+  "rental-services-of-transport-vehicles-with-operators":
+    "Rental services of transport vehicles with operators",
+  "supporting-transport-services": "Supporting transport services",
+  "postal-and-courier-services": "Postal and courier services",
+  "electricity-gas-and-water-distribution-on-own-account":
+    "Electricity, gas and water distribution (on own account)",
   "financial-and-related-services-real-estate-services-and-rental-and-leas-e49c6ad0":
-    "Financial and related services, real estate services, and rental and leasing services",
+    "Financial and related services; real estate services; and rental and leasing services",
+  "financial-and-related-services": "Financial and related services",
+  "real-estate-services": "Real estate services",
+  "leasing-or-rental-services-without-operator": "Leasing or rental services without operator",
+  "business-and-production-services": "Business and production services",
+  "research-and-development-services": "Research and development services",
+  "legal-and-accounting-services": "Legal and accounting services",
   "professional-technical-and-business-services-except-research-developmen-146375cf":
     "Professional, technical and business services (except research, development, legal and accounting services)",
+  "telecommunications-broadcasting-and-information-supply-services":
+    "Telecommunications, broadcasting and information supply services",
+  "support-services": "Support services",
+  "support-and-operation-services-to-agriculture-hunting-forestry-fishing-45efb9f7":
+    "Support and operation services to agriculture, hunting, forestry, fishing, mining and utilities",
+  "maintenance-repair-and-installation-except-construction-services":
+    "Maintenance, repair and installation (except construction) services",
+  "manufacturing-services-on-physical-inputs-owned-by-others":
+    "Manufacturing services on physical inputs owned by others",
+  "other-manufacturing-services-publishing-printing-and-reproduction-servi-95f14a72":
+    "Other manufacturing services; publishing, printing and reproduction services; materials recovery services",
+  "community-social-and-personal-services": "Community, social and personal services",
+  "public-administration-and-other-services-provided-to-the-community-as-a-01837dcb":
+    "Public administration and other services provided to the community as a whole; compulsory social security services",
+  "education-services": "Education services",
+  "human-health-and-social-care-services": "Human health and social care services",
+  "sewage-and-waste-collection-treatment-and-disposal-and-other-environmen-da21c207":
+    "Sewage and waste collection, treatment and disposal and other environmental protection services",
+  "services-of-membership-organizations": "Services of membership organizations",
+  "recreational-cultural-and-sporting-services": "Recreational, cultural and sporting services",
+  "other-services": "Other services",
+  "domestic-services": "Domestic services",
+  "services-provided-by-extraterritorial-organizations-and-bodies":
+    "Services provided by extraterritorial organizations and bodies",
 };
 export function categoryTitle(slug: string, language: string) {
   if (language === "zh-CN" && zh[slug]) return zh[slug]!;

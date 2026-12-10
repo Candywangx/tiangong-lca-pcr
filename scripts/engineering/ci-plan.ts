@@ -40,7 +40,7 @@ const isPrCodePath = (p: string): boolean => {
   if (isDocsOnlyPath(p)) return true;
   if (p === 'builder/lib/pcr-document-history.ts') return false;
   return p.startsWith('builder/cli/')
-    || p.startsWith('builder/goal-harness/')
+    || p.startsWith('builder/batch/')
     || p.startsWith('builder/lib/')
     || p.startsWith('packages/tiangong-pcr-cli/')
     || p.startsWith('packages/pcr-viewer/')
@@ -62,8 +62,12 @@ export function classifyQualification(context: ChangeContext): QualificationDeci
   if (!paths.length) return full('empty-diff');
   if (paths.some(p => p.includes('\\') || /[\u0000-\u0020\u007f]/u.test(p)
     || path.posix.isAbsolute(p) || p.split('/').some(part => part === '..' || part === '.' || part === ''))) return full('unrecognized-path');
-  if (changedPcrs.length && paths.every(p => canonical.test(p) || derived.has(p)
-    || /^docs\/adr\/[0-9]{4}-[a-z0-9-]+\.md$/u.test(p))) {
+  if (context.event === 'pull_request' && changedPcrs.length) {
+    return full('canonical-pcr-pr-requires-full-qualification');
+  }
+  const isDataPath = (p: string): boolean => canonical.test(p) || derived.has(p)
+    || /^docs\/adr\/[0-9]{4}-[a-z0-9-]+\.md$/u.test(p);
+  if (context.event === 'push' && changedPcrs.length && paths.every(isDataPath)) {
     return { mode: 'data', reason: 'canonical-records-and-bounded-derived-data', changedPaths: paths, changedPcrs };
   }
   // PR-only reduced lanes never apply to main pushes, reusable releases, ADRs, web/docs-app,

@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: 2026-11-30
-lastReviewedCommit: 37768735da9c4e6ee306500c5d5204cf42f0a974
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged."
+lastReviewedAt: "2026-12-08"
+lastReviewedCommit: "3c467a487ad756bb6cd27cc81890d506097220bd"
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. Fork review history: Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged. Reviewed the user-authorized Candywangx rollback of pr-data: canonical PCR PRs require full pre-merge qualification, main-push data and non-PCR reduced lanes remain, and CI fixtures isolate forced-full context. Search warnings, PCR identities and publication boundaries are unchanged."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -84,6 +84,9 @@ declarations; `build:tests` emits both source and tests for compiled-output chec
 The emitted engineering runner selects only the current authored test inventory,
 requires each compiled file and disables type stripping. Stale emitted tests are
 never discovered by glob, and the schema staging helper is not a test entrypoint.
+Builder schemas loaded through filesystem URLs must be staged in the same complete order as the authored
+`BUILDER_SCHEMA_FILES` registry. A regression compares that registry with the emitted-asset inventory even when
+running compiled tests, so a newly registered schema cannot silently be omitted from the test artifact.
 Relative imports retain `.ts` in source and are rewritten by the compiler. Public-package qualification must test the actual compiled tarballs, including bins,
 schemas, workers, relocation and asset paths. Consumers do not need a compiler.
 
@@ -109,7 +112,7 @@ checked against fresh pinned-compiler output without modifying the artifact.
 
 ## Validation commands
 
-Full validation currently requires Linux: existing Goal Harness artifact operations use descriptor-anchored `/proc/self/fd` traversal and intentionally fail closed on other hosts. The Harness retains this qualified platform capability boundary. Portable engineering, documentation and installed-package suites are separately available on the supported consumer platforms. Do not silently skip Linux-required tests and report a complete local run.
+Full local validation uses the pinned development runtime and all required browser engines on supported hosts. The former Linux-only Goal artifact runtime is retired. Do not skip required tests or describe a subset as full validation.
 
 From a clean Linux source checkout install both currently separate dependency graphs:
 
@@ -301,16 +304,18 @@ process identities. Complete source denominator, critical scenarios and existing
 thresholds remain mandatory. A receipt or an instrumentation request alone is
 not raw coverage evidence.
 
-The reduced `data` lane is available only for a proven nonempty PR/main-push diff
+The reduced `data` lane is available only for a proven nonempty main-push diff
 containing changed canonical PCR records. Its allowlist covers the four current
 files (`manifest.yaml`, `structured.yaml`, `pcr.en-US.md`, `pcr.zh-CN.md`), with
 supported associated catalog/material index, CPC 3.0 mapping/coverage, alias
 registry and `docs/adr/NNNN-<slug>.md` decision evidence. An ADR-only or derived-only
 change selects full mode.
 
-For `pull_request` events only (never `push` to `main`, `workflow_call`, or PRs labeled `ci:full`), two additional fail-closed reduced lanes avoid unnecessary 50-minute static-site and sealed-product rebuilds:
+In the Candywangx fork, every PR that changes a canonical PCR current file selects `full`, including new records, scaffold upgrades, revisions of current candidates and deletions. Associated ADRs, mappings, indexes or governance files do not reduce that qualification. The `pr-data` fast lane is withdrawn: complete tests, whole-site construction, sealed distribution and browser verification must run before a PCR PR merges. The `ci:full` label remains an override for other PRs.
+
+For `pull_request` events without canonical PCR changes (never `push` to `main`, `workflow_call`, or PRs labeled `ci:full`), two fail-closed reduced lanes remain:
 - `docs-only`: strictly top-level repository docs/governance files (`AGENTS.md`, `README.md`, `.docpact/config.yaml`, `docs/<name>.md`) run `plan`, `contracts` (runtime, migration, strict typechecks), and `validate`.
-- `pr-code`: strictly non-web, non-release code/test paths (`builder/cli/**`, `builder/goal-harness/**`, `builder/lib/**` excluding `pcr-document-history.ts`, `packages/tiangong-pcr-cli/**`, `packages/pcr-viewer/**`, `skills/**`, `tests/**`, optionally alongside `docs-only` files) run `plan`, full `contracts`, all eight `test-shards`, and `validate`.
+- `pr-code`: strictly non-web, non-release code/test paths (`builder/cli/**`, `builder/batch/**`, `builder/lib/**` excluding `pcr-document-history.ts`, `packages/tiangong-pcr-cli/**`, `packages/pcr-viewer/**`, `skills/**`, `tests/**`, optionally alongside `docs-only` files) run `plan`, full `contracts`, all eight `test-shards`, and `validate`.
 
 Unknown paths, shared modules, `packages/pcr-core/**`, `packages/pcr-docs/**`, `builder/scripts/**`, `builder/lib/pcr-document-history.ts`, classification-system
 sources, schemas, vocabularies, dependencies, workflows, engineering harnesses, release history,
@@ -359,6 +364,31 @@ all receipts and all required measurements. Rerunning only failed shards cannot
 combine previous-attempt artifacts into a complete qualification. Publisher-only
 retry or resume of an already qualified immutable bundle remains governed by
 the existing publication contract and is a separate operation.
+
+### Hosted runner allocation recovery
+
+`recover-runner-allocation.yml` observes completed `Validate PCR library` runs.
+Its default-branch TypeScript controller supports PR and default-branch push
+validation on every runner platform. A retry requires an exact GitHub failure
+annotation that the hosted runner could not be acquired, no assigned runner and
+no executed steps. Capacity notices alone, ordinary cancellations, mixed execution
+failures and unknown evidence do not qualify. The failed `validate` aggregate is
+derivative evidence and cannot itself justify a retry.
+
+The controller rechecks the current open PR/source or default-branch head and
+latest attempt, rejects newer competing runs, then requests a **complete** rerun.
+At most attempts 1 and 2 can request another attempt (three total, including manual
+reruns). Per-run concurrency serializes recovery; API/evidence failures stop it.
+The run summary records the decision, attempt and affected job IDs. Original failed
+attempts remain visible and no receipts are reused. Publication workflows are
+excluded and retain their separate retry contract.
+
+The privileged observer checks out only its default-branch commit and installs no
+repository dependencies. It never executes PR code or consumes PR artifacts or
+caches; only the API request receives the write token. It must land on the default
+branch before GitHub can trigger it. This recovers confirmed provider failures
+within a finite budget; it cannot guarantee runner availability, including for the
+observer itself. Mock API tests are distinct from live Actions qualification.
 
 ## Delivery and scientific boundaries
 
@@ -472,31 +502,13 @@ These deterministic transport fixtures do not replace final browser acceptance o
 the exact extracted production web artifact.
 
 
-## Builder and Goal runtime cutover
+## Builder and batch runtime
 
-Builder and Goal implementations, command entrypoints, fixtures and tests now use
-strict TypeScript. `tsconfig.builder.json` covers the complete Builder graph and
-the retained synthetic recovery replay. Package commands invoke `.ts` source;
-Node type stripping does not replace the mandatory compiler gate. The generated
-controlled vocabulary is `.ts`, checked against the same authored YAML and JSON
-schema. Stable serialized generator identities remain unchanged even where the
-physical command filename changed.
-
-Persisted Goal records keep their original hashes, optional fields and legal null
-absence markers. In particular, cleared failure/model metadata and failed review
-nodes must remain readable without turning a content or measurement failure into
-a generic error. A null review node never certifies a passed check. Historical
-unavailable telemetry remains unavailable; it is not converted to zero. Trial
-control fingerprints follow the executing TypeScript/emitted format, so changed
-runtime bytes require normal protocol-drift review before further dispatch.
-
-Whole Harness qualification remains Linux because evidence sealing requires
-its descriptor-anchored filesystem operations. Portable Git planning, report
-assembly, CLI and recovery subsets also run on supported developer hosts; ADR
-allocation uses Node filesystem enumeration instead of GNU-specific `find`.
-The synthetic recovery replay compares a fixed archived pre-recovery runtime to
-the current runtime without production tasks or network evidence, writing a new
-owned report rather than replacing the retained historical receipt.
+Builder implementations, entrypoints, fixtures and tests use strict TypeScript. The former Goal runtime,
+model trial, synthetic replay and Viewer publication workers are retired. `builder/batch/` and its CLI are
+partitioned into the existing `harness` CI shard to retain the eight-shard qualification receipt contract;
+the reusable integrator, machine/factual checks and their tests remain in the Builder shard. There is no
+automatic scheduler or runtime overlay. Frozen historical reports are evidence, not executable current contracts.
 
 ## Site and release runtime cutover
 
@@ -506,16 +518,8 @@ The provider executes erasable TypeScript on pinned Node 24 and imports the seal
 archive; it never installs a compiler or rebuilds the frontend. Browser entrypoints
 are compiled before export. PostCSS uses declarative JSON configuration.
 
-Pinned Goal Viewer publication resolves one coherent module pair from its captured
-source. New captures declare `.ts` in `scripts/publisher-source.json`; that
-validated marker selects exactly one pair and never falls back on a missing pair.
-Historical captures without a marker prefer `.mjs` over a coexisting typed port,
-preserving their original producer bytes; TS-only/emitted captures remain readable.
-It never mixes formats.
-Historical source remains executable without rewriting its captured commit. Runtime
-overlays include the pinned compiler configuration and dependency lock. Publisher
-attempt receipts preserve existing additional audit fields while rejecting identity
-conflicts.
+Standalone Viewer snapshots retain source, commit, tree and validation provenance without Goal-specific IDs.
+Viewer build/update/check/recover/serve and browser asset qualification remain independent of batch acceptance.
 
 Chinese search handles Han text even when a browser segmenter marks it non-wordlike;
 other punctuation/non-word segments keep their previous exclusion. Ordered tokens
@@ -626,9 +630,3 @@ disables script execution through the browser protocol; its
 can expose the protocol's blocked reason as failure text. Regression evidence must
 include realistic preload/modulepreload markup, positive native downloads,
 JavaScript-enabled controls and actual CSP/HTTP/hash failures in all three engines.
-
-
-Successive Goal runtime overlays compare both the original Goal baseline and the
-actual receiving runtime tree. They retain the original receipt behavior while
-restoring unchanged source-format markers and deleting legacy modules introduced
-by an intervening runtime; canonical PCR content remains outside the allowlist.

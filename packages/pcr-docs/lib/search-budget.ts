@@ -5,3 +5,5 @@ export const SEARCH_DEMAND_LIMITS = Object.freeze({
   queryFiles: 128, queryBytes: 4_000_000, queryExpandedBytes: 20_000_000,
   queryTerms: 48, queryCharacters: 1024, cacheBytes: 24_000_000,
 });
+/** Emit proactive capacity warnings once any search budget reaches 90% utilization. */
+export const SEARCH_BUDGET_WARNING_RATIO = 0.9;

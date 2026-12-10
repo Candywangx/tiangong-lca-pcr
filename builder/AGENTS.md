@@ -60,6 +60,7 @@ For update PCR work:
 For translation, review, or publish work:
 
 - read the matching file under `builder/docs/workflows/`
+- factual review requires an independent reviewer and the seven-dimension `builder/docs/workflows/factual-review-pcr.md`; verify both exact-byte stamps after any edit
 - read only the contracts named by that workflow
 - for an already published PCR, read `builder/docs/contracts/published-revision-contract.md` and operate on
   `--workspace revision`
@@ -153,7 +154,10 @@ An authored PCR is not acceptable unless:
 - measurement and unit rules constrain only modelling consistency, conversion, or validation behavior
 - reference quantity, inventory denominator, collection aggregation and calculation rules express the same basis in both languages. For per-machine collection and per-kg output, define the measured net machine mass M, its collection method/configuration scope and the explicit conversion. PCR rules may require future measurement of M; never invent a concrete weight.
 - new author tasks and explicitly selected draft/revision work run `pcr:check` after sync. Unknown measurement relationships require review and cannot be declared passing. General lint only reports historical findings; do not batch-edit old PCRs.
-- contract-2 Goal authors finalize their decisions once, keep a draft, run `goal:prepare-report` after the four-file commit and submit the generated reference verbatim. Never rewrite finalized rejection reasons or alter receipt artifacts to satisfy an audit.
+- The chat controller assigns clean author slots from a reviewed semantic wave. New and promoted PCR tasks require `pcr:check --strict --verify-uuids --check-materials` and an independent factual pass on identical four-file hashes; unchanged `map_existing` tasks may reuse strict-only machine evidence. Verify, status eligibility and integration enforce the same policy. See `builder/README.md` for `batch:*`.
+- Slot reuse requires the ledger's recorded safe HEAD as well as a clean tree. Preserve extra committed author revisions instead of resetting them. With `--with-docs`, build an exact candidate HEAD in a detached worktree and advance the integration branch only after success; pending recovery retains and verifies the candidate.
+- Integrate eligible tasks as one manifest-ordered pack with one full validation and one commit; use `--max-tasks` to bound a pack and `--with-docs` for the optional final website gate. Recover all recorded pending task IDs together. Report the frozen wave total and held CPC/reason details from `batch:status`; public ADR review uses embedded hashes/stamps and integrated bytes, with local author commits identified explicitly.
+- New worktrees attach available root and docs-package dependencies using real ignored directories with child symlinks. Integration rejects an actual npm major mismatch before file writes; activate the repository toolchain first.
 - process inventory is organized by process, direction, flow type, and individual flow row
 - every inventory flow card represents exactly one atomic exchange that can resolve to one Tiangong flow: write
   electricity, steam or purchased heat, each fuel, each refrigerant, water, every chemical or ingredient, every

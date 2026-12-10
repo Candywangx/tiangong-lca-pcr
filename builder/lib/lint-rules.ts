@@ -6,7 +6,7 @@ interface InputState { exists: boolean; safe: boolean }
 interface ContractProblemOptions {contract: string; value: unknown; sourcePath: string; root: string; problems: string[]; entityKind: string}
 interface InventoryEntry {processEntry: ProcessInventoryEntry; direction: string; flowType: string; row: InventoryFlow}
 interface LanguageInspection {optional: PcrLanguageFile[]; managedInputsSafe: boolean}
-export interface PcrInspectionOptions {root?: unknown; pcrDir?: unknown; manifestFileName?: string; manifestText?: string; structuredText?: string; checkManifestLifecycle?: boolean; checkBilingualRuleAlignment?: boolean; measurementPolicy?: string}
+export interface PcrInspectionOptions {root?: unknown; pcrDir?: unknown; manifestFileName?: string; manifestText?: string; structuredText?: string; checkManifestLifecycle?: boolean; checkBilingualRuleAlignment?: boolean; measurementPolicy?: string; strictAuthoring?: boolean}
 export interface PcrInspection {problems: string[]; warnings: string[]; projection: PcrMarkdownProjection | null; measurement: MeasurementReport | null; expectedStructuredText: string | null; managedInputsSafe: boolean; measurementReviewRequired?: boolean}
 import {
   closeSync,
@@ -272,7 +272,7 @@ function validateYamlContractFile({ contract, sourcePath, root, problems, entity
   });
 }
 
-function inventoryRows(processInventory: readonly ProcessInventoryEntry[]): InventoryEntry[] {
+export function inventoryRows(processInventory: readonly ProcessInventoryEntry[]): InventoryEntry[] {
   const rows: InventoryEntry[] = [];
   for (const processEntry of processInventory) {
     for (const direction of FLOW_DIRECTION_VALUES as readonly InventoryDirection[]) {
@@ -378,6 +378,10 @@ function validatePcrProjection(
   markdown = "",
 ): void {
   const relativePath = toRepoRelative(root, markdownPath);
+  for (const issue of projection.projectionIssues) {
+    const context = `${relativePath}: process ${issue.processId} flow "${issue.role || issue.name || issue.rowId}"`;
+    problems.push(`${context} ${issue.message}`);
+  }
   const rows = inventoryRows(projection.processInventory);
   if (!material && rows.length === 0 && projection.processMap.length === 0) {
     return;
@@ -422,6 +426,8 @@ function validatePcrProjection(
     }
     if (!FLOW_TYPE_VALUES.has(row.flow_type)) {
       problems.push(`${context} has invalid flow_type "${row.flow_type}"`);
+    } else if (row.flow_type !== flowType) {
+      problems.push(`${context} has mismatched flow_type "${row.flow_type}" in "${flowType}" group`);
     }
     if (material && isCollectionFlowName(row.name)) {
       const finding =
@@ -644,7 +650,15 @@ function inspectChineseMarkdown(root: string, markdownPath: string, markdown: st
     }
   }
 
-  return envelope.body.trim() ? parsePcrMarkdownToStructured(markdown) : null;
+  if (!envelope.body.trim()) {
+    return null;
+  }
+  const chineseProjection = parsePcrMarkdownToStructured(markdown);
+  for (const issue of chineseProjection.projectionIssues) {
+    const context = `${relativePath}: process ${issue.processId} flow "${issue.role || issue.name || issue.rowId}"`;
+    problems.push(`${context} ${issue.message}`);
+  }
+  return chineseProjection;
 }
 
 function validateBilingualRuleAlignment(
@@ -842,6 +856,7 @@ export function inspectPcrDirectory({
   checkManifestLifecycle = true,
   checkBilingualRuleAlignment = false,
   measurementPolicy = "report",
+  strictAuthoring = false,
 }: PcrInspectionOptions = {}): PcrInspection {
   if (!["report", "enforce"].includes(measurementPolicy)) {
     throw new Error('measurementPolicy must be "report" or "enforce".');
@@ -982,7 +997,7 @@ export function inspectPcrDirectory({
     {
       material,
       rangePolicy: rangePolicyFromManifest(manifestText),
-      enforceAtomicFlows: unknownField(unknownField(unknownField(manifest, "review_metadata"), "inventory_contract"), "atomic_flows") === "v1",
+      enforceAtomicFlows: strictAuthoring || unknownField(unknownField(unknownField(manifest, "review_metadata"), "inventory_contract"), "atomic_flows") === "v1",
     },
     markdownText,
   );
@@ -1026,8 +1041,9 @@ export function inspectPcrDirectory({
         manifest,
         problems,
       );
+      if (strictAuthoring && chineseProjection) validateStrictAuthoring(projection, chineseProjection, manifest, problems, warnings);
       if (
-        checkBilingualRuleAlignment ||
+        strictAuthoring || checkBilingualRuleAlignment ||
         has(["active", "published"], unknownField(manifest, "status")) ||
         unknownField(unknownField(unknownField(manifest, "review_metadata"), "inventory_contract"), "atomic_flows") === "v1"
       ) {
@@ -1039,9 +1055,9 @@ export function inspectPcrDirectory({
           problems,
           {
             enforceInventoryAlignment:
-              unknownField(unknownField(unknownField(manifest, "review_metadata"), "inventory_contract"), "atomic_flows") === "v1",
+              strictAuthoring || unknownField(unknownField(unknownField(manifest, "review_metadata"), "inventory_contract"), "atomic_flows") === "v1",
             localizationPolicy:
-              unknownField(unknownField(unknownField(manifest, "review_metadata"), "inventory_contract"), "localized_flow_names") === "tiangong_zh_v1"
+              strictAuthoring || unknownField(unknownField(unknownField(manifest, "review_metadata"), "inventory_contract"), "localized_flow_names") === "tiangong_zh_v1"
                 ? "error"
                 : "warning",
             warnings,
@@ -1061,6 +1077,10 @@ export function inspectPcrDirectory({
   const expectedStructuredText = structuredProjectionYaml(projection, {
     sourceMarkdown: markdownText,
   });
+  if (strictAuthoring && (requiredText(inputTexts, "structured.yaml") !== expectedStructuredText ||
+      structuredProjectionYaml(parsePcrMarkdownToStructured(markdownText), { sourceMarkdown: markdownText }) !== expectedStructuredText)) {
+    problems.push("STRUCTURED_NOT_DETERMINISTIC: exact bytes must equal both fresh projections");
+  }
   const measurementProblems: string[] = [];
   if (material) {
     measurement = checkMeasurementConsistency({
@@ -1233,3 +1253,40 @@ export function lint(options: BuilderOptions): string[] {
 
 function requiredText(values: ReadonlyMap<string, string>, key: string): string { const text = values.get(key); if (text === undefined) throw new TypeError(`Missing managed text: ${key}`); return text; }
 function has(values: readonly string[], value: unknown): boolean { return typeof value === 'string' && values.includes(value); }
+
+/** Strict authoring adds only checks absent from the ordinary migration-aware lint. */
+export function validateStrictAuthoring(en: PcrMarkdownProjection, zh: PcrMarkdownProjection,
+  manifest: unknown, problems: string[], warnings: string[]): void {
+  const rows = inventoryRows(en.processInventory).map(entry => entry.row);
+  const translated = inventoryRows(zh.processInventory).map(entry => entry.row);
+  const references = (p: PcrMarkdownProjection) => p.referenceFlowDefinition
+    ? [p.referenceFlowDefinition.product_flow.uuid] : p.referenceFlows.map(row => row.uuid);
+  if (JSON.stringify(references(en)) !== JSON.stringify(references(zh))) problems.push("REFERENCE_PRODUCT_ALIGNMENT_MISMATCH");
+  const declared = unknownField(unknownField(unknownField(manifest, "review_metadata"), "unresolved"), "inventory_flow_uuids") ?? [];
+  const ids = Array.isArray(declared) ? declared.map(row => unknownField(row, "row_id")) : [null];
+  const missing = rows.filter(row => !row.uuid).map(row => row.row_id).sort();
+  if (JSON.stringify([...ids].sort()) !== JSON.stringify(missing)) problems.push("MANIFEST_UNRESOLVED_MISMATCH");
+  const sourceIds = new Set(en.dataSources.filter(source => source.reference.trim()).map(source => source.id));
+  for (const row of rows) {
+    for (const range of row.amount.ranges) {
+      const lower = Number(range.lower), upper = Number(range.upper);
+      if (!range.lower.trim() || !range.upper.trim() || !Number.isFinite(lower) || !Number.isFinite(upper) || lower >= upper)
+        problems.push(`RANGE_BOUNDS_INVALID: ${row.row_id}`);
+      if (range.evidence_kind === "reasoned_estimate" && range.source_ids.length)
+        problems.push(`REASONED_ESTIMATE_MISREPRESENTED: ${row.row_id}`);
+      if (range.evidence_kind === "external_source" && (!range.source_ids.length || range.source_ids.some(id => !sourceIds.has(id))))
+        problems.push(`RANGE_SOURCE_UNTRACEABLE: ${row.row_id}`);
+    }
+    if (row.amount.evidence.kind === "reasoned_estimate" && row.amount.evidence.source_ids.length)
+      problems.push(`REASONED_ESTIMATE_MISREPRESENTED: ${row.row_id}`);
+  }
+  for (const row of translated) {
+    for (const [field, value] of [["role", row.role], ["description", row.description], ["amount.expression", row.amount.expression]]) {
+      // Numeric/formula-only expressions are language-neutral; English prose is not.
+      if (value && /[A-Za-z]{2,}/u.test(field === "amount.expression" ? value.replace(/\b(?:kg|mg|g|kWh|MJ|mol|m2|m3)\b/gu, "") : value) && !/\p{Script=Han}/u.test(value))
+        problems.push(`ZH_INVENTORY_TEXT_NOT_LOCALIZED: ${row.row_id} ${field}`);
+    }
+  }
+  if (rows.length > 120) warnings.push(`INVENTORY_COMPLEXITY: ${rows.length} rows; review process alternatives for Cartesian expansion`);
+  if (rows.length > 250) problems.push(`INVENTORY_ROW_LIMIT_EXCEEDED: ${rows.length}`);
+}

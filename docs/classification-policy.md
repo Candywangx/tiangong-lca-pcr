@@ -21,9 +21,9 @@ checkPaths:
   - .docpact/config.yaml
   - builder/**
   - classifications/**
-lastReviewedAt: 2026-11-29
-lastReviewedCommit: d86f65712009d646d8a17f075143efd9c51d2df3
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate."
+lastReviewedAt: "2026-12-02"
+lastReviewedCommit: "f6dd7a7646eee6b7b1f94bea871fa875fa36244e"
+lastReviewedNote: "Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit."
 ---
 
 # Classification Policy
@@ -73,6 +73,10 @@ Every edge points to a material PCR and carries `acceptance.status: accepted`, `
 references define the current accepted set and count. Adding another classification system always adds source and coverage inputs; add
 mapping edges only for reviewed semantic matches, never by copying a PCR tree or manufacturing one edge per leaf.
 
+Batch acceptance inserts newly rendered, double-quoted edges by code/PCR ID without reserializing existing mapping
+entries. Preserve old bytes, comments and order; already sorted mappings stay sorted, while historical inversions
+remain untouched unless a separate cleanup is explicitly requested.
+
 External classification codes must not become PCR directory names. If two classification leaves resolve to the same semantic PCR, map both leaves to that PCR id. If two different PCRs would otherwise share the same semantic slug, disambiguate with a short stable hash or a clearer semantic qualifier, not with the classification code.
 
 ## Coverage Read Model
@@ -115,6 +119,8 @@ Every source id and historical source path is unique; aliases may not collide wi
 point at an unknown coverage leaf. Rebuild with `npm run aliases:build` and verify with `npm run aliases:check`; do not
 hand-edit the registry. `library/catalog.yaml` pins its canonical path, exact-byte SHA-256, and entry count; runtime
 reads reject a missing declaration, missing file, extra registry, digest mismatch, or count mismatch.
+
+An authored material PCR retained at its original leaf-derived identity is not retired merely because its classification mapping is withdrawn. Alias generation safely reads the retained manifest and excludes that material identity; the code remains unmapped until a separate classification decision accepts an edge. Empty scaffolds and removed legacy identities retain their coverage locators. Invalid or mismatched retained manifests fail generation.
 
 Alias lookup occurs before catalog lookup, including while a legacy directory still exists. `resolve --pcr` returns
 `legacy_id_redirect`, the locator, its decision reference, and a copyable next command. It does not follow the target

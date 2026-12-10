@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tiangong-lca.org/schemas/pcr/v1/pcr-factual-review.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "pcr_path",
+    "workspace",
+    "files",
+    "author_id",
+    "reviewer_id",
+    "conclusion",
+    "dimensions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "pcr_path": {
+      "type": "string",
+      "pattern": "^library/pcrs/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+$"
+    },
+    "workspace": {
+      "enum": [
+        "current",
+        "revision"
+      ]
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest.yaml",
+        "pcr.en-US.md",
+        "pcr.zh-CN.md",
+        "structured.yaml"
+      ],
+      "properties": {
+        "manifest.yaml": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pcr.en-US.md": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pcr.zh-CN.md": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "structured.yaml": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "kind": {
+      "const": "pcr-factual-review"
+    },
+    "author_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "reviewer_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "conclusion": {
+      "enum": [
+        "pass",
+        "fail",
+        "manual_review"
+      ]
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "conclusion",
+          "finding",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "F01",
+              "F02",
+              "F03",
+              "F04",
+              "F05",
+              "F06",
+              "F07"
+            ]
+          },
+          "conclusion": {
+            "enum": [
+              "pass",
+              "fail",
+              "manual_review"
+            ]
+          },
+          "finding": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "pcr_pointer",
+                "source_ref",
+                "locator",
+                "observation"
+              ],
+              "properties": {
+                "pcr_pointer": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "source_ref": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "locator": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "observation": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

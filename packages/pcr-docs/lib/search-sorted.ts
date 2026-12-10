@@ -4,6 +4,7 @@ import {decodeSearchEntries, encodeSearchEntries} from "./search-wire.ts";
 
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const utf8 = new TextEncoder();
+export const SEARCH_SORTED_PACK_MEMBERS = 256;
 const maximumTerms = 1_000_000;
 const maximumWireBytes = 20_000_000;
 const invalid = (): never => { throw Error('Invalid sorted search transport.'); };
@@ -86,7 +87,7 @@ function context(input: unknown, limit: number): Context {
   const clone: unknown = JSON.parse(boundedJson(input, limit));
   if (!record(clone) || clone.schemaVersion !== 4 || clone.encoding !== 'v4-columnar-new-reuse-ranked-split-vlq'
     || !Array.isArray(clone.numericColumns) || clone.numericColumns.length !== 5
-    || !Array.isArray(clone.shards) || clone.shards.length < 1 || clone.shards.length > 56) return invalid();
+    || !Array.isArray(clone.shards) || clone.shards.length < 1 || clone.shards.length > SEARCH_SORTED_PACK_MEMBERS) return invalid();
   const rows = decodeSearchChannel(clone.numericColumns[0], {remaining: limit}, 2);
   for (let i = 1; i < 4; i++) {
     const channel: unknown = clone.numericColumns[i];

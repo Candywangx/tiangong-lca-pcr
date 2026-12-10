@@ -73,7 +73,7 @@ export function partitionTests(files: readonly string[]): Readonly<Record<ShardN
     if (seen.has(file)) throw new Error(`Duplicate qualification test: ${file}`);
     seen.add(file);
     const shard: ShardName = file === FULL_CORPUS_TEST ? "corpus"
-      : file.startsWith("builder/goal-harness/") || file.startsWith("builder/cli/goal") ? "harness"
+      : file.startsWith("builder/batch/") || file.startsWith("builder/cli/batch") ? "harness"
       : file.startsWith("packages/pcr-core/") ? "core"
       : file.startsWith("builder/") ? "builder"
       : file.startsWith("packages/tiangong-pcr-cli/") || file.startsWith("packages/pcr-viewer/") || file.startsWith("tests/browser/") ? "consumer"

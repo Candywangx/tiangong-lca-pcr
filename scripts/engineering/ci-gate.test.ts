@@ -38,4 +38,5 @@ test('data lane cannot skip content, sealed or browser gates or misreport code c
   const jobs=docsOnly();jobs['test-shards']={result:'success'};assert.throws(()=>verifyCiGate({...plan,mode:'docs-only'},jobs),/expected skipped/);
  }
  assert.throws(()=>verifyCiGate({...plan,mode:'unknown' as CiPlan['mode']},full()),/Unknown/);
+ assert.throws(()=>verifyCiGate({...plan,mode:'pr-data' as CiPlan['mode']},docsOnly()),/Unknown/);
 });

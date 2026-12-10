@@ -46,7 +46,4 @@ override.
 - minor: new process, new measurement rule, expanded scope within the same category
 - major: reference flow change, category meaning change, incompatible boundary or allocation change
 
-A contract-2 Goal author additionally prepares the report after committing its authorized four files, following the
-Harness task prompt. Standalone revision checks use the same Builder gate; the Harness four-current-file author
-contract does not grant permission to edit published files or revision/release metadata. Historical findings are
-reported without batch rewrites or repair-budget resets.
+For batch work, commit the four authorized files and obtain new machine and independent factual stamps after every edit. Follow [factual-review-pcr.md](factual-review-pcr.md) and the batch commands in `builder/README.md`.

@@ -7,6 +7,7 @@ import { syncBuiltinESMExports } from 'node:module';
 import path from 'node:path';
 import { createAuthoringPcr } from './pcr-authoring-fixture.ts';
 import { init } from './builder-operations.ts';
+import { syncStructured } from './manifest-lifecycle.ts';
 import { collectLintDiagnostics, inspectPcrDirectory, type PcrInspectionOptions } from './lint-rules.ts';
 import { lintWithReport } from './lint-report.ts';
 import { parseYaml, renderYaml } from '../../packages/pcr-core/src/yaml-lite.ts';
@@ -188,4 +189,45 @@ test('repository lint diagnoses invalid directory types and shallow canonical ma
 test('a substituted PCR root cannot borrow an outside tree to satisfy required directories', { skip: process.platform === 'win32' ? 'Creating directory symbolic links requires host privileges' : false }, t => {
   const root = owned(t), outside = owned(t); init({ root }); rmSync(path.join(root, 'library/pcrs'), { recursive: true }); symlinkSync(outside, path.join(root, 'library/pcrs'), 'dir');
   const result = collectLintDiagnostics({ root }); includes(result.problems, /PCR root must be a canonical directory/); includes(result.problems, /required path must be a canonical directory/);
+});
+
+test('invalid flow-card direction under Outputs/Waste flows fails lint and sync instead of silently moving to inputs.product', t => {
+  const f = fixture(t);
+  const wasteCard = [
+    '',
+    '#### Outputs',
+    '',
+    '##### Waste flows',
+    '',
+    '###### Flow: Rejected chaff (`rejected_chaff`)',
+    '',
+    '- direction: out',
+    '- Selected flow: Chaff waste',
+    '- Flow property / unit: Mass / kg',
+    '- Amount rule: measured chaff mass',
+    '- Value mode: Foreground record (`foreground_record`)',
+    '- Specificity: Site-specific (`site_specific`)',
+    '- Normalization basis: per kg reference product',
+    '- Basis kind: Reference flow (`reference_flow`)',
+    '- Evidence kind: Identity reference (`identity_reference`)',
+    '- Sources:',
+    '',
+  ].join('\n');
+  f.edit(f.english, text => text.replace('## 7. Allocation and Co-product Handling', `${wasteCard}\n## 7. Allocation and Co-product Handling`));
+  const result = f.inspect();
+  includes(result.problems, /has invalid direction "out"/u);
+  const processEntry = result.projection?.processInventory[0];
+  assert.ok(processEntry);
+  assert.ok(processEntry.inputs.product.every(row => row.row_id !== 'rejected_chaff'));
+  assert.throws(
+    () => syncStructured({ root: f.root, pcr: f.pcrDir }),
+    /has invalid direction "out"/u,
+  );
+
+  const f2 = fixture(t);
+  f2.edit(f2.english, text => text.replace('## 7. Allocation and Co-product Handling', `${wasteCard.replace('- direction: out', '- flow_type: byproduct')}\n## 7. Allocation and Co-product Handling`));
+  includes(f2.inspect().problems, /has invalid flow_type "byproduct"/u);
+  const chineseInventory = `\n## 6. 过程清单结构\n\n### 过程：适用性记录（\`applicability\`）\n${wasteCard}\n`;
+  f2.edit(f2.chinese, text => text.replace('## 7. 分配与副产品处理', `${chineseInventory}## 7. 分配与副产品处理`));
+  includes(f2.inspect().problems, /pcr\.zh-CN\.md:.*has invalid direction "out"/u);
 });
