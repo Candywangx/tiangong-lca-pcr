@@ -116,7 +116,7 @@ sync_with: pcr.en-US.md
 
 实测耗用气体质量，或用有记录的实际状态体积换算；区分液氮和氮氧化物排放。
 
-- 选定流：供干式激光辅助切割的气态氮
+- 选定流： 氮气 `4f19ca0f-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
 - 数值来源模式：`calculated_value`
@@ -156,7 +156,7 @@ sync_with: pcr.en-US.md
 
 实际净计量交换，记录批次状态及转移门点。
 
-- 选定流：交外部接收者的分选非合金钢切余料
+- 选定流： 钢废料，边角料 `57ac39af-dc0e-4c66-b357-56a68b7d892b`
 - 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
 - 数值来源模式：`calculated_value`
@@ -431,7 +431,7 @@ sync_with: pcr.en-US.md
 
 仅计实际可拆膜，独立称量并从产品M排除；其他包装须独立原子行。
 
-- 选定流：未复合非黏性低密度聚乙烯运输膜
+- 选定流： 低密度聚乙烯薄膜（PE-LD） `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_release。
 - 数值来源模式：`calculated_value`
@@ -500,7 +500,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | `product_completion` | reference product | 将钢板及保留焊缝金属与独立称量的完整壳体、实测切余料、切割残渣、收集焊接残渣及实际转移核对。按同一图纸检查侧壁底板接合、主机安装和排料接口；不规定通用容量、板厚、载荷或寿命。 | 同配置物料表图纸、独立完整产品原始称量及实际验收 |
 | `classification_evidence` | dataset | 记录固定式动物饲料主机及其HS8436.10用途、专用槽体件号图纸及HS8436.99判定、自营生产所有权和实体裸槽验收。不得用拖拉机或运输车厢关联替代这些证据。 | 非操作性的供方产品分类、所有权及生产账户记录 |
-| `quantity_evidence` | all inventory rows | 尚无实际生产者数量、M或可辩护经验范围，须采集原件、不确定性及实际条件观察，不为消除警告虚构重量配方因子。精确参考产品及所有新选定流UUID均待兼容官方身份证据验证。 | 定量完成发布前的实际采集及独立身份核对 |
+| `quantity_evidence` | all inventory rows | 尚无实际生产者数量、M或可辩护经验范围，须采集原件、不确定性及实际条件观察，不为消除警告虚构重量配方因子。精确参考产品UUID及未明确选定UUID的清单身份继续标为未验证；已有UUID的选定流仍须遵守所声明的实体和供货状态范围。 | 定量完成发布前的实际采集及独立身份核对 |
 
 ## 9. 验证规则
 

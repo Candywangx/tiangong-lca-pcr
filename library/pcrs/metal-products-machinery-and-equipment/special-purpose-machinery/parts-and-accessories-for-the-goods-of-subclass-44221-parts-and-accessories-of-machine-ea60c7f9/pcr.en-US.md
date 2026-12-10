@@ -275,7 +275,7 @@ Meter actual attributable kWh including declared extraction/support, then multip
 
 Actual removable film only; exclude from product M.
 
-- Selected flow: Uncombined non-adhesive low-density-polyethylene shipping film
+- Selected flow: Low-density polyethylene foil (PE-LD) `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - Flow property / unit: Mass / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_release.
 - Value mode: `calculated_value`
@@ -343,7 +343,7 @@ Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium
 | --- | --- | --- | --- |
 | `product_completion` | reference product | Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance. | Same-configuration BOM/drawing, independent original whole-product scale record and actual acceptance |
 | `classification_evidence` | dataset | Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping. | Non-operational supplier/product classification, ownership and production-account records |
-| `quantity_evidence` | all inventory rows | No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. Exact reference and all new selected-flow UUIDs remain unresolved pending compatible official identity evidence. | Actual acquisition and separate identity review before quantitative completion/publication |
+| `quantity_evidence` | all inventory rows | No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. The exact reference-product UUID and inventory identities without an explicitly selected UUID remain unverified; the UUID-bearing selected flows retain their declared physical and supply-state scope. | Actual acquisition and separate identity review before quantitative completion/publication |
 
 ## 9. Validation Rules
 

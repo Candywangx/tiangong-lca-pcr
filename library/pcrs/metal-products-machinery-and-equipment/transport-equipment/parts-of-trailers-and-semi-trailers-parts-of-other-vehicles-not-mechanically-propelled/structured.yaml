@@ -141,8 +141,10 @@ process_inventory:
             ranges: []
         - row_id: cutting_nitrogen
           role: "Gaseous nitrogen supplied for dry laser assist"
-          name: "Gaseous nitrogen supplied for dry laser assist"
+          name: "Nitrogen gas"
           flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0f-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass / kg"
           description: "Measure actual consumed gas mass or use a documented actual-state volume conversion; distinguish liquid nitrogen and nitrogen-oxide emissions."
           amount:
@@ -187,8 +189,10 @@ process_inventory:
       waste:
         - row_id: steel_offcuts
           role: "Segregated non-alloy steel cutting offcuts sent to an external receiver"
-          name: "Segregated non-alloy steel cutting offcuts sent to an external receiver"
+          name: "Steel scrap, offcuts"
           flow_type: "waste"
+          flow_ref:
+            uuid: "57ac39af-dc0e-4c66-b357-56a68b7d892b"
           property_unit: "Mass / kg"
           description: "Actual net measured exchange; record lot, state and transfer gate."
           amount:
@@ -504,8 +508,10 @@ process_inventory:
             ranges: []
         - row_id: ldpe_wrap
           role: "Uncombined non-adhesive low-density-polyethylene shipping film"
-          name: "Uncombined non-adhesive low-density-polyethylene shipping film"
+          name: "Low-density polyethylene foil (PE-LD)"
           flow_type: "product"
+          flow_ref:
+            uuid: "2cecd3a7-d90e-44b4-aec5-1d9dfb907477"
           property_unit: "Mass / kg"
           description: "Only actual removable film, weighed separately and excluded from product M. Other packaging requires its own atomic row."
           amount:
@@ -644,7 +650,7 @@ dataset_production:
       evidence: "Non-operational supplier/product classification, ownership and production-account records"
     - id: quantity_evidence
       applies_to: "all inventory rows"
-      requirement: "No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. Exact reference and all new selected-flow UUIDs remain unresolved pending compatible official identity evidence."
+      requirement: "No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. The exact reference-product UUID and inventory identities without an explicitly selected UUID remain unverified; the UUID-bearing selected flows retain their declared physical and supply-state scope."
       evidence: "Actual acquisition and separate identity review before quantitative completion/publication"
 validation_rules:
   - rule_id: validate_classification
@@ -703,7 +709,7 @@ data_sources:
     used_for: "Raw calibrated measurements, stock/lot records, supplier and receiver identity and actual release evidence; no quantitative default."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e681f38bdfebeb20c4f332bc1177d3db7c91a509a71be0e1abb7df7a0929c5fa"
+  source_sha256: "sha256:23c5a28da2aaf5ecccd63e26820fea87e538882147339ec14325f8f3a257dc74"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6210"
@@ -754,15 +760,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25378"
+    - unit_id: "normative_25385"
       family: "allocation"
       span:
         start:
-          offset: 25378
+          offset: 25385
           line: 472
           column: 1
         end:
-          offset: 26235
+          offset: 26242
           line: 479
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_campaign` | shared resources | First subdivide by actual order/configuration and submeter. Allocate unavoidable shared station/test/extraction burdens by evidenced causal time/load or another measured driver, with complete same-period denominator and sensitivity. Reject/rework burdens remain divided by actual accepted same-configuration output; never increase accepted count with rejects. | `foreground-records` |\n| `scrap_disposition` | waste outputs | Keep unused stock return, internal reuse, external waste and a separately justified co-product distinct. Record actual recipient and treatment; no automatic avoided-material recycling credit, zero waste or co-product status merely from sale value. | `foreground-records` |\n\n"
@@ -782,11 +788,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25378
+              offset: 25385
               line: 472
               column: 1
             end:
-              offset: 25418
+              offset: 25425
               line: 472
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -802,15 +808,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32703"
+    - unit_id: "normative_32797"
       family: "validation"
       span:
         start:
-          offset: 32703
+          offset: 32797
           line: 505
           column: 1
         end:
-          offset: 34669
+          offset: 34763
           line: 514
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_classification` | dataset | Require dedicated semi-trailer chassis part/drawing, HS8716.90 determination, passive non-lifting function, own-account production and bare physical product acceptance. Distinguish the chassis crossmember from a mechanically driven landing-gear crossover shaft or bracket of lifting machinery. | `unsd-cpc3-white-2026`; `swva-crossmembers`; `cbp-chassis-parts`; `gmi-fabrication` |\n| `validate_mass` | all inventory rows | Require independently measured positive same-configuration M and cp_mass. Every non-reference row applies normalize_mass using its actual protocol; the finished_product row is exactly1kg. Original counts, actual meter conversions and units must reconcile in both languages. |  |\n| `validate_boundary` | dataset | Exclude paired landing gear, lifting legs, jack crossover shafts/parts, complete chassis or trailers, truck-body parts, general unmodified steel sections, axles/suspension/brakes, aluminium/tubular/rolled-beam or coated routes, customer installation, repair and load-carrying services. No HS8425/8431 lifting-machine item is admitted merely because it mounts on a trailer. Reconcile sheet and retained weld metal to complete crossmember mass, separately measured offcuts/cutting and weld residues and rejects. Verify both chassis end attachments, the formed section and welded end plates against the same released drawing; impose no universal span, steel strength, load or fatigue-life default. | `unsd-cpc3-white-2026`; `swva-crossmembers`; `cbp-chassis-parts`; `gmi-fabrication` |\n| `validate_atomic` | inventory | Every row names one physical or chemical exchange. Add any missing actual material, packaging, utility, waste or species separately; no pooled placeholder, unverified UUID, assumed emission or hidden upstream burden may be called verified or complete. | `foreground-records` |\n\n"
@@ -830,11 +836,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32703
+              offset: 32797
               line: 505
               column: 1
             end:
-              offset: 32725
+              offset: 32819
               line: 505
               column: 23
           text: "## 9. Validation Rules"
@@ -893,79 +899,79 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_campaign"
       identity_kind: "explicit"
-      unit_id: "normative_25378"
+      unit_id: "normative_25385"
       source_span:
         start:
-          offset: 25491
+          offset: 25498
           line: 476
           column: 1
         end:
-          offset: 25920
+          offset: 25927
           line: 476
           column: 430
     - pointer: "/allocation_rules/1"
       rule_id: "scrap_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_25378"
+      unit_id: "normative_25385"
       source_span:
         start:
-          offset: 25921
+          offset: 25928
           line: 477
           column: 1
         end:
-          offset: 26233
+          offset: 26240
           line: 477
           column: 313
     - pointer: "/validation_rules/0"
       rule_id: "validate_classification"
       identity_kind: "explicit"
-      unit_id: "normative_32703"
+      unit_id: "normative_32797"
       source_span:
         start:
-          offset: 32798
+          offset: 32892
           line: 509
           column: 1
         end:
-          offset: 33219
+          offset: 33313
           line: 509
           column: 422
     - pointer: "/validation_rules/1"
       rule_id: "validate_mass"
       identity_kind: "explicit"
-      unit_id: "normative_32703"
+      unit_id: "normative_32797"
       source_span:
         start:
-          offset: 33220
+          offset: 33314
           line: 510
           column: 1
         end:
-          offset: 33539
+          offset: 33633
           line: 510
           column: 320
     - pointer: "/validation_rules/2"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_32703"
+      unit_id: "normative_32797"
       source_span:
         start:
-          offset: 33540
+          offset: 33634
           line: 511
           column: 1
         end:
-          offset: 34356
+          offset: 34450
           line: 511
           column: 817
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_32703"
+      unit_id: "normative_32797"
       source_span:
         start:
-          offset: 34357
+          offset: 34451
           line: 512
           column: 1
         end:
-          offset: 34667
+          offset: 34761
           line: 512
           column: 311
   diagnostics:
@@ -995,26 +1001,26 @@ normative_context:
           column: 253
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25378"
+      unit_id: "normative_25385"
       source_span:
         start:
-          offset: 25378
+          offset: 25385
           line: 472
           column: 1
         end:
-          offset: 25418
+          offset: 25425
           line: 472
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32703"
+      unit_id: "normative_32797"
       source_span:
         start:
-          offset: 32703
+          offset: 32797
           line: 505
           column: 1
         end:
-          offset: 32725
+          offset: 32819
           line: 505
           column: 23
 projection_metadata:
@@ -1024,5 +1030,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e681f38bdfebeb20c4f332bc1177d3db7c91a509a71be0e1abb7df7a0929c5fa"
-  generated_content_sha256: "sha256:e36b9528ceba44c4e26702ae016fbe56148fe9a314e58271e1e6fcfc63b43f3b"
+    sha256: "sha256:23c5a28da2aaf5ecccd63e26820fea87e538882147339ec14325f8f3a257dc74"
+  generated_content_sha256: "sha256:ed036c7669f0b6e0afe84be4e745cadfbdb9c6fa149070cd3caa1c047a7f1eb5"

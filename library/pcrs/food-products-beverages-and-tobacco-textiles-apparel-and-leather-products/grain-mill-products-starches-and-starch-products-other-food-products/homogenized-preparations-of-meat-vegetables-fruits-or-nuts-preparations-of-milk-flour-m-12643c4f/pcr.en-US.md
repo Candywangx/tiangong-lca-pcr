@@ -413,7 +413,7 @@ Record the complete purchased steel lid including its liner and coating; exclude
 
 Record purchased finished paper labels by measured mass; separately add adhesive if not included in the purchased label.
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured attributable exchange per 1 kg reference flow using cp_packing_retort
 - Value mode: Foreground record (`foreground_record`)

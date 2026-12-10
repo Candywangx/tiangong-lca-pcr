@@ -116,7 +116,7 @@ Actual net measured exchange; record lot, state and transfer gate.
 
 Measure actual consumed gas mass or use a documented actual-state volume conversion; distinguish liquid nitrogen and nitrogen-oxide emissions.
 
-- Selected flow: Gaseous nitrogen supplied for dry laser assist
+- Selected flow: Nitrogen gas `4f19ca0f-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_cutting.
 - Value mode: `calculated_value`
@@ -156,7 +156,7 @@ Meter actual attributable kWh including declared extraction/support, then multip
 
 Actual net measured exchange; record lot, state and transfer gate.
 
-- Selected flow: Segregated non-alloy steel cutting offcuts sent to an external receiver
+- Selected flow: Steel scrap, offcuts `57ac39af-dc0e-4c66-b357-56a68b7d892b`
 - Flow property / unit: Mass / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_cutting.
 - Value mode: `calculated_value`
@@ -431,7 +431,7 @@ Meter actual attributable kWh including declared extraction/support, then multip
 
 Only actual removable film, weighed separately and excluded from product M. Other packaging requires its own atomic row.
 
-- Selected flow: Uncombined non-adhesive low-density-polyethylene shipping film
+- Selected flow: Low-density polyethylene foil (PE-LD) `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - Flow property / unit: Mass / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_release.
 - Value mode: `calculated_value`
@@ -500,7 +500,7 @@ Reconcile sheet and retained weld metal to the independently weighed complete sh
 | --- | --- | --- | --- |
 | `product_completion` | reference product | Reconcile sheet and retained weld metal to the independently weighed complete shell, measured cut offcuts, cutting residue, captured weld residue and actual transfers. Check declared wall/base joins, machine mount and discharge interfaces to the same drawing; no universal capacity, plate thickness, load or service-life default. | Same-configuration BOM/drawing, independent original whole-product scale record and actual acceptance |
 | `classification_evidence` | dataset | Record the stationary animal-feed host and its HS8436.10 purpose, dedicated tub part/drawing and HS8436.99 determination, own-account production/ownership and physical bare-tub acceptance. No tractor or transport-body association may substitute for this evidence. | Non-operational supplier/product classification, ownership and production-account records |
-| `quantity_evidence` | all inventory rows | No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. Exact reference and all new selected-flow UUIDs remain unresolved pending compatible official identity evidence. | Actual acquisition and separate identity review before quantitative completion/publication |
+| `quantity_evidence` | all inventory rows | No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. The exact reference-product UUID and inventory identities without an explicitly selected UUID remain unverified; the UUID-bearing selected flows retain their declared physical and supply-state scope. | Actual acquisition and separate identity review before quantitative completion/publication |
 
 ## 9. Validation Rules
 

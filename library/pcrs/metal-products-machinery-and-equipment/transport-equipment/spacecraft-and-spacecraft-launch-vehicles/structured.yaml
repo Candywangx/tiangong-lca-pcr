@@ -319,8 +319,10 @@ process_inventory:
             ranges: []
         - row_id: purge_nitrogen
           role: "Gaseous nitrogen supplied for actual acceptance-enclosure purge"
-          name: "Gaseous nitrogen supplied for actual acceptance-enclosure purge"
+          name: "Nitrogen gas"
           flow_type: "product"
+          flow_ref:
+            uuid: "4f19ca0f-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass / kg"
           description: "Only where the actual approved acceptance plan uses purge; no universal purge mass, pressure, rate or duration."
           amount:
@@ -408,8 +410,10 @@ process_inventory:
       product:
         - row_id: ldpe_wrap
           role: "Uncombined non-adhesive low-density-polyethylene protective film"
-          name: "Uncombined non-adhesive low-density-polyethylene protective film"
+          name: "Low-density polyethylene foil (PE-LD)"
           flow_type: "product"
+          flow_ref:
+            uuid: "2cecd3a7-d90e-44b4-aec5-1d9dfb907477"
           property_unit: "Mass / kg"
           description: "Actual separately weighed removable protection only. Any crate, foam or support crossing the boundary needs its own row before quantitative completeness."
           amount:
@@ -518,7 +522,7 @@ dataset_production:
       evidence: "Non-operational supplier/product classification, ownership and production-account records"
     - id: quantity_evidence
       applies_to: "all inventory rows"
-      requirement: "No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. Exact reference and all new selected-flow UUIDs remain unresolved pending compatible official identity evidence."
+      requirement: "No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. The exact reference-product UUID and inventory identities without an explicitly selected UUID remain unverified; the UUID-bearing selected flows retain their declared physical and supply-state scope."
       evidence: "Actual acquisition and separate identity review before quantitative completion/publication"
 validation_rules:
   - rule_id: validate_classification
@@ -577,7 +581,7 @@ data_sources:
     used_for: "Raw calibrated measurements, stock/lot records, supplier and receiver identity and actual release evidence; no quantitative default."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3c8baf3aff80b8fd8412eba0dc3bf2c7ec23a4b06c9c3a1358c84b7ef9f0d8a7"
+  source_sha256: "sha256:09846238fb5d6e5899913184e6c663cd785c10c5b572cd93150d1311a234b186"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7200"
@@ -676,15 +680,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29985"
+    - unit_id: "normative_30072"
       family: "validation"
       span:
         start:
-          offset: 29985
+          offset: 30072
           line: 408
           column: 1
         end:
-          offset: 32430
+          offset: 32517
           line: 417
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_classification` | dataset | Require complete configured spacecraft of HS8802.60, installed operational-purpose optical flight payload, same-serial product acceptance, owned inputs/finished product and own-account production. Payload simulators, separate kits, future integration promises and bare-bus marketing cannot satisfy completion; do not rely on unfinished-goods essential character. | `unsd-cpc3-white-2026`; `aac-optical-spacecraft`; `isispace-platform`; `wco-spacecraft-2022` |\n| `validate_mass` | all inventory rows | Require independently measured positive same-configuration M and cp_mass. Every non-reference row applies normalize_mass using its actual protocol; the finished_product row is exactly1kg. Original counts, actual meter conversions and units must reconcile in both languages. |  |\n| `validate_boundary` | dataset | Exclude payload-free buses, unfinished/unaccepted platform kits, independently supplied payloads/parts of HS8807, propulsion/propellant, radar/communications or other non-optical missions, crewed spacecraft, launch vehicles, in-house bus/payload fabrication, separately contracted integration-only services, launch/deployment/operation, repair and end of life. Retain the actual small-spacecraft configuration without adopting a CubeSat dimension, mass cap, resolution, orbit or lifetime. Reconcile independently measured complete dry spacecraft mass with the received bus, installed optical payload, separately supplied retained mounts, harness and thermal pad, less actual returns/removals. Purchased modules include their contents once; do not add their internal structure/battery twice. Dry mass includes battery electrolyte and installed flight payload, but excludes launch adapter, propellant, test fixtures/simulators and removable packaging. Tailored acceptance resources need actual equipment/time/meters; no universal test levels, temperature, duration or mission performance. | `unsd-cpc3-white-2026`; `aac-optical-spacecraft`; `isispace-platform`; `wco-spacecraft-2022` |\n| `validate_atomic` | inventory | Every row names one physical or chemical exchange. Add any missing actual material, packaging, utility, waste or species separately; no pooled placeholder, unverified UUID, assumed emission or hidden upstream burden may be called verified or complete. | `foreground-records` |\n\n"
@@ -704,11 +708,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29985
+              offset: 30072
               line: 408
               column: 1
             end:
-              offset: 30007
+              offset: 30094
               line: 408
               column: 23
           text: "## 9. Validation Rules"
@@ -793,53 +797,53 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_classification"
       identity_kind: "explicit"
-      unit_id: "normative_29985"
+      unit_id: "normative_30072"
       source_span:
         start:
-          offset: 30080
+          offset: 30167
           line: 412
           column: 1
         end:
-          offset: 30579
+          offset: 30666
           line: 412
           column: 500
     - pointer: "/validation_rules/1"
       rule_id: "validate_mass"
       identity_kind: "explicit"
-      unit_id: "normative_29985"
+      unit_id: "normative_30072"
       source_span:
         start:
-          offset: 30580
+          offset: 30667
           line: 413
           column: 1
         end:
-          offset: 30899
+          offset: 30986
           line: 413
           column: 320
     - pointer: "/validation_rules/2"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_29985"
+      unit_id: "normative_30072"
       source_span:
         start:
-          offset: 30900
+          offset: 30987
           line: 414
           column: 1
         end:
-          offset: 32117
+          offset: 32204
           line: 414
           column: 1218
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_29985"
+      unit_id: "normative_30072"
       source_span:
         start:
-          offset: 32118
+          offset: 32205
           line: 415
           column: 1
         end:
-          offset: 32428
+          offset: 32515
           line: 415
           column: 311
   diagnostics:
@@ -881,14 +885,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29985"
+      unit_id: "normative_30072"
       source_span:
         start:
-          offset: 29985
+          offset: 30072
           line: 408
           column: 1
         end:
-          offset: 30007
+          offset: 30094
           line: 408
           column: 23
 projection_metadata:
@@ -898,5 +902,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3c8baf3aff80b8fd8412eba0dc3bf2c7ec23a4b06c9c3a1358c84b7ef9f0d8a7"
-  generated_content_sha256: "sha256:cb91d9612b7b2c6900b7c59b6ecbebf7ce32d4ee0bbb63dce3f1d3f690eba53b"
+    sha256: "sha256:09846238fb5d6e5899913184e6c663cd785c10c5b572cd93150d1311a234b186"
+  generated_content_sha256: "sha256:14e30e4e73d10e9f515f0b0eb85fb26802be20f830fcb5eb9a1c16fd11cc2830"

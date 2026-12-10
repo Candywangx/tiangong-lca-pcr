@@ -270,7 +270,7 @@ Meter actual attributable kWh including declared extraction/support, then multip
 
 Only where the actual approved acceptance plan uses purge; no universal purge mass, pressure, rate or duration.
 
-- Selected flow: Gaseous nitrogen supplied for actual acceptance-enclosure purge
+- Selected flow: Nitrogen gas `4f19ca0f-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_acceptance.
 - Value mode: `calculated_value`
@@ -350,7 +350,7 @@ Accepted complete spacecraft before detachable shipping protection; no post-gate
 
 Actual separately weighed removable protection only. Any crate, foam or support crossing the boundary needs its own row before quantitative completeness.
 
-- Selected flow: Uncombined non-adhesive low-density-polyethylene protective film
+- Selected flow: Low-density polyethylene foil (PE-LD) `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - Flow property / unit: Mass / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_protection.
 - Value mode: `calculated_value`
@@ -403,7 +403,7 @@ Actual separately weighed removable protection only. Any crate, foam or support 
 | --- | --- | --- | --- |
 | `product_completion` | reference product | Reconcile independently measured complete dry spacecraft mass with the received bus, installed optical payload, separately supplied retained mounts, harness and thermal pad, less actual returns/removals. Purchased modules include their contents once; do not add their internal structure/battery twice. Dry mass includes battery electrolyte and installed flight payload, but excludes launch adapter, propellant, test fixtures/simulators and removable packaging. Tailored acceptance resources need actual equipment/time/meters; no universal test levels, temperature, duration or mission performance. | Same-configuration BOM/drawing, independent original whole-product scale record and actual acceptance |
 | `classification_evidence` | dataset | Require complete configured spacecraft of HS8802.60, installed operational-purpose optical flight payload, same-serial product acceptance, owned inputs/finished product and own-account production. Payload simulators, separate kits, future integration promises and bare-bus marketing cannot satisfy completion; do not rely on unfinished-goods essential character. | Non-operational supplier/product classification, ownership and production-account records |
-| `quantity_evidence` | all inventory rows | No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. Exact reference and all new selected-flow UUIDs remain unresolved pending compatible official identity evidence. | Actual acquisition and separate identity review before quantitative completion/publication |
+| `quantity_evidence` | all inventory rows | No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. The exact reference-product UUID and inventory identities without an explicitly selected UUID remain unverified; the UUID-bearing selected flows retain their declared physical and supply-state scope. | Actual acquisition and separate identity review before quantitative completion/publication |
 
 ## 9. Validation Rules
 
