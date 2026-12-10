@@ -5,22 +5,24 @@ status: candidate
 sync_with: pcr.en-US.md
 ---
 
-# 装甲车辆环境表面涂装核算
+# 机动装甲战斗车辆表面涂饰环境核算
 
 ## 1. 范围与适用性
+
+产品分类和所有权是强制准入条件。非操作性的采购或制造商文件须确认所供完整机动单元为HS8710装甲战斗车辆，无论是否安装武器；排除民用装甲乘用车、运钞及其他普通道路车辆，不要求披露功能设计细节。本产品方法适用于自营生产或涂饰并销售自有成品车辆，须保留所有权、生产账户和实体产品验收证据。客户所有车辆的来料涂饰属于服务，不能使用本货物映射。非实弹状态本身不能证明战斗车辆用途或货物所有权。来源：`unsd-cpc3-white-2026`；`wco-vehicles-2022`。
 
 一个供货新完整未涂装非实弹状态机动装甲车辆的表面涂装环境前景核算。工厂接收物理完整设备，记录采购门及实际环境配置身份，归属实际条件清洗及供涂料耗、环境治理电、水、收集废物与实测排放，随后记录环境质量验收、独立完整净质量及交付。既往车辆及部件建造属于上游。本PCR仅规定环境核算与一般计量，无车辆或武器设计、制造参数、装配序列、功能细节或性能优化。
 
 排除独零件制造或部件武器集成、设计弹道功能试验、装甲规格操作教程、弹药含能载荷、在用运行耗油运输服务、翻新拆卸处置。产品M排外包装临时试验支持设备在用燃油实弹试载。此前景以整供车辆起始，并非全部车辆制造或完整摇篮到门；实际其他制造路线须独立适用与安全证据审查，不推断作业。
 
-当前worktree物质方法扫描未见装甲车辆环境方法，旧44710脚手架不提升。普通车辆拖拉机方法的表计归一控制可复用，但不建立此整供未涂装非实弹起始状态与仅涂装整车参考边界。此候选按采购门实际环境阶段限定，不仅分类代码；独重叠科学待审，军用制造安保服务排除，不读其他作者未冻结稿。
+满足本方法声明的实体产品、分类和路线条件的各制造者及品牌均可适用。引用品牌及型号仅作示例，不是适用前提。
 
 ## 2. 产品类别识别
 
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.metal-products-machinery-and-equipment.special-purpose-machinery.tanks-and-other-armoured-fighting-vehicles-motorized-and-parts-thereof |
-| classification_refs | CPC:3.0:44710; narrower; no accepted mapping claimed |
+| classification_refs | CPC 3.0:44710；narrower；已接受限定范围分类映射；docs/adr/pcr91-nine-classification-review-20261209.md |
 | covered_products | 一个供货新完整未涂装非实弹状态机动装甲车辆的表面涂装环境前景核算。工厂接收物理完整设备，记录采购门及实际环境配置身份，归属实际条件清洗及供涂料耗、环境治理电、水、收集废物与实测排放，随后记录环境质量验收、独立完整净质量及交付。既往车辆及部件建造属于上游。本PCR仅规定环境核算与一般计量，无车辆或武器设计、制造参数、装配序列、功能细节或性能优化。 |
 | excluded_products | 排除独零件制造或部件武器集成、设计弹道功能试验、装甲规格操作教程、弹药含能载荷、在用运行耗油运输服务、翻新拆卸处置。产品M排外包装临时试验支持设备在用燃油实弹试载。此前景以整供车辆起始，并非全部车辆制造或完整摇篮到门；实际其他制造路线须独立适用与安全证据审查，不推断作业。 |
 | representative_product | 一供完整新非实弹机动车于涂装厂门，声明实际环境配置，无技术设计信息。 |
@@ -40,7 +42,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | 参考数量 | 1 |
-| 参考产品流 | 坦克车及其他军用装甲机动车辆及其零件 `df061b40-6778-4622-adba-644b49be3524` |
+| 参考产品流 | 完成表面涂饰验收的新制完整非实弹机动装甲战斗车辆 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
@@ -89,11 +91,11 @@ sync_with: pcr.en-US.md
 
 ##### 产品流
 
-###### 供货完整未涂装非实弹状态机动装甲车辆（`incoming_vehicle`）
+###### 供货完整未涂装非实弹状态机动装甲战斗车辆（`incoming_vehicle`）
 
 一种实际完整新来件，既往建造全属上游；仅环境配置标识原净质量，无技术功能细节。
 
-- 选定流： 供货完整未涂装非实弹状态机动装甲车辆
+- 选定流： 供货完整未涂装非实弹状态机动装甲战斗车辆
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则： 对 q_item 应用 normalize_mass；reference_mass；cp_prepare。
 - 数值来源模式： foreground_record
@@ -366,7 +368,7 @@ sync_with: pcr.en-US.md
 
 恰一种供新完整机动车环境表面涂装后同声明非实弹配置；公开宽身份在此限定一完整车辆，绝非混零件集合。无实弹载荷或功能细节，实际净M kg。
 
-- 选定流： 坦克车及其他军用装甲机动车辆及其零件 `df061b40-6778-4622-adba-644b49be3524`
+- 选定流：完成表面涂饰验收的新制完整非实弹机动装甲战斗车辆
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则： 1 千克
 - 数值来源模式： fixed_value
@@ -425,6 +427,8 @@ q_item为可归原交换平衡除同完整配置实际验收数量；同净交�
 | validation_basis | inventory | 稳定小写行规协议与两语kgMJ基准同配置验收分母独M一致，未测交换不一致供状态留审缺口。 |  |
 | validation_scope | dataset | 仅由整供未涂非实弹件的安全环境前景，无武器技术细节建造路线推断，披缺上游实数据证据。 |  |
 | validation_atomic | all flows | 每行一实供配方物理材料废或化学环境物种，UUID官方中文实际属性单位状态保，条件排须原件。 |  |
+| `classification_gate_44710` | dataset | 产品分类和所有权是强制准入条件。非操作性的采购或制造商文件须确认所供完整机动单元为HS8710装甲战斗车辆，无论是否安装武器；排除民用装甲乘用车、运钞及其他普通道路车辆，不要求披露功能设计细节。本产品方法适用于自营生产或涂饰并销售自有成品车辆，须保留所有权、生产账户和实体产品验收证据。客户所有车辆的来料涂饰属于服务，不能使用本货物映射。非实弹状态本身不能证明战斗车辆用途或货物所有权。来源：`unsd-cpc3-white-2026`；`wco-vehicles-2022`。 | `unsd-cpc3-white-2026`; `wco-vehicles-2022` |
+
 
 ## 10. 发布数据集画像
 
@@ -446,3 +450,5 @@ q_item为可归原交换平衡除同完整配置实际验收数量；同净交�
 | water-environment | handbook | Same Army August2021 EA, printedp23 / PDFpage29, manufacturing industrial-water containment/treatment passage only. | 历史制造废液收处理区别，非当前必需路线直排限。 |
 | waste-environment | handbook | Same Army August2021 EA, printedp34 / PDFpage40, manufacturing cleaner/paint/filtration environmental waste passage only. | 历史环境化废分开背景，无涂料选择配方施工指令，遵实际供状态当前记录。 |
 | discharge-environment | handbook | U.S. EPA, Metal Products and Machinery Effluent Guidelines, official HTML overview, updated May13,2026, unpaginated industry/applicability sections. https://www.epa.gov/eg/metal-products-and-machinery-effluent-guidelines | 通行业路线直排适用区别，非地域法律合规通排限或实际车厂属该类证明。 |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44710; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |
+| wco-vehicles-2022 | official_guidance | WCO HS2022 Chapter87, heading8710; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1787_2022e.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |

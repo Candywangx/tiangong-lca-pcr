@@ -5,22 +5,24 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Armoured vehicle environmental surface-finishing account
+# Motorized armoured fighting vehicle environmental surface-finishing account
 
 ## 1. Scope and Applicability
+
+Product classification and ownership are mandatory entry gates. Non-operational procurement/manufacturer documentation must identify the supplied whole motorized unit as an armoured fighting vehicle of HS8710, whether or not weapons are fitted; civilian armoured passenger, cash-transport and other ordinary road vehicles are excluded. No functional design detail is requested. This product-method account applies to own-account manufacture/finishing and sale of the finished owned vehicle: retain ownership, production-account and physical product-acceptance evidence. Customer-owned toll finishing is a service and cannot use this goods mapping. Non-live state alone does not establish either fighting-vehicle purpose or goods ownership. Sources: `unsd-cpc3-white-2026`; `wco-vehicles-2022`.
 
 Environmental foreground account for surface finishing of one supplied new complete uncoated non-live motorized armoured vehicle. The factory receives a physically complete unit, records its procurement gate and actual environmental configuration identity, attributes actual conditional cleaning and supplied coating consumption, environmental-control electricity, water, collected wastes and measured releases, then records environmental quality acceptance, independent complete net mass and dispatch. Earlier vehicle and component construction is upstream. This PCR specifies environmental accounting and general metrology only; it provides no vehicle or weapon design, manufacture parameters, assembly sequence, functional details or performance optimization.
 
 Exclude parts-only manufacture or component/weapon integration, design or ballistic/functional testing, armour specifications and operating instructions, ammunition and energetic payload, operation, fuel consumption in service, transport service, refurbishment, dismantling and disposal. Product M excludes external packaging, temporary test/support equipment, operational fuel and live/test payload. This foreground starts with a whole supplied vehicle and is not all vehicle manufacture or complete cradle-to-gate. Any actual additional manufacturing route requires independent applicability and safe evidence review rather than inferred operations.
 
-No material armoured-vehicle environmental method found in the current-worktree manifest scan; old44710 scaffold is not promoted. Ordinary vehicle/tractor methods offer reusable environmental metering and normalization controls but do not establish this supplied complete uncoated non-live starting state and finish-only whole-vehicle reference boundary. This candidate is narrowly bounded by the procurement gate and observed environmental stages, not classification code alone; independent overlap/scientific review remains pending. Military manufacturing or security services are excluded, and no other author unfrozen canonical content was read.
+Any manufacturer or brand meeting this declared physical product, classification and route is eligible. Cited brands and model codes are examples only and are not applicability requirements.
 
 ## 2. Product Category Identity
 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.metal-products-machinery-and-equipment.special-purpose-machinery.tanks-and-other-armoured-fighting-vehicles-motorized-and-parts-thereof |
-| classification_refs | CPC:3.0:44710; narrower; no accepted mapping claimed |
+| classification_refs | CPC 3.0:44710; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md |
 | covered_products | Environmental foreground account for surface finishing of one supplied new complete uncoated non-live motorized armoured vehicle. The factory receives a physically complete unit, records its procurement gate and actual environmental configuration identity, attributes actual conditional cleaning and supplied coating consumption, environmental-control electricity, water, collected wastes and measured releases, then records environmental quality acceptance, independent complete net mass and dispatch. Earlier vehicle and component construction is upstream. This PCR specifies environmental accounting and general metrology only; it provides no vehicle or weapon design, manufacture parameters, assembly sequence, functional details or performance optimization. |
 | excluded_products | Exclude parts-only manufacture or component/weapon integration, design or ballistic/functional testing, armour specifications and operating instructions, ammunition and energetic payload, operation, fuel consumption in service, transport service, refurbishment, dismantling and disposal. Product M excludes external packaging, temporary test/support equipment, operational fuel and live/test payload. This foreground starts with a whole supplied vehicle and is not all vehicle manufacture or complete cradle-to-gate. Any actual additional manufacturing route requires independent applicability and safe evidence review rather than inferred operations. |
 | representative_product | One supplied complete new non-live motorized vehicle at the finishing factory gate; actual environmental configuration declared, no technical design information. |
@@ -40,11 +42,11 @@ No material armoured-vehicle environmental method found in the current-worktree 
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Tanks and other armoured fighting vehicles, motorized, and parts thereof `df061b40-6778-4622-adba-644b49be3524` |
+| Reference product flow | Complete new non-live motorized armoured fighting vehicle at surface-finishing acceptance |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | environmental product/configuration ID and serial, complete supplied non-live state, received versus finished net mass and retained coating/fluids convention, supplier gate and transport boundary, individual formulation SDS/batch/state and waste destination, actual site/period/meter voltage, same-configuration accepted count and rejects/rework, original whole-unit calibrated net weighing and independent mass closure, optional pollutant CAS/medium/post-control method/uncertainty, upstream/flow gaps and pending scientific review |
+| Required qualifiers | environmental product/configuration ID and serial, complete supplied non-live state, received versus finished net mass and retained coating/fluids convention, supplier gate and transport boundary, individual formulation SDS/batch/state and waste destination, actual site/period/meter voltage, same-configuration accepted count and rejects/rework, original whole-unit calibrated net weighing and independent mass closure, optional pollutant CAS/medium/post-control method/uncertainty, upstream/flow gaps and pending scientific review ; Non-operational manufacturer/procurement HS8710 purpose determination, whole-unit identity, ownership/production-account and finished physical-product acceptance; no design or weapon-performance details. |
 
 ## 4. Measurement and Unit Rules
 
@@ -89,11 +91,11 @@ Receive one physically complete uncoated unit; record whole-unit identity and pr
 
 ##### Product flows
 
-###### Supplied complete uncoated non-live motorized armoured vehicle (`incoming_vehicle`)
+###### Supplied complete uncoated non-live motorized armoured fighting vehicle (`incoming_vehicle`)
 
 One actual whole new incoming unit. Prior construction entirely upstream; environmental configuration ID and original net mass only, no technical or functional detail.
 
-- Selected flow: Supplied complete uncoated non-live motorized armoured vehicle
+- Selected flow: Supplied complete uncoated non-live motorized armoured fighting vehicle
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_prepare.
 - Value mode: foreground_record
@@ -362,11 +364,11 @@ Conditional actual noncellular nonadhesive PE-LD external foil kg, outside net M
 
 ##### Product flows
 
-###### Tanks and other armoured fighting vehicles, motorized, and parts thereof (`finished_machine`)
+###### Complete new non-live motorized armoured fighting vehicle at surface-finishing acceptance (`finished_machine`)
 
 Exactly one supplied new complete motorized vehicle after environmental surface finishing, same declared non-live configuration. The public broad identity is restricted here to one complete vehicle, never a mixed parts pool. No live load or functional detail; actual net M kg.
 
-- Selected flow: Tanks and other armoured fighting vehicles, motorized, and parts thereof `df061b40-6778-4622-adba-644b49be3524`
+- Selected flow: Complete new non-live motorized armoured fighting vehicle at surface-finishing acceptance
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: 1 kg
 - Value mode: fixed_value
@@ -425,6 +427,8 @@ q_item is the attributable original exchange balance divided by the actual accep
 | validation_basis | inventory | Stable lowercase row/rule/protocol IDs and both-language kg/MJ basis, accepted same-configuration denominator and independent M agree. Unmeasured exchanges and inconsistent supply states remain review gaps. |  |
 | validation_scope | dataset | Only safe environmental foreground from a supplied complete uncoated non-live unit. No weapon technical details or construction route inferred; missing upstream/actual dataset evidence disclosed. |  |
 | validation_atomic | all flows | One actual supplied formulation, physical material/waste or chemical/environmental species per row. Official Chinese UUID names, actual property/unit/state retained; conditional emissions require originals. |  |
+| `classification_gate_44710` | dataset | Product classification and ownership are mandatory entry gates. Non-operational procurement/manufacturer documentation must identify the supplied whole motorized unit as an armoured fighting vehicle of HS8710, whether or not weapons are fitted; civilian armoured passenger, cash-transport and other ordinary road vehicles are excluded. No functional design detail is requested. This product-method account applies to own-account manufacture/finishing and sale of the finished owned vehicle: retain ownership, production-account and physical product-acceptance evidence. Customer-owned toll finishing is a service and cannot use this goods mapping. Non-live state alone does not establish either fighting-vehicle purpose or goods ownership. Sources: `unsd-cpc3-white-2026`; `wco-vehicles-2022`. | `unsd-cpc3-white-2026`; `wco-vehicles-2022` |
+
 
 ## 10. Published Dataset Profile
 
@@ -446,3 +450,5 @@ q_item is the attributable original exchange balance divided by the actual accep
 | water-environment | handbook | Same Army August2021 EA, printedp23 / PDFpage29, manufacturing industrial-water containment/treatment passage only. | Historical manufacturing effluent collection and treatment distinction; not mandatory present route or direct-discharge limit. |
 | waste-environment | handbook | Same Army August2021 EA, printedp34 / PDFpage40, manufacturing cleaner/paint/filtration environmental waste passage only. | Historical environmental chemical/waste separation context, no coating selection, recipe or application instruction; actual supplied state and current records govern. |
 | discharge-environment | handbook | U.S. EPA, Metal Products and Machinery Effluent Guidelines, official HTML overview, updated May13,2026, unpaginated industry/applicability sections. https://www.epa.gov/eg/metal-products-and-machinery-effluent-guidelines | Generic sector/route/direct-discharge applicability distinction; not jurisdiction-specific legal compliance, universal discharge limit or proof actual vehicle factory belongs to this category. |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44710; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | Classification eligibility only; not scientific approval, factory measurements or a current customs ruling |
+| wco-vehicles-2022 | official_guidance | WCO HS2022 Chapter87, heading8710; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1787_2022e.pdf | Classification eligibility only; not scientific approval, factory measurements or a current customs ruling |

@@ -9,18 +9,22 @@ sync_with: pcr.en-US.md
 
 ## 1. 范围与适用性
 
+分类准入限于供婴幼儿零售的细致均质食品，每个零售容器的实际食品净含量不得超过250g。须保留完整配方，并记录其属于HS2005.10均质蔬菜制品或HS2104.20均质复合食品的判定依据；少量调味、防腐等添加成分不能自动建立复合食品归属。产品名称、厂商示例和1kg核算参考量均不能替代该判定。排除更大零售包装、散装供货及不属于这两个分支的配方。1kg参考量由合格罐装食品的净含量汇总形成，并非规定每罐1kg。来源：`unsd-cpc3-white-2026`；`wco-food20-2022`；`wco-food21-2022`。
+
 本 PCR 覆盖一个具体代表复合食品：以米粉、食品级菜籽油及水调配、装入密封玻璃罐的细腻胡萝卜豌豆婴幼儿泥状辅食。选定制造路线从鲜胡萝卜及脱荚绿豌豆开始，蒸煮并机械均质配料，灌装封口后采用罐内淋水式热处理，随后冷却及放行。仅适用于工厂文件确认的低酸配方及该路线。HiPP GB4082 证明真实产品类别及配料组合；Steriflow 单独证明可行的玻璃罐杀菌釜路线。两者不构成通用配方，也不证明 HiPP 的实际工厂路线。（`hipp-carrot-pea`、`steriflow-baby-retort`、`codex-canning`）
 
 CPC 23991 的范围更宽。肉、水果、坚果、乳制备品，干婴幼儿谷物食品，其他淀粉或麦芽制备品，其他复合配方，冷冻或冷藏泥状食品、软袋、无菌灌装及酸化路线仍未覆盖。现有水果/坚果泥 PCR 不覆盖此蔬菜谷物复合食品。本规则用于制造数据，不构成喂养建议、营养等效声明或食品安全批准。
 
 CXS 73-1981（修订至2023）第1节区分断奶期辅食与 CXS 72 婴儿配方、CXS 74 加工谷类食品；第3.2节将即食辅食描述为均匀或粉碎形态。此稿取细腻泥状即食蔬菜复合辅食，不覆盖乳配方或干谷物产品。工厂仍须确定实际标准适用性，不因含米粉便声称该食品符合加工谷类标准。仅取得官方代理页的英文文本提取，未取得该 PDF 字节及视觉核验；不采用其中定量配方、工艺或安全合规默认值。（`codex-baby-food-2023`）
 
+满足本方法声明的实体产品、分类和路线条件的各制造者及品牌均可适用。引用品牌及型号仅作示例，不是适用前提。
+
 ## 2. 产品类别识别
 
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.grain-mill-products-starches-and-starch-products-other-food-products.homogenized-preparations-of-meat-vegetables-fruits-or-nuts-preparations-of-milk-flour-m-12643c4f |
-| classification_refs | CPC 3.0: 23991; narrower |
+| classification_refs | CPC 3.0:23991；narrower；已接受限定范围分类映射；docs/adr/pcr91-nine-classification-review-20261209.md |
 | covered_products | 声明的米粉、菜籽油、水配方胡萝卜豌豆罐装辅食；仅选定低酸罐内热处理路线 |
 | excluded_products | 第1节列明的其他配方、产品及路线 |
 | representative_product | 密封玻璃罐装细腻胡萝卜豌豆婴幼儿泥状辅食 |
@@ -678,6 +682,8 @@ UUID 50657322-939c-4829-a87b-47c093bfa6a7 仅用于匹配的 CN（中国）用�
 | validate_electricity_identity | 将 site_electricity 绑定至 UUID 50657322-939c-4829-a87b-47c093bfa6a7 前，依据实际供应商记录核对 CN 供应地域、低于 1 kV 电压及用户端电网平均消费组合供电。其他地域、电压或发电侧边界须采用另行核实的适用流身份及供应商数据；此流及其供应过程均非全球默认。保留实际参考属性及能量单位链，实测 kWh 按 3.6 MJ/kWh 换算。 | foreground-records |
 | validate_quantity | 检查正的合格食品净量分母、校准净灌装量、湿质量及能量单位一致性、内部转移匹配以及公用工程/返工不重复计量。拒绝将包装质量纳入1kg食品参考流。 | foreground-records |
 | validate_completeness | 逐过程及原子交换对照实际工厂记录，包括条件清洗及蒸发。报告已检查、跳过、不存在及未计量交换、平衡残差及上游缺失链接。身份及科学审查待解决不构成方法学或食品安全批准。 | foreground-records |
+| `classification_gate_23991` | dataset | 分类准入限于供婴幼儿零售的细致均质食品，每个零售容器的实际食品净含量不得超过250g。须保留完整配方，并记录其属于HS2005.10均质蔬菜制品或HS2104.20均质复合食品的判定依据；少量调味、防腐等添加成分不能自动建立复合食品归属。产品名称、厂商示例和1kg核算参考量均不能替代该判定。排除更大零售包装、散装供货及不属于这两个分支的配方。1kg参考量由合格罐装食品的净含量汇总形成，并非规定每罐1kg。来源：`unsd-cpc3-white-2026`；`wco-food20-2022`；`wco-food21-2022`。 | `unsd-cpc3-white-2026`; `wco-food20-2022`; `wco-food21-2022` |
+
 
 ## 10. 发布数据集画像
 
@@ -701,3 +707,6 @@ UUID 50657322-939c-4829-a87b-47c093bfa6a7 仅用于匹配的 CN（中国）用�
 | codex-canning | official_guidance | FAO/WHO,CAC/RCP23-1979, revised1989/1993, editorial2011, §§4.4,5.2,7.4,7.5,7.6,8; printed/PDF p20 §7.5. https://www.fao.org/input/download/standards/24/CXP_023e.pdf | 历史低酸罐藏方法背景；需要实际产品/容器规程及工厂主管权限；不构成当前婴幼儿特定监管批准 |
 | foreground-records | dataset | 要求的后续场址记录：批次配方、校准称量、公用工程表计、热处理规程及放行记录、清洗日志及废物联单；本PCR未附工厂数据集 | 数据生产前采集，作为计量、算术归一化、分配、平衡及不确定性依据 |
 | codex-baby-food-2023 | standard | FAO/WHO, CXS 73-1981, amended2023, §§1,3.2, physical/printed p3; https://www.fao.org/fao-who-codexalimentarius/sh-proxy/fr/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B73-1981%252FCXS_073e.pdf | 仅断奶辅食范围及均匀/粉碎形态；只有官方文本提取，PDF字节及视觉核验不可取得；不构成食品安全批准 |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code23991; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |
+| wco-food20-2022 | official_guidance | WCO HS2022 Chapter20, Note1(e), Subheading Note1, PDFpage1; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/0420_2022e.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |
+| wco-food21-2022 | official_guidance | WCO HS2022 Chapter21, Note3 and2104.20, PDFpages1-2; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/0421_2022e.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |

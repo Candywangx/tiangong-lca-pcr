@@ -3,7 +3,7 @@ generated_from: markdown
 source_markdown: pcr.en-US.md
 product_category_identity:
   canonical_pcr_id: "pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.textile-articles-other-than-apparel.textile-fabrics-impregnated-coated-or-covered-n-e-c"
-  classification_refs: "CPC 3.0:27997; narrower"
+  classification_refs: "CPC 3.0:27997; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md"
   covered_products: "Declared single-layer aqueous PU directly coated woven continuous-filament PET roll fabric"
   excluded_products: "Other fibres, nonwoven/felt, PVC, rubber, solvent/wet-coagulation, laminated membranes, foamed/pigmented/crosslinked routes and made-up articles"
   representative_product: "Waterborne PU direct-coated woven polyester fabric"
@@ -69,6 +69,11 @@ reference_flow_definition:
     - packaging
     - "wastewater recipient"
     - "reporting period"
+    - "Retained finished specimen"
+    - "unaided-eye observations excluding colour alone"
+    - "coating-side/encasement and reinforcement observations"
+    - "bend-cylinder diameter"
+    - "test temperature and fracture result."
 reference_flows:
   []
 measurement_rules:
@@ -749,6 +754,12 @@ validation_rules:
     rule: "Require every real chemical, utility, package, waste and elementary species as a specific exchange with matched protocol. Absent conditional rows need evidence; uncertain or skipped release checks cannot be described as complete validation."
     source_ids:
       - jrc-textiles-bref-2023
+  - rule_id: classification_gate_27997
+    applies_to: "dataset"
+    rule: "Classification eligibility requires the finished single-sided PU coating to be visible to the naked eye, disregarding colour change alone, and the product to bend manually without fracture around a7mm-diameter cylinder at a recorded temperature from15°C to30°C. Retain specimen observations, actual temperature and bend outcome. Exclude fabric wholly embedded in plastic, visible plastic coating on both sides, cellular-plastic material in which textile merely reinforces, and the other Chapter59 Note2(a) exclusions; coating-ready fabric with an invisible treatment is not admitted solely because a coating operation occurred. Demonstrate HS5903 eligibility rather than ordinary-textile or Chapter39 placement. The temperature and cylinder are classification checks, not coating/drying process settings. Sources: unsd-cpc3-white-2026; wco-coated-textiles-2022."
+    source_ids:
+      - unsd-cpc3-white-2026
+      - wco-coated-textiles-2022
 published_dataset_profile:
   dataset_role: "Manufacturing foreground for declared waterborne PU directly coated woven PET roll fabric"
   downstream_use: "secondary_dataset; background_dataset"
@@ -774,21 +785,29 @@ data_sources:
     type: "handbook"
     reference: "PALTEX, Recommended Textile – PU Coating, 9 December 2020, Woven constructions and Polyester examples; official page retained 2026-10-06. https://www.paltex.com.tw/recommended-textile-pu-coating/"
     used_for: "Historical woven polyester water-based PU market example; no adoption of advertised fibre sizes, coating performance, present recipe or electric-drying configuration."
+  - id: "unsd-cpc3-white-2026"
+    type: "official_guidance"
+    reference: "UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code27997; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf"
+    used_for: "Classification eligibility only; not scientific approval, factory measurements or a current customs ruling"
+  - id: "wco-coated-textiles-2022"
+    type: "official_guidance"
+    reference: "WCO HS2022 Chapter59, Note2(a), PDFpage1; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1159_2022e.pdf"
+    used_for: "Classification eligibility only; not scientific approval, factory measurements or a current customs ruling"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1d014e83d3c5e4953111085dca30f2518df13eee901688a3efce7ae0714a9af9"
+  source_sha256: "sha256:14fb12d2ef1c532ef707ecbdf0720374fd401dfa6ebd750c09e408c51945f1c2"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5948"
+    - unit_id: "normative_7291"
       family: "system_boundary"
       span:
         start:
-          offset: 5948
-          line: 62
+          offset: 7291
+          line: 66
           column: 1
         end:
-          offset: 8451
-          line: 82
+          offset: 9794
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Dry coating-ready woven PET, completed prior dyeing/finishing; delivered ready-formulated aqueous PUD; externally supplied process water |\n| starting_condition_role | Upstream supplier handover to coating foreground |\n| product_classification_scope | Narrow candidate subset of CPC 3.0:27997; classification title does not cover all routes |\n| recursive_input_rule | For bought already PU-coated fabric, record its actual product state and linked upstream coating dataset; do not treat it as uncoated PET or recursively recreate its coating. Recoating is outside this single-coating profile. |\n| upstream_dataset_requirement | Link compatible fabric, PUD, electricity, water and each packaging component datasets separately; disclose fibre/polymer, weaving, dyeing/finishing and chemical supply gaps and actual inbound transport coverage |\n| disclosure | Factory/period; supplied substrate processing state; composition; electric-only drying; rinse treatment handover; utilities and upstream/transport links; missing stages |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_foreground | all processes | Include receipt/mixing, knife application, electric drying/cooling, trim/inspection/winding, actual packing, batch cleaning, attributable start-up/rework and measured outgoing wastes/releases. Internal wet-coated transfers are not additional market outputs. | jrc-textiles-bref-2023 |\n| boundary_wet | equipment_clean | Stop at untreated wastewater handover to a documented external treatment recipient. Treatment and its elementary discharges require a linked treatment dataset. Direct discharge or on-site treatment is not represented; cleaning is mandatory data coverage even if a batch has no rinse event. |  |\n| boundary_routes | product applicability | Separate previous fabric wet finishing, agricultural feedstock and fibre/polymer manufacture from coating. Other formulation chemicals, heat carriers, maintenance inputs or wastewater-treatment routes require distinct atomic rows and reviewed scope extension before complete-site claims. | covestro-dln-w50 |\n| boundary_claim | dataset | This is manufacturing foreground, not automatically complete cradle-to-gate. Require all disclosed compatible upstream and transport links for an expanded footprint. Distribution, bag sewing, use, cleaning by consumers and end-of-life are excluded. |  |\n\n"
       headings:
@@ -807,12 +826,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5948
-              line: 62
+              offset: 7291
+              line: 66
               column: 1
             end:
-              offset: 5969
-              line: 62
+              offset: 7312
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -827,16 +846,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25892"
+    - unit_id: "normative_27235"
       family: "allocation"
       span:
         start:
-          offset: 25892
-          line: 422
+          offset: 27235
+          line: 426
           column: 1
         end:
-          offset: 27017
-          line: 430
+          offset: 28360
+          line: 434
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_trace | shared line | Avoid allocation by batch separation and submetering. For inseparable utility totals, use measured load and logged runtime with actual cleaning campaign attribution; preserve the causal relation and test sensitivity. Do not allocate by equal kg intensity across grades with different coating add-on or drying burden. |  |\n| allocation_coproduct | downgraded cloth; exported scrap | Determine waste versus saleable co-product using actual quality, recipient and market records. Prefer subdivision; if joint burdens remain, justify a measured physical causal driver, otherwise document period-specific economic shares and sensitivity. No default price or displaced-fabric credit is prescribed. |  |\n| allocation_rework | internal return and rework | Retain all rework/mixing/drying utilities and losses, carry internal returns through stock balance and count accepted fabric once. Record exported waste treatment separately; no burden-free recovered dispersion assumption. |  |\n\n"
       headings:
@@ -855,12 +874,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25892
-              line: 422
+              offset: 27235
+              line: 426
               column: 1
             end:
-              offset: 25932
-              line: 422
+              offset: 27275
+              line: 426
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -875,18 +894,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38400"
+    - unit_id: "normative_39743"
       family: "validation"
       span:
         start:
-          offset: 38400
-          line: 467
+          offset: 39743
+          line: 471
           column: 1
         end:
-          offset: 39897
-          line: 477
+          offset: 42204
+          line: 483
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | product and route | Require declared PET/PUD profile, electric dryer and untreated rinse handover; reject claims for other coating chemistries, wet coagulation, lamination or complete 27997 coverage. | unsd-cpc3-notes-2025 |\n| validate_reference | all rows | Require positive measured net composite output, finished_coated_fabric reference link, exclusion of packaging and a common per 1 kg denominator. Area-based raw measurements require actual same-grade mass conversion. |  |\n| validate_balances | all processes | Require material, water and energy reconciliation with disjoint meters, internal return, rework, stock change and conditional stream evidence. Measured wastewater is not freshwater release; captured condensate is not air emission. |  |\n| validate_identity | UUID-bearing rows | Recheck actual flow type, composition, supply route, public reference property, unit group, immediate environmental medium/subcompartment and official Chinese names. Disclose blank identities and never force generic waterproof fabric or neat resin onto the output/PUD input. |  |\n| validate_complete | dataset claim | Require every real chemical, utility, package, waste and elementary species as a specific exchange with matched protocol. Absent conditional rows need evidence; uncertain or skipped release checks cannot be described as complete validation. | jrc-textiles-bref-2023 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | product and route | Require declared PET/PUD profile, electric dryer and untreated rinse handover; reject claims for other coating chemistries, wet coagulation, lamination or complete 27997 coverage. | unsd-cpc3-notes-2025 |\n| validate_reference | all rows | Require positive measured net composite output, finished_coated_fabric reference link, exclusion of packaging and a common per 1 kg denominator. Area-based raw measurements require actual same-grade mass conversion. |  |\n| validate_balances | all processes | Require material, water and energy reconciliation with disjoint meters, internal return, rework, stock change and conditional stream evidence. Measured wastewater is not freshwater release; captured condensate is not air emission. |  |\n| validate_identity | UUID-bearing rows | Recheck actual flow type, composition, supply route, public reference property, unit group, immediate environmental medium/subcompartment and official Chinese names. Disclose blank identities and never force generic waterproof fabric or neat resin onto the output/PUD input. |  |\n| validate_complete | dataset claim | Require every real chemical, utility, package, waste and elementary species as a specific exchange with matched protocol. Absent conditional rows need evidence; uncertain or skipped release checks cannot be described as complete validation. | jrc-textiles-bref-2023 |\n| `classification_gate_27997` | dataset | Classification eligibility requires the finished single-sided PU coating to be visible to the naked eye, disregarding colour change alone, and the product to bend manually without fracture around a7mm-diameter cylinder at a recorded temperature from15°C to30°C. Retain specimen observations, actual temperature and bend outcome. Exclude fabric wholly embedded in plastic, visible plastic coating on both sides, cellular-plastic material in which textile merely reinforces, and the other Chapter59 Note2(a) exclusions; coating-ready fabric with an invisible treatment is not admitted solely because a coating operation occurred. Demonstrate HS5903 eligibility rather than ordinary-textile or Chapter39 placement. The temperature and cylinder are classification checks, not coating/drying process settings. Sources: `unsd-cpc3-white-2026`; `wco-coated-textiles-2022`. | `unsd-cpc3-white-2026`; `wco-coated-textiles-2022` |\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -903,12 +922,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38400
-              line: 467
+              offset: 39743
+              line: 471
               column: 1
             end:
-              offset: 38422
-              line: 467
+              offset: 39765
+              line: 471
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -927,207 +946,220 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground"
       identity_kind: "explicit"
-      unit_id: "normative_5948"
+      unit_id: "normative_7291"
       source_span:
         start:
-          offset: 7159
-          line: 77
+          offset: 8502
+          line: 81
           column: 1
         end:
-          offset: 7483
-          line: 77
+          offset: 8826
+          line: 81
           column: 325
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_wet"
       identity_kind: "explicit"
-      unit_id: "normative_5948"
+      unit_id: "normative_7291"
       source_span:
         start:
-          offset: 7484
-          line: 78
+          offset: 8827
+          line: 82
           column: 1
         end:
-          offset: 7813
-          line: 78
+          offset: 9156
+          line: 82
           column: 330
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_routes"
       identity_kind: "explicit"
-      unit_id: "normative_5948"
+      unit_id: "normative_7291"
       source_span:
         start:
-          offset: 7814
-          line: 79
+          offset: 9157
+          line: 83
           column: 1
         end:
-          offset: 8166
-          line: 79
+          offset: 9509
+          line: 83
           column: 353
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_claim"
       identity_kind: "explicit"
-      unit_id: "normative_5948"
+      unit_id: "normative_7291"
       source_span:
         start:
-          offset: 8167
-          line: 80
+          offset: 9510
+          line: 84
           column: 1
         end:
-          offset: 8449
-          line: 80
+          offset: 9792
+          line: 84
           column: 283
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_trace"
       identity_kind: "explicit"
-      unit_id: "normative_25892"
+      unit_id: "normative_27235"
       source_span:
         start:
-          offset: 26005
-          line: 426
+          offset: 27348
+          line: 430
           column: 1
         end:
-          offset: 26361
-          line: 426
+          offset: 27704
+          line: 430
           column: 357
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_25892"
+      unit_id: "normative_27235"
       source_span:
         start:
-          offset: 26362
-          line: 427
+          offset: 27705
+          line: 431
           column: 1
         end:
-          offset: 26736
-          line: 427
+          offset: 28079
+          line: 431
           column: 375
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_25892"
+      unit_id: "normative_27235"
       source_span:
         start:
-          offset: 26737
-          line: 428
+          offset: 28080
+          line: 432
           column: 1
         end:
-          offset: 27015
-          line: 428
+          offset: 28358
+          line: 432
           column: 279
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_38400"
+      unit_id: "normative_39743"
       source_span:
         start:
-          offset: 38495
-          line: 471
+          offset: 39838
+          line: 475
           column: 1
         end:
-          offset: 38738
-          line: 471
+          offset: 40081
+          line: 475
           column: 244
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_38400"
+      unit_id: "normative_39743"
       source_span:
         start:
-          offset: 38739
-          line: 472
+          offset: 40082
+          line: 476
           column: 1
         end:
-          offset: 38993
-          line: 472
+          offset: 40336
+          line: 476
           column: 255
     - pointer: "/validation_rules/2"
       rule_id: "validate_balances"
       identity_kind: "explicit"
-      unit_id: "normative_38400"
+      unit_id: "normative_39743"
       source_span:
         start:
-          offset: 38994
-          line: 473
+          offset: 40337
+          line: 477
           column: 1
         end:
-          offset: 39267
-          line: 473
+          offset: 40610
+          line: 477
           column: 274
     - pointer: "/validation_rules/3"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_38400"
+      unit_id: "normative_39743"
       source_span:
         start:
-          offset: 39268
-          line: 474
+          offset: 40611
+          line: 478
           column: 1
         end:
-          offset: 39589
-          line: 474
+          offset: 40932
+          line: 478
           column: 322
     - pointer: "/validation_rules/4"
       rule_id: "validate_complete"
       identity_kind: "explicit"
-      unit_id: "normative_38400"
+      unit_id: "normative_39743"
       source_span:
         start:
-          offset: 39590
-          line: 475
+          offset: 40933
+          line: 479
           column: 1
         end:
-          offset: 39895
-          line: 475
+          offset: 41238
+          line: 479
           column: 306
+    - pointer: "/validation_rules/5"
+      rule_id: "classification_gate_27997"
+      identity_kind: "explicit"
+      unit_id: "normative_39743"
+      source_span:
+        start:
+          offset: 41239
+          line: 480
+          column: 1
+        end:
+          offset: 42201
+          line: 480
+          column: 963
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5948"
+      unit_id: "normative_7291"
       source_span:
         start:
-          offset: 5948
-          line: 62
-          column: 1
-        end:
-          offset: 5969
-          line: 62
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5948"
-      source_span:
-        start:
-          offset: 5997
+          offset: 7291
           line: 66
           column: 1
         end:
-          offset: 7086
-          line: 73
+          offset: 7312
+          line: 66
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7291"
+      source_span:
+        start:
+          offset: 7340
+          line: 70
+          column: 1
+        end:
+          offset: 8429
+          line: 77
           column: 186
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25892"
+      unit_id: "normative_27235"
       source_span:
         start:
-          offset: 25892
-          line: 422
+          offset: 27235
+          line: 426
           column: 1
         end:
-          offset: 25932
-          line: 422
+          offset: 27275
+          line: 426
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38400"
+      unit_id: "normative_39743"
       source_span:
         start:
-          offset: 38400
-          line: 467
+          offset: 39743
+          line: 471
           column: 1
         end:
-          offset: 38422
-          line: 467
+          offset: 39765
+          line: 471
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1136,5 +1168,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1d014e83d3c5e4953111085dca30f2518df13eee901688a3efce7ae0714a9af9"
-  generated_content_sha256: "sha256:0c222f8d95aba4d9a53a624b62347553124f9f2cc306b708ea19172a453036bd"
+    sha256: "sha256:14fb12d2ef1c532ef707ecbdf0720374fd401dfa6ebd750c09e408c51945f1c2"
+  generated_content_sha256: "sha256:e0d091fe72e2498d4628b68a0964243b76e38d4f87fb2fc41339e0d2ac211112"

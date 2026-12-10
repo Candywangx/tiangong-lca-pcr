@@ -5,55 +5,57 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Paired manual telescopic trailer support assembly manufacturing
+# Bare welded-steel chassis-crossmember manufacture for semi-trailers
 
 ## 1. Scope and Applicability
 
-Manufacture of a new complete paired mechanical semi-trailer support assembly: matched driven two-speed internal-gear leg and follower leg, welded square-steel telescopic housings, screw/nut lifting mechanisms, rigid steel feet, connecting cross shaft and manual crank. This route fabricates housings, mounting flanges/stiffeners and rigid feet locally from identified stock and assembles supplied finished screw/gear/shaft components. Conditional actual local powder coating with electric cure is included. Gear cutting, casting, heat treatment or spindle machining inside bought modules is upstream, not presumed local. Actual released drawing, travel/mount/foot configuration and supplier contents control applicability.
+Manufacture one independently supplied new passive semi-trailer chassis crossmember from identified non-alloy sheet by nitrogen-assisted cutting, press-brake forming and solid-wire MAG joining of its channel and permanently welded end-attachment plates. The drawing-specific item supports and connects the trailer chassis; it has no gear, screw, jack, actuator or independent lifting function. Match its identifiable dedicated trailer-part status to HS8716.90. The category covers all brands meeting the same physical output and declared route, not a single model or supplier.
 
-Exclude complete trailers/tractors, separately supplied spare single legs, general-purpose jacks, hydraulic/powered/electric landing gear, drop-leg/pin-only supports, airbag/cushion feet, complete-leg assembly-only routes and raw casting/gear-making routes. Other trailer axles, suspension, braking, couplings and freight-body parts are outside this output. Exclude installation onto a customer trailer, coupling/parking/lifting services, load transport, in-use maintenance and end of life. Factory setup, inspection and actual attributable acceptance/type/sample tests remain foreground; this module alone is not complete cradle-to-gate.
+Exclude paired landing gear, lifting legs, jack crossover shafts/parts, complete chassis or trailers, truck-body parts, general unmodified steel sections, axles/suspension/brakes, aluminium/tubular/rolled-beam or coated routes, customer installation, repair and load-carrying services. No HS8425/8431 lifting-machine item is admitted merely because it mounts on a trailer.
 
-This is a scientific-review-pending candidate methodology, not an approved product rule. Mechanical support manufacture differs from complete-trailer manufacture and from general lifting service; per-kg outputs do not establish equivalent load-support performance.
+Require dedicated semi-trailer chassis part/drawing, HS8716.90 determination, passive non-lifting function, own-account production and bare physical product acceptance. Distinguish the chassis crossmember from a mechanically driven landing-gear crossover shaft or bracket of lifting machinery.
 
-Overlap decision: the existing pulley-tackle/hoists/winches/jacks PCR supplies reusable generic stock, utility, mass-normalization and allocation methods. This paired trailer-component output adds matched driven/follower synchronization, cross-shaft/crank interfaces, mounting/overlap and rigid-foot load-path checks, grease-content closure and independent complete-pair dispatch weighing. A standalone lifting jack or complete trailer cannot use this paired-component identity. The distinction is actual architecture and product dispatch state, not CPC code.
+The cited manufacturer examples establish product architecture, not a universal recipe, a required brand/model or actual factory quantities. The selected route and material require current producer records. This is a candidate method awaiting scientific review; a classification decision neither completes a dataset nor approves safety or performance. Sources: `unsd-cpc3-white-2026`; `swva-crossmembers`; `cbp-chassis-parts`; `gmi-fabrication`。
 
 ## 2. Product Category Identity
 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.metal-products-machinery-and-equipment.transport-equipment.parts-of-trailers-and-semi-trailers-parts-of-other-vehicles-not-mechanically-propelled |
-| classification_refs | CPC:3.0:49232; narrower; coverage context, no accepted mapping |
-| covered_products | Manufacture of a new complete paired mechanical semi-trailer support assembly: matched driven two-speed internal-gear leg and follower leg, welded square-steel telescopic housings, screw/nut lifting mechanisms, rigid steel feet, connecting cross shaft and manual crank. This route fabricates housings, mounting flanges/stiffeners and rigid feet locally from identified stock and assembles supplied finished screw/gear/shaft components. Conditional actual local powder coating with electric cure is included. Gear cutting, casting, heat treatment or spindle machining inside bought modules is upstream, not presumed local. Actual released drawing, travel/mount/foot configuration and supplier contents control applicability. |
-| excluded_products | Exclude complete trailers/tractors, separately supplied spare single legs, general-purpose jacks, hydraulic/powered/electric landing gear, drop-leg/pin-only supports, airbag/cushion feet, complete-leg assembly-only routes and raw casting/gear-making routes. Other trailer axles, suspension, braking, couplings and freight-body parts are outside this output. Exclude installation onto a customer trailer, coupling/parking/lifting services, load transport, in-use maintenance and end of life. Factory setup, inspection and actual attributable acceptance/type/sample tests remain foreground; this module alone is not complete cradle-to-gate. |
-| representative_product | One complete accepted mechanical driven/follower leg pair with rigid feet, cross shaft, crank and exact supplied drawing configuration. JOST internal-gear products illustrate interfaces; no model or numeric specification mandated. |
-| production_route | Telescopic steel housing and rigid-foot fabrication; Conditional housing surface preparation and powder finish; Screw, gear, leg-pair and crank assembly; Pair function acceptance, complete weighing and dispatch |
-| market_state | New complete paired support assembly at its own manufacturer dispatch, before mounting to a customer trailer; retain assembled grease/finish, exclude trailer/test load/packaging. |
+| classification_refs | CPC 3.0:49232; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md |
+| covered_products | Accepted complete bare welded non-alloy steel semi-trailer chassis crossmember |
+| excluded_products | Exclude paired landing gear, lifting legs, jack crossover shafts/parts, complete chassis or trailers, truck-body parts, general unmodified steel sections, axles/suspension/brakes, aluminium/tubular/rolled-beam or coated routes, customer installation, repair and load-carrying services. No HS8425/8431 lifting-machine item is admitted merely because it mounts on a trailer. |
+| representative_product | Accepted complete bare welded non-alloy steel semi-trailer chassis crossmember |
+| production_route | Nitrogen-assisted sheet cutting and edge preparation; Press-brake forming; Solid-wire MAG joining; Complete bare-part acceptance, weighing and protection |
+| market_state | New independently accepted complete declared product at this manufacturing gate; removable packaging is separate. |
 
 ## 3. Reference Flow
 
 | Field | Value |
 | --- | --- |
-| What | Manufacture and acceptance of one complete specified manual trailer-support pair. |
-| How much | 1kg accepted net manufactured output from actual M kg per one complete same-configuration pair. One accepted unit means the complete pair, not each leg or an installed trailer. |
-| How well | Actual current released drawings and contract-defined weld/geometry/stroke/gear/synchronization/retention/grease and factory test acceptance. No universal static capacity, input torque or test load adopted. |
-| How long or cycle | One manufacture/acceptance cycle; no operating life or parking/lifting-service reference. |
-| reference_flow_link | `finished_machine` |
+| What | Manufacture the declared complete accepted product |
+| How much | 1 kg accepted net product; per-unit inventory divided by actual M |
+| How well | Require dedicated semi-trailer chassis part/drawing, HS8716.90 determination, passive non-lifting function, own-account production and bare physical product acceptance. Distinguish the chassis crossmember from a mechanically driven landing-gear crossover shaft or bracket of lifting machinery. Reconcile sheet and retained weld metal to complete crossmember mass, separately measured offcuts/cutting and weld residues and rejects. Verify both chassis end attachments, the formed section and welded end plates against the same released drawing; impose no universal span, steel strength, load or fatigue-life default. |
+| How long or cycle | One manufacturing/acceptance cycle at the declared gate; no service-life or equal-performance assumption. |
+| reference_flow_link | finished_product |
 
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Complete paired manual telescopic trailer support assembly |
+| Reference product flow | Accepted complete bare welded non-alloy steel semi-trailer chassis crossmember |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | model/drawing revision/serial or lot; matched drive/follower pair; internal two-speed gear architecture; square tube grade/heat/section/wall/straightness/overlap; mounting flanges and rigid-foot geometry; actual stroke/gear ratio/crank/shaft interfaces; screw/nut/bearing/gear materials and supplier heat-treatment/contents; coating formulation and actual cure route; grease identity/incremental fill/precharged contents; complete dispatch inclusion of feet/shaft/crank/covers/fasteners; site/period/accepted pair count/rework/test attribution; current contractual acceptance; original calibrated complete-pair net M kg and independent installed BOM mass; upstream missing identities and scope |
+| Required qualifiers | part/model and released drawing/BOM revision; actual material/constituent state and supplier gate; complete accepted configuration/serial/lot; mandatory classification and ownership evidence; actual site/period and accepted count; same-configuration calibrated net M, raw readings/tare/uncertainty; actual consumed supplies and separately measured waste/emissions; meter and stock records; actual causal allocation and exclusions; semi-trailer chassis identity; dedicated crossmember drawing and HS8716.90 determination; passive non-lifting function; actual channel/end-plate configuration and both attachment interfaces; non-alloy sheet and wire/gas certificates; bare completion separate from host, jack and coating |
+
+The exact reference-product UUID is unresolved. Keep this physical definition and measured mass basis; do not force a broad category, an old product UUID or an unmatched candidate. All required qualifiers belong in the later dataset metadata and original records.
 
 ## 4. Measurement and Unit Rules
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass. |
-| electricity_energy | fabrication_power; coating_power; assembly_power; test_power | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Meter actual kWh and multiply by3.6MJ/kWh; no rated power or assumed duty. |
+| `reference_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass. |
+| `electricity_unit` | cutting_electricity; forming_electricity; welding_electricity; release_electricity | Energy | MJ | Collect actual kWh and convert using1 kWh =3.6 MJ before applying normalize_mass; retain raw meter records and supply boundary. |
 
 ## 5. System Boundary
 
@@ -61,19 +63,20 @@ Overlap decision: the existing pulley-tackle/hoists/winches/jacks PCR supplies r
 
 | Field | Value |
 | --- | --- |
-| declared_starting_condition | Received identified welded square tube/plate, actual joining inputs, supplied finished mechanisms/shaft/crank/fasteners and utilities; local housing/foot fabrication, conditional finishing, assembly and acceptance to support-assembly dispatch. |
-| starting_condition_role | foreground_start |
-| product_classification_scope | CPC3.0:49232; narrower paired manual telescopic internal-gear support route |
-| recursive_input_rule | Purchased complete legs cannot also be charged with their contained housing stock/work. Complete-leg assembly-only route outside scope. Supplied lifting/shift modules contain declared components, finish and grease; expand local mechanism manufacture only from new actual stock/process evidence. |
-| upstream_dataset_requirement | Compatible stock/material/finished module/utility/transport/treatment datasets with actual grade, property, composition and supply state before extending scope beyond foreground. |
-| disclosure | Site/period, make-or-buy, modules/grease contents, actual weld/finish/test stages, missing upstream/support/treatment coverage; this module alone not complete cradle-to-gate. |
+| declared_starting_condition | Received uncoated non-alloy steel sheet and separately supplied fabrication consumables, before chassis-crossmember manufacture |
+| starting_condition_role | upstream_abstraction |
+| product_classification_scope | CPC 3.0:49232; narrower |
+| recursive_input_rule | Purchased input parts/rough blanks/modules retain their actual less-complete supply gate. Do not consume a finished same-output product to manufacture itself. Internal transfer is not a second external purchase; bought-module contents are not duplicated as separate raw inputs. |
+| upstream_dataset_requirement | Match each actual input material/module, energy supplier, transport and waste receiver by composition, completion, technology, geography and period. Missing upstream links remain disclosed gaps, not zero burdens. |
+| disclosure | Declared foreground only; input production/casting or subsystem manufacture is upstream. Extend missing actual operations atomically before quantitative completion; no automatic complete cradle-to-gate or comparative-performance claim. |
+
+### Boundary Rules
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| boundary_supplied | assembly | Each input card one defined finished part or assembly model and separately supplied kg. Contained spindle/nut/bearings/gears/grease not added again. Different driven/follower interfaces require distinct records; purchased wind-turbine drives not substitutes. | parts-method |
-| boundary_delivery | finished_machine | Reference is a complete paired unit with fitted feet, connecting shaft/crank/covers and declared retention hardware. If detached for transport, restore the same complete acceptance state for weighing or retain independently traceable complete assembly weighing records. Trailer mounting bolts/braces not supplied as part of this output and loose spares/packaging remain outside M. Retained grease counted once. |  |
-| boundary_tests | acceptance | Only actual attributable factory test and setup demand, including support fixtures and destructive rejects. Distinguish single-pair routine checks and sampled/type load tests. Subsequent trailer bracing/customer installation/in-use lifting outside; catalogue capacities depend on installed support conditions and are not universal factory thresholds. | jost-method |
-| boundary_finish | coat | Actual coating route only; purchased finished parts coating upstream. JOST pretreatment capability supports process possibility, not mandatory ten stages, thickness or cure fuel. Add every actual cleaner/wastewater/fuel separately when present. | finish-method |
+| `classification_boundary` | dataset | Require dedicated semi-trailer chassis part/drawing, HS8716.90 determination, passive non-lifting function, own-account production and bare physical product acceptance. Distinguish the chassis crossmember from a mechanically driven landing-gear crossover shaft or bracket of lifting machinery. | `unsd-cpc3-white-2026`; `swva-crossmembers`; `cbp-chassis-parts`; `gmi-fabrication` |
+| `completion_boundary` | reference product | Reconcile sheet and retained weld metal to complete crossmember mass, separately measured offcuts/cutting and weld residues and rejects. Verify both chassis end attachments, the formed section and welded end plates against the same released drawing; impose no universal span, steel strength, load or fatigue-life default. | `unsd-cpc3-white-2026`; `swva-crossmembers`; `cbp-chassis-parts`; `gmi-fabrication` |
+| `actual_operations` | all_processes | Include actual setup, extraction/support, attributable rejects/rework, inspection and protection. Do not charge future customer operation or permanent equipment mass to the accepted product. Outsourced processing/services need explicit unit and scope without double counting. | `foreground-records` |
 
 ## 6. Process Inventory Structure
 
@@ -81,108 +84,63 @@ Overlap decision: the existing pulley-tackle/hoists/winches/jacks PCR supplies r
 
 | process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
-| `frame` | Telescopic steel housing and rigid-foot fabrication | required | Actual stock cutting/forming/drilling, flange/stiffener/foot jig welding and deburring; verify paired straightness/clearance and welds against released drawings. | foreground_manufacturing | 1kg accepted output; actual conditional exchanges only |
-| `coat` | Conditional housing surface preparation and powder finish | conditional | Only actual local cleaning/powder/electric cure/rework with identified formulation, meters and residues; no blanket10-stage pretreatment requirement. | foreground_manufacturing | 1kg accepted output; actual conditional exchanges only |
-| `assembly` | Screw, gear, leg-pair and crank assembly | required | Mount supplied matched lifting and drive components, thrust bearings, actual separate followers, cross shaft/crank/covers, foot retention and controlled lubrication. Verify contents to avoid duplicate components/grease. | foreground_manufacturing | 1kg accepted output; actual conditional exchanges only |
-| `acceptance` | Pair function acceptance, complete weighing and dispatch | required | Actual stroke/shift/synchronized travel/retention/sealing and weld/finish inspection; actual contract-defined proof/type/sample tests and rejects with attributed demand; complete paired mass measurement. | foreground_manufacturing | 1kg accepted output; actual conditional exchanges only |
+| `cutting` | Nitrogen-assisted sheet cutting and edge preparation | required | Actual identified sheet and recorded nesting/order, with dry edge preparation only where performed. | foreground | one accepted complete finished unit normalized using M |
+| `forming` | Press-brake forming | required | Actual declared formed shell/channel and end/interface plates; keep setup and rejects. | foreground | one accepted complete finished unit normalized using M |
+| `welding` | Solid-wire MAG joining | required | Actual solid manganese-silicon steel wire and supplied82vol%Ar/18vol%CO2 premix, documented procedure and weld disposition; no universal gas factor. | foreground | one accepted complete finished unit normalized using M |
+| `release` | Complete bare-part acceptance, weighing and protection | required | Same drawing/configuration accepted before downstream coating and installation; removable wrap only if used. | foreground | one accepted complete finished unit normalized using M |
 
-### Process: Telescopic steel housing and rigid-foot fabrication (`frame`)
+### Process: Nitrogen-assisted sheet cutting and edge preparation (`cutting`)
 
-Actual stock cutting/forming/drilling, flange/stiffener/foot jig welding and deburring; verify paired straightness/clearance and welds against released drawings.
+Actual identified sheet and recorded nesting/order, with dry edge preparation only where performed.
 
 #### Inputs
 
 ##### Product flows
 
-###### Tubes and pipes, of non-circular cross-section, welded, of steel (`outer_tube`)
+###### Uncoated hot-rolled non-alloy structural steel sheet (`steel_sheet`)
 
-One actual outer-housing square welded steel tube grade/heat/cross-section/wall, received kg and offcut/return records. Different grades/dimensions separate.
+Actual net measured exchange; record lot, state and transfer gate.
 
-- Selected flow: Tubes and pipes, of non-circular cross-section, welded, of steel `5b36ddd4-adb1-41da-9456-33e69e0f141c`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_frame.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Uncoated hot-rolled non-alloy structural steel sheet
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_cutting.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_frame`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_cutting`
+- Sources: `foreground-records`
 
-###### Tubes and pipes, of non-circular cross-section, welded, of steel (`inner_tube`)
+###### Gaseous nitrogen supplied for dry laser assist (`cutting_nitrogen`)
 
-One actual telescoping inner-leg welded square tube specification, separately measured kg, clearance and straightness to matched outer leg; not same stock twice.
+Measure actual consumed gas mass or use a documented actual-state volume conversion; distinguish liquid nitrogen and nitrogen-oxide emissions.
 
-- Selected flow: Tubes and pipes, of non-circular cross-section, welded, of steel `5b36ddd4-adb1-41da-9456-33e69e0f141c`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_frame.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Gaseous nitrogen supplied for dry laser assist
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_cutting.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_frame`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_cutting`
+- Sources: `foreground-records`
 
-###### Hot-rolled unalloyed steel mounting-and-foot plate stock (`plate`)
+###### Alternating-current electricity (`cutting_electricity`)
 
-One actual unalloyed plate grade/thickness for locally cut/formed/welded mounting flange, stiffener and rigid foot; other grade stock separate. Supplied complete foot replaces local foot stock/work.
+Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours.
 
-- Selected flow: Hot-rolled unalloyed steel mounting-and-foot plate stock
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_frame.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Alternating-current electricity
+- Flow property / unit: Energy / MJ
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_cutting.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_frame`
-- Sources:
-
-###### Solid carbon-steel welding filler wire (`weld_wire`)
-
-Only actual qualified solid-wire joining procedure: one identified chemistry/diameter and issued-returned kg; autogenous welding does not require filler.
-
-- Selected flow: Solid carbon-steel welding filler wire
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_frame.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_frame`
-- Sources:
-
-###### Supplied pure carbon dioxide welding shielding gas (`shield_co2`)
-
-Conditional actual pure CO2 shielding input kg with cylinder issue/return or independently documented gas-state conversion. Argon/CO2 mix is separately qualified, not replaced by pure CO2.
-
-- Selected flow: Supplied pure carbon dioxide welding shielding gas
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_frame.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_frame`
-- Sources:
-
-###### Alternating current (`fabrication_power`)
-
-Actual below1kV terminal cutting/forming/drilling/jigging/welding/extraction demand. Site compressed-air generation attributable once, not purchased electricity plus duplicated generation.
-
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
-- Flow property / unit: Energy `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_frame.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_frame`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_cutting`
+- Sources: `foreground-records`
 
 ##### Waste flows
 
@@ -194,90 +152,90 @@ Actual below1kV terminal cutting/forming/drilling/jigging/welding/extraction dem
 
 ##### Waste flows
 
-###### Post-industrial steel scrap (`steel_scrap`)
+###### Segregated non-alloy steel cutting offcuts sent to an external receiver (`steel_offcuts`)
 
-Actual separated dry non-stainless uncoated tube/plate offcuts and reject stock to disclosed destination. Internally reused stock not external waste.
+Actual net measured exchange; record lot, state and transfer gate.
 
-- Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_frame.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Segregated non-alloy steel cutting offcuts sent to an external receiver
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_cutting.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_frame`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_cutting`
+- Sources: `foreground-records`
+
+###### Collected steel laser-cutting dross and oxide residue (`cutting_residue`)
+
+Actual net measured exchange; record lot, state and transfer gate.
+
+- Selected flow: Collected steel laser-cutting dross and oxide residue
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_cutting.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_cutting`
+- Sources: `foreground-records`
 
 ##### Elementary flows
 
-###### Particulate matter, particle size unspecified (`particle_air`)
+###### Nitrogen released to the actual receiving air subcompartment (`cutting_nitrogen_air`)
 
-Only actual measured post-control fabrication release to immediate unspecified air, unspecified particle size; captured dust separately waste, measured size fractions separate.
+Actual nitrogen discharge/retention balance and receiving compartment; do not infer emitted mass from an unmeasured gas purchase.
 
-- Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_frame.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Nitrogen released to the actual receiving air subcompartment
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_cutting.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_frame`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_cutting`
+- Sources: `foreground-records`
 
-### Process: Conditional housing surface preparation and powder finish (`coat`)
+### Process: Press-brake forming (`forming`)
 
-Only actual local cleaning/powder/electric cure/rework with identified formulation, meters and residues; no blanket10-stage pretreatment requirement.
+Actual declared formed shell/channel and end/interface plates; keep setup and rejects.
 
 #### Inputs
 
 ##### Product flows
 
-###### Powder Coating (`powder`)
+###### Mineral hydraulic oil retained or replenished in the forming press (`hydraulic_oil`)
 
-Conditional one supplied dry polymer powder formulation with actual SDS/resin/pigment, issued/returned/reclaimed kg and retained film; no universal recipe.
+Only attributable actual net maintenance/replenishment; do not charge a full recirculating oil tank each order.
 
-- Selected flow: Powder Coating `6e3010f9-fbd3-48f6-95fc-c1b38d2800d2`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_coat.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Mineral hydraulic oil retained or replenished in the forming press
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_forming.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_coat`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_forming`
+- Sources: `foreground-records`
 
-###### Tap water (`water`)
+###### Alternating-current electricity (`forming_electricity`)
 
-Actual purchased municipal product cleaning makeup kg; resource abstraction, chemical cleaner and wastewater separately identified.
+Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours.
 
-- Selected flow: Tap water `d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_coat.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Alternating-current electricity
+- Flow property / unit: Energy / MJ
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_forming.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_coat`
-- Sources:
-
-###### Alternating current (`coating_power`)
-
-Actual below1kV preparation/spray/electric cure/extraction/rework equipment demand in this electric finish subroute. Gas or purchased heat routes need separate inventories.
-
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
-- Flow property / unit: Energy `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_coat.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_coat`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_forming`
+- Sources: `foreground-records`
 
 ##### Waste flows
 
@@ -289,180 +247,75 @@ Actual below1kV preparation/spray/electric cure/extraction/rework equipment dema
 
 ##### Waste flows
 
-###### Unusable dry polymer powder-coating residue (`powder_residue`)
+###### Collected spent mineral hydraulic oil for external treatment (`spent_oil`)
 
-Only actual segregated unreusable dry formulated powder after reclaim/return, sent to declared treatment, no double air/waste loss.
+Conditional actual removal, weighed independently from the retained oil stock and spill sorbent.
 
-- Selected flow: Unusable dry polymer powder-coating residue
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_coat.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Collected spent mineral hydraulic oil for external treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_forming.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_coat`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_forming`
+- Sources: `foreground-records`
 
 ##### Elementary flows
 
-###### Particulate matter, particle size unspecified (`powder_particle_air`)
+### Process: Solid-wire MAG joining (`welding`)
 
-Only actual post-control measured powder release to immediate unspecified air. No assumed solvent VOC or inevitable powder loss.
-
-- Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_coat.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_coat`
-- Sources:
-
-### Process: Screw, gear, leg-pair and crank assembly (`assembly`)
-
-Mount supplied matched lifting and drive components, thrust bearings, actual separate followers, cross shaft/crank/covers, foot retention and controlled lubrication. Verify contents to avoid duplicate components/grease.
+Actual solid manganese-silicon steel wire and supplied82vol%Ar/18vol%CO2 premix, documented procedure and weld disposition; no universal gas factor.
 
 #### Inputs
 
 ##### Product flows
 
-###### Finished steel elevating screw and matched lifting-nut assembly (`screw_nut`)
+###### Solid manganese-silicon steel MAG welding wire (`weld_wire`)
 
-One actual matched supplied screw/nut lifting module model/thread/pitch/material/load configuration kg; contents and factory lubricant declared. Not a fastening screw or complete leg.
+Actual net measured exchange; record lot, state and transfer gate.
 
-- Selected flow: Finished steel elevating screw and matched lifting-nut assembly
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Solid manganese-silicon steel MAG welding wire
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_welding.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_welding`
+- Sources: `foreground-records`
 
-###### Finished two-speed input gear and shift-housing assembly (`shift_module`)
+###### Supplied82vol%argon18vol%carbon-dioxide MAG shielding-gas mixture (`shielding_mix`)
 
-One exact supplied input/shift module kg with actual gears/shaft/detent/spring/housing included. Different one-speed follower parts recorded separately; wind-turbine gearbox not substituted.
+One supplied formulation, not separate invented purchases of its constituents. Retain actual composition, net consumption and carbon provenance.
 
-- Selected flow: Finished two-speed input gear and shift-housing assembly
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Supplied82vol%argon18vol%carbon-dioxide MAG shielding-gas mixture
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_welding.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_welding`
+- Sources: `foreground-records`
 
-###### Finished ductile-iron landing-gear bevel gear (`bevel_gear`)
+###### Alternating-current electricity (`welding_electricity`)
 
-One actual supplied bevel-gear specification kg with drawing/tooth/heat-treatment record. Actual ductile-iron grade/treatment qualified by supplier; not all gears assumed this material.
+Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours.
 
-- Selected flow: Finished ductile-iron landing-gear bevel gear
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Alternating-current electricity
+- Flow property / unit: Energy / MJ
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_welding.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Ball or roller bearings (`bearing`)
-
-One actual supplied thrust ball bearing model kg and matched screw load path, factory grease content declared; not charged if already contained in lifting module.
-
-- Selected flow: Ball or roller bearings `9b10184f-db9d-4cc7-94b5-02ab19ca370d`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Finished steel landing-leg connecting cross shaft (`cross_shaft`)
-
-One actual supplied cross shaft model/length/interface kg linking drive and follower legs. Trailer axle/wind turbine main shaft not interchangeable.
-
-- Selected flow: Finished steel landing-leg connecting cross shaft
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Finished steel landing-gear hand-crank assembly (`crank`)
-
-One supplied crank model kg including declared grip/hanger/retainer contents; actual shaft interface and stowage retention verified.
-
-- Selected flow: Finished steel landing-gear hand-crank assembly
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Supplied low-temperature gear-and-spindle lubricating grease (`grease`)
-
-One actual supplier-approved grease formulation/SDS/base-oil/thickener kg, metered incremental charge and retained mass. Precharged supplier contents not additionally charged.
-
-- Selected flow: Supplied low-temperature gear-and-spindle lubricating grease
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Steel screw (`cover_screw`)
-
-One actual steel cover-screw size/thread/grade/finish specification supplied kg, counts trace only. Bolts, nuts, pins, washers and other sizes individually added when not contained.
-
-- Selected flow: Steel screw `895204f6-6425-4814-afc5-cb97e530e892`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Alternating current (`assembly_power`)
-
-Actual below1kV fit/press/torque/lubrication equipment demand; manual operation not use-phase electricity.
-
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
-- Flow property / unit: Energy `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_welding`
+- Sources: `foreground-records`
 
 ##### Waste flows
 
@@ -474,45 +327,120 @@ Actual below1kV fit/press/torque/lubrication equipment demand; manual operation 
 
 ##### Waste flows
 
+###### Collected steel MAG-welding fume residue for external treatment (`collected_fume`)
+
+Actual net measured exchange; record lot, state and transfer gate.
+
+- Selected flow: Collected steel MAG-welding fume residue for external treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_welding.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_welding`
+- Sources: `foreground-records`
+
 ##### Elementary flows
 
-### Process: Pair function acceptance, complete weighing and dispatch (`acceptance`)
+###### Elemental manganese released to the actual receiving air subcompartment (`manganese_air`)
 
-Actual stroke/shift/synchronized travel/retention/sealing and weld/finish inspection; actual contract-defined proof/type/sample tests and rejects with attributed demand; complete paired mass measurement.
+Only actual final environmental release supported by species/subcompartment evidence, separate from generated or captured fume and workplace exposure. Do not invent an emission factor.
+
+- Selected flow: Elemental manganese released to the actual receiving air subcompartment
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_welding.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_welding`
+- Sources: `foreground-records`
+
+###### Argon released to the actual receiving air subcompartment (`argon_air`)
+
+Actual supplied-mixture composition, retained gas and final release balance; volume percentage is not mass percentage.
+
+- Selected flow: Argon released to the actual receiving air subcompartment
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_welding.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_welding`
+- Sources: `foreground-records`
+
+###### Biogenic carbon dioxide released to the actual receiving air subcompartment (`biogenic_co2_air`)
+
+Only documented biogenic carbon origin and actual release; separate it from the fossil-origin row and do not duplicate supplier-origin fractions.
+
+- Selected flow: Biogenic carbon dioxide released to the actual receiving air subcompartment
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_welding.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_welding`
+- Sources: `foreground-records`
+
+###### Fossil carbon dioxide released to the actual receiving air subcompartment (`fossil_co2_air`)
+
+Conditional on documented fossil carbon origin and actual mixture/wire carbon release balance; supplied mixture mass is not CO2 mass. Other origins require separately identified actual flows.
+
+- Selected flow: Fossil carbon dioxide released to the actual receiving air subcompartment
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_welding.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_welding`
+- Sources: `foreground-records`
+
+### Process: Complete bare-part acceptance, weighing and protection (`release`)
+
+Same drawing/configuration accepted before downstream coating and installation; removable wrap only if used.
 
 #### Inputs
 
 ##### Product flows
 
-###### Alternating current (`test_power`)
+###### Alternating-current electricity (`release_electricity`)
 
-Actual below1kV factory stroke/shift/synchronization/retention tests, attributable proof/type/sample test supports, calibrated weighing equipment demand.
+Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
-- Flow property / unit: Energy `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_acceptance.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Alternating-current electricity
+- Flow property / unit: Energy / MJ
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_release.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_acceptance`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_release`
+- Sources: `foreground-records`
 
-###### Low-density polyethylene foil (PE-LD) (`film`)
+###### Uncombined non-adhesive low-density-polyethylene shipping film (`ldpe_wrap`)
 
-Conditional actual noncellular nonadhesive protective film kg outside net M; other packaging individually identified.
+Only actual removable film, weighed separately and excluded from product M. Other packaging requires its own atomic row.
 
-- Selected flow: Low-density polyethylene foil (PE-LD) `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_acceptance.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Uncombined non-adhesive low-density-polyethylene shipping film
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_release.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_acceptance`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_release`
+- Sources: `foreground-records`
 
 ##### Waste flows
 
@@ -522,20 +450,20 @@ Conditional actual noncellular nonadhesive protective film kg outside net M; oth
 
 ##### Product flows
 
-###### Complete paired manual telescopic trailer support assembly (`finished_machine`)
+###### Accepted complete bare welded non-alloy steel semi-trailer chassis crossmember (`finished_product`)
 
-1kg complete accepted matched drive/follower leg pair with installed rigid feet, elevating/drive mechanisms, connecting cross shaft, crank and declared retained grease. Actual net M, not trailer mass fraction or rated load.
+Reconcile sheet and retained weld metal to complete crossmember mass, separately measured offcuts/cutting and weld residues and rejects. Verify both chassis end attachments, the formed section and welded end plates against the same released drawing; impose no universal span, steel strength, load or fatigue-life default.
 
-- Selected flow: Complete paired manual telescopic trailer support assembly
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Selected flow: Accepted complete bare welded non-alloy steel semi-trailer chassis crossmember
+- Flow property / unit: Mass / kg
 - Amount rule: 1 kg
-- Value mode: fixed_value
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow
-- Basis kind: reference_flow
-- Evidence kind: collected_record
+- Value mode: `fixed_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
 - Collection protocol: `cp_mass`
-- Sources:
+- Sources: `foreground-records`
 
 ##### Waste flows
 
@@ -545,9 +473,8 @@ Conditional actual noncellular nonadhesive protective film kg outside net M; oth
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| allocation_direct | all processes | Attribute actual issues/returns/meters/work orders to the same drawing/configuration and accepted complete pair count. Include actual rejects/rework/sample-test burden; no sales/mixed-leg count, assumed yield or1% trailer-mass estimate. |  |
-| allocation_shared | shared operations | Separate operations first. If inseparable, document actual causal welding/fixture time, treated area/cure occupancy and test-station demand. Reconcile meter totals and test alternative drivers; fixed pair inspection not automatically mass-proportional. |  |
-| allocation_scrap | waste | Distinguish internal reuse, outgoing scrap/residue treatment and genuine co-products. No automatic avoided steel/powder credit. Economic allocation only when actual genuine co-product and no causal physical driver, with actual price period and sensitivity. |  |
+| `allocation_campaign` | shared resources | First subdivide by actual order/configuration and submeter. Allocate unavoidable shared station/test/extraction burdens by evidenced causal time/load or another measured driver, with complete same-period denominator and sensitivity. Reject/rework burdens remain divided by actual accepted same-configuration output; never increase accepted count with rejects. | `foreground-records` |
+| `scrap_disposition` | waste outputs | Keep unused stock return, internal reuse, external waste and a separately justified co-product distinct. Record actual recipient and treatment; no automatic avoided-material recycling credit, zero waste or co-product status merely from sale value. | `foreground-records` |
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
@@ -555,59 +482,53 @@ Conditional actual noncellular nonadhesive protective film kg outside net M; oth
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_mass | acceptance | accepted complete output | measurement | model; configuration; serial number; accepted net mass M | Use traceable weighing records for the accepted complete unit of the same configuration. | kg | every accepted complete pair | matched manufacturing period | actual complete weighing station | accepted net mass per unit | complete-pair calibrated weighing/tare/configuration; independent installed stock/module/grease mass closure |
-| cp_frame | frame | independent atomic exchanges | foreground_record | stock grade/heat/section/drawing; issues/returns/cuts; weld procedure/filler/shield identity; metered electricity; dry scrap and actual post-control sampling | Record each actual exchange separately by identified supplier issues/returns, independently weighed installed kg, calibrated utility meters or actual post-control species sampling/exhaust/time. Record model/drawing/configuration, work orders, stock/rework, same-configuration accepted count and waste destination. | kg; MJ | per batch/unit/test and full period | same configuration manufacture and acceptance cycle | actual manufacturing/test site and declared subcontractors | attributable process exchange / accepted units | supplier part contents/formulation; calibration/sampling uncertainty; issue-return-stock/count closure |
-| cp_coat | coat | independent atomic exchanges | foreground_record | actual cleaner/SDS/powder issue-return-reclaim/retained film; makeup water; electric cure/extraction; segregated wastewater/residue | Record each actual exchange separately by identified supplier issues/returns, independently weighed installed kg, calibrated utility meters or actual post-control species sampling/exhaust/time. Record model/drawing/configuration, work orders, stock/rework, same-configuration accepted count and waste destination. | kg; MJ | per batch/unit/test and full period | same configuration manufacture and acceptance cycle | actual manufacturing/test site and declared subcontractors | attributable process exchange / accepted units | supplier part contents/formulation; calibration/sampling uncertainty; issue-return-stock/count closure |
-| cp_assembly | assembly | independent atomic exchanges | foreground_record | matched pair/supplier part numbers and contents; installed component kg/count trace; thread/tooth/shaft/clearance/retention; incremental grease kg and precharged closure | Record each actual exchange separately by identified supplier issues/returns, independently weighed installed kg, calibrated utility meters or actual post-control species sampling/exhaust/time. Record model/drawing/configuration, work orders, stock/rework, same-configuration accepted count and waste destination. | kg; MJ | per batch/unit/test and full period | same configuration manufacture and acceptance cycle | actual manufacturing/test site and declared subcontractors | attributable process exchange / accepted units | supplier part contents/formulation; calibration/sampling uncertainty; issue-return-stock/count closure |
-| cp_acceptance | acceptance | independent atomic exchanges | foreground_record | pair serial/drawing/configuration; current inspection/test plan results; accepted/reject/tested count; test-support meter; complete calibrated net weighing/tare and independent BOM mass | Record each actual exchange separately by identified supplier issues/returns, independently weighed installed kg, calibrated utility meters or actual post-control species sampling/exhaust/time. Record model/drawing/configuration, work orders, stock/rework, same-configuration accepted count and waste destination. | kg; MJ | per batch/unit/test and full period | same configuration manufacture and acceptance cycle | actual manufacturing/test site and declared subcontractors | attributable process exchange / accepted units | supplier part contents/formulation; calibration/sampling uncertainty; issue-return-stock/count closure |
+| `cp_mass` | release | reference product | weighing_record | model; configuration; serial/lot; accepted net mass M; measured tare; calibrated scale readings; uncertainty; complete BOM and release identity | Weigh the accepted complete unit on a calibrated scale, excluding transport packaging; reconcile the same configuration and acceptance record. | kg | each accepted configuration/lot | actual stated period | declared product release gate | accepted net mass per unit | Original readings, calibration/tare/uncertainty and independent complete-configuration closure |
+| `cp_cutting` | cutting | individual exchanges | production_record | row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence | Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct. | kg for mass; MJ for electricity | each order/lot and actual observation | complete stated period and stock dates | Nitrogen-assisted sheet cutting and edge preparation | attributable exchange amount / accepted units | Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration |
+| `cp_forming` | forming | individual exchanges | production_record | row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence | Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct. | kg for mass; MJ for electricity | each order/lot and actual observation | complete stated period and stock dates | Press-brake forming | attributable exchange amount / accepted units | Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration |
+| `cp_welding` | welding | individual exchanges | production_record | row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence | Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct. | kg for mass; MJ for electricity | each order/lot and actual observation | complete stated period and stock dates | Solid-wire MAG joining | attributable exchange amount / accepted units | Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration |
+| `cp_release` | release | individual exchanges | production_record | row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence | Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct. | kg for mass; MJ for electricity | each order/lot and actual observation | complete stated period and stock dates | Complete bare-part acceptance, weighing and protection | attributable exchange amount / accepted units | Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| normalize_mass | outer_tube; inner_tube; plate; weld_wire; shield_co2; fabrication_power; steel_scrap; particle_air; powder; water; coating_power; powder_residue; powder_particle_air; screw_nut; shift_module; bevel_gear; bearing; cross_shaft; crank; grease; cover_screw; assembly_power; test_power; film | q_ref = q_item / M; q_item = exchange amount per one accepted finished unit; q_ref = exchange amount per 1 kg reference flow. | q_item; M; cp_mass | q_ref |  |
-
-q_item is actual attributed process exchange divided by the matched accepted complete-pair count after measured issues/returns/stock/reclaim/rework; M independently measured for the same complete configuration. Preserve original kg or MJ numerator, including actual supplied installed bearing/screw/module kg; counts supplementary only. Count/area/volume conversions require actual same-part physical records, gas state or geometry and uncertainty; no density, catalogue pair mass, lifting capacity or trailer-mass share assumed.
+| `normalize_mass` | all inventory rows | q_ref = q_item / M; q_item = exchange amount per one accepted finished unit; q_ref = exchange amount per 1 kg reference flow. | q_item; M; cp_mass | q_ref |  |
 
 ### Data Quality Requirements
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| quality_weighing | finished_machine | Weigh the complete accepted same-configuration pair on a calibrated platform with all installed feet/shaft/crank/covers/retention and grease, controlled tare and no trailer, operator, test load or temporary support fixture in net M. Retain original readings/serial/configuration/date/instrument/calibration/repeats/uncertainty; independently reconcile housing/foot, supplied mechanisms, shafts/crank/fasteners/finish and retained grease masses to M. Missing originals block dataset use. | original complete-pair weighing and independent installed BOM masses |
-| quality_pair | finished_machine; assembly | One accepted unit means the matched drive/follower pair, not one leg. Declare actual travel/mount, rigid foot, cross-shaft length/interface, crank/hanger, covers and supplied bracket inclusion. Different leg types/variants separated; detached transport parts reassembled for complete weighing. Customer-trailer bracing/mount hardware excluded unless explicitly supplied in this reference; no loose spares/packaging in M. | parts-method; actual current fit-list and dispatch records |
-| quality_loadpath | frame; assembly | Trace released square tube grades/geometry, weld procedure/inspection, stiffener/foot interfaces, telescopic alignment/overlap/clearance, screw/nut thread/retention and thrust-bearing load path. Confirm actual two-speed shift engagement and synchronized drive/follower travel with compatible shaft/crank. Manufacturer weld slide supports fabrication example, not universal weld length/grade/thickness. Supplier heat treatment is upstream unless actually local. | build-method; jost-method; actual drawings and joint/fit acceptance |
-| quality_grease | grease; screw_nut; shift_module; bearing | Retain actual lubricant SDS/formulation/base-oil/thickener/temperature suitability and weighed initial fill/return/loss/retained mass. Supplier precharged grease counted inside modules once; only actual additional grease separately input. No wax-solvent lubricant, lithium hydroxide or generic oil substituted. Seal/pin/bushing contents tracked individually when not inside module. | jost-method; supplier SDS and measured fill balance |
-| quality_identity | all flows | Retain actual public reference properties. Noncircular welded tube matches square stock, not circular Steel Pipe. Public Semi-trailer landing gear does not establish this exact complete standalone paired output and its classification49129 discrepancy/illustrative1% trailer share are disclosed, not adopted. Unresolved reference registered by exact finished_machine and matching name. Shield gas Volume*time is not measured kg; powder-waste Aluminium content not total mass. | direct public flow/property/unit-chain originals and supplier configuration |
-| quality_acceptance | acceptance | Require current released model-specific inspection/test plan and actual results for weld/geometry, full permitted stroke, shift engagement, paired travel, shaft/crank/foot retention, sealing/lubrication and finish. Actual contractual proof/type/sample load tests record configuration, support/bracing method, load/torque instruments, edition, laboratory, test count/period, consumed support and rejects; do not apply capacities conditional on installed trailer bracing as universal standalone acceptance or prescribe numeric test thresholds. | jost-method; actual current inspection/test contract and originals |
-| quality_release | elementary | Only actual evidenced post-control immediate-air particulate mass from sampling/concentration/exhaust/time or direct mass measurement. Captured dust/residue waste separate. No automatic VOC, welding-gas carbon emission or upstream electricity emissions as direct factory emissions; any actual species/gas/fuel needs separate matched atomic record. | actual original sampling and waste balance |
-| quality_coverage | dataset | Close all actual drawing/fit-list/stock/meter items, including separate follower gear/shaft, pins/bushings/seals/springs/nuts/washers/grease fittings/covers/crank hanger, other plate grades, actual cleaners/wastewater/captured dust/packaging and utilities when not already contained. Add each actual physical/chemical exchange separately with quantity/protocol. Distinguish measured/calculated/estimated/missing/excluded/not-applicable; disclose upstream module/stock/transport/support/treatment gaps. No generic trailer-parts pool or invented completeness. | parts-method; current complete fit-list, stock/meter and supplier records |
+| `product_completion` | reference product | Reconcile sheet and retained weld metal to complete crossmember mass, separately measured offcuts/cutting and weld residues and rejects. Verify both chassis end attachments, the formed section and welded end plates against the same released drawing; impose no universal span, steel strength, load or fatigue-life default. | Same-configuration BOM/drawing, independent original whole-product scale record and actual acceptance |
+| `classification_evidence` | dataset | Require dedicated semi-trailer chassis part/drawing, HS8716.90 determination, passive non-lifting function, own-account production and bare physical product acceptance. Distinguish the chassis crossmember from a mechanically driven landing-gear crossover shaft or bracket of lifting machinery. | Non-operational supplier/product classification, ownership and production-account records |
+| `quantity_evidence` | all inventory rows | No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. Exact reference and all new selected-flow UUIDs remain unresolved pending compatible official identity evidence. | Actual acquisition and separate identity review before quantitative completion/publication |
 
 ## 9. Validation Rules
 
-| rule_id | applies_to | rule | source_ids |
+| rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| validation_reference | finished_machine | Exactly1kg of complete accepted declared matched support pair; reference name equals finished_machine. Candidate blank UUID only with precise registered identity. Require original cp_mass M kg and independent complete-pair mass closure; finite checks do not approve physical data or methodology. |  |
-| validation_basis | inventory | Check actual lowercase row/rule/protocol references, same-configuration accepted pair denominator, period, original quantity units and normalize_mass links. Reject mixed pair/single-leg counts, catalogue/load/1% conversions and property substitution. |  |
-| validation_scope | dataset | Verify actual local housing/foot fabrication, manual internal two-speed paired screw architecture, declared purchased contents and complete factory acceptance. Whole trailer manufacture/service, powered/hydraulic/drop legs and purchased complete-leg-only assembly do not inherit this scope. |  |
-| validation_release | elementary | Actual medium/particle state and post-control mass only. Purchased tap-water product, resource abstraction, wastewater, captured dust treatment and direct air release remain separate. |  |
+| `validate_classification` | dataset | Require dedicated semi-trailer chassis part/drawing, HS8716.90 determination, passive non-lifting function, own-account production and bare physical product acceptance. Distinguish the chassis crossmember from a mechanically driven landing-gear crossover shaft or bracket of lifting machinery. | `unsd-cpc3-white-2026`; `swva-crossmembers`; `cbp-chassis-parts`; `gmi-fabrication` |
+| `validate_mass` | all inventory rows | Require independently measured positive same-configuration M and cp_mass. Every non-reference row applies normalize_mass using its actual protocol; the finished_product row is exactly1kg. Original counts, actual meter conversions and units must reconcile in both languages. |  |
+| `validate_boundary` | dataset | Exclude paired landing gear, lifting legs, jack crossover shafts/parts, complete chassis or trailers, truck-body parts, general unmodified steel sections, axles/suspension/brakes, aluminium/tubular/rolled-beam or coated routes, customer installation, repair and load-carrying services. No HS8425/8431 lifting-machine item is admitted merely because it mounts on a trailer. Reconcile sheet and retained weld metal to complete crossmember mass, separately measured offcuts/cutting and weld residues and rejects. Verify both chassis end attachments, the formed section and welded end plates against the same released drawing; impose no universal span, steel strength, load or fatigue-life default. | `unsd-cpc3-white-2026`; `swva-crossmembers`; `cbp-chassis-parts`; `gmi-fabrication` |
+| `validate_atomic` | inventory | Every row names one physical or chemical exchange. Add any missing actual material, packaging, utility, waste or species separately; no pooled placeholder, unverified UUID, assumed emission or hidden upstream burden may be called verified or complete. | `foreground-records` |
 
 ## 10. Published Dataset Profile
 
 | Field | Value |
 | --- | --- |
-| dataset_role | foreground_manufacturing_module |
-| downstream_use | secondary_dataset; background_dataset |
-| allowed_use | Manufacture of a new complete paired mechanical semi-trailer support assembly: matched driven two-speed internal-gear leg and follower leg, welded square-steel telescopic housings, screw/nut lifting mechanisms, rigid steel feet, connecting cross shaft and manual crank. This route fabricates housings, mounting flanges/stiffeners and rigid feet locally from identified stock and assembles supplied finished screw/gear/shaft components. Conditional actual local powder coating with electric cure is included. Gear cutting, casting, heat treatment or spindle machining inside bought modules is upstream, not presumed local. Actual released drawing, travel/mount/foot configuration and supplier contents control applicability. |
-| excluded_use | Exclude complete trailers/tractors, separately supplied spare single legs, general-purpose jacks, hydraulic/powered/electric landing gear, drop-leg/pin-only supports, airbag/cushion feet, complete-leg assembly-only routes and raw casting/gear-making routes. Other trailer axles, suspension, braking, couplings and freight-body parts are outside this output. Exclude installation onto a customer trailer, coupling/parking/lifting services, load transport, in-use maintenance and end of life. Factory setup, inspection and actual attributable acceptance/type/sample tests remain foreground; this module alone is not complete cradle-to-gate. |
-| required_metadata | model/drawing revision/serial or lot; matched drive/follower pair; internal two-speed gear architecture; square tube grade/heat/section/wall/straightness/overlap; mounting flanges and rigid-foot geometry; actual stroke/gear ratio/crank/shaft interfaces; screw/nut/bearing/gear materials and supplier heat-treatment/contents; coating formulation and actual cure route; grease identity/incremental fill/precharged contents; complete dispatch inclusion of feet/shaft/crank/covers/fasteners; site/period/accepted pair count/rework/test attribution; current contractual acceptance; original calibrated complete-pair net M kg and independent installed BOM mass; upstream missing identities and scope |
-| required_quality_disclosure | Candidate scientific review pending. Actual pair net M originals/uncertainty/BOM closure, configuration and supplier prefill, current weld/fit/test results and count attribution, causal shared allocation, unresolved identities and upstream/support/transport/treatment gaps. Per-kg manufacture not lifting-service equivalence or approved complete cradle-to-gate. |
-| update_trigger | Tube/plate/weld/foot/gear/shaft/crank/grease/finish and supply route changes; site/period/test scope/net weighing/configuration changes; new identities or evidence. |
+| dataset_role | foreground manufacturing dataset |
+| downstream_use | Declared compatible product input after quantitative completion and separate study/scientific review |
+| allowed_use | Accepted complete bare welded non-alloy steel semi-trailer chassis crossmember |
+| excluded_use | Exclude paired landing gear, lifting legs, jack crossover shafts/parts, complete chassis or trailers, truck-body parts, general unmodified steel sections, axles/suspension/brakes, aluminium/tubular/rolled-beam or coated routes, customer installation, repair and load-carrying services. No HS8425/8431 lifting-machine item is admitted merely because it mounts on a trailer. |
+| required_metadata | part/model and released drawing/BOM revision; actual material/constituent state and supplier gate; complete accepted configuration/serial/lot; mandatory classification and ownership evidence; actual site/period and accepted count; same-configuration calibrated net M, raw readings/tare/uncertainty; actual consumed supplies and separately measured waste/emissions; meter and stock records; actual causal allocation and exclusions; semi-trailer chassis identity; dedicated crossmember drawing and HS8716.90 determination; passive non-lifting function; actual channel/end-plate configuration and both attachment interfaces; non-alloy sheet and wire/gas certificates; bare completion separate from host, jack and coating |
+| required_quality_disclosure | Scoped candidate method; actual M/count/stock/uncertainty and allocation; classified product/ownership evidence; unresolved identities and range evidence; actual upstream/transport/receiver links and scientific review status. No classification acceptance establishes product safety or a completed footprint. |
+| update_trigger | Changed physical output, completion, material, route, classification/ownership, configuration, supplier or receiver requires renewed applicability and data review. |
 
 ## 11. Data Sources
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| jost-method | handbook | JOST International, A440 Series official overview and gearbox/grease features; undated, unpaginated. https://jostinternational.com/landing-gear-a440-series | Internal mechanical gearing, screw enclosure, supplier gear material/prefill and conditional installed-bracing context. Model-specific architecture only; no catalogue load/ratio/warranty life or universal material/process requirement adopted. |
-| build-method | handbook | JOST International, Why I Should Buy A JOST Landing Gear, undated; PDF physical pages4-5, printed slides4-5. https://jostinternational.com/hubfs/Jost_International_April_2024/Pdf/Why-I-Should-Buy-A-JOST-Landing-Gear.pptx-compressed.pdf?hsLang=en | Visually checked welded formed stiffeners and telescoping upper/lower housing as manufacturing example. No pictured dimensions, thickness or load threshold mandated. Current drawings determine actual stock and joint procedure. |
-| parts-method | handbook | JOST International, LT LG400-01 RevD Parts Breakdown; undated historical diagram, PDF physical page1, printed page8of8. https://jostinternational.com/hubfs/Jost_International_April_2024/Pdf/Parts-Breakdown.pdf?hsLang=en | Distinct housing, drive/follower, cross shaft, crank, bearings, gears and contents interfaces; historical assembly depiction only. No current interchangeability, fixed quantities or part numbers prescribed. Current actual supplied BOM overrides example. |
-| finish-method | handbook | JOST International, Powder Coating official capability page; undated, unpaginated, Powder coating to the highest quality standards/Available services. https://jostinternational.com/powder-coating | Surface preparation/powder finishing possibility, not proof every leg or factory uses it. No10-stage recipe, thickness, certifications, generic cure energy or life adopted; actual local process/SDS/meters required. |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code49232; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | Classification and linked HS branch only; not all-leaf coverage or methodology approval. |
+| swva-crossmembers | handbook | SWVA Truck Trailer Market, undated publisher page, crossmember and customization paragraphs; https://www.swvainc.com/Home/TruckTrailer | Dedicated trailer structural crossmember product family and drawing-specific end clips/hole patterns. Its rolled I-beam example does not establish this separately declared bent-sheet route, grade, section or coating. |
+| cbp-chassis-parts | official_guidance | U.S. CBP N119544,27August2010, chassis/component-parts discussion; https://rulings.cbp.gov/api/ruling/N119544 | Historical corroboration of HS8716.90 chassis components including crossmembers; not a current ruling for this product or a duty-rate source. Lifting-equipment counterevidence N117597 remains excluded. |
+| gmi-fabrication | handbook | Groupe Maillard Industrie, cutting/forming/welding capability sections, undated; https://www.groupgmi.com/en/expertise/metallurgy/machine-welding/ | Generic fabrication process context only; actual crossmember production order must verify this selected material, route and bare completion. |
+| foreground-records | dataset | Required future actual producer records; no measured factory dataset supplied. | Raw calibrated measurements, stock/lot records, supplier and receiver identity and actual release evidence; no quantitative default. |

@@ -3,7 +3,7 @@ generated_from: markdown
 source_markdown: pcr.en-US.md
 product_category_identity:
   canonical_pcr_id: "pcr.metal-products-machinery-and-equipment.special-purpose-machinery.tanks-and-other-armoured-fighting-vehicles-motorized-and-parts-thereof"
-  classification_refs: "CPC:3.0:44710; narrower; no accepted mapping claimed"
+  classification_refs: "CPC 3.0:44710; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md"
   covered_products: "Environmental foreground account for surface finishing of one supplied new complete uncoated non-live motorized armoured vehicle. The factory receives a physically complete unit, records its procurement gate and actual environmental configuration identity, attributes actual conditional cleaning and supplied coating consumption, environmental-control electricity, water, collected wastes and measured releases, then records environmental quality acceptance, independent complete net mass and dispatch. Earlier vehicle and component construction is upstream. This PCR specifies environmental accounting and general metrology only; it provides no vehicle or weapon design, manufacture parameters, assembly sequence, functional details or performance optimization."
   excluded_products: "Exclude parts-only manufacture or component/weapon integration, design or ballistic/functional testing, armour specifications and operating instructions, ammunition and energetic payload, operation, fuel consumption in service, transport service, refurbishment, dismantling and disposal. Product M excludes external packaging, temporary test/support equipment, operational fuel and live/test payload. This foreground starts with a whole supplied vehicle and is not all vehicle manufacture or complete cradle-to-gate. Any actual additional manufacturing route requires independent applicability and safe evidence review rather than inferred operations."
   representative_product: "One supplied complete new non-live motorized vehicle at the finishing factory gate; actual environmental configuration declared, no technical design information."
@@ -39,8 +39,8 @@ boundary_abstraction:
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Tanks and other armoured fighting vehicles, motorized, and parts thereof"
-    uuid: "df061b40-6778-4622-adba-644b49be3524"
+    name: "Complete new non-live motorized armoured fighting vehicle at surface-finishing acceptance"
+    uuid: ""
   flow_property_ref:
     uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
   unit_group_ref:
@@ -57,6 +57,10 @@ reference_flow_definition:
     - "original whole-unit calibrated net weighing and independent mass closure"
     - "optional pollutant CAS/medium/post-control method/uncertainty"
     - "upstream/flow gaps and pending scientific review"
+    - "Non-operational manufacturer/procurement HS8710 purpose determination"
+    - "whole-unit identity"
+    - "ownership/production-account and finished physical-product acceptance"
+    - "no design or weapon-performance details."
 reference_flows:
   []
 measurement_rules:
@@ -99,8 +103,8 @@ process_inventory:
     inputs:
       product:
         - row_id: incoming_vehicle
-          role: "Supplied complete uncoated non-live motorized armoured vehicle"
-          name: "Supplied complete uncoated non-live motorized armoured vehicle"
+          role: "Supplied complete uncoated non-live motorized armoured fighting vehicle"
+          name: "Supplied complete uncoated non-live motorized armoured fighting vehicle"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "One actual whole new incoming unit. Prior construction entirely upstream; environmental configuration ID and original net mass only, no technical or functional detail."
@@ -418,11 +422,9 @@ process_inventory:
     outputs:
       product:
         - row_id: finished_machine
-          role: "Tanks and other armoured fighting vehicles, motorized, and parts thereof"
-          name: "Tanks and other armoured fighting vehicles, motorized, and parts thereof"
+          role: "Complete new non-live motorized armoured fighting vehicle at surface-finishing acceptance"
+          name: "Complete new non-live motorized armoured fighting vehicle at surface-finishing acceptance"
           flow_type: "product"
-          flow_ref:
-            uuid: "df061b40-6778-4622-adba-644b49be3524"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Exactly one supplied new complete motorized vehicle after environmental surface finishing, same declared non-live configuration. The public broad identity is restricted here to one complete vehicle, never a mixed parts pool. No live load or functional detail; actual net M kg."
           amount:
@@ -548,6 +550,12 @@ validation_rules:
     applies_to: "all flows"
     rule: "One actual supplied formulation, physical material/waste or chemical/environmental species per row. Official Chinese UUID names, actual property/unit/state retained; conditional emissions require originals."
     source_ids: []
+  - rule_id: classification_gate_44710
+    applies_to: "dataset"
+    rule: "Product classification and ownership are mandatory entry gates. Non-operational procurement/manufacturer documentation must identify the supplied whole motorized unit as an armoured fighting vehicle of HS8710, whether or not weapons are fitted; civilian armoured passenger, cash-transport and other ordinary road vehicles are excluded. No functional design detail is requested. This product-method account applies to own-account manufacture/finishing and sale of the finished owned vehicle: retain ownership, production-account and physical product-acceptance evidence. Customer-owned toll finishing is a service and cannot use this goods mapping. Non-live state alone does not establish either fighting-vehicle purpose or goods ownership. Sources: unsd-cpc3-white-2026; wco-vehicles-2022."
+    source_ids:
+      - unsd-cpc3-white-2026
+      - wco-vehicles-2022
 published_dataset_profile:
   dataset_role: "foreground_manufacturing_module"
   downstream_use: "secondary_dataset; background_dataset"
@@ -573,21 +581,29 @@ data_sources:
     type: "handbook"
     reference: "U.S. EPA, Metal Products and Machinery Effluent Guidelines, official HTML overview, updated May13,2026, unpaginated industry/applicability sections. https://www.epa.gov/eg/metal-products-and-machinery-effluent-guidelines"
     used_for: "Generic sector/route/direct-discharge applicability distinction; not jurisdiction-specific legal compliance, universal discharge limit or proof actual vehicle factory belongs to this category."
+  - id: "unsd-cpc3-white-2026"
+    type: "official_guidance"
+    reference: "UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44710; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf"
+    used_for: "Classification eligibility only; not scientific approval, factory measurements or a current customs ruling"
+  - id: "wco-vehicles-2022"
+    type: "official_guidance"
+    reference: "WCO HS2022 Chapter87, heading8710; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1787_2022e.pdf"
+    used_for: "Classification eligibility only; not scientific approval, factory measurements or a current customs ruling"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2868dfdde94312ec02180da49d70eb23c5fcd428c8e9f52272aaf6965a60284e"
+  source_sha256: "sha256:8eccf87e97f2c5c233e42cfc008c989ca5c4580b17e3951024771ecbbaac850c"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6825"
+    - unit_id: "normative_7422"
       family: "system_boundary"
       span:
         start:
-          offset: 6825
-          line: 56
+          offset: 7422
+          line: 58
           column: 1
         end:
-          offset: 9772
-          line: 74
+          offset: 10369
+          line: 76
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Environmental foreground account for surface finishing of one supplied new complete uncoated non-live motorized armoured vehicle. The factory receives a physically complete unit, records its procurement gate and actual environmental configuration identity, attributes actual conditional cleaning and supplied coating consumption, environmental-control electricity, water, collected wastes and measured releases, then records environmental quality acceptance, independent complete net mass and dispatch. Earlier vehicle and component construction is upstream. This PCR specifies environmental accounting and general metrology only; it provides no vehicle or weapon design, manufacture parameters, assembly sequence, functional details or performance optimization. |\n| starting_condition_role | foreground_start |\n| product_classification_scope | CPC3.0:44710; complete non-live vehicle only, no parts pool |\n| recursive_input_rule | Incoming whole vehicle manufacture remains upstream; no engine, armour, weapon or component manufacture invented locally. Match supplier complete-unit content/gate and avoid duplicate upstream components or retained fluid. |\n| upstream_dataset_requirement | Before extension require actual supplied whole-unit identity/state, upstream inventory scope, electricity voltage, supplied coating/cleaner SDS, transport and treatment destination. Unknowns disclosed, no complete cradle-to-gate claim. |\n| disclosure | Exclude parts-only manufacture or component/weapon integration, design or ballistic/functional testing, armour specifications and operating instructions, ammunition and energetic payload, operation, fuel consumption in service, transport service, refurbishment, dismantling and disposal. Product M excludes external packaging, temporary test/support equipment, operational fuel and live/test payload. This foreground starts with a whole supplied vehicle and is not all vehicle manufacture or complete cradle-to-gate. Any actual additional manufacturing route requires independent applicability and safe evidence review rather than inferred operations. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_environment | all processes | Environmental procurement, energy, water, chemical and waste ledgers only. No weapon/vehicle assembly tutorial, technical parameters, protection criteria, function or operating details enter this PCR. Actual additional operations cannot be assumed from historical EA. | air-environment; water-environment; waste-environment |\n| boundary_water | cleaning_effluent | Municipal supply, collected industrial effluent, treatment outputs and actual environmental release are different exchanges. EPA overview applicability depends on actual sector/route/direct discharge; no universal limit prescribed. | discharge-environment |\n\n"
       headings:
@@ -598,20 +614,20 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 273
+              offset: 292
               line: 8
-              column: 59
-          text: "# Armoured vehicle environmental surface-finishing account"
+              column: 78
+          text: "# Motorized armoured fighting vehicle environmental surface-finishing account"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 6825
-              line: 56
+              offset: 7422
+              line: 58
               column: 1
             end:
-              offset: 6846
-              line: 56
+              offset: 7443
+              line: 58
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -626,16 +642,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23899"
+    - unit_id: "normative_24509"
       family: "allocation"
       span:
         start:
-          offset: 23899
-          line: 384
+          offset: 24509
+          line: 386
           column: 1
         end:
-          offset: 24617
-          line: 391
+          offset: 25227
+          line: 393
           column: 1
       markdown: "## 7. Allocation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | all processes | Separate configuration work orders, original meters, issue/return/stock and waste ledgers first. Attribute actual rework/reject environmental burden to accepted same-configuration output; ordered/started count is not accepted count. Prior whole vehicle manufacture not duplicated. |  |\n| allocation_shared | shared utilities | Use measured causal environmental equipment time or submetered demand, document actual denominator and uncertainty. If physical allocation genuinely unavailable justify economic basis and sensitivity. No fixed scrap credit or unmeasured generic ratio. |  |\n\n"
       headings:
@@ -646,20 +662,20 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 273
+              offset: 292
               line: 8
-              column: 59
-          text: "# Armoured vehicle environmental surface-finishing account"
+              column: 78
+          text: "# Motorized armoured fighting vehicle environmental surface-finishing account"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 23899
-              line: 384
+              offset: 24509
+              line: 386
               column: 1
             end:
-              offset: 23921
-              line: 384
+              offset: 24531
+              line: 386
               column: 23
           text: "## 7. Allocation Rules"
           depth: 2
@@ -674,18 +690,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32216"
+    - unit_id: "normative_32826"
       family: "validation"
       span:
         start:
-          offset: 32216
-          line: 420
+          offset: 32826
+          line: 422
           column: 1
         end:
-          offset: 33344
-          line: 429
+          offset: 34839
+          line: 433
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_reference | finished_machine | Exactly1kg whole accepted non-live vehicle output. Public finished44710 Mass/kg reference and output names identical in each language; restrict category to whole unit. Require original independent M and mass closure; checker pass does not approve methodology. |  |\n| validation_basis | inventory | Stable lowercase row/rule/protocol IDs and both-language kg/MJ basis, accepted same-configuration denominator and independent M agree. Unmeasured exchanges and inconsistent supply states remain review gaps. |  |\n| validation_scope | dataset | Only safe environmental foreground from a supplied complete uncoated non-live unit. No weapon technical details or construction route inferred; missing upstream/actual dataset evidence disclosed. |  |\n| validation_atomic | all flows | One actual supplied formulation, physical material/waste or chemical/environmental species per row. Official Chinese UUID names, actual property/unit/state retained; conditional emissions require originals. |  |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_reference | finished_machine | Exactly1kg whole accepted non-live vehicle output. Public finished44710 Mass/kg reference and output names identical in each language; restrict category to whole unit. Require original independent M and mass closure; checker pass does not approve methodology. |  |\n| validation_basis | inventory | Stable lowercase row/rule/protocol IDs and both-language kg/MJ basis, accepted same-configuration denominator and independent M agree. Unmeasured exchanges and inconsistent supply states remain review gaps. |  |\n| validation_scope | dataset | Only safe environmental foreground from a supplied complete uncoated non-live unit. No weapon technical details or construction route inferred; missing upstream/actual dataset evidence disclosed. |  |\n| validation_atomic | all flows | One actual supplied formulation, physical material/waste or chemical/environmental species per row. Official Chinese UUID names, actual property/unit/state retained; conditional emissions require originals. |  |\n| `classification_gate_44710` | dataset | Product classification and ownership are mandatory entry gates. Non-operational procurement/manufacturer documentation must identify the supplied whole motorized unit as an armoured fighting vehicle of HS8710, whether or not weapons are fitted; civilian armoured passenger, cash-transport and other ordinary road vehicles are excluded. No functional design detail is requested. This product-method account applies to own-account manufacture/finishing and sale of the finished owned vehicle: retain ownership, production-account and physical product-acceptance evidence. Customer-owned toll finishing is a service and cannot use this goods mapping. Non-live state alone does not establish either fighting-vehicle purpose or goods ownership. Sources: `unsd-cpc3-white-2026`; `wco-vehicles-2022`. | `unsd-cpc3-white-2026`; `wco-vehicles-2022` |\n\n\n"
       headings:
         - kind: "heading"
           span:
@@ -694,20 +710,20 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 273
+              offset: 292
               line: 8
-              column: 59
-          text: "# Armoured vehicle environmental surface-finishing account"
+              column: 78
+          text: "# Motorized armoured fighting vehicle environmental surface-finishing account"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 32216
-              line: 420
+              offset: 32826
+              line: 422
               column: 1
             end:
-              offset: 32238
-              line: 420
+              offset: 32848
+              line: 422
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -726,155 +742,168 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_environment"
       identity_kind: "explicit"
-      unit_id: "normative_6825"
+      unit_id: "normative_7422"
       source_span:
         start:
-          offset: 9107
-          line: 71
+          offset: 9704
+          line: 73
           column: 1
         end:
-          offset: 9473
-          line: 71
+          offset: 10070
+          line: 73
           column: 367
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_water"
       identity_kind: "explicit"
-      unit_id: "normative_6825"
+      unit_id: "normative_7422"
       source_span:
         start:
-          offset: 9474
-          line: 72
+          offset: 10071
+          line: 74
           column: 1
         end:
-          offset: 9770
-          line: 72
+          offset: 10367
+          line: 74
           column: 297
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_23899"
+      unit_id: "normative_24509"
       source_span:
         start:
-          offset: 23994
-          line: 388
+          offset: 24604
+          line: 390
           column: 1
         end:
-          offset: 24317
-          line: 388
+          offset: 24927
+          line: 390
           column: 324
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared"
       identity_kind: "explicit"
-      unit_id: "normative_23899"
+      unit_id: "normative_24509"
       source_span:
         start:
-          offset: 24318
-          line: 389
+          offset: 24928
+          line: 391
           column: 1
         end:
-          offset: 24615
-          line: 389
+          offset: 25225
+          line: 391
           column: 298
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference"
       identity_kind: "explicit"
-      unit_id: "normative_32216"
+      unit_id: "normative_32826"
       source_span:
         start:
-          offset: 32311
-          line: 424
+          offset: 32921
+          line: 426
           column: 1
         end:
-          offset: 32619
-          line: 424
+          offset: 33229
+          line: 426
           column: 309
     - pointer: "/validation_rules/1"
       rule_id: "validation_basis"
       identity_kind: "explicit"
-      unit_id: "normative_32216"
+      unit_id: "normative_32826"
       source_span:
         start:
-          offset: 32620
-          line: 425
+          offset: 33230
+          line: 427
           column: 1
         end:
-          offset: 32864
-          line: 425
+          offset: 33474
+          line: 427
           column: 245
     - pointer: "/validation_rules/2"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_32216"
+      unit_id: "normative_32826"
       source_span:
         start:
-          offset: 32865
-          line: 426
+          offset: 33475
+          line: 428
           column: 1
         end:
-          offset: 33096
-          line: 426
+          offset: 33706
+          line: 428
           column: 232
     - pointer: "/validation_rules/3"
       rule_id: "validation_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_32216"
+      unit_id: "normative_32826"
       source_span:
         start:
-          offset: 33097
-          line: 427
+          offset: 33707
+          line: 429
           column: 1
         end:
-          offset: 33342
-          line: 427
+          offset: 33952
+          line: 429
           column: 246
+    - pointer: "/validation_rules/4"
+      rule_id: "classification_gate_44710"
+      identity_kind: "explicit"
+      unit_id: "normative_32826"
+      source_span:
+        start:
+          offset: 33953
+          line: 430
+          column: 1
+        end:
+          offset: 34836
+          line: 430
+          column: 884
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6825"
+      unit_id: "normative_7422"
       source_span:
         start:
-          offset: 6825
-          line: 56
+          offset: 7422
+          line: 58
           column: 1
         end:
-          offset: 6846
-          line: 56
+          offset: 7443
+          line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6825"
+      unit_id: "normative_7422"
       source_span:
         start:
-          offset: 6874
-          line: 60
+          offset: 7471
+          line: 62
           column: 1
         end:
-          offset: 9034
-          line: 67
+          offset: 9631
+          line: 69
           column: 669
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23899"
+      unit_id: "normative_24509"
       source_span:
         start:
-          offset: 23899
-          line: 384
+          offset: 24509
+          line: 386
           column: 1
         end:
-          offset: 23921
-          line: 384
+          offset: 24531
+          line: 386
           column: 23
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32216"
+      unit_id: "normative_32826"
       source_span:
         start:
-          offset: 32216
-          line: 420
+          offset: 32826
+          line: 422
           column: 1
         end:
-          offset: 32238
-          line: 420
+          offset: 32848
+          line: 422
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -883,5 +912,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2868dfdde94312ec02180da49d70eb23c5fcd428c8e9f52272aaf6965a60284e"
-  generated_content_sha256: "sha256:bb5112b5c0dfbe868b0e0465615e9cc90e17c9f3b34cbb3b1e4f7d34e177fdd0"
+    sha256: "sha256:8eccf87e97f2c5c233e42cfc008c989ca5c4580b17e3951024771ecbbaac850c"
+  generated_content_sha256: "sha256:699e5f83ea8ceb1fd0e6055a3e5499937b8ac0089d0df85491d3a3bb7c535594"
