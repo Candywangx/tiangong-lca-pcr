@@ -10,21 +10,25 @@ sync_with: pcr.zh-CN.md
 
 ## 1. Scope and Applicability
 
+For this binary wool/PET blend, classification eligibility requires wool to predominate by fibre mass over PET while remaining below85%:50% < wool mass fraction <85%, on one documented classification-consistent fibre-mass basis. Retain the actual fibre analysis and supplier formulation. Equal50/50 and PET-predominant mixtures are excluded; the SectionXI tie rule does not classify them as wool merely because wool is present. Neither moisture/finish addition nor a commercial wool-blend name may be used to manufacture predominance. This route is combed/worsted, single and not put up for retail sale, corresponding to HS5107.20. Sources: `unsd-cpc3-white-2026`; `wco-textile-mixtures-2022`.
+
 This manufacturing PCR covers undyed, unsized, single wool–polyethylene terephthalate (PET) staple yarn made by the worsted ring-spinning route from separately received prepared wool top and PET sliver. Wool is below 85% of fibre mass; the actual wool/PET formulation and justification for the stated wool-yarn classification must be supplied. The representative product is bulk industrial yarn for subsequent weaving, wound on paper cores and packed in corrugated boxes. A classification title is not proof that every mixed yarn or every route is covered.
 
 Excluded routes/products: woollen and semi-worsted spinning; open-end, self-twist, core-spun and filament yarn; folded/cabled yarn; non-PET co-fibres; retail yarn; raw-fleece receipt, scouring, carbonising, topmaking and on-site re-combing; dyeing, bleaching, shrink-resist treatment, sizing, steaming/heat setting and wet yarn finishing. Purchased prepared fibres include their upstream processing. No animal husbandry, petrochemical fibre production, weaving, clothing, consumer use or end-of-life is silently inside this foreground gate. An actual plant with an excluded operation requires an explicitly expanded process-specific inventory and a separate applicability review.
 
 The existing method `pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.yarn-and-thread-woven-and-tufted-textile-fabrics.yarn-other-than-sewing-thread-of-synthetic-staple-fibres-containing-less-than-85-by-wei-6a02e796` permits any declared non-synthetic co-fibre, including wool, in its general scope; cotton is its representative input rather than its only permitted co-fibre. Reuse that method when production starts from already blended sliver and satisfies its composition, process and output-state requirements. A different CPC code or representative UUID alone does not justify a second product identity. This PCR is specifically for separate unblended wool-top and PET-sliver receipt with on-site recipe blending and gilling preparation, adding separate incoming-material weighing, dry-fibre recipe control, blend uniformity, passage traceability and stage-transfer balances. It does not claim that the older method describes these otherwise upstream on-site blending operations.
 
+Any manufacturer or brand meeting this declared physical product, classification and route is eligible. Cited brands and model codes are examples only and are not applicability requirements.
+
 ## 2. Product Category Identity
 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.yarn-and-thread-woven-and-tufted-textile-fabrics.yarn-of-wool-containing-less-than-85-by-weight-of-wool-not-put-up-for-retail-sale |
-| classification_refs | CPC 3.0: 26330; narrower |
-| covered_products | Undyed single wool/PET worsted industrial yarn, wool below 85% by fibre mass, from separate prepared tops/sliver |
+| classification_refs | CPC 3.0:26330; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md |
+| covered_products | Undyed single wool/PET worsted industrial yarn, wool above50% and below85% by fibre mass, from separate prepared tops/sliver |
 | excluded_products | Other co-fibres and routes listed in section 1; wool at least 85%; sewing thread; retail yarn |
-| representative_product | Undyed wool–PET worsted industrial yarn, wool below 85% by fibre mass |
+| representative_product | Undyed wool–PET worsted industrial yarn, wool above50% and below85% by fibre mass |
 | production_route | Separate top/sliver receipt; recipe-controlled mixing; gilling/drawing; rub-roving; ring spinning; clearing/winding; inspection and bulk packing |
 | market_state | Undyed, unsized, single yarn in declared industrial non-retail configuration at mill gate |
 
@@ -41,11 +45,11 @@ The existing method `pcr.food-products-beverages-and-tobacco-textiles-apparel-an
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Undyed wool–PET worsted industrial yarn, wool below 85% by fibre mass |
+| Reference product flow | Undyed wool–PET worsted industrial yarn, wool above50% and below85% by fibre mass |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | wool and PET fibre mass fractions; classification justification; wool species; virgin/recycled status; top/sliver processing and finish state; fibre length and fineness; single-yarn count system/value; twist direction/level; moisture/conditioning basis; undyed/unsized state; purchaser acceptance specification; paper-core and outer-box tare; industrial winding configuration; included processes; geography; reporting period |
+| Required qualifiers | wool and PET fibre mass fractions; classification justification; wool species; virgin/recycled status; top/sliver processing and finish state; fibre length and fineness; single-yarn count system/value; twist direction/level; moisture/conditioning basis; undyed/unsized state; purchaser acceptance specification; paper-core and outer-box tare; industrial winding configuration; included processes; geography; reporting period ; Supplier fibre analysis and formulation, consistent mass/conditioning basis, wool/PET fractions, single combed yarn and non-retail delivery records;50/50 and85% boundary samples rejected. |
 
 Declare every required qualifier in package metadata, process notes or reference-flow comments. Reference net mass includes actual yarn moisture and retained spinning finish on the stated basis, but excludes supports and transport packaging. Fibre composition is a fibre-only dry-mass fraction, excluding retained finish and packaging; it is not inferred from gross package mass.
 
@@ -392,11 +396,11 @@ This selected UUID is applicable only to actual CN grid-average consumption supp
 
 ##### Product flows
 
-###### Undyed wool–PET worsted industrial yarn, wool below 85% by fibre mass (`finished_yarn_output`)
+###### Undyed wool–PET worsted industrial yarn, wool above50% and below85% by fibre mass (`finished_yarn_output`)
 
 Release the declared undyed wool/PET worsted single yarn in non-retail industrial packages after actual quality acceptance. Net yarn excludes all cores and outer packaging.
 
-- Selected flow: Undyed wool–PET worsted industrial yarn, wool below 85% by fibre mass
+- Selected flow: Undyed wool–PET worsted industrial yarn, wool above50% and below85% by fibre mass
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
@@ -471,11 +475,13 @@ Conditional damaged corrugated boxes discarded at this gate; unused returned box
 
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| validate_identity | reference product | Require the actual wool/PET recipe, wool below 85% dry fibre mass, non-retail single yarn and undyed/unsized worsted route. Check classification justification independently; no entire-CPC coverage follows from this PCR. | `unsd-cpc-2025` |
+| validate_identity | reference product | Require the actual wool/PET recipe, wool above50% and below85% dry fibre mass, non-retail single yarn and undyed/unsized worsted route. Check classification justification independently; no entire-CPC coverage follows from this PCR. | `unsd-cpc-2025` |
 | validate_basis | all rows | Require 1 kg net accepted reference yarn, complete required qualifiers, linked collection protocols and one final-yarn denominator. Match intermediate transfer masses and exclude packing from yarn net mass. |  |
 | validate_boundary | included processes | Reject an unexpanded dataset with re-combing, wet finishing, steaming or different co-fibres. Record every actual material and utility atomically; omissions and unmeasured direct emissions remain incomplete coverage. | `woolmark-spinning-2020` |
 | validate_uuid | flow identities | For each selected UUID verify public identity, reference property, material state, route and elementary receiving compartment; keep an unresolved row concrete and declared. Candidate identity gaps are not publication or methodology approval. |  |
 | validate_pm10 | PM10 rows | Use PM10 kg only with particle-size-resolved evidence and the selected air subcompartment; never substitute total dust, captured fibre waste or urban/high-stack flows without corresponding conditions. |  |
+| `classification_gate_26330` | dataset | For this binary wool/PET blend, classification eligibility requires wool to predominate by fibre mass over PET while remaining below85%:50% < wool mass fraction <85%, on one documented classification-consistent fibre-mass basis. Retain the actual fibre analysis and supplier formulation. Equal50/50 and PET-predominant mixtures are excluded; the SectionXI tie rule does not classify them as wool merely because wool is present. Neither moisture/finish addition nor a commercial wool-blend name may be used to manufacture predominance. This route is combed/worsted, single and not put up for retail sale, corresponding to HS5107.20. Sources: `unsd-cpc3-white-2026`; `wco-textile-mixtures-2022`. | `unsd-cpc3-white-2026`; `wco-textile-mixtures-2022` |
+
 
 ## 10. Published Dataset Profile
 
@@ -497,3 +503,5 @@ Conditional damaged corrugated boxes discarded at this gate; unused returned box
 | woolmark-spinning-2020 | handbook | The Woolmark Company. Worsted and woollen spinning — Facilitator Guide, 2020. PDF/printed pages 50, 66–67, 72, 74, 83 and 247. https://www.woolmarklearningcentre.com/globalassets/woolmark-learning-centre/10-resources/facilitator-guides/gd2891-worsted-woollen-spinning-facilitator-guide_2020_final.pdf | Wool/polyester worsted blend, preparation, moisture, roving, spinning and post-spinning distinctions. Educational process context; no historic trial value, recipe, performance or trademark requirement adopted |
 | ghg-product-2011 | official_guidance | WRI/WBCSD. Product Life Cycle Accounting and Reporting Standard, 2011, printed page 63, PDF page 65, Tables 9.1–9.2. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | Historical generic allocation hierarchy supporting disclosed choices; no textile-specific numeric ratio or full LCA approval |
 | woolmark-worsted-spinning | handbook | The Woolmark Company. Worsted Spinning, undated current publisher page, sections Drawing and Worsted Spinning. https://www.woolmark.com/industry/product-development/wool-processing/worsted-spinning/ | Current drawing/rub-roving, single-yarn and clearing/winding route context; no performance or production parameters adopted |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code26330; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | Classification eligibility only; not scientific approval, factory measurements or a current customs ruling |
+| wco-textile-mixtures-2022 | official_guidance | WCO HS2022 SectionXI, Note2(A), PDFpage1; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1100_2022e.pdf | Classification eligibility only; not scientific approval, factory measurements or a current customs ruling |

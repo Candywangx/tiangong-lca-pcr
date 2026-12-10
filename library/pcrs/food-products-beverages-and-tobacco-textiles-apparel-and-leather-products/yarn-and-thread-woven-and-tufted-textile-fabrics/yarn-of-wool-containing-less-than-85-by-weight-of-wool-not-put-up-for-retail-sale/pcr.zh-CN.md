@@ -10,18 +10,22 @@ sync_with: pcr.en-US.md
 
 ## 1. 范围与适用性
 
+对于本方法的羊毛/PET二元混纺，分类准入要求羊毛在同一、有记录且符合分类要求的纤维质量基准下超过PET，同时低于85%，即50% < 羊毛质量分数 <85%。保留实际纤维分析和供方配方。排除50/50等量及PET占优混纺；第十一类等量规则不会仅因含羊毛就将其归作羊毛纱。不得以含水或整理剂添加量及商业“羊毛混纺”名称制造质量占优。本路线为精梳单纱且非零售包装，对应HS5107.20。来源：`unsd-cpc3-white-2026`；`wco-textile-mixtures-2022`。
+
 本制造 PCR 适用于分别接收已制备毛条和 PET 条子，经精梳环锭纺路线制造的未染色、未上浆羊毛／聚对苯二甲酸乙二醇酯（PET）短纤单纱。羊毛占纤维质量低于 85%；须提供实际羊毛／PET 配方及归入所声明羊毛纱类别的依据。代表产品为后续织造用批量工业纱，卷绕于纸芯并装入瓦楞纸箱。分类名称不能证明所有混纺纱或所有工艺路线均已覆盖。
 
 排除的路线／产品：粗梳及半精梳纺；转杯、自捻、包芯及长丝纱；股线／缆线；非 PET 混纺组分；零售纱；原毛接收、洗毛、炭化、制条及场内复精梳；染色、漂白、防缩处理、上浆、蒸纱／热定形及纱线湿整理。购入已制备纤维的加工属于上游。畜牧养殖、石化纤维生产、织造、服装、消费使用及寿命终结均不隐含纳入本前景边界。实际工厂存在排除工序时须明确扩展逐过程清单，并另行审查适用性。
 
 既有方法 `pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.yarn-and-thread-woven-and-tufted-textile-fabrics.yarn-other-than-sewing-thread-of-synthetic-staple-fibres-containing-less-than-85-by-wei-6a02e796` 的总适用范围允许任意已声明非合成共纤维，包括羊毛，而非仅限于棉。若生产从已混合条子开始且满足其组成、工艺和成品状态要求，应复用该方法；不得仅因 CPC 编码或代表 UUID 不同而创建另一成品身份。本 PCR 专用于分别接收未混合毛条和 PET 条子、场内执行配比混合及针梳制备的声明路线，增加两种来料分别称量、干纤维配比控制、混合均匀性、道次追溯和阶段移交平衡规则。它不将旧方法未描述的厂内混合工序假称为旧方法覆盖内容。
 
+满足本方法声明的实体产品、分类和路线条件的各制造者及品牌均可适用。引用品牌及型号仅作示例，不是适用前提。
+
 ## 2. 产品类别识别
 
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.yarn-and-thread-woven-and-tufted-textile-fabrics.yarn-of-wool-containing-less-than-85-by-weight-of-wool-not-put-up-for-retail-sale |
-| classification_refs | CPC 3.0: 26330; narrower |
+| classification_refs | CPC 3.0:26330；narrower；已接受限定范围分类映射；docs/adr/pcr91-nine-classification-review-20261209.md |
 | covered_products | 由分别购入的已制备毛条／条子生产、羊毛纤维质量占比低于 85% 的未染色羊毛／PET 精梳工业单纱 |
 | excluded_products | 第 1 节所列其他组分与路线；羊毛达到 85%；缝纫线；零售纱 |
 | representative_product | 未染色羊毛／PET 精梳混纺工业纱，羊毛占纤维质量低于 85% |
@@ -476,6 +480,8 @@ sync_with: pcr.en-US.md
 | validate_boundary | 纳入过程 | 未经扩展的数据集若包含复精梳、湿整理、蒸纱或不同混纺组分，则不适用。逐一记录实际材料及公用工程；遗漏与未计量直接排放保留为覆盖不完整。 | `woolmark-spinning-2020` |
 | validate_uuid | 流身份 | 逐个核验所选 UUID 的公开身份、参考属性、材料态、路线及基本流接收介质；未解决行须保持具体并登记。候选身份缺口不代表发布或方法学批准。 |  |
 | validate_pm10 | PM10 行 | 仅在粒径区分证据及所选空气子介质适用时使用 PM10 kg；不得用总粉尘、捕集纤维废物或无相应条件的城市／高烟囱流替代。 |  |
+| `classification_gate_26330` | dataset | 对于本方法的羊毛/PET二元混纺，分类准入要求羊毛在同一、有记录且符合分类要求的纤维质量基准下超过PET，同时低于85%，即50% < 羊毛质量分数 <85%。保留实际纤维分析和供方配方。排除50/50等量及PET占优混纺；第十一类等量规则不会仅因含羊毛就将其归作羊毛纱。不得以含水或整理剂添加量及商业“羊毛混纺”名称制造质量占优。本路线为精梳单纱且非零售包装，对应HS5107.20。来源：`unsd-cpc3-white-2026`；`wco-textile-mixtures-2022`。 | `unsd-cpc3-white-2026`; `wco-textile-mixtures-2022` |
+
 
 ## 10. 发布数据集画像
 
@@ -497,3 +503,5 @@ sync_with: pcr.en-US.md
 | woolmark-spinning-2020 | handbook | The Woolmark Company. Worsted and woollen spinning — Facilitator Guide, 2020. PDF/printed pages 50, 66–67, 72, 74, 83 and 247. https://www.woolmarklearningcentre.com/globalassets/woolmark-learning-centre/10-resources/facilitator-guides/gd2891-worsted-woollen-spinning-facilitator-guide_2020_final.pdf | 羊毛／聚酯精梳混纺、制备、含湿、粗纱、纺纱及纺后工序区分。仅教育工艺语境；不采用历史试验数值、配方、性能或商标要求 |
 | ghg-product-2011 | official_guidance | WRI/WBCSD. Product Life Cycle Accounting and Reporting Standard, 2011, printed page 63, PDF page 65, Tables 9.1–9.2. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 历史通用分配层级，为透明选择提供依据；无纺织专用数值比例或完整 LCA 批准 |
 | woolmark-worsted-spinning | handbook | The Woolmark Company. Worsted Spinning, undated current publisher page, sections Drawing and Worsted Spinning. https://www.woolmark.com/industry/product-development/wool-processing/worsted-spinning/ | 当前针梳、牵伸／搓捻粗纱、单纱、清纱／络筒路线语境；不采用性能或生产参数 |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code26330; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |
+| wco-textile-mixtures-2022 | official_guidance | WCO HS2022 SectionXI, Note2(A), PDFpage1; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1100_2022e.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |

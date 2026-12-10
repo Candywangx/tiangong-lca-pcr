@@ -1,10 +1,12 @@
 # PR56 port on upstream main
 
-Branch: letitialnzh/codex/restore-91-original-pcr-ids in Candywangx/tiangong-lca-pcr. Base: upstream tiangong-lca/pcr main 89d99286dcb3a7db62752f4e9e601f0d10dcbec1. Source: [PR56](https://github.com/Candywangx/tiangong-lca-pcr/pull/56), head b2380320bda7ff1345632eb00bb2fcd483b3465c. No PR is created.
+This directory records the initial restoration snapshot at eb5e97164bd882b67fc8d0e2d0af897974e3ee75. Its mapping counts and validation receipts remain historical. The renamed branch now also includes [PR58 and 01962 acceptance](../pr58-upstream-and-01962-20261210/README.md); use that current integration report for later changes.
+
+Branch: letitialnzh/codex/restore-original-pcr-ids-and-accepted-mappings in Candywangx/tiangong-lca-pcr. Base: upstream tiangong-lca/pcr main 89d99286dcb3a7db62752f4e9e601f0d10dcbec1. Source: [PR56](https://github.com/Candywangx/tiangong-lca-pcr/pull/56), head b2380320bda7ff1345632eb00bb2fcd483b3465c. No PR is created.
 
 Restore all 91 retained original IDs and remove the 91 replacement directories. All 182 Markdown bodies and 91 manifests retain current upstream bytes except complete PCR identity tokens; the later upstream 01962 changes are preserved. Regenerate all 91 projections using upstream tools and verify repeat-sync stability. Shared 44720/44730 stays unchanged.
 
-Current upstream has 81 accepted narrower edges for these records. Relocate those edges and retain all 1,946 mapping entries and order; the ten records without an accepted edge remain unmapped. This differs deliberately from the historical Candy PR56 count of 82 accepted edges. The minimal existing Candy alias-generator prerequisite is included with its tests, so an authored but unmapped original ID is not incorrectly retired. All other upstream executable changes remain intact, including current navigation and transport.
+The initial upstream baseline has 81 accepted narrower edges for these records. Relocate those edges and retain all 1,946 mapping entries and order; the ten records without an accepted edge remain unmapped. This differs deliberately from the historical Candy PR56 count of 82 accepted edges. The minimal existing Candy alias-generator prerequisite is included with its tests, so an authored but unmapped original ID is not incorrectly retired. All other upstream executable changes remain intact, including current navigation and transport.
 
 Retain 819 previous website routes and complete anchor requirements; add 182 roots and 52 mirrored chapters, giving 460 identity moves and 1,053 routes. Keep the PR56 identity capacity 600; other route/file/resource limits remain unchanged. The removed packed-source ledger is not restored.
 

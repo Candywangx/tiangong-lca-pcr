@@ -3,47 +3,50 @@ generated_from: markdown
 source_markdown: pcr.en-US.md
 product_category_identity:
   canonical_pcr_id: "pcr.metal-products-machinery-and-equipment.special-purpose-machinery.parts-of-agricultural-machinery"
-  classification_refs: "CPC3.0 44199, narrower; no accepted mapping claimed"
-  covered_products: "Complete bare bent-plate MAG-welded tractor-bumper mounting-frame component for one declared OEM drawing and interface configuration"
-  excluded_products: "Generic structural metal products; other machinery parts, complete bumper/tractor, tube/cast/forged routes, permanent coating, field use and repair"
-  representative_product: "Evidence-selected welded mounting-frame subset of GMI tractor-bumper bracket and frame supply; actual same-drawing order required, no invented model"
-  production_route: "Received steel sheet → nitrogen-assisted laser cutting/edge preparation → press-brake bent members → fixture-controlled solid-wire MAG82/18 assembly → weld/interface geometry inspection → complete net weighing and bare release"
-  market_state: "New accepted bare welded mounting component transferred before coating and before integration; all drawing-required welded members complete"
+  classification_refs: "CPC 3.0:44199; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md"
+  covered_products: "Accepted complete bare welded non-alloy steel mixing tub for a stationary animal-feed mixer"
+  excluded_products: "Exclude tractor bumpers and mounting frames, transport-trailer bodies, generic storage bins, complete mixers, augers, gearboxes, motors, controls, stainless/alloy or lined tubs, casting-only routes, bought finished-tub resale, field installation, feed mixing services, refurbishment and use/end of life. Other material or finishing routes need a separate supported extension."
+  representative_product: "Accepted complete bare welded non-alloy steel mixing tub for a stationary animal-feed mixer"
+  production_route: "Nitrogen-assisted sheet cutting and edge preparation; Press-brake forming; Solid-wire MAG joining; Complete bare-part acceptance, weighing and protection"
+  market_state: "New independently accepted complete declared product at this manufacturing gate; removable packaging is separate."
 functional_unit:
-  what: "Accepted bare MAG-welded bent-steel tractor-bumper mounting frame"
-  how_much: "1 kg net accepted complete mounting-frame component"
-  how_well: "Actual OEM drawing/BOM, both dedicated attachment interfaces and weld acceptance records; no universal load capacity or hole tolerance"
-  how_long_or_cycle: "One manufacturing acceptance cycle; no assumed tractor use, crop yield, service life or use-stage function"
-  reference_flow_link: "finished_machine"
+  what: "Manufacture the declared complete accepted product"
+  how_much: "1 kg accepted net product; per-unit inventory divided by actual M"
+  how_well: "Record the stationary animal-feed host and its HS8436.10 purpose, dedicated tub part/drawing and HS8436.99 determination, own-account production/ownership and physical bare-tub acceptance. No tractor or transport-body association may substitute for this evidence. Reconcile sheet and retained weld metal to the independently weighed complete shell, measured cut offcuts, cutting residue, captured weld residue and actual transfers. Check declared wall/base joins, machine mount and discharge interfaces to the same drawing; no universal capacity, plate thickness, load or service-life default."
+  how_long_or_cycle: "One manufacturing/acceptance cycle at the declared gate; no service-life or equal-performance assumption."
+  reference_flow_link: "finished_product"
 system_boundary:
   rules:
-    - rule_id: boundary_gate
+    - rule_id: classification_boundary
       applies_to: "dataset"
-      rule: "Include actual dry nitrogen laser/edge preparation, bent plate members, MAG fit-up/weld/extraction/rework, controlled interface and weld inspection and net weighing. Bare release stops before permanent coating and agricultural-machine integration. Actual outsourced included operations need explicit datasets and no duplicate local burden."
+      rule: "Record the stationary animal-feed host and its HS8436.10 purpose, dedicated tub part/drawing and HS8436.99 determination, own-account production/ownership and physical bare-tub acceptance. No tractor or transport-body association may substitute for this evidence."
       source_ids:
-        - gmi-weldments
-        - gsm-agriculture
-    - rule_id: boundary_species
-      applies_to: "all inventory rows"
-      rule: "No fuel, water, wastewater, combustion emission or mandatory air-release amount is inferred from electric fabrication. Conditional Mn and fossil CO2 require actual species/balance evidence; collected dust is waste, not atmospheric release. If actual site data establish other utilities or releases, add chemically specific exchanges with medium/submedium and measured quantity before quantitative completeness."
+        - unsd-cpc3-white-2026
+        - trioliet-stationary
+        - gmi-fabrication
+    - rule_id: completion_boundary
+      applies_to: "reference product"
+      rule: "Reconcile sheet and retained weld metal to the independently weighed complete shell, measured cut offcuts, cutting residue, captured weld residue and actual transfers. Check declared wall/base joins, machine mount and discharge interfaces to the same drawing; no universal capacity, plate thickness, load or service-life default."
       source_ids:
-        - hse-welding
-        - hse-extraction
-    - rule_id: boundary_limits
-      applies_to: "dataset"
-      rule: "Upstream steel production and gas/consumable/electricity supply, installation, tractor/bumper use, maintenance and post-release transport are outside this foreground gate. Missing upstream links are not zero burdens and this is not complete cradle-to-gate."
-      source_ids: []
+        - unsd-cpc3-white-2026
+        - trioliet-stationary
+        - gmi-fabrication
+    - rule_id: actual_operations
+      applies_to: "all_processes"
+      rule: "Include actual setup, extraction/support, attributable rejects/rework, inspection and protection. Do not charge future customer operation or permanent equipment mass to the accepted product. Outsourced processing/services need explicit unit and scope without double counting."
+      source_ids:
+        - foreground-records
 boundary_abstraction:
-  declared_starting_condition: "Received uncoated hot-rolled non-alloy steel sheet and separately supplied consumables at the fabrication plant"
-  starting_condition_role: "foreground_input_boundary"
-  product_classification_scope: "Specific tractor-bumper mounting-frame component subset, not all44199 machinery parts"
-  recursive_input_rule: "Purchased finished frames are separate supplier products, not sheet inputs; do not rebuild upstream steelmaking/rolling or duplicate internal cut/bent intermediates"
-  upstream_dataset_requirement: "Link compatible actual sheet, wire, supplied gas, electricity, consumables and waste-treatment datasets before any extended supply-chain claim"
-  disclosure: "Received-sheet to accepted complete bare weldment only. Actual on-site and subcontract scope, support loads, supplier states and missing links disclosed"
+  declared_starting_condition: "Received uncoated non-alloy hot-rolled steel sheet and separately supplied welding consumables at the tub fabrication plant"
+  starting_condition_role: "upstream_abstraction"
+  product_classification_scope: "CPC 3.0:44199; narrower"
+  recursive_input_rule: "Purchased input parts/rough blanks/modules retain their actual less-complete supply gate. Do not consume a finished same-output product to manufacture itself. Internal transfer is not a second external purchase; bought-module contents are not duplicated as separate raw inputs."
+  upstream_dataset_requirement: "Match each actual input material/module, energy supplier, transport and waste receiver by composition, completion, technology, geography and period. Missing upstream links remain disclosed gaps, not zero burdens."
+  disclosure: "Declared foreground only; input production/casting or subsystem manufacture is upstream. Extend missing actual operations atomically before quantitative completion; no automatic complete cradle-to-gate or comparative-performance claim."
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Accepted bare MAG-welded bent-steel tractor-bumper mounting frame"
+    name: "Accepted complete bare welded non-alloy steel mixing tub for a stationary animal-feed mixer"
     uuid: ""
   flow_property_ref:
     uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
@@ -51,25 +54,22 @@ reference_flow_definition:
     uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
   reference_unit: "kg"
   required_qualifiers:
-    - "specific agricultural tractor model and bumper module"
-    - "OEM part number"
-    - "drawing revision and BOM"
-    - "tractor-side and bumper-side attachment patterns"
-    - "mounting-hole positions"
-    - "datums and load/clearance interfaces under actual controlled drawings"
-    - "all delivered welded plate members"
-    - "excluded loose fasteners/bumper and bare uncoated state"
-    - "received non-alloy hot-rolled uncoated sheet grade/thickness/certificate"
-    - "actual nitrogen cutting and press-brake programme"
-    - "approved solid Mn-Si wire MAG procedure"
-    - fixture
-    - "weld map/qualifications and actual82vol%Ar18vol%CO2 supply certificate"
-    - "dimensional/weld acceptance criteria and records"
-    - "complete net measured M kg of the same drawing/configuration"
-    - "calibrated scale/tare/uncertainty"
-    - "site/period/count/rework/allocation"
-    - "actual supply links"
-    - "measured conditional release medium and carbon provenance"
+    - "part/model and released drawing/BOM revision"
+    - "actual material/constituent state and supplier gate"
+    - "complete accepted configuration/serial/lot"
+    - "mandatory classification and ownership evidence"
+    - "actual site/period and accepted count"
+    - "same-configuration calibrated net M"
+    - "raw readings/tare/uncertainty"
+    - "actual consumed supplies and separately measured waste/emissions"
+    - "meter and stock records"
+    - "actual causal allocation and exclusions"
+    - "stationary animal-feed host model and HS8436.10 purpose"
+    - "dedicated tub part/drawing and HS8436.99 determination"
+    - "non-alloy mill chemistry and sheet state"
+    - "wall/base/mount/discharge interfaces"
+    - "bare no-liner completion"
+    - "actual cutting/forming/wire/gas and weld acceptance"
 reference_flows:
   []
 measurement_rules:
@@ -80,69 +80,41 @@ measurement_rules:
       uuid: ""
     required_unit: "kg"
     rule: "M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass."
-  - id: physical_mass
-    applies_to: "all kg inventory rows"
-    required_property_ref:
-      name: "Mass"
-      uuid: ""
-    required_unit: "kg"
-    rule: "Measure each net exchange separately, with issue/return and stock changes. Gas volume to mass requires real temperature/pressure/composition and measured or verified conversion; volumetric blend percentages are not mass fractions and no guessed density is allowed."
-  - id: oil_volume
-    applies_to: "hydraulic_oil"
-    required_property_ref:
-      name: "Volume"
-      uuid: ""
-    required_unit: "m3"
-    rule: "Measure net replacement/top-up oil with calibrated dispenser at recorded temperature;1 L =0.001 m3. A separate mass reconciliation requires actual batch density, not a public-property rewrite or assumed value."
-  - id: electric_energy
+  - id: electricity_unit
     applies_to: "cutting_electricity; forming_electricity; welding_electricity; release_electricity"
     required_property_ref:
-      name: "Net calorific value"
+      name: "Energy"
       uuid: ""
     required_unit: "MJ"
-    rule: "Meter actual attributable AC use;1 kWh =3.6 MJ. State supplier, voltage, delivery losses and extraction/support attribution separately."
-  - id: mass_configuration
-    applies_to: "cp_mass"
-    required_property_ref:
-      name: "Mass"
-      uuid: ""
-    required_unit: "kg"
-    rule: "Weigh the complete accepted bare welded frame under the same OEM part number/drawing revision/BOM, including all joined plate members and retained weld metal. Exclude tractor, bumper body, loose fasteners, jig, racks and removable packaging; no generic vehicle weight or theoretical steel-volume substitute."
-  - id: mass_original
-    applies_to: "cp_mass"
-    required_property_ref:
-      name: "Mass"
-      uuid: ""
-    required_unit: "kg"
-    rule: "Retain same-configuration calibrated scale readings, zero/tare, capacity appropriate to actual component, uncertainty and acceptance linkage. Reconcile received plate, offcuts, retained wire, captured residues and rejected/reworked pieces; explain imbalance without invented closure tolerance."
+    rule: "Collect actual kWh and convert using1 kWh =3.6 MJ before applying normalize_mass; retain raw meter records and supply boundary."
 process_map:
   - id: cutting
-    name: "Nitrogen-assisted steel sheet laser cutting and edge preparation"
+    name: "Nitrogen-assisted sheet cutting and edge preparation"
     inclusion: "required"
-    inclusion_condition: "Received uncoated hot-rolled non-alloy steel sheet cut for a drawing-defined agricultural mounting frame; nitrogen assist only."
+    inclusion_condition: "Actual identified sheet and recorded nesting/order, with dry edge preparation only where performed."
     role: "foreground"
-    quantitative_reference: "one accepted complete unit normalized with M"
+    quantitative_reference: "one accepted complete finished unit normalized using M"
   - id: forming
-    name: "Controlled press-brake bending of mounting-frame plate members"
+    name: "Press-brake forming"
     inclusion: "required"
-    inclusion_condition: "The chosen frame drawing contains bent plate members; their actual in-gate press-brake forming is included."
+    inclusion_condition: "Actual declared formed shell/channel and end/interface plates; keep setup and rejects."
     role: "foreground"
-    quantitative_reference: "one accepted complete unit normalized with M"
+    quantitative_reference: "one accepted complete finished unit normalized using M"
   - id: welding
-    name: "Solid-wire MAG welding and controlled frame fit-up"
+    name: "Solid-wire MAG joining"
     inclusion: "required"
-    inclusion_condition: "Uncoated non-alloy steel bent plate mounting frame joined by solid Mn-Si steel wire MAG and purchased 82vol% argon/18vol% carbon-dioxide premixed shielding gas."
+    inclusion_condition: "Actual solid manganese-silicon steel wire and supplied82vol%Ar/18vol%CO2 premix, documented procedure and weld disposition; no universal gas factor."
     role: "foreground"
-    quantitative_reference: "one accepted complete unit normalized with M"
+    quantitative_reference: "one accepted complete finished unit normalized using M"
   - id: release
-    name: "Bare mounting-frame dimensional and weld acceptance, net weighing and release"
+    name: "Complete bare-part acceptance, weighing and protection"
     inclusion: "required"
-    inclusion_condition: "Drawing-defined welded bare plate frame released before paint and before installation on agricultural equipment."
+    inclusion_condition: "Same drawing/configuration accepted before downstream coating and installation; removable wrap only if used."
     role: "foreground"
-    quantitative_reference: "one accepted complete unit normalized with M"
+    quantitative_reference: "one accepted complete finished unit normalized using M"
 process_inventory:
   - id: cutting
-    label: "Nitrogen-assisted steel sheet laser cutting and edge preparation"
+    label: "Nitrogen-assisted sheet cutting and edge preparation"
     inputs:
       product:
         - row_id: steel_sheet
@@ -150,7 +122,7 @@ process_inventory:
           name: "Uncoated hot-rolled non-alloy structural steel sheet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only the named physical exchange actually used or transferred. Retain exact supplier grade/formulation and state, net issues less returns, stock balance and measured quantity. Document true conditional absence; never replace missing evidence with zero."
+          description: "Actual net measured exchange; record lot, state and transfer gate."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_cutting."
             value_mode: "calculated_value"
@@ -162,16 +134,16 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cutting
               source_ids:
-                - gmi-weldments
+                - foreground-records
             ranges: []
-        - row_id: nitrogen
-          role: "Gaseous nitrogen for dry laser cutting assist"
-          name: "Nitrogen"
+        - row_id: cutting_nitrogen
+          role: "Gaseous nitrogen supplied for dry laser assist"
+          name: "Nitrogen gas"
           flow_type: "product"
           flow_ref:
-            uuid: "67bb2ea6-2fd8-43c5-b227-bca12040b773"
+            uuid: "4f19ca0f-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass / kg"
-          description: "Only actual gaseous nitrogen from documented air-separation supply for dry laser assist, CAS7727-37-9. Not liquid nitrogen, N2O or an elementary resource. Weigh delivered net consumption; a real volume reading requires actual gas temperature/pressure/composition and a verified conversion, not the public property meanValue as a guessed density."
+          description: "Measure actual consumed gas mass or use a documented actual-state volume conversion; distinguish liquid nitrogen and nitrogen-oxide emissions."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_cutting."
             value_mode: "calculated_value"
@@ -183,35 +155,14 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cutting
               source_ids:
-                - gmi-weldments
-            ranges: []
-        - row_id: abrasive_disc
-          role: "Bonded aluminium-oxide abrasive deburring disc"
-          name: "Bonded aluminium-oxide abrasive deburring disc"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Only the named physical exchange actually used or transferred. Retain exact supplier grade/formulation and state, net issues less returns, stock balance and measured quantity. Document true conditional absence; never replace missing evidence with zero."
-          amount:
-            expression: "Apply normalize_mass to q_item; reference_mass; cp_cutting."
-            value_mode: "calculated_value"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow; collected per one accepted finished unit"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_cutting
-              source_ids:
-                - gmi-weldments
+                - foreground-records
             ranges: []
         - row_id: cutting_electricity
-          role: "Actual alternating-current electricity use"
-          name: "Alternating current"
+          role: "Alternating-current electricity"
+          name: "Alternating-current electricity"
           flow_type: "product"
-          flow_ref:
-            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
-          property_unit: "Net calorific value / MJ"
-          description: "Actual process-attributable AC electricity including declared extraction/support loads;1 kWh =3.6 MJ. No public electricity identity establishes voltage, grid, generation route or upstream geography; actual supply link required."
+          property_unit: "Energy / MJ"
+          description: "Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_cutting."
             value_mode: "calculated_value"
@@ -223,7 +174,7 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cutting
               source_ids:
-                - gmi-weldments
+                - foreground-records
             ranges: []
       waste:
         []
@@ -234,13 +185,13 @@ process_inventory:
         []
       waste:
         - row_id: steel_offcuts
-          role: "Segregated non-alloy steel laser-cutting skeleton and offcuts"
-          name: "Post-industrial steel scrap"
+          role: "Segregated non-alloy steel cutting offcuts sent to an external receiver"
+          name: "Steel scrap, offcuts"
           flow_type: "waste"
           flow_ref:
-            uuid: "c143745d-be4f-4d8f-b403-2dcbfe685349"
+            uuid: "57ac39af-dc0e-4c66-b357-56a68b7d892b"
           property_unit: "Mass / kg"
-          description: "Actual segregated unprocessed steel production scrap transferred from cutting/forming at the plant. Record skeleton/offcut net steel mass and recipient; no used-vehicle scrap, mixed nonferrous/battery waste or assumed downstream recycling benefit."
+          description: "Actual net measured exchange; record lot, state and transfer gate."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_cutting."
             value_mode: "calculated_value"
@@ -252,14 +203,14 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cutting
               source_ids:
-                - gmi-weldments
+                - foreground-records
             ranges: []
         - row_id: cutting_residue
-          role: "Solid non-alloy steel laser-cutting dross"
-          name: "Solid non-alloy steel laser-cutting dross"
+          role: "Collected steel laser-cutting dross and oxide residue"
+          name: "Collected steel laser-cutting dross and oxide residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Only the named physical exchange actually used or transferred. Retain exact supplier grade/formulation and state, net issues less returns, stock balance and measured quantity. Document true conditional absence; never replace missing evidence with zero."
+          description: "Actual net measured exchange; record lot, state and transfer gate."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_cutting."
             value_mode: "calculated_value"
@@ -271,60 +222,38 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cutting
               source_ids:
-                - gmi-weldments
-            ranges: []
-        - row_id: cutting_dust
-          role: "Collected non-alloy steel laser-cutting filter dust"
-          name: "Collected non-alloy steel laser-cutting filter dust"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Only the named physical exchange actually used or transferred. Retain exact supplier grade/formulation and state, net issues less returns, stock balance and measured quantity. Document true conditional absence; never replace missing evidence with zero."
-          amount:
-            expression: "Apply normalize_mass to q_item; reference_mass; cp_cutting."
-            value_mode: "calculated_value"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow; collected per one accepted finished unit"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_cutting
-              source_ids:
-                - gmi-weldments
-            ranges: []
-        - row_id: spent_disc
-          role: "Spent bonded aluminium-oxide disc with steel deburring contamination"
-          name: "Spent bonded aluminium-oxide disc with steel deburring contamination"
-          flow_type: "waste"
-          property_unit: "Mass / kg"
-          description: "Only the named physical exchange actually used or transferred. Retain exact supplier grade/formulation and state, net issues less returns, stock balance and measured quantity. Document true conditional absence; never replace missing evidence with zero."
-          amount:
-            expression: "Apply normalize_mass to q_item; reference_mass; cp_cutting."
-            value_mode: "calculated_value"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow; collected per one accepted finished unit"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_cutting
-              source_ids:
-                - gmi-weldments
+                - foreground-records
             ranges: []
       elementary:
-        []
+        - row_id: cutting_nitrogen_air
+          role: "Nitrogen released to the actual receiving air subcompartment"
+          name: "Nitrogen released to the actual receiving air subcompartment"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Actual nitrogen discharge/retention balance and receiving compartment; do not infer emitted mass from an unmeasured gas purchase."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_cutting."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cutting
+              source_ids:
+                - foreground-records
+            ranges: []
   - id: forming
-    label: "Controlled press-brake bending of mounting-frame plate members"
+    label: "Press-brake forming"
     inputs:
       product:
         - row_id: hydraulic_oil
-          role: "Formulated mineral hydraulic oil for actual hydraulic press brake"
-          name: "Hydraulic Fluid"
+          role: "Mineral hydraulic oil retained or replenished in the forming press"
+          name: "Mineral hydraulic oil retained or replenished in the forming press"
           flow_type: "product"
-          flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
-          property_unit: "Volume / m3"
-          description: "Only actual mineral formulation with documented at least70% petroleum-oil composition and actual net top-up/replacement volume at recorded temperature. Retain dispenser calibration and tank inventory. This is plant consumption, not steel-frame mass; no universal oil density or per-cycle charge."
+          property_unit: "Mass / kg"
+          description: "Only attributable actual net maintenance/replenishment; do not charge a full recirculating oil tank each order."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_forming."
             value_mode: "calculated_value"
@@ -336,16 +265,14 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_forming
               source_ids:
-                - gmi-weldments
+                - foreground-records
             ranges: []
         - row_id: forming_electricity
-          role: "Actual alternating-current electricity use"
-          name: "Alternating current"
+          role: "Alternating-current electricity"
+          name: "Alternating-current electricity"
           flow_type: "product"
-          flow_ref:
-            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
-          property_unit: "Net calorific value / MJ"
-          description: "Actual process-attributable AC electricity including declared extraction/support loads;1 kWh =3.6 MJ. No public electricity identity establishes voltage, grid, generation route or upstream geography; actual supply link required."
+          property_unit: "Energy / MJ"
+          description: "Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_forming."
             value_mode: "calculated_value"
@@ -357,7 +284,7 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_forming
               source_ids:
-                - gmi-weldments
+                - foreground-records
             ranges: []
       waste:
         []
@@ -368,13 +295,11 @@ process_inventory:
         []
       waste:
         - row_id: spent_oil
-          role: "Used mineral lubricating oil from hydraulic press brake"
-          name: "Used lubricating oil"
+          role: "Collected spent mineral hydraulic oil for external treatment"
+          name: "Collected spent mineral hydraulic oil for external treatment"
           flow_type: "waste"
-          flow_ref:
-            uuid: "55d93375-7f04-4166-b2a2-88ce929051a5"
           property_unit: "Mass / kg"
-          description: "Only the named physical exchange actually used or transferred. Retain exact supplier grade/formulation and state, net issues less returns, stock balance and measured quantity. Document true conditional absence; never replace missing evidence with zero."
+          description: "Conditional actual removal, weighed independently from the retained oil stock and spill sorbent."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_forming."
             value_mode: "calculated_value"
@@ -386,20 +311,20 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_forming
               source_ids:
-                - gmi-weldments
+                - foreground-records
             ranges: []
       elementary:
         []
   - id: welding
-    label: "Solid-wire MAG welding and controlled frame fit-up"
+    label: "Solid-wire MAG joining"
     inputs:
       product:
         - row_id: weld_wire
-          role: "Solid manganese-silicon carbon-steel MAG welding wire"
-          name: "Solid manganese-silicon carbon-steel MAG welding wire"
+          role: "Solid manganese-silicon steel MAG welding wire"
+          name: "Solid manganese-silicon steel MAG welding wire"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only the named physical exchange actually used or transferred. Retain exact supplier grade/formulation and state, net issues less returns, stock balance and measured quantity. Document true conditional absence; never replace missing evidence with zero."
+          description: "Actual net measured exchange; record lot, state and transfer gate."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_welding."
             value_mode: "calculated_value"
@@ -411,17 +336,14 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_welding
               source_ids:
-                - gmi-weldments
-                - linde-corgon18
-                - hse-welding
-                - hse-extraction
+                - foreground-records
             ranges: []
         - row_id: shielding_mix
-          role: "Compressed premixed welding gas 82vol% argon and18vol% carbon dioxide"
-          name: "Compressed premixed welding gas 82vol% argon and18vol% carbon dioxide"
+          role: "Supplied82vol%argon18vol%carbon-dioxide MAG shielding-gas mixture"
+          name: "Supplied82vol%argon18vol%carbon-dioxide MAG shielding-gas mixture"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only the named physical exchange actually used or transferred. Retain exact supplier grade/formulation and state, net issues less returns, stock balance and measured quantity. Document true conditional absence; never replace missing evidence with zero."
+          description: "One supplied formulation, not separate invented purchases of its constituents. Retain actual composition, net consumption and carbon provenance."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_welding."
             value_mode: "calculated_value"
@@ -433,19 +355,14 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_welding
               source_ids:
-                - gmi-weldments
-                - linde-corgon18
-                - hse-welding
-                - hse-extraction
+                - foreground-records
             ranges: []
         - row_id: welding_electricity
-          role: "Actual alternating-current electricity use"
-          name: "Alternating current"
+          role: "Alternating-current electricity"
+          name: "Alternating-current electricity"
           flow_type: "product"
-          flow_ref:
-            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
-          property_unit: "Net calorific value / MJ"
-          description: "Actual process-attributable AC electricity including declared extraction/support loads;1 kWh =3.6 MJ. No public electricity identity establishes voltage, grid, generation route or upstream geography; actual supply link required."
+          property_unit: "Energy / MJ"
+          description: "Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_welding."
             value_mode: "calculated_value"
@@ -457,10 +374,7 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_welding
               source_ids:
-                - gmi-weldments
-                - linde-corgon18
-                - hse-welding
-                - hse-extraction
+                - foreground-records
             ranges: []
       waste:
         []
@@ -471,11 +385,11 @@ process_inventory:
         []
       waste:
         - row_id: collected_fume
-          role: "Collected iron-manganese-bearing solid MAG welding extraction dust"
-          name: "Collected iron-manganese-bearing solid MAG welding extraction dust"
+          role: "Collected steel MAG-welding fume residue for external treatment"
+          name: "Collected steel MAG-welding fume residue for external treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Only the named physical exchange actually used or transferred. Retain exact supplier grade/formulation and state, net issues less returns, stock balance and measured quantity. Document true conditional absence; never replace missing evidence with zero."
+          description: "Actual net measured exchange; record lot, state and transfer gate."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_welding."
             value_mode: "calculated_value"
@@ -487,20 +401,15 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_welding
               source_ids:
-                - gmi-weldments
-                - linde-corgon18
-                - hse-welding
-                - hse-extraction
+                - foreground-records
             ranges: []
       elementary:
         - row_id: manganese_air
-          role: "Manganese released to air, unspecified subcompartment"
-          name: "manganese"
+          role: "Elemental manganese released to the actual receiving air subcompartment"
+          name: "Elemental manganese released to the actual receiving air subcompartment"
           flow_type: "elementary"
-          flow_ref:
-            uuid: "08a91e70-3ddc-11dd-9bc7-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Conditional on actual measured elemental manganese release to external air, unspecified subcompartment. Retain aerosol speciation as Mn mass, exhaust/fugitive sampling, flow/time and capture disposition; total welding fume, Mn oxide mass and workplace exposure concentrations do not establish this amount. No default release factor."
+          description: "Only actual final environmental release supported by species/subcompartment evidence, separate from generated or captured fume and workplace exposure. Do not invent an emission factor."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_welding."
             value_mode: "calculated_value"
@@ -512,19 +421,14 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_welding
               source_ids:
-                - gmi-weldments
-                - linde-corgon18
-                - hse-welding
-                - hse-extraction
+                - foreground-records
             ranges: []
-        - row_id: co2_air
-          role: "Carbon dioxide, fossil, released to air, unspecified subcompartment"
-          name: "carbon dioxide (fossil)"
+        - row_id: argon_air
+          role: "Argon released to the actual receiving air subcompartment"
+          name: "Argon released to the actual receiving air subcompartment"
           flow_type: "elementary"
-          flow_ref:
-            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Conditional only on documented fossil carbon provenance of the shielding CO2 and actual released CO2 established by measured gas inventory/composition, retention and transformations. Certified gas blend composition alone does not establish carbon provenance or atmospheric amount. Biogenic/mixed/unknown origin needs separate identity and rows; no blanket fossil assumption or combustion factor."
+          description: "Actual supplied-mixture composition, retained gas and final release balance; volume percentage is not mass percentage."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_welding."
             value_mode: "calculated_value"
@@ -536,23 +440,77 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_welding
               source_ids:
-                - gmi-weldments
-                - linde-corgon18
-                - hse-welding
-                - hse-extraction
+                - foreground-records
+            ranges: []
+        - row_id: biogenic_co2_air
+          role: "Biogenic carbon dioxide released to the actual receiving air subcompartment"
+          name: "Biogenic carbon dioxide released to the actual receiving air subcompartment"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Only documented biogenic carbon origin and actual release; separate it from the fossil-origin row and do not duplicate supplier-origin fractions."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_welding."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_welding
+              source_ids:
+                - foreground-records
+            ranges: []
+        - row_id: fossil_co2_air
+          role: "Fossil carbon dioxide released to the actual receiving air subcompartment"
+          name: "Fossil carbon dioxide released to the actual receiving air subcompartment"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Conditional on documented fossil carbon origin and actual mixture/wire carbon release balance; supplied mixture mass is not CO2 mass. Other origins require separately identified actual flows."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_welding."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_welding
+              source_ids:
+                - foreground-records
             ranges: []
   - id: release
-    label: "Bare mounting-frame dimensional and weld acceptance, net weighing and release"
+    label: "Complete bare-part acceptance, weighing and protection"
     inputs:
       product:
-        - row_id: film
-          role: "Non-adhesive non-cellular unreinforced LDPE packaging foil"
+        - row_id: release_electricity
+          role: "Alternating-current electricity"
+          name: "Alternating-current electricity"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours."
+          amount:
+            expression: "Apply normalize_mass to q_item; reference_mass; cp_release."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow; collected per one accepted finished unit"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_release
+              source_ids:
+                - foreground-records
+            ranges: []
+        - row_id: ldpe_wrap
+          role: "Uncombined non-adhesive low-density-polyethylene shipping film"
           name: "Low-density polyethylene foil (PE-LD)"
           flow_type: "product"
           flow_ref:
             uuid: "2cecd3a7-d90e-44b4-aec5-1d9dfb907477"
           property_unit: "Mass / kg"
-          description: "Only actual nonadhesive noncellular unreinforced unlaminated unsupported LDPE foil used as removable packaging. Supplier composition and net consumed foil mass required; exclude racks/pallets from this exchange and complete net M."
+          description: "Only actual removable film, weighed separately and excluded from product M. Other packaging requires its own atomic row."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_release."
             value_mode: "calculated_value"
@@ -564,30 +522,7 @@ process_inventory:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_release
               source_ids:
-                - gmi-weldments
-                - gsm-agriculture
-            ranges: []
-        - row_id: release_electricity
-          role: "Actual alternating-current electricity use"
-          name: "Alternating current"
-          flow_type: "product"
-          flow_ref:
-            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
-          property_unit: "Net calorific value / MJ"
-          description: "Actual process-attributable AC electricity including declared extraction/support loads;1 kWh =3.6 MJ. No public electricity identity establishes voltage, grid, generation route or upstream geography; actual supply link required."
-          amount:
-            expression: "Apply normalize_mass to q_item; reference_mass; cp_release."
-            value_mode: "calculated_value"
-            specificity: "site_specific"
-            basis:
-              text: "per 1 kg reference flow; collected per one accepted finished unit"
-              kind: "reference_flow"
-            evidence:
-              kind: "calculated_from_collection"
-              collection_protocol_id: cp_release
-              source_ids:
-                - gmi-weldments
-                - gsm-agriculture
+                - foreground-records
             ranges: []
       waste:
         []
@@ -595,12 +530,12 @@ process_inventory:
         []
     outputs:
       product:
-        - row_id: finished_machine
-          role: "Accepted bare MAG-welded bent-steel tractor-bumper mounting frame"
-          name: "Accepted bare MAG-welded bent-steel tractor-bumper mounting frame"
+        - row_id: finished_product
+          role: "Accepted complete bare welded non-alloy steel mixing tub for a stationary animal-feed mixer"
+          name: "Accepted complete bare welded non-alloy steel mixing tub for a stationary animal-feed mixer"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Fixed1 kg of the complete accepted uncoated welded mounting-frame component for one specified tractor/bumper interface configuration. Include all drawing-defined bent plate members and retained weld metal. Exclude the bumper itself, tractor, loose fasteners, paint, jig, rack and removable packaging. M comes from calibrated weighing of this same drawing revision/BOM and acceptance state; count-based production must keep this configuration separate."
+          description: "Reconcile sheet and retained weld metal to the independently weighed complete shell, measured cut offcuts, cutting residue, captured weld residue and actual transfers. Check declared wall/base joins, machine mount and discharge interfaces to the same drawing; no universal capacity, plate thickness, load or service-life default."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -612,86 +547,85 @@ process_inventory:
               kind: "method_formula"
               collection_protocol_id: cp_mass
               source_ids:
-                - gmi-weldments
-                - gsm-agriculture
+                - foreground-records
             ranges: []
       waste:
         []
       elementary:
         []
 allocation_rules:
-  - rule_id: allocation_orders
+  - rule_id: allocation_campaign
     applies_to: "shared resources"
-    rule: "Avoid allocation by drawing/order, nesting subdivision and station submeter. Allocate unavoidable shared cutting, brake, weld/extraction and inspection loads using demonstrated measured machine time/load or other actual causal driver. Record numerator, same-configuration accepted count, stock changes, idle/rework attribution and sensitivity. Different material thickness, weld length or mounting designs are not automatically mass-equivalent."
+    rule: "First subdivide by actual order/configuration and submeter. Allocate unavoidable shared station/test/extraction burdens by evidenced causal time/load or another measured driver, with complete same-period denominator and sensitivity. Reject/rework burdens remain divided by actual accepted same-configuration output; never increase accepted count with rejects."
     source_ids:
-      - ghg-allocation
-  - rule_id: allocation_scrap
-    applies_to: "steel_offcuts; cutting_residue; collected_fume; spent_disc; spent_oil"
-    rule: "Separate unused stock return, internally reused pieces, transferred waste and any reviewed genuine co-product. No automatic avoided virgin-steel credit or co-product status from sale value. Weigh scrap/dust without duplicated retained fluids or filter hardware; actual recipient and treatment boundary must be stated."
+      - foreground-records
+  - rule_id: scrap_disposition
+    applies_to: "waste outputs"
+    rule: "Keep unused stock return, internal reuse, external waste and a separately justified co-product distinct. Record actual recipient and treatment; no automatic avoided-material recycling credit, zero waste or co-product status merely from sale value."
     source_ids:
-      - ghg-allocation
+      - foreground-records
 dataset_production:
   collection_protocols:
     - protocol_id: cp_mass
       process_id: "release"
       flow_role: "reference product"
       record_type: "weighing_record"
-      raw_fields: "part number; drawing revision; configuration; tractor/bumper models; serial/lot; accepted net mass M; complete joined BOM; scale calibration/zero/tare/uncertainty; acceptance linkage"
+      raw_fields: "model; configuration; serial/lot; accepted net mass M; measured tare; calibrated scale readings; uncertainty; complete BOM and release identity"
       collection_method: "Weigh the accepted complete unit on a calibrated scale, excluding transport packaging; reconcile the same configuration and acceptance record."
       unit: "kg"
-      frequency: "each accepted configuration and lot"
-      temporal_coverage: "declared manufacturing period"
-      site_scope: "complete bare-component release station"
+      frequency: "each accepted configuration/lot"
+      temporal_coverage: "actual stated period"
+      site_scope: "declared product release gate"
       aggregation_rule: "accepted net mass per unit"
-      quality_evidence: "raw scale readings and calibration, same drawing/BOM/interface acceptance"
+      quality_evidence: "Original readings, calibration/tare/uncertainty and independent complete-configuration closure"
     - protocol_id: cp_cutting
       process_id: "cutting"
-      flow_role: "individual inventory exchanges"
+      flow_role: "individual exchanges"
       record_type: "production_record"
-      raw_fields: "row_id; drawing/BOM/configuration; order/lot; accepted units; issues/returns/stock; measured quantity/unit; submeter; rejects/rework; supplier/recipient and species observations"
-      collection_method: "Record weighed net sheet issues/returns/stocks, nesting/order genealogy, nitrogen measured mass or actual metered-volume conversion, cut-piece and offcut masses, captured cutting residue and station kWh. Aggregate actual same-configuration order records, reconcile stock, allocate by recorded causal driver and divide attributable totals by the accepted complete units of that same configuration. Keep genuine zero, non-applicability and missing records distinct."
-      unit: "kg for mass; m3 for hydraulic oil at recorded temperature; MJ for electricity after kWh conversion"
-      frequency: "each order/lot and actual consumable or release observation"
-      temporal_coverage: "complete stated period and inventory dates"
-      site_scope: "actual included station or named subcontract gate"
+      raw_fields: "row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence"
+      collection_method: "Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct."
+      unit: "kg for mass; MJ for electricity"
+      frequency: "each order/lot and actual observation"
+      temporal_coverage: "complete stated period and stock dates"
+      site_scope: "Nitrogen-assisted sheet cutting and edge preparation"
       aggregation_rule: "attributable exchange amount / accepted units"
-      quality_evidence: "original quantities, calibration, actual same-configuration count, supplier certificates/SDS and species/recipient records"
+      quality_evidence: "Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration"
     - protocol_id: cp_forming
       process_id: "forming"
-      flow_role: "individual inventory exchanges"
+      flow_role: "individual exchanges"
       record_type: "production_record"
-      raw_fields: "row_id; drawing/BOM/configuration; order/lot; accepted units; issues/returns/stock; measured quantity/unit; submeter; rejects/rework; supplier/recipient and species observations"
-      collection_method: "Retain part/order routing, bend setup and dimensional checks, actual oil dispensed volume and temperature, tank balance, weighed waste oil and station electricity. Aggregate actual same-configuration order records, reconcile stock, allocate by recorded causal driver and divide attributable totals by the accepted complete units of that same configuration. Keep genuine zero, non-applicability and missing records distinct."
-      unit: "kg for mass; m3 for hydraulic oil at recorded temperature; MJ for electricity after kWh conversion"
-      frequency: "each order/lot and actual consumable or release observation"
-      temporal_coverage: "complete stated period and inventory dates"
-      site_scope: "actual included station or named subcontract gate"
+      raw_fields: "row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence"
+      collection_method: "Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct."
+      unit: "kg for mass; MJ for electricity"
+      frequency: "each order/lot and actual observation"
+      temporal_coverage: "complete stated period and stock dates"
+      site_scope: "Press-brake forming"
       aggregation_rule: "attributable exchange amount / accepted units"
-      quality_evidence: "original quantities, calibration, actual same-configuration count, supplier certificates/SDS and species/recipient records"
+      quality_evidence: "Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration"
     - protocol_id: cp_welding
       process_id: "welding"
-      flow_role: "individual inventory exchanges"
+      flow_role: "individual exchanges"
       record_type: "production_record"
-      raw_fields: "row_id; drawing/BOM/configuration; order/lot; accepted units; issues/returns/stock; measured quantity/unit; submeter; rejects/rework; supplier/recipient and species observations"
-      collection_method: "Record wire net feed/returns/stub mass, gas net consumed mixture mass and certified composition, weld and rework time, extraction energy and weighed collected residue. Actual speciation and exhaust/fugitive tests establish elemental manganese release; actual carbon provenance and gas balance establish fossil CO2 only where justified. Aggregate actual same-configuration order records, reconcile stock, allocate by recorded causal driver and divide attributable totals by the accepted complete units of that same configuration. Keep genuine zero, non-applicability and missing records distinct."
-      unit: "kg for mass; m3 for hydraulic oil at recorded temperature; MJ for electricity after kWh conversion"
-      frequency: "each order/lot and actual consumable or release observation"
-      temporal_coverage: "complete stated period and inventory dates"
-      site_scope: "actual included station or named subcontract gate"
+      raw_fields: "row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence"
+      collection_method: "Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct."
+      unit: "kg for mass; MJ for electricity"
+      frequency: "each order/lot and actual observation"
+      temporal_coverage: "complete stated period and stock dates"
+      site_scope: "Solid-wire MAG joining"
       aggregation_rule: "attributable exchange amount / accepted units"
-      quality_evidence: "original quantities, calibration, actual same-configuration count, supplier certificates/SDS and species/recipient records"
+      quality_evidence: "Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration"
     - protocol_id: cp_release
       process_id: "release"
-      flow_role: "individual inventory exchanges"
+      flow_role: "individual exchanges"
       record_type: "production_record"
-      raw_fields: "row_id; drawing/BOM/configuration; order/lot; accepted units; issues/returns/stock; measured quantity/unit; submeter; rejects/rework; supplier/recipient and species observations"
-      collection_method: "Retain serial/lot, BOM/drawing revision, accepted count, geometry/weld inspection, calibration and complete net scale reading/tare. Measure only actual removable LDPE packing separately. Aggregate actual same-configuration order records, reconcile stock, allocate by recorded causal driver and divide attributable totals by the accepted complete units of that same configuration. Keep genuine zero, non-applicability and missing records distinct."
-      unit: "kg for mass; m3 for hydraulic oil at recorded temperature; MJ for electricity after kWh conversion"
-      frequency: "each order/lot and actual consumable or release observation"
-      temporal_coverage: "complete stated period and inventory dates"
-      site_scope: "actual included station or named subcontract gate"
+      raw_fields: "row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence"
+      collection_method: "Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct."
+      unit: "kg for mass; MJ for electricity"
+      frequency: "each order/lot and actual observation"
+      temporal_coverage: "complete stated period and stock dates"
+      site_scope: "Complete bare-part acceptance, weighing and protection"
       aggregation_rule: "attributable exchange amount / accepted units"
-      quality_evidence: "original quantities, calibration, actual same-configuration count, supplier certificates/SDS and species/recipient records"
+      quality_evidence: "Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration"
   calculation_rules:
     - id: normalize_mass
       applies_to: "all inventory rows"
@@ -702,109 +636,85 @@ dataset_production:
         - cp_mass
       output: "q_ref"
       source_ids: []
-    - id: electricity_conversion
-      applies_to: "cutting_electricity; forming_electricity; welding_electricity; release_electricity"
-      rule: "Convert actual kWh to MJ using1 kWh =3.6 MJ before normalize_mass; retain original meter and shared-load records."
-      inputs:
-        - "meter kWh"
-      output: "q_item in MJ"
-      source_ids: []
   data_quality_requirements:
-    - id: interface_trace
+    - id: product_completion
       applies_to: "reference product"
-      requirement: "Identify tractor/bumper models, part number, both interface datums/attachment holes and clearances under the actual OEM drawing. Inspect specified geometry and correct distortion before release; no inferred universal tolerance or static/fatigue load."
-      evidence: "controlled drawing/revision, BOM, actual measurements and sign-off"
-    - id: weld_quality
-      applies_to: "welding; release"
-      requirement: "Retain material certificate, approved procedure, wire/gas certificates, welder/operator competence, weld map, actual visual and specified additional testing, repairs and final weld disposition. Do not import manufacturer certification or every NDT test as this plant acceptance."
-      evidence: "actual procedure, qualification and inspection records"
-    - id: mass_and_completion
-      applies_to: "cp_mass"
-      requirement: "Same drawing/configuration and accepted bare completion define M; incomplete kits, separately supplied loose bolts, paint or complete bumper are not the measured output. Retain raw calibrated weighing with actual accepted count."
-      evidence: "BOM/order/acceptance and scale records"
-    - id: species_capture
-      applies_to: "manganese_air; co2_air; collected_fume"
-      requirement: "Measure actual final environmental discharge separately from workplace exposure, generated fume and collected residue. Preserve species as Mn rather than oxide/total dust, current air subcompartment, gas carbon provenance and actual release balance; no occupational limit reused as an emission factor."
-      evidence: "species analysis, gas source, exhaust/time/flow and residue balances"
-    - id: inventory_period
-      applies_to: "all inventory rows"
-      requirement: "Complete period/lot, net issue/return/stock change, rework/reject attribution and causal allocation are required. Add any actual additional fixture maintenance, grinding waste, utilities or measured species atomically before declaring quantitative completeness."
-      evidence: "quantity/stock/recipient ledgers and uncertainties"
-    - id: evidence_gaps
+      requirement: "Reconcile sheet and retained weld metal to the independently weighed complete shell, measured cut offcuts, cutting residue, captured weld residue and actual transfers. Check declared wall/base joins, machine mount and discharge interfaces to the same drawing; no universal capacity, plate thickness, load or service-life default."
+      evidence: "Same-configuration BOM/drawing, independent original whole-product scale record and actual acceptance"
+    - id: classification_evidence
       applies_to: "dataset"
-      requirement: "No actual M, order inventory, empirical range, supplier data or plant-quality record has been obtained for a particular producer. Require later foreground acquisition and scientific review. Blank UUIDs remain precise physical flows, not evidence of database absence."
-      evidence: "future original records and compatible independently reviewed sources"
+      requirement: "Record the stationary animal-feed host and its HS8436.10 purpose, dedicated tub part/drawing and HS8436.99 determination, own-account production/ownership and physical bare-tub acceptance. No tractor or transport-body association may substitute for this evidence."
+      evidence: "Non-operational supplier/product classification, ownership and production-account records"
+    - id: quantity_evidence
+      applies_to: "all inventory rows"
+      requirement: "No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. The exact reference-product UUID and inventory identities without an explicitly selected UUID remain unverified; the UUID-bearing selected flows retain their declared physical and supply-state scope."
+      evidence: "Actual acquisition and separate identity review before quantitative completion/publication"
 validation_rules:
-  - rule_id: validate_identity
+  - rule_id: validate_classification
     applies_to: "dataset"
-    rule: "Verify dedicated tractor-bumper double interface, complete bare bent-plate weldment, actual nitrogen laser/bending/solid-wire82/18 MAG route and explicit exclusions; CPC alone is not applicability."
+    rule: "Record the stationary animal-feed host and its HS8436.10 purpose, dedicated tub part/drawing and HS8436.99 determination, own-account production/ownership and physical bare-tub acceptance. No tractor or transport-body association may substitute for this evidence."
     source_ids:
-      - gmi-weldments
-      - linde-corgon18
-  - rule_id: validate_measurement
+      - unsd-cpc3-white-2026
+      - trioliet-stationary
+      - gmi-fabrication
+  - rule_id: validate_mass
     applies_to: "all inventory rows"
-    rule: "Check exact same-drawing/configuration net M, cp_mass raw scale evidence and count denominator. Every non-reference row applies normalize_mass and its actual collection protocol; preserve public property/unit chain and do not invent density/weight."
+    rule: "Require independently measured positive same-configuration M and cp_mass. Every non-reference row applies normalize_mass using its actual protocol; the finished_product row is exactly1kg. Original counts, actual meter conversions and units must reconcile in both languages."
     source_ids: []
-  - rule_id: validate_acceptance
-    applies_to: "release"
-    rule: "Require controlled interface measurements and weld quality disposition linked to the same BOM/lot. Missing drawing tolerances, weld specifications or physical originals are acquisition/scientific gaps even if mechanical checks pass."
-    source_ids: []
+  - rule_id: validate_boundary
+    applies_to: "dataset"
+    rule: "Exclude tractor bumpers and mounting frames, transport-trailer bodies, generic storage bins, complete mixers, augers, gearboxes, motors, controls, stainless/alloy or lined tubs, casting-only routes, bought finished-tub resale, field installation, feed mixing services, refurbishment and use/end of life. Other material or finishing routes need a separate supported extension. Reconcile sheet and retained weld metal to the independently weighed complete shell, measured cut offcuts, cutting residue, captured weld residue and actual transfers. Check declared wall/base joins, machine mount and discharge interfaces to the same drawing; no universal capacity, plate thickness, load or service-life default."
+    source_ids:
+      - unsd-cpc3-white-2026
+      - trioliet-stationary
+      - gmi-fabrication
   - rule_id: validate_atomic
-    applies_to: "all inventory rows"
-    rule: "Check individual gases/formulations/residues/species, true environmental medium, actual conditional applicability, net masses and recipient boundaries; never replace captured dust with emitted Mn or supplied mixed gas with fossil CO2."
+    applies_to: "inventory"
+    rule: "Every row names one physical or chemical exchange. Add any missing actual material, packaging, utility, waste or species separately; no pooled placeholder, unverified UUID, assumed emission or hidden upstream burden may be called verified or complete."
     source_ids:
-      - hse-welding
-      - hse-extraction
+      - foreground-records
 published_dataset_profile:
   dataset_role: "foreground manufacturing dataset"
-  downstream_use: "secondary_dataset; background_dataset only after actual quantitative completion and independent review"
-  allowed_use: "Supplier input for the declared compatible tractor-bumper mounting-frame part and manufacturing gate"
-  excluded_use: "All44199 coverage, generic steel structures, complete tractor/bumper, field performance/lifetime claims and unqualified mass-only comparison"
-  required_metadata: "specific agricultural tractor model and bumper module; OEM part number, drawing revision and BOM; tractor-side and bumper-side attachment patterns, mounting-hole positions, datums and load/clearance interfaces under actual controlled drawings; all delivered welded plate members, excluded loose fasteners/bumper and bare uncoated state; received non-alloy hot-rolled uncoated sheet grade/thickness/certificate; actual nitrogen cutting and press-brake programme; approved solid Mn-Si wire MAG procedure, fixture, weld map/qualifications and actual82vol%Ar18vol%CO2 supply certificate; dimensional/weld acceptance criteria and records; complete net measured M kg of the same drawing/configuration, calibrated scale/tare/uncertainty; site/period/count/rework/allocation, actual supply links, measured conditional release medium and carbon provenance"
-  required_quality_disclosure: "Measured M/uncertainty and complete same-drawing configuration; period/count/stock/rework/allocation; interface/weld coverage; supplied states, missing upstream links, measured conditional species, unresolved identities and ranges; scientific review status"
-  update_trigger: "OEM interface/drawing/BOM, grade/thickness, wire/gas/cutting route, procedure/acceptance, completion/coating, site/energy/supply changes"
+  downstream_use: "Declared compatible product input after quantitative completion and separate study/scientific review"
+  allowed_use: "Accepted complete bare welded non-alloy steel mixing tub for a stationary animal-feed mixer"
+  excluded_use: "Exclude tractor bumpers and mounting frames, transport-trailer bodies, generic storage bins, complete mixers, augers, gearboxes, motors, controls, stainless/alloy or lined tubs, casting-only routes, bought finished-tub resale, field installation, feed mixing services, refurbishment and use/end of life. Other material or finishing routes need a separate supported extension."
+  required_metadata: "part/model and released drawing/BOM revision; actual material/constituent state and supplier gate; complete accepted configuration/serial/lot; mandatory classification and ownership evidence; actual site/period and accepted count; same-configuration calibrated net M, raw readings/tare/uncertainty; actual consumed supplies and separately measured waste/emissions; meter and stock records; actual causal allocation and exclusions; stationary animal-feed host model and HS8436.10 purpose; dedicated tub part/drawing and HS8436.99 determination; non-alloy mill chemistry and sheet state; wall/base/mount/discharge interfaces; bare no-liner completion; actual cutting/forming/wire/gas and weld acceptance"
+  required_quality_disclosure: "Scoped candidate method; actual M/count/stock/uncertainty and allocation; classified product/ownership evidence; unresolved identities and range evidence; actual upstream/transport/receiver links and scientific review status. No classification acceptance establishes product safety or a completed footprint."
+  update_trigger: "Changed physical output, completion, material, route, classification/ownership, configuration, supplier or receiver requires renewed applicability and data review."
 data_sources:
-  - id: "gmi-weldments"
-    type: "literature"
-    reference: "Groupe Maillard Industrie, structural welding; https://www.groupgmi.com/en/expertise/metallurgy/machine-welding/ ; unpaginated Introductory workshops, Laser cutting, Cutting/folding/bending, Welding, Analysis and monitoring, Agricultural machinery"
-    used_for: "Agricultural tractor-bumper brackets/frames and offered fabrication routes; dimensional/weld controls. Selected combination requires actual foreground order; no capacity, weight or carbon claims adopted."
-  - id: "gsm-agriculture"
-    type: "literature"
-    reference: "GSM, Agricultural Equipment; https://www.gsmwinc.com/agricultural-equipment/ ; unpaginated equipment and component list"
-    used_for: "Independent agricultural welded frames and mounting-bracket supply context, not a specific drawing or universal fabrication route."
-  - id: "linde-corgon18"
-    type: "literature"
-    reference: "Linde Austria CORGON18; https://produkte.linde.at/industriegase/cyl_techgas/schweiss_gas/corgon_18.html ; composition table and applications, unpaginated"
-    used_for: "Commercial82%argon18%CO2 MAG shielding mixture. Does not prescribe all agricultural welding or fossil gas origin."
-  - id: "hse-welding"
+  - id: "unsd-cpc3-white-2026"
     type: "official_guidance"
-    reference: "UK HSE, Health risks from welding; https://www.hse.gov.uk/welding/health-risks-welding.htm ; Neurological effects, unpaginated"
-    used_for: "Manganese in mild-steel welding fume: conditional species accounting. Occupational limits not reused as environmental emission factors or worldwide regulation."
-  - id: "hse-extraction"
-    type: "official_guidance"
-    reference: "UK HSE, Welding fume avoid/reduce exposure; https://www.hse.gov.uk/welding/protect-your-workers/avoid-reduce-exposure.htm ; LEV section, unpaginated"
-    used_for: "Capture versus uncaptured fume distinction; no universal removal efficiency or emission amount inferred."
-  - id: "ghg-allocation"
-    type: "official_guidance"
-    reference: "WRI/WBCSD Product Life Cycle Accounting and Reporting Standard2011; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf ; printed63 PDF65 Tables9.1–9.2"
-    used_for: "Historical general allocation hierarchy; actual causal driver from foreground records, not current agricultural regulation."
+    reference: "UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44199; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf"
+    used_for: "Classification and linked HS branch only; not all-leaf coverage or methodology approval."
+  - id: "trioliet-stationary"
+    type: "handbook"
+    reference: "Trioliet SOLOMIX STAT,2021 brochure, physical PDFpage18/printed34-35; https://www.trioliet.com/fileadmin/images/brochures/Stationary_mixer_feeders/202107TRIO_STAT-brochure_A4_EN_spread-2021-2.pdf"
+    used_for: "Stationary feed mixer and distinct steel tub architecture only; wear-resistant steel and optional stainless liner in the example do not prove this selected non-alloy bare route or impose a grade, capacity or lifetime."
+  - id: "gmi-fabrication"
+    type: "handbook"
+    reference: "Groupe Maillard Industrie, machine welding, laser cutting and cutting/folding/bending sections, undated; https://www.groupgmi.com/en/expertise/metallurgy/machine-welding/"
+    used_for: "Generic cutting/forming/welding capability only; actual tub order must establish its selected combination, material and bare completion."
+  - id: "foreground-records"
+    type: "dataset"
+    reference: "Required future actual producer records; no measured factory dataset supplied."
+    used_for: "Raw calibrated measurements, stock/lot records, supplier and receiver identity and actual release evidence; no quantitative default."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9586955efd61fe8c21316814c5f0d05b005587210505dfb1bfe13078b81f127c"
+  source_sha256: "sha256:1933f5b9c295b8b7670a49239c3c6067ad3dda73b804fe7e30fac6bf8e4aed70"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6778"
+    - unit_id: "normative_6190"
       family: "system_boundary"
       span:
         start:
-          offset: 6778
-          line: 62
+          offset: 6190
+          line: 60
           column: 1
         end:
-          offset: 8990
-          line: 82
+          offset: 8597
+          line: 81
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received uncoated hot-rolled non-alloy steel sheet and separately supplied consumables at the fabrication plant |\n| starting_condition_role | foreground_input_boundary |\n| product_classification_scope | Specific tractor-bumper mounting-frame component subset, not all44199 machinery parts |\n| recursive_input_rule | Purchased finished frames are separate supplier products, not sheet inputs; do not rebuild upstream steelmaking/rolling or duplicate internal cut/bent intermediates |\n| upstream_dataset_requirement | Link compatible actual sheet, wire, supplied gas, electricity, consumables and waste-treatment datasets before any extended supply-chain claim |\n| disclosure | Received-sheet to accepted complete bare weldment only. Actual on-site and subcontract scope, support loads, supplier states and missing links disclosed |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate` | dataset | Include actual dry nitrogen laser/edge preparation, bent plate members, MAG fit-up/weld/extraction/rework, controlled interface and weld inspection and net weighing. Bare release stops before permanent coating and agricultural-machine integration. Actual outsourced included operations need explicit datasets and no duplicate local burden. | `gmi-weldments`; `gsm-agriculture` |\n| `boundary_species` | all inventory rows | No fuel, water, wastewater, combustion emission or mandatory air-release amount is inferred from electric fabrication. Conditional Mn and fossil CO2 require actual species/balance evidence; collected dust is waste, not atmospheric release. If actual site data establish other utilities or releases, add chemically specific exchanges with medium/submedium and measured quantity before quantitative completeness. | `hse-welding`; `hse-extraction` |\n| `boundary_limits` | dataset | Upstream steel production and gas/consumable/electricity supply, installation, tractor/bumper use, maintenance and post-release transport are outside this foreground gate. Missing upstream links are not zero burdens and this is not complete cradle-to-gate. |  |\n\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received uncoated non-alloy hot-rolled steel sheet and separately supplied welding consumables at the tub fabrication plant |\n| starting_condition_role | upstream_abstraction |\n| product_classification_scope | CPC 3.0:44199; narrower |\n| recursive_input_rule | Purchased input parts/rough blanks/modules retain their actual less-complete supply gate. Do not consume a finished same-output product to manufacture itself. Internal transfer is not a second external purchase; bought-module contents are not duplicated as separate raw inputs. |\n| upstream_dataset_requirement | Match each actual input material/module, energy supplier, transport and waste receiver by composition, completion, technology, geography and period. Missing upstream links remain disclosed gaps, not zero burdens. |\n| disclosure | Declared foreground only; input production/casting or subsystem manufacture is upstream. Extend missing actual operations atomically before quantitative completion; no automatic complete cradle-to-gate or comparative-performance claim. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `classification_boundary` | dataset | Record the stationary animal-feed host and its HS8436.10 purpose, dedicated tub part/drawing and HS8436.99 determination, own-account production/ownership and physical bare-tub acceptance. No tractor or transport-body association may substitute for this evidence. | `unsd-cpc3-white-2026`; `trioliet-stationary`; `gmi-fabrication` |\n| `completion_boundary` | reference product | Reconcile sheet and retained weld metal to the independently weighed complete shell, measured cut offcuts, cutting residue, captured weld residue and actual transfers. Check declared wall/base joins, machine mount and discharge interfaces to the same drawing; no universal capacity, plate thickness, load or service-life default. | `unsd-cpc3-white-2026`; `trioliet-stationary`; `gmi-fabrication` |\n| `actual_operations` | all_processes | Include actual setup, extraction/support, attributable rejects/rework, inspection and protection. Do not charge future customer operation or permanent equipment mass to the accepted product. Outsourced processing/services need explicit unit and scope without double counting. | `foreground-records` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -813,20 +723,20 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 246
+              offset: 252
               line: 8
-              column: 71
-          text: "# Bare MAG-welded bent-steel tractor-bumper mounting-frame manufacture"
+              column: 77
+          text: "# Bare welded-steel mixing-tub manufacture for stationary animal-feed mixers"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 6778
-              line: 62
+              offset: 6190
+              line: 60
               column: 1
             end:
-              offset: 6799
-              line: 62
+              offset: 6211
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -841,18 +751,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30592"
+    - unit_id: "normative_25335"
       family: "allocation"
       span:
         start:
-          offset: 30592
-          line: 479
+          offset: 25335
+          line: 472
           column: 1
         end:
-          offset: 31650
-          line: 487
+          offset: 26192
+          line: 479
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_orders` | shared resources | Avoid allocation by drawing/order, nesting subdivision and station submeter. Allocate unavoidable shared cutting, brake, weld/extraction and inspection loads using demonstrated measured machine time/load or other actual causal driver. Record numerator, same-configuration accepted count, stock changes, idle/rework attribution and sensitivity. Different material thickness, weld length or mounting designs are not automatically mass-equivalent. | `ghg-allocation` |\n| `allocation_scrap` | steel_offcuts; cutting_residue; collected_fume; spent_disc; spent_oil | Separate unused stock return, internally reused pieces, transferred waste and any reviewed genuine co-product. No automatic avoided virgin-steel credit or co-product status from sale value. Weigh scrap/dust without duplicated retained fluids or filter hardware; actual recipient and treatment boundary must be stated. | `ghg-allocation` |\n\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_campaign` | shared resources | First subdivide by actual order/configuration and submeter. Allocate unavoidable shared station/test/extraction burdens by evidenced causal time/load or another measured driver, with complete same-period denominator and sensitivity. Reject/rework burdens remain divided by actual accepted same-configuration output; never increase accepted count with rejects. | `foreground-records` |\n| `scrap_disposition` | waste outputs | Keep unused stock return, internal reuse, external waste and a separately justified co-product distinct. Record actual recipient and treatment; no automatic avoided-material recycling credit, zero waste or co-product status merely from sale value. | `foreground-records` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -861,20 +771,20 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 246
+              offset: 252
               line: 8
-              column: 71
-          text: "# Bare MAG-welded bent-steel tractor-bumper mounting-frame manufacture"
+              column: 77
+          text: "# Bare welded-steel mixing-tub manufacture for stationary animal-feed mixers"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 30592
-              line: 479
+              offset: 25335
+              line: 472
               column: 1
             end:
-              offset: 30632
-              line: 479
+              offset: 25375
+              line: 472
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -889,18 +799,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40257"
+    - unit_id: "normative_32725"
       family: "validation"
       span:
         start:
-          offset: 40257
-          line: 518
+          offset: 32725
+          line: 505
           column: 1
         end:
-          offset: 41514
-          line: 528
+          offset: 34634
+          line: 514
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | dataset | Verify dedicated tractor-bumper double interface, complete bare bent-plate weldment, actual nitrogen laser/bending/solid-wire82/18 MAG route and explicit exclusions; CPC alone is not applicability. | `gmi-weldments`; `linde-corgon18` |\n| `validate_measurement` | all inventory rows | Check exact same-drawing/configuration net M, cp_mass raw scale evidence and count denominator. Every non-reference row applies normalize_mass and its actual collection protocol; preserve public property/unit chain and do not invent density/weight. |  |\n| `validate_acceptance` | release | Require controlled interface measurements and weld quality disposition linked to the same BOM/lot. Missing drawing tolerances, weld specifications or physical originals are acquisition/scientific gaps even if mechanical checks pass. |  |\n| `validate_atomic` | all inventory rows | Check individual gases/formulations/residues/species, true environmental medium, actual conditional applicability, net masses and recipient boundaries; never replace captured dust with emitted Mn or supplied mixed gas with fossil CO2. | `hse-welding`; `hse-extraction` |\n\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_classification` | dataset | Record the stationary animal-feed host and its HS8436.10 purpose, dedicated tub part/drawing and HS8436.99 determination, own-account production/ownership and physical bare-tub acceptance. No tractor or transport-body association may substitute for this evidence. | `unsd-cpc3-white-2026`; `trioliet-stationary`; `gmi-fabrication` |\n| `validate_mass` | all inventory rows | Require independently measured positive same-configuration M and cp_mass. Every non-reference row applies normalize_mass using its actual protocol; the finished_product row is exactly1kg. Original counts, actual meter conversions and units must reconcile in both languages. |  |\n| `validate_boundary` | dataset | Exclude tractor bumpers and mounting frames, transport-trailer bodies, generic storage bins, complete mixers, augers, gearboxes, motors, controls, stainless/alloy or lined tubs, casting-only routes, bought finished-tub resale, field installation, feed mixing services, refurbishment and use/end of life. Other material or finishing routes need a separate supported extension. Reconcile sheet and retained weld metal to the independently weighed complete shell, measured cut offcuts, cutting residue, captured weld residue and actual transfers. Check declared wall/base joins, machine mount and discharge interfaces to the same drawing; no universal capacity, plate thickness, load or service-life default. | `unsd-cpc3-white-2026`; `trioliet-stationary`; `gmi-fabrication` |\n| `validate_atomic` | inventory | Every row names one physical or chemical exchange. Add any missing actual material, packaging, utility, waste or species separately; no pooled placeholder, unverified UUID, assumed emission or hidden upstream burden may be called verified or complete. | `foreground-records` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -909,20 +819,20 @@ normative_context:
               line: 8
               column: 1
             end:
-              offset: 246
+              offset: 252
               line: 8
-              column: 71
-          text: "# Bare MAG-welded bent-steel tractor-bumper mounting-frame manufacture"
+              column: 77
+          text: "# Bare welded-steel mixing-tub manufacture for stationary animal-feed mixers"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 40257
-              line: 518
+              offset: 32725
+              line: 505
               column: 1
             end:
-              offset: 40279
-              line: 518
+              offset: 32747
+              line: 505
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -939,170 +849,170 @@ normative_context:
           markdown: "---\n"
   bindings:
     - pointer: "/system_boundary/rules/0"
-      rule_id: "boundary_gate"
+      rule_id: "classification_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_6778"
+      unit_id: "normative_6190"
       source_span:
         start:
-          offset: 7794
+          offset: 7437
           line: 77
           column: 1
         end:
-          offset: 8202
+          offset: 7809
           line: 77
-          column: 409
+          column: 373
     - pointer: "/system_boundary/rules/1"
-      rule_id: "boundary_species"
+      rule_id: "completion_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_6778"
+      unit_id: "normative_6190"
       source_span:
         start:
-          offset: 8203
+          offset: 7810
           line: 78
           column: 1
         end:
-          offset: 8693
+          offset: 8254
           line: 78
-          column: 491
+          column: 445
     - pointer: "/system_boundary/rules/2"
-      rule_id: "boundary_limits"
+      rule_id: "actual_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6778"
+      unit_id: "normative_6190"
       source_span:
         start:
-          offset: 8694
+          offset: 8255
           line: 79
           column: 1
         end:
-          offset: 8987
+          offset: 8595
           line: 79
-          column: 294
+          column: 341
     - pointer: "/allocation_rules/0"
-      rule_id: "allocation_orders"
+      rule_id: "allocation_campaign"
       identity_kind: "explicit"
-      unit_id: "normative_30592"
+      unit_id: "normative_25335"
       source_span:
         start:
-          offset: 30705
-          line: 483
+          offset: 25448
+          line: 476
           column: 1
         end:
-          offset: 31213
-          line: 483
-          column: 509
+          offset: 25877
+          line: 476
+          column: 430
     - pointer: "/allocation_rules/1"
-      rule_id: "allocation_scrap"
+      rule_id: "scrap_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_30592"
+      unit_id: "normative_25335"
       source_span:
         start:
-          offset: 31214
-          line: 484
+          offset: 25878
+          line: 477
           column: 1
         end:
-          offset: 31647
-          line: 484
-          column: 434
+          offset: 26190
+          line: 477
+          column: 313
     - pointer: "/validation_rules/0"
-      rule_id: "validate_identity"
+      rule_id: "validate_classification"
       identity_kind: "explicit"
-      unit_id: "normative_40257"
+      unit_id: "normative_32725"
       source_span:
         start:
-          offset: 40352
-          line: 522
+          offset: 32820
+          line: 509
           column: 1
         end:
-          offset: 40621
-          line: 522
-          column: 270
+          offset: 33192
+          line: 509
+          column: 373
     - pointer: "/validation_rules/1"
-      rule_id: "validate_measurement"
+      rule_id: "validate_mass"
       identity_kind: "explicit"
-      unit_id: "normative_40257"
+      unit_id: "normative_32725"
       source_span:
         start:
-          offset: 40622
-          line: 523
+          offset: 33193
+          line: 510
           column: 1
         end:
-          offset: 40923
-          line: 523
-          column: 302
+          offset: 33512
+          line: 510
+          column: 320
     - pointer: "/validation_rules/2"
-      rule_id: "validate_acceptance"
+      rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_40257"
+      unit_id: "normative_32725"
       source_span:
         start:
-          offset: 40924
-          line: 524
+          offset: 33513
+          line: 511
           column: 1
         end:
-          offset: 41197
-          line: 524
-          column: 274
+          offset: 34321
+          line: 511
+          column: 809
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_40257"
+      unit_id: "normative_32725"
       source_span:
         start:
-          offset: 41198
-          line: 525
+          offset: 34322
+          line: 512
           column: 1
         end:
-          offset: 41511
-          line: 525
-          column: 314
+          offset: 34632
+          line: 512
+          column: 311
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6778"
+      unit_id: "normative_6190"
       source_span:
         start:
-          offset: 6778
-          line: 62
+          offset: 6190
+          line: 60
           column: 1
         end:
-          offset: 6799
-          line: 62
+          offset: 6211
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6778"
+      unit_id: "normative_6190"
       source_span:
         start:
-          offset: 6827
-          line: 66
+          offset: 6239
+          line: 64
           column: 1
         end:
-          offset: 7721
-          line: 73
-          column: 170
+          offset: 7344
+          line: 71
+          column: 253
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30592"
+      unit_id: "normative_25335"
       source_span:
         start:
-          offset: 30592
-          line: 479
+          offset: 25335
+          line: 472
           column: 1
         end:
-          offset: 30632
-          line: 479
+          offset: 25375
+          line: 472
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40257"
+      unit_id: "normative_32725"
       source_span:
         start:
-          offset: 40257
-          line: 518
+          offset: 32725
+          line: 505
           column: 1
         end:
-          offset: 40279
-          line: 518
+          offset: 32747
+          line: 505
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1111,5 +1021,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9586955efd61fe8c21316814c5f0d05b005587210505dfb1bfe13078b81f127c"
-  generated_content_sha256: "sha256:bcc8338088431ae46a9a637ead22388e952b57af0d6a6d7c214318db6e84fae7"
+    sha256: "sha256:1933f5b9c295b8b7670a49239c3c6067ad3dda73b804fe7e30fac6bf8e4aed70"
+  generated_content_sha256: "sha256:5f761e280e4b0a47dc30e9740fe56b31f76d30e6b1cf4f598f972a0818c02f76"

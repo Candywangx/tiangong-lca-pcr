@@ -5,53 +5,57 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Modular stone-CNC vacuum workholding pod assembly
+# Machining of cast-aluminium blade-guard bodies for stationary stone saws
 
 ## 1. Scope and Applicability
 
-Manufacture by assembly of a new standalone modular two-level vacuum workholding pod for a stationary CNC stone machining table. The defined route receives individually finished top/base plates, structural and air-distribution posts, friction pad, upper/lower perimeter seals, interface O-rings, straight push-in fitting and separate ordinary/vented screws. It includes incoming geometry/identity inspection, conditional qualified local minor preparation, matched assembly/seal seating/torque, upper/lower vacuum-path and geometric acceptance, independent complete net weighing and dispatch. Actual drawing, compound/material, interface and included component configuration are declared for each pod; a source illustration does not identify material alloy or polymer chemistry.
+Manufacture by dry machining and deburring of one independently supplied cast-aluminium blade-guard body dedicated to a stationary stone-saw host of HS8464. The foreground begins with its rough cast blank, verifies actual alloy and casting state, machines the declared mounting/closure interfaces, deburrs and independently inspects/weighs the accepted bare body. The finished item is a protective cover part of HS8466.91, not a work holder, cutting tool, spindle or complete saw. Any brand is eligible under the same actual drawing, material, completion and route conditions.
 
-Exclude complete stone CNC machines, general vacuum pumps/generators/manifolds/hoses, lifting/handling suction cups, whole clamping tables or sets, independently sold replacement seals/pads/repair kits, refurbishment and customer stone-cutting services. Bought complete-pod resale/testing-only, integral one-piece or other host/material architecture requires separate applicability. Plate/post machining, casting and finishing, pad/seal compounding/moulding/vulcanization and screw/fitting production are upstream supplied-part processes, not implicit local operations. External host, workpiece, table, pump, test fixture and packaging excluded from product M. Actual manufacturing test support and rework burdens included; no operating life, holding capacity, machining yield or full cradle-to-gate assertion.
+Exclude vacuum workholding pods/chucks under8466.20, general-purpose covers, lifting cups, complete guard kits with pumps/nozzles/hoses, cutting blades, shafts/motors, plastic or steel covers, in-house casting, wet machining, coatings, complete-machine assembly, installation, safety certification claims and cutting services. A bare body is not a certified installed guarding system.
 
-Existing mineral-and-cold-glass-working-machine-tools covers complete hosts and expressly excludes separately sold components. Existing broad tool/work-holder methodology covers broad dedicated holders and offers reusable make/buy, normalization and acceptance controls; it is relevant prior methodology, not an absent record. This narrower modular stone-pod assembly case needs independent matched two-level seal protrusion/contact datum, solid versus vented screw and air-post circuit routing, installed pad/compound/supplier scope, table-side versus workpiece-side leak acceptance and frame-free standalone net M. General chuck/closed hydraulic expansion rules do not establish these interface facts. The new candidate is a bounded subroute refinement, not another universal work-holder PCR or code-only duplicate. Mapping/category placement between44251 workholders and44252 host-specific accessories is unresolved scientific review; no accepted mapping claimed. No other author unfrozen canonical content inspected.
+Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping.
+
+The cited manufacturer examples establish product architecture, not a universal recipe, a required brand/model or actual factory quantities. The selected route and material require current producer records. This is a candidate method awaiting scientific review; a classification decision neither completes a dataset nor approves safety or performance. Sources: `unsd-cpc3-white-2026`; `gmm-stone-guard`。
 
 ## 2. Product Category Identity
 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.metal-products-machinery-and-equipment.special-purpose-machinery.parts-and-accessories-for-the-goods-of-subclass-44221-parts-and-accessories-of-machine-ea60c7f9 |
-| classification_refs | CPC:3.0:44252; narrower; candidate placement review, no accepted mapping |
-| covered_products | Manufacture by assembly of a new standalone modular two-level vacuum workholding pod for a stationary CNC stone machining table. The defined route receives individually finished top/base plates, structural and air-distribution posts, friction pad, upper/lower perimeter seals, interface O-rings, straight push-in fitting and separate ordinary/vented screws. It includes incoming geometry/identity inspection, conditional qualified local minor preparation, matched assembly/seal seating/torque, upper/lower vacuum-path and geometric acceptance, independent complete net weighing and dispatch. Actual drawing, compound/material, interface and included component configuration are declared for each pod; a source illustration does not identify material alloy or polymer chemistry. |
-| excluded_products | Exclude complete stone CNC machines, general vacuum pumps/generators/manifolds/hoses, lifting/handling suction cups, whole clamping tables or sets, independently sold replacement seals/pads/repair kits, refurbishment and customer stone-cutting services. Bought complete-pod resale/testing-only, integral one-piece or other host/material architecture requires separate applicability. Plate/post machining, casting and finishing, pad/seal compounding/moulding/vulcanization and screw/fitting production are upstream supplied-part processes, not implicit local operations. External host, workpiece, table, pump, test fixture and packaging excluded from product M. Actual manufacturing test support and rework burdens included; no operating life, holding capacity, machining yield or full cradle-to-gate assertion. |
-| representative_product | One independently accepted modular stone-table workholding pod of one declared geometry/height/seal/circuit configuration; BLICK anatomy illustrates a historical square model, product page a separate round model. |
-| production_route | Incoming finished-part verification and conditional preparation; Matched pod mechanical and seal assembly; Geometric and two-surface vacuum acceptance; Complete pod weighing and separate packaging |
-| market_state | New complete fitted clean dry pod sold alone. External pump/manifold/tubes/table/workpiece not fitted output, protective packaging separate. |
+| classification_refs | CPC 3.0:44252; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md |
+| covered_products | Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw |
+| excluded_products | Exclude vacuum workholding pods/chucks under8466.20, general-purpose covers, lifting cups, complete guard kits with pumps/nozzles/hoses, cutting blades, shafts/motors, plastic or steel covers, in-house casting, wet machining, coatings, complete-machine assembly, installation, safety certification claims and cutting services. A bare body is not a certified installed guarding system. |
+| representative_product | Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw |
+| production_route | Rough-casting receipt and dry interface machining; Dry edge deburring; Bare guard-body acceptance, weighing and protection |
+| market_state | New independently accepted complete declared product at this manufacturing gate; removable packaging is separate. |
 
 ## 3. Reference Flow
 
 | Field | Value |
 | --- | --- |
-| What | Manufacture and independently accept one configured stone-CNC vacuum pod accessory. |
-| How much | 1kg accepted complete net pod output using actual M kg per same-configuration unit. One unit means one fitted pod, not cup set/table/host or workpiece load. |
-| How well | Released geometry/material/compound and supplied content, installed upper/lower seals/pad/posts/fitting/solid-vented screws, dimensional and separate declared circuit leakage results from the actual current plan. No universal vacuum, holding force, tolerance or fatigue threshold. |
-| How long or cycle | One manufacturing acceptance and delivery cycle; no operational lifetime or stone-cutting service. |
-| reference_flow_link | `finished_machine` |
+| What | Manufacture the declared complete accepted product |
+| How much | 1 kg accepted net product; per-unit inventory divided by actual M |
+| How well | Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping. Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance. |
+| How long or cycle | One manufacturing/acceptance cycle at the declared gate; no service-life or equal-performance assumption. |
+| reference_flow_link | finished_product |
 
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Complete modular stone-CNC vacuum workholding pod |
+| Reference product flow | Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | pod model/serial/drawing revision/shape/height; designated stone-CNC table interface and workpiece contact datum; top/base/post/air-post actual supplied geometry/grade/coating; pad and each seal compound/hardness/profile and supplier lot; actual connector tube/thread/gasket inclusion; separate solid/vented screws and torque/vent routing; actual upper/lower cavity connectivity and leak test rig, vacuum/hold time/instrument criteria from current plan; whole fitted clean dry pod original net M kg and independent part-mass closure; period/site/accepted same-configuration count/rework/support allocation; supplier gates and unresolved flow/upstream/classification gaps |
+| Required qualifiers | part/model and released drawing/BOM revision; actual material/constituent state and supplier gate; complete accepted configuration/serial/lot; mandatory classification and ownership evidence; actual site/period and accepted count; same-configuration calibrated net M, raw readings/tare/uncertainty; actual consumed supplies and separately measured waste/emissions; meter and stock records; actual causal allocation and exclusions; stationary stone-saw host and HS8464 purpose; dedicated guard-body drawing and HS8466.91 determination; actual cast alloy/certificate and rough-versus-finished supply state; dry-machining plan; mounting/closure interfaces and bare-body completion, no pump/nozzle or safety-certification equivalence |
+
+The exact reference-product UUID is unresolved. Keep this physical definition and measured mass basis; do not force a broad category, an old product UUID or an unmatched candidate. All required qualifiers belong in the later dataset metadata and original records.
 
 ## 4. Measurement and Unit Rules
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass. |
-| electricity_energy | prepare_power; assembly_power; acceptance_power; dispatch_power | Energy `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Meter actual kWh and multiply by3.6MJ/kWh; no pump rating times assumed duty. |
+| `reference_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass. |
+| `electricity_unit` | machining_electricity; deburring_electricity; release_electricity | Energy | MJ | Collect actual kWh and convert using1 kWh =3.6 MJ before applying normalize_mass; retain raw meter records and supply boundary. |
 
 ## 5. System Boundary
 
@@ -59,18 +63,20 @@ Existing mineral-and-cold-glass-working-machine-tools covers complete hosts and 
 
 | Field | Value |
 | --- | --- |
-| declared_starting_condition | Individually finished matched plate/post/pad/seal/fitting/screw inputs received; incoming qualification, actual conditional preparation, assembly, independent geometric/sealed-circuit acceptance and complete pod dispatch. |
-| starting_condition_role | foreground_start |
-| product_classification_scope | CPC3.0:44252 context; specific stone-table modular vacuum pod;44251 overlap review |
-| recursive_input_rule | Finished supplied plate/post machining/coating, elastomer production and hardware fabrication upstream. No raw alloy/resin inputs charged again with bought parts. Bought complete pod resale excluded; external CNC/pump not retained output. |
-| upstream_dataset_requirement | Match actual finished-part drawing/material/compound/coat/gate and supplied content, power voltage and actual transport/support/waste treatment before boundary extension. Unknown component chemistry/flow IDs disclosed. |
-| disclosure | Site/period/configuration/accepted count and actual bought/local operations, test rig/support attribution, missing upstream/transport/treatment/classification; foreground assembly not complete cradle-to-gate. |
+| declared_starting_condition | A separately purchased rough cast-aluminium guard-body blank, before the declared interface machining |
+| starting_condition_role | upstream_abstraction |
+| product_classification_scope | CPC 3.0:44252; narrower |
+| recursive_input_rule | Purchased input parts/rough blanks/modules retain their actual less-complete supply gate. Do not consume a finished same-output product to manufacture itself. Internal transfer is not a second external purchase; bought-module contents are not duplicated as separate raw inputs. |
+| upstream_dataset_requirement | Match each actual input material/module, energy supplier, transport and waste receiver by composition, completion, technology, geography and period. Missing upstream links remain disclosed gaps, not zero burdens. |
+| disclosure | Declared foreground only; input production/casting or subsystem manufacture is upstream. Extend missing actual operations atomically before quantitative completion; no automatic complete cradle-to-gate or comparative-performance claim. |
+
+### Boundary Rules
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| boundary_supply | prepare; assembly | One actual component per row; supplied machined metal-looking plates/posts need original grade/coating records, no image-to-alloy inference. Finished pad/seals require individual compound/profile and actual adhesive if used as separate formulation. | anatomy-pod-method |
-| boundary_support | acceptance | Table-side and workpiece-side reference surfaces, external pump, hose, gauge and test plate are reusable test support, not shipped pod. Meter actual demand; document support reuse and attribution. No routine customer slab cutting or ghosting waste counted. | ghost-pod-method |
-| boundary_qualification | acceptance | Test configured upper/lower circuits according to original current plan; historical anatomy dimensions/quantity and advertised precision not universal criteria. Exact contemporary approved tolerances/vacuum/time/leak limit must have traceable drawing/test origin. | about-pod-method; anatomy-pod-method |
+| `classification_boundary` | dataset | Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping. | `unsd-cpc3-white-2026`; `gmm-stone-guard` |
+| `completion_boundary` | reference product | Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance. | `unsd-cpc3-white-2026`; `gmm-stone-guard` |
+| `actual_operations` | all_processes | Include actual setup, extraction/support, attributable rejects/rework, inspection and protection. Do not charge future customer operation or permanent equipment mass to the accepted product. Outsourced processing/services need explicit unit and scope without double counting. | `foreground-records` |
 
 ## 6. Process Inventory Structure
 
@@ -78,108 +84,47 @@ Existing mineral-and-cold-glass-working-machine-tools covers complete hosts and 
 
 | process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
-| `prepare` | Incoming finished-part verification and conditional preparation | required | Verify each supplied part grade/compound/geometry/finish and datum. Actual qualified minor deburring/cleaning is conditional; no bulk fabrication inferred. | foreground_manufacturing | 1kg accepted complete pod; actual conditional exchanges only |
-| `assembly` | Matched pod mechanical and seal assembly | required | Build one released top/base/post configuration, seat pad/top/bottom seals and individual O-rings, install exact connector and separate vented/solid screws; preserve vacuum channels and torque records. | foreground_manufacturing | 1kg accepted complete pod; actual conditional exchanges only |
-| `acceptance` | Geometric and two-surface vacuum acceptance | required | Measure configured height/contact parallelism, pad/seal seating and circuit connectivity. Verify each declared workpiece-side/table-side seal and fitting path using actual current calibrated acceptance plan, isolate test-rig leaks and reusable test stock; no customer cutting test presumed. | foreground_manufacturing | 1kg accepted complete pod; actual conditional exchanges only |
-| `dispatch` | Complete pod weighing and separate packaging | required | Record accepted serial/configuration and original calibrated net M of the whole fitted dry pod excluding table/workpiece/pump/fixture and external packaging; label and dispatch separately. | foreground_manufacturing | 1kg accepted complete pod; actual conditional exchanges only |
+| `machining` | Rough-casting receipt and dry interface machining | required | Supplier certificate establishes actual cast alloy and rough state; account for machining/extraction and measured chip removal. | foreground | one accepted complete finished unit normalized using M |
+| `deburring` | Dry edge deburring | required | Actual declared bonded aluminium-oxide abrasive and collection; no wet coolant process implied. | foreground | one accepted complete finished unit normalized using M |
+| `release` | Bare guard-body acceptance, weighing and protection | required | Actual mounting/closure geometry and complete bare body, with no nozzle/pump/host mass. | foreground | one accepted complete finished unit normalized using M |
 
-### Process: Incoming finished-part verification and conditional preparation (`prepare`)
+### Process: Rough-casting receipt and dry interface machining (`machining`)
 
-Verify each supplied part grade/compound/geometry/finish and datum. Actual qualified minor deburring/cleaning is conditional; no bulk fabrication inferred.
+Supplier certificate establishes actual cast alloy and rough state; account for machining/extraction and measured chip removal.
 
 #### Inputs
 
 ##### Product flows
 
-###### Finished CNC stone vacuum-pod base plate (`base_plate`)
+###### Rough cast-aluminium blade-guard body blank (`rough_guard_casting`)
 
-One actual supplied finished base plate, declared grade/coating, drawing, seal seat and lower datum; measured kg, supplier machining upstream. Metal-looking source image does not establish aluminium alloy.
+Actual net measured exchange; record lot, state and transfer gate.
 
-- Selected flow: Finished CNC stone vacuum-pod base plate
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_prepare.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Rough cast-aluminium blade-guard body blank
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_machining.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_prepare`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_machining`
+- Sources: `foreground-records`
 
-###### Finished CNC stone vacuum-pod top plate (`top_plate`)
+###### Alternating-current electricity (`machining_electricity`)
 
-One actual finished top plate with channel geometry/pad mounting face, grade/coating and upper datum, kg; not generic raw sheet or whole cup again.
+Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours.
 
-- Selected flow: Finished CNC stone vacuum-pod top plate
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_prepare.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Alternating-current electricity
+- Flow property / unit: Energy / MJ
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_machining.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_prepare`
-- Sources:
-
-###### Finished vacuum-pod structural support post (`support_post`)
-
-One actual post grade/height/diameter/end-face drawing kg; identical multiple pieces counted by actual installed quantity, different length/grade each separate.
-
-- Selected flow: Finished vacuum-pod structural support post
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_prepare.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_prepare`
-- Sources:
-
-###### Finished vacuum-pod air-distribution post (`air_post`)
-
-One actual supplied drilled-port post, grade and internal routing, kg, distinct from plain structural post; verify actual upper/lower circuit connection.
-
-- Selected flow: Finished vacuum-pod air-distribution post
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_prepare.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_prepare`
-- Sources:
-
-###### Alternating current (`prepare_power`)
-
-Actual below1kV incoming inspection, conditional qualified local touch-up and preparation, no upstream plate machining assumed local.
-
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
-- Flow property / unit: Energy `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_prepare.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_prepare`
-- Sources:
-
-###### Tap water (`wash_water`)
-
-Conditional actual municipal cleaning makeup kg only; actual aqueous cleaners separate identified formulations, not water abstraction or wastewater.
-
-- Selected flow: Tap water `d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_prepare.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_prepare`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_machining`
+- Sources: `foreground-records`
 
 ##### Waste flows
 
@@ -191,195 +136,60 @@ Conditional actual municipal cleaning makeup kg only; actual aqueous cleaners se
 
 ##### Waste flows
 
-###### Pod-part aqueous cleaning effluent sent to treatment (`wash_effluent`)
+###### Segregated dry cast-aluminium machining chips for an external receiver (`aluminium_chips`)
 
-Only actual measured contaminated liquid stream with original composition and destination, kg; not tap water or elementary clean-water emission. Split other actual waste streams.
+Actual net measured exchange; record lot, state and transfer gate.
 
-- Selected flow: Pod-part aqueous cleaning effluent sent to treatment
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_prepare.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Segregated dry cast-aluminium machining chips for an external receiver
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_machining.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_prepare`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_machining`
+- Sources: `foreground-records`
 
 ##### Elementary flows
 
-###### Particulate matter, particle size unspecified (`particle_air`)
+### Process: Dry edge deburring (`deburring`)
 
-Only documented conditional dry mechanical touch-up with actual post-control particulate sampling, immediate unspecified air and unspecified size. No dust presumed from inspection/wet cleaning; captured material separately identified.
-
-- Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_prepare.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_prepare`
-- Sources:
-
-### Process: Matched pod mechanical and seal assembly (`assembly`)
-
-Build one released top/base/post configuration, seat pad/top/bottom seals and individual O-rings, install exact connector and separate vented/solid screws; preserve vacuum channels and torque records.
+Actual declared bonded aluminium-oxide abrasive and collection; no wet coolant process implied.
 
 #### Inputs
 
 ##### Product flows
 
-###### Finished vacuum-pod workpiece friction pad (`pad`)
+###### Bonded aluminium-oxide dry-deburring disc (`abrasive_disc`)
 
-One actual supplied finished part with individual supplier compound/material formulation, grade/hardness/geometry and mass kg; no raw resin/vulcanization counted locally. Do not infer rubber type from colour, substitute liquid sealant or pool pad/top/bottom/O-ring. Identical multiples recorded, distinct compounds/sizes split.
+Actual net measured exchange; record lot, state and transfer gate.
 
-- Selected flow: Finished vacuum-pod workpiece friction pad
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Bonded aluminium-oxide dry-deburring disc
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_deburring.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_deburring`
+- Sources: `foreground-records`
 
-###### Finished vacuum-pod upper perimeter seal (`top_seal`)
+###### Alternating-current electricity (`deburring_electricity`)
 
-One actual supplied finished part with individual supplier compound/material formulation, grade/hardness/geometry and mass kg; no raw resin/vulcanization counted locally. Do not infer rubber type from colour, substitute liquid sealant or pool pad/top/bottom/O-ring. Identical multiples recorded, distinct compounds/sizes split.
+Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours.
 
-- Selected flow: Finished vacuum-pod upper perimeter seal
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Alternating-current electricity
+- Flow property / unit: Energy / MJ
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_deburring.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Finished vacuum-pod lower perimeter seal (`bottom_seal`)
-
-One actual supplied finished part with individual supplier compound/material formulation, grade/hardness/geometry and mass kg; no raw resin/vulcanization counted locally. Do not infer rubber type from colour, substitute liquid sealant or pool pad/top/bottom/O-ring. Identical multiples recorded, distinct compounds/sizes split.
-
-- Selected flow: Finished vacuum-pod lower perimeter seal
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Finished vacuum-pod post-interface O-ring (`post_oring`)
-
-One actual supplied finished part with individual supplier compound/material formulation, grade/hardness/geometry and mass kg; no raw resin/vulcanization counted locally. Do not infer rubber type from colour, substitute liquid sealant or pool pad/top/bottom/O-ring. Identical multiples recorded, distinct compounds/sizes split.
-
-- Selected flow: Finished vacuum-pod post-interface O-ring
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Finished straight push-in vacuum-pod tube fitting (`straight_fitting`)
-
-One supplied actual connector tube OD/thread/interface seal and material, received kg, assembled complete; installed integrated O-ring included once, not duplicated. External tubing/manifold is outside pod output.
-
-- Selected flow: Finished straight push-in vacuum-pod tube fitting
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Finished vacuum-pod lower flat-head screw (`lower_screw`)
-
-One actual screw grade/coating/head/thread/length drawing kg; preserve solid versus through-vented bore. Source keys9/10/12/13 are one historical model, not universal M10 dimensions or quantity. Original supplied material records required; not infer steel from colour.
-
-- Selected flow: Finished vacuum-pod lower flat-head screw
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Finished vacuum-pod lower vented flat-head screw (`lower_vent_screw`)
-
-One actual screw grade/coating/head/thread/length drawing kg; preserve solid versus through-vented bore. Source keys9/10/12/13 are one historical model, not universal M10 dimensions or quantity. Original supplied material records required; not infer steel from colour.
-
-- Selected flow: Finished vacuum-pod lower vented flat-head screw
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Finished vacuum-pod upper mounting screw (`upper_screw`)
-
-One actual screw grade/coating/head/thread/length drawing kg; preserve solid versus through-vented bore. Source keys9/10/12/13 are one historical model, not universal M10 dimensions or quantity. Original supplied material records required; not infer steel from colour.
-
-- Selected flow: Finished vacuum-pod upper mounting screw
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Finished vacuum-pod upper vented mounting screw (`upper_vent_screw`)
-
-One actual screw grade/coating/head/thread/length drawing kg; preserve solid versus through-vented bore. Source keys9/10/12/13 are one historical model, not universal M10 dimensions or quantity. Original supplied material records required; not infer steel from colour.
-
-- Selected flow: Finished vacuum-pod upper vented mounting screw
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
-
-###### Alternating current (`assembly_power`)
-
-Actual below1kV assembly/torque tooling demand only; external vacuum service for acceptance attributed in acceptance power, no bought complete pod double charge.
-
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
-- Flow property / unit: Energy `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_assembly`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_deburring`
+- Sources: `foreground-records`
 
 ##### Waste flows
 
@@ -391,80 +201,90 @@ Actual below1kV assembly/torque tooling demand only; external vacuum service for
 
 ##### Waste flows
 
+###### Spent bonded aluminium-oxide deburring disc with retained aluminium (`spent_disc`)
+
+Actual net measured exchange; record lot, state and transfer gate.
+
+- Selected flow: Spent bonded aluminium-oxide deburring disc with retained aluminium
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_deburring.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_deburring`
+- Sources: `foreground-records`
+
+###### Collected aluminium-bearing dry abrasive dust for external treatment (`collected_abrasive_dust`)
+
+Actual net measured exchange; record lot, state and transfer gate.
+
+- Selected flow: Collected aluminium-bearing dry abrasive dust for external treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_deburring.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_deburring`
+- Sources: `foreground-records`
+
 ##### Elementary flows
 
-### Process: Geometric and two-surface vacuum acceptance (`acceptance`)
+###### Aluminium particulate released to the actual receiving air subcompartment (`aluminium_dust_air`)
 
-Measure configured height/contact parallelism, pad/seal seating and circuit connectivity. Verify each declared workpiece-side/table-side seal and fitting path using actual current calibrated acceptance plan, isolate test-rig leaks and reusable test stock; no customer cutting test presumed.
+Only measured final environmental species release after actual collection, not all chip or workplace dust mass.
+
+- Selected flow: Aluminium particulate released to the actual receiving air subcompartment
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_deburring.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_deburring`
+- Sources: `foreground-records`
+
+### Process: Bare guard-body acceptance, weighing and protection (`release`)
+
+Actual mounting/closure geometry and complete bare body, with no nozzle/pump/host mass.
 
 #### Inputs
 
 ##### Product flows
 
-###### Alternating current (`acceptance_power`)
+###### Alternating-current electricity (`release_electricity`)
 
-Actual below1kV dimensional/metrology and test-rig vacuum pump energy attributed to pod tests; pump is reusable support not retained output or an industrial-vacuum-service proxy.
+Meter actual attributable kWh including declared extraction/support, then multiply by3.6 MJ/kWh. On-site generation and purchased supply must not duplicate each other; no catalogue machine power times assumed hours.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
-- Flow property / unit: Energy `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_acceptance.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Selected flow: Alternating-current electricity
+- Flow property / unit: Energy / MJ
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_release.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_acceptance`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_release`
+- Sources: `foreground-records`
 
-##### Waste flows
+###### Uncombined non-adhesive low-density-polyethylene shipping film (`ldpe_wrap`)
 
-##### Elementary flows
-
-#### Outputs
-
-##### Product flows
-
-##### Waste flows
-
-##### Elementary flows
-
-### Process: Complete pod weighing and separate packaging (`dispatch`)
-
-Record accepted serial/configuration and original calibrated net M of the whole fitted dry pod excluding table/workpiece/pump/fixture and external packaging; label and dispatch separately.
-
-#### Inputs
-
-##### Product flows
-
-###### Alternating current (`dispatch_power`)
-
-Actual below1kV weighing/packing demand; net product M collected before external packaging, no fictitious permanent pump installed.
-
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
-- Flow property / unit: Energy `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_dispatch.
-- Value mode: foreground_record
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_dispatch`
-- Sources:
-
-###### Low-density polyethylene foil (PE-LD) (`film`)
-
-Conditional actual noncellular nonadhesive PE-LD protective foil kg; external packaging outside M and actual other packaging separate.
+Actual removable film only; exclude from product M.
 
 - Selected flow: Low-density polyethylene foil (PE-LD) `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_dispatch.
-- Value mode: foreground_record
-- Specificity: site_specific
+- Flow property / unit: Mass / kg
+- Amount rule: Apply normalize_mass to q_item; reference_mass; cp_release.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
-- Basis kind: reference_flow
-- Evidence kind: collected_record
-- Collection protocol: `cp_dispatch`
-- Sources:
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_release`
+- Sources: `foreground-records`
 
 ##### Waste flows
 
@@ -474,31 +294,31 @@ Conditional actual noncellular nonadhesive PE-LD protective foil kg; external pa
 
 ##### Product flows
 
-###### Complete modular stone-CNC vacuum workholding pod (`finished_machine`)
+###### Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw (`finished_product`)
 
-One actual accepted standalone two-level pad/plate/post pod, exact included seal/connector/screw configuration and finished net M kg; not assorted parts, complete CNC host, external vacuum pump/manifold/tube, replacement kit or lifting cup.
+Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance.
 
-- Selected flow: Complete modular stone-CNC vacuum workholding pod
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Selected flow: Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw
+- Flow property / unit: Mass / kg
 - Amount rule: 1 kg
-- Value mode: fixed_value
-- Specificity: site_specific
-- Normalization basis: per 1 kg reference flow
-- Basis kind: reference_flow
-- Evidence kind: collected_record
+- Value mode: `fixed_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow; collected per one accepted finished unit
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
 - Collection protocol: `cp_mass`
-- Sources:
+- Sources: `foreground-records`
 
 ##### Waste flows
 
 ##### Elementary flows
 
-## 7. Allocation Rules
+## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| allocation_direct | all processes | First separate work orders and meter/issue/stock/rework by same supplied configuration. Bought parts already contain their upstream manufacture; do not double-charge locally. Actual loss/rework/support burden divided by same-configuration accepted count, not ordered count. |  |
-| allocation_shared | shared test/preparation | For genuinely shared demand use measured causal machine/test time or metered load, disclose current original basis, denominator and sensitivity; economic basis only after documented physical causality unavailable. No flat ratio, rated capacity or universal scrap/recycling credit. |  |
+| `allocation_campaign` | shared resources | First subdivide by actual order/configuration and submeter. Allocate unavoidable shared station/test/extraction burdens by evidenced causal time/load or another measured driver, with complete same-period denominator and sensitivity. Reject/rework burdens remain divided by actual accepted same-configuration output; never increase accepted count with rejects. | `foreground-records` |
+| `scrap_disposition` | waste outputs | Keep unused stock return, internal reuse, external waste and a separately justified co-product distinct. Record actual recipient and treatment; no automatic avoided-material recycling credit, zero waste or co-product status merely from sale value. | `foreground-records` |
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
@@ -506,58 +326,50 @@ One actual accepted standalone two-level pad/plate/post pod, exact included seal
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_mass | dispatch | accepted complete output | measurement | model; configuration; serial number; accepted net mass M | Use traceable weighing records for the accepted complete unit of the same configuration. | kg | every accepted complete pod | matched manufacturing acceptance period | actual complete pod weighing station | accepted net mass per unit | whole fitted clean dry unit original calibrated readings/tare; independent installed-part mass closure; no table/pump/workpiece/test plate/packaging |
-| cp_prepare | prepare | independent atomic exchanges | foreground_record | part/drawing/grade/compound/supply state; independent kg issues returns stock; individual circuit/torque/height/test results; meter/sampling readings and time; same-configuration accepted count | Record each actual exchange separately with supplier part and issue/return/stock kg, calibrated utility meters, original post-control species sampling/exhaust/time only when actual. Preserve drawing/compound/height/connection configuration, work orders, matched accepted units, rejects/rework/support and waste destination. | kg; MJ | per unit/test and full period | same-configuration manufacturing/acceptance cycle | actual assembly/test site and declared supplied-part gates | attributable process exchange / accepted units | supplied component content/material and calibration/test uncertainty; stock and accepted count closure |
-| cp_assembly | assembly | independent atomic exchanges | foreground_record | part/drawing/grade/compound/supply state; independent kg issues returns stock; individual circuit/torque/height/test results; meter/sampling readings and time; same-configuration accepted count | Record each actual exchange separately with supplier part and issue/return/stock kg, calibrated utility meters, original post-control species sampling/exhaust/time only when actual. Preserve drawing/compound/height/connection configuration, work orders, matched accepted units, rejects/rework/support and waste destination. | kg; MJ | per unit/test and full period | same-configuration manufacturing/acceptance cycle | actual assembly/test site and declared supplied-part gates | attributable process exchange / accepted units | supplied component content/material and calibration/test uncertainty; stock and accepted count closure |
-| cp_acceptance | acceptance | independent atomic exchanges | foreground_record | part/drawing/grade/compound/supply state; independent kg issues returns stock; individual circuit/torque/height/test results; meter/sampling readings and time; same-configuration accepted count | Record each actual exchange separately with supplier part and issue/return/stock kg, calibrated utility meters, original post-control species sampling/exhaust/time only when actual. Preserve drawing/compound/height/connection configuration, work orders, matched accepted units, rejects/rework/support and waste destination. | kg; MJ | per unit/test and full period | same-configuration manufacturing/acceptance cycle | actual assembly/test site and declared supplied-part gates | attributable process exchange / accepted units | supplied component content/material and calibration/test uncertainty; stock and accepted count closure |
-| cp_dispatch | dispatch | independent atomic exchanges | foreground_record | part/drawing/grade/compound/supply state; independent kg issues returns stock; individual circuit/torque/height/test results; meter/sampling readings and time; same-configuration accepted count | Record each actual exchange separately with supplier part and issue/return/stock kg, calibrated utility meters, original post-control species sampling/exhaust/time only when actual. Preserve drawing/compound/height/connection configuration, work orders, matched accepted units, rejects/rework/support and waste destination. | kg; MJ | per unit/test and full period | same-configuration manufacturing/acceptance cycle | actual assembly/test site and declared supplied-part gates | attributable process exchange / accepted units | supplied component content/material and calibration/test uncertainty; stock and accepted count closure |
+| `cp_mass` | release | reference product | weighing_record | model; configuration; serial/lot; accepted net mass M; measured tare; calibrated scale readings; uncertainty; complete BOM and release identity | Weigh the accepted complete unit on a calibrated scale, excluding transport packaging; reconcile the same configuration and acceptance record. | kg | each accepted configuration/lot | actual stated period | declared product release gate | accepted net mass per unit | Original readings, calibration/tare/uncertainty and independent complete-configuration closure |
+| `cp_machining` | machining | individual exchanges | production_record | row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence | Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct. | kg for mass; MJ for electricity | each order/lot and actual observation | complete stated period and stock dates | Rough-casting receipt and dry interface machining | attributable exchange amount / accepted units | Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration |
+| `cp_deburring` | deburring | individual exchanges | production_record | row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence | Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct. | kg for mass; MJ for electricity | each order/lot and actual observation | complete stated period and stock dates | Dry edge deburring | attributable exchange amount / accepted units | Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration |
+| `cp_release` | release | individual exchanges | production_record | row_id; order/configuration/lot; accepted units; original quantity/unit; issues/returns/opening/closing stock; meter allocation; actual waste recipient/species; rejects/rework; classification evidence | Collect each actual row separately with calibrated weighing or raw electricity meters. Net issues by returns and actual stock movement; keep retained product constituents, waste transfers and final emissions distinct. Convert electricity kWh to MJ before aggregation. Missing records, true zero and documented non-applicability are distinct. | kg for mass; MJ for electricity | each order/lot and actual observation | complete stated period and stock dates | Bare guard-body acceptance, weighing and protection | attributable exchange amount / accepted units | Raw quantity and stock records, actual same-configuration counts, supplier/receiver records and calibration |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| normalize_mass | base_plate; top_plate; support_post; air_post; prepare_power; wash_water; wash_effluent; particle_air; pad; top_seal; bottom_seal; post_oring; straight_fitting; lower_screw; lower_vent_screw; upper_screw; upper_vent_screw; assembly_power; acceptance_power; dispatch_power; film | q_ref = q_item / M; q_item = exchange amount per one accepted finished unit; q_ref = exchange amount per 1 kg reference flow. | q_item; M; cp_mass | q_ref |  |
-
-q_item is actual attributed exchange after issue/return/stock/rework balances divided by complete accepted same-configuration pod count. M comes independently from the same fitted net configuration. Preserve kg or MJ numerator; purchased finished part masses measured independently, counts supplementary. A count/area/volume identity is not automatically unsuitable, but conversion requires original same-part physical measurement and uncertainty; never rewrite its public property to Mass. No capacity/load/catalog shipping mass or invented unit weight.
+| `normalize_mass` | all inventory rows | q_ref = q_item / M; q_item = exchange amount per one accepted finished unit; q_ref = exchange amount per 1 kg reference flow. | q_item; M; cp_mass | q_ref |  |
 
 ### Data Quality Requirements
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| quality_mass | finished_machine | Original same-configuration whole pod weighing with all installed specified plates/posts/pad/seals/O-rings/fitting/screws and any retained adhesive. Use calibrated suitable-capacity balance, controlled fixture tare, date/serial/configuration/repeats/uncertainty. Exclude host/table/pump/manifold/hoses/workpiece/test plate/temporary fixtures/packaging and loose spares. Independently sum actual installed supplied part masses and actual retained additions versus M; count/ship mass/catalog dimensions cannot replace physical originals. | actual complete-unit weighing, supplier/part independent mass balance |
-| quality_geometry | prepare; acceptance | Current approved matched plate/post heights, assembly datum, top/base contact parallelism and flatness, pad seating/friction-surface cleanliness and sealed perimeter geometry. Preserve actual drawing acceptance criterion and measured readings; one historical square200x200 anatomy and current round page are different products. Advertised+0.05/-0.00 tolerance is manufacturer case only, not universal pass criterion. | anatomy-pod-method; about-pod-method; current drawing/metrology originals |
-| quality_seal | assembly; acceptance | Trace individual actual pad, top/bottom seal and interface O-ring material/compound/lot/profile, compression/protrusion/seating and compatibility with declared table/workpiece and cleaning media. Do not infer NBR/PU/silicone from colour or hard-rubber class from generic seal. Bought finished seals upstream, actual adhesive/grease/cleaner additions separately identified and counted once. Damaged/incorrect seats/rework documented; service notice supports checking seal/fitting condition but supplies no factory hardness/pressure threshold. | anatomy-pod-method; ghost-pod-method; actual supplier compound/assembly records |
-| quality_circuit | assembly; acceptance | Verify original air-post ports and supplied fitting type/thread/tube OD/internal included seal. Distinguish top and base ordinary/vented screws; bore/torque/restriction cannot be collapsed into generic screws. Independently test every declared table-side/workpiece-side path, vacuum isolation and leak/hold performance at original plan pressure/time/limit with calibrated gauges and validated rig blank leak. Record actual support energy/test plate reuse; no lifting safety or stone-cut throughput claim. | anatomy-pod-method; ghost-pod-method; original current circuit/leak/torque tests |
-| quality_identity | all flows | Public44252 finished parts and44251 workholders are relevant broad category candidates, not exact supplied modular pod proof. Classification placement reviewed independently from chemical/form/state applicability. Sealing-elements vulcanized/hard-rubber class does not prove actual specified compound; Steel screw does not prove source-specific grade/coating/vent state. Preserve actual property/unit chain; do not adopt component set/complete pump or vacuum service as one physical part. | public originals/property-unit chain and actual supplier qualification |
-| quality_emission | particle_air | Only actual documented conditional dry touch-up post-control unspecified-size particulate to immediate unspecified air. No emission inferred from inspection/assembly/wet cleaning; captured debris, aqueous contamination and any measured size/species each separate correctly identified waste/elementary medium. Municipal water is technosphere product, not freshwater resource or wastewater; background electricity emissions not local air. | actual post-control sampling and liquid/solid waste records |
-| quality_complete | dataset | Close actual supplier BOM/issues/returns/stock and accepted count. Add any real separate adhesive, grease, cleaner formulation, wiping cloth, rejected part/material, spent liquid, captured debris, test coupon consumed and each packaging material when present; every row one actual physical part or chemical/media species. No pooled materials/waste, assumed quantity, solder/casting/rubber cure at assembly factory, or claimed complete upstream coverage. Scientific review pending; actual factory dataset originals required before use. | actual complete stock/BOM/meter/test closure |
+| `product_completion` | reference product | Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance. | Same-configuration BOM/drawing, independent original whole-product scale record and actual acceptance |
+| `classification_evidence` | dataset | Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping. | Non-operational supplier/product classification, ownership and production-account records |
+| `quantity_evidence` | all inventory rows | No actual producer quantities, M or defensible empirical ranges were supplied. Require original acquisition, uncertainties and actual conditional observations; never invent a weight, recipe or factor to fill a warning. The exact reference-product UUID and inventory identities without an explicitly selected UUID remain unverified; the UUID-bearing selected flows retain their declared physical and supply-state scope. | Actual acquisition and separate identity review before quantitative completion/publication |
 
 ## 9. Validation Rules
 
-| rule_id | applies_to | rule | source_ids |
+| rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| validation_reference | finished_machine | Exactly1kg accepted complete fitted pod output, precise reference name equals finished_machine. Candidate UUID gap registered under exact row_id. Require original cp_mass actual M and independent fitted-part closure; formula/schema pass is not scientific approval. |  |
-| validation_basis | inventory | Stable lowercase row/rule/protocol references, actual kg/MJ numerator, same-configuration accepted count and independent M agree in both languages. No host/set/test plate mixed denominator or catalogue/net mass confusion. |  |
-| validation_scope | dataset | New independently supplied two-level stone-pod assembly with original pad/seal/circuit/datum acceptance; whole host, bought finished-pod resale, lifting cup and repair service excluded. Exact category/method overlap review remains open, not an accepted mapping. |  |
-| validation_atomic | all flows | One physical specified part or chemical/medium per row. Exact official Chinese UUID name and actual reference property/unit retained; gaps explicit, measured emissions conditional. |  |
+| `validate_classification` | dataset | Retain the declared HS8464 stationary stone-saw host, dedicated protective-cover part identity/drawing and HS8466.91 determination. Demonstrate that it neither holds the workpiece/tool nor constitutes general-purpose hardware; preserve the separate existing44251 mapping. | `unsd-cpc3-white-2026`; `gmm-stone-guard` |
+| `validate_mass` | all inventory rows | Require independently measured positive same-configuration M and cp_mass. Every non-reference row applies normalize_mass using its actual protocol; the finished_product row is exactly1kg. Original counts, actual meter conversions and units must reconcile in both languages. |  |
+| `validate_boundary` | dataset | Exclude vacuum workholding pods/chucks under8466.20, general-purpose covers, lifting cups, complete guard kits with pumps/nozzles/hoses, cutting blades, shafts/motors, plastic or steel covers, in-house casting, wet machining, coatings, complete-machine assembly, installation, safety certification claims and cutting services. A bare body is not a certified installed guarding system. Reconcile the actual rough-blank mass to accepted guard-body mass, dry aluminium chips, collected abrasive-bearing dust and actual rejects/stock. Verify the drawing-controlled mounting/closure interfaces and retained body configuration without adopting catalogue blade diameters, casting composition, wall thickness or safety performance. | `unsd-cpc3-white-2026`; `gmm-stone-guard` |
+| `validate_atomic` | inventory | Every row names one physical or chemical exchange. Add any missing actual material, packaging, utility, waste or species separately; no pooled placeholder, unverified UUID, assumed emission or hidden upstream burden may be called verified or complete. | `foreground-records` |
 
 ## 10. Published Dataset Profile
 
 | Field | Value |
 | --- | --- |
-| dataset_role | foreground_manufacturing_module |
-| downstream_use | secondary_dataset; background_dataset |
-| allowed_use | Manufacture by assembly of a new standalone modular two-level vacuum workholding pod for a stationary CNC stone machining table. The defined route receives individually finished top/base plates, structural and air-distribution posts, friction pad, upper/lower perimeter seals, interface O-rings, straight push-in fitting and separate ordinary/vented screws. It includes incoming geometry/identity inspection, conditional qualified local minor preparation, matched assembly/seal seating/torque, upper/lower vacuum-path and geometric acceptance, independent complete net weighing and dispatch. Actual drawing, compound/material, interface and included component configuration are declared for each pod; a source illustration does not identify material alloy or polymer chemistry. |
-| excluded_use | Exclude complete stone CNC machines, general vacuum pumps/generators/manifolds/hoses, lifting/handling suction cups, whole clamping tables or sets, independently sold replacement seals/pads/repair kits, refurbishment and customer stone-cutting services. Bought complete-pod resale/testing-only, integral one-piece or other host/material architecture requires separate applicability. Plate/post machining, casting and finishing, pad/seal compounding/moulding/vulcanization and screw/fitting production are upstream supplied-part processes, not implicit local operations. External host, workpiece, table, pump, test fixture and packaging excluded from product M. Actual manufacturing test support and rework burdens included; no operating life, holding capacity, machining yield or full cradle-to-gate assertion. |
-| required_metadata | pod model/serial/drawing revision/shape/height; designated stone-CNC table interface and workpiece contact datum; top/base/post/air-post actual supplied geometry/grade/coating; pad and each seal compound/hardness/profile and supplier lot; actual connector tube/thread/gasket inclusion; separate solid/vented screws and torque/vent routing; actual upper/lower cavity connectivity and leak test rig, vacuum/hold time/instrument criteria from current plan; whole fitted clean dry pod original net M kg and independent part-mass closure; period/site/accepted same-configuration count/rework/support allocation; supplier gates and unresolved flow/upstream/classification gaps |
-| required_quality_disclosure | Candidate scientific review pending; actual matched supplied component material/compound/gates, geometry/dual-side circuit original acceptance, net M/uncertainty/independent mass closure, site/period/accepted count and support/rework attribution, all missing IDs/upstream/transport/treatment and unresolved category placement. Per-kg accessory assembly not comparable holding service or full cradle-to-gate. |
-| update_trigger | Part supplier/material/compound/interface, pad/seal/vent routing, height/datum/test plan, configuration/make-buy gate/site/period, new flow identities/source evidence or classification review outcome. |
+| dataset_role | foreground manufacturing dataset |
+| downstream_use | Declared compatible product input after quantitative completion and separate study/scientific review |
+| allowed_use | Accepted bare machined cast-aluminium blade-guard body dedicated to a stationary stone saw |
+| excluded_use | Exclude vacuum workholding pods/chucks under8466.20, general-purpose covers, lifting cups, complete guard kits with pumps/nozzles/hoses, cutting blades, shafts/motors, plastic or steel covers, in-house casting, wet machining, coatings, complete-machine assembly, installation, safety certification claims and cutting services. A bare body is not a certified installed guarding system. |
+| required_metadata | part/model and released drawing/BOM revision; actual material/constituent state and supplier gate; complete accepted configuration/serial/lot; mandatory classification and ownership evidence; actual site/period and accepted count; same-configuration calibrated net M, raw readings/tare/uncertainty; actual consumed supplies and separately measured waste/emissions; meter and stock records; actual causal allocation and exclusions; stationary stone-saw host and HS8464 purpose; dedicated guard-body drawing and HS8466.91 determination; actual cast alloy/certificate and rough-versus-finished supply state; dry-machining plan; mounting/closure interfaces and bare-body completion, no pump/nozzle or safety-certification equivalence |
+| required_quality_disclosure | Scoped candidate method; actual M/count/stock/uncertainty and allocation; classified product/ownership evidence; unresolved identities and range evidence; actual upstream/transport/receiver links and scientific review status. No classification acceptance establishes product safety or a completed footprint. |
+| update_trigger | Changed physical output, completion, material, route, classification/ownership, configuration, supplier or receiver requires renewed applicability and data review. |
 
 ## 11. Data Sources
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| product-pod-method | handbook | BLICK, 200mm Round Suction Cup, undated manufacturer HTML, product/height/fitting and separate replacement-seal supply; unpaginated. https://www.blickindustries.com/product/suction-cup-200-round/ | Stone/glass workholding family and configured product supply; round case not same BOM as square drawing; no price/dimension/capacity or lifetime rule. |
-| about-pod-method | handbook | BLICK, About, undated official manufacturer HTML, workholding solutions and individual dimensional checking; unpaginated. https://www.blickindustries.com/about/ | Manufacturer workholding and individual checked cup context; advertised precision example not prescribed universal tolerance or proof of actual supplier materials/factory test data. |
-| anatomy-pod-method | handbook | BLICK, Anatomy of a Suction Cup, June2022 retained manufacturer diagram, PDFpage1, 200x200 model12-200-10 exploded view and keys1-13. https://www.blickindustries.com/wp-content/uploads/2022/06/Anatomy200x200_20220620.pdf | Historical modular top/base/pad/seals/post/air-post/fitting/O-ring/solid versus vented screw anatomy only. No current mandatory dimensions/counts/alloy/compound or complete commercial included-kit assumption. Actual drawing and supply gate govern. |
-| ghost-pod-method | handbook | BLICK, Vacuum Pod Ghost Mark Information, retained April2024 manufacturer service document, PDFpage1 seal and fitting condition; page2 customer tubing/pod placement not manufacturing consumption. https://www.blickindustries.com/wp-content/uploads/2024/04/BI_Vacuum-Pod_Ghost-Mark_Info.pdf | Service-condition counterevidence shows seal/fitting condition and actual leakage matter; motivates independent declared factory interface tests without importing customer throughput/placement, ghost-mark diagnosis, pressure/hardness threshold or certification. |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44252; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | Classification and linked HS branch only; not all-leaf coverage or methodology approval. |
+| gmm-stone-guard | handbook | GMM Extra400 CN2, undated brochure, physical PDFpages6-7/printed6-7; https://www.gmm.it/Sites/315/WebExplorer/Products/download/Extra400.pdf | Stone-saw blade-cover accessory and cast-aluminium construction, distinct from vacuum workholding; actual alloy, rough-to-machined supply gate and interface records remain required. No catalogue dimensions, chemistry, pressure or performance adopted. |
+| foreground-records | dataset | Required future actual producer records; no measured factory dataset supplied. | Raw calibrated measurements, stock/lot records, supplier and receiver identity and actual release evidence; no quantitative default. |

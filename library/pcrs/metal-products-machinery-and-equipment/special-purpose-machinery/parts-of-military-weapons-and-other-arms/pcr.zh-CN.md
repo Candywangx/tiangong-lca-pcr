@@ -5,23 +5,25 @@ status: candidate
 sync_with: pcr.en-US.md
 ---
 
-# 惰性武器部件最终清洗环境核算
+# 惰性金属肩托本体最终清洗环境核算
 
 ## 1. 范围与适用性
 
-一种独立供货完整惰性金属武器部件的最终水性清洗、环境验收与包装环境前景核算。每数据集表示一个实际供货件及环境配置，不是杂零件池。此前技术加工全部属上游，记实际采购门、水、单一供洗涤剂配方、环境电、分别识别清洗废物、验收件数量及独立干净件质量。此核算无武器设计技术制造参数几何功能细节优化操作装配教程。适用须当前记录确认该非含能单部件路线，行业标签不能建立路线。
+产品类别限于单独供货、完整、干燥、惰性的金属肩托本体，专用于HS9303猎枪或步枪，并须有非操作性的供方或产品文件确认HS9305.20归属。排除木质或塑料肩托、通用五金或钣金件、没有该分类依据的支架及附件、机匣或动作机构或枪管或扳机部件、完整武器、弹药及相邻武器类别零件。仅记录零件类别、供方物项和环境配置，不要求或提供功能几何、武器建造、装配参数或性能操作说明。须为自营生产并验收自有清洗成品；客户所有零件的单纯清洗服务不属于本货物映射。来源：`unsd-cpc3-white-2026`；`wco-armament-parts-2022`。
+
+一种独立供货完整惰性金属肩托本体的最终水性清洗、环境验收与包装环境前景核算。每数据集表示一个实际供货件及环境配置，不是杂零件池。此前技术加工全部属上游，记实际采购门、水、单一供洗涤剂配方、环境电、分别识别清洗废物、验收件数量及独立干净件质量。此核算无武器设计技术制造参数几何功能细节优化操作装配教程。适用须当前记录确认该非含能单部件路线，行业标签不能建立路线。
 
 排除整武器车辆实弹含能部件弹药、多功能件总成、客户运行射击、机加热处理涂装等技术制造、武器集成功能试验维修翻新拆卸。边界始于物理完整供惰性件，此前制造留上游，非全部部件制造完整摇篮到门。清洗设置配方性能阈功能验收不属此方法。外包装可移工装未留清液复用搬运设施排产品M。
 
-当前worktree物质manifest扫描范围读取未见精确惰性武器部件最终清洗方法，旧44760留空脚手架；安全通材料计量可复用。先前自己完成44710环境方法为整供非实弹车辆涂料配方，属前方法，但件级验收数独干件M、批清库存收液滤擦废闭合为不同采购输出界。此候选不增武器建造法，按实单供件惰性状态最终清洗门限定细化，不仅分类代码；独重叠适用科学待审，无其他作者未冻结稿或接受映射声称。
+满足本方法声明的实体产品、分类和路线条件的各制造者及品牌均可适用。引用品牌及型号仅作示例，不是适用前提。
 
 ## 2. 产品类别识别
 
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.metal-products-machinery-and-equipment.special-purpose-machinery.parts-of-military-weapons-and-other-arms |
-| classification_refs | CPC:3.0:44760; narrower; no accepted mapping claimed |
-| covered_products | 一种独立供货完整惰性金属武器部件的最终水性清洗、环境验收与包装环境前景核算。每数据集表示一个实际供货件及环境配置，不是杂零件池。此前技术加工全部属上游，记实际采购门、水、单一供洗涤剂配方、环境电、分别识别清洗废物、验收件数量及独立干净件质量。此核算无武器设计技术制造参数几何功能细节优化操作装配教程。适用须当前记录确认该非含能单部件路线，行业标签不能建立路线。 |
+| classification_refs | CPC 3.0:44760；narrower；已接受限定范围分类映射；docs/adr/pcr91-nine-classification-review-20261209.md |
+| covered_products | 一种独立供货完整惰性金属肩托本体的最终水性清洗、环境验收与包装环境前景核算。每数据集表示一个实际供货件及环境配置，不是杂零件池。此前技术加工全部属上游，记实际采购门、水、单一供洗涤剂配方、环境电、分别识别清洗废物、验收件数量及独立干净件质量。此核算无武器设计技术制造参数几何功能细节优化操作装配教程。适用须当前记录确认该非含能单部件路线，行业标签不能建立路线。 |
 | excluded_products | 排除整武器车辆实弹含能部件弹药、多功能件总成、客户运行射击、机加热处理涂装等技术制造、武器集成功能试验维修翻新拆卸。边界始于物理完整供惰性件，此前制造留上游，非全部部件制造完整摇篮到门。清洗设置配方性能阈功能验收不属此方法。外包装可移工装未留清液复用搬运设施排产品M。 |
 | representative_product | 一种独供物理完整惰性金属件，可追供件环境修订，实际最终清洗后验收，不披功能几何使用教程。 |
 | production_route | 供惰性部件环境核验; 实际最终水性清洗环境台账; 环境库存及质量验收; 独立净件称量及独立包装 |
@@ -40,7 +42,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | 参考数量 | 1 |
-| 参考产品流 | 最终水性清洗后单一验收完整惰性金属武器部件 |
+| 参考产品流 | 最终水性清洗后单一验收完整惰性金属肩托本体 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
@@ -59,7 +61,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| declared_starting_condition | 一种独立供货完整惰性金属武器部件的最终水性清洗、环境验收与包装环境前景核算。每数据集表示一个实际供货件及环境配置，不是杂零件池。此前技术加工全部属上游，记实际采购门、水、单一供洗涤剂配方、环境电、分别识别清洗废物、验收件数量及独立干净件质量。此核算无武器设计技术制造参数几何功能细节优化操作装配教程。适用须当前记录确认该非含能单部件路线，行业标签不能建立路线。 |
+| declared_starting_condition | 一种独立供货完整惰性金属肩托本体的最终水性清洗、环境验收与包装环境前景核算。每数据集表示一个实际供货件及环境配置，不是杂零件池。此前技术加工全部属上游，记实际采购门、水、单一供洗涤剂配方、环境电、分别识别清洗废物、验收件数量及独立干净件质量。此核算无武器设计技术制造参数几何功能细节优化操作装配教程。适用须当前记录确认该非含能单部件路线，行业标签不能建立路线。 |
 | starting_condition_role | foreground_start |
 | product_classification_scope | CPC3.0:44760; single complete inert metal component only |
 | recursive_input_rule | 既往供件加工留上游，无原合金加成件重计，无本地技术加工武器装配推断，用实单供内含门，不假定来质量等成质量。 |
@@ -90,11 +92,11 @@ sync_with: pcr.en-US.md
 
 ##### 产品流
 
-###### 最终清洗前单一供货完整惰性金属武器部件（`incoming_component`）
+###### 最终清洗前单一供货完整惰性金属肩托本体（`incoming_component`）
 
 仅一种实际供货件配置、物理完整非含能金属部件，既往加工全上游，仅环境清单标识原kg，无功能几何技术教程。
 
-- 选定流： 最终清洗前单一供货完整惰性金属武器部件
+- 选定流： 最终清洗前单一供货完整惰性金属肩托本体
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则： 对 q_item 应用 normalize_mass；reference_mass；cp_prepare。
 - 数值来源模式： foreground_record
@@ -320,11 +322,11 @@ sync_with: pcr.en-US.md
 - 采集协议： `cp_acceptance`
 - 来源：
 
-###### 送外部回收的报废单一惰性金属武器部件（`rejected_component`）
+###### 送外部回收的报废单一惰性金属肩托本体（`rejected_component`）
 
 条件一种实同供件类型报废金属资格出kg接收方、核非含能状态，无固定回收信用或有用联产假定。
 
-- 选定流： 送外部回收的报废单一惰性金属武器部件
+- 选定流： 送外部回收的报废单一惰性金属肩托本体
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则： 对 q_item 应用 normalize_mass；reference_mass；cp_acceptance。
 - 数值来源模式： foreground_record
@@ -383,11 +385,11 @@ sync_with: pcr.en-US.md
 
 ##### 产品流
 
-###### 最终水性清洗后单一验收完整惰性金属武器部件（`finished_machine`）
+###### 最终水性清洗后单一验收完整惰性金属肩托本体（`finished_machine`）
 
 恰一种实供件配置物理完整非含能部件，记录环境最终清洗后原干净M kg；非杂件整武器实弹含能总成压力功能尺寸性能声称。
 
-- 选定流： 最终水性清洗后单一验收完整惰性金属武器部件
+- 选定流： 最终水性清洗后单一验收完整惰性金属肩托本体
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则： 1 千克
 - 数值来源模式： fixed_value
@@ -447,6 +449,8 @@ sync_with: pcr.en-US.md
 | validation_basis | inventory | 两语稳小写行规协议同件验数独完整干M与kgMJ分子一致，无批套武器混分母。 |  |
 | validation_safe | dataset | 仅安全环境最终清洗，排技术制造集成含能材，当前实惰性供件本地路线证缺留科学审，非虚构工序事实。 |  |
 | validation_atomic | all flows | 每行一实件配方物理废物种，UUID精官方中文实际属性单位状态，无混池强参考身份。 |  |
+| `classification_gate_44760` | dataset | 产品类别限于单独供货、完整、干燥、惰性的金属肩托本体，专用于HS9303猎枪或步枪，并须有非操作性的供方或产品文件确认HS9305.20归属。排除木质或塑料肩托、通用五金或钣金件、没有该分类依据的支架及附件、机匣或动作机构或枪管或扳机部件、完整武器、弹药及相邻武器类别零件。仅记录零件类别、供方物项和环境配置，不要求或提供功能几何、武器建造、装配参数或性能操作说明。须为自营生产并验收自有清洗成品；客户所有零件的单纯清洗服务不属于本货物映射。来源：`unsd-cpc3-white-2026`；`wco-armament-parts-2022`。 | `unsd-cpc3-white-2026`; `wco-armament-parts-2022` |
+
 
 ## 10. 发布数据集画像
 
@@ -454,7 +458,7 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | dataset_role | foreground_manufacturing_module |
 | downstream_use | secondary_dataset; background_dataset |
-| allowed_use | 一种独立供货完整惰性金属武器部件的最终水性清洗、环境验收与包装环境前景核算。每数据集表示一个实际供货件及环境配置，不是杂零件池。此前技术加工全部属上游，记实际采购门、水、单一供洗涤剂配方、环境电、分别识别清洗废物、验收件数量及独立干净件质量。此核算无武器设计技术制造参数几何功能细节优化操作装配教程。适用须当前记录确认该非含能单部件路线，行业标签不能建立路线。 |
+| allowed_use | 一种独立供货完整惰性金属肩托本体的最终水性清洗、环境验收与包装环境前景核算。每数据集表示一个实际供货件及环境配置，不是杂零件池。此前技术加工全部属上游，记实际采购门、水、单一供洗涤剂配方、环境电、分别识别清洗废物、验收件数量及独立干净件质量。此核算无武器设计技术制造参数几何功能细节优化操作装配教程。适用须当前记录确认该非含能单部件路线，行业标签不能建立路线。 |
 | excluded_use | 排除整武器车辆实弹含能部件弹药、多功能件总成、客户运行射击、机加热处理涂装等技术制造、武器集成功能试验维修翻新拆卸。边界始于物理完整供惰性件，此前制造留上游，非全部部件制造完整摇篮到门。清洗设置配方性能阈功能验收不属此方法。外包装可移工装未留清液复用搬运设施排产品M。 |
 | required_metadata | 单供件环境修订批及可追物理件ID、确认完整惰性非含能金属件状态；实际上游供门内含、不披功能几何；当前最终水洗环境工单单供配方SDS批状态；实水公用废接收；同配置验收数拒返；原校准完整干净件M kg独来成质量闭合；场期分配不确定性；身份上游运输处理科学适用缺口 |
 | required_quality_disclosure | 候选科学待审，实单件惰性门本地路线独干M不确定性验数来成平衡、配方废表场期重清共享分原、全缺身份上游运输处理监测缺。每kg部件最终清核算非整武器制造使用性能比完整摇篮到门。 |
@@ -466,3 +470,5 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | epa-environment | handbook | U.S. EPA, Metal Products and Machinery Effluent Guidelines, official HTML updated May13,2026, unpaginated overview/Facilities Covered/Related Categories/direct oily discharge sections. https://www.epa.gov/eg/metal-products-and-machinery-effluent-guidelines | 军械属宽行业背景，供金属件工业水处理直排区别，仅此；无通限实厂清洗路线设备当前数证明。 |
 | ghg-allocation | handbook | WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapter9 printedp63 / PDFpage65, Tables9.1 and9.2 and physical-relationship paragraph. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 已出版2011分配层级指导，先避免细分再物理关系及证明替代；非武器工程证现法令生命周期批准定量排回收因子。 |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44760; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |
+| wco-armament-parts-2022 | official_guidance | WCO HS2022 Chapter93, heading9305 and9305.20; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1993_2022e.pdf | 限定分类准入条件；不代表科学批准、工厂实测或当前海关裁定 |

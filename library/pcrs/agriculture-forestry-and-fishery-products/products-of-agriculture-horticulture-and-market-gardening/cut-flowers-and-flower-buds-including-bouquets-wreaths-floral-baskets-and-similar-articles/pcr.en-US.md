@@ -20,7 +20,7 @@ Species, cultivar, grade, stem length, cultivation system, production geography,
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.agriculture-forestry-and-fishery-products.products-of-agriculture-horticulture-and-market-gardening.cut-flowers-and-flower-buds-including-bouquets-wreaths-floral-baskets-and-similar-articles |
-| classification_refs | CPC 3.0: 01962, exact classification context |
+| classification_refs | CPC 3.0: 01962, narrower mapping for the fresh-cut-flower product scope |
 | covered_products | Fresh cut flowers and flower buds; individual stems; bouquets; wreaths; floral baskets; similar decorative articles whose principal function is supplied by cut flowers or flower buds |
 | excluded_products | Living potted plants; bulbs, cuttings, and planting stock; flower seed; dried or preserved flowers; artificial flowers; fragrances and extracts; edible flowers sold as food; separately modelled dyeing or other material transformation |
 | representative_product | One consumer-ready fresh cut-flower stem supplied for decoration |

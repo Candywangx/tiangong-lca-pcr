@@ -20,7 +20,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.agriculture-forestry-and-fishery-products.products-of-agriculture-horticulture-and-market-gardening.cut-flowers-and-flower-buds-including-bouquets-wreaths-floral-baskets-and-similar-articles |
-| classification_refs | CPC 3.0: 01962，精确分类语境 |
+| classification_refs | CPC 3.0: 01962，对新鲜切花产品范围采用 narrower 映射 |
 | covered_products | 新鲜切花和花蕾；单枝；花束；花环；花篮；以及主要功能由切花或花蕾提供的类似装饰制品 |
 | excluded_products | 活体盆栽植物；球根、插条和种植材料；花卉种子；干制或保藏花卉；人造花；香料和提取物；作为食品销售的食用花；单独建模的染色或其他实质加工 |
 | representative_product | 一枝供装饰使用、达到消费者购买状态的新鲜切花 |
