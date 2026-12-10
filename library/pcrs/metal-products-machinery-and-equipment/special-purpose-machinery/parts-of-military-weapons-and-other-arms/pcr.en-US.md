@@ -5,23 +5,25 @@ status: candidate
 sync_with: pcr.zh-CN.md
 ---
 
-# Inert armament component final-cleaning environmental account
+# Inert metal shoulder-stock body final-cleaning environmental account
 
 ## 1. Scope and Applicability
 
-Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal armament component. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it.
+The product category is restricted to one complete, dry, inert metal shoulder-stock body supplied as a dedicated part of a shotgun or rifle of HS9303, with a non-operational supplier/product determination under HS9305.20. Exclude wood/plastic stocks, general hardware or sheet-metal articles, mounts/accessories without that classification, receiver/action/barrel/trigger components, whole arms, ammunition and parts of adjacent weapon families. Record only part-family classification, supplier item and environmental configuration: no functional geometry, weapon construction, assembly parameters or performance instructions are required or provided. Own-account production and physical acceptance of the cleaned owned part are required; customer-owned cleaning-only service is outside this goods mapping. Sources: `unsd-cpc3-white-2026`; `wco-armament-parts-2022`.
+
+Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal shoulder-stock body. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it.
 
 Exclude whole weapons or vehicles, live/energetic components, ammunition, assemblies of multiple functional parts, customer operation or firing, technical manufacture including machining/thermal processing/coating, weapon integration, functional testing, repair/refurbishment and dismantling. This boundary starts with a physically complete supplied inert component; earlier manufacture remains upstream. Not all component manufacture or complete cradle-to-gate. Cleaning settings, formulation recipes, performance criteria and functional acceptance are outside this methodology. External packaging, removable fixtures, unused cleaning liquids and reusable handling equipment excluded from product M.
 
-Current-worktree material manifest scan and scope reads found no exact inert armament-component final-cleaning method; old44760 remains empty scaffold. Safe general material/metrology rules are reusable. The previously completed own44710 environmental method addresses supplied whole non-live vehicles and coating formulations; it is prior methodology, but component-level accepted-count/independent dry part M, batch cleaning-stock and collected-liquid/filter/textile waste closure are a different procurement/output boundary. This candidate adds no weapon construction method; actual single supplier item, inert state and final-cleaning gate define the bounded refinement, not the classification code. Independent overlap/applicability scientific review remains pending; no other author unfrozen canonical read or accepted mapping claimed.
+Any manufacturer or brand meeting this declared physical product, classification and route is eligible. Cited brands and model codes are examples only and are not applicability requirements.
 
 ## 2. Product Category Identity
 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.metal-products-machinery-and-equipment.special-purpose-machinery.parts-of-military-weapons-and-other-arms |
-| classification_refs | CPC:3.0:44760; narrower; no accepted mapping claimed |
-| covered_products | Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal armament component. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it. |
+| classification_refs | CPC 3.0:44760; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md |
+| covered_products | Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal shoulder-stock body. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it. |
 | excluded_products | Exclude whole weapons or vehicles, live/energetic components, ammunition, assemblies of multiple functional parts, customer operation or firing, technical manufacture including machining/thermal processing/coating, weapon integration, functional testing, repair/refurbishment and dismantling. This boundary starts with a physically complete supplied inert component; earlier manufacture remains upstream. Not all component manufacture or complete cradle-to-gate. Cleaning settings, formulation recipes, performance criteria and functional acceptance are outside this methodology. External packaging, removable fixtures, unused cleaning liquids and reusable handling equipment excluded from product M. |
 | representative_product | One individually supplied physically complete inert metal component, traceable supplier item and environmental revision, accepted after actual final cleaning. Functional geometry and use instructions withheld. |
 | production_route | Supplied inert-component environmental verification; Actual final aqueous-cleaning environmental ledger; Environmental stock and quality acceptance; Independent net-part weighing and separate packaging |
@@ -40,11 +42,11 @@ Current-worktree material manifest scan and scope reads found no exact inert arm
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Single accepted complete inert metal armament component after final aqueous cleaning |
+| Reference product flow | Single accepted complete inert metal shoulder-stock body after final aqueous cleaning |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | single supplier item/environmental revision/lot and traceable physical unit ID; confirmed complete inert non-energetic metal component state; actual upstream supplier gate and content, withheld functional geometry; current final aqueous-cleaning environmental work order and one supplied formulation SDS/lot/state; actual water/utility/waste recipient; same-configuration accepted count/reject/rework; original calibrated complete dry net part M kg, independent received/finished mass closure; site/period/allocation/uncertainty; identity/upstream/transport/treatment/scientific applicability gaps |
+| Required qualifiers | single supplier item/environmental revision/lot and traceable physical unit ID; confirmed complete inert non-energetic metal component state; actual upstream supplier gate and content, withheld functional geometry; current final aqueous-cleaning environmental work order and one supplied formulation SDS/lot/state; actual water/utility/waste recipient; same-configuration accepted count/reject/rework; original calibrated complete dry net part M kg, independent received/finished mass closure; site/period/allocation/uncertainty; identity/upstream/transport/treatment/scientific applicability gaps ; Non-operational supplier item/family and dedicated HS9303/9305.20 determination, material/inert state, own-account production/ownership and final dry-part environmental acceptance; no technical function details. |
 
 ## 4. Measurement and Unit Rules
 
@@ -59,7 +61,7 @@ Current-worktree material manifest scan and scope reads found no exact inert arm
 
 | Field | Value |
 | --- | --- |
-| declared_starting_condition | Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal armament component. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it. |
+| declared_starting_condition | Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal shoulder-stock body. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it. |
 | starting_condition_role | foreground_start |
 | product_classification_scope | CPC3.0:44760; single complete inert metal component only |
 | recursive_input_rule | Earlier supplied component fabrication remains upstream. No raw alloy plus finished-part double counting and no technical fabrication or weapon assembly inferred locally. Use actual single supplier content/gate; do not assume incoming mass equals finished mass. |
@@ -90,11 +92,11 @@ Confirm one physically complete supplied inert item and environmental configurat
 
 ##### Product flows
 
-###### Single supplied complete inert metal armament component before final cleaning (`incoming_component`)
+###### Single supplied complete inert metal shoulder-stock body before final cleaning (`incoming_component`)
 
 One actual supplier item/configuration only, physically complete non-energetic metal component. Prior fabrication entirely upstream; environmental inventory identifier and original kg without functional geometry or technical instructions.
 
-- Selected flow: Single supplied complete inert metal armament component before final cleaning
+- Selected flow: Single supplied complete inert metal shoulder-stock body before final cleaning
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_prepare.
 - Value mode: foreground_record
@@ -320,11 +322,11 @@ Conditional one physical spent cotton wiping medium including its actual contami
 - Collection protocol: `cp_acceptance`
 - Sources:
 
-###### Rejected single inert metal armament component sent to external recovery (`rejected_component`)
+###### Rejected single inert metal shoulder-stock body sent to external recovery (`rejected_component`)
 
 Conditional one rejected actual same supplier component type, metal qualification and outgoing kg, recipient; non-energetic state confirmed. No fixed recycling credit or useful coproduct assumed.
 
-- Selected flow: Rejected single inert metal armament component sent to external recovery
+- Selected flow: Rejected single inert metal shoulder-stock body sent to external recovery
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_acceptance.
 - Value mode: foreground_record
@@ -383,11 +385,11 @@ Conditional actual noncellular nonadhesive PE-LD external protective film kg; ou
 
 ##### Product flows
 
-###### Single accepted complete inert metal armament component after final aqueous cleaning (`finished_machine`)
+###### Single accepted complete inert metal shoulder-stock body after final aqueous cleaning (`finished_machine`)
 
 Exactly one actual supplier item/configuration, physically complete non-energetic component after documented environmental final cleaning, original dry net M kg. Not assorted parts, whole weapon, live/energetic assembly, pressure/functional or dimensional performance claim.
 
-- Selected flow: Single accepted complete inert metal armament component after final aqueous cleaning
+- Selected flow: Single accepted complete inert metal shoulder-stock body after final aqueous cleaning
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: 1 kg
 - Value mode: fixed_value
@@ -447,6 +449,8 @@ One unit in the bounded collection interface means one complete single component
 | validation_basis | inventory | Stable lowercase row/rule/protocol IDs, same-item accepted count and independent complete dry M with kg/MJ numerator agree in both languages. No batch/kit/weapon mixed denominator. |  |
 | validation_safe | dataset | Safe environmental final-cleaning account only; technical manufacture/integration and energetic material excluded. Current actual inert supplied-item and local-route evidence gaps remain scientific review, not invented process facts. |  |
 | validation_atomic | all flows | One actual item/formulation/physical waste/species per row, exact official Chinese UUID names and actual property/unit/state. No pool or forced reference identity. |  |
+| `classification_gate_44760` | dataset | The product category is restricted to one complete, dry, inert metal shoulder-stock body supplied as a dedicated part of a shotgun or rifle of HS9303, with a non-operational supplier/product determination under HS9305.20. Exclude wood/plastic stocks, general hardware or sheet-metal articles, mounts/accessories without that classification, receiver/action/barrel/trigger components, whole arms, ammunition and parts of adjacent weapon families. Record only part-family classification, supplier item and environmental configuration: no functional geometry, weapon construction, assembly parameters or performance instructions are required or provided. Own-account production and physical acceptance of the cleaned owned part are required; customer-owned cleaning-only service is outside this goods mapping. Sources: `unsd-cpc3-white-2026`; `wco-armament-parts-2022`. | `unsd-cpc3-white-2026`; `wco-armament-parts-2022` |
+
 
 ## 10. Published Dataset Profile
 
@@ -454,7 +458,7 @@ One unit in the bounded collection interface means one complete single component
 | --- | --- |
 | dataset_role | foreground_manufacturing_module |
 | downstream_use | secondary_dataset; background_dataset |
-| allowed_use | Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal armament component. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it. |
+| allowed_use | Environmental foreground account for the final aqueous cleaning, environmental acceptance and packaging of one individually supplied complete inert metal shoulder-stock body. A dataset represents one actual supplier item and environmental configuration, not an assorted parts pool. Earlier technical fabrication is entirely upstream. Record the actual procurement gate, water, single supplied detergent formulation, environmental electricity, separately identified cleaning wastes, accepted component count and independent dry net part mass. This account provides no weapon design, technical manufacturing parameters, geometry, functional details, optimization, operating or assembly tutorial. Applicability requires current records confirming this non-energetic single-component route; an industry label does not establish it. |
 | excluded_use | Exclude whole weapons or vehicles, live/energetic components, ammunition, assemblies of multiple functional parts, customer operation or firing, technical manufacture including machining/thermal processing/coating, weapon integration, functional testing, repair/refurbishment and dismantling. This boundary starts with a physically complete supplied inert component; earlier manufacture remains upstream. Not all component manufacture or complete cradle-to-gate. Cleaning settings, formulation recipes, performance criteria and functional acceptance are outside this methodology. External packaging, removable fixtures, unused cleaning liquids and reusable handling equipment excluded from product M. |
 | required_metadata | single supplier item/environmental revision/lot and traceable physical unit ID; confirmed complete inert non-energetic metal component state; actual upstream supplier gate and content, withheld functional geometry; current final aqueous-cleaning environmental work order and one supplied formulation SDS/lot/state; actual water/utility/waste recipient; same-configuration accepted count/reject/rework; original calibrated complete dry net part M kg, independent received/finished mass closure; site/period/allocation/uncertainty; identity/upstream/transport/treatment/scientific applicability gaps |
 | required_quality_disclosure | Candidate scientific review pending; actual one-item inert gate/local route, independent dry M/uncertainty/accepted count and received-finished balance, formulation/waste/meters/site/period/reclean/shared allocation originals, all missing IDs/upstream/transport/treatment and monitoring gaps. Per-kg component final-cleaning account is not whole-weapon manufacture, use, performance comparison or full cradle-to-gate. |
@@ -466,3 +470,5 @@ One unit in the bounded collection interface means one complete single component
 | --- | --- | --- | --- |
 | epa-environment | handbook | U.S. EPA, Metal Products and Machinery Effluent Guidelines, official HTML updated May13,2026, unpaginated overview/Facilities Covered/Related Categories/direct oily discharge sections. https://www.epa.gov/eg/metal-products-and-machinery-effluent-guidelines | Ordnance is within broad sector context; supplied metal-part industrial water/treatment/direct-discharge distinction only. No universal limit or proof of actual factory cleaning route, machinery or current quantity. |
 | ghg-allocation | handbook | WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapter9 printedp63 / PDFpage65, Tables9.1 and9.2 and physical-relationship paragraph. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | Published2011 allocation hierarchy guidance: first avoid/subdivide then physical relationship and justified alternatives. Not weapon engineering evidence, current legal mandate, life-cycle approval or quantitative emission/recycling factor. |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44760; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | Classification eligibility only; not scientific approval, factory measurements or a current customs ruling |
+| wco-armament-parts-2022 | official_guidance | WCO HS2022 Chapter93, heading9305 and9305.20; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1993_2022e.pdf | Classification eligibility only; not scientific approval, factory measurements or a current customs ruling |

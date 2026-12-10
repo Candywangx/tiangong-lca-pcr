@@ -11,18 +11,22 @@ sync_with: pcr.zh-CN.md
 
 ## 1. Scope and Applicability
 
+Classification eligibility requires the finished single-sided PU coating to be visible to the naked eye, disregarding colour change alone, and the product to bend manually without fracture around a7mm-diameter cylinder at a recorded temperature from15°C to30°C. Retain specimen observations, actual temperature and bend outcome. Exclude fabric wholly embedded in plastic, visible plastic coating on both sides, cellular-plastic material in which textile merely reinforces, and the other Chapter59 Note2(a) exclusions; coating-ready fabric with an invisible treatment is not admitted solely because a coating operation occurred. Demonstrate HS5903 eligibility rather than ordinary-textile or Chapter39 placement. The temperature and cylinder are classification checks, not coating/drying process settings. Sources: `unsd-cpc3-white-2026`; `wco-coated-textiles-2022`.
+
 This manufacturing profile covers dry roll fabric with a woven continuous-filament PET substrate and one directly applied, unpigmented, non-foamed aqueous aliphatic polyester-PU coating, made from a purchased ready-formulated dispersion, optionally diluted with process water, electrically dried and cooled. The starting fabric is coating-ready, with its previous wet processing completed. Representative product: a declared grade of coated roll fabric for subsequent bag manufacture; this is a production reference, not a guarantee of waterproofness, safety or service life.
 
 The official CPC 3.0 note lists27997 without a detailed process explanation. Classification context does not establish applicability. Solvent-based PU, wet coagulation/DMF, reactive two-component coating, added crosslinker, pigmented or foamed formulations, PVC plastisol, rubber, hot-melt or membrane lamination, coated felt/nonwovens, synthetic leather, tyre cord, medical articles, garments and made-up tents are outside this profile. Fibre manufacture, PET polymerisation, weaving, upstream dyeing/finishing, consumption and end-of-life are separate stages. A materially different route requires reviewed extension, not a claim of whole 27997 coverage. Sources: `unsd-cpc3-notes-2025`; `jrc-textiles-bref-2023`; `covestro-dln-w50`.
 
 PALTEX’s dated 2020 manufacturer article independently describes water-based PU coatings on woven polyester. It supports a historical market example only: the article does not establish this profile’s single-layer formulation, electric dryer, present supplier recipe or numeric performance. Those conditions require actual foreground records. Source: `paltex-pu-woven-2020`.
 
+Any manufacturer or brand meeting this declared physical product, classification and route is eligible. Cited brands and model codes are examples only and are not applicability requirements.
+
 ## 2. Product Category Identity
 
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.textile-articles-other-than-apparel.textile-fabrics-impregnated-coated-or-covered-n-e-c |
-| classification_refs | CPC 3.0:27997; narrower |
+| classification_refs | CPC 3.0:27997; narrower; accepted scoped classification; docs/adr/pcr91-nine-classification-review-20261209.md |
 | covered_products | Declared single-layer aqueous PU directly coated woven continuous-filament PET roll fabric |
 | excluded_products | Other fibres, nonwoven/felt, PVC, rubber, solvent/wet-coagulation, laminated membranes, foamed/pigmented/crosslinked routes and made-up articles |
 | representative_product | Waterborne PU direct-coated woven polyester fabric |
@@ -46,7 +50,7 @@ PALTEX’s dated 2020 manufacturer article independently describes water-based P
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | PET continuous-filament composition and recycled fraction; woven construction; supplier scouring/dyeing/heat-setting state; PUD grade and wet/dry composition; additives and residual volatiles; coating side and layer count; dry add-on; width, areal mass and thickness; moisture/conditioning; electric drying configuration; quality acceptance; location/voltage; packaging; wastewater recipient; reporting period |
+| Required qualifiers | PET continuous-filament composition and recycled fraction; woven construction; supplier scouring/dyeing/heat-setting state; PUD grade and wet/dry composition; additives and residual volatiles; coating side and layer count; dry add-on; width, areal mass and thickness; moisture/conditioning; electric drying configuration; quality acceptance; location/voltage; packaging; wastewater recipient; reporting period ; Retained finished specimen, unaided-eye observations excluding colour alone, coating-side/encasement and reinforcement observations, bend-cylinder diameter, test temperature and fracture result. |
 
 Qualifiers must be declared in dataset metadata or equivalent records. Net reference mass includes the PET substrate and adhered dry coating at the declared moisture state, excludes packaging and rejected output, and is not the mass of coating alone.
 
@@ -473,6 +477,8 @@ Untreated aqueous rinse effluent exported to a documented treatment recipient, i
 | validate_balances | all processes | Require material, water and energy reconciliation with disjoint meters, internal return, rework, stock change and conditional stream evidence. Measured wastewater is not freshwater release; captured condensate is not air emission. |  |
 | validate_identity | UUID-bearing rows | Recheck actual flow type, composition, supply route, public reference property, unit group, immediate environmental medium/subcompartment and official Chinese names. Disclose blank identities and never force generic waterproof fabric or neat resin onto the output/PUD input. |  |
 | validate_complete | dataset claim | Require every real chemical, utility, package, waste and elementary species as a specific exchange with matched protocol. Absent conditional rows need evidence; uncertain or skipped release checks cannot be described as complete validation. | jrc-textiles-bref-2023 |
+| `classification_gate_27997` | dataset | Classification eligibility requires the finished single-sided PU coating to be visible to the naked eye, disregarding colour change alone, and the product to bend manually without fracture around a7mm-diameter cylinder at a recorded temperature from15°C to30°C. Retain specimen observations, actual temperature and bend outcome. Exclude fabric wholly embedded in plastic, visible plastic coating on both sides, cellular-plastic material in which textile merely reinforces, and the other Chapter59 Note2(a) exclusions; coating-ready fabric with an invisible treatment is not admitted solely because a coating operation occurred. Demonstrate HS5903 eligibility rather than ordinary-textile or Chapter39 placement. The temperature and cylinder are classification checks, not coating/drying process settings. Sources: `unsd-cpc3-white-2026`; `wco-coated-textiles-2022`. | `unsd-cpc3-white-2026`; `wco-coated-textiles-2022` |
+
 
 ## 10. Published Dataset Profile
 
@@ -494,3 +500,5 @@ Untreated aqueous rinse effluent exported to a documented treatment recipient, i
 | jrc-textiles-bref-2023 | official_guidance | European Commission JRC,Best Available Techniques Reference Document for the Textiles Industry,EUR31316EN,2023,section2.10.1 printed p.116/PDF151; section2.10.3 printed pp.124–126/PDF159–161. https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2023-01/TXT_BREF_2023_for_publishing%20ISSN%201831-9424_final_1_revised.pdf | Direct coating versus lamination process typology; formulation-dependent emissions screening. Historical cited examples are not universal emission species,factors,current compliance or quantitative operating defaults |
 | covestro-dln-w50 | handbook | Covestro,Impranil DLN W50,official product page,Product description,Applications,Form supplied,Film properties and Disclaimer; undated live page,retrieved2026-10-06. https://solutions.covestro.com/en/products/impranil/impranil-dln-w-50_000000000057821292 | Actual aqueous aliphatic polyester-PU material and bag/luggage coating application example; not a factory recipe,PET substrate proof,film-to-fabric performance transfer or lifetime. Actual solids and formulation must be measured |
 | paltex-pu-woven-2020 | handbook | PALTEX, Recommended Textile – PU Coating, 9 December 2020, Woven constructions and Polyester examples; official page retained 2026-10-06. https://www.paltex.com.tw/recommended-textile-pu-coating/ | Historical woven polyester water-based PU market example; no adoption of advertised fibre sizes, coating performance, present recipe or electric-drying configuration. |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code27997; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | Classification eligibility only; not scientific approval, factory measurements or a current customs ruling |
+| wco-coated-textiles-2022 | official_guidance | WCO HS2022 Chapter59, Note2(a), PDFpage1; https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1159_2022e.pdf | Classification eligibility only; not scientific approval, factory measurements or a current customs ruling |

@@ -5,59 +5,57 @@ status: candidate
 sync_with: pcr.en-US.md
 ---
 
-# 裸MAG焊接折弯钢制拖拉机保险杠安装框架制造
+# 固定式动物饲料混合机裸钢焊接槽体制造
 
 ## 1. 范围与适用性
 
-本候选稿覆盖指定农业拖拉机及保险杠模块的完整裸焊接折弯板安装框架组件，由所收未涂层非合金热轧钢板经氮气辅助激光下料折弯、外购82体积%氩18体积%CO2预混气实芯焊丝MAG制造。OEM图纸须识别拖拉机侧连接及保险杠侧支承接口；不是通用建筑支承框架。GMI列举拖拉机保险杠支架农业框架且提供这些工艺选项。选定组合路线裸移交状态须真实工单，不推断所有制造商产品遵循本路线。
+制造单独供货的裸钢混合槽本体，由受控图纸确认其专用于HS8436.10固定式动物饲料制备机器。产品为完成成形和焊接的完整槽壳及永久焊接的安装板和排料接口板，尚未加衬、涂装或安装搅拌器、驱动及控制件。本类别覆盖满足实际非合金钢板、氮气辅助切割、折弯及实心焊丝MAG路线和交付状态的多个品牌制造者。供方分类及可识别的专用零件须支持HS8436.99；仅有农业客户并不足够。
 
-通用下料成形焊接技术复用金属结构件方法。实质补充是双侧机械专用接口控制、拖拉机保险杠零件图纸兼容、焊缝图追溯完整配置组件放行同一配置净质量，而非仅为CPC44199新建身份。排除保险杠本体完整拖拉机农具建筑脚手架其他农业零件铸锻仅机加工构件钢管齿轮传动维修田间安装使用下游永久涂层其他切割连接气体路线。科学审查待完成；声明门点为所收钢板至验收裸焊接件，不是完整摇篮到工厂门清单。
+排除拖拉机保险杠和安装架、运输挂车车厢、通用储仓、完整混合机、搅拌器、齿轮箱、电机、控制件、不锈钢或合金钢或带衬槽体、单纯铸造路线、外购成品转售、现场安装、饲料混合服务、翻新及使用报废。其他材质或表面处理路线须另行有依据扩展。
 
-## 2. 产品类别识别
+记录固定式动物饲料主机及其HS8436.10用途、专用槽体件号图纸及HS8436.99判定、自营生产所有权和实体裸槽验收。不得用拖拉机或运输车厢关联替代这些证据。
+
+所引厂商示例支持产品架构，不代表通用配方、指定品牌型号或实际工厂数量。所选路线及材质须由当前生产者记录确认。本候选方法仍待科学审核，分类决定不代表数据已完成，也不批准安全或性能。来源：`unsd-cpc3-white-2026`; `trioliet-stationary`; `gmi-fabrication`。
+
+## 2. 产品类别身份
 
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.metal-products-machinery-and-equipment.special-purpose-machinery.parts-of-agricultural-machinery |
-| classification_refs | CPC3.0 44199，更窄；不声称已接受映射 |
-| covered_products | 同一声明OEM图纸接口配置的完整裸折弯板MAG焊接拖拉机保险杠安装框架组件 |
-| excluded_products | 通用金属结构产品其他机械零件完整保险杠拖拉机钢管铸锻路线永久涂层田间使用维修 |
-| representative_product | 证据选择GMI拖拉机保险杠支架框架供应中焊接安装框架子集；须真实同图纸工单，不虚构型号 |
-| production_route | 收钢板→氮辅助激光下料边缘准备→折弯板件→夹具受控实芯MAG82/18装配→焊缝接口几何检验→完整净称重裸放行 |
-| market_state | 涂装整机集成之前移交的新造验收裸焊接安装组件；全部图纸所需焊接板件完整 |
-
+| classification_refs | CPC 3.0:44199；narrower；已接受限定范围分类映射；docs/adr/pcr91-nine-classification-review-20261209.md |
+| covered_products | 验收合格的固定式动物饲料混合机完整裸非合金钢焊接槽体 |
+| excluded_products | 排除拖拉机保险杠和安装架、运输挂车车厢、通用储仓、完整混合机、搅拌器、齿轮箱、电机、控制件、不锈钢或合金钢或带衬槽体、单纯铸造路线、外购成品转售、现场安装、饲料混合服务、翻新及使用报废。其他材质或表面处理路线须另行有依据扩展。 |
+| representative_product | 验收合格的固定式动物饲料混合机完整裸非合金钢焊接槽体 |
+| production_route | 氮气辅助钢板切割及边缘准备; 折弯成形; 实心焊丝MAG焊接; 完整裸件验收称重及保护 |
+| market_state | 在本制造门点独立验收的新制完整声明产品，可拆包装独立。 |
 
 ## 3. 参考流
 
 | 字段 | 值 |
 | --- | --- |
-| What | 验收裸MAG焊接折弯钢制拖拉机保险杠安装框架 |
-| How much | 1 kg净验收完整安装框架组件 |
-| How well | 真实OEM图纸物料双侧专用连接接口焊缝验收原件；无普遍承载能力孔位公差 |
-| How long or cycle | 一个制造验收周期；不假定拖拉机使用作物产量寿命使用阶段功能 |
-| reference_flow_link | finished_machine |
+| What | 制造所声明完整验收产品 |
+| How much | 1 kg 验收净产品；逐件清单除以实际M |
+| How well | 记录固定式动物饲料主机及其HS8436.10用途、专用槽体件号图纸及HS8436.99判定、自营生产所有权和实体裸槽验收。不得用拖拉机或运输车厢关联替代这些证据。 将钢板及保留焊缝金属与独立称量的完整壳体、实测切余料、切割残渣、收集焊接残渣及实际转移核对。按同一图纸检查侧壁底板接合、主机安装和排料接口；不规定通用容量、板厚、载荷或寿命。 |
+| How long or cycle | 所声明门点的一次制造验收周期，不假定寿命或等性能。 |
+| reference_flow_link | finished_product |
 
 | 字段 | 值 |
 | --- | --- |
 | 参考数量 | 1 |
-| 参考产品流 | 验收裸MAG焊接折弯钢制拖拉机保险杠安装框架 |
-| 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
+| 参考产品流 | 验收合格的固定式动物饲料混合机完整裸非合金钢焊接槽体 |
+| 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
-| 必需限定信息 | 指定农业拖拉机型号保险杠模块；OEM零件号图纸版次物料；真实受控图纸定义拖拉机侧保险杠侧连接孔型安装孔位基准载荷间隙接口；全部交付焊接板件、排除散装紧固件保险杠及未涂装裸状态；所收非合金热轧无涂层钢板牌号厚度证书；真实氮气下料折弯程序；批准锰硅实芯焊丝MAG工艺夹具焊缝图资格与真实82体积%氩18体积%CO2供应证书；尺寸焊缝验收准则原件；同一图纸配置完整净实测M kg及校准秤皮重不确定性；场址期间数量返工分配真实供应关联实测条件释放介质碳来源 |
+| 必需限定信息 | 件号型号及放行图纸物料表版本；实际材质组成状态及供方门点；完整验收配置序列号批次；强制分类及所有权证据；实际场址时期和验收数量；同配置校准净质量M及原始读数皮重不确定性；实际耗用品和独立计量废物排放；仪表库存记录；实际因果分配及排除项; 固定式动物饲料主机型号及HS8436.10用途；专用槽体件号图纸及HS8436.99判定；非合金炉批化学及钢板状态；侧壁底板安装排料接口；无衬裸完成状态；实际切割成形焊丝气体及焊缝验收 |
 
-全部限定信息须在元数据可寻源原件声明。等质量不等于接口兼容保险杠承载能力疲劳寿命。图纸版次焊接板件钢板厚度移交完成度变化即不同配置，不按平均可互换件处理。
+精确参考产品UUID尚未验证，保留此实体定义及实测质量基准，不强配宽泛类别、旧产品UUID或不匹配候选。全部必需限定信息须进入后续数据集元数据及原始记录。
 
 ## 4. 计量与单位规则
 
-| rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
+| rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| `reference_mass` | reference product | Mass | kg | M = 同一配置的一台完整设备的验收净质量,单位 kg; 使用 cp_mass 采集 M。 |
-| `physical_mass` | all kg inventory rows | Mass | kg | 每项净交换独测领退库存变化。气体体积转质量须真实温压组成实测核实换算；体积混合百分比不是质量分数，不允许猜密度。 |
-| `oil_volume` | hydraulic_oil | Volume | m3 | 按记录温度用校准计量器测净补换油；1 L =0.001 m3。独立质量核对须真实批次密度，不改写公开属性不假定值。 |
-| `electric_energy` | cutting_electricity; forming_electricity; welding_electricity; release_electricity | Net calorific value | MJ | 计量真实可归属交流电；1 kWh =3.6 MJ。独立声明供应电压交付损失抽排支持归属。 |
-| `mass_configuration` | cp_mass | Mass | kg | 按同一OEM零件号图纸版次物料称重完整验收裸焊接框架，含全部连接板件保留焊缝金属。排除拖拉机保险杠本体散装紧固件夹具运输架可移除包装；不以通用整车重量理论钢体积替代。 |
-| `mass_original` | cp_mass | Mass | kg | 保留同配置校准秤读数零皮适合实际组件量程不确定性验收关联。核对收板边角保留焊丝捕集残渣报废返工件；解释失衡，不造闭合容差。 |
-
+| `reference_mass` | reference product | Mass | kg | M = 同一配置的一个完整单元的验收净质量,单位 kg; 使用 cp_mass 采集 M。 |
+| `electricity_unit` | cutting_electricity; forming_electricity; welding_electricity; release_electricity | Energy | MJ | 采集实际kWh，以1 kWh =3.6 MJ换算后应用normalize_mass；保留原始仪表及供电边界。 |
 
 ## 5. 系统边界
 
@@ -65,100 +63,84 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| declared_starting_condition | 制造工厂所收未涂层热轧非合金钢板独立供应消耗品 |
-| starting_condition_role | foreground_input_boundary |
-| product_classification_scope | 指定拖拉机保险杠安装框架组件子集，不是全部44199机械零件 |
-| recursive_input_rule | 外购完成框架是独立供应产品不是钢板输入；不重建上游炼钢轧制不重复内部下料折弯中间件 |
-| upstream_dataset_requirement | 任何扩展供应链声明前关联真实兼容钢板焊丝供应气电力消耗品废物处理数据集 |
-| disclosure | 仅收钢板至验收完整裸焊件。披露真实场内外包范围支持负荷供应状态缺关联 |
+| declared_starting_condition | 槽体制造厂接收的未涂覆热轧非合金钢板及独立供入的焊接耗材 |
+| starting_condition_role | upstream_abstraction |
+| product_classification_scope | CPC 3.0:44199; narrower |
+| recursive_input_rule | 采购零件毛坯模块保留实际未达本成品完成程度的供货门点，不把同种成品作为自身制造投入。内部转移不是第二次外部采购，外购模块所含组成不重复计为原料。 |
+| upstream_dataset_requirement | 按组成、完成状态、技术、地域和时期匹配各实际材料模块、供能者、运输及废物接收者。缺失上游链接明确披露，不作零负担。 |
+| disclosure | 仅声明前景，投入生产铸造或子系统制造属于上游。在定量完成前将缺失实际操作按原子交换补齐，不自动声称完整摇篮到门或比较性能。 |
 
-| rule_id | 适用对象 | 规则 | source_ids |
+### 边界规则
+
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| `boundary_gate` | dataset | 纳入真实干式氮激光边缘准备折弯板件MAG组对焊接抽排返工、受控接口焊缝检验净称重。裸放行截止永久涂层农业整机集成之前。纳入真实外包操作须明确数据集不重复本地负荷。 | `gmi-weldments`; `gsm-agriculture` |
-| `boundary_species` | all inventory rows | 不从电动制造推断燃料水废水燃烧排放必需空气释放量。条件Mn化石CO2须真实物质平衡证据；捕集粉尘是废物不是大气释放。实际场址若建立其他公用物料释放，量值覆盖完整前增列化学明确交换介质子介质实测数量。 | `hse-welding`; `hse-extraction` |
-| `boundary_limits` | dataset | 上游炼钢气体消耗品电力供应、安装拖拉机保险杠使用维护放行后运输在本前景门点之外。缺上游关联不是零负荷，本稿不是完整摇篮到工厂门。 |  |
-
+| `classification_boundary` | dataset | 记录固定式动物饲料主机及其HS8436.10用途、专用槽体件号图纸及HS8436.99判定、自营生产所有权和实体裸槽验收。不得用拖拉机或运输车厢关联替代这些证据。 | `unsd-cpc3-white-2026`; `trioliet-stationary`; `gmi-fabrication` |
+| `completion_boundary` | reference product | 将钢板及保留焊缝金属与独立称量的完整壳体、实测切余料、切割残渣、收集焊接残渣及实际转移核对。按同一图纸检查侧壁底板接合、主机安装和排料接口；不规定通用容量、板厚、载荷或寿命。 | `unsd-cpc3-white-2026`; `trioliet-stationary`; `gmi-fabrication` |
+| `actual_operations` | all_processes | 纳入实际设置、除尘支持、可归属废品返工、检验保护，不把未来客户操作或永久设备质量计入验收产品。外包加工服务须有明确单位范围且不重复。 | `foreground-records` |
 
 ## 6. 过程清单结构
 
 ### 过程图
 
-| process_id | 过程名称 | 纳入状态 | 纳入条件 | 建模角色 | 定量参考 |
+| process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
-| `cutting` | 氮气辅助钢板激光下料与边缘准备 | required | 接收未涂层热轧非合金钢板，为图纸定义农业安装框架下料；仅氮气辅助。 | foreground | 每台验收完整设备按M归一化 |
-| `forming` | 安装框架板件受控折弯 | required | 选定框架图纸包含折弯板件，纳入其真实门点内折弯。 | foreground | 每台验收完整设备按M归一化 |
-| `welding` | 实芯焊丝MAG焊接与框架受控组对 | required | 未涂层非合金钢折弯板安装框架，以锰硅钢实芯焊丝MAG焊接，外购82体积%氩18体积%二氧化碳预混保护气。 | foreground | 每台验收完整设备按M归一化 |
-| `release` | 裸安装框架尺寸焊缝验收净称重放行 | required | 图纸定义焊接裸板框架在涂装之前、安装至农业设备之前放行。 | foreground | 每台验收完整设备按M归一化 |
+| `cutting` | 氮气辅助钢板切割及边缘准备 | required | 实际已识别钢板及排版工单；仅纳入实际实施的干式边缘准备。 | foreground | 一件验收完整成品，使用M归一化 |
+| `forming` | 折弯成形 | required | 实际声明的壳体或槽形截面及端部接口板；保留设置和废品。 | foreground | 一件验收完整成品，使用M归一化 |
+| `welding` | 实心焊丝MAG焊接 | required | 实际锰硅钢实心焊丝及所供82体积%氩/18体积%二氧化碳预混气、工艺及焊缝处置记录；不规定通用耗气因子。 | foreground | 一件验收完整成品，使用M归一化 |
+| `release` | 完整裸件验收称重及保护 | required | 同一图纸配置在下游涂覆安装前验收；仅在使用时计可拆保护膜。 | foreground | 一件验收完整成品，使用M归一化 |
 
-全部过程适用于同一声明拖拉机保险杠安装框架图纸物料；零件批次追溯将双侧专用接口经下料折弯焊缝图关联至最终放行。必需阶段不使可选磨料油包装物质释放普遍发生。报废件耗可归属资源，但不增加验收输出数量。
+### 过程：氮气辅助钢板切割及边缘准备 (`cutting`)
 
-### 过程：氮气辅助钢板激光下料与边缘准备（`cutting`）
-
-保留钢板牌号厚度材质证书排版文件。独测坯件骨架边角及真实熔渣滤尘收集。仅真实发生时纳入干式边缘去毛刺。氧气空气切割钢管输入湿锯切外购下料坯及除涂层改变路线，在本候选稿之外。GMI列出氮气辅助板材下料；不指定本工单或普遍排版成材率。
+实际已识别钢板及排版工单；仅纳入实际实施的干式边缘准备。
 
 #### 输入
 
 ##### 产品流
 
-###### 未涂层热轧非合金结构钢板（`steel_sheet`）
+###### 未涂覆热轧非合金结构钢板 (`steel_sheet`)
 
-仅记录真实使用转移的具名物理交换。保留精确供应牌号配方状态、净领减退库存平衡实测数量。记录真实条件缺席；不以零替代缺证据。
+实际净计量交换，记录批次状态及转移门点。
 
-- 选定流：未涂层热轧非合金结构钢板
-- 流属性/单位：质量 / kg
+- 选定流：未涂覆热轧非合金结构钢板
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cutting`
-- 来源：`gmi-weldments`
+- 来源：`foreground-records`
 
-###### 干式激光切割辅助气态氮（`nitrogen`）
+###### 供干式激光辅助切割的气态氮 (`cutting_nitrogen`)
 
-仅真实空分供应气态氮用于干式激光辅助，CAS7727-37-9。不是液氮N2O基础资源。独称交付净消耗；真实体积读数须实际气温压力组成与核实换算，不将公开属性meanValue猜作密度。
+实测耗用气体质量，或用有记录的实际状态体积换算；区分液氮和氮氧化物排放。
 
-- 选定流：氮气 `67bb2ea6-2fd8-43c5-b227-bca12040b773`
-- 流属性/单位：质量 / kg
+- 选定流： 氮气 `4f19ca0f-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cutting`
-- 来源：`gmi-weldments`
+- 来源：`foreground-records`
 
-###### 固结氧化铝磨料去毛刺磨片（`abrasive_disc`）
+###### 交流电 (`cutting_electricity`)
 
-仅记录真实使用转移的具名物理交换。保留精确供应牌号配方状态、净领减退库存平衡实测数量。记录真实条件缺席；不以零替代缺证据。
+计量含所声明除尘支持的可归属实际kWh，再乘3.6 MJ/kWh；厂内发电与外购供电不得重复，不用目录功率乘假定时数。
 
-- 选定流：固结氧化铝磨料去毛刺磨片
-- 流属性/单位：质量 / kg
+- 选定流：交流电
+- 流属性/单位：Energy / MJ
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cutting`
-- 来源：`gmi-weldments`
-
-###### 真实交流电使用（`cutting_electricity`）
-
-真实过程可归属交流电含声明抽排支持负荷；1 kWh =3.6 MJ。公开电流身份不建立电压电网发电路线上游地域；须真实供应关联。
-
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
-- 流属性/单位：净热值 / MJ
-- 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
-- 数值来源模式：`calculated_value`
-- 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
-- 基准类型：`reference_flow`
-- 证据类型：`calculated_from_collection`
-- 采集协议：`cp_cutting`
-- 来源：`gmi-weldments`
+- 来源：`foreground-records`
 
 ##### 废物流
 
@@ -170,106 +152,90 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-###### 分离非合金钢激光下料骨架边角料（`steel_offcuts`）
+###### 交外部接收者的分选非合金钢切余料 (`steel_offcuts`)
 
-实际从厂内下料成形转移的分离未处理钢生产废料。记录骨架边角净钢质量接收方；不是废车混合有色电池废物或假定下游回收收益。
+实际净计量交换，记录批次状态及转移门点。
 
-- 选定流：工业后钢废料 `c143745d-be4f-4d8f-b403-2dcbfe685349`
-- 流属性/单位：质量 / kg
+- 选定流： 钢废料，边角料 `57ac39af-dc0e-4c66-b357-56a68b7d892b`
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cutting`
-- 来源：`gmi-weldments`
+- 来源：`foreground-records`
 
-###### 固态非合金钢激光切割熔渣（`cutting_residue`）
+###### 收集的钢材激光切割熔渣氧化残渣 (`cutting_residue`)
 
-仅记录真实使用转移的具名物理交换。保留精确供应牌号配方状态、净领减退库存平衡实测数量。记录真实条件缺席；不以零替代缺证据。
+实际净计量交换，记录批次状态及转移门点。
 
-- 选定流：固态非合金钢激光切割熔渣
-- 流属性/单位：质量 / kg
+- 选定流：收集的钢材激光切割熔渣氧化残渣
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_cutting`
-- 来源：`gmi-weldments`
-
-###### 收集非合金钢激光切割滤尘（`cutting_dust`）
-
-仅记录真实使用转移的具名物理交换。保留精确供应牌号配方状态、净领减退库存平衡实测数量。记录真实条件缺席；不以零替代缺证据。
-
-- 选定流：收集非合金钢激光切割滤尘
-- 流属性/单位：质量 / kg
-- 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
-- 数值来源模式：`calculated_value`
-- 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
-- 基准类型：`reference_flow`
-- 证据类型：`calculated_from_collection`
-- 采集协议：`cp_cutting`
-- 来源：`gmi-weldments`
-
-###### 含钢去毛刺污染的废固结氧化铝磨片（`spent_disc`）
-
-仅记录真实使用转移的具名物理交换。保留精确供应牌号配方状态、净领减退库存平衡实测数量。记录真实条件缺席；不以零替代缺证据。
-
-- 选定流：含钢去毛刺污染的废固结氧化铝磨片
-- 流属性/单位：质量 / kg
-- 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
-- 数值来源模式：`calculated_value`
-- 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
-- 基准类型：`reference_flow`
-- 证据类型：`calculated_from_collection`
-- 采集协议：`cp_cutting`
-- 来源：`gmi-weldments`
+- 来源：`foreground-records`
 
 ##### 基本流
 
+###### 释放至实际接收空气子区室的氮 (`cutting_nitrogen_air`)
 
-### 过程：安装框架板件受控折弯（`forming`）
+实际氮排放保留平衡及接收区室；不得由未计量采购推断排放质量。
 
-记录折弯程序模具真实角度安装接口。不规定普遍吨位减薄废料比例热处理。补换液压油与处置仅真实液压折弯机适用，由领退库存实测；电动折弯机不承继液压消耗。
+- 选定流：释放至实际接收空气子区室的氮
+- 流属性/单位：Mass / kg
+- 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_cutting。
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_cutting`
+- 来源：`foreground-records`
+
+### 过程：折弯成形 (`forming`)
+
+实际声明的壳体或槽形截面及端部接口板；保留设置和废品。
 
 #### 输入
 
 ##### 产品流
 
-###### 实际液压折弯机用配制矿物液压油（`hydraulic_oil`）
+###### 成形压力机中保留或补充的矿物液压油 (`hydraulic_oil`)
 
-仅实际矿物配方且有记录至少70%石油油组成，按记录温度真实净补换体积。保留计量器校准油箱库存。这是工厂消耗，不是钢框架质量；无普遍油密度每周期加油。
+仅归属实际净维护补充量，不向每个工单计入整箱循环油。
 
-- 选定流：液压油 `30691a38-a947-4b41-991e-194f6c9aa88f`
-- 流属性/单位：体积 / m3
+- 选定流：成形压力机中保留或补充的矿物液压油
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_forming。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_forming`
-- 来源：`gmi-weldments`
+- 来源：`foreground-records`
 
-###### 真实交流电使用（`forming_electricity`）
+###### 交流电 (`forming_electricity`)
 
-真实过程可归属交流电含声明抽排支持负荷；1 kWh =3.6 MJ。公开电流身份不建立电压电网发电路线上游地域；须真实供应关联。
+计量含所声明除尘支持的可归属实际kWh，再乘3.6 MJ/kWh；厂内发电与外购供电不得重复，不用目录功率乘假定时数。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
-- 流属性/单位：净热值 / MJ
+- 选定流：交流电
+- 流属性/单位：Energy / MJ
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_forming。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_forming`
-- 来源：`gmi-weldments`
+- 来源：`foreground-records`
 
 ##### 废物流
 
@@ -281,76 +247,75 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-###### 液压折弯机废矿物润滑油（`spent_oil`）
+###### 收集交外部处理的废矿物液压油 (`spent_oil`)
 
-仅记录真实使用转移的具名物理交换。保留精确供应牌号配方状态、净领减退库存平衡实测数量。记录真实条件缺席；不以零替代缺证据。
+仅实际移出时计量，与保留油库存及泄漏吸附物独立称量。
 
-- 选定流：废润滑油 `55d93375-7f04-4166-b2a2-88ce929051a5`
-- 流属性/单位：质量 / kg
+- 选定流：收集交外部处理的废矿物液压油
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_forming。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_forming`
-- 来源：`gmi-weldments`
+- 来源：`foreground-records`
 
 ##### 基本流
 
+### 过程：实心焊丝MAG焊接 (`welding`)
 
-### 过程：实芯焊丝MAG焊接与框架受控组对（`welding`）
-
-使用真实批准焊接工艺焊丝炉批安全数据表气体证书焊缝图夹具顺序。Linde商业原件支持明确选定混合气，不是普遍农业焊接要求。GMI支持MAG为提供路线之一。纯CO2其他混合气药芯手工焊TIG激光连接钎焊均在本方法之外。纳入真实组对点焊焊缝抽排返工。不将工人暴露或生成烟尘等同环境释放；捕集最终排气分别记录。
+实际锰硅钢实心焊丝及所供82体积%氩/18体积%二氧化碳预混气、工艺及焊缝处置记录；不规定通用耗气因子。
 
 #### 输入
 
 ##### 产品流
 
-###### 实芯锰硅碳钢MAG焊丝（`weld_wire`）
+###### MAG锰硅钢实心焊丝 (`weld_wire`)
 
-仅记录真实使用转移的具名物理交换。保留精确供应牌号配方状态、净领减退库存平衡实测数量。记录真实条件缺席；不以零替代缺证据。
+实际净计量交换，记录批次状态及转移门点。
 
-- 选定流：实芯锰硅碳钢MAG焊丝
-- 流属性/单位：质量 / kg
+- 选定流：MAG锰硅钢实心焊丝
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_welding。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_welding`
-- 来源：`gmi-weldments`; `linde-corgon18`; `hse-welding`; `hse-extraction`
+- 来源：`foreground-records`
 
-###### 压缩预混焊接气82体积%氩18体积%二氧化碳（`shielding_mix`）
+###### 所供82体积%氩18体积%二氧化碳MAG保护预混气 (`shielding_mix`)
 
-仅记录真实使用转移的具名物理交换。保留精确供应牌号配方状态、净领减退库存平衡实测数量。记录真实条件缺席；不以零替代缺证据。
+一个供入配方，不虚构其组分的独立采购；保留实际组成、净耗用及碳来源。
 
-- 选定流：压缩预混焊接气82体积%氩18体积%二氧化碳
-- 流属性/单位：质量 / kg
+- 选定流：所供82体积%氩18体积%二氧化碳MAG保护预混气
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_welding。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_welding`
-- 来源：`gmi-weldments`; `linde-corgon18`; `hse-welding`; `hse-extraction`
+- 来源：`foreground-records`
 
-###### 真实交流电使用（`welding_electricity`）
+###### 交流电 (`welding_electricity`)
 
-真实过程可归属交流电含声明抽排支持负荷；1 kWh =3.6 MJ。公开电流身份不建立电压电网发电路线上游地域；须真实供应关联。
+计量含所声明除尘支持的可归属实际kWh，再乘3.6 MJ/kWh；厂内发电与外购供电不得重复，不用目录功率乘假定时数。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
-- 流属性/单位：净热值 / MJ
+- 选定流：交流电
+- 流属性/单位：Energy / MJ
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_welding。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_welding`
-- 来源：`gmi-weldments`; `linde-corgon18`; `hse-welding`; `hse-extraction`
+- 来源：`foreground-records`
 
 ##### 废物流
 
@@ -362,91 +327,120 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-###### 收集含铁锰固态MAG焊接抽排粉尘（`collected_fume`）
+###### 收集交外部处理的钢材MAG焊接烟尘残渣 (`collected_fume`)
 
-仅记录真实使用转移的具名物理交换。保留精确供应牌号配方状态、净领减退库存平衡实测数量。记录真实条件缺席；不以零替代缺证据。
+实际净计量交换，记录批次状态及转移门点。
 
-- 选定流：收集含铁锰固态MAG焊接抽排粉尘
-- 流属性/单位：质量 / kg
+- 选定流：收集交外部处理的钢材MAG焊接烟尘残渣
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_welding。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_welding`
-- 来源：`gmi-weldments`; `linde-corgon18`; `hse-welding`; `hse-extraction`
+- 来源：`foreground-records`
 
 ##### 基本流
 
-###### 释放至空气未指定子介质的锰（`manganese_air`）
+###### 释放至实际接收空气子区室的元素锰 (`manganese_air`)
 
-仅真实实测元素锰释放至外部空气未指定子介质时适用。保留气溶胶物质分析按Mn质量、尾气逸散采样流量时间捕集去向；总焊烟锰氧化物质量工作场所暴露浓度不建立本数量。无默认释放因子。
+仅依据物种及接收子区室证据计实际最终环境排放，区别于产生或收集烟尘及职业暴露；不虚构排放因子。
 
-- 选定流：锰 `08a91e70-3ddc-11dd-9bc7-0050c2490048`
-- 流属性/单位：质量 / kg
+- 选定流：释放至实际接收空气子区室的元素锰
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_welding。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_welding`
-- 来源：`gmi-weldments`; `linde-corgon18`; `hse-welding`; `hse-extraction`
+- 来源：`foreground-records`
 
-###### 化石二氧化碳释放至空气未指定子介质（`co2_air`）
+###### 释放至实际接收空气子区室的氩 (`argon_air`)
 
-仅保护气CO2有记录化石碳来源，且真实释放CO2由实测气库存组成保留转化建立时适用。仅混合气组成证书不建立碳来源大气数量。生物混合未知来源须单独身份行；无一律化石假定燃烧因子。
+依据实际供入混合气组成、保留气体及最终排放平衡；体积分数不是质量分数。
 
-- 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
-- 流属性/单位：质量 / kg
+- 选定流：释放至实际接收空气子区室的氩
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_welding。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_welding`
-- 来源：`gmi-weldments`; `linde-corgon18`; `hse-welding`; `hse-extraction`
+- 来源：`foreground-records`
 
+###### 释放至实际接收空气子区室的生物源二氧化碳 (`biogenic_co2_air`)
 
-### 过程：裸安装框架尺寸焊缝验收净称重放行（`release`）
+仅有记录的生物源碳及实际排放，与化石源行分开，不重复供方碳源份额。
 
-核验真实安装孔位基准几何变形焊缝覆盖工单特定验收准则。记录目视检查及仅真实指定附加试验；不推断普遍必需无损证明载荷疲劳试验。完整净M含连接钢材保留焊缝金属，排除夹具包装散装紧固件下游涂装。保护储存须符合真实买方移交规格；本裸中间组件不是完整可下田农业整机。
+- 选定流：释放至实际接收空气子区室的生物源二氧化碳
+- 流属性/单位：Mass / kg
+- 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_welding。
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_welding`
+- 来源：`foreground-records`
+
+###### 释放至实际接收空气子区室的化石二氧化碳 (`fossil_co2_air`)
+
+以化石碳来源和实际混合气焊丝碳释放平衡为条件；供入混合气质量不是CO2质量；其他碳来源须另列实际流。
+
+- 选定流：释放至实际接收空气子区室的化石二氧化碳
+- 流属性/单位：Mass / kg
+- 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_welding。
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_welding`
+- 来源：`foreground-records`
+
+### 过程：完整裸件验收称重及保护 (`release`)
+
+同一图纸配置在下游涂覆安装前验收；仅在使用时计可拆保护膜。
 
 #### 输入
 
 ##### 产品流
 
-###### 非黏性非泡沫无增强LDPE包装薄膜（`film`）
+###### 交流电 (`release_electricity`)
 
-仅真实非黏性非泡沫无增强无层压无支承LDPE薄膜用作可移除包装。须供应组成净耗膜质量；本交换完整净M均排除运输架托盘。
+计量含所声明除尘支持的可归属实际kWh，再乘3.6 MJ/kWh；厂内发电与外购供电不得重复，不用目录功率乘假定时数。
 
-- 选定流：低密度聚乙烯薄膜（PE-LD） `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
-- 流属性/单位：质量 / kg
+- 选定流：交流电
+- 流属性/单位：Energy / MJ
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_release。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_release`
-- 来源：`gmi-weldments`; `gsm-agriculture`
+- 来源：`foreground-records`
 
-###### 真实交流电使用（`release_electricity`）
+###### 未复合非黏性低密度聚乙烯运输膜 (`ldpe_wrap`)
 
-真实过程可归属交流电含声明抽排支持负荷；1 kWh =3.6 MJ。公开电流身份不建立电压电网发电路线上游地域；须真实供应关联。
+仅计实际可拆膜，独立称量并从产品M排除；其他包装须独立原子行。
 
-- 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
-- 流属性/单位：净热值 / MJ
+- 选定流： 低密度聚乙烯薄膜（PE-LD） `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
+- 流属性/单位：Mass / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_release。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_release`
-- 来源：`gmi-weldments`; `gsm-agriculture`
+- 来源：`foreground-records`
 
 ##### 废物流
 
@@ -456,95 +450,84 @@ sync_with: pcr.en-US.md
 
 ##### 产品流
 
-###### 验收裸MAG焊接折弯钢制拖拉机保险杠安装框架（`finished_machine`）
+###### 验收合格的固定式动物饲料混合机完整裸非合金钢焊接槽体 (`finished_product`)
 
-同一指定拖拉机保险杠接口配置的完整验收未涂装焊接安装框架组件固定1 kg。包含全部图纸定义折弯板件保留焊缝金属。排除保险杠本体拖拉机散装紧固件涂料夹具运输架可移除包装。M来自同一图纸版次物料验收状态校准称重；按件统计须将此配置分开。
+将钢板及保留焊缝金属与独立称量的完整壳体、实测切余料、切割残渣、收集焊接残渣及实际转移核对。按同一图纸检查侧壁底板接合、主机安装和排料接口；不规定通用容量、板厚、载荷或寿命。
 
-- 选定流：验收裸MAG焊接折弯钢制拖拉机保险杠安装框架
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
+- 选定流：验收合格的固定式动物饲料混合机完整裸非合金钢焊接槽体
+- 流属性/单位：Mass / kg
+- 数量规则：1 千克
 - 数值来源模式：`fixed_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 参考流；采集基准为每台验收成品设备
+- 归一化基准：每 1 kg 参考流；采集基准为每个验收成品单元
 - 基准类型：`reference_flow`
 - 证据类型：`method_formula`
 - 采集协议：`cp_mass`
-- 来源：`gmi-weldments`; `gsm-agriculture`
+- 来源：`foreground-records`
 
 ##### 废物流
 
 ##### 基本流
 
+## 7. 分配及联产品处理
 
-## 7. 分配与共产品处理
-
-| rule_id | 适用对象 | 规则 | source_ids |
+| rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| `allocation_orders` | shared resources | 按图纸工单排版细分工位分表避免分配。不可避免共用下料折弯焊接抽排检验负荷按证明实测机时负载或其他真实因果驱动分配。记录分子同配置验收数量库存变化待机返工归属敏感性。不同厚度焊长安装设计不自动质量等效。 | `ghg-allocation` |
-| `allocation_scrap` | steel_offcuts; cutting_residue; collected_fume; spent_disc; spent_oil | 区分未用库存退回内部复用件转移废物审查真实联产品。不自动按出售价值判原生钢抵扣联产品。称废钢粉尘避免重复保留流体滤器硬件；须声明真实接收方处理边界。 | `ghg-allocation` |
+| `allocation_campaign` | shared resources | 优先按实际工单配置细分及分表；不可分共用工位试验除尘负担按有证据的因果时间负荷或其他实测驱动量分配，保留完整同期分母及敏感性。废品返工负担由同配置实际验收产出承担，不将废品增加至验收数量。 | `foreground-records` |
+| `scrap_disposition` | waste outputs | 区别未用库存退回、内部复用、外部废物和另有依据的联产品；记录实际接收者及处理，不因售价自动给予材料回收避免负担、零废物或联产品身份。 | `foreground-records` |
 
-
-## 8. 前景数据采集、计算与质量规则
+## 8. 前景数据采集计算及质量规则
 
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mass` | release | reference product | weighing_record | 零件号；图纸版次；配置；拖拉机保险杠型号；序列批次；验收净质量 M；完整连接物料；秤校准零皮不确定性；验收关联 | 使用经校准的秤称量已验收的完整设备,排除运输包装；核对同一配置和验收记录。 | kg | 每验收配置批次 | 声明制造期间 | 完整裸组件放行工位 | 每台验收净质量 | 原始秤读数校准同图纸物料接口验收 |
-| `cp_cutting` | cutting | individual inventory exchanges | production_record | row_id；图纸物料配置；工单批次；同一配置的验收设备数量；领退库存；实测数量单位；分表；报废返工；供应接收物质观察 | 记录独称净钢板领退库存、排版工单追溯、实测氮质量或真实计量体积换算、坯件边角质量、捕集切割残渣工位kWh。 汇总真实同一配置工单原件核对库存，按有记录因果驱动分配，并用同一配置的验收设备数量除可归属总量。区分真实零不适用缺原件。 | 质量kg；记录温度液压油m3；kWh换算后电力MJ | 每工单批次真实消耗释放观察 | 完整声明期间库存日期 | 真实纳入工位具名外包门点 | 可归属交换数量 / 验收设备数量 | 原始数量校准真实同配置数量供应证书安全数据表物质接收原件 |
-| `cp_forming` | forming | individual inventory exchanges | production_record | row_id；图纸物料配置；工单批次；同一配置的验收设备数量；领退库存；实测数量单位；分表；报废返工；供应接收物质观察 | 保留板件工单路线折弯设定尺寸检查、真实加油体积温度、油箱平衡、独称废油工位电力。 汇总真实同一配置工单原件核对库存，按有记录因果驱动分配，并用同一配置的验收设备数量除可归属总量。区分真实零不适用缺原件。 | 质量kg；记录温度液压油m3；kWh换算后电力MJ | 每工单批次真实消耗释放观察 | 完整声明期间库存日期 | 真实纳入工位具名外包门点 | 可归属交换数量 / 验收设备数量 | 原始数量校准真实同配置数量供应证书安全数据表物质接收原件 |
-| `cp_welding` | welding | individual inventory exchanges | production_record | row_id；图纸物料配置；工单批次；同一配置的验收设备数量；领退库存；实测数量单位；分表；报废返工；供应接收物质观察 | 记录焊丝净送退残端质量、净混合气消耗质量证实组成、焊接返工时间抽排能耗独称收集残渣。真实物质分析尾气逸散测试才建立元素锰释放；真实碳来源气体平衡才在有依据时建立化石CO2。 汇总真实同一配置工单原件核对库存，按有记录因果驱动分配，并用同一配置的验收设备数量除可归属总量。区分真实零不适用缺原件。 | 质量kg；记录温度液压油m3；kWh换算后电力MJ | 每工单批次真实消耗释放观察 | 完整声明期间库存日期 | 真实纳入工位具名外包门点 | 可归属交换数量 / 验收设备数量 | 原始数量校准真实同配置数量供应证书安全数据表物质接收原件 |
-| `cp_release` | release | individual inventory exchanges | production_record | row_id；图纸物料配置；工单批次；同一配置的验收设备数量；领退库存；实测数量单位；分表；报废返工；供应接收物质观察 | 保留序列批次物料图纸版次验收数量几何焊缝检查校准完整净秤读数皮重。仅真实可移除LDPE包装独测。 汇总真实同一配置工单原件核对库存，按有记录因果驱动分配，并用同一配置的验收设备数量除可归属总量。区分真实零不适用缺原件。 | 质量kg；记录温度液压油m3；kWh换算后电力MJ | 每工单批次真实消耗释放观察 | 完整声明期间库存日期 | 真实纳入工位具名外包门点 | 可归属交换数量 / 验收设备数量 | 原始数量校准真实同配置数量供应证书安全数据表物质接收原件 |
+| `cp_mass` | release | reference product | weighing_record | 型号；配置；序列号批次；验收净质量 M；实测皮重；校准秤读数；不确定性；完整物料表及放行身份 | 使用经校准的秤称量已验收的完整单元，排除运输包装；核对同一配置和验收记录。 | kg | 逐验收配置批次 | 实际声明时期 | 声明产品放行门点 | 每个验收单元净质量 | 原始读数、校准皮重不确定性及独立完整配置闭合 |
+| `cp_cutting` | cutting | 逐项交换 | production_record | row_id；工单配置批次；验收件数；原始数量单位；领用退回期初期末库存；仪表分配；实际废物接收者物种；废品返工；分类证据 | 用校准称量或原始电表逐行采集实际交换，以退回及实际库存变动核对净领用；区别保留产品组成、废物转移和最终排放。汇总前将电量kWh换算MJ，区别缺记录、真实零和有证据的不适用。 | 质量为kg；电量为MJ | 逐工单批次及实际观察 | 完整声明时期及库存日期 | 氮气辅助钢板切割及边缘准备 | 可归属交换数量 / 验收成品单元数量 | 原始数量库存、实际同配置件数、供方接收者记录及校准 |
+| `cp_forming` | forming | 逐项交换 | production_record | row_id；工单配置批次；验收件数；原始数量单位；领用退回期初期末库存；仪表分配；实际废物接收者物种；废品返工；分类证据 | 用校准称量或原始电表逐行采集实际交换，以退回及实际库存变动核对净领用；区别保留产品组成、废物转移和最终排放。汇总前将电量kWh换算MJ，区别缺记录、真实零和有证据的不适用。 | 质量为kg；电量为MJ | 逐工单批次及实际观察 | 完整声明时期及库存日期 | 折弯成形 | 可归属交换数量 / 验收成品单元数量 | 原始数量库存、实际同配置件数、供方接收者记录及校准 |
+| `cp_welding` | welding | 逐项交换 | production_record | row_id；工单配置批次；验收件数；原始数量单位；领用退回期初期末库存；仪表分配；实际废物接收者物种；废品返工；分类证据 | 用校准称量或原始电表逐行采集实际交换，以退回及实际库存变动核对净领用；区别保留产品组成、废物转移和最终排放。汇总前将电量kWh换算MJ，区别缺记录、真实零和有证据的不适用。 | 质量为kg；电量为MJ | 逐工单批次及实际观察 | 完整声明时期及库存日期 | 实心焊丝MAG焊接 | 可归属交换数量 / 验收成品单元数量 | 原始数量库存、实际同配置件数、供方接收者记录及校准 |
+| `cp_release` | release | 逐项交换 | production_record | row_id；工单配置批次；验收件数；原始数量单位；领用退回期初期末库存；仪表分配；实际废物接收者物种；废品返工；分类证据 | 用校准称量或原始电表逐行采集实际交换，以退回及实际库存变动核对净领用；区别保留产品组成、废物转移和最终排放。汇总前将电量kWh换算MJ，区别缺记录、真实零和有证据的不适用。 | 质量为kg；电量为MJ | 逐工单批次及实际观察 | 完整声明时期及库存日期 | 完整裸件验收称重及保护 | 可归属交换数量 / 验收成品单元数量 | 原始数量库存、实际同配置件数、供方接收者记录及校准 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_mass` | all inventory rows | q_ref = q_item / M; q_item = 每台验收成品设备的交换数量; q_ref = 每 1 kg 参考流的交换数量。 | q_item; M; cp_mass | q_ref |  |
-| `electricity_conversion` | cutting_electricity; forming_electricity; welding_electricity; release_electricity | normalize_mass前按1 kWh =3.6 MJ换真实kWh为MJ；保留原始电表共用负荷原件。 | meter kWh | q_item in MJ |  |
+| `normalize_mass` | 所有清单行 | q_ref = q_item / M; q_item = 每个验收成品单元的交换数量; q_ref = 每 1 kg 参考流的交换数量。 | q_item; M; cp_mass | q_ref |  |
 
 ### 数据质量要求
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `interface_trace` | reference product | 按真实OEM图纸识别拖拉机保险杠型号零件号双侧接口基准连接孔间隙。放行前检验指定几何矫正变形；不推断普遍公差静疲劳载荷。 | 受控图纸版次物料真实测量签署 |
-| `weld_quality` | welding; release | 保留材质证书批准工艺焊丝气证书焊工操作能力焊缝图真实目视指定附加检测修补最终焊缝处置。不将制造商认证或所有无损试验套作本工厂验收。 | 真实工艺资格检验原件 |
-| `mass_and_completion` | cp_mass | 同一图纸配置验收裸完成度定义M；不完整套件独供散装螺栓涂料完整保险杠不是所测输出。保留原始校准称重真实验收数量。 | 物料工单验收秤原件 |
-| `species_capture` | manganese_air; co2_air; collected_fume | 真实最终环境排放与工作场所暴露生成烟尘捕集残渣独测。保留物质按Mn而非氧化物总尘、即时空气子介质、气体碳来源真实释放平衡；不将职业限值当排放因子。 | 物质分析气体来源尾气时间流量残渣平衡 |
-| `inventory_period` | all inventory rows | 须完整期间批次净领退库存变化返工报废归属因果分配。声明量值覆盖完整前原子化增列真实其他夹具维护磨削废物公用物料实测物质。 | 数量库存接收台账不确定性 |
-| `evidence_gaps` | dataset | 未获得具体制造者真实M工单清单经验范围供应数据工厂质量原件。须后续前景采集科学审查。空UUID仍为具体物理流，不是数据库不存在证据。 | 后续原始记录兼容独立审查来源 |
+| `product_completion` | reference product | 将钢板及保留焊缝金属与独立称量的完整壳体、实测切余料、切割残渣、收集焊接残渣及实际转移核对。按同一图纸检查侧壁底板接合、主机安装和排料接口；不规定通用容量、板厚、载荷或寿命。 | 同配置物料表图纸、独立完整产品原始称量及实际验收 |
+| `classification_evidence` | dataset | 记录固定式动物饲料主机及其HS8436.10用途、专用槽体件号图纸及HS8436.99判定、自营生产所有权和实体裸槽验收。不得用拖拉机或运输车厢关联替代这些证据。 | 非操作性的供方产品分类、所有权及生产账户记录 |
+| `quantity_evidence` | all inventory rows | 尚无实际生产者数量、M或可辩护经验范围，须采集原件、不确定性及实际条件观察，不为消除警告虚构重量配方因子。精确参考产品UUID及未明确选定UUID的清单身份继续标为未验证；已有UUID的选定流仍须遵守所声明的实体和供货状态范围。 | 定量完成发布前的实际采集及独立身份核对 |
 
+## 9. 验证规则
 
-## 9. 校验规则
-
-| rule_id | 适用对象 | 规则 | source_ids |
+| rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| `validate_identity` | dataset | 核验专用拖拉机保险杠双接口完整裸折弯板焊件真实氮激光折弯实芯82/18MAG路线明确排除；CPC本身不是适用性。 | `gmi-weldments`; `linde-corgon18` |
-| `validate_measurement` | all inventory rows | 检查精确同图纸配置净M、cp_mass原始秤证据数量分母。每非参考行应用normalize_mass及真实采集协议；保留公开属性单位链不编造密度重量。 |  |
-| `validate_acceptance` | release | 须受控接口测量焊缝质量处置关联同物料批次。缺图纸公差焊缝规格物理原件仍为采集科学缺口，即使机械检查通过。 |  |
-| `validate_atomic` | all inventory rows | 检查独立气体配方残渣物质真实环境介质条件适用净质量接收边界；不以捕集粉尘替代释放Mn或以供应混合气替代化石CO2。 | `hse-welding`; `hse-extraction` |
+| `validate_classification` | dataset | 记录固定式动物饲料主机及其HS8436.10用途、专用槽体件号图纸及HS8436.99判定、自营生产所有权和实体裸槽验收。不得用拖拉机或运输车厢关联替代这些证据。 | `unsd-cpc3-white-2026`; `trioliet-stationary`; `gmi-fabrication` |
+| `validate_mass` | all inventory rows | 要求独立实测同配置正M及cp_mass。每个非参考行按实际协议应用normalize_mass，finished_product行恰为1千克。原始件数、实际仪表换算及单位须在双语一致核对。 |  |
+| `validate_boundary` | dataset | 排除拖拉机保险杠和安装架、运输挂车车厢、通用储仓、完整混合机、搅拌器、齿轮箱、电机、控制件、不锈钢或合金钢或带衬槽体、单纯铸造路线、外购成品转售、现场安装、饲料混合服务、翻新及使用报废。其他材质或表面处理路线须另行有依据扩展。 将钢板及保留焊缝金属与独立称量的完整壳体、实测切余料、切割残渣、收集焊接残渣及实际转移核对。按同一图纸检查侧壁底板接合、主机安装和排料接口；不规定通用容量、板厚、载荷或寿命。 | `unsd-cpc3-white-2026`; `trioliet-stationary`; `gmi-fabrication` |
+| `validate_atomic` | inventory | 每行一个物理或化学交换，缺失实际材料包装公用废物或物种逐一补列，不把集合占位、未验证UUID、假定排放或隐藏上游负担称作已验证或完整。 | `foreground-records` |
 
-
-## 10. 发布数据集画像
+## 10. 发布数据集描述
 
 | 字段 | 值 |
 | --- | --- |
-| dataset_role | 前景制造数据集 |
-| downstream_use | secondary_dataset；background_dataset仅真实量值完成独立审查后 |
-| allowed_use | 声明兼容拖拉机保险杠安装框架零件制造门点供应输入 |
-| excluded_use | 全部44199覆盖通用钢结构完整拖拉机保险杠田间性能寿命声明无条件仅质量比较 |
-| required_metadata | 指定农业拖拉机型号保险杠模块；OEM零件号图纸版次物料；真实受控图纸定义拖拉机侧保险杠侧连接孔型安装孔位基准载荷间隙接口；全部交付焊接板件、排除散装紧固件保险杠及未涂装裸状态；所收非合金热轧无涂层钢板牌号厚度证书；真实氮气下料折弯程序；批准锰硅实芯焊丝MAG工艺夹具焊缝图资格与真实82体积%氩18体积%CO2供应证书；尺寸焊缝验收准则原件；同一图纸配置完整净实测M kg及校准秤皮重不确定性；场址期间数量返工分配真实供应关联实测条件释放介质碳来源 |
-| required_quality_disclosure | 实测M不确定性完整同图纸配置；期间数量库存返工分配；接口焊缝覆盖；供应状态缺上游关联实测条件物质未解决身份范围科学审查状态 |
-| update_trigger | OEM接口图纸物料牌号厚度焊丝气下料路线工艺验收完成涂层场址能耗供应变化 |
+| dataset_role | foreground manufacturing dataset |
+| downstream_use | 定量完成及独立研究科学审查后作为声明兼容产品投入 |
+| allowed_use | 验收合格的固定式动物饲料混合机完整裸非合金钢焊接槽体 |
+| excluded_use | 排除拖拉机保险杠和安装架、运输挂车车厢、通用储仓、完整混合机、搅拌器、齿轮箱、电机、控制件、不锈钢或合金钢或带衬槽体、单纯铸造路线、外购成品转售、现场安装、饲料混合服务、翻新及使用报废。其他材质或表面处理路线须另行有依据扩展。 |
+| required_metadata | 件号型号及放行图纸物料表版本；实际材质组成状态及供方门点；完整验收配置序列号批次；强制分类及所有权证据；实际场址时期和验收数量；同配置校准净质量M及原始读数皮重不确定性；实际耗用品和独立计量废物排放；仪表库存记录；实际因果分配及排除项; 固定式动物饲料主机型号及HS8436.10用途；专用槽体件号图纸及HS8436.99判定；非合金炉批化学及钢板状态；侧壁底板安装排料接口；无衬裸完成状态；实际切割成形焊丝气体及焊缝验收 |
+| required_quality_disclosure | 限定候选方法；实际M件数库存不确定性分配；分类产品所有权证据；未解身份及范围证据；实际上游运输接收者链接和科学审核状态。分类接受不代表产品安全或足迹完成。 |
+| update_trigger | 实体产出、完成状态、材质路线、分类所有权、配置供方或接收者改变时，须重新进行适用性及数据审查。 |
 
-
-## 11. 数据源
+## 11. 数据来源
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| gmi-weldments | literature | Groupe Maillard Industrie, structural welding; https://www.groupgmi.com/en/expertise/metallurgy/machine-welding/ ; unpaginated Introductory workshops, Laser cutting, Cutting/folding/bending, Welding, Analysis and monitoring, Agricultural machinery | 农业拖拉机保险杠支架框架与提供制造路线尺寸焊缝控制。选定组合须真实前景工单；不采用产能重量碳声明。 |
-| gsm-agriculture | literature | GSM, Agricultural Equipment; https://www.gsmwinc.com/agricultural-equipment/ ; unpaginated equipment and component list | 独立农业焊接框架安装支架供应背景，不是特定图纸普遍制造路线。 |
-| linde-corgon18 | literature | Linde Austria CORGON18; https://produkte.linde.at/industriegase/cyl_techgas/schweiss_gas/corgon_18.html ; composition table and applications, unpaginated | 商业82%氩18%CO2 MAG保护混合气。不规定所有农业焊接或化石气来源。 |
-| hse-welding | official_guidance | UK HSE, Health risks from welding; https://www.hse.gov.uk/welding/health-risks-welding.htm ; Neurological effects, unpaginated | 低碳钢焊烟含锰：条件物质核算。职业限值不用作环境排放因子全球法规。 |
-| hse-extraction | official_guidance | UK HSE, Welding fume avoid/reduce exposure; https://www.hse.gov.uk/welding/protect-your-workers/avoid-reduce-exposure.htm ; LEV section, unpaginated | 捕集未捕集烟尘区别；不推断普遍去除效率排放数量。 |
-| ghg-allocation | official_guidance | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard2011; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf ; printed63 PDF65 Tables9.1–9.2 | 历史一般分配层级；真实因果驱动来自前景原件，不是现行农业法规。 |
+| unsd-cpc3-white-2026 | official_guidance | UNSD CPC Version3.0, October2026 white-cover pre-edited publication, code44199; https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | 仅分类及所关联HS分支，不代表全叶覆盖或方法学批准。 |
+| trioliet-stationary | handbook | Trioliet SOLOMIX STAT,2021 brochure, physical PDFpage18/printed34-35; https://www.trioliet.com/fileadmin/images/brochures/Stationary_mixer_feeders/202107TRIO_STAT-brochure_A4_EN_spread-2021-2.pdf | 仅支持固定式饲料混合机与独立钢槽架构；示例中的耐磨钢及可选不锈钢衬不能证明本方法所选非合金裸制造路线，不采用牌号容量或寿命。 |
+| gmi-fabrication | handbook | Groupe Maillard Industrie, machine welding, laser cutting and cutting/folding/bending sections, undated; https://www.groupgmi.com/en/expertise/metallurgy/machine-welding/ | 仅通用切割成形成焊能力；实际工单须确认所选材质路线和裸完成状态，不声称厂商示例全部采用本组合。 |
+| foreground-records | dataset | 须后续采集的实际生产者记录，尚未提供工厂实测数据。 | 原始校准计量、库存批次、供方接收方身份及实际放行证据，无定量默认值。 |
