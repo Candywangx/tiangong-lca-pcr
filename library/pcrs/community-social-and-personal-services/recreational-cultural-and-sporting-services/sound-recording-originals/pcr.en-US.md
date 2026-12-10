@@ -9,8 +9,6 @@ status: candidate
 
 ## 1. Scope and Applicability
 
-The existing PCR ID is retained and its existing methodology upgraded in place. The scoped CPC mapping is accepted; scientific approval, translation review and publication retain their separately recorded states. Classification review and acceptance: docs/adr/2026-11-27-review-149-existing-methods-original-ids.md.
-
 Production of original recordings of sounds, words and music in digital or analogue form, from a defined project and existing inputs through acceptance and initial delivery of the complete identified recorded asset. Cover studio, location, speech, musical and environmental-sound recording, including actual editing, mixing, synthesis or mastering when part of the agreed deliverable. Declare whether the original is raw recorded material, an approved mix or a mastered recording; the complete original may be a defined set, not just one file. Neither a universal mastering stage nor a particular sample rate is imposed. [Source: `un-cpc-sound-originals`]
 
 Exclude a live performance without a recording, a script alone, mere recording labour without an original asset as output, physical-media mass replication, subsequent downloads/streaming, broadcast transmission, standalone software/data assets and rights transactions without production. An original recording commissioned for radio may also be a radio original: use the same production inventory once for the identical asset, with transparent shared/component boundaries. Radio editorial assembly beyond the source recording is additional work; classification or whole-IP sale does not create another production event. [Source: `un-cpc-radio-originals`]
@@ -20,7 +18,7 @@ Exclude a live performance without a recording, a script alone, mere recording l
 | Field | Value |
 | --- | --- |
 | canonical_pcr_id | pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.sound-recording-originals |
-| classification_refs | CPC 3.0 96113; exact; accepted scoped mapping; docs/adr/2026-11-27-review-149-existing-methods-original-ids.md |
+| classification_refs | CPC 3.0 96113; exact |
 | covered_products | Identified original sound, speech and music recordings in digital or analogue form; all actually used production routes |
 | excluded_products | Unrecorded script/live event; replication/download/broadcast operation; service labour alone; rights resale alone |
 | representative_product | Accepted complete digital recorded-sound original with declared production stage, version and component set |
@@ -274,7 +272,7 @@ Conditional on outsourced mastering actually required for the declared accepted 
 
 ###### Managed audio-project storage service (`hosted_storage`)
 
-Conditional on contracted project storage through acceptance and initial delivery. Fix capacity, region, redundancy and retention, reconcile capacity-time with supplier inventory and its actual service-hours interface. Post-acceptance archival operation is separate; GB is not kWh.
+Include contracted project storage attributable to the original until both actual acceptance and first agreed delivery are complete, including any interval between them. Record capacity, region, redundancy and retention, and reconcile capacity-time with the supplier inventory and actual service-hour basis. Account for ongoing archival operation after both endpoints separately. File size in GB does not establish energy use in kWh.
 
 - Selected flow: Managed audio-project storage service
 - Flow property / unit: Time / h
@@ -389,6 +387,6 @@ Conditional on actual discarded tape from production; weigh this segregated stre
 | --- | --- | --- | --- |
 | un-cpc-sound-originals | official_guidance | UNSD CPC 3.0 subclass 96113 explanatory note. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/96113 | Sound/word/music digital or analogue original scope; no environmental factors |
 | un-cpc-radio-originals | official_guidance | UNSD CPC 3.0 subclass 84611 explanatory note. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/84611 | Recorded-radio overlap; no classification-based duplication |
-| academy-delivery-2025 | handbook | Recording Academy P&E Wing, Delivery Recommendations for Recorded Music Projects, 2025, printed pp.4–8 (PDF pp.6–10). https://naras.a.bigcontent.io/v1/static/PE_Guidebook_241016 | Music master/component/stage and analogue/digital delivery distinctions, recommendations only where adopted; no default energy or archive life |
+| academy-delivery-2025 | handbook | Recording Academy P&E Wing, Delivery Recommendations for Recorded Music Projects, 2025, printed pp.4–8 (PDF pp.6–10). https://media.grammy.net/uploads/2026/05/PE_Guidebook_241016.pdf | Music master/component/stage and analogue/digital delivery distinctions, recommendations only where adopted; no default energy or archive life |
 | loc-audio-formats | official_guidance | Library of Congress Recommended Formats Statement, IV Audio Works, ii A/C, current web statement. https://www.loc.gov/preservation/resources/rfs/audio.html | Media-independent native/delivered format and metadata descriptors; preservation preferences only |
 | `unsd-cpc3-white-2026` | official_guidance | UNSD CPC Version 3.0, October 2026 white-cover pre-edited version, code 96113, PDF pages 866. https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | Scoped product classification boundary; no scientific, study or publication approval |

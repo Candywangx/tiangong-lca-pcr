@@ -9,8 +9,6 @@ status: candidate
 
 ## 1. 范围与适用性
 
-保留原 PCR ID 并复用现有方法原地升级。已接受限定范围的 CPC 映射；科学审批、翻译审阅和发布分别按各自状态记录。 分类审阅与接受记录：docs/adr/2026-11-27-review-149-existing-methods-original-ids.md。
-
 声音、语言和音乐的数字或模拟原始录音制作，从确定项目和既有输入开始，直至验收并初次交付身份明确的完整录音资产。涵盖录音室、外景、语言、音乐及环境声音录制，并纳入交付物实际要求的编辑、混音、合成或母带处理。须声明原件为原始录音、批准混音或母带，以及构成完整原件的组件集合，不能默认只是一份文件。不统一强制母带处理阶段或采样率。[来源：`un-cpc-sound-originals`]
 
 排除未录音的现场表演、单独脚本、不以原创资产为输出的纯录音劳动、实体媒体批量复制、后续下载和流播、广播传输、独立软件或数据资产，以及无制作活动的权利交易。为广播制作的录音也可能是广播原创：同一资产的制作清单只计一次，明确共享和组件边界。超出源录音的广播编辑组装属于新增工作；分类或整体知识产权出售不构成新的制作事件。[来源：`un-cpc-radio-originals`]
@@ -20,7 +18,7 @@ status: candidate
 | 字段 | 值 |
 | --- | --- |
 | canonical_pcr_id | pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.sound-recording-originals |
-| classification_refs | CPC 3.0 96113; exact; 限定范围映射已接受; docs/adr/2026-11-27-review-149-existing-methods-original-ids.md |
+| classification_refs | CPC 3.0 96113; exact |
 | covered_products | 身份明确的数字或模拟声音、语言和音乐原始录音；所有实际采用的制作路线 |
 | excluded_products | 未录音脚本或现场活动；复制、下载及广播运行；纯服务劳动；纯权利转售 |
 | representative_product | 声明制作阶段、版本及组件集合的验收完整数字录音原件 |
@@ -274,7 +272,7 @@ status: candidate
 
 ###### 托管音频项目存储服务（`hosted_storage`）
 
-仅在验收及初次交付前外购项目存储时纳入。固定容量、地域、冗余和保留时间，按容量时间记录与供应商清单及其实际服务小时接口核对。验收后归档运行单列；GB 不等于 kWh。
+纳入可归属于该原件的外购项目存储，直至实际验收和首次约定交付均已完成，包括两者之间的时段。记录容量、地域、冗余和保留时间，并将容量时数与供应商清单及实际服务时数基准核对。两者均完成后的持续归档另行核算。文件量以 GB 计，无法据此确定以 kWh 计的能耗。
 
 - 选定流：托管音频项目存储服务
 - 流属性/单位：时间 / h
@@ -389,6 +387,6 @@ status: candidate
 | --- | --- | --- | --- |
 | un-cpc-sound-originals | official_guidance | 联合国统计司CPC 3.0次级96113解释。https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/96113 | 数字或模拟声音、语言和音乐原件范围；不提供环境因子 |
 | un-cpc-radio-originals | official_guidance | 联合国统计司CPC 3.0次级84611解释。https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/84611 | 录音与广播重叠；不因分类而重复制作 |
-| academy-delivery-2025 | handbook | Recording Academy P&E Wing，《Delivery Recommendations for Recorded Music Projects》，2025，印刷页4–8（PDF页6–10）。https://naras.a.bigcontent.io/v1/static/PE_Guidebook_241016 | 音乐原始轨、组件、阶段及模拟与数字交付区分；建议仅在采用时适用；不提供默认能耗或归档寿命 |
+| academy-delivery-2025 | handbook | Recording Academy P&E Wing，《Delivery Recommendations for Recorded Music Projects》，2025，印刷页4–8（PDF页6–10）。https://media.grammy.net/uploads/2026/05/PE_Guidebook_241016.pdf | 音乐原始轨、组件、阶段及模拟与数字交付区分；建议仅在采用时适用；不提供默认能耗或归档寿命 |
 | loc-audio-formats | official_guidance | 美国国会图书馆《Recommended Formats Statement》IV Audio Works，ii A/C，当前网页声明。https://www.loc.gov/preservation/resources/rfs/audio.html | 无介质依赖的原生及交付格式与元数据描述；仅保存偏好 |
 | `unsd-cpc3-white-2026` | official_guidance | UNSD CPC Version 3.0, October 2026 white-cover pre-edited version, code 96113, PDF pages 866. https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf | 限定产品分类边界；不替代科学审批、实际研究或发布 |

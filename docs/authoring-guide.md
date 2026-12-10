@@ -186,9 +186,9 @@ migration reproduction or tests, not new imports. It can operate only on a retai
 current v2 mapping fails before mutation, so compatibility mode cannot append an unaccepted edge or recreate a
 retired directory. In a v1 fixture, an existing target must still match the deterministic legacy template
 byte-for-byte; partial or authored targets fail closed instead of being repaired or overwritten. Phase 2 acceptance,
-mapping contraction, alias generation, and redirect behavior are complete. The CPC `99000` pilot removed one
-directory; the remaining legacy directories are explicit compatibility inventory until later audited batches remove
-them. When intentionally replacing or promoting one of these records into a material PCR:
+mapping contraction, alias generation, and redirect behavior are complete. The CPC `99000` pilot retired one empty scaffold. Its [later restoration](adr/2026-12-10-restore-cpc-99000-original-identity.md)
+documents how to recover a retired original ID and directory for material authoring. Surviving legacy directories
+remain in the explicit compatibility inventory. When intentionally replacing or promoting one of these records into a material PCR:
 
 - review the semantic product boundary first; a classification leaf alone is not authority to create a PCR
 - retain or change `classification_refs` according to the reviewed semantic match, not merely the historical path

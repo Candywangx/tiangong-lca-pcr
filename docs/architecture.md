@@ -247,7 +247,7 @@ legacy scaffold；目标已存在时必须与确定性 legacy template 逐字节
 覆盖 accepted edge 或改写 PCR。
 
 Phase 2 的 importer cutover、edge acceptance、positive mapping 收缩、alias registry 和 old-id redirect
-已完成。Phase 3 已删除 CPC `99000` 的四文件目录，并完成后续审核通过的原位 material 提升。当前物理目录
+已完成。Phase 3 试点曾移除 CPC `99000` 的空目录；[恢复裁定](adr/2026-12-10-restore-cpc-99000-original-identity.md) 记录了该原身份及四文件的来源。当前物理目录
 及状态以 `library/pcrs/` 下 canonical manifest 为准；material 成员由 `library/indexes/pcr-index.yaml` 枚举，
 legacy scaffold 通过显式 `list --scope legacy` 查询。
 CPC `98000` 与后续批量物理迁移仍待执行。
@@ -529,7 +529,7 @@ docpact 检查覆盖 builder assets、mappings、coverage indexes、modules、pa
 intake 和 project contracts；大型 legacy 目录 `library/pcrs/**` 在 PCR 文件成为 material authored
 records 前仍保持排除。Phase 2 的 importer cutover、edge acceptance、positive mapping 收缩、alias
 registry 和 old-id redirect 已实现。Current v2 mapping 会阻止 `--legacy-scaffolds` rehydrate 已退役目录。
-Phase 3 只完成 CPC `99000` pilot，CPC `98000` 和剩余 bulk physical migration 尚未完成。
+CPC `99000` 的原身份已经个别恢复，其他退役身份继续受其原有裁定约束。
 
 material PCR 的状态、成熟度和翻译状态必须满足 lifecycle 矩阵。进入 `active` 前会运行实质
 preflight；`publish` 只接受已 active、reviewed methodology、中文翻译已 reviewed、合法 semver、

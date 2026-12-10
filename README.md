@@ -367,11 +367,11 @@ deterministic registry preserves retired leaf-derived ids as coverage locators. 
 `classifications/mappings/`, current coverage totals from `coverage summary` or `classifications/indexes/`, and alias
 membership from `classifications/aliases/pcr-id-aliases.yaml`, whose count and digest are pinned by `library/catalog.yaml`.
 
-The first Phase 3 physical pilot removed only CPC `99000`. Canonical manifests under `library/pcrs/` define the current
-physical inventory; `library/indexes/pcr-index.yaml` enumerates material records, and explicit `list --scope legacy`
-browsing inventories surviving scaffolds. Code `99000` now resolves as known-unmapped and its old PCR
-id redirects through the alias registry. CPC `98000` and the broader physical migration remain pending; do not treat
-the pilot as completion of bulk migration. Only authored or reviewed material records can enter guidance and
+The first physical pilot retired the empty CPC `99000` scaffold. The [restoration decision](docs/adr/2026-12-10-restore-cpc-99000-original-identity.md)
+reinstates the original PCR ID and directory for an individually reviewed method. CPC `99000` resolves to the
+in-person consular signature acknowledgment method through an accepted narrower mapping.
+Canonical manifests under `library/pcrs/` define the physical inventory. `library/indexes/pcr-index.yaml` lists
+material records, and `list --scope legacy` inventories surviving scaffolds. Only authored or reviewed material records can enter guidance and
 validation.
 
 ## Offline consumer distribution

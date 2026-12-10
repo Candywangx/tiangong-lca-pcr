@@ -178,7 +178,7 @@ Retired CPC leaf-derived PCR ids are recorded in the deterministic registry at
 `classifications/aliases/pcr-id-aliases.yaml`. Its entries are terminal locators to classification coverage;
 they are checked before catalog lookup, cannot chain or cycle, and must not be silently followed into a PCR.
 `resolve --pcr` returns the locator and a copyable next command, while content commands fail with
-`PCR_LEGACY_ID_REDIRECT`. One physical pilot has removed CPC `99000`; it is known-unmapped and its old id redirects.
+`PCR_LEGACY_ID_REDIRECT`. For CPC `99000`, the [identity restoration decision](docs/adr/2026-12-10-restore-cpc-99000-original-identity.md) reinstates the original PCR ID and directory. Its accepted narrower edge is governed by the mapping ADR.
 Remaining legacy directories are compatibility artifacts. Inventory them from canonical manifests under
 `library/pcrs/`; `library/indexes/pcr-index.yaml` separately enumerates material records. Bulk physical migration
 is not complete.

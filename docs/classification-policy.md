@@ -136,8 +136,8 @@ Explicit legacy/all catalog browsing can still inventory them, but an exact old 
 redirect locator; guidance and validation reject it.
 
 Phase 2 is complete: ordinary CPC imports create zero PCR records, current mapping v2 retains accepted material edges
-only, and the alias-first redirect contract preserves retired ids. The first Phase 3 pilot removes only CPC `99000`:
-that code is known-unmapped and the old PCR id redirects. Canonical manifests under `library/pcrs/` define the current
+only, and the alias-first redirect contract preserves retired ids. The first physical pilot retired the empty CPC
+`99000` scaffold. Its [identity restoration decision](adr/2026-12-10-restore-cpc-99000-original-identity.md) restores the original PCR for a narrower accepted method. Canonical manifests under `library/pcrs/` define the current
 physical inventory and lifecycle states. `library/indexes/pcr-index.yaml` enumerates material records; explicit
 `list --scope legacy` browsing inventories surviving scaffolds. Read alias membership from the registry and its
 verified count from `library/catalog.yaml`. CPC `98000` and bulk physical

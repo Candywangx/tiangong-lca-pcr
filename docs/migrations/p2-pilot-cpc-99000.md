@@ -29,7 +29,11 @@ lastReviewedCommit: 41e00bafd03530af7871e4620e59862dd779473e
 
 # Phase 3 物理迁移试点：CPC 99000
 
-## 结果
+## 后续裁定
+
+2026-12-10 的[恢复原身份裁定](../adr/2026-12-10-restore-cpc-99000-original-identity.md)仅针对 CPC 99000。以下内容记录删除空模板当时的状态与验证结果。当前映射见正式分类映射和该项的验收决议。
+
+## 试点结果
 
 已删除 CPC 3.0 `99000` 对应的一个 legacy empty-scaffold PCR 目录，同时保留完整 classification coverage
 和旧 ID 的确定性 redirect。这是 Phase 3 的第一个单叶、完整子域试点；CPC `98000` 尚未迁移，批量迁移
