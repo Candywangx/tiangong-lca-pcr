@@ -1,3 +1,4 @@
+import migration from '../../../docs/reviews/pcr91-original-id-20261209/migration-report.json' with {type:'json'};
 import {createHash} from 'node:crypto';
 import layoutProof from '../../../docs/reviews/pcr168-page-layout-20261129/retained-routes.json' with {type:'json'};
 import anchorLedger from '../compatibility/published-chapter-anchors.json' with {type:'json'};
@@ -50,7 +51,7 @@ test('all retained packed documents preserve current logical chapter owners and 
 });
 
 test('published chapter routes restore exact query and fragment in both languages', () => {
-  assert.equal(PUBLISHED_CHAPTER_ALIASES.length,879);assert.equal(CHAPTER_ALIASES.length,879);
+  assert.equal(PUBLISHED_CHAPTER_ALIASES.length,1113);assert.equal(CHAPTER_ALIASES.length,1113);
   for (const language of ['en','zh']) {
     const entry=CHAPTER_ALIASES.find(row=>row.from.startsWith('/'+language+'/'))!;
     const query='?q=%E7%AB%A0%E8%8A%82&q=a+b&raw=%2f&empty=';
@@ -71,10 +72,12 @@ test('only exact old document paths can rewrite, without source mutation or open
   for(const pathname of ['/','/en/','/unknown/','/generated/raw/a','/_next/static/a.js',entry.from+'index.txt',entry.from+'__next._full.txt',entry.from.replace('/chapters/','/%2fchapters/'),entry.to])
     assert.equal(rewriteChapterRequest(new Request('https://example.org'+pathname)),undefined);
   assert.equal(compatibilityDestination('https://example.org'+entry.from,[]),undefined);
-  assert.equal(new Set(CHAPTER_ALIASES.map(row=>row.from)).size,879);
-  assert.equal(published.identityMoves.length,306);
- // Pin all fork merge identities from ba59f26b6; the CPC54 proof separately pins the original 278.
- assert.equal('sha256:'+createHash('sha256').update(JSON.stringify(published.identityMoves)).digest('hex'),
+  assert.equal(new Set(CHAPTER_ALIASES.map(row=>row.from)).size,1113);
+  assert.equal(published.identityMoves.length,488);
+ // Retain the original 306 identities exactly; the 182 new roots are checked independently.
+ const restoredRoots=new Set(migration.pairs.flatMap(pair=>['en','zh'].map(language=>'/'+language+'/docs/pcr/'+pair.sourcePath.slice('library/pcrs/'.length)+'/')));
+ const priorMoves=published.identityMoves.filter(row=>!restoredRoots.has(row.from));assert.equal(priorMoves.length,306);
+ assert.equal('sha256:'+createHash('sha256').update(JSON.stringify(priorMoves)).digest('hex'),
   'sha256:00f0e08f94c4c1b3d0185c6c625e8f801b1491d9608ad5afde520c1df30d9111');
   for(const row of CHAPTER_ALIASES){const move=published.identityMoves.find(item=>row.from===item.from||row.from.startsWith(item.from+'chapters/'));assert.ok(row.to.startsWith(move?.to??row.from.split('/chapters/')[0]!+'/'));assert.ok(row.anchor);assert.ok(!CHAPTER_ALIASES.some(other=>other.from===row.to));}
 });
@@ -205,10 +208,28 @@ test('retained layout routes preserve the complete prior alias and anchor identi
   assert.equal(digest(published.identityMoves.filter(row => priorMoves.has(row.from))), layoutProof.prior.identityMovesSha256);
   assert.equal(digest(anchorLedger.requirements.filter(row => priorSources.has(row.from))), layoutProof.prior.anchorRequirementsSha256);
   for (const [from, alias] of added) {
-    assert.deepEqual(published.entries.find(row => row.from === from), {from, to: alias.to, anchor: alias.anchor});
+    // Historical sources and anchors are fixed; only the explicit migration pairs may relocate an owner.
+    let to=alias.to;
+    for(const pair of migration.pairs)for(const language of ['en','zh']){
+      const previous='/'+language+'/docs/pcr/'+pair.sourcePath.slice('library/pcrs/'.length)+'/';
+      if(to.startsWith(previous))to='/'+language+'/docs/pcr/'+pair.targetPath.slice('library/pcrs/'.length)+'/'+to.slice(previous.length);
+    }
+    assert.deepEqual(published.entries.find(row => row.from === from), {from, to, anchor: alias.anchor});
     assert.deepEqual(anchorLedger.requirements.find(row => row.from === from)?.anchors, alias.anchors);
-    assert.equal(readingTarget(from + '?q=a+b'), alias.to + '?q=a+b#' + encodeURIComponent(alias.anchor!));
-    assert.equal(readingTarget(from + '#exact-fragment'), alias.to + '#exact-fragment');
+    assert.equal(readingTarget(from + '?q=a+b'), to + '?q=a+b#' + encodeURIComponent(alias.anchor!));
+    assert.equal(readingTarget(from + '#exact-fragment'), to + '#exact-fragment');
   }
   for (const href of ['https://elsewhere.invalid/page', '//elsewhere.invalid/page', '/en/docs/no-alias/']) assert.equal(readingTarget(href), href);
+});
+
+
+test('all 91 restored PCR identities preserve both previous document roots without changing query or explicit fragments',()=>{
+ assert.equal(migration.pairs.length,91);
+ for(const pair of migration.pairs)for(const language of ['en','zh']){
+  const from='/'+language+'/docs/pcr/'+pair.sourcePath.slice('library/pcrs/'.length)+'/',to='/'+language+'/docs/pcr/'+pair.targetPath.slice('library/pcrs/'.length)+'/';
+  assert(published.identityMoves.some(row=>row.from===from&&row.to===to));
+  const row=CHAPTER_ALIASES.find(row=>row.from===from);assert(row&&row.to===to);
+  for(const method of ['GET','HEAD'])assert.equal(rewriteChapterRequest(new Request('https://pcr.tiangong.earth'+from+'?q=%2f',{method})),'https://pcr.tiangong.earth'+to+'?q=%2f');
+  assert.equal(readingTarget(from+'?q=%2f#existing-anchor'),to+'?q=%2f#existing-anchor');
+ }
 });

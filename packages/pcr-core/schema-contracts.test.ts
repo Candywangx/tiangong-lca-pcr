@@ -192,6 +192,35 @@ test("flow row shape keeps the seven stable projection columns required", () => 
   ]);
 });
 
+test("flowGroups schema enforces matching flow_type constants for product, waste, and elementary buckets", () => {
+  const base = minimalStructuredProjection();
+  base.data_sources.push({
+    id: "source-1",
+    type: "official_guidance",
+    reference: "https://example.test/source",
+    used_for: "Fixture evidence",
+  });
+  first(base.process_inventory).inputs.product.push({ ...materialFlowRow(), flow_type: "product" });
+  first(base.process_inventory).outputs.waste.push({ ...materialFlowRow(), row_id: "waste_1", flow_type: "waste" });
+  first(base.process_inventory).outputs.elementary.push({ ...materialFlowRow(), row_id: "elem_1", flow_type: "elementary" });
+  assert.equal(validateStructured(base).valid, true);
+
+  for (const [instancePath, wrongFlowType] of [
+    ["/process_inventory/0/inputs/product/0/flow_type", "waste"],
+    ["/process_inventory/0/outputs/waste/0/flow_type", "product"],
+    ["/process_inventory/0/outputs/elementary/0/flow_type", "waste"],
+  ] as const) {
+    const mismatched = structuredClone(base);
+    patch(mismatched, instancePath, wrongFlowType);
+    const result = validateStructured(mismatched);
+    assert.equal(result.valid, false, `${instancePath}=${wrongFlowType} must be rejected`);
+    assert.ok(
+      result.errors.some((error) => error.instance_path === instancePath && error.keyword === "const"),
+      JSON.stringify(result.errors),
+    );
+  }
+});
+
 test("feedback intake binds type and confidence to shared vocabularies", () => {
   const feedback = {
     feedback_type: "validation_rule_issue",

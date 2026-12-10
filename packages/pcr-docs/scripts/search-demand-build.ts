@@ -3,6 +3,8 @@ import {gzipSync, gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {decodeSearchEntries} from '../lib/search-wire.ts';
 import {demandObject, recordKey, readDemandManifest, readDemandTerms, readDemandRecords, SEARCH_DEMAND_LIMITS, type DemandFile, type DemandManifest, type DemandTerm, type DemandRecord} from '../lib/search-demand.ts';
+import {SEARCH_BUDGET_WARNING_RATIO} from '../lib/search-budget.ts';
+export interface SearchBudgetWarning {language: string; metric: 'manifestBytes' | 'manifestGzipBytes' | 'fileBytes' | 'expandedBytes'; actual: number; limit: number; ratio: number}
 export interface DemandLayout {manifest: DemandManifest; manifestText: string; files: {descriptor: DemandFile; payload: Buffer}[]; rawBytes: number; gzipBytes: number}
 const hash = (value: string | Uint8Array) => 'sha256:' + createHash('sha256').update(value).digest('hex');
 /** Keep native nine-slot postings and logical buckets; only physical ownership changes. */
@@ -64,4 +66,25 @@ export function planDemandSearch(wires: readonly string[], sourceCommit: string,
 }
 export function assertDemandDirectoryBudget(text: string): void {
   if (Buffer.byteLength(text) > SEARCH_DEMAND_LIMITS.manifestBytes || gzipSync(text, {level: 9}).length > SEARCH_DEMAND_LIMITS.manifestGzipBytes) throw Error('On-demand search directory exceeds the startup budget.');
+}
+export function evaluateDemandSearchWarnings(layout: DemandLayout, threshold = SEARCH_BUDGET_WARNING_RATIO): SearchBudgetWarning[] {
+  const manifestBytes = Buffer.byteLength(layout.manifestText);
+  const manifestGzipBytes = gzipSync(layout.manifestText, {level: 9}).length;
+  let maxFileBytes = 0, maxExpandedBytes = 0;
+  for (const {descriptor} of layout.files) {
+    if (descriptor.bytes > maxFileBytes) maxFileBytes = descriptor.bytes;
+    if (descriptor.expandedBytes > maxExpandedBytes) maxExpandedBytes = descriptor.expandedBytes;
+  }
+  const checks: readonly [SearchBudgetWarning['metric'], number, number][] = [
+    ['manifestBytes', manifestBytes, SEARCH_DEMAND_LIMITS.manifestBytes],
+    ['manifestGzipBytes', manifestGzipBytes, SEARCH_DEMAND_LIMITS.manifestGzipBytes],
+    ['fileBytes', maxFileBytes, SEARCH_DEMAND_LIMITS.fileBytes],
+    ['expandedBytes', maxExpandedBytes, SEARCH_DEMAND_LIMITS.expandedBytes],
+  ];
+  const warnings: SearchBudgetWarning[] = [];
+  for (const [metric, actual, limit] of checks) {
+    const ratio = actual / limit;
+    if (ratio >= threshold) warnings.push({language: layout.manifest.language, metric, actual, limit, ratio: Math.round(ratio * 1000) / 1000});
+  }
+  return warnings;
 }

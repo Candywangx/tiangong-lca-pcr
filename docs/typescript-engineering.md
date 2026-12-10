@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: "2026-12-03"
-lastReviewedCommit: "21abb7463c54238e685dd7640a883effe2014541"
-lastReviewedNote: "Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged."
+lastReviewedAt: "2026-12-08"
+lastReviewedCommit: "3c467a487ad756bb6cd27cc81890d506097220bd"
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. Fork review history: Reviewed the chat-controller batch replacement, strict machine receipts, independent seven-dimension factual review, clean Git integration and standalone Viewer decoupling. Historical Goal evidence is retained; production publication and scientific approval remain separate. Reviewed fork PR #46 compiled-engineering schema closure: all 12 registered Builder schemas are staged in registry order with exact-byte preservation, and the regression checks the authored registry even when running emitted tests. Runtime/source contracts and PCR content are unchanged. Reviewed the user-authorized Candywangx rollback of pr-data: canonical PCR PRs require full pre-merge qualification, main-push data and non-PCR reduced lanes remain, and CI fixtures isolate forced-full context. Search warnings, PCR identities and publication boundaries are unchanged."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -304,14 +304,16 @@ process identities. Complete source denominator, critical scenarios and existing
 thresholds remain mandatory. A receipt or an instrumentation request alone is
 not raw coverage evidence.
 
-The reduced `data` lane is available only for a proven nonempty PR/main-push diff
+The reduced `data` lane is available only for a proven nonempty main-push diff
 containing changed canonical PCR records. Its allowlist covers the four current
 files (`manifest.yaml`, `structured.yaml`, `pcr.en-US.md`, `pcr.zh-CN.md`), with
 supported associated catalog/material index, CPC 3.0 mapping/coverage, alias
 registry and `docs/adr/NNNN-<slug>.md` decision evidence. An ADR-only or derived-only
 change selects full mode.
 
-For `pull_request` events only (never `push` to `main`, `workflow_call`, or PRs labeled `ci:full`), two additional fail-closed reduced lanes avoid unnecessary 50-minute static-site and sealed-product rebuilds:
+In the Candywangx fork, every PR that changes a canonical PCR current file selects `full`, including new records, scaffold upgrades, revisions of current candidates and deletions. Associated ADRs, mappings, indexes or governance files do not reduce that qualification. The `pr-data` fast lane is withdrawn: complete tests, whole-site construction, sealed distribution and browser verification must run before a PCR PR merges. The `ci:full` label remains an override for other PRs.
+
+For `pull_request` events without canonical PCR changes (never `push` to `main`, `workflow_call`, or PRs labeled `ci:full`), two fail-closed reduced lanes remain:
 - `docs-only`: strictly top-level repository docs/governance files (`AGENTS.md`, `README.md`, `.docpact/config.yaml`, `docs/<name>.md`) run `plan`, `contracts` (runtime, migration, strict typechecks), and `validate`.
 - `pr-code`: strictly non-web, non-release code/test paths (`builder/cli/**`, `builder/batch/**`, `builder/lib/**` excluding `pcr-document-history.ts`, `packages/tiangong-pcr-cli/**`, `packages/pcr-viewer/**`, `skills/**`, `tests/**`, optionally alongside `docs-only` files) run `plan`, full `contracts`, all eight `test-shards`, and `validate`.
 

@@ -166,3 +166,53 @@ test("full parser rejects duplicate authored normative identities with both sour
     return true;
   });
 });
+
+test("invalid explicit flow-card direction or flow_type records explicit projection issues instead of falling into inputs.product", () => {
+  const projection = parsePcrMarkdownToStructured([
+    "## 6. Process Inventory Structure",
+    "",
+    "### Process: Smelting (`smelting`)",
+    "",
+    "#### Outputs",
+    "",
+    "##### Waste flows",
+    "",
+    "###### Flow: Furnace slag (`slag`)",
+    "",
+    "- direction: out",
+    "- Selected flow: Slag",
+    "- Flow property / unit: Mass / kg",
+    "- Amount rule: measured",
+    "- Value mode: `foreground_record`",
+    "- Specificity: `site_specific`",
+    "- Basis: per kg",
+    "- Basis kind: `reference_flow`",
+    "- Evidence kind: `collected_record`",
+    "",
+    "###### Flow: Unrecognized type (`mystery`)",
+    "",
+    "- flow_type: byproduct",
+    "- Selected flow: Ash",
+    "- Flow property / unit: Mass / kg",
+    "- Amount rule: measured",
+    "- Value mode: `foreground_record`",
+    "- Specificity: `site_specific`",
+    "- Basis: per kg",
+    "- Basis kind: `reference_flow`",
+    "- Evidence kind: `collected_record`",
+    "",
+  ].join("\n"));
+
+  const process = projection.processInventory[0];
+  assert.ok(process);
+  assert.deepEqual(process.inputs.product, []);
+  assert.deepEqual(process.outputs.waste, []);
+  assert.equal(projection.projectionIssues.length, 2);
+  assert.deepEqual(
+    projection.projectionIssues.map(({ processId, rowId, field, value }) => ({ processId, rowId, field, value })),
+    [
+      { processId: "smelting", rowId: "slag", field: "direction", value: "out" },
+      { processId: "smelting", rowId: "mystery", field: "flow_type", value: "byproduct" },
+    ],
+  );
+});
