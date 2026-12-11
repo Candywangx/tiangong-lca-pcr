@@ -168,7 +168,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_ingest
               source_ids:
                 - adobe-ingest-proxy
             ranges: []
@@ -187,7 +187,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_logistics
+              collection_protocol_id: cp_logistics_ingest
               source_ids:
                 - eu-pef-annex-i
             ranges: []
@@ -221,7 +221,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_cut
               source_ids:
                 - itu-ict-lca-2024
             ranges: []
@@ -255,7 +255,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_turnover
               source_ids:
                 - adobe-xml-turnover
             ranges: []
@@ -274,7 +274,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_logistics
+              collection_protocol_id: cp_logistics_turnover
               source_ids:
                 - eu-pef-annex-i
             ranges: []
@@ -383,7 +383,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_support
               source_ids:
                 - eu-pef-annex-i
             ranges: []
@@ -402,7 +402,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_support
               source_ids:
                 - itu-ict-lca-2024
             ranges: []
@@ -524,7 +524,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_logistics
+              collection_protocol_id: cp_logistics_support
               source_ids:
                 - eu-pef-annex-i
             ranges: []
@@ -569,24 +569,60 @@ dataset_production:
       site_scope: "client/editor file endpoints"
       aggregation_rule: "per reference flow"
       quality_evidence: "source inventory, permission record and integrity check"
-    - protocol_id: cp_power
-      process_id: "ingest_cut_turnover_support"
-      flow_role: "editing and support electricity"
-      record_type: "Power and task meter logs"
-      raw_fields: "meter, location, equipment; timestamped kWh or measured mode power/time; actual idle and support; export attempts; supply"
-      collection_method: "Submeter stages or reconcile measured device-state profiles, standby and identified support with site meters and job/task log"
-      unit: "kWh"
-      frequency: "each metered interval or discrete task"
-      temporal_coverage: "ingest through both handoff and acceptance, including repairs and retries"
-      site_scope: "actual editor facility and linked energy provider"
+    - protocol_id: cp_power_ingest
+      process_id: "ingest"
+      flow_role: "ingest_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for source ingest, checksum and proxy generation equipment, standby and supplier boundary"
+      collection_method: "Record actual electricity for source ingest, checksum and proxy generation equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for source ingest, checksum and proxy generation equipment"
+      temporal_coverage: "Each metered interval for source ingest, checksum and proxy generation equipment"
+      site_scope: "Each metered interval for source ingest, checksum and proxy generation equipment"
       aggregation_rule: "per reference flow"
-      quality_evidence: "calibrations, power traces and allocation closure"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_power_cut
+      process_id: "cut"
+      flow_role: "cut_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for editing workstation, display and project playback in actual cut states, standby and supplier boundary"
+      collection_method: "Record actual electricity for editing workstation, display and project playback in actual cut states using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for editing workstation, display and project playback in actual cut states"
+      temporal_coverage: "Each metered interval for editing workstation, display and project playback in actual cut states"
+      site_scope: "Each metered interval for editing workstation, display and project playback in actual cut states"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_power_turnover
+      process_id: "turnover"
+      flow_role: "handoff_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for QC playback, eligible export and delivery/verification equipment, standby and supplier boundary"
+      collection_method: "Record actual electricity for QC playback, eligible export and delivery/verification equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for QC playback, eligible export and delivery/verification equipment"
+      temporal_coverage: "Each metered interval for QC playback, eligible export and delivery/verification equipment"
+      site_scope: "Each metered interval for QC playback, eligible export and delivery/verification equipment"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_power_support
+      process_id: "support"
+      flow_role: "lighting_electricity; cooling_electricity"
+      record_type: "Shared-site metering and load allocation"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for shared premises lighting and cooling loads distinct from direct editing devices, standby and supplier boundary"
+      collection_method: "Measure shared premises lighting and cooling loads distinct from direct editing devices by circuit. Reconcile the parent and child intervals once; close all directly assigned stages, shared attributable loads, losses and unrelated uses to the parent. Exclude already included provider supply."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for shared premises lighting and cooling loads distinct from direct editing devices"
+      temporal_coverage: "Each metered interval for shared premises lighting and cooling loads distinct from direct editing devices"
+      site_scope: "Each metered interval for shared premises lighting and cooling loads distinct from direct editing devices"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for shared-site metering and load allocation"
     - protocol_id: cp_data
-      process_id: "ingest_cut_turnover_support"
+      process_id: "support"
       flow_role: "local and hosted occupancy and transfer"
       record_type: "Storage and portal activity"
       raw_fields: "capacity and job path IDs; primary/proxy/render/cache bytes and occupancy time; provider replicas and coverage; upload/download and reattempt sizes; host region and compute work"
-      collection_method: "Read job/source, provider storage, meter/transfer/compute logs. Trace occupied capacity/time and provider system boundary, recording whether indirect network/energy/hosting is already included"
+      collection_method: "Read job/source, provider storage, meter/transfer/compute logs. Trace occupied capacity/time and provider system boundary, recording whether indirect network/energy/hosting is already included Use one service-side ledger for local occupancy, inbound and outgoing transfers and temporary hosted work. Key copies by job, file version and endpoint, reconcile both ends to one transfer and distinguish provider electricity already included."
       unit: "GB; GB·h; CPU·h"
       frequency: "every transfer and status interval"
       temporal_coverage: "receipt, review and until both actual endpoints close"
@@ -617,18 +653,42 @@ dataset_production:
       site_scope: "editorial and recipient check endpoints"
       aggregation_rule: "per reference flow"
       quality_evidence: "delivered file manifest, compatibility report and acceptance record"
-    - protocol_id: cp_logistics
-      process_id: "ingest_turnover_support"
-      flow_role: "physical media transit and waste"
-      record_type: "Physical custody and route log"
-      raw_fields: "disc or drive type and ownership; route, mode/vehicle, distance, mass, return/retirement and treatment"
-      collection_method: "Measure actual material handoffs and trips, record carrier scope, remove duplicates and confirm actual disposal"
-      unit: "item; kg; vehicle-km"
-      frequency: "each receipt, cleanup, transfer or retirement"
-      temporal_coverage: "service closure and actual attributed end-of-life"
-      site_scope: "declared route and disposal provider"
+    - protocol_id: cp_logistics_ingest
+      process_id: "ingest"
+      flow_role: "source_courier"
+      record_type: "Inward source media courier record"
+      raw_fields: "Source/custody ID, actual courier leg, carrier mode, distance, load and provider scope"
+      collection_method: "Match receipt and courier leg to the original physical incoming source. Reconcile carrier's included route mileage and avoid counting the same leg elsewhere."
+      unit: "vehicle-km; tonne-km; item"
+      frequency: "Each evidenced incoming media courier leg"
+      temporal_coverage: "Each evidenced incoming media courier leg"
+      site_scope: "Each evidenced incoming media courier leg"
       aggregation_rule: "per reference flow"
-      quality_evidence: "media stock, trip and waste treatment receipts"
+      quality_evidence: "Dated source records and reconciliation for inward source media courier record"
+    - protocol_id: cp_logistics_turnover
+      process_id: "turnover"
+      flow_role: "delivery_ssd"
+      record_type: "Turnover SSD handoff ledger"
+      raw_fields: "Drive and version IDs, new/reused status, ownership, units issued and custody acknowledgement"
+      collection_method: "Record actual delivery of each physical SSD through turnover, link version and media ID to cp_accept and separate new drives from documented attributable reuse."
+      unit: "item"
+      frequency: "Each physical turn-over handoff or documented return"
+      temporal_coverage: "Each physical turn-over handoff or documented return"
+      site_scope: "Each physical turn-over handoff or documented return"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for turnover ssd handoff ledger"
+    - protocol_id: cp_logistics_support
+      process_id: "support"
+      flow_role: "retired_cache_ssd"
+      record_type: "Cache SSD retirement record"
+      raw_fields: "Persistent asset ID and configuration, retired units, tared net kg, measuring record or comparable exact-configuration net kg, separate components, receiver and provider treatment coverage"
+      collection_method: "Join the actual drive and retirement receipt to cp_assets. Verify net drive mass after excluding packaging and independent parts. Include only disjoint equipment and provider treatment, multiply net waste mass by the evidenced compatible lifetime share and divide once by the positive accepted picture-edit count."
+      unit: "kg; item"
+      frequency: "Each actual disposal of cache hardware and receiver transfer"
+      temporal_coverage: "Each actual disposal of cache hardware and receiver transfer"
+      site_scope: "Each actual disposal of cache hardware and receiver transfer"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for cache ssd retirement record"
   calculation_rules:
     - id: normalize_accepted
       applies_to: "all inventory rows"
@@ -644,7 +704,10 @@ dataset_production:
       applies_to: "local power"
       rule: "Sum actual attributable timed meter use or matched measured-state power multiplied by state duration. Reconcile exclusive, shared, idle, support and unrelated use with observed totals; avoid counting on-site provider energy twice."
       inputs:
-        - cp_power
+        - cp_power_ingest
+        - cp_power_cut
+        - cp_power_turnover
+        - cp_power_support
         - cp_assets
       output: "kWh per reference flow"
       source_ids:
@@ -666,8 +729,13 @@ dataset_production:
       rule: "Apply each verified attributable driver share to the matching supported lifetime denominator and inventory. Reconcile all cumulative and remaining shares, and disposal only once. Use prospective assumptions with sensitivity and subsequent correction."
       inputs:
         - cp_assets
-        - cp_logistics
-        - cp_power
+        - cp_logistics_ingest
+        - cp_logistics_turnover
+        - cp_logistics_support
+        - cp_power_ingest
+        - cp_power_cut
+        - cp_power_turnover
+        - cp_power_support
       output: "durable quantities and waste per reference flow"
       source_ids:
         - itu-ict-lca-2024
@@ -680,11 +748,11 @@ dataset_production:
     - id: quality_activity
       applies_to: "energy, ICT and routes"
       requirement: "Preserve measured intervals/sites and provider equipment, regions and boundaries. Report whether reviews, retries, idle and replicas are measured or estimated. Unknowns stay explicit."
-      evidence: "cp_power; cp_data; cp_assets; cp_logistics"
+      evidence: "cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support; cp_data; cp_assets; cp_logistics_ingest; cp_logistics_turnover; cp_logistics_support"
     - id: quality_shares
       applies_to: "durable allocations"
       requirement: "Require complete attribution totals and remainder or full retirement reconciliation, source dates, uncertainty ranges for assumptions and matching upstream scopes."
-      evidence: "cp_assets; cp_power; itu-ict-lca-2024"
+      evidence: "cp_assets; cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support; itu-ict-lca-2024"
 validation_rules:
   - rule_id: validate_editorial
     applies_to: "eligible service"
@@ -749,7 +817,7 @@ data_sources:
     used_for: "General life-cycle scope, subdivisions, physical allocation and data quality"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7f45845568db0862048c5732b233cc80512ca489c1267c52eab76340f9958129"
+  source_sha256: "sha256:731a89514327b31bda180b9c102da4be01a8fc50a1900c4b03c27596fa70b300"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5835"
@@ -800,15 +868,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23083"
+    - unit_id: "normative_23143"
       family: "allocation"
       span:
         start:
-          offset: 23083
+          offset: 23143
           line: 393
           column: 1
         end:
-          offset: 25384
+          offset: 25444
           line: 402
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_compute` | local editing and shared workspace | Subdivide power, runtimes and support by job before allocating. When shared, trace active/idle/standby using measured operating-state power and actual machine/device activity; use CPU/GPU records only where they match causal load. Reconcile editing, other work, idle and support to measured totals; separate zoned cooling/lighting and report material unallocated amounts. | itu-ict-lca-2024; eu-pef-annex-i |\n| `allocate_storage` | media and hosted review | Separate local and hosted working data, proxies, review copies and backup. Use recorded attributable occupied capacity and retention time, read/write/transfer activity, and supported service or energy profiles. Check whether storage/transfer records already include replication, host processing, network or facility overhead. Allocate linked review playback once when part of contract; include material gaps and do not multiply bytes by a universal factor. | itu-ict-lca-2024; story-client-footage-case |\n| `allocate_life` | actual equipment | Maintain persistent IDs and separate manufacture, repair, service and end-of-life boundaries. Allocate lifetime effects with physical workload such as comparable device-hours, storage capacity-time and validated active time with appropriate idle assignment. Include all jobs, other users, past and remaining life. Past and present attributed plus remainder must sum to 1; reconcile final realized cumulative shares to 1 at retirement and record justified sensitivity. Observation windows use their evidenced share only; never reset the asset. | itu-ict-lca-2024; eu-pef-annex-i |\n| `allocate_output` | accepted cuts and reuse | Assign attributable rejected or repeated work, shared sources and actual support to the contracted scope, and retain cancelled jobs without output. Subdivide unrelated bundled service activities. Document distinct contractual outputs where present and reconcile residual physical activity. The same source footage and locked sequence inventory must not be entered again as new physical production simply because the reference or delivery form changes. | newdoc-picture-editorial; eu-pef-annex-i |\n\n"
@@ -828,11 +896,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23083
+              offset: 23143
               line: 393
               column: 1
             end:
-              offset: 23123
+              offset: 23183
               line: 393
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -848,16 +916,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32315"
+    - unit_id: "normative_37926"
       family: "validation"
       span:
         start:
-          offset: 32315
-          line: 432
+          offset: 37926
+          line: 437
           column: 1
         end:
-          offset: 33885
-          line: 441
+          offset: 39496
+          line: 446
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_editorial` | eligible service | Require independent contracted picture editorial using supplied footage and a shot selection/arrangement deliverable. Reject standalone duplication, encoding, grade/restoration, effects, animation, captions, sound-design/mixing, full production and unclear service scope. | unsd-cpc3-editing-2025; newdoc-picture-editorial |\n| `validate_inputs` | supplied rights and data | Require source IDs, permission for disclosed processing, native media and authenticated version linkage. Retain gaps and do not claim licensing approval, shared-provider coverage or a recreated source inventory without evidence. | adobe-ingest-proxy; eu-pef-annex-i |\n| `validate_lock` | closed package | Require correct accepted edit sequence, linked source or explicit handles, reference-file agreement and both receipt and acceptance timestamps. Reject mismatched versions, significant unresolved import/relink or continuity problems, individually counting review drafts, and using later archive or distribution as service output. | adobe-xml-turnover; story-client-footage-case |\n| `validate_attribution` | power, assets and hosted services | Reject nameplate or nominal storage size as measured usage, aggregate power without allocation, unsupported GB-to-energy or equally spread asset charges, reset lifetime shares and duplicate provider links. Incomplete material evidence prevents a complete footprint claim. | itu-ict-lca-2024; eu-pef-annex-i |\n\n"
       headings:
@@ -876,12 +944,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32315
-              line: 432
+              offset: 37926
+              line: 437
               column: 1
             end:
-              offset: 32337
-              line: 432
+              offset: 37948
+              line: 437
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -952,106 +1020,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_compute"
       identity_kind: "explicit"
-      unit_id: "normative_23083"
+      unit_id: "normative_23143"
       source_span:
         start:
-          offset: 23196
+          offset: 23256
           line: 397
           column: 1
         end:
-          offset: 23664
+          offset: 23724
           line: 397
           column: 469
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_storage"
       identity_kind: "explicit"
-      unit_id: "normative_23083"
+      unit_id: "normative_23143"
       source_span:
         start:
-          offset: 23665
+          offset: 23725
           line: 398
           column: 1
         end:
-          offset: 24218
+          offset: 24278
           line: 398
           column: 554
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_life"
       identity_kind: "explicit"
-      unit_id: "normative_23083"
+      unit_id: "normative_23143"
       source_span:
         start:
-          offset: 24219
+          offset: 24279
           line: 399
           column: 1
         end:
-          offset: 24837
+          offset: 24897
           line: 399
           column: 619
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_output"
       identity_kind: "explicit"
-      unit_id: "normative_23083"
+      unit_id: "normative_23143"
       source_span:
         start:
-          offset: 24838
+          offset: 24898
           line: 400
           column: 1
         end:
-          offset: 25382
+          offset: 25442
           line: 400
           column: 545
     - pointer: "/validation_rules/0"
       rule_id: "validate_editorial"
       identity_kind: "explicit"
-      unit_id: "normative_32315"
+      unit_id: "normative_37926"
       source_span:
         start:
-          offset: 32410
-          line: 436
+          offset: 38021
+          line: 441
           column: 1
         end:
-          offset: 32778
-          line: 436
+          offset: 38389
+          line: 441
           column: 369
     - pointer: "/validation_rules/1"
       rule_id: "validate_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_32315"
+      unit_id: "normative_37926"
       source_span:
         start:
-          offset: 32779
-          line: 437
+          offset: 38390
+          line: 442
           column: 1
         end:
-          offset: 33095
-          line: 437
+          offset: 38706
+          line: 442
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "validate_lock"
       identity_kind: "explicit"
-      unit_id: "normative_32315"
+      unit_id: "normative_37926"
       source_span:
         start:
-          offset: 33096
-          line: 438
+          offset: 38707
+          line: 443
           column: 1
         end:
-          offset: 33511
-          line: 438
+          offset: 39122
+          line: 443
           column: 416
     - pointer: "/validation_rules/3"
       rule_id: "validate_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_32315"
+      unit_id: "normative_37926"
       source_span:
         start:
-          offset: 33512
-          line: 439
+          offset: 39123
+          line: 444
           column: 1
         end:
-          offset: 33883
-          line: 439
+          offset: 39494
+          line: 444
           column: 372
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1080,27 +1148,27 @@ normative_context:
           column: 207
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23083"
+      unit_id: "normative_23143"
       source_span:
         start:
-          offset: 23083
+          offset: 23143
           line: 393
           column: 1
         end:
-          offset: 23123
+          offset: 23183
           line: 393
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32315"
+      unit_id: "normative_37926"
       source_span:
         start:
-          offset: 32315
-          line: 432
+          offset: 37926
+          line: 437
           column: 1
         end:
-          offset: 32337
-          line: 432
+          offset: 37948
+          line: 437
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1109,5 +1177,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7f45845568db0862048c5732b233cc80512ca489c1267c52eab76340f9958129"
-  generated_content_sha256: "sha256:4c0c633cb2ae2e98a6f37fed73c1101bda1838433e3d03f2f3eb838cc9084101"
+    sha256: "sha256:731a89514327b31bda180b9c102da4be01a8fc50a1900c4b03c27596fa70b300"
+  generated_content_sha256: "sha256:2bb5262d35647fa3d0ddc4bd54822ef1373132dfacb765397113005a4475575d"

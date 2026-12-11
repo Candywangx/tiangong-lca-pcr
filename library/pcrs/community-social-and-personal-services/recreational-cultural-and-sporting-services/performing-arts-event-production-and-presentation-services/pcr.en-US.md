@@ -157,7 +157,7 @@ Measure show-specific stage and sound/lighting commissioning loads including att
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_stage_power`
+- Collection protocol: `cp_stage_power_stage`
 - Sources: `tdo-rider`
 
 ###### Replacement vinyl stage floor covering supplied for the show (`replacement_vinyl_floor_covering`)
@@ -172,7 +172,7 @@ Measure actual delivered or applied replacement material of identified grade, se
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_assets`
+- Collection protocol: `cp_assets_stage`
 - Sources: `tdo-rider`; `greenbook-tour`
 
 #### Outputs
@@ -195,7 +195,7 @@ Meter the actual show lighting circuit or evidenced share of an integrated stage
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_stage_power`
+- Collection protocol: `cp_stage_power_perform`
 - Sources: `tdo-rider`
 
 ###### Grid electricity for live puppet-show sound playback and amplification (`live_stage_sound_electricity`)
@@ -210,7 +210,7 @@ Record actual stage playback, amplification and clearly associated equipment ele
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_stage_power`
+- Collection protocol: `cp_stage_power_perform`
 - Sources: `tdo-rider`
 
 #### Outputs
@@ -229,7 +229,7 @@ One live production completed and accepted by the host for the identified perfor
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `method_formula`
-- Collection protocol: `cp_show`
+- Collection protocol: `cp_show_perform`
 - Sources: `unsd-96220`; `mifo-performance`; `tdo-rider`
 
 ### Process: Strike, equipment allocation and material disposition (`strike`)
@@ -250,7 +250,7 @@ Meter lighting, hoist/control or other real electrical load used by the strike a
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_stage_power`
+- Collection protocol: `cp_stage_power_strike`
 - Sources: `tdo-rider`
 
 ###### Physical touring puppet asset share (`touring_puppet_asset_share`)
@@ -265,7 +265,7 @@ Inventory each distinct puppet configuration or verified cohort and its actual f
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_assets`
+- Collection protocol: `cp_assets_strike`
 - Sources: `tdo-rider`; `greenbook-tour`
 
 ###### Touring aluminium scenery support assembly share (`touring_aluminium_set_support_share`)
@@ -280,7 +280,7 @@ Use the actual comparable installed and travelling assembly and remaining life. 
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_assets`
+- Collection protocol: `cp_assets_strike`
 - Sources: `tdo-rider`; `greenbook-tour`
 
 ###### Host venue stage luminaire asset share (`host_stage_light_share`)
@@ -295,7 +295,7 @@ Define actual luminaire type and stage use hours across all venue users. Split d
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_assets`
+- Collection protocol: `cp_assets_strike`
 - Sources: `tdo-rider`; `greenbook-tour`
 
 ###### Host venue stage loudspeaker asset share (`host_stage_sound_share`)
@@ -310,7 +310,7 @@ Use independent actual speaker configuration. Subdivide stage devices where phys
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_assets`
+- Collection protocol: `cp_assets_strike`
 - Sources: `tdo-rider`; `greenbook-tour`
 
 #### Outputs
@@ -329,7 +329,7 @@ Only record actual discarded material, net of reusable portions and tare. Identi
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_assets`
+- Collection protocol: `cp_assets_strike`
 - Sources: `tdo-rider`; `greenbook-tour`
 
 ## 7. Allocation and Co-product Handling
@@ -345,18 +345,23 @@ Only record actual discarded material, net of reusable portions and tare. Identi
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_show` | stage; perform; strike | delivered show and technical responsibilities | event contract, rider, stage book and signed/comparable acknowledgement | show ID, date and local time, venue and title/version, duty matrix, readiness, show duration, actual disruptions, host confirmation and cancellation or work-in-progress state | Match contract and actual host/touring resources. Record readiness and accepted live delivery separately from attendance. Link failed or repeated stage events and evidence of phase cutoffs and closure. | item; min; h | every admitted, repeated, aborted or delivered performance and associated stage events | tour dispatch, venue arrival through show and load-out/route reconciliation | actual indoor host/touring operating interface | per reference flow | show record, technical crew records and presenter acknowledgement. |
+| `cp_show_stage` | stage | Actual setup window, stage plan and rider, preparation attempts, and provider handovers | Setup and technical responsibility log | Event and contract IDs, approved rider, setup times, actual technical checks, preparation attempts, host/producer roles and handover | Verify actual setup and tests against agreed responsibilities. Join to performance by engagement ID while retaining all actual attempts without implying delivered shows. | min; record | Each load-in, setup and technical test at the venue | Each load-in, setup and technical test at the venue | Each load-in, setup and technical test at the venue | per reference flow | Dated source records and reconciliation for setup and technical responsibility log |
+| `cp_show_perform` | perform | accepted_live_puppet_show | Performance and accepted show record | Event ID, actual show window and audience access, venue and programme, interruption/attempts, client acknowledgement | Compare actual delivered audience-facing performance to the commissioned programme, resolve material interruptions and count the eligible accepted event once. Link setup and strike by engagement ID. | item; min | Each completed performance and contract acknowledgement at the venue | Each completed performance and contract acknowledgement at the venue | Each completed performance and contract acknowledgement at the venue | per reference flow | Dated source records and reconciliation for performance and accepted show record |
+| `cp_show_strike` | strike | Actual strike, technical hand-back and remaining exceptions under the same engagement | Strike and return-to-venue record | Event and site IDs, actual strike window, holdover and equipment return, technical hand-back and open exceptions | Trace actual strike and residual responsibilities to the same event. Record hand-back where required while linking to the performance acceptance instead of counting another show. | min; record | Each actual strike or technical hand-back | Each actual strike or technical hand-back | Each actual strike or technical hand-back | per reference flow | Dated source records and reconciliation for strike and return-to-venue record |
 | `cp_route` | tour | touring freight, separately purchased passenger and overnight activity | trip and lodging record | dates, origin/destination, stops, routing, mode and fuel or transport contract, actual distance, crew, loaded net freight, purpose and shared/empty segments, guest vs room nights | Map actual linked legs and evidence by contract/vehicle. Reconcile shared equipment and people movements to the same vehicle, including multipurpose stops and return. Confirm actual sold lodging basis. | vehicle-km; passenger-km; kg; guest-night | every segment or actual overnight stay | whole relevant tour, actual depot-origin and return to defined boundary | provider, company, receiving venue and accommodations | per reference flow | odometer, travel records, invoices or other activity evidence and itinerary matching. |
-| `cp_stage_power` | stage; perform; strike | required venue and company electrical use | meter or measured state/time and cue record | equipment, stage circuit, time and activity, kWh or measured W, actual dimmer/device state and duty, load boundaries, owner and concurrent uses | Measure distinct preparation, performance and strike intervals. Map supplementary and baseline required equipment. Verify company and venue stages, whether bundle already models them and show-specific heat/cooling only where measured/evidenced. Reconcile with facility totals. | kWh; W; h | each phase and representative operating interval | matched show block and reporting interval | host stage/auditorium technical circuits and touring gear | per reference flow | meter calibration, clock/phase matching and compatible documented facility scope. |
-| `cp_assets` | stage; strike | owned or supplied assets, actual repairs and wastes | asset and repair inventory, receiving log | ID and material, item mass or inventory, previous and projected duty, venue/owner, data source stages, replacement mass, reuse/return, reject waste and recipient | Identify devices/puppets/set assemblies and stages only once. Record actual use drivers and assign complete lifetime across all performances/users and periods. Track actual separately recorded waste or reuse without assuming a default fate. | item; kg; h | install, measured use, repairs, load out and retirement | actual or evidenced lifetime and matched tour job | touring and separately supplied venue units and treatment | per reference flow | equipment or supplier records, attributable work logs and final custody/treatment evidence. |
+| `cp_stage_power_stage` | stage | setup_stage_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for actual setup, technical tests and venue/company stage equipment, standby and supplier boundary | Record actual electricity for actual setup, technical tests and venue/company stage equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for actual setup, technical tests and venue/company stage equipment | Each metered interval for actual setup, technical tests and venue/company stage equipment | Each metered interval for actual setup, technical tests and venue/company stage equipment | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| `cp_stage_power_perform` | perform | live_stage_lighting_electricity; live_stage_sound_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for disjoint live performance lighting and sound circuits and cue times, standby and supplier boundary | Record actual electricity for disjoint live performance lighting and sound circuits and cue times using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for disjoint live performance lighting and sound circuits and cue times | Each metered interval for disjoint live performance lighting and sound circuits and cue times | Each metered interval for disjoint live performance lighting and sound circuits and cue times | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| `cp_stage_power_strike` | strike | strike_stage_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for actual strike, close-down and return checks, standby and supplier boundary | Record actual electricity for actual strike, close-down and return checks using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for actual strike, close-down and return checks | Each metered interval for actual strike, close-down and return checks | Each metered interval for actual strike, close-down and return checks | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| `cp_assets_stage` | stage | replacement_vinyl_floor_covering | Stage covering issue and replacement record | Job and material lot, installed vinyl and replaced portion, measured tared kg, supplier coverage, stock returns | Weigh or reconcile actual replacement covering supplied for setup by stock lot. Link removed flooring by material and job to strike, and separate repair inputs from the long-life equipment supplier inventory. | kg | Each actual setup repair or material replacement | Each actual setup repair or material replacement | Each actual setup repair or material replacement | per reference flow | Dated source records and reconciliation for stage covering issue and replacement record |
+| `cp_assets_strike` | strike | touring_puppet_asset_share; touring_aluminium_set_support_share; host_stage_light_share; host_stage_sound_share; discarded_vinyl_stage_covering | Shared equipment closeout and stage waste register | Event, persistent asset/part and provider IDs, actual in-use intervals by stage, all-user lifetime activity, remaining use, discarded covering tared kg and receiver | Close partner and touring hardware shares against the same lifetime ledger, reuse and repair records. Weigh actual discarded flooring and match receiver and source lot to setup; avoid counting returned covering or already included treatment. | item; h; cycle; kg | Each asset closeout, maintenance or evidenced covering disposition | Each asset closeout, maintenance or evidenced covering disposition | Each asset closeout, maintenance or evidenced covering disposition | per reference flow | Dated source records and reconciliation for shared equipment closeout and stage waste register |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_accepted_shows` | all attributable inventory | Divide actual assigned activities by the positive count of unique, accepted, completed shows in the matched cohort. Include attributable failed/retried activity and residual pooled setup. Transfer opening accumulated activity once at the matching outcome; keep open shows out of output. | cp_show; matched tour and technical activity | exchange per reference flow | `mifo-performance`; `tdo-rider`; `greenbook-tour` |
-| `route_and_energy_reconcile` | vehicle, independent passenger and stage use | Sum actual distinct vehicle-path loads, with linked return and empty segments and no duplicate co-riders. Multiply actual separate passenger count by the applicable distance when that mode is used. For stage phases integrate measured W × hours divided by 1,000 or sum disjoint metered kWh. Sum assigned operation shares once against each actual parent pool. | cp_route; cp_stage_power; actual shared pools | vehicle-km, compatible passenger-km, and kWh by phase, together with provenance | `tdo-rider`; `greenbook-tour` |
-| `whole_life_allocation` | durable assets and separate waste | Multiply observed asset unit/inventory or retirement mass by assigned duty over matching whole-life duty. For venue lighting use actual corresponding stage duty; for puppets and sets include all uses that cause applicable wear, capacity or replacement. Reconcile users, periods and retirements before normalization. | cp_assets; cp_show; cp_stage_power | attributable asset items or material mass per reference flow | `greenbook-tour` |
+| `normalize_accepted_shows` | all attributable inventory | Divide actual assigned activities by the positive count of unique, accepted, completed shows in the matched cohort. Include attributable failed/retried activity and residual pooled setup. Transfer opening accumulated activity once at the matching outcome; keep open shows out of output. | cp_show_stage; cp_show_perform; cp_show_strike; matched tour and technical activity | exchange per reference flow | `mifo-performance`; `tdo-rider`; `greenbook-tour` |
+| `route_and_energy_reconcile` | vehicle, independent passenger and stage use | Sum actual distinct vehicle-path loads, with linked return and empty segments and no duplicate co-riders. Multiply actual separate passenger count by the applicable distance when that mode is used. For stage phases integrate measured W × hours divided by 1,000 or sum disjoint metered kWh. Sum assigned operation shares once against each actual parent pool. | cp_route; cp_stage_power_stage; cp_stage_power_perform; cp_stage_power_strike; actual shared pools | vehicle-km, compatible passenger-km, and kWh by phase, together with provenance | `tdo-rider`; `greenbook-tour` |
+| `whole_life_allocation` | durable assets and separate waste | Multiply observed asset unit/inventory or retirement mass by assigned duty over matching whole-life duty. For venue lighting use actual corresponding stage duty; for puppets and sets include all uses that cause applicable wear, capacity or replacement. Reconcile users, periods and retirements before normalization. | cp_assets_stage; cp_assets_strike; cp_show_stage; cp_show_perform; cp_show_strike; cp_stage_power_stage; cp_stage_power_perform; cp_stage_power_strike | attributable asset items or material mass per reference flow | `greenbook-tour` |
 
 ### Data Quality Requirements
 

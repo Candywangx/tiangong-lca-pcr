@@ -273,7 +273,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_water
+              collection_protocol_id: cp_water_support
               source_ids:
                 - nvrc-rules
                 - nvrc-pools
@@ -293,7 +293,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_water
+              collection_protocol_id: cp_water_support
               source_ids:
                 - nvrc-rules
                 - harvia-duty
@@ -313,7 +313,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_water
+              collection_protocol_id: cp_water_support
               source_ids:
                 - nvrc-rules
                 - harvia-duty
@@ -479,7 +479,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_water
+              collection_protocol_id: cp_water_care
               source_ids:
                 - nvrc-rules
                 - harvia-care
@@ -591,24 +591,36 @@ dataset_production:
       site_scope: "demonstrated common aquatic support and other areas only for valid share"
       aggregation_rule: "per reference flow"
       quality_evidence: "actual meters, responsibility drawings, common activity denominator and allocation check"
-    - protocol_id: cp_water
-      process_id: "support_care"
-      flow_role: "actual shower water, energy and water discharge"
-      record_type: "water supplier and heat meters, shower branch, actual activity and drainage evidence"
-      raw_fields: "cold, hot and mixed flow quantities, inlet/outlet/service temperatures and actual heat basis, hot-water plant scope, stored and evaporated water where material, measured shower and cleaning release, receiver, separately supplied electrical or thermal meter scope"
-      collection_method: "Quantify actual water by branch or validated time-flow observation. Reconcile shower subjects and actual volume with compatible heat meter or physical heat calculation and knowable losses and storage. Use actual outlet/discharge records or mass balance with documented other sources and losses."
-      unit: "m3; MJ; kWh; h; °C"
-      frequency: "each matched supply interval, task/discharge or scientifically representative observation"
-      temporal_coverage: "opening through actual regular, closed and cleaning intervals, with any material stock changes"
-      site_scope: "actual shared or dedicated showers and care discharge with verified treatment"
+    - protocol_id: cp_water_support
+      process_id: "support"
+      flow_role: "dry_sauna_shower_mains_water; dry_sauna_shower_electricity; dry_sauna_shower_thermal_energy"
+      record_type: "Shower supply and heating meter ledger"
+      raw_fields: "Shower branch, actual flow and meter/interval IDs, purchased mains water, separate local kWh or heat meter readings, inlet/outlet temperature and users, utility coverage"
+      collection_method: "Measure attributable actual shower supply and electricity or purchased heat. Reconcile parent water/energy branches by meter and interval and count each source once; link discharge to the drainage ledger using the branch and period."
+      unit: "L; kWh; MJ; °C"
+      frequency: "Each actual shower use or measured supporting-water/heat interval"
+      temporal_coverage: "Each actual shower use or measured supporting-water/heat interval"
+      site_scope: "Each actual shower use or measured supporting-water/heat interval"
       aggregation_rule: "per reference flow"
-      quality_evidence: "current source and boundary, observations, disjoint heat proof, returned/discharged quantity and recipient"
+      quality_evidence: "Dated source records and reconciliation for shower supply and heating meter ledger"
+    - protocol_id: cp_water_care
+      process_id: "care"
+      flow_role: "collected_dry_sauna_wash_wastewater"
+      record_type: "Collected wastewater and drainage record"
+      raw_fields: "Drain/branch ID, observation interval, actual direct and collected discharges, measured volume or evidenced balance, source contributions and final receiver"
+      collection_method: "Trace actual treated or collected discharge to the drainage boundary; reconcile shower and cleaning inputs, retained moisture and losses by matched branch/interval. Exclude unrelated drains and avoid a second record for plumbing-internal transfer."
+      unit: "L; kg"
+      frequency: "Each recorded drainage or receiver interval for the care process"
+      temporal_coverage: "Each recorded drainage or receiver interval for the care process"
+      site_scope: "Each recorded drainage or receiver interval for the care process"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for collected wastewater and drainage record"
     - protocol_id: cp_care
       process_id: "care"
       flow_role: "measured actual water and cleaners for care"
       record_type: "job and stock receipt, dosage verification and care-room schedule"
       raw_fields: "actual room, task timing, chemical identity and safety data sheet, formulated material, water use, dilution water separately accounted once, retained liquid, spills and capture or discharge"
-      collection_method: "Record dated work, measured water and weighed or reconciled material. Cross-check wastewater with cp_water, distinguish unrelated pool and deck cleaning and condition separate concentrated waste or actual species release on physical evidence."
+      collection_method: "Record dated work, measured water and weighed or reconciled material. Cross-check wastewater with cp_water_support; cp_water_care, distinguish unrelated pool and deck cleaning and condition separate concentrated waste or actual species release on physical evidence."
       unit: "m3; kg; h"
       frequency: "each task or representative care event with recorded coverage"
       temporal_coverage: "cleaning and remedial activities matched to the appropriate reporting interval"
@@ -658,7 +670,8 @@ dataset_production:
       applies_to: "dry_sauna_shower_mains_water; dry_sauna_shower_electricity; dry_sauna_shower_thermal_energy; dry_sauna_room_cleaning_water; dry_sauna_bench_cleaner; collected_dry_sauna_wash_wastewater"
       rule: "Use actual hot-water mass times water heat capacity on the declared units times measured temperature increase only for compatible thermal estimation, and document actual losses, storage change, sources and provider scope. Do not add generated heat to the measured energy input for that same heating. As a separate water balance reconcile water supply and opening stock with net wastewater collected, material evaporation and retained/transfer quantities and closing stock at the same physical boundary. Distinguish intermediate user and cleaning use for allocation without subtracting it again. Separate environmental releases only with identified composition, route and quantity. Sum actual eligible cleaner use and divide each attributed quantity by N."
       inputs:
-        - cp_water
+        - cp_water_support
+        - cp_water_care
         - cp_care
         - cp_shared
         - cp_visit
@@ -774,7 +787,7 @@ data_sources:
     used_for: "Nearby public electric route with distinct ticket, shower and change facilities, and separately accessed smoke rooms. It does not establish NVRC dry-use rules or actual duration."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b4cb478c8753ce37d839407b0b128869aab1618d308867136d4575b05ce9ee61"
+  source_sha256: "sha256:0894d07488f09b196da778d4ad7af360d7776d6eb51bb47016b3857a72c94ace"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7602"
@@ -825,15 +838,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26443"
+    - unit_id: "normative_26472"
       family: "allocation"
       span:
         start:
-          offset: 26443
+          offset: 26472
           line: 384
           column: 1
         end:
-          offset: 29137
+          offset: 29166
           line: 392
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `attribute_room_ready_and_failed_periods` | `completed_public_dry_sauna_visit`; `dry_sauna_heater_electricity`; `dry_sauna_ventilation_electricity`; `dry_sauna_lighting_electricity`; `dry_sauna_combined_electricity` | Assign dedicated loads directly by actual room and operating period. Keep opening preheat, controlled operation, empty and occupied intervals, readiness, attributable drying and cleaning, testing, interruptions and service recovery. Link a traceable transferred burden to a later completed visit or matching cohort once and remove it from the original pool. Keep zero-output periods and burden visible without dividing by zero. Where eligible activity is shared among materially different room or operating modes, subdivide by metered use or justified measured duty before normalization. | `nvrc-rules`; `nvrc-delbrook`; `nvrc-parkgate`; `harvia-duty` |\n| `apportion_actual_common_uses` | `dry_sauna_shared_facility_electricity`; `dry_sauna_shower_mains_water`; `dry_sauna_shower_electricity`; `dry_sauna_shower_thermal_energy`; `collected_dry_sauna_wash_wastewater` | Isolate actual dedicated circuits and water branches. Allocate residual shared change, shower, entry and climate-control loads by all service beneficiaries and a physical driver suited to the resource, such as observed shower volume or matched occupancy-time or serviced area-time. Record jointly served users without assigning one person's same use to multiple purposes. Check split and explicit unassigned remainder against common totals. Unrelated steam and pool loads remain outside. The admission price, purchased pass quantity and building size alone do not assign use. | `nvrc-pools`; `nvrc-rules`; `nvrc-delbrook`; `nvrc-fees` |\n| `allocate_life_and_upkeep` | `dry_sauna_heater_asset`; `replacement_sauna_resistance_element`; `replacement_dry_sauna_heater_stones`; `replacement_dry_sauna_bench_board`; `dry_sauna_room_cleaning_water`; `dry_sauna_bench_cleaner`; `discarded_dry_sauna_heater_stones`; `discarded_dry_sauna_resistance_element` | Use installed asset boundaries, previous and expected use and actual attributable current duty divided by comparable whole-life duty. Assign identified repair components and major renewal over their evidenced effective duty. Keep retained assets and reused stones in the installed inventory and use actual ordinary task quantities over compatible supported operation. Count separate treatment only outside already inclusive equipment or maintenance coverage. | `harvia-club`; `harvia-care`; `harvia-duty`; `nvrc-parkgate`; `vantaa-repair` |\n\n"
@@ -853,11 +866,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26443
+              offset: 26472
               line: 384
               column: 1
             end:
-              offset: 26483
+              offset: 26512
               line: 384
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -873,16 +886,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40467"
+    - unit_id: "normative_41128"
       family: "validation"
       span:
         start:
-          offset: 40467
-          line: 421
+          offset: 41128
+          line: 422
           column: 1
         end:
-          offset: 42181
-          line: 429
+          offset: 42842
+          line: 430
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_room_and_visit` | `completed_public_dry_sauna_visit` | Require identifiable electric dry room, non-medical shared public access, actual entry in eligible room conditions, completed visit and separation of repeat rounds, shutdown and non-output work. Disallow substitution with general facility admissions, any steam-room visit or a private session. | `unsd-97230`; `nvrc-pools`; `nvrc-rules`; `nvrc-fees`; `nvrc-delbrook` |\n| `validate_heat_allocation_and_meter_coverage` | `dry_sauna_heater_electricity`; `dry_sauna_ventilation_electricity`; `dry_sauna_lighting_electricity`; `dry_sauna_combined_electricity`; `dry_sauna_shared_facility_electricity`; `dry_sauna_shower_electricity`; `dry_sauna_shower_thermal_energy` | Check state boundaries, avoid same kWh for a whole feed and component, and reject a false displacement credit or assumed shared proportion or seasonal default based solely on ratings. Verify compatibility of district or purchased heat, own electrical heat, and any common fractions before calculating. | `nvrc-rules`; `nvrc-pools`; `nvrc-parkgate`; `harvia-duty`; `harvia-club` |\n| `validate_material_receiver_and_waste` | all water, asset, maintenance and waste exchanges | Demand actual identities and applicable equipment lifetimes, separate cleaning from shower flows where metered, document any unknown balance and treatment route, and show separately modeled receiver and reused parts. Reject conjectural cleaning, water ladling values or routine replacement doses inferred from household guidance. | `nvrc-rules`; `harvia-care`; `harvia-duty`; `nvrc-parkgate`; `vantaa-repair` |\n\n"
       headings:
@@ -901,12 +914,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40467
-              line: 421
+              offset: 41128
+              line: 422
               column: 1
             end:
-              offset: 40489
-              line: 421
+              offset: 41150
+              line: 422
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -964,80 +977,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "attribute_room_ready_and_failed_periods"
       identity_kind: "explicit"
-      unit_id: "normative_26443"
+      unit_id: "normative_26472"
       source_span:
         start:
-          offset: 26556
+          offset: 26585
           line: 388
           column: 1
         end:
-          offset: 27429
+          offset: 27458
           line: 388
           column: 874
     - pointer: "/allocation_rules/1"
       rule_id: "apportion_actual_common_uses"
       identity_kind: "explicit"
-      unit_id: "normative_26443"
+      unit_id: "normative_26472"
       source_span:
         start:
-          offset: 27430
+          offset: 27459
           line: 389
           column: 1
         end:
-          offset: 28281
+          offset: 28310
           line: 389
           column: 852
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_life_and_upkeep"
       identity_kind: "explicit"
-      unit_id: "normative_26443"
+      unit_id: "normative_26472"
       source_span:
         start:
-          offset: 28282
+          offset: 28311
           line: 390
           column: 1
         end:
-          offset: 29135
+          offset: 29164
           line: 390
           column: 854
     - pointer: "/validation_rules/0"
       rule_id: "validate_room_and_visit"
       identity_kind: "explicit"
-      unit_id: "normative_40467"
+      unit_id: "normative_41128"
       source_span:
         start:
-          offset: 40562
-          line: 425
+          offset: 41223
+          line: 426
           column: 1
         end:
-          offset: 40997
-          line: 425
+          offset: 41658
+          line: 426
           column: 436
     - pointer: "/validation_rules/1"
       rule_id: "validate_heat_allocation_and_meter_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_40467"
+      unit_id: "normative_41128"
       source_span:
         start:
-          offset: 40998
-          line: 426
+          offset: 41659
+          line: 427
           column: 1
         end:
-          offset: 41673
-          line: 426
+          offset: 42334
+          line: 427
           column: 676
     - pointer: "/validation_rules/2"
       rule_id: "validate_material_receiver_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_40467"
+      unit_id: "normative_41128"
       source_span:
         start:
-          offset: 41674
-          line: 427
+          offset: 42335
+          line: 428
           column: 1
         end:
-          offset: 42179
-          line: 427
+          offset: 42840
+          line: 428
           column: 506
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1066,27 +1079,27 @@ normative_context:
           column: 208
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26443"
+      unit_id: "normative_26472"
       source_span:
         start:
-          offset: 26443
+          offset: 26472
           line: 384
           column: 1
         end:
-          offset: 26483
+          offset: 26512
           line: 384
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40467"
+      unit_id: "normative_41128"
       source_span:
         start:
-          offset: 40467
-          line: 421
+          offset: 41128
+          line: 422
           column: 1
         end:
-          offset: 40489
-          line: 421
+          offset: 41150
+          line: 422
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1095,5 +1108,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b4cb478c8753ce37d839407b0b128869aab1618d308867136d4575b05ce9ee61"
-  generated_content_sha256: "sha256:59e11b8b74f7b52a2a478b2d9087d1acaf77ceb351f535bf9ad3269ae98a1931"
+    sha256: "sha256:0894d07488f09b196da778d4ad7af360d7776d6eb51bb47016b3857a72c94ace"
+  generated_content_sha256: "sha256:7b5e071cfe1ae7daa8d0758d05bb626e02cb3fe02a8cf1522c296a38e1d29afe"

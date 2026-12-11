@@ -143,7 +143,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_shot
+              collection_protocol_id: cp_shot_ingest
               source_ids:
                 - unsd-96134
                 - lee-keying
@@ -163,7 +163,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_shot
+              collection_protocol_id: cp_shot_ingest
               source_ids:
                 - geremia-shot
                 - lee-keying
@@ -183,7 +183,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_ingest
               source_ids:
                 - foundry-merge
                 - itu-ict
@@ -218,7 +218,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_composite
               source_ids:
                 - lee-keying
                 - itu-ict
@@ -253,7 +253,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_output
               source_ids:
                 - foundry-write
                 - itu-ict
@@ -273,7 +273,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_output
               source_ids:
                 - foundry-write
                 - itu-ict
@@ -299,7 +299,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
-              collection_protocol_id: cp_shot
+              collection_protocol_id: cp_shot_output
               source_ids:
                 - unsd-96134
                 - geremia-shot
@@ -366,7 +366,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_support
               source_ids:
                 - itu-ict
             ranges: []
@@ -385,7 +385,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_support
               source_ids:
                 - itu-ict
             ranges: []
@@ -404,7 +404,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_support
               source_ids:
                 - itu-ict
             ranges: []
@@ -554,36 +554,96 @@ allocation_rules:
       - itu-ict
 dataset_production:
   collection_protocols:
-    - protocol_id: cp_shot
-      process_id: "ingest_composite_output"
-      flow_role: "source custody and released service"
-      record_type: "shot brief, render/check manifest and acceptance"
-      raw_fields: "shot ID, plate versions/hash, lock range and handles, exact rate, raster, channels, delivery format and transform, approved version and date, receive/read check and date, exceptions and status"
-      collection_method: "Compare ingest IDs and authorizations to the order. Inspect full required output frame range and agreed colour/display context, rendering diagnostics, producer QC and client approval. Match acceptance to receipt of the same version. Preserve attempts and unapproved closure as separate evidence."
-      unit: "item; frame; s; bytes"
-      frequency: "each ingress, version, release and approval event"
-      temporal_coverage: "receipt through later of usable delivery and matching approval or cancellation"
-      site_scope: "delivery endpoint and actual provider systems"
+    - protocol_id: cp_shot_ingest
+      process_id: "ingest"
+      flow_role: "supplied_foreground_plate; supplied_background_plate"
+      record_type: "Source plate custody and shot brief"
+      raw_fields: "Shot and source IDs, regions and frame range, source versions and permissions, receipt and usable source checks"
+      collection_method: "Reconcile each received foreground and background asset to the shot brief and retain revised/replaced version lineage. Use asset IDs to link the subsequent composite and keep receipt independent of final acceptance."
+      unit: "item; frame"
+      frequency: "Each intake or replacement of an actual source plate"
+      temporal_coverage: "Each intake or replacement of an actual source plate"
+      site_scope: "Each intake or replacement of an actual source plate"
       aggregation_rule: "per reference flow"
-      quality_evidence: "brief and scope, version/frame audit, review sign-off and endpoint evidence."
-    - protocol_id: cp_energy
-      process_id: "ingest_composite_output_support"
-      flow_role: "metered direct, phase and shared energy"
-      record_type: "outlet or circuit meter, device logs and facility reconciliation"
-      raw_fields: "equipment/circuit and operating modes, start/end interval and kWh or W, overlapping loads, storage traffic, render job ID and frame attempts, power region and contract, support circuit totals and all users"
-      collection_method: "Read whole-unit or component meters and synchronize clocks. Partition metered boundaries and phases before physical apportionment; capture actual concurrent, idle, abort and resubmission loads. Document matched benchmark if episodic work must be estimated, and check roll-up against relevant bills and submeters."
+      quality_evidence: "Dated source records and reconciliation for source plate custody and shot brief"
+    - protocol_id: cp_shot_composite
+      process_id: "composite"
+      flow_role: "Shot version, actual composition and retry checks before rendering"
+      record_type: "Composition version and rework log"
+      raw_fields: "Shot and source versions, mask/key decisions, frame ranges, actual composition attempts, revisions, retries and internal check status"
+      collection_method: "Link each assembly to the actual source versions and trace revisions, set-aside attempts and the approved working composition passed to render. Only final acceptance can count the reference output."
+      unit: "item; frame"
+      frequency: "Each compositing attempt or revision"
+      temporal_coverage: "Each compositing attempt or revision"
+      site_scope: "Each compositing attempt or revision"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for composition version and rework log"
+    - protocol_id: cp_shot_output
+      process_id: "output"
+      flow_role: "accepted_composite"
+      record_type: "Rendered shot delivery and acceptance ledger"
+      raw_fields: "Shot and composition version, rendered range and checksum, format/colour specs, QC/retake results, actual delivered copy and client acknowledgement"
+      collection_method: "Match the approved composite to the actual rendered output, check delivery integrity and acceptance against the agreed range, and count the accepted shot once. Associate transfer and render retries without increasing output."
+      unit: "item; frame"
+      frequency: "Each render validation and first accepted release"
+      temporal_coverage: "Each render validation and first accepted release"
+      site_scope: "Each render validation and first accepted release"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for rendered shot delivery and acceptance ledger"
+    - protocol_id: cp_energy_ingest
+      process_id: "ingest"
+      flow_role: "intake_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for plate ingestion, verification, file preparation and local endpoint equipment, standby and supplier boundary"
+      collection_method: "Record actual electricity for plate ingestion, verification, file preparation and local endpoint equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "metered intervals and each render or review event"
-      temporal_coverage: "matching cohort and site operating period"
-      site_scope: "local workstations, reference display, nodes, facility circuits and endpoints"
+      frequency: "Each metered interval for plate ingestion, verification, file preparation and local endpoint equipment"
+      temporal_coverage: "Each metered interval for plate ingestion, verification, file preparation and local endpoint equipment"
+      site_scope: "Each metered interval for plate ingestion, verification, file preparation and local endpoint equipment"
       aggregation_rule: "per reference flow"
-      quality_evidence: "calibration, matched power/job records, validated model/period, total and residual uncertainty."
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_energy_composite
+      process_id: "composite"
+      flow_role: "artist_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for artist workstation and display during actual keying and compositing, including retries, standby and supplier boundary"
+      collection_method: "Record actual electricity for artist workstation and display during actual keying and compositing, including retries using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for artist workstation and display during actual keying and compositing, including retries"
+      temporal_coverage: "Each metered interval for artist workstation and display during actual keying and compositing, including retries"
+      site_scope: "Each metered interval for artist workstation and display during actual keying and compositing, including retries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_energy_output
+      process_id: "output"
+      flow_role: "render_electricity; qc_handoff_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for render node and separate QC/export/handoff devices with measured job states, standby and supplier boundary"
+      collection_method: "Record actual electricity for render node and separate QC/export/handoff devices with measured job states using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for render node and separate QC/export/handoff devices with measured job states"
+      temporal_coverage: "Each metered interval for render node and separate QC/export/handoff devices with measured job states"
+      site_scope: "Each metered interval for render node and separate QC/export/handoff devices with measured job states"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_energy_support
+      process_id: "support"
+      flow_role: "local_storage_power; cooling_power; lighting_power"
+      record_type: "Shared-site metering and load allocation"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for shared local storage, cooling and lighting, with disjoint auxiliary circuits, standby and supplier boundary"
+      collection_method: "Measure shared local storage, cooling and lighting, with disjoint auxiliary circuits by circuit. Reconcile the parent and child intervals once; close all directly assigned stages, shared attributable loads, losses and unrelated uses to the parent. Exclude already included provider supply."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for shared local storage, cooling and lighting, with disjoint auxiliary circuits"
+      temporal_coverage: "Each metered interval for shared local storage, cooling and lighting, with disjoint auxiliary circuits"
+      site_scope: "Each metered interval for shared local storage, cooling and lighting, with disjoint auxiliary circuits"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for shared-site metering and load allocation"
     - protocol_id: cp_data
-      process_id: "ingest_output_support"
+      process_id: "support"
       flow_role: "local working storage and externally supported transfer/storage"
       record_type: "local and provider metering, transfer and retention logs"
       raw_fields: "shot/version, byte basis, activity type, direction and matched endpoints, provider/region, duplicate path, timestamps and actual copies, compressed transport size, service coverage and overlapping components"
-      collection_method: "Separate actual ingress, reviews, delivery, retries and temporary data. Sum unique observed traffic at one defined boundary per transfer path and integrate real occupancy over time. Confirm point-to-point and provider inventory boundaries and reconcile any bundled coverage."
+      collection_method: "Separate actual ingress, reviews, delivery, retries and temporary data. Sum unique observed traffic at one defined boundary per transfer path and integrate real occupancy over time. Confirm point-to-point and provider inventory boundaries and reconcile any bundled coverage. Keep working storage, endpoint transfers and contracted portal activity in a common shot and file-version ledger. Reconcile sender, receiver and provider records to one transfer and account for each retained copy as evidenced."
       unit: "GB; GB·h"
       frequency: "each transfer or occupancy interval"
       temporal_coverage: "during the declared service gate; record later client data separately"
@@ -591,11 +651,11 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "provider scope, logs and measured utilization with coverage and replication limits."
     - protocol_id: cp_assets
-      process_id: "composite_output_support"
+      process_id: "support"
       flow_role: "independent equipment supply, repair and retirement"
       record_type: "installation, usage and waste acceptance logs"
       raw_fields: "serial/model, asset configuration, repair history, actual and projected use, idle assignment, allocation driver per inventory component, all user/period share totals, joint system boundary, net retired mass and destination"
-      collection_method: "Trace configuration and supplier system boundaries; use past logs, contemporaneous duty and evidenced remaining duty. Keep embedded parts and unique replacements distinct. Weigh or retain compatible documentation for retired parts and equipment actually sent to the declared treatment or known reuse."
+      collection_method: "Trace configuration and supplier system boundaries; use past logs, contemporaneous duty and evidenced remaining duty. Keep embedded parts and unique replacements distinct. Weigh or retain compatible documentation for retired parts and equipment actually sent to the declared treatment or known reuse. Attach the composition, render and review run records to the same persistent hardware and component IDs. Reconcile all-job allocation plus remaining use to the supported asset life. Count equipment, repair, parts and treatment only once across the asset, supplier and receiver records."
       unit: "item; h; GB·h; kg"
       frequency: "commission, duty periods, changes, retirement"
       temporal_coverage: "complete actual or estimated service life by asset"
@@ -607,7 +667,9 @@ dataset_production:
       applies_to: "all inventory exchanges"
       rule: "Sum each allocated activity from a matched closure cohort and divide by its positive number of unique accepted shots. Count an approved and received version once even if both events occurred on different dates. Include assigned retries and failed or abandoned attempts. Move accumulated activity of open orders with their shot IDs across period boundaries and verify that closure retrieves it only once."
       inputs:
-        - cp_shot
+        - cp_shot_ingest
+        - cp_shot_composite
+        - cp_shot_output
         - "matched stage activities"
         - "opening and closing jobs"
       output: "Exchange in its own unit per reference flow"
@@ -619,7 +681,10 @@ dataset_production:
       applies_to: "overlapping electricity loads"
       rule: "For each measured time block start from an independent metered kWh total or integrate synchronized measured watts over hours and divide by 1,000. Allocate each parent boundary in full across foreground operations, unrelated uses and causally attributed idle; subtract independently accounted subcircuits only with a consistent parent boundary. Sum distinct allocated intervals before normalization."
       inputs:
-        - cp_energy
+        - cp_energy_ingest
+        - cp_energy_composite
+        - cp_energy_output
+        - cp_energy_support
         - "matched render/job states"
       output: "kWh by role and site, with closure and uncertainty"
       source_ids:
@@ -639,7 +704,10 @@ dataset_production:
       rule: "Multiply the compatible asset inventory or discrete asset quantity by attributable cohort driver divided by full-life driver across all services for the same asset. Apply a separately measured retirement quantity under the same compatible lifetime-share basis when excluded upstream. Keep past, current and remaining shares auditable, and close at retirement before final reconciliation."
       inputs:
         - cp_assets
-        - cp_energy
+        - cp_energy_ingest
+        - cp_energy_composite
+        - cp_energy_output
+        - cp_energy_support
         - cp_data
       output: "attributable asset item share or disposal mass per study basis"
       source_ids:
@@ -718,7 +786,7 @@ data_sources:
     used_for: "ICT lifetime, applicable production/use/end-of-life boundaries and transparent allocation across ICT services. Study meters, actual equipment and provider boundaries still required; no intensity provided."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:09899bc2deb33e104b6640327e6f29682ebc2ed086d190eb3e31c48651b9e88c"
+  source_sha256: "sha256:6313b415cab138f2c50154e9f19917518df43215ba7f4046579c654048988638"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7506"
@@ -769,15 +837,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25379"
+    - unit_id: "normative_25455"
       family: "allocation"
       span:
         start:
-          offset: 25379
+          offset: 25455
           line: 396
           column: 1
         end:
-          offset: 27765
+          offset: 27841
           line: 404
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `split_activity_and_power` | shared processing and facilities | Subdivide by shot-linked workstation user events, measured circuits and render-node runs first. Assign simultaneous renders by direct job energy or incremental workload and measured resource time, with a justified allocation of shared base load and no overlap of CPU/GPU device boundary. Assign remaining cooling by measured equipment heat or cooling demand and lighting by causal occupied area/time. Reconcile to the whole matched interval for every load, including concurrent unrelated work and eligible idle. Billing, theoretical capacity and equal per-shot division do not replace physical evidence. | `foundry-write`; `itu-ict` |\n| `rework_and_unfinished` | retries, abandoned tasks, accepted versions and shared media | Follow attempts, local previews and failed/dropped jobs through completion or cancellation by shot and version; count accepted versions only once per unique commissioned shot. Rework and retries stay with their affected shot. Attribute abandoned attempts of this route to the documented eligible closed cohort, even if the client never approves them. Track opening and closing work in progress and carry its accrued burden once into the correct closure cohort. Shared file replicas or reusable mattes are internal work. Allocate measured shared activity if actually reused without an avoided-product credit. | `lee-keying`; `foundry-write`; `itu-ict` |\n| `asset_use_share` | ICT equipment and retirement | Allocate manufacture, installation, standalone replacements and retirement for each actual asset by one consistent whole-life driver per attributable inventory component. Use measured active use and justified standby for workstations, displays or render nodes, and actual occupied capacity-time or demonstrated I/O activity for independent storage, when causal for the included burden. Include all users, prior periods, current and evidenced remaining use. Keep nonoverlapping device boundaries and periods and close lifetime user shares to one at retirement. If an upstream inventory embeds electricity, remove compatible overlap or use separable upstream stages. Apply actual retirement separately only if that stage is outside the selected asset inventory. | `itu-ict` |\n\n"
@@ -797,11 +865,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25379
+              offset: 25455
               line: 396
               column: 1
             end:
-              offset: 25419
+              offset: 25495
               line: 396
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -817,16 +885,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35771"
+    - unit_id: "normative_41138"
       family: "validation"
       span:
         start:
-          offset: 35771
-          line: 432
+          offset: 41138
+          line: 437
           column: 1
         end:
-          offset: 37118
-          line: 440
+          offset: 42485
+          line: 445
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_compositing_route` | applicability | Reject unsupported input/plate origin, missing chroma key or missing supplied background, full CG creation, externally hosted rendering, general multielement or deep-shot processes, editorial or grading-only outputs, and unverifiable job/phase boundaries. | `unsd-96134`; `geremia-shot`; `lee-keying`; `foundry-key`; `foundry-merge` |\n| `validate_turnover` | quality and service output | Reject incomplete frame sequence or media, untested colour/format requirements, missing actual matched acceptance and usable receipt, and duplicate output of one shot by repeated versions. Compare only compatible route, effect/edge complexity, frame handles, technical extent, acceptance requirements and service boundary. | `lee-keying`; `foundry-write` |\n| `validate_resource_closure` | energy, outsourced services, stocks and assets | Reject nonpositive reference denominator, unsupported assumptions based on device spec or traffic only, unidentified metering overlaps, missing opening/closing work, lost failed attempts, duplicated provider boundaries or full asset burdens assigned without complete driver reconciliation. Document material unquantified activity as incomplete. | `itu-ict`; `foundry-write` |\n\n"
       headings:
@@ -845,12 +913,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35771
-              line: 432
+              offset: 41138
+              line: 437
               column: 1
             end:
-              offset: 35793
-              line: 432
+              offset: 41160
+              line: 437
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -908,80 +976,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "split_activity_and_power"
       identity_kind: "explicit"
-      unit_id: "normative_25379"
+      unit_id: "normative_25455"
       source_span:
         start:
-          offset: 25492
+          offset: 25568
           line: 400
           column: 1
         end:
-          offset: 26192
+          offset: 26268
           line: 400
           column: 701
     - pointer: "/allocation_rules/1"
       rule_id: "rework_and_unfinished"
       identity_kind: "explicit"
-      unit_id: "normative_25379"
+      unit_id: "normative_25455"
       source_span:
         start:
-          offset: 26193
+          offset: 26269
           line: 401
           column: 1
         end:
-          offset: 26936
+          offset: 27012
           line: 401
           column: 744
     - pointer: "/allocation_rules/2"
       rule_id: "asset_use_share"
       identity_kind: "explicit"
-      unit_id: "normative_25379"
+      unit_id: "normative_25455"
       source_span:
         start:
-          offset: 26937
+          offset: 27013
           line: 402
           column: 1
         end:
-          offset: 27763
+          offset: 27839
           line: 402
           column: 827
     - pointer: "/validation_rules/0"
       rule_id: "validate_compositing_route"
       identity_kind: "explicit"
-      unit_id: "normative_35771"
+      unit_id: "normative_41138"
       source_span:
         start:
-          offset: 35866
-          line: 436
+          offset: 41233
+          line: 441
           column: 1
         end:
-          offset: 36249
-          line: 436
+          offset: 41616
+          line: 441
           column: 384
     - pointer: "/validation_rules/1"
       rule_id: "validate_turnover"
       identity_kind: "explicit"
-      unit_id: "normative_35771"
+      unit_id: "normative_41138"
       source_span:
         start:
-          offset: 36250
-          line: 437
+          offset: 41617
+          line: 442
           column: 1
         end:
-          offset: 36659
-          line: 437
+          offset: 42026
+          line: 442
           column: 410
     - pointer: "/validation_rules/2"
       rule_id: "validate_resource_closure"
       identity_kind: "explicit"
-      unit_id: "normative_35771"
+      unit_id: "normative_41138"
       source_span:
         start:
-          offset: 36660
-          line: 438
+          offset: 42027
+          line: 443
           column: 1
         end:
-          offset: 37116
-          line: 438
+          offset: 42483
+          line: 443
           column: 457
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1010,27 +1078,27 @@ normative_context:
           column: 244
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25379"
+      unit_id: "normative_25455"
       source_span:
         start:
-          offset: 25379
+          offset: 25455
           line: 396
           column: 1
         end:
-          offset: 25419
+          offset: 25495
           line: 396
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35771"
+      unit_id: "normative_41138"
       source_span:
         start:
-          offset: 35771
-          line: 432
+          offset: 41138
+          line: 437
           column: 1
         end:
-          offset: 35793
-          line: 432
+          offset: 41160
+          line: 437
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1039,5 +1107,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:09899bc2deb33e104b6640327e6f29682ebc2ed086d190eb3e31c48651b9e88c"
-  generated_content_sha256: "sha256:b5574708649222df3ad03b0c6b12e1d2b416612f6487f94314cc7fc70a1b3a02"
+    sha256: "sha256:6313b415cab138f2c50154e9f19917518df43215ba7f4046579c654048988638"
+  generated_content_sha256: "sha256:18333ebf07ab82164db7325d19d12b170e630f7767eac374d0d964b09f15aa37"

@@ -147,7 +147,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_order
+              collection_protocol_id: cp_order_intake
               source_ids:
                 - unsd-96136
                 - irs-caption
@@ -168,7 +168,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_intake
               source_ids:
                 - mde-contract
                 - itu-ict
@@ -203,7 +203,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_author
               source_ids:
                 - dcmp-quality
                 - caption-workflow
@@ -259,7 +259,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_release
               source_ids:
                 - mde-contract
                 - w3c-webvtt
@@ -286,7 +286,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
-              collection_protocol_id: cp_order
+              collection_protocol_id: cp_order_release
               source_ids:
                 - unsd-96136
                 - mde-contract
@@ -356,7 +356,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_support
               source_ids:
                 - itu-ict
             ranges: []
@@ -375,7 +375,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_support
               source_ids:
                 - itu-ict
             ranges: []
@@ -394,7 +394,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_power
+              collection_protocol_id: cp_power_support
               source_ids:
                 - itu-ict
             ranges: []
@@ -507,30 +507,90 @@ allocation_rules:
       - itu-ict
 dataset_production:
   collection_protocols:
-    - protocol_id: cp_order
-      process_id: "intake_author_release"
-      flow_role: "source, accepted track and covered timing"
-      record_type: "order, source manifest, cue/QC log and acknowledgement"
-      raw_fields: "program ID and revision/hash, language/target player, channels and elapsed origin, locked span and actual program seconds, source delivery status, allowed caption conventions, cue and file versions, render/playback results, closure outcome, timed usable receipt and acceptance"
-      collection_method: "Confirm the actual playable source and ordered caption range. Inspect captions through the required playback, confirm cues against audio and non-speech elements, check readability/position and the chosen player's display and hide modes, and link approval to usable receipt of the same WebVTT file and source version. Retain corrections, failed attempts and cancellation."
-      unit: "item; s; ms; cues"
-      frequency: "each order, revision, QC and final closure"
-      temporal_coverage: "intake through accepted usable delivery or cancellation"
-      site_scope: "actual author site, declared review setup and customer receiving point"
+    - protocol_id: cp_order_intake
+      process_id: "intake"
+      flow_role: "source_recorded_program"
+      record_type: "Source programme and order receipt"
+      raw_fields: "Order ID, stable programme version and checksum, language/service requirements, approved timing range, rights and intake exceptions"
+      collection_method: "Check that the actual accepted-for-work source and timing scope match the job; isolate source revisions using the same work-order and version IDs. This is evidence of custody, with final acceptance recorded in release."
+      unit: "item; min"
+      frequency: "Each intake, source change or declared timing-scope revision"
+      temporal_coverage: "Each intake, source change or declared timing-scope revision"
+      site_scope: "Each intake, source change or declared timing-scope revision"
       aggregation_rule: "per reference flow"
-      quality_evidence: "authorization, source/track manifest, timing and continuity notes, syntax validation, approval and copy integrity."
-    - protocol_id: cp_power
-      process_id: "intake_author_release_support"
-      flow_role: "local energy and shared support loads"
-      record_type: "calibrated meter, workload and facility data"
-      raw_fields: "meter and time, kWh or W, power state, equipment/topology, assignment, integrated peripherals, job mode, active/idle, shared room cooling/lighting, other simultaneous occupants/users, relevant site/region"
-      collection_method: "Synchronize meters with task mode and interval. Distinguish review playback, listen/edit work, actual local recognition, re-export and transfer. Apply capacity/heat/area time only to measured causal support and reconcile to total metered scope."
+      quality_evidence: "Dated source records and reconciliation for source programme and order receipt"
+    - protocol_id: cp_order_author
+      process_id: "author"
+      flow_role: "Caption cue creation, language and timing edits, and recorded revisions"
+      record_type: "Caption cue and rework log"
+      raw_fields: "Order and source version, authored cue IDs, language, timing errors and actual revisions, draft source and retry reason"
+      collection_method: "Track authoring, precise cue timing and actual editing attempts, including repair of external drafts. Link working versions to release by order and cue IDs; keep accepted output in release."
+      unit: "item; min"
+      frequency: "Each authored cue set, revision or retry"
+      temporal_coverage: "Each authored cue set, revision or retry"
+      site_scope: "Each authored cue set, revision or retry"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for caption cue and rework log"
+    - protocol_id: cp_order_release
+      process_id: "release"
+      flow_role: "accepted_caption_track"
+      record_type: "Caption delivery and acceptance ledger"
+      raw_fields: "Order, actual approved caption-track language and version, cue coverage, QC, file integrity, delivery time and acknowledgement, actual rejection or replacement"
+      collection_method: "Compare the released track and QC to the agreed programme and timing scope, match actual first delivery and acknowledgement, and count only the unique eligible acceptance. Link rejected versions to real rework without raising the denominator."
+      unit: "item; min"
+      frequency: "Each release, rejection and verified first acceptance"
+      temporal_coverage: "Each release, rejection and verified first acceptance"
+      site_scope: "Each release, rejection and verified first acceptance"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for caption delivery and acceptance ledger"
+    - protocol_id: cp_power_intake
+      process_id: "intake"
+      flow_role: "ingest_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for source receipt, playback for technical intake and file preparation, standby and supplier boundary"
+      collection_method: "Record actual electricity for source receipt, playback for technical intake and file preparation using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "metered intervals and work/change events"
-      temporal_coverage: "matched work cohort and total facility interval"
-      site_scope: "provider workstations, integrated peripherals and identified local supporting circuits"
+      frequency: "Each metered interval for source receipt, playback for technical intake and file preparation"
+      temporal_coverage: "Each metered interval for source receipt, playback for technical intake and file preparation"
+      site_scope: "Each metered interval for source receipt, playback for technical intake and file preparation"
       aggregation_rule: "per reference flow"
-      quality_evidence: "meter identification, compatible state and site logs, complete scopes and estimate uncertainty."
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_power_author
+      process_id: "author"
+      flow_role: "caption_authoring_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for caption authoring workstation, playback and cue editing states, including actual rework, standby and supplier boundary"
+      collection_method: "Record actual electricity for caption authoring workstation, playback and cue editing states, including actual rework using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for caption authoring workstation, playback and cue editing states, including actual rework"
+      temporal_coverage: "Each metered interval for caption authoring workstation, playback and cue editing states, including actual rework"
+      site_scope: "Each metered interval for caption authoring workstation, playback and cue editing states, including actual rework"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_power_release
+      process_id: "release"
+      flow_role: "review_and_export_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for review playback, export and verification equipment before delivery, standby and supplier boundary"
+      collection_method: "Record actual electricity for review playback, export and verification equipment before delivery using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for review playback, export and verification equipment before delivery"
+      temporal_coverage: "Each metered interval for review playback, export and verification equipment before delivery"
+      site_scope: "Each metered interval for review playback, export and verification equipment before delivery"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_power_support
+      process_id: "support"
+      flow_role: "local_storage_network_electricity; caption_room_lighting; caption_room_cooling"
+      record_type: "Shared-site metering and load allocation"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for shared local storage and network, room lighting and cooling circuits, standby and supplier boundary"
+      collection_method: "Measure shared local storage and network, room lighting and cooling circuits by circuit. Reconcile the parent and child intervals once; close all directly assigned stages, shared attributable loads, losses and unrelated uses to the parent. Exclude already included provider supply."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for shared local storage and network, room lighting and cooling circuits"
+      temporal_coverage: "Each metered interval for shared local storage and network, room lighting and cooling circuits"
+      site_scope: "Each metered interval for shared local storage and network, room lighting and cooling circuits"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for shared-site metering and load allocation"
     - protocol_id: cp_draft
       process_id: "author"
       flow_role: "independent purchased machine-generated draft activity"
@@ -544,11 +604,11 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "machine log or invoice basis, scoped measured activity, region and exclusions."
     - protocol_id: cp_data
-      process_id: "intake_release_support"
+      process_id: "support"
       flow_role: "digital transport and temporary file storage"
       record_type: "endpoint meters, access log and provider statements"
       raw_fields: "in/out direction, source or proxy type, transfer path, byte basis, attempts, storage occupancy and duration, cache and replica scope, location, handover/retention trigger, providers in combined contract"
-      collection_method: "Use one measured boundary for actual transfer volume per path. Integrate temporary local and supplier occupied bytes over their respective lengths in gate. Verify contract/catalog boundary, disclosed operations and locations. Separate through-gate activity from client publishing or post-delivery archive."
+      collection_method: "Use one measured boundary for actual transfer volume per path. Integrate temporary local and supplier occupied bytes over their respective lengths in gate. Verify contract/catalog boundary, disclosed operations and locations. Separate through-gate activity from client publishing or post-delivery archive. Link intake and release endpoint activity to one support ledger by job, version and transfer ID. Record disjoint hosted storage/transport coverage and reconcile both ends without multiplying each transfer."
       unit: "GB; GB·h"
       frequency: "each transfer or change of occupancy/time cut"
       temporal_coverage: "actual caption service gate"
@@ -572,7 +632,9 @@ dataset_production:
       applies_to: "comparison basis for all exchanges"
       rule: "For the closed comparable service cohort divide the sum of directly assigned or physically allocated activities by the positive count of unique accepted program-version and language tracks. Bring in balances for period-crossing work once and allocate failed orders by routed scope. Review exports, retries or duplicate files do not change the denominator."
       inputs:
-        - cp_order
+        - cp_order_intake
+        - cp_order_author
+        - cp_order_release
         - "cohort activity ledger and opening and closing balances"
       output: "each exchange in its stated unit per reference flow"
       source_ids:
@@ -583,7 +645,9 @@ dataset_production:
       applies_to: "contrasting elapsed media and work metrics"
       rule: "Use locked program intervals and exact source playback origin. Sum the nonoverlapping covered seconds and divide by 60 if reported in minutes. Log independently the real audio seconds submitted per draft attempt, editor time and number of cues. Verify that cue starts are ordered and ends follow their starts, with playability inside the agreed range. Multispeaker overlap is assessed against the client profile and playback."
       inputs:
-        - cp_order
+        - cp_order_intake
+        - cp_order_author
+        - cp_order_release
         - cp_draft
       output: "comparable duration, actual machine and manual workloads and frame/offset alignment evidence"
       source_ids:
@@ -593,7 +657,10 @@ dataset_production:
       applies_to: "distinct meter, portal and device activities"
       rule: "Sum matched measurement intervals in kWh or integrate W × h divided by 1,000. Attribute each joint load across its full user set and subtract separately counted subcircuits only on the same boundary. Convert actual bytes to GB, count transfers once per path and integrate actual temporary GB over hours. Use only evidenced supplier activity and coverage for upstream energy and equipment."
       inputs:
-        - cp_power
+        - cp_power_intake
+        - cp_power_author
+        - cp_power_release
+        - cp_power_support
         - cp_data
         - cp_draft
       output: "separate service and electricity quantities with geographic and scope checks"
@@ -605,7 +672,10 @@ dataset_production:
       rule: "Multiply the compatible equipment manufacture, maintenance or retirement inventory by assigned driver divided by total whole-life driver across all uses on the same asset and stage. Close past, present and remaining shares and revise as observed. Resolve overlap before normalizing and do not claim an unverified recovery credit."
       inputs:
         - cp_assets
-        - cp_power
+        - cp_power_intake
+        - cp_power_author
+        - cp_power_release
+        - cp_power_support
         - cp_data
       output: "asset share and attributable solid waste on matching bases"
       source_ids:
@@ -699,7 +769,7 @@ data_sources:
     used_for: "ICT device life, operation, supplier system boundary and evidence-based network or facility allocation; no prescribed service energy intensity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0f693bc6185aa770a8f3c344e7186f4bb5dbafc6bfd41bf31261894bc2fa81bd"
+  source_sha256: "sha256:5c42955faf6490b22eaa0c69174d001083bf55d47439cbd21475d47adf7682ff"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7945"
@@ -750,15 +820,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23955"
+    - unit_id: "normative_24016"
       family: "allocation"
       span:
         start:
-          offset: 23955
+          offset: 24016
           line: 351
           column: 1
         end:
-          offset: 26065
+          offset: 26126
           line: 359
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `use_physical_activity` | shared caption operations and facility | Subdivide by endpoint or task metering before allocation. Link actual active listening, correction, alignment, playback and export activity to program/order. Allocate shared equipment power or baseline idle with supported unit/time and operating-state drivers across all use. Separate client playback outside the service gate. Reconcile energy by period and component, including unrelated services; sales prices, invoices per program minute and cue counts do not replace physical causation. | `mde-contract`; `caption-workflow`; `itu-ict` |\n| `corrected_and_failed_jobs` | captions, revisions, cancelled projects and shared materials | Preserve each required replacement, retiming, QA return, formatting rejection and transfer retry, including activities for in-scope failed or cancelled jobs in the appropriate closed cohort. Use an opening/closing work-in-progress ledger and carry accumulated activity once into closure. Deliveries and approval changes for one eligible original track do not create another output. Supplied source work and a reusable cue guide do not create co-products or substitution credits. | `irs-caption`; `mde-contract`; `itu-ict` |\n| `device_lifetime_allocation` | equipment and electronic waste | For each device allocate manufacture, installation, equipment changes and actual retirement where included by multiplying a matching inventory by assigned physical activity divided by total whole-life activity over all users. Use observed engaged workstation, display or headset use and an evidenced proxy for shared standby when necessary. For storage infrastructure use a causal drive such as occupied capacity-time with real usage evidence. Include recorded prior, current and supported remaining activity and reconcile lifetime shares to one at retirement. If supplier stages include operational energy or retirement already, avoid duplicate entries for the same boundary and share. | `itu-ict` |\n\n"
@@ -778,11 +848,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23955
+              offset: 24016
               line: 351
               column: 1
             end:
-              offset: 23995
+              offset: 24056
               line: 351
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -798,16 +868,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35146"
+    - unit_id: "normative_40040"
       family: "validation"
       span:
         start:
-          offset: 35146
-          line: 388
+          offset: 40040
+          line: 393
           column: 1
         end:
-          offset: 36827
-          line: 397
+          offset: 41721
+          line: 402
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_assigned_caption_route` | service scope | Reject input that is not prerecorded or has incompatible source language or versions, translated subtitles, open or live captions, dialogue-only output missing necessary accessibility content, and drafts or fully automated unreviewed output offered as finished service. | `unsd-96136`; `irs-caption`; `dcmp-quality` |\n| `validate_program_and_gate` | quantification, format and acceptance | Reject nonpositive or duplicate completed track counts, missing elapsed time basis or source identity, invalid WebVTT, inaccessible playback in the prescribed test, and missing usable matched receipt and approval. Retain contract cues/settings and verify tolerances rather than imposing a generic limit. | `mde-contract`; `dcmp-text`; `w3c-webvtt` |\n| `validate_operational_data` | transfer, energy, joint use and assets | Reject unsupported service quantity conversion, compute or program minutes used directly as energy, missing failed/retried or period-crossing loads, inconsistent overlapping blocks, duplicate supplier and component boundaries, invalid asset lifetime shares and unknown retirement stated as no waste. | `caption-workflow`; `itu-ict` |\n| `validate_comparison` | downstream comparison | Require compatible program coverage and language, speaker and sound/video context, timing and placement requirements, delivered file and player, depth of review, delivery and local or purchased resources. Price plans and view counts do not harmonize functional output. | `wisconsin-caption`; `dcmp-quality`; `w3c-webvtt`; `itu-ict` |\n\n"
       headings:
@@ -826,12 +896,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35146
-              line: 388
+              offset: 40040
+              line: 393
               column: 1
             end:
-              offset: 35168
-              line: 388
+              offset: 40062
+              line: 393
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -889,93 +959,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "use_physical_activity"
       identity_kind: "explicit"
-      unit_id: "normative_23955"
+      unit_id: "normative_24016"
       source_span:
         start:
-          offset: 24068
+          offset: 24129
           line: 355
           column: 1
         end:
-          offset: 24677
+          offset: 24738
           line: 355
           column: 610
     - pointer: "/allocation_rules/1"
       rule_id: "corrected_and_failed_jobs"
       identity_kind: "explicit"
-      unit_id: "normative_23955"
+      unit_id: "normative_24016"
       source_span:
         start:
-          offset: 24678
+          offset: 24739
           line: 356
           column: 1
         end:
-          offset: 25296
+          offset: 25357
           line: 356
           column: 619
     - pointer: "/allocation_rules/2"
       rule_id: "device_lifetime_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_23955"
+      unit_id: "normative_24016"
       source_span:
         start:
-          offset: 25297
+          offset: 25358
           line: 357
           column: 1
         end:
-          offset: 26063
+          offset: 26124
           line: 357
           column: 767
     - pointer: "/validation_rules/0"
       rule_id: "validate_assigned_caption_route"
       identity_kind: "explicit"
-      unit_id: "normative_35146"
+      unit_id: "normative_40040"
       source_span:
         start:
-          offset: 35241
-          line: 392
+          offset: 40135
+          line: 397
           column: 1
         end:
-          offset: 35612
-          line: 392
+          offset: 40506
+          line: 397
           column: 372
     - pointer: "/validation_rules/1"
       rule_id: "validate_program_and_gate"
       identity_kind: "explicit"
-      unit_id: "normative_35146"
+      unit_id: "normative_40040"
       source_span:
         start:
-          offset: 35613
-          line: 393
+          offset: 40507
+          line: 398
           column: 1
         end:
-          offset: 36034
-          line: 393
+          offset: 40928
+          line: 398
           column: 422
     - pointer: "/validation_rules/2"
       rule_id: "validate_operational_data"
       identity_kind: "explicit"
-      unit_id: "normative_35146"
+      unit_id: "normative_40040"
       source_span:
         start:
-          offset: 36035
-          line: 394
+          offset: 40929
+          line: 399
           column: 1
         end:
-          offset: 36441
-          line: 394
+          offset: 41335
+          line: 399
           column: 407
     - pointer: "/validation_rules/3"
       rule_id: "validate_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_35146"
+      unit_id: "normative_40040"
       source_span:
         start:
-          offset: 36442
-          line: 395
+          offset: 41336
+          line: 400
           column: 1
         end:
-          offset: 36825
-          line: 395
+          offset: 41719
+          line: 400
           column: 384
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1004,27 +1074,27 @@ normative_context:
           column: 199
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23955"
+      unit_id: "normative_24016"
       source_span:
         start:
-          offset: 23955
+          offset: 24016
           line: 351
           column: 1
         end:
-          offset: 23995
+          offset: 24056
           line: 351
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35146"
+      unit_id: "normative_40040"
       source_span:
         start:
-          offset: 35146
-          line: 388
+          offset: 40040
+          line: 393
           column: 1
         end:
-          offset: 35168
-          line: 388
+          offset: 40062
+          line: 393
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1033,5 +1103,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0f693bc6185aa770a8f3c344e7186f4bb5dbafc6bfd41bf31261894bc2fa81bd"
-  generated_content_sha256: "sha256:0f95759d45391a3fe048e2d0bd75126c913882edbea093a2d73aa8c67762299b"
+    sha256: "sha256:5c42955faf6490b22eaa0c69174d001083bf55d47439cbd21475d47adf7682ff"
+  generated_content_sha256: "sha256:d9af739837c7ed378bca91570c2c074dfd8e00a6beb9b99524582f0a9a258e40"

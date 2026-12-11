@@ -103,7 +103,7 @@ Park Circus 的公开授权合同条款用交易备忘录明确获授权场所�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_booking`
+- 采集协议：`cp_booking_book`
 - 来源：`park-case`; `dci-spec`
 
 ###### 订映办理及节目包验证用电（`booking_electricity`）
@@ -118,7 +118,7 @@ Park Circus 的公开授权合同条款用交易备忘录明确获授权场所�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_book`
 - 来源：`park-terms`; `itu-ict`
 
 #### 输出
@@ -141,7 +141,7 @@ Park Circus 的公开授权合同条款用交易备忘录明确获授权场所�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_data`
+- 采集协议：`cp_data_dispatch`
 - 来源：`park-terms`; `uniquex-delivery`; `itu-ict`
 
 ###### 外购定时影院密钥履约服务（`managed_timed_key_delivery`）
@@ -156,7 +156,7 @@ Park Circus 的公开授权合同条款用交易备忘录明确获授权场所�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_booking`
+- 采集协议：`cp_booking_dispatch`
 - 来源：`park-case`; `uniquex-delivery`; `dci-spec`
 
 ###### 本地发送及发行交接验证用电（`dispatch_electricity`）
@@ -171,7 +171,7 @@ Park Circus 的公开授权合同条款用交易备忘录明确获授权场所�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_dispatch`
 - 来源：`uniquex-delivery`; `dci-spec`; `itu-ict`
 
 #### 输出
@@ -190,7 +190,7 @@ Park Circus 的公开授权合同条款用交易备忘录明确获授权场所�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`method_formula`
-- 采集协议：`cp_booking`
+- 采集协议：`cp_booking_dispatch`
 - 来源：`unsd-96140`; `park-terms`; `dci-spec`
 
 ### 过程：数字设施及设备处置（`support`）
@@ -211,7 +211,7 @@ Park Circus 的公开授权合同条款用交易备忘录明确获授权场所�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_data`
+- 采集协议：`cp_data_support`
 - 来源：`park-case`; `uniquex-delivery`; `itu-ict`
 
 ###### 独立计量的发行办公室照明用电（`site_support_electricity`）
@@ -226,7 +226,7 @@ Park Circus 的公开授权合同条款用交易备忘录明确获授权场所�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_support`
 - 来源：`itu-ict`
 
 ###### 已安装发行订映工作站份额（`booking_workstation_share`）
@@ -291,18 +291,22 @@ Park Circus 的公开授权合同条款用交易备忘录明确获授权场所�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_booking` | book; dispatch | 订单、节目包及有效密钥 | 许可备忘录、包元数据、传输和可用记录 | 订映、片名版本及 CPL、地域、场址、设备身份、权限及到期、PKL 和资产验证、实发密钥及返工、收讫、验收或取消状态 | 核对单独交易备忘录及技术发送。关联既有画面版本、资产完整性与实际接收方凭据，核对授权日期及明确时区。用同一订单关联接收和可用；记录换发及失败归属。数据证据不得含密钥秘密内容。 | item; 含时区时间; 相关时 GB | 各订映、变化、验证及闭合 | 正式订单至履约或取消及期间核对 | 实际发行端及指定接收界面 | 每参考流 | 合同、版本记录、收讫和相容证据。 |
-| `cp_data` | dispatch; support | 传输及待发存储 | 供应者和端点活动 | 真实字节及方向、路径、时间、缓存及重传内容、真实副本、容量时长、地域和供应范围 | 测量实际传输及待发。重发区分送达分段、缓存和共用路径；同实物流量只选一个测量界面。使用相符边界的供应数据。 | GB; GB·h | 各事件及实测占用时段 | 声明履约内 | 本地办公室、合同发行系统和声明收讫界面 | 每参考流 | 相符日志、提供方边界、地点及排重。 |
-| `cp_power` | book; dispatch; support | 电力及辅助活动 | 表计与作业记录 | 设备、场址、实际 kWh 或 W 与区间、共用或待机、其他用途和账单范围 | 归属直接表计或有据工作状态时段；以相符实测驱动归属辅助负荷。核对同期表计全量，不以字节或放映窗口小时估计电量。 | kWh; W; h | 各计量区间及工序 | 匹配报告期和订映组 | 实际发行方及边界内可独立计量设施 | 每参考流 | 同步的作业及电表、校准和覆盖。 |
+| `cp_booking_book` | book | existing_encrypted_dcp | 订映及节目包指定记录 | 订单编号、已批准交易备忘录、片名版本及 CPL、授权地域及场址、设备编号、许可窗口及时区、节目包及 PKL 编号 | 用签署订单及授权窗口核查指定和预检元数据。按同一订单编号保留节目版本及拟接收凭据供交付使用。订妥服务不计为已验收。 | item; 含时区时间 | 每个订单、指定及授权修订 | 正式订单至移交发送 | 发行方订映系统及约定场址 | 每参考流 | 合同授权和版本关联预检记录 |
+| `cp_booking_dispatch` | dispatch | managed_timed_key_delivery; accepted_film_booking | 节目包、密钥发放及可用台账 | 订单编号、指定节目包及获授权设备和窗口、接收节目包校验及 PKL 结果、密钥发放或更换时间及实际兼容性、可用确认、更换及失败、验收或取消 | 按批准订映记录比对实际发送、密钥接收方、日期及时区。根据实收节目包、合格放映设备及有效密钥窗口核实可用状态。重试和更换负荷归入同一订单，唯一验收只计一次。数据证据不含密钥秘密。 | item; 含时区时间 | 每次发送、密钥变动、收讫及结案 | 放行至核实可用、验收或取消 | 发送方及实际权威收讫界面 | 每参考流 | 发放核验日志、可用确认和结案 |
+| `cp_data_dispatch` | dispatch | electronic_package_delivery | 发送链路传输台账 | 订单及传输编号、路径和边界、方向、实传字节、时间及失败或重发片段、供应方及已计传输范围 | 对每次物理传输使用单一权威界面计量字节，包括真实重发片段。核对发送方、承运方及接收方编号，对供应方或缓存记录去重。将留存副本关联至保障存储记录，不把传输字节视为容量时。 | GB | 每次实传及重试 | 声明履约窗口 | 发送方、实际签约承运方及接收界面 | 每参考流 | 相符端点及供应证据、不重叠的路径边界 |
+| `cp_data_support` | support | contracted_dcp_storage | 待发存储容量及供应台账 | 订单及副本编号、缓存版本、地点、实际占用 GB 与起讫、存储层级及供应方捆绑存储或传输边界 | 按实际各待发副本的实证占用容量和时长积分。依据发送记录核对缓存编号，扣除匹配供应范围内已纳入的存储或电力。区分本地和供应方，用实际容量时计量。 | GB·h | 每次有记录的占用时段及副本变更 | 仅边界内的履约及准备占用 | 实际待发主机或签约存储设施 | 每参考流 | 副本清单及供应方时段、地点和范围证据 |
+| `cp_power_book` | book | booking_electricity | 订映工作站计量记录 | 订单编号、场址、设备或支路及总表编号、时段、实测 kWh 或 W 和小时、订映与待机状态及同期其他负荷 | 按实际时段归属实测订映与节目包选择电量及可归属待机。以源表和时段与发送、场站保障及其他用途核对共用总量，每项计量负荷只计一次。 | kWh; W; h | 每个实测订映或待机时段 | 订映及节目包指定 | 实际订映工作站或支路 | 每参考流 | 相配订单台账和同步校准电量记录 |
+| `cp_power_dispatch` | dispatch | dispatch_electricity | 发送和核验计量记录 | 订单和发送编号、设备或支路及总表编号、时段、准备、发送、密钥核验、重试和待机用电 kWh 或实测功率及时长、承运方边界 | 仅归属实际本地发送及核验负荷。按公共总表和时段将发送及其他分配量核对至总量。排除供应方交换已计承运用电，不根据实传字节或放映时长推导用电。 | kWh; W; h | 每个实测发送、重试或待机时段 | 实际发送至核实履约 | 运营方控制的发送及核验设备 | 每参考流 | 相符事件和表计日志、校准及供应边界 |
+| `cp_power_support` | support | site_support_electricity | 边界内共用设施计量和分配台账 | 总表及分表编号和读数、同期时段、实际共用动因、供应方已纳入服务、可追溯订映或发送负荷、待机、其他使用方及残差 | 在相同时段将总表核对至互不重叠的订映、发送、可归属共用设施、其他或未解释份额。只分配相符实测辅助用电，说明所用动因及排除的供应方范围。已计总量不再加分表。 | kWh; W; h | 每个匹配的共用负荷时段 | 相同报告窗口及履约组 | 经核实边界内本地共用设施 | 每参考流 | 核对后的表计图、校准及分配依据 |
 | `cp_assets` | support | 设备与处理 | 资产登记及接收凭证 | 安装资产和版本、历史和当期与剩余活动、边界和相依项、更换、净重与接收路线 | 匹配供应资产清单和实际安装配置。确认因果活动或占用、完整范围及累计份额，核实实际电子废物处理或相符生命周期数据。 | item; h; GB·h; kg | 安装、使用、维修及退役 | 整个寿命及无重叠报告组 | 经营方本地及单独建模的实物 | 每参考流 | 配置、供方范围、寿命及接收证据。 |
 
 ### 计算规则
 
 | rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_fulfilment` | 实测前景 | 将同一已结案合格组内直接归属或按实物动因分配的活动总量，除以该组经确认验收且去重后的订映服务件数。分母必须为正。同一订单的副本重发及密钥作业均归入该单负荷，期初在制负荷在结案时仅结转一次。 | cp_booking; 配对活动台账 | 每参考流交换量 | `park-terms`; `itu-ict` |
-| `bytes_time_and_power` | 传输、待发存储和本地表计 | 字节换算十进制 GB，按实际存储 GB 乘小时形成各占用 GB·h，只合计不同路径负荷。实测 W 乘匹配小时积分除以 1,000，或直接累计不重叠表计 kWh。相符分配各共用边界并扣除捆绑重复。 | cp_data; cp_power | 各流的 GB、GB·h 及 kWh | `uniquex-delivery`; `itu-ict` |
-| `lifetime_attribution` | 设备及电子废物 | 将相符资产寿命清单或记录退役量乘归属工序或期间驱动量占其整寿命驱动量比例，再按订映量归一。累计份额闭合且不重计单独列示阶段。 | cp_assets; cp_power; cp_data | 每参考流设备份额或处置量 | `itu-ict` |
+| `normalize_fulfilment` | 实测前景 | 将同一已结案合格组内直接归属或按实物动因分配的活动总量，除以该组经确认验收且去重后的订映服务件数。分母必须为正。同一订单的副本重发及密钥作业均归入该单负荷，期初在制负荷在结案时仅结转一次。 | cp_booking_book; cp_booking_dispatch; 配对活动台账 | 每参考流交换量 | `park-terms`; `itu-ict` |
+| `bytes_time_and_power` | 传输、待发存储和本地表计 | 字节换算十进制 GB，按实际存储 GB 乘小时形成各占用 GB·h，只合计不同路径负荷。实测 W 乘匹配小时积分除以 1,000，或直接累计不重叠表计 kWh。相符分配各共用边界并扣除捆绑重复。 | cp_data_dispatch; cp_data_support; cp_power_book; cp_power_dispatch; cp_power_support | 各流的 GB、GB·h 及 kWh | `uniquex-delivery`; `itu-ict` |
+| `lifetime_attribution` | 设备及电子废物 | 将相符资产寿命清单或记录退役量乘归属工序或期间驱动量占其整寿命驱动量比例，再按订映量归一。累计份额闭合且不重计单独列示阶段。 | cp_assets; cp_power_book; cp_power_dispatch; cp_power_support; cp_data_dispatch; cp_data_support | 每参考流设备份额或处置量 | `itu-ict` |
 
 ### 数据质量要求
 

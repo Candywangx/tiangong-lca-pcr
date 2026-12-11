@@ -201,7 +201,7 @@ Harvia 关于恒温器的解释区分实际启停与铭牌功率，专业电加�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_support`
 - 来源：`nvrc-rules`; `nvrc-pools`
 
 ###### 独立计量的桑拿淋浴水加热用电（`dry_sauna_shower_electricity`）
@@ -216,7 +216,7 @@ Harvia 关于恒温器的解释区分实际启停与铭牌功率，专业电加�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_support`
 - 来源：`nvrc-rules`; `harvia-duty`
 
 ###### 供应桑拿淋浴水加热的外购热能（`dry_sauna_shower_thermal_energy`）
@@ -231,7 +231,7 @@ Harvia 关于恒温器的解释区分实际启停与铭牌功率，专业电加�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_support`
 - 来源：`nvrc-rules`; `harvia-duty`
 
 #### 输出
@@ -348,7 +348,7 @@ Harvia 关于恒温器的解释区分实际启停与铭牌功率，专业电加�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_care`
 - 来源：`nvrc-rules`; `harvia-care`
 
 ###### 废干式桑拿炉石（`discarded_dry_sauna_heater_stones`）
@@ -398,8 +398,9 @@ Harvia 关于恒温器的解释区分实际启停与铭牌功率，专业电加�
 | `cp_visit` | room | 真实公用干房合格访问 | 去识别进房观察、准入及故障记录 | 干房标识、准入凭据、唯一访问匹配、进出房、回次和在房时间、室内热工条件、管制停用、故障、失效或转换方式、取消及后续续作 | 将匿名开始、结束与在同一合格房间的使用及同时段条件核对。全面观察不可得时用已核实计数或分层样本，报告代表性和不确定性。 | item; min; h; °C | 每次访问或按房间和热状态验证的代表性时段 | 对应访问组及预热、用房、用后状态、适用继续交付 | 实际干房，不以整体场馆门厅作计数边界 | 每参考流 | 实有用房及完成、运行记录和观察涵盖 |
 | `cp_power` | room | 干房加热及其他独立电量 | 校准分时表、回路和实际状态台账 | 设备与线路、匹配供电、电量或实测 W、时间戳、设定与实测温度、开场、预热、有人及无人恒温、停机、通风照明、维护、故障及恢复 | 用独立分时表或实际各有据状态有功功率及时长。把恒温需求和实际热量、功率分开记录，区分控制、加热、风机及灯具。对子表及总表对账，披露整房回路或未分配余量。 | kWh; W; h; °C | 每计量区间或有据匹配状态抽样 | 代表性运行、无产出及维护期间 | 被评干房及实际计量接口 | 每参考流 | 校准计量范围、状态和房间条件及真实计时 |
 | `cp_shared` | support | 实际支持干房的共用场地需求 | 公用工程及用量范围、设施界面及实际观察 | 共用总负荷、干房或池水和蒸汽分表、区域和服务对象、各受益者实测因子、时长与面积、未分配用量 | 核实空间及机电界面与表计，选有实际因果的因子，核对归属余量及共用服务覆盖的全部用户。若通风或热回收服务其他区域，记录分开实物流量及对应关系。 | kWh; person-h; m²·h | 各适用区间或共用活动验证抽样 | 与干房组和其他共用受益活动工况相容 | 水上设施有据共用支持，其他区域只计合理份额 | 每参考流 | 实测、设施范围图、全体用量因子及分配对账 |
-| `cp_water` | support; care | 实际淋浴水量、热量和排水 | 供水资料、热表、淋浴用量和实有排水证据 | 冷热及混水量、进出或供水温度、实际热量基准、热水设备界面、相关存储及蒸发、淋浴清洁排水、接收人和分供电或热计量范围 | 按水支路或有据流量时长观察量化供水。将访客淋浴及实有水量与相符热表或物理热平衡核对，辨认损失及储量。排水按实际出口记录或水量平衡计，并验证其他来源和损失。 | m3; MJ; kWh; h; °C | 各实际供给计量段、作业排水或验证代表性观察 | 开场至正常、停用和清洁时段及实质蓄水调整 | 实有共用或专属淋浴及护理排水和已核实处理 | 每参考流 | 真实水源及范围、实测、分热依据及排水量和接收者 |
-| `cp_care` | care | 实际护理用水和清洁剂 | 清洁工单、领料回单、投用计量和作业记录 | 实际房间和时段、实用化学品及安全数据、配方品、用水、单计稀释用水、滞留、洒漏或收集和排放 | 记录工单、实测水及称量或对账材料。与 cp_water 排水核对，排除独立池水及池畔清洁，分收浓缩液或真实直接物质排放须有实物依据。 | m3; kg; h | 每次适用或记录涵盖的代表性护理作业 | 清洁及补救与归属报告区间相符 | 干房及因果归属的共用支持区 | 每参考流 | 工单、产品和库存凭据、真实水及相应处置或回用 |
+| `cp_water_support` | support | dry_sauna_shower_mains_water; dry_sauna_shower_electricity; dry_sauna_shower_thermal_energy | 淋浴给水及加热计量台账 | 淋浴支路、实际流量及表计和区间编号、购入自来水、分开实测本地 kWh 或热表读数、进出水温和使用量、供应覆盖 | 计量可归属实际淋浴给水及用电或购入热量。按表计及时段核对总表，各供给端只计一次；按支路和区间关联排水记录。 | L; kWh; MJ; °C | 每次实际淋浴或实测保障给水和热量区间 | 每次实际淋浴或实测保障给水和热量区间 | 每次实际淋浴或实测保障给水和热量区间 | 每参考流 | 淋浴给水及加热计量台账的原始记录、日期及核对结果 |
+| `cp_water_care` | care | collected_dry_sauna_wash_wastewater | 收集废水及排水记录 | 排水口及支路编号、观测区间、实际直排与收集量、实测体积或有据平衡、来源贡献和最终接收方 | 在排水边界追踪实际处理或收集排水，按相符支路及时段核对淋浴和保洁输入、留存水及损失。排除无关排水，不重记管路内部转移。 | L; kg | 保养工序各有记录的排水或接收时段 | 保养工序各有记录的排水或接收时段 | 保养工序各有记录的排水或接收时段 | 每参考流 | 收集废水及排水记录的原始记录、日期及核对结果 |
+| `cp_care` | care | 实际护理用水和清洁剂 | 清洁工单、领料回单、投用计量和作业记录 | 实际房间和时段、实用化学品及安全数据、配方品、用水、单计稀释用水、滞留、洒漏或收集和排放 | 记录工单、实测水及称量或对账材料。与 cp_water_support; cp_water_care 排水核对，排除独立池水及池畔清洁，分收浓缩液或真实直接物质排放须有实物依据。 | m3; kg; h | 每次适用或记录涵盖的代表性护理作业 | 清洁及补救与归属报告区间相符 | 干房及因果归属的共用支持区 | 每参考流 | 工单、产品和库存凭据、真实水及相应处置或回用 |
 | `cp_asset` | care | 在役加热器及更换元件、炉石、木板和处置 | 采购及安装清册、工单及接收记录 | 真实加热器款型、原配及实有部件和石料、在役资产、更换及序列或其他标识、历史及预计相容整寿命工况、实有小时和维护、再用件、报废量及去向 | 验证安装和更新资产及供应覆盖，按历史和有据剩余工况为实有利用分配，对账备件。称实际退出废件或采用匹配的接收净量，分列处置且与前序服务去重。 | kg; item; h; cycles | 按安装、检修、更换或退役以及报告期核对 | 全寿命基准和包括既往运用的实际工况 | 实际干房或核实的工场及接收处 | 每参考流 | 资产及工单档案、有效工况、库存转移记录和接收凭证 |
 
 ### 计算规则
@@ -408,7 +409,7 @@ Harvia 关于恒温器的解释区分实际启停与铭牌功率，专业电加�
 | --- | --- | --- | --- | --- | --- |
 | `normalize_completed_visits` | `completed_public_dry_sauna_visit` 及所有可归属交换 | N 为所评相容组有据且唯一的实际完成访问人次。同次重复进房仍计一件，另加总实际在房时分。抽样按运行状况分层并披露有据外推和不确定性。N 为正时用 N 除相容归属物量。零产出负荷或有据适用结转单列。 | cp_visit; 实际组别及干房运行日志 | 一次实际干房访问及每参考流归属量 | `nvrc-rules`; `nvrc-pools`; `nvrc-delbrook`; `nvrc-parkgate` |
 | `meter_states_and_site_shares` | `dry_sauna_heater_electricity`; `dry_sauna_ventilation_electricity`; `dry_sauna_lighting_electricity`; `dry_sauna_combined_electricity`; `dry_sauna_shared_facility_electricity` | 累加互不重叠实测分时 kWh，或实测有功 W 乘状态真实小时并除 1,000。共用余量先从总表剥离直接量，再乘干房实测因子占同因子全部受益用途之比。加热、风机和照明已归属及未分配量只核一次。其他服务实有热回收时须记录物理转移和相容的计量范围。无通用减量或信用。 | cp_power; cp_shared; cp_visit; 同步运营状态 | 每完成访问的 kWh 及不重叠计量范围和能量核对 | `nvrc-rules`; `nvrc-pools`; `harvia-duty`; `harvia-club` |
-| `balance_water_thermal_and_care` | `dry_sauna_shower_mains_water`; `dry_sauna_shower_electricity`; `dry_sauna_shower_thermal_energy`; `dry_sauna_room_cleaning_water`; `dry_sauna_bench_cleaner`; `collected_dry_sauna_wash_wastewater` | 相容供热估量采用实际热水质量乘对应单位水比热乘实测温升，说明实有损失、储量变更、来源及供应商范围。相同制热的实际能源供给已计时不再把产生热量相加。另作水量平衡，在同一实物范围内将供水及期初存量与实有收集排水、实质蒸发、滞留或转移及期末储量核对。淋浴和清洁的中间用水分别用于归属，但不重复扣减。直接排放须有物质、路径和数量。计可归属清洁剂实耗，各归属实物量以 N 为分母。 | cp_water; cp_care; cp_shared; cp_visit; 水量、电热及接收范围记录 | 每完成访问 m3、kWh 或 MJ 及配方品 kg，并有范围平衡 | `nvrc-rules`; `harvia-duty`; `harvia-care` |
+| `balance_water_thermal_and_care` | `dry_sauna_shower_mains_water`; `dry_sauna_shower_electricity`; `dry_sauna_shower_thermal_energy`; `dry_sauna_room_cleaning_water`; `dry_sauna_bench_cleaner`; `collected_dry_sauna_wash_wastewater` | 相容供热估量采用实际热水质量乘对应单位水比热乘实测温升，说明实有损失、储量变更、来源及供应商范围。相同制热的实际能源供给已计时不再把产生热量相加。另作水量平衡，在同一实物范围内将供水及期初存量与实有收集排水、实质蒸发、滞留或转移及期末储量核对。淋浴和清洁的中间用水分别用于归属，但不重复扣减。直接排放须有物质、路径和数量。计可归属清洁剂实耗，各归属实物量以 N 为分母。 | cp_water_support; cp_water_care; cp_care; cp_shared; cp_visit; 水量、电热及接收范围记录 | 每完成访问 m3、kWh 或 MJ 及配方品 kg，并有范围平衡 | `nvrc-rules`; `harvia-duty`; `harvia-care` |
 | `calculate_current_asset_and_treatment_share` | `dry_sauna_heater_asset`; `replacement_sauna_resistance_element`; `replacement_dry_sauna_heater_stones`; `replacement_dry_sauna_bench_board`; `discarded_dry_sauna_heater_stones`; `discarded_dry_sauna_resistance_element` | 核实设备或材料量乘本期归属工况与全部实际及有据预计用途的相容整寿命工况之比。常规更换依据实际装入量及与总成不同的有效期。本独立建模处置按相符实撤处理重量及对应设备有效寿命归属一次，完整维修或设备清单已覆盖的处置不再计。核对保留和退料，再以 N 归一。 | cp_asset; cp_visit; 工单及来源和接收范围 | 每完成访问的设备件份额、投入及另行处理质量 kg | `harvia-club`; `harvia-care`; `harvia-duty`; `nvrc-parkgate`; `vantaa-repair` |
 
 ### 数据质量要求

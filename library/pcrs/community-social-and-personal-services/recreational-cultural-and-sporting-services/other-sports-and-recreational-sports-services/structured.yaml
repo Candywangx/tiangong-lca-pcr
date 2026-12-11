@@ -348,7 +348,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
-              collection_protocol_id: cp_excursion
+              collection_protocol_id: cp_excursion_dive
               source_ids:
                 - unsd-96590
                 - nanaimo
@@ -688,24 +688,48 @@ allocation_rules:
       - dive-manly
 dataset_production:
   collection_protocols:
-    - protocol_id: cp_excursion
-      process_id: "fill_dive_equipment"
-      flow_role: "eligible booked and delivered excursion"
-      record_type: "contract/date, guide and guest log, plan and closeout"
-      raw_fields: "actual site and substitution, shift and guide, anonymized guest ID and qualification check result, actual shore entry and return per immersion, water time, interval, gas route, checkout/return and status, abort/retry and assent"
-      collection_method: "Match each guest and run to actual guide evidence, verify two immersions, return and documented completion or equivalent confirmation. Reconcile declared group capacity, preparation-only and partial outcomes without projecting attendance from price."
-      unit: "item; min; h"
-      frequency: "each participant and outing stage, aborted or repeated"
-      temporal_coverage: "issue and preparation to post-dive completion including matched unused returns"
-      site_scope: "shop, applicable shore site and responsible operator"
+    - protocol_id: cp_excursion_fill
+      process_id: "fill"
+      flow_role: "Cylinder release and check records linked to the scheduled excursion and any failed preparation"
+      record_type: "Pre-excursion cylinder release and fill check"
+      raw_fields: "Excursion and cylinder IDs, eligible booked date/route, preissue check, air fill link, issued status and cancelled or failed preparations"
+      collection_method: "Match issued cylinders and suitability to the actual planned day. Use fill IDs to reconcile purchased or operator air records in cp_air, and link preparation failures to the same excursion without counting an output."
+      unit: "item; record"
+      frequency: "Each actual pre-excursion release or failed check at filling point"
+      temporal_coverage: "Each actual pre-excursion release or failed check at filling point"
+      site_scope: "Each actual pre-excursion release or failed check at filling point"
       aggregation_rule: "per reference flow"
-      quality_evidence: "booking linked with guide/run log and delivery closeout, gear/air issue and evidenced completion."
+      quality_evidence: "Dated source records and reconciliation for pre-excursion cylinder release and fill check"
+    - protocol_id: cp_excursion_dive
+      process_id: "dive"
+      flow_role: "completed_guided_shore_day"
+      record_type: "Delivered guided excursion and completion log"
+      raw_fields: "Excursion ID, guide and guest records, actual site/date, physical excursion scope, safety and eligible completion, incidents and disallowed outcomes"
+      collection_method: "Check actual guided day against the booked route and eligibility. Count only the unique qualifying delivery; tie fill, gear returns and follow-up via excursion ID while recording attempted but incomplete outings."
+      unit: "item; min"
+      frequency: "Each actual excursion and delivery check at the declared shore site"
+      temporal_coverage: "Each actual excursion and delivery check at the declared shore site"
+      site_scope: "Each actual excursion and delivery check at the declared shore site"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for delivered guided excursion and completion log"
+    - protocol_id: cp_excursion_equipment
+      process_id: "equipment"
+      flow_role: "Equipment return, incidents, and closeout entries linked to the same completed excursion"
+      record_type: "Gear return and excursion closeout record"
+      raw_fields: "Excursion, returned gear and cylinder IDs, returned states, actual missing/damaged items, incidents and unresolved actions"
+      collection_method: "Link debrief, gear and cylinder returns to the matching excursion and equipment service record. Reconcile issued, returned and missing equipment; these records confirm closure without a second service count."
+      unit: "item; record"
+      frequency: "Each equipment return and post-dive closeout"
+      temporal_coverage: "Each equipment return and post-dive closeout"
+      site_scope: "Each equipment return and post-dive closeout"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for gear return and excursion closeout record"
     - protocol_id: cp_air
-      process_id: "fill_dive_equipment"
+      process_id: "fill"
       flow_role: "purchased fills or on-site compressed breathing-air resources and separated residuals"
       record_type: "fill receipt, cylinder issue logs, station metering, inventory and waste acceptance"
       raw_fields: "gas type, supplier or machine, cylinder and fill IDs, bank and staged inventory, actual net gas/return residual, measured state and reference conditions, measured kWh or run W and h, fuel grade and mass, actual consumable changes, usable inventory and losses, treatment scope"
-      collection_method: "Compare documented net gas transfer and matching inventory balance. Use independently verified weighing on matching tare or meter/provider net-gas data. Confirm same pressure, temperature and basis for any free-air volume conversion. Meter station segments, identify filter and oil, and track actual waste where separately accounted."
+      collection_method: "Compare documented net gas transfer and matching inventory balance. Use independently verified weighing on matching tare or meter/provider net-gas data. Confirm same pressure, temperature and basis for any free-air volume conversion. Meter station segments, identify filter and oil, and track actual waste where separately accounted. Match cylinder fills and station inputs to the cylinder issue and return records under the same cylinder and fill IDs. Keep purchased fills distinct from onsite compression, reconcile allocated plus other station loads to metered totals, and count each delivered fill once."
       unit: "kg; m3 at declared reference conditions; kWh; h; item"
       frequency: "each actual top-up, job or fill batch and return; each meter interval and maintenance change"
       temporal_coverage: "acquisition, fill, storage and effective dispatch/return with relevant losses"
@@ -725,11 +749,11 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "disjoint trip log, company/supplier confirmation and actual role and tare/cargo data if needed."
     - protocol_id: cp_assets
-      process_id: "fill_dive_equipment"
+      process_id: "equipment"
       flow_role: "physical kit provision and overall life allocation"
       record_type: "asset, hire and issue-return register and component service work"
       raw_fields: "serial or locally unique kit identifier, renter or owner class, device type and material, provider lifecycle scope, initial/return condition, comparable duty, previous, actual and expected use, repair visit, use destinations, withdrawal, real scrap mass and treatment"
-      collection_method: "Reconcile serials across guide, guest and rental. Document use basis and check scope of supplier rental or equipment life to avoid duplicate manufacturing/service. Verify delivered service and separate transport where independently procured. Record onsite condition and actual end fate when separately modelled."
+      collection_method: "Reconcile serials across guide, guest and rental. Document use basis and check scope of supplier rental or equipment life to avoid duplicate manufacturing/service. Verify delivered service and separate transport where independently procured. Record onsite condition and actual end fate when separately modelled. Link actual filling and dive usage to the same equipment ID, part and state records. Close all users and the remaining share to the supported asset lifetime. Count third-party and operator equipment, parts and retirement burdens once."
       unit: "item; kg; h; cycles; used-days"
       frequency: "each issue/return, actual use allocation interval and repair/retirement"
       temporal_coverage: "actual asset lifetime across all services and each excursion"
@@ -753,7 +777,9 @@ dataset_production:
       applies_to: "completed_guided_shore_day and all attributed inputs and wastes"
       rule: "Compute Q as the count of unique guests who completed the defined two-immersion route within the actual linked cohort. Divide matched actual amounts by Q only when positive. Reconcile transferred or repeated cases once, incomplete outings, debrief and carryover equipment and gas. Keep cancellations, unrelated users or guests with only one successful dive outside Q even when some actual loads are attributed."
       inputs:
-        - cp_excursion
+        - cp_excursion_fill
+        - cp_excursion_dive
+        - cp_excursion_equipment
         - "matched activity"
         - "stock and incomplete work ledger"
       output: "attributed exchange per completed certified-guest two-dive outing"
@@ -767,7 +793,9 @@ dataset_production:
       inputs:
         - cp_air
         - "actual common supply and measurements"
-        - cp_excursion
+        - cp_excursion_fill
+        - cp_excursion_dive
+        - cp_excursion_equipment
       output: "separately attributed gas kg, energy kWh, kg wastes and consumable items per completed guest"
       source_ids:
         - nanaimo-air
@@ -779,7 +807,9 @@ dataset_production:
       rule: "Sum documented actual vehicle kilometres for each nonduplicated operated leg, including attributable return or deadhead. For actual purchased passenger service use the matching route's verified distance times actual covered passengers, and report the measure separately. Apply measured shared scope before division by completed guest outings."
       inputs:
         - cp_trip
-        - cp_excursion
+        - cp_excursion_fill
+        - cp_excursion_dive
+        - cp_excursion_equipment
         - "driver/provider trip boundaries"
       output: "operator vehicle-km or purchased passenger-km per completed guest"
       source_ids:
@@ -791,7 +821,9 @@ dataset_production:
       rule: "For each identified physical asset multiply its unit inventory by assigned duty divided by comparable verified or evidenced whole-life duty. Sum item shares, or actual mass shares for lead. Calculate separately observed end-of-life material as documented treated mass times the same compatible life share where no asset or rental already covers it. Keep unassigned stock and temporary loan return outside this retirement calculation."
       inputs:
         - cp_assets
-        - cp_excursion
+        - cp_excursion_fill
+        - cp_excursion_dive
+        - cp_excursion_equipment
         - "asset and rental coverage"
       output: "item fractions, ballast kg and separate retired mass per completed guest"
       source_ids:
@@ -892,7 +924,7 @@ data_sources:
     used_for: "Industry distinction of guided service and own equipment, plus context of equipment issue and suitability. No Canadian legal conclusion or clinical guidance adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:311238972b6fe1ad3ab6a623ab255a9626277567b5790beb50b3db565f032f37"
+  source_sha256: "sha256:b6cf4b8fd7b8b192880ac7912d8de25bae733066dcb9c881e15162a84a70ba43"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8113"
@@ -943,15 +975,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32980"
+    - unit_id: "normative_32985"
       family: "allocation"
       span:
         start:
-          offset: 32980
+          offset: 32985
           line: 493
           column: 1
         end:
-          offset: 36556
+          offset: 36561
           line: 502
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_air_and_station` | `purchased_breathing_air`; `compressor_electricity`; `compressor_petrol`; `compressor_lubricant`; `air_purification_cartridge`; `spent_purification_cartridge`; `compressor_condensate`; `spent_compressor_oil`; `compressor_asset_share` | Assign identifiable supplier deliveries or direct fill activity first. For actual shared station operation record all excursion, rental, training and other users, and assign fill-specific kWh where measured. Split remaining eligible compressor operation, standby, residuals and supplies by verified common gas throughput or a justified like-for-like duty distinguishing different operating loads. Assign filter materials to actual life and effective loads. Record in-scope idle, test, rejected and purge activity even when it did not generate usable gas. Reconcile each parent operation and gas inventory before allocation. Do not charge the whole station to guided dispatch or assign by listed fill price. | `nanaimo-air`; `nanaimo-rentals`; `bauer-air`; `luxfer-cylinder` |\n| `allocate_kit_and_care` | `cylinder_life_share`; `lead_weight_life_share`; `scuba_regulator_life_share`; `buoyancy_device_life_share`; `scuba_drysuit_life_share`; `scuba_wetsuit_life_share`; `dive_computer_life_share`; `fin_pair_life_share`; `mask_life_share`; `compressor_asset_share`; `retired_cylinder_aluminium`; `gear_rinse_water`; `gear_disinfectant`; `rinse_wastewater` | Trace each real reusable item or known mass to use, custody and whether supplied, hired or guest-owned. Divide assigned service duty by all prior, current and evidenced remaining duty for that physical asset using matching cycles, days or hours, with full life shares reconciled across the actual user pool. A rented item does not receive its full burden per use. For actual shared rinse or disinfection, assign measured direct batches first, then use physically supported kit load or measured care time across all served items. Document waste capture and actual destination. Independently modelled end-of-life shares use the same compatible lifetime basis, with no assumed recycling credits. | `nanaimo-rentals`; `luxfer-cylinder`; `bauer-air`; `dan-care`; `diving-tia` |\n| `allocate_operator_trips` | `operator_van_travel`; `purchased_transfer` | Attribute distinct necessary operator runs including gear return and verified empty legs. Confirm actual vehicle movement, who supplied it and its beneficiaries. For mixed trips use causal segments or documented compatible cargo/occupancy/activity shares across all purposes, counting each vehicle path once. Guide and guest seats on the same company vehicle are not additional purchased transport. Do not treat guest self-arrival as part of the provider's trip. | `nanaimo`; `dive-manly`; `buddy-dive` |\n| `reconcile_incomplete_excursions` | `completed_guided_shore_day` and all associated exchange rows | Log cancelled, substituted, single-immersion or aborted services and their real preparation, gas loss, gear care and movement. Assign directly linked activity once to an accepted repeat when transferred; otherwise retain the attributable share in a documented comparable pool with actual passing completions. Track unused cylinders and portable kit returned to stock without second provisioning burden. A nonpositive completion denominator stays unnormalized. Evidence of a refund, late guest or full charge does not change actual output. | `nanaimo`; `ocean-quest`; `dive-manly` |\n\n"
@@ -971,11 +1003,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32980
+              offset: 32985
               line: 493
               column: 1
             end:
-              offset: 33020
+              offset: 33025
               line: 493
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -991,16 +1023,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47265"
+    - unit_id: "normative_49446"
       family: "validation"
       span:
         start:
-          offset: 47265
-          line: 531
+          offset: 49446
+          line: 533
           column: 1
         end:
-          offset: 48296
-          line: 538
+          offset: 50477
+          line: 540
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_shore_guest_delivery` | `completed_guided_shore_day` | Reject course or trial sessions, only one dive, use of a boat, alternate gas, independent gear hire/refill, unqualified or planned-only guest and any use of cylinder issue or passenger seats as the denominator. Confirm ordinary-air open-circuit operation, recorded both immersions and verified actual return. | `unsd-96590`; `nanaimo`; `ocean-quest`; `dive-manly` |\n| `check_loading_return_and_allocation` | all attributed inputs or wastes | Reject overlapping fill or asset coverage, rated or water container volume as actual net gas, inconsistent physical units, untracked residual or recipient, and travel attributed to guests without operator provision. Require compatibility of issued gear, life shares, actual two-dive duration, transport boundary, gas supply and care for comparison. | `nanaimo-rentals`; `bauer-air`; `luxfer-cylinder`; `dan-care`; `buddy-dive` |\n\n"
       headings:
@@ -1019,12 +1051,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47265
-              line: 531
+              offset: 49446
+              line: 533
               column: 1
             end:
-              offset: 47287
-              line: 531
+              offset: 49468
+              line: 533
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1082,80 +1114,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_air_and_station"
       identity_kind: "explicit"
-      unit_id: "normative_32980"
+      unit_id: "normative_32985"
       source_span:
         start:
-          offset: 33093
+          offset: 33098
           line: 497
           column: 1
         end:
-          offset: 34135
+          offset: 34140
           line: 497
           column: 1043
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_kit_and_care"
       identity_kind: "explicit"
-      unit_id: "normative_32980"
+      unit_id: "normative_32985"
       source_span:
         start:
-          offset: 34136
+          offset: 34141
           line: 498
           column: 1
         end:
-          offset: 35289
+          offset: 35294
           line: 498
           column: 1154
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_operator_trips"
       identity_kind: "explicit"
-      unit_id: "normative_32980"
+      unit_id: "normative_32985"
       source_span:
         start:
-          offset: 35290
+          offset: 35295
           line: 499
           column: 1
         end:
-          offset: 35870
+          offset: 35875
           line: 499
           column: 581
     - pointer: "/allocation_rules/3"
       rule_id: "reconcile_incomplete_excursions"
       identity_kind: "explicit"
-      unit_id: "normative_32980"
+      unit_id: "normative_32985"
       source_span:
         start:
-          offset: 35871
+          offset: 35876
           line: 500
           column: 1
         end:
-          offset: 36554
+          offset: 36559
           line: 500
           column: 684
     - pointer: "/validation_rules/0"
       rule_id: "check_shore_guest_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_47265"
+      unit_id: "normative_49446"
       source_span:
         start:
-          offset: 47360
-          line: 535
+          offset: 49541
+          line: 537
           column: 1
         end:
-          offset: 47789
-          line: 535
+          offset: 49970
+          line: 537
           column: 430
     - pointer: "/validation_rules/1"
       rule_id: "check_loading_return_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_47265"
+      unit_id: "normative_49446"
       source_span:
         start:
-          offset: 47790
-          line: 536
+          offset: 49971
+          line: 538
           column: 1
         end:
-          offset: 48294
-          line: 536
+          offset: 50475
+          line: 538
           column: 505
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1184,27 +1216,27 @@ normative_context:
           column: 234
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32980"
+      unit_id: "normative_32985"
       source_span:
         start:
-          offset: 32980
+          offset: 32985
           line: 493
           column: 1
         end:
-          offset: 33020
+          offset: 33025
           line: 493
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47265"
+      unit_id: "normative_49446"
       source_span:
         start:
-          offset: 47265
-          line: 531
+          offset: 49446
+          line: 533
           column: 1
         end:
-          offset: 47287
-          line: 531
+          offset: 49468
+          line: 533
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1213,5 +1245,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:311238972b6fe1ad3ab6a623ab255a9626277567b5790beb50b3db565f032f37"
-  generated_content_sha256: "sha256:0d2246d51925b2c365fc4fbe338a2759c6ac746899989da5728f599501360f7a"
+    sha256: "sha256:b6cf4b8fd7b8b192880ac7912d8de25bae733066dcb9c881e15162a84a70ba43"
+  generated_content_sha256: "sha256:adc022e9c743b754dc73868be79a6dc0e3cf9f5ae4d4de5d0ce07951014d2f38"

@@ -121,7 +121,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_ingest`
 - 来源：`adobe-ingest-proxy`
 
 ###### 汽油轻型货车实物介质运送（`source_courier`）
@@ -136,7 +136,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_logistics`
+- 采集协议：`cp_logistics_ingest`
 - 来源：`eu-pef-annex-i`
 
 ### 过程：组接、修订和锁画（`cut`）
@@ -157,7 +157,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_cut`
 - 来源：`itu-ict-lca-2024`
 
 ### 过程：核验交换并交付验收剪辑（`turnover`）
@@ -178,7 +178,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_turnover`
 - 来源：`adobe-xml-turnover`
 
 ###### 随剪辑包移交的外置固态硬盘（`delivery_ssd`）
@@ -193,7 +193,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_logistics`
+- 采集协议：`cp_logistics_turnover`
 - 来源：`eu-pef-annex-i`
 
 #### 输出
@@ -278,7 +278,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_support`
 - 来源：`eu-pef-annex-i`
 
 ###### 剪辑室冷却用电网电力（`cooling_electricity`）
@@ -293,7 +293,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_support`
 - 来源：`itu-ict-lca-2024`
 
 ###### 台式非线性剪辑工作站（`editor_workstation`）
@@ -387,7 +387,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_logistics`
+- 采集协议：`cp_logistics_support`
 - 来源：`eu-pef-annex-i`
 
 ## 7. 分配与共产品处理
@@ -406,28 +406,33 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_source | ingest | supplied_footage | 托管和版本清单 | 媒体编号及哈希；所有者及许可范围；格式时长和时间码；传输类型；核实的原生与代理映射 | 对照源编号、范围和完整性；记录复制、重复、缺失文件和许可用途，不公开敏感源素材 | item; GB; frame | 每个输入批次及替换项 | 实际接收至最终核实链接 | 客户及剪辑方文件端点 | 每参考流 | 源清单、权限凭证及完整性校验 |
-| cp_power | ingest; cut; turnover; support | 剪辑和支持用电 | 用电及任务计量日志 | 表计、场址及设备；带时戳的 kWh 或实测状态功率与时长；实际空闲和配套；导出尝试；供电 | 分阶段计量，或将实测设备状态能耗、待机及确定支持与场址表计和任务日志核对 | kWh | 每计量时段或离散任务 | 导入至交付及验收均完成，含修正或重试 | 实际剪辑地点和对接能源供应方 | 每参考流 | 校准、表计轨迹及分配闭合 |
-| cp_data | ingest; cut; turnover; support | 本地和托管占用及传输 | 存储和审阅平台活动 | 容量及工作路径编号；原始、代理、渲染、缓存字节及占用时长；供应者副本和覆盖；上传下载及重试量；托管地域和计算活动 | 读取工作、源素材及供应者的存储、计量、传输和算力日志；追踪占用时长和服务边界，记录间接网络、能源及托管是否已涵盖 | GB; GB·h; CPU·h | 每次传输及时段变化 | 接收、审阅及两个终点实际关闭为止 | 本地存储及实际供应服务和端点 | 每参考流 | 时间地域日志、供应及源边界和去重 |
+| cp_power_ingest | ingest | ingest_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、素材接收、校验与代理文件生成设备的实测 kWh 或实测 W 及时长、待机及供应边界 | 对素材接收、校验与代理文件生成设备用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 素材接收、校验与代理文件生成设备的每个实测时段 | 素材接收、校验与代理文件生成设备的每个实测时段 | 素材接收、校验与代理文件生成设备的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| cp_power_cut | cut | cut_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、实际剪辑状态下的工作站、显示器及项目播放的实测 kWh 或实测 W 及时长、待机及供应边界 | 对实际剪辑状态下的工作站、显示器及项目播放用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 实际剪辑状态下的工作站、显示器及项目播放的每个实测时段 | 实际剪辑状态下的工作站、显示器及项目播放的每个实测时段 | 实际剪辑状态下的工作站、显示器及项目播放的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| cp_power_turnover | turnover | handoff_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、质检播放、合规导出及交付和核验设备的实测 kWh 或实测 W 及时长、待机及供应边界 | 对质检播放、合规导出及交付和核验设备用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 质检播放、合规导出及交付和核验设备的每个实测时段 | 质检播放、合规导出及交付和核验设备的每个实测时段 | 质检播放、合规导出及交付和核验设备的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| cp_power_support | support | lighting_electricity; cooling_electricity | 共用场地计量和负荷分配台账 | 场址、工单、供电来源和总分表编号、与直接剪辑设备不同的共用场所照明及制冷负荷的实测 kWh 或实测 W 及时长、待机及供应边界 | 按支路计量与直接剪辑设备不同的共用场所照明及制冷负荷。总表和分表的同期读数只核对一次，将直接归属工序用电、可归属共用负荷、损失及无关用途核对至总表。排除供应清单已计用电。 | kWh; W; h | 与直接剪辑设备不同的共用场所照明及制冷负荷的每个实测时段 | 与直接剪辑设备不同的共用场所照明及制冷负荷的每个实测时段 | 与直接剪辑设备不同的共用场所照明及制冷负荷的每个实测时段 | 每参考流 | 共用场地计量和负荷分配台账的原始记录、日期及核对结果 |
+| cp_data | support | 本地和托管占用及传输 | 存储和审阅平台活动 | 容量及工作路径编号；原始、代理、渲染、缓存字节及占用时长；供应者副本和覆盖；上传下载及重试量；托管地域和计算活动 | 读取工作、源素材及供应者的存储、计量、传输和算力日志；追踪占用时长和服务边界，记录间接网络、能源及托管是否已涵盖 以同一服务台账记录本地容量占用、进出传输及临时托管活动。以工单、文件版本和端点核对同一次传输，识别供应方已纳入的用电。 | GB; GB·h; CPU·h | 每次传输及时段变化 | 接收、审阅及两个终点实际关闭为止 | 本地存储及实际供应服务和端点 | 每参考流 | 时间地域日志、供应及源边界和去重 |
 | cp_assets | support | 工作站、显示、存储和网络资产 | 资产与报废台账 | 编号、安装配置、全部工作负载、运行小时或容量时长、制造、维修、预计/实际寿命、历史/当期/剩余份额及退役 | 持续沿用编号，核实真实驱动量、全寿命范围和寿命依据；上游不含维护及处置时独立对接 | item; h; GB·h | 每工作期及资产事件 | 实际全寿命或有据预期寿命并核对 | 实际采用的本地或供应方设备 | 每参考流 | 资产登记、相符供应者范围及总份额 |
 | cp_accept | turnover | accepted_picture_edit | 批准、交付及播放清单 | 锁画序列和版本；范围、时长、轨道、余量及哈希；预期接收系统；结果及故障；验收授权方及时间；成功收货时间 | 核对校验和，测试导入及对原生素材重新链接，对比代表及关键剪辑点，核对准确运行时长、时间码和播放；记录纠正，至两个终点完成 | item; frame | 每次交付或拒收 | 至同一成功版本交付及验收 | 剪辑方及接收核验端点 | 每参考流 | 交付文件清单、兼容性及验收记录 |
-| cp_logistics | ingest; turnover; support | 实体介质送运及废物 | 实物托管和行程日志 | 盘或驱动器类型及所有权；路线、运输方式/车辆、距离、质量、返还或退役及处理 | 计量实际移交及活动，记录运输者边界，去重并确认实际处置 | item; kg; vehicle-km | 每次接收、清理、移交或退役 | 服务截止及相应真实报废 | 声明路线和处置供应方 | 每参考流 | 介质清单、行程和废物处理凭证 |
+| cp_logistics_ingest | ingest | source_courier | 素材入场承运记录 | 素材和保管编号、实际入场运输段、承运方式、距离、载荷及供应边界 | 按入场实物素材核对承运路段及收件，核查承运方已包含里程并对同一路段去重。 | vehicle-km; tonne-km; item | 每条有据实物素材入场运输段 | 每条有据实物素材入场运输段 | 每条有据实物素材入场运输段 | 每参考流 | 素材入场承运记录的原始记录、日期及核对结果 |
+| cp_logistics_turnover | turnover | delivery_ssd | 交片固态硬盘交接台账 | 硬盘和版本编号、新用或复用状态、所有权、发放件数及保管确认 | 按交片阶段记录各实物 SSD 实际交付，按版本及介质编号关联 cp_accept，区分新件及有据的归属复用份额。 | item | 每次实物交片或有记录的退回 | 每次实物交片或有记录的退回 | 每次实物交片或有记录的退回 | 每参考流 | 交片固态硬盘交接台账的原始记录、日期及核对结果 |
+| cp_logistics_support | support | retired_cache_ssd | 缓存固态硬盘退役记录 | 持续资产编号及配置、退役件数、扣皮净质量 kg、称量记录或配置相同的可核实净质量、分离部件、接收方及供应方处理覆盖 | 将实际硬盘和退役凭证关联 cp_assets。核实扣除包装和单列部件的净质量。仅计设备和供应方清单未纳入的处理，废物净质量乘以有据相符寿命份额，再一次除以正的剪辑验收件数。 | kg; item | 缓存硬件每次实际处置和接收移交 | 缓存硬件每次实际处置和接收移交 | 缓存硬件每次实际处置和接收移交 | 每参考流 | 缓存固态硬盘退役记录的原始记录、日期及核对结果 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `normalize_accepted` | 所有清单行 | 汇总同一范围的已归属交换，含返工及弃稿；合并多个可比作业时，除以已完成验收及交付的可比范围数量。每份合格文件包为一件；队列无验收版本则不完整。 | cp_accept; 交换合计 | 每参考流交换量 | newdoc-picture-editorial; eu-pef-annex-i |
-| `reconcile_energy` | 本地用电 | 汇总实际定时计量用电，或匹配状态实测功率乘持续时间。将专属、共用、空闲、支持和无关用电与观测总值核对，避免重复计场内供应能耗。 | cp_power; cp_assets | 每参考流 kWh | itu-ict-lca-2024; eu-pef-annex-i |
+| `reconcile_energy` | 本地用电 | 汇总实际定时计量用电，或匹配状态实测功率乘持续时间。将专属、共用、空闲、支持和无关用电与观测总值核对，避免重复计场内供应能耗。 | cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support; cp_assets | 每参考流 kWh | itu-ict-lca-2024; eu-pef-annex-i |
 | `reconcile_data` | 存储、审阅和传输 | 按实际时段计算占用容量时长，按一致端点汇总传输量；区分主数据、版本、重试和实际副本使用。按供应方有据活动和范围归属电力及设施；仅 GB 不构成环境负荷量。 | cp_data; cp_source; cp_accept | 每参考流实际 GB、GB·h 及对接服务 | itu-ict-lca-2024; story-client-footage-case |
-| `reconcile_asset_use` | 自有和供应资产 | 使用各已核实驱动量、对应全寿命分母和匹配资产清单进行分配；核对所有累计及剩余份额，处置只计一次。预期假设须作敏感性并按后续记录修正。 | cp_assets; cp_logistics; cp_power | 每参考流耐用资产和废物 | itu-ict-lca-2024; eu-pef-annex-i |
+| `reconcile_asset_use` | 自有和供应资产 | 使用各已核实驱动量、对应全寿命分母和匹配资产清单进行分配；核对所有累计及剩余份额，处置只计一次。预期假设须作敏感性并按后续记录修正。 | cp_assets; cp_logistics_ingest; cp_logistics_turnover; cp_logistics_support; cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support | 每参考流耐用资产和废物 | itu-ict-lca-2024; eu-pef-annex-i |
 
 ### 数据质量要求
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_scope` | 项目及锁画 | 核实版本谱系、使用权限、技术剪辑范围及关闭；不能解析的源片段及后续制作活动单列。 | cp_source; cp_accept |
-| `quality_activity` | 能源、信息技术及物流 | 保留实测时段、地点和供应者设备、地区及边界；说明审阅、重试、空闲及副本是实测还是估计，明确未知项。 | cp_power; cp_data; cp_assets; cp_logistics |
-| `quality_shares` | 耐用资产分配 | 要求已全部归属并计剩余份额或退役时全量核对，记录来源日期、假设不确定范围和匹配上游边界。 | cp_assets; cp_power; itu-ict-lca-2024 |
+| `quality_activity` | 能源、信息技术及物流 | 保留实测时段、地点和供应者设备、地区及边界；说明审阅、重试、空闲及副本是实测还是估计，明确未知项。 | cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support; cp_data; cp_assets; cp_logistics_ingest; cp_logistics_turnover; cp_logistics_support |
+| `quality_shares` | 耐用资产分配 | 要求已全部归属并计剩余份额或退役时全量核对，记录来源日期、假设不确定范围和匹配上游边界。 | cp_assets; cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support; itu-ict-lca-2024 |
 
 ## 9. 校验规则
 

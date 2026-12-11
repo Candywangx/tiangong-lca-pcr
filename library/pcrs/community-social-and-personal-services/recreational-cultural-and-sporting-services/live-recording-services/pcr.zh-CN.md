@@ -143,7 +143,7 @@ CPC 子类还包括其他公开活动的现场录制及在录音棚内录制直�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_energy`
+- 采集协议：`cp_energy_capture`
 - 来源：`zoom-l20-capture`
 
 ###### 可重复使用的 SD 录音存储卡（`recorder_card`）
@@ -158,7 +158,7 @@ CPC 子类还包括其他公开活动的现场录制及在录音棚内录制直�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_media`
+- 采集协议：`cp_media_capture`
 - 来源：`zoom-l20-capture`
 
 ### 过程：核验、复制供交付并交付（`handoff`）
@@ -179,7 +179,7 @@ CPC 子类还包括其他公开活动的现场录制及在录音棚内录制直�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_energy`
+- 采集协议：`cp_energy_handoff`
 - 来源：`eu-pef-annex-i`
 
 ###### 客户交付用 USB 闪存盘（`delivery_usb`）
@@ -194,7 +194,7 @@ CPC 子类还包括其他公开活动的现场录制及在录音棚内录制直�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_media`
+- 采集协议：`cp_media_handoff`
 - 来源：`holding-venue-handoff`
 
 ###### 瓦楞纸板运输箱（`delivery_box`）
@@ -209,7 +209,7 @@ CPC 子类还包括其他公开活动的现场录制及在录音棚内录制直�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_media`
+- 采集协议：`cp_media_handoff`
 - 来源：`eu-pef-annex-i`
 
 #### 输出
@@ -388,7 +388,7 @@ CPC 子类还包括其他公开活动的现场录制及在录音棚内录制直�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_media`
+- 采集协议：`cp_media_support`
 - 来源：`eu-pef-annex-i`
 
 ###### 退役数字多轨录音机（`retired_recorder`）
@@ -397,13 +397,13 @@ CPC 子类还包括其他公开活动的现场录制及在录音棚内录制直�
 
 - 选定流：退役数字多轨录音机
 - 流属性/单位：质量 / kg
-- 数量规则：每参考流按与供应商相符质量基准记录的实际处理或有依据可归属废物量。
+- 数量规则：将可追溯退役记录的净质量 kg 乘以可归属寿命份额，再除以已验收且交付的合规服务件数。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_assets`
+- 采集协议：`cp_retirement`
 - 来源：`eu-pef-annex-i`
 
 ###### 废弃现场备用锂离子电池组（`spent_backup_pack`）
@@ -412,13 +412,13 @@ CPC 子类还包括其他公开活动的现场录制及在录音棚内录制直�
 
 - 选定流：废弃现场备用锂离子电池组
 - 流属性/单位：质量 / kg
-- 数量规则：每参考流按与供应商相符质量基准记录的实际处理或有依据可归属废物量。
+- 数量规则：将可追溯退役记录的净质量 kg 乘以可归属寿命份额，再除以已验收且交付的合规服务件数。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_assets`
+- 采集协议：`cp_retirement`
 - 来源：`eu-pef-annex-i`
 
 ###### 废弃瓦楞纸板箱（`packaging_carton`）
@@ -433,7 +433,7 @@ CPC 子类还包括其他公开活动的现场录制及在录音棚内录制直�
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_media`
+- 采集协议：`cp_media_support`
 - 来源：`eu-pef-annex-i`
 
 ## 7. 分配与共产品处理
@@ -451,29 +451,36 @@ CPC 子类还包括其他公开活动的现场录制及在录音棚内录制直�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_event | setup; capture | 录制时段 | 工作单和信号台账 | 服务和场地编号；供应方角色；演出及约定时段；时间戳；缺口、中止、冗余和恢复事件；接线表；表计和设备编号 | 将合同与现场日志和音轨清单匹配；保留实际时段、异常片段及采集信号在共用处理之前或之后的信息 | min; channels | 每项工作单、测试及录制时段 | 规划、布置、演出及撤收 | 实际演出场地及设备 | 每参考流 | 工作单、台本、录音机日志及核实的接线表 |
-| cp_energy | setup; capture; handoff; support | venue_electricity; verification_electricity | 电表及充电台账 | 仪表编号和精度；时间戳；期初/期末 kWh；待机、运行及返工；输入来源；电池起讫荷电量和供电来源；共用电路及归属设备负载 | 在输入端计量录制电路/设备及核验硬件；用设备日志及实测工作模式核对共用电路总量；按实际来源核对电池充电、荷电变化与损耗 | kWh | 连续计量或每阶段及每次充电 | 贯穿布置、采集、撤收、核验及验收和交付间隔 | 场地及录制方控制的核验或充电点 | 每参考流 | 校准轨迹、阶段时长及分配和电池荷电核对 |
+| cp_event_setup | setup | 合同、进场、接线方案、线路检查及实际布置尝试 | 场地布置台账 | 工单及场地编号、合同窗口、进场及接线图、布置和线路检查时段、尝试及电表和设备编号 | 按工单和约定信号边界核对动员及线路检查时段。以工单关联现场录制台账，各次布置均保留，验收另行记录。 | min; channels | 实际场地的各次布置或测试 | 实际场地的各次布置或测试 | 实际场地的各次布置或测试 | 每参考流 | 场地布置台账的原始记录、日期及核对结果 |
+| cp_event_capture | capture | 合同覆盖的实际录制及撤收时间线，包括中断和安全备份录制 | 实际录制及撤收台账 | 工单及录音机编号、现场窗口、运行通道、分段和时段编号、中断、安全录制及撤收时段 | 按约定接线和窗口关联各录制时段与安全备份。额外录制归属作业量，验收统一由 cp_accept 处理。 | min; channels | 场地每个现场录制及撤收时段 | 场地每个现场录制及撤收时段 | 场地每个现场录制及撤收时段 | 每参考流 | 实际录制及撤收台账的原始记录、日期及核对结果 |
+| cp_energy_capture | capture | venue_electricity | 场地支路及源端充电台账 | 电表和供电编号、时段读数、布置、运行、待机和撤收状态、源端 kWh、场地充电及电池荷电和损耗 | 场地支路及备用供电输入只计一次，按时段与交付及其他负荷核对父表。电池放电仅用于核对输入、损耗和荷电变化。 | kWh | 实际场地声检至撤收及实际场地充电 | 实际场地声检至撤收及实际场地充电 | 实际场地声检至撤收及实际场地充电 | 每参考流 | 场地支路及源端充电台账的原始记录、日期及核对结果 |
+| cp_energy_handoff | handoff | verification_electricity | 核验支路及场外充电台账 | 场址、供电和电表编号、工单、核验复制存储及重试时段读数、场外充电端输入及相应荷电变化 | 计量完整性检查、复制和暂存至初次交付及验收完成的输入。按供电、时段和充电编号与总表及场地记录核对，场地输入和内部放电不重复计量。 | kWh | 核验地点及场外充电至首次交付和验收中较晚者 | 核验地点及场外充电至首次交付和验收中较晚者 | 核验地点及场外充电至首次交付和验收中较晚者 | 每参考流 | 核验支路及场外充电台账的原始记录、日期及核对结果 |
 | cp_accept | handoff | accepted_live_capture | 文件包和验收台账 | 工作和演出编号；预期和实际通道及分钟数；按序分段的区间；同步锚点；原生采样率/位深；文件名、大小和校验和；播放检查、缺口、批准和首次交付记录 | 核对文件与约定音轨及时间窗；测试播放或导入、通道对齐和连续性；比对端点哈希，记录验收权利人并处理追加交付 | item | 每次完成或拒收交付 | 截至首次约定交付和验收中较晚者 | 运营方核验及首次客户交付点 | 每参考流 | 合同、介质/文件清单、播放和时间戳检查、交付及验收记录 |
-| cp_media | capture; handoff; support | recorder_card; delivery_usb; delivery_box; spent_recorder_card; packaging_carton | 介质托管和废物台账 | 资产或库存编号；所有权及以往使用；写入和保留；新用或复用件；移交设备及各包装部件件数和质量；内容校验和及处理路线 | 核对工作副本、备份及交付副本；文件不视为介质件数；追踪发放、退回和残留/处置的库存，按供应方要求分别称量包装及废物 | item; kg | 适用时逐次介质写入、发放、移交及处置 | 从原始录制至首次验收交付；保留介质按全寿命清单分配 | 场地、准备及核验位置、客户和处理交接点 | 每参考流 | 相互匹配的文件及实物台账、皮重和材料声明、托管及供应方记录 |
-| cp_assets | setup; capture; handoff; support | splitter_share; condenser_share; dynamic_share; xlr_share; stand_share; recorder_share; workstation_share; ssd_share; backup_pack_share; retired_recorder; spent_backup_pack | 资产运行及退役台账 | 持续资产编号、配置及所有者；运行/待机/使用；维修；寿命驱动量及预期或实际全寿命总量；历史/本期/剩余份额；供应方及退役路线 | 按实际使用时段或部署次数对接相符的制造、维修和退役清单；追踪所有用户和时期并核实早期记录及后续调整 | item; h; cycle; kWh | 每次资产部署、重大维修、移交和退役 | 有支持的全寿命或有记录且做敏感性评估的预期寿命 | 实际录制、核验、运输和供应方地点 | 每参考流 | 带日期的资产寿命记录、供应方覆盖、份额守恒及处理凭证 |
-| cp_routes | setup; handoff; support | capture_van; crew_rail | 分运输方式台账 | 车辆/燃料或方式；行程编号；分段、距离、乘员；装备质量；共用工作；回程；供应方清单及核算依据 | 将运输和预订记录匹配工作项及路线；采集实际各方式路段、空返及下游交付；核对完整路线及供应方覆盖的份额 | vehicle-km; passenger-km; tonne-km | 每次实际进场、回程和交付出行 | 所有可归属路段至首次交付 | 全部起点、现场及交付地点 | 每参考流 | 里程表、调度/出行记录、实际乘员和装载及供应方对账 |
+| cp_media_capture | capture | recorder_card | 在用录音卡登记 | 持续卡片编号及所有者、领还、写入、重试或备份用途、留存期及有据卡片寿命活动 | 按实物卡片核对在用或安全备份写入和留存。按有据寿命活动归属使用份额，按卡号关联处置。复制数据仅在确实另用卡时才增加实物记录。 | item; writes; h | 现场每次在用卡使用或留存时段 | 现场每次在用卡使用或留存时段 | 现场每次在用卡使用或留存时段 | 每参考流 | 在用录音卡登记的原始记录、日期及核对结果 |
+| cp_media_handoff | handoff | delivery_usb; delivery_box | 交付介质和包材发放台账 | 工单及交付介质编号、所有权、新用或复用及退回状态、发放件数、包材部件及去皮质量、保管凭证 | 交接时记录实际交付介质和包装部件，区分新件和分摊复用，按发放及保管编号关联 cp_accept。文件副本不增加实物介质或服务。 | item; kg | 每次首交付、实际更换或包材发放 | 每次首交付、实际更换或包材发放 | 每次首交付、实际更换或包材发放 | 每参考流 | 交付介质和包材发放台账的原始记录、日期及核对结果 |
+| cp_media_support | support | spent_recorder_card; packaging_carton | 卡片及包材处置台账 | 库存或卡片及废物批次编号、废弃件数、扣皮净质量 kg 或核实的准确配置质量、接收方和实际路线 | 对分拣后的录音卡或纸箱废物称重，按领用、退回和期末库存核对实物变动。以同一编号关联使用及交付，仅已核实废弃物作为处理输出。 | item; kg | 每次有证据的录音卡或纸箱处理 | 每次有证据的录音卡或纸箱处理 | 每次有证据的录音卡或纸箱处理 | 每参考流 | 卡片及包材处置台账的原始记录、日期及核对结果 |
+| cp_assets | support | splitter_share; condenser_share; dynamic_share; xlr_share; stand_share; recorder_share; workstation_share; ssd_share; backup_pack_share | 资产运行台账 | 持续资产编号、配置及所有者；运行/待机/使用；维修；寿命驱动量及预期或实际全寿命总量；历史/本期/剩余份额；供应方及退役路线 | 按实际使用时段或部署次数对接相符的制造、维修和退役清单；追踪所有用户和时期并核实早期记录及后续调整 与 cp_retirement 复用持续资产和部件编号，按退役记录核对供应方与设备清单。 | item; h; cycle; kWh | 每次资产部署、重大维修、移交和退役 | 有支持的全寿命或有记录且做敏感性评估的预期寿命 | 实际录制、核验、运输和供应方地点 | 每参考流 | 带日期的资产寿命记录、供应方覆盖、份额守恒及处理凭证 |
+| cp_retirement | support | retired_recorder; spent_backup_pack | 退役及废物流实测交付台账 | 资产编号、制造商、型号和配置；废物批次、化学体系或部件身份；分配置件数；净质量 kg、皮重、称量来源或经核实的同型号净质量记录；接收方和交接单；重叠部件及供应方边界；可归属及全寿命驱动量；已验收并交付的合规服务件数 | 以资产台账和接收单核对每件退役设备。用经校准的秤称量分拣批次，去除容器和无关材料；也可用可追溯且配置完全相同的净质量乘以记录件数。录音机整件质量扣除另行处理的电池或单列部件，并将互不重叠的净质量核对至原批次。记录具体称重或质量资料来源、凭证和去向，并单独列出有据的预期退役情景。核对接收方和供应方边界，独立处理清单仅补充设备、部件及供应方已关联清单未覆盖的处理。 | kg; item | 每次处理或有据的退役情景 | 整个使用寿命及有记录的退役 | 运营方资产台账及实际废物接收方 | 每参考流 | 校准或准确型号质量记录；资产与件数核对、扣皮净质量、接收证明、供应边界和服务验收 |
+| cp_routes | setup | capture_van; crew_rail | 分运输方式台账 | 车辆/燃料或方式；行程编号；分段、距离、乘员；装备质量；共用工作；回程；供应方清单及核算依据 | 将运输和预订记录匹配工作项及路线；采集实际各方式路段、空返及下游交付；核对完整路线及供应方覆盖的份额 在动员工序运输清单记录真实车辆和铁路路线，将同一行程台账关联至首次交付及其他适用工序。每段实际路线只记录一次，并将服务份额和其他份额核对至真实行程或供应方总量。 | vehicle-km; passenger-km; tonne-km | 每次实际进场、回程和交付出行 | 所有可归属路段至首次交付 | 全部起点、现场及交付地点 | 每参考流 | 里程表、调度/出行记录、实际乘员和装载及供应方对账 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `service_normalization` | 所有清单行 | 归属每项工作和共用份额至相应服务。对可比项目合并时，可归属交换总量除以已完整验收且交付的服务数量。保留演出时段及质量维度；不得仅按音轨数、字节数或工时归一化。无已验收作业无法生成数据集。 | cp_event; cp_accept; 可归属交换量合计 | 每参考流的交换量 | holding-venue-handoff; eu-pef-annex-i |
-| `meter_reconciliation` | venue_electricity; verification_electricity | 核对供电端初末读数及可归属的场外充电。扣除有记录的无关任务。电池放电视为充电、损耗和荷电变化的内部平衡，不作为额外供应交换。工作各阶段及实际备用支持均只计一次。 | cp_energy; cp_event; cp_assets | 每参考流的 kWh | zoom-l20-capture; eu-pef-annex-i |
-| `life_fraction` | 录音、支持资产及 retired_recorder | 对各资产及负荷，以可归属驱动量除以有依据的全寿命驱动量，乘以匹配的资产清单。核对已分配与剩余份额之和为 1，并在退役时核对实际分配之和为 1。跨验收范围归一化前与供应方单位对齐。 | cp_assets; cp_media; cp_accept | 每参考流的分配资产量或废物量 | eu-pef-annex-i |
-| `custody_balance` | recorder_card; delivery_usb; delivery_box; spent_recorder_card; packaging_carton | 核对期初库存加采购和收回等于期末库存加发放、退役和损失。即使更换或重复制，首次交付包只计一次；保留物流、物料和用电的变化。按各自实际包装及废物供应方匹配分项材料质量。 | cp_media; cp_accept; cp_routes | 每参考流的可归属物料及介质数量 | academy-delivery-2025; holding-venue-handoff |
+| `service_normalization` | 所有清单行 | 归属每项工作和共用份额至相应服务。对可比项目合并时，可归属交换总量除以已完整验收且交付的服务数量。保留演出时段及质量维度；不得仅按音轨数、字节数或工时归一化。无已验收作业无法生成数据集。 | cp_event_setup; cp_event_capture; cp_accept; 可归属交换量合计 | 每参考流的交换量 | holding-venue-handoff; eu-pef-annex-i |
+| `meter_reconciliation` | venue_electricity; verification_electricity | 核对供电端初末读数及可归属的场外充电。扣除有记录的无关任务。电池放电视为充电、损耗和荷电变化的内部平衡，不作为额外供应交换。工作各阶段及实际备用支持均只计一次。 | cp_energy_capture; cp_energy_handoff; cp_event_setup; cp_event_capture; cp_assets | 每参考流的 kWh | zoom-l20-capture; eu-pef-annex-i |
+| `life_fraction` | 录音及支持资产 | 对各资产及负荷，以可归属驱动量除以有依据的全寿命驱动量，乘以匹配的资产清单。核对已分配与剩余份额之和为 1，并在退役时核对实际分配之和为 1。跨验收范围归一化前与供应方单位对齐。 | cp_assets; cp_media_capture; cp_media_handoff; cp_media_support; cp_accept | 每参考流的分配资产量 | eu-pef-annex-i |
+| `retirement_mass` | retired_recorder; spent_backup_pack | 对各互不重叠的资产或部件，以核实的退役净质量 kg 乘以可归属使用驱动量与该资产有据全寿命驱动量之比后求和，再除以同组已验收且交付的合规服务正件数。区分预期处理与核实的实际处理。核对已分配和剩余份额之和为 1，退役时所有实际份额之和为 1。扣除重叠设备、电池或供应方清单已纳入的处理及部件质量。 | cp_retirement; cp_assets; cp_accept | 每参考流的分配退役废物 kg | eu-pef-annex-i |
+| `custody_balance` | recorder_card; delivery_usb; delivery_box; spent_recorder_card; packaging_carton | 核对期初库存加采购和收回等于期末库存加发放、退役和损失。即使更换或重复制，首次交付包只计一次；保留物流、物料和用电的变化。按各自实际包装及废物供应方匹配分项材料质量。 | cp_media_capture; cp_media_handoff; cp_media_support; cp_accept; cp_routes | 每参考流的可归属物料及介质数量 | academy-delivery-2025; holding-venue-handoff |
 
 ### 数据质量要求
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `quality_event` | 演出时段和交付物 | 核实公开活动场地、服务方实际录制、合同授权以及录制和交付时段；记录采集不连续情况，不将替代素材重新标记为现场录制。 | cp_event; cp_accept |
-| `quality_signal` | 活动和计量 | 核对计量、原始和备用轨迹、布置和撤收、文件核验及实际供应方边界。区分设备部署占空情况、实测功率及设备额定值。 | cp_event; cp_energy; cp_assets |
-| `quality_supply` | 能源、设备、物料和路线 | 披露数据集版本、地区、模式、年份、匹配路线/配置、分配不确定性、缺口、返工及日期；使用证据和实际总量，不默认资产寿命或典型行程，不以铭牌替代实际用电。 | cp_energy; cp_media; cp_assets; cp_routes; eu-pef-annex-i |
+| `quality_event` | 演出时段和交付物 | 核实公开活动场地、服务方实际录制、合同授权以及录制和交付时段；记录采集不连续情况，不将替代素材重新标记为现场录制。 | cp_event_setup; cp_event_capture; cp_accept |
+| `quality_signal` | 活动和计量 | 核对计量、原始和备用轨迹、布置和撤收、文件核验及实际供应方边界。区分设备部署占空情况、实测功率及设备额定值。 | cp_event_setup; cp_event_capture; cp_energy_capture; cp_energy_handoff; cp_assets |
+| `quality_supply` | 能源、设备、物料和路线 | 披露数据集版本、地区、模式、年份、匹配路线/配置、分配不确定性、缺口、返工及日期；使用证据和实际总量，不默认资产寿命或典型行程，不以铭牌替代实际用电。 | cp_energy_capture; cp_energy_handoff; cp_media_capture; cp_media_handoff; cp_media_support; cp_assets; cp_routes; eu-pef-annex-i |
+| `quality_retirement_mass` | retired_recorder; spent_backup_pack | 核实资产及部件编号、实际件数、扣皮净质量 kg 及具名原始称重来源或准确配置质量记录，核对接收方及其覆盖边界、互不重叠的废物与供应方处理清单、全寿命份额闭合及正值验收参考分母。 | cp_retirement; cp_assets; cp_accept |
 
 ## 9. 校验规则
 

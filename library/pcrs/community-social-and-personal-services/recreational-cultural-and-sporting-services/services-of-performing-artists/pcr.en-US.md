@@ -148,7 +148,7 @@ Record only separately attributable electricity for playing or preparing the con
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_prepare`
 - Sources: `tbs-booking`; `spielberg-rider`
 
 #### Outputs
@@ -171,7 +171,7 @@ Count one tuning intervention actually completed by the identified technician an
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_asset`
+- Collection protocol: `cp_asset_recital`
 - Sources: `spielberg-rider`; `galway-piano`
 
 ###### Electricity for resident-piano rehearsal support (`recital_rehearsal_electricity`)
@@ -186,7 +186,7 @@ Meter or assign identifiable electricity specifically needed for solo rehearsal 
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_recital`
 - Sources: `spielberg-rider`; `galway-piano`
 
 ###### Electricity for artist-specific live technical support (`recital_artist_electricity`)
@@ -201,7 +201,7 @@ If used, collect electricity for a documented performer-only device such as the 
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_recital`
 - Sources: `spielberg-rider`
 
 #### Outputs
@@ -220,7 +220,7 @@ Count one performance only after actual completion and hirer acceptance. Record 
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `method_formula`
-- Collection protocol: `cp_engagement`
+- Collection protocol: `cp_engagement_recital`
 - Sources: `unsd-96310`; `mu-l2`; `tbs-event`; `hillsdale-solo`
 
 ### Process: Attributable instruments and residual disposition (`support`)
@@ -241,7 +241,7 @@ Identify the installed instrument and count the matching whole-instrument invent
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_asset`
+- Collection protocol: `cp_asset_support`
 - Sources: `spielberg-rider`; `galway-piano`
 
 #### Outputs
@@ -260,18 +260,21 @@ Identify the installed instrument and count the matching whole-instrument invent
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_engagement` | prepare; recital | accepted service, prerequisites, attempts and state | booking and actual recital report | parties, unique booking and appearance IDs, agreed programme/venue, instrument location, performer, actual set and playing windows, interruption, approvals, actual acceptance and open/cancelled/retry status | Match confirmation, actual play and written or equivalent acceptance. Check changes, retry links and period openings or closures. | item; min | every contracted, postponed, attempted and delivered appearance | confirmation through closure and attribution of relevant return | venue and booking parties | per reference flow | agreement or order, actual day-of programme and run record, and hirer acknowledgement. |
+| `cp_engagement_prepare` | prepare | Engagement, preparation and actual cancellation or substitution records tied to the booking | Contract and preparation register | Commission/booking ID, performer and programme, agreed date and place, rehearsal windows, aborted or substituted preparatory activity | Match preparation and attempts to the actual artist engagement and requirements. Preserve cancellations and substitutions by booking ID and link to the recital without creating an output. | min; record | Each preparatory booking, rehearsal or cancelled attempt | Each preparatory booking, rehearsal or cancelled attempt | Each preparatory booking, rehearsal or cancelled attempt | per reference flow | Dated source records and reconciliation for contract and preparation register |
+| `cp_engagement_recital` | recital | accepted_solo_piano_recital | Actual solo performance and acceptance log | Booking ID, actual date/venue and performance duration, programme and technical state, interruptions, authority and acceptance evidence | Check actual eligible solo recital and referenced quality against the booking. Count unique accepted delivery; associate same-booking rehearsals or changes without making a second output. | item; min | Each actual recital and acceptance | Each actual recital and acceptance | Each actual recital and acceptance | per reference flow | Dated source records and reconciliation for actual solo performance and acceptance log |
 | `cp_travel` | prepare | artist movement and conditional accommodation | actual itinerary, travel and stay records | departure/arrival, mode, vehicle/traction and fuel where relevant, distance, users and causes, return/deadhead segments, nights, room occupants and transaction coverage | Trace each distinct actual movement and related overnight stay irrespective of who booked it. Distinguish operated and purchased service boundaries. | vehicle-km; passenger-km; guest-night | every eligible route segment and night | actual programme-specific outward through return route | real origin, routes, providers and host | per reference flow | vehicle records, actual route and logs, tickets and lodging records with the supplier unit. |
-| `cp_power` | prepare; recital | electrical input by equipment and use phase | circuit/submeter and equipment-state record | owner, location, circuit or equipment, grid region, calibration, kWh or measured W by state and hours, parallel use and actual interval | Assign loads to the actual stage with matched meter coverage or measured power and time. Reconcile overlap between local preparation, venue rehearsal and the performance interval. | kWh; W; h | each distinct stage or representative measured operating state | actual preparation, site rehearsal and live duty windows | performer practice area and attributable resident venue circuits only | per reference flow | timestamped meter and equipment records with phase, uncertainty and contemporaneous use. |
-| `cp_asset` | prepare; recital; support | tuning service and durable grand piano provision | instrument and maintenance activity records | instrument ID and type, custody, location, periods and hours of every use, prior/projected life, completed intervention, service provider, users, inventory coverage, transfer or end-of-life evidence where applicable | Verify actual installed asset and tuning and attribution. Reconcile matched inventory boundaries and all functioning users and duty. Report remaining lifetime basis separately from observed operations. | item; h; kg | every attributed use and completed tuning, plus changes in lifetime estimates or end-of-life | use cycle and actual/evidenced design life | practice location, installed host instrument and documented tuner | per reference flow | host and owner records, completed work order, use log and actual disposal evidence where applicable. |
+| `cp_power_prepare` | prepare | preparation_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for artist preparation equipment and documented related use states, standby and supplier boundary | Record actual electricity for artist preparation equipment and documented related use states using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for artist preparation equipment and documented related use states | Each metered interval for artist preparation equipment and documented related use states | Each metered interval for artist preparation equipment and documented related use states | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| `cp_power_recital` | recital | recital_rehearsal_electricity; recital_artist_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for separate venue rehearsal and actual recital loads and intervals, standby and supplier boundary | Record actual electricity for separate venue rehearsal and actual recital loads and intervals using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for separate venue rehearsal and actual recital loads and intervals | Each metered interval for separate venue rehearsal and actual recital loads and intervals | Each metered interval for separate venue rehearsal and actual recital loads and intervals | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| `cp_asset_recital` | recital | resident_piano_tuning | Tuning work order and instrument link | Persistent piano and work-order IDs, tuning supplier, actual tuning activity and date, recital scope and provider coverage | Match only actual commissioned tuning work attributable to the recital. Link to the same piano record under cp_asset_support and keep the service separate from the installed instrument burden; remove overlapping owner/supplier maintenance. | h; item | Each actual attributable tuning service | Each actual attributable tuning service | Each actual attributable tuning service | per reference flow | Dated source records and reconciliation for tuning work order and instrument link |
+| `cp_asset_support` | support | acoustic_grand_piano_share | Piano asset and share ledger | Persistent piano ID, owned/hired and component inventory, used duration/rehearsal, all-user lifetime units, remaining and assigned fractions, maintenance and owner/provider boundary | Link venue piano use to the same physical instrument and allocate by evidenced compatible lifetime driver. Reconcile all assigned and remaining fractions to one. Identify tuning via work-order ID and exclude it where already separately counted. | item; h; cycle | Each piano deployment and whole-life register update | Each piano deployment and whole-life register update | Each piano deployment and whole-life register update | per reference flow | Dated source records and reconciliation for piano asset and share ledger |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `accepted_recital_normalization` | `accepted_solo_piano_recital` and associated input rows | Divide each matched foreground inventory total by the positive number of unique executed appearances accepted by the hirer in the cohort. Preserve accepted items and performance duration separately. Include closed failure/retry burdens assigned to the cohort. Carry forward directly identifiable open work without output until actual closure. | cp_engagement; matched activity and work-in-progress records | attributed exchange per one accepted service item | `mu-l2`; `tbs-booking`; `tbs-event`; `hillsdale-solo` |
-| `reconcile_trip_stay_and_kwh` | `solo_rail_transport`; `solo_road_vehicle`; `artist_hotel`; `preparation_electricity`; `recital_rehearsal_electricity`; `recital_artist_electricity` | Apply justified shares to actual segment distance and then sum each matching basis separately. Sum passenger-km as rail distance × covered passenger count per leg, car vehicle-km as documented travelled vehicle distances, and guest-night as applicable occupants × nights. Use disjoint metered kWh or sum measured state W × hours ÷ 1,000 over matching devices and phases. Reconcile shared totals before normalization. | cp_travel; cp_power; relevant actual shared pools | matching passenger-km, vehicle-km, guest-night or kWh per accepted item | `tbs-booking`; `spielberg-rider`; `greenbook-travel` |
-| `piano_life_and_tuning` | `acoustic_grand_piano_share`; `resident_piano_tuning` | Divide the engaged duty by matched whole-life duty for each identified complete instrument. Use the resulting fraction of an item to scale the inventory for one instrument with the stated coverage. Divide each actual one-intervention tuning among the physical piano uses it supports, ensuring summed shares are one before accepted-item normalization. The numerator cannot include the same rehearsal or live interval twice. | cp_asset; cp_engagement; matching owner/supplier coverage | instrument items and separately attributable tuning intervention items per accepted item | `spielberg-rider`; `galway-piano` |
+| `accepted_recital_normalization` | `accepted_solo_piano_recital` and associated input rows | Divide each matched foreground inventory total by the positive number of unique executed appearances accepted by the hirer in the cohort. Preserve accepted items and performance duration separately. Include closed failure/retry burdens assigned to the cohort. Carry forward directly identifiable open work without output until actual closure. | cp_engagement_prepare; cp_engagement_recital; matched activity and work-in-progress records | attributed exchange per one accepted service item | `mu-l2`; `tbs-booking`; `tbs-event`; `hillsdale-solo` |
+| `reconcile_trip_stay_and_kwh` | `solo_rail_transport`; `solo_road_vehicle`; `artist_hotel`; `preparation_electricity`; `recital_rehearsal_electricity`; `recital_artist_electricity` | Apply justified shares to actual segment distance and then sum each matching basis separately. Sum passenger-km as rail distance × covered passenger count per leg, car vehicle-km as documented travelled vehicle distances, and guest-night as applicable occupants × nights. Use disjoint metered kWh or sum measured state W × hours ÷ 1,000 over matching devices and phases. Reconcile shared totals before normalization. | cp_travel; cp_power_prepare; cp_power_recital; relevant actual shared pools | matching passenger-km, vehicle-km, guest-night or kWh per accepted item | `tbs-booking`; `spielberg-rider`; `greenbook-travel` |
+| `piano_life_and_tuning` | `acoustic_grand_piano_share`; `resident_piano_tuning` | Divide the engaged duty by matched whole-life duty for each identified complete instrument. Use the resulting fraction of an item to scale the inventory for one instrument with the stated coverage. Divide each actual one-intervention tuning among the physical piano uses it supports, ensuring summed shares are one before accepted-item normalization. The numerator cannot include the same rehearsal or live interval twice. | cp_asset_recital; cp_asset_support; cp_engagement_prepare; cp_engagement_recital; matching owner/supplier coverage | instrument items and separately attributable tuning intervention items per accepted item | `spielberg-rider`; `galway-piano` |
 
 ### Data Quality Requirements
 

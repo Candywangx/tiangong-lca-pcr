@@ -110,7 +110,7 @@ Track the actual incoming customer-owned lot and moisture state at the hotel doc
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_custody`
+- Collection protocol: `cp_custody_pickup`
 - Sources: `long-island-hotel-laundry`
 
 ###### Transport by diesel rigid delivery truck (`route_truck`)
@@ -125,7 +125,7 @@ Use when a diesel rigid truck is the actual pickup and return mode. Include assi
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_route`
+- Collection protocol: `cp_route_pickup`
 - Sources: `long-island-hotel-laundry`
 
 ### Process: Generate and deliver process hot water (`hotwater`)
@@ -146,7 +146,7 @@ Record delivered natural gas on its actual heating basis; separate boiler or hea
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_hotwater`
 - Sources: `doe-loews-laundry-heat`
 
 ###### Plant grid electricity for water-heater pumps and controls (`heater_aux_electricity`)
@@ -161,7 +161,7 @@ Record the branch or measured portion of circulation pumps and controls, includi
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_hotwater`
 - Sources: `doe-loews-laundry-heat`
 
 #### Outputs
@@ -180,7 +180,7 @@ Quantify fossil CO₂ via direct stack evidence or matching site fuel carbon bal
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_hotwater`
 - Sources: `epa-natural-gas-combustion`
 
 ###### Methane to air (`heater_methane`)
@@ -195,7 +195,7 @@ Quantify actual methane slip with equipment-appropriate observations or a suppor
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_hotwater`
 - Sources: `epa-natural-gas-combustion`
 
 ###### Nitrous oxide to air (`heater_nitrous_oxide`)
@@ -210,7 +210,7 @@ Use measured or supported combustion-specific N₂O for the matched equipment an
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_hotwater`
 - Sources: `epa-natural-gas-combustion`
 
 ###### Carbon monoxide to air (`heater_co`)
@@ -225,7 +225,7 @@ Record CO within the equipment exhaust boundary on a method matched to its opera
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_hotwater`
 - Sources: `epa-natural-gas-combustion`
 
 ### Process: Dose, batch wash, rinse and extract (`wash`)
@@ -246,7 +246,7 @@ Submeter controls, dosing and wash/centrifuge drive; track real programme and se
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_wash`
 - Sources: `epa-watersense-laundry-2023`
 
 ###### Municipal potable process water (`wash_water`)
@@ -261,7 +261,7 @@ Record total new water, including the water fed to the heater and cold inlet, wi
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_water`
+- Collection protocol: `cp_water_wash`
 - Sources: `epa-watersense-laundry-2023`
 
 ###### Formulated liquid commercial laundry detergent (`detergent`)
@@ -342,7 +342,7 @@ Use when an actual pretreatment or recirculation pump draws electricity. Allocat
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_pretreat`
 - Sources: `pwd-commercial-lint-2013`
 
 #### Outputs
@@ -361,7 +361,7 @@ Record effluent volume and representative pollutant load at the plant-to-sewer h
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_water`
+- Collection protocol: `cp_water_pretreat`
 - Sources: `pwd-commercial-lint-2013`
 
 ###### Wet towel lint from wastewater screening (`wet_lint`)
@@ -376,7 +376,7 @@ Weigh screened lint with its moisture condition and document the receiving waste
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_water`
+- Collection protocol: `cp_water_pretreat`
 - Sources: `pwd-commercial-lint-2013`
 
 ### Process: Gas tumble dry and manage exhaust (`dry`)
@@ -397,7 +397,7 @@ Submeter the dryer gas input including actual redrying. Keep its combustion and 
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_dry`
 - Sources: `unimac-industrial-tumble`
 
 ###### Plant grid electricity for the tumble dryer drum and fans (`dryer_electricity`)
@@ -412,7 +412,7 @@ Meter dryer fans, drum and controls, including any associated makeup air electri
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_dry`
 - Sources: `unimac-industrial-tumble`
 
 #### Outputs
@@ -431,7 +431,7 @@ Track actual collected lint mass and declared condition and destination. A produ
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_water`
+- Collection protocol: `cp_water_dry`
 - Sources: `unimac-industrial-tumble`
 
 ##### Elementary flows
@@ -448,7 +448,7 @@ Quantify fossil CO₂ via direct stack evidence or matching site fuel carbon bal
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_dry`
 - Sources: `epa-natural-gas-combustion`
 
 ###### Methane to air (`dryer_methane`)
@@ -463,7 +463,7 @@ Quantify actual methane slip with equipment-appropriate observations or a suppor
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_dry`
 - Sources: `epa-natural-gas-combustion`
 
 ###### Nitrous oxide to air (`dryer_nitrous_oxide`)
@@ -478,7 +478,7 @@ Use measured or supported combustion-specific N₂O for the matched equipment an
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_dry`
 - Sources: `epa-natural-gas-combustion`
 
 ###### Carbon monoxide to air (`dryer_co`)
@@ -493,7 +493,7 @@ Record CO within the equipment exhaust boundary on a method matched to its opera
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_dry`
 - Sources: `epa-natural-gas-combustion`
 
 ###### Water vapour removed from textiles to air (`dryer_water_vapour`)
@@ -508,7 +508,7 @@ Derive only textile moisture released from matched post-spin and dry-return meas
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_water`
+- Collection protocol: `cp_water_dry`
 - Sources: `unimac-industrial-tumble`
 
 ### Process: Inspect, fold, protect and return accepted towels (`return`)
@@ -529,7 +529,7 @@ Measure actual automatic folding or packing and its standby. Record manual foldi
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_plant`
+- Collection protocol: `cp_plant_return`
 - Sources: `eu-pef-annex-i`
 
 ###### LDPE protective wrapping film (`return_wrap`)
@@ -544,7 +544,7 @@ If used, identify actual low-density polyethylene wrap separately from reusable 
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_route`
+- Collection protocol: `cp_route_return`
 - Sources: `eu-pef-annex-i`
 
 #### Outputs
@@ -580,7 +580,7 @@ Include actual documented service-caused discard, weight and waste route; keep r
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_custody`
+- Collection protocol: `cp_custody_return`
 - Sources: `eu-pef-annex-i`
 
 ### Process: Account for durable equipment and shared support (`assets`)
@@ -674,13 +674,13 @@ Use actual documented or appropriately evidenced future treatment of this item a
 
 - Selected flow: Retired commercial washer-extractor
 - Flow property / unit: Mass / kg
-- Amount rule: Actual attributable exchange quantity per 1 kg reference flow.
+- Amount rule: Net kg from the traceable retirement record, multiplied by the attributable lifetime share and divided by accepted conditioned dry towel mass in kg for the same cohort, per 1 kg reference flow.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_assets`
+- Collection protocol: `cp_washer_retirement`
 - Sources: `eu-pef-annex-i`
 
 ## 7. Allocation and Co-product Handling
@@ -698,30 +698,43 @@ Use actual documented or appropriately evidenced future treatment of this item a
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_custody | pickup; return | soiled_towels; damaged_towels | Custody records | contract; owner; lot/cart weights and tare; towel count and composition; soil class; opening work; replacement, rejection, loss and disposal | Weigh and identify lots, classify soil and segregate or reject out-of-route material; reconcile opening, received, returned, lost, rejected and closing items | kg; item | every pickup, lot and disposition | pickup through return, corrections and open-lot follow-up | customer dock and laundry receiving/dispatch | per 1 kg reference flow | custody signatures, tare and inventory records |
+| cp_custody_pickup | pickup | soiled_towels | Soiled towel receipt and quarantine log | Customer and lot/cart IDs, scope and soil class, composition, count, gross incoming mass and tare, visible contamination, initial quarantine or refusal | Identify and weigh actual incoming lots; inspect contamination and isolate out-of-route material. Link original lots to wash and return while keeping incoming count/wet mass separate from accepted conditioned dry output. | item; kg | Each pickup and receipt of a soiled towel lot | Each pickup and receipt of a soiled towel lot | Each pickup and receipt of a soiled towel lot | per 1 kg reference flow | Dated source records and reconciliation for soiled towel receipt and quarantine log |
+| cp_custody_return | return | damaged_towels | Damaged and missing textile disposition register | Lot and item IDs, damage or loss state, separated counts and net kg, actual repair/rework, rejection and destination, customer confirmation | Match damaged and missing items to the incoming lot and actual return/disposition without treating them as accepted. Reconcile issued, rejected, lost, accepted and still-open items and use cp_accept for conditioned dry mass. | item; kg | Each damage, quarantine, replacement or actual disposition before return close | Each damage, quarantine, replacement or actual disposition before return close | Each damage, quarantine, replacement or actual disposition before return close | per 1 kg reference flow | Dated source records and reconciliation for damaged and missing textile disposition register |
 | cp_accept | return | accepted_towel_service | Dry return and acceptance | lot IDs; load and delivery linkage; tare; repeat weight interval and readings; ambient conditions; dry endpoint tolerance; damage, cleanliness, residue and fold inspection; return and acceptance times | Verify stable conditioned mass under declared approach, inspected quality, completion and customer acceptance. Record failures, repeated work and any constrained acceptance with its agreed scope | kg | each completed delivery and retry | until both accepted and returned | plant verified output and hotel receipt | per 1 kg reference flow | calibrated scales, inspection and return receipts; independent acceptance evidence |
-| cp_plant | hotwater; wash; dry; pretreat; return | gas and power | Meter and thermal logs | meters, fuel quantities and heating basis, temperatures and hot-water flow, initial/final readings, washer/dryer occupancy, idle loads, condensate and recovered heat, stack readings and source guidance | Submeter delivered fuel and appliance energy. Reconcile gas and electrical site totals with device and support logs. Report fuel-linked emissions from measurements or supported combustion-data pairing by actual source/technology. Keep supplier fuel supply, gas fired and recovered heat distinct | kWh; MJ; kg | each programme or metered interval and sampling event | entire processed cohort, idle support and redo | heater, washers, dryers, finishing areas and actual utility connections | per 1 kg reference flow | calibrations, invoices, metered run logs, temperatures, heating basis and stack/control configuration |
-| cp_water | wash; pretreat; dry | wash_water; sewer_effluent; wet_lint; dryer_water_vapour; dryer_lint | Water and treatment logs | fresh and reclaimed water meter, wastewater destination/inlet/outlet, wash formula and batch; volumes, sampling and pH, COD/BOD, suspended solids where material; postspin and final mass, exhaust moisture, lint, purge and residue mass | Meter water by inlet, discharge and reuse. Sample representative volume-linked effluent chemistry at actual transfer. Separate collected lint, retained textile moisture and load moisture released to air; measure uncollected particulate or fibre with a matched method when a material direct release is identified | L; kg; mg/L | each batch/shift and representative sampling periods | matching observation windows and loads including repeat and rinse | washer, recycle/pretreatment, plant sewer interface and dryer exhaust | per 1 kg reference flow | water balance, utility/connection records, calibration, sampling QA and treatment receipt |
-| cp_chem | wash; pretreat | detergent; wash_alkali; wash_bleach; wash_sour | Formula dosing and stock logs | formulation and SDS; measured dose by stage, product concentration/density, pump calibration, storage lot, losses; pretreatment reagent if used | Weigh doses or convert calibrated dosing volume with verified density. Reconcile purchased, issued, returned and unused stock and accidental loss; track each actual formulation separately | kg | each lot/program and stock reconciliation | all loads and reruns in the cohort | laundry store, dosing and pretreatment points | per 1 kg reference flow | dosing meter verification, formulation data, reconciled stock and process records |
-| cp_route | pickup; return | route_truck; return_wrap | Logistics and protective materials | trips, legs, vehicle/fuel, payload, actual distance and empty legs; shares; carrier records; protective wrap mass and reusables | Trace documented delivery stops, dirty and protected-clean transport and return; reconcile routes, provider service and issued/reused or discarded packaging | vehicle-km; tonne-km; kg | every pickup, return, packaging or receipt | pickup through final delivery/acceptance correction | customer docks, transit and laundry dispatch | per 1 kg reference flow | route proof, load record, empty mileage calculation and packaging weights |
+| cp_plant_hotwater | hotwater | heater_gas; heater_aux_electricity; heater_fossil_co2; heater_methane; heater_nitrous_oxide; heater_co | Water-heater gas, auxiliary power and flue log | Water-heater burner, gas and electricity meter IDs, branch/time readings, heating value and basis, water flow and inlet/outlet temperatures, auxiliary demand, stack and tested or matched emission basis, distribution or recovery | Measure actual gas and auxiliary electricity separately. Match fossil CO₂, methane, N₂O and CO to the heater combustion basis and technology. Reconcile fuel/heat and upstream gas supply by meter and time; internally delivered heat is attributed by metered service without adding fuel again in wash. | MJ; kWh; kg; L; °C | Each water heating programme or source-meter and stack sampling interval | Each water heating programme or source-meter and stack sampling interval | Each water heating programme or source-meter and stack sampling interval | per 1 kg reference flow | Dated source records and reconciliation for water-heater gas, auxiliary power and flue log |
+| cp_plant_wash | wash | wash_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for washer drives, controls and separately metered wash-cycle electricity, standby and supplier boundary | Record actual electricity for washer drives, controls and separately metered wash-cycle electricity using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for washer drives, controls and separately metered wash-cycle electricity | Each metered interval for washer drives, controls and separately metered wash-cycle electricity | Each metered interval for washer drives, controls and separately metered wash-cycle electricity | per 1 kg reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| cp_plant_dry | dry | dryer_gas; dryer_electricity; dryer_fossil_co2; dryer_methane; dryer_nitrous_oxide; dryer_co | Dryer gas, electrical and flue log | Dryer burner, gas and electricity meters and interval IDs, gas quantity and heating basis, actual cycle/idle, chamber and flue logs, measured or supported combustion data | Measure drying fuel and electricity at the actual source, link fossil CO₂, methane, N₂O and CO to that dryer basis, and close with shared utility totals. Deduct unrelated loads and separate combustion water from load moisture in cp_water_dry. | MJ; kWh; kg | Each dryer cycle, standby interval and representative stack observation | Each dryer cycle, standby interval and representative stack observation | Each dryer cycle, standby interval and representative stack observation | per 1 kg reference flow | Dated source records and reconciliation for dryer gas, electrical and flue log |
+| cp_plant_pretreat | pretreat | pretreat_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for effluent-pretreatment equipment and its actually observed duty and standby, standby and supplier boundary | Record actual electricity for effluent-pretreatment equipment and its actually observed duty and standby using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for effluent-pretreatment equipment and its actually observed duty and standby | Each metered interval for effluent-pretreatment equipment and its actually observed duty and standby | Each metered interval for effluent-pretreatment equipment and its actually observed duty and standby | per 1 kg reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| cp_plant_return | return | finish_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for inspection, folding, packing and delivery-preparation electrical equipment, standby and supplier boundary | Record actual electricity for inspection, folding, packing and delivery-preparation electrical equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for inspection, folding, packing and delivery-preparation electrical equipment | Each metered interval for inspection, folding, packing and delivery-preparation electrical equipment | Each metered interval for inspection, folding, packing and delivery-preparation electrical equipment | per 1 kg reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| cp_water_wash | wash | wash_water | Fresh intake and internal reuse meter ledger | Wash batch/programme, inlet and reuse meter IDs, initial/final meter readings, fresh and reclaimed volumes, rinse and rewash, retained textile moisture sent onward | Trace measured inlet liquid to wash formulas and programme. Keep fresh water and internal reuse separate, link transferred moisture and discharge by batch and close water balance once using actual receiver/dryer records. | L; kg | Each measured wash batch, rinse and repeat at the washer | Each measured wash batch, rinse and repeat at the washer | Each measured wash batch, rinse and repeat at the washer | per 1 kg reference flow | Dated source records and reconciliation for fresh intake and internal reuse meter ledger |
+| cp_water_pretreat | pretreat | sewer_effluent; wet_lint | Sewer transfer and wet lint ledger | Pretreatment and lot IDs, inlet and sewer outlet readings, sampling/time/volume, pH and relevant concentrations, tared wet lint and capture route, receiver and treatment scope | Volume-match representative outlet chemistry at the actual sewer connection, weigh captured wet lint on its declared wet basis and trace sorted destination. Reconcile to wash and internal recirculation without recording fresh water again. | L; kg; mg/L | Each pretreatment shift, actual sewer transfer and representative sampling | Each pretreatment shift, actual sewer transfer and representative sampling | Each pretreatment shift, actual sewer transfer and representative sampling | per 1 kg reference flow | Dated source records and reconciliation for sewer transfer and wet lint ledger |
+| cp_water_dry | dry | dryer_lint; dryer_water_vapour | Drying moisture and lint record | Dryer and load IDs, measured postspin and dry mass, actual moisture/airflow and observation duration, tared dry lint and receptor, fuel/combustion water evidence | Determine attributable textile moisture released from matched loads, separate combustion water, weigh captured dry lint and record actual treatment. Link to the washer transfer and reuse records without duplicating sewer or wet-lint outputs. | kg | Each matched dryer load and exhaust or lint observation | Each matched dryer load and exhaust or lint observation | Each matched dryer load and exhaust or lint observation | per 1 kg reference flow | Dated source records and reconciliation for drying moisture and lint record |
+| cp_chem | wash | detergent; wash_alkali; wash_bleach; wash_sour | Formula dosing and stock logs | formulation and SDS; measured dose by stage, product concentration/density, pump calibration, storage lot, losses; pretreatment reagent if used | Weigh doses or convert calibrated dosing volume with verified density. Reconcile purchased, issued, returned and unused stock and accidental loss; track each actual formulation separately Keep wash formula doses with the washers by programme and lot. Trace any actual pretreatment chemical under a separate measured exchange and protocol; when sharing stock, reconcile all issues and remaining stock once. | kg | each lot/program and stock reconciliation | all loads and reruns in the cohort | laundry store, dosing and pretreatment points | per 1 kg reference flow | dosing meter verification, formulation data, reconciled stock and process records |
+| cp_route_pickup | pickup | route_truck | Actual transport legs and provider ledger | Trip, stop and lot IDs; vehicle/fuel, actual loaded and empty distances, payload, shared occupancy and provider scope | Record physical transport leg once under the route ledger for combined or separate pickup and return; allocate actual shares and close to the full trip. Use return record for package issues, not duplicate mileage. | vehicle-km; tonne-km | Each actual attributable pickup or return vehicle leg | Each actual attributable pickup or return vehicle leg | Each actual attributable pickup or return vehicle leg | per 1 kg reference flow | Dated source records and reconciliation for actual transport legs and provider ledger |
+| cp_route_return | return | return_wrap | Protective wrap issue and delivery custody register | Return order/lot and trip IDs, wrap grade, actually issued tared net kg, reuse or return, provider packaging and receipt | Weigh actual separate wrap used for protected delivery; match custody and packaging count or mass without repeating transport quantities. Link to the same physical trip and exclude any provider packaging already counted. | kg; item | Each protected return and actual wrap issue, reuse or receipt | Each protected return and actual wrap issue, reuse or receipt | Each protected return and actual wrap issue, reuse or receipt | per 1 kg reference flow | Dated source records and reconciliation for protective wrap issue and delivery custody register |
 | cp_assets | assets | allocated plant machinery and reusable carts | Persistent asset ledger | inventories, ID, ownership, repair, actual workload/time/cycles, lifetime support, prior/current/remaining fractions, disposal route | Log equipment contributions by lot and all-site use. Link manufacture and process-specific installation; allocate support, maintenance and real retirement once with supported full-life denominators | item; cycle; h; m³; trip | each use period, repair, transfer and retirement | entire supported actual or estimated life | plant, shipping aids and suppliers | per 1 kg reference flow | asset registers, verified all-user activity, allocations and revisions, matched provider links |
+| cp_washer_retirement | assets | retired_washer | Washer-extractor retirement and weighed waste consignment | asset serial ID; make, model and retired configuration; unit count; net kg, tare, calibrated scale/receiver weighing record or verified model-specific mass source; separated component masses; supplier inventory boundary and destination; attributable and total lifetime driver; accepted conditioned dry kg | Match each unit to the persistent asset and receiver ledgers. Weigh the drained washer-extractor excluding pallets, packaging, retained liquids and separately modelled parts, or multiply its verified exact-configuration net mass by documented count. Reconcile the assembly and separately treated parts by non-overlapping net mass against the consignment. Cite the weighing record or matching configuration mass record and separately identify prospective treatment evidence. Include only treatment not already represented by the machine, part or supplier inventories. | kg; item | each disposal or supported retirement scenario | whole service life and documented retirement | plant and verified treatment receiver | per 1 kg reference flow | asset and count reconciliation; tared weighing or exact configuration mass source; acceptance and destination receipts; supplier boundary and lifetime-driver closure |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_delivered` | all inventory rows | Sum attributable quantities for the same comparable cohort and divide by all verified accepted conditioned dry kg. Include its reprocessing and protective return. Use ratio of totals when aggregating; do not average load ratios, normalize by throughput or count failed lots in the denominator. | cp_accept; cp_custody; attributed exchange totals | exchange amounts per 1 kg reference flow | eu-pef-annex-i |
-| `reconcile_heat` | hot-water plant and dryer | Split gas by metered burner or reconciled measured branch. Confirm supplier heat value and basis. On a shared water heater use measured hot-water mass times specific heat over measured inlet-to-use temperature change, document heat recovery and loss assignment, and reconcile without treating useful heat as a second fuel. For dryer exhaust separate load moisture from combustion water along with measured concentration and flow when needed. | cp_plant; cp_water | attributed utility quantities and allocated releases per 1 kg reference flow | epa-watersense-laundry-2023; doe-loews-laundry-heat; unimac-industrial-tumble |
-| `reconcile_liquor` | fresh supply, wastewater and captured residues | Check fresh water plus moisture and externally supplied liquid against sewer discharge, evaporation, residual and stored amounts; internal recycled volumes cancel. Pollutant quantity uses matched volume and representative concentration with conversion into mass. Route screened residues and other retained solids separately. | cp_water; cp_custody; cp_chem | flows by destination per 1 kg reference flow | pwd-commercial-lint-2013; epa-watersense-laundry-2023 |
-| `reconcile_assets_routes` | durable assets and transport | Multiply asset inventories by verified shares of lifetime drivers, reconcile cumulative fractions including outstanding portion, and include treatment once. Assign shared logistics only from traced legs and physically justified usage shares; multiply distances by evidenced payload where using tonne-km. | cp_assets; cp_route | asset and route amounts per 1 kg reference flow | eu-pef-annex-i |
+| `normalize_delivered` | all inventory rows | Sum attributable quantities for the same comparable cohort and divide by all verified accepted conditioned dry kg. Include its reprocessing and protective return. Use ratio of totals when aggregating; do not average load ratios, normalize by throughput or count failed lots in the denominator. | cp_accept; cp_custody_pickup; cp_custody_return; attributed exchange totals | exchange amounts per 1 kg reference flow | eu-pef-annex-i |
+| `reconcile_heat` | hot-water plant and dryer | Split gas by metered burner or reconciled measured branch. Confirm supplier heat value and basis. On a shared water heater use measured hot-water mass times specific heat over measured inlet-to-use temperature change, document heat recovery and loss assignment, and reconcile without treating useful heat as a second fuel. For dryer exhaust separate load moisture from combustion water along with measured concentration and flow when needed. | cp_plant_hotwater; cp_plant_wash; cp_plant_dry; cp_plant_pretreat; cp_plant_return; cp_water_wash; cp_water_pretreat; cp_water_dry | attributed utility quantities and allocated releases per 1 kg reference flow | epa-watersense-laundry-2023; doe-loews-laundry-heat; unimac-industrial-tumble |
+| `reconcile_liquor` | fresh supply, wastewater and captured residues | Check fresh water plus moisture and externally supplied liquid against sewer discharge, evaporation, residual and stored amounts; internal recycled volumes cancel. Pollutant quantity uses matched volume and representative concentration with conversion into mass. Route screened residues and other retained solids separately. | cp_water_wash; cp_water_pretreat; cp_water_dry; cp_custody_pickup; cp_custody_return; cp_chem | flows by destination per 1 kg reference flow | pwd-commercial-lint-2013; epa-watersense-laundry-2023 |
+| `reconcile_assets_routes` | durable assets and transport | Multiply asset inventories by verified shares of lifetime drivers, reconcile cumulative fractions including outstanding portion, and include treatment once. Assign shared logistics only from traced legs and physically justified usage shares; multiply distances by evidenced payload where using tonne-km. | cp_assets; cp_route_pickup; cp_route_return | asset and route amounts per 1 kg reference flow | eu-pef-annex-i |
+
+| `retirement_mass` | retired_washer | Multiply each evidenced net retirement mass in kg by attributable compatible washer use divided by supported all-user lifetime use on the same driver. Close assigned and remaining shares to 1 and reconcile actual cumulative shares to 1 at retirement. Sum disjoint kg only, remove treatment already included by the asset, parts or waste provider, then divide by the positive verified accepted conditioned dry towel mass in kg of the same cohort. | cp_washer_retirement; cp_assets; cp_accept | allocated washer waste kg per 1 kg reference flow | eu-pef-annex-i |
+
 
 ### Data Quality Requirements
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `quality_delivered` | acceptance and turnaround | Match customer custody, load and verified dry clean return. Keep separate first pass, reprocess, rejects, missing items and positive accepted total. Record contractual acceptance tolerance separately from hygiene or legal claims. | cp_custody; cp_accept |
-| `quality_thermal` | water, power and fuel | State calibration, duty/standby, fuel pressure and heating basis, source-class suitability and heat balance; reject equipment rating or average published benchmark as site measurement. | cp_plant; cp_water |
-| `quality_destination` | chemicals, treatment and logistics | State actual dose and site-specific pretreatment/utility coverage, screened solids and route, date, geography and providers, sampling representativeness and allocation sensitivity. Do not assume Philadelphia requirements, performance or treatment where only the example is applicable. | cp_chem; cp_water; cp_route; cp_assets; pwd-commercial-lint-2013; eu-pef-annex-i |
+| `quality_delivered` | acceptance and turnaround | Match customer custody, load and verified dry clean return. Keep separate first pass, reprocess, rejects, missing items and positive accepted total. Record contractual acceptance tolerance separately from hygiene or legal claims. | cp_custody_pickup; cp_custody_return; cp_accept |
+| `quality_thermal` | water, power and fuel | State calibration, duty/standby, fuel pressure and heating basis, source-class suitability and heat balance; reject equipment rating or average published benchmark as site measurement. | cp_plant_hotwater; cp_plant_wash; cp_plant_dry; cp_plant_pretreat; cp_plant_return; cp_water_wash; cp_water_pretreat; cp_water_dry |
+| `quality_destination` | chemicals, treatment and logistics | State actual dose and site-specific pretreatment/utility coverage, screened solids and route, date, geography and providers, sampling representativeness and allocation sensitivity. Do not assume Philadelphia requirements, performance or treatment where only the example is applicable. | cp_chem; cp_water_wash; cp_water_pretreat; cp_water_dry; cp_route_pickup; cp_route_return; cp_assets; pwd-commercial-lint-2013; eu-pef-annex-i |
+| `quality_retirement_mass` | retired_washer | Verify exact asset and component IDs, actual counts, tared net kg and named primary mass source or exact-configuration record, matching receiver and scope, disjoint waste and supplier treatment inventories, lifetime closure and the positive accepted reference denominator. | cp_washer_retirement; cp_assets; cp_accept |
 
 ## 9. Validation Rules
 

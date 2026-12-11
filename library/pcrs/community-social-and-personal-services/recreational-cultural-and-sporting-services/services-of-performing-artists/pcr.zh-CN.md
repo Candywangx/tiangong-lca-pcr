@@ -148,7 +148,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_prepare`
 - 来源：`tbs-booking`; `spielberg-rider`
 
 #### 输出
@@ -171,7 +171,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_asset`
+- 采集协议：`cp_asset_recital`
 - 来源：`spielberg-rider`; `galway-piano`
 
 ###### 驻场钢琴彩排支持用电（`recital_rehearsal_electricity`）
@@ -186,7 +186,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_recital`
 - 来源：`spielberg-rider`; `galway-piano`
 
 ###### 现场演奏者专属技术支持用电（`recital_artist_electricity`）
@@ -201,7 +201,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_power`
+- 采集协议：`cp_power_recital`
 - 来源：`spielberg-rider`
 
 #### 输出
@@ -220,7 +220,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`method_formula`
-- 采集协议：`cp_engagement`
+- 采集协议：`cp_engagement_recital`
 - 来源：`unsd-96310`; `mu-l2`; `tbs-event`; `hillsdale-solo`
 
 ### 过程：可归属乐器及残余处置（`support`）
@@ -241,7 +241,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_asset`
+- 采集协议：`cp_asset_support`
 - 来源：`spielberg-rider`; `galway-piano`
 
 #### 输出
@@ -260,18 +260,21 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_engagement` | prepare; recital | 已验收服务、前置条件、尝试及状态 | 预约和实际演出报告 | 双方、唯一委托及场次、约定曲目和场馆、用琴位置、演奏者、实际曲目和演奏时段、中断、批准、实际验收和未完或取消及重试状态 | 核对确认、实际演奏和书面或等效验收，检查变更、重试关联及各期结转和结案。 | item; min | 每项已受托、延期、尝试及交付场次 | 从确认至结案及归属回程 | 场馆和预约双方 | 每参考流 | 协议或订单、当日实际曲目和运行记录、委托方确认。 |
+| `cp_engagement_prepare` | prepare | 以订单关联演出委托、准备、实际取消或替代记录 | 委托与准备台账 | 委托或订单编号、演奏者及节目、约定日期地点、排练窗口、取消或替换的准备活动 | 按实际演奏者委托及约定核对准备和尝试。按订单保存取消或替换并关联演奏记录，准备阶段不计产出。 | min; record | 每次准备订单、排练或取消尝试 | 每次准备订单、排练或取消尝试 | 每次准备订单、排练或取消尝试 | 每参考流 | 委托与准备台账的原始记录、日期及核对结果 |
+| `cp_engagement_recital` | recital | accepted_solo_piano_recital | 实际独奏及验收台账 | 订单编号、实际日期地点和演奏时长、节目及技术状态、中断、确认权限及验收证据 | 按订单核对实际合格独奏及参考质量。仅计唯一验收交付，关联同一预订的排练及变化但不增加另一笔产出。 | item; min | 每次实际独奏及验收 | 每次实际独奏及验收 | 每次实际独奏及验收 | 每参考流 | 实际独奏及验收台账的原始记录、日期及核对结果 |
 | `cp_travel` | prepare | 演奏者交通和实际必要住宿 | 真实行程、出行及住宿记录 | 起讫、方式、相关车辆或牵引及能源、距离、使用人和活动原因、回程空驶、夜数、入住人数及交易覆盖 | 跟踪各实际独立行程和对应留宿，与订购人无关。区分车辆运行与购买的交通服务范围。 | vehicle-km; passenger-km; guest-night | 每个纳入路段及每夜 | 本曲目实际出发至返回 | 真实出发地、路线、服务商及承接方 | 每参考流 | 车辆资料、实际路线及记录、票据和供应单位明确的住宿记录。 |
-| `cp_power` | prepare; recital | 分设备和阶段用电 | 回路分表及设备状态记录 | 权属、地点、回路或设备、电网区域、校准、kWh 或分状态的实测 W 及小时、并行用途及实际时段 | 用范围相符的表计或实测功率和时间分阶段归属，核对当地准备、场馆彩排和现场演出的重叠。 | kWh; W; h | 每一阶段或代表性实测活动状态 | 实际准备、驻场彩排和现场运行时段 | 演奏者排练地点及场馆可归属回路 | 每参考流 | 带时点的表计及设备记录、阶段、不确定性和同期用途。 |
-| `cp_asset` | prepare; recital; support | 调律服务及三角钢琴实物供给 | 乐器及维修工单和活动记录 | 实物 ID 与类型、托管、所在地、各用途时段时数、已有和预计寿命、已完成作业、服务者、使用者、清单覆盖、适用的转交或终态记录 | 核实实物、已完成调律及归属。核对相符清单边界、全部使用者和对应工况。剩余寿命依据与实测运行分开披露。 | item; h; kg | 每次归属用琴和完成的调律，另记寿命估计变动或终态 | 实际使用周期及实际或有据的设计寿命 | 练习地点、场馆驻场乐器及实际调律方 | 每参考流 | 场馆和所有人资料、已完成工单、活动台账及适用的实际终态处置证明。 |
+| `cp_power_prepare` | prepare | preparation_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、演奏者准备设备和有记录的相关使用状态的实测 kWh 或实测 W 及时长、待机及供应边界 | 对演奏者准备设备和有记录的相关使用状态用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 演奏者准备设备和有记录的相关使用状态的每个实测时段 | 演奏者准备设备和有记录的相关使用状态的每个实测时段 | 演奏者准备设备和有记录的相关使用状态的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| `cp_power_recital` | recital | recital_rehearsal_electricity; recital_artist_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、单独计量的场馆排练及实际演奏用电负荷与时段的实测 kWh 或实测 W 及时长、待机及供应边界 | 对单独计量的场馆排练及实际演奏用电负荷与时段用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 单独计量的场馆排练及实际演奏用电负荷与时段的每个实测时段 | 单独计量的场馆排练及实际演奏用电负荷与时段的每个实测时段 | 单独计量的场馆排练及实际演奏用电负荷与时段的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| `cp_asset_recital` | recital | resident_piano_tuning | 调律工单及乐器关联 | 持续钢琴和工单编号、调律供应方、实际调律活动及时间、演奏范围和供应边界 | 核对可归属独奏的实际调律委托。以持续资产号关联 cp_asset_support，将调律服务与安装乐器负荷区分，对所有者或供应方已纳入的维护去重。 | h; item | 每次实际可归属的调律服务 | 每次实际可归属的调律服务 | 每次实际可归属的调律服务 | 每参考流 | 调律工单及乐器关联的原始记录、日期及核对结果 |
+| `cp_asset_support` | support | acoustic_grand_piano_share | 钢琴资产及分摊台账 | 持续钢琴编号、自有或租赁及部件清单、使用时长及排练、全用户寿命单位、剩余及已分配份额、维护及所有者和供应边界 | 以实际同一钢琴关联场馆使用并按有据相符寿命动因分摊。已分配及剩余份额核对至一。按工单号识别调律并排除已单计部分。 | item; h; cycle | 每次钢琴使用及全寿命台账更新 | 每次钢琴使用及全寿命台账更新 | 每次钢琴使用及全寿命台账更新 | 每参考流 | 钢琴资产及分摊台账的原始记录、日期及核对结果 |
 
 ### 计算规则
 
 | rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `accepted_recital_normalization` | `accepted_solo_piano_recital` 及对应投入行 | 每项匹配前景清单总量除以同组实际完成且经委托方验收的唯一场次正数。验收件数和表演时长分开。保留归属于本组的已结案失败或重试负担，可识别的未完作业结转至真实结案前不计产出。 | cp_engagement; 匹配的活动及在制记录 | 每一已验收服务项归属的交换量 | `mu-l2`; `tbs-booking`; `tbs-event`; `hillsdale-solo` |
-| `reconcile_trip_stay_and_kwh` | `solo_rail_transport`; `solo_road_vehicle`; `artist_hotel`; `preparation_electricity`; `recital_rehearsal_electricity`; `recital_artist_electricity` | 对实际段距离按合理份额归属后分基准分别求和。旅客公里为各铁路区段距离乘实际覆盖乘员数，车公里为有记录的小客车运行距离，客夜为适用入住人数乘住夜数。用互不重复的实测 kWh 或在匹配设备和阶段内用各状态的实测 W 乘小时数之和除以 1,000。先核对共用总量再归一。 | cp_travel; cp_power; 相应实际共用母量 | 每验收项的相符旅客公里、车公里、客夜或 kWh | `tbs-booking`; `spielberg-rider`; `greenbook-travel` |
-| `piano_life_and_tuning` | `acoustic_grand_piano_share`; `resident_piano_tuning` | 每台可识别整琴的归属工况除以相符全寿命工况。用所得件份额缩放声明覆盖的相符单台整琴清单。一次实际调律在物理支撑的用琴活动间分配，按验收件数归一前合计为一。分子中同一彩排或演出时段不得重复。 | cp_asset; cp_engagement; 相符的所有人和供方覆盖 | 每验收项的钢琴件份额及分列可归属的调律件份额 | `spielberg-rider`; `galway-piano` |
+| `accepted_recital_normalization` | `accepted_solo_piano_recital` 及对应投入行 | 每项匹配前景清单总量除以同组实际完成且经委托方验收的唯一场次正数。验收件数和表演时长分开。保留归属于本组的已结案失败或重试负担，可识别的未完作业结转至真实结案前不计产出。 | cp_engagement_prepare; cp_engagement_recital; 匹配的活动及在制记录 | 每一已验收服务项归属的交换量 | `mu-l2`; `tbs-booking`; `tbs-event`; `hillsdale-solo` |
+| `reconcile_trip_stay_and_kwh` | `solo_rail_transport`; `solo_road_vehicle`; `artist_hotel`; `preparation_electricity`; `recital_rehearsal_electricity`; `recital_artist_electricity` | 对实际段距离按合理份额归属后分基准分别求和。旅客公里为各铁路区段距离乘实际覆盖乘员数，车公里为有记录的小客车运行距离，客夜为适用入住人数乘住夜数。用互不重复的实测 kWh 或在匹配设备和阶段内用各状态的实测 W 乘小时数之和除以 1,000。先核对共用总量再归一。 | cp_travel; cp_power_prepare; cp_power_recital; 相应实际共用母量 | 每验收项的相符旅客公里、车公里、客夜或 kWh | `tbs-booking`; `spielberg-rider`; `greenbook-travel` |
+| `piano_life_and_tuning` | `acoustic_grand_piano_share`; `resident_piano_tuning` | 每台可识别整琴的归属工况除以相符全寿命工况。用所得件份额缩放声明覆盖的相符单台整琴清单。一次实际调律在物理支撑的用琴活动间分配，按验收件数归一前合计为一。分子中同一彩排或演出时段不得重复。 | cp_asset_recital; cp_asset_support; cp_engagement_prepare; cp_engagement_recital; 相符的所有人和供方覆盖 | 每验收项的钢琴件份额及分列可归属的调律件份额 | `spielberg-rider`; `galway-piano` |
 
 ### 数据质量要求
 

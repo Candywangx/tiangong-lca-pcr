@@ -157,7 +157,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_stage_power`
+- 采集协议：`cp_stage_power_stage`
 - 来源：`tdo-rider`
 
 ###### 演出更换用乙烯基舞台地面卷材（`replacement_vinyl_floor_covering`）
@@ -172,7 +172,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_stage`
 - 来源：`tdo-rider`; `greenbook-tour`
 
 #### 输出
@@ -195,7 +195,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_stage_power`
+- 采集协议：`cp_stage_power_perform`
 - 来源：`tdo-rider`
 
 ###### 现场木偶剧声音播放和扩声用电（`live_stage_sound_electricity`）
@@ -210,7 +210,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_stage_power`
+- 采集协议：`cp_stage_power_perform`
 - 来源：`tdo-rider`
 
 #### 输出
@@ -229,7 +229,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`method_formula`
-- 采集协议：`cp_show`
+- 采集协议：`cp_show_perform`
 - 来源：`unsd-96220`; `mifo-performance`; `tdo-rider`
 
 ### 过程：撤场、设备归属和材料去向（`strike`）
@@ -250,7 +250,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_stage_power`
+- 采集协议：`cp_stage_power_strike`
 - 来源：`tdo-rider`
 
 ###### 实体巡演木偶资产份额（`touring_puppet_asset_share`）
@@ -265,7 +265,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_strike`
 - 来源：`tdo-rider`; `greenbook-tour`
 
 ###### 巡演铝质布景支承组件份额（`touring_aluminium_set_support_share`）
@@ -280,7 +280,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_strike`
 - 来源：`tdo-rider`; `greenbook-tour`
 
 ###### 承接场馆舞台灯具资产份额（`host_stage_light_share`）
@@ -295,7 +295,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_strike`
 - 来源：`tdo-rider`; `greenbook-tour`
 
 ###### 承接场馆舞台扬声器资产份额（`host_stage_sound_share`）
@@ -310,7 +310,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_strike`
 - 来源：`tdo-rider`; `greenbook-tour`
 
 #### 输出
@@ -329,7 +329,7 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_assets`
+- 采集协议：`cp_assets_strike`
 - 来源：`tdo-rider`; `greenbook-tour`
 
 ## 7. 分配与共产品处理
@@ -345,18 +345,23 @@ Réseau Ontario 巡演报告记录了 Théâtre de l’Œil 的《176 pas》于 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_show` | stage; perform; strike | 交付演出及技术职责 | 合同、附件、舞台台账和签认或类似凭证 | 场次、日期和当地时间、场馆和剧目版本、职责表、可演状态、实际场长、实际中断、确认以及取消或在制 | 对照合同和实际承接方及剧团的资源。演出准备和验收在现场实证，观众人数分开。关联失败或重试和阶段截止及结案凭证。 | item; min; h | 每场接单、重跑、中断或交付以及相关工序 | 调度发运、场地到达至演出及装车和路线核对 | 实际室内承接场馆及剧团界面 | 每参考流 | 演出和技术记录及承接确认。 |
+| `cp_show_stage` | stage | 实际布置窗口、舞台方案与技术要求、准备尝试及供应方交接 | 布置及技术责任台账 | 活动及合同编号、批准技术要求、布置时点、实际技术核查、准备尝试、场方和制作方职责及交接 | 按约定职责核对真实布置与试验。按活动委托编号关联演出并保留实际尝试，完成布置不表示演出交付。 | min; record | 场地每次进场、布置及技术试验 | 场地每次进场、布置及技术试验 | 场地每次进场、布置及技术试验 | 每参考流 | 布置及技术责任台账的原始记录、日期及核对结果 |
+| `cp_show_perform` | perform | accepted_live_puppet_show | 演出及验收记录 | 活动编号、实际演出窗口和观众进入、场地和节目、打断及尝试、客户认可 | 按委托节目核对实际面向观众完成的演出，核实实质性中断，仅计一次合格验收。以委托编号关联布置和撤场。 | item; min | 场地每场完成演出及合同认可 | 场地每场完成演出及合同认可 | 场地每场完成演出及合同认可 | 每参考流 | 演出及验收记录的原始记录、日期及核对结果 |
+| `cp_show_strike` | strike | 同一委托的实际撤场、技术交还及未解决例外 | 撤场及场地交还记录 | 活动和场址编号、实际撤场窗口、延后及设备退回、技术交还及未决异常 | 按同一活动追踪实际撤场及剩余责任。按约登记交还并关联演出验收，单独交还不计另一次演出。 | min; record | 每次实际撤场或技术交还 | 每次实际撤场或技术交还 | 每次实际撤场或技术交还 | 每参考流 | 撤场及场地交还记录的原始记录、日期及核对结果 |
 | `cp_route` | tour | 巡演货运、独立客运及住宿 | 旅程及住宿记录 | 日期、起讫、停站、路线、方式、燃料或运输合同、真实距离、人员、实载净重、用途、共用空载段、按人或房的夜数 | 按合同和车辆绘制真实相连路段。把共车设备及人员运动归同一车，含多用途及回程。确认证实的住宿供应单位。 | vehicle-km; passenger-km; kg; guest-night | 每段或实际留宿 | 相关完整巡演、实际基地出发及定义返回范围 | 提供方、剧团、承接场馆及住宿 | 每参考流 | 里程表、旅行凭证、票据或等效证据及行程匹配。 |
-| `cp_stage_power` | stage; perform; strike | 必需场馆及剧团用电 | 表计或实测状态时长及提示记录 | 设备和舞台回路、时段及活动、kWh 或实测 W、调光或设备实际状态和工况、负荷范围、拥有人及同期用途 | 分别测量准备、现场和拆台的时段，区分辅助及必要基载。核实剧团与场馆阶段及捆绑覆盖。演出热或冷负荷须实测或有证据才计。与场馆总量核对。 | kWh; W; h | 每工序或代表性的运行间隔 | 相符演出时段及报告周期 | 场馆舞台和观众厅技术回路及巡演物资 | 每参考流 | 表计校准、时钟工序匹配及相容场馆台账。 |
-| `cp_assets` | stage; strike | 自有或供应资产、实际维修和废物 | 资产及维修清单、接收记录 | 身份和材料、实物质量或清单、先前及预计工况、场馆及拥有人、数据源阶段、更换净量、回用和归还或废弃及接收者 | 各设备和木偶或布景组件及阶段只算一次。记录实际驱动，按全场次及用户和期间归属完整寿命。真实废弃或回用单列，去向不设默认。 | item; kg; h | 安装、实测使用、维修、装车及退役 | 实际或有据寿命及相符巡演 | 剧团及另供场馆实物及废物处理 | 每参考流 | 设备或供方资料、活动台账及终态去向和处理。 |
+| `cp_stage_power_stage` | stage | setup_stage_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、实际布置、技术测试及场方和演出方舞台设备的实测 kWh 或实测 W 及时长、待机及供应边界 | 对实际布置、技术测试及场方和演出方舞台设备用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 实际布置、技术测试及场方和演出方舞台设备的每个实测时段 | 实际布置、技术测试及场方和演出方舞台设备的每个实测时段 | 实际布置、技术测试及场方和演出方舞台设备的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| `cp_stage_power_perform` | perform | live_stage_lighting_electricity; live_stage_sound_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、互不重叠的实际演出照明、音响支路及提示时点的实测 kWh 或实测 W 及时长、待机及供应边界 | 对互不重叠的实际演出照明、音响支路及提示时点用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 互不重叠的实际演出照明、音响支路及提示时点的每个实测时段 | 互不重叠的实际演出照明、音响支路及提示时点的每个实测时段 | 互不重叠的实际演出照明、音响支路及提示时点的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| `cp_stage_power_strike` | strike | strike_stage_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、实际撤场、关停及场地交还检查的实测 kWh 或实测 W 及时长、待机及供应边界 | 对实际撤场、关停及场地交还检查用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 实际撤场、关停及场地交还检查的每个实测时段 | 实际撤场、关停及场地交还检查的每个实测时段 | 实际撤场、关停及场地交还检查的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| `cp_assets_stage` | stage | replacement_vinyl_floor_covering | 舞台地面材料领用和更换台账 | 工单和物料批号、铺装乙烯基地材及更换部分、扣皮实测 kg、供应范围、退回库存 | 按库存批次称量或核对实际布置更换用地材。以物料及工单关联撤场拆除物，区分维修投入与耐用设备供应清单。 | kg | 每次实际布置维修或物料更换 | 每次实际布置维修或物料更换 | 每次实际布置维修或物料更换 | 每参考流 | 舞台地面材料领用和更换台账的原始记录、日期及核对结果 |
+| `cp_assets_strike` | strike | touring_puppet_asset_share; touring_aluminium_set_support_share; host_stage_light_share; host_stage_sound_share; discarded_vinyl_stage_covering | 共用设备结项及舞台废物台账 | 活动、持续资产或部件及供应方编号、按工序实际使用时段、全用户寿命活动、剩余使用量、废弃地材扣皮 kg 和接收方 | 以同一寿命及复用维修台账核对主办和巡演硬件份额。称量实际废弃地材，按批次关联布置进料并核对接收方；退回材料及供应方已计处理均不重计。 | item; h; cycle; kg | 每次资产结项、维修或有据废弃处置 | 每次资产结项、维修或有据废弃处置 | 每次资产结项、维修或有据废弃处置 | 每参考流 | 共用设备结项及舞台废物台账的原始记录、日期及核对结果 |
 
 ### 计算规则
 
 | rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_accepted_shows` | 归属清单 | 各实际归属活动除以同组唯一完成且验收场数的正数。纳入归属的失败或重跑及共用布台。期初累积活动按匹配结案只计一次，未完成演出不计产出。 | cp_show; 匹配巡演及技术活动 | 每参考流的交换量 | `mifo-performance`; `tdo-rider`; `greenbook-tour` |
-| `route_and_energy_reconcile` | 车辆、独立客运和舞台用电 | 合计各实际车辆独立路径，含相关回程和空载，共车人员不另计。实际采用独立客运时，以实际参加人数乘相应距离。舞台按实测 W × 小时积分除以 1,000，或累计无重叠实测 kWh。各实际共用母量在各方间只分配一次。 | cp_route; cp_stage_power; 实际共用总量 | 分阶段车公里、相容旅客公里及 kWh 和来源 | `tdo-rider`; `greenbook-tour` |
-| `whole_life_allocation` | 耐用资产和分列废物 | 观测资产件或清单及退役质量乘归属工况占相符整寿命工况的比例。场馆灯具采用实际舞台工况；木偶布景纳入引起适用磨损、容量或更换的所有用途。归一前核对各用户、期间及退役。 | cp_assets; cp_show; cp_stage_power | 每参考流的归属资产或物质质量 | `greenbook-tour` |
+| `normalize_accepted_shows` | 归属清单 | 各实际归属活动除以同组唯一完成且验收场数的正数。纳入归属的失败或重跑及共用布台。期初累积活动按匹配结案只计一次，未完成演出不计产出。 | cp_show_stage; cp_show_perform; cp_show_strike; 匹配巡演及技术活动 | 每参考流的交换量 | `mifo-performance`; `tdo-rider`; `greenbook-tour` |
+| `route_and_energy_reconcile` | 车辆、独立客运和舞台用电 | 合计各实际车辆独立路径，含相关回程和空载，共车人员不另计。实际采用独立客运时，以实际参加人数乘相应距离。舞台按实测 W × 小时积分除以 1,000，或累计无重叠实测 kWh。各实际共用母量在各方间只分配一次。 | cp_route; cp_stage_power_stage; cp_stage_power_perform; cp_stage_power_strike; 实际共用总量 | 分阶段车公里、相容旅客公里及 kWh 和来源 | `tdo-rider`; `greenbook-tour` |
+| `whole_life_allocation` | 耐用资产和分列废物 | 观测资产件或清单及退役质量乘归属工况占相符整寿命工况的比例。场馆灯具采用实际舞台工况；木偶布景纳入引起适用磨损、容量或更换的所有用途。归一前核对各用户、期间及退役。 | cp_assets_stage; cp_assets_strike; cp_show_stage; cp_show_perform; cp_show_strike; cp_stage_power_stage; cp_stage_power_perform; cp_stage_power_strike | 每参考流的归属资产或物质质量 | `greenbook-tour` |
 
 ### 数据质量要求
 

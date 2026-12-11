@@ -92,7 +92,7 @@ measurement_rules:
       name: "Mass"
       uuid: ""
     required_unit: "kg"
-    rule: "Collect physical tape separately through cp_carrier; length requires actual supplier linear mass or traceable weighing, not recorded duration."
+    rule: "Collect physical tape separately through cp_carrier_capture; cp_carrier_finish; length requires actual supplier linear mass or traceable weighing, not recorded duration."
   - id: service_unit
     applies_to: "recording_service; mastering_service; hosted_storage"
     required_property_ref:
@@ -133,7 +133,7 @@ process_inventory:
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Meter attributable preparation, audition and project-support electricity. This UUID applies only to CN grid-average user supply below 1 kV. Other supply needs a specific verified flow and the same measured accounting."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_energy."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_energy_prepare; cp_energy_capture; cp_energy_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -141,7 +141,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_prepare
               source_ids: []
             ranges: []
       waste:
@@ -168,7 +168,7 @@ process_inventory:
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Meter recording, monitoring, recorder charging and actual studio ventilation/support. Apply the same CN below-1-kV condition; exclude provider-covered energy to avoid duplication."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_energy."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_energy_prepare; cp_energy_capture; cp_energy_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -176,7 +176,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_capture
               source_ids: []
             ranges: []
         - row_id: blank_tape
@@ -186,7 +186,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Conditional on actual analogue capture or mix print. Identify tape grade, backing, coating, width and length from supplier records; weigh issued/returned tape. This is the physical carrier, not the intellectual original; no assumed tape formulation."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_carrier."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_carrier_capture; cp_carrier_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -194,7 +194,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_carrier
+              collection_protocol_id: cp_carrier_capture
               source_ids: []
             ranges: []
         - row_id: microphone_share
@@ -204,7 +204,7 @@ process_inventory:
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
           description: "Conditional on actual use of an owned condenser microphone; identify model and manufacturing dataset. Attribute supported production share by recorded utilization. Other microphone types require separate rows; service-included devices are not counted twice."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_equipment."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_equipment_capture; cp_equipment_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -212,7 +212,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_equipment
+              collection_protocol_id: cp_equipment_capture
               source_ids: []
             ranges: []
         - row_id: recorder_share
@@ -222,7 +222,7 @@ process_inventory:
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
           description: "Conditional on a separate owned recording machine. Declare digital/analogue model, channels, recording medium and configuration. Its manufacturing share is based on actual utilization, not its nameplate power or an invented lifetime."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_equipment."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_equipment_capture; cp_equipment_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -230,7 +230,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_equipment
+              collection_protocol_id: cp_equipment_capture
               source_ids: []
             ranges: []
         - row_id: recording_service
@@ -240,7 +240,7 @@ process_inventory:
           property_unit: "Time / h"
           description: "Conditional on outsourced capture. Specify session, crew, devices, travel and deliverable; obtain supplier inventory and actual session hours. If the provider delivers a pre-existing original instead, use source_original, not both for the same burden."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_service."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_service_capture; cp_service_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -248,7 +248,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_service
+              collection_protocol_id: cp_service_capture
               source_ids: []
             ranges: []
         - row_id: source_original
@@ -311,7 +311,7 @@ process_inventory:
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Meter editing, mixing, actual mastering, verification, pre-acceptance backups and operator-side delivery. Apply the same CN below-1-kV condition. Record actual processing hours and support; no conversion from track duration or GB to electricity."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_energy."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_energy_prepare; cp_energy_capture; cp_energy_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -319,7 +319,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_finish
               source_ids: []
             ranges: []
         - row_id: workstation_share
@@ -329,7 +329,7 @@ process_inventory:
           property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
           description: "Attribute workstation manufacturing used across all project stages once here, with actual configuration and supported utilization denominator. DAW processing and synthesis are logged as actual operations; no default workstation or service life."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_equipment."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_equipment_capture; cp_equipment_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -337,7 +337,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_equipment
+              collection_protocol_id: cp_equipment_finish
               source_ids: []
             ranges: []
         - row_id: mastering_service
@@ -347,7 +347,7 @@ process_inventory:
           property_unit: "Time / h"
           description: "Conditional on outsourced mastering actually required for the declared accepted stage. Fix deliverable format, channels, version and provider scope; collect real session hours and provider inventory. A raw-recording original does not require invented mastering."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_service."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_service_capture; cp_service_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -355,7 +355,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_service
+              collection_protocol_id: cp_service_finish
               source_ids: []
             ranges: []
         - row_id: hosted_storage
@@ -365,7 +365,7 @@ process_inventory:
           property_unit: "Time / h"
           description: "Include contracted project storage attributable to the original until both actual acceptance and first agreed delivery are complete, including any interval between them. Record capacity, region, redundancy and retention, and reconcile capacity-time with the supplier inventory and actual service-hour basis. Account for ongoing archival operation after both endpoints separately. File size in GB does not establish energy use in kWh."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_service."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_service_capture; cp_service_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -373,7 +373,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_service
+              collection_protocol_id: cp_service_finish
               source_ids: []
             ranges: []
       waste:
@@ -409,7 +409,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Conditional on actual discarded tape from production; weigh this segregated stream and retain composition and treatment evidence. Recorded tape delivered as original embodiment is not waste. Do not claim automatic recycling credits."
           amount:
-            expression: "Attributable measured exchange amount per declared reference flow; cp_carrier."
+            expression: "Attributable measured exchange amount per declared reference flow; cp_carrier_capture; cp_carrier_finish."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -417,7 +417,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_carrier
+              collection_protocol_id: cp_carrier_finish
               source_ids: []
             ranges: []
       elementary:
@@ -449,54 +449,114 @@ dataset_production:
       site_scope: "all operator/provider sites"
       aggregation_rule: "per declared reference flow"
       quality_evidence: "original checksum or analogue carrier ID; signed acceptance; component ledger"
-    - protocol_id: cp_energy
-      process_id: "prepare_capture_finish"
-      flow_role: "electricity"
-      record_type: "Meter and job records"
-      raw_fields: "meter; timestamps; kWh; task; site; voltage; power profile; standby/support; provider coverage"
-      collection_method: "Submeter jobs or reconcile interval meters with measured device power and occupancy logs; convert measured kWh to MJ"
-      unit: "MJ"
-      frequency: "each session and processing/delivery interval"
-      temporal_coverage: "all project work including failed takes and backup"
-      site_scope: "all included sites"
+    - protocol_id: cp_energy_prepare
+      process_id: "prepare"
+      flow_role: "prep_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for planning and prepared recording setup equipment, standby and supplier boundary"
+      collection_method: "Record actual electricity for planning and prepared recording setup equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for planning and prepared recording setup equipment"
+      temporal_coverage: "Each metered interval for planning and prepared recording setup equipment"
+      site_scope: "Each metered interval for planning and prepared recording setup equipment"
       aggregation_rule: "per declared reference flow"
-      quality_evidence: "calibrated meters; job logs; assigned-total reconciliation"
-    - protocol_id: cp_carrier
-      process_id: "capture_finish"
-      flow_role: "blank_tape; discarded_tape"
-      record_type: "Carrier balance"
-      raw_fields: "grade; backing/coating; width; length; kg issued/returned/retained/discarded; treatment"
-      collection_method: "Weigh actual tape or use verified grade-specific measured linear mass; reconcile embodied delivered tape separately from waste"
-      unit: "kg"
-      frequency: "each issue/return/discard"
-      temporal_coverage: "full declared analogue work"
-      site_scope: "operator and relevant providers"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_energy_capture
+      process_id: "capture"
+      flow_role: "capture_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for actual recording locations and recorder/monitoring workloads, including technical retries, standby and supplier boundary"
+      collection_method: "Record actual electricity for actual recording locations and recorder/monitoring workloads, including technical retries using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for actual recording locations and recorder/monitoring workloads, including technical retries"
+      temporal_coverage: "Each metered interval for actual recording locations and recorder/monitoring workloads, including technical retries"
+      site_scope: "Each metered interval for actual recording locations and recorder/monitoring workloads, including technical retries"
       aggregation_rule: "per declared reference flow"
-      quality_evidence: "calibrated weighing; supplier specifications; stock/treatment ledger"
-    - protocol_id: cp_equipment
-      process_id: "capture_finish"
-      flow_role: "microphone_share; recorder_share; workstation_share"
-      record_type: "Asset utilization"
-      raw_fields: "asset ID; model; configuration; production inventory; actual task hours; supported lifetime/cumulative service activity; justified expected lifetime; period share; prior cumulative fractions; assigned fraction; remaining fraction; sensitivity; subsequent reconciliation; actual acceptance timestamp; actual first-delivery completion timestamp; attributable activity between those endpoints"
-      collection_method: "Link real assets to manufacturing inventories and task logs; verify lifetime/service denominator and persistent cross-project/cross-period ledger. Distribute only an already attributed period share in observation-only accounting; reconcile cumulative fractions at most 1. Unknown denominator/share requires review, no default lifespan"
-      unit: "item"
-      frequency: "each project and asset update"
-      temporal_coverage: "Full project activity through both actual acceptance and first agreed delivery completion, ending at the later recorded endpoint; do not assume coincidence"
-      site_scope: "owned equipment at included sites"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_energy_finish
+      process_id: "finish"
+      flow_role: "finish_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for editing, restoration, mastering and verification equipment under the original operator's boundary, standby and supplier boundary"
+      collection_method: "Record actual electricity for editing, restoration, mastering and verification equipment under the original operator's boundary using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for editing, restoration, mastering and verification equipment under the original operator's boundary"
+      temporal_coverage: "Each metered interval for editing, restoration, mastering and verification equipment under the original operator's boundary"
+      site_scope: "Each metered interval for editing, restoration, mastering and verification equipment under the original operator's boundary"
       aggregation_rule: "per declared reference flow"
-      quality_evidence: "persistent asset ledger; lifetime/period-share evidence; cumulative share conservation; sensitivity; subsequent reconciliation"
-    - protocol_id: cp_service
-      process_id: "capture_finish"
-      flow_role: "recording_service; mastering_service; hosted_storage"
-      record_type: "Provider activity ledger"
-      raw_fields: "provider; session/service h; capacity; region; redundancy; delivery; energy/equipment/travel coverage; actual acceptance timestamp; actual first-delivery completion timestamp; attributable activity between those endpoints"
-      collection_method: "Obtain session/storage activity and supplier inventory; reconcile capacity-time and service-hour definition and avoid owned/provider overlap"
-      unit: "h"
-      frequency: "each supplier delivery/interval"
-      temporal_coverage: "Full project activity through both actual acceptance and first agreed delivery completion, ending at the later recorded endpoint; do not assume coincidence"
-      site_scope: "declared providers/sites"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_carrier_capture
+      process_id: "capture"
+      flow_role: "blank_tape"
+      record_type: "Tape issue and use log"
+      raw_fields: "Stock and batch IDs, blank tape composition, issue and usable return counts, tared kg by carrier, pickup/use time"
+      collection_method: "Reconcile blank carrier issued, used and returned by stock ID. Measure traceable actual count/mass without treating issued tape as waste. Pass irrecoverable stock identity to finishing for disposition."
+      unit: "item; kg"
+      frequency: "Each capture stock issue and usable return"
+      temporal_coverage: "Each capture stock issue and usable return"
+      site_scope: "Each capture stock issue and usable return"
       aggregation_rule: "per declared reference flow"
-      quality_evidence: "supplier environmental inventory; activity ledger; scope reconciliation"
+      quality_evidence: "Dated source records and reconciliation for tape issue and use log"
+    - protocol_id: cp_carrier_finish
+      process_id: "finish"
+      flow_role: "discarded_tape"
+      record_type: "Carrier waste and custody log"
+      raw_fields: "Stock and disposition IDs, tared kg for rejected and lost items, carrier grade, actual recovered/returned count, destination and treatment scope"
+      collection_method: "Match cut-offs and losses to the capture stock ledger, verify net waste quantity and its physical handling. Distinguish retained original or delivered medium from treatment and avoid counting returns as loss."
+      unit: "kg; item"
+      frequency: "Each actual finishing disposition or treatment handoff"
+      temporal_coverage: "Each actual finishing disposition or treatment handoff"
+      site_scope: "Each actual finishing disposition or treatment handoff"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Dated source records and reconciliation for carrier waste and custody log"
+    - protocol_id: cp_equipment_capture
+      process_id: "capture"
+      flow_role: "microphone_share; recorder_share"
+      record_type: "Recording equipment usage ledger"
+      raw_fields: "Persistent microphone and recorder IDs, project recording and idle-use intervals, configuration, part and provider coverage, supported life driver"
+      collection_method: "Attribute actual microphone and recorder use from recording states and whole-life activity in the persistent asset ledger, closing assigned and remaining shares. Link any continued finishing use by the same asset IDs and exclude duplicated provider or component burdens."
+      unit: "item; h; cycle"
+      frequency: "Each capture use and matched all-user asset period"
+      temporal_coverage: "Each capture use and matched all-user asset period"
+      site_scope: "Each capture use and matched all-user asset period"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Dated source records and reconciliation for recording equipment usage ledger"
+    - protocol_id: cp_equipment_finish
+      process_id: "finish"
+      flow_role: "workstation_share"
+      record_type: "Finishing workstation usage ledger"
+      raw_fields: "Workstation ID, actual editing and mastering use including retries, expected/actual lifetime totals, replacement and provider coverage"
+      collection_method: "Assign only the workstation share tied to finishing logs. Reconcile its cohort-based and remaining fractions to the supported whole-life driver, using the same hardware and component IDs if used in capture. Remove overlap with mastering provider equipment."
+      unit: "item; h; cycle"
+      frequency: "Each workstation deployment, maintenance or reassessment in finishing"
+      temporal_coverage: "Each workstation deployment, maintenance or reassessment in finishing"
+      site_scope: "Each workstation deployment, maintenance or reassessment in finishing"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Dated source records and reconciliation for finishing workstation usage ledger"
+    - protocol_id: cp_service_capture
+      process_id: "capture"
+      flow_role: "recording_service"
+      record_type: "Purchased recording activity record"
+      raw_fields: "Project and provider IDs, commissioned capture period, actual operated recording work and reruns, equipment, energy and travel inclusions"
+      collection_method: "Match provider logs to the actual recording work and distinct sourced inventory. Include the commissioned recording only to the verified boundary; avoid repeating operator equipment or energy and link original acceptance separately."
+      unit: "h; item"
+      frequency: "Each purchased recording job or rework in the capture period"
+      temporal_coverage: "Each purchased recording job or rework in the capture period"
+      site_scope: "Each purchased recording job or rework in the capture period"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Dated source records and reconciliation for purchased recording activity record"
+    - protocol_id: cp_service_finish
+      process_id: "finish"
+      flow_role: "mastering_service; hosted_storage"
+      record_type: "Purchased mastering and hosted storage log"
+      raw_fields: "Project and provider IDs, mastering activity/time, retries, retained capacity and time, service coverage and handoff timing"
+      collection_method: "Match evidenced mastering and actual hosting to separately identified provider activities; integrate capacity over actual occupied time. Reconcile bundled electricity or transport and link readiness to cp_acceptance without counting another accepted output."
+      unit: "h; item; GB·h"
+      frequency: "Each finishing provider job or occupied hosted interval through handoff"
+      temporal_coverage: "Each finishing provider job or occupied hosted interval through handoff"
+      site_scope: "Each finishing provider job or occupied hosted interval through handoff"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Dated source records and reconciliation for purchased mastering and hosted storage log"
     - protocol_id: cp_asset
       process_id: "capture"
       flow_role: "source_original"
@@ -526,7 +586,9 @@ dataset_production:
       applies_to: "prep_electricity; capture_electricity; finish_electricity"
       rule: "MJ = attributable measured kWh × 3.6; preserve the original denominator."
       inputs:
-        - cp_energy
+        - cp_energy_prepare
+        - cp_energy_capture
+        - cp_energy_finish
         - "measured kWh"
       output: "MJ per declared reference flow"
       source_ids: []
@@ -542,7 +604,8 @@ dataset_production:
       applies_to: "recording_service; mastering_service; hosted_storage"
       rule: "Reconcile actual specified activity with provider inventory; duration/capacity alone cannot determine energy."
       inputs:
-        - cp_service
+        - cp_service_capture
+        - cp_service_finish
         - "provider inventory"
       output: "service amount per declared reference flow"
       source_ids: []
@@ -558,7 +621,7 @@ dataset_production:
     - id: quality_activity
       applies_to: "all inventory rows"
       requirement: "Reconcile complete operations, material stocks, support, equipment and suppliers; disclose missing measurements/upstream inventories with uncertainty, never as zero. Verify equipment cumulative shares across all projects/periods, lifetime/service denominator and subsequent updates; unsubstantiated denominator or period share remains under review."
-      evidence: "cp_energy; cp_carrier; cp_equipment; cp_service"
+      evidence: "cp_energy_prepare; cp_energy_capture; cp_energy_finish; cp_carrier_capture; cp_carrier_finish; cp_equipment_capture; cp_equipment_finish; cp_service_capture; cp_service_finish"
     - id: quality_representative
       applies_to: "accepted_original"
       requirement: "Declare genre, route, duration, stage, component reuse and population represented. One count cannot justify comparison between unlike originals."
@@ -613,18 +676,18 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6c3d58d8bfa1ece1a7fa4418fc9d4ba70a555c1ce5b8928637a98da6b17a3363"
+  source_sha256: "sha256:d11f45a8c88de03141bd35d2d937ca6daef15b0f22f8368719c038e968d01f13"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5433"
+    - unit_id: "normative_5460"
       family: "system_boundary"
       span:
         start:
-          offset: 5433
+          offset: 5460
           line: 58
           column: 1
         end:
-          offset: 7873
+          offset: 7900
           line: 78
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Defined recording project with existing source inputs and installed facilities; neither inputs nor facilities are assumed burden-free |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Recorded-sound original creation and initial acceptance delivery; classification does not establish another original identity |\n| recursive_input_rule | Versioned pre-existing recordings enter with declared upstream production shares; internal capture is foreground; parent and component shares must reconcile |\n| upstream_dataset_requirement | Verified electricity, carrier, source-original, service, travel and equipment-production inventories; disclose omissions |\n| disclosure | Stage/component hierarchy; actual operations/sites/time; owner/provider split; facility support; backup/delivery cutoff; downstream exclusions; upstream gaps |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_creation` | Include actual preparation, recording/creation, retries, processing, technical checks, pre-acceptance storage and initial agreed delivery. Select operations from the real route; not all recordings require a mixed or mastered version. | un-cpc-sound-originals |\n| `boundary_stage` | Declare the accepted stage and supporting components. For music, tracking, approved mix and mastered mix are distinct handoffs; carry prior burdens forward once rather than repeatedly treating them as new independent creations. | academy-delivery-2025 |\n| `boundary_downstream` | Record actual acceptance and completion of the first agreed delivery separately; creation ends only when both are complete. Retain attributable storage, support, services and equipment activity between those endpoints. Separate ongoing preservation after that boundary, later media replication, downloads, streaming, transmission and listening. Initial delivery network activity, physical carriers and shipping actually used must be recorded; no default network-energy coefficient. |  |\n| `boundary_actual` | Screen actual facility utilities, fuels, releases, consumables, equipment, travel and wastes. Add one specific row for each present exchange omitted here; no assumed generator/refrigerant emissions. Electricity supplier emissions are upstream. Missing upstream inventories prevent a complete cradle-to-gate claim. |  |\n\n"
@@ -644,11 +707,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5433
+              offset: 5460
               line: 58
               column: 1
             end:
-              offset: 5454
+              offset: 5481
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -664,15 +727,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20203"
+    - unit_id: "normative_20670"
       family: "allocation"
       span:
         start:
-          offset: 20203
+          offset: 20670
           line: 324
           column: 1
         end:
-          offset: 21785
+          offset: 22252
           line: 332
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocate_shared` | Subdivide jobs first. Attribute shared meters using actual measured device power/occupancy and task logs; explain standby, ventilation and support shares and reconcile all assignments. Supplier storage/network inventory uses actual capacity-time/transfers and service scope, not price or universal kWh/GB. |  |\n| `allocate_original` | Prefer subdivision of jointly produced originals; otherwise justify physical shared-work fractions and sensitivity. Failed takes/revisions belong to the accepted asset. Keep component/set, raw/mix/master and radio/sound overlap burdens traceable and counted once; rights or royalty sales are not co-products. |  |\n| `allocate_equipment` | Attribute real equipment manufacturing with a persistent asset ledger across all projects and periods. Measured project use is only the numerator; the denominator must cover supported actual lifetime/cumulative service activity or a justified expected lifetime, with sensitivity and subsequent reconciliation. Cumulative allocated manufacturing fractions across every project and period must not exceed 1, and must never reset at a new project or observation window. An observed-period method distributes only the already attributed manufacturing fraction of that period, not a whole asset inventory in every period. Unknown lifetime, denominator or period share requires explicit review; no default life or mass. Avoid service/rental/equipment duplication and automatic waste credits. |  |\n\n"
@@ -692,11 +755,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20203
+              offset: 20670
               line: 324
               column: 1
             end:
-              offset: 20243
+              offset: 20710
               line: 324
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -712,16 +775,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28963"
+    - unit_id: "normative_34482"
       family: "validation"
       span:
         start:
-          offset: 28963
-          line: 363
+          offset: 34482
+          line: 368
           column: 1
         end:
-          offset: 30223
-          line: 372
+          offset: 35742
+          line: 377
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_reference` | Require all qualifiers, one complete accepted recorded asset and 1 item linked to accepted_original; reject unrecorded scripts, uses, fees and replicas as original output. | un-cpc-sound-originals |\n| `validate_overlap` | Verify stage/set/component and radio/sound relationships. A reused existing original has a traced upstream share; common production cannot be counted anew for another classification or rights sale. | un-cpc-radio-originals |\n| `validate_coverage` | Check each actual route, retry, backup, initial delivery and support activity; screen releases and retain atomic additions. Reconcile operator/provider attribution and disclose missing identities and upstream burdens before any complete lifecycle claim. Reject resetting a whole asset manufacturing inventory per project/period or cumulative asset shares above 1; require review for unsupported lifetime, denominator or period share. |  |\n| `validate_units` | Preserve original count, physical carrier mass, electrical MJ, provider hours and passenger-distance. Inspect public identity route/property/unit, not just names; never map GB directly to kWh or rewrite public properties. |  |\n\n"
       headings:
@@ -740,12 +803,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28963
-              line: 363
+              offset: 34482
+              line: 368
               column: 1
             end:
-              offset: 28985
-              line: 363
+              offset: 34504
+              line: 368
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -764,194 +827,194 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_creation"
       identity_kind: "explicit"
-      unit_id: "normative_5433"
+      unit_id: "normative_5460"
       source_span:
         start:
-          offset: 6458
+          offset: 6485
           line: 73
           column: 1
         end:
-          offset: 6742
+          offset: 6769
           line: 73
           column: 285
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_stage"
       identity_kind: "explicit"
-      unit_id: "normative_5433"
+      unit_id: "normative_5460"
       source_span:
         start:
-          offset: 6743
+          offset: 6770
           line: 74
           column: 1
         end:
-          offset: 7017
+          offset: 7044
           line: 74
           column: 275
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_downstream"
       identity_kind: "explicit"
-      unit_id: "normative_5433"
+      unit_id: "normative_5460"
       source_span:
         start:
-          offset: 7018
+          offset: 7045
           line: 75
           column: 1
         end:
-          offset: 7530
+          offset: 7557
           line: 75
           column: 513
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_actual"
       identity_kind: "explicit"
-      unit_id: "normative_5433"
+      unit_id: "normative_5460"
       source_span:
         start:
-          offset: 7531
+          offset: 7558
           line: 76
           column: 1
         end:
-          offset: 7871
+          offset: 7898
           line: 76
           column: 341
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_shared"
       identity_kind: "explicit"
-      unit_id: "normative_20203"
+      unit_id: "normative_20670"
       source_span:
         start:
-          offset: 20297
+          offset: 20764
           line: 328
           column: 1
         end:
-          offset: 20629
+          offset: 21096
           line: 328
           column: 333
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_original"
       identity_kind: "explicit"
-      unit_id: "normative_20203"
+      unit_id: "normative_20670"
       source_span:
         start:
-          offset: 20630
+          offset: 21097
           line: 329
           column: 1
         end:
-          offset: 20967
+          offset: 21434
           line: 329
           column: 338
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_equipment"
       identity_kind: "explicit"
-      unit_id: "normative_20203"
+      unit_id: "normative_20670"
       source_span:
         start:
-          offset: 20968
+          offset: 21435
           line: 330
           column: 1
         end:
-          offset: 21783
+          offset: 22250
           line: 330
           column: 816
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_28963"
+      unit_id: "normative_34482"
       source_span:
         start:
-          offset: 29039
-          line: 367
+          offset: 34558
+          line: 372
           column: 1
         end:
-          offset: 29262
-          line: 367
+          offset: 34781
+          line: 372
           column: 224
     - pointer: "/validation_rules/1"
       rule_id: "validate_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_28963"
+      unit_id: "normative_34482"
       source_span:
         start:
-          offset: 29263
-          line: 368
+          offset: 34782
+          line: 373
           column: 1
         end:
-          offset: 29510
-          line: 368
+          offset: 35029
+          line: 373
           column: 248
     - pointer: "/validation_rules/2"
       rule_id: "validate_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_28963"
+      unit_id: "normative_34482"
       source_span:
         start:
-          offset: 29511
-          line: 369
+          offset: 35030
+          line: 374
           column: 1
         end:
-          offset: 29973
-          line: 369
+          offset: 35492
+          line: 374
           column: 463
     - pointer: "/validation_rules/3"
       rule_id: "validate_units"
       identity_kind: "explicit"
-      unit_id: "normative_28963"
+      unit_id: "normative_34482"
       source_span:
         start:
-          offset: 29974
-          line: 370
+          offset: 35493
+          line: 375
           column: 1
         end:
-          offset: 30221
-          line: 370
+          offset: 35740
+          line: 375
           column: 248
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5433"
+      unit_id: "normative_5460"
       source_span:
         start:
-          offset: 5433
+          offset: 5460
           line: 58
           column: 1
         end:
-          offset: 5454
+          offset: 5481
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5433"
+      unit_id: "normative_5460"
       source_span:
         start:
-          offset: 5482
+          offset: 5509
           line: 62
           column: 1
         end:
-          offset: 6404
+          offset: 6431
           line: 69
           column: 175
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20203"
+      unit_id: "normative_20670"
       source_span:
         start:
-          offset: 20203
+          offset: 20670
           line: 324
           column: 1
         end:
-          offset: 20243
+          offset: 20710
           line: 324
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28963"
+      unit_id: "normative_34482"
       source_span:
         start:
-          offset: 28963
-          line: 363
+          offset: 34482
+          line: 368
           column: 1
         end:
-          offset: 28985
-          line: 363
+          offset: 34504
+          line: 368
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -960,5 +1023,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6c3d58d8bfa1ece1a7fa4418fc9d4ba70a555c1ce5b8928637a98da6b17a3363"
-  generated_content_sha256: "sha256:0eef83d97b21ee893365c7febbb0c11b1df70028de708c1fa9dc66a73310b3a7"
+    sha256: "sha256:d11f45a8c88de03141bd35d2d937ca6daef15b0f22f8368719c038e968d01f13"
+  generated_content_sha256: "sha256:bda6d6f7f2a868f411e4e502cc88cac006c0efcc5e260d1035f2476ec72b319e"

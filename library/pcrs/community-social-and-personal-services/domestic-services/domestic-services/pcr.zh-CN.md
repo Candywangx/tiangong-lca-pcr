@@ -143,7 +143,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_wash`
 - 来源：`ornl-bern-washer-1998`
 
 ###### 配制液体洗衣剂（`wash_detergent`）
@@ -158,7 +158,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_supply`
+- 采集协议：`cp_supply_wash`
 - 来源：`ornl-bern-washer-1998`
 
 #### 输出
@@ -177,7 +177,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_wash`
 - 来源：`ornl-bern-washer-1998`
 
 ###### 丢弃的截留棉绒屑（`captured_cotton_lint`）
@@ -192,7 +192,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_supply`
+- 采集协议：`cp_supply_wash`
 - 来源：`ornl-bern-washer-1998`
 
 ### 过程：晾晒、检查、折叠及交回（`handover`）
@@ -230,7 +230,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_handover`
 - 来源：`ornl-bern-washer-1998`
 
 ### 过程：归属洗衣设备、出行和材料处理（`support`）
@@ -390,7 +390,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_supply`
+- 采集协议：`cp_supply_support`
 - 来源：`eu-pef-annex-i`
 
 ###### 损坏后丢弃的棉质家用纺织品（`waste_textile`）
@@ -405,7 +405,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_supply`
+- 采集协议：`cp_supply_support`
 - 来源：`eu-pef-annex-i`
 
 ## 7. 分配与共产品处理
@@ -425,9 +425,11 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_intake | intake | intake_textiles | 雇佣与托管台账 | 去标识化服务点及工作指派；雇佣关系；批次和物品编号；成分；脏污；接收质量、含水和皮重；期初/期末状态 | 核实家庭雇佣及工作指派；称量合格批次，分类和交回沿用物品编号，区分混合和不合格批次 | kg | 每次接收及路线例外 | 同一批次队列从接收到最终处置 | 私人家庭接收点 | 每 1 kg 参考流 | 工作指派或工资记录；物品核对；有效皮重 |
 | cp_accept | handover | accepted_laundry_service | 交回与验收台账 | 批次及物品编号；秤及皮重；至少两次干态称量；间隔；温湿度；声明的稳定限值；验收清单/结果和交回日期；返洗关联 | 声明相互可比的调湿及干燥终点；按规定间隔重复称量净重，直至差值在有依据的容差内且无潮湿；按约定判据核对所有物品、可见脏污、残留和损坏，每个验收批次只计一次 | kg | 每次验收交回及每次拒收 | 从接收到交回整体队列及未完结物品 | 同一家庭交回点 | 每 1 kg 参考流 | 可溯源秤及复称读数；验收记录；首次失败关联 |
-| cp_power | wash; support | wash_electricity | 设备及辅助用电计量 | 设备编号；时间戳；表读数；单位；模式；周期或设置；运行、机内加热、待机和清洁；交叉使用；供电 | 分段独立计量并校准仪表；与批次及服务点记录核对运行、待机和辅助用电总量；插座读数含机内加热时不再重复加计 | kWh | 每一周期和合格辅助时段 | 全部队列活动及分配所需的全使用时段 | 洗衣机电源及独立计量的服务用电点 | 每 1 kg 参考流 | 校准；表计轨迹；时段和分配校核 |
-| cp_water | wash; handover | wash_mains_water; wash_effluent; drying_vapour | 水量及含水台账 | 水源、进排水读数；仪表编号；程序；相关时记录洗衣剂含水；进料含水；脱水后质量；最终干态质量；滴水、漏水、残余物与去向 | 尽可能分别计量进水和排水；记录重复漂洗及辅助程序，核实市政污水管网。脱水后立即称量同批织物，并在验收干态交回时称量。适用时校正已收集滴水、雨水、其他转移和材料变化 | L; kg | 每个计量批次及辅助周期；连续监测不可行时采用有记录的代表性采样 | 匹配的洗涤和晾晒队列 | 洗衣机进水口、排水口、分类点和室外晾衣绳 | 每 1 kg 参考流 | 已校准水表和秤；水量平衡容差；供应方或接管凭证 |
-| cp_supply | wash; support | wash_detergent; waste_bottle; waste_textile; captured_cotton_lint | 配方与废物台账 | 实际投量；期初库存、采购、损失及期末库存；按需记录密度；包装材料、部件及质量；棉屑和废弃纺织品编号、质量及处理 | 称量实际投量并追踪出库；分项计量包装部件、截留棉屑和废弃纺织品，核实实际处理路径。核对采购和存货变化，记录洗衣剂余量并避免重复计入 | kg | 每次投量、每次收集或处置；声明残余物干湿状态 | 同一队列或已核对各期的收货、消耗和废弃 | 家庭储存处、洗衣机及废物交接点 | 每 1 kg 参考流 | 配方标签和投量记录；皮重；材料及收运凭证；废物交接追踪 |
+| cp_power | wash | wash_electricity | 设备及辅助用电计量 | 设备编号；时间戳；表读数；单位；模式；周期或设置；运行、机内加热、待机和清洁；交叉使用；供电 | 分段独立计量并校准仪表；与批次及服务点记录核对运行、待机和辅助用电总量；插座读数含机内加热时不再重复加计 按电表及时间键将可归属辅助活动与洗衣机及现场计量边界关联。核对洗衣机、辅助和无关份额至源表读数。辅助活动存在独立实测交换时另列流和工序协议，对洗衣机用电去重。 | kWh | 每一周期和合格辅助时段 | 全部队列活动及分配所需的全使用时段 | 洗衣机电源及独立计量的服务用电点 | 每 1 kg 参考流 | 校准；表计轨迹；时段和分配校核 |
+| cp_water_wash | wash | wash_mains_water; wash_effluent | 洗涤供水及排水计量台账 | 保管批次、洗衣机和表计编号、实测自来水入口及排水、洗程和漂洗、返工、实测脱水后织物载荷和皮重 | 计量洗衣机给水及实际排水，将脱水后织物所含水分作为内部转移至交付记录。计入保留的水分和残余物，核对流入和排放。洗涤通过量不作为验收分母。 | L; kg | 住宅每次洗涤、漂洗、重洗及脱水后转交 | 住宅每次洗涤、漂洗、重洗及脱水后转交 | 住宅每次洗涤、漂洗、重洗及脱水后转交 | 每 1 kg 参考流 | 洗涤供水及排水计量台账的原始记录、日期及核对结果 |
+| cp_water_handover | handover | drying_vapour | 晾干和水分平衡台账 | 保管批次、实际晾干时段和环境状态、脱水后及终态称重和皮重、可观察降雨、滴水、排水和中断 | 按实况核对脱水后带入水分、晾干和实测终态。有据区分蒸发、排走和降雨引入水量并与洗涤台账核对，验收及其分母仍由 cp_accept 记录。 | kg; h | 住宅各实际晾干时段及终态核验 | 住宅各实际晾干时段及终态核验 | 住宅各实际晾干时段及终态核验 | 每 1 kg 参考流 | 晾干和水分平衡台账的原始记录、日期及核对结果 |
+| cp_supply_wash | wash | wash_detergent; captured_cotton_lint | 洗涤剂投放及棉绒捕集台账 | 载荷、洗程及物料批号、配方和实测剂量含重洗、确认捕集棉绒质量及基准和批次 | 按洗涤分别实测投放和捕集棉绒。核对库存领发和留存物，以同一废弃批号关联处置，不将实际剂量又记作废包装。 | kg | 每次洗涤、真实投放或棉绒捕集移交 | 每次洗涤、真实投放或棉绒捕集移交 | 每次洗涤、真实投放或棉绒捕集移交 | 每 1 kg 参考流 | 洗涤剂投放及棉绒捕集台账的原始记录、日期及核对结果 |
+| cp_supply_support | support | waste_bottle; waste_textile | 废容器和织物保管记录 | 住户库存、载荷及废物批次编号、瓶子和织物材质、扣皮净质量 kg、退回及复用、实际接收或市政路线 | 分别称量实际废瓶及弃织物，与洗涤和涉事批次核对领发和保管平衡。区分退回或可用物品及核实废弃物，不重复计棉绒等已单列废物或其他交换已含处理。 | kg; item | 住宅每次实际处置、移交或库存退回 | 住宅每次实际处置、移交或库存退回 | 住宅每次实际处置、移交或库存退回 | 每 1 kg 参考流 | 废容器和织物保管记录的原始记录、日期及核对结果 |
 | cp_asset | support | washer_share; basket_share; line_share; peg_share; retired_washer; retired_basket; retired_line; retired_peg | 资产使用与退役台账 | 持续使用的资产编号；型号与配置；制造/安装数据；全用户实际驱动量；历史、本期及剩余份额；预期/实际生命周期活动；维修；退役及路线 | 核查资产、采购、使用及维修记录。为各资产选用与证据相符且可比较的物理使用驱动量，确定生命周期总量。保留资产版本和跨时期、跨所有者核对记录。核实退役去向；实际退役信息明确时更新估计 | item; cycle; trip; m·h; peg use | 每次使用活动、维修、退役或台账更新 | 有记录的整个资产寿命，或有证据并进行敏感性检验和核对的预期寿命 | 家庭、已知的以往使用点、安装和退役供应方 | 每 1 kg 参考流 | 资产身份、带日期的分项活动和寿命凭证；累计份额及处理核对 |
 | cp_trip | support | laundry_car_trip | 出行和运输供应方台账 | 方式、燃料、路线、目的、距离、乘员、关联事由、归属座位及供应方覆盖范围 | 记录专用或增量出行；按乘员和路线核对乘客距离；选择与燃料、区域及实际覆盖相符的运输清单 | passenger·km | 每次可归属出行 | 研究队列，含可归属的采购出行及上工出行 | 实际起点、终点和中途停靠点 | 每 1 kg 参考流 | 出行和路线记录；供应方距离无重复 |
 
@@ -436,17 +438,17 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `normalize_laundry` | 所有清单行 | 各可归属交换总量除以同一服务队列验收的干态净质量（kg）之和。合格批次的失败和重复操作计入分子，最终交回只计一次。先按实际分层计算；组合可比较数据时用合计量之比，不用各批次比率的非加权平均值。参考产出为 1 kg。 | cp_accept; 全部可归属交换总量 | 每 1 kg 参考流的交换量 | ornl-bern-washer-1998 |
-| `reconcile_water` | wash_mains_water; wash_effluent; drying_vapour | 核对进水、进料纺织品含水以及洗衣剂中具有实质影响的水分与管网排水、交回干纺织品所含水分、向大气释放的水，以及单独记录的滴水、残余物或其他去向。只有在确认滴水、雨水和干物质变化后，才能用同批脱水后和干态质量差估算晾晒蒸发；用有记录的密度换算质量和体积。水量平衡不完整时不得确认排放或蒸发量。 | cp_water; cp_intake; cp_accept; cp_supply | 每 1 kg 参考流按去向归属的水量 | ornl-bern-washer-1998 |
+| `reconcile_water` | wash_mains_water; wash_effluent; drying_vapour | 核对进水、进料纺织品含水以及洗衣剂中具有实质影响的水分与管网排水、交回干纺织品所含水分、向大气释放的水，以及单独记录的滴水、残余物或其他去向。只有在确认滴水、雨水和干物质变化后，才能用同批脱水后和干态质量差估算晾晒蒸发；用有记录的密度换算质量和体积。水量平衡不完整时不得确认排放或蒸发量。 | cp_water_wash; cp_water_handover; cp_intake; cp_accept; cp_supply_wash; cp_supply_support | 每 1 kg 参考流按去向归属的水量 | ornl-bern-washer-1998 |
 | `apportion_assets` | washer_share; basket_share; line_share; peg_share; retired_washer; retired_basket; retired_line; retired_peg | 资产的生命周期负荷或退役件数乘以有证据的可归属生命周期份额，随后归一化。仅有当期记录时，只分配有证据归属当期的生命周期份额。历史、本期及未来尚未分配份额之和为 1；退役时核实并调整，不重置历史份额。退役只在选定资产清单或独立对接的处理交换中计一次。 | cp_asset; cp_accept | 每 1 kg 参考流的可归属当量件数 | eu-pef-annex-i |
-| `reconcile_supply` | wash_detergent; waste_bottle; waste_textile; captured_cotton_lint | 核对发放量扣除退回量后与实测投量、残余物和实际废物是否一致。按实际包装销售单元和实测归属耗用量分摊洗衣剂包装，分别归属各包装部件并防止重复对接废物流。排入管网污水的物质保留在污水路径中。 | cp_supply; cp_water | 每 1 kg 参考流逐项核对的交换量 | eu-pef-annex-i |
+| `reconcile_supply` | wash_detergent; waste_bottle; waste_textile; captured_cotton_lint | 核对发放量扣除退回量后与实测投量、残余物和实际废物是否一致。按实际包装销售单元和实测归属耗用量分摊洗衣剂包装，分别归属各包装部件并防止重复对接废物流。排入管网污水的物质保留在污水路径中。 | cp_supply_wash; cp_supply_support; cp_water_wash; cp_water_handover | 每 1 kg 参考流逐项核对的交换量 | eu-pef-annex-i |
 
 ### 数据质量要求
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_cohort` | 验收服务 | 核对所有范围内试次及处理批次与验收、未完结、拒收或丢弃状态。保留实际队列边界，记录程序、装载、晾晒环境及服务质量。 | cp_intake; cp_accept; cp_power |
-| `quality_meters` | 水及能源 | 核验校准、时间戳对齐和容差。采用采样时须覆盖所代表的实际装载量、设置、返洗、天气、季节和设备类型，保留采样依据和不确定性。先计量绝对交换量，再归一化。 | cp_power; cp_water |
-| `quality_background` | 物资、废物、出行及资产 | 记录上游版本、地区、覆盖及与前景重叠情况、实际管网及废物路线和缺失流。历史住户资料支持采集设计和路线合理性，不提供采用的消耗系数。无记录的默认寿命、剂量、水因子或行程距离不得采用。 | cp_supply; cp_asset; cp_trip; ornl-bern-washer-1998; eu-pef-annex-i |
+| `quality_meters` | 水及能源 | 核验校准、时间戳对齐和容差。采用采样时须覆盖所代表的实际装载量、设置、返洗、天气、季节和设备类型，保留采样依据和不确定性。先计量绝对交换量，再归一化。 | cp_power; cp_water_wash; cp_water_handover |
+| `quality_background` | 物资、废物、出行及资产 | 记录上游版本、地区、覆盖及与前景重叠情况、实际管网及废物路线和缺失流。历史住户资料支持采集设计和路线合理性，不提供采用的消耗系数。无记录的默认寿命、剂量、水因子或行程距离不得采用。 | cp_supply_wash; cp_supply_support; cp_asset; cp_trip; ornl-bern-washer-1998; eu-pef-annex-i |
 
 ## 9. 校验规则
 

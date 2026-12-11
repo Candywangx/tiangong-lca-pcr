@@ -103,7 +103,7 @@ Record the assigned title/composition and required assets of the existing packag
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_booking`
+- Collection protocol: `cp_booking_book`
 - Sources: `park-case`; `dci-spec`
 
 ###### Grid electricity for distributor booking and package validation (`booking_electricity`)
@@ -118,7 +118,7 @@ Meter the operating workstation and related device activity for booking, metadat
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_book`
 - Sources: `park-terms`; `itu-ict`
 
 #### Outputs
@@ -141,7 +141,7 @@ Use actual electronic transfer within the named provider boundary including retr
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_data`
+- Collection protocol: `cp_data_dispatch`
 - Sources: `park-terms`; `uniquex-delivery`; `itu-ict`
 
 ###### Purchased managed cinema key fulfilment service (`managed_timed_key_delivery`)
@@ -156,7 +156,7 @@ For separately purchased KDM delivery, count actual targeted service jobs includ
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_booking`
+- Collection protocol: `cp_booking_dispatch`
 - Sources: `park-case`; `uniquex-delivery`; `dci-spec`
 
 ###### Grid electricity for local dispatch and distributor handover validation (`dispatch_electricity`)
@@ -171,7 +171,7 @@ Meter actual preparation, host-side key operations, integrity or readiness check
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_dispatch`
 - Sources: `uniquex-delivery`; `dci-spec`; `itu-ict`
 
 #### Outputs
@@ -190,7 +190,7 @@ Count one independently accepted effective booking with usable matching DCP and 
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `method_formula`
-- Collection protocol: `cp_booking`
+- Collection protocol: `cp_booking_dispatch`
 - Sources: `unsd-96140`; `park-terms`; `dci-spec`
 
 ### Process: Digital infrastructure and equipment treatment (`support`)
@@ -211,7 +211,7 @@ Where separately purchased, use actual authorized working copies and occupancy t
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_data`
+- Collection protocol: `cp_data_support`
 - Sources: `park-case`; `uniquex-delivery`; `itu-ict`
 
 ###### Grid electricity for separately metered distributor office lighting (`site_support_electricity`)
@@ -226,7 +226,7 @@ Use only separately measured loads and an evidenced driver such as covered area-
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_support`
 - Sources: `itu-ict`
 
 ###### Installed distributor booking workstation share (`booking_workstation_share`)
@@ -291,18 +291,22 @@ Where actual retirement is separately linked, weigh or document net device mass,
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_booking` | book; dispatch | order, prepared package and valid key | licence memo, package metadata, transfer and readiness log | booking, title/version/CPL, territory, premises, device identifiers, authority/expiry, PKL and assets verification, actual key/remediation jobs, acknowledgements, accepted or cancelled status | Check the separate Deal Memo and technical dispatch. Match existing composition and references to asset integrity and real receiving credentials. Check authorized dates with explicit time zone. Retain receipt and readiness evidence on the same order. Track replacement jobs and allocate failures. Keep confidential key contents outside dataset evidence. | item; time with zone; GB when relevant | each booking, change, validation and closure | firm order through fulfilment/cancellation and period reconciliation | actual distributor and intended receiving interface | per reference flow | contract and version-specific records, receipt and compatibility evidence. |
-| `cp_data` | dispatch; support | carrier and staged storage | provider and endpoint activity | actual bytes and direction, path boundary, times, cached and retransmitted payload, real replicas, occupancy time, location and supplier coverage | Measure relevant transmissions and actual staging. For repeated deliveries distinguish transferred segments, cached copies and shared paths, and use only one measured interface for the same physical transfer. Use scoped supplier datasets. | GB; GB·h | each event and measured occupancy interval | declared through-gate service | local offices, contracted distribution systems and declared receiver interface | per reference flow | matched logs, provider service scope, region and treatment of duplicate components. |
-| `cp_power` | book; dispatch; support | electricity and agreed auxiliary activity | metering and job logs | device, site, actual kWh or W and intervals, shared or standby use, other use groups and billing scope | Assign direct meter readings or documented equipment-state intervals; derive support allocation with matching measured driver. Reconcile complete concurrent meter scopes and do not infer energy from bytes or play-window hours. | kWh; W; h | each measured interval and phase | aligned reporting period and booking cohort | real distributor and separably metered in-gate facility operation | per reference flow | synchronized job/meter evidence, calibration and coverage. |
+| `cp_booking_book` | book | existing_encrypted_dcp | Booking and package assignment record | Order ID, approved Deal Memo, title/version and CPL, allowed territory and site, device identifiers, licensed window/time zone and package/PKL identity | Match the assignment and preflight package metadata to the signed order and rights window. Retain the selected composition and intended receiving credentials for dispatch under the same order ID. Do not count a prepared booking as an accepted service. | item; time with zone | each order, assignment and authorized revision | firm order through release to dispatch | distributor booking system and named receiving site | per reference flow | contract authorization and version-linked preflight record |
+| `cp_booking_dispatch` | dispatch | managed_timed_key_delivery; accepted_film_booking | Package, key issuance and readiness log | Order ID, assigned package and authorized device and window, received package hash/PKL result, key release/update times and actual compatibility, readiness acknowledgment, replacements, failures and acceptance/cancellation | Compare actual dispatch, key recipient, dates and time zone to the approved booking record. Verify recipient readiness against the delivered package, eligible theatre device and valid key window. Assign retry and replacement burden to the same order and count its unique acceptance once. Keep key secrets out of dataset evidence. | item; time with zone | each dispatch, key change, receipt and closure | release to verified readiness, acceptance or cancellation | dispatcher and actual authoritative receiving interface | per reference flow | dispatch and validation logs, readiness acknowledgment and closure |
+| `cp_data_dispatch` | dispatch | electronic_package_delivery | Dispatch link transfer log | Order and transfer IDs, path and boundary, direction, actual transmitted bytes, time and failed or resent segments; provider and already included transport | Measure bytes at one authoritative boundary for each physical transfer, including real resent segments. Reconcile sender, carrier and receiver IDs, and remove duplicate provider or cache readings. Link retained copies to the support storage record without converting byte counts into capacity-hours. | GB | each real transfer and retry | declared fulfilment window | dispatcher, actual contracted carrier and receiver interface | per reference flow | matched endpoint/provider evidence and disjoint path boundary |
+| `cp_data_support` | support | contracted_dcp_storage | Staging capacity and provider register | Order and replica IDs, cached version, location, actual occupied GB and start/end times, storage tier and provider's bundled storage or transfer boundaries | Integrate evidenced occupied capacity and duration of each real staged replica. Reconcile cache identity to dispatch records and exclude storage or energy already included in matched provider coverage. Retain local/provider distinction and avoid using transmitted bytes as a proxy for actual occupancy. | GB·h | each documented occupied interval and replica change | bound fulfilment and preparation occupancy only | actual staging host or contracted storage facility | per reference flow | replica inventory and provider evidence of time, location and scope |
+| `cp_power_book` | book | booking_electricity | Booking workstation meter log | Order ID, site, device/circuit and parent meter IDs, time intervals, measured kWh or W and hours, booking/idle state and coincident nonbooking loads | Assign measured booking and package-selection power and attributable standby by actual intervals. Link to the source meter and interval for shared reconciliation with dispatch, facility support and other uses. Count each measured load only once. | kWh; W; h | each measured booking or standby interval | booking and package selection | actual booking workstation or branch | per reference flow | matched booking log and synchronized calibrated power trace |
+| `cp_power_dispatch` | dispatch | dispatch_electricity | Dispatch and verification meter log | Order and delivery IDs, device/circuit and parent meter, time intervals, metered kWh or measured power and time for preparation, transfer, KDM validation, retry and standby; carrier boundary | Assign only actual local dispatch and verification loads. Use the common meter and interval keys to close dispatch and all other allocations to the parent. Exclude carrier energy embedded in a supplier exchange and reject derivation from byte count or exhibition time. | kWh; W; h | each measured dispatch, retry or standby interval | actual dispatch through verified fulfilment | operator-controlled dispatch and verification equipment | per reference flow | matched event/meter logs, calibration and supplier scope |
+| `cp_power_support` | support | site_support_electricity | Shared in-gate facility meter and allocation log | Parent and child meter IDs and readings, coincident time, actual shared use driver, included supplier services, traceable booking/dispatch loads, idle, other users and residual | Reconcile the parent reading to disjoint booking, dispatch, attributable common facility, and other or unexplained shares in the same interval. Allocate only measured compatible auxiliary use, documenting the driver and supplier exclusions. Do not add child readings to a parent already included. | kWh; W; h | each matched shared-load interval | same report window and fulfilment cohort | verified in-gate local/shared facilities | per reference flow | reconciled meter map, calibration and allocation evidence |
 | `cp_assets` | support | equipment and treatment | asset registry and receiver proof | installed device/version, prior/current/remainder activity, boundaries and interdependencies, replacements, net mass and receiving route | Match supplier inventory and actual installed device. Determine causal usage or occupancy, complete scope and cumulative shares, and verify actual electronic treatment or supported lifecycle data. | item; h; GB·h; kg | install, active duty, repairs and retirement | entire life and nonoverlapping reporting cohorts | operator's local and independently modelled actual devices | per reference flow | configuration, manufacturer boundary, life and receiver evidence. |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_fulfilment` | all measured foreground | Divide total directly assigned or physically allocated activity of the closed eligible cohort by its positive count of unique accepted bookings. Combine the same order's repeated copies and key jobs into its burden; bring opening in-progress burden once into closure. | cp_booking; matched activity ledgers | exchange per reference flow | `park-terms`; `itu-ict` |
-| `bytes_time_and_power` | carrier, staging and local meter | Convert byte counts to decimal GB, use actual storage-times-GB intervals for occupied GB·h and sum only distinct path loads. Integrate measured W over hours and divide by 1,000, or sum directly metered nonoverlapping kWh. Allocate each shared parent boundary and account for bundled inclusion. | cp_data; cp_power | GB and GB·h and kWh in distinct exchanges | `uniquex-delivery`; `itu-ict` |
-| `lifetime_attribution` | equipment and electronic waste | Multiply matching asset life-cycle inventory or documented retirement mass by attributed phase/cohort driver divided by its whole-life driver; normalize using the booking count. Close cumulative shares and exclude duplicate independently included stages. | cp_assets; cp_power; cp_data | asset item share or disposal mass per reference flow | `itu-ict` |
+| `normalize_fulfilment` | all measured foreground | Divide total directly assigned or physically allocated activity of the closed eligible cohort by its positive count of unique accepted bookings. Combine the same order's repeated copies and key jobs into its burden; bring opening in-progress burden once into closure. | cp_booking_book; cp_booking_dispatch; matched activity ledgers | exchange per reference flow | `park-terms`; `itu-ict` |
+| `bytes_time_and_power` | carrier, staging and local meter | Convert byte counts to decimal GB, use actual storage-times-GB intervals for occupied GB·h and sum only distinct path loads. Integrate measured W over hours and divide by 1,000, or sum directly metered nonoverlapping kWh. Allocate each shared parent boundary and account for bundled inclusion. | cp_data_dispatch; cp_data_support; cp_power_book; cp_power_dispatch; cp_power_support | GB and GB·h and kWh in distinct exchanges | `uniquex-delivery`; `itu-ict` |
+| `lifetime_attribution` | equipment and electronic waste | Multiply matching asset life-cycle inventory or documented retirement mass by attributed phase/cohort driver divided by its whole-life driver; normalize using the booking count. Close cumulative shares and exclude duplicate independently included stages. | cp_assets; cp_power_book; cp_power_dispatch; cp_power_support; cp_data_dispatch; cp_data_support | asset item share or disposal mass per reference flow | `itu-ict` |
 
 ### Data Quality Requirements
 

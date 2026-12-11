@@ -11,7 +11,7 @@ sync_with: pcr.en-US.md
 
 适用于运营方对公众开放有人值守的固定冲水卫生间，具有已核接管供水及排污连接。公众一人实际使用马桶或小便池并离场完成，计一次。纳入归属该次使用的值守、卫生及无障碍支持，以及备勤、补充耗材、清洁及卫生相关释放。固定设备可含永久接入公用管网的模块化单元。CPC 97990 明列公共洗手间服务。排除罐体外运式临时设施、仅无人值守供给、沐浴与淋浴、另供仅洗手或换衣服务，以及公园或街道服务。（unsd-public-washroom、sf-embarcadero-launch、sf-pit-stop-operating-directory）
 
-旧金山 2022 年启用公告记录 Embarcadero Plaza 的值守、市政接管水电及污水和日常与自动清洁。通过的会议纪要确认 2022 年 12 月 2 日已经运营。本文采用的带日期运营目录快照标记该点暂停服务。Bryant Park 另公布配有自动装置、有人值守的公共卫生间。以上核实实际运营路线，未载有合格实测人次、公用耗量或场址专属污水处理数据。（sf-embarcadero-launch、sf-embarcadero-adopted-minutes、sf-pit-stop-operating-directory、bryant-park-public-restroom）
+旧金山 2022 年启用公告记录 Embarcadero Plaza 的值守、市政接管水电及污水和日常与自动清洁。主任在 2022 年 12 月 2 日举行的会议上报告该装置当时已在运营。委员会于 2022 年 12 月 16 日通过该次会议纪要。本文采用的带日期运营目录快照标记该点暂停服务。Bryant Park 另公布配有自动装置、有人值守的公共卫生间。以上核实实际运营路线，未载有合格实测人次、公用耗量或场址专属污水处理数据。（sf-embarcadero-launch、sf-embarcadero-adopted-minutes、sf-pit-stop-operating-directory、bryant-park-public-restroom）
 
 ## 2. 产品类别识别
 
@@ -421,7 +421,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | unsd-public-washroom | official_guidance | [联合国统计司，CPC 3.0 解释性说明，PDF 第533–534页，子类97990](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | 明列公共洗手间服务。本较窄方法覆盖有人值守固定接管的冲水卫生间运营。 |
 | sf-embarcadero-launch | official_guidance | [旧金山公共工程部，Embarcadero Plaza 洗手间启用，2022年11月23日](https://sfpublicworks.org/index.php/calendar/san-francisco-public-works-launches-new-jcdecaux-public-toilet-embarcadero-plaza) | 市政公用接管、值守、自洁、雨水与独立广告。历史计划班次及旧装置冲水总量不确定实际运营时段或访问。 |
-| sf-embarcadero-adopted-minutes | official_guidance | [旧金山公共工程委员会，2022年12月2日通过的会议纪要，PDF 第2页主任报告](https://sfpublicworks.org/sites/default/files/2022-12-2%20PW%20Commission%20Minutes%20adopted%20%202022-12-16%20%281%29.pdf) | 确认该装置历史实际运行。未提供实际完成使用计数或现行开放状态。 |
+| sf-embarcadero-adopted-minutes | official_guidance | [旧金山公共工程委员会，2022 年 12 月 2 日会议纪要（2022 年 12 月 16 日通过），PDF 第 1–2 页封面及主任报告](https://sfpublicworks.org/sites/default/files/2022-12-2%20PW%20Commission%20Minutes%20adopted%20%202022-12-16%20%281%29.pdf) | 确认该装置历史实际运行。未提供实际完成使用计数或现行开放状态。 |
 | sf-pit-stop-operating-directory | official_guidance | [旧金山公共工程部，Pit Stop 公厕项目，Embarcadero 目录及项目概览，2026年12月10日快照](https://sfpublicworks.org/pitstop) | 目录标历史实例暂停服务。独立项目说明记录值守、手部卫生用品以及附加犬只及针具服务。 |
 | sf-programme-flush-use-tracking | official_guidance | [旧金山公共工程委员会，2023年9月1日 Pit Stop 拨款材料，PDF 第8页 2022 年使用记录](https://sfpublicworks.org/sites/default/files/Item%205_PWC%20Pit%20Stop%20WFD%20MHH%202023-9-1%20v829.pdf) | 项目冲水或使用以及独立针具指标说明汇总信号，没有匹配实际场址或个人计数。 |
 | healthmatic-separate-counters | literature | [Healthmatic，HM Control System 及主要功能](https://www.healthmatic.ie/public-toilets/operations/hm-control/) | 门禁和厕间、人员工单、投币及表计记录分开。未证明实际完成使用或安装在示例场址。 |

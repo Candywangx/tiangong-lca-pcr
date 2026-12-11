@@ -7,7 +7,7 @@ product_category_identity:
   covered_products: "Completed cosmetic service for both natural hands in a salon, finishing natural fingernails with air-dried solvent-based conventional lacquer."
   excluded_products: "Gel, artificial nails and extensions, pedicure, medical or therapeutic care, independent removal sessions and retail products."
   representative_product: "A single accepted, conventional lacquer manicure on one customer's two natural hands."
-  production_route: "Prepare and hygienically ready the station and natural nails; file and buff; perform cosmetic cuticle care; apply base, colour and top; ambient dry; hand off and complete attributable reset."
+  production_route: "Prepare and hygienically ready the station and natural nails; file and buff; perform cosmetic cuticle care; apply base coat, colour lacquer and topcoat in order; ambient dry; hand off and complete attributable reset."
   market_state: "Service received on both hands at the salon with agreed actual finish and handoff achieved."
 functional_unit:
   what: "One completed cosmetic in-salon service on the natural fingernails of one customer's two hands, finishing with air-dried conventional lacquer."
@@ -59,7 +59,9 @@ reference_flow_definition:
   required_qualifiers:
     - "Salon and actual visit and operator period"
     - "both hands and natural fingernail extent and new finish"
-    - "conventional solvent-based base colour top products and lot"
+    - "conventional solvent-based base coat"
+    - "colour lacquer and topcoat products and lots"
+    - "with actual application counts and consumption"
     - "documented air-dry conditions and actual completed handoff"
     - "in-session removal or redo scope and prior coating type"
     - "water energy ventilation and staffing or cleaning coverage"
@@ -105,7 +107,7 @@ process_map:
   - id: apply_dry_and_reset
     name: "Apply and air-dry lacquer and close the station"
     inclusion: "required"
-    inclusion_condition: "Use actual conventional coatings, air dry, document handoff and separately record all relevant release and waste routes."
+    inclusion_condition: "Apply conventional base coat, colour lacquer and topcoat in order. Record actual passes and net consumption by product, air dry, document handoff and separately record relevant release and waste routes."
     role: "foreground_production"
     quantitative_reference: "completed_natural_nail_manicure"
 process_inventory:
@@ -327,7 +329,6 @@ process_inventory:
               source_ids:
                 - paint-nails-classic
                 - opi-conventional-lacquer
-                - opi-base-coat-sds
             ranges: []
         - row_id: mani_clear_top
           role: "Conventional solvent-based clear topcoat"
@@ -672,7 +673,7 @@ dataset_production:
       process_id: "apply_dry_and_reset"
       flow_role: "mani_clear_base"
       record_type: "Traceable order or supplier record"
-      raw_fields: "Actual product/lot and each application or correction, weigh before/after, formula version, relevant fractions and unresolved content"
+      raw_fields: "Actual product/lot, number of passes including corrections, before/after weight, formula version, relevant fractions and unresolved content"
       collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
       unit: "kg"
       frequency: "Each sustained interval, activity or asset event"
@@ -684,7 +685,7 @@ dataset_production:
       process_id: "apply_dry_and_reset"
       flow_role: "mani_colour_lacquer"
       record_type: "Traceable order or supplier record"
-      raw_fields: "Actual shade, product/lot, measured dispensing and correction amounts, material documentation and custody"
+      raw_fields: "Actual shade, product/lot, number of passes including corrections, measured dispensing and correction amounts, material documentation and custody"
       collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
       unit: "kg"
       frequency: "Each sustained interval, activity or asset event"
@@ -696,7 +697,7 @@ dataset_production:
       process_id: "apply_dry_and_reset"
       flow_role: "mani_clear_top"
       record_type: "Traceable order or supplier record"
-      raw_fields: "Actual product and method, measured dispensing, rework, composition match and waste"
+      raw_fields: "Actual product/lot and method, number of passes including corrections, measured dispensing, composition match and waste"
       collection_method: "Reconcile original site/activity or supplier measurements with the unique job and boundary."
       unit: "kg"
       frequency: "Each sustained interval, activity or asset event"
@@ -932,7 +933,7 @@ data_sources:
   - id: "paint-nails-classic"
     type: "literature"
     reference: "[Paint Nails London, Classic Manicure, Service Overview](https://paintnailslondon.co.uk/treatments/classic-manicure/)"
-    used_for: "Commercial example of shaping and buffing, cuticle oil/tidying and conventional base, colour and top application, with distinct gel and home removal. No booking duration or wear assumed."
+    used_for: "Commercial example of shaping and buffing, cuticle care and applying conventional base coat, colour lacquer and topcoat in sequence. It distinguishes gel and home removal. Application counts and consumption come from the actual service."
   - id: "opi-conventional-lacquer"
     type: "extension_guidance"
     reference: "[OPI Professional Nail Lacquer, Lessons 1, 2 and 4](https://www.opi.com/professionals/nail-lacquer)"
@@ -951,18 +952,18 @@ data_sources:
     used_for: "Control examples support differentiating solvent handling, general and local exhaust by actual task. No ventilation runtime, loading, safety threshold, or waste pathway adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c0f5594839590125e40378266a5649755500e99bd2413e7b704378474461354a"
+  source_sha256: "sha256:9dbd40a22283726c07d5a9a8d78c07f6b1c14f1c0b7adb94caeb61eab4f146d0"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6604"
+    - unit_id: "normative_6855"
       family: "system_boundary"
       span:
         start:
-          offset: 6604
+          offset: 6855
           line: 58
           column: 1
         end:
-          offset: 9536
+          offset: 9787
           line: 77
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Operating cosmetic salon station with a defined two-hand natural-nail order, actual conventional coating products, supplies, room setup and drying method. |\n| starting_condition_role | Include the actual station readiness, attributable hygiene and routine reset, whether a single service or measured operating cohort. |\n| product_classification_scope | In-salon two-hand conventional air-dried cosmetic manicure within CPC 97220; this is a narrower route. |\n| recursive_input_rule | Link physical supplies, utilities, appropriate capital share, attributable filter or downstream treatment and contractor services once with matching scope. |\n| upstream_dataset_requirement | Match actual product formulations/lot/SDS, utility geography and loads, tools and filters by inventory scope, and waste/air compartments by documented physical destination. |\n| disclosure | Separate product composition from measured release. Disclose film retention, air routes and open or capture controls, scope of waste, cleaning and ancillary activities, measured vs bounded shares and unresolved chemistry. |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_onsite_service | Station, client and tools | Include the attributable readiness, service and reset: natural nail and cuticle work, hygiene, filing tools, support water or lighting, actual drying and needed repeat work before service acceptance. Include lotion or drying aid only if actually supplied as part of the agreed ambient-air route; disclose it as a distinct product or operation. Room auxiliary services enter only as attributable physical inputs. | paint-nails-classic; opi-conventional-lacquer; epa-salon-physical-flows; hse-salon-ventilation |\n| b_remover | Earlier coats and additional removal | If the same agreed service includes actual removal of conventional lacquer, measure its remover, pads, time, vapor and waste. Do not count the past application of the old film or its manufacturing again; the incoming old film is an identified material balance term and its newly handled waste belongs to the included removal. Keep any distinct later removal appointment or unrelated treatments and outputs outside. | paint-nails-classic; opi-conventional-lacquer; epa-salon-physical-flows |\n| b_release | Actual air crossing and collection | Include traceable net releases leaving the modeled indoor service boundary to the environment and actual captured or collected streams. Distinguish exhaust to outside, passive exchange and recirculation. Solvent-phase extraction that only transfers pollution outside does not destroy it; adsorbed fraction and later disposal count once. Account for any unresolved stock/release without converting it to unverified elementary flows. | epa-salon-physical-flows; opi-base-coat-sds; hse-salon-ventilation |\n\n"
@@ -982,11 +983,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6604
+              offset: 6855
               line: 58
               column: 1
             end:
-              offset: 6625
+              offset: 6876
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -1002,15 +1003,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28171"
+    - unit_id: "normative_28485"
       family: "allocation"
       span:
         start:
-          offset: 28171
+          offset: 28485
           line: 408
           column: 1
         end:
-          offset: 30724
+          offset: 31038
           line: 417
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | Session materials, prep, air and reset | Directly assign bottles, removers, wipes, hygiene media and metered electric/air branches where identifiable. Keep the occupied station, actual queue and readiness availability, dryer-free waiting, reset and measured after-run attributable to the service. Do not assign resources by gross receipts or bookings alone. | paint-nails-classic; opi-conventional-lacquer; epa-salon-physical-flows; hse-salon-ventilation |\n| a_space | Shared room ventilation, treatment and hygienic support | Separate dedicated local exhaust from shared room supply/return and any separately purchased climate or cleaning service. Allocate metered fan and conditioner duties by measured use, run intervals and served flows or verified space-time proxy where causal and when compatible. Partition among the full set of beneficiaries, including other treatments and reservations. Keep room-wide standby in the relevant service duty and disclose unresolved changes in actual airflow, volumes or heat. | epa-salon-physical-flows; hse-salon-ventilation |\n| a_life_coverage | Tools, station hardware, treatment equipment and filters | For each reusable tool or ventilation asset, use the allocated service use or capacity-time over its complete compatible all-user life. Include previous and remaining use plus replacement and actual downstream coverage; cumulative shares reach one at retirement, with uncertainty of the future remainder tracked. Use a matched measured provider bundle plus uncovered inputs, or complete the physical reconstruction with disjoint components. Do not add retail or contractor fee totals as quantities. | paint-nails-classic; epa-salon-physical-flows; hse-salon-ventilation |\n| a_failed | Rework, later closure and incompatible services | Charge preparation and repeat layers or cleanup for the same unfinished visit to that visit. Keep pending visits and material collection as traceable carryover until verified closed; assign attributable post-handoff housekeeping and actual discard once. Include unrecovered abandoned job burdens in a comparable completed-output cohort only with a documented causal basis for the normal service population. Otherwise keep them separately disclosed. Assign separately booked removals and other treatments their own activities, not additional eligible manicure outputs. | paint-nails-classic; opi-conventional-lacquer; epa-salon-physical-flows |\n\n"
@@ -1030,11 +1031,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28171
+              offset: 28485
               line: 408
               column: 1
             end:
-              offset: 28211
+              offset: 28525
               line: 408
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1050,15 +1051,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47999"
+    - unit_id: "normative_48395"
       family: "validation"
       span:
         start:
-          offset: 47999
+          offset: 48395
           line: 462
           column: 1
         end:
-          offset: 49484
+          offset: 49880
           line: 470
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | Scope and count | Check the both-hand natural-nail air-dried treatment and delivered finish after corrective work. Test separate paid store goods, failed visits, gel or extensions, planned appointments and standalone removals remain separate. Match time, output cohort, corrections and waste records. | unsd-manicure-cpc; paint-nails-classic; opi-conventional-lacquer |\n| v_fate | Material and molecular route consistency | Verify dispensed formulations, chemistry and basis, dry film versus wet/retained matter, evaporation to actual outdoor air, used wipe or filter retained mass and collection and downstream coverage. Document supported release methodology and any residue/closure gap. No SDS range establishes an individual chemical release or partition alone. | epa-salon-physical-flows; opi-base-coat-sds; hse-salon-ventilation |\n| v_comparability | Utilities, relationships and reporting | Check consistent preparation, drying, actual ancillary and removal inclusion, matched ventilation configuration and device life all-user basis, air boundary and handling route. No claim of comparable values when major mass closure, release documentation or shared workload is unresolved. Disclose measured parameters, modeled ranges and quantity/identity gaps. | paint-nails-classic; opi-conventional-lacquer; epa-salon-physical-flows; opi-base-coat-sds; hse-salon-ventilation |\n\n"
@@ -1078,11 +1079,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47999
+              offset: 48395
               line: 462
               column: 1
             end:
-              offset: 48021
+              offset: 48417
               line: 462
               column: 23
           text: "## 9. Validation Rules"
@@ -1102,180 +1103,180 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_onsite_service"
       identity_kind: "explicit"
-      unit_id: "normative_6604"
+      unit_id: "normative_6855"
       source_span:
         start:
-          offset: 7877
+          offset: 8128
           line: 73
           column: 1
         end:
-          offset: 8436
+          offset: 8687
           line: 73
           column: 560
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_remover"
       identity_kind: "explicit"
-      unit_id: "normative_6604"
+      unit_id: "normative_6855"
       source_span:
         start:
-          offset: 8437
+          offset: 8688
           line: 74
           column: 1
         end:
-          offset: 8980
+          offset: 9231
           line: 74
           column: 544
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_release"
       identity_kind: "explicit"
-      unit_id: "normative_6604"
+      unit_id: "normative_6855"
       source_span:
         start:
-          offset: 8981
+          offset: 9232
           line: 75
           column: 1
         end:
-          offset: 9534
+          offset: 9785
           line: 75
           column: 554
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_28171"
+      unit_id: "normative_28485"
       source_span:
         start:
-          offset: 28284
+          offset: 28598
           line: 412
           column: 1
         end:
-          offset: 28753
+          offset: 29067
           line: 412
           column: 470
     - pointer: "/allocation_rules/1"
       rule_id: "a_space"
       identity_kind: "explicit"
-      unit_id: "normative_28171"
+      unit_id: "normative_28485"
       source_span:
         start:
-          offset: 28754
+          offset: 29068
           line: 413
           column: 1
         end:
-          offset: 29364
+          offset: 29678
           line: 413
           column: 611
     - pointer: "/allocation_rules/2"
       rule_id: "a_life_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_28171"
+      unit_id: "normative_28485"
       source_span:
         start:
-          offset: 29365
+          offset: 29679
           line: 414
           column: 1
         end:
-          offset: 30015
+          offset: 30329
           line: 414
           column: 651
     - pointer: "/allocation_rules/3"
       rule_id: "a_failed"
       identity_kind: "explicit"
-      unit_id: "normative_28171"
+      unit_id: "normative_28485"
       source_span:
         start:
-          offset: 30016
+          offset: 30330
           line: 415
           column: 1
         end:
-          offset: 30722
+          offset: 31036
           line: 415
           column: 707
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_47999"
+      unit_id: "normative_48395"
       source_span:
         start:
-          offset: 48094
+          offset: 48490
           line: 466
           column: 1
         end:
-          offset: 48475
+          offset: 48871
           line: 466
           column: 382
     - pointer: "/validation_rules/1"
       rule_id: "v_fate"
       identity_kind: "explicit"
-      unit_id: "normative_47999"
+      unit_id: "normative_48395"
       source_span:
         start:
-          offset: 48476
+          offset: 48872
           line: 467
           column: 1
         end:
-          offset: 48942
+          offset: 49338
           line: 467
           column: 467
     - pointer: "/validation_rules/2"
       rule_id: "v_comparability"
       identity_kind: "explicit"
-      unit_id: "normative_47999"
+      unit_id: "normative_48395"
       source_span:
         start:
-          offset: 48943
+          offset: 49339
           line: 468
           column: 1
         end:
-          offset: 49482
+          offset: 49878
           line: 468
           column: 540
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6604"
+      unit_id: "normative_6855"
       source_span:
         start:
-          offset: 6604
+          offset: 6855
           line: 58
           column: 1
         end:
-          offset: 6625
+          offset: 6876
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6604"
+      unit_id: "normative_6855"
       source_span:
         start:
-          offset: 6653
+          offset: 6904
           line: 62
           column: 1
         end:
-          offset: 7804
+          offset: 8055
           line: 69
           column: 239
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28171"
+      unit_id: "normative_28485"
       source_span:
         start:
-          offset: 28171
+          offset: 28485
           line: 408
           column: 1
         end:
-          offset: 28211
+          offset: 28525
           line: 408
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47999"
+      unit_id: "normative_48395"
       source_span:
         start:
-          offset: 47999
+          offset: 48395
           line: 462
           column: 1
         end:
-          offset: 48021
+          offset: 48417
           line: 462
           column: 23
 projection_metadata:
@@ -1285,5 +1286,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c0f5594839590125e40378266a5649755500e99bd2413e7b704378474461354a"
-  generated_content_sha256: "sha256:7b21a82a0a572a67cf09732052d1d5575e521ccf0de81d15939b1f4e49e8cf32"
+    sha256: "sha256:9dbd40a22283726c07d5a9a8d78c07f6b1c14f1c0b7adb94caeb61eab4f146d0"
+  generated_content_sha256: "sha256:5041728f527cf197e05ab082966ffd35571227c217f31a6f821994317d6965f6"

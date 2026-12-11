@@ -121,7 +121,7 @@ Meter data copying, checksum, local proxy and working storage during preparation
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_ingest`
 - Sources: `adobe-ingest-proxy`
 
 ###### Physical media carriage by petrol light van (`source_courier`)
@@ -136,7 +136,7 @@ Use only when a matched petrol van physically transports source or delivery medi
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_logistics`
+- Collection protocol: `cp_logistics_ingest`
 - Sources: `eu-pef-annex-i`
 
 ### Process: Assemble, revise and lock the picture (`cut`)
@@ -157,7 +157,7 @@ Track workstation, display and in-scope local device power while editing and ren
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_cut`
 - Sources: `itu-ict-lca-2024`
 
 ### Process: Verify interchange and hand off the accepted cut (`turnover`)
@@ -178,7 +178,7 @@ Measure actual import/relink testing, reference exports, local checks, storage a
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_turnover`
 - Sources: `adobe-xml-turnover`
 
 ###### External SSD transferred with the editorial package (`delivery_ssd`)
@@ -193,7 +193,7 @@ Use only when actual physical media is supplied. Record one new item or a justif
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_logistics`
+- Collection protocol: `cp_logistics_turnover`
 - Sources: `eu-pef-annex-i`
 
 #### Outputs
@@ -278,7 +278,7 @@ Include separately attributable measured lighting not already in stage meter tot
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_support`
 - Sources: `eu-pef-annex-i`
 
 ###### Grid electricity for editing suite cooling (`cooling_electricity`)
@@ -293,7 +293,7 @@ Include separately attributable ventilation/cooling electricity based on actual 
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_power`
+- Collection protocol: `cp_power_support`
 - Sources: `itu-ict-lca-2024`
 
 ###### Desktop nonlinear editing workstation (`editor_workstation`)
@@ -387,7 +387,7 @@ Record the actual attributable retirement and real e-waste handling or defensibl
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_logistics`
+- Collection protocol: `cp_logistics_support`
 - Sources: `eu-pef-annex-i`
 
 ## 7. Allocation and Co-product Handling
@@ -406,28 +406,33 @@ Record the actual attributable retirement and real e-waste handling or defensibl
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_source | ingest | supplied_footage | Custody and version manifest | media ID and hashes; owner/licence scope; format, duration and timecodes; transfer type; verified native/proxy mappings | Compare source IDs, scope and integrity; record copies, duplicates, missing files and permitted uses without publishing sensitive source content | item; GB; frame | every incoming batch and substitution | actual receipt through final verified linkage | client/editor file endpoints | per reference flow | source inventory, permission record and integrity check |
-| cp_power | ingest; cut; turnover; support | editing and support electricity | Power and task meter logs | meter, location, equipment; timestamped kWh or measured mode power/time; actual idle and support; export attempts; supply | Submeter stages or reconcile measured device-state profiles, standby and identified support with site meters and job/task log | kWh | each metered interval or discrete task | ingest through both handoff and acceptance, including repairs and retries | actual editor facility and linked energy provider | per reference flow | calibrations, power traces and allocation closure |
-| cp_data | ingest; cut; turnover; support | local and hosted occupancy and transfer | Storage and portal activity | capacity and job path IDs; primary/proxy/render/cache bytes and occupancy time; provider replicas and coverage; upload/download and reattempt sizes; host region and compute work | Read job/source, provider storage, meter/transfer/compute logs. Trace occupied capacity/time and provider system boundary, recording whether indirect network/energy/hosting is already included | GB; GB·h; CPU·h | every transfer and status interval | receipt, review and until both actual endpoints close | local storage and actual provider systems/endpoints | per reference flow | time/region logs, provider and source scope, deduplication |
+| cp_power_ingest | ingest | ingest_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for source ingest, checksum and proxy generation equipment, standby and supplier boundary | Record actual electricity for source ingest, checksum and proxy generation equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for source ingest, checksum and proxy generation equipment | Each metered interval for source ingest, checksum and proxy generation equipment | Each metered interval for source ingest, checksum and proxy generation equipment | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| cp_power_cut | cut | cut_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for editing workstation, display and project playback in actual cut states, standby and supplier boundary | Record actual electricity for editing workstation, display and project playback in actual cut states using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for editing workstation, display and project playback in actual cut states | Each metered interval for editing workstation, display and project playback in actual cut states | Each metered interval for editing workstation, display and project playback in actual cut states | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| cp_power_turnover | turnover | handoff_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for QC playback, eligible export and delivery/verification equipment, standby and supplier boundary | Record actual electricity for QC playback, eligible export and delivery/verification equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for QC playback, eligible export and delivery/verification equipment | Each metered interval for QC playback, eligible export and delivery/verification equipment | Each metered interval for QC playback, eligible export and delivery/verification equipment | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| cp_power_support | support | lighting_electricity; cooling_electricity | Shared-site metering and load allocation | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for shared premises lighting and cooling loads distinct from direct editing devices, standby and supplier boundary | Measure shared premises lighting and cooling loads distinct from direct editing devices by circuit. Reconcile the parent and child intervals once; close all directly assigned stages, shared attributable loads, losses and unrelated uses to the parent. Exclude already included provider supply. | kWh; W; h | Each metered interval for shared premises lighting and cooling loads distinct from direct editing devices | Each metered interval for shared premises lighting and cooling loads distinct from direct editing devices | Each metered interval for shared premises lighting and cooling loads distinct from direct editing devices | per reference flow | Dated source records and reconciliation for shared-site metering and load allocation |
+| cp_data | support | local and hosted occupancy and transfer | Storage and portal activity | capacity and job path IDs; primary/proxy/render/cache bytes and occupancy time; provider replicas and coverage; upload/download and reattempt sizes; host region and compute work | Read job/source, provider storage, meter/transfer/compute logs. Trace occupied capacity/time and provider system boundary, recording whether indirect network/energy/hosting is already included Use one service-side ledger for local occupancy, inbound and outgoing transfers and temporary hosted work. Key copies by job, file version and endpoint, reconcile both ends to one transfer and distinguish provider electricity already included. | GB; GB·h; CPU·h | every transfer and status interval | receipt, review and until both actual endpoints close | local storage and actual provider systems/endpoints | per reference flow | time/region logs, provider and source scope, deduplication |
 | cp_assets | support | workstation, display, storage and network assets | Asset and end-of-life register | ID, installed configuration, all workloads, hours or capacity-time, manufacturing, repair, estimated/realized life, prior/current/remainder shares and retirements | Reuse persistent ID and verify actual drivers, full-life scope and real lifetime evidence; link maintenance and disposal separately where outside the upstream boundary | item; h; GB·h | each work period and asset event | actual full life or supported estimated life with reconciliation | local or provider assets used | per reference flow | asset register, matching supplier scope and share total |
 | cp_accept | turnover | accepted_picture_edit | Approval, delivery and playback manifest | locked sequence/version; scope, duration, tracks, handles and hashes; expected recipient system; result/issue logs; acceptance authority/time; successful receipt/time | Check file checksum, import and relink against native sources, compare sample and critical cuts, exact runtime/timecodes and reference playback; log corrections until both endpoints | item; frame | each handoff or rejection | until receipt and acceptance of same successful version | editorial and recipient check endpoints | per reference flow | delivered file manifest, compatibility report and acceptance record |
-| cp_logistics | ingest; turnover; support | physical media transit and waste | Physical custody and route log | disc or drive type and ownership; route, mode/vehicle, distance, mass, return/retirement and treatment | Measure actual material handoffs and trips, record carrier scope, remove duplicates and confirm actual disposal | item; kg; vehicle-km | each receipt, cleanup, transfer or retirement | service closure and actual attributed end-of-life | declared route and disposal provider | per reference flow | media stock, trip and waste treatment receipts |
+| cp_logistics_ingest | ingest | source_courier | Inward source media courier record | Source/custody ID, actual courier leg, carrier mode, distance, load and provider scope | Match receipt and courier leg to the original physical incoming source. Reconcile carrier's included route mileage and avoid counting the same leg elsewhere. | vehicle-km; tonne-km; item | Each evidenced incoming media courier leg | Each evidenced incoming media courier leg | Each evidenced incoming media courier leg | per reference flow | Dated source records and reconciliation for inward source media courier record |
+| cp_logistics_turnover | turnover | delivery_ssd | Turnover SSD handoff ledger | Drive and version IDs, new/reused status, ownership, units issued and custody acknowledgement | Record actual delivery of each physical SSD through turnover, link version and media ID to cp_accept and separate new drives from documented attributable reuse. | item | Each physical turn-over handoff or documented return | Each physical turn-over handoff or documented return | Each physical turn-over handoff or documented return | per reference flow | Dated source records and reconciliation for turnover ssd handoff ledger |
+| cp_logistics_support | support | retired_cache_ssd | Cache SSD retirement record | Persistent asset ID and configuration, retired units, tared net kg, measuring record or comparable exact-configuration net kg, separate components, receiver and provider treatment coverage | Join the actual drive and retirement receipt to cp_assets. Verify net drive mass after excluding packaging and independent parts. Include only disjoint equipment and provider treatment, multiply net waste mass by the evidenced compatible lifetime share and divide once by the positive accepted picture-edit count. | kg; item | Each actual disposal of cache hardware and receiver transfer | Each actual disposal of cache hardware and receiver transfer | Each actual disposal of cache hardware and receiver transfer | per reference flow | Dated source records and reconciliation for cache ssd retirement record |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `normalize_accepted` | all inventory rows | Sum exchanges assigned to the same scope, including rework and rejected drafts; divide by the count of comparable fully accepted and handed-off scopes only when multiple comparable jobs are combined. One accepted package represents one item. A cohort with no accepted package is incomplete. | cp_accept; attributed exchange totals | exchanges per reference flow | newdoc-picture-editorial; eu-pef-annex-i |
-| `reconcile_energy` | local power | Sum actual attributable timed meter use or matched measured-state power multiplied by state duration. Reconcile exclusive, shared, idle, support and unrelated use with observed totals; avoid counting on-site provider energy twice. | cp_power; cp_assets | kWh per reference flow | itu-ict-lca-2024; eu-pef-annex-i |
+| `reconcile_energy` | local power | Sum actual attributable timed meter use or matched measured-state power multiplied by state duration. Reconcile exclusive, shared, idle, support and unrelated use with observed totals; avoid counting on-site provider energy twice. | cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support; cp_assets | kWh per reference flow | itu-ict-lca-2024; eu-pef-annex-i |
 | `reconcile_data` | storage, review and transfer | Compute occupied capacity-time from actual intervals and sum transfers at consistent endpoints; separate primary and versions, retries and realized replica use. Use provider-supported service activity for electricity and infrastructure attribution when covered; quantities in GB alone do not establish environmental burdens. | cp_data; cp_source; cp_accept | actual GB, GB·h and linked service inputs per reference flow | itu-ict-lca-2024; story-client-footage-case |
-| `reconcile_asset_use` | owned and provider equipment | Apply each verified attributable driver share to the matching supported lifetime denominator and inventory. Reconcile all cumulative and remaining shares, and disposal only once. Use prospective assumptions with sensitivity and subsequent correction. | cp_assets; cp_logistics; cp_power | durable quantities and waste per reference flow | itu-ict-lca-2024; eu-pef-annex-i |
+| `reconcile_asset_use` | owned and provider equipment | Apply each verified attributable driver share to the matching supported lifetime denominator and inventory. Reconcile all cumulative and remaining shares, and disposal only once. Use prospective assumptions with sensitivity and subsequent correction. | cp_assets; cp_logistics_ingest; cp_logistics_turnover; cp_logistics_support; cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support | durable quantities and waste per reference flow | itu-ict-lca-2024; eu-pef-annex-i |
 
 ### Data Quality Requirements
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_scope` | project and lock | Verify version lineage, permissions, technical editorial scope and closure; record source clips that do not resolve and any post-production activities separately. | cp_source; cp_accept |
-| `quality_activity` | energy, ICT and routes | Preserve measured intervals/sites and provider equipment, regions and boundaries. Report whether reviews, retries, idle and replicas are measured or estimated. Unknowns stay explicit. | cp_power; cp_data; cp_assets; cp_logistics |
-| `quality_shares` | durable allocations | Require complete attribution totals and remainder or full retirement reconciliation, source dates, uncertainty ranges for assumptions and matching upstream scopes. | cp_assets; cp_power; itu-ict-lca-2024 |
+| `quality_activity` | energy, ICT and routes | Preserve measured intervals/sites and provider equipment, regions and boundaries. Report whether reviews, retries, idle and replicas are measured or estimated. Unknowns stay explicit. | cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support; cp_data; cp_assets; cp_logistics_ingest; cp_logistics_turnover; cp_logistics_support |
+| `quality_shares` | durable allocations | Require complete attribution totals and remainder or full retirement reconciliation, source dates, uncertainty ranges for assumptions and matching upstream scopes. | cp_assets; cp_power_ingest; cp_power_cut; cp_power_turnover; cp_power_support; itu-ict-lca-2024 |
 
 ## 9. Validation Rules
 

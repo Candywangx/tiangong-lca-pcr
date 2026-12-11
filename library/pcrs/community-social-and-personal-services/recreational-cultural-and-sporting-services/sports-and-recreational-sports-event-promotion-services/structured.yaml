@@ -131,7 +131,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_digital
+              collection_protocol_id: cp_digital_prepare
               source_ids:
                 - aberdeen-agency
                 - itu-digital
@@ -151,7 +151,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_physical
+              collection_protocol_id: cp_physical_prepare
               source_ids:
                 - spectrum-launch
                 - road-manual
@@ -172,7 +172,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_physical
+              collection_protocol_id: cp_physical_prepare
               source_ids:
                 - spectrum-launch
                 - itu-digital
@@ -192,7 +192,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_physical
+              collection_protocol_id: cp_physical_prepare
               source_ids:
                 - spectrum-launch
                 - road-manual
@@ -228,7 +228,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_digital
+              collection_protocol_id: cp_digital_operate
               source_ids:
                 - sgim-rules
                 - sgim-faq
@@ -249,7 +249,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_digital
+              collection_protocol_id: cp_digital_operate
               source_ids:
                 - sgim-rules
                 - sgim-faq
@@ -271,7 +271,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_digital
+              collection_protocol_id: cp_digital_operate
               source_ids:
                 - sgim-rules
                 - aberdeen-agency
@@ -298,7 +298,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
-              collection_protocol_id: cp_promotion
+              collection_protocol_id: cp_promotion_operate
               source_ids:
                 - unsd-96511
                 - spectrum-appointment
@@ -357,7 +357,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_physical
+              collection_protocol_id: cp_physical_close
               source_ids:
                 - road-manual
                 - aberdeen-agency
@@ -407,48 +407,96 @@ allocation_rules:
       - spectrum-appointment
 dataset_production:
   collection_protocols:
-    - protocol_id: cp_promotion
-      process_id: "prepare_operate_close"
-      flow_role: "promised and accepted official promotion and documented actual registrations"
-      record_type: "commission, approved campaign/version log, publish/registration records and acceptance report"
-      raw_fields: "owner and promoter identities, rights and scope, actual edition, public versions and dates, channel delivery, late corrections, opaque entry IDs or reconciled counts, status, actual closed period, handover, defects, reopen/cancel and confirmation"
-      collection_method: "Verify the authority, compare actual endpoint, messages and intake to approved versions, reconcile unique registrations, transactions and exceptions without storing personal information, and match formal acceptance and actual running event."
-      unit: "item; count; h"
-      frequency: "every scoped commission/edition, promotion run and actual close or reopening"
-      temporal_coverage: "commissioning to release, official intake and authorized handover"
-      site_scope: "promoter, event commissioner and official platform"
+    - protocol_id: cp_promotion_prepare
+      process_id: "prepare"
+      flow_role: "Commissioned brief, campaign version, scope of procurement and approved versions before release"
+      record_type: "Brief, scope and approval ledger"
+      raw_fields: "Campaign/commission ID, approved scope and period, client and contractor roles, authorized assets and reported version changes"
+      collection_method: "Match commissioned promotion boundaries and release instructions to the dated order. Connect the approved campaign to operation/close by the same ID; approvals to publish do not create accepted service counts."
+      unit: "record"
+      frequency: "Each preparation, approval and revision before public release"
+      temporal_coverage: "Each preparation, approval and revision before public release"
+      site_scope: "Each preparation, approval and revision before public release"
       aggregation_rule: "per reference flow"
-      quality_evidence: "signed or equivalent agreement and acceptance, published versions, timestamped organizer intake and actual event evidence."
-    - protocol_id: cp_digital
-      process_id: "prepare_operate"
-      flow_role: "actual campaign preparation, hosting and data transmission"
-      record_type: "energy meter, server/provider coverage and dated campaign telemetry"
-      raw_fields: "equipment or workload, actual kWh or measured W and duration, provider region, units, storage period/replication scope, shared services, retries/bounces, traffic bytes, endpoints, baseline and covered boundaries"
-      collection_method: "Reconcile workstation and assessed infrastructure pools. Use actual workload-specific data in matched periods and validate provider-supplied disaggregation, including relationship to service traffic/compute and treatment of failed activity."
+      quality_evidence: "Dated source records and reconciliation for brief, scope and approval ledger"
+    - protocol_id: cp_promotion_operate
+      process_id: "operate"
+      flow_role: "accepted_road_race_promotion"
+      record_type: "Campaign execution and unique output ledger"
+      raw_fields: "Commission ID and actual campaign version, publication, registration cohort and unique completion status, confirmations, failures and close acknowledgement link"
+      collection_method: "Verify actual publish, notification and registration activity by eligible order/cohort. Deduplicate registrations and retain retries; count a distinct accepted campaign only after the commissioning scope and recorded closure are reconciled."
+      unit: "item; record"
+      frequency: "Each in-scope campaign operation, publication and registration reconciliation"
+      temporal_coverage: "Each in-scope campaign operation, publication and registration reconciliation"
+      site_scope: "Each in-scope campaign operation, publication and registration reconciliation"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for campaign execution and unique output ledger"
+    - protocol_id: cp_promotion_close
+      process_id: "close"
+      flow_role: "Final campaign close and return of records, with documented client acknowledgement linked to the operation count"
+      record_type: "Client campaign closeout and handback log"
+      raw_fields: "Campaign ID, actual closure time, delivered files and unresolved or revised components, client evidence of approval, cancellation or constrained acceptance"
+      collection_method: "Match final report and client acknowledgement to the same campaign and observed operations. Annotate outstanding issues and actual scope of acceptance; provide closure evidence to the single accepted count in operation."
+      unit: "record"
+      frequency: "Each actual return of records and contract closeout"
+      temporal_coverage: "Each actual return of records and contract closeout"
+      site_scope: "Each actual return of records and contract closeout"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for client campaign closeout and handback log"
+    - protocol_id: cp_digital_prepare
+      process_id: "prepare"
+      flow_role: "campaign_preparation_power"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for campaign preparation workstations and directly metered preparation states, standby and supplier boundary"
+      collection_method: "Record actual electricity for campaign preparation workstations and directly metered preparation states using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for campaign preparation workstations and directly metered preparation states"
+      temporal_coverage: "Each metered interval for campaign preparation workstations and directly metered preparation states"
+      site_scope: "Each metered interval for campaign preparation workstations and directly metered preparation states"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_digital_operate
+      process_id: "operate"
+      flow_role: "registration_host_power; notification_host_power; campaign_network_transfer"
+      record_type: "Live hosting and transmission telemetry"
+      raw_fields: "Campaign and provider IDs, separately metered registration and notification host loads, actual traffic bytes, time and region, bundled power and transmission scope"
+      collection_method: "Assign only actual scoped hosting and data movement for running the campaign. Join dated transaction and meter IDs for common loads; reconcile separately measured host and network scopes with provider totals and avoid measuring the same provider transport or electricity twice."
       unit: "kWh; W; h; GB"
-      frequency: "each metered task interval, measured workload or provider billing interval"
-      temporal_coverage: "the actual time windows for preparation, release, official intake and finite handover"
-      site_scope: "promoter, authorized service providers and allocated technical locations"
+      frequency: "Each actual campaign hosting interval and network activity"
+      temporal_coverage: "Each actual campaign hosting interval and network activity"
+      site_scope: "Each actual campaign hosting interval and network activity"
       aggregation_rule: "per reference flow"
-      quality_evidence: "meters or operator telemetry, service-specific supplier inventory, matched job or campaign timing and quantified uncertainty."
-    - protocol_id: cp_physical
-      process_id: "prepare_close"
-      flow_role: "documented staff mobility, print and obsolete stock"
-      record_type: "trip log, print job and material custody records"
-      raw_fields: "purpose, route and actual distance, vehicle type/energy, beneficiaries, return, rail passenger count, batch/specification, inputs and receipts, transfer/issue, rejected and retained stock and verified recovery mass"
-      collection_method: "Read actual travel and printer records, weigh samples with verified matching mass basis if batch mass not directly measured. Reconcile stock and destination, including provider coverage of print, spoilage, separate shipping or waste."
-      unit: "vehicle-km; passenger-km; kg"
-      frequency: "actual trip or print batch, transfer and discard"
-      temporal_coverage: "job-specific planning to handover and actual stock disposal closure"
-      site_scope: "promoter route, printing contractor, event interfaces and documented waste receiver"
+      quality_evidence: "Dated source records and reconciliation for live hosting and transmission telemetry"
+    - protocol_id: cp_physical_prepare
+      process_id: "prepare"
+      flow_role: "campaign_road_travel; campaign_rail_travel; printed_campaign_paper"
+      record_type: "Campaign travel and print issue record"
+      raw_fields: "Campaign, trip and print lot IDs, actual road and rail distance/occupancy, empty legs, paper grade, issued count/tared kg and supplier scope"
+      collection_method: "Assign actual campaign travel by mode and trace printed items by lot. Close road or rail shares to observed leg totals; link issued paper to actual stock movement and closing waste without counting the same printed item as a second input."
+      unit: "vehicle-km; passenger-km; item; kg"
+      frequency: "Each preparation trip, print issue or accepted delivery from printer"
+      temporal_coverage: "Each preparation trip, print issue or accepted delivery from printer"
+      site_scope: "Each preparation trip, print issue or accepted delivery from printer"
       aggregation_rule: "per reference flow"
-      quality_evidence: "journey/expense record and purpose, print and custody documents, measured net weight and receiver."
+      quality_evidence: "Dated source records and reconciliation for campaign travel and print issue record"
+    - protocol_id: cp_physical_close
+      process_id: "close"
+      flow_role: "obsolete_campaign_paper"
+      record_type: "Obsolete print stock and treatment log"
+      raw_fields: "Campaign and print lot IDs, remaining, returned and discarded counts, tared net kg, actual destination and receiving proof"
+      collection_method: "Match outstanding print stock to issue and return history. Weigh only obsolete paper actually discarded, check destination and keep re-usable returns out of the waste exchange."
+      unit: "item; kg"
+      frequency: "Each actual obsolete stock disposition at campaign closure"
+      temporal_coverage: "Each actual obsolete stock disposition at campaign closure"
+      site_scope: "Each actual obsolete stock disposition at campaign closure"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for obsolete print stock and treatment log"
     - protocol_id: cp_assets
-      process_id: "prepare_close"
+      process_id: "close"
       flow_role: "physical computing devices and actual retirement"
       record_type: "asset inventory, job-use time and disposal records"
       raw_fields: "equipment and provider IDs, supply stage coverage, dated use hours, aggregate period for all users, prior and projected use, actual transfer/resale, retirement and treated mass"
-      collection_method: "Identify all job uses of the physical device. Specify evidence basis for projected life separately, reconcile co-use annually, link real end-of-life if excluded from all prior lifecycle coverage."
+      collection_method: "Identify all job uses of the physical device. Specify evidence basis for projected life separately, reconcile co-use annually, link real end-of-life if excluded from all prior lifecycle coverage. Link all campaign preparation and operation use to the same persistent hardware/component ID; check aggregate allocated plus remaining share against the supported whole-life total. Reconcile any retired equipment with provider treatment and exclude overlap."
       unit: "item; h; kg"
       frequency: "actual measured or evidenced use, and any reuse or retirement"
       temporal_coverage: "whole physical life and matched campaign periods"
@@ -460,7 +508,9 @@ dataset_production:
       applies_to: "accepted_road_race_promotion"
       rule: "Compute the positive number of unique scoped commission/edition pairs that are held and accepted with evidence of handover. Divide actual assigned resource and waste totals, including eligible shared and rework totals, by that count. Verify separately that closing active-confirmed registration totals represent unique actual entries after failed payments, duplicate and replacement controls, cancellations and earned or approved exempt entries. Late transfers replace or amend the existing entry when no additional valid place arose. Unused codes and withdrawals carry their verified activity but do not count as registrations or accepted commissions."
       inputs:
-        - cp_promotion
+        - cp_promotion_prepare
+        - cp_promotion_operate
+        - cp_promotion_close
         - "actual scoped inventory and recognized closeout"
         - "verified unique confirmation state"
       output: "exchanges per accepted promotion item; separate registration ledger"
@@ -473,8 +523,11 @@ dataset_production:
       applies_to: "campaign_preparation_power; registration_host_power; notification_host_power; campaign_network_transfer"
       rule: "Sum disjoint measured kWh or integrate real W × assigned hours ÷ 1,000 for causally linked intervals and allocations to each measured pool. For network transfer sum observed bytes by path and counted direction once in each distinct accountable segment, then divide by 10^9. Keep registration and messaging services, network, hosting facilities and local workstations distinct. Where a matching service inventory covers a subtotal, replace that subtotal rather than combining it with the exchanges for its components."
       inputs:
-        - cp_digital
-        - cp_promotion
+        - cp_digital_prepare
+        - cp_digital_operate
+        - cp_promotion_prepare
+        - cp_promotion_operate
+        - cp_promotion_close
         - "real provider/parent measurements and attribution"
       output: "kWh and GB from distinct applicable exchanges per accepted item"
       source_ids:
@@ -485,8 +538,11 @@ dataset_production:
       applies_to: "campaign_road_travel; campaign_rail_travel; printed_campaign_paper; obsolete_campaign_paper"
       rule: "Sum actual eligible car distance once per movement and add actual separately purchased rail passenger count × matched distance per segment. For each print lot reconcile opening balance plus actual input to distributed, retained/transfer, measured rejects and verified collected paper mass. Repeat batches and approved dated corrections remain part of the actual activity, with prior unused material settled once."
       inputs:
-        - cp_physical
-        - cp_promotion
+        - cp_physical_prepare
+        - cp_physical_close
+        - cp_promotion_prepare
+        - cp_promotion_operate
+        - cp_promotion_close
         - "actual event scope"
         - trips
         - "issued and discarded lots"
@@ -500,7 +556,8 @@ dataset_production:
       rule: "Multiply documented complete device items by attributed campaign active use duty divided by comparable whole-life duty. For independently inventoried actual end-of-life, apply the consistent share to measured device treatment mass and avoid any overlap with asset end-of-life or supplier coverage."
       inputs:
         - cp_assets
-        - cp_digital
+        - cp_digital_prepare
+        - cp_digital_operate
         - "matched hardware lifecycle"
       output: "attributed asset item fractions and actual waste kg per accepted item"
       source_ids:
@@ -582,18 +639,18 @@ data_sources:
     used_for: "Actual ICT life and activity basis, measured provider operations, and physically grounded load sharing. No universal impact per email, registration, device or byte."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8a287804b535b75dbff8217cf6e0778ea93606f37e58fb365fb5c2af8588f03d"
+  source_sha256: "sha256:a3336fac60a45124390016eaae783a32f931586ba2ccbbffc28b9c5e53b2d43a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_9104"
+    - unit_id: "normative_9139"
       family: "system_boundary"
       span:
         start:
-          offset: 9104
+          offset: 9139
           line: 57
           column: 1
         end:
-          offset: 12490
+          offset: 12525
           line: 76
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | An existing public road-race edition is identified and there is authority and an agreed commission for accountable public promotion and official enrollment communication. |\n| starting_condition_role | Distinguish approval to promote from actual execution and subsequent acceptance. The sport event rights and financial sponsor transfers establish functions without representing material or energy. |\n| product_classification_scope | Independent commissioned sports event promotion with official intake linkage through verified closure for a public road running edition. |\n| recursive_input_rule | Attribute commissioned planning, launch, channel and registration operation, rejected materials, corrections and unfinished work according to actual job/cohort. Settle carrying stock, technology and waste once with a matched boundary. |\n| upstream_dataset_requirement | Match actual promoter electricity, digital provider scope and network, physical travel and ordered print, desktop equipment and actual waste treatment. A provider service may substitute for its documented disaggregated resources only with the same coverage. |\n| disclosure | Record commissioning scope, actual held edition, approved outreach, intake closure and handover, digital and physical supplier boundaries, allocation, carryover and failed/unused work. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `rights_and_actual_promotion` | `accepted_road_race_promotion` | Validate event owner authorization, actual coordinated public offer and contracted promotion, operation or documented oversight of official intake, and accepted handover. General organizer appointment says which activities are possible. Isolate actually procured work from the wider authorized package. Sponsor cash, role names, announced participation or an agency's ad creative alone do not qualify. | `unsd-96511`; `spectrum-appointment`; `sgim-rules`; `nycruns`; `aberdeen-agency` |\n| `actual_endpoint_and_comms` | `registration_host_power`; `notification_host_power`; `campaign_network_transfer`; `accepted_road_race_promotion` | Trace official site and approved messages through actual release, updated links, registration matching and accountable owner handoff. Keep physical operation of participant-facing campaign delivery up to handover, including corrections and unsuccessful tries. Event entry fees and membership, live race operations, participant equipment, transport and unaffected recipient device use are outside scope. | `sgim-rules`; `sgim-faq`; `sgim-results`; `itu-digital` |\n| `specific_support_and_endpoints` | `campaign_preparation_power`; `campaign_road_travel`; `campaign_rail_travel`; `printed_campaign_paper`; `obsolete_campaign_paper`; `promoter_workstation_share`; `retired_promotion_workstation` | Include demonstrably scoped work from promoter and contracted suppliers, such as actual office equipment duty, production of charged print and evidenced direct staff journeys to a campaign activity. Exclude unrelated work and all race-course setup or race-day support contracted by the venue or race producer outside promotion. Follow only attributable stock, asset and treatment with recorded custody. | `spectrum-launch`; `road-manual`; `itu-digital`; `aberdeen-agency` |\n\n"
@@ -613,11 +670,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 9104
+              offset: 9139
               line: 57
               column: 1
             end:
-              offset: 9125
+              offset: 9160
               line: 57
               column: 22
           text: "## 5. System Boundary"
@@ -633,15 +690,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23773"
+    - unit_id: "normative_23878"
       family: "allocation"
       span:
         start:
-          offset: 23773
+          offset: 23878
           line: 281
           column: 1
         end:
-          offset: 26627
+          offset: 26732
           line: 289
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_digital_production_and_delivery` | `campaign_preparation_power`; `registration_host_power`; `notification_host_power`; `campaign_network_transfer` | First assign uniquely metered or directly observed campaign activity. For shared loads identify all users or jobs, allocated facility overhead and eligible service duty. Allocate active endpoints by measured use time where it represents actual equipment activity. For hosting use physical compute or storage duty, or evidenced workloads, traffic or processed transactions of comparable effort. Allocate network loads using actual access time or matched traffic only where it represents the relevant activity. Reconcile total server, network and cooling coverage across parent datasets without overlap. Sponsor revenue, number of accepted entries and audience reach are not generally suitable drivers for these loads. | `itu-digital`; `sgim-rules`; `aberdeen-agency` |\n| `allocate_physical_campaign_support` | `campaign_road_travel`; `campaign_rail_travel`; `printed_campaign_paper`; `obsolete_campaign_paper`; `promoter_workstation_share`; `retired_promotion_workstation` | Assign uniquely evidenced business legs and identifiable distinct print jobs directly. If shared, establish measured use or documented physical causes for all projects using the trip or stocked paper. Assign eligible out and return legs once. For a durable device, multiply by attributable use duty over whole-life use duty and account for previous, current and substantiated remaining uses across the whole service life. At retirement allocated shares sum to one across clients and activities. Separately handled retirement uses the same justified life fraction; treated mass reconciles with the related device. Track return, resale, accepted transfer, spoilage and actual waste before using any model for treatment. | `itu-digital`; `spectrum-launch`; `road-manual` |\n| `charge_rework_and_cancelled_promotion` | `accepted_road_race_promotion` and all related inputs and wastes | Track rejected print/digital drafts, failed submissions or sends and reopened registration intervals. Assign directly to the matching campaign where accepted or hold in work in progress and transfer that burden once to its authorized continuation on handover. A cancelled edition not held receives zero completed reference output under this scope, even if its costs were paid. Where remaining burden belongs to a documented shared operating pool within the same type and period, distribute its eligible portion over positive outcomes once. If the pool has no qualifying accepted output, retain and disclose the unnormalized consumed input without forcing a per-item value. | `sgim-rules`; `sgim-faq`; `spectrum-appointment` |\n\n"
@@ -661,11 +718,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23773
+              offset: 23878
               line: 281
               column: 1
             end:
-              offset: 23813
+              offset: 23918
               line: 281
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -681,16 +738,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35172"
+    - unit_id: "normative_38816"
       family: "validation"
       span:
         start:
-          offset: 35172
-          line: 316
+          offset: 38816
+          line: 320
           column: 1
         end:
-          offset: 36274
-          line: 323
+          offset: 39918
+          line: 327
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `check_event_authority_and_completion` | `accepted_road_race_promotion` | Reject unsupported rights, notice or website with no delivered promotion and actual official intake, cancelled or unheld editions, marketing supply unrelated to authorized promotion, and use of impressions, registrations, race finishers or sponsor count as reference output. Confirm scope, actual held edition and accepted commissioning party handover. | `unsd-96511`; `spectrum-appointment`; `sgim-rules`; `sgim-faq`; `sgim-results` |\n| `check_inventory_and_scope` | all attributed exchanges | Reject nonpositive denominators, mixed measurement boundaries, overlapping digital or vendor energy, or print and retired assets with no recorded custody. Verify physical allocation and no race operations or participant travel carried into the amount. Compare studies only at a matching promotion mandate, closure, comparable channel/hosting duty, actual shared duties and quality evidence. | `itu-digital`; `road-manual`; `nycruns` |\n\n"
       headings:
@@ -709,12 +766,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35172
-              line: 316
+              offset: 38816
+              line: 320
               column: 1
             end:
-              offset: 35194
-              line: 316
+              offset: 38838
+              line: 320
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -733,155 +790,155 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "rights_and_actual_promotion"
       identity_kind: "explicit"
-      unit_id: "normative_9104"
+      unit_id: "normative_9139"
       source_span:
         start:
-          offset: 10618
+          offset: 10653
           line: 72
           column: 1
         end:
-          offset: 11171
+          offset: 11206
           line: 72
           column: 554
     - pointer: "/system_boundary/rules/1"
       rule_id: "actual_endpoint_and_comms"
       identity_kind: "explicit"
-      unit_id: "normative_9104"
+      unit_id: "normative_9139"
       source_span:
         start:
-          offset: 11172
+          offset: 11207
           line: 73
           column: 1
         end:
-          offset: 11782
+          offset: 11817
           line: 73
           column: 611
     - pointer: "/system_boundary/rules/2"
       rule_id: "specific_support_and_endpoints"
       identity_kind: "explicit"
-      unit_id: "normative_9104"
+      unit_id: "normative_9139"
       source_span:
         start:
-          offset: 11783
+          offset: 11818
           line: 74
           column: 1
         end:
-          offset: 12488
+          offset: 12523
           line: 74
           column: 706
     - pointer: "/allocation_rules/0"
       rule_id: "assign_digital_production_and_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_23773"
+      unit_id: "normative_23878"
       source_span:
         start:
-          offset: 23886
+          offset: 23991
           line: 285
           column: 1
         end:
-          offset: 24812
+          offset: 24917
           line: 285
           column: 927
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_physical_campaign_support"
       identity_kind: "explicit"
-      unit_id: "normative_23773"
+      unit_id: "normative_23878"
       source_span:
         start:
-          offset: 24813
+          offset: 24918
           line: 286
           column: 1
         end:
-          offset: 25788
+          offset: 25893
           line: 286
           column: 976
     - pointer: "/allocation_rules/2"
       rule_id: "charge_rework_and_cancelled_promotion"
       identity_kind: "explicit"
-      unit_id: "normative_23773"
+      unit_id: "normative_23878"
       source_span:
         start:
-          offset: 25789
+          offset: 25894
           line: 287
           column: 1
         end:
-          offset: 26625
+          offset: 26730
           line: 287
           column: 837
     - pointer: "/validation_rules/0"
       rule_id: "check_event_authority_and_completion"
       identity_kind: "explicit"
-      unit_id: "normative_35172"
+      unit_id: "normative_38816"
       source_span:
         start:
-          offset: 35267
-          line: 320
+          offset: 38911
+          line: 324
           column: 1
         end:
-          offset: 35778
-          line: 320
+          offset: 39422
+          line: 324
           column: 512
     - pointer: "/validation_rules/1"
       rule_id: "check_inventory_and_scope"
       identity_kind: "explicit"
-      unit_id: "normative_35172"
+      unit_id: "normative_38816"
       source_span:
         start:
-          offset: 35779
-          line: 321
+          offset: 39423
+          line: 325
           column: 1
         end:
-          offset: 36272
-          line: 321
+          offset: 39916
+          line: 325
           column: 494
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_9104"
+      unit_id: "normative_9139"
       source_span:
         start:
-          offset: 9104
+          offset: 9139
           line: 57
           column: 1
         end:
-          offset: 9125
+          offset: 9160
           line: 57
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_9104"
+      unit_id: "normative_9139"
       source_span:
         start:
-          offset: 9153
+          offset: 9188
           line: 61
           column: 1
         end:
-          offset: 10545
+          offset: 10580
           line: 68
           column: 202
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23773"
+      unit_id: "normative_23878"
       source_span:
         start:
-          offset: 23773
+          offset: 23878
           line: 281
           column: 1
         end:
-          offset: 23813
+          offset: 23918
           line: 281
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35172"
+      unit_id: "normative_38816"
       source_span:
         start:
-          offset: 35172
-          line: 316
+          offset: 38816
+          line: 320
           column: 1
         end:
-          offset: 35194
-          line: 316
+          offset: 38838
+          line: 320
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -890,5 +947,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8a287804b535b75dbff8217cf6e0778ea93606f37e58fb365fb5c2af8588f03d"
-  generated_content_sha256: "sha256:f47baed91b3b7a89eafb01ebf0925195ff8e05c0f229c971054743387d94acbb"
+    sha256: "sha256:a3336fac60a45124390016eaae783a32f931586ba2ccbbffc28b9c5e53b2d43a"
+  generated_content_sha256: "sha256:4a4b57c13d41920e18aad077371441fe2953aee9091df66de45d0832e25230a7"

@@ -208,7 +208,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_coins
+              collection_protocol_id: cp_coins_support
               source_ids:
                 - pinball-history
                 - stern-audit
@@ -481,18 +481,30 @@ dataset_production:
       site_scope: "physical cabinet socket, dedicated test scopes and documented contained devices"
       aggregation_rule: "per reference flow"
       quality_evidence: "meters, time match and state/repair evidence"
-    - protocol_id: cp_coins
-      process_id: "play_support"
-      flow_role: "cash and credit reconciliation, and physical coin collection where used"
-      record_type: "audit snapshot, coin settlement, change or service log, eligible transport record"
-      raw_fields: "per denomination attempted, accepted and returned coins, configured conversion, posted and used credits by paid/replay/free/service/replacement, balance at both ends, lost fractions, expiry, resets and rollovers, refunds and linked replacements, actual trip segments if any"
-      collection_method: "Use dated audit snapshots with reset boundary and a linked observation or matched transaction ledger. Reconcile coin counter, physical intake and credit posting and use separately. Measure actual trip distance, verified vehicle technology and eligible purpose only if physically supplied for the measured host."
-      unit: "coin counts by denomination; credit counts by class; currency; vehicle-km"
-      frequency: "each observation interval or settlement, settings changes and trip"
-      temporal_coverage: "opening to closing credit balances, matched cash handling and actual trip boundary"
-      site_scope: "assessed cabinet and responsible handler or provider"
+    - protocol_id: cp_coins_play
+      process_id: "play"
+      flow_role: "Cabinet credits and cash changes by session, reconciled to the game counter without inferring completion from payment"
+      record_type: "Cabinet cash and credit reconciliation"
+      raw_fields: "Cabinet and session IDs, opening/closing credit, coins inserted, resets, discounts or refunds, game counter cross-check"
+      collection_method: "Join cash and credit changes to the observed session, recording settlement without presuming payment equals completed play. Only cp_game establishes the eligible completion count."
+      unit: "item; record"
+      frequency: "Each actual cabinet credit or cash settlement interval"
+      temporal_coverage: "Each actual cabinet credit or cash settlement interval"
+      site_scope: "Each actual cabinet credit or cash settlement interval"
       aggregation_rule: "per reference flow"
-      quality_evidence: "pricing and counter configuration, reconciliation and receipt, record of actual verified transport"
+      quality_evidence: "Dated source records and reconciliation for cabinet cash and credit reconciliation"
+    - protocol_id: cp_coins_support
+      process_id: "support"
+      flow_role: "coin_collection_van_trip"
+      record_type: "Physical cash-collection transport ledger"
+      raw_fields: "Cabinet/cash-batch and trip IDs, completed collection points, actual van route, distance, use by other cabinets and induced empty legs"
+      collection_method: "Record cash-collection trips actually driven and reconcile them to settlement IDs. Allocate each physical leg once across cabinets and other uses; ledgered cash or electronic settlement alone does not create mileage."
+      unit: "vehicle-km"
+      frequency: "Each actual van collection trip and stop"
+      temporal_coverage: "Each actual van collection trip and stop"
+      site_scope: "Each actual van collection trip and stop"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for physical cash-collection transport ledger"
     - protocol_id: cp_shared
       process_id: "support"
       flow_role: "common electricity allocated to the physical cabinet"
@@ -535,7 +547,8 @@ dataset_production:
       rule: "Set N to the total matched paid player slots normally completed in the compatible cohort. If observation is sampled, expand by documented stratum and disclose coverage and uncertainty. Retain distinct confirmed normal paid, free, service, incomplete and unknown results, with credit provenance and valid make-good links. Keep fully reversed sales outside the paid completion count, even if the game physically finished. Unknown provenance or an ambiguous ending cannot be counted as paid completion without corroboration. Divide each attributed exchange by N when N is positive. Retain a zero-output burden pool when none completes."
       inputs:
         - cp_game
-        - cp_coins
+        - cp_coins_play
+        - cp_coins_support
         - "matched paid observations and work transfer"
       output: "one paid player-game and actual eligible exchange quantities per completed paid player-game"
       source_ids:
@@ -547,7 +560,8 @@ dataset_production:
       rule: "Reconcile actual accepted coins by denomination times face value separately from paid credit posting under the effective pricing settings. For each supported credit class and consistent balance basis reconcile opening balance plus issued or restored credits against started-credit withdrawals, unused cancellations or refunds, actual expiry or reset losses, and closing balance. Match charged starts to outcomes. A cash refund after a credit was used changes the payment outcome of that player-game and does not withdraw the same credit a second time. For the cited manual, Earnings 01 reports paid credits, Standard 13 logs free credits when used, and Standard 14 is their derived sum. These counters test consistency of distinct ledgers and cannot determine paid completions. Derive actual van vehicle-km only from the documented eligible travel legs."
       inputs:
         - cp_game
-        - cp_coins
+        - cp_coins_play
+        - cp_coins_support
         - "cabinet audit definitions"
         - "coin register and authorized transport"
       output: "cash reconciliation, used credit by class, played outcomes, and any separately evidenced vehicle-km per completed paid player-game"
@@ -667,7 +681,7 @@ data_sources:
     used_for: "Earlier operator physical coin handling and deposit. No implication of Las Vegas transport, vehicle or quantity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dbdbe262ea46433069cc31271fdbd1dff1ca64093f3a324646d12b9e4a3ab3a5"
+  source_sha256: "sha256:d7d8de89b1fbcf5d0db23fe172e352793e6a144cafdaf523d2aaf9112949c909"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7499"
@@ -718,15 +732,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22703"
+    - unit_id: "normative_22711"
       family: "allocation"
       span:
         start:
-          offset: 22703
+          offset: 22711
           line: 324
           column: 1
         end:
-          offset: 25436
+          offset: 25444
           line: 332
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `individual_outcome_and_retry_allocation` | `completed_paid_pinball_game`; `pinball_cabinet_electricity` | Assign measured session loads where possible. If paid and free players share a cabinet session, use observed individual active turn time or another justified usage basis within that session without duplicating elapsed cabinet energy. An interrupted or unfulfilled paid attempt contributes actual burden and no output. Transfer a directly linked burden to a completed replacement once and deduct it from any originating pool, including across periods. When a replacement preserves the original paid claim and entitlement without a full refund, count its normal completion once against that claim. A separately awarded replay, free promotion or service credit has its own provenance and does not raise the paid denominator. | `stern-operation`; `stern-audit`; `pinball-hall` |\n| `machine_and_shared_support_allocation` | `pinball_cabinet_electricity`; `pinball_shared_premises_electricity`; `coin_collection_van_trip` | Assign physically dedicated burdens to the supported use. Allocate remaining standby, common diagnostics and routine support across all actual uses served by the machine, including genuine free play, with a comparable observed driver such as active use time. Use the relevant driver for shared premises, including users of every served cabinet or other function, and eligible actual trip use for shared service vehicles. Trace private or demonstration uses separately. Keep paid-related failed attempts and routine paid-service readiness with the compatible paid cohort where supported. Do not allocate from coin face value, gross sales or redemption value. | `stern-audit`; `stern-upkeep`; `pinball-games`; `pinball-history` |\n| `asset_life_and_care_allocation` | `pinball_cabinet_life_share`; `replacement_steel_pinball`; `replacement_pinball_rubber_ring`; `pinball_playfield_plastic_polish`; `replacement_pinball_coil_stop`; `replacement_pinball_control_board`; `replacement_pinball_playfield_lamp`; `discarded_pinball_steel`; `discarded_pinball_rubber`; `discarded_pinball_control_board` | Use the installed cabinet’s and major replacement’s recorded past and expected remaining duty across uses on a common basis. Apply its attributable share for the reporting interval. Assign routine polish and repair to the actual supporting work period or job. Do not count inventory still stored or repeat previously used retained pieces as new purchases. Separate waste only if its treatment is outside already selected asset or repair coverage. | `pinball-games`; `stern-parts`; `stern-upkeep` |\n\n"
@@ -746,11 +760,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22703
+              offset: 22711
               line: 324
               column: 1
             end:
-              offset: 22743
+              offset: 22751
               line: 324
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -766,16 +780,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36835"
+    - unit_id: "normative_37199"
       family: "validation"
       span:
         start:
-          offset: 36835
-          line: 361
+          offset: 37199
+          line: 362
           column: 1
         end:
-          offset: 38290
-          line: 369
+          offset: 38654
+          line: 370
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_paid_outcome_gates` | `completed_paid_pinball_game` | Reject bundled admission, nonphysical electronic game, any redeemable prize, service or free play as eligible output, and mechanical audit totals as a completed-paid denominator. Require credit application and normal outcome at player-slot level, and compensate a qualifying replacement once only. | `unsd-96930`; `pinball-hall`; `pinball-free`; `stern-operation`; `stern-audit` |\n| `validate_load_scope_and_physical_coins` | `pinball_cabinet_electricity`; `pinball_shared_premises_electricity`; `coin_collection_van_trip` | Reject repeated cabinet meter scope, extrapolation from rating or one hour used for each concurrent player, unassigned material effects without disclosure, gross money as an activity driver, or assumed collection mileage. Require verified vehicle mode and actual boundary where modeled. | `stern-operation`; `stern-audit`; `stern-upkeep`; `pinball-history` |\n| `validate_asset_and_materials` | all care exchanges | Require actual compatible equipment basis, replacement or disposal and supplier scope, valid allocation denominator, and documented treatment for separately inventoried wastes. Reject unobserved parts and maintenance schedules adopted solely from generic guidance or unsupported treatment assumptions. | `pinball-games`; `stern-parts`; `stern-upkeep` |\n\n"
       headings:
@@ -794,12 +808,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36835
-              line: 361
+              offset: 37199
+              line: 362
               column: 1
             end:
-              offset: 36857
-              line: 361
+              offset: 37221
+              line: 362
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -857,80 +871,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "individual_outcome_and_retry_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_22703"
+      unit_id: "normative_22711"
       source_span:
         start:
-          offset: 22816
+          offset: 22824
           line: 328
           column: 1
         end:
-          offset: 23699
+          offset: 23707
           line: 328
           column: 884
     - pointer: "/allocation_rules/1"
       rule_id: "machine_and_shared_support_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_22703"
+      unit_id: "normative_22711"
       source_span:
         start:
-          offset: 23700
+          offset: 23708
           line: 329
           column: 1
         end:
-          offset: 24570
+          offset: 24578
           line: 329
           column: 871
     - pointer: "/allocation_rules/2"
       rule_id: "asset_life_and_care_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_22703"
+      unit_id: "normative_22711"
       source_span:
         start:
-          offset: 24571
+          offset: 24579
           line: 330
           column: 1
         end:
-          offset: 25434
+          offset: 25442
           line: 330
           column: 864
     - pointer: "/validation_rules/0"
       rule_id: "validate_paid_outcome_gates"
       identity_kind: "explicit"
-      unit_id: "normative_36835"
+      unit_id: "normative_37199"
       source_span:
         start:
-          offset: 36930
-          line: 365
+          offset: 37294
+          line: 366
           column: 1
         end:
-          offset: 37376
-          line: 365
+          offset: 37740
+          line: 366
           column: 447
     - pointer: "/validation_rules/1"
       rule_id: "validate_load_scope_and_physical_coins"
       identity_kind: "explicit"
-      unit_id: "normative_36835"
+      unit_id: "normative_37199"
       source_span:
         start:
-          offset: 37377
-          line: 366
+          offset: 37741
+          line: 367
           column: 1
         end:
-          offset: 37879
-          line: 366
+          offset: 38243
+          line: 367
           column: 503
     - pointer: "/validation_rules/2"
       rule_id: "validate_asset_and_materials"
       identity_kind: "explicit"
-      unit_id: "normative_36835"
+      unit_id: "normative_37199"
       source_span:
         start:
-          offset: 37880
-          line: 367
+          offset: 38244
+          line: 368
           column: 1
         end:
-          offset: 38288
-          line: 367
+          offset: 38652
+          line: 368
           column: 409
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -959,27 +973,27 @@ normative_context:
           column: 231
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22703"
+      unit_id: "normative_22711"
       source_span:
         start:
-          offset: 22703
+          offset: 22711
           line: 324
           column: 1
         end:
-          offset: 22743
+          offset: 22751
           line: 324
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36835"
+      unit_id: "normative_37199"
       source_span:
         start:
-          offset: 36835
-          line: 361
+          offset: 37199
+          line: 362
           column: 1
         end:
-          offset: 36857
-          line: 361
+          offset: 37221
+          line: 362
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -988,5 +1002,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dbdbe262ea46433069cc31271fdbd1dff1ca64093f3a324646d12b9e4a3ab3a5"
-  generated_content_sha256: "sha256:dcde7327e2e5ff0c055ec6af986f9bad4c8948200dcee44084953ff9dc2365e6"
+    sha256: "sha256:d7d8de89b1fbcf5d0db23fe172e352793e6a144cafdaf523d2aaf9112949c909"
+  generated_content_sha256: "sha256:620ffb9120aec799b89c0724fc1e65abf570546a4355c923706a0ace5576ba83"

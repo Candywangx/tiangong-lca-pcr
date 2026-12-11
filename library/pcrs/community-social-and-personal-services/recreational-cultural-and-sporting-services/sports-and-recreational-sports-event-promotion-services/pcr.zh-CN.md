@@ -11,7 +11,7 @@ sync_with: pcr.en-US.md
 
 本 PCR 覆盖独立体育赛事推广商为一届已实际举办的公众路跑赛事受托并获验收的推广服务。赛事权利人授权推广商管理经批准的公众招募方案，交付和协调推广触达及赛事方沟通，并运营或承担正式报名接口的管理职责。推广商向委托方移交本届已发布物料及经核对的报名状态。采用综合主办合同时，仍须能识别推广工作的授权、活动、实际交付和验收。由其他方执行或付款但属于所界定推广工作的活动只计一次。赛道营运、比赛运行许可、计时、成绩、医疗及补给、设施运营、赛包或号码布供给、观众及跑者交通与培训均在范围外。来源为 `unsd-96511`、`spectrum-appointment`、`nycruns` 和 `road-manual`。
 
-2013 年 7 月 19 日，新加坡体育理事会宣布经采购委任 Spectrum Worldwide Events，并保留渣打新加坡马拉松的所有及监督权。委任包含赞助接口和营销，也覆盖更广的竞赛组织。公布当时 34,709 人是报名阶段数。独立的 7 月 4 日公告记录了发布活动的实际报名，早于对外公布委任的日期，不能据此认定该次启动是已验收的 Spectrum 工作。2026 年新加坡国际马拉松的公开规则把 Sport Singapore 列为所有方、SG International Marathon Pte. Ltd. 列为组织方，说明线上报名、适用付款、报名确认码、独立的邮件通知及更新时间表机制。赛事 FAQ 提供实际 10 月关闭信息，区分未用团体报名链接和完成报名，赛后官网确认已于 12 月举办。原件提供交易角色、执行及交付接口的公开证据，未披露签署的独立推广委托、客户验收书、整场报名的推广因果归属或运营实耗。来源为 `spectrum-appointment`、`spectrum-launch`、`sgim-rules`、`sgim-faq` 和 `sgim-results`。
+2013 年 7 月 19 日，新加坡体育理事会（现 Sport Singapore）宣布经采购委任 Spectrum Worldwide Events，并保留渣打新加坡马拉松的所有及监督权。委任包含赞助接口和营销，也覆盖更广的竞赛组织。公布当时 34,709 人是报名阶段数。独立的 7 月 4 日公告记录了发布活动的实际报名，早于对外公布委任的日期，不能据此认定该次启动是已验收的 Spectrum 工作。2026 年新加坡国际马拉松的公开规则把 Sport Singapore 列为所有方、SG International Marathon Pte. Ltd. 列为组织方，说明线上报名、适用付款、报名确认码、独立的邮件通知及更新时间表机制。赛事 FAQ 提供实际 10 月关闭信息，区分未用团体报名链接和完成报名，赛后官网确认已于 12 月举办。原件提供交易角色、执行及交付接口的公开证据，未披露签署的独立推广委托、客户验收书、整场报名的推广因果归属或运营实耗。来源为 `spectrum-appointment`、`spectrum-launch`、`sgim-rules`、`sgim-faq` 和 `sgim-results`。
 
 冻结版 CPC 3.0 的 96511 包含在有或无设施情况下由体育赛事制作方或推广商提供的服务。本方法限定为有赛事授权的路跑推广。供方投放媒体、广告制作或直接营销只有被证实属于委托推广边界时才作为投入。NYCRUNS 报告了实际交付的客户跑步赛事，分列赛事营销、报名服务、计时与现场运营。True North 将自身定位为阿伯丁半马的受托营销及沟通供方，该案例支持推广物料及独立供应关系。俱乐部运营（96512）、设施运营（96520）及通用广告（8361 或适用的按佣金购买媒体 83620）是独立服务。来源为 `unsd-96511`、`nycruns` 和 `aberdeen-agency`。
 
@@ -103,7 +103,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_digital`
+- 采集协议：`cp_digital_prepare`
 - 来源：`aberdeen-agency`; `itu-digital`
 
 ###### 推广实际业务小客车运行（`campaign_road_travel`）
@@ -118,7 +118,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_physical`
+- 采集协议：`cp_physical_prepare`
 - 来源：`spectrum-launch`; `road-manual`; `itu-digital`
 
 ###### 推广实际业务铁路客运（`campaign_rail_travel`）
@@ -133,7 +133,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_physical`
+- 采集协议：`cp_physical_prepare`
 - 来源：`spectrum-launch`; `itu-digital`
 
 ###### 路跑推广用印刷纸品（`printed_campaign_paper`）
@@ -148,7 +148,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_physical`
+- 采集协议：`cp_physical_prepare`
 - 来源：`spectrum-launch`; `road-manual`; `aberdeen-agency`
 
 #### 输出
@@ -171,7 +171,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_digital`
+- 采集协议：`cp_digital_operate`
 - 来源：`sgim-rules`; `sgim-faq`; `itu-digital`
 
 ###### 推广通知托管用电（`notification_host_power`）
@@ -186,7 +186,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_digital`
+- 采集协议：`cp_digital_operate`
 - 来源：`sgim-rules`; `sgim-faq`; `aberdeen-agency`; `itu-digital`
 
 ###### 有归属边界的推广发布流量（`campaign_network_transfer`）
@@ -201,7 +201,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_digital`
+- 采集协议：`cp_digital_operate`
 - 来源：`sgim-rules`; `aberdeen-agency`; `itu-digital`
 
 #### 输出
@@ -220,7 +220,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`method_formula`
-- 采集协议：`cp_promotion`
+- 采集协议：`cp_promotion_operate`
 - 来源：`unsd-96511`; `spectrum-appointment`; `sgim-rules`; `sgim-faq`; `sgim-results`
 
 ### 过程：推广物料及资产核算（`close`）
@@ -260,7 +260,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_physical`
+- 采集协议：`cp_physical_close`
 - 来源：`road-manual`; `aberdeen-agency`
 
 ###### 单列处置的退役推广工作站（`retired_promotion_workstation`）
@@ -292,19 +292,23 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_promotion` | prepare; operate; close | 承诺及已验收正式推广与真实报名记录 | 委托、获批方案或版本、发布和报名记录及验收回执 | 所有人和推广商身份、授权和范围、实际届次、公开各版和日期、渠道交付、后期修订、非身份报名标识或核对计数、状态、真实关停、移交、缺陷、重新开关或取消和确认 | 核实授权，并将实际入口、通知和报名与批准版本比较。从去标识台账核对唯一报名、交易和例外，再匹配正式验收及实际比赛。 | item; count; h | 每个委托届次、推广周期和实际关闭或重启 | 委托、发布、正式报名至授权移交 | 推广商、赛事委托方及正式平台 | 每参考流 | 签署或等效的协议和验收、发布版本、带时间报名及实际举办证据。 |
-| `cp_digital` | prepare; operate | 真实推广准备、托管和通信流量 | 电力表、服务器与供方覆盖及分时运行监测 | 设备或负载、实测 kWh 或实际 W 和时长、提供方区域、单位、储存及复制范围、共用服务、重试和退信、字节、端点、基载及覆盖界面 | 核对终端和已计基础设施池。在匹配期间使用各任务的真实数据，验证供方分列的范围、工作负荷或数据驱动对应关系及失败工作处理。 | kWh; W; h; GB | 各计量任务间隔、实测工作负载或供方核算期 | 实际准备、推广发布、正式报名及限期交接 | 推广商、授权服务商及实际归属技术地点 | 每参考流 | 实测表或供方监测、特定服务清单、匹配的任务时段及计量不确定性。 |
-| `cp_physical` | prepare; close | 有据的员工出行、印刷及过时库存 | 旅程记录、印刷工单及物料交接台账 | 用途、路线及真实距离、车型能源、各受益人及回程、铁路乘员数、批次或规格及投入与验收、发放或转交、报废与留存及已证实回收净量 | 查阅真实行程和印刷记录。未直接称批量时，样本称量须验证质量基准与批次相容。核对库存和去向，含供方对印刷、损耗、另供运输或废物的覆盖。 | vehicle-km; passenger-km; kg | 每次实际行程、印刷批次、出入库及弃置 | 专属策划至移交以及实际库存末端结算 | 推广行程、印刷方、场地接口及可查废物接收者 | 每参考流 | 出行记录或报销凭据及目的、印刷及交接、净重实测及接收单。 |
-| `cp_assets` | prepare; close | 实体计算设备及实际退役 | 资产台账、任务使用计时及处置记录 | 设备及供方标识、供应阶段覆盖、用时和日期、同期全部用途及使用时长、既往及预计用途，实际转让、转售、退役及处理质量 | 识别各任务的实际设备使用。分别声明预期寿命依据，并核对年度共用。真实终态只有在既有生命周期均未纳入时单列对接。 | item; h; kg | 实测或有据实际运行及各回用退役事件 | 全实物寿命和匹配的推广周期 | 推广商自有及实际有归属的其他资产 | 每参考流 | 采购和资产运行记录、全任务使用假设及适用的实际物料接收方。 |
+| `cp_promotion_prepare` | prepare | 发布前的委托、活动版本、采购范围及批准版本 | 委托、范围和批准台账 | 活动和委托编号、已批准范围及时段、客户与承办方职责、授权素材及报告版本变化 | 以带日期订单核对委托推广边界及发布要求。按同一编号关联活动批准、实施和结项，获准发布不产生验收服务件数。 | record | 公示发布前每次准备、批准和修改 | 公示发布前每次准备、批准和修改 | 公示发布前每次准备、批准和修改 | 每参考流 | 委托、范围和批准台账的原始记录、日期及核对结果 |
+| `cp_promotion_operate` | operate | accepted_road_race_promotion | 推广实施及唯一产出台账 | 委托编号及实际活动版本、发布、报名批组及唯一完成状态、确认及失败、结项认可关联 | 按合格订单和批组核实真实发布、通知和报名。对报名去重并保留重试；须核对委托范围及有据结项后才计唯一验收活动。 | item; record | 边界内各次推广操作、发布和报名核对 | 边界内各次推广操作、发布和报名核对 | 边界内各次推广操作、发布和报名核对 | 每参考流 | 推广实施及唯一产出台账的原始记录、日期及核对结果 |
+| `cp_promotion_close` | close | 推广期结算和记录交回，客户确认与推广执行计数关联 | 客户推广结项和资料交回台账 | 活动编号、实际结项时间、已交付文件及未解决或修订内容、客户认可、取消或限范围验收证据 | 以实际运行及相同活动编号核对最终报告和客户确认。标明未解决项及实际验收范围，向实施工序唯一计数提供结项证据。 | record | 各次实际资料交回及合同结项 | 各次实际资料交回及合同结项 | 各次实际资料交回及合同结项 | 每参考流 | 客户推广结项和资料交回台账的原始记录、日期及核对结果 |
+| `cp_digital_prepare` | prepare | campaign_preparation_power | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、活动策划工作站及直接实测的准备状态的实测 kWh 或实测 W 及时长、待机及供应边界 | 对活动策划工作站及直接实测的准备状态用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 活动策划工作站及直接实测的准备状态的每个实测时段 | 活动策划工作站及直接实测的准备状态的每个实测时段 | 活动策划工作站及直接实测的准备状态的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| `cp_digital_operate` | operate | registration_host_power; notification_host_power; campaign_network_transfer | 运行托管和传输遥测台账 | 活动及供应方编号、独立实测报名和通知托管负荷、实传字节、时段与区域、捆绑用电和传输边界 | 只归属推广运行实际边界内的托管和数据移动。按带日期事务及电表编号核对共用负荷，将主机和网络独立计量范围核对至供应方总量，供应方传输或用电不重复计。 | kWh; W; h; GB | 推广各实际托管时段和网络活动 | 推广各实际托管时段和网络活动 | 推广各实际托管时段和网络活动 | 每参考流 | 运行托管和传输遥测台账的原始记录、日期及核对结果 |
+| `cp_physical_prepare` | prepare | campaign_road_travel; campaign_rail_travel; printed_campaign_paper | 推广策划出行与印件发放台账 | 活动、行程及印件批号、实际道路和铁路距离及乘用量、空载段、纸种、发放件数及扣皮 kg、供应边界 | 按出行方式归属实际策划出行并按批追踪印件。道路或铁路份额核对至观察到的完整路段，以库存变动关联印件及结项废物，不重复计入同一纸件投入。 | vehicle-km; passenger-km; item; kg | 每次策划出行、发放印件或印刷品入库 | 每次策划出行、发放印件或印刷品入库 | 每次策划出行、发放印件或印刷品入库 | 每参考流 | 推广策划出行与印件发放台账的原始记录、日期及核对结果 |
+| `cp_physical_close` | close | obsolete_campaign_paper | 过时印刷库存及处理台账 | 活动和印件批号、余额、退回和废弃件数、扣皮净质量 kg、真实去向及接收凭证 | 按批号将库存余额与领用及退回核对。仅称量实际废弃的过时纸件并核对去向，可复用退回件不计废物。 | item; kg | 各次推广结项的实际过时库存处置 | 各次推广结项的实际过时库存处置 | 各次推广结项的实际过时库存处置 | 每参考流 | 过时印刷库存及处理台账的原始记录、日期及核对结果 |
+| `cp_assets` | close | 实体计算设备及实际退役 | 资产台账、任务使用计时及处置记录 | 设备及供方标识、供应阶段覆盖、用时和日期、同期全部用途及使用时长、既往及预计用途，实际转让、转售、退役及处理质量 | 识别各任务的实际设备使用。分别声明预期寿命依据，并核对年度共用。真实终态只有在既有生命周期均未纳入时单列对接。 以同一持续硬件和部件编号关联策划及执行期间的使用；将累计已分配及剩余份额核对至有据寿命总量。核对设备退役和供应方处理边界并对重叠去重。 | item; h; kg | 实测或有据实际运行及各回用退役事件 | 全实物寿命和匹配的推广周期 | 推广商自有及实际有归属的其他资产 | 每参考流 | 采购和资产运行记录、全任务使用假设及适用的实际物料接收方。 |
 
 ### 计算规则
 
 | rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `reconcile_promotion_output` | `accepted_road_race_promotion` | 求有实际举办和验收移交证据的唯一委托范围及届次组合数，须为正。将实际归属资源和废物总量除以该数，纳入适用共用及返工总量。另核对截止时有效报名是实际唯一条目，查验支付失败、重复及替换、取消和符合条件或获批的免付。后续转让若未新增有效名额，仅替换或修改已有报名。未用代码和退出产生的已证活动照计，但不作报名或验收项。 | cp_promotion; 实际活动清单和结案; 真实唯一确认状态 | 每项验收推广的交换量，及独立报名台账 | `sgim-rules`; `sgim-faq`; `sgim-results`; `spectrum-appointment` |
-| `sum_measured_digital_load` | `campaign_preparation_power`; `registration_host_power`; `notification_host_power`; `campaign_network_transfer` | 对有因果关联的时段和各实测组份额累计互斥 kWh，或实测有功 W 乘归属小时累加及除以 1,000。传输按路径和方向在各不重叠可归属段汇总实测字节，再除以十亿。区分报名、通知、网络、托管设施和本地设备。相符服务清单若已覆盖分项总量，用服务清单取代对应分项，不重复计入。 | cp_digital; cp_promotion; 实际提供方或母量观测及归属 | 每项验收的相互独立 kWh 和 GB 交换 | `itu-digital`; `sgim-rules`; `aberdeen-agency` |
-| `measure_routes_print_and_waste` | `campaign_road_travel`; `campaign_rail_travel`; `printed_campaign_paper`; `obsolete_campaign_paper` | 每项真实纳入的车行仅累加一次位移长度。铁路单独采购按实际人数乘相应各段距离。逐印刷批次核对期初加实际投入与已发、留存或转移、实测报废及已证纸张接收质量。重印和批准修订均按实际活动计，前期未用库存只核销一次。 | cp_physical; cp_promotion; 实际任务范围、行程、已发及丢弃批次 | 每项验收的车公里、旅客公里及对应千克量 | `spectrum-launch`; `road-manual`; `itu-digital` |
-| `apportion_device_over_life` | `promoter_workstation_share`; `retired_promotion_workstation` | 对具名完整设备件乘归属推广工作时长占可比整寿命工况的比例。若另行核算真实终态，按同一份额归属实测设备处理质量，排除与资产终态或供应方覆盖的重叠。 | cp_assets; cp_digital; 匹配硬件生命周期 | 每项验收可归属的设备件份额及实际废物千克 | `itu-digital` |
+| `reconcile_promotion_output` | `accepted_road_race_promotion` | 求有实际举办和验收移交证据的唯一委托范围及届次组合数，须为正。将实际归属资源和废物总量除以该数，纳入适用共用及返工总量。另核对截止时有效报名是实际唯一条目，查验支付失败、重复及替换、取消和符合条件或获批的免付。后续转让若未新增有效名额，仅替换或修改已有报名。未用代码和退出产生的已证活动照计，但不作报名或验收项。 | cp_promotion_prepare; cp_promotion_operate; cp_promotion_close; 实际活动清单和结案; 真实唯一确认状态 | 每项验收推广的交换量，及独立报名台账 | `sgim-rules`; `sgim-faq`; `sgim-results`; `spectrum-appointment` |
+| `sum_measured_digital_load` | `campaign_preparation_power`; `registration_host_power`; `notification_host_power`; `campaign_network_transfer` | 对有因果关联的时段和各实测组份额累计互斥 kWh，或实测有功 W 乘归属小时累加及除以 1,000。传输按路径和方向在各不重叠可归属段汇总实测字节，再除以十亿。区分报名、通知、网络、托管设施和本地设备。相符服务清单若已覆盖分项总量，用服务清单取代对应分项，不重复计入。 | cp_digital_prepare; cp_digital_operate; cp_promotion_prepare; cp_promotion_operate; cp_promotion_close; 实际提供方或母量观测及归属 | 每项验收的相互独立 kWh 和 GB 交换 | `itu-digital`; `sgim-rules`; `aberdeen-agency` |
+| `measure_routes_print_and_waste` | `campaign_road_travel`; `campaign_rail_travel`; `printed_campaign_paper`; `obsolete_campaign_paper` | 每项真实纳入的车行仅累加一次位移长度。铁路单独采购按实际人数乘相应各段距离。逐印刷批次核对期初加实际投入与已发、留存或转移、实测报废及已证纸张接收质量。重印和批准修订均按实际活动计，前期未用库存只核销一次。 | cp_physical_prepare; cp_physical_close; cp_promotion_prepare; cp_promotion_operate; cp_promotion_close; 实际任务范围、行程、已发及丢弃批次 | 每项验收的车公里、旅客公里及对应千克量 | `spectrum-launch`; `road-manual`; `itu-digital` |
+| `apportion_device_over_life` | `promoter_workstation_share`; `retired_promotion_workstation` | 对具名完整设备件乘归属推广工作时长占可比整寿命工况的比例。若另行核算真实终态，按同一份额归属实测设备处理质量，排除与资产终态或供应方覆盖的重叠。 | cp_assets; cp_digital_prepare; cp_digital_operate; 匹配硬件生命周期 | 每项验收可归属的设备件份额及实际废物千克 | `itu-digital` |
 
 ### 数据质量要求
 

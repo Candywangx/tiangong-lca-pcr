@@ -110,7 +110,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_custody`
+- 采集协议：`cp_custody_pickup`
 - 来源：`long-island-hotel-laundry`
 
 ###### 柴油刚性车身货车运输（`route_truck`）
@@ -125,7 +125,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_route`
+- 采集协议：`cp_route_pickup`
 - 来源：`long-island-hotel-laundry`
 
 ### 过程：制备并输送工艺热水（`hotwater`）
@@ -146,7 +146,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_hotwater`
 - 来源：`doe-loews-laundry-heat`
 
 ###### 热水装置泵及控制用厂内电网电力（`heater_aux_electricity`）
@@ -161,7 +161,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_hotwater`
 - 来源：`doe-loews-laundry-heat`
 
 #### 输出
@@ -180,7 +180,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_hotwater`
 - 来源：`epa-natural-gas-combustion`
 
 ###### 排入空气的甲烷（`heater_methane`）
@@ -195,7 +195,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_hotwater`
 - 来源：`epa-natural-gas-combustion`
 
 ###### 排入空气的一氧化二氮（`heater_nitrous_oxide`）
@@ -210,7 +210,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_hotwater`
 - 来源：`epa-natural-gas-combustion`
 
 ###### 排入空气的一氧化碳（`heater_co`）
@@ -225,7 +225,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_hotwater`
 - 来源：`epa-natural-gas-combustion`
 
 ### 过程：投料、批式洗涤、漂洗和脱水（`wash`）
@@ -246,7 +246,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_wash`
 - 来源：`epa-watersense-laundry-2023`
 
 ###### 市政饮用工艺用水（`wash_water`）
@@ -261,7 +261,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_wash`
 - 来源：`epa-watersense-laundry-2023`
 
 ###### 配制商用液体洗衣剂（`detergent`）
@@ -342,7 +342,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_pretreat`
 - 来源：`pwd-commercial-lint-2013`
 
 #### 输出
@@ -361,7 +361,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_pretreat`
 - 来源：`pwd-commercial-lint-2013`
 
 ###### 污水筛分截留的湿浴巾绒屑（`wet_lint`）
@@ -376,7 +376,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_pretreat`
 - 来源：`pwd-commercial-lint-2013`
 
 ### 过程：燃气滚筒烘干及排风管理（`dry`）
@@ -397,7 +397,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_dry`
 - 来源：`unimac-industrial-tumble`
 
 ###### 滚筒烘干机滚筒和风机用厂内电网电力（`dryer_electricity`）
@@ -412,7 +412,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_dry`
 - 来源：`unimac-industrial-tumble`
 
 #### 输出
@@ -431,7 +431,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_dry`
 - 来源：`unimac-industrial-tumble`
 
 ##### 基本流
@@ -448,7 +448,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_dry`
 - 来源：`epa-natural-gas-combustion`
 
 ###### 排入空气的甲烷（`dryer_methane`）
@@ -463,7 +463,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_dry`
 - 来源：`epa-natural-gas-combustion`
 
 ###### 排入空气的一氧化二氮（`dryer_nitrous_oxide`）
@@ -478,7 +478,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_dry`
 - 来源：`epa-natural-gas-combustion`
 
 ###### 排入空气的一氧化碳（`dryer_co`）
@@ -493,7 +493,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_dry`
 - 来源：`epa-natural-gas-combustion`
 
 ###### 从织物去除进入空气的水蒸气（`dryer_water_vapour`）
@@ -508,7 +508,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_water`
+- 采集协议：`cp_water_dry`
 - 来源：`unimac-industrial-tumble`
 
 ### 过程：检查、折叠、防护并返还验收浴巾（`return`）
@@ -529,7 +529,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_plant`
+- 采集协议：`cp_plant_return`
 - 来源：`eu-pef-annex-i`
 
 ###### 低密度聚乙烯防护包装膜（`return_wrap`）
@@ -544,7 +544,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_route`
+- 采集协议：`cp_route_return`
 - 来源：`eu-pef-annex-i`
 
 #### 输出
@@ -580,7 +580,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_custody`
+- 采集协议：`cp_custody_return`
 - 来源：`eu-pef-annex-i`
 
 ### 过程：核算耐用设备和共用支持（`assets`）
@@ -674,13 +674,13 @@ sync_with: pcr.en-US.md
 
 - 选定流：退役商用洗脱机
 - 流属性/单位：质量 / kg
-- 数量规则：每 1 kg 参考流实际可归属交换量。
+- 数量规则：将可追溯退役净质量 kg 乘以可归属寿命份额，再除以同批组验收的稳定干毛巾质量 kg，结果按每 1 kg 参考流记录。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
 - 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_assets`
+- 采集协议：`cp_washer_retirement`
 - 来源：`eu-pef-annex-i`
 
 ## 7. 分配与共产品处理
@@ -698,30 +698,43 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_custody | pickup; return | soiled_towels; damaged_towels | 托管记录 | 合同；所有者；批次/车质量和皮重；浴巾数量及成分；脏污等级；期初未结作业；替换、拒收、遗失及处置 | 称量识别批次，划分脏污并隔离或拒收范围外物品，核对期初、收到、返还、遗失、拒收及期末各项 | kg; item | 每次收取、批次及处置 | 收取、返送、纠正和跟踪未结批次 | 客户月台及洗衣厂收发点 | 每 1 kg 参考流 | 托管签收、皮重及存量记录 |
+| cp_custody_pickup | pickup | soiled_towels | 污毛巾接收与隔离台账 | 客户与批次或周转车编号、范围与污渍等级、材质、件数、入厂毛重及皮重、可见污染、初始隔离或拒收 | 识别实际入批并称重，检查污染，隔离超出路线的材料。关联原批次至洗涤和返还，入料件数及湿重与验收稳定干质量分开。 | item; kg | 各次污毛巾批次提货和接收 | 各次污毛巾批次提货和接收 | 各次污毛巾批次提货和接收 | 每 1 kg 参考流 | 污毛巾接收与隔离台账的原始记录、日期及核对结果 |
+| cp_custody_return | return | damaged_towels | 破损和缺失织物去向台账 | 批次和织物编号、破损或损失状态、分离件数和净质量 kg、实际修复及重洗、拒收和去向、客户确认 | 按入厂批次核对破损和缺失件及实际返还或去向，不视为验收。核对发出、拒收、损失、验收及未结件数，验收稳定干质量由 cp_accept 采集。 | item; kg | 返还结案前各次破损、隔离、更换及实际去向登记 | 返还结案前各次破损、隔离、更换及实际去向登记 | 返还结案前各次破损、隔离、更换及实际去向登记 | 每 1 kg 参考流 | 破损和缺失织物去向台账的原始记录、日期及核对结果 |
 | cp_accept | return | accepted_towel_service | 干态返还和验收 | 批次编号；装载与交付关联；皮重；复称间隔及读数；环境条件；干态终点容差；损坏、洁净、残留及折叠检查；返还与验收时刻 | 核验所声明方法下的稳定调湿质量、经检查的质量条件、完成及客户验收；记录失败、重做及任何受限验收的约定范围 | kg | 每次完成交付及重试 | 直至验收和返还均完成 | 工厂核实产出及酒店收货 | 每 1 kg 参考流 | 已校准秤、检查及返送凭证、独立验收记录 |
-| cp_plant | hotwater; wash; dry; pretreat; return | 燃气与电力 | 计量及热量日志 | 表计、燃料量和热值基准、温度和热水流量、初末读数、洗脱机和烘干机占用、待机、冷凝和回收热、排气读数及来源指引 | 分表计量交付燃料及设备能源。以设备及支持记录核对场址燃气电力总量。按实际燃烧源和技术采用实测或适用证据量化燃料相关排放。区分供应燃料、实际燃烧和回收热 | kWh; MJ; kg | 每程序或计量间隔，以及每次采样 | 整个处理队列、待机支持和返工 | 热水器、洗脱机、烘干机、整理区及实际公用工程连接 | 每 1 kg 参考流 | 校准、账单、带表计的运行记录、温度、热值基准及排放控制配置 |
-| cp_water | wash; pretreat; dry | wash_water; sewer_effluent; wet_lint; dryer_water_vapour; dryer_lint | 水量和处理日志 | 新水及回用水计量、污水去向/入口/出口、洗涤配方和批次，体积、采样及 pH、相关时 COD/BOD 和悬浮固体、脱水后及最终质量、排风含湿、绒屑、排污及残渣质量 | 按进水、排水和回用计量。在实际交接点对代表体积取污水样，区分捕集绒屑、留在纺织品中的水及从负荷释向空气的水；识别实质性直接排放时采用适配方法测未捕集颗粒或纤维 | L; kg; mg/L | 每批或班次及代表性采样期 | 相符的观测窗及批次，含重复及漂洗 | 洗脱机、循环回用和预处理、厂内排水交接口及烘干机排风 | 每 1 kg 参考流 | 水平衡、接管或厂商资料、校准、采样质控及处理接收凭证 |
-| cp_chem | wash; pretreat | detergent; wash_alkali; wash_bleach; wash_sour | 配方投加和库存日志 | 配方及安全数据表、阶段实测剂量、浓度/密度、泵校准、库存批号、损失、实际预处理剂 | 称量投加量或以核实密度换算校准后的体积；核对采购、发放、退回和未用存量及意外损失，分别追踪各实际配方 | kg | 每批、程序及库存核对周期 | 队列内所有批次及返洗 | 洗衣厂仓库、投加及预处理点 | 每 1 kg 参考流 | 投加计量核验、配方资料、库存及工艺核对记录 |
-| cp_route | pickup; return | route_truck; return_wrap | 物流和防护材料 | 行程、分段、车辆燃料、载荷、实距和空程；份额；承运方资料；防护膜质量和复用品 | 追踪有记录的停靠、脏品与防护洁品运输和返回；核对路线、供应者服务及发放、重用或处置的包装 | vehicle-km; tonne-km; kg | 每次收取、返送、包装及收货 | 收取至最终交付及验收纠正 | 客户月台、运输及洗衣厂发货 | 每 1 kg 参考流 | 路线凭证、装载记录、空程计算及包装称量 |
+| cp_plant_hotwater | hotwater | heater_gas; heater_aux_electricity; heater_fossil_co2; heater_methane; heater_nitrous_oxide; heater_co | 热水炉燃气、辅助电力及烟气台账 | 热水炉燃烧器、燃气表和电表编号、支路及时间读数、热值和基准、流量和进出口水温、辅助需求、烟道及实测或匹配排放依据、输送或热回收 | 分别计量实际燃气及辅助电力。按热水炉燃烧基准和技术匹配化石 CO₂、甲烷、N₂O 和 CO。按表计和时段核对燃料、热量及上游燃气，按实测供热分配内部热量，洗涤不再次计燃料。 | MJ; kWh; kg; L; °C | 每个热水炉运行程序或源表时段及烟气采样 | 每个热水炉运行程序或源表时段及烟气采样 | 每个热水炉运行程序或源表时段及烟气采样 | 每 1 kg 参考流 | 热水炉燃气、辅助电力及烟气台账的原始记录、日期及核对结果 |
+| cp_plant_wash | wash | wash_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、洗衣机驱动、控制器及洗程独立实测用电的实测 kWh 或实测 W 及时长、待机及供应边界 | 对洗衣机驱动、控制器及洗程独立实测用电用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 洗衣机驱动、控制器及洗程独立实测用电的每个实测时段 | 洗衣机驱动、控制器及洗程独立实测用电的每个实测时段 | 洗衣机驱动、控制器及洗程独立实测用电的每个实测时段 | 每 1 kg 参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| cp_plant_dry | dry | dryer_gas; dryer_electricity; dryer_fossil_co2; dryer_methane; dryer_nitrous_oxide; dryer_co | 干燥机燃气、电力及烟气台账 | 干燥机燃烧器、燃气表和电表及区间编号、燃气用量和热值基准、实际循环和待机、内腔和烟道日志、实测或有据燃烧数据 | 按实际供能端计量干燥燃气和电力，按该干燥机燃烧基准核对化石 CO₂、甲烷、N₂O 和 CO，并核对共用公用工程总量。扣除无关负荷，与 cp_water_dry 核对并区分燃烧水和织物水分。 | MJ; kWh; kg | 每个干燥循环、待机时段及代表烟道观察 | 每个干燥循环、待机时段及代表烟道观察 | 每个干燥循环、待机时段及代表烟道观察 | 每 1 kg 参考流 | 干燥机燃气、电力及烟气台账的原始记录、日期及核对结果 |
+| cp_plant_pretreat | pretreat | pretreat_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、污水预处理设备及实测工作、待机状态的实测 kWh 或实测 W 及时长、待机及供应边界 | 对污水预处理设备及实测工作、待机状态用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 污水预处理设备及实测工作、待机状态的每个实测时段 | 污水预处理设备及实测工作、待机状态的每个实测时段 | 污水预处理设备及实测工作、待机状态的每个实测时段 | 每 1 kg 参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| cp_plant_return | return | finish_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、检查、折叠、包装及返还准备电气设备的实测 kWh 或实测 W 及时长、待机及供应边界 | 对检查、折叠、包装及返还准备电气设备用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 检查、折叠、包装及返还准备电气设备的每个实测时段 | 检查、折叠、包装及返还准备电气设备的每个实测时段 | 检查、折叠、包装及返还准备电气设备的每个实测时段 | 每 1 kg 参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| cp_water_wash | wash | wash_water | 清水入口及内部复用计量台账 | 洗涤批次和洗程、新水及回用水表号、起末读数、新水和回用量、漂洗及返工、带往下一步的织物含水 | 按洗涤配方及洗程追踪实测入口水量。区分新水和内部回用，按批次关联转移水分和排水，于接收和干燥记录核对整体水平衡一次。 | L; kg | 洗衣机每批洗涤、漂洗及重洗实测 | 洗衣机每批洗涤、漂洗及重洗实测 | 洗衣机每批洗涤、漂洗及重洗实测 | 每 1 kg 参考流 | 清水入口及内部复用计量台账的原始记录、日期及核对结果 |
+| cp_water_pretreat | pretreat | sewer_effluent; wet_lint | 污水接管和湿绒台账 | 预处理及批次编号、入口和污水接管出口读数、采样时间及水量、pH 和相应浓度、扣皮湿绒量及捕集路线、接收方及处理边界 | 在实际污水接管点按水量匹配代表浓度，根据声明湿基称量捕集湿绒并追踪分拣去向。与洗涤及内部循环核对，新水不重记。 | L; kg; mg/L | 预处理各班、真实污水接管及代表采样 | 预处理各班、真实污水接管及代表采样 | 预处理各班、真实污水接管及代表采样 | 每 1 kg 参考流 | 污水接管和湿绒台账的原始记录、日期及核对结果 |
+| cp_water_dry | dry | dryer_lint; dryer_water_vapour | 干燥水蒸气和干绒记录 | 干燥机及载荷编号、实测脱水后及干燥质量、实际水分和气流及观测时段、扣皮干绒及接收方、燃料及燃烧水证据 | 根据相符载荷确定归属织物释放水分，区分燃烧水，称量捕集干绒及记录实际处理。与洗涤转交及回用记录关联，不重计污水或湿绒输出。 | kg | 每个匹配干燥载荷及排气和干绒观察 | 每个匹配干燥载荷及排气和干绒观察 | 每个匹配干燥载荷及排气和干绒观察 | 每 1 kg 参考流 | 干燥水蒸气和干绒记录的原始记录、日期及核对结果 |
+| cp_chem | wash | detergent; wash_alkali; wash_bleach; wash_sour | 配方投加和库存日志 | 配方及安全数据表、阶段实测剂量、浓度/密度、泵校准、库存批号、损失、实际预处理剂 | 称量投加量或以核实密度换算校准后的体积；核对采购、发放、退回和未用存量及意外损失，分别追踪各实际配方 按洗程和批次在洗涤工序记录配方剂量。实际使用的预处理药剂另设实测交换及采集协议；共用库存时核对全部出库和剩余库存一次。 | kg | 每批、程序及库存核对周期 | 队列内所有批次及返洗 | 洗衣厂仓库、投加及预处理点 | 每 1 kg 参考流 | 投加计量核验、配方资料、库存及工艺核对记录 |
+| cp_route_pickup | pickup | route_truck | 实际物流段和供应方台账 | 行程、停靠及批次号、车辆及燃料、实际载货和空驶距离、载荷、共用占用及供应边界 | 以路线台账对合并或分开的取送各物理路段登记一次，按实际份额分配并核对至完整行程。返还台账记录包装发放，不重复记程。 | vehicle-km; tonne-km | 每条实际归属取货或返还运输段 | 每条实际归属取货或返还运输段 | 每条实际归属取货或返还运输段 | 每 1 kg 参考流 | 实际物流段和供应方台账的原始记录、日期及核对结果 |
+| cp_route_return | return | return_wrap | 保护包装发放和交回保管台账 | 返还订单或批次及行程编号、包膜材质、实际发放扣皮净 kg、复用或退回、供应方包装及收讫 | 称量实际保护性交付单列包膜，核对保管与包装件数或质量，不重计运输量。关联相同物理行程，去除供应方已计包装。 | kg; item | 每次保护性返还及实际包装发放、复用或接收 | 每次保护性返还及实际包装发放、复用或接收 | 每次保护性返还及实际包装发放、复用或接收 | 每 1 kg 参考流 | 保护包装发放和交回保管台账的原始记录、日期及核对结果 |
 | cp_assets | assets | 分配的厂内设备及周转车 | 持续资产台账 | 清单、编号、权属、维修、实际负荷/时间/周期、寿命证据、历史/本期/剩余份额及处置路线 | 按批次及全场用途记录设备贡献；对接实际制造及专用安装，有依据的全寿命分母只分配一次支持、维护及实际报废 | item; cycle; h; m³; trip | 每次使用期、维修、移交和报废 | 有据的实际或预期全寿命 | 工厂、装运辅助具及供应方 | 每 1 kg 参考流 | 资产登记、核实的全用户活动、分配及修订、匹配的供应方链接 |
+| cp_washer_retirement | assets | retired_washer | 商用洗脱机退役及废物流称重交付台账 | 资产序列编号；制造商、型号和退役配置；件数；净质量 kg、皮重、经校准秤或接收方的称重记录或经核实的同型号质量来源；分离部件质量；供应方清单边界和去向；可归属及全寿命驱动量；验收稳定干质量 kg | 用持续资产和接收台账核对每台设备。排尽机内液体后称量洗脱机，排除托盘、包装、残余液体和单独建模的部件；也可用有据的件数乘以经核实的完全相同配置净质量。按互不重叠的净质量将主机和单独处理的部件核对至交付批次。注明称重记录或相符配置的质量资料来源，另行标识预期处理的证据。独立处理清单仅补充主机、部件或供应方清单未覆盖的处理。 | kg; item | 每次处置或有据的退役情景 | 全使用寿命及有记录的退役 | 洗涤厂及经核实的处理接收方 | 每 1 kg 参考流 | 资产与件数核对；扣皮称重或准确配置质量来源；验收及去向凭证；供应边界与寿命驱动量闭合 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_delivered` | 所有清单行 | 同一可比队列的可归属交换量合计除以该队列经核实验收的调湿干态千克合计，包括返工和防护返程。组合时用合计值之比，不采用批次比率平均、吞吐归一化或将失败批次计入分母。 | cp_accept; cp_custody; 归属交换量合计 | 每 1 kg 参考流的交换量 | eu-pef-annex-i |
-| `reconcile_heat` | 热水装置及烘干机 | 按分表或已核对实测支路拆分燃气，确认供应热值及基准。共用热水器按实测热水质量、比热及进水至使用的实测温升，记录热回收和损失份额并核对；有效热不得另计燃料。按需用实测流量及浓度区分烘干排风中织物水分和燃烧水。 | cp_plant; cp_water | 每 1 kg 参考流归属的公用工程及分配排放 | epa-watersense-laundry-2023; doe-loews-laundry-heat; unimac-industrial-tumble |
-| `reconcile_liquor` | 新水、污水及截留残渣 | 将新水、带入含水及外供液体与管网排水、蒸发、残留和存储量核对，内部回用量相消。采用相符体积和代表性浓度换算污染负荷质量。筛分残余物和其他截留固体分别路由。 | cp_water; cp_custody; cp_chem | 每 1 kg 参考流各去向的量 | pwd-commercial-lint-2013; epa-watersense-laundry-2023 |
-| `reconcile_assets_routes` | 耐用资产及运输 | 将资产清单乘以核实的寿命驱动量份额，核对含尚未分配部分的累计份额，并仅计一次处理。共用物流仅按可追溯路段及有物理依据的用量份额分配，使用吨公里时以有据载荷乘距离。 | cp_assets; cp_route | 每 1 kg 参考流的资产及路线量 | eu-pef-annex-i |
+| `normalize_delivered` | 所有清单行 | 同一可比队列的可归属交换量合计除以该队列经核实验收的调湿干态千克合计，包括返工和防护返程。组合时用合计值之比，不采用批次比率平均、吞吐归一化或将失败批次计入分母。 | cp_accept; cp_custody_pickup; cp_custody_return; 归属交换量合计 | 每 1 kg 参考流的交换量 | eu-pef-annex-i |
+| `reconcile_heat` | 热水装置及烘干机 | 按分表或已核对实测支路拆分燃气，确认供应热值及基准。共用热水器按实测热水质量、比热及进水至使用的实测温升，记录热回收和损失份额并核对；有效热不得另计燃料。按需用实测流量及浓度区分烘干排风中织物水分和燃烧水。 | cp_plant_hotwater; cp_plant_wash; cp_plant_dry; cp_plant_pretreat; cp_plant_return; cp_water_wash; cp_water_pretreat; cp_water_dry | 每 1 kg 参考流归属的公用工程及分配排放 | epa-watersense-laundry-2023; doe-loews-laundry-heat; unimac-industrial-tumble |
+| `reconcile_liquor` | 新水、污水及截留残渣 | 将新水、带入含水及外供液体与管网排水、蒸发、残留和存储量核对，内部回用量相消。采用相符体积和代表性浓度换算污染负荷质量。筛分残余物和其他截留固体分别路由。 | cp_water_wash; cp_water_pretreat; cp_water_dry; cp_custody_pickup; cp_custody_return; cp_chem | 每 1 kg 参考流各去向的量 | pwd-commercial-lint-2013; epa-watersense-laundry-2023 |
+| `reconcile_assets_routes` | 耐用资产及运输 | 将资产清单乘以核实的寿命驱动量份额，核对含尚未分配部分的累计份额，并仅计一次处理。共用物流仅按可追溯路段及有物理依据的用量份额分配，使用吨公里时以有据载荷乘距离。 | cp_assets; cp_route_pickup; cp_route_return | 每 1 kg 参考流的资产及路线量 | eu-pef-annex-i |
+
+| `retirement_mass` | retired_washer | 各实证退役净质量 kg 乘以可归属同类洗涤活动与有依据的全用户同一寿命驱动活动之比。已分配及剩余份额之和为 1，退役时实际累计份额核对至 1。仅汇总互不重叠的 kg，去除机器、部件或废物供应方已计处理，再除以同批组核实验收的稳定干毛巾正质量 kg。 | cp_washer_retirement; cp_assets; cp_accept | 每 1 kg 参考流的分配洗脱机废物 kg | eu-pef-annex-i |
+
 
 ### 数据质量要求
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `quality_delivered` | 验收和周转 | 匹配客户托管、装载和核实的洁净干态返送。分别保留首次处理、返工、拒收、缺失物品和正验收总量。合同验收容差和卫生或法律声明分开。 | cp_custody; cp_accept |
-| `quality_thermal` | 供水、电和燃料 | 声明校准、运行/待机、燃气压力和热值基准、源类别匹配性及热量核算；拒绝用设备额定值或公开平均基准代替实测。 | cp_plant; cp_water |
-| `quality_destination` | 化学剂、处理和物流 | 记录实际投量、场址预处理、公用工程覆盖、筛分固体及路线、日期、地区及供应者、取样代表性和分配敏感性。费城示例仅作参考时不得假设其要求、性能或处理适用于本场址。 | cp_chem; cp_water; cp_route; cp_assets; pwd-commercial-lint-2013; eu-pef-annex-i |
+| `quality_delivered` | 验收和周转 | 匹配客户托管、装载和核实的洁净干态返送。分别保留首次处理、返工、拒收、缺失物品和正验收总量。合同验收容差和卫生或法律声明分开。 | cp_custody_pickup; cp_custody_return; cp_accept |
+| `quality_thermal` | 供水、电和燃料 | 声明校准、运行/待机、燃气压力和热值基准、源类别匹配性及热量核算；拒绝用设备额定值或公开平均基准代替实测。 | cp_plant_hotwater; cp_plant_wash; cp_plant_dry; cp_plant_pretreat; cp_plant_return; cp_water_wash; cp_water_pretreat; cp_water_dry |
+| `quality_destination` | 化学剂、处理和物流 | 记录实际投量、场址预处理、公用工程覆盖、筛分固体及路线、日期、地区及供应者、取样代表性和分配敏感性。费城示例仅作参考时不得假设其要求、性能或处理适用于本场址。 | cp_chem; cp_water_wash; cp_water_pretreat; cp_water_dry; cp_route_pickup; cp_route_return; cp_assets; pwd-commercial-lint-2013; eu-pef-annex-i |
+| `quality_retirement_mass` | retired_washer | 核实资产及部件编号、实际件数、扣皮净质量 kg 及具名原始称重来源或准确配置质量记录，核对接收方及其覆盖边界、互不重叠的废物与供应方处理清单、全寿命份额闭合及正值验收参考分母。 | cp_washer_retirement; cp_assets; cp_accept |
 
 ## 9. 校验规则
 

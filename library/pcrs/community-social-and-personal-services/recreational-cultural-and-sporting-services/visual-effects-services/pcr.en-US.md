@@ -105,7 +105,7 @@ Track the received plate and replacements by version, files, frame range and per
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_shot`
+- Collection protocol: `cp_shot_ingest`
 - Sources: `unsd-96134`; `lee-keying`
 
 ###### Supplied flat background image or sequence (`supplied_background_plate`)
@@ -120,7 +120,7 @@ Count the one background plate identity associated with the target shot. Confirm
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_shot`
+- Collection protocol: `cp_shot_ingest`
 - Sources: `geremia-shot`; `lee-keying`
 
 ###### Grid electricity for local plate ingest and preparation (`intake_electricity`)
@@ -135,7 +135,7 @@ Assign copying, validation, actual conversion and initial proxy preparation by e
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_energy`
+- Collection protocol: `cp_energy_ingest`
 - Sources: `foundry-merge`; `itu-ict`
 
 #### Outputs
@@ -158,7 +158,7 @@ Meter interactive workstation and display duty for tests, frame previews, edge w
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_energy`
+- Collection protocol: `cp_energy_composite`
 - Sources: `lee-keying`; `itu-ict`
 
 #### Outputs
@@ -181,7 +181,7 @@ Bind actual device/site energy to preview and final render jobs, including reuse
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_energy`
+- Collection protocol: `cp_energy_output`
 - Sources: `foundry-write`; `itu-ict`
 
 ###### Grid electricity for technical QC and digital turnover (`qc_handoff_electricity`)
@@ -196,7 +196,7 @@ Record electricity for opening final files, checking specification, operator QC 
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_energy`
+- Collection protocol: `cp_energy_output`
 - Sources: `foundry-write`; `itu-ict`
 
 #### Outputs
@@ -215,7 +215,7 @@ One actual accepted and usable shot for the same delivered version. Multiple fil
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `method_formula`
-- Collection protocol: `cp_shot`
+- Collection protocol: `cp_shot_output`
 - Sources: `unsd-96134`; `geremia-shot`; `foundry-write`
 
 ### Process: Local facility, equipment and external digital services (`support`)
@@ -266,7 +266,7 @@ Use actual local storage/network meters and reconcile load against peak activity
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_energy`
+- Collection protocol: `cp_energy_support`
 - Sources: `itu-ict`
 
 ###### Grid electricity for local equipment-room cooling (`cooling_power`)
@@ -281,7 +281,7 @@ Use attributed local cooling only when part of the facility route. Use measured 
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_energy`
+- Collection protocol: `cp_energy_support`
 - Sources: `itu-ict`
 
 ###### Grid electricity for local operator-room lighting (`lighting_power`)
@@ -296,7 +296,7 @@ Record the applicable room scope and measured or physically attributed electrici
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_energy`
+- Collection protocol: `cp_energy_support`
 - Sources: `itu-ict`
 
 ###### Installed compositing workstation equipment share (`composite_workstation`)
@@ -407,19 +407,24 @@ Measure the retired system net of separately handled parts. Reconcile custody an
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_shot` | ingest; composite; output | source custody and released service | shot brief, render/check manifest and acceptance | shot ID, plate versions/hash, lock range and handles, exact rate, raster, channels, delivery format and transform, approved version and date, receive/read check and date, exceptions and status | Compare ingest IDs and authorizations to the order. Inspect full required output frame range and agreed colour/display context, rendering diagnostics, producer QC and client approval. Match acceptance to receipt of the same version. Preserve attempts and unapproved closure as separate evidence. | item; frame; s; bytes | each ingress, version, release and approval event | receipt through later of usable delivery and matching approval or cancellation | delivery endpoint and actual provider systems | per reference flow | brief and scope, version/frame audit, review sign-off and endpoint evidence. |
-| `cp_energy` | ingest; composite; output; support | metered direct, phase and shared energy | outlet or circuit meter, device logs and facility reconciliation | equipment/circuit and operating modes, start/end interval and kWh or W, overlapping loads, storage traffic, render job ID and frame attempts, power region and contract, support circuit totals and all users | Read whole-unit or component meters and synchronize clocks. Partition metered boundaries and phases before physical apportionment; capture actual concurrent, idle, abort and resubmission loads. Document matched benchmark if episodic work must be estimated, and check roll-up against relevant bills and submeters. | kWh; W; h | metered intervals and each render or review event | matching cohort and site operating period | local workstations, reference display, nodes, facility circuits and endpoints | per reference flow | calibration, matched power/job records, validated model/period, total and residual uncertainty. |
-| `cp_data` | ingest; output; support | local working storage and externally supported transfer/storage | local and provider metering, transfer and retention logs | shot/version, byte basis, activity type, direction and matched endpoints, provider/region, duplicate path, timestamps and actual copies, compressed transport size, service coverage and overlapping components | Separate actual ingress, reviews, delivery, retries and temporary data. Sum unique observed traffic at one defined boundary per transfer path and integrate real occupancy over time. Confirm point-to-point and provider inventory boundaries and reconcile any bundled coverage. | GB; GB·h | each transfer or occupancy interval | during the declared service gate; record later client data separately | endpoint systems and contracted external transfer or file storage | per reference flow | provider scope, logs and measured utilization with coverage and replication limits. |
-| `cp_assets` | composite; output; support | independent equipment supply, repair and retirement | installation, usage and waste acceptance logs | serial/model, asset configuration, repair history, actual and projected use, idle assignment, allocation driver per inventory component, all user/period share totals, joint system boundary, net retired mass and destination | Trace configuration and supplier system boundaries; use past logs, contemporaneous duty and evidenced remaining duty. Keep embedded parts and unique replacements distinct. Weigh or retain compatible documentation for retired parts and equipment actually sent to the declared treatment or known reuse. | item; h; GB·h; kg | commission, duty periods, changes, retirement | complete actual or estimated service life by asset | actual distinct physical local asset and receiving retirement chain | per reference flow | asset register, supplier stage boundaries, matched life/repair records, waste and receiving documents. |
+| `cp_shot_ingest` | ingest | supplied_foreground_plate; supplied_background_plate | Source plate custody and shot brief | Shot and source IDs, regions and frame range, source versions and permissions, receipt and usable source checks | Reconcile each received foreground and background asset to the shot brief and retain revised/replaced version lineage. Use asset IDs to link the subsequent composite and keep receipt independent of final acceptance. | item; frame | Each intake or replacement of an actual source plate | Each intake or replacement of an actual source plate | Each intake or replacement of an actual source plate | per reference flow | Dated source records and reconciliation for source plate custody and shot brief |
+| `cp_shot_composite` | composite | Shot version, actual composition and retry checks before rendering | Composition version and rework log | Shot and source versions, mask/key decisions, frame ranges, actual composition attempts, revisions, retries and internal check status | Link each assembly to the actual source versions and trace revisions, set-aside attempts and the approved working composition passed to render. Only final acceptance can count the reference output. | item; frame | Each compositing attempt or revision | Each compositing attempt or revision | Each compositing attempt or revision | per reference flow | Dated source records and reconciliation for composition version and rework log |
+| `cp_shot_output` | output | accepted_composite | Rendered shot delivery and acceptance ledger | Shot and composition version, rendered range and checksum, format/colour specs, QC/retake results, actual delivered copy and client acknowledgement | Match the approved composite to the actual rendered output, check delivery integrity and acceptance against the agreed range, and count the accepted shot once. Associate transfer and render retries without increasing output. | item; frame | Each render validation and first accepted release | Each render validation and first accepted release | Each render validation and first accepted release | per reference flow | Dated source records and reconciliation for rendered shot delivery and acceptance ledger |
+| `cp_energy_ingest` | ingest | intake_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for plate ingestion, verification, file preparation and local endpoint equipment, standby and supplier boundary | Record actual electricity for plate ingestion, verification, file preparation and local endpoint equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for plate ingestion, verification, file preparation and local endpoint equipment | Each metered interval for plate ingestion, verification, file preparation and local endpoint equipment | Each metered interval for plate ingestion, verification, file preparation and local endpoint equipment | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| `cp_energy_composite` | composite | artist_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for artist workstation and display during actual keying and compositing, including retries, standby and supplier boundary | Record actual electricity for artist workstation and display during actual keying and compositing, including retries using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for artist workstation and display during actual keying and compositing, including retries | Each metered interval for artist workstation and display during actual keying and compositing, including retries | Each metered interval for artist workstation and display during actual keying and compositing, including retries | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| `cp_energy_output` | output | render_electricity; qc_handoff_electricity | Stage equipment meter and activity log | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for render node and separate QC/export/handoff devices with measured job states, standby and supplier boundary | Record actual electricity for render node and separate QC/export/handoff devices with measured job states using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads. | kWh; W; h | Each metered interval for render node and separate QC/export/handoff devices with measured job states | Each metered interval for render node and separate QC/export/handoff devices with measured job states | Each metered interval for render node and separate QC/export/handoff devices with measured job states | per reference flow | Dated source records and reconciliation for stage equipment meter and activity log |
+| `cp_energy_support` | support | local_storage_power; cooling_power; lighting_power | Shared-site metering and load allocation | Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for shared local storage, cooling and lighting, with disjoint auxiliary circuits, standby and supplier boundary | Measure shared local storage, cooling and lighting, with disjoint auxiliary circuits by circuit. Reconcile the parent and child intervals once; close all directly assigned stages, shared attributable loads, losses and unrelated uses to the parent. Exclude already included provider supply. | kWh; W; h | Each metered interval for shared local storage, cooling and lighting, with disjoint auxiliary circuits | Each metered interval for shared local storage, cooling and lighting, with disjoint auxiliary circuits | Each metered interval for shared local storage, cooling and lighting, with disjoint auxiliary circuits | per reference flow | Dated source records and reconciliation for shared-site metering and load allocation |
+| `cp_data` | support | local working storage and externally supported transfer/storage | local and provider metering, transfer and retention logs | shot/version, byte basis, activity type, direction and matched endpoints, provider/region, duplicate path, timestamps and actual copies, compressed transport size, service coverage and overlapping components | Separate actual ingress, reviews, delivery, retries and temporary data. Sum unique observed traffic at one defined boundary per transfer path and integrate real occupancy over time. Confirm point-to-point and provider inventory boundaries and reconcile any bundled coverage. Keep working storage, endpoint transfers and contracted portal activity in a common shot and file-version ledger. Reconcile sender, receiver and provider records to one transfer and account for each retained copy as evidenced. | GB; GB·h | each transfer or occupancy interval | during the declared service gate; record later client data separately | endpoint systems and contracted external transfer or file storage | per reference flow | provider scope, logs and measured utilization with coverage and replication limits. |
+| `cp_assets` | support | independent equipment supply, repair and retirement | installation, usage and waste acceptance logs | serial/model, asset configuration, repair history, actual and projected use, idle assignment, allocation driver per inventory component, all user/period share totals, joint system boundary, net retired mass and destination | Trace configuration and supplier system boundaries; use past logs, contemporaneous duty and evidenced remaining duty. Keep embedded parts and unique replacements distinct. Weigh or retain compatible documentation for retired parts and equipment actually sent to the declared treatment or known reuse. Attach the composition, render and review run records to the same persistent hardware and component IDs. Reconcile all-job allocation plus remaining use to the supported asset life. Count equipment, repair, parts and treatment only once across the asset, supplier and receiver records. | item; h; GB·h; kg | commission, duty periods, changes, retirement | complete actual or estimated service life by asset | actual distinct physical local asset and receiving retirement chain | per reference flow | asset register, supplier stage boundaries, matched life/repair records, waste and receiving documents. |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `matched_service_normalization` | all inventory exchanges | Sum each allocated activity from a matched closure cohort and divide by its positive number of unique accepted shots. Count an approved and received version once even if both events occurred on different dates. Include assigned retries and failed or abandoned attempts. Move accumulated activity of open orders with their shot IDs across period boundaries and verify that closure retrieves it only once. | cp_shot; matched stage activities; opening and closing jobs | Exchange in its own unit per reference flow | `geremia-shot`; `foundry-write`; `itu-ict` |
-| `interval_energy` | overlapping electricity loads | For each measured time block start from an independent metered kWh total or integrate synchronized measured watts over hours and divide by 1,000. Allocate each parent boundary in full across foreground operations, unrelated uses and causally attributed idle; subtract independently accounted subcircuits only with a consistent parent boundary. Sum distinct allocated intervals before normalization. | cp_energy; matched render/job states | kWh by role and site, with closure and uncertainty | `foundry-write`; `itu-ict` |
+| `matched_service_normalization` | all inventory exchanges | Sum each allocated activity from a matched closure cohort and divide by its positive number of unique accepted shots. Count an approved and received version once even if both events occurred on different dates. Include assigned retries and failed or abandoned attempts. Move accumulated activity of open orders with their shot IDs across period boundaries and verify that closure retrieves it only once. | cp_shot_ingest; cp_shot_composite; cp_shot_output; matched stage activities; opening and closing jobs | Exchange in its own unit per reference flow | `geremia-shot`; `foundry-write`; `itu-ict` |
+| `interval_energy` | overlapping electricity loads | For each measured time block start from an independent metered kWh total or integrate synchronized measured watts over hours and divide by 1,000. Allocate each parent boundary in full across foreground operations, unrelated uses and causally attributed idle; subtract independently accounted subcircuits only with a consistent parent boundary. Sum distinct allocated intervals before normalization. | cp_energy_ingest; cp_energy_composite; cp_energy_output; cp_energy_support; matched render/job states | kWh by role and site, with closure and uncertainty | `foundry-write`; `itu-ict` |
 | `data_allocation` | digital transfer and storage | Divide bytes by 1,000,000,000 for decimal GB and multiply occupied GB by corresponding occupied hours for each storage interval. Sum nonoverlapping intervals, real required replicas, and actual transmission events separately, including retries. Quantify resource or treatment from a verified provider boundary and compatible inventory, not activity units alone. | cp_data; provider activity and inventory scope | separate GB and GB·h service inputs and overlap check | `itu-ict` |
-| `lifetime_activity` | capital and electronics treatment | Multiply the compatible asset inventory or discrete asset quantity by attributable cohort driver divided by full-life driver across all services for the same asset. Apply a separately measured retirement quantity under the same compatible lifetime-share basis when excluded upstream. Keep past, current and remaining shares auditable, and close at retirement before final reconciliation. | cp_assets; cp_energy; cp_data | attributable asset item share or disposal mass per study basis | `itu-ict` |
+| `lifetime_activity` | capital and electronics treatment | Multiply the compatible asset inventory or discrete asset quantity by attributable cohort driver divided by full-life driver across all services for the same asset. Apply a separately measured retirement quantity under the same compatible lifetime-share basis when excluded upstream. Keep past, current and remaining shares auditable, and close at retirement before final reconciliation. | cp_assets; cp_energy_ingest; cp_energy_composite; cp_energy_output; cp_energy_support; cp_data | attributable asset item share or disposal mass per study basis | `itu-ict` |
 
 ### Data Quality Requirements
 

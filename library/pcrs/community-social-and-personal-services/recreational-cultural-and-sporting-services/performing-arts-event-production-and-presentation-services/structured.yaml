@@ -208,7 +208,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_stage_power
+              collection_protocol_id: cp_stage_power_stage
               source_ids:
                 - tdo-rider
             ranges: []
@@ -227,7 +227,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_assets
+              collection_protocol_id: cp_assets_stage
               source_ids:
                 - tdo-rider
                 - greenbook-tour
@@ -262,7 +262,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_stage_power
+              collection_protocol_id: cp_stage_power_perform
               source_ids:
                 - tdo-rider
             ranges: []
@@ -281,7 +281,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_stage_power
+              collection_protocol_id: cp_stage_power_perform
               source_ids:
                 - tdo-rider
             ranges: []
@@ -306,7 +306,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
-              collection_protocol_id: cp_show
+              collection_protocol_id: cp_show_perform
               source_ids:
                 - unsd-96220
                 - mifo-performance
@@ -335,7 +335,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_stage_power
+              collection_protocol_id: cp_stage_power_strike
               source_ids:
                 - tdo-rider
             ranges: []
@@ -354,7 +354,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_assets
+              collection_protocol_id: cp_assets_strike
               source_ids:
                 - tdo-rider
                 - greenbook-tour
@@ -374,7 +374,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_assets
+              collection_protocol_id: cp_assets_strike
               source_ids:
                 - tdo-rider
                 - greenbook-tour
@@ -394,7 +394,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_assets
+              collection_protocol_id: cp_assets_strike
               source_ids:
                 - tdo-rider
                 - greenbook-tour
@@ -414,7 +414,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_assets
+              collection_protocol_id: cp_assets_strike
               source_ids:
                 - tdo-rider
                 - greenbook-tour
@@ -442,7 +442,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_assets
+              collection_protocol_id: cp_assets_strike
               source_ids:
                 - tdo-rider
                 - greenbook-tour
@@ -466,18 +466,42 @@ allocation_rules:
       - mifo-performance
 dataset_production:
   collection_protocols:
-    - protocol_id: cp_show
-      process_id: "stage_perform_strike"
-      flow_role: "delivered show and technical responsibilities"
-      record_type: "event contract, rider, stage book and signed/comparable acknowledgement"
-      raw_fields: "show ID, date and local time, venue and title/version, duty matrix, readiness, show duration, actual disruptions, host confirmation and cancellation or work-in-progress state"
-      collection_method: "Match contract and actual host/touring resources. Record readiness and accepted live delivery separately from attendance. Link failed or repeated stage events and evidence of phase cutoffs and closure."
-      unit: "item; min; h"
-      frequency: "every admitted, repeated, aborted or delivered performance and associated stage events"
-      temporal_coverage: "tour dispatch, venue arrival through show and load-out/route reconciliation"
-      site_scope: "actual indoor host/touring operating interface"
+    - protocol_id: cp_show_stage
+      process_id: "stage"
+      flow_role: "Actual setup window, stage plan and rider, preparation attempts, and provider handovers"
+      record_type: "Setup and technical responsibility log"
+      raw_fields: "Event and contract IDs, approved rider, setup times, actual technical checks, preparation attempts, host/producer roles and handover"
+      collection_method: "Verify actual setup and tests against agreed responsibilities. Join to performance by engagement ID while retaining all actual attempts without implying delivered shows."
+      unit: "min; record"
+      frequency: "Each load-in, setup and technical test at the venue"
+      temporal_coverage: "Each load-in, setup and technical test at the venue"
+      site_scope: "Each load-in, setup and technical test at the venue"
       aggregation_rule: "per reference flow"
-      quality_evidence: "show record, technical crew records and presenter acknowledgement."
+      quality_evidence: "Dated source records and reconciliation for setup and technical responsibility log"
+    - protocol_id: cp_show_perform
+      process_id: "perform"
+      flow_role: "accepted_live_puppet_show"
+      record_type: "Performance and accepted show record"
+      raw_fields: "Event ID, actual show window and audience access, venue and programme, interruption/attempts, client acknowledgement"
+      collection_method: "Compare actual delivered audience-facing performance to the commissioned programme, resolve material interruptions and count the eligible accepted event once. Link setup and strike by engagement ID."
+      unit: "item; min"
+      frequency: "Each completed performance and contract acknowledgement at the venue"
+      temporal_coverage: "Each completed performance and contract acknowledgement at the venue"
+      site_scope: "Each completed performance and contract acknowledgement at the venue"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for performance and accepted show record"
+    - protocol_id: cp_show_strike
+      process_id: "strike"
+      flow_role: "Actual strike, technical hand-back and remaining exceptions under the same engagement"
+      record_type: "Strike and return-to-venue record"
+      raw_fields: "Event and site IDs, actual strike window, holdover and equipment return, technical hand-back and open exceptions"
+      collection_method: "Trace actual strike and residual responsibilities to the same event. Record hand-back where required while linking to the performance acceptance instead of counting another show."
+      unit: "min; record"
+      frequency: "Each actual strike or technical hand-back"
+      temporal_coverage: "Each actual strike or technical hand-back"
+      site_scope: "Each actual strike or technical hand-back"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for strike and return-to-venue record"
     - protocol_id: cp_route
       process_id: "tour"
       flow_role: "touring freight, separately purchased passenger and overnight activity"
@@ -490,36 +514,74 @@ dataset_production:
       site_scope: "provider, company, receiving venue and accommodations"
       aggregation_rule: "per reference flow"
       quality_evidence: "odometer, travel records, invoices or other activity evidence and itinerary matching."
-    - protocol_id: cp_stage_power
-      process_id: "stage_perform_strike"
-      flow_role: "required venue and company electrical use"
-      record_type: "meter or measured state/time and cue record"
-      raw_fields: "equipment, stage circuit, time and activity, kWh or measured W, actual dimmer/device state and duty, load boundaries, owner and concurrent uses"
-      collection_method: "Measure distinct preparation, performance and strike intervals. Map supplementary and baseline required equipment. Verify company and venue stages, whether bundle already models them and show-specific heat/cooling only where measured/evidenced. Reconcile with facility totals."
+    - protocol_id: cp_stage_power_stage
+      process_id: "stage"
+      flow_role: "setup_stage_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for actual setup, technical tests and venue/company stage equipment, standby and supplier boundary"
+      collection_method: "Record actual electricity for actual setup, technical tests and venue/company stage equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "each phase and representative operating interval"
-      temporal_coverage: "matched show block and reporting interval"
-      site_scope: "host stage/auditorium technical circuits and touring gear"
+      frequency: "Each metered interval for actual setup, technical tests and venue/company stage equipment"
+      temporal_coverage: "Each metered interval for actual setup, technical tests and venue/company stage equipment"
+      site_scope: "Each metered interval for actual setup, technical tests and venue/company stage equipment"
       aggregation_rule: "per reference flow"
-      quality_evidence: "meter calibration, clock/phase matching and compatible documented facility scope."
-    - protocol_id: cp_assets
-      process_id: "stage_strike"
-      flow_role: "owned or supplied assets, actual repairs and wastes"
-      record_type: "asset and repair inventory, receiving log"
-      raw_fields: "ID and material, item mass or inventory, previous and projected duty, venue/owner, data source stages, replacement mass, reuse/return, reject waste and recipient"
-      collection_method: "Identify devices/puppets/set assemblies and stages only once. Record actual use drivers and assign complete lifetime across all performances/users and periods. Track actual separately recorded waste or reuse without assuming a default fate."
-      unit: "item; kg; h"
-      frequency: "install, measured use, repairs, load out and retirement"
-      temporal_coverage: "actual or evidenced lifetime and matched tour job"
-      site_scope: "touring and separately supplied venue units and treatment"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_stage_power_perform
+      process_id: "perform"
+      flow_role: "live_stage_lighting_electricity; live_stage_sound_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for disjoint live performance lighting and sound circuits and cue times, standby and supplier boundary"
+      collection_method: "Record actual electricity for disjoint live performance lighting and sound circuits and cue times using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for disjoint live performance lighting and sound circuits and cue times"
+      temporal_coverage: "Each metered interval for disjoint live performance lighting and sound circuits and cue times"
+      site_scope: "Each metered interval for disjoint live performance lighting and sound circuits and cue times"
       aggregation_rule: "per reference flow"
-      quality_evidence: "equipment or supplier records, attributable work logs and final custody/treatment evidence."
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_stage_power_strike
+      process_id: "strike"
+      flow_role: "strike_stage_electricity"
+      record_type: "Stage equipment meter and activity log"
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for actual strike, close-down and return checks, standby and supplier boundary"
+      collection_method: "Record actual electricity for actual strike, close-down and return checks using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      unit: "kWh; W; h"
+      frequency: "Each metered interval for actual strike, close-down and return checks"
+      temporal_coverage: "Each metered interval for actual strike, close-down and return checks"
+      site_scope: "Each metered interval for actual strike, close-down and return checks"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+    - protocol_id: cp_assets_stage
+      process_id: "stage"
+      flow_role: "replacement_vinyl_floor_covering"
+      record_type: "Stage covering issue and replacement record"
+      raw_fields: "Job and material lot, installed vinyl and replaced portion, measured tared kg, supplier coverage, stock returns"
+      collection_method: "Weigh or reconcile actual replacement covering supplied for setup by stock lot. Link removed flooring by material and job to strike, and separate repair inputs from the long-life equipment supplier inventory."
+      unit: "kg"
+      frequency: "Each actual setup repair or material replacement"
+      temporal_coverage: "Each actual setup repair or material replacement"
+      site_scope: "Each actual setup repair or material replacement"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for stage covering issue and replacement record"
+    - protocol_id: cp_assets_strike
+      process_id: "strike"
+      flow_role: "touring_puppet_asset_share; touring_aluminium_set_support_share; host_stage_light_share; host_stage_sound_share; discarded_vinyl_stage_covering"
+      record_type: "Shared equipment closeout and stage waste register"
+      raw_fields: "Event, persistent asset/part and provider IDs, actual in-use intervals by stage, all-user lifetime activity, remaining use, discarded covering tared kg and receiver"
+      collection_method: "Close partner and touring hardware shares against the same lifetime ledger, reuse and repair records. Weigh actual discarded flooring and match receiver and source lot to setup; avoid counting returned covering or already included treatment."
+      unit: "item; h; cycle; kg"
+      frequency: "Each asset closeout, maintenance or evidenced covering disposition"
+      temporal_coverage: "Each asset closeout, maintenance or evidenced covering disposition"
+      site_scope: "Each asset closeout, maintenance or evidenced covering disposition"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for shared equipment closeout and stage waste register"
   calculation_rules:
     - id: normalize_accepted_shows
       applies_to: "all attributable inventory"
       rule: "Divide actual assigned activities by the positive count of unique, accepted, completed shows in the matched cohort. Include attributable failed/retried activity and residual pooled setup. Transfer opening accumulated activity once at the matching outcome; keep open shows out of output."
       inputs:
-        - cp_show
+        - cp_show_stage
+        - cp_show_perform
+        - cp_show_strike
         - "matched tour and technical activity"
       output: "exchange per reference flow"
       source_ids:
@@ -531,7 +593,9 @@ dataset_production:
       rule: "Sum actual distinct vehicle-path loads, with linked return and empty segments and no duplicate co-riders. Multiply actual separate passenger count by the applicable distance when that mode is used. For stage phases integrate measured W × hours divided by 1,000 or sum disjoint metered kWh. Sum assigned operation shares once against each actual parent pool."
       inputs:
         - cp_route
-        - cp_stage_power
+        - cp_stage_power_stage
+        - cp_stage_power_perform
+        - cp_stage_power_strike
         - "actual shared pools"
       output: "vehicle-km, compatible passenger-km, and kWh by phase, together with provenance"
       source_ids:
@@ -541,9 +605,14 @@ dataset_production:
       applies_to: "durable assets and separate waste"
       rule: "Multiply observed asset unit/inventory or retirement mass by assigned duty over matching whole-life duty. For venue lighting use actual corresponding stage duty; for puppets and sets include all uses that cause applicable wear, capacity or replacement. Reconcile users, periods and retirements before normalization."
       inputs:
-        - cp_assets
-        - cp_show
-        - cp_stage_power
+        - cp_assets_stage
+        - cp_assets_strike
+        - cp_show_stage
+        - cp_show_perform
+        - cp_show_strike
+        - cp_stage_power_stage
+        - cp_stage_power_perform
+        - cp_stage_power_strike
       output: "attributable asset items or material mass per reference flow"
       source_ids:
         - greenbook-tour
@@ -597,7 +666,7 @@ data_sources:
     used_for: "Operational guidance for physical sets, reuse, show management, distinct freight and people movements and receiving-venue stock. No prescribed environmental intensities or representative case measurements."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:23bee95341488bbadbb7eef5581f1eddc6d0ae261a37f22c1c7d18105dafaea6"
+  source_sha256: "sha256:922389c91b52a531e315c63786bb74ec8d8d5f54a8e2552807225a6ece5668bf"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6767"
@@ -648,15 +717,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21718"
+    - unit_id: "normative_21796"
       family: "allocation"
       span:
         start:
-          offset: 21718
+          offset: 21796
           line: 335
           column: 1
         end:
-          offset: 23587
+          offset: 23665
           line: 342
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `tour_and_venue_shares` | tour legs and shared host resources | Assign direct stage circuits, venue occupations and direct travel legs first. For shared legs, establish all benefiting stops and non-show users, use physically justified vehicle/payload or person activity when portions can be separated, and distribute indivisible tour operation once across the matched completed-show cohort. Keep cancellation-related mileage and adjust return/deadhead at the itinerary level. Allocate common pre-hang, set-up and strike once across the shows actually supported using measured physical activity, with equal allocation only for materially equivalent shows sharing that work. Separately hired venue inventory replaces its included components only on a documented boundary. A performance fee, ticket proceeds and passenger headcount alone cannot allocate fuel or stage energy. | `mifo-performance`; `tdo-rider`; `greenbook-tour` |\n| `attempts_and_assets` | cancelled, repeated and unfinished shows and durable equipment | Record failed rehearsals, repeat setup and abandoned/replaced attempts. Assign cancelled work to the matching eligible route cohort through reconciled actual tour records but do not count it as a performance. Use opening/closing work-in-progress records and transfer accumulated burden once at closure. For each puppet, scenery unit or technical asset multiply a matched lifecycle inventory by attributable duty divided by whole-life duty across all uses. Keep prior use, current use and evidenced remaining use and sum shares to one at retirement. Preserve reuse/return and separate retirement from service operations, with no unsupported avoided-production or recycling credits. | `tdo-rider`; `greenbook-tour`; `mifo-performance` |\n\n"
@@ -676,11 +745,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21718
+              offset: 21796
               line: 335
               column: 1
             end:
-              offset: 21758
+              offset: 21836
               line: 335
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -696,16 +765,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29839"
+    - unit_id: "normative_34489"
       family: "validation"
       span:
         start:
-          offset: 29839
-          line: 368
+          offset: 34489
+          line: 373
           column: 1
         end:
-          offset: 30749
-          line: 375
+          offset: 35399
+          line: 380
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_show_and_scope` | production and venue gate | Reject venue hire or promotion alone, single artist supply, workshop/recording, missing actual live performance and presenter acceptance, or treating tickets or rehearsal as the reference. Verify service with actual stage configuration and host contribution. | `unsd-96220`; `mifo-performance`; `tdo-rider` |\n| `validate_ledger_and_comparison` | resource proof and comparability | Reject nonpositive completed-show count, unsupported use of rider quantities, duplicated host and bundled inputs, missing failure or route legs, mismatched transport units, and lifetime shares not reconcilable. Compare matched production title/scale, duration, travel distribution, facility and stage scope, technical duties and acceptance. | `tdo-rider`; `greenbook-tour` |\n\n"
       headings:
@@ -724,12 +793,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29839
-              line: 368
+              offset: 34489
+              line: 373
               column: 1
             end:
-              offset: 29861
-              line: 368
+              offset: 34511
+              line: 373
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -787,54 +856,54 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "tour_and_venue_shares"
       identity_kind: "explicit"
-      unit_id: "normative_21718"
+      unit_id: "normative_21796"
       source_span:
         start:
-          offset: 21831
+          offset: 21909
           line: 339
           column: 1
         end:
-          offset: 22759
+          offset: 22837
           line: 339
           column: 929
     - pointer: "/allocation_rules/1"
       rule_id: "attempts_and_assets"
       identity_kind: "explicit"
-      unit_id: "normative_21718"
+      unit_id: "normative_21796"
       source_span:
         start:
-          offset: 22760
+          offset: 22838
           line: 340
           column: 1
         end:
-          offset: 23585
+          offset: 23663
           line: 340
           column: 826
     - pointer: "/validation_rules/0"
       rule_id: "validate_show_and_scope"
       identity_kind: "explicit"
-      unit_id: "normative_29839"
+      unit_id: "normative_34489"
       source_span:
         start:
-          offset: 29934
-          line: 372
+          offset: 34584
+          line: 377
           column: 1
         end:
-          offset: 30300
-          line: 372
+          offset: 34950
+          line: 377
           column: 367
     - pointer: "/validation_rules/1"
       rule_id: "validate_ledger_and_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_29839"
+      unit_id: "normative_34489"
       source_span:
         start:
-          offset: 30301
-          line: 373
+          offset: 34951
+          line: 378
           column: 1
         end:
-          offset: 30747
-          line: 373
+          offset: 35397
+          line: 378
           column: 447
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -863,27 +932,27 @@ normative_context:
           column: 192
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21718"
+      unit_id: "normative_21796"
       source_span:
         start:
-          offset: 21718
+          offset: 21796
           line: 335
           column: 1
         end:
-          offset: 21758
+          offset: 21836
           line: 335
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29839"
+      unit_id: "normative_34489"
       source_span:
         start:
-          offset: 29839
-          line: 368
+          offset: 34489
+          line: 373
           column: 1
         end:
-          offset: 29861
-          line: 368
+          offset: 34511
+          line: 373
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -892,5 +961,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:23bee95341488bbadbb7eef5581f1eddc6d0ae261a37f22c1c7d18105dafaea6"
-  generated_content_sha256: "sha256:e76629f166decd0ffad2371f7aa054fd4253ebfec33bce842f5d6e6ce9f9e1ab"
+    sha256: "sha256:922389c91b52a531e315c63786bb74ec8d8d5f54a8e2552807225a6ece5668bf"
+  generated_content_sha256: "sha256:7bea5a44a568d9de5da7d08d9ac07fa1e09ee0c00c1e327b3f6995b8bf56a86a"

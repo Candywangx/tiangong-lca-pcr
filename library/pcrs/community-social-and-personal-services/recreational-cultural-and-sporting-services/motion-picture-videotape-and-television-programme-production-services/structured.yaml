@@ -4,25 +4,26 @@ source_markdown: pcr.en-US.md
 product_category_identity:
   canonical_pcr_id: "pcr.community-social-and-personal-services.recreational-cultural-and-sporting-services.motion-picture-videotape-and-television-programme-production-services"
   classification_refs: "CPC 3.0 96121, narrower"
-  covered_products: "Commissioned prerecorded live-action promotional video production with principal edit and first accepted digital handoff"
+  covered_products: "Commissioned prerecorded live-action promotional video production with principal edit, successful complete digital handoff and formal client acceptance"
   excluded_products: "Own-account programme originals for outright sale, standalone post-production, dry hire, live/broadcast production, animation-only and audio-only work, distribution"
   representative_product: "An accepted promotional film using location interview and B-roll footage for one commissioned brief"
   production_route: "Approved brief and location planning → capture picture and sound → edit, finish and check → deliver and obtain acceptance"
   market_state: "Completed digital production service for the commissioning client under the declared contract and acceptance criteria"
 functional_unit:
   what: "Produce and initially deliver the accepted prerecorded live-action promotional programme for a named client"
-  how_much: "One completed commissioned production service counted once after the complete contractually required package has been successfully handed off for the first time and accepted by the client. The package covers one principal programme and includes all contracted versions and caption files."
+  how_much: "One completed commissioned production service counted once at the later of the first successful handoff of the complete contractually required package and formal client acceptance of that same package. The package covers one principal programme and includes all contracted versions and caption files."
   how_well: "Meets the agreed story, runtime and delivery specification, including technical quality and accessibility when contracted"
-  how_long_or_cycle: "Approved brief through completion of both first agreed digital delivery and client acceptance, including in-scope reshoots and revisions"
+  how_long_or_cycle: "Approved brief through the later of first successful complete digital handoff and formal client acceptance, including in-scope reshoots and revisions"
   reference_flow_link: "accepted_video_production"
 system_boundary:
   rules:
     - rule_id: commission_boundary
       applies_to: "foreground_system_boundary"
-      rule: "Include project-specific planning, script or interview design, schedule, permissions and site recce. Include crew and gear logistics, setup, picture and synchronous sound capture, temporary lighting, de-rig and site restoration. Include ingest, editing, review renders, colour, sound finishing, agreed captioning and technical checks. Include actual support, retention and repeated transfer until first agreed delivery and acceptance have both occurred."
+      rule: "Include project-specific planning, script or interview design, schedule, permissions and site recce. Include crew and gear logistics, setup, picture and synchronous sound capture, temporary lighting, de-rig and site restoration. Include ingest, editing, review renders, colour, sound finishing, agreed captioning and technical checks. Apply delivery_cutoff to actual in-scope support, retention and repeated transfer."
       source_ids:
         - missouri-promotional-production
         - woodlands-video-rfp
+        - ec-pef-allocation-2021
     - rule_id: production_support
       applies_to: "foreground_system_boundary"
       rule: "Screen location and non-filming space energy, utility carriers and releases, direct production travel, freight, required accommodation and accommodation-related travel, production catering, temporary materials and waste. Separate actual provision and reuse. Record required client-provided locations, crew logistics or equipment within the commissioned inventory even if absent from producer invoices."
@@ -38,13 +39,13 @@ system_boundary:
         - ec-pef-allocation-2021
     - rule_id: delivery_cutoff
       applies_to: "foreground_system_boundary"
-      rule: "Record when each event occurs and close at the later of successful first delivery and acceptance. Keep all late in-scope support. Separate archive after closure, broadcast, platform publication, paid media placement, repeated viewer transfer and viewing. If a changed brief adds new services after acceptance, record its scope and order separately."
+      rule: "This PCR closes inventory at the later of the first successful handoff of the complete agreed digital package and formal client acceptance of that same package. Record both timestamps. Keep all late in-scope support. Separate archive after closure, broadcast, platform publication, paid media placement, repeated viewer transfer and viewing. If a changed brief adds new services after acceptance, record its scope and order separately."
       source_ids:
-        - woodlands-video-rfp
+        - ec-pef-allocation-2021
 boundary_abstraction:
   declared_starting_condition: "Commission accepted by the producer and project-specific activity begins, with inherited assets and separately identified client inputs"
   starting_condition_role: "foreground_start"
-  product_classification_scope: "New prerecorded live-action promotional production under contract through completion of the first agreed digital handoff and client acceptance"
+  product_classification_scope: "New prerecorded live-action promotional production under contract through the later of first successful complete digital handoff and formal client acceptance"
   recursive_input_rule: "Link each separately acquired stock clip, commissioned component or other external source with its attributable verified supply, scoped identity and agreement. Do not reconstruct its supplier operations again if included. Internally captured picture and sound carry the acquisition burdens from the shoot."
   upstream_dataset_requirement: "Identify actual energy supply, temporary materials, equipment and locations, logistics, integrated post-production suppliers, file delivery and waste treatment. Match geography, route, units, period and provider coverage."
   disclosure: "Declare commissioned scope, production stage/site split, client and subcontract duties, asset and travel basis, linked existing content, delivery and acceptance dates, exclusions and data gaps."
@@ -68,7 +69,7 @@ reference_flow_definition:
     - "power supply geography and mode"
     - "post-production and supplier scope"
     - "delivery format and accessibility criteria"
-    - "first successful handoff and actual acceptance dates"
+    - "first successful complete handoff and formal client acceptance dates"
     - "retained temporary assets and downstream cutoff"
 reference_flows:
   []
@@ -79,7 +80,7 @@ measurement_rules:
       name: "Number of items"
       uuid: ""
     required_unit: "item"
-    rule: "Count each commissioned production service once by its unique service or package ID after the complete agreed package has been successfully handed off for the first time and accepted by the client. Record both events and count at the later one. Retakes, recuts and corrected transfers belong to the same service’s exchanges."
+    rule: "Count each commissioned production service once by its unique service or package ID after the complete agreed package has been successfully handed off for the first time and formally accepted by the client. Record both events and count at the later one. Retakes, recuts and corrected transfers belong to the same service’s exchanges."
   - id: stage_energy
     applies_to: "electricity inputs"
     required_property_ref:
@@ -559,7 +560,7 @@ process_inventory:
           name: "Managed digital video-file transfer service"
           flow_type: "product"
           property_unit: "Data volume / GB"
-          description: "Separately record external transfer workload and retries through handoff. Reconcile whether the storage provider already includes actual network use before linking a second supplier."
+          description: "Separately record external transfer workload and retries within delivery_cutoff. Reconcile whether the storage provider already includes actual network use before linking a second supplier."
           amount:
             expression: "Attributed measured or calculated exchange amount per reference flow."
             value_mode: "foreground_record"
@@ -584,7 +585,7 @@ process_inventory:
           name: "Completed commissioned live-action promotional video production service"
           flow_type: "product"
           property_unit: "Number of items / item"
-          description: "Record one completed commissioned production service when the principal programme and all required versions and caption files have been successfully handed off for the first time and accepted by the client. Verify both timestamps using cp_accept."
+          description: "Record one completed commissioned production service when the principal programme and all required versions and caption files have been successfully handed off for the first time and formally accepted by the client. Verify both timestamps using cp_accept and count at the later event."
           amount:
             expression: "1 item"
             value_mode: "foreground_record"
@@ -596,7 +597,7 @@ process_inventory:
               kind: "collected_record"
               collection_protocol_id: cp_accept
               source_ids:
-                - woodlands-video-rfp
+                - ec-pef-allocation-2021
             ranges: []
       waste:
         []
@@ -633,14 +634,14 @@ dataset_production:
       process_id: "deliver_video"
       flow_role: "completed service denominator"
       record_type: "signed order, media manifest and acceptance evidence"
-      raw_fields: "service or package ID, agreed scope and principal programme, required variants and captions, first successful handoff and client acceptance timestamps, sites, stage and provider scope, revisions and cancelled status"
-      collection_method: "Match dated handoff and actual client acceptance evidence to the same complete required package. Link incomplete handoffs and revisions to the original service and identify independent services separately."
+      raw_fields: "service or package ID, agreed scope and principal programme, required variants and captions, first successful complete handoff and formal client acceptance timestamps, sites, stage and provider scope, revisions and cancelled status"
+      collection_method: "Match dated proof of first successful handoff and formal client acceptance to the same complete required package. Link incomplete handoffs and revisions to the original service and identify independent services separately."
       unit: "item"
       frequency: "each service and revision"
-      temporal_coverage: "from brief approval through both first successful handoff and client acceptance"
+      temporal_coverage: "from brief approval through the later of first successful complete handoff and formal client acceptance"
       site_scope: "production parties and delivery provider"
       aggregation_rule: "per reference flow"
-      quality_evidence: "work order, agreed brief, asset or caption manifest, first successful handoff record and explicit client acceptance"
+      quality_evidence: "work order, agreed brief, asset or caption manifest, first successful complete handoff record and documented formal client acceptance"
     - protocol_id: cp_energy
       process_id: "film_location"
       flow_role: "attributed electricity"
@@ -721,14 +722,14 @@ dataset_production:
       collection_method: "Obtain retained capacity over time and actual network workload. Verify format, playback, captions when required and acceptance, reconcile workload overlap and keep ongoing archive outside the completed service."
       unit: "GB, GB·h, h"
       frequency: "each file operation and retention interval"
-      temporal_coverage: "production file handling through both acceptance and first delivery"
+      temporal_coverage: "production file handling through delivery_cutoff"
       site_scope: "local capture/storage/IT and external hosts/network"
       aggregation_rule: "per reference flow"
       quality_evidence: "upload and acceptance records, supplier workload and coverage statement"
   calculation_rules:
     - id: normalize_commission
       applies_to: "all inventory rows"
-      rule: "Set N to the number of distinct completed commissioned production services in the same inventory cohort for which the complete required package was successfully handed off for the first time and accepted by the client. Count at the later of these events. Divide each summed attributable exchange by N once, only when N is positive. One qualifying commissioned production service gives N = 1. Unsuccessful activities linked to completed services stay in their numerators. If independent cancelled work merits a shared overhead pool, disclose the pool and physically justified split. Cancelled services contribute no completed output."
+      rule: "Set N to the number of distinct completed commissioned production services in the same inventory cohort for which the complete required package was successfully handed off for the first time and formally accepted by the client. Count at the later of these events. Divide each summed attributable exchange by N once, only when N is positive. One qualifying commissioned production service gives N = 1. Unsuccessful activities linked to completed services stay in their numerators. If independent cancelled work merits a shared overhead pool, disclose the pool and physically justified split. Cancelled services contribute no completed output."
       inputs:
         - cp_accept
         - "exchange totals and allocation log"
@@ -805,9 +806,9 @@ validation_rules:
       - woodlands-video-rfp
   - rule_id: completion_guard
     applies_to: "foreground_dataset_conformance"
-    rule: "Reject zero/duplicate counts, acceptance without proved successful initial handoff and a denominator based on runtime or file count. Reconcile rescinded orders, recuts, reshoots and late delivery support."
+    rule: "For each complete required package, require dated proof of both first successful handoff and formal client acceptance. Count once at the later event under delivery_cutoff. Reject zero or duplicate counts and denominators based on runtime or file count. Reconcile rescinded orders, recuts, reshoots and late delivery support."
     source_ids:
-      - woodlands-video-rfp
+      - ec-pef-allocation-2021
   - rule_id: duplication_guard
     applies_to: "foreground_dataset_conformance"
     rule: "Reject overlapping primary/secondary meters, fuel plus internal generation counted twice, one vehicle trip both bought and operator-supplied, duplicated asset portions, and unbalanced waste or lifetime attribution."
@@ -839,7 +840,7 @@ data_sources:
   - id: "woodlands-video-rfp"
     type: "official_guidance"
     reference: "The Woodlands Township RFP C-2026-0451, pp. 2–4, Primary Scope of Work, Content Development and Secure File Transfer. https://www.thewoodlandstownship-tx.gov/files/sharedassets/main/v/1/finance/documents/bids/2026/request-for-proposals-rfp-video-production-services-c-2026-0451.pdf"
-    used_for: "Real procurement scope and distinction of turnkey work, distinct services, variants and first digital handoff requirements"
+    used_for: "Procurement examples of turnkey or separately ordered work, deliverable formats and variants, and the request for vendors to describe secure file exchange, storage and retention practices."
   - id: "bafta-albert-accelerate-2025"
     type: "literature"
     reference: "BAFTA Albert, ACCELERATE 2025, printed pp. 2–3, 12–13, 22–23, 28–29, 32–33 and 42–43. https://baftaalbert.org/wp-content/uploads/2026/04/ACCELERATE-2025-BAFTA-albert-report.pdf"
@@ -847,28 +848,28 @@ data_sources:
   - id: "ec-pef-allocation-2021"
     type: "official_guidance"
     reference: "Commission Recommendation (EU) 2021/2279 Annex I §§3.2.1, 4.4.4, 4.5, PDF pp. 32, 59 and 87, corrected text. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021H2279-20211230"
-    used_for: "Functional unit description, site-based relevance of capital and physical allocation hierarchy. Equations are scoped PCR rules."
+    used_for: "General functional unit description, site-based relevance of capital and physical allocation hierarchy. The completion cutoff and equations are defined by this PCR."
   - id: "nist-si-energy"
     type: "standard"
     reference: "NIST Guide to the SI, SP 811, B.9, Energy (includes Work). https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
     used_for: "Exact kWh-to-MJ conversion"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8738958c9b38e0cf385f43dfbfb6c6ae02a64521f4bfbce4ff51849e57b40280"
+  source_sha256: "sha256:a96eaa46bafe3ed7d6198ab996b21cad7a0a9b612175f2ef774e48ee52878480"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6439"
+    - unit_id: "normative_6596"
       family: "system_boundary"
       span:
         start:
-          offset: 6439
+          offset: 6596
           line: 58
           column: 1
         end:
-          offset: 9794
+          offset: 10063
           line: 78
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Commission accepted by the producer and project-specific activity begins, with inherited assets and separately identified client inputs |\n| starting_condition_role | foreground_start |\n| product_classification_scope | New prerecorded live-action promotional production under contract through completion of the first agreed digital handoff and client acceptance |\n| recursive_input_rule | Link each separately acquired stock clip, commissioned component or other external source with its attributable verified supply, scoped identity and agreement. Do not reconstruct its supplier operations again if included. Internally captured picture and sound carry the acquisition burdens from the shoot. |\n| upstream_dataset_requirement | Identify actual energy supply, temporary materials, equipment and locations, logistics, integrated post-production suppliers, file delivery and waste treatment. Match geography, route, units, period and provider coverage. |\n| disclosure | Declare commissioned scope, production stage/site split, client and subcontract duties, asset and travel basis, linked existing content, delivery and acceptance dates, exclusions and data gaps. |\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `commission_boundary` | Qualifying commissioned production services | Include project-specific planning, script or interview design, schedule, permissions and site recce. Include crew and gear logistics, setup, picture and synchronous sound capture, temporary lighting, de-rig and site restoration. Include ingest, editing, review renders, colour, sound finishing, agreed captioning and technical checks. Include actual support, retention and repeated transfer until first agreed delivery and acceptance have both occurred. | missouri-promotional-production, woodlands-video-rfp |\n| `production_support` | Actual project resources | Screen location and non-filming space energy, utility carriers and releases, direct production travel, freight, required accommodation and accommodation-related travel, production catering, temporary materials and waste. Separate actual provision and reuse. Record required client-provided locations, crew logistics or equipment within the commissioned inventory even if absent from producer invoices. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n| `content_and_suppliers` | Contract includes external media or production effort | Retain stock content role, version and actual allocated production share when material. Licensing terms identify scope and do not quantify material burden. Reconcile agency, producer, client and supplier work by activity, date, boundary and meter or trip. Own-account asset creation and separate services keep distinct records. | unsd-cpc3-programme-production, woodlands-video-rfp, ec-pef-allocation-2021 |\n| `delivery_cutoff` | First accepted handoff | Record when each event occurs and close at the later of successful first delivery and acceptance. Keep all late in-scope support. Separate archive after closure, broadcast, platform publication, paid media placement, repeated viewer transfer and viewing. If a changed brief adds new services after acceptance, record its scope and order separately. | woodlands-video-rfp |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Commission accepted by the producer and project-specific activity begins, with inherited assets and separately identified client inputs |\n| starting_condition_role | foreground_start |\n| product_classification_scope | New prerecorded live-action promotional production under contract through the later of first successful complete digital handoff and formal client acceptance |\n| recursive_input_rule | Link each separately acquired stock clip, commissioned component or other external source with its attributable verified supply, scoped identity and agreement. Do not reconstruct its supplier operations again if included. Internally captured picture and sound carry the acquisition burdens from the shoot. |\n| upstream_dataset_requirement | Identify actual energy supply, temporary materials, equipment and locations, logistics, integrated post-production suppliers, file delivery and waste treatment. Match geography, route, units, period and provider coverage. |\n| disclosure | Declare commissioned scope, production stage/site split, client and subcontract duties, asset and travel basis, linked existing content, delivery and acceptance dates, exclusions and data gaps. |\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `commission_boundary` | Qualifying commissioned production services | Include project-specific planning, script or interview design, schedule, permissions and site recce. Include crew and gear logistics, setup, picture and synchronous sound capture, temporary lighting, de-rig and site restoration. Include ingest, editing, review renders, colour, sound finishing, agreed captioning and technical checks. Apply delivery_cutoff to actual in-scope support, retention and repeated transfer. | missouri-promotional-production, woodlands-video-rfp, ec-pef-allocation-2021 |\n| `production_support` | Actual project resources | Screen location and non-filming space energy, utility carriers and releases, direct production travel, freight, required accommodation and accommodation-related travel, production catering, temporary materials and waste. Separate actual provision and reuse. Record required client-provided locations, crew logistics or equipment within the commissioned inventory even if absent from producer invoices. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n| `content_and_suppliers` | Contract includes external media or production effort | Retain stock content role, version and actual allocated production share when material. Licensing terms identify scope and do not quantify material burden. Reconcile agency, producer, client and supplier work by activity, date, boundary and meter or trip. Own-account asset creation and separate services keep distinct records. | unsd-cpc3-programme-production, woodlands-video-rfp, ec-pef-allocation-2021 |\n| `delivery_cutoff` | Commission delivery and formal acceptance | This PCR closes inventory at the later of the first successful handoff of the complete agreed digital package and formal client acceptance of that same package. Record both timestamps. Keep all late in-scope support. Separate archive after closure, broadcast, platform publication, paid media placement, repeated viewer transfer and viewing. If a changed brief adds new services after acceptance, record its scope and order separately. | ec-pef-allocation-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -885,11 +886,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6439
+              offset: 6596
               line: 58
               column: 1
             end:
-              offset: 6460
+              offset: 6617
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -905,15 +906,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26118"
+    - unit_id: "normative_26435"
       family: "allocation"
       span:
         start:
-          offset: 26118
+          offset: 26435
           line: 455
           column: 1
         end:
-          offset: 28302
+          offset: 28619
           line: 464
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_before_shared` | Several client briefs use the same crew, shoot, footage or location | Assign direct scene, itinerary, venue and post work by unique brief or shot batch before sharing. Allocate residual shared production from records such as setup and camera time for co-shot activities, equipment loads for electricity, or documented planned and measured footage reuse. Include other independent output and cancelled activity in the reconciliation. Resulting shares must conserve quantities. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n| `version_handling` | A principal programme generates derivatives or supplies another independently commissioned programme | Keep captions, language versions, crops and alternate edits under one acceptance bundle when contracted with that principal programme. Record separate project versions and their nonduplicated additional operations when commissioned independently. Split the original shot/load pool once where it serves several comparable accepted principals. | woodlands-video-rfp, ec-pef-allocation-2021 |\n| `asset_lifetime` | Reused camera, lens, light, computer, vehicle, venue fit-out or scenery | Use the specific asset inventory and evidence of service lifetime. Match driver hours or demonstrated equivalent uses to actual occupation or use by this brief, while counting all other users in life totals. Link each asset's production, major maintenance and retirement as matched fractions and keep asset manufacturing separate from present utilities. | ec-pef-allocation-2021 |\n| `supplier_boundary` | A subcontractor, client, venue or transport provider has overlapping records | Identify which actor provides each location, trip, device and work stage. Use either the demonstrated supplier inventory or decompose its verified underlying activity for overlapping stages. Retain incremental uncovered operations separately. Use meter coverage and segment IDs to avoid duplicate fuel, charging, occupancy and emissions. | bafta-albert-accelerate-2025, woodlands-video-rfp, ec-pef-allocation-2021 |\n\n"
@@ -933,11 +934,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26118
+              offset: 26435
               line: 455
               column: 1
             end:
-              offset: 26158
+              offset: 26475
               line: 455
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -953,18 +954,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39533"
+    - unit_id: "normative_39915"
       family: "validation"
       span:
         start:
-          offset: 39533
+          offset: 39915
           line: 498
           column: 1
         end:
-          offset: 40861
+          offset: 41366
           line: 507
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_guard` | Proposed service | Require a prior commission to produce prerecorded live-action promotion with new picture capture and documented finishing. Route stand-alone editing, dry hire or independently marketed programme assets to their appropriate separate scope. | unsd-cpc3-programme-production, woodlands-video-rfp |\n| `completion_guard` | Accepted output | Reject zero/duplicate counts, acceptance without proved successful initial handoff and a denominator based on runtime or file count. Reconcile rescinded orders, recuts, reshoots and late delivery support. | woodlands-video-rfp |\n| `duplication_guard` | Shared-stage, travel, supplier and energy accounting | Reject overlapping primary/secondary meters, fuel plus internal generation counted twice, one vehicle trip both bought and operator-supplied, duplicated asset portions, and unbalanced waste or lifetime attribution. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n| `inventory_guard` | Claim of complete dataset | Treat unverified exclusions, missing supplier boundaries or major loads, unexplained meter/stock residual, unsupported lifetime and absent actual constituent or species data as incomplete when relevant. | ec-pef-allocation-2021 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_guard` | Proposed service | Require a prior commission to produce prerecorded live-action promotion with new picture capture and documented finishing. Route stand-alone editing, dry hire or independently marketed programme assets to their appropriate separate scope. | unsd-cpc3-programme-production, woodlands-video-rfp |\n| `completion_guard` | Accepted output | For each complete required package, require dated proof of both first successful handoff and formal client acceptance. Count once at the later event under delivery_cutoff. Reject zero or duplicate counts and denominators based on runtime or file count. Reconcile rescinded orders, recuts, reshoots and late delivery support. | ec-pef-allocation-2021 |\n| `duplication_guard` | Shared-stage, travel, supplier and energy accounting | Reject overlapping primary/secondary meters, fuel plus internal generation counted twice, one vehicle trip both bought and operator-supplied, duplicated asset portions, and unbalanced waste or lifetime attribution. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n| `inventory_guard` | Claim of complete dataset | Treat unverified exclusions, missing supplier boundaries or major loads, unexplained meter/stock residual, unsupported lifetime and absent actual constituent or species data as incomplete when relevant. | ec-pef-allocation-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -981,11 +982,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39533
+              offset: 39915
               line: 498
               column: 1
             end:
-              offset: 39555
+              offset: 39937
               line: 498
               column: 23
           text: "## 9. Validation Rules"
@@ -1005,206 +1006,206 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "commission_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_6439"
+      unit_id: "normative_6596"
       source_span:
         start:
-          offset: 7787
+          offset: 7959
           line: 73
           column: 1
         end:
-          offset: 8369
+          offset: 8529
           line: 73
-          column: 583
+          column: 571
     - pointer: "/system_boundary/rules/1"
       rule_id: "production_support"
       identity_kind: "explicit"
-      unit_id: "normative_6439"
+      unit_id: "normative_6596"
       source_span:
         start:
-          offset: 8370
+          offset: 8530
           line: 74
           column: 1
         end:
-          offset: 8880
+          offset: 9040
           line: 74
           column: 511
     - pointer: "/system_boundary/rules/2"
       rule_id: "content_and_suppliers"
       identity_kind: "explicit"
-      unit_id: "normative_6439"
+      unit_id: "normative_6596"
       source_span:
         start:
-          offset: 8881
+          offset: 9041
           line: 75
           column: 1
         end:
-          offset: 9372
+          offset: 9532
           line: 75
           column: 492
     - pointer: "/system_boundary/rules/3"
       rule_id: "delivery_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_6439"
+      unit_id: "normative_6596"
       source_span:
         start:
-          offset: 9373
+          offset: 9533
           line: 76
           column: 1
         end:
-          offset: 9792
+          offset: 10061
           line: 76
-          column: 420
+          column: 529
     - pointer: "/allocation_rules/0"
       rule_id: "direct_before_shared"
       identity_kind: "explicit"
-      unit_id: "normative_26118"
+      unit_id: "normative_26435"
       source_span:
         start:
-          offset: 26230
+          offset: 26547
           line: 459
           column: 1
         end:
-          offset: 26789
+          offset: 27106
           line: 459
           column: 560
     - pointer: "/allocation_rules/1"
       rule_id: "version_handling"
       identity_kind: "explicit"
-      unit_id: "normative_26118"
+      unit_id: "normative_26435"
       source_span:
         start:
-          offset: 26790
+          offset: 27107
           line: 460
           column: 1
         end:
-          offset: 27305
+          offset: 27622
           line: 460
           column: 516
     - pointer: "/allocation_rules/2"
       rule_id: "asset_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_26118"
+      unit_id: "normative_26435"
       source_span:
         start:
-          offset: 27306
+          offset: 27623
           line: 461
           column: 1
         end:
-          offset: 27781
+          offset: 28098
           line: 461
           column: 476
     - pointer: "/allocation_rules/3"
       rule_id: "supplier_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_26118"
+      unit_id: "normative_26435"
       source_span:
         start:
-          offset: 27782
+          offset: 28099
           line: 462
           column: 1
         end:
-          offset: 28300
+          offset: 28617
           line: 462
           column: 519
     - pointer: "/validation_rules/0"
       rule_id: "scope_guard"
       identity_kind: "explicit"
-      unit_id: "normative_39533"
+      unit_id: "normative_39915"
       source_span:
         start:
-          offset: 39627
+          offset: 40009
           line: 502
           column: 1
         end:
-          offset: 39958
+          offset: 40340
           line: 502
           column: 332
     - pointer: "/validation_rules/1"
       rule_id: "completion_guard"
       identity_kind: "explicit"
-      unit_id: "normative_39533"
+      unit_id: "normative_39915"
       source_span:
         start:
-          offset: 39959
+          offset: 40341
           line: 503
           column: 1
         end:
-          offset: 40228
+          offset: 40733
           line: 503
-          column: 270
+          column: 393
     - pointer: "/validation_rules/2"
       rule_id: "duplication_guard"
       identity_kind: "explicit"
-      unit_id: "normative_39533"
+      unit_id: "normative_39915"
       source_span:
         start:
-          offset: 40229
+          offset: 40734
           line: 504
           column: 1
         end:
-          offset: 40579
+          offset: 41084
           line: 504
           column: 351
     - pointer: "/validation_rules/3"
       rule_id: "inventory_guard"
       identity_kind: "explicit"
-      unit_id: "normative_39533"
+      unit_id: "normative_39915"
       source_span:
         start:
-          offset: 40580
+          offset: 41085
           line: 505
           column: 1
         end:
-          offset: 40859
+          offset: 41364
           line: 505
           column: 280
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6439"
+      unit_id: "normative_6596"
       source_span:
         start:
-          offset: 6439
+          offset: 6596
           line: 58
           column: 1
         end:
-          offset: 6460
+          offset: 6617
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6439"
+      unit_id: "normative_6596"
       source_span:
         start:
-          offset: 6488
+          offset: 6645
           line: 62
           column: 1
         end:
-          offset: 7715
+          offset: 7887
           line: 69
           column: 211
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26118"
+      unit_id: "normative_26435"
       source_span:
         start:
-          offset: 26118
+          offset: 26435
           line: 455
           column: 1
         end:
-          offset: 26158
+          offset: 26475
           line: 455
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39533"
+      unit_id: "normative_39915"
       source_span:
         start:
-          offset: 39533
+          offset: 39915
           line: 498
           column: 1
         end:
-          offset: 39555
+          offset: 39937
           line: 498
           column: 23
 projection_metadata:
@@ -1214,5 +1215,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8738958c9b38e0cf385f43dfbfb6c6ae02a64521f4bfbce4ff51849e57b40280"
-  generated_content_sha256: "sha256:daa99674466bf37c4a0ddd17725f20677a76412da08a375362c7fa5fe4ac36c9"
+    sha256: "sha256:a96eaa46bafe3ed7d6198ab996b21cad7a0a9b612175f2ef774e48ee52878480"
+  generated_content_sha256: "sha256:4caecfcc21096af57a200a71736ff4ee759081f254d6e86c39a9da27a1d13507"

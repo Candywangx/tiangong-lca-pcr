@@ -9,7 +9,7 @@ sync_with: pcr.en-US.md
 
 ## 1. 范围与适用性
 
-适用于美甲店为一位顾客修整双手自然指甲，涂布传统溶剂型底油、色漆及面油的美容服务。甲油在环境空气中自然干燥，无需灯照固化，按记录移交时达到约定的干燥或稳定程度。实有传统美甲项目示例包含锉磨、抛光、甲缘护理和三层涂布。制造商说明甲油属溶剂型且无需灯照固化。双手服务、实际移交及表面要求由本方法界定，相关时长采用实测，不移用发布实例。（unsd-manicure-cpc、paint-nails-classic、opi-conventional-lacquer）
+适用于美甲店为一位顾客修整双手自然指甲，依次涂布传统溶剂型底油、色漆及面油的美容服务。甲油在环境空气中自然干燥，无需灯照固化，按记录移交时达到约定的干燥或稳定程度。商业美甲服务示例包含锉磨、抛光、甲缘护理和依次涂布底油、色漆、面油。按产品记录实际涂布遍数及净耗用量，包含重复涂布和纠正用量。制造商说明甲油属溶剂型且无需灯照固化。双手服务、实际移交及表面要求由本方法界定，相关时长采用实测，不移用发布实例。（unsd-manicure-cpc、paint-nails-classic、opi-conventional-lacquer）
 
 纳入服务专属卫生、工位使用与清洁、可归属的局部或房间通风、合格同次旧传统甲油卸除，以及美甲店边界内的准备废物和空气释放。排除凝胶、UV/LED 固化、丙烯酸及延长甲、足部护理、替代自然干燥的强化干燥技术、临床治疗、独立购买的美容商品及卸甲、饮品、顾客出行和后续居家护理。相容返工资源仍保留，不另计新的预约。（paint-nails-classic、epa-salon-physical-flows、hse-salon-ventilation）
 
@@ -22,7 +22,7 @@ sync_with: pcr.en-US.md
 | covered_products | 美甲店完成的双手自然甲美容服务，以传统溶剂型甲油自然干燥作表面涂饰。 |
 | excluded_products | 凝胶、人工甲和延长甲、足部护理、医疗或治疗、独立卸甲及零售商品。 |
 | representative_product | 一位顾客双手自然甲的一次获接受传统甲油美甲。 |
-| production_route | 准备工位及自然甲并进行卫生准备；锉磨抛光；美容性甲缘护理；涂底油、色漆及面油；自然干燥；移交及完成归属重置。 |
+| production_route | 准备工位及自然甲并进行卫生准备；锉磨抛光；美容性甲缘护理；依次涂布底油、色漆及面油；自然干燥；移交及完成归属重置。 |
 | market_state | 顾客在店内接受双手服务，并达到约定的实际表面及移交条件。 |
 
 ## 3. 参考流
@@ -42,7 +42,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | 件数（01846770-4cfe-4a25-8ad9-919d8d378345） |
 | 参考单位组 | 件数单位组（5beb6eed-33a9-47b8-9ede-1dfe8f679159） |
 | 参考单位 | 件 |
-| 必需限定信息 | 美甲店、实际到访及运营期间; 双手自然甲覆盖及新表面; 传统溶剂型底油色漆面油产品及批次; 有据空气干燥条件及实际完成移交; 同次卸甲或返工范围及旧涂层类型; 水能、通风及人员或清洁覆盖; 物质释放与废物去向的边界及不确定性。 |
+| 必需限定信息 | 美甲店、实际到访及运营期间; 双手自然甲覆盖及新表面; 传统溶剂型底油、色漆、面油产品及批次、实际涂布遍数和耗用量; 有据空气干燥条件及实际完成移交; 同次卸甲或返工范围及旧涂层类型; 水能、通风及人员或清洁覆盖; 物质释放与废物去向的边界及不确定性。 |
 
 同次卸甲仅在核实为传统甲油且作为该次已交付美甲的准备步骤时纳入。记录实用产品、数量，并分辨其时长、空气释放及收集废物。单独预约、事后或居家卸甲，以及凝胶或人工甲的卸除均在路线外。合格移交前的纠正改变原订单清单，但不新增参考产出。
 
@@ -81,7 +81,7 @@ sync_with: pcr.en-US.md
 | process_id | process_name | inclusion | inclusion_condition | role | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
 | prepare_manicure | 准备双手、工具与工位 | required | 自然甲及约定服务的准备，若卸甲明确属该次任务则纳入。 | foreground_production | 每完成服务归属的准备交换。 |
-| apply_dry_and_reset | 涂布并自然干燥甲油及工位收尾 | required | 采用实际传统甲油，自然干燥，记录移交并分列相关释放和废物去向。 | foreground_production | `completed_natural_nail_manicure` |
+| apply_dry_and_reset | 涂布并自然干燥甲油及工位收尾 | required | 依次涂布传统底油、色漆及面油。按产品记录实际涂布遍数及净耗用量，自然干燥，记录移交并分列相关释放和废物去向。 | foreground_production | `completed_natural_nail_manicure` |
 
 按身份与路线采集实物流。代表性卡不预设品牌、涂层成分、通风滤件、废物分类或实用丙酮。其他配方或化学组分、排放区室、废物去向、水能和配件材料仅在观测有据时分列。要求化学明确的 VOC 组分，或明列未核缺口，不用总 VOC 替代已命名化合物。
 
@@ -245,7 +245,7 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_mani_colour_lacquer`
-- 来源：paint-nails-classic; opi-conventional-lacquer; opi-base-coat-sds
+- 来源：paint-nails-classic; opi-conventional-lacquer
 
 ###### 传统溶剂型透明面油（`mani_clear_top`）
 
@@ -428,9 +428,9 @@ sync_with: pcr.en-US.md
 | cp_mani_prep_cotton | prepare_manicure | mani_prep_cotton | 可追溯订单或供应商记录 | 辅材类型、数量与原质量、湿或干状态、活动及实际收集去向 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | 件 | 每持续时段、活动或资产事件 | 订单窗口与全用户寿命 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
 | cp_mani_cuticle_oil | prepare_manicure | mani_cuticle_oil | 可追溯订单或供应商记录 | 产品及瓶前后质量或校准剂量、实际用量和残留 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | kg | 每持续时段、活动或资产事件 | 有效服务边界，含所覆盖的收尾 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
 | cp_mani_remover | prepare_manicure | mani_remover | 可追溯订单或供应商记录 | 凭单、确切品项与批次、取量前后质量或密度、旧涂层和擦片重量、时长接触与排放状态 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | kg | 每持续时段、活动或资产事件 | 有效服务边界，含所覆盖的收尾 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
-| cp_mani_clear_base | apply_dry_and_reset | mani_clear_base | 可追溯订单或供应商记录 | 实际品项批次及各次涂布或纠正、前后称量、配方版本、相关份额及未核成分 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | kg | 每持续时段、活动或资产事件 | 有效服务边界，含所覆盖的收尾 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
-| cp_mani_colour_lacquer | apply_dry_and_reset | mani_colour_lacquer | 可追溯订单或供应商记录 | 实有色号与品批、实测取量与纠正量、材料文件及去向 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | kg | 每持续时段、活动或资产事件 | 有效服务边界，含所覆盖的收尾 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
-| cp_mani_clear_top | apply_dry_and_reset | mani_clear_top | 可追溯订单或供应商记录 | 实际品项与方法、实测取量、返工、成分匹配与废物 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | kg | 每持续时段、活动或资产事件 | 有效服务边界，含所覆盖的收尾 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
+| cp_mani_clear_base | apply_dry_and_reset | mani_clear_base | 可追溯订单或供应商记录 | 实际品项和批次、含纠正在内的涂布遍数、前后称量、配方版本、相关份额及未核成分 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | kg | 每持续时段、活动或资产事件 | 有效服务边界，含所覆盖的收尾 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
+| cp_mani_colour_lacquer | apply_dry_and_reset | mani_colour_lacquer | 可追溯订单或供应商记录 | 实有色号、品项及批次、含纠正在内的涂布遍数、实测取量与纠正量、材料文件及去向 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | kg | 每持续时段、活动或资产事件 | 有效服务边界，含所覆盖的收尾 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
+| cp_mani_clear_top | apply_dry_and_reset | mani_clear_top | 可追溯订单或供应商记录 | 实际品项、批次与方法、含纠正在内的涂布遍数、实测取量、成分匹配与废物 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | kg | 每持续时段、活动或资产事件 | 有效服务边界，含所覆盖的收尾 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
 | cp_mani_station_electricity | apply_dry_and_reset | mani_station_electricity | 时段电表或匹配设备状态 | 回路和期间、当地表计 kWh 或适当实测功率与时间、排风状态及其支路或服务区、同期其他服务 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | kWh | 每持续时段、活动或资产事件 | 有效服务边界，含所覆盖的收尾 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
 | cp_mani_carbon_filter | apply_dry_and_reset | mani_carbon_filter | 可追溯订单或供应商记录 | 实有滤筒、介质类别、实测使用及服务风量、运行和更换周期、有据检测与处理 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | 件 | 每持续时段、活动或资产事件 | 订单窗口与全用户寿命 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
 | cp_completed_natural_nail_manicure | apply_dry_and_reset | completed_natural_nail_manicure | 可追溯订单或供应商记录 | 不透明订单及到访码、双手及自然甲状况、涂布路线、实际范围和获接受完成情况、纠正或卸甲标志 | 将原始场址、活动或供应商测量与唯一订单及边界对账。 | 件 | 每持续时段、活动或资产事件 | 有效服务边界，含所覆盖的收尾 | 实际服务场址、操作方或供应设施 | 每参考流 | 定时可追溯证据且不重叠 |
@@ -484,7 +484,7 @@ sync_with: pcr.en-US.md
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-manicure-cpc | official_guidance | [联合国统计司，CPC 3.0 解释性说明，PDF 第532页，子类97220](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | 列入手部与足部美甲并区分医疗服务。仅覆盖自然双手传统甲油服务。 |
-| paint-nails-classic | literature | [Paint Nails London，Classic Manicure，服务概述](https://paintnailslondon.co.uk/treatments/classic-manicure/) | 商业示例包括修形抛光、甲缘上油和修整及传统底、色、面涂布，另区分凝胶和居家卸甲。未沿用预约时长或耐用期。 |
+| paint-nails-classic | literature | [Paint Nails London，Classic Manicure，服务概述](https://paintnailslondon.co.uk/treatments/classic-manicure/) | 商业示例包括修形抛光、甲缘护理及依次涂布传统底油、色漆、面油，并区分凝胶和居家卸甲。涂布遍数及耗用量取自实际服务。 |
 | opi-conventional-lacquer | extension_guidance | [OPI Professional Nail Lacquer，第 1、2、4 课](https://www.opi.com/professionals/nail-lacquer) | 不需灯固化的传统溶剂甲油。亮片去除示例只说明可能的卸甲液步骤。不推定具体服务条件。 |
 | epa-salon-physical-flows | official_guidance | [美国环保署，美甲店社区信息页，PDF 第1–2页，溶剂、局部排风、尘屑与废物](https://www.epa.gov/sites/default/files/2017-06/documents/nail_salons_comm_info.pdf) | 溶剂蒸气、通风、锉屑及接触化学品擦片的定性实物关系。不推定场址量、现行处置要求及捕集效率。 |
 | opi-base-coat-sds | literature | [OPI Natural Nail Base Coat（美国），安全数据表 PDF 第2页 §3 成分](https://sds.opi.com/sdENG092028_-_OPI%20Nail%20Lacquer%20Natural%20Nail%20Base%20Coat_%28US%29.pdf) | 仅确定一个产品版本的可识别组分，含乙酸乙酯及乙醇。成分并非工序净释放或其他产品配方。 |

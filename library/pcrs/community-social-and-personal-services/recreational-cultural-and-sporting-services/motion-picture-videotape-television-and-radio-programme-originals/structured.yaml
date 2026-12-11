@@ -507,7 +507,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
-              collection_protocol_id: cp_site
+              collection_protocol_id: cp_finishing_ssd_retirement
               source_ids:
                 - ec-pef-allocation-2021
             ranges: []
@@ -679,22 +679,34 @@ dataset_production:
       quality_evidence: "movement records, ticket/dispatch, payload and lodging statements"
     - protocol_id: cp_site
       process_id: "acquire_documentary"
-      flow_role: "actual fuel, material, waste and releases"
-      record_type: "site material, operating and treatment records"
-      raw_fields: "carrier or substance, measured volume/mass, fuel received, returned and used, asset identifier, release species/compartment, material grade and actual treatment destination"
-      collection_method: "Measure stock/use and record actual physical treatment or return. Reconcile fuel by equipment, documented carbon content or direct emission detection and allocation. Verify actual disposition of retired equipment in asset/treatment boundaries."
-      unit: "kg, L, m³ or exchange-specific unit"
-      frequency: "each delivery, operating interval, release and material transfer"
-      temporal_coverage: "all contributing activities and treatment scope"
-      site_scope: "field and finishing facilities and supplier treatment"
+      flow_role: "generator_diesel; generator_fossil_co2"
+      record_type: "Generator fuel and emission ledger"
+      raw_fields: "generator ID; opening and closing stock; delivered, returned and combusted fuel; measured kg or L and verified fuel density if needed; timestamp and project; carbon content or matched direct CO₂ and method; other users and stock differences"
+      collection_method: "Reconcile opening stock plus delivered fuel to returns, closing stock, measured losses and fuel combusted. Match the same generator and period to measured fossil CO₂ or an evidenced fuel-carbon balance, document the carbon basis and residual, and attribute fuel and releases to the same scoped job shares. Record supplier diesel production and self-generated electricity separately for scope and avoid a second purchased-electricity exchange."
+      unit: "kg; L"
+      frequency: "each delivery, operating interval and return"
+      temporal_coverage: "attributed field operation and its matched fuel/carbon balance"
+      site_scope: "field generator, fuel supply and release points"
       aggregation_rule: "per reference flow"
-      quality_evidence: "bills, meters/scale, traceable assay/emission and treatment records"
+      quality_evidence: "invoices and tank or supply meters, generator logs, documented carbon evidence or direct emissions, reconciled custody and shared loads"
+    - protocol_id: cp_finishing_ssd_retirement
+      process_id: "finish_original"
+      flow_role: "retired_solid_state_drive"
+      record_type: "Retired drive and receiver ledger"
+      raw_fields: "persistent drive/assembly ID, model and configuration; number discarded; net kg, tare, calibration and original mass record; separately handled components; receiver, route and receipt; overlap with equipment and supplier treatment"
+      collection_method: "Join the drive and component record to cp_asset. Weigh the segregated drive net of container, unrelated material and separately treated components, or use traceable net mass for the exact configuration and documented count. Reconcile disjoint component and whole-assembly mass to the actual disposal lot. Verify custody transfer and include treatment only where it is absent from the equipment, component or service-provider inventory."
+      unit: "kg; item"
+      frequency: "each retirement and handoff"
+      temporal_coverage: "recorded drive life and treatment transfer"
+      site_scope: "finishing site and documented receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "asset and component register, tared weighing or exact-configuration mass evidence, receiver proof and supplier scope reconciliation"
     - protocol_id: cp_asset
       process_id: "acquire_documentary"
       flow_role: "equipment and infrastructure shares"
       record_type: "serial and facility inventory"
       raw_fields: "asset and kit ID, model, actual use and mode, estimated and known lifetime totals, repairs, replacement, other users, retirement or retained-media custody"
-      collection_method: "Match component inventories and retained items. Trace both remote sides and all local devices that serve the same title. Reconcile shared use across other titles and usable lifetimes, and test sensitive forecast assumptions."
+      collection_method: "Match component inventories and retained items. Match finishing SSD serial and component IDs to cp_finishing_ssd_retirement, excluding treatment already in equipment or provider inventories. Trace both remote sides and all local devices that serve the same title. Reconcile shared use across other titles and usable lifetimes, and test sensitive forecast assumptions."
       unit: "item, h, m²·h or GB·h"
       frequency: "each actual use, repair or retirement"
       temporal_coverage: "entire asset life and actual project use"
@@ -754,10 +766,10 @@ dataset_production:
       rule: "Multiply the represented physical quantity or matching inventory by evidenced project use divided by supported positive whole-lifetime use in the same unit. Track assigned, remaining and unresolved fractions whose sum equals one. Match realized retirement treatment once or retain an explicitly supported forecast, then apply normalize_title. Retained dedicated physical media has one identified owner and one inventory entry."
       inputs:
         - cp_asset
-        - cp_site
+        - cp_finishing_ssd_retirement
         - cp_supplier
         - "actual asset inventory"
-      output: "represented-equivalent asset amount per reference flow"
+      output: "represented-equivalent asset amount and net retirement kg per reference flow"
       source_ids:
         - ec-pef-allocation-2021
     - id: travel_and_custody
@@ -784,6 +796,10 @@ dataset_production:
       applies_to: "production resources"
       requirement: "Verify coordinated unit, range, time, actor, share and disposal, keeping data gaps and unused/off-system load separate. Report uncertainty and lifetime sensitivity."
       evidence: "actual meters, movement, equipment, supplier and custody records"
+    - id: dq_retirement_ssd
+      applies_to: "retired_solid_state_drive"
+      requirement: "Verify the same persistent drive/component, mass basis and custody transfer across the equipment, waste and provider records. Keep treatment coverage disjoint and use the same lifetime share and positive qualifying-original count."
+      evidence: "cp_finishing_ssd_retirement, cp_asset, cp_supplier, cp_master"
     - id: dq_reuse
       applies_to: "pre-existing media and shared production"
       requirement: "Verify precisely scoped earlier recordings, continuation films and actor boundaries. Match contributor records and technical components across title versions."
@@ -864,7 +880,7 @@ data_sources:
     used_for: "Firsthand account of prior personal video diary developing into film production and actual on-location/remote acquisition. Separate case evidence from eligibility."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:37348d179c0f357dbdb67e64571d2282643878c2d306b09eddc257c3d3b629e6"
+  source_sha256: "sha256:62df2199e5be4b4e4423b8f20fef9be1a623d914b736a1957a3bfbd49affa1e4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7326"
@@ -915,15 +931,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27611"
+    - unit_id: "normative_27631"
       family: "allocation"
       span:
         start:
-          offset: 27611
+          offset: 27631
           line: 459
           column: 1
         end:
-          offset: 29605
+          offset: 29625
           line: 468
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_production` | Shared story research, locations, footage or supplier job | Subdivide by title, shot batch, production log and supplier task where possible. Allocate together only remaining shared physical effort, using traceable on-location use, recorded footage acquisition/production effort, or measured post workload as appropriate. Conserve each pool and document failed projects, outtakes and unused work. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n| `single_original` | Components, formats or subsequent use | Picture, soundtrack, required subtitles, first-custody formats and backup copies associated with this first approved version represent one original. Distinguish an external work used as a component by version and upstream share. Reuse the same creation inventory if later derivative work or a distribution transaction references this original. | oecd-film-originals, dci-digital-master-142 |\n| `conserve_asset` | Shared equipment, facility or local media | Attribute equipment manufacture, major repairs and retirement via consistent positive evidenced lifetime hours, uses, occupied capacity-time or equivalent facility driver. Preserve all other beneficiaries and unallocated or unresolved shares. A whole drive transferred into continuing dedicated custody counts once, with its subsequent operation outside the boundary after closure. | ec-pef-allocation-2021 |\n| `divide_actor_work` | Overlapping crew, co-producer, facility, digital or travel supply | Reconcile date, site, itinerary, equipment ID, actor and boundary. Where a supplier includes underlying equipment, studio utilities, travel or render activity, link that supplier exchange or its measured components once. Keep different trip carriers or fuel species separate. Use physical rather than monetary relationships. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n\n"
@@ -943,11 +959,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27611
+              offset: 27631
               line: 459
               column: 1
             end:
-              offset: 27651
+              offset: 27671
               line: 459
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -963,16 +979,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40124"
+    - unit_id: "normative_42026"
       family: "validation"
       span:
         start:
-          offset: 40124
-          line: 501
+          offset: 42026
+          line: 503
           column: 1
         end:
-          offset: 41688
-          line: 510
+          offset: 43590
+          line: 512
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Condition | Rule | source_ids |\n| --- | --- | --- | --- |\n| `valid_original_scope` | Candidate for this reference | Reject commissioned work, incomplete title, buyer-imposed pre-completion obligation and unverified own-account or whole-rights sale objective. Do not qualify a title merely from a proposed or completed distribution licence, prospective interest, awarded funding or a file labelled master. | unsd-cpc3-film-originals, sundance-unrest-case, sec-documentary-rights-sale |\n| `valid_title_count` | Reference output and version | Reject zero/duplicate qualifying original counts, unapproved or unverified versions or master copies treated as original. Require actual QC approval and custody evidence, and link full project activity to both events. | oecd-film-originals, dci-digital-master-142 |\n| `valid_inventory` | Stage, shared and lifetime records | Reject invalid units, double count of bought and measured operations, unexplained residual, boundary-excluded downstream activity, unfounded lifetime or an asset ledger that fails to conserve fractions. Include all in-scope revisions and energy/travel incurred to close the original. | bafta-albert-accelerate-2025, ec-pef-allocation-2021 |\n| `valid_completeness` | Assertion of complete dataset | Report incomplete where actual emissions, untracked consumption, unsupported source-share or missing upstream provider coverage could be material. Document actual absence or an explicitly justified exclusion per applicable study method. | ec-pef-allocation-2021 |\n\n"
       headings:
@@ -991,12 +1007,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40124
-              line: 501
+              offset: 42026
+              line: 503
               column: 1
             end:
-              offset: 40146
-              line: 501
+              offset: 42048
+              line: 503
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1067,106 +1083,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_production"
       identity_kind: "explicit"
-      unit_id: "normative_27611"
+      unit_id: "normative_27631"
       source_span:
         start:
-          offset: 27723
+          offset: 27743
           line: 463
           column: 1
         end:
-          offset: 28201
+          offset: 28221
           line: 463
           column: 479
     - pointer: "/allocation_rules/1"
       rule_id: "single_original"
       identity_kind: "explicit"
-      unit_id: "normative_27611"
+      unit_id: "normative_27631"
       source_span:
         start:
-          offset: 28202
+          offset: 28222
           line: 464
           column: 1
         end:
-          offset: 28655
+          offset: 28675
           line: 464
           column: 454
     - pointer: "/allocation_rules/2"
       rule_id: "conserve_asset"
       identity_kind: "explicit"
-      unit_id: "normative_27611"
+      unit_id: "normative_27631"
       source_span:
         start:
-          offset: 28656
+          offset: 28676
           line: 465
           column: 1
         end:
-          offset: 29129
+          offset: 29149
           line: 465
           column: 474
     - pointer: "/allocation_rules/3"
       rule_id: "divide_actor_work"
       identity_kind: "explicit"
-      unit_id: "normative_27611"
+      unit_id: "normative_27631"
       source_span:
         start:
-          offset: 29130
+          offset: 29150
           line: 466
           column: 1
         end:
-          offset: 29603
+          offset: 29623
           line: 466
           column: 474
     - pointer: "/validation_rules/0"
       rule_id: "valid_original_scope"
       identity_kind: "explicit"
-      unit_id: "normative_40124"
+      unit_id: "normative_42026"
       source_span:
         start:
-          offset: 40218
-          line: 505
+          offset: 42120
+          line: 507
           column: 1
         end:
-          offset: 40644
-          line: 505
+          offset: 42546
+          line: 507
           column: 427
     - pointer: "/validation_rules/1"
       rule_id: "valid_title_count"
       identity_kind: "explicit"
-      unit_id: "normative_40124"
+      unit_id: "normative_42026"
       source_span:
         start:
-          offset: 40645
-          line: 506
+          offset: 42547
+          line: 508
           column: 1
         end:
-          offset: 40965
-          line: 506
+          offset: 42867
+          line: 508
           column: 321
     - pointer: "/validation_rules/2"
       rule_id: "valid_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_40124"
+      unit_id: "normative_42026"
       source_span:
         start:
-          offset: 40966
-          line: 507
+          offset: 42868
+          line: 509
           column: 1
         end:
-          offset: 41365
-          line: 507
+          offset: 43267
+          line: 509
           column: 400
     - pointer: "/validation_rules/3"
       rule_id: "valid_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_40124"
+      unit_id: "normative_42026"
       source_span:
         start:
-          offset: 41366
-          line: 508
+          offset: 43268
+          line: 510
           column: 1
         end:
-          offset: 41686
-          line: 508
+          offset: 43588
+          line: 510
           column: 321
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1195,27 +1211,27 @@ normative_context:
           column: 248
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27611"
+      unit_id: "normative_27631"
       source_span:
         start:
-          offset: 27611
+          offset: 27631
           line: 459
           column: 1
         end:
-          offset: 27651
+          offset: 27671
           line: 459
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40124"
+      unit_id: "normative_42026"
       source_span:
         start:
-          offset: 40124
-          line: 501
+          offset: 42026
+          line: 503
           column: 1
         end:
-          offset: 40146
-          line: 501
+          offset: 42048
+          line: 503
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1224,5 +1240,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:37348d179c0f357dbdb67e64571d2282643878c2d306b09eddc257c3d3b629e6"
-  generated_content_sha256: "sha256:b32110e1d88b14b346b9f2b4f19004b825978db06dd8483059e1e45aafc20be2"
+    sha256: "sha256:62df2199e5be4b4e4423b8f20fef9be1a623d914b736a1957a3bfbd49affa1e4"
+  generated_content_sha256: "sha256:7c872147f174bdc9a1b71ebd0bcbe4396b2f9df49f25c280fbf03f989e0b7795"

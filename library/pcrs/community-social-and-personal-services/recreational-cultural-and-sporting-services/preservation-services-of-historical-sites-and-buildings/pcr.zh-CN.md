@@ -103,7 +103,7 @@ CPC 3.0 96412 明确包括历史遗址、纪念物和建筑的运营、入内参
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_electricity`
+- 采集协议：`cp_electricity_admit`
 - 来源：`admission-route`; `visit-plan`; `retrofit-scope`
 
 #### 输出
@@ -126,7 +126,7 @@ CPC 3.0 96412 明确包括历史遗址、纪念物和建筑的运营、入内参
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_electricity`
+- 采集协议：`cp_electricity_visit`
 - 来源：`admission-route`; `elevator-predesign`; `actual-visits`
 
 ###### 纪念物访客区运行用电（`interior_zone_electricity`）
@@ -141,7 +141,7 @@ CPC 3.0 96412 明确包括历史遗址、纪念物和建筑的运营、入内参
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_electricity`
+- 采集协议：`cp_electricity_visit`
 - 来源：`admission-route`; `historic-fabric`; `elevator-predesign`
 
 #### 输出
@@ -160,7 +160,7 @@ CPC 3.0 96412 明确包括历史遗址、纪念物和建筑的运营、入内参
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`method_formula`
-- 采集协议：`cp_visits`
+- 采集协议：`cp_visits_visit`
 - 来源：`unsd-96412`; `admission-route`; `actual-visits`
 
 ### 过程：可归属维护和通行资产寿命（`maintain`）
@@ -322,8 +322,10 @@ CPC 3.0 96412 明确包括历史遗址、纪念物和建筑的运营、入内参
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_visits` | admit; visit | 限定公众通行、中断及已完成项 | 入场、观景通行、出场计数及实况日志 | 不含身份的时段编号或计数区间、核验证件、免票实到、通行数、同场重试和循环、出场数、无障碍线路、全或部分关闭、实际服务状态及不计人数的修正 | 对照全路线的个人或计数组，记录偏离常规动线。通过抽查或以实际观察核对计数设备并披露误差。 | item; min; h | 每时段及核实关闭或复开 | 声明运营期内开放准备、入场时段和班后核对 | 受控的查验区、参观动线和运营方出口 | 每参考流 | 入场及现场计数、对应观景和出场记录、核对说明。 |
-| `cp_electricity` | admit; visit; maintain | 按负荷权属及用途的实际用电 | 校准表计、观察、工况和下级回路记录 | 供应方和地点、总表和分表、kWh、必要时实测有功功率及各状态时数、空梯或载人、职工、待机和例行测试、同期负荷和其他地点功能 | 汇总互斥回路或时窗的实测电量，或实测状态功率积分。处理重合和实际基载，核实实际供电，并将周期和物理分配基准与通行台账相配。 | kWh; W; h | 各阶段表计、代表性状态样本和停运时段记录 | 匹配的开放、关闭准备和日常维护期间 | 预约和查验设备、电梯供电及有据边界的室内访客区 | 每参考流 | 带时戳的用电及表计记录、相容电梯工况和场地边界。 |
+| `cp_visits_admit` | admit | 合格离场前的准入、开放状况、中断和拒绝入场 | 准入和开放状态台账 | 匿名访问或入场编号、实际进场时间及路线许可、开放状态、拒绝及中断入场、参观组范围 | 在入口直接记录准入和开放状态。以同一匿名参观编号关联合格离场；入场、拒绝及中断参观均不独立计为完成参观。 | item; min | 场地入口每次观测准入、中断及开放状态变化 | 场地入口每次观测准入、中断及开放状态变化 | 场地入口每次观测准入、中断及开放状态变化 | 每参考流 | 准入和开放状态台账的原始记录、日期及核对结果 |
+| `cp_visits_visit` | visit | completed_monument_visit | 合格访问完成及离场台账 | 匿名访问编号、实际合格访问服务及离场、部分或中断状态、准入记录关联、完成标准 | 按声明路线及合格准入核对观察到的访问和离场。每次合格完成仅计一次，中断等实际可归属负荷仍保留。 | item; min | 场地每次合格完成访问和相符离场 | 场地每次合格完成访问和相符离场 | 场地每次合格完成访问和相符离场 | 每参考流 | 合格访问完成及离场台账的原始记录、日期及核对结果 |
+| `cp_electricity_admit` | admit | screening_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、安检用电及准入设备，区分开放和待机的实测 kWh 或实测 W 及时长、待机及供应边界 | 对安检用电及准入设备，区分开放和待机用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 安检用电及准入设备，区分开放和待机的每个实测时段 | 安检用电及准入设备，区分开放和待机的每个实测时段 | 安检用电及准入设备，区分开放和待机的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
+| `cp_electricity_visit` | visit | elevator_electricity; interior_zone_electricity | 阶段设备表计及作业台账 | 场址、工单、供电来源和总分表编号、分开记录的电梯运行及开放室内游览区域的实测 kWh 或实测 W 及时长、待机及供应边界 | 对分开记录的电梯运行及开放室内游览区域用表计差值或在相符运行时段积分实测功率，记录实际用电。按总表和时段编号与其他活动核对以闭合，仅归属一次本支路，并排除供应方清单已计负荷。 | kWh; W; h | 分开记录的电梯运行及开放室内游览区域的每个实测时段 | 分开记录的电梯运行及开放室内游览区域的每个实测时段 | 分开记录的电梯运行及开放室内游览区域的每个实测时段 | 每参考流 | 阶段设备表计及作业台账的原始记录、日期及核对结果 |
 | `cp_care` | maintain | 实际日常工序、实物供给及分拣产出 | 维护工单、库存、凭证或接收清单 | 作业和分区、共用处理面积和时长、完成作业、投入量及密度、供水和去向、分列称量废金属或收集废弃物、处理和捆绑清单 | 匹配实际日常维护活动和技术许可，标识分别供应的耗材及去向，核实实测，并排除与承包商或生命周期清单重复。 | item; kg; m3; m2; h | 每件完成的工单及已记录排放或收集 | 同一报告期和实际作业或接收时段 | 历史访客区域、共用护理、电梯及真实接收方 | 每参考流 | 核实的工单、件数或供方称量、表计或批次记录及废物接收处置证明。 |
 | `cp_assets` | maintain | 实物整寿命及配套资产归属 | 设备和已安装设施记录及维护历史 | 设备或地点编号、实装范围、清单生命周期覆盖、既往、当期及预测使用和因果份额、独立短寿命部件、退役资产和接收去向 | 识别实装资产和相互独立阶段，确认型号和实际用途。用匹配生命周期清单和按用户一致的工况分配。分别披露未来使用依据及适用实际处置。 | item; h; lift cycles; m2·h | 每个使用期、主要组件更换及退役 | 各功能的资产寿命 | 电梯、永久查验资产及适用外部接收方 | 每参考流 | 实物和供方记录、工单、确切寿命假设和处置证据。 |
 
@@ -331,10 +333,10 @@ CPC 3.0 96412 明确包括历史遗址、纪念物和建筑的运营、入内参
 
 | rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_to_completed_visits` | `completed_monument_visit` 及全部可归属行 | 从实际入场、完成观景并返回和离场的人员核对唯一已完成参观数。辅助通行或额外乘梯不增件数。各项实际投入组除以对应的正完成人数。按结案台账保留已发生的搁置、中断和失败负担，并核对上期结转避免产出及负担重复。 | cp_visits; 可归属总量; 匹配期间和未完尝试的实际结算 | 每完成参观项的数量 | `admission-route`; `actual-visits`; `closure-schedule` |
-| `derive_site_energy` | `screening_electricity`; `elevator_electricity`; `interior_zone_electricity` | 实测负荷及工况采用不重叠表计 kWh 之和，或各状态的 W × h ÷ 1,000 积分。将用电与供方对应，归一化前核对总表、专用和共用表量。对有供电毛读数者先核对独立测量的场内电量转移，或直接用一致的净供电读数、不再扣减。 | cp_electricity; cp_visits; 物理分配描述 | 每完成参观的可归属 kWh | `elevator-predesign`; `admission-route`; `visit-plan` |
-| `derive_care_exchanges` | `routine_fabric_care`; `care_water`; `care_wastewater`; `lift_lubricant`; `replacement_lift_hoist_rope`; `used_lift_lubricant`; `removed_lift_metal` | 每项具体作业按完成的同类限界单次或其归属份额计量。单列时累计实际进水立方米，并在核对液量损失及收集残液后单列已证实的排水。分别累计装入曳引绳、净用油量以及实测废金属和收集废油。体积换质量采用适用液体密度，分别核对有记录的物料平衡。工单已覆盖的投入只用相符服务清单或直接投入计一次。 | cp_care; cp_visits; 分区及任务份额 | 每完成参观的可归属作业件数、m3 或 kg | `historic-fabric`; `elevator-predesign`; `closure-schedule` |
-| `calculate_access_life_share` | `elevator_life_share`; `screening_facility_life_share` | 每项已核实实装资产记录一件匹配清单，按同一基准以核算期工况除以整寿命工况，并在各相符功能间分割。乘访客动线有据份额后除以对应期间完成参观数。退役量和去向用对应生命周期覆盖或单列，只记录一次。 | cp_assets; cp_electricity; cp_visits; 实际实装清单 | 每完成参观相容的件份额 | `retrofit-scope`; `actual-visits`; `elevator-predesign` |
+| `normalize_to_completed_visits` | `completed_monument_visit` 及全部可归属行 | 从实际入场、完成观景并返回和离场的人员核对唯一已完成参观数。辅助通行或额外乘梯不增件数。各项实际投入组除以对应的正完成人数。按结案台账保留已发生的搁置、中断和失败负担，并核对上期结转避免产出及负担重复。 | cp_visits_admit; cp_visits_visit; 可归属总量; 匹配期间和未完尝试的实际结算 | 每完成参观项的数量 | `admission-route`; `actual-visits`; `closure-schedule` |
+| `derive_site_energy` | `screening_electricity`; `elevator_electricity`; `interior_zone_electricity` | 实测负荷及工况采用不重叠表计 kWh 之和，或各状态的 W × h ÷ 1,000 积分。将用电与供方对应，归一化前核对总表、专用和共用表量。对有供电毛读数者先核对独立测量的场内电量转移，或直接用一致的净供电读数、不再扣减。 | cp_electricity_admit; cp_electricity_visit; cp_visits_admit; cp_visits_visit; 物理分配描述 | 每完成参观的可归属 kWh | `elevator-predesign`; `admission-route`; `visit-plan` |
+| `derive_care_exchanges` | `routine_fabric_care`; `care_water`; `care_wastewater`; `lift_lubricant`; `replacement_lift_hoist_rope`; `used_lift_lubricant`; `removed_lift_metal` | 每项具体作业按完成的同类限界单次或其归属份额计量。单列时累计实际进水立方米，并在核对液量损失及收集残液后单列已证实的排水。分别累计装入曳引绳、净用油量以及实测废金属和收集废油。体积换质量采用适用液体密度，分别核对有记录的物料平衡。工单已覆盖的投入只用相符服务清单或直接投入计一次。 | cp_care; cp_visits_admit; cp_visits_visit; 分区及任务份额 | 每完成参观的可归属作业件数、m3 或 kg | `historic-fabric`; `elevator-predesign`; `closure-schedule` |
+| `calculate_access_life_share` | `elevator_life_share`; `screening_facility_life_share` | 每项已核实实装资产记录一件匹配清单，按同一基准以核算期工况除以整寿命工况，并在各相符功能间分割。乘访客动线有据份额后除以对应期间完成参观数。退役量和去向用对应生命周期覆盖或单列，只记录一次。 | cp_assets; cp_electricity_admit; cp_electricity_visit; cp_visits_admit; cp_visits_visit; 实际实装清单 | 每完成参观相容的件份额 | `retrofit-scope`; `actual-visits`; `elevator-predesign` |
 
 ### 数据质量要求
 

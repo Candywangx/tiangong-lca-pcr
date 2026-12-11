@@ -143,7 +143,7 @@ Meter the signal split, recording chain, monitoring, relevant setup, strike and 
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_energy`
+- Collection protocol: `cp_energy_capture`
 - Sources: `zoom-l20-capture`
 
 ###### Reusable SD recording memory card (`recorder_card`)
@@ -158,7 +158,7 @@ Attribute actual occupied working and safety card use, including card retries an
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_media`
+- Collection protocol: `cp_media_capture`
 - Sources: `zoom-l20-capture`
 
 ### Process: Verify, duplicate for delivery and hand off (`handoff`)
@@ -179,7 +179,7 @@ Meter electricity for metadata work, file integrity checks, playback, copying an
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_energy`
+- Collection protocol: `cp_energy_handoff`
 - Sources: `eu-pef-annex-i`
 
 ###### USB flash drive for client handoff (`delivery_usb`)
@@ -194,7 +194,7 @@ Use when a USB flash drive is actually supplied. Verify ownership and reuse/retu
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_media`
+- Collection protocol: `cp_media_handoff`
 - Sources: `holding-venue-handoff`
 
 ###### Corrugated cardboard shipping box (`delivery_box`)
@@ -209,7 +209,7 @@ When used for first delivery, weigh the actual box body; itemize the remaining i
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_media`
+- Collection protocol: `cp_media_handoff`
 - Sources: `eu-pef-annex-i`
 
 #### Outputs
@@ -388,7 +388,7 @@ Use verified card disposal or loss with documented treatment; no generic landfil
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_media`
+- Collection protocol: `cp_media_support`
 - Sources: `eu-pef-annex-i`
 
 ###### Retired digital multitrack audio recorder (`retired_recorder`)
@@ -397,13 +397,13 @@ Tie retirement to asset-specific actual or evidenced expected routing. Include a
 
 - Selected flow: Retired digital multitrack audio recorder
 - Flow property / unit: Mass / kg
-- Amount rule: Actual treated or evidenced attributable waste quantity, recorded on the provider-compatible mass basis per reference flow.
+- Amount rule: Net kg from the traceable retirement record, multiplied by the attributable lifetime share and divided by the number of accepted and delivered scoped services.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_assets`
+- Collection protocol: `cp_retirement`
 - Sources: `eu-pef-annex-i`
 
 ###### Spent lithium-ion field battery pack (`spent_backup_pack`)
@@ -412,13 +412,13 @@ Document separately routed spent lithium-ion packs where used and retired; separ
 
 - Selected flow: Spent lithium-ion field battery pack
 - Flow property / unit: Mass / kg
-- Amount rule: Actual treated or evidenced attributable waste quantity, recorded on the provider-compatible mass basis per reference flow.
+- Amount rule: Net kg from the traceable retirement record, multiplied by the attributable lifetime share and divided by the number of accepted and delivered scoped services.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_assets`
+- Collection protocol: `cp_retirement`
 - Sources: `eu-pef-annex-i`
 
 ###### Discarded corrugated cardboard box (`packaging_carton`)
@@ -433,7 +433,7 @@ Include only the actual discarded box in the service boundary, with its measured
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_media`
+- Collection protocol: `cp_media_support`
 - Sources: `eu-pef-annex-i`
 
 ## 7. Allocation and Co-product Handling
@@ -451,29 +451,36 @@ Include only the actual discarded box in the service boundary, with its measured
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_event | setup; capture | recording window | Work order and signal ledger | service/venue IDs; provider roles; event and agreed windows; timestamps; gap, abort, redundancy and recovery events; patch list; meter and equipment IDs | Match contract to live logs and track manifest; retain actual window, irregular segments and whether the signal is captured before or after shared processing | min; channels | every work order, test and capture interval | planning, setup, live event and strike | actual performance venue and rig | per reference flow | work order, cue sheet, recorder logs, verified patch plan |
-| cp_energy | setup; capture; handoff; support | venue_electricity; verification_electricity | Meter and charge ledger | instrument IDs and precision; timestamps; initial/final kWh; standby, active and rework; input source; battery start/end charge and supply; shared circuit and assigned device load | Meter recording branch/rig and verification hardware at input, reconcile shared circuit totals using device logs and measured mode profiles, reconcile all battery charging from actual source with state change and losses | kWh | continuous metering or per stage and recharge | setup through capture, strike, verification and any acceptance/delivery interval | venue and recording-controlled verification or charging points | per reference flow | calibrated traces, stage durations, allocation and battery-state reconciliation |
+| cp_event_setup | setup | Contract, access, patch plan, line checks and actual setup attempts | Venue setup ledger | Job/venue ID, contract window, access and patch map, setup and line-check times, attempt and meter/rig IDs | Match each mobilization and line-check interval to the job and contracted signal boundary. Cross-link event log by job; preserve all setup attempts without treating one as accepted delivery. | min; channels | Each setup or test at the actual venue | Each setup or test at the actual venue | Each setup or test at the actual venue | per reference flow | Dated source records and reconciliation for venue setup ledger |
+| cp_event_capture | capture | Actual contracted recording and strike chronology, including interruptions and safety recordings | Actual capture and strike log | Job and recorder ID, live window, active channels, segment/time IDs, gaps, interruptions, safety recordings and strike time | Link each capture interval and safety event to the agreed patch/window. Track redundant takes as effort and keep acceptance in cp_accept. | min; channels | Each live and strike interval at the venue | Each live and strike interval at the venue | Each live and strike interval at the venue | per reference flow | Dated source records and reconciliation for actual capture and strike log |
+| cp_energy_capture | capture | venue_electricity | Venue branch and source charge log | Meter/supply IDs, interval reads, setup/active/idle/strike states, source-meter kWh, venue recharge and battery state/losses | Count venue branch and backup supply input once. Match parent reading by interval with handoff and other uses; use backup discharge only to reconcile input, losses and state change. | kWh | Venue input from soundcheck through strike and actual venue charging | Venue input from soundcheck through strike and actual venue charging | Venue input from soundcheck through strike and actual venue charging | per reference flow | Dated source records and reconciliation for venue branch and source charge log |
+| cp_energy_handoff | handoff | verification_electricity | Verification branch and offsite charging log | Site/supply and meter IDs, job, interval readings for verification, copies, storage and retry, offsite charger input and associated battery change | Measure input during integrity checking, file copy and retained storage through first delivery and acceptance. Reconcile to the parent and venue record by source/time/charge ID. Do not include venue input or internal battery discharge again. | kWh | Verification site and offsite charging until the later of initial delivery and acceptance | Verification site and offsite charging until the later of initial delivery and acceptance | Verification site and offsite charging until the later of initial delivery and acceptance | per reference flow | Dated source records and reconciliation for verification branch and offsite charging log |
 | cp_accept | handoff | accepted_live_capture | Package and acceptance ledger | job and performance IDs; expected and actual channels and minutes; ordered segment ranges; sync anchors; native sample rate/bit depth; filenames, sizes and checksums; playable checks, gaps, approval, first delivery records | Match recorded files to agreed tracks/window; test playback/import, channel alignment and continuity; compare endpoint hashes, record authority and acceptance and resolve additional delivery attempts | item | every completion or rejected handoff | through the later of first agreed delivery and acceptance | operator verification and first client delivery point | per reference flow | contract, media/file manifest, playback and timestamp checks, delivery and acceptance records |
-| cp_media | capture; handoff; support | recorder_card; delivery_usb; delivery_box; spent_recorder_card; packaging_carton | Media custody and waste ledger | asset/stock IDs; ownership and prior use; writes and retention; new/reused items; number and mass of transferred devices and packaging components; content checksums and treatment route | Reconcile working, safety and delivery copies without counting files as media items; trace issued or returned item and residual/disposed stock, weigh separate packaging and waste where the provider uses mass | item; kg | every card write, issue, transfer or disposal as applicable | original capture through first accepted handoff; retained media share uses its whole-life inventory | venue, preparation and verification points, client and treatment handoff | per reference flow | matched file and item ledgers; tare and material declarations; custody and supplier records |
-| cp_assets | setup; capture; handoff; support | splitter_share; condenser_share; dynamic_share; xlr_share; stand_share; recorder_share; workstation_share; ssd_share; backup_pack_share; retired_recorder; spent_backup_pack | Asset operation and retirement ledger | persistent asset ID, configuration and owner; active/standby/use activity; repairs; life-specific driver and expected/actual lifetime total; prior/current/remaining fractions; provider and retirement route | Link each asset to actual used intervals or deployments and a matching manufacture, maintenance and retirement inventory; track all users and periods and verify earlier records and subsequent reconciliation | item; h; cycle; kWh | each asset deployment, major repair, transfer and retirement | across entire supported asset lifetime or documented prospective life with sensitivity | actual capture, verification, transport and providers | per reference flow | dated asset life records; supplier coverage; share conservation and treatment proof |
-| cp_routes | setup; handoff; support | capture_van; crew_rail | Mode-specific transport ledger | vehicle/fuel or mode; trip IDs; legs, distance, occupancy; kit mass; shared jobs; backhaul; supplier inventory and accounting basis | Match transport records and bookings to job and route; collect actual modal legs, empty return and downstream delivery segments; reconcile shares to complete route and supplier coverage | vehicle-km; passenger-km; tonne-km | each actual inbound, return and delivery journey | all service-attributable legs through first delivery | all origins, site and delivery endpoints | per reference flow | odometer, dispatch/travel records, actual occupancy and load, provider reconciliation |
+| cp_media_capture | capture | recorder_card | Working-card activity register | Persistent card ID and owner, issue/return, writes, retry/backup roles, retention interval and supported card lifetime activity | Match writes and retained use to each working or safety card. Allocate used share from supported life and link disposal only by card ID. Track replicated data without counting new cards unless actually used. | item; writes; h | Each working-card use or retention interval at capture | Each working-card use or retention interval at capture | Each working-card use or retention interval at capture | per reference flow | Dated source records and reconciliation for working-card activity register |
+| cp_media_handoff | handoff | delivery_usb; delivery_box | Media and packaging issue register | Job and delivered media ID, ownership, new/reused and return status, issued units, component and tared packaging mass, custody receipt | Record actual delivered media and packaging components at handoff, distinguish new item and allocated reuse, and match the issue/custody IDs with cp_accept. File copies do not add physical media or outputs. | item; kg | Each first delivery, actual replacement or packaging issue | Each first delivery, actual replacement or packaging issue | Each first delivery, actual replacement or packaging issue | per reference flow | Dated source records and reconciliation for media and packaging issue register |
+| cp_media_support | support | spent_recorder_card; packaging_carton | Card and packaging disposal register | Stock/card and waste-lot IDs, discarded count, tared net kg or verified mass by exact configuration, receiver and actual route | Weigh segregated card or carton waste and reconcile custody changes against issues, returns and closing stock. Join the same IDs across use and delivery; only verified discards are treatment outputs. | item; kg | Each evidenced card or carton disposition | Each evidenced card or carton disposition | Each evidenced card or carton disposition | per reference flow | Dated source records and reconciliation for card and packaging disposal register |
+| cp_assets | support | splitter_share; condenser_share; dynamic_share; xlr_share; stand_share; recorder_share; workstation_share; ssd_share; backup_pack_share | Asset operation ledger | persistent asset ID, configuration and owner; active/standby/use activity; repairs; life-specific driver and expected/actual lifetime total; prior/current/remaining fractions; provider and retirement route | Link each asset to actual used intervals or deployments and a matching manufacture, maintenance and retirement inventory; track all users and periods and verify earlier records and subsequent reconciliation Use the same persistent asset and component IDs as cp_retirement and reconcile supplier and equipment inventories against the retirement register. | item; h; cycle; kWh | each asset deployment, major repair, transfer and retirement | across entire supported asset lifetime or documented prospective life with sensitivity | actual capture, verification, transport and providers | per reference flow | dated asset life records; supplier coverage; share conservation and treatment proof |
+| cp_retirement | support | retired_recorder; spent_backup_pack | Retirement and measured waste consignment | asset ID, make, model and configuration; waste lot, chemistry or component identity; count by configuration; net kg, tare and weighing source or verified model-specific mass record; receiver and manifest; overlapping components and provider scope; attributable and total lifetime driver; number of accepted and delivered scoped services | Match each decommissioned unit to the asset ledger and receiving record. Weigh the segregated lot on a calibrated scale after excluding containers and unrelated material, or multiply recorded counts by a traceable net mass for the exact configuration. Remove any separately routed battery or other separately reported component from whole-recorder mass and reconcile non-overlapping masses to the original lot. Record the named weighing or mass source, receipt, route, and evidence for any prospective scenario separately. Trace receiver and supplier coverage and model only treatment absent from linked device, component and supplier inventories. | kg; item | each disposal or supported retirement scenario | whole usable life and documented retirement | operator asset register and actual waste receiver | per reference flow | calibration or exact model mass record; asset/count reconciliation, tared net-mass record, receiver proof, supplier scope and service acceptance |
+| cp_routes | setup | capture_van; crew_rail | Mode-specific transport ledger | vehicle/fuel or mode; trip IDs; legs, distance, occupancy; kit mass; shared jobs; backhaul; supplier inventory and accounting basis | Match transport records and bookings to job and route; collect actual modal legs, empty return and downstream delivery segments; reconcile shares to complete route and supplier coverage Record the actual van and rail route under the mobilization transport inventory. Link the same trip ledger to first delivery and other applicable stages. Record each physical leg once and close its service and other shares to the actual route or provider total. | vehicle-km; passenger-km; tonne-km | each actual inbound, return and delivery journey | all service-attributable legs through first delivery | all origins, site and delivery endpoints | per reference flow | odometer, dispatch/travel records, actual occupancy and load, provider reconciliation |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `service_normalization` | all inventory rows | Assign each job and shared fraction to its scoped work. For pooled comparable jobs, divide summed attributable exchanges by the count of fully accepted and delivered scoped services. Keep event windows and quality dimensions explicit; do not normalize by track count, bytes or hours alone. Zero accepted jobs cannot produce a dataset. | cp_event; cp_accept; attributed exchange totals | exchange amounts per reference flow | holding-venue-handoff; eu-pef-annex-i |
-| `meter_reconciliation` | venue_electricity; verification_electricity | Reconcile initial and final supplier input readings plus attributable offsite charging. Subtract documented unrelated tasks. Treat metered battery discharge as an internal balance of charging, losses and stock change, not an extra supply exchange. Count both job periods and actual backup support once. | cp_energy; cp_event; cp_assets | kWh per reference flow | zoom-l20-capture; eu-pef-annex-i |
-| `life_fraction` | recording and support assets and retired_recorder | Calculate asset use share from attributable driver units divided by supported lifetime units for that asset and burden, and multiply the matching asset inventory by this share. Reconcile allocated fractions and remainder to 1; reconcile all actual fractions to 1 at retirement. Match units with provider before normalizing across accepted scopes. | cp_assets; cp_media; cp_accept | allocated asset or waste quantity per reference flow | eu-pef-annex-i |
-| `custody_balance` | recorder_card; delivery_usb; delivery_box; spent_recorder_card; packaging_carton | Match opening stock plus purchases and recoveries to closing stock plus issued, retired and lost items. Count one first-delivery package even if replaced or recopied; retain changes to logistics, physical material and energy. Match separate material masses to actual packaging and waste providers. | cp_media; cp_accept; cp_routes | attributed material and media amounts per reference flow | academy-delivery-2025; holding-venue-handoff |
+| `service_normalization` | all inventory rows | Assign each job and shared fraction to its scoped work. For pooled comparable jobs, divide summed attributable exchanges by the count of fully accepted and delivered scoped services. Keep event windows and quality dimensions explicit; do not normalize by track count, bytes or hours alone. Zero accepted jobs cannot produce a dataset. | cp_event_setup; cp_event_capture; cp_accept; attributed exchange totals | exchange amounts per reference flow | holding-venue-handoff; eu-pef-annex-i |
+| `meter_reconciliation` | venue_electricity; verification_electricity | Reconcile initial and final supplier input readings plus attributable offsite charging. Subtract documented unrelated tasks. Treat metered battery discharge as an internal balance of charging, losses and stock change, not an extra supply exchange. Count both job periods and actual backup support once. | cp_energy_capture; cp_energy_handoff; cp_event_setup; cp_event_capture; cp_assets | kWh per reference flow | zoom-l20-capture; eu-pef-annex-i |
+| `life_fraction` | recording and support assets | Calculate asset use share from attributable driver units divided by supported lifetime units for that asset and burden, and multiply the matching asset inventory by this share. Reconcile allocated fractions and remainder to 1; reconcile all actual fractions to 1 at retirement. Match units with provider before normalizing across accepted scopes. | cp_assets; cp_media_capture; cp_media_handoff; cp_media_support; cp_accept | allocated asset quantity per reference flow | eu-pef-annex-i |
+| `retirement_mass` | retired_recorder; spent_backup_pack | Sum verified net retirement kg for each disjoint asset or component multiplied by the attributable use driver divided by that asset’s supported lifetime driver. Divide the result by the positive count of eligible accepted and delivered services in the same group. Keep prospective and verified actual treatment distinct. Close assigned and remaining shares to 1 and reconcile all actual shares to 1 at retirement. Remove treatment and component mass already included in overlapping device, battery, or service-provider inventories. | cp_retirement; cp_assets; cp_accept | allocated retirement waste kg per reference flow | eu-pef-annex-i |
+| `custody_balance` | recorder_card; delivery_usb; delivery_box; spent_recorder_card; packaging_carton | Match opening stock plus purchases and recoveries to closing stock plus issued, retired and lost items. Count one first-delivery package even if replaced or recopied; retain changes to logistics, physical material and energy. Match separate material masses to actual packaging and waste providers. | cp_media_capture; cp_media_handoff; cp_media_support; cp_accept; cp_routes | attributed material and media amounts per reference flow | academy-delivery-2025; holding-venue-handoff |
 
 ### Data Quality Requirements
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `quality_event` | performance window and deliverable | Verify claimed public-event location, actual capture by the service provider, contracting authority and the recorded and delivered windows; document recorded discontinuities without relabelling replacement material as live. | cp_event; cp_accept |
-| `quality_signal` | activities and metering | Reconcile metering, original and backup traces, setup and strike, file verification and actual provider coverage. Distinguish deployment duty cycles from measured power and equipment ratings. | cp_event; cp_energy; cp_assets |
-| `quality_supply` | energy, equipment, materials and routes | Disclose dataset versions, geography, mode, year, matching route/configuration, uncertain allocation, gaps, rework and dates; use evidence and actual totals without assumed lifetimes, route averages or nameplate energy substitution. | cp_energy; cp_media; cp_assets; cp_routes; eu-pef-annex-i |
+| `quality_event` | performance window and deliverable | Verify claimed public-event location, actual capture by the service provider, contracting authority and the recorded and delivered windows; document recorded discontinuities without relabelling replacement material as live. | cp_event_setup; cp_event_capture; cp_accept |
+| `quality_signal` | activities and metering | Reconcile metering, original and backup traces, setup and strike, file verification and actual provider coverage. Distinguish deployment duty cycles from measured power and equipment ratings. | cp_event_setup; cp_event_capture; cp_energy_capture; cp_energy_handoff; cp_assets |
+| `quality_supply` | energy, equipment, materials and routes | Disclose dataset versions, geography, mode, year, matching route/configuration, uncertain allocation, gaps, rework and dates; use evidence and actual totals without assumed lifetimes, route averages or nameplate energy substitution. | cp_energy_capture; cp_energy_handoff; cp_media_capture; cp_media_handoff; cp_media_support; cp_assets; cp_routes; eu-pef-annex-i |
+| `quality_retirement_mass` | retired_recorder; spent_backup_pack | Verify exact asset and component IDs, actual counts, tared net kg and named primary mass source or exact-configuration record, matching receiver and scope, disjoint waste and supplier treatment inventories, lifetime closure and the positive accepted reference denominator. | cp_retirement; cp_assets; cp_accept |
 
 ## 9. Validation Rules
 

@@ -302,7 +302,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_care
+              collection_protocol_id: cp_care_chapel
               source_ids:
                 - gseller-prices
             ranges: []
@@ -321,7 +321,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_care
+              collection_protocol_id: cp_care_chapel
               source_ids:
                 - gseller-chapel
                 - gseller-prices
@@ -341,7 +341,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_care
+              collection_protocol_id: cp_care_chapel
               source_ids:
                 - gseller-chapel
                 - gseller-prices
@@ -361,7 +361,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_care
+              collection_protocol_id: cp_care_chapel
               source_ids:
                 - gseller-chapel
                 - gseller-prices
@@ -550,7 +550,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_care
+              collection_protocol_id: cp_care_care
               source_ids:
                 - gseller-service
                 - gfg-hinckley
@@ -570,7 +570,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_care
+              collection_protocol_id: cp_care_care
               source_ids:
                 - gfg-hinckley
                 - gseller-chapel
@@ -598,7 +598,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_care
+              collection_protocol_id: cp_care_care
               source_ids:
                 - gfg-hinckley
                 - gseller-service
@@ -618,7 +618,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_care
+              collection_protocol_id: cp_care_care
               source_ids:
                 - gseller-service
             ranges: []
@@ -712,18 +712,30 @@ dataset_production:
       site_scope: "actual operating venue and relevant supporting components"
       aggregation_rule: "per reference flow"
       quality_evidence: "surveyed asset, quantity basis, life and maintenance assumptions with source and uncertainty"
-    - protocol_id: cp_care
-      process_id: "chapel_care"
-      flow_role: "actual consumed materials, routine cleanup and waste"
-      record_type: "operational order, supplies and waste ledger and receiver"
-      raw_fields: "item or mass, printing source, consumed drinks and potable water, measured cleaning water and formulation, unused returns, captured/retained quantities, wastewater and recipient, coffin packaging and actual treatment"
-      collection_method: "Match actual articles, ingredient or supplied beverage boundaries, printed package and job use. Measure relevant incoming and returned volume/mass separately. Verify actual handling of ordinary waste, supplier take-back and discharges."
-      unit: "item; kg; m3; h"
-      frequency: "each applicable purchase, documented use/return and waste treatment event"
-      temporal_coverage: "from preparation to closeout and tracked inventory movements"
-      site_scope: "attributable ceremony, recorded onsite care and real supplier or receiver"
+    - protocol_id: cp_care_chapel
+      process_id: "chapel"
+      flow_role: "printed_funeral_program; funeral_pre_service_tea; funeral_pre_service_coffee; funeral_pre_service_drinking_water"
+      record_type: "Ceremony supplies issue and consumption ledger"
+      raw_fields: "Anonymous event ID, actual print, tea, coffee and drinking-water issues, count or measured mass/volume, attendance context, returned stock and provider scope"
+      collection_method: "Trace actual programme and separate refreshments consumed for the ceremony. Reconcile issues and returns by stock/event ID and pass only actual residuals to routine cleanup. Link to the ceremony closeout without duplicating attendance or accepted outputs."
+      unit: "item; kg; L"
+      frequency: "Each ceremony supplies issue and actual consumption"
+      temporal_coverage: "Each ceremony supplies issue and actual consumption"
+      site_scope: "Each ceremony supplies issue and actual consumption"
       aggregation_rule: "per reference flow"
-      quality_evidence: "receipt and real usage, actual stock balance and receiving/disposal evidence"
+      quality_evidence: "Dated source records and reconciliation for ceremony supplies issue and consumption ledger"
+    - protocol_id: cp_care_care
+      process_id: "care"
+      flow_role: "funeral_hall_cleaning_water; funeral_hall_surface_cleaner; funeral_chapel_cleaning_wastewater; discarded_coffin_supply_cardboard"
+      record_type: "Cleaning dose and sorted waste receiver ledger"
+      raw_fields: "Anonymous event/cleaning and material IDs, measured water and formulation dose, wastewater volume/destination, discarded packaging tared mass, actual supplier and receiver coverage"
+      collection_method: "Measure job-specific cleaning inputs and discharges, trace actual segregated cardboard and waste to receivers, reconcile stock/destination against chapel issues and supplier coverage. Keep attributed cleaning and waste distinct from refreshments and supplier-included operations."
+      unit: "L; kg"
+      frequency: "Each actual cleanup, wastewater discharge or waste handoff"
+      temporal_coverage: "Each actual cleanup, wastewater discharge or waste handoff"
+      site_scope: "Each actual cleanup, wastewater discharge or waste handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Dated source records and reconciliation for cleaning dose and sorted waste receiver ledger"
   calculation_rules:
     - id: normalize_completed_attended_events
       applies_to: "completed_attended_chapel_funeral and all eligible attributed exchanges"
@@ -782,7 +794,8 @@ dataset_production:
       applies_to: "printed_funeral_program; funeral_pre_service_tea; funeral_pre_service_coffee; funeral_pre_service_drinking_water; funeral_purchase_oak_veneer_coffin; funeral_provider_cotton_gown; funeral_hall_cleaning_water; funeral_hall_surface_cleaner; funeral_chapel_cleaning_wastewater; discarded_coffin_supply_cardboard"
       rule: "Reconcile receipt and opening stocks with ending usable stock, case issue or physical transfer and any verified adjustments. Reconcile the separately identified consumption stage to used, retained, collected and independently quantified released quantities. Distinguish actual known component inputs and receiver treatment from outsourced complete supplies. Compare actual supply and ordinary wastewater in equal physical boundary with evaporation, retention and other flows; never infer wastewater from all water supplied. Report composition, actual treatment and uncertainty before normalizing by N."
       inputs:
-        - cp_care
+        - cp_care_chapel
+        - cp_care_care
         - cp_custody
         - cp_ceremony
         - "actual final receiving inventory"
@@ -886,7 +899,7 @@ data_sources:
     used_for: "Named crematorium's physical cremation and own chapel are separate offerings and responsibilities. The source does not establish a recipient or fee for any studied funeral."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dbea8b5fda5e2ae7dca153bda7edbf327cacda85e67cad2a643a55259501e8d2"
+  source_sha256: "sha256:19c92ef9de75a09e344229391727d3e06c94c6917345e27b2d6d862b1d205ad8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8408"
@@ -937,15 +950,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31287"
+    - unit_id: "normative_31335"
       family: "allocation"
       span:
         start:
-          offset: 31287
+          offset: 31335
           line: 453
           column: 1
         end:
-          offset: 34138
+          offset: 34186
           line: 461
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_cases_and_failed_work` | `completed_attended_chapel_funeral`; `contracted_funeral_officiant`; `printed_funeral_program`; `funeral_pre_service_tea`; `funeral_pre_service_coffee`; `funeral_pre_service_drinking_water` | Assign individualized records first, including actual preparations and cleanup for cancellations, unaccepted variations, rescheduling and repeated work. Attribute a traceable retry to its later qualifying ceremony once and remove transferred burdens from the original pool. Retain other attributable failed work with the comparable service cohort and disclose failure counts. A canceled event produces no reference item. Price, receipt of deposit and online views are not measures of completed attendance. | `gseller-service`; `gseller-prices`; `gseller-chapel`; `gseller-disclosure` |\n| `allocate_shared_venue_and_ordinary_custody` | `chapel_lighting_electricity`; `chapel_audio_electricity`; `chapel_hvac_electricity`; `chapel_combined_electricity`; `chapel_purchased_thermal_energy`; `funeral_custody_refrigeration_electricity`; `funeral_hall_cleaning_water`; `funeral_hall_surface_cleaner`; `funeral_chapel_cleaning_wastewater` | Use dedicated meter intervals or measured job amounts first. For eligible common building loads use actual physically served zone-time, room occurrence, measured person-time or other matching observation across all served uses. For a shared cold cabinet, attribute variable load by measured duty where possible and allocate necessary common refrigeration over all physically served compatible occupied compartment-hours or a justified alternative, including normal standby. Separate an independently provided cold room and its contracted physical service boundary. No charge shares, licensed room capacity or full premise expenditure is an adequate substitute. | `gseller-chapel`; `gfg-hinckley`; `cma-care`; `cma-market` |\n| `apportion_chapel_assets_and_mobility` | `chapel_lighting_asset_share`; `existing_chapel_asset_share`; `funeral_collection_vehicle_km`; `funeral_hearse_vehicle_km`; `funeral_purchase_oak_veneer_coffin`; `funeral_provider_cotton_gown`; `discarded_coffin_supply_cardboard` | Use documented size, asset life, historic uses, actual renewal and all relevant beneficiaries. Attribute deadhead and return movement on the actual supported duty; disaggregate shared round trips by leg and actual service activity, across all trips' responsible uses. Count supplied personal items and care materials only once against the matching case, and record any actually unused stock, retained goods and packaging fate. Do not base shares on third-party disposition charges. | `gseller-service`; `gseller-prices`; `gseller-chapel`; `gfg-hinckley`; `hinckley-cemetery` |\n\n"
@@ -965,11 +978,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31287
+              offset: 31335
               line: 453
               column: 1
             end:
-              offset: 31327
+              offset: 31375
               line: 453
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -985,16 +998,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46302"
+    - unit_id: "normative_47315"
       family: "validation"
       span:
         start:
-          offset: 46302
-          line: 491
+          offset: 47315
+          line: 492
           column: 1
         end:
-          offset: 47628
-          line: 498
+          offset: 48641
+          line: 499
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_event_and_handoff` | `completed_attended_chapel_funeral`; `funeral_collection_vehicle_km`; `funeral_hearse_vehicle_km`; `funeral_custody_refrigeration_electricity` | Verify that the selected existing chapel is operated or controlled by the organizing undertaking service, with actual in-person funeral and verified closure. Confirm responsibility of actual custody, transport and separate receiving provider rather than inferring from an itemized invoice. Verify included transfer and reject technical burial or cremation as part of the reference service. | `unsd-97320`; `unsd-97310`; `gseller-chapel`; `gseller-service`; `gseller-attended`; `gseller-prices`; `cma-market`; `hinckley-cemetery` |\n| `validate_resources_and_allocation` | all physically attributed exchanges | Check disjoint electricity and heat, venue versus non-venue, refrigeration or reception coverage, asset life and actual facility and time bases, transport leg shares, separate care materials and treatment. Reject duplicate retention/removal, assumed costs or times used as physical values, and separate supplier disposition flows intermingled with the event. | `gseller-chapel`; `gseller-prices`; `gfg-hinckley`; `dignity-price`; `cma-care` |\n\n"
       headings:
@@ -1013,12 +1026,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46302
-              line: 491
+              offset: 47315
+              line: 492
               column: 1
             end:
-              offset: 46324
-              line: 491
+              offset: 47337
+              line: 492
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1076,67 +1089,67 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "assign_cases_and_failed_work"
       identity_kind: "explicit"
-      unit_id: "normative_31287"
+      unit_id: "normative_31335"
       source_span:
         start:
-          offset: 31400
+          offset: 31448
           line: 457
           column: 1
         end:
-          offset: 32212
+          offset: 32260
           line: 457
           column: 813
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_shared_venue_and_ordinary_custody"
       identity_kind: "explicit"
-      unit_id: "normative_31287"
+      unit_id: "normative_31335"
       source_span:
         start:
-          offset: 32213
+          offset: 32261
           line: 458
           column: 1
         end:
-          offset: 33284
+          offset: 33332
           line: 458
           column: 1072
     - pointer: "/allocation_rules/2"
       rule_id: "apportion_chapel_assets_and_mobility"
       identity_kind: "explicit"
-      unit_id: "normative_31287"
+      unit_id: "normative_31335"
       source_span:
         start:
-          offset: 33285
+          offset: 33333
           line: 459
           column: 1
         end:
-          offset: 34136
+          offset: 34184
           line: 459
           column: 852
     - pointer: "/validation_rules/0"
       rule_id: "validate_event_and_handoff"
       identity_kind: "explicit"
-      unit_id: "normative_46302"
+      unit_id: "normative_47315"
       source_span:
         start:
-          offset: 46397
-          line: 495
+          offset: 47410
+          line: 496
           column: 1
         end:
-          offset: 47105
-          line: 495
+          offset: 48118
+          line: 496
           column: 709
     - pointer: "/validation_rules/1"
       rule_id: "validate_resources_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_46302"
+      unit_id: "normative_47315"
       source_span:
         start:
-          offset: 47106
-          line: 496
+          offset: 48119
+          line: 497
           column: 1
         end:
-          offset: 47626
-          line: 496
+          offset: 48639
+          line: 497
           column: 521
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1165,27 +1178,27 @@ normative_context:
           column: 218
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31287"
+      unit_id: "normative_31335"
       source_span:
         start:
-          offset: 31287
+          offset: 31335
           line: 453
           column: 1
         end:
-          offset: 31327
+          offset: 31375
           line: 453
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46302"
+      unit_id: "normative_47315"
       source_span:
         start:
-          offset: 46302
-          line: 491
+          offset: 47315
+          line: 492
           column: 1
         end:
-          offset: 46324
-          line: 491
+          offset: 47337
+          line: 492
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1194,5 +1207,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dbea8b5fda5e2ae7dca153bda7edbf327cacda85e67cad2a643a55259501e8d2"
-  generated_content_sha256: "sha256:051e235aa45988f8ef27434c4ee9fe8fd741c53a460d4c0cc554df42f778e73f"
+    sha256: "sha256:19c92ef9de75a09e344229391727d3e06c94c6917345e27b2d6d862b1d205ad8"
+  generated_content_sha256: "sha256:1b813514326cc4c5af10316f173454581d986b96992aa42b45df914cfed9d399"

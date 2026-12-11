@@ -143,7 +143,7 @@ The washer draws municipal potable water at the point of delivery. Include all e
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_water`
+- Collection protocol: `cp_water_wash`
 - Sources: `ornl-bern-washer-1998`
 
 ###### Formulated liquid laundry detergent (`wash_detergent`)
@@ -158,7 +158,7 @@ Meter or weigh the formulation actually dispensed, including rewash and spills a
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_supply`
+- Collection protocol: `cp_supply_wash`
 - Sources: `ornl-bern-washer-1998`
 
 #### Outputs
@@ -177,7 +177,7 @@ Connect the wash and rinse wastewater to the verified sewer and treatment route.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_water`
+- Collection protocol: `cp_water_wash`
 - Sources: `ornl-bern-washer-1998`
 
 ###### Discarded captured cotton lint (`captured_cotton_lint`)
@@ -192,7 +192,7 @@ Include when lint is physically captured in a filter or trap and sent to a docum
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_supply`
+- Collection protocol: `cp_supply_wash`
 - Sources: `ornl-bern-washer-1998`
 
 ### Process: Line dry, inspect, fold and return (`handover`)
@@ -230,7 +230,7 @@ Use the actual moisture loss from outdoor line drying and verified compartment. 
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_water`
+- Collection protocol: `cp_water_handover`
 - Sources: `ornl-bern-washer-1998`
 
 ### Process: Attribute laundry equipment, journeys and material treatment (`support`)
@@ -390,7 +390,7 @@ Add only when the actual detergent pack has an HDPE body. Link separately measur
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_supply`
+- Collection protocol: `cp_supply_support`
 - Sources: `eu-pef-annex-i`
 
 ###### Damaged discarded cotton household textile (`waste_textile`)
@@ -405,7 +405,7 @@ Use only for household cotton textiles discarded following documented service-ca
 - Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_supply`
+- Collection protocol: `cp_supply_support`
 - Sources: `eu-pef-annex-i`
 
 ## 7. Allocation and Co-product Handling
@@ -425,9 +425,11 @@ Use only for household cotton textiles discarded following documented service-ca
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_intake | intake | intake_textiles | Employment and custody ledger | pseudonymous site and work assignment; employer relationship; batch and item IDs; composition; soil; intake mass, moisture and tare; opening/closing status | Verify household employment and assignment; weigh the eligible batch and retain item IDs across sorting and return; separate mixed and ineligible batches | kg | each intake and route exception | same cohort from receipt through final disposition | private household at point of intake | per 1 kg reference flow | work assignment or payroll record; item reconciliation; valid tare |
 | cp_accept | handover | accepted_laundry_service | Handover and acceptance ledger | batch and item IDs; scale and tare; two or more dry weighings; spacing; temperature and humidity; stated stability limit; acceptance checklist/result and return date; rework link | Declare comparable conditioning and drying endpoints; repeat tared weighing at the documented interval until the difference is within the justified tolerance and no dampness remains; verify all items, visible soil, residue and damage against the agreed criteria; count each accepted lot once | kg | each accepted return and each reject | full receipt-through-return cohort and outstanding items | handover at the same household | per 1 kg reference flow | traceable scale and repeat readings; documented acceptance; unsuccessful first passes linked |
-| cp_power | wash; support | wash_electricity | Appliance and support metering | appliance ID; timestamp; register; units; mode; cycles/settings; active, internal heat, standby and cleaning; overlapping use; supply | Submeter intervals, calibrate meter and reconcile active, standby and support totals with batch and site records; avoid adding a separate heater to a plug reading that contains internal heating | kWh | every cycle and eligible support interval | full cohort plus all-use intervals for allocation | washer supply and separately measured service points | per 1 kg reference flow | calibration; meter trace; interval and allocation checks |
-| cp_water | wash; handover | wash_mains_water; wash_effluent; drying_vapour | Water and moisture ledger | source, feed and drain readings; meter IDs; programme; detergent water when relevant; inlet textile moisture; spin-exit mass; final dry mass; drips, leaks, residues and destination | Meter fill and drainage separately when possible; account for repeat rinses and support cycles. Verify municipal sewer link. Weigh same textiles immediately after spin and at accepted dry return; correct for drip collection, rain, other transfers and material changes as applicable | L; kg | every measured batch and support cycle, with representative documented sampling where direct continuous records are impracticable | matching wash and drying cohorts | washer inlet, drain, sorting and outdoor line | per 1 kg reference flow | calibrated meter and scale; water balance tolerance; provider/connection evidence |
-| cp_supply | wash; support | wash_detergent; waste_bottle; waste_textile; captured_cotton_lint | Formulation and waste ledger | actual dose; stock opening, purchases, losses and closing; density when needed; package material, component and mass; lint and discarded textile IDs and mass; treatment | Weigh effective doses and track withdrawals. Measure differentiated package parts, captured lint and textile discards and verify actual route. Reconcile purchases and stock movements, and document any residual detergent without counting it twice | kg | every dose; each collection or disposal; wetness declared for residues | received stock, consumption and discard over the same cohort or reconciled periods | household store, washer and waste transfer point | per 1 kg reference flow | labelled formulation and dose records; tare; material/collector records; waste chain of custody |
+| cp_power | wash | wash_electricity | Appliance and support metering | appliance ID; timestamp; register; units; mode; cycles/settings; active, internal heat, standby and cleaning; overlapping use; supply | Submeter intervals, calibrate meter and reconcile active, standby and support totals with batch and site records; avoid adding a separate heater to a plug reading that contains internal heating Link any attributable support activity to the appliance and site meter scope using meter and time keys. Close the appliance, support and unrelated shares to the source reading. If support has a distinct measured exchange, add a separate flow and stage protocol without duplicating appliance electricity. | kWh | every cycle and eligible support interval | full cohort plus all-use intervals for allocation | washer supply and separately measured service points | per 1 kg reference flow | calibration; meter trace; interval and allocation checks |
+| cp_water_wash | wash | wash_mains_water; wash_effluent | Wash supply and effluent meter log | Custody lot, washer and meter IDs, metered mains inflow and effluent, programme and rinse, rewash, measured postspin textile load mass and tare | Measure washer supply and actual effluent, recording the water retained in the postspin textiles as an internal transfer to handover. Close inflow and discharge including retained moisture and residues. Do not use wash-throughput mass as service acceptance. | L; kg | Each wash, rinse, rewash and postspin transfer at the home | Each wash, rinse, rewash and postspin transfer at the home | Each wash, rinse, rewash and postspin transfer at the home | per 1 kg reference flow | Dated source records and reconciliation for wash supply and effluent meter log |
+| cp_water_handover | handover | drying_vapour | Line drying and moisture balance log | Custody lot, actual drying interval and conditions, postspin and endpoint mass/tare, observed rain, drips, drainage and interruptions | Match incoming postspin moisture with actual drying and measured endpoint. Separate evaporated, drained and reintroduced rainwater by evidence, reconcile to the washer record and keep acceptance and its denominator in cp_accept. | kg; h | Each actual household drying interval and endpoint check | Each actual household drying interval and endpoint check | Each actual household drying interval and endpoint check | per 1 kg reference flow | Dated source records and reconciliation for line drying and moisture balance log |
+| cp_supply_wash | wash | wash_detergent; captured_cotton_lint | Detergent dosing and lint collection log | Load, programme and stock lot IDs, formulation and measured dose plus rewash amount, confirmed captured lint mass/basis and lot | Measure actual issued dosage and captured lint separately by wash. Reconcile stock withdrawals and saved residues, link disposal by same waste-lot ID and avoid adding the measured dose as unusable packaging. | kg | Each wash, actual dose or captured lint transfer | Each wash, actual dose or captured lint transfer | Each wash, actual dose or captured lint transfer | per 1 kg reference flow | Dated source records and reconciliation for detergent dosing and lint collection log |
+| cp_supply_support | support | waste_bottle; waste_textile | Discarded container and textile custody record | Household stock, load and waste-lot IDs, bottle and textile composition, tared net kg, returns and reuse, actual receiving or municipal route | Weigh actual separately discarded bottles and textiles, reconciling stock issue and custody balance with wash and affected lots. Distinguish returned or usable articles from verified discards; avoid duplicating captured lint or treatment already covered by another exchange. | kg; item | Each actual household disposal, transfer or return of stock | Each actual household disposal, transfer or return of stock | Each actual household disposal, transfer or return of stock | per 1 kg reference flow | Dated source records and reconciliation for discarded container and textile custody record |
 | cp_asset | support | washer_share; basket_share; line_share; peg_share; retired_washer; retired_basket; retired_line; retired_peg | Asset usage and retirement ledger | persistent asset ID; model and configuration; manufacture/installation datasets; actual driver units by all users; prior, assigned and remaining fractions; expected/actual lifetime activity; repairs; retirement and route | Inspect asset, purchase, use and repair records. Match asset-specific drivers and comparable physical use to evidence for lifetime totals. Retain asset versions and reconciliation across observation periods and owners. Verify retirement route; revise earlier estimates when actual retirement is known | item; cycle; trip; m·h; peg use | each use event, repair and retirement or ledger revision | entire documented asset life or evidence-backed expected life with sensitivity and reconciliation | home, prior use when known, installation and retirement providers | per 1 kg reference flow | asset identity, dated and itemized activity and service life evidence; cumulative share and treatment checks |
 | cp_trip | support | laundry_car_trip | Journey and provider ledger | mode, fuel, route, purpose, distance, occupancy, linked errands, seats assigned, provider and coverage | Record dedicated or incremental travel; reconcile passenger-distance against occupancy and route; select the provider inventory matching fuel, geography and actual coverage | passenger·km | each attributable trip | study cohort, including attributable procurement and travel to work | actual origin, destination and intermediate stops | per 1 kg reference flow | trip log and route evidence; no duplicated provider distance |
 
@@ -436,17 +438,17 @@ Use only for household cotton textiles discarded following documented service-ca
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `normalize_laundry` | all inventory rows | Divide each attributable exchange total by the summed tared accepted dry kg of the same service cohort. Include eligible failed and repeat activity in the numerator, and count handover once. Calculate each actual stratum separately; for a combined comparable dataset use a ratio of sums, not an unweighted average of per-load ratios. Reference output is 1 kg. | cp_accept; all attributed exchange totals | exchange amount per 1 kg reference flow | ornl-bern-washer-1998 |
-| `reconcile_water` | wash_mains_water; wash_effluent; drying_vapour | Reconcile feed water, inlet textile moisture and any material water in detergent against sewer outflow, dry-return textile moisture, atmospheric loss and separately tracked drips, residues or other destinations. Estimate line evaporation from paired post-spin and final-scale masses only after accounting for drips, rain inputs and changes in dry solids; use a documented density to bridge mass and volume. An incomplete balance cannot establish discharge or evaporation. | cp_water; cp_intake; cp_accept; cp_supply | accountable water quantities by destination per 1 kg reference flow | ornl-bern-washer-1998 |
+| `reconcile_water` | wash_mains_water; wash_effluent; drying_vapour | Reconcile feed water, inlet textile moisture and any material water in detergent against sewer outflow, dry-return textile moisture, atmospheric loss and separately tracked drips, residues or other destinations. Estimate line evaporation from paired post-spin and final-scale masses only after accounting for drips, rain inputs and changes in dry solids; use a documented density to bridge mass and volume. An incomplete balance cannot establish discharge or evaporation. | cp_water_wash; cp_water_handover; cp_intake; cp_accept; cp_supply_wash; cp_supply_support | accountable water quantities by destination per 1 kg reference flow | ornl-bern-washer-1998 |
 | `apportion_assets` | washer_share; basket_share; line_share; peg_share; retired_washer; retired_basket; retired_line; retired_peg | Multiply each asset-level life-cycle burden or retired item count by its attributable supported lifetime share, then normalize. For a period-only record, apportion only the evidenced lifetime fraction attributed to that period. Sum historic, current and unassigned future fractions to 1; true up on retirement without resetting historical fractions. Count retirement only once, either in the selected asset inventory or in a separately linked treatment exchange. | cp_asset; cp_accept | attributable item equivalents per 1 kg reference flow | eu-pef-annex-i |
-| `reconcile_supply` | wash_detergent; waste_bottle; waste_textile; captured_cotton_lint | Reconcile issued minus returned stock and measured dosing, residuals and actual waste. Allocate detergent packaging by actual packaged sale unit and measured attributed consumption; assign each package component separately and prevent duplicate waste linkage. Material left in sewer-bound effluent remains in the wastewater pathway. | cp_supply; cp_water | individually reconciled exchange amounts per 1 kg reference flow | eu-pef-annex-i |
+| `reconcile_supply` | wash_detergent; waste_bottle; waste_textile; captured_cotton_lint | Reconcile issued minus returned stock and measured dosing, residuals and actual waste. Allocate detergent packaging by actual packaged sale unit and measured attributed consumption; assign each package component separately and prevent duplicate waste linkage. Material left in sewer-bound effluent remains in the wastewater pathway. | cp_supply_wash; cp_supply_support; cp_water_wash; cp_water_handover | individually reconciled exchange amounts per 1 kg reference flow | eu-pef-annex-i |
 
 ### Data Quality Requirements
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
 | `quality_cohort` | accepted service | Reconcile all in-scope attempts and processed batches to accepted, outstanding, rejected or discarded status. Retain actual cohort boundaries and record programme, loading, ambient drying conditions and service quality. | cp_intake; cp_accept; cp_power |
-| `quality_meters` | water and energy | Check calibration, timestamp alignment and tolerances. If sampling is used, cover the observed load sizes, settings, rework, weather, seasons and machine types represented and retain the basis and uncertainty. Meter absolute flows before normalizing. | cp_power; cp_water |
-| `quality_background` | supplies, waste, travel and assets | Record upstream version, geography, coverage and foreground overlap, actual sewer and waste route, and missing flows. Historic home data supports collection design and route plausibility; it supplies no adopted rates. No undocumented default lifetime, detergent dose, water factor or trip distance. | cp_supply; cp_asset; cp_trip; ornl-bern-washer-1998; eu-pef-annex-i |
+| `quality_meters` | water and energy | Check calibration, timestamp alignment and tolerances. If sampling is used, cover the observed load sizes, settings, rework, weather, seasons and machine types represented and retain the basis and uncertainty. Meter absolute flows before normalizing. | cp_power; cp_water_wash; cp_water_handover |
+| `quality_background` | supplies, waste, travel and assets | Record upstream version, geography, coverage and foreground overlap, actual sewer and waste route, and missing flows. Historic home data supports collection design and route plausibility; it supplies no adopted rates. No undocumented default lifetime, detergent dose, water factor or trip distance. | cp_supply_wash; cp_supply_support; cp_asset; cp_trip; ornl-bern-washer-1998; eu-pef-annex-i |
 
 ## 9. Validation Rules
 

@@ -222,7 +222,7 @@ CPC 97320 还包括安葬、起掘及殡仪馆服务，CPC 97310 包括火化及
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_care`
+- 采集协议：`cp_care_chapel`
 - 来源：`gseller-prices`
 
 ###### 殡仪仪式前供饮的干茶（`funeral_pre_service_tea`）
@@ -237,7 +237,7 @@ CPC 97320 还包括安葬、起掘及殡仪馆服务，CPC 97310 包括火化及
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_care`
+- 采集协议：`cp_care_chapel`
 - 来源：`gseller-chapel`; `gseller-prices`
 
 ###### 殡仪仪式前供饮的咖啡粉（`funeral_pre_service_coffee`）
@@ -252,7 +252,7 @@ CPC 97320 还包括安葬、起掘及殡仪馆服务，CPC 97310 包括火化及
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_care`
+- 采集协议：`cp_care_chapel`
 - 来源：`gseller-chapel`; `gseller-prices`
 
 ###### 殡仪仪式前供饮的饮用水（`funeral_pre_service_drinking_water`）
@@ -267,7 +267,7 @@ CPC 97320 还包括安葬、起掘及殡仪馆服务，CPC 97310 包括火化及
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_care`
+- 采集协议：`cp_care_chapel`
 - 来源：`gseller-chapel`; `gseller-prices`
 
 #### 输出
@@ -398,7 +398,7 @@ CPC 97320 还包括安葬、起掘及殡仪馆服务，CPC 97310 包括火化及
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_care`
+- 采集协议：`cp_care_care`
 - 来源：`gseller-service`; `gfg-hinckley`
 
 ###### 殡仪礼堂硬质表面使用的清洁剂（`funeral_hall_surface_cleaner`）
@@ -413,7 +413,7 @@ CPC 97320 还包括安葬、起掘及殡仪馆服务，CPC 97310 包括火化及
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_care`
+- 采集协议：`cp_care_care`
 - 来源：`gfg-hinckley`; `gseller-chapel`
 
 #### 输出
@@ -432,7 +432,7 @@ CPC 97320 还包括安葬、起掘及殡仪馆服务，CPC 97310 包括火化及
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_care`
+- 采集协议：`cp_care_care`
 - 来源：`gfg-hinckley`; `gseller-service`
 
 ###### 已供应棺木的废纸板包装（`discarded_coffin_supply_cardboard`）
@@ -447,7 +447,7 @@ CPC 97320 还包括安葬、起掘及殡仪馆服务，CPC 97310 包括火化及
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
-- 采集协议：`cp_care`
+- 采集协议：`cp_care_care`
 - 来源：`gseller-service`
 
 ## 7. 分配与共产品处理
@@ -469,7 +469,8 @@ CPC 97320 还包括安葬、起掘及殡仪馆服务，CPC 97310 包括火化及
 | `cp_custody` | custody | 普通托管辅助、棺木衣物及实有冷藏 | 托管收取、作业日志、表计、采购及交接 | 匿名键、房间责任、普通整理、实有托管时间、相容实际冷藏仓位及单位、冷设备电表、服务覆盖、棺木及衣物、供应方、独立服务和交接 | 匹配实有收管至放行或转交的时点、冷藏计量或确证采购范围、仓位使用及全体用途，以及另核的实有采购品。不能默认所有个案冷藏，亦不记录不必要的房间访问细节。 | item; kg; h; compartment-h; kWh | 各接收、释放、每段实有工况及各工单供应 | 自实际接受托管至放行或有据转交 | 受托经营场所或已分清的供方与实际接收者 | 每参考流 | 有据交接、实际工况与相容占用、供方范围和采购接收及有据退料 |
 | `cp_trip` | transport | 殡仪方负责的实有运送 | 车辆行驶工单、供方运输及匿名签收 | 车辆方式和技术、实际遗体接运及入场返程路线里程、载运及空车、工况和其他用途、临时转运、实际接收及合同边界 | 从可追溯里程计或承运方凭证核实实际距离。按真实归属去回段及共用作业分摊。核对接运、灵车运输、外购覆盖、实际经办和终止点。 | vehicle-km; h | 各实际路段及交接 | 实际收取至仪式及授权释放，含真实归属回程 | 真实收取地点、礼堂、供应及接收路径 | 每参考流 | 不含不必要个人标识的真实行程和交接 |
 | `cp_assets` | chapel | 保留利用的既有场地及资本份额 | 在役实测或安装、原有和更换清册、经营历史 | 实测空间面积，部件和供应方覆盖，投入、实际使用及整修经历、现用及预计相容寿命工况、其他运用、再用和终端处置 | 让房间及灯具覆盖匹配实际清册、历史实际使用、有据等效用途面积或资产号。寿命份额分配前核对灯具与空间资产范围。 | item; m2; h; m²·h | 实质整修或退役及每报告期核对 | 保留设备及本期份额的相容整寿命工况 | 实际运营场所及相关设备 | 每参考流 | 在役调查、实量基准、寿命维护假设及来源与不确定性 |
-| `cp_care` | chapel; care | 实际耗材、常规清场和废物 | 工单、物料及废物账册、接收凭证 | 件数或质量、印品来源、实用饮品及供饮水、实测清洁水和清洁剂、未用退回、收集及滞留、废水及接收、棺木包装和实际处置 | 核对实际用品、原料和饮料成品界面、实际印品及工单。分别计来量及有用退回体积质量。核对一般废物处理、供应商返收和实际排水。 | item; kg; m3; h | 各适用采购、实际用料及退存及废物事件 | 自准备至真实使用和结案，含有据结转 | 归属礼堂、场内护理及实际供应或接收方 | 每参考流 | 采购及实用证据、库存平衡、实际接收或处置 |
+| `cp_care_chapel` | chapel | printed_funeral_program; funeral_pre_service_tea; funeral_pre_service_coffee; funeral_pre_service_drinking_water | 仪式物料发放与消耗台账 | 匿名活动编号、实际节目单和茶、咖啡及饮水发放、件数或实测质量体积、参与情境、退回库存及供应边界 | 按仪式追踪实际节目单及分项饮品消耗。按库存和活动编号核对领用与退回，仅将实际残余转给例行保洁，关联仪式结项且不重复计参加量或验收产出。 | item; kg; L | 每次仪式用品发放和实际消耗 | 每次仪式用品发放和实际消耗 | 每次仪式用品发放和实际消耗 | 每参考流 | 仪式物料发放与消耗台账的原始记录、日期及核对结果 |
+| `cp_care_care` | care | funeral_hall_cleaning_water; funeral_hall_surface_cleaner; funeral_chapel_cleaning_wastewater; discarded_coffin_supply_cardboard | 保洁剂量和分拣废物接收台账 | 匿名活动、保洁及物料编号、实测水量和配方剂量、污水量及去向、废包装扣皮质量、实际供应及接收范围 | 测量实属于工单的保洁投入和排水，追踪实际分拣纸板及废物流至接收方。按仪式领用和供应范围核对库存及去向，将归属保洁和废物与饮品及供应方已计作业区分。 | L; kg | 每次实际保洁、污水排放及废物交接 | 每次实际保洁、污水排放及废物交接 | 每次实际保洁、污水排放及废物交接 | 每参考流 | 保洁剂量和分拣废物接收台账的原始记录、日期及核对结果 |
 
 ### 计算规则
 
@@ -479,7 +480,7 @@ CPC 97320 还包括安葬、起掘及殡仪馆服务，CPC 97310 包括火化及
 | `reconcile_venue_and_custody_energy` | `chapel_lighting_electricity`; `chapel_audio_electricity`; `chapel_hvac_electricity`; `chapel_combined_electricity`; `chapel_purchased_thermal_energy`; `funeral_custody_refrigeration_electricity` | 按实际工况累加独立实测 kWh，或实测有功 W 乘相应小时再除 1,000。实有另供热按相符外购热 MJ 及供商范围和配售证明。共用量先扣专属值，乘该案实测因子与全部用途相同因子之和的比例，有据的冷藏仓位小时可作其因子。待命、准备清场及实有托管清洁使用相容时间。相同的供热源及实交热量只计一次。 | cp_venue; cp_custody; cp_ceremony; 总表余量及共用参考因子 | 每完成仪式 kWh 和外部独立供热 MJ | `gseller-chapel`; `gfg-hinckley`; `cma-care` |
 | `sum_actual_director_legs` | `funeral_collection_vehicle_km`; `funeral_hearse_vehicle_km` | 累计各适用实有经营路段距离，含可证需要的调位和空返。共用段按全部服务的有物理依据的相容份额拆分。用采购运输清单时匹配同一运营范围，不另加已覆盖驾驶或燃料。排除悼念人自理交通。 | cp_trip; cp_custody; cp_ceremony; 受托驾驶及路线范围 | 每完成仪式的接运车辆公里与灵车车辆公里 | `gseller-service`; `gseller-prices`; `hinckley-cemetery`; `cma-market` |
 | `apportion_existing_asset_use` | `existing_chapel_asset_share`; `chapel_lighting_asset_share` | 各已核实房间建筑面积或独立安装灯具量，乘其归属个案或时期实际工况除全部用途的有据相容整寿命工况。按真实使用或同基准等效面积时间计算，不用账面残值或租席数。实际翻修或更换与已有建筑构件或灯具范围去重。每项归属物量用 N 归一。 | cp_assets; cp_venue; cp_ceremony; 实物范围和相容寿命依据 | 每完成仪式的 m2 和件数份额 | `gseller-chapel`; `gfg-hinckley` |
-| `balance_actual_ceremony_materials` | `printed_funeral_program`; `funeral_pre_service_tea`; `funeral_pre_service_coffee`; `funeral_pre_service_drinking_water`; `funeral_purchase_oak_veneer_coffin`; `funeral_provider_cotton_gown`; `funeral_hall_cleaning_water`; `funeral_hall_surface_cleaner`; `funeral_chapel_cleaning_wastewater`; `discarded_coffin_supply_cardboard` | 将采购入库及期初与期末可用存货、个案领用或实际转移及有据调整核对。独立的实际消费段由已用、滞留、收集及另量排放对账。区分清楚的组件投入和接收处置与外购完整清单。按同一实物边界在计蒸发、滞留及其他流量后核对供排液，不能把全部进水作排水。说明成分、实际处理和不确定性并用 N 归一。 | cp_care; cp_custody; cp_ceremony; 实际接收去向清单 | 每完成仪式的各物料和去向所对应 item、kg 和 m3 | `gseller-chapel`; `gseller-service`; `gseller-prices`; `gfg-hinckley` |
+| `balance_actual_ceremony_materials` | `printed_funeral_program`; `funeral_pre_service_tea`; `funeral_pre_service_coffee`; `funeral_pre_service_drinking_water`; `funeral_purchase_oak_veneer_coffin`; `funeral_provider_cotton_gown`; `funeral_hall_cleaning_water`; `funeral_hall_surface_cleaner`; `funeral_chapel_cleaning_wastewater`; `discarded_coffin_supply_cardboard` | 将采购入库及期初与期末可用存货、个案领用或实际转移及有据调整核对。独立的实际消费段由已用、滞留、收集及另量排放对账。区分清楚的组件投入和接收处置与外购完整清单。按同一实物边界在计蒸发、滞留及其他流量后核对供排液，不能把全部进水作排水。说明成分、实际处理和不确定性并用 N 归一。 | cp_care_chapel; cp_care_care; cp_custody; cp_ceremony; 实际接收去向清单 | 每完成仪式的各物料和去向所对应 item、kg 和 m3 | `gseller-chapel`; `gseller-service`; `gseller-prices`; `gfg-hinckley` |
 
 ### 数据质量要求
 

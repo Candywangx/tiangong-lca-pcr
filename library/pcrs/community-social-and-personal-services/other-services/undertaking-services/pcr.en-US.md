@@ -222,7 +222,7 @@ Record the actual printed order-of-service run attributable to this ceremony, in
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_care`
+- Collection protocol: `cp_care_chapel`
 - Sources: `gseller-prices`
 
 ###### Dry tea for provided pre-ceremony refreshments (`funeral_pre_service_tea`)
@@ -237,7 +237,7 @@ Only include actual net prepared tea ingredient where the chapel offer covers pr
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_care`
+- Collection protocol: `cp_care_chapel`
 - Sources: `gseller-chapel`; `gseller-prices`
 
 ###### Ground coffee for provided pre-ceremony refreshments (`funeral_pre_service_coffee`)
@@ -252,7 +252,7 @@ Use actual consumed type and mass if prepared by the provider. Leave a separatel
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_care`
+- Collection protocol: `cp_care_chapel`
 - Sources: `gseller-chapel`; `gseller-prices`
 
 ###### Potable water for provided pre-ceremony drinks (`funeral_pre_service_drinking_water`)
@@ -267,7 +267,7 @@ Use actual potable water dispensed for included drinks, keeping water embedded i
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_care`
+- Collection protocol: `cp_care_chapel`
 - Sources: `gseller-chapel`; `gseller-prices`
 
 #### Outputs
@@ -398,7 +398,7 @@ Record actual water for in-scope fixture and room cleaning and contracted ordina
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_care`
+- Collection protocol: `cp_care_care`
 - Sources: `gseller-service`; `gfg-hinckley`
 
 ###### Cleaner for funeral chapel hard surfaces (`funeral_hall_surface_cleaner`)
@@ -413,7 +413,7 @@ Measure actually applied formulated product by job and documented surface identi
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_care`
+- Collection protocol: `cp_care_care`
 - Sources: `gfg-hinckley`; `gseller-chapel`
 
 #### Outputs
@@ -432,7 +432,7 @@ Use verified sewer or defined treatment of actual separately recorded nonhazardo
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_care`
+- Collection protocol: `cp_care_care`
 - Sources: `gfg-hinckley`; `gseller-service`
 
 ###### Discarded cardboard packaging of a supplied coffin (`discarded_coffin_supply_cardboard`)
@@ -447,7 +447,7 @@ Count only actual identified cardboard from an included coffin supply if the pro
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
-- Collection protocol: `cp_care`
+- Collection protocol: `cp_care_care`
 - Sources: `gseller-service`
 
 ## 7. Allocation and Co-product Handling
@@ -469,7 +469,8 @@ Count only actual identified cardboard from an included coffin supply if the pro
 | `cp_custody` | custody | ordinary care, coffin/garment supply and actual cold hold | accepted custody, activity time log, facility meter, procurement and handoff receipt | anonymized case/key and room responsibility, ordinary care and actual hold, duration, compatible used slots and units, cold meter and service coverage, actual coffin and dressing materials, declared supplier, documented separate services and handoff | Match times of actual custody entry and release, measured refrigeration or evidence of contracted scope, slot driver and all supported cases, and separately verified purchased items. Do not assume refrigeration for all cases or report sensitive room access details. | item; kg; h; compartment-h; kWh | each actual intake, release, operations interval and supplier order | from actual accepted custody through release or verified receiver transfer | contracted operator space or separately identified supplier and actual recipient | per reference flow | traceable transfers, actual duty and comparable occupancy, provider coverage, product receipt and any return or material handoff record |
 | `cp_trip` | transport | actual movement under funeral director responsibility | actual vehicle work log, supplier movement receipt and anonymized receiving record | mode and technology, actual individual pickup/arrival/return paths and distances, loaded/unloaded state, vehicle duty and other uses, temporary holding transfer, actual receiver and agreed duty point | Measure actual travelled distance from verified odometer/trip or provider record. Assign real out and return segments including eligible shared duty. Reconcile documented collection and hearse boundaries, outsourced transport coverage, actor and cutoff point. | vehicle-km; h | each vehicle segment and transfer | individual collection and ceremony to agreed custody release, including actual attributable return | case pickup, chapel, real provider and receiver route | per reference flow | physical trip and custody record without unnecessary private identifiers |
 | `cp_assets` | chapel | existing chapel fabric, capital share and planned extensions | as-built/observed asset, original and replacement inventory, operator use history | area and space, asset or party coverage, installation and actual use/renovation history, current and projected compatible useful duty, actual other uses, reuse and end treatment | Check room or fixture coverage follows real inventory and past operation. Capture evidence-backed equivalent functional area or IDs. Distinguish lighting fixture and building coverage before assigning a comparable life-based share. | item; m2; h; m²·h | each major improvement or retirement and period reconciliation | full comparable life-duty basis for existing retained assets and current period use | actual operating venue and relevant supporting components | per reference flow | surveyed asset, quantity basis, life and maintenance assumptions with source and uncertainty |
-| `cp_care` | chapel; care | actual consumed materials, routine cleanup and waste | operational order, supplies and waste ledger and receiver | item or mass, printing source, consumed drinks and potable water, measured cleaning water and formulation, unused returns, captured/retained quantities, wastewater and recipient, coffin packaging and actual treatment | Match actual articles, ingredient or supplied beverage boundaries, printed package and job use. Measure relevant incoming and returned volume/mass separately. Verify actual handling of ordinary waste, supplier take-back and discharges. | item; kg; m3; h | each applicable purchase, documented use/return and waste treatment event | from preparation to closeout and tracked inventory movements | attributable ceremony, recorded onsite care and real supplier or receiver | per reference flow | receipt and real usage, actual stock balance and receiving/disposal evidence |
+| `cp_care_chapel` | chapel | printed_funeral_program; funeral_pre_service_tea; funeral_pre_service_coffee; funeral_pre_service_drinking_water | Ceremony supplies issue and consumption ledger | Anonymous event ID, actual print, tea, coffee and drinking-water issues, count or measured mass/volume, attendance context, returned stock and provider scope | Trace actual programme and separate refreshments consumed for the ceremony. Reconcile issues and returns by stock/event ID and pass only actual residuals to routine cleanup. Link to the ceremony closeout without duplicating attendance or accepted outputs. | item; kg; L | Each ceremony supplies issue and actual consumption | Each ceremony supplies issue and actual consumption | Each ceremony supplies issue and actual consumption | per reference flow | Dated source records and reconciliation for ceremony supplies issue and consumption ledger |
+| `cp_care_care` | care | funeral_hall_cleaning_water; funeral_hall_surface_cleaner; funeral_chapel_cleaning_wastewater; discarded_coffin_supply_cardboard | Cleaning dose and sorted waste receiver ledger | Anonymous event/cleaning and material IDs, measured water and formulation dose, wastewater volume/destination, discarded packaging tared mass, actual supplier and receiver coverage | Measure job-specific cleaning inputs and discharges, trace actual segregated cardboard and waste to receivers, reconcile stock/destination against chapel issues and supplier coverage. Keep attributed cleaning and waste distinct from refreshments and supplier-included operations. | L; kg | Each actual cleanup, wastewater discharge or waste handoff | Each actual cleanup, wastewater discharge or waste handoff | Each actual cleanup, wastewater discharge or waste handoff | per reference flow | Dated source records and reconciliation for cleaning dose and sorted waste receiver ledger |
 
 ### Calculation Rules
 
@@ -479,7 +480,7 @@ Count only actual identified cardboard from an included coffin supply if the pro
 | `reconcile_venue_and_custody_energy` | `chapel_lighting_electricity`; `chapel_audio_electricity`; `chapel_hvac_electricity`; `chapel_combined_electricity`; `chapel_purchased_thermal_energy`; `funeral_custody_refrigeration_electricity` | Sum disjoint kWh by actual mode and meter, or measured real W multiplied by corresponding hours divided by 1,000. Use compatible separately delivered MJ with matched provider scope and actual distribution evidence. For allocated shared service, multiply eligible residual consumption after direct assignment by the case driver's quantity divided by the same driver summed for all eligible uses, including justified cold-custody compartment-hours. Keep readiness, preparation, closeout and actual holding and cleaning compatible within the selected period. Count verified heat source and delivered energy once. | cp_venue; cp_custody; cp_ceremony; parent residual scope and shared drivers | kWh and independently delivered MJ per completed ceremony | `gseller-chapel`; `gfg-hinckley`; `cma-care` |
 | `sum_actual_director_legs` | `funeral_collection_vehicle_km`; `funeral_hearse_vehicle_km` | Sum actual distance for each eligible operated leg, including required documented empty positioning and return. For a shared leg assign only the physically justified share across all served activities or cases. Match a purchased vehicle-service data record to the same duty boundary when used. Do not simultaneously count its embodied drives or fuel in the same scope. Keep independent mourner transport outside. | cp_trip; cp_custody; cp_ceremony; eligible entrusted driver/route scope | separate collection and hearse vehicle-km per completed ceremony | `gseller-service`; `gseller-prices`; `hinckley-cemetery`; `cma-market` |
 | `apportion_existing_asset_use` | `existing_chapel_asset_share`; `chapel_lighting_asset_share` | For each identified room fabric area or separate installed fixture, multiply the actual area or fixture quantity by the attributable case or period duty divided by its documented compatible whole-life duty across all use. Use actual use or equivalent allocated area-time on the same basis, not residual accounting book value or number of hired seats. Separate actual renewal components from already covered fabric or fixture values. Divide each identified eligible item or area share by N. | cp_assets; cp_venue; cp_ceremony; physical scope and comparable lifetime evidence | allocated m2 and item fractions per completed ceremony | `gseller-chapel`; `gfg-hinckley` |
-| `balance_actual_ceremony_materials` | `printed_funeral_program`; `funeral_pre_service_tea`; `funeral_pre_service_coffee`; `funeral_pre_service_drinking_water`; `funeral_purchase_oak_veneer_coffin`; `funeral_provider_cotton_gown`; `funeral_hall_cleaning_water`; `funeral_hall_surface_cleaner`; `funeral_chapel_cleaning_wastewater`; `discarded_coffin_supply_cardboard` | Reconcile receipt and opening stocks with ending usable stock, case issue or physical transfer and any verified adjustments. Reconcile the separately identified consumption stage to used, retained, collected and independently quantified released quantities. Distinguish actual known component inputs and receiver treatment from outsourced complete supplies. Compare actual supply and ordinary wastewater in equal physical boundary with evaporation, retention and other flows; never infer wastewater from all water supplied. Report composition, actual treatment and uncertainty before normalizing by N. | cp_care; cp_custody; cp_ceremony; actual final receiving inventory | item, kg and m3 per completed ceremony by applicable material and destination | `gseller-chapel`; `gseller-service`; `gseller-prices`; `gfg-hinckley` |
+| `balance_actual_ceremony_materials` | `printed_funeral_program`; `funeral_pre_service_tea`; `funeral_pre_service_coffee`; `funeral_pre_service_drinking_water`; `funeral_purchase_oak_veneer_coffin`; `funeral_provider_cotton_gown`; `funeral_hall_cleaning_water`; `funeral_hall_surface_cleaner`; `funeral_chapel_cleaning_wastewater`; `discarded_coffin_supply_cardboard` | Reconcile receipt and opening stocks with ending usable stock, case issue or physical transfer and any verified adjustments. Reconcile the separately identified consumption stage to used, retained, collected and independently quantified released quantities. Distinguish actual known component inputs and receiver treatment from outsourced complete supplies. Compare actual supply and ordinary wastewater in equal physical boundary with evaporation, retention and other flows; never infer wastewater from all water supplied. Report composition, actual treatment and uncertainty before normalizing by N. | cp_care_chapel; cp_care_care; cp_custody; cp_ceremony; actual final receiving inventory | item, kg and m3 per completed ceremony by applicable material and destination | `gseller-chapel`; `gseller-service`; `gseller-prices`; `gfg-hinckley` |
 
 ### Data Quality Requirements
 
