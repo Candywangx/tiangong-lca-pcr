@@ -250,7 +250,7 @@ Phase 2 的 importer cutover、edge acceptance、positive mapping 收缩、alias
 已完成。Phase 3 试点曾移除 CPC `99000` 的空目录；[恢复裁定](adr/2026-12-10-restore-cpc-99000-original-identity.md) 记录了该原身份及四文件的来源。当前物理目录
 及状态以 `library/pcrs/` 下 canonical manifest 为准；material 成员由 `library/indexes/pcr-index.yaml` 枚举，
 legacy scaffold 通过显式 `list --scope legacy` 查询。
-CPC `98000` 与后续批量物理迁移仍待执行。
+CPC `98000` 已在原 ID 和目录下升级为 material candidate，以 `narrower` 映射覆盖家庭直接雇用的洗衣服务。其余目录的批量物理迁移仍待执行。
 
 ### Module
 

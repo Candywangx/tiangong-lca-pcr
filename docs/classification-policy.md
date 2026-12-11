@@ -140,5 +140,4 @@ only, and the alias-first redirect contract preserves retired ids. The first phy
 `99000` scaffold. Its [identity restoration decision](adr/2026-12-10-restore-cpc-99000-original-identity.md) restores the original PCR for a narrower accepted method. Canonical manifests under `library/pcrs/` define the current
 physical inventory and lifecycle states. `library/indexes/pcr-index.yaml` enumerates material records; explicit
 `list --scope legacy` browsing inventories surviving scaffolds. Read alias membership from the registry and its
-verified count from `library/catalog.yaml`. CPC `98000` and bulk physical
-migration are still pending; do not describe the pilot as completion of physical migration.
+verified count from `library/catalog.yaml`. CPC `98000` is a material candidate in its original directory, with an accepted narrower mapping for laundry performed by directly employed domestic workers. Bulk physical migration of other legacy directories remains pending.
