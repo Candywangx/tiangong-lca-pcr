@@ -7,7 +7,7 @@ The [shared-protocol audit](shared-protocol-audit.json) records all 32 originall
 | CPC | Original invalid owners | Current follow-up | Factual review |
 | --- | ---: | --- | --- |
 | 96112 | 5 | Separated event, meter, media and asset records for the live concert. Retired recorder and separately removed battery use net kg, actual units, life-driver share and accepted services. | [F01–F07](follow-up/96112.json) · pass |
-| 96113 | 4 | Separated project electricity, carriers, equipment and services. The three already-bound alternating-current exchanges await a current published-flow read. | [F01–F07](follow-up/96113.json) · manual_review |
+| 96113 | 4 | Separated project electricity, carriers, equipment and services. All three electricity rows use the verified bilingual flow names and existing UUID. | [F01–F07](follow-up/96113-online-recheck.json) · pass |
 | 96121 | 0 | Separated the procurement scope, delivery variants and secure handoff from the PCR-defined later-of-handoff-and-client-acceptance cutoff. | [F01–F07](follow-up/96121.json) · pass |
 | 96123 | 0 | Moved the retired SSD from the generator fuel/CO₂ ledger to finishing, with its own weighed waste handoff. | [F01–F07](follow-up/96123.json) · pass |
 | 96131 | 3 | Separated editing electricity, data transfers and logistics across actual processes; included retirement measurement for the SSD. | [F01–F07](follow-up/96131.json) · pass |
@@ -33,10 +33,10 @@ The [shared-protocol audit](shared-protocol-audit.json) records all 32 originall
 
 All 53 current records passed their individual checks, bilingual comparison and public resolution. Two successive Builder syncs reproduced the delivered bytes. All 212 delivered file digests and all 212 author-file references matched. The selected records retain 628 quantity-range warnings. Of 985 inventory rows, 972 have no selected flow UUID. These counts identify data needs and do not imply a universal absence of suitable Tiangong records. [Checks and counts](follow-up-checks.json)
 
-The 96113 ordinary and strict-with-materials checks passed. The production flow versions call and the direct read of its historically recorded version failed. F06 stays in manual review and the full machine receipt is outstanding. Its three existing electricity bindings remain in the draft. No mapping, scientific approval or publication decision follows from that pending check.
+The authenticated recheck resolved the three 96113 electricity bindings against the published flow (01.01.003), its energy property and the reference unit group. Prep, capture and finish use the published bilingual name for grid-average supply delivered to Chinese users below 1 kV. The unit group confirms MJ and 3.6 MJ/kWh. The strict UUID and materials gate and all seven independent dimensions passed on the same four files. [Published-flow evidence](follow-up/96113-published-flow.json) · [Historical pending review](follow-up/96113.json)
 
 The [public original-source index](source-evidence-index.json) covers 421 of 422 section 11 citations. It records publicly checkable URLs, registered original digests, fragment locations, supported claims and limits. See its unresolved list for remaining original-file gaps.
 
 The [99000 restoration decision](../../adr/2026-12-10-restore-cpc-99000-original-identity.md) and [mapping decision](../../adr/batch-cpc99000-restoration-20261210-cpc-99000.md) remain separate. The original ID and semantic directory now resolve to a narrower consular service. Other retired IDs retain the registry contract and 92200 still exercises known-unmapped resolution. Upstream maintainers must confirm the change to their historical 99000 pilot before upstream integration. The verified 96330 boundary and title are unchanged.
 
-The [reviewed-head CI digest record](reviewed-head-ci.json) preserves the historical qualification evidence. The PR body carries the final head, GitHub test-merge SHA, run and attempt, artifact digests and stable result summaries; expiring artifact downloads remain linked there.
+The [reviewed-head CI digest record](reviewed-head-ci.json) preserves the historical qualification evidence. The PR body carries the GitHub qualification revisions, artifact digests and stable result summaries. Expiring artifact downloads remain linked there.
