@@ -1,0 +1,92 @@
+{
+  "created_at_utc": "2026-12-10T02:10:30.169760+00:00",
+  "source_path": "docs/reviews/cpc04-repair-20261210/acceptance-witness-cases.json",
+  "source_sha256": "ab16e9d543130dcad7e3dd72f9ed0de1dbcde6453e81a6e822c4be7e6ffc502d",
+  "purpose": "Independent hypothetical arithmetic witnesses for repair acceptance; no values are PCR defaults or observed site data.",
+  "formulae": {
+    "equipment": "L_E = E0 + F + R + T_Ein - E1 - I - O_E - T_Eout",
+    "recovered_store": "L_S = S0 + I + A + T_Sin - S1 - R - O_S - T_Sout",
+    "unused_cylinder": "L_U = U0 + P + T_Uin - U1 - F_U - O_U - T_Uout"
+  },
+  "cases": [
+    {
+      "id": "recover_to_internal_store",
+      "inputs": {
+        "id": "recover_to_internal_store",
+        "circuit_open": 5,
+        "new_charge": 0,
+        "internal_recharge": 0,
+        "circuit_close": 0,
+        "removed_to_internal_store": 5,
+        "expected_leakage": 0,
+        "store_open": 0,
+        "store_close": 5
+      },
+      "other_hypothetical_terms_explicitly_zero": [
+        "T_Ein",
+        "O_E",
+        "T_Eout",
+        "A",
+        "T_Sin",
+        "O_S",
+        "T_Sout",
+        "U0",
+        "P",
+        "T_Uin",
+        "U1",
+        "F_U",
+        "O_U",
+        "T_Uout"
+      ],
+      "equipment_residual_kg": 0,
+      "recovered_store_residual_kg": 0,
+      "unused_cylinder_residual_kg": 0,
+      "retained_store_change_kg": 5,
+      "internal_removed_equals_store_receipt": true,
+      "internal_recharge_equals_store_issue": true,
+      "external_purchase_or_makeup_kg": 0,
+      "expected_emission_kg": 0,
+      "pass": true
+    },
+    {
+      "id": "recharge_from_prior_store",
+      "inputs": {
+        "id": "recharge_from_prior_store",
+        "circuit_open": 0,
+        "new_charge": 0,
+        "internal_recharge": 5,
+        "circuit_close": 5,
+        "removed_to_internal_store": 0,
+        "expected_leakage": 0,
+        "store_open": 5,
+        "store_close": 0
+      },
+      "other_hypothetical_terms_explicitly_zero": [
+        "T_Ein",
+        "O_E",
+        "T_Eout",
+        "A",
+        "T_Sin",
+        "O_S",
+        "T_Sout",
+        "U0",
+        "P",
+        "T_Uin",
+        "U1",
+        "F_U",
+        "O_U",
+        "T_Uout"
+      ],
+      "equipment_residual_kg": 0,
+      "recovered_store_residual_kg": 0,
+      "unused_cylinder_residual_kg": 0,
+      "retained_store_change_kg": -5,
+      "internal_removed_equals_store_receipt": true,
+      "internal_recharge_equals_store_issue": true,
+      "external_purchase_or_makeup_kg": 0,
+      "expected_emission_kg": 0,
+      "pass": true
+    }
+  ],
+  "conclusion": "Both zero-emission cases pass while preserving recovered-store change +5/-5 kg. Internal transfers are not external purchases and cross-period stock is not deleted. Hypothetical values never enter PCR defaults."
+}
