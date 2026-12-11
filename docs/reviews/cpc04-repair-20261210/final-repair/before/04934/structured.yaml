@@ -1,0 +1,2357 @@
+schema_version: 2
+generated_from: markdown
+source_markdown: pcr.en-US.md
+product_category_identity:
+  canonical_pcr_id: "pcr.agriculture-forestry-and-fishery-products.fish-crustaceans-molluscs-and-other-aquatic-invertebrates-products.farmed-seaweeds-and-other-algae-fresh-frozen-or-dried-whether-or-not-ground-unfit-for-h-4d354344"
+  classification_refs: "CPC 3.0 04934"
+  covered_products: "Documented farmed non-food whole algae; fresh/frozen/dried and optionally ground"
+  excluded_products: "Wild harvest; food-suitable algae; extracts; formulated or converted products"
+  representative_product: "One declared species/strain lot at producer gate; actual state and non-food status required"
+  production_route: "Actual nursery and marine rope/raft/bottom culture, land tank/pond/attached growth/photobioreactor or verified heterotrophic route"
+  market_state: "Fresh drained tissue, frozen tissue or dried whole/ground biomass with measured moisture and dry solids"
+functional_unit:
+  what: "Supply specified farmed non-food biomass; no common feed, fertilizer or energy service equivalence asserted"
+  how_much: "1 kg"
+  how_well: "Declared species/strain, farmed origin, non-food lot status, state, moisture, dry solids, ash/salt and ground particle size"
+  how_long_or_cycle: "One complete campaign and first release; disclose included storage duration"
+  reference_flow_link: "reference_product"
+system_boundary:
+  rules:
+    - rule_id: b_complete
+      applies_to: "actual route"
+      rule: "Include actual propagation, farm construction share, cultivation, harvest/concentration, conditioning, packaging and first release with full supplier inputs; missing upstream chains are incomplete, never zero."
+      source_ids:
+        - fao-seaweed-2003
+        - doe-algal-production
+        - doe-algal-logistics
+    - rule_id: b_atomic
+      applies_to: "all exchanges"
+      rule: "Activate conditional rows from actual route evidence. Listed salts are not a recipe or full formulation. Add each actual silicate, ammonium salt, vitamin, trace metal, cleaning/disinfection agent, filter, fuel, refrigerant, transport mode and asset as one specific row. Count purchased whole preparations once with composition subledger, never again as their constituent inputs."
+      source_ids:
+        - osu-algal-biomass-2015
+    - rule_id: b_assets
+      applies_to: "capital and maintenance"
+      rule: "Include actual buildings, nursery, ropes/moorings, tanks/ponds/reactors, pumps, harvesting, drying and freezing assets, installation, replacement, maintenance and end treatment by documented lifetime throughput or justified service share. Add actual unlisted articles individually; no unsupported capital cutoff or whole-article/component double count."
+      source_ids: []
+    - rule_id: b_stocks
+      applies_to: "campaign and gate"
+      rule: "Count first new release once; opening/closing seed, WIP and finished stock keep inherited burdens. Failed and zero-output batches remain in campaign totals; never divide an isolated zero-output batch. Storage, dispatch and reinspection do not produce new biomass."
+      source_ids: []
+    - rule_id: b_carbon
+      applies_to: "carbon and credits"
+      rule: "Supplied CO2 is technosphere input; product carbon is a measured balance attribute. Growth, dissolved inorganic-carbon uptake, nutrient removal, waste diversion and gate carbon retention do not prove atmospheric removal. Any elementary uptake needs supported origin, actual air/water compartment and a complete balance; no default sequestration, avoided-product or nutrient credit. Disclose later release/permanence separately."
+      source_ids:
+        - ghg-product-2011
+    - rule_id: b_residual
+      applies_to: "waste and emissions"
+      rule: "Record residuals at generating stage and actual transport/treatment to a stated terminal boundary; collecting them under release does not relocate their origin. Separate external treatment waste from final direct elementary discharges. On-site fuel/biological emissions are species/compartment-specific; do not repeat upstream emissions already in a purchased background service. Internal recycling gives no avoided-burden credit."
+      source_ids:
+        - ghg-product-2011
+boundary_abstraction:
+  declared_starting_condition: "Actual seed/culture establishment and supplier inputs retaining upstream burdens, plus actual installed assets"
+  starting_condition_role: "foreground_starting_condition"
+  product_classification_scope: "CPC 04934 context conditional on actual farmed origin and unfit-for-human-consumption status"
+  recursive_input_rule: "Purchased seed or same-category biomass retains supplier burdens; match internal seed/recirculation transfers and cancel only at consolidation; no burden-free crop or infinite recursion"
+  upstream_dataset_requirement: "Match identity, chemistry, concentration, state, technology, date, geography, carbon origin, electricity and treatment boundary"
+  disclosure: "Lot; route; water/carbon sources; assets; output mass/solids; failures; stocks; allocations; residual treatment and exclusions"
+reference_flow_definition:
+  reference_amount: "1"
+  product_flow_ref:
+    name: "Farmed non-food algal biomass"
+    uuid: ""
+  flow_property_ref:
+    uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+  unit_group_ref:
+    uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
+  reference_unit: "kg"
+  required_qualifiers:
+    - "species/strain"
+    - "farmed origin/site"
+    - "macroalga/microalga"
+    - "trophic/farm/reactor route"
+    - campaign
+    - "actual unfit-for-human-consumption decision and destination"
+    - "fresh/frozen/dried"
+    - "whole/ground"
+    - "drainage/thaw/ice basis"
+    - "wet-basis moisture"
+    - "dry solids"
+    - "ash/salt"
+    - gate
+    - "storage time"
+    - "supplier boundary"
+    - allocation
+reference_flows:
+  []
+measurement_rules:
+  - id: reference_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Inventory and protocol aggregation use per 1 kg reference flow in the same declared released state; measure net campaign release under cp_release."
+  - id: dry_solids
+    applies_to: "reference and stage mass"
+    required_property_ref:
+      name: "Mass"
+      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+    required_unit: "kg"
+    rule: "Measure representative paired wet mass and dry-solids fraction; dry solids = net mass times dry-solids fraction. No generic wet/dry conversion factor."
+  - id: energy_units
+    applies_to: "energy rows"
+    required_property_ref:
+      name: "Energy; native AC energy property verified, other heat properties unresolved"
+      uuid: ""
+    required_unit: "kWh; MJ"
+    rule: "Preserve metered units. The native AC flow expresses energy via its NCV property and verified energy unit chain; only energy identity is adopted, not a fuel factor. Exact conversion 1 kWh = 3.6 MJ does not convert fuel mass; fuel energy requires actual composition and calorific basis."
+process_map:
+  - id: propagation
+    name: "Seedstock and nursery"
+    inclusion: "conditional"
+    inclusion_condition: "Actual seed/inoculum production or purchase"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: cultivation
+    name: "Cultivation and maintenance"
+    inclusion: "required"
+    inclusion_condition: "Actual marine macroalga or land-based route"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: harvesting
+    name: "Harvesting and concentration"
+    inclusion: "required"
+    inclusion_condition: "Actual harvest and concentration"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: conditioning
+    name: "State conditioning"
+    inclusion: "conditional"
+    inclusion_condition: "Actual washing, freezing, drying or grinding"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+  - id: release
+    name: "Release and residual accountability"
+    inclusion: "required"
+    inclusion_condition: "All lots; waste and emission rows only if applicable"
+    role: "foreground_production"
+    quantitative_reference: "per 1 kg reference flow"
+process_inventory:
+  - id: propagation
+    label: "Seedstock and nursery"
+    inputs:
+      product:
+        - row_id: macro_seed
+          role: "Farmed seaweed vegetative seedstock"
+          name: "Farmed seaweed vegetative seedstock"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual purchased vegetative macroalgal seed; declare species, supplied moisture and nursery burden. Internal retained seed is a paired transfer, not another purchase."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - fao-seaweed-2003
+            ranges: []
+        - row_id: micro_seed
+          role: "Microalgal inoculum"
+          name: "Microalgal inoculum"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual purchased inoculum; declare strain, solids and carrier. On-site inoculum has its own water, energy and chemical exchanges."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: nursery_power
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Only actual nursery pumping, temperature control, aeration, sterilization and artificial illumination; reconcile end-use meters to the main meter."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - fao-seaweed-2003
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: nursery_water
+          role: "Freshwater"
+          name: "Freshwater"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3842fefe-c0b0-4181-a247-bb3aa8daab4f"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The selected identity is natural freshwater supplied as a product; treated/deionized or differently specified supply requires its own matched row/provider. Only purchased nursery freshwater; direct abstraction is a distinct elementary input. Nursery seawater uses the seawater intake row with a nursery subledger."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: macro_seed_out
+          role: "Provisioned farmed macroalgal seedstock"
+          name: "Provisioned farmed macroalgal seedstock"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual macroalgal seedstock delivered to cultivation, from on-site nursery or purchased receipt; retain its original upstream burden and actual stock change. Pair t_seed_macro with macro_seed_in using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: micro_seed_out
+          role: "Provisioned microalgal inoculum suspension"
+          name: "Provisioned microalgal inoculum suspension"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual microalgal inoculum delivered to cultivation; record suspension mass, cell solids and carrier water independently from macroalgal seed tissue. Pair t_seed_micro with micro_seed_in using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: propagation_water_vapour
+          role: "water vapour"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The selected elementary identity is ordinary-time emissions to air, unspecified; indoor, urban-ground and long-term identities are not substituted. Only actual evaporation from this stage, including drying when operated; quantify by measured water balance or justified monitoring. State stage, freshwater/seawater/carrier origin and air compartment. Do not treat water contained in a transferred product as evaporation."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: propagation_water_to_sea
+          role: "Liquid water returned to sea"
+          name: "Liquid water returned to sea"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual final direct return from this stage to sea/coastal marine water; identify outlet, water source, temperature, salinity and receiving location. Treatment-bound wastewater and internal recirculation are excluded from this card. Record dissolved nitrate/phosphate and other actual pollutants separately; their masses are constituents of this water, not added bulk water. Other receiving compartments need distinct specific rows."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: propagation_water_to_river
+          role: "Liquid water returned to river"
+          name: "Liquid water returned to river"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual final direct return from this stage to river; identify outlet, water source, temperature, salinity and receiving location. Treatment-bound wastewater and internal recirculation are excluded from this card. Record dissolved nitrate/phosphate and other actual pollutants separately; their masses are constituents of this water, not added bulk water. Other receiving compartments need distinct specific rows."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+  - id: cultivation
+    label: "Cultivation and maintenance"
+    inputs:
+      product:
+        - row_id: macro_seed_in
+          role: "Provisioned farmed macroalgal seedstock"
+          name: "Provisioned farmed macroalgal seedstock"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual macroalgal seedstock delivered to cultivation, from on-site nursery or purchased receipt; retain its original upstream burden and actual stock change. Pair t_seed_macro with macro_seed_out using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: micro_seed_in
+          role: "Provisioned microalgal inoculum suspension"
+          name: "Provisioned microalgal inoculum suspension"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual microalgal inoculum delivered to cultivation; record suspension mass, cell solids and carrier water independently from macroalgal seed tissue. Pair t_seed_micro with micro_seed_out using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: culture_power
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Only actual tank, pond, attached-growth or reactor pumps, mixing, aeration, temperature control and light; distinguish each end use. Do not presume artificial light or pumps on marine longlines."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - doe-algal-production
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: farm_diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          flow_ref:
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual installation, visits, maintenance and retrieval fuel; purchased vessel services replace their included fuel, never add a second copy."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+        - row_id: culture_water
+          role: "Freshwater"
+          name: "Freshwater"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3842fefe-c0b0-4181-a247-bb3aa8daab4f"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The selected identity is natural freshwater supplied as a product, not a supply-distribution service; verify actual treatment and provider separately. Only actual purchased make-up freshwater; record supplier and treatment. Internal recirculation is not new freshwater."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - doe-algal-production
+            ranges: []
+        - row_id: sodium_nitrate
+          role: "Sodium nitrate, industrial product"
+          name: "Sodium nitrate, industrial product"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0ed3a538-83f8-546f-8677-dd21a7cca03a"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "This UUID is the solid industrial product. If a different as-supplied solution/preparation is purchased, add its own specific row rather than assigning the solid identity to the whole solution. Only if this actual supplied salt is used; record purity and concentration."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: phosphate_salt
+          role: "Potassium dihydrogen phosphate"
+          name: "Potassium dihydrogen phosphate"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only if this exact salt is used; product mass is distinct from phosphorus mass."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: magnesium_salt
+          role: "Magnesium Sulfate Heptahydrate"
+          name: "Magnesium Sulfate Heptahydrate"
+          flow_type: "product"
+          flow_ref:
+            uuid: "099ef12e-1a6c-4cfc-a320-fe42bd363a91"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "This identity is the crystallized industrial heptahydrate; actual grade, purity and provider remain required and another hydrate/preparation requires its own row. Only this actual hydrate; different hydrates require separate rows."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: iron_salt
+          role: "Iron(II) sulfate heptahydrate"
+          name: "Iron(II) sulfate heptahydrate"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only this actual micronutrient salt; chelated iron is a different exchange."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: culture_salt
+          role: "Sodium chloride"
+          name: "Sodium chloride"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only purchased sodium chloride used to adjust salinity; native seawater salts remain constituents, not duplicated purchases."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: bicarbonate
+          role: "Sodium bicarbonate"
+          name: "Sodium bicarbonate"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual inorganic-carbon/buffer input; declare assay and carbon origin."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: glucose
+          role: "Glucose"
+          name: "Glucose"
+          flow_type: "product"
+          flow_ref:
+            uuid: "7c6f0597-0a8b-4677-abca-a5f59b1c012c"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual glucose in a verified heterotrophic/mixotrophic route; other substrates require individually named rows and supplier burdens."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: supplied_co2
+          role: "Carbon dioxide, supplied gas"
+          name: "Carbon dioxide, supplied gas"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual supplied CO2; declare fossil/biogenic/captured origin, purity, capture, compression and transport. A technosphere CO2 purchase is not atmospheric removal."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - doe-algal-production
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: compressed_air
+          role: "Compressed air"
+          name: "Compressed air"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Only actual externally supplied compressed air on a declared pressure/temperature basis; on-site compressor power is recorded instead."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - osu-algal-biomass-2015
+            ranges: []
+        - row_id: pp_rope
+          role: "Polypropylene cultivation rope"
+          name: "Polypropylene cultivation rope"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual polypropylene rope; record replacement, storm loss and service life. Other rope polymers and seeded twine need specific rows."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_assets; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - fao-seaweed-2003
+                - doe-algal-production
+            ranges: []
+        - row_id: hdpe_float
+          role: "High-density polyethylene cultivation float"
+          name: "High-density polyethylene cultivation float"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual HDPE float; lifetime service allocation applies to the whole article."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_assets; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - fao-seaweed-2003
+                - doe-algal-production
+            ranges: []
+        - row_id: concrete_anchor
+          role: "Concrete mooring anchor"
+          name: "Concrete mooring anchor"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual concrete anchor; steel anchors and fittings are distinct rows. Include installation and end treatment."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_assets; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - fao-seaweed-2003
+                - doe-algal-production
+            ranges: []
+        - row_id: pond_liner
+          role: "High-density polyethylene pond liner"
+          name: "High-density polyethylene pond liner"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual lined pond; record installed mass, lifetime and end treatment."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_assets; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - fao-seaweed-2003
+                - doe-algal-production
+            ranges: []
+        - row_id: reactor_tube
+          role: "Glass photobioreactor tube"
+          name: "Glass photobioreactor tube"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual glass tube reactor; acrylic tubes, frames, pumps and tanks each require their own row where used."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_assets; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - fao-seaweed-2003
+                - doe-algal-production
+            ranges: []
+      waste:
+        []
+      elementary:
+        - row_id: seawater_intake
+          role: "sea water"
+          name: "sea water"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "172a3db9-6556-11dd-ad8b-0800200c9a66"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only physical seawater abstraction into controlled nursery/farm; record salinity, location and pumping. Ambient water surrounding sea ropes is not a fictitious pumped input."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+        - row_id: freshwater_intake
+          role: "Freshwater, natural resource"
+          name: "Freshwater, natural resource"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only direct natural abstraction, with river, lake or groundwater identity separately specified before use. Never duplicate purchased water abstraction."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+    outputs:
+      product:
+        - row_id: macro_crop_out
+          role: "Farmed macroalgal crop tissue before harvest"
+          name: "Farmed macroalgal crop tissue before harvest"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only the actual macroalgal crop delivered to harvest; declare in-water/drained measurement and exclude ambient seawater that is not carried across the boundary. Pair t_crop_macro with macro_crop_in using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: micro_crop_out
+          role: "Cultivated microalgal broth"
+          name: "Cultivated microalgal broth"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual culture broth delivered to harvesting; use measured broth mass and representative biomass solids, dissolved salts and carrier-water samples. Pair t_crop_micro with micro_crop_in using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: spent_rope
+          role: "Discarded polypropylene cultivation rope"
+          name: "Discarded polypropylene cultivation rope"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual discarded rope; distinguish collected disposal from uncollected loss to sea and quantify each fate without a recycling credit."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_residual; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residual
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: cultivation_water_vapour
+          role: "water vapour"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The selected elementary identity is ordinary-time emissions to air, unspecified; indoor, urban-ground and long-term identities are not substituted. Only actual evaporation from this stage, including drying when operated; quantify by measured water balance or justified monitoring. State stage, freshwater/seawater/carrier origin and air compartment. Do not treat water contained in a transferred product as evaporation."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: cultivation_water_to_sea
+          role: "Liquid water returned to sea"
+          name: "Liquid water returned to sea"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual final direct return from this stage to sea/coastal marine water; identify outlet, water source, temperature, salinity and receiving location. Treatment-bound wastewater and internal recirculation are excluded from this card. Record dissolved nitrate/phosphate and other actual pollutants separately; their masses are constituents of this water, not added bulk water. Other receiving compartments need distinct specific rows."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: cultivation_water_to_river
+          role: "Liquid water returned to river"
+          name: "Liquid water returned to river"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual final direct return from this stage to river; identify outlet, water source, temperature, salinity and receiving location. Treatment-bound wastewater and internal recirculation are excluded from this card. Record dissolved nitrate/phosphate and other actual pollutants separately; their masses are constituents of this water, not added bulk water. Other receiving compartments need distinct specific rows."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+  - id: harvesting
+    label: "Harvesting and concentration"
+    inputs:
+      product:
+        - row_id: macro_crop_in
+          role: "Farmed macroalgal crop tissue before harvest"
+          name: "Farmed macroalgal crop tissue before harvest"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only the actual macroalgal crop delivered to harvest; declare in-water/drained measurement and exclude ambient seawater that is not carried across the boundary. Pair t_crop_macro with macro_crop_out using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: micro_crop_in
+          role: "Cultivated microalgal broth"
+          name: "Cultivated microalgal broth"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual culture broth delivered to harvesting; use measured broth mass and representative biomass solids, dissolved salts and carrier-water samples. Pair t_crop_micro with micro_crop_out using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: harvest_power
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Only actual harvest pumping, screening, filtration, centrifugation or pressing; distinguish primary harvest from secondary concentration."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids:
+                - doe-algal-logistics
+            ranges: []
+        - row_id: harvest_diesel
+          role: "Diesel fuel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          flow_ref:
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual harvesting vessel/engine fuel; reconcile farm logs and allocated empty return travel."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+        - row_id: coagulant
+          role: "Iron(III) chloride solution"
+          name: "Iron(III) chloride solution"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only if this exact supplied coagulant is used; record solution assay and product acceptability/residual fate. Another coagulant is a separate specific row; no universal formulation."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: macro_harvest_out
+          role: "Harvested drained farmed macroalgal tissue"
+          name: "Harvested drained farmed macroalgal tissue"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record the entire measured harvest output of macroalgal tissue before its destination split. Match actual lot/state and wet/dry sampling basis; the conditioning and direct fresh-release shares, reconciled with stocks/losses, must sum to this output rather than each consume the whole quantity. Use the same transfer_id for actual receiving rows; physical mass is unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: micro_harvest_out
+          role: "Harvested concentrated microalgal biomass paste"
+          name: "Harvested concentrated microalgal biomass paste"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record the entire measured harvest output of microalgal biomass paste before its destination split. Match actual lot/state and wet/dry sampling basis; the conditioning and direct fresh-release shares, reconciled with stocks/losses, must sum to this output rather than each consume the whole quantity. Use the same transfer_id for actual receiving rows; physical mass is unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: harvest_effluent
+          role: "Algal harvesting aqueous effluent"
+          name: "Algal harvesting aqueous effluent"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual liquor sent to treatment; collect solids, C/N/P, salinity and destination. Recycled liquor is an internal paired transfer, not new water or waste."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_residual; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residual
+              source_ids:
+                - doe-algal-logistics
+            ranges: []
+      elementary:
+        - row_id: harvesting_water_to_sea
+          role: "Liquid water returned to sea"
+          name: "Liquid water returned to sea"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual final direct return from this stage to sea/coastal marine water; identify outlet, water source, temperature, salinity and receiving location. Treatment-bound wastewater and internal recirculation are excluded from this card. Record dissolved nitrate/phosphate and other actual pollutants separately; their masses are constituents of this water, not added bulk water. Other receiving compartments need distinct specific rows."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: harvesting_water_to_river
+          role: "Liquid water returned to river"
+          name: "Liquid water returned to river"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual final direct return from this stage to river; identify outlet, water source, temperature, salinity and receiving location. Treatment-bound wastewater and internal recirculation are excluded from this card. Record dissolved nitrate/phosphate and other actual pollutants separately; their masses are constituents of this water, not added bulk water. Other receiving compartments need distinct specific rows."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+  - id: conditioning
+    label: "State conditioning"
+    inputs:
+      product:
+        - row_id: macro_condition_in
+          role: "Harvested drained farmed macroalgal tissue"
+          name: "Harvested drained farmed macroalgal tissue"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual harvested macroalgal tissue sent to conditioning; report drainage and free-water separation. Split this output between conditioning and any fresh bypass by measured destination quantities. Pair t_harvest_macro with macro_harvest_out using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: micro_condition_in
+          role: "Harvested concentrated microalgal biomass paste"
+          name: "Harvested concentrated microalgal biomass paste"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual concentrated microalgal biomass sent to conditioning; record residual water and solids. Split this output by measured destination quantities, never count the full output once for each route. Pair t_harvest_micro with micro_harvest_out using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: condition_power
+          role: "Electricity, alternating current"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Only actual washing, dewatering, freezing, cold storage, electric drying and grinding; separate end uses and duration."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+        - row_id: wash_water
+          role: "Freshwater"
+          name: "Freshwater"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3842fefe-c0b0-4181-a247-bb3aa8daab4f"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use this identity only for matching natural freshwater supply; actual other treatment/supply states require a separate matched flow. Only actual washing; record removed salt, solids loss and destination. Washing is not prescribed for every route."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+        - row_id: dry_heat
+          role: "Purchased process heat"
+          name: "Purchased process heat"
+          flow_type: "product"
+          property_unit: "Energy / MJ"
+          description: "Only actual purchased drying/conditioning heat; state carrier, supply/return temperature, enthalpy and water ownership. Actual steam requires a separate steam row."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+        - row_id: dry_gas
+          role: "Natural gas"
+          name: "Natural gas"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual on-site gas-fired drying; record composition, quantity and heating basis; on-site heat is not also purchased heat."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+        - row_id: r134a_input
+          role: "1,1,1,2-Tetrafluoroethane refrigerant"
+          name: "1,1,1,2-Tetrafluoroethane refrigerant"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Actual R134a initial or makeup supply, with separate measured event subledgers and supplier/installation boundaries. Count asset-included precharge once through the asset supply dataset; do not add a duplicate purchase. Unused cylinder stock is not charged quantity or leakage. Every other refrigerant needs its own row."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_refrigerant; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refrigerant
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: macro_condition_out
+          role: "Conditioned farmed macroalgal biomass"
+          name: "Conditioned farmed macroalgal biomass"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual conditioned macroalgal output at the declared fresh/frozen/dried and whole/ground state; pair the same lot and sampling state at release. Pair t_condition_macro with macro_release_in using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: micro_condition_out
+          role: "Conditioned farmed microalgal biomass"
+          name: "Conditioned farmed microalgal biomass"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual conditioned microalgal output at the declared fresh/frozen/dried and whole/ground state; preserve actual retained solids and water through conditioning. Pair t_condition_micro with micro_release_in using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: r134a_recovered
+          role: "Recovered 1,1,1,2-tetrafluoroethane"
+          name: "Recovered 1,1,1,2-tetrafluoroethane"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual recovered R134a transferred for accepted reuse; record measured outgoing mass, receiver and quality. Internal recovered/recharged gas is paired within the system, not a new external purchase or avoided burden."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_refrigerant; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refrigerant
+              source_ids: []
+            ranges: []
+      waste:
+        - row_id: r134a_discarded
+          role: "Discarded 1,1,1,2-tetrafluoroethane"
+          name: "Discarded 1,1,1,2-tetrafluoroethane"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only recovered R134a actually sent for destruction/treatment rather than accepted reuse; retain transport and final treatment evidence. Do not also count this quantity as leakage to air."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_refrigerant; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refrigerant
+              source_ids: []
+            ranges: []
+        - row_id: wash_effluent
+          role: "Algal washing wastewater"
+          name: "Algal washing wastewater"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual wastewater to treatment; quantify dissolved salts, carbon, nutrients and solids; final direct discharge is separate and not duplicated treatment."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_residual; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residual
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: conditioning_water_vapour
+          role: "water vapour"
+          name: "water vapour"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "fe0acd60-3ddc-11dd-ac04-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The selected elementary identity is ordinary-time emissions to air, unspecified; indoor, urban-ground and long-term identities are not substituted. Only actual evaporation from this stage, including drying when operated; quantify by measured water balance or justified monitoring. State stage, freshwater/seawater/carrier origin and air compartment. Do not treat water contained in a transferred product as evaporation."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: conditioning_water_to_sea
+          role: "Liquid water returned to sea"
+          name: "Liquid water returned to sea"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual final direct return from this stage to sea/coastal marine water; identify outlet, water source, temperature, salinity and receiving location. Treatment-bound wastewater and internal recirculation are excluded from this card. Record dissolved nitrate/phosphate and other actual pollutants separately; their masses are constituents of this water, not added bulk water. Other receiving compartments need distinct specific rows."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: conditioning_water_to_river
+          role: "Liquid water returned to river"
+          name: "Liquid water returned to river"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual final direct return from this stage to river; identify outlet, water source, temperature, salinity and receiving location. Treatment-bound wastewater and internal recirculation are excluded from this card. Record dissolved nitrate/phosphate and other actual pollutants separately; their masses are constituents of this water, not added bulk water. Other receiving compartments need distinct specific rows."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_water; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_water
+              source_ids: []
+            ranges: []
+        - row_id: r134a_air
+          role: "1,1,1,2-Tetrafluoroethane to air"
+          name: "1,1,1,2-Tetrafluoroethane to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only measured leakage or reconciled equipment charge loss under calc_refrigerant; purchases, initial charge, recovered reuse and destruction are separate accounts. An unexplained residual remains uncertain, not automatically verified leakage."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_refrigerant; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_refrigerant
+              source_ids: []
+            ranges: []
+  - id: release
+    label: "Release and residual accountability"
+    inputs:
+      product:
+        - row_id: macro_release_in
+          role: "Conditioned farmed macroalgal biomass"
+          name: "Conditioned farmed macroalgal biomass"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual conditioned macroalgal output at the declared fresh/frozen/dried and whole/ground state; pair the same lot and sampling state at release. Pair t_condition_macro with macro_condition_out using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: micro_release_in
+          role: "Conditioned farmed microalgal biomass"
+          name: "Conditioned farmed microalgal biomass"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual conditioned microalgal output at the declared fresh/frozen/dried and whole/ground state; preserve actual retained solids and water through conditioning. Pair t_condition_micro with micro_condition_out using the same transfer record; physical amounts are unallocated."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: macro_bypass_in
+          role: "Harvested drained farmed macroalgal tissue"
+          name: "Harvested drained farmed macroalgal tissue"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only fresh product released without washing/freezing/drying/grinding: pair t_harvest_macro with macro_harvest_out for the measured bypass share; no conditioning input/output or conditioning energy is imputed to this share."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: micro_bypass_in
+          role: "Harvested concentrated microalgal biomass paste"
+          name: "Harvested concentrated microalgal biomass paste"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only fresh product released without washing/freezing/drying/grinding: pair t_harvest_micro with micro_harvest_out for the measured bypass share; no conditioning input/output or conditioning energy is imputed to this share."
+          amount:
+            expression: "Record reconciled physical quantity per 1 kg reference flow under cp_stage; preserve raw transfer/water/refrigerant totals before burden allocation."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_stage
+              source_ids: []
+            ranges: []
+        - row_id: pe_film
+          role: "Polyethylene packaging film"
+          name: "Polyethylene packaging film"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual film; record gauge, net mass, recycled content and reuse. Each other bag, closure, liner or pallet needs a specific row."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+        - row_id: board_box
+          role: "Corrugated fibreboard box"
+          name: "Corrugated fibreboard box"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual box; reconcile count, measured unit mass and purchases."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_exchange; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_exchange
+              source_ids: []
+            ranges: []
+        - row_id: road_freight
+          role: "Road freight transport service"
+          name: "Road freight transport service"
+          flow_type: "product"
+          property_unit: "Goods transport / t*km"
+          description: "Only actual purchased inbound/inter-site freight to the gate; collect load-distance and allocated empty travel. Other modes are distinct rows; avoid self-operated fuel duplication."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_freight; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_freight
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: reference_product
+          role: "Farmed non-food algal biomass"
+          name: "Farmed non-food algal biomass"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "One declared species/strain and fresh, frozen or dried state per dataset; not an incomparable moisture mix. Product flow UUID remains absent."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_release
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+      waste:
+        - row_id: rejected_biomass
+          role: "Rejected farmed algal biomass"
+          name: "Rejected farmed algal biomass"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual discarded biomass; retain rejection reason and treatment route. A sale becomes a co-product only with acceptance evidence and allocation review."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_residual; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residual
+              source_ids: []
+            ranges: []
+        - row_id: culture_purge
+          role: "Spent algal culture purge liquor"
+          name: "Spent algal culture purge liquor"
+          flow_type: "waste"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only actual purge not already in harvest effluent; retain C/N/P, solids, salts and destination."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_residual; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_residual
+              source_ids: []
+            ranges: []
+      elementary:
+        - row_id: fossil_co2
+          role: "carbon dioxide (fossil)"
+          name: "carbon dioxide (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The selected elementary identity is ordinary-time emissions to air, unspecified; indoor, urban-ground and long-term identities are not substituted. Only actual foreground combustion or fossil CO2 venting; exclude emissions already in supplier background datasets."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_emissions; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: bio_co2
+          role: "carbon dioxide (biogenic)"
+          name: "carbon dioxide (biogenic)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9c15-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The selected elementary identity is ordinary-time emissions to air, unspecified; indoor, urban-ground and long-term identities are not substituted. Only the evidenced biogenic-origin share of actual respiration, degradation or on-site treatment CO2; fossil-derived carbon stays in the fossil CO2 row and unknown-origin carbon remains unresolved. Biological processing alone establishes no origin or negative sign."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_emissions; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: n2o
+          role: "nitrous oxide"
+          name: "nitrous oxide"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The selected elementary identity is ordinary-time emissions to air, unspecified; indoor, urban-ground and long-term identities are not substituted. Only relevant actual biological culture/treatment emission measured or modelled by a justified site-applicable method; no monitoring does not prove zero."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_emissions; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: methane_fossil
+          role: "methane (fossil)"
+          name: "methane (fossil)"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The selected elementary identity is ordinary-time emissions to air, unspecified; indoor, urban-ground and long-term identities are not substituted. Only actual methane assigned to evidenced fossil carbon origin, including biological conversion of fossil CO2 or other fossil feed carbon. Quantify species mass and source fraction under cp_carbon/cp_emissions; unavailable provenance is not a biogenic assumption."
+          amount:
+            expression: "Record evidenced fossil-source methane per 1 kg reference flow under cp_emissions, with source-fraction evidence under cp_carbon."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: methane
+          role: "Methane, biogenic, to air"
+          name: "Methane, biogenic, to air"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only the evidenced biogenic-carbon share of actual methane; carbon derived from fossil CO2, fossil substrates or fossil DIC is not biogenic merely because microbes form methane. Unknown source fractions remain unresolved; capture, combustion and venting are distinct."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_emissions; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: nitrate
+          role: "Nitrate to water"
+          name: "Nitrate to water"
+          flow_type: "elementary"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only final direct discharge to identified receiving water; nitrate ion is distinct from total N and wastewater sent to external treatment."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_emissions; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+        - row_id: phosphate
+          role: "phosphate"
+          name: "phosphate"
+          flow_type: "elementary"
+          flow_ref:
+            uuid: "08a91e70-3ddc-11dd-9789-0050c2490048"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The selected elementary flow is phosphate CAS14265-44-2 in water, unspecified, ordinary time; it does not prove a specific river/sea compartment. Preserve actual receiver metadata and use a compatible more specific identity when required. Only final direct discharge to identified receiving water; phosphate ion mass is not phosphorus mass."
+          amount:
+            expression: "Record attributable quantity per 1 kg reference flow under cp_emissions; document non-applicability when absent."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - ghg-product-2011
+            ranges: []
+allocation_rules:
+  - rule_id: a_hierarchy
+    applies_to: "shared processes"
+    rule: "Subdivide separately metered operations first. If unavoidable, allocate by demonstrated physical causal relationship; use economic/other justified relationships only when physical allocation is inapplicable. Disclose quantities, moisture bases, prices, period and sensitivity; wet mass does not automatically allocate dried meal versus fresh biomass."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_nonfood
+    applies_to: "downgrade and integrated farming"
+    rule: "Downgraded food lots retain production history; low price/non-food destination does not make burdens zero. Integrated multi-trophic farms keep independent animal/algal/treatment functions and causal allocation; no duplicate feed-substitution or nutrient-removal credits."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: a_waste
+    applies_to: "residuals and carbon"
+    rule: "Establish accepted co-product status from actual receiver/specification records; otherwise retain residual treatment. Product carbon, recycled water and waste are not negative purchases. Apply consistent carbon allocation and distinguish separately justified consequential scenarios from this biomass inventory."
+    source_ids:
+      - ghg-product-2011
+dataset_production:
+  collection_protocols:
+    - protocol_id: cp_release
+      process_id: "release"
+      flow_role: "reference_product"
+      record_type: "weighing_and_lot"
+      raw_fields: "lot; species; provenance; non-food decision; state; gross/tare/net mass; drainage/thaw; moisture; dry solids; ash/salt; first release; stocks; sampled carbon content of product/seed/WIP/finished stocks; content wet/dry/ash-free basis; paired moisture/ash conversion; TC/organic/inorganic carbon method and sample date; carbon-origin fractions and evidence; detection limit and uncertainty"
+      collection_method: "Calibrated weighing, paired representative moisture/solids tests, lot and stock reconciliation. Link cp_carbon for carbon kg and source fractions on every opening/closing stock and stage transfer. Preserve solids versus carried-water carbon subledgers without double counting total-carbon assays."
+      unit: "kg; mass fraction"
+      frequency: "Each batch and meter period"
+      temporal_coverage: "One complete representative campaign including failures and downtime"
+      site_scope: "Every contributing site and outsourced stage"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration; custody; supplier/receiver records; reconciliation; uncertainty"
+    - protocol_id: cp_exchange
+      process_id: "all_processes"
+      flow_role: "each atomic input"
+      record_type: "meter_and_purchase"
+      raw_fields: "row_id; supplier; chemistry; purity; concentration; route; meter changes; purchases; stocks; returns; hours; allocation share; carbon-bearing row_id (supplied_co2, glucose, bicarbonate, fuels and each other actual carbon input); supplied kg; composition/purity/hydration; carbon-content basis and method; fossil/biogenic/unknown source fractions, including other separately evidenced origins, with supplier/sample evidence"
+      collection_method: "Meters, weighed consumption and invoices; actual recipes; each material/end use separately; reconcile totals and services. Apply cp_carbon to the actual as-supplied composition; no generic algal CO2 demand or assumed glucose purity. Carbon source follows provenance, not the biological process label."
+      unit: "kg; kWh; MJ; m3; t*km"
+      frequency: "Each batch and meter period"
+      temporal_coverage: "One complete representative campaign including failures and downtime"
+      site_scope: "Every contributing site and outsourced stage"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration; custody; supplier/receiver records; reconciliation; uncertainty"
+    - protocol_id: cp_assets
+      process_id: "cultivation"
+      flow_role: "each actual article"
+      record_type: "asset_register"
+      raw_fields: "asset_id; whole-article boundary; material/installed mass kg; initial charge included kg; replacement and maintenance article mass kg; installation/retirement; measured campaign service h or output kg; documented expected/actual lifetime service h or output kg; product service share; evidence and uncertainty"
+      collection_method: "Measure original asset/component mass and service registers. Apply calc_asset_service with a documented compatible lifetime denominator; use one causal service basis, never both hours and throughput. Include actual replacements/maintenance once; exclude components already in complete-article datasets and initial refrigerant already included in asset supply. Unknown lifetime or supplier scope remains unresolved with sensitivity, never a guessed life."
+      unit: "kg; h"
+      frequency: "Each batch and meter period"
+      temporal_coverage: "One complete representative campaign including failures and downtime"
+      site_scope: "Every contributing site and outsourced stage"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration; custody; supplier/receiver records; reconciliation; uncertainty"
+    - protocol_id: cp_residual
+      process_id: "all_processes"
+      flow_role: "each residual"
+      record_type: "weighing_and_analysis"
+      raw_fields: "origin; mass; moisture; solids; salt; C/N/P; recycled/internal amount; transport; treatment; receiver"
+      collection_method: "Weigh each stream, representative analysis, paired transfer ledger and trace treatment to terminal handling"
+      unit: "kg"
+      frequency: "Each batch and meter period"
+      temporal_coverage: "One complete representative campaign including failures and downtime"
+      site_scope: "Every contributing site and outsourced stage"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration; custody; supplier/receiver records; reconciliation; uncertainty"
+    - protocol_id: cp_emissions
+      process_id: "all_processes"
+      flow_role: "each species"
+      record_type: "monitoring_or_balance"
+      raw_fields: "species; compartment; carbon origin; gas flow; concentration; method; fuel assay; refrigerant charge/recovery; factors; uncertainty"
+      collection_method: "Applicable direct monitoring or justified site-specific balance/model; distinguish technosphere input, emissions and treatment; no guessed zero"
+      unit: "kg"
+      frequency: "Each batch and meter period"
+      temporal_coverage: "One complete representative campaign including failures and downtime"
+      site_scope: "Every contributing site and outsourced stage"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration; custody; supplier/receiver records; reconciliation; uncertainty"
+    - protocol_id: cp_stage
+      process_id: "all_processes"
+      flow_role: "each paired biomass transfer"
+      record_type: "stage_weighing_and_sampling"
+      raw_fields: "transfer_id; source/receiver row_id; lot/batch; species/strain; route; sending/receiving stage/time; fresh/frozen/dried state; gross/tare/net mass kg; free/carrier water kg; dry-solids and ash/salt fractions; sample IDs, sampling locations and test methods; opening/closing WIP/seed stocks; drain/thaw loss; destination shares; sampled carbon content of product/seed/WIP/finished stocks; content wet/dry/ash-free basis; paired moisture/ash conversion; TC/organic/inorganic carbon method and sample date; carbon-origin fractions and evidence; detection limit and uncertainty"
+      collection_method: "Calibrated scale or verified flow-volume times measured density; representative paired sending/receiving samples with water/solids methods and preservation conditions. Reconcile unallocated original wet mass, dry solids and carrier/free water; resolve mismatch before attributing burdens. Reuse the same transfer receipt on both rows; retain fresh bypass and conditioned fractions separately. Link cp_carbon for carbon kg and source fractions on every opening/closing stock and stage transfer. Preserve solids versus carried-water carbon subledgers without double counting total-carbon assays."
+      unit: "kg; mass fraction"
+      frequency: "Each batch/transfer/event"
+      temporal_coverage: "Complete campaign including stocks/failures and asset installation/retirement where relevant"
+      site_scope: "All actual contributing stages and suppliers"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration; paired receipts; original ledgers; uncertainty; unresolved gaps"
+    - protocol_id: cp_water
+      process_id: "all_processes"
+      flow_role: "each physical water destination"
+      record_type: "water_balance"
+      raw_fields: "stage; lot; source origin and withdrawal meter kg; purchased water kg; water in incoming/outgoing biomass kg; recirculation transfer IDs; opening/closing water stocks kg; drainage/thaw kg; evaporation kg; external-treatment wastewater water kg; final outlet water kg; receiving compartment/location; dissolved salt/N/P and sample IDs; uncertainty"
+      collection_method: "Meter and sample each actual route; determine water mass separately from wastewater total mass and dissolved/suspended solids. Reconcile original water inputs plus opening stock to product/transfer water, evaporation, treatment-bound water, final direct return and closing stock. Internal return pairs cancel only on consolidation; no default loss or credit."
+      unit: "kg"
+      frequency: "Each batch/transfer/event"
+      temporal_coverage: "Complete campaign including stocks/failures and asset installation/retirement where relevant"
+      site_scope: "All actual contributing stages and suppliers"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration; paired receipts; original ledgers; uncertainty; unresolved gaps"
+    - protocol_id: cp_freight
+      process_id: "release"
+      flow_role: "each actual freight leg"
+      record_type: "payload_and_distance"
+      raw_fields: "leg_id; origin/destination; supplier; date; cargo/packaging carried mass kg; route distance km; consignment share; purchased service unit and billed quantity; provider load/utilization and empty-return boundary; already included supplier delivery legs"
+      collection_method: "Weigh payload including carried packaging and verify actual route distance. Sum (carried kg / 1000) times loaded-leg km under calc_freight; document provider conversion when billed in another unit. Empty-return fuel/emissions must be present in the provider service model or separately evidenced own operation, not invented cargo tonne-km. Exclude legs already embedded in supplier datasets or self-operated fuel rows."
+      unit: "kg; km; t*km"
+      frequency: "Each batch/transfer/event"
+      temporal_coverage: "Complete campaign including stocks/failures and asset installation/retirement where relevant"
+      site_scope: "All actual contributing stages and suppliers"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration; paired receipts; original ledgers; uncertainty; unresolved gaps"
+    - protocol_id: cp_refrigerant
+      process_id: "conditioning"
+      flow_role: "each R134a supply/recovery/leakage account"
+      record_type: "purchase_charge_and_recovery"
+      raw_fields: "circuit E, recovered-storage R and unused-cylinder U compartment IDs; each opening/closing refrigerant stock S0/S1 kg; paired transfer IDs T_E_R, T_R_E, T_U_E and every other internal transfer kg; external inflow X_in by compartment kg (standalone purchase, actual initial/makeup, asset precharge or imported recovered gas); external outflow X_out by compartment kg (accepted reuse export, destruction and every documented other transfer); direct monitored leakage; event/date/receiver; supplier burden boundary; uncertainty"
+      collection_method: "Weigh and reconcile equipment circuit, recovered tank and unused cylinders separately. Pair both sides of every internal recovery/recharge transfer in the same period; an internal inventory increase/decrease never disappears. Every other transfer requires an ID, kg, time and named source/destination, never an unexplained plug. Asset precharge is a physical external arrival in its receiving compartment but remains a constituent subledger of the complete asset supplier dataset when already included; no duplicate standalone refrigerant burden. Purchases unused in cylinders do not equal charge or leakage. Use calc_refrigerant and disclose unclosed/uncertain balances."
+      unit: "kg"
+      frequency: "Each batch/transfer/event"
+      temporal_coverage: "Complete campaign including stocks/failures and asset installation/retirement where relevant"
+      site_scope: "All actual contributing stages and suppliers"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Calibration; paired receipts; original ledgers; uncertainty; unresolved gaps"
+    - protocol_id: cp_carbon
+      process_id: "all_processes"
+      flow_role: "each carbon-bearing flow, inventory and release"
+      record_type: "carbon_assay_and_provenance"
+      raw_fields: "row_id/transfer/stock/compartment IDs; product/seed/WIP/finished-stock opening/closing kg; wet/dry/ash-free carbon basis kg C/kg; TC/TOC/TIC method and sample; paired dry solids/ash; actual CO2/glucose/bicarbonate/fuel and other input composition/purity/hydration; fossil/biogenic/other-evidenced/unknown source fractions and evidence; incoming/return/treatment/recycled water volume L or kg plus density kg/L; DIC and DOC mg C/L; suspended/particulate carbon separately; water/gas opening/closing carbon stocks; gas species kg or measured flow/concentration at declared conditions; sample frequency/representativeness, detection/quantification limits and uncertainty"
+      collection_method: "Obtain actual representative biomass/stock and water carbon assays or explicitly justified supplier/composition/method evidence; document actual sampling, preservation, method, basis conversion and uncertainty. Link every stock/transfer and carbon input to cp_release/cp_stage/cp_exchange. DIC/DOC are analytical carbon totals, not invented aggregate elementary flows: identify actual carbon species and receiving compartments separately when an exchange is required. Allocate source fractions from traceable supply/mixing evidence; nonnegative fractions for fossil, biogenic, other separately evidenced origins and unknown sum to one on the same carbon basis. Preserve other origins separately when known rather than forcing them into fossil/biogenic classes. Keep unknown fractions explicit rather than calling all biological output biogenic. No fabricated measurements, generic factors or absent-as-zero entries; unavailable evidence leaves the carbon balance incomplete."
+      unit: "kg C; kg C/kg; mg C/L; L; kg/L"
+      frequency: "Each lot/stage/stock period and representative water/gas sampling interval"
+      temporal_coverage: "Same complete campaign and stock boundary"
+      site_scope: "Every actual carbon-bearing stage and external exchange"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Assay/provenance/basis records, paired inventory reconciliation and explicit unknowns"
+  calculation_rules:
+    - id: calc_normalize
+      applies_to: "all inventory rows"
+      rule: "First reconcile original unallocated physical ledgers and paired transfers under cp_stage/cp_water. Build burden allocation for shared external inputs separately. Divide each reconciled physical exchange or attributed burden once by the same net first released kg; transfer mass is never multiplied by a burden-allocation fraction. reference_product is exactly 1 kg."
+      inputs:
+        - cp_release
+        - cp_exchange
+        - cp_stage
+        - cp_water
+        - cp_assets
+        - cp_freight
+        - cp_refrigerant
+        - cp_residual
+        - cp_emissions
+      output: "exchange per 1 kg reference flow"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_solids
+      applies_to: "stage and reference mass"
+      rule: "Dry solids = net mass times measured dry-solids fraction; water fraction = water mass / corresponding wet mass. Declare ash/salt inclusion; reconcile stage solids, losses and stock changes. Before normalization/attribution, compare sending/receiving wet mass and dry-solids kg by transfer_id; inventory carryover, measured drainage and actual solids loss explain every stage difference."
+      inputs:
+        - cp_stage
+        - cp_release
+        - cp_residual
+        - cp_water
+      output: "solids/water ledger"
+      source_ids: []
+    - id: calc_carbon
+      applies_to: "carbon balance"
+      rule: "For each flow/stock, carbon kg = material kg times carbon mass fraction converted to that same as-supplied basis from the measured wet/dry/ash-free content and paired moisture/ash records. For water, DIC carbon kg = water volume L times DIC mg C/L / 1000000; DOC uses the same unit conversion. If volume is calculated from kg, use measured applicable density kg/L. Distinguish particulate carbon already in solids and dissolved carbon already included in total-carbon assays; never add them twice. For actual CO2/CH4 releases multiply measured species kg by the carbon mass fraction from the confirmed formula/composition, then apply evidenced fossil/biogenic/unknown source fractions. For each source s: closure_s = opening carbon stock_s + external carbon inflow_s - external carbon outflow_s - closing carbon stock_s; retain every product, seed/WIP, broth/water, supplied-carbon and residual inventory plus gas releases and actual physical environmental exchanges. Cancel only matched internal carbon transfers across the same boundary/period; stock changes remain. Nonzero or unknown closure is unresolved, never assumed atmospheric uptake, neutralization or sequestration. Biological conversion does not turn fossil-source carbon into biogenic CO2 or CH4. No universal biomass-carbon or CO2-demand factor."
+      inputs:
+        - cp_carbon
+        - cp_release
+        - cp_stage
+        - cp_exchange
+        - cp_water
+        - cp_residual
+        - cp_emissions
+      output: "kg C by source and explicit unresolved closure"
+      source_ids:
+        - ghg-product-2011
+    - id: calc_water
+      applies_to: "stage water ledger"
+      rule: "Opening water stock plus purchased/abstracted water plus incoming biomass water equals closing stock plus outgoing biomass/transfer water plus evaporation plus water sent to treatment plus final direct returned water, after explicit internal pairs. Dissolved salt and nutrient species are constituent ledgers, not added water. Unknown imbalance requires investigation, not a default loss factor."
+      inputs:
+        - cp_water
+        - cp_stage
+        - cp_residual
+      output: "unallocated water balance"
+      source_ids: []
+    - id: calc_asset_service
+      applies_to: "each asset service share"
+      rule: "Attributable asset mass kg = actual whole-article or non-overlapping component mass kg times campaign service / documented compatible lifetime service times justified product-service share. Service is either output kg or operating h on the same basis in numerator and denominator. Apply a product-service share only if the campaign-service numerator includes multiple functions; a numerator already restricted to the target product must not be shared again. Add actual replacement/maintenance quantities by their own service periods; retain raw installed masses and uncertain lifetimes separately. Normalize the resulting burden contribution once under calc_normalize; do not reduce physical installed/retired masses in the ledger."
+      inputs:
+        - cp_assets
+        - cp_release
+      output: "asset burden service quantity, separate from physical stock"
+      source_ids: []
+    - id: calc_freight
+      applies_to: "road_freight"
+      rule: "Loaded-leg service t*km = carried mass kg / 1000 times actual leg distance km; sum only attributable non-overlapping legs. Use actual consignment share once. Verify provider dataset load/empty-return conventions and billed-unit conversion; an empty leg carries no fictitious product mass and its fuel/emissions remain in the disclosed transport model."
+      inputs:
+        - cp_freight
+        - cp_release
+      output: "purchased service t*km"
+      source_ids: []
+    - id: calc_refrigerant
+      applies_to: "R134a charge and loss"
+      rule: "For each k in {E operating circuit, R internal recovered storage, U unused supply cylinders}, signed balance residual B_k = S0_k + X_in_k - X_out_k + sum(T_j_k) - sum(T_k_j) - S1_k, all in kg over identical time/boundary. E-to-R recovery is a negative circuit transfer and positive storage transfer; R-to-E recharge reverses them, not a new purchase. X_in includes actual external initial/makeup or recovered supply and precharge once at the receiving compartment; X_out includes measured external reuse, destruction and each separately identified other outflow. Internal transfers cancel only when summing matching same-period pairs across all included compartments: B_total = sum(S0) + sum(X_in) - sum(X_out) - sum(S1). Keep measured leakage L_k separate; unresolved closure = B_k - L_k, never automatically verified leakage or a negative emission. Stock increases remain S1. Preserve physical balances before separate supplier/asset burden attribution; standalone supply excludes asset-included precharge already counted in the complete asset."
+      inputs:
+        - cp_refrigerant
+        - cp_emissions
+      output: "supplier quantity, charge balance and leakage as separate results"
+      source_ids: []
+  data_quality_requirements:
+    - id: dq_identity
+      applies_to: "lot and references"
+      requirement: "Prove farmed origin and actual unfit-for-human-consumption status independently from destination. Before binding any UUID verify actual chemistry, state, route, compartment and official bilingual names; property identity does not verify flow identity."
+      evidence: "cp_release"
+    - id: dq_campaign
+      applies_to: "representativeness"
+      requirement: "Cover seasons, failures, idle consumption and complete cycles; laboratory/historic case values are not category benchmarks or ranges."
+      evidence: "cp_exchange; cp_release"
+    - id: dq_complete
+      applies_to: "all exchanges"
+      requirement: "Compare actual recipes, BOM, meters and disposal ledgers with every conditional row; add missing exchanges individually. Disclose measured, estimated and unavailable quantities and uncertainty."
+      evidence: "cp_exchange; cp_assets; cp_residual"
+    - id: dq_comparison
+      applies_to: "comparison"
+      requirement: "Require compatible species, trophic route, function/quality, state, moisture/solids, boundary, allocation, date and geography; show dry solids as additional information without changing the reference silently."
+      evidence: "cp_release"
+validation_rules:
+  - rule_id: v_reference
+    applies_to: "reference"
+    rule: "Require all qualifiers, first-release mass, state, moisture protocol, dry solids and reference_product link; reject wet/dry denominator substitution. Unverified product UUID cannot support automatic matching."
+    source_ids: []
+  - rule_id: v_coverage
+    applies_to: "inventory"
+    rule: "Check complete actual route, atomic formulation, assets, transport, loss, stocks and terminal waste handling. Missing required measurements or a route omission are incomplete, never passing."
+    source_ids: []
+  - rule_id: v_carbon
+    applies_to: "carbon"
+    rule: "Check origin/compartment balance and absence of unsupported negative purchases, sequestration, nutrient, waste or substitution credits. Cultivation uptake alone cannot establish net removal."
+    source_ids:
+      - ghg-product-2011
+  - rule_id: v_reporting
+    applies_to: "evidence"
+    rule: "Report performed/skipped checks, source limits, uncertainty and unresolved identities/ranges. Technical consistency is separate from scientific, translation, methodology and regulatory approval."
+    source_ids: []
+published_dataset_profile:
+  dataset_role: "secondary_dataset; background_dataset"
+  downstream_use: "Compatible non-food biomass supply for material/feed/fertilizer/energy studies"
+  allowed_use: "Only declared compatible species, route, state, solids, quality and boundary"
+  excluded_use: "Food/feed certification; universal algae mix; extracts/finished fuels; removal certification; incomparable fresh/dried ranking"
+  required_metadata: "All qualifiers; sites/time; input identities; upstream boundaries; stocks; allocations; solids; residual fate"
+  required_quality_disclosure: "Measured/estimated/unavailable coverage; blank UUIDs; no category ranges; uncertain emissions/carbon origin and missing chains"
+  update_trigger: "Species, trophic route, recipe, assets, state/moisture, non-food status, supplier, carbon source, emission, allocation or treatment changes"
+data_sources:
+  - id: "fao-seaweed-2003"
+    type: "official_guidance"
+    reference: "McHugh, A guide to the seaweed industry, FAO Fisheries Technical Paper 441 (2003), ch.1, especially 1.5; https://www.fao.org/4/y4765e/y4765e04.htm"
+    used_for: "Conditional cultivation/nursery decomposition; historic context only, no current economic/yield defaults"
+  - id: "fao-other-uses-2003"
+    type: "official_guidance"
+    reference: "McHugh (2003), ch.9, especially 9.2–9.3; https://www.fao.org/4/y4765e/y4765e0c.htm"
+    used_for: "Non-food uses and cultivated feed precedent; whole dried/milled biomass versus extracts; no proof of actual lot unfitness"
+  - id: "doe-algal-production"
+    type: "official_guidance"
+    reference: "US DOE, Algal Production, updated 2026-05-25; https://www.energy.gov/cmei/fuels/algal-production"
+    used_for: "Open pond, attached growth and photobioreactor resource/operation coverage, no universal recipe"
+  - id: "doe-algal-logistics"
+    type: "official_guidance"
+    reference: "US DOE, Algal Logistics, updated 2026-06-02; https://www.energy.gov/cmei/fuels/algal-logistics"
+    used_for: "Harvest/dewatering/concentration and internal water recycling; conversion outside biomass gate"
+  - id: "osu-algal-biomass-2015"
+    type: "extension_guidance"
+    reference: "Dunford, Algal Biomass Production, OSU FAPC-191 (2015); https://extension.okstate.edu/fact-sheets/algal-biomass-production"
+    used_for: "Conditional trophic, strain, nutrient, mixing/aeration/light and sanitation operations; no numerical culture prescriptions or carbon factor adopted"
+  - id: "ghg-product-2011"
+    type: "standard"
+    reference: "WRI/WBCSD, Product Life Cycle Accounting and Reporting Standard (2011), ch.6–9 and 11; https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    used_for: "Reference consistency, allocation and separate carbon/avoided-emission disclosure; GHG standard only, not a complete multi-impact method"
+normative_context:
+  normalization: "utf8-lf-v1"
+  source_sha256: "sha256:f11d6054c1dec221a96524b48938611f97b75531e117d03d1bebe158628aca4d"
+  identity_scope: "projection_snapshot"
+  units:
+    - unit_id: "normative_5254"
+      family: "system_boundary"
+      span:
+        start:
+          offset: 5254
+          line: 57
+          column: 1
+        end:
+          offset: 8671
+          line: 79
+          column: 1
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual seed/culture establishment and supplier inputs retaining upstream burdens, plus actual installed assets |\n| starting_condition_role | foreground_starting_condition |\n| product_classification_scope | CPC 04934 context conditional on actual farmed origin and unfit-for-human-consumption status |\n| recursive_input_rule | Purchased seed or same-category biomass retains supplier burdens; match internal seed/recirculation transfers and cancel only at consolidation; no burden-free crop or infinite recursion |\n| upstream_dataset_requirement | Match identity, chemistry, concentration, state, technology, date, geography, carbon origin, electricity and treatment boundary |\n| disclosure | Lot; route; water/carbon sources; assets; output mass/solids; failures; stocks; allocations; residual treatment and exclusions |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_complete | actual route | Include actual propagation, farm construction share, cultivation, harvest/concentration, conditioning, packaging and first release with full supplier inputs; missing upstream chains are incomplete, never zero. | fao-seaweed-2003; doe-algal-production; doe-algal-logistics |\n| b_atomic | all exchanges | Activate conditional rows from actual route evidence. Listed salts are not a recipe or full formulation. Add each actual silicate, ammonium salt, vitamin, trace metal, cleaning/disinfection agent, filter, fuel, refrigerant, transport mode and asset as one specific row. Count purchased whole preparations once with composition subledger, never again as their constituent inputs. | osu-algal-biomass-2015 |\n| b_assets | capital and maintenance | Include actual buildings, nursery, ropes/moorings, tanks/ponds/reactors, pumps, harvesting, drying and freezing assets, installation, replacement, maintenance and end treatment by documented lifetime throughput or justified service share. Add actual unlisted articles individually; no unsupported capital cutoff or whole-article/component double count. |  |\n| b_stocks | campaign and gate | Count first new release once; opening/closing seed, WIP and finished stock keep inherited burdens. Failed and zero-output batches remain in campaign totals; never divide an isolated zero-output batch. Storage, dispatch and reinspection do not produce new biomass. |  |\n| b_carbon | carbon and credits | Supplied CO2 is technosphere input; product carbon is a measured balance attribute. Growth, dissolved inorganic-carbon uptake, nutrient removal, waste diversion and gate carbon retention do not prove atmospheric removal. Any elementary uptake needs supported origin, actual air/water compartment and a complete balance; no default sequestration, avoided-product or nutrient credit. Disclose later release/permanence separately. | ghg-product-2011 |\n| b_residual | waste and emissions | Record residuals at generating stage and actual transport/treatment to a stated terminal boundary; collecting them under release does not relocate their origin. Separate external treatment waste from final direct elementary discharges. On-site fuel/biological emissions are species/compartment-specific; do not repeat upstream emissions already in a purchased background service. Internal recycling gives no avoided-burden credit. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 285
+              line: 8
+              column: 1
+            end:
+              offset: 394
+              line: 8
+              column: 110
+          text: "# Farmed seaweeds and other algae, fresh, frozen or dried, whether or not ground, unfit for human consumption"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 5254
+              line: 57
+              column: 1
+            end:
+              offset: 5275
+              line: 57
+              column: 22
+          text: "## 5. System Boundary"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_83592"
+      family: "allocation"
+      span:
+        start:
+          offset: 83592
+          line: 1381
+          column: 1
+        end:
+          offset: 84822
+          line: 1389
+          column: 1
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_hierarchy | shared processes | Subdivide separately metered operations first. If unavoidable, allocate by demonstrated physical causal relationship; use economic/other justified relationships only when physical allocation is inapplicable. Disclose quantities, moisture bases, prices, period and sensitivity; wet mass does not automatically allocate dried meal versus fresh biomass. | ghg-product-2011 |\n| a_nonfood | downgrade and integrated farming | Downgraded food lots retain production history; low price/non-food destination does not make burdens zero. Integrated multi-trophic farms keep independent animal/algal/treatment functions and causal allocation; no duplicate feed-substitution or nutrient-removal credits. | ghg-product-2011 |\n| a_waste | residuals and carbon | Establish accepted co-product status from actual receiver/specification records; otherwise retain residual treatment. Product carbon, recycled water and waste are not negative purchases. Apply consistent carbon allocation and distinguish separately justified consequential scenarios from this biomass inventory. | ghg-product-2011 |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 285
+              line: 8
+              column: 1
+            end:
+              offset: 394
+              line: 8
+              column: 110
+          text: "# Farmed seaweeds and other algae, fresh, frozen or dried, whether or not ground, unfit for human consumption"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 83592
+              line: 1381
+              column: 1
+            end:
+              offset: 83632
+              line: 1381
+              column: 41
+          text: "## 7. Allocation and Co-product Handling"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+    - unit_id: "normative_103725"
+      family: "validation"
+      span:
+        start:
+          offset: 103725
+          line: 1427
+          column: 1
+        end:
+          offset: 104747
+          line: 1436
+          column: 1
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | reference | Require all qualifiers, first-release mass, state, moisture protocol, dry solids and reference_product link; reject wet/dry denominator substitution. Unverified product UUID cannot support automatic matching. |  |\n| v_coverage | inventory | Check complete actual route, atomic formulation, assets, transport, loss, stocks and terminal waste handling. Missing required measurements or a route omission are incomplete, never passing. |  |\n| v_carbon | carbon | Check origin/compartment balance and absence of unsupported negative purchases, sequestration, nutrient, waste or substitution credits. Cultivation uptake alone cannot establish net removal. | ghg-product-2011 |\n| v_reporting | evidence | Report performed/skipped checks, source limits, uncertainty and unresolved identities/ranges. Technical consistency is separate from scientific, translation, methodology and regulatory approval. |  |\n\n"
+      headings:
+        - kind: "heading"
+          span:
+            start:
+              offset: 285
+              line: 8
+              column: 1
+            end:
+              offset: 394
+              line: 8
+              column: 110
+          text: "# Farmed seaweeds and other algae, fresh, frozen or dried, whether or not ground, unfit for human consumption"
+          depth: 1
+        - kind: "heading"
+          span:
+            start:
+              offset: 103725
+              line: 1427
+              column: 1
+            end:
+              offset: 103747
+              line: 1427
+              column: 23
+          text: "## 9. Validation Rules"
+          depth: 2
+      ancestor_context:
+        - span:
+            start:
+              offset: 0
+              line: 1
+              column: 1
+            end:
+              offset: 4
+              line: 2
+              column: 1
+          markdown: "---\n"
+  bindings:
+    - pointer: "/system_boundary/rules/0"
+      rule_id: "b_complete"
+      identity_kind: "explicit"
+      unit_id: "normative_5254"
+      source_span:
+        start:
+          offset: 6260
+          line: 72
+          column: 1
+        end:
+          offset: 6563
+          line: 72
+          column: 304
+    - pointer: "/system_boundary/rules/1"
+      rule_id: "b_atomic"
+      identity_kind: "explicit"
+      unit_id: "normative_5254"
+      source_span:
+        start:
+          offset: 6564
+          line: 73
+          column: 1
+        end:
+          offset: 6998
+          line: 73
+          column: 435
+    - pointer: "/system_boundary/rules/2"
+      rule_id: "b_assets"
+      identity_kind: "explicit"
+      unit_id: "normative_5254"
+      source_span:
+        start:
+          offset: 6999
+          line: 74
+          column: 1
+        end:
+          offset: 7395
+          line: 74
+          column: 397
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "b_stocks"
+      identity_kind: "explicit"
+      unit_id: "normative_5254"
+      source_span:
+        start:
+          offset: 7396
+          line: 75
+          column: 1
+        end:
+          offset: 7697
+          line: 75
+          column: 302
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_carbon"
+      identity_kind: "explicit"
+      unit_id: "normative_5254"
+      source_span:
+        start:
+          offset: 7698
+          line: 76
+          column: 1
+        end:
+          offset: 8180
+          line: 76
+          column: 483
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "b_residual"
+      identity_kind: "explicit"
+      unit_id: "normative_5254"
+      source_span:
+        start:
+          offset: 8181
+          line: 77
+          column: 1
+        end:
+          offset: 8669
+          line: 77
+          column: 489
+    - pointer: "/allocation_rules/0"
+      rule_id: "a_hierarchy"
+      identity_kind: "explicit"
+      unit_id: "normative_83592"
+      source_span:
+        start:
+          offset: 83705
+          line: 1385
+          column: 1
+        end:
+          offset: 84111
+          line: 1385
+          column: 407
+    - pointer: "/allocation_rules/1"
+      rule_id: "a_nonfood"
+      identity_kind: "explicit"
+      unit_id: "normative_83592"
+      source_span:
+        start:
+          offset: 84112
+          line: 1386
+          column: 1
+        end:
+          offset: 84452
+          line: 1386
+          column: 341
+    - pointer: "/allocation_rules/2"
+      rule_id: "a_waste"
+      identity_kind: "explicit"
+      unit_id: "normative_83592"
+      source_span:
+        start:
+          offset: 84453
+          line: 1387
+          column: 1
+        end:
+          offset: 84820
+          line: 1387
+          column: 368
+    - pointer: "/validation_rules/0"
+      rule_id: "v_reference"
+      identity_kind: "explicit"
+      unit_id: "normative_103725"
+      source_span:
+        start:
+          offset: 103820
+          line: 1431
+          column: 1
+        end:
+          offset: 104061
+          line: 1431
+          column: 242
+    - pointer: "/validation_rules/1"
+      rule_id: "v_coverage"
+      identity_kind: "explicit"
+      unit_id: "normative_103725"
+      source_span:
+        start:
+          offset: 104062
+          line: 1432
+          column: 1
+        end:
+          offset: 104284
+          line: 1432
+          column: 223
+    - pointer: "/validation_rules/2"
+      rule_id: "v_carbon"
+      identity_kind: "explicit"
+      unit_id: "normative_103725"
+      source_span:
+        start:
+          offset: 104285
+          line: 1433
+          column: 1
+        end:
+          offset: 104518
+          line: 1433
+          column: 234
+    - pointer: "/validation_rules/3"
+      rule_id: "v_reporting"
+      identity_kind: "explicit"
+      unit_id: "normative_103725"
+      source_span:
+        start:
+          offset: 104519
+          line: 1434
+          column: 1
+        end:
+          offset: 104745
+          line: 1434
+          column: 227
+  diagnostics:
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_5254"
+      source_span:
+        start:
+          offset: 5254
+          line: 57
+          column: 1
+        end:
+          offset: 5275
+          line: 57
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5254"
+      source_span:
+        start:
+          offset: 5303
+          line: 61
+          column: 1
+        end:
+          offset: 6187
+          line: 68
+          column: 144
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_83592"
+      source_span:
+        start:
+          offset: 83592
+          line: 1381
+          column: 1
+        end:
+          offset: 83632
+          line: 1381
+          column: 41
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_103725"
+      source_span:
+        start:
+          offset: 103725
+          line: 1427
+          column: 1
+        end:
+          offset: 103747
+          line: 1427
+          column: 23
+projection_metadata:
+  contract_version: "2"
+  generator: "tiangong-pcr-builder/markdown-projection"
+  canonical_markdown:
+    path: "pcr.en-US.md"
+    normalization: "utf8-lf-v1"
+    hash_algorithm: "sha256"
+    sha256: "sha256:f11d6054c1dec221a96524b48938611f97b75531e117d03d1bebe158628aca4d"
+  generated_content_sha256: "sha256:8820d393f520fd2d0d5a2d1a944cdd7023d6d7cf636c39cd93d82e6d81a20920"
