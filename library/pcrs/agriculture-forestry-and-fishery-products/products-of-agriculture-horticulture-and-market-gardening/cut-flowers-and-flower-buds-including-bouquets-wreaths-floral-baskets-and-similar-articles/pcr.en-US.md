@@ -69,6 +69,8 @@ Only the completed cradle-to-grave system claims conformance with this PCR and i
 
 Use final purchased stem counts as the common denominator only after linked period, lot, stock and loss reconciliation. Keep raw stage quantities and their local output counts; scale a stage intensity by the stems required at that stage per purchased stem exactly once. Count zero-output establishment phases in perennial burden attribution. Source-specific freshwater withdrawal is an elementary input; purchased water is a product input. Internal circulation is not another external input. Density, mass per stem and transport volume are measured collection requirements, never assumed constants.
 
+R134a supply rows remain unbound: require the actual manufacture/reclamation route and delivery gate before selecting a product UUID. The archived generic chemical identity does not establish supplier-route compatibility. Recovered refrigerant reused internally is an internal transfer rather than another external purchase; retain actual full mass and do not infer air release from a purchase.
+
 ## 5. System Boundary
 
 The conformance boundary is cradle-to-grave. Directly measured records may cover only selected nodes, but conformance requires all remaining stages to be supplied by compatible linked datasets/scenarios before final-reference normalisation. A short-boundary contribution is not a complete PCR-conforming product dataset.
@@ -415,7 +417,7 @@ Record electricity attributable to post-harvest handling, cooling and storage un
 
 For actual R134a equipment, record charging and make-up product mass under calc_refrigerant_balance; represent other refrigerants separately.
 
-- Selected flow: refrigerant, R134a (tetrafluoroethane) `210b4222-adda-4097-9e79-f2c9a6c172e4`
+- Selected flow: refrigerant, R134a (tetrafluoroethane)
 - Flow property / unit: Mass / kg
 - Amount rule: Divide the attributed native amount collected under the linked protocol by matching conforming purchased stems, once only.
 - Value mode: `calculated_value`
@@ -706,7 +708,7 @@ Record distribution, storage and retail electricity attributable to the lot, wit
 
 For actual distribution/retail R134a equipment, record charging and make-up under calc_refrigerant_balance; represent other refrigerants separately.
 
-- Selected flow: refrigerant, R134a (tetrafluoroethane) `210b4222-adda-4097-9e79-f2c9a6c172e4`
+- Selected flow: refrigerant, R134a (tetrafluoroethane)
 - Flow property / unit: Mass / kg
 - Amount rule: Divide the attributed native amount collected under the linked protocol by matching conforming purchased stems, once only.
 - Value mode: `calculated_value`
@@ -1050,6 +1052,10 @@ IPCC 2019 Refinement managed-soil Tier 1 is the default for applicable soil rout
 | `calc_pesticide_release` | Cultivation and post-harvest protection applications | For each actual active ingredient, applied mass = formulation mass * its mass fraction. Keep formulation manufacture as one upstream product input; active-ingredient bookkeeping is not another upstream purchase. Prefer an ingredient-specific first-release mass balance: opening contained stock + actual additions = closing stock + collected transfers + crop/material retention exported + evidenced degradation/transformation + releases to each actual air/water/soil compartment. Express the parent-ingredient balance on a parent-active-mass-equivalent basis; identify actual transformation products and their separate chemical mass/fate with documented stoichiometry, without assuming detoxification. Internal recirculation cancels; a balance residual is not an emission. Measure liquid release as the sum of time-matched concentration * discharged volume, air release as integrated substance mass flux * area * time (or concentration * exhaust volume), and soil release from supported deposition measurements or the declared mass-balance model. Models must close the same ingredient ledger with versioned equations, actual equipment/ventilation/drainage/application inputs and compatible measured or source-backed fate parameters; a regulatory worst-case concentration is not an inventory mass. For open-field applications only, absent more specific compatible fate data, adopt the dated PEF 2021 first-compartment convention of 0.90 soil, 0.09 air and 0.01 water times the actual field-applied active mass. Mark this as a modelled convention, not measured physical fate; do not simultaneously add later releases of that same applied mass. Do not use it for contained mixing residues, greenhouse/substrate systems or post-harvest baths. Those routes use the measured/modelled first-release ledger above; no undocumented universal fractions are permitted. Distinguish waste sent to treatment from direct environmental release, retain actual crop residues/collected liquid and assign treatment once. Missing a required fate parameter leaves an incomplete record under this fixed method, not permission to select zero or count all applied mass as released. Create separate named ingredient/compartment cards after actual ingredients are identified, never a generic pesticide-emissions card. | Raw protocol ledgers | Attributed native amounts | ec-pef-method-2021; count-mass-water-balance |
 | `calc_luc_attribution` | Attributable land-use-change events | For each event under boundary_luc_method, use H = max(20 years, one harvest period) and dated carbon stocks in the same area and pools. Signed CO2 amount = (carbon before - carbon after) * 44/12, preserving the native mass unit; convert tonnes to kg by 1000 explicitly if used. Exclude transfers already counted in harvested products, imported organic material or other processes; include conversion non-CO2 gases separately using compatible event activity and species factors, never as kg CO2e in a substance card. Attribute event amounts evenly over H years from the event: annual share = event amount/H, with evidenced reporting-period overlap; events outside the attribution window do not receive a new charge. Allocate that period share among actual beneficiary products under section 7 and divide once by matched final purchased stems. Keep positive release and eligible negative carbon-stock change in separate substance ledgers; uptake requires evidence of atmospheric origin and retained stock, not imported carbon or an automatic permanence credit. LUC is not spread again over plant/greenhouse life by calc_perennial_cohort. Unknown event date, pools or denominator needs supported proxy evidence under the declared method or blocks completeness; no automatic zero. | Raw protocol ledgers | Attributed native amounts | ghg-product-standard-2011; count-mass-water-balance |
 
+| rule_id | Applies to | Rule | Inputs | Output | source_ids |
+| --- | --- | --- | --- | --- | --- |
+| `calc_refrigerant_supply_attribution` | post_harvest_r134a; distribution_r134a | Keep complete unallocated physical kg by equipment, charge event and supply route under calc_refrigerant_balance. Do not add initial chemical manufacture/reclamation already embedded in the asset or provider inventory. Otherwise attribute that initial burden with the same equipment lifetime-service denominator, current service numerator and product share as the equipment account; carry unused attributed burden across opening/closing periods. Assign actual maintenance supplies to their matched service period once, without another initial-fill amortisation. Keep manufacturing/reclamation burden attribution separate from the full physical charge, recovery and measured-release ledger. Normalize the resulting product-attributed inventory by matched purchased stems once; actual supplier route and service-life evidence are required, never assumed. | Equipment/event, native kg, initial-burden coverage, lifetime service, period service, product share and purchased stems | Separate physical and attributed-burden ledgers | count-mass-water-balance |
+
 ### Data Quality Requirements
 
 | requirement_id | Applies to | Requirement | Evidence |
@@ -1083,6 +1089,102 @@ These are collection obligations, not exchanges. Identify each actual physical p
 | `all_waste_material_routes_identity` | end_of_life | Each additional discarded material, destination-specific treatment service and real recovered product; foreground treatment emissions are distinct substance/compartment exchanges. Collection protocol: cp_end_of_life_scenario. | Site records, specifications, raw measurements and identity readback; preserve unresolved gaps. |
 
 
+###### Propagation or starting material (`starting_material`)
+
+Record seed, cutting, young plant, bulb, rootstock, or other propagation material and its origin, quantity, losses, packaging, and supplier route.
+
+Collect each actual product, formulation, species and route separately under the corresponding `starting_material_identity` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Growing medium and cultivation materials (`growing_media_materials`)
+
+Record growing-medium constituents, containers, mulch, supports, strings, films, and other cultivation materials when used.
+
+Collect each actual product, formulation, species and route separately under the corresponding `growing_media_materials_identity` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Fertilisers and soil amendments (`fertiliser_inputs`)
+
+Record product mass, composition, nutrient mass, organic or synthetic origin, and application location.
+
+Collect each actual product, formulation, species and route separately under the corresponding `fertiliser_inputs_identity` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Plant-protection products (`plant_protection_inputs`)
+
+Record every applied formulated product, active ingredient, concentration, rate, treatment location, and post-harvest application.
+
+Collect each actual product, formulation, species and route separately under the corresponding `plant_protection_inputs_identity`, `cp_pesticide_fate` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Heating fuels and supplied heat (`cultivation_heat_fuel`)
+
+Record each fuel or heat carrier, quantity, lower or higher heating-value convention, combustion technology, and CHP relationship.
+
+Collect each actual product, formulation, species and route separately under the corresponding `cultivation_heat_fuel_natural_gas`, `cultivation_purchased_heat`, `other_cultivation_utilities_identity` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Direct cultivation emissions (`cultivation_direct_emissions`)
+
+Calculate direct emissions to air, water, and soil from fertiliser, manure, plant-protection products, fuel combustion, substrate, and field operations with the declared method and factors.
+
+Collect each actual product, formulation, species and route separately under the corresponding `cultivation_nitrous_oxide`, `cultivation_ammonia`, `cultivation_nitrate`, `cultivation_fossil_co2`, `cultivation_luc_co2_release` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Post-harvest water and conditioning agents (`post_harvest_water_agents`)
+
+Record washing, hydration, bucket, and conditioning water and each conditioning or phytosanitary agent.
+
+Collect each actual product, formulation, species and route separately under the corresponding `post_harvest_water`, `post_harvest_water_agents_identity` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Post-harvest electricity and refrigerants (`post_harvest_energy_refrigerants`)
+
+Record electricity for sorting, washing, cooling, cold storage, and article assembly, plus refrigerant charge and leakage.
+
+Collect each actual product, formulation, species and route separately under the corresponding `post_harvest_electricity`, `post_harvest_r134a`, `other_refrigerants_identity` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Post-harvest rejects and wastewater (`post_harvest_waste`)
+
+Record rejected biomass, trimmed material, spent conditioning solution, and wastewater by treatment route.
+
+Collect each actual product, formulation, species and route separately under the corresponding `post_harvest_biomass_waste`, `post_harvest_wastewater` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Packaging, accessories, and transport water (`packaging_materials`)
+
+Record primary, secondary, and tertiary packaging, ties, sleeves, containers, floral foam, supports, non-floral decorations, and water transported with the product.
+
+Collect each actual product, formulation, species and route separately under the corresponding `packaging_corrugated_box`, `packaging_ldpe_film`, `packaging_materials_identity` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Packaging and dispatch energy (`packaging_dispatch_energy`)
+
+Record electricity and fuels used for packing, article assembly, internal handling, and dispatch staging.
+
+Collect each actual product, formulation, species and route separately under the corresponding `packaging_dispatch_electricity` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Packaging and assembly waste (`packaging_assembly_waste`)
+
+Record offcuts, damaged packaging, nonconforming accessories, and flower losses generated during packaging or assembly.
+
+Collect each actual product, formulation, species and route separately under the corresponding `packaging_corrugated_waste`, `packaging_ldpe_waste` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Dispatched stems and transport service (`distribution_inputs`)
+
+Record all route legs, transport modes, distance, load, packaging mass, temperature control, storage duration, auction or trade handling, and retail storage.
+
+Collect each actual product, formulation, species and route separately under the corresponding `distribution_stem_input`, `distribution_road_transport`, `distribution_air_transport`, `distribution_sea_transport`, `distribution_electricity`, `distribution_r134a` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Discarded flower and packaging (`discarded_flower_packaging`)
+
+Record flower biomass, water, sleeves, ties, containers, foam, baskets, and other packaging by material and local treatment route.
+
+Collect each actual product, formulation, species and route separately under the corresponding `discarded_flower_biomass`, `discarded_corrugated_board`, `discarded_ldpe_film` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Waste-treatment services and recovered products (`end_of_life_services`)
+
+Record composting, digestion, incineration, landfill, recycling, and recovered products without double counting avoided burdens.
+
+Collect each actual product, formulation, species and route separately under the corresponding `flower_composting_service`, `flower_landfill_service`, `flower_incineration_service`, `all_waste_material_routes_identity` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
+###### Direct end-of-life emissions (`end_of_life_emissions`)
+
+Record treatment-specific emissions to air, water, and soil using the selected treatment datasets or documented factors.
+
+Collect each actual product, formulation, species and route separately under the corresponding `all_waste_material_routes_identity`, `validate_end_of_life_materials` obligations/exchanges. This collection scope is not one combined exchange. Missing records are not zero; instantiate every required atomic quantity and retain inclusive-provider boundaries before final-stem normalisation.
+
 ## 9. Validation Rules
 
 | rule_id | Applies to | Rule | source_ids |
@@ -1115,6 +1217,10 @@ These are collection obligations, not exchanges. Identify each actual physical p
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
 | `validate_phosphorus_fate` | Cultivation P | Require soluble versus particulate P loss/retention evidence under calc_phosphorus_release for actual P inputs; verify the chosen field-to-water boundary, species/unit conversion and measured or modelled runoff/sediment inputs. Do not treat total applied P or an unexplained balance residual as measured phosphate release, or count both P application and the same receiving-water emission. Missing applicable fate evidence blocks completeness. | ec-pef-method-2021; count-mass-water-balance |
+
+| rule_id | Applies to | Rule | source_ids |
+| --- | --- | --- | --- |
+| `validate_required_atomic_inputs` | All process rows | Before claiming conformance, instantiate a separate atomic exchange for every actually used propagation product, substrate constituent or supplied premix, fertilizer or amendment, protection formulation, conditioning agent, fuel, refrigerant, accessory and packaging material required by the identity/collection obligations. A retained collection obligation is not an exchange amount or evidence of zero. Collect the actual native quantity, configuration, provider gate and matching final-stem attribution; missing required exchanges or quantities block completeness. A supplied mixture and its already included constituents cannot both receive the same upstream burden. | count-mass-water-balance |
 
 ## 10. Published Dataset Profile
 

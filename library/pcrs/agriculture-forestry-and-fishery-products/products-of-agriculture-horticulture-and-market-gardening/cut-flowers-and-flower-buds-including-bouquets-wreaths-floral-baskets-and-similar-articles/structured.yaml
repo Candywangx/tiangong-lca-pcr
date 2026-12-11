@@ -551,8 +551,6 @@ process_inventory:
           role: "R134a refrigerant supplied for equipment charging"
           name: "refrigerant, R134a (tetrafluoroethane)"
           flow_type: "product"
-          flow_ref:
-            uuid: "210b4222-adda-4097-9e79-f2c9a6c172e4"
           property_unit: "Mass / kg"
           description: "For actual R134a equipment, record charging and make-up product mass under calc_refrigerant_balance; represent other refrigerants separately."
           amount:
@@ -909,8 +907,6 @@ process_inventory:
           role: "R134a refrigerant supplied for equipment charging"
           name: "refrigerant, R134a (tetrafluoroethane)"
           flow_type: "product"
-          flow_ref:
-            uuid: "210b4222-adda-4097-9e79-f2c9a6c172e4"
           property_unit: "Mass / kg"
           description: "For actual distribution/retail R134a equipment, record charging and make-up under calc_refrigerant_balance; represent other refrigerants separately."
           amount:
@@ -1638,6 +1634,19 @@ dataset_production:
       source_ids:
         - ghg-product-standard-2011
         - count-mass-water-balance
+    - id: calc_refrigerant_supply_attribution
+      applies_to: "post_harvest_r134a; distribution_r134a"
+      rule: "Keep complete unallocated physical kg by equipment, charge event and supply route under calc_refrigerant_balance. Do not add initial chemical manufacture/reclamation already embedded in the asset or provider inventory. Otherwise attribute that initial burden with the same equipment lifetime-service denominator, current service numerator and product share as the equipment account; carry unused attributed burden across opening/closing periods. Assign actual maintenance supplies to their matched service period once, without another initial-fill amortisation. Keep manufacturing/reclamation burden attribution separate from the full physical charge, recovery and measured-release ledger. Normalize the resulting product-attributed inventory by matched purchased stems once; actual supplier route and service-life evidence are required, never assumed."
+      inputs:
+        - "Equipment/event"
+        - "native kg"
+        - "initial-burden coverage"
+        - "lifetime service"
+        - "period service"
+        - "product share and purchased stems"
+      output: "Separate physical and attributed-burden ledgers"
+      source_ids:
+        - count-mass-water-balance
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product"
@@ -1805,6 +1814,11 @@ validation_rules:
     source_ids:
       - ec-pef-method-2021
       - count-mass-water-balance
+  - rule_id: validate_required_atomic_inputs
+    applies_to: "All process rows"
+    rule: "Before claiming conformance, instantiate a separate atomic exchange for every actually used propagation product, substrate constituent or supplied premix, fertilizer or amendment, protection formulation, conditioning agent, fuel, refrigerant, accessory and packaging material required by the identity/collection obligations. A retained collection obligation is not an exchange amount or evidence of zero. Collect the actual native quantity, configuration, provider gate and matching final-stem attribution; missing required exchanges or quantities block completeness. A supplied mixture and its already included constituents cannot both receive the same upstream burden."
+    source_ids:
+      - count-mass-water-balance
 published_dataset_profile:
   dataset_role: "Complete cradle-to-grave cut-flower system per purchased stem; raw node contributions have no standalone PCR conformance"
   downstream_use: "secondary_dataset; background_dataset; input to process and lifecyclemodel projections"
@@ -1848,19 +1862,19 @@ data_sources:
     used_for: "Distinguish technical method evidence, tool benchmarking and formal scheme compliance; continued use is not inferred renewal"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f52ee9a5719ebcf5dfa35ff6105636bd62276439fbcb2f92fcd576e0b32b0ab5"
+  source_sha256: "sha256:5223efddbfcb2437c163f0b45d6dd496101b8a771866c84626283b456c4eec9d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8539"
+    - unit_id: "normative_8935"
       family: "system_boundary"
       span:
         start:
-          offset: 8539
-          line: 72
+          offset: 8935
+          line: 74
           column: 1
         end:
-          offset: 14048
-          line: 103
+          offset: 14444
+          line: 105
           column: 1
       markdown: "## 5. System Boundary\n\nThe conformance boundary is cradle-to-grave. Directly measured records may cover only selected nodes, but conformance requires all remaining stages to be supplied by compatible linked datasets/scenarios before final-reference normalisation. A short-boundary contribution is not a complete PCR-conforming product dataset.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased or internally produced seed, cutting, young plant, bulb, rootstock, or other propagation material entering the declared cut-flower production system |\n| starting_condition_role | Upstream product input to the first foreground cultivation process |\n| product_classification_scope | Fresh cut flowers and flower buds and the flower-stem content of in-scope decorative articles |\n| recursive_input_rule | An input already representing an in-scope consumer-ready cut flower shall be recorded as an upstream product flow and shall not be expanded again inside the receiving foreground process. |\n| upstream_dataset_requirement | Use a separately documented upstream dataset for purchased propagation material, externally cultivated stems, packaging, energy, fertiliser, plant-protection products, transport, and waste treatment; disclose proxy use and data quality. |\n| disclosure | Declare starting-material type and origin, cultivation system, land and infrastructure treatment, included post-harvest operations, distribution route, article assembly, losses, and the exact terminal boundary. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_required_stages` | Product system | Conformance requires the complete cradle-to-grave system for one purchased fresh undyed stem, including propagation, cultivation, post-harvest, packing, distribution/retail, declared decorative use and material-specific end-of-life. A stage may be covered by a compatible linked dataset with an explicit coverage register instead of duplicate foreground expansion; it cannot be omitted from the completed system. Raw node records are contributions, not independently conforming PCR datasets. | count-mass-water-balance |\n| `boundary_cultivation_inputs` | Cultivation | Include propagation material, growing media, greenhouse or protected-cultivation infrastructure when used, irrigation water, fertilisers, plant-protection products, biological-control disclosure, CO2 enrichment, energy, fuels, field operations, direct emissions, land occupation, and land-use change where relevant. | wur-floripefcr-2024; bsi-pas-2050-1-2012 |\n| `boundary_post_harvest` | Harvest to dispatch | Include harvesting, grading, trimming, washing or hydration, conditioning chemicals, phytosanitary treatment, cooling, cold storage, bunching or article assembly, packaging, on-site handling, product losses, wastewater, and wastes. | wur-floripefcr-2024 |\n| `boundary_capital_goods` | Protected cultivation | Include greenhouse structures and cultivation-specific infrastructure through documented bill of materials, service life, occupied area, and production over that life; disclose any excluded capital goods. | wur-floripefcr-2024 |\n| `boundary_cutoff_disclosure` | All stages | Do not omit a known material, energy, transport, waste, or direct-emission flow merely because it lacks data. Record it as unresolved, use a disclosed proxy, or justify exclusion against the applied study rule. | ec-pef-method-2021; wur-floripefcr-2024 |\n\n\nA complete reference system includes distribution/retail, the declared decorative-use scenario and all material-specific disposal routes. An upstream-only foreground dataset remains an intermediate contribution. Missing downstream loss, use or disposal evidence must be collected or represented by an explicit supported scenario; it is not zero. Keep all technical, geographic and temporal scenario choices in the dataset. Land occupation is measured area multiplied by attributable time, with land type; land transformation and carbon-stock change are separate evidence-dependent ledgers, not inferred from occupation.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_water_ownership` | Water supply and abstraction | Purchased water links provider abstraction/supply once; supplier withdrawal is not an extra foreground elementary input. Foreground-owned direct abstraction is a source-specific elementary input with local supply activity, and its internal delivered-water transfer cancels within the aggregate boundary. Keep source/delivery meters and losses separate; do not add a second external water purchase for an internal delivery. | count-mass-water-balance |\n| `boundary_luc_method` | Land transformation and carbon stocks | Use GHG Product Standard 2011 Appendix B for attributable direct land-use-change impacts. Keep occupation, establishment assets and LUC separate. Screen human-induced product-related conversions over the preceding H = max(20 years, one harvest period); plant service life is not automatically the harvest period. Use dated parcel history and the carbon pools before/after conversion, including biomass, dead organic matter and soil. A documented unchanged history can establish non-applicability; missing history cannot. Unknown parcel history requires a geographically and crop-compatible published land-history/LUC scenario under the same method, with proxy disclosure and uncertainty, or the LUC inventory remains incomplete. | ghg-product-standard-2011 |\n\n"
       headings:
@@ -1879,12 +1893,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8539
-              line: 72
+              offset: 8935
+              line: 74
               column: 1
             end:
-              offset: 8560
-              line: 72
+              offset: 8956
+              line: 74
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1899,16 +1913,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55751"
+    - unit_id: "normative_56069"
       family: "allocation"
       span:
         start:
-          offset: 55751
-          line: 979
+          offset: 56069
+          line: 981
           column: 1
         end:
-          offset: 60130
-          line: 998
+          offset: 60448
+          line: 1000
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_first` | All multifunctional processes | First subdivide processes and use direct measurements for the flower crop, compartment, batch, article, or route. Apply allocation only to residual shared inputs or emissions. | ec-pef-method-2021; wur-floripefcr-2024 |\n| `allocation_greenhouse_land_time` | Shared greenhouse cultivation | Allocate shared energy, cleaning, land occupation, and generic operations using crop-specific sub-metering where available; otherwise use occupied area integrated over growing time. Apply economic allocation only to remaining co-products that cannot be separated physically. | wur-floripefcr-2024 |\n| `allocation_chp_energy` | Combined heat and power | Apply allocation_chp_boundary to residual shared fuel and direct emissions using net useful delivered heat and electricity in MJ; retain measured efficiency and separately attribute purification burdens for recovered CO2 supplied to cultivation. | wur-floripefcr-2024 |\n| `allocation_rotation_inputs` | Organic fertiliser and green manure in rotations | Attribute directly traceable inputs to the receiving crop. For residual organic-fertilizer/green-manure burdens, use each crop's measured or evidenced expected uptake of the relevant available nutrient over the complete rotation: share = crop uptake / total rotation uptake. Retain nutrient species, availability, rotation period and uncertainty; do not assign the total application to every crop. If nutrient causality cannot be evidenced, apply allocation_complete_residual and disclose the proxy; never infer zero. | count-mass-water-balance; ghg-product-standard-2011 |\n| `allocation_transport_physical` | Shared freight service by homogeneous route leg | For each constant-load leg, first separate the freight-service burden from passenger or other services using documented provider allocation. Within that freight boundary use actual payload-mass shares when mass-constrained and occupied cargo-volume shares when volume-constrained; record the actual limiting constraint and every consignment. Allocate the total leg service under calc_transport_work, not the shipment physical tonne-kilometres a second time. Do not convert volume to mass using an assumed density. | count-mass-water-balance |\n| `allocation_storage_volume_time` | Shared storage, auction, trade, and retail | Allocate utilities and leakage by occupied product volume multiplied by storage time. | wur-floripefcr-2024 |\n| `allocation_reuse_cycles` | Reusable buckets, trays, trolleys, and containers | Divide manufacture and end-of-life burdens by verified lifetime uses and include cleaning and return transport for each use. | wur-floripefcr-2024 |\n| `allocation_article_components` | Bouquets and similar articles | Normalize article-level burdens by measured flower-stem count for this PCR while retaining each non-floral component as a separate input; do not allocate accessory burdens away from the article. | wur-floripefcr-2024 |\n\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_complete_residual` | all residual multifunctionality | First subdivide and directly meter, then use an evidenced causal physical driver. For genuine co-products without an evidenced causal physical relationship, residual economic share = own quantity*price / sum(quantity*price) for all co-products at the same hand-off and representative period. Record all outputs and shares sum to one. Disposal cost does not turn a waste into a co-product; generating burdens remain. A missing denominator/price makes the inventory incomplete, not single-output or zero burden. Do not allocate the raw physical balance. | `ghg-product-standard-2011` |\n| `allocation_chp_boundary` | on-site CHP and recovered CO2 | Subdivide directly attributable equipment burdens first. Split residual shared CHP burdens by this PCR's declared physical choice of net useful electricity and heat, both in MJ, retaining all useful internal and exported outputs. Gross generation/internal losses are not delivered energy. External PEF certification-specific allocation must be demonstrated separately. Keep CO2 purification/delivery burdens and carbon origin/release ownership separate without duplication. | `ghg-product-standard-2011` |\n\n"
       headings:
@@ -1927,12 +1941,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55751
-              line: 979
+              offset: 56069
+              line: 981
               column: 1
             end:
-              offset: 55791
-              line: 979
+              offset: 56109
+              line: 981
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1947,18 +1961,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_92163"
+    - unit_id: "normative_103237"
       family: "validation"
       span:
         start:
-          offset: 92163
-          line: 1086
+          offset: 103237
+          line: 1188
           column: 1
         end:
-          offset: 100569
-          line: 1119
+          offset: 112472
+          line: 1225
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_inventory_card_controls` | All process inventory cards | For every actual exchange retain material/substance, physical state, process gate, period and source/destination, including the receiving compartment when applicable. Confirm actual use and route; missing records do not establish non-applicability. Keep unverified identities unresolved rather than substituting a narrower or different material. For collected or calculated activity rows, collect native quantities under the linked protocol, reconcile matched node counts, stocks and material ledgers, and attribute shared activity using its measured driver. Apply calc_stem_normalization exactly once to the conforming purchased-stem denominator for the same complete system, period and scenario; do not divide already normalized amounts again. The fixed identity-reference output remains 1 Item(s); preserve the explicit LUC and consumer hand-off amount rules without adding another conversion. Adjacent nodes share the same physical hand-off record and cancel internal transfers on aggregation without adding product or treatment burdens twice. Reconcile on-site fuel combustion, purchased heat and enrichment CO2 with inclusive utility-service coverage; temporary plant uptake is not an automatic negative emission. For treatment services, any recovered product requires its own measured quantity and function; retain the no-duplicate-emissions and no-automatic-credit rules of validate_end_of_life_materials. | count-mass-water-balance |\n| `validate_product_identity` | Reference product | Fail conformance when species or cultivar, grade, product form, stem count for an article, cultivation system, production geography, and boundary are missing. | wur-floripefcr-2024 |\n| `validate_reference_flow` | Quantitative reference | Require one Item(s) at the consumer-purchase output delivered_stem, with the article stem count positive and accessories retained. Intermediate harvested, conditioned and dispatched counts follow the measured stock/loss ledger and are not fixed to one. | wur-floripefcr-2024; lan-cut-flower-review-2022 |\n| `validate_reference_uuid` | Tiangong reference flow | Classification mapping accepts only this fresh-flower semantic scope; it is not current external-scheme certification or publication readiness. Verify actual dataset identity against species, fresh undyed state, hand-off and count-compatible property; otherwise retain unresolved status and do not claim full linking. Do not substitute Dyed flower. Activation/publication remain subject to their independent identity and methodology gates. |  |\n| `validate_process_coverage` | Completed system and source contributions | Require all six mapped stages, including consumer_use and end_of_life, covered once by foreground records or identified compatible linked datasets. Verify their actual gates, physical transfers, period/lot matching, supplier coverage and allocation. A short-boundary farm, packhouse or retail dataset alone cannot claim conformance with this PCR or substitute its node output for delivered_stem. Missing downstream scenario, coverage or purchased-stem denominator blocks a completed system. | count-mass-water-balance |\n| `validate_required_inputs` | Cultivation | Require explicit rows or justified non-applicability for starting material, growing medium, cultivation materials, water, fertilisers, plant-protection products, energy, heating or cooling, infrastructure, direct emissions, output, and losses. | wur-floripefcr-2024 |\n| `validate_count_balance` | Stem transfers | Reconcile opening stocks, receipts, accepted dispatch, other transfers, rejected removals, physical loss and closing stocks under calc_stage_stock_loss; adjacent hand-offs share quantities, and post-use flowers also require mass/moisture reconciliation. |  |\n| `validate_water_balance` | Water-using stages | Apply calc_water_components to external supply, material-carried water, discharge, evaporation and opening/closing water stocks, retaining measurement uncertainty; internal circulation is not another external input, and measured wastewater is not reduced twice. |  |\n| `validate_allocation` | Shared processes | Require subdivision evidence or a cited allocation rule and measured driver; reject unexplained economic allocation where physical separation or causality is available. | ec-pef-method-2021; wur-floripefcr-2024 |\n| `validate_temporal_coverage` | Cultivation | Require the representative period or an explicit exception consistent with annual, short-cycle, or perennial rules. | wur-floripefcr-2024; bsi-pas-2050-1-2012 |\n| `validate_loss_scaling` | Downstream stages | Loss fractions are at least zero and strictly below one for a route delivering a positive final reference; retain positive output and matched stocks. Verify the full node ledger and stage-factor ownership rather than assigning a missing loss to zero. | wur-floripefcr-2024 |\n| `validate_source_traceability` | Calculated rows | Require every method factor, externally constrained rule, and non-default scenario to reference a listed source id; require every foreground calculated row to link to a collection protocol. | ec-pef-method-2021 |\n| `validate_data_quality` | Dataset profile | Require disclosed precision, time, geography, and technology representativeness and an explicit proxy register. | ec-pef-method-2021; wur-floripefcr-2024 |\n\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_end_of_life_materials` | end_of_life | Treatment fractions for each actual material sum to one on the same time/geography basis; reconcile composition and moisture first. Treatment services are inputs, not recovered outputs; do not repeat service-included emissions. Missing fate evidence blocks completeness. Recovery/substitution credit is not automatic; an external scheme's circularity formula requires separate conformance evidence. | `count-mass-water-balance` |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_pesticide_fate` | Actual protection products and releases | Verify every active ingredient from application to each first-release compartment or evidenced retention/collection/transformation. Enforce the declared route and method hierarchy; reject open-field default fractions for protected/contained/post-harvest systems, duplicate active-ingredient supply, double-counted later fate, unexplained balance residuals and regulatory concentrations presented as mass. Missing route/fate evidence blocks a complete inventory. | ec-pef-method-2021; count-mass-water-balance |\n| `validate_luc_attribution` | Land history, stocks and attribution | Require dated parcel/conversion history or the permitted explicit proxy, carbon pools and units, harvest-period evidence, H, event/period overlap, eligible gas/uptake ledgers, beneficiary shares and matched output. Reconcile linked supplier LUC coverage, land occupation and establishment inventories so each burden is counted once; reject zero inferred from missing history or an arbitrary plant-life amortisation. | ghg-product-standard-2011 |\n| `validate_transport_service` | Freight legs and allocated service quantities | Reconcile physical consignment tkm separately from allocated service tkm or vehicle/leg burden. Confirm the actual limiting constraint, eligible total payload/volume, shares summing to one and compatible provider/service boundary. The allocated quantities must sum to the complete freight-leg service, with no duplicated loading, return or refrigeration correction. A volume-constrained allocation cannot silently use individual physical tkm as its allocated amount. | count-mass-water-balance |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_phosphorus_fate` | Cultivation P | Require soluble versus particulate P loss/retention evidence under calc_phosphorus_release for actual P inputs; verify the chosen field-to-water boundary, species/unit conversion and measured or modelled runoff/sediment inputs. Do not treat total applied P or an unexplained balance residual as measured phosphate release, or count both P application and the same receiving-water emission. Missing applicable fate evidence blocks completeness. | ec-pef-method-2021; count-mass-water-balance |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_inventory_card_controls` | All process inventory cards | For every actual exchange retain material/substance, physical state, process gate, period and source/destination, including the receiving compartment when applicable. Confirm actual use and route; missing records do not establish non-applicability. Keep unverified identities unresolved rather than substituting a narrower or different material. For collected or calculated activity rows, collect native quantities under the linked protocol, reconcile matched node counts, stocks and material ledgers, and attribute shared activity using its measured driver. Apply calc_stem_normalization exactly once to the conforming purchased-stem denominator for the same complete system, period and scenario; do not divide already normalized amounts again. The fixed identity-reference output remains 1 Item(s); preserve the explicit LUC and consumer hand-off amount rules without adding another conversion. Adjacent nodes share the same physical hand-off record and cancel internal transfers on aggregation without adding product or treatment burdens twice. Reconcile on-site fuel combustion, purchased heat and enrichment CO2 with inclusive utility-service coverage; temporary plant uptake is not an automatic negative emission. For treatment services, any recovered product requires its own measured quantity and function; retain the no-duplicate-emissions and no-automatic-credit rules of validate_end_of_life_materials. | count-mass-water-balance |\n| `validate_product_identity` | Reference product | Fail conformance when species or cultivar, grade, product form, stem count for an article, cultivation system, production geography, and boundary are missing. | wur-floripefcr-2024 |\n| `validate_reference_flow` | Quantitative reference | Require one Item(s) at the consumer-purchase output delivered_stem, with the article stem count positive and accessories retained. Intermediate harvested, conditioned and dispatched counts follow the measured stock/loss ledger and are not fixed to one. | wur-floripefcr-2024; lan-cut-flower-review-2022 |\n| `validate_reference_uuid` | Tiangong reference flow | Classification mapping accepts only this fresh-flower semantic scope; it is not current external-scheme certification or publication readiness. Verify actual dataset identity against species, fresh undyed state, hand-off and count-compatible property; otherwise retain unresolved status and do not claim full linking. Do not substitute Dyed flower. Activation/publication remain subject to their independent identity and methodology gates. |  |\n| `validate_process_coverage` | Completed system and source contributions | Require all six mapped stages, including consumer_use and end_of_life, covered once by foreground records or identified compatible linked datasets. Verify their actual gates, physical transfers, period/lot matching, supplier coverage and allocation. A short-boundary farm, packhouse or retail dataset alone cannot claim conformance with this PCR or substitute its node output for delivered_stem. Missing downstream scenario, coverage or purchased-stem denominator blocks a completed system. | count-mass-water-balance |\n| `validate_required_inputs` | Cultivation | Require explicit rows or justified non-applicability for starting material, growing medium, cultivation materials, water, fertilisers, plant-protection products, energy, heating or cooling, infrastructure, direct emissions, output, and losses. | wur-floripefcr-2024 |\n| `validate_count_balance` | Stem transfers | Reconcile opening stocks, receipts, accepted dispatch, other transfers, rejected removals, physical loss and closing stocks under calc_stage_stock_loss; adjacent hand-offs share quantities, and post-use flowers also require mass/moisture reconciliation. |  |\n| `validate_water_balance` | Water-using stages | Apply calc_water_components to external supply, material-carried water, discharge, evaporation and opening/closing water stocks, retaining measurement uncertainty; internal circulation is not another external input, and measured wastewater is not reduced twice. |  |\n| `validate_allocation` | Shared processes | Require subdivision evidence or a cited allocation rule and measured driver; reject unexplained economic allocation where physical separation or causality is available. | ec-pef-method-2021; wur-floripefcr-2024 |\n| `validate_temporal_coverage` | Cultivation | Require the representative period or an explicit exception consistent with annual, short-cycle, or perennial rules. | wur-floripefcr-2024; bsi-pas-2050-1-2012 |\n| `validate_loss_scaling` | Downstream stages | Loss fractions are at least zero and strictly below one for a route delivering a positive final reference; retain positive output and matched stocks. Verify the full node ledger and stage-factor ownership rather than assigning a missing loss to zero. | wur-floripefcr-2024 |\n| `validate_source_traceability` | Calculated rows | Require every method factor, externally constrained rule, and non-default scenario to reference a listed source id; require every foreground calculated row to link to a collection protocol. | ec-pef-method-2021 |\n| `validate_data_quality` | Dataset profile | Require disclosed precision, time, geography, and technology representativeness and an explicit proxy register. | ec-pef-method-2021; wur-floripefcr-2024 |\n\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_end_of_life_materials` | end_of_life | Treatment fractions for each actual material sum to one on the same time/geography basis; reconcile composition and moisture first. Treatment services are inputs, not recovered outputs; do not repeat service-included emissions. Missing fate evidence blocks completeness. Recovery/substitution credit is not automatic; an external scheme's circularity formula requires separate conformance evidence. | `count-mass-water-balance` |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_pesticide_fate` | Actual protection products and releases | Verify every active ingredient from application to each first-release compartment or evidenced retention/collection/transformation. Enforce the declared route and method hierarchy; reject open-field default fractions for protected/contained/post-harvest systems, duplicate active-ingredient supply, double-counted later fate, unexplained balance residuals and regulatory concentrations presented as mass. Missing route/fate evidence blocks a complete inventory. | ec-pef-method-2021; count-mass-water-balance |\n| `validate_luc_attribution` | Land history, stocks and attribution | Require dated parcel/conversion history or the permitted explicit proxy, carbon pools and units, harvest-period evidence, H, event/period overlap, eligible gas/uptake ledgers, beneficiary shares and matched output. Reconcile linked supplier LUC coverage, land occupation and establishment inventories so each burden is counted once; reject zero inferred from missing history or an arbitrary plant-life amortisation. | ghg-product-standard-2011 |\n| `validate_transport_service` | Freight legs and allocated service quantities | Reconcile physical consignment tkm separately from allocated service tkm or vehicle/leg burden. Confirm the actual limiting constraint, eligible total payload/volume, shares summing to one and compatible provider/service boundary. The allocated quantities must sum to the complete freight-leg service, with no duplicated loading, return or refrigeration correction. A volume-constrained allocation cannot silently use individual physical tkm as its allocated amount. | count-mass-water-balance |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_phosphorus_fate` | Cultivation P | Require soluble versus particulate P loss/retention evidence under calc_phosphorus_release for actual P inputs; verify the chosen field-to-water boundary, species/unit conversion and measured or modelled runoff/sediment inputs. Do not treat total applied P or an unexplained balance residual as measured phosphate release, or count both P application and the same receiving-water emission. Missing applicable fate evidence blocks completeness. | ec-pef-method-2021; count-mass-water-balance |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_required_atomic_inputs` | All process rows | Before claiming conformance, instantiate a separate atomic exchange for every actually used propagation product, substrate constituent or supplied premix, fertilizer or amendment, protection formulation, conditioning agent, fuel, refrigerant, accessory and packaging material required by the identity/collection obligations. A retained collection obligation is not an exchange amount or evidence of zero. Collect the actual native quantity, configuration, provider gate and matching final-stem attribution; missing required exchanges or quantities block completeness. A supplied mixture and its already included constituents cannot both receive the same upstream burden. | count-mass-water-balance |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1975,12 +1989,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 92163
-              line: 1086
+              offset: 103237
+              line: 1188
               column: 1
             end:
-              offset: 92185
-              line: 1086
+              offset: 103259
+              line: 1188
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1999,568 +2013,581 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 8562
-          line: 74
+          offset: 8958
+          line: 76
           column: 1
         end:
-          offset: 8882
-          line: 74
+          offset: 9278
+          line: 76
           column: 321
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_required_stages"
       identity_kind: "explicit"
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 10147
-          line: 89
+          offset: 10543
+          line: 91
           column: 1
         end:
-          offset: 10715
-          line: 89
+          offset: 11111
+          line: 91
           column: 569
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_cultivation_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 10716
-          line: 90
+          offset: 11112
+          line: 92
           column: 1
         end:
-          offset: 11124
-          line: 90
+          offset: 11520
+          line: 92
           column: 409
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_post_harvest"
       identity_kind: "explicit"
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 11125
-          line: 91
+          offset: 11521
+          line: 93
           column: 1
         end:
-          offset: 11430
-          line: 91
+          offset: 11826
+          line: 93
           column: 306
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_capital_goods"
       identity_kind: "explicit"
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 11431
-          line: 92
+          offset: 11827
+          line: 94
           column: 1
         end:
-          offset: 11712
-          line: 92
+          offset: 12108
+          line: 94
           column: 282
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_cutoff_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 11713
-          line: 93
+          offset: 12109
+          line: 95
           column: 1
         end:
-          offset: 12013
-          line: 93
+          offset: 12409
+          line: 95
           column: 301
     - pointer: "/system_boundary/rules/6"
       rule_id: "system_boundary_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 12016
-          line: 96
+          offset: 12412
+          line: 98
           column: 1
         end:
-          offset: 12635
-          line: 96
+          offset: 13031
+          line: 98
           column: 620
     - pointer: "/system_boundary/rules/7"
       rule_id: "boundary_water_ownership"
       identity_kind: "explicit"
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 12708
-          line: 100
+          offset: 13104
+          line: 102
           column: 1
         end:
-          offset: 13221
-          line: 100
+          offset: 13617
+          line: 102
           column: 514
     - pointer: "/system_boundary/rules/8"
       rule_id: "boundary_luc_method"
       identity_kind: "explicit"
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 13222
-          line: 101
+          offset: 13618
+          line: 103
           column: 1
         end:
-          offset: 14046
-          line: 101
+          offset: 14442
+          line: 103
           column: 825
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 55864
-          line: 983
+          offset: 56182
+          line: 985
           column: 1
         end:
-          offset: 56144
-          line: 983
+          offset: 56462
+          line: 985
           column: 281
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_greenhouse_land_time"
       identity_kind: "explicit"
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 56145
-          line: 984
+          offset: 56463
+          line: 986
           column: 1
         end:
-          offset: 56513
-          line: 984
+          offset: 56831
+          line: 986
           column: 369
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_chp_energy"
       identity_kind: "explicit"
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 56514
-          line: 985
+          offset: 56832
+          line: 987
           column: 1
         end:
-          offset: 56837
-          line: 985
+          offset: 57155
+          line: 987
           column: 324
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rotation_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 56838
-          line: 986
+          offset: 57156
+          line: 988
           column: 1
         end:
-          offset: 57495
-          line: 986
+          offset: 57813
+          line: 988
           column: 658
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_transport_physical"
       identity_kind: "explicit"
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 57496
-          line: 987
+          offset: 57814
+          line: 989
           column: 1
         end:
-          offset: 58124
-          line: 987
+          offset: 58442
+          line: 989
           column: 629
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_storage_volume_time"
       identity_kind: "explicit"
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 58125
-          line: 988
+          offset: 58443
+          line: 990
           column: 1
         end:
-          offset: 58316
-          line: 988
+          offset: 58634
+          line: 990
           column: 192
     - pointer: "/allocation_rules/6"
       rule_id: "allocation_reuse_cycles"
       identity_kind: "explicit"
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 58317
-          line: 989
+          offset: 58635
+          line: 991
           column: 1
         end:
-          offset: 58547
-          line: 989
+          offset: 58865
+          line: 991
           column: 231
     - pointer: "/allocation_rules/7"
       rule_id: "allocation_article_components"
       identity_kind: "explicit"
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 58548
-          line: 990
+          offset: 58866
+          line: 992
           column: 1
         end:
-          offset: 58834
-          line: 990
+          offset: 59152
+          line: 992
           column: 287
     - pointer: "/allocation_rules/8"
       rule_id: "allocation_complete_residual"
       identity_kind: "explicit"
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 58908
-          line: 995
+          offset: 59226
+          line: 997
           column: 1
         end:
-          offset: 59560
-          line: 995
+          offset: 59878
+          line: 997
           column: 653
     - pointer: "/allocation_rules/9"
       rule_id: "allocation_chp_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 59561
-          line: 996
+          offset: 59879
+          line: 998
           column: 1
         end:
-          offset: 60128
-          line: 996
+          offset: 60446
+          line: 998
           column: 568
     - pointer: "/validation_rules/0"
       rule_id: "validate_inventory_card_controls"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 92258
-          line: 1090
+          offset: 103332
+          line: 1192
           column: 1
         end:
-          offset: 93769
-          line: 1090
+          offset: 104843
+          line: 1192
           column: 1512
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 93770
-          line: 1091
+          offset: 104844
+          line: 1193
           column: 1
         end:
-          offset: 94004
-          line: 1091
+          offset: 105078
+          line: 1193
           column: 235
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 94005
-          line: 1092
+          offset: 105079
+          line: 1194
           column: 1
         end:
-          offset: 94364
-          line: 1092
+          offset: 105438
+          line: 1194
           column: 360
     - pointer: "/validation_rules/3"
       rule_id: "validate_reference_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 94365
-          line: 1093
+          offset: 105439
+          line: 1195
           column: 1
         end:
-          offset: 94865
-          line: 1093
+          offset: 105939
+          line: 1195
           column: 501
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 94866
-          line: 1094
+          offset: 105940
+          line: 1196
           column: 1
         end:
-          offset: 95461
-          line: 1094
+          offset: 106535
+          line: 1196
           column: 596
     - pointer: "/validation_rules/5"
       rule_id: "validate_required_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 95462
-          line: 1095
+          offset: 106536
+          line: 1197
           column: 1
         end:
-          offset: 95774
-          line: 1095
+          offset: 106848
+          line: 1197
           column: 313
     - pointer: "/validation_rules/6"
       rule_id: "validate_count_balance"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 95775
-          line: 1096
+          offset: 106849
+          line: 1198
           column: 1
         end:
-          offset: 96079
-          line: 1096
+          offset: 107153
+          line: 1198
           column: 305
     - pointer: "/validation_rules/7"
       rule_id: "validate_water_balance"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 96080
-          line: 1097
+          offset: 107154
+          line: 1199
           column: 1
         end:
-          offset: 96396
-          line: 1097
+          offset: 107470
+          line: 1199
           column: 317
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 96397
-          line: 1098
+          offset: 107471
+          line: 1200
           column: 1
         end:
-          offset: 96654
-          line: 1098
+          offset: 107728
+          line: 1200
           column: 258
     - pointer: "/validation_rules/9"
       rule_id: "validate_temporal_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 96655
-          line: 1099
+          offset: 107729
+          line: 1201
           column: 1
         end:
-          offset: 96862
-          line: 1099
+          offset: 107936
+          line: 1201
           column: 208
     - pointer: "/validation_rules/10"
       rule_id: "validate_loss_scaling"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 96863
-          line: 1100
+          offset: 107937
+          line: 1202
           column: 1
         end:
-          offset: 97185
-          line: 1100
+          offset: 108259
+          line: 1202
           column: 323
     - pointer: "/validation_rules/11"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 97186
-          line: 1101
+          offset: 108260
+          line: 1203
           column: 1
         end:
-          offset: 97451
-          line: 1101
+          offset: 108525
+          line: 1203
           column: 266
     - pointer: "/validation_rules/12"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 97452
-          line: 1102
+          offset: 108526
+          line: 1204
           column: 1
         end:
-          offset: 97653
-          line: 1102
+          offset: 108727
+          line: 1204
           column: 202
     - pointer: "/validation_rules/13"
       rule_id: "validate_end_of_life_materials"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 97727
-          line: 1107
+          offset: 108801
+          line: 1209
           column: 1
         end:
-          offset: 98207
-          line: 1107
+          offset: 109281
+          line: 1209
           column: 481
     - pointer: "/validation_rules/14"
       rule_id: "validate_pesticide_fate"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 98280
-          line: 1111
+          offset: 109354
+          line: 1213
           column: 1
         end:
-          offset: 98862
-          line: 1111
+          offset: 109936
+          line: 1213
           column: 583
     - pointer: "/validation_rules/15"
       rule_id: "validate_luc_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 98863
-          line: 1112
+          offset: 109937
+          line: 1214
           column: 1
         end:
-          offset: 99378
-          line: 1112
+          offset: 110452
+          line: 1214
           column: 516
     - pointer: "/validation_rules/16"
       rule_id: "validate_transport_service"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 99379
-          line: 1113
+          offset: 110453
+          line: 1215
           column: 1
         end:
-          offset: 99955
-          line: 1113
+          offset: 111029
+          line: 1215
           column: 577
     - pointer: "/validation_rules/17"
       rule_id: "validate_phosphorus_fate"
       identity_kind: "explicit"
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 100028
-          line: 1117
+          offset: 111102
+          line: 1219
           column: 1
         end:
-          offset: 100567
-          line: 1117
+          offset: 111641
+          line: 1219
           column: 540
+    - pointer: "/validation_rules/18"
+      rule_id: "validate_required_atomic_inputs"
+      identity_kind: "explicit"
+      unit_id: "normative_103237"
+      source_span:
+        start:
+          offset: 111714
+          line: 1223
+          column: 1
+        end:
+          offset: 112470
+          line: 1223
+          column: 757
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 8539
-          line: 72
+          offset: 8935
+          line: 74
           column: 1
         end:
-          offset: 8560
-          line: 72
+          offset: 8956
+          line: 74
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 8910
-          line: 78
+          offset: 9306
+          line: 80
           column: 1
         end:
-          offset: 10074
-          line: 85
+          offset: 10470
+          line: 87
           column: 228
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 12016
-          line: 96
+          offset: 12412
+          line: 98
           column: 1
         end:
-          offset: 12635
-          line: 96
+          offset: 13031
+          line: 98
           column: 620
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 12708
-          line: 100
+          offset: 13104
+          line: 102
           column: 1
         end:
-          offset: 13221
-          line: 100
+          offset: 13617
+          line: 102
           column: 514
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_8539"
+      unit_id: "normative_8935"
       source_span:
         start:
-          offset: 13222
-          line: 101
+          offset: 13618
+          line: 103
           column: 1
         end:
-          offset: 14046
-          line: 101
+          offset: 14442
+          line: 103
           column: 825
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55751"
+      unit_id: "normative_56069"
       source_span:
         start:
-          offset: 55751
-          line: 979
+          offset: 56069
+          line: 981
           column: 1
         end:
-          offset: 55791
-          line: 979
+          offset: 56109
+          line: 981
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_92163"
+      unit_id: "normative_103237"
       source_span:
         start:
-          offset: 92163
-          line: 1086
+          offset: 103237
+          line: 1188
           column: 1
         end:
-          offset: 92185
-          line: 1086
+          offset: 103259
+          line: 1188
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2569,5 +2596,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f52ee9a5719ebcf5dfa35ff6105636bd62276439fbcb2f92fcd576e0b32b0ab5"
-  generated_content_sha256: "sha256:439c117c9bde3e4bf6a7ec044432e8cb745f674236d6b2bf8d6f9c9d0015b64d"
+    sha256: "sha256:5223efddbfcb2437c163f0b45d6dd496101b8a771866c84626283b456c4eec9d"
+  generated_content_sha256: "sha256:9a2c50055884f322073a2b2e78faac09948e98ce24e20576473607892dd32a4f"
