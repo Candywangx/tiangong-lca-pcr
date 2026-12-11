@@ -1155,12 +1155,7 @@ dataset_production:
       rule: "Split gas by metered burner or reconciled measured branch. Confirm supplier heat value and basis. On a shared water heater use measured hot-water mass times specific heat over measured inlet-to-use temperature change, document heat recovery and loss assignment, and reconcile without treating useful heat as a second fuel. For dryer exhaust separate load moisture from combustion water along with measured concentration and flow when needed."
       inputs:
         - cp_plant_hotwater
-        - cp_plant_wash
         - cp_plant_dry
-        - cp_plant_pretreat
-        - cp_plant_return
-        - cp_water_wash
-        - cp_water_pretreat
         - cp_water_dry
       output: "attributed utility quantities and allocated releases per 1 kg reference flow"
       source_ids:
@@ -1189,6 +1184,16 @@ dataset_production:
         - cp_route_pickup
         - cp_route_return
       output: "asset and route amounts per 1 kg reference flow"
+      source_ids:
+        - eu-pef-annex-i
+    - id: retirement_mass
+      applies_to: "retired_washer"
+      rule: "Multiply each evidenced net retirement mass in kg by attributable compatible washer use divided by supported all-user lifetime use on the same driver. Close assigned and remaining shares to 1 and reconcile actual cumulative shares to 1 at retirement. Sum disjoint kg only, remove treatment already included by the asset, parts or waste provider, then divide by the positive verified accepted conditioned dry towel mass in kg of the same cohort."
+      inputs:
+        - cp_washer_retirement
+        - cp_assets
+        - cp_accept
+      output: "allocated washer waste kg per 1 kg reference flow"
       source_ids:
         - eu-pef-annex-i
   data_quality_requirements:
@@ -1282,7 +1287,7 @@ data_sources:
     used_for: "Physical allocation after subdivision, life-cycle boundary and data quality; specific drivers require actual site evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4ea1f1859c85b4bdd4b43778c75f0f2cf7cfbff934e02d82dac8b1b9b5d1c5bf"
+  source_sha256: "sha256:7f68869eaa21cbeeb3aa323860d7b3b76cf2de20bf8f3001af301ca5cb691dd7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6169"
@@ -1381,16 +1386,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_59631"
+    - unit_id: "normative_59544"
       family: "validation"
       span:
         start:
-          offset: 59631
-          line: 739
+          offset: 59544
+          line: 737
           column: 1
         end:
-          offset: 61660
-          line: 749
+          offset: 61573
+          line: 747
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | service eligibility | Require an independent operated contractor, paid customer-owned towel job and the declared fuel, textile, cleaning and sewer routes. Reject self-service, solvent, pressing-only, household employment and out-of-scope textiles or soil. Split combined books and reject unknown mixed process or custody. | unsd-cpc3-other-textile-2025; long-island-hotel-laundry |\n| `validate_output` | accepted_towel_service | Require verified delivered dry accepted mass strictly above zero, required qualifiers and actual end times. Reject gross intake, basket, wet mass, machine rating, billing weight, retry output and unsupported acceptance as denominators. | long-island-hotel-laundry; eu-pef-annex-i |\n| `validate_treatment` | wash and drying streams | Require actual water, pretreatment, receiving sewer and treatment link. Reject unaccounted bypass or missing material treatment/balance. Keep screened solids and lint separate from wastewater, constituent mass and actual direct releases. Reject treating whole raw effluent as elementary emissions or copy-pasting disposal jurisdictions. | pwd-commercial-lint-2013; epa-watersense-laundry-2023 |\n| `validate_fuel` | heat, utility and stack accounting | Reject duplicate gas/useful heat, whole-plant allocations without physical accounting, blanket absence of direct combustion emissions and dryer emission factors selected from unrelated boilers. Require actual fuel performance and confirmed upstream versus foreground emission scope. | epa-natural-gas-combustion; unimac-industrial-tumble; eu-pef-annex-i |\n| `validate_shares` | assets, loops and coverage | Verify actual logs for routes, rewash, returns, asset life fractions and supplier scope. Reject resetting asset shares, duplicate truck and provider transport, or an unsupported full-lifecycle claim where material flow, supplier, emission or treatment linkage is missing. | eu-pef-annex-i |\n\n"
       headings:
@@ -1409,12 +1414,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 59631
-              line: 739
+              offset: 59544
+              line: 737
               column: 1
             end:
-              offset: 59653
-              line: 739
+              offset: 59566
+              line: 737
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1550,67 +1555,67 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_59631"
+      unit_id: "normative_59544"
       source_span:
         start:
-          offset: 59726
-          line: 743
+          offset: 59639
+          line: 741
           column: 1
         end:
-          offset: 60128
-          line: 743
+          offset: 60041
+          line: 741
           column: 403
     - pointer: "/validation_rules/1"
       rule_id: "validate_output"
       identity_kind: "explicit"
-      unit_id: "normative_59631"
+      unit_id: "normative_59544"
       source_span:
         start:
-          offset: 60129
-          line: 744
+          offset: 60042
+          line: 742
           column: 1
         end:
-          offset: 60457
-          line: 744
+          offset: 60370
+          line: 742
           column: 329
     - pointer: "/validation_rules/2"
       rule_id: "validate_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_59631"
+      unit_id: "normative_59544"
       source_span:
         start:
-          offset: 60458
-          line: 745
+          offset: 60371
+          line: 743
           column: 1
         end:
-          offset: 60903
-          line: 745
+          offset: 60816
+          line: 743
           column: 446
     - pointer: "/validation_rules/3"
       rule_id: "validate_fuel"
       identity_kind: "explicit"
-      unit_id: "normative_59631"
+      unit_id: "normative_59544"
       source_span:
         start:
-          offset: 60904
-          line: 746
+          offset: 60817
+          line: 744
           column: 1
         end:
-          offset: 61316
-          line: 746
+          offset: 61229
+          line: 744
           column: 413
     - pointer: "/validation_rules/4"
       rule_id: "validate_shares"
       identity_kind: "explicit"
-      unit_id: "normative_59631"
+      unit_id: "normative_59544"
       source_span:
         start:
-          offset: 61317
-          line: 747
+          offset: 61230
+          line: 745
           column: 1
         end:
-          offset: 61658
-          line: 747
+          offset: 61571
+          line: 745
           column: 342
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1651,15 +1656,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_59631"
+      unit_id: "normative_59544"
       source_span:
         start:
-          offset: 59631
-          line: 739
+          offset: 59544
+          line: 737
           column: 1
         end:
-          offset: 59653
-          line: 739
+          offset: 59566
+          line: 737
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1668,5 +1673,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4ea1f1859c85b4bdd4b43778c75f0f2cf7cfbff934e02d82dac8b1b9b5d1c5bf"
-  generated_content_sha256: "sha256:1a45ee290a0eac2d408c56869cd5671e63d6f07bc3ecbceeb037e8338944beb3"
+    sha256: "sha256:7f68869eaa21cbeeb3aa323860d7b3b76cf2de20bf8f3001af301ca5cb691dd7"
+  generated_content_sha256: "sha256:22de4596311f2dc0fdeff3a5154273670c4c04b29f00a60d76010d0b5179ffc9"

@@ -720,12 +720,10 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `normalize_delivered` | 所有清单行 | 同一可比队列的可归属交换量合计除以该队列经核实验收的调湿干态千克合计，包括返工和防护返程。组合时用合计值之比，不采用批次比率平均、吞吐归一化或将失败批次计入分母。 | cp_accept; cp_custody_pickup; cp_custody_return; 归属交换量合计 | 每 1 kg 参考流的交换量 | eu-pef-annex-i |
-| `reconcile_heat` | 热水装置及烘干机 | 按分表或已核对实测支路拆分燃气，确认供应热值及基准。共用热水器按实测热水质量、比热及进水至使用的实测温升，记录热回收和损失份额并核对；有效热不得另计燃料。按需用实测流量及浓度区分烘干排风中织物水分和燃烧水。 | cp_plant_hotwater; cp_plant_wash; cp_plant_dry; cp_plant_pretreat; cp_plant_return; cp_water_wash; cp_water_pretreat; cp_water_dry | 每 1 kg 参考流归属的公用工程及分配排放 | epa-watersense-laundry-2023; doe-loews-laundry-heat; unimac-industrial-tumble |
+| `reconcile_heat` | 热水装置及烘干机 | 按分表或已核对实测支路拆分燃气，确认供应热值及基准。共用热水器按实测热水质量、比热及进水至使用的实测温升，记录热回收和损失份额并核对；有效热不得另计燃料。按需用实测流量及浓度区分烘干排风中织物水分和燃烧水。 | cp_plant_hotwater; cp_plant_dry; cp_water_dry | 每 1 kg 参考流归属的公用工程及分配排放 | epa-watersense-laundry-2023; doe-loews-laundry-heat; unimac-industrial-tumble |
 | `reconcile_liquor` | 新水、污水及截留残渣 | 将新水、带入含水及外供液体与管网排水、蒸发、残留和存储量核对，内部回用量相消。采用相符体积和代表性浓度换算污染负荷质量。筛分残余物和其他截留固体分别路由。 | cp_water_wash; cp_water_pretreat; cp_water_dry; cp_custody_pickup; cp_custody_return; cp_chem | 每 1 kg 参考流各去向的量 | pwd-commercial-lint-2013; epa-watersense-laundry-2023 |
 | `reconcile_assets_routes` | 耐用资产及运输 | 将资产清单乘以核实的寿命驱动量份额，核对含尚未分配部分的累计份额，并仅计一次处理。共用物流仅按可追溯路段及有物理依据的用量份额分配，使用吨公里时以有据载荷乘距离。 | cp_assets; cp_route_pickup; cp_route_return | 每 1 kg 参考流的资产及路线量 | eu-pef-annex-i |
-
 | `retirement_mass` | retired_washer | 各实证退役净质量 kg 乘以可归属同类洗涤活动与有依据的全用户同一寿命驱动活动之比。已分配及剩余份额之和为 1，退役时实际累计份额核对至 1。仅汇总互不重叠的 kg，去除机器、部件或废物供应方已计处理，再除以同批组核实验收的稳定干毛巾正质量 kg。 | cp_washer_retirement; cp_assets; cp_accept | 每 1 kg 参考流的分配洗脱机废物 kg | eu-pef-annex-i |
-
 
 ### 数据质量要求
 
