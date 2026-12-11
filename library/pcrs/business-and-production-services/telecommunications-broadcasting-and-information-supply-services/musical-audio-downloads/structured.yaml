@@ -3,201 +3,314 @@ generated_from: markdown
 source_markdown: pcr.en-US.md
 product_category_identity:
   canonical_pcr_id: "pcr.business-and-production-services.telecommunications-broadcasting-and-information-supply-services.musical-audio-downloads"
-  classification_refs: "CPC 3.0 84321; exact; accepted scoped mapping; docs/adr/2026-11-27-review-149-existing-methods-original-ids.md"
-  covered_products: "Complete locally stored musical audio file packages; declared track or album configuration"
-  excluded_products: "Streams; broadcasts; non-musical audio; video; physical media; originals and rights-only sales"
-  representative_product: "One accepted download of an identified music track; album configurations use the same complete-package method"
-  production_route: "Approved master → file preparation and acceptance → origin/cache hosting → transfer → local file acceptance"
-  market_state: "Delivered musical audio file package, version and use conditions declared"
+  classification_refs: "CPC3.0 84321 Musical audio downloads; semantic category context is not accepted mapping evidence"
+  covered_products: "Downloadable locally storable musical recording files, specified whole track/album/compilation or explicitly licensed excerpt, actual encodings/quality and delivery routes"
+  excluded_products: "Streaming-only/transient-buffer audio, non-musical audio/audiobooks/podcasts, video, physical media, music originals as reference output and rights-only/royalty-only transfers"
+  representative_product: "One complete locally accepted copy of the defined musical recording package/version and quality; a track and album or excerpt are distinct configurations"
+  production_route: "Composition/performance/recording master or attributable reused master → revision/encoding/metadata/artwork/QA → origin/cache/CDN/network → local integrity/usability acceptance; disjoint owned/provider stages"
+  market_state: "Actually delivered musical recording object with traceable use conditions and local storage, not a click, sale, licence grant or listening claim"
 functional_unit:
-  what: "Deliver a complete usable local copy of the declared musical audio recording package"
-  how_much: "1 item; one successful complete package delivery"
-  how_well: "Exact release/track list, declared encoding and audio parameters; byte integrity and decode/playability accepted under documented checks"
-  how_long_or_cycle: "One completed download through local file acceptance; actual preparation and hosting intervals allocated to the observed delivery cohort; no listening lifetime implied"
+  what: "Deliver a complete usable local copy of the expressly promised musical recording object"
+  how_much: "One successful accepted package: specified track, album/ordered track set or explicitly supplied music excerpt; Item(s) counts configured packages, not songs listened to"
+  how_well: "Master/release/version, exact track/segment extent and order, audio duration, codec/container, bitrate mode or sample rate/bit depth as applicable, channels, required metadata/artwork/DRM resources, integrity and documented decode/usability acceptance"
+  how_long_or_cycle: "Matched full submitted-request/authorization cohort through declared completion/failure cutoff and actual supported stages; calendar content/hosting/resource pools independently bounded. No annual rights or listening lifetime implied."
   reference_flow_link: "accepted_download"
 system_boundary:
   rules:
-    - rule_id: boundary_delivery
-      applies_to: "delivery_system"
-      rule: "Include actual file ingestion, format preparation or verification, release QA, origin/cache storage and replicas, transfer attempts and local receipt through integrity acceptance. Splitting sites/providers does not exclude an essential segment; missing data require explicit incomplete coverage."
+    - rule_id: boundary_content
+      applies_to: "foreground_system_boundary"
+      rule: "Include attributable composition/arrangement/performance/recording/mixing/mastering, required package artwork/metadata, actual remaster/revision/transcoding/QA and download/DRM software. Whole master-production supplier or disjoint own resources replace overlapping stages. Shared downloads/streaming/physical releases/formats/channels retain complete beneficiary denominators. Royalty-free/public-domain or previously produced master is not zero; missing historic production is a gap, never invented studio hours."
       source_ids:
-        - un-cpc3-music
-        - bandcamp-formats
-    - rule_id: boundary_layers
-      applies_to: "recording_master; server_hardware; router_hardware; receiving_computer"
-      rule: "Core foreground starts after source recording approval. Report recording/performance/composition production separately and link only an evidenced attributable upstream inventory. Hardware production and end-of-life belong in identified asset/provider layers. Do not call foreground electricity alone complete product LCA."
+        - unsd-cpc30-music
+        - itu-l1410-2024
+    - rule_id: boundary_ict
+      applies_to: "foreground_system_boundary"
+      rule: "Include actual origin/backup/replica/archive/storage/CDN/cache, licensing/payment/authentication, transfer/access/control, local receiving/write/decompression/verification, their manufacture/transport/install/maintenance/EOL and power/cooling/backup. Required studio/instruments/venue/acoustic works/media or further network/device types must be concrete extra atomic inputs where actually outside complete suppliers; listed examples are not a default studio or topology."
       source_ids:
-        - gsf-sci110
-    - rule_id: boundary_actual
-      applies_to: "all inventory rows"
-      rule: "Instantiate each actual fuel, chemical, cooling water supply, wastewater, solid waste, material, additional device and substantiated elementary emission as a separate atomic row with measured amount and property. There is no mandatory on-site CO2, NOx or water emission for an electrically operated download. Upstream electricity emissions are not direct emissions. Absent exchanges need route evidence; unresolved identities are not cut-offs."
+        - itu-l1410-2024
+    - rule_id: boundary_object
+      applies_to: "foreground_system_boundary"
+      rule: "Complete means the actual promised object: whole track/album or clearly defined music excerpt, with required files/metadata/resources and usable local copy under declared conditions. Stream-only buffers, requests, licence/payment or HTTP200/206/304 alone do not prove accepted stored copy. Same-version ranges/resume/retries are reconciled at the receiver with integrity evidence; locally stored service type is assessed on actual function, not filename."
       source_ids:
-        - gsf-sci110
-    - rule_id: boundary_use
-      applies_to: "post_acceptance"
-      rule: "Exclude subsequent offline listening, storage retention after the declared download acceptance, user travel, unrelated platform browsing/streaming, advertising and rights-only transactions from core delivery. A full music-use comparison must separately add matched playback, retention, equipment and original-production scenarios."
+        - unsd-cpc30-music
+        - rfc9111-cache
+        - rfc9317-media
+    - rule_id: boundary_supply
+      applies_to: "foreground_system_boundary"
+      rule: "Keep reserved/idle/prefetch/cache fill-refresh-eviction, failed/corrupt/partial work and outages. Calendar S covers pre-request/inter-request content and infrastructure holding; allocate/conserve these pools, not merely disclose annual totals. Cache hit does not imply zero cache/network/user lifecycle;304 is validation rather than another full musical object."
       source_ids:
-        - un-cpc3-music
+        - rfc9111-cache
+        - rfc9317-media
+        - itu-l1410-2024
+    - rule_id: boundary_supplier
+      applies_to: "foreground_system_boundary"
+      rule: "Complete native supplier service or disjoint expanded resource stages are alternatives; separately model baseline/variable work only where actually disjoint. Record actual fixed/mobile/satellite network routes, user device and all included stages. Uncovered space/launch/ground/network/hardware/content/EOL is a gap or supplementary actual inventory, not zero."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: boundary_downstream
+      applies_to: "foreground_system_boundary"
+      rule: "Primary delivery ends at complete locally stored usable acceptance; no person is assumed to listen. Post-acceptance retention/playback/deletion/backup and future re-download/DRM support are declared actual or labelled scenario stages with finite dates/uses/energy/device shares; report separate downstream results and any full music-use result only with that supported added scope. Actual contractually required delivery/support work is not hidden by this boundary. Do not add hypothetical plays or call delivery-only results a complete listening lifecycle."
+      source_ids:
+        - unsd-cpc30-music
+        - itu-l1410-2024
+        - rfc9317-media
 boundary_abstraction:
-  declared_starting_condition: "Approved musical recording master with known version, provenance and use conditions"
-  starting_condition_role: "Foreground delivery interface; original creation remains a separately identified upstream layer"
-  product_classification_scope: "Downloadable locally stored musical recordings; classification is descriptive, not an allocation boundary"
-  recursive_input_rule: "Record acquired already prepared musical files once at the supplier interface; do not repeat their upstream encoding or original creation"
-  upstream_dataset_requirement: "Obtain compatible recording-production, hardware and provider inventories for linked layers; disclose unavailable layers"
-  disclosure: "Name endpoints, responsibility, original and hardware linkage, storage period, provider overlap, receiver coverage and downstream exclusions"
+  declared_starting_condition: "Defined musical master/release/object/use conditions and actual matched delivery cohort plus independent calendar resource scope, from attributable content production through local acceptance"
+  starting_condition_role: "Functional scope; an approved inherited master is not a zero-impact gate or waiver of original production"
+  product_classification_scope: "Downloadable locally storable musical recording files; no automatic inclusion of streams, nonmusical audio, physical media or rights-only sales"
+  recursive_input_rule: "Record purchased masters/prepared files or provider stages once at exact native interfaces; stop expansion at compatible complete upstream coverage and do not add its content/encoding/device/energy/EOL again"
+  upstream_dataset_requirement: "Actual recording/content/software, materials/equipment/energy, hosting/CDN/network/local receiver and treatment inventories, with native units, quality, dates and exact included stages; missing layers remain gaps"
+  disclosure: "Promised object/quality/acceptance, cohort versus throughput result, calendar pools and conservation, historic master and asset allocation, providers/local devices and separate downstream playback/retention/support"
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Complete musical audio download"
+    name: "Complete musical recording download delivery"
     uuid: ""
   flow_property_ref:
     uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
   unit_group_ref:
     uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
-  reference_unit: "item"
+  reference_unit: "Item(s)"
   required_qualifiers:
-    - "recording/release identifier"
-    - "track sequence and package configuration"
-    - "audio duration"
-    - "codec/container"
-    - "bitrate mode or sample rate/bit depth as applicable"
-    - "channel configuration"
-    - "file manifest"
-    - "hashes and actual bytes"
-    - "bundled artwork/metadata"
-    - "reuse/use conditions"
-    - "acceptance endpoint and method"
-    - "cohort period and accepted counts"
-    - "hosting/cache/backup interval and replicas"
-    - "network segments and receiver type"
-    - "provider scope"
-    - "electricity region/voltage"
-    - "original/hardware layer linkage"
+    - "complete promised recording object/track list or excerpt extent"
+    - "master/release/version and use conditions"
+    - "codec/container/audio duration/bitrate mode or sample rate/bit depth/channels"
+    - "exact files/resources/hash and bytes"
+    - "integrity/decode usability and local endpoint"
+    - "licence/payment/request/receipt/playback event distinction"
+    - "result kind full cohort or bounded period throughput"
+    - "cohort entry/cutoff/completion/failed/in-progress bridge"
+    - "independent calendar scope S and complete content/baseline pools"
+    - "annual service/usage and zero-output reports"
+    - "storage/cache/replicas/prefetch"
+    - "sender/receiver layer/direction"
+    - "provider/native unit/lifecycle segments"
+    - "historical master production/beneficiaries"
+    - "actual devices/lives/mass/stock changes/EOL"
+    - "downstream retention/playback/support scope"
+    - "allocation and uncertainty"
 reference_flows:
   []
 measurement_rules:
-  - id: reference_count
-    applies_to: "accepted_download"
+  - id: configured_reference
+    applies_to: "accepted_download and all inventory"
     required_property_ref:
       name: "Number of items"
       uuid: ""
-    required_unit: "item"
-    rule: "1 item = one complete accepted download package; cp_acceptance deduplicates retries and log events. Bytes, audio minutes, purchases and rights do not replace delivered-package count."
-  - id: energy_conversion
-    applies_to: "prepare_electricity; hosting_electricity; network_electricity; receiving_electricity"
+    required_unit: "Item(s)"
+    rule: "One complete specified musical-download package per reference flow; fixed output1 Item(s). Only positive matched accepted count U normalizes other exchanges once. File count, audio duration, bytes, rights, purchases and plays remain separate."
+  - id: observation_windows
+    applies_to: "all resources"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Define actual W=[start,end) windows with timestamps/timezone and positive duration H. Calendar S is independently declared from content holding/reservation/service evidence, not short request activity; cohort resources may span years. Historical own production uses its actual original windows before recording-content allocation."
+  - id: content_identity
+    applies_to: "musical object and acceptance"
+    required_property_ref:
+      name: "Recording identity"
+      uuid: ""
+    required_unit: "version; file/resource ID"
+    rule: "Bind master/release, ordered tracks or precise promised excerpt and required resource manifest/hash. A supplied excerpt is complete only to that extent; incomplete preview is not complete promised full track. Audio quality and usable local storage must be evidenced, not inferred from file extension, HTTP status or payment."
+  - id: traffic_units
+    applies_to: "actual transfer ledger"
+    required_property_ref:
+      name: "Data quantity"
+      uuid: ""
+    required_unit: "octet; GB"
+    rule: "GB=10^9 eight-bit bytes; GiB=2^30bytes. Fix layer/headers/compression/direction/endpoints. Do not add sender and receiver observations of one transfer; separate actual wire/control/retry/prefetch traffic from unique accepted content. No bitrate-to-energy conversion."
+  - id: electrical_units
+    applies_to: "actual electricity"
+    required_property_ref:
+      name: "Energy"
+      uuid: ""
+    required_unit: "MJ"
+    rule: "MJ=3.6*kWh. Power/time estimates require actual configuration/state measurements. Provider electricity, UPS/cooling and included end-use grid losses are counted once."
+  - id: electricity_identity
+    applies_to: "platform_power, creation_power, user_power, support_power"
     required_property_ref:
       name: "Net calorific value"
       uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
-    rule: "Preserve the public electrical-energy property; 1 kWh = 3.6 MJ exactly. Distinguish power in W from energy in kWh; record meter integration interval. Source: nist-si-conversion."
-  - id: scope_units
-    applies_to: "all inventory rows"
+    rule: "Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66; verified below1kV end-use flow only for matching actual voltage/place/year/consumption mix/delivery-loss scope. Other supplies need separate matched identity."
+  - id: asset_units
+    applies_to: "all actual hardware/EOL"
     required_property_ref:
-      name: "Declared exchange property"
+      name: "Number of items; Mass"
       uuid: ""
-    required_unit: "Declared row unit"
-    rule: "Count source masters, provider jobs and hardware only with their actual definitions and attributable shares. Storage bytes and transmission bytes stay activity records; no unproved bytes-to-energy or rights-to-mass conversion is allowed."
+    required_unit: "Item(s); kg"
+    rule: "Actual stock-change time pieces and observed holding intersection, including idle/off/repair, use finite evidenced calendar life. Measure kg/Item(s) for each real configuration; kg stock stays same mass basis. Lifecycle EOL equivalent is not actual annual waste."
 process_map:
-  - id: preparation
-    name: "Source ingestion, file preparation and release QA"
+  - id: content
+    name: "Recording content and file preparation"
     inclusion: "required"
-    inclusion_condition: "All downloads; transcoding only if actual format conversion occurs"
-    role: "delivery preparation"
-    quantitative_reference: "one complete accepted download"
-  - id: hosting
-    name: "Origin and cache hosting"
+    inclusion_condition: "Actual master/revision/artwork/software production; complete supplier or disjoint own work"
+    role: "Historic initial production and actual current work"
+    quantitative_reference: "Per reference flow"
+  - id: platform
+    name: "Origin, storage and musical download delivery"
     inclusion: "required"
-    inclusion_condition: "Actual hosting interval and replicas; owned or provider route"
-    role: "storage"
-    quantitative_reference: "one complete accepted download"
-  - id: delivery
-    name: "Network transfer and local acceptance"
+    inclusion_condition: "Actual origin/cache/cloud/network outside supplier-included stages"
+    role: "Operation and sole complete accepted download output"
+    quantitative_reference: "1 Item(s)"
+  - id: assets
+    name: "ICT capital and EOL stages"
     inclusion: "required"
-    inclusion_condition: "All actual transfer segments and receiving endpoint"
-    role: "delivery"
-    quantitative_reference: "one complete accepted download"
+    inclusion_condition: "Actual own/leased cohorts and uncovered freight/install/EOL stages for linked processes"
+    role: "Actual-date lifetime equivalents or explicit observed EOL"
+    quantitative_reference: "Per reference flow"
+  - id: user
+    name: "Local receiving and verification"
+    inclusion: "required"
+    inclusion_condition: "Actual download-client/access devices and observed/scenario use outside supplier packages"
+    role: "Device/calendar attribution and local-receipt power"
+    quantitative_reference: "Per reference flow"
+  - id: support
+    name: "Music-delivery service support"
+    inclusion: "required"
+    inclusion_condition: "Attributable provisioning/billing/technical support/offices and maintenance"
+    role: "Observed work/travel/compute"
+    quantitative_reference: "Per reference flow"
 process_inventory:
-  - id: preparation
-    label: "Source ingestion, file preparation and release QA"
+  - id: content
+    label: "Recording content and file preparation"
     inputs:
       product:
-        - row_id: prepare_electricity
-          role: "Alternating current"
-          name: "Alternating current"
+        - row_id: creation_power
+          role: "Content-production low-voltage electricity"
+          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
           flow_type: "product"
           flow_ref:
-            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Electricity for ingestion, encoding when required, metadata assembly and release quality checks. Include failed attempts and the attributable shared computing load. This selected UUID is applicable only to actual CN grid-average user supply below 1 kV. For other electricity regions, voltages or supply routes retain the exchange and verify a matching identity separately; the category remains global. Measure each stage independently and avoid duplicating supplier-inclusive electricity."
+            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
+          description: "Measured disjoint actual meters/scenario states; only compatible below1kV end-use supply. Retain active/idle/standby and failures; do not duplicate provider electricity or included distribution losses."
           amount:
-            expression: "Measured attributable amount per declared reference flow; cp_energy."
-            value_mode: "foreground_record"
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per declared reference flow"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
-              kind: "collected_record"
+              kind: "calculated_from_collection"
               collection_protocol_id: cp_energy
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
             ranges: []
         - row_id: recording_master
-          role: "Musical recording digital master"
-          name: "Musical recording digital master"
+          role: "Musical recording master production service"
+          name: "Musical recording master production service"
           flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional upstream-linked exchange: one identified approved musical recording master, with the evidenced share of its creation burden assigned to this download cohort. A reusable master is not physically recreated for every copy. Retain separate recording-production inventory and beneficiary ledger; a licensing price does not measure its environmental burden. If this layer is unavailable disclose an unlinked upstream layer, never zero creation burden."
+          property_unit: "Number of items / Item(s)"
+          description: "One configured actual master-production job, including composition/arrangement/performance/recording/mixing/mastering only as actually covered. Complete supplier stages replace overlapping own resources or other production jobs. Initial or inherited master resources are built from original production windows and attributed through content_attribution; royalty price is not an environmental factor."
           amount:
-            expression: "Measured attributable amount per declared reference flow; cp_master."
-            value_mode: "foreground_record"
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per declared reference flow"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_master
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_content
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
             ranges: []
-        - row_id: transcode_job
-          role: "Musical audio transcoding job"
-          name: "Musical audio transcoding job"
+        - row_id: recording_revision
+          role: "Musical recording revision production service"
+          name: "Musical recording revision production service"
           flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional: an external provider actually delivers one specified transcoding job for this musical release. Define source/target format, file manifest, job completion and included energy/device scope. Allocate one completed batch job across its actual beneficiaries; do not add owned electricity for an already provider-covered operation. No re-encoding is required for a ready compatible file."
+          property_unit: "Number of items / Item(s)"
+          description: "Actual configured remix/remaster/revision work, with source/new version and stage coverage. Distinguish maintenance of the same master from a substantively new production cohort; do not repeat underlying composition/performance automatically."
           amount:
-            expression: "Measured attributable amount per declared reference flow; cp_provider."
-            value_mode: "foreground_record"
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per declared reference flow"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_provider
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_content
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
             ranges: []
-        - row_id: server_hardware
-          role: "Computing server"
-          name: "Computing server"
+        - row_id: package_artwork
+          role: "Musical release package artwork production service"
+          name: "Musical release package artwork production service"
           flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional: attributable production and end-of-life share of one specified owned computing server used in preparation or hosting. Count the actual device configuration and assign its documented reserved-time/resource fraction over evidenced installed life, once across disjoint stages. Do not substitute a generic software service or count one whole server per download."
+          property_unit: "Number of items / Item(s)"
+          description: "Actual artwork/cover/required booklet or metadata production outside complete master/provider stage; record exact included content and shared formats/channels. It does not turn the reference output into a book or image product."
           amount:
-            expression: "Measured attributable amount per declared reference flow; cp_device."
-            value_mode: "foreground_record"
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per declared reference flow"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_device
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_content
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
+            ranges: []
+        - row_id: audio_transcoding
+          role: "Musical audio transcoding and release preparation service"
+          name: "Musical audio transcoding and release preparation service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual configured source-to-target audio job including agreed verification, metadata/package assembly and QA only as covered. Ready compatible files need not be re-encoded. Capture failures and shared versions/formats once; bitrate/size is not energy."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_content
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: software_creation
+          role: "Musical download-client software development service"
+          name: "Musical download-client software development service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual attributable client/DRM/authentication software production job separate from runtime. Document versions, shared applications/users and finite evidenced reuse; no double-counting platform-included generic software."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_content
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: production_travel
+          role: "Passenger-car recording-production travel"
+          name: "Passenger-car recording-production travel"
+          flow_type: "product"
+          property_unit: "Transport performance / person-km"
+          description: "Actual recording-project person-km with measured occupancy/routes and matched service LCI. Historic initial trips enter the original production job before recording-content attribution; current revisions use actual resources. Not annual maintenance or capital freight; supplier-included trips excluded."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_content
+              source_ids:
+                - itu-l1410-2024
             ranges: []
       waste:
         []
@@ -210,49 +323,220 @@ process_inventory:
         []
       elementary:
         []
-  - id: hosting
-    label: "Origin and cache hosting"
+  - id: platform
+    label: "Origin, storage and musical download delivery"
     inputs:
       product:
-        - row_id: hosting_electricity
-          role: "Alternating current"
-          name: "Alternating current"
+        - row_id: platform_power
+          role: "Platform low-voltage electricity"
+          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
           flow_type: "product"
           flow_ref:
-            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Electricity for the actual origin and cache storage intervals, retrieval and reserved capacity allocated to this release cohort. Include measured cooling and idle scope when attributable, with separate backup/redundancy records. Storage byte-time is an activity driver requiring meter reconciliation; it is not electrical energy. This selected UUID is applicable only to actual CN grid-average user supply below 1 kV. For other electricity regions, voltages or supply routes retain the exchange and verify a matching identity separately; the category remains global. Measure each stage independently and avoid duplicating supplier-inclusive electricity."
+            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
+          description: "Measured disjoint actual meters/scenario states; only compatible below1kV end-use supply. Retain active/idle/standby and failures; do not duplicate provider electricity or included distribution losses."
           amount:
-            expression: "Measured attributable amount per declared reference flow; cp_energy."
-            value_mode: "foreground_record"
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per declared reference flow"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
-              kind: "collected_record"
+              kind: "calculated_from_collection"
               collection_protocol_id: cp_energy
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
             ranges: []
-        - row_id: hosting_reservation
-          role: "Musical audio file hosting reservation"
-          name: "Musical audio file hosting reservation"
+        - row_id: cloud_compute
+          role: "Configured virtual-machine hosting service"
+          name: "Configured virtual-machine hosting service"
           flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional outsourced alternative: one supplier-defined hosting reservation for the identified file version, capacity, interval and replica configuration. Obtain its underlying storage activity and energy/device inventory, then attribute the covered portion per delivery. A monetary hosting invoice alone is insufficient. Exclude the same provider-covered burden from owned rows."
+          property_unit: "Time / h"
+          description: "Actual VM-hour with vCPU/memory/region/SLA, baseline and lifecycle scope; includes only declared complete cloud stages."
           amount:
-            expression: "Measured attributable amount per declared reference flow; cp_provider."
-            value_mode: "foreground_record"
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per declared reference flow"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_provider
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
+            ranges: []
+        - row_id: object_storage
+          role: "Object storage service, reserved 1GB-hour package"
+          name: "Object storage service, reserved 1GB-hour package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One package is1 decimalGB-hour; integrate actual reserved bytes over hours/10^9. Record replicas, backups and retrieval; avoid double-counting included copies or cloud compute."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cdn_delivery
+          role: "CDN edge content delivery service, 1GB package"
+          name: "CDN edge content delivery service, 1GB package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "One package is1GB at exact provider edge egress layer; actual transfer includes partial/retry/prefetch where billed/physical scope does. This is not count of completed recordings."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cdn_reservation
+          role: "Configured CDN edge availability service"
+          name: "Configured CDN edge availability service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Actual reserved edge configuration/hour including zero delivery; use only disjoint baseline or a complete provider package, not both."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: network_transfer
+          role: "Internet data transport service, 1GB package"
+          name: "Internet data transport service, 1GB package"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual network handover/layer and complete route;1GB package of measured transport, not a recording. Exclude provider-included CDN/hosting/network segments and include actual fixed/mobile/satellite route stages."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: network_availability
+          role: "Configured Internet access availability service"
+          name: "Configured Internet access availability service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Actual access/reserved capacity hours and quality; allocate zero-use baseline physically, not traffic only. Avoid adding full subscribed network service twice."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: licence_runtime
+          role: "Configured digital recording licensing and authentication service"
+          name: "Configured digital recording licensing and authentication service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Actual reserved licence/authentication platform hour with user/concurrency scope and included stages; separate runtime from content rights price and initial software production."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: backup_diesel
+          role: "Backup diesel"
+          name: "Diesel fuel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: normalize_service. Include actual tests and outages; fuel supply excludes separately inventoried onsite combustion."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cooling_water
+          role: "Cooling make-up water"
+          name: "Tap water"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Calculation rules: water_balance; normalize_service. Actual water-cooled systems only; reconcile storage, liquid streams and water-only releases."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: r410a_input
+          role: "Separately purchased R410A make-up"
+          name: "Refrigerant R410A"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: normalize_service. Only separately purchased bulk R410A. Factory precharge inside equipment LCI is not a second bulk input, but its contained mass is an external stock-boundary entry. Other actual refrigerants are separate specific rows."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
             ranges: []
       waste:
         []
@@ -260,371 +544,1537 @@ process_inventory:
         []
     outputs:
       product:
-        []
-      waste:
-        []
-      elementary:
-        []
-  - id: delivery
-    label: "Network transfer and local acceptance"
-    inputs:
-      product:
-        - row_id: network_electricity
-          role: "Alternating current"
-          name: "Alternating current"
+        - row_id: recovered_r410a
+          role: "Recovered R410A bulk product export"
+          name: "Recovered refrigerant R410A"
           flow_type: "product"
-          flow_ref:
-            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Electricity for measured foreground download transport equipment and access network within the declared responsibility boundary. Reconcile session traffic, retries and shared reserved load to the same-period meter or supplier inventory. Do not multiply GB by an invented kWh/GB coefficient; remote provider-covered transport uses transmission_session instead. This selected UUID is applicable only to actual CN grid-average user supply below 1 kV. For other electricity regions, voltages or supply routes retain the exchange and verify a matching identity separately; the category remains global. Measure each stage independently and avoid duplicating supplier-inclusive electricity."
+          property_unit: "Mass / kg"
+          description: "Calculation rules: normalize_service. Only separately recovered bulk gas accepted as reusable product. Internal storage transfers and charge remaining inside departing equipment are not a second gas export. No automatic avoided-production credit."
           amount:
-            expression: "Measured attributable amount per declared reference flow; cp_energy."
-            value_mode: "foreground_record"
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per declared reference flow"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_energy
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
             ranges: []
-        - row_id: router_hardware
-          role: "IP packet router"
-          name: "IP packet router"
-          flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional: one specified owned router participates in the transfer boundary. Attribute its device production and end-of-life share using documented capacity reservation, time and installed-life evidence. Actual switches, optical terminals or storage drives are distinct devices requiring their own rows if present; this router is not their proxy."
-          amount:
-            expression: "Measured attributable amount per declared reference flow; cp_device."
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "process_output"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_device
-              source_ids:
-                - gsf-sci110
-            ranges: []
-        - row_id: transmission_session
-          role: "Musical audio download transmission session"
-          name: "Musical audio download transmission session"
-          flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional: an external network provider delivers the specified end-to-end session segment. Bind endpoints, transferred file checksum, useful and retransmitted bytes, connection technology, time and included equipment/energy layers. One successful delivered package can require multiple attempts; provider traffic counts do not define the final accepted output."
-          amount:
-            expression: "Measured attributable amount per declared reference flow; cp_provider."
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "process_output"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_provider
-              source_ids:
-                - gsf-sci110
-            ranges: []
-        - row_id: receiving_electricity
-          role: "Alternating current"
-          name: "Alternating current"
-          flow_type: "product"
-          flow_ref:
-            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Electricity attributable to receiving, writing, decompressing when present and checking the delivered files on the specified local device until acceptance. Use controlled measured sessions or valid device telemetry and disclose sampling. Subsequent offline playback, retention and repeat listening are separate use scenarios. This selected UUID is applicable only to actual CN grid-average user supply below 1 kV. For other electricity regions, voltages or supply routes retain the exchange and verify a matching identity separately; the category remains global. Measure each stage independently and avoid duplicating supplier-inclusive electricity."
-          amount:
-            expression: "Measured attributable amount per declared reference flow; cp_energy."
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "process_output"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_energy
-              source_ids:
-                - gsf-sci110
-            ranges: []
-        - row_id: receiving_computer
-          role: "Receiving computer"
-          name: "Receiving computer"
-          flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional computer-receiver route: attributable share of one actual receiving computer with declared configuration and measured session use. Other receiving devices remain covered but require their own atomic device identity and evidence; this computer is not a smartphone proxy. Document installed life and reserved resources, without invented device life or mass."
-          amount:
-            expression: "Measured attributable amount per declared reference flow; cp_device."
-            value_mode: "foreground_record"
-            specificity: "site_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "process_output"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_device
-              source_ids:
-                - gsf-sci110
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
         - row_id: accepted_download
-          role: "Complete musical audio download"
-          name: "Complete musical audio download"
+          role: "Complete musical recording download delivery"
+          name: "Complete musical recording download delivery"
           flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "One accepted delivered file package of the declared musical recording version: one track or one declared complete album, with ordered track list, encoding and integrity checks. Count only a completed local delivery, not a sale, click, stream, partial transfer or duplicate log event. Failed work remains in the input ledger."
+          property_unit: "Number of items / Item(s)"
+          description: "Fixed output1 Item(s) for one complete promised musical object/quality/version accepted locally. A specified licensed excerpt is complete only for that extent. Never allocate or divide this fixed output; request/rights/payment/HTTP/file acceptance/playback stay distinct."
           amount:
-            expression: "1 item"
+            expression: "1 Item(s)"
             value_mode: "fixed_value"
             specificity: "site_specific"
             basis:
-              text: "per declared reference flow"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_acceptance
+              kind: "source_rule"
+              collection_protocol_id: cp_function
               source_ids:
-                - un-cpc3-music
-                - bandcamp-formats
+                - itu-l1410-2024
             ranges: []
+      waste:
+        - row_id: waste_r410a
+          role: "Recovered R410A bulk waste export"
+          name: "Waste refrigerant R410A"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: normalize_service. Actual separately exported waste for reclamation/destruction; charged-equipment exit is a separate contained-mass movement unless gas was recovered before exit. Later treatment release is not onsite leakage."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cooling_blowdown
+          role: "Cooling blowdown"
+          name: "Cooling tower blowdown wastewater"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Calculation rules: water_balance; normalize_service. Wastewater sent to treatment, separate from evaporated water and liquid drift; not a direct elementary discharge."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        - row_id: water_vapour
+          role: "Cooling evaporation"
+          name: "Water vapour, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: water_balance; normalize_service. Water-only mass, with measured density/composition/storage and all other water outputs supported. Unknown loss is not automatically evaporation; material chemicals in drift are separate species."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: water_drift
+          role: "Cooling droplet drift"
+          name: "Water droplets, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: water_balance; normalize_service. Water-only mass, with measured density/composition/storage and all other water outputs supported. Unknown loss is not automatically evaporation; material chemicals in drift are separate species."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: diesel_co2
+          role: "Generator CO2"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: combustion_species; normalize_service. Use actual engine/load/control-specific measurement or supported species factor and raw fuel consumption. Do not duplicate upstream electricity-generation emissions."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: diesel_nox
+          role: "Generator NOx"
+          name: "Nitrogen oxides, as NO2, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: combustion_species; normalize_service. Use actual engine/load/control-specific measurement or supported species factor and raw fuel consumption. Do not duplicate upstream electricity-generation emissions."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: diesel_pm25
+          role: "Generator PM2.5"
+          name: "Particulate matter, below 2.5 micrometres, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: combustion_species; normalize_service. Use actual engine/load/control-specific measurement or supported species factor and raw fuel consumption. Do not duplicate upstream electricity-generation emissions."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_fuel
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: hfc32_air
+          role: "HFC-32 release"
+          name: "Difluoromethane (HFC-32), to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: refrigerant_release; normalize_service. Use actual whole-boundary release and complete released-mixture fractions, finite/nonnegative and closing to1; chemical mass is not CO2-equivalent mass."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: hfc125_air
+          role: "HFC-125 release"
+          name: "Pentafluoroethane (HFC-125), to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Calculation rules: refrigerant_release; normalize_service. Use actual whole-boundary release and complete released-mixture fractions, finite/nonnegative and closing to1; chemical mass is not CO2-equivalent mass."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cooling
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+  - id: assets
+    label: "ICT capital and EOL stages"
+    inputs:
+      product:
+        - row_id: server_asset
+          role: "Rack-mounted release server"
+          name: "Rack-mounted release server"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: storage_asset
+          role: "Data-storage appliance"
+          name: "Data-storage appliance"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: router_asset
+          role: "Packet router"
+          name: "Packet router"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: switch_asset
+          role: "Ethernet network switch"
+          name: "Ethernet network switch"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: battery_asset
+          role: "Stationary lead-acid battery"
+          name: "Stationary lead-acid battery"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: creation_desktop_asset
+          role: "Content-production desktop computer"
+          name: "Content-production desktop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: creation_monitor_asset
+          role: "Content-production computer monitor"
+          name: "Content-production computer monitor"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: studio_interface_asset
+          role: "Studio audio interface"
+          name: "Studio audio interface"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual own production device/configuration outside complete master/studio package. Measure count/mass/holding and actual project use. Historical recording work uses its original production window and equipment life before separate recording-content attribution; integrated components and shared uses are deduplicated."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: studio_microphone_asset
+          role: "Studio recording microphone"
+          name: "Studio recording microphone"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual own production device/configuration outside complete master/studio package. Measure count/mass/holding and actual project use. Historical recording work uses its original production window and equipment life before separate recording-content attribution; integrated components and shared uses are deduplicated."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: studio_loudspeaker_asset
+          role: "Studio monitor loudspeaker"
+          name: "Studio monitor loudspeaker"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual own production device/configuration outside complete master/studio package. Measure count/mass/holding and actual project use. Historical recording work uses its original production window and equipment life before separate recording-content attribution; integrated components and shared uses are deduplicated."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: studio_headphones_asset
+          role: "Studio monitoring headphones"
+          name: "Studio monitoring headphones"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual own production device/configuration outside complete master/studio package. Measure count/mass/holding and actual project use. Historical recording work uses its original production window and equipment life before separate recording-content attribution; integrated components and shared uses are deduplicated."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_road_tkm
+          role: "Heavy-goods road freight service"
+          name: "Heavy-goods road freight service"
+          flow_type: "product"
+          property_unit: "Transport performance / tkm"
+          description: "Conditional uncovered linked-cohort stage only. Record actual mode/native LCI quantity, loads/routes/job configuration and supplier scope. Alternative road tonne-km/vehicle-km and installation-job/hour bases replace each other for the same stage. Initial life factor and EOL mode follow capital_attribution; recurring annual maintenance is separate."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_road_vkm
+          role: "Heavy-goods road vehicle transport service"
+          name: "Heavy-goods road vehicle transport service"
+          flow_type: "product"
+          property_unit: "Transport performance / vehicle-km"
+          description: "Conditional uncovered linked-cohort stage only. Record actual mode/native LCI quantity, loads/routes/job configuration and supplier scope. Alternative road tonne-km/vehicle-km and installation-job/hour bases replace each other for the same stage. Initial life factor and EOL mode follow capital_attribution; recurring annual maintenance is separate."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_sea
+          role: "Container-ship freight service"
+          name: "Container-ship freight service"
+          flow_type: "product"
+          property_unit: "Transport performance / tkm"
+          description: "Conditional uncovered linked-cohort stage only. Record actual mode/native LCI quantity, loads/routes/job configuration and supplier scope. Alternative road tonne-km/vehicle-km and installation-job/hour bases replace each other for the same stage. Initial life factor and EOL mode follow capital_attribution; recurring annual maintenance is separate."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_air
+          role: "Cargo-aircraft freight service"
+          name: "Cargo-aircraft freight service"
+          flow_type: "product"
+          property_unit: "Transport performance / tkm"
+          description: "Conditional uncovered linked-cohort stage only. Record actual mode/native LCI quantity, loads/routes/job configuration and supplier scope. Alternative road tonne-km/vehicle-km and installation-job/hour bases replace each other for the same stage. Initial life factor and EOL mode follow capital_attribution; recurring annual maintenance is separate."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_install
+          role: "Configured ICT equipment installation service"
+          name: "Configured ICT equipment installation service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional uncovered linked-cohort stage only. Record actual mode/native LCI quantity, loads/routes/job configuration and supplier scope. Alternative road tonne-km/vehicle-km and installation-job/hour bases replace each other for the same stage. Initial life factor and EOL mode follow capital_attribution; recurring annual maintenance is separate."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_install_hour
+          role: "ICT equipment installer service"
+          name: "ICT equipment installer service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Conditional uncovered linked-cohort stage only. Record actual mode/native LCI quantity, loads/routes/job configuration and supplier scope. Alternative road tonne-km/vehicle-km and installation-job/hour bases replace each other for the same stage. Initial life factor and EOL mode follow capital_attribution; recurring annual maintenance is separate."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: capital_crew
+          role: "Initial-installation passenger-car crew travel"
+          name: "Initial-installation passenger-car crew travel"
+          flow_type: "product"
+          property_unit: "Transport performance / person-km"
+          description: "Conditional uncovered linked-cohort stage only. Record actual mode/native LCI quantity, loads/routes/job configuration and supplier scope. Alternative road tonne-km/vehicle-km and installation-job/hour bases replace each other for the same stage. Initial life factor and EOL mode follow capital_attribution; recurring annual maintenance is separate."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: eol_road_tkm
+          role: "Heavy-goods waste collection road freight service"
+          name: "Heavy-goods waste collection road freight service"
+          flow_type: "product"
+          property_unit: "Transport performance / tkm"
+          description: "Conditional uncovered linked-cohort stage only. Record actual mode/native LCI quantity, loads/routes/job configuration and supplier scope. Alternative road tonne-km/vehicle-km and installation-job/hour bases replace each other for the same stage. Initial life factor and EOL mode follow capital_attribution; recurring annual maintenance is separate."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: eol_road_vkm
+          role: "Heavy-goods waste collection vehicle transport service"
+          name: "Heavy-goods waste collection vehicle transport service"
+          flow_type: "product"
+          property_unit: "Transport performance / vehicle-km"
+          description: "Conditional uncovered linked-cohort stage only. Record actual mode/native LCI quantity, loads/routes/job configuration and supplier scope. Alternative road tonne-km/vehicle-km and installation-job/hour bases replace each other for the same stage. Initial life factor and EOL mode follow capital_attribution; recurring annual maintenance is separate."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_capital
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_studio_interface
+          role: "Waste studio audio interface"
+          name: "Waste studio audio interface"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Lifecycle EOL equivalent of the actual device with measured kg/Item(s) once; not observed-year waste, with actual handling ledger and mutually exclusive EOL model."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_studio_microphone
+          role: "Waste studio recording microphone"
+          name: "Waste studio recording microphone"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Lifecycle EOL equivalent of the actual device with measured kg/Item(s) once; not observed-year waste, with actual handling ledger and mutually exclusive EOL model."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_studio_loudspeaker
+          role: "Waste studio monitor loudspeaker"
+          name: "Waste studio monitor loudspeaker"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Lifecycle EOL equivalent of the actual device with measured kg/Item(s) once; not observed-year waste, with actual handling ledger and mutually exclusive EOL model."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_studio_headphones
+          role: "Waste studio monitoring headphones"
+          name: "Waste studio monitoring headphones"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Lifecycle EOL equivalent of the actual device with measured kg/Item(s) once; not observed-year waste, with actual handling ledger and mutually exclusive EOL model."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_server
+          role: "Waste rack-mounted release server"
+          name: "Waste rack-mounted release server"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_storage
+          role: "Waste data-storage appliance"
+          name: "Waste data-storage appliance"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_router
+          role: "Waste packet router"
+          name: "Waste packet router"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_switch
+          role: "Waste ethernet network switch"
+          name: "Waste ethernet network switch"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_battery
+          role: "Waste stationary lead-acid battery"
+          name: "Waste stationary lead-acid battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_creation_desktop
+          role: "Waste content-production desktop computer"
+          name: "Waste content-production desktop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_creation_monitor
+          role: "Waste content-production computer monitor"
+          name: "Waste content-production computer monitor"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+  - id: user
+    label: "Local receiving and verification"
+    inputs:
+      product:
+        - row_id: user_power
+          role: "Local-receipt low-voltage electricity"
+          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
+          description: "Measured disjoint actual meters/scenario states; only compatible below1kV end-use supply. Retain active/idle/standby and failures; do not duplicate provider electricity or included distribution losses."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: music_player_asset
+          role: "Portable digital music player"
+          name: "Portable digital music player"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual receiving/local-storage player configuration, not a default receiver or proof of playback. Include only attributable delivery/acceptance device service; later listening is a separately bounded downstream scenario. asset_attribution uses real holding windows and measured mass."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: tablet_asset
+          role: "Tablet computer"
+          name: "Tablet computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: smartphone_asset
+          role: "Smartphone"
+          name: "Smartphone"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: laptop_asset
+          role: "Laptop computer"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: desktop_asset
+          role: "Desktop computer"
+          name: "Desktop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: home_router_asset
+          role: "Household Internet access router"
+          name: "Household Internet access router"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: optical_modem_asset
+          role: "Optical Internet access terminal"
+          name: "Optical Internet access terminal"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Conditional actual cohort only, with unique ID/configuration and measured mass. Includes manufacture/material stages not already in complete supplier/assembly. asset_attribution uses actual observation/holding-date intersection and evidenced calendar life, including idle/off/repair; shared functions are allocated once."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: waste_music_player
+          role: "Waste portable digital music player"
+          name: "Waste portable digital music player"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Conditional lifecycle EOL equivalent for the actual player, not observed annual waste. Measured kg/Item(s) once; actual retirement/storage/treatment ledger remains separate and mode-exclusive."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_tablet
+          role: "Waste tablet computer"
+          name: "Waste tablet computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_smartphone
+          role: "Waste smartphone"
+          name: "Waste smartphone"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_laptop
+          role: "Waste laptop computer"
+          name: "Waste laptop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_desktop
+          role: "Waste desktop computer"
+          name: "Waste desktop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_home_router
+          role: "Waste household internet access router"
+          name: "Waste household internet access router"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: waste_optical_modem
+          role: "Waste optical internet access terminal"
+          name: "Waste optical internet access terminal"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Modelled lifecycle EOL equivalent for this physical type, not actual annual waste. Measured kg/Item(s) once; kg stocks unchanged. Retain actual retirement/storage/treatment ledger separately; explicit observed-event model replaces overlapping modelled/supplier EOL."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "modelled_estimate"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+  - id: support
+    label: "Music-delivery service support"
+    inputs:
+      product:
+        - row_id: support_power
+          role: "Support low-voltage electricity"
+          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66) / MJ"
+          description: "Measured disjoint actual meters/scenario states; only compatible below1kV end-use supply. Retain active/idle/standby and failures; do not duplicate provider electricity or included distribution losses."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: maintenance_travel
+          role: "Passenger-car maintenance travel service"
+          name: "Passenger-car maintenance travel service"
+          flow_type: "product"
+          property_unit: "Transport performance / person-km"
+          description: "Actual observed-period maintenance/support trips, person-km with actual occupancy and route. Not initial capital delivery or EOL hauling; complete supplier trips excluded."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: support_compute
+          role: "Configured music-delivery support virtual-machine service"
+          name: "Configured music-delivery support virtual-machine service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Actual billing/helpdesk/management compute outside complete platform packages; exact VM unit/configuration."
+          amount:
+            expression: "Attributed quantity per reference flow from the linked collection protocol and declared lifecycle model."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_support
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
       waste:
         []
       elementary:
         []
 allocation_rules:
-  - rule_id: allocation_subdivide
-    applies_to: "all inventory rows"
-    rule: "Separate stages, version cohorts and owned/provider segments before allocation. Use actual workload telemetry and disjoint meter scopes; reconcile the sum of attributed shares and residuals to observed totals. Revenue, licensing value and user numbers are not physical shares."
+  - rule_id: allocation_partition
+    applies_to: "foreground_burden_allocation"
+    rule: "Subdivide direct work/meter/provider stages first. For each remaining homogeneous pool p and each mutually exclusive temporal slice, f_p=driver_target/sum(driver_all_functions) with a complete compatible physical denominator; Q_attributed=sum(raw_Q_p*f_p). Keep active/load-dependent and reserved/idle baseline pools distinct. Device active time, storage byte-hours, measured CPU/work, reserved capacity and packet traffic apply only to physically related pools, not one universal byte factor. Retain all other works/services/users/formats/channels in denominator. DELIVERY also applies calendar_pool_reconciliation to the complete declared calendar pool, including pre-request/inter-request holding, before cohort normalization; request-active windows never replace that calendar pool. No price-based free=zero assumption; justified fallback economic shares require sensitivity."
     source_ids:
-      - gsf-sci110
-  - rule_id: allocation_storage_network
-    applies_to: "hosting_electricity; network_electricity"
-    rule: "Storage capacity-time and transmitted bytes may inform measured causal attribution only with actual reserved load, technology and meter/provider reconciliation. Report idle capacity, replicas, retransmissions and receiver scope. No universal energy-per-GB factor or arbitrary cooling multiplier is prescribed."
+      - itu-l1410-2024
+  - rule_id: allocation_lifecycle
+    applies_to: "foreground_burden_allocation"
+    rule: "Apply date/lifetime or actual-event attribution first to raw asset/content/capital stages, then only the still-unapplied physical sharing, then divide once by U. Already supplier-allocated/recording-specific stage data is not allocated again. Track scope/driver/factor ledger at each step. Fixed accepted_download is never allocated/normalized. No automatic recycling/avoided-physical-release credit; treatment model and substitution claims are separately evidenced."
     source_ids:
-      - gsf-sci110
-  - rule_id: allocation_device
-    applies_to: "server_hardware; router_hardware; receiving_computer"
-    rule: "For each specified device use its actual documented installed-life, reserved-time and resource-capacity share. Reconcile all beneficiaries and do not double count supplier-covered hardware. Distinct devices and noncomputing materials require their own records; no default life or mass is given."
-    source_ids:
-      - gsf-sci110
-  - rule_id: allocation_original
-    applies_to: "recording_master; transcode_job"
-    rule: "Keep original recording creation and reusable encoding work separate from incremental downloads. Use a conserved finite beneficiary ledger for the same master/version across download, stream and physical-release uses. Prefer measured subdivision; closed-cohort allocation must disclose its observation period, excluded beneficiaries and sensitivity. Never divide the full master burden by an invented future sale count or count it once per download."
-    source_ids:
-      - un-cpc3-music
-  - rule_id: allocation_attempts
-    applies_to: "accepted_download"
-    rule: "Include unsuccessful encoding/transfer effort attributable to the studied delivery cohort in the inputs; normalize to complete accepted local deliveries only. Separate repeated successful downloads as separate delivered copies within the same version cohort, while duplicate log entries never inflate output."
-    source_ids:
-      - un-cpc3-music
+      - itu-l1410-2024
 dataset_production:
   collection_protocols:
-    - protocol_id: cp_acceptance
-      process_id: "delivery"
-      flow_role: "complete output"
-      record_type: "acceptance_record"
-      raw_fields: "release ID; ordered files/tracks; hashes; codec and audio parameters; bytes; duration; endpoint; session IDs; attempts; complete accepted count; rights/use conditions"
-      collection_method: "Reconcile server delivery events with local file manifest/integrity and decode acceptance or documented sampled receiver evidence; deduplicate event IDs and distinguish partial transfers"
-      unit: "item"
-      frequency: "Each delivered package"
-      temporal_coverage: "Declared complete cohort interval"
-      site_scope: "Origin, network and actual receiving endpoints"
-      aggregation_rule: "per declared reference flow"
-      quality_evidence: "Version manifest; test results; logs; sampling and failures"
+    - protocol_id: cp_function
+      process_id: "platform"
+      flow_role: "complete promised musical-download acceptance"
+      record_type: "local receiving/version/transaction and resource records"
+      raw_fields: "object/master/release/version; ordered tracks/excerpt/audio parameters; required files/hash/DRM/use conditions; intended recipient/copy; licence/payment/request/acceptance/playback event IDs; local storage/integrity/decode evidence; result kind; entry/cutoff; each member terminal status/date/basis; open members/obligations; mandatory-support completion or full included inventory coverage; all failures/partial/resume/retries/prefetch/cache; calendar S/pools/cohort/other outputs/residual; annual totals"
+      collection_method: "Apply profile_denominator with local acceptance evidence or explicitly qualified representative receiving sample; measure uncertainty/coverage and do not extrapolate server HTTP status into local success. Complete cohort or period-throughput scope must match scope_matching. Verify every member terminal outcome and mandatory-support completion/full compatible inventory coverage; cutoff alone cannot close in-progress work or create failure. Open members or unclosed/uncovered support block complete lifecycle results; retain their ledger and use bounded partial/period or explicitly estimated scenario results without invented future output/resources. Build independent calendar S and resource conservation per calendar_pool_reconciliation. Do not invent annual rights, future output or playback; missing acceptance/cohort/baseline support blocks claimed complete result."
+      unit: "Item(s); h; octet"
+      frequency: "Every object/delivery/version and resource change"
+      temporal_coverage: "Full cohort and independent calendar S; annual slices"
+      site_scope: "Actual source/network/local intended receivers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Manifest/receiving integrity and decode/counters/sampling and conservation"
     - protocol_id: cp_energy
-      process_id: "preparation_hosting_delivery"
-      flow_role: "stage electricity"
-      record_type: "meter_record"
-      raw_fields: "meter; start/end; stage/job; kWh; region/voltage; shared reservation; cooling/idle scope; session/storage/traffic logs; allocation shares; provider overlap"
-      collection_method: "Use calibrated meters or verified telemetry integrated over actual disjoint stage intervals; reconcile facility totals and cohort workloads including retries; test receiving-device sessions separately"
-      unit: "kWh"
-      frequency: "Each run and measured interval"
-      temporal_coverage: "Preparation plus actual storage and transfer interval"
-      site_scope: "All measured owned segments and receiver sample"
-      aggregation_rule: "per declared reference flow"
-      quality_evidence: "Calibration; raw telemetry; period reconciliation; sampling uncertainty"
-    - protocol_id: cp_master
-      process_id: "preparation"
-      flow_role: "upstream master share"
-      record_type: "source_record"
-      raw_fields: "master ID/version; approval; files; provenance/use conditions; creation inventory; benefiting release/use cohorts; allocation shares; cutoff"
-      collection_method: "Inspect approved master and original production inventory; document actual beneficiary subdivision and conserved upstream shares; record unresolved original layer separately"
-      unit: "item"
-      frequency: "Each source/version ledger update"
-      temporal_coverage: "Actual creation and beneficiary reporting horizon"
-      site_scope: "Recording producer and publisher"
-      aggregation_rule: "per declared reference flow"
-      quality_evidence: "Source manifest; upstream records; allocation/sensitivity ledger"
-    - protocol_id: cp_provider
-      process_id: "preparation_hosting_delivery"
-      flow_role: "specific provider delivery"
-      record_type: "supplier_record"
-      raw_fields: "supplier; scoped job/reservation/session ID; version; interval; capacity/bytes; defined item unit; accepted completion; energy/hardware inventory; beneficiary share"
-      collection_method: "Obtain supplier activity and matched inventory with explicit endpoints and included layers; reconcile billed jobs/reservations/sessions to acceptance and partition owned overlap"
-      unit: "item"
-      frequency: "Each provider delivery and period"
-      temporal_coverage: "Matched preparation/storage/transfer cohort"
-      site_scope: "Actual providers and segments"
-      aggregation_rule: "per declared reference flow"
-      quality_evidence: "Contract scope; inventory; raw activity; overlap reconciliation"
-    - protocol_id: cp_device
-      process_id: "preparation_delivery"
-      flow_role: "specific hardware share"
-      record_type: "asset_record"
-      raw_fields: "device ID/model/configuration; device count; production/end-of-life inventory; installed-life evidence; reserved time and resources; total capacity; stage beneficiaries"
-      collection_method: "Reconcile actual asset register and supplier device inventory with workload reservation logs; substantiate life and partition device shares across all beneficiaries"
-      unit: "item"
-      frequency: "Each configuration and reservation period"
-      temporal_coverage: "Actual installed life and studied reservation interval"
-      site_scope: "Owned preparation/hosting, network and receiving devices"
-      aggregation_rule: "per declared reference flow"
-      quality_evidence: "Asset records; device inventories; life evidence; workload shares"
+      process_id: "all"
+      flow_role: "electricity"
+      record_type: "meters/state telemetry and provider LCI"
+      raw_fields: "meter/topology; voltage/mix/loss; interval kWh; active/idle/off/standby; PUE components; device time states; shared functions; provider coverage"
+      collection_method: "Integrate actual interval meters; unmetered state estimates need measured configuration-specific power/time evidence. Never apply a generic kWh/GB factor or infer listening from powered time. Separate total-facility from IT meters/PUE; count each cooling/UPS component once"
+      unit: "kWh; MJ; h"
+      frequency: "Interval or monthly plus configuration changes"
+      temporal_coverage: "Same resource windows as profile; annual totals retained"
+      site_scope: "Actual sites/content work and user population"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meter calibration; state samples; complete meters/provider overlap map"
+    - protocol_id: cp_supplier
+      process_id: "platform"
+      flow_role: "cloud/storage/CDN/network/authentication"
+      record_type: "native contracts/counters and supplier LCI"
+      raw_fields: "configuration; native unit; replicas/cache layers; reserved vsvariable scope; regions; handovers/layers; actual GB/h/requests; all manufacture/use/EOL/content/user stages; supplier segments"
+      collection_method: "Match actual native units and configuration/quality. Storage1GB-hour package=sum(reserved bytes*hours)/10^9; transfer1GB package=matching measured octets/10^9. Distinguish reserved/used capacity and complete-vs-disjoint baseline/variable models. Trace actual fixed/mobile/satellite access, all lifecycle stages or explicit gaps; do not expand already included segments"
+      unit: "h; Item(s); octet; GB"
+      frequency: "Monthly and supplier/configuration changes"
+      temporal_coverage: "All profile resource windows with zero-use baseline"
+      site_scope: "Actual bounded provider segments"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Native invoices/counters and exact stage/segment/replica matrix"
+    - protocol_id: cp_content
+      process_id: "content"
+      flow_role: "master/revision/package/transcode/software"
+      record_type: "actual original-production project and supplier records"
+      raw_fields: "master/release/recording/version/resource IDs; actual composition/arrangement/performance/recording/mix/master/artwork/transcode/software scope; original/revision project dates; own energy/studio devices/instruments/venue/travel; complete supplier job native unit; all download/stream/physical/format/channel beneficiaries; actual release/holding/withdrawal; finite evidenced content life; calendar S/cohort/other-output drivers and unresolved resources"
+      collection_method: "Build each historic own production job at its original project dates, with measured energy/work/travel and equipment/capital/EOL service over that original window; only then apply recording-content life/reuse attribution. A complete supplier master/job replaces its included own stages. Current revision/transcode work uses actual matched dates and includes failed jobs; no automatic repeated master or mandatory re-encoding. Put full release-service equivalents and all pre-request/inter-request holding into calendar_pool_reconciliation, with conserved channel beneficiaries; licensing price/free public domain is not physical burden. Missing historic inventory/life/positive baseline allocation is a gap blocking complete lifecycle delivery."
+      unit: "Item(s); h; kWh; kg; person-km"
+      frequency: "Every project/job/version and beneficiary change"
+      temporal_coverage: "Original historic windows distinct from finite actual release-service S"
+      site_scope: "Actual production and complete channel beneficiaries"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Project/supplier LCI/version/travel/device and conservation ledgers"
+    - protocol_id: cp_assets
+      process_id: "assets_user"
+      flow_role: "each hardware/EOL cohort"
+      record_type: "physical register and actual treatment records"
+      raw_fields: "uniqueID/configuration; measured stock Item(s)/kg; actual install/exit; time slices/stock changes; ongoing proof; total life hours; kg/Item(s); all uses; supplier stages; EOL mode; retirement/storage/treatment masses/dates"
+      collection_method: "Use actual stock-change pieces and half-open observed holding intersection including idle/off/repair. No hypothetical year-end stock*full year. Measure mass per configuration; integrated device/components exclusive. Preserve actual retirement ledger separately from modelled lifetime EOL; use one model per cohort/stage. Add each actual extra host/access-device type as its own specific atomic row, not a combined equipment selector"
+      unit: "Item(s); kg; h"
+      frequency: "Every install/exit/stock change; annual reconciliation"
+      temporal_coverage: "Actual resource windows with dated lifetime evidence"
+      site_scope: "Actual platform/content/user devices outside suppliers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Registers; actual weighing/specification and life evidence; retirement/storage/treatment balance"
+    - protocol_id: cp_capital
+      process_id: "assets"
+      flow_role: "initial freight/install and EOL transport"
+      record_type: "bills of lading/install/collection records"
+      raw_fields: "stage/cohort; native LCI/mode; actual loads/routes/km/return legs; packaging boundary; configured jobs/hours/tools/energy; actual crew/occupancy; covered supplier stages; asset phi; EOL mode/date/carry-in-out"
+      collection_method: "Require complete supplier delivery/install/EOL transport coverage or measured disjoint native stages. Road tkm vsvehicle-km and installationjob vsinstallerhour alternatives are mutually exclusive for one stage; job/hour requires exact configured service LCI. Apply capital_attribution to linked cohort; annual maintenance stays cp_support"
+      unit: "tkm; vehicle-km; person-km; Item(s); h; kg; km"
+      frequency: "Each delivery/install/haul"
+      temporal_coverage: "Actual initial stages may precede observed windows; EOL event/date bridge explicit"
+      site_scope: "Linked asset/cohort stages outside supplier coverage"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Loads/routes/occupancy and job logs; native unit/LCI/stage ledger"
+    - protocol_id: cp_cooling
+      process_id: "platform"
+      flow_role: "water/refrigerant and releases"
+      record_type: "whole-boundary meters/stores/equipment ledger"
+      raw_fields: "water in/out/storage; density/water fractions; evaporation/drift; species; installed+store gas opening/closing; bulk/precharged-equipment in; charged-equipment out; recovered external product/waste; transfers; mixture fractions"
+      collection_method: "Close whole-boundary water and installed-plus-store refrigerant balances with actual data. Internal charging/recovery transfers cancel. Factory precharge enters stock but is not second bulk purchase; charged exits and recovered bulk exports are distinct. Separate direct releases from offsite treatment. Unknown residual is unresolved, not assumed evaporation or fixed leakage rate"
+      unit: "kg; m3; h"
+      frequency: "Each event plus monthly/yearly stock closure"
+      temporal_coverage: "Same resource windows; opening/closing on exact dates"
+      site_scope: "Actual water-cooled/R410A systems only; other chemicals/species own cards"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Meters; densities/composition; service/weighing and precharge/exit records; conservation checks"
+    - protocol_id: cp_fuel
+      process_id: "platform"
+      flow_role: "diesel and combustion species"
+      record_type: "fuel stock/meter and stack/engine records"
+      raw_fields: "opening/in/out/closing kg; actual tests/load/hours; species-specific measured mass or factors; control/engine scope; upstream included emissions"
+      collection_method: "Reconcile actual diesel burned and test/outage operation. Each direct species uses measured emission or applicable species-specific factor times actual fuel once; no carbon mass toCO2e shortcut or duplicated upstream generation"
+      unit: "kg; h"
+      frequency: "Each fuel/operating event; annual closure"
+      temporal_coverage: "Same resource windows"
+      site_scope: "Actual diesel generator only"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Fuel mass balance; stack/engine/control-specific evidence"
+    - protocol_id: cp_support
+      process_id: "support"
+      flow_role: "office/management/maintenance"
+      record_type: "dated provider/work/travel records"
+      raw_fields: "task/configuration; compute hours; office power; actual maintenance trip mode/persons/km/occupancy; supplier inclusions; all supported functions"
+      collection_method: "Attribute actual support to content/platform/user functions with complete drivers. Maintenance person-km preserves actual occupancy/route; never substitute it for initial capital freight. Own/provider complete stages mutually exclusive"
+      unit: "h; kWh; person-km"
+      frequency: "Monthly and event based"
+      temporal_coverage: "Same profile resource windows"
+      site_scope: "Attributable music-delivery/support activities"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Work/trip and supplier records; complete sharing ledger"
   calculation_rules:
-    - id: calculate_energy
-      applies_to: "prepare_electricity; hosting_electricity; network_electricity; receiving_electricity"
-      rule: "Convert attributable collected kWh per declared reference flow to MJ by multiplication by 3.6. Preserve the measured physical attribution and disjoint provider scopes."
-      inputs:
-        - cp_energy
-      output: "MJ per declared reference flow"
-      source_ids:
-        - nist-si-conversion
-    - id: calculate_cohort
-      applies_to: "all inventory rows"
-      rule: "Reconcile each measured attributable cohort exchange with the complete accepted-package count in the same release configuration and interval, then divide that attributed amount by the count. Keep failed work in the numerator. Retain pre-normalization totals and the positive denominator."
-      inputs:
-        - cp_acceptance
-        - cp_energy
-        - cp_provider
-        - cp_master
-        - cp_device
-      output: "Exchange per declared reference flow"
-      source_ids:
-        - un-cpc3-music
-        - gsf-sci110
-    - id: calculate_device
-      applies_to: "server_hardware; router_hardware; receiving_computer"
-      rule: "Derive the attributable device fraction from the recorded reserved-time share of evidenced installed life and reserved-resource share of total capacity; apply it to the actual specified device inventory and reconcile across beneficiaries before cohort normalization. No default life or capacity is assigned."
-      inputs:
-        - cp_device
-        - cp_acceptance
-      output: "Attributable device item share per declared reference flow"
-      source_ids:
-        - gsf-sci110
-  data_quality_requirements:
-    - id: quality_identity
+    - id: profile_denominator
       applies_to: "accepted_download"
-      requirement: "Bind recording version, actual bytes, duration, encoding, track sequence, completeness and lawful/use-condition provenance; approval here is producer acceptance, not scientific or legal certification."
-      evidence: "cp_acceptance; cp_master"
-    - id: quality_representative
-      applies_to: "all inventory rows"
-      requirement: "Declare geography, reporting period, format, network and receiving-device distributions; weighted samples need actual cohort weights. Do not extrapolate one CN meter to a global network."
-      evidence: "cp_energy; cp_provider; cp_acceptance"
-    - id: quality_complete
-      applies_to: "all inventory rows"
-      requirement: "Report unmeasured receivers/providers, unavailable original/device layers, capacity attribution uncertainty and all retry/idle/backup gaps. A missing upstream or transfer layer is incomplete coverage, not a zero exchange."
-      evidence: "cp_energy; cp_device; cp_provider; cp_master"
-    - id: quality_uncertainty
-      applies_to: "allocation_original; allocation_device"
-      requirement: "Retain sensitivity to recorded storage horizon, original beneficiaries, device life, receiver sampling and shared-resource attribution; no default production coefficient is provided."
-      evidence: "cp_master; cp_device; cp_energy"
+      rule: "U=N_accepted is the count of complete locally accepted copies of exactly the promised musical object/version/quality in the declared matched cohort or period. Track one logical intended delivery/recipient/copy ID; reconcile all required files/resources, ordered tracks or precisely promised excerpt, byte integrity and usable decoding/local storage under actual conditions. For range/resume, union compatible same-version byte ranges using integrity/strong-validator evidence. Licence grant, payment, request, HTTP200/206/304, partial preview, prefetch cache fill, duplicate sender/receiver logs, retries or alternate formats do not by themselves add an accepted copy. Separately requested repeated complete local copies count only with distinct actual intended delivery IDs and disclosed policy, not duplicate events; multi-recipient packages use declared recipient/copy boundaries. A paid/free excerpt can be the complete object only with explicit extent, never automatically a full track. Zero/unknown/nonfinite U retains total resources and no successful unit result. Fixed accepted_download remains1 Item(s). No entitlement/year/royalty or playback counter substitutes for U."
+      inputs:
+        - cp_function
+        - "integrity/decode/local acceptance"
+        - "intended copy IDs"
+      output: "Actual matched accepted copies U"
+      source_ids:
+        - unsd-cpc30-music
+        - rfc9111-cache
+        - rfc9317-media
+    - id: scope_matching
+      applies_to: "all inventory except fixed output"
+      rule: "Declare result_kind=complete_cohort or period_throughput, recording/version/object and exact matched numerator scope before calculation. complete_cohort uses a submitted-request/authorization cohort with explicit entry and completion/failure cutoff and all direct resources through that horizon, including later retries and actual contractually required support. A complete_cohort lifecycle result requires an evidenced terminal outcome for every cohort member (accepted or genuinely failed/cancelled/expired under actual documented conditions), and all mandatory support within the claimed scope must be completed or fully covered by an evidenced compatible complete support inventory. An arbitrary reporting/cutoff date alone is not actual failure or closure. Any still-in-progress member or unclosed/uncovered required support prevents a complete lifecycle claim; preserve the open obligations and report only a bounded partial/period result or a separately labelled estimated scenario. Do not fabricate future completions/resources or use a future-support assumption as observed closure. Add the cohort allocation of the independently declared complete calendar S pool via calendar_pool_reconciliation, including before/between requests. Track opening/closing in-progress, carry-in/out retries, inherited copies/masters, cache stock and support obligations. Never divide one-year resources by multi-year cohort success. period_throughput instead divides complete same-period attributed resources by same-period completed copies, retaining in-progress/opening/closing ledgers, and is only a throughput mean, not a whole-cohort or individual-copy lifecycle. Use actual disjoint annual slices for cross-year resources; preserve total calendar/annual resources, outputs/attempts, zero-output/idle baseline and uncertainty. Historical initial recording production uses original project windows first; its separate recording-content life/reuse attribution covers complete actual declared release-service S, not short request time. Playback/retention beyond acceptance is an explicitly separate finite actual/labelled scenario, never assumed played or used to increase accepted output; required actual support is still inventoried."
+      inputs:
+        - cp_function
+        - "complete temporal event/resource/calendar ledger"
+      output: "Matched resource scope and annual/cohort results"
+      source_ids:
+        - itu-l1410-2024
+        - rfc9111-cache
+        - rfc9317-media
+    - id: calendar_pool_reconciliation
+      applies_to: "musical download; shared release/content/ICT calendar resources"
+      rule: "Independently declare a finite calendar production/service scope S with actual start/end and all disjoint holding/service time slices, supported by release/retention/reservation records; it need not be a calendar year and must not be shortened to request activity. For every resource/stage pool p, include all actual holding before the first request and between requests within S: initial-content recording-release-service equivalents from content_attribution, reserved capital/capacity, storage/replicas/cache, standby/power and support. Keep direct request work separate to avoid duplication. Partition the complete pool over mutually exclusive tracked request cohorts and actual other compatible outputs/functions using complete supported physical drivers for that pool, including its baseline (e.g. attributable reservation/capacity-time or maintained storage/availability); active bytes/time alone cannot delete baseline. For each pool and slice, Q_total_p=sum(Q_assigned_to_each_cohort_p)+Q_other_outputs_p+Q_unresolved_p. Record drivers, shares, units and boundaries so every resource portion appears exactly once; sum the slice ledger back to the full S pool. Proven other outputs require actual functional owners and driver evidence, not a bucket for unexplained target burden. For a delivery cohort, add its assigned calendar quantities, even those predating its request entry, to its nonoverlapping direct-event and declared post-delivery resource quantities; normalize this matched total once by its N_accepted. Zero-output pools and unsupported/zero-driver allocations stay explicit unresolved quantities: never invent future deliveries, force a year, renormalize only onto active windows, or discard idle stock. If any target-relevant pool lacks evidenced positive attribution or has unresolved quantity, full lifecycle delivery normalization is unavailable even when N_accepted>0; disclose the gap and only clearly bounded partial/period results."
+      inputs:
+        - cp_function
+        - cp_content
+        - "actual calendar S"
+        - "complete baseline/resource/driver ledger"
+        - "all cohort/other-output IDs"
+      output: "Conserved calendar pools and matched disjoint cohort resource totals before normalize_service"
+      source_ids:
+        - itu-l1410-2024
+    - id: normalize_service
+      applies_to: "all inventory rows except accepted_download"
+      rule: "Per-reference exchange=already attributed Q_scope/U for the declared delivery object/result kind. Do not apply sharing or life fraction again. Fixed accepted_download remains1 Item(s), never allocated/divided. Invalid/zero U triggers unavailable normalization/manual review; do not remove annual/idle/failed burdens or create a zero-impact service."
+      inputs:
+        - "profile_denominator U"
+        - "attributed Q_scope"
+      output: "Quantity per1 Item(s) selected profile"
+      source_ids:
+        - itu-l1410-2024
+    - id: asset_attribution
+      applies_to: "all equipment input and hardware waste rows"
+      rule: "Partition actual stock changes into nonoverlapping pieces j. a=max(actual holding entry,resource_window_start); b=min(actual holding exit,resource_window_end), or window_end for documented ongoing assets. overlap_h=max(0,b-a). Raw input equivalent=q_stock,j*overlap_h/L_h with finite evidenced positive total calendar life consistent with known age; include idle/off/repair. Sum disjoint windows, never duplicate overlapping cohort windows. Default modelled EOL equivalent uses same phi and measured kg/Item(s), while kg stock stays unchanged; complete treatment/retention fractions apply once. Actual retirement mass/date/storage/treatment ledger is separate. An explicitly justified observed-EOL model uses events inside its matching scope and replaces the same supplier/modelled EOL, not adds. Own/provider/assembly components exclude each other. Physical sharing then normalization each once."
+      inputs:
+        - cp_assets
+        - "actual dates/stock"
+        - "measured mass"
+        - L_h
+        - "EOL mode"
+      output: "Date-supported raw equipment/EOL equivalents"
+      source_ids:
+        - itu-l1410-2024
+    - id: content_attribution
+      applies_to: "recording_master, package_artwork, audio_transcoding, software_creation and associated own production resources; recording_revision"
+      rule: "Assign every production job to actual initial recording/software cohort or actual current update, with disjoint stage coverage. For own initial production, first build the complete historical job inventory: measure its original project energy/work and attribute its equipment/manufacture/EOL/capital stages over that actual production window with equipment life and sharing; then treat that complete job inventory as q_complete_cohort. Do not also count those historical production assets as current release-operation assets. The two life factors concern distinct objects (production equipment service and subsequent recording-content service), each applied once. Initial raw annual content-stage equivalent=q_complete_cohort*overlap_h/evidenced_total_content_life_h for actual released/held version slices, before still-unapplied allocation across downloads/streaming/physical-release/formats/channels. No infinite life, invented lifetime reader/download count or zero legacy burden. Reconcile known age/withdrawal and update/version replacement, avoid allocating the same creation twice via initial job plus own work or via each rendition. Current update job resources are observed in their matched scope and not multiplied by an initial-edition life factor; content-staged substantial new recording version may use a separately evidenced new cohort. Lifetime alternatives require explicit supported denominator and sensitivity; incomplete historic data remains gap. Then allocation_partition and normalize_service once."
+      inputs:
+        - cp_content
+        - "content stage dates/life/reuse and supplier map"
+      output: "Content-production resource equivalents and actual update resources"
+      source_ids:
+        - itu-l1410-2024
+    - id: capital_attribution
+      applies_to: "capital_road_tkm, capital_road_vkm, capital_sea, capital_air, capital_install, capital_install_hour, capital_crew, eol_road_tkm, eol_road_vkm"
+      rule: "Initial full stage quantity for cohort j times phi_j=overlap_h/L_h from asset_attribution; do not multiply a full-cohort shipment/job again by installed count. Split shared loads/jobs once by complete measured chargeable mass/volume/work drivers, then each cohort phi. Native tkm=(actual carried kg/1000)*actual attributable km only with matching LCI; vehicle-km/person-km retain actual routes/return/occupancy scope. No default mass/distance/occupancy or worker-hour factor. EOL lifetime stage uses same phi; observed-EOL hauling uses actual matching event/date with retirement/storage/haul carry-in/out bridge and no second phi. Complete supplier/treatment transport excludes overlapping own stage. Then physical allocation/normalization once; maintenance remains observed-period cp_support."
+      inputs:
+        - cp_capital
+        - "cohort phi/native stages"
+      output: "Native-unit capital and EOL stage equivalents"
+      source_ids:
+        - itu-l1410-2024
+    - id: water_balance
+      applies_to: "cooling_water, cooling_blowdown, water_vapour, water_drift"
+      rule: "On a water-only kg basis, total release=opening water+external water in-closing water-external liquid/other water out. Each volume uses actual finite positive density times finite water mass fraction in[0,1]; kg water stays same mass basis. Separately determine vapour and droplet drift from measured/supportable observations; close all other streams/storage including chemicals water. Negative/unexplained residual is error/review, not automatic evaporation. Wastewater treatment is not direct water-to-air release."
+      inputs:
+        - cp_cooling
+        - "storage/density/composition and releases"
+      output: "Separate water-only mass flows"
+      source_ids:
+        - itu-l1410-2024
+    - id: refrigerant_release
+      applies_to: "r410a_input, recovered_r410a, waste_r410a, hfc32_air, hfc125_air"
+      rule: "For the whole installed-equipment plus store boundary: release=opening contained mass+external bulk in+precharged equipment in-closing contained mass-external recovered product/waste out-charged equipment out-other evidenced external out. Internal equipment/store charging/recovery transfers cancel. Do not double-count factory charge as bulk purchase or charged exit as recovered export. For species s, mass_s=whole release*actual released-mixture fraction_s; fractions finite nonnegative<=1 and all actual constituents close to1 with uncertainty. Do not silently normalize away missing species or assume leakage composition equals factory blend where fractionation matters. Add other real species as separate atomic rows. Offsite reclamation/destruction emissions are not onsite leakage."
+      inputs:
+        - cp_cooling
+        - "complete stock/equipment/constituent ledger"
+      output: "Actual chemical mass by released species"
+      source_ids:
+        - itu-l1410-2024
+    - id: combustion_species
+      applies_to: "diesel_co2, diesel_nox, diesel_pm25"
+      rule: "Direct species mass is measured stack mass or actual diesel burned*applicable engine/load/control-specific kg species/kg diesel factor, once. Preserve fuel tests/outages; factor uncertainty/units and any carbon-toCO2 conversion evidence are required. No invented universal combustion factors or duplicate upstream electricity generation emissions."
+      inputs:
+        - cp_fuel
+        - "actual burn and species evidence"
+      output: "Separate direct emission mass"
+      source_ids:
+        - itu-l1410-2024
+  data_quality_requirements:
+    - id: dq_function
+      applies_to: "function and annual/cohort results"
+      requirement: "Preserve exact promised object/version/quality, local acceptance and U, result_kind and scope. Annual reports retain total resources, attempts/completions, failed/in-progress/idle work, and cannot merely disclose unallocated baseline. Calendar pools enter unit results and conserve; unsupported relevant positive attribution blocks full lifecycle delivery. Playback/retention are separate actual/labelled downstream scenarios, never assumed completed listening or annual rights."
+      evidence: "cp_function; profile_denominator; scope_matching; calendar_pool_reconciliation"
+    - id: dq_resources
+      applies_to: "release and delivery"
+      requirement: "Resource manifest/hash/version and receiving acceptance reconcile complete declared objects; same-version ranges/duplicates/304/cache not counted as new full works. Remote resources and optional accessibility/media remain explicit."
+      evidence: "cp_function; actual manifest/logs"
+    - id: dq_content
+      applies_to: "content/software production"
+      requirement: "Content original/update/format/channel stages have no overlap and no automatic legacy-zero. Evidenced life/reuse/withdrawal matches actual version age and holding; missing historical resources/forecast life uncertainty is explicit sensitivity."
+      evidence: "cp_content; supplier/project and version ledger"
+    - id: dq_hardware
+      applies_to: "devices/capital/EOL"
+      requirement: "Actual stock-change time pieces, measured mass, total calendar life and stage coverage support hardware and freight/install/EOL values. Empty date intersections are valid zero overlap; actual entry/exit dates remain ordered. Distinguish modelled lifetime waste from observed handling and storage carry-in/out."
+      evidence: "cp_assets; cp_capital; actual register/haul/treatment"
+    - id: dq_supplier
+      applies_to: "provider/user overlap"
+      requirement: "Each stage has one owner/native unit and exact included resources; complete services replace included hardware/power/content/user/EOL, uncovered segments remain gaps. Retain fixed capacity and actual receipt/verification scenario and separately declared downstream playback/retention; unknown use remains explicit."
+      evidence: "cp_supplier; cp_energy; full supplier matrix"
+    - id: dq_identity
+      applies_to: "identities/quantity uncertainty"
+      requirement: "Exact reference and nonverified flow identities remain unresolved until direct confirmation. Count/energy support is not service applicability or scientific approval. Do not invent category-wide amounts/lives/listening rates; specific actual studies must disclose measured amounts, uncertainty, calibration and representativeness."
+      evidence: "Manifest gaps; actual records and identity receipts outside canonical content"
 validation_rules:
-  - rule_id: validate_reference
-    applies_to: "accepted_download"
-    rule: "Check 1 item complete accepted package against cp_acceptance, exact product name and all required qualifiers. Reject clicks, rights, revenue, streams, partial files or duplicate events as output."
+  - rule_id: validation_profile
+    applies_to: "foreground_dataset_conformance"
+    rule: "Require exact musical object/version/quality, locally accepted U and complete_cohort or period_throughput result kind; fixed accepted_download stays1 Item(s). Reject licence/payment/request/HTTP or playback substitutes for acceptance, mixed object/quality, invented annual rights or unproven complete lifecycle results. For complete_cohort, check an evidenced terminal outcome for every member and completed or fully inventory-covered mandatory support within the claimed scope. Cutoff alone is not failure/closure; in-progress members or unclosed/uncovered required support prohibit a complete lifecycle claim and require bounded partial/period or separately labelled estimated scenario reporting, with open obligations retained and no invented future outputs/resources."
     source_ids:
-      - un-cpc3-music
-      - bandcamp-formats
-  - rule_id: validate_units
-    applies_to: "all inventory rows"
-    rule: "Check count/property/unit compatibility, exact kWh-to-MJ conversion, source-to-unit-group linkage and per-declared-reference-flow denominator. Do not replace a public primary property to force a UUID match; reject unsupported bytes/energy or copyright/mass conversions."
+      - unsd-cpc30-music
+      - itu-l1410-2024
+      - rfc9111-cache
+      - rfc9317-media
+  - rule_id: validation_conservation
+    applies_to: "foreground_dataset_conformance"
+    rule: "Reconcile resources/versions, recipient/range/duplicate counters, cohort temporal bridge, supplier stage matrix, complete sharing drivers, calendar_pool_reconciliation equality and stock/water/species mass balances. Relevant unresolved calendar pools block complete lifecycle delivery results, including when N_accepted is positive; an unproven other-output bucket cannot hide target-applicable baseline. Do not add both ends of transfer or included supplier/assembly stages."
     source_ids:
-      - nist-si-conversion
-  - rule_id: validate_overlap
-    applies_to: "delivery_system"
-    rule: "Reconcile disjoint meters/provider layers, device fractions, original beneficiary shares, storage intervals and retries. Verified CN electricity UUIDs require real region/voltage match; all other regions remain in scope and need separately matched identities."
+      - itu-l1410-2024
+      - rfc9317-media
+      - rfc9111-cache
+  - rule_id: validation_numeric
+    applies_to: "foreground_dataset_conformance"
+    rule: "All amounts, dates/durations, powers, loads, counters, lives, weights, densities and factors must be finite; quantities/weights nonnegative; every used denominator U,L_h,total sharing driver, conversion density or intensity counter is strictly positive. Fractions are finite in[0,1]; complete species/destination mixtures close to1. Invalid negative residuals, missing measurements, unmatched unit/temporal scopes or unknown denominators trigger error/manual review. Empty date overlap may be zero without deleting valid annual/idle resources."
     source_ids:
-      - gsf-sci110
-  - rule_id: validate_coverage
-    applies_to: "dataset"
-    rule: "Check every actual production and delivery stage, added atomic exchanges and unresolved layer disclosure. Require independent applicability and scientific review before approval; structural checks do not certify impact, legal use, audio fidelity or complete lifecycle coverage."
+      - itu-l1410-2024
+      - rfc9317-media
+      - rfc9111-cache
+  - rule_id: validation_scope
+    applies_to: "foreground_dataset_conformance"
+    rule: "All physical extra devices/fuels/chemicals/media and constituents are specific atomic exchanges if actually present; omission is evidenced, not assumed from illustrative inventory. Official low-voltage flow only for actual compatible end-use supply. No invented UUID, range, generic intensity, listening-completion or scientific-approval claim."
     source_ids:
-      - un-cpc3-music
-      - gsf-sci110
+      - itu-l1410-2024
+      - rfc9317-media
+      - rfc9111-cache
 published_dataset_profile:
-  dataset_role: "Foreground musical-download delivery inventory, with separately identified upstream original/hardware/provider layers"
+  dataset_role: "Musical-download delivery inventory with attributable content/equipment/provider lifecycle and separately bounded downstream use"
   downstream_use: "secondary_dataset; background_dataset"
-  allowed_use: "After evidence completion, one matched musical-download input to a declared music-use model with the same package quality and scope"
-  excluded_use: "Universal impact per song, byte, user or license; full music lifecycle from delivery-only data; streaming/broadcast proxies; unequal album/track comparisons"
-  required_metadata: "All reference qualifiers; original and version lineage; cohort totals; meter/provider endpoints; hardware fractions; geography/voltage; storage/retry scope; unit conversion; allocations and added exchanges"
-  required_quality_disclosure: "Unresolved identities and scientific review; original/hardware/provider/receiver gaps; sampling, allocation and temporal uncertainty; scope limitations"
-  update_trigger: "Changed recording/file version, encoding, package size, quality, supplier, network/device route, geography, storage horizon, acceptance or allocation evidence"
+  allowed_use: "Only matching recording/object/version/quality, endpoint and complete-cohort or bounded-period scope; supported full music-use model adds explicit downstream stages"
+  excluded_use: "Universal impact per song/byte/licence/play, unsupported full lifecycle, unequal album/track/excerpt/format comparison or streaming/physical replacement claim"
+  required_metadata: "All reference qualifiers; original master/hardware windows; calendar and cohort conservation; content and provider overlaps; actual amounts and accepted U"
+  required_quality_disclosure: "Unverified identities; missing historical/studio/network/receiver stages; life/mass and sampling uncertainty; unresolved calendar pools; downstream playback/retention/support limitations"
+  update_trigger: "Master/release/excerpt/encoding/quality, files/DRM, suppliers/routes/devices/mix, holding life/capacity, acceptance/cohort/calendar or evidence changes"
 data_sources:
-  - id: "un-cpc3-music"
+  - id: "unsd-cpc30-music"
     type: "official_guidance"
-    reference: "UNSD, CPC Version 3.0, Code 84321, Explanatory note: https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/84321"
-    used_for: "Current official file/local-storage boundary; no LCA coefficients"
-  - id: "bandcamp-formats"
-    type: "handbook"
-    reference: "Bandcamp Help Center, Which audio format should I download?, 12 June 2026: https://get.bandcamp.help/en/articles/15263285-which-audio-format-should-i-download"
-    used_for: "Current first-party lossy/lossless format and metadata example; no required platform, fidelity threshold or file-size default"
-  - id: "gsf-sci110"
+    reference: "UNSD CPC3.0 Explanatory Notes30June2025,printed441,84321 and84322; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Exact musical recording electronic-file/local-storage category; not all audio, no quality/intensity/life factor"
+  - id: "itu-l1410-2024"
     type: "standard"
-    reference: "Green Software Foundation, Software Carbon Intensity Specification 1.1.0; Energy, Embodied emissions, Software boundary and Quantification method: https://sci.greensoftware.foundation/"
-    used_for: "Computing scope and device attribution principles adapted with actual foreground evidence; not a claim of complete SCI or music LCA conformance"
-  - id: "nist-si-conversion"
-    type: "official_guidance"
-    reference: "NIST SP 811 (2008), Appendix B.8 K, kilowatt hour: https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
-    used_for: "Exact 1 kWh = 3.6 MJ only; historical table not used for pre-2019 SI base definitions or production intensities"
-  - id: "unsd-cpc3-white-2026"
-    type: "official_guidance"
-    reference: "UNSD CPC Version 3.0, October 2026 white-cover pre-edited version, code 84321, PDF pages 764. https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf"
-    used_for: "Scoped product classification boundary; no scientific, study or publication approval"
+    reference: "ITU-T L.1410(11/2024),7.2.2.4,7.2.3.5,7.3.3.9; https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Annual service where applicable, specific functions, ICT/service/user lifecycle and shared allocation. Music production, content/cohort/calendar implementations are author methods requiring actual foreground records, not prescribed music coefficients"
+  - id: "rfc9111-cache"
+    type: "standard"
+    reference: "IETF RFC9111 HTTP Caching,June2022,3.3–3.4,4.3.3; https://www.rfc-editor.org/rfc/rfc9111.txt"
+    used_for: "Conditional incomplete/range response reconciliation, strong validators and304 validation; no full-copy or zero cache lifecycle inference"
+  - id: "rfc9317-media"
+    type: "standard"
+    reference: "IETF RFC9317 Operational Considerations for Streaming Media,October2022,1.1–1.2,3.4; https://www.rfc-editor.org/rfc/rfc9317.txt"
+    used_for: "Streaming versus download-and-play, endpoint/consumer distinctions, preloading/refresh/truncated caches. High-bitrate streaming technical context does not limit musical downloads or supply energy/playback factors"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:076222b4410b5386c47d03d7f388bfc7512daa1d50966cb88b45c3c1e0a3dbe0"
+  source_sha256: "sha256:cf3a0599afcb8497b708c3e8055532fd433987be302fcb81e1fb80f99883bb1f"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5781"
+    - unit_id: "normative_9663"
       family: "system_boundary"
       span:
         start:
-          offset: 5781
-          line: 62
+          offset: 9663
+          line: 65
           column: 1
         end:
-          offset: 8485
-          line: 82
+          offset: 14128
+          line: 87
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Approved musical recording master with known version, provenance and use conditions |\n| starting_condition_role | Foreground delivery interface; original creation remains a separately identified upstream layer |\n| product_classification_scope | Downloadable locally stored musical recordings; classification is descriptive, not an allocation boundary |\n| recursive_input_rule | Record acquired already prepared musical files once at the supplier interface; do not repeat their upstream encoding or original creation |\n| upstream_dataset_requirement | Obtain compatible recording-production, hardware and provider inventories for linked layers; disclose unavailable layers |\n| disclosure | Name endpoints, responsibility, original and hardware linkage, storage period, provider overlap, receiver coverage and downstream exclusions |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_delivery | delivery_system | Include actual file ingestion, format preparation or verification, release QA, origin/cache storage and replicas, transfer attempts and local receipt through integrity acceptance. Splitting sites/providers does not exclude an essential segment; missing data require explicit incomplete coverage. | un-cpc3-music; bandcamp-formats |\n| boundary_layers | recording_master; server_hardware; router_hardware; receiving_computer | Core foreground starts after source recording approval. Report recording/performance/composition production separately and link only an evidenced attributable upstream inventory. Hardware production and end-of-life belong in identified asset/provider layers. Do not call foreground electricity alone complete product LCA. | gsf-sci110 |\n| boundary_actual | all inventory rows | Instantiate each actual fuel, chemical, cooling water supply, wastewater, solid waste, material, additional device and substantiated elementary emission as a separate atomic row with measured amount and property. There is no mandatory on-site CO2, NOx or water emission for an electrically operated download. Upstream electricity emissions are not direct emissions. Absent exchanges need route evidence; unresolved identities are not cut-offs. | gsf-sci110 |\n| boundary_use | post_acceptance | Exclude subsequent offline listening, storage retention after the declared download acceptance, user travel, unrelated platform browsing/streaming, advertising and rights-only transactions from core delivery. A full music-use comparison must separately add matched playback, retention, equipment and original-production scenarios. | un-cpc3-music |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Defined musical master/release/object/use conditions and actual matched delivery cohort plus independent calendar resource scope, from attributable content production through local acceptance |\n| starting_condition_role | Functional scope; an approved inherited master is not a zero-impact gate or waiver of original production |\n| product_classification_scope | Downloadable locally storable musical recording files; no automatic inclusion of streams, nonmusical audio, physical media or rights-only sales |\n| recursive_input_rule | Record purchased masters/prepared files or provider stages once at exact native interfaces; stop expansion at compatible complete upstream coverage and do not add its content/encoding/device/energy/EOL again |\n| upstream_dataset_requirement | Actual recording/content/software, materials/equipment/energy, hosting/CDN/network/local receiver and treatment inventories, with native units, quality, dates and exact included stages; missing layers remain gaps |\n| disclosure | Promised object/quality/acceptance, cohort versus throughput result, calendar pools and conservation, historic master and asset allocation, providers/local devices and separate downstream playback/retention/support |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| boundary_content | Include attributable composition/arrangement/performance/recording/mixing/mastering, required package artwork/metadata, actual remaster/revision/transcoding/QA and download/DRM software. Whole master-production supplier or disjoint own resources replace overlapping stages. Shared downloads/streaming/physical releases/formats/channels retain complete beneficiary denominators. Royalty-free/public-domain or previously produced master is not zero; missing historic production is a gap, never invented studio hours. | unsd-cpc30-music; itu-l1410-2024 |\n| boundary_ict | Include actual origin/backup/replica/archive/storage/CDN/cache, licensing/payment/authentication, transfer/access/control, local receiving/write/decompression/verification, their manufacture/transport/install/maintenance/EOL and power/cooling/backup. Required studio/instruments/venue/acoustic works/media or further network/device types must be concrete extra atomic inputs where actually outside complete suppliers; listed examples are not a default studio or topology. | itu-l1410-2024 |\n| boundary_object | Complete means the actual promised object: whole track/album or clearly defined music excerpt, with required files/metadata/resources and usable local copy under declared conditions. Stream-only buffers, requests, licence/payment or HTTP200/206/304 alone do not prove accepted stored copy. Same-version ranges/resume/retries are reconciled at the receiver with integrity evidence; locally stored service type is assessed on actual function, not filename. | unsd-cpc30-music; rfc9111-cache; rfc9317-media |\n| boundary_supply | Keep reserved/idle/prefetch/cache fill-refresh-eviction, failed/corrupt/partial work and outages. Calendar S covers pre-request/inter-request content and infrastructure holding; allocate/conserve these pools, not merely disclose annual totals. Cache hit does not imply zero cache/network/user lifecycle;304 is validation rather than another full musical object. | rfc9111-cache; rfc9317-media; itu-l1410-2024 |\n| boundary_supplier | Complete native supplier service or disjoint expanded resource stages are alternatives; separately model baseline/variable work only where actually disjoint. Record actual fixed/mobile/satellite network routes, user device and all included stages. Uncovered space/launch/ground/network/hardware/content/EOL is a gap or supplementary actual inventory, not zero. | itu-l1410-2024 |\n| boundary_downstream | Primary delivery ends at complete locally stored usable acceptance; no person is assumed to listen. Post-acceptance retention/playback/deletion/backup and future re-download/DRM support are declared actual or labelled scenario stages with finite dates/uses/energy/device shares; report separate downstream results and any full music-use result only with that supported added scope. Actual contractually required delivery/support work is not hidden by this boundary. Do not add hypothetical plays or call delivery-only results a complete listening lifecycle. | unsd-cpc30-music; itu-l1410-2024; rfc9317-media |\n\n"
       headings:
         - kind: "heading"
           span:
             start:
-              offset: 269
-              line: 10
+              offset: 200
+              line: 8
               column: 1
             end:
-              offset: 302
-              line: 10
-              column: 34
-          text: "# Musical audio download delivery"
+              offset: 225
+              line: 8
+              column: 26
+          text: "# Musical audio downloads"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 5781
-              line: 62
+              offset: 9663
+              line: 65
               column: 1
             end:
-              offset: 5802
-              line: 62
+              offset: 9684
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -639,40 +2089,40 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22815"
+    - unit_id: "normative_78471"
       family: "allocation"
       span:
         start:
-          offset: 22815
-          line: 339
+          offset: 78471
+          line: 1319
           column: 1
         end:
-          offset: 24950
-          line: 349
+          offset: 80001
+          line: 1326
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | all inventory rows | Separate stages, version cohorts and owned/provider segments before allocation. Use actual workload telemetry and disjoint meter scopes; reconcile the sum of attributed shares and residuals to observed totals. Revenue, licensing value and user numbers are not physical shares. | gsf-sci110 |\n| allocation_storage_network | hosting_electricity; network_electricity | Storage capacity-time and transmitted bytes may inform measured causal attribution only with actual reserved load, technology and meter/provider reconciliation. Report idle capacity, replicas, retransmissions and receiver scope. No universal energy-per-GB factor or arbitrary cooling multiplier is prescribed. | gsf-sci110 |\n| allocation_device | server_hardware; router_hardware; receiving_computer | For each specified device use its actual documented installed-life, reserved-time and resource-capacity share. Reconcile all beneficiaries and do not double count supplier-covered hardware. Distinct devices and noncomputing materials require their own records; no default life or mass is given. | gsf-sci110 |\n| allocation_original | recording_master; transcode_job | Keep original recording creation and reusable encoding work separate from incremental downloads. Use a conserved finite beneficiary ledger for the same master/version across download, stream and physical-release uses. Prefer measured subdivision; closed-cohort allocation must disclose its observation period, excluded beneficiaries and sensitivity. Never divide the full master burden by an invented future sale count or count it once per download. | un-cpc3-music |\n| allocation_attempts | accepted_download | Include unsuccessful encoding/transfer effort attributable to the studied delivery cohort in the inputs; normalize to complete accepted local deliveries only. Separate repeated successful downloads as separate delivered copies within the same version cohort, while duplicate log entries never inflate output. | un-cpc3-music |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_partition | Subdivide direct work/meter/provider stages first. For each remaining homogeneous pool p and each mutually exclusive temporal slice, f_p=driver_target/sum(driver_all_functions) with a complete compatible physical denominator; Q_attributed=sum(raw_Q_p*f_p). Keep active/load-dependent and reserved/idle baseline pools distinct. Device active time, storage byte-hours, measured CPU/work, reserved capacity and packet traffic apply only to physically related pools, not one universal byte factor. Retain all other works/services/users/formats/channels in denominator. DELIVERY also applies calendar_pool_reconciliation to the complete declared calendar pool, including pre-request/inter-request holding, before cohort normalization; request-active windows never replace that calendar pool. No price-based free=zero assumption; justified fallback economic shares require sensitivity. | itu-l1410-2024 |\n| allocation_lifecycle | Apply date/lifetime or actual-event attribution first to raw asset/content/capital stages, then only the still-unapplied physical sharing, then divide once by U. Already supplier-allocated/recording-specific stage data is not allocated again. Track scope/driver/factor ledger at each step. Fixed accepted_download is never allocated/normalized. No automatic recycling/avoided-physical-release credit; treatment model and substitution claims are separately evidenced. | itu-l1410-2024 |\n\n"
       headings:
         - kind: "heading"
           span:
             start:
-              offset: 269
-              line: 10
+              offset: 200
+              line: 8
               column: 1
             end:
-              offset: 302
-              line: 10
-              column: 34
-          text: "# Musical audio download delivery"
+              offset: 225
+              line: 8
+              column: 26
+          text: "# Musical audio downloads"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 22815
-              line: 339
+              offset: 78471
+              line: 1319
               column: 1
             end:
-              offset: 22855
-              line: 339
+              offset: 78511
+              line: 1319
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -687,40 +2137,40 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31270"
+    - unit_id: "normative_105518"
       family: "validation"
       span:
         start:
-          offset: 31270
-          line: 378
+          offset: 105518
+          line: 1368
           column: 1
         end:
-          offset: 32628
-          line: 387
+          offset: 108041
+          line: 1377
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | accepted_download | Check 1 item complete accepted package against cp_acceptance, exact product name and all required qualifiers. Reject clicks, rights, revenue, streams, partial files or duplicate events as output. | un-cpc3-music; bandcamp-formats |\n| validate_units | all inventory rows | Check count/property/unit compatibility, exact kWh-to-MJ conversion, source-to-unit-group linkage and per-declared-reference-flow denominator. Do not replace a public primary property to force a UUID match; reject unsupported bytes/energy or copyright/mass conversions. | nist-si-conversion |\n| validate_overlap | delivery_system | Reconcile disjoint meters/provider layers, device fractions, original beneficiary shares, storage intervals and retries. Verified CN electricity UUIDs require real region/voltage match; all other regions remain in scope and need separately matched identities. | gsf-sci110 |\n| validate_coverage | dataset | Check every actual production and delivery stage, added atomic exchanges and unresolved layer disclosure. Require independent applicability and scientific review before approval; structural checks do not certify impact, legal use, audio fidelity or complete lifecycle coverage. | un-cpc3-music; gsf-sci110 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validation_profile | Require exact musical object/version/quality, locally accepted U and complete_cohort or period_throughput result kind; fixed accepted_download stays1 Item(s). Reject licence/payment/request/HTTP or playback substitutes for acceptance, mixed object/quality, invented annual rights or unproven complete lifecycle results. For complete_cohort, check an evidenced terminal outcome for every member and completed or fully inventory-covered mandatory support within the claimed scope. Cutoff alone is not failure/closure; in-progress members or unclosed/uncovered required support prohibit a complete lifecycle claim and require bounded partial/period or separately labelled estimated scenario reporting, with open obligations retained and no invented future outputs/resources. | unsd-cpc30-music; itu-l1410-2024; rfc9111-cache; rfc9317-media |\n| validation_conservation | Reconcile resources/versions, recipient/range/duplicate counters, cohort temporal bridge, supplier stage matrix, complete sharing drivers, calendar_pool_reconciliation equality and stock/water/species mass balances. Relevant unresolved calendar pools block complete lifecycle delivery results, including when N_accepted is positive; an unproven other-output bucket cannot hide target-applicable baseline. Do not add both ends of transfer or included supplier/assembly stages. | itu-l1410-2024; rfc9317-media; rfc9111-cache |\n| validation_numeric | All amounts, dates/durations, powers, loads, counters, lives, weights, densities and factors must be finite; quantities/weights nonnegative; every used denominator U,L_h,total sharing driver, conversion density or intensity counter is strictly positive. Fractions are finite in[0,1]; complete species/destination mixtures close to1. Invalid negative residuals, missing measurements, unmatched unit/temporal scopes or unknown denominators trigger error/manual review. Empty date overlap may be zero without deleting valid annual/idle resources. | itu-l1410-2024; rfc9317-media; rfc9111-cache |\n| validation_scope | All physical extra devices/fuels/chemicals/media and constituents are specific atomic exchanges if actually present; omission is evidenced, not assumed from illustrative inventory. Official low-voltage flow only for actual compatible end-use supply. No invented UUID, range, generic intensity, listening-completion or scientific-approval claim. | itu-l1410-2024; rfc9317-media; rfc9111-cache |\n\n"
       headings:
         - kind: "heading"
           span:
             start:
-              offset: 269
-              line: 10
+              offset: 200
+              line: 8
               column: 1
             end:
-              offset: 302
-              line: 10
-              column: 34
-          text: "# Musical audio download delivery"
+              offset: 225
+              line: 8
+              column: 26
+          text: "# Musical audio downloads"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 31270
-              line: 378
+              offset: 105518
+              line: 1368
               column: 1
             end:
-              offset: 31292
-              line: 378
+              offset: 105540
+              line: 1368
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -737,222 +2187,209 @@ normative_context:
           markdown: "---\n"
   bindings:
     - pointer: "/system_boundary/rules/0"
-      rule_id: "boundary_delivery"
+      rule_id: "boundary_content"
       identity_kind: "explicit"
-      unit_id: "normative_5781"
+      unit_id: "normative_9663"
       source_span:
         start:
-          offset: 6798
-          line: 77
+          offset: 11053
+          line: 80
           column: 1
         end:
-          offset: 7169
-          line: 77
-          column: 372
+          offset: 11625
+          line: 80
+          column: 573
     - pointer: "/system_boundary/rules/1"
-      rule_id: "boundary_layers"
+      rule_id: "boundary_ict"
       identity_kind: "explicit"
-      unit_id: "normative_5781"
+      unit_id: "normative_9663"
       source_span:
         start:
-          offset: 7170
-          line: 78
+          offset: 11626
+          line: 81
           column: 1
         end:
-          offset: 7599
-          line: 78
-          column: 430
+          offset: 12133
+          line: 81
+          column: 508
     - pointer: "/system_boundary/rules/2"
-      rule_id: "boundary_actual"
+      rule_id: "boundary_object"
       identity_kind: "explicit"
-      unit_id: "normative_5781"
+      unit_id: "normative_9663"
       source_span:
         start:
-          offset: 7600
-          line: 79
+          offset: 12134
+          line: 82
           column: 1
         end:
-          offset: 8099
-          line: 79
-          column: 500
-    - pointer: "/system_boundary/rules/3"
-      rule_id: "boundary_use"
-      identity_kind: "explicit"
-      unit_id: "normative_5781"
-      source_span:
-        start:
-          offset: 8100
-          line: 80
-          column: 1
-        end:
-          offset: 8483
-          line: 80
-          column: 384
-    - pointer: "/allocation_rules/0"
-      rule_id: "allocation_subdivide"
-      identity_kind: "explicit"
-      unit_id: "normative_22815"
-      source_span:
-        start:
-          offset: 22928
-          line: 343
-          column: 1
-        end:
-          offset: 23265
-          line: 343
-          column: 338
-    - pointer: "/allocation_rules/1"
-      rule_id: "allocation_storage_network"
-      identity_kind: "explicit"
-      unit_id: "normative_22815"
-      source_span:
-        start:
-          offset: 23266
-          line: 344
-          column: 1
-        end:
-          offset: 23664
-          line: 344
-          column: 399
-    - pointer: "/allocation_rules/2"
-      rule_id: "allocation_device"
-      identity_kind: "explicit"
-      unit_id: "normative_22815"
-      source_span:
-        start:
-          offset: 23665
-          line: 345
-          column: 1
-        end:
-          offset: 24051
-          line: 345
-          column: 387
-    - pointer: "/allocation_rules/3"
-      rule_id: "allocation_original"
-      identity_kind: "explicit"
-      unit_id: "normative_22815"
-      source_span:
-        start:
-          offset: 24052
-          line: 346
-          column: 1
-        end:
-          offset: 24577
-          line: 346
+          offset: 12659
+          line: 82
           column: 526
-    - pointer: "/allocation_rules/4"
-      rule_id: "allocation_attempts"
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "boundary_supply"
       identity_kind: "explicit"
-      unit_id: "normative_22815"
+      unit_id: "normative_9663"
       source_span:
         start:
-          offset: 24578
-          line: 347
+          offset: 12660
+          line: 83
           column: 1
         end:
-          offset: 24948
-          line: 347
-          column: 371
+          offset: 13090
+          line: 83
+          column: 431
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "boundary_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_9663"
+      source_span:
+        start:
+          offset: 13091
+          line: 84
+          column: 1
+        end:
+          offset: 13492
+          line: 84
+          column: 402
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "boundary_downstream"
+      identity_kind: "explicit"
+      unit_id: "normative_9663"
+      source_span:
+        start:
+          offset: 13493
+          line: 85
+          column: 1
+        end:
+          offset: 14126
+          line: 85
+          column: 634
+    - pointer: "/allocation_rules/0"
+      rule_id: "allocation_partition"
+      identity_kind: "explicit"
+      unit_id: "normative_78471"
+      source_span:
+        start:
+          offset: 78565
+          line: 1323
+          column: 1
+        end:
+          offset: 79488
+          line: 1323
+          column: 924
+    - pointer: "/allocation_rules/1"
+      rule_id: "allocation_lifecycle"
+      identity_kind: "explicit"
+      unit_id: "normative_78471"
+      source_span:
+        start:
+          offset: 79489
+          line: 1324
+          column: 1
+        end:
+          offset: 79999
+          line: 1324
+          column: 511
     - pointer: "/validation_rules/0"
-      rule_id: "validate_reference"
+      rule_id: "validation_profile"
       identity_kind: "explicit"
-      unit_id: "normative_31270"
+      unit_id: "normative_105518"
       source_span:
         start:
-          offset: 31365
-          line: 382
+          offset: 105594
+          line: 1372
           column: 1
         end:
-          offset: 31639
-          line: 382
-          column: 275
+          offset: 106455
+          line: 1372
+          column: 862
     - pointer: "/validation_rules/1"
-      rule_id: "validate_units"
+      rule_id: "validation_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_31270"
+      unit_id: "normative_105518"
       source_span:
         start:
-          offset: 31640
-          line: 383
+          offset: 106456
+          line: 1373
           column: 1
         end:
-          offset: 31972
-          line: 383
-          column: 333
+          offset: 107008
+          line: 1373
+          column: 553
     - pointer: "/validation_rules/2"
-      rule_id: "validate_overlap"
+      rule_id: "validation_numeric"
       identity_kind: "explicit"
-      unit_id: "normative_31270"
+      unit_id: "normative_105518"
       source_span:
         start:
-          offset: 31973
-          line: 384
+          offset: 107009
+          line: 1374
           column: 1
         end:
-          offset: 32286
-          line: 384
-          column: 314
+          offset: 107624
+          line: 1374
+          column: 616
     - pointer: "/validation_rules/3"
-      rule_id: "validate_coverage"
+      rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_31270"
+      unit_id: "normative_105518"
       source_span:
         start:
-          offset: 32287
-          line: 385
+          offset: 107625
+          line: 1375
           column: 1
         end:
-          offset: 32626
-          line: 385
-          column: 340
+          offset: 108039
+          line: 1375
+          column: 415
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5781"
+      unit_id: "normative_9663"
       source_span:
         start:
-          offset: 5781
-          line: 62
+          offset: 9663
+          line: 65
           column: 1
         end:
-          offset: 5802
-          line: 62
+          offset: 9684
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5781"
+      unit_id: "normative_9663"
       source_span:
         start:
-          offset: 5830
-          line: 66
+          offset: 9712
+          line: 69
           column: 1
         end:
-          offset: 6725
-          line: 73
-          column: 158
+          offset: 10999
+          line: 76
+          column: 232
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22815"
+      unit_id: "normative_78471"
       source_span:
         start:
-          offset: 22815
-          line: 339
+          offset: 78471
+          line: 1319
           column: 1
         end:
-          offset: 22855
-          line: 339
+          offset: 78511
+          line: 1319
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31270"
+      unit_id: "normative_105518"
       source_span:
         start:
-          offset: 31270
-          line: 378
+          offset: 105518
+          line: 1368
           column: 1
         end:
-          offset: 31292
-          line: 378
+          offset: 105540
+          line: 1368
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -961,5 +2398,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:076222b4410b5386c47d03d7f388bfc7512daa1d50966cb88b45c3c1e0a3dbe0"
-  generated_content_sha256: "sha256:abd7510d032b3b431cfe07ff20c0a35324de5d8d5d1e8f5418e06ef4d16c3d5f"
+    sha256: "sha256:cf3a0599afcb8497b708c3e8055532fd433987be302fcb81e1fb80f99883bb1f"
+  generated_content_sha256: "sha256:2cdcdce6eecd36ecdb32dbeb39860a1b0d5ed6dc75ee6963d4ee648f7ee7efeb"

@@ -3,212 +3,1144 @@ generated_from: markdown
 source_markdown: pcr.en-US.md
 product_category_identity:
   canonical_pcr_id: "pcr.business-and-production-services.telecommunications-broadcasting-and-information-supply-services.films-and-other-video-downloads"
-  classification_refs: "CPC 3.0 84331; exact; accepted scoped mapping; docs/adr/2026-11-27-review-149-existing-methods-original-ids.md"
-  covered_products: "Complete locally stored downloadable film/video recordings with declared rendition and access conditions"
-  excluded_products: "Streaming; broadcast/channel originals; original film-making; audio/software downloads; physical media; generic telecom services"
-  representative_product: "One complete identified movie rendition delivered to an authorized local device; an episode or other recording uses its own declared complete content"
-  production_route: "Receive original master; prepare/validate downloadable version; store/cache; transfer; locally store and verify. Owned and outsourced stages use declared interfaces"
-  market_state: "One accepted electronic video download with declared rights, expiry and compatibility; neither transfer of the original IP asset nor perpetual ownership is presumed"
+  classification_refs: "CPC 3.0: 84331"
+  covered_products: "Films and other recorded-video electronic files supplied for download and local storage, with complete declared bounded content"
+  excluded_products: "Streamed-only/buffer-only content; generic network access or physical media; original IP transfer as final output; software/games and specific84393 content where applicable; unproven mixed output"
+  representative_product: "One accepted complete identified local video delivery of specified edition/rendition/quality, with explicit accounting frame and optional use scope"
+  production_route: "Original creation/reuse; rendition/authorization; holding/storage/cache; transfer; local writing/validation; conditional later use and lifecycle support"
+  market_state: "Verified locally storable complete content; not presumed perpetual ownership, annual rights or watched content"
 functional_unit:
-  what: "Deliver one specified complete film/video recording as a locally stored downloadable copy"
-  how_much: "One complete accepted delivery; 1 item"
-  how_well: "Declared edition, duration, video resolution/frame rate/codec, audio tracks, subtitle tracks, byte manifest, integrity result and permitted playback compatibility; actual producer criteria"
-  how_long_or_cycle: "One completed transfer and local-receipt cycle; actual preparation/storage allocation period and access/expiry conditions are separate qualifiers. Later playback and post-receipt retention are outside this gate"
+  what: "Deliver the specified complete bounded recorded-video object as an accepted local copy"
+  how_much: "1 Item(s)"
+  how_well: "Content/original ID; edition/cut/rendition and track/segment manifest; duration, codec/container, resolution/frame rate/audio/subtitles and actual quality; local readable integrity/compatibility and declared licence/expiry acceptance; homogeneous comparison class"
+  how_long_or_cycle: "One complete local-delivery cycle. For cohort_complete retain all-period C/P_C resources and outcomes; for calendar_throughput use same annual UTC W resources and W-completions. Original creation W_prod,c is separate; contract-required support needed to fulfil the promised download/rights function remains included in the primary frame after local acceptance and must close for complete C; discretionary subsequent local retention/playback belongs only to a stated optional extension"
   reference_flow_link: "reference_download"
 system_boundary:
   rules:
-    - rule_id: boundary_delivery
-      applies_to: "all stages"
-      rule: "Include actual master ingestion, rendition preparation/acceptance, packaging, object retention/cache, authorization, transfer, local writing and integrity checks up to accepted receipt. Include failed work, partial transfers and retries. Later playback, long-term local retention and deletion belong to a separately stated use/end-of-life scenario."
+    - rule_id: sb_category
+      applies_to: "Category"
+      rule: "Cover electronic files containing films and other video recordings that can be downloaded and locally stored: feature/short/episode/instructional and other actual recorded content, without a universal genre, format, duration, resolution or business model. Distinguish streamed-only content84332, audio, games/software and the specific adult-content84393 boundary by actual supplied function; ordinary video format alone does not override a more specific category. Uncertain mixed outputs require review."
       source_ids:
-        - un-cpc3-video
-        - apple-video-download
-    - rule_id: boundary_original
-      applies_to: "source_original"
-      rule: "Separate original filming/editing and reusable assets from download operations. A linked original inventory must disclose its creation scope and allocation across actual exploitation routes. This gate alone is not cradle-to-gate; omitted original creation may not be labelled zero."
+        - unsd-cpc3-2025
+    - rule_id: sb_profile_download
+      applies_to: "Download profile"
+      rule: "One Item(s) is one accepted complete locally stored delivery of the declared bounded content/version, rendition or explicitly bundled renditions, cut, selected audio/subtitles, codec/container, quality, compatibility and rights/expiry state. A separately specified authorized excerpt is its own bounded object, not a full film; arbitrary chunks/ranges are not complete outputs. Purchase/rental/subscription/zero price does not create or equate deliveries, and no annual entitlement is presumed."
       source_ids:
-        - un-cpc3-video
-    - rule_id: boundary_infrastructure
-      applies_to: "supporting infrastructure"
-      rule: "Map origin, cache, backbone/access, router and receiving device interfaces. Include attributable reserved/idle capacity, cooling, backup, failover and monitoring in owned measurements or specified supplier inventories. If a site uses water, fuel, a refrigerant, a consumable or produces waste/direct releases, add each actually identified atomic exchange with measured amount and medium; do not infer absence from a digital output or invent manufacturing emissions."
+        - unsd-cpc3-2025
+    - rule_id: sb_frame_cohort
+      applies_to: "cohort_complete"
+      rule: "A complete-download footprint uses finite identified cohort C, all its actual successful/failed/abandoned requests and the matched full support/resource horizon, including attributable pre-request and between-request holding, idle/reservation, preparation and later contractual support required to fulfil the promised download/rights function, not all future local playback. D=N_success,C. Reconcile all calendar pools and creation-reuse shares to C/other functions/unresolved. Every cohort member must have an evidenced real terminal success/failure/abandonment state and required support closure. A reporting cutoff or missing observation is not failure/abandonment and does not close a pending member. A partial/open cohort may report totals or a clearly limited analysis, never a complete-cohort footprint. Missing future support/outcomes or material unresolved pools prevent a complete result; never invent future deliveries or infinite content life."
       source_ids:
-        - gsf-sci110
-    - rule_id: boundary_provider
-      applies_to: "owned/provider stages"
-      rule: "Purchased jobs must identify accepted technical delivery and embedded scope. Electricity/equipment already embedded in a provider inventory may not be added as owned inputs. Missing provider electricity, cooling, network or device production is a data gap, not a reason to omit the actual route."
+        - itu-l1410-2024
+    - rule_id: sb_frame_calendar
+      applies_to: "calendar_throughput"
+      rule: "Alternatively report the explicitly limited same-period throughput mean X_p(W)/N_success,p(W), for actual UTC annual W and completed local acceptances in W. Retain annual scenario totals, carry-in/out work-in-progress and matching resource allocation. This is not a full request/cohort lifecycle result; do not combine a one-year numerator with multi-year completions or put all dedicated production into a partially completed year. Keep accounting frames separate even though both use Item(s)."
       source_ids:
-        - gsf-sci110
+        - itu-l1410-2024
+    - rule_id: sb_creation
+      applies_to: "Original creation"
+      rule: "Include original creation and updates through a matched complete master-production inventory or actual raw creation resources in W_prod,c, including power, equipment service/capital/EOL, production transport and relevant materials. Existing/free/historical originals are not zero. First allocate physical production resources to Y_c, then allocate content reuse to versions/channels/cohorts once. Historical equipment uses W_prod,c rather than current delivery W. Complete supplied originals replace covered owned stages."
+      source_ids:
+        - itu-l1410-2024
+    - rule_id: sb_calendar_pools
+      applies_to: "Calendar resources"
+      rule: "Cover request-free calendar intervals as well as job execution: content holding, storage/replicas, cache warm/refresh, authorization support, idle equipment and reserved network capacity. For each disjoint native-unit pool, allocated cohort shares plus other-function and unresolved shares conserve the measured total. Idle listed only in an annual appendix has not thereby entered a unit result. Unresolved material shares remain visible and block completeness, not an invented zero or future beneficiary."
+      source_ids:
+        - itu-l1410-2024
+        - ietf-rfc9317-2022
+    - rule_id: sb_acceptance
+      applies_to: "Local completeness"
+      rule: "Verify the agreed complete local content/track/segment manifest, version and actual readable storage endpoint; required offline-license/decryption state is checked only as specified in the delivered function. Merge resumed/range/ABR representations only with consistent content/version and supported validators; keep every real attempt as resource work. HTTP200/206/304 or a checksum alone does not prove complete playable content, actual playback or a viewer. Temporary streaming buffers are not a verified complete local download; early playback timing alone does not settle the supplied-product boundary."
+      source_ids:
+        - unsd-cpc3-2025
+        - ietf-rfc9111-2022
+        - ietf-rfc9317-2022
+    - rule_id: sb_profile_use
+      applies_to: "Optional local-use extension"
+      rule: "Specified local writing/acceptance defines completion; primary inventory also includes contractual support necessary to fulfil the promised download/rights function after that event, with actual scope and closure evidenced for complete C. This does not make all future playback mandatory. A separately labeled discretionary local retention/playback extension uses the same delivered-copy cohort and actual or evidenced modeled postreceipt retention, decode/display/audio/standby and end-of-support horizon. Receipt/play intervals and shared device use are partitioned once. Playback minutes, playback runs, licenses and viewer-person-hours are different metrics, not additional downloads; zero observed play requires complete coverage, while unknown future play remains a gap. Delivery-only results cannot claim a full use lifecycle."
+      source_ids:
+        - itu-l1410-2024
+        - ietf-rfc9317-2022
+    - rule_id: sb_supplier
+      applies_to: "Supplier and atomic stages"
+      rule: "Map actual original, encoding/DRM, origin/storage/CDN, backbone/access and local-device ownership/stages. Complete supplier hardware/energy/retirement stages replace separately modeled copies. Include failures/retries, ads, software/support and actual site utilities; add each missing concrete material, travel mode, prop, peripheral, waste or elementary species separately, or retain a clearly incomplete upstream original. No universal bitrate/GB-to-energy, life, cache saving or factory emission factor is supplied."
+      source_ids:
+        - itu-l1410-2024
+        - ietf-rfc9317-2022
 boundary_abstraction:
-  declared_starting_condition: "Receipt of the identified existing master through completion of the specified locally stored copy"
-  starting_condition_role: "Download-production/delivery foreground gate with upstream original-creation linkage"
-  product_classification_scope: "Downloadable recorded video content; no genre-specific route assumption"
-  recursive_input_rule: "Record a reused downloadable rendition as one identified upstream version with its conserved burden share. Stop at its upstream dataset; do not multiply the original by requests, copies or licences"
-  upstream_dataset_requirement: "Original creation, matched electricity, actual equipment production/end-of-life and provider storage/transfer inventories with explicit interfaces; unknowns remain incomplete"
-  disclosure: "Original reuse and rendering period; retention/cache/replicas; origin and receiving device; network segments; provider cooling/asset coverage; failures; excluded playback/post-receipt storage; missing upstream layers"
+  declared_starting_condition: "Identified original production/reuse contribution plus actual complete local-download service and accounting frame"
+  starting_condition_role: "Full upstream creation linkage and preparation/holding/delivery with contract-required download/rights support; optional discretionary local use separately stated"
+  product_classification_scope: "Whole downloadable locally storable recorded-video category with specific neighbouring-function exclusions"
+  recursive_input_rule: "Match exact original/rendition/technical supplier function/unit/stages; complete stages substitute owned copies while retaining upstream burden"
+  upstream_dataset_requirement: "Original raw creation, matched electricity/ICT goods/transport/repair/EOL, storage/CDN/network and actual site/endpoint resources; unknown scope remains incomplete"
+  disclosure: "Complete C versus annual throughput; calendar residuals and pre/post support; historical creation; source/owned overlaps; delivery/use scope and unverified identities"
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Complete verified video download"
+    name: "Complete local recorded-video download delivery"
     uuid: ""
   flow_property_ref:
     uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
   unit_group_ref:
     uuid: "5beb6eed-33a9-47b8-9ede-1dfe8f679159"
-  reference_unit: "item"
+  reference_unit: "Item(s)"
   required_qualifiers:
-    - "title and original ID"
-    - "edition/rendition ID"
-    - "complete content manifest"
-    - duration
-    - "codec/container"
-    - "resolution/frame rate"
-    - "audio/subtitle tracks"
-    - "bytes and integrity evidence"
-    - "authorized device/compatibility"
-    - "rights/expiry and territorial conditions"
-    - "completed delivery ID"
-    - "origin/cache/network/local-device boundary"
-    - "preparation/storage period"
-    - "reuse/allocation ledger"
-    - "failed/retry work"
-    - "sites and supply conditions"
+    - "content/edition/cut/rendition/tracks/quality/compatibility"
+    - "bounded completeness manifest and rights/expiry"
+    - "canonical request/recipient-copy identity"
+    - "local endpoint and completion"
+    - "accounting_frame/D/C/P_C or W/H_ref"
+    - "original creation W_prod"
+    - "c/Y_c/reuse ledger"
+    - "all calendar pools including idle/holding and other/unresolved shares"
+    - "supplier stage/ownership"
+    - "assets/life/mass/freight/repair/EOL"
+    - "primary contract-required download/rights support versus optional local use/retention"
+    - "with separate support boundaries and closure"
 reference_flows:
   []
 measurement_rules:
   - id: reference_count
-    applies_to: "reference product"
+    applies_to: "reference_download"
     required_property_ref:
       name: "Number of items"
       uuid: "01846770-4cfe-4a25-8ad9-919d8d378345"
-    required_unit: "item"
-    rule: "Count only complete verified local deliveries with cp_delivery; partial transfer attempts remain inputs, not outputs."
-  - id: energy_unit
-    applies_to: "electricity rows"
+    required_unit: "Item(s)"
+    rule: "One count means the complete declared local content delivery, not a segment/licence/play/person. Full versus excerpt, tracks/quality and accounting-frame differences remain explicit."
+  - id: frame_time
+    applies_to: "Calendar/cohort"
+    required_property_ref:
+      name: "Time"
+      uuid: ""
+    required_unit: "h"
+    rule: "Use actual UTC interval bounds and positive finite reference-year bridges, not assumed8760. Clip annual resources and completion events to W; full C includes its real support periods across years."
+  - id: electricity
+    applies_to: "Electricity"
     required_property_ref:
       name: "Net calorific value"
       uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
-    required_unit: "kWh"
-    rule: "Preserve the public Net calorific value property and Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 unit group; meter kWh, never infer it from bytes, price or media duration."
-  - id: activity_metadata
-    applies_to: "collection activity"
+    required_unit: "MJ"
+    rule: "Measured AC kWh*3.6=MJ; the use-point flow does not specify voltage/geography/provider/generation mix. Match supply LCI and bridge DC/charging/PoE losses once."
+  - id: byte_activity
+    applies_to: "Storage/transfer"
     required_property_ref:
-      name: "separate count/capacity/time records"
+      name: "Information/capacity-time"
       uuid: ""
-    required_unit: "item; byte; s"
-    rule: "Record actual byte sizes, reserved time and measured resource shares separately. One downloaded item requires its complete declared rendition, not a fixed byte-to-count factor."
+    required_unit: "GB; GB*h"
+    rule: "1GB=10^9 bytes on the same declared layer; integrate actual stored bytes and elapsed hours. GiB/month/replication/compression need evidence. Duration/bitrate describes content/work, not energy or equal quality."
+  - id: mass_bridge
+    applies_to: "Assets/fluids"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "Measure matching kg/unit, actual tonnes/km and stream-specific density/composition. Native mass is not converted twice; no universal device weight/life or film mass."
 process_map:
-  - id: preparation
-    name: "Version preparation and acceptance"
+  - id: source_creation
+    name: "Original creation and updates"
     inclusion: "required"
-    inclusion_condition: "All deliveries; owned or specified outsourced interface; exact transformations are route-specific"
-    role: "download production and delivery"
-    quantitative_reference: "per declared reference flow"
-  - id: storage
-    name: "Download-object storage"
+    inclusion_condition: "Actual original creation inventory, owned or matched complete upstream; individual capture equipment conditional"
+    role: "Selected download/frame module"
+    quantitative_reference: "1 Item(s)"
+  - id: rendition_preparation
+    name: "Rendition and authorization preparation"
     inclusion: "required"
-    inclusion_condition: "All deliveries; owned or specified outsourced interface; exact transformations are route-specific"
-    role: "download production and delivery"
-    quantitative_reference: "per declared reference flow"
-  - id: network
-    name: "Network transfer"
+    inclusion_condition: "Actual edition/codec/track/packaging/authorization work; exact operations conditional"
+    role: "Selected download/frame module"
+    quantitative_reference: "1 Item(s)"
+  - id: storage_distribution
+    name: "Storage, origin and distribution"
     inclusion: "required"
-    inclusion_condition: "All deliveries; owned or specified outsourced interface; exact transformations are route-specific"
-    role: "download production and delivery"
-    quantitative_reference: "per declared reference flow"
-  - id: receipt
-    name: "Local receipt and integrity verification"
+    inclusion_condition: "Actual storage/cache/transport including request-free support"
+    role: "Selected download/frame module"
+    quantitative_reference: "1 Item(s)"
+  - id: user_endpoints
+    name: "Local receipt and conditional later use"
     inclusion: "required"
-    inclusion_condition: "All deliveries; owned or specified outsourced interface; exact transformations are route-specific"
-    role: "download production and delivery"
-    quantitative_reference: "per declared reference flow"
-  - id: assets
-    name: "Owned supporting equipment"
+    inclusion_condition: "Actual local acceptance and contract-required download/rights support; discretionary later local retention/playback only as a declared extension"
+    role: "Selected download/frame module"
+    quantitative_reference: "1 Item(s)"
+  - id: asset_support
+    name: "Conditional equipment deployment and repair"
     inclusion: "conditional"
-    inclusion_condition: "Owned devices outside provider-inclusive inventories"
-    role: "download production and delivery"
-    quantitative_reference: "per declared reference flow"
+    inclusion_condition: "Actual transport/repair outside complete supplier stages"
+    role: "Selected download/frame module"
+    quantitative_reference: "1 Item(s)"
+  - id: site_utilities
+    name: "Conditional cooling and backup"
+    inclusion: "conditional"
+    inclusion_condition: "Actual site technologies outside complete supplier scope"
+    role: "Selected download/frame module"
+    quantitative_reference: "1 Item(s)"
+  - id: video_delivery
+    name: "Complete local download delivery"
+    inclusion: "required"
+    inclusion_condition: "One declared bounded content object and accounting frame"
+    role: "Selected download/frame module"
+    quantitative_reference: "1 Item(s)"
 process_inventory:
-  - id: preparation
-    label: "Version preparation and acceptance"
+  - id: source_creation
+    label: "Original creation and updates"
     inputs:
       product:
+        - row_id: creation_electricity
+          role: "Original production electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Collect original capture, editing, rendering, audio/subtitle and production support electricity in the true creation window W_prod,c. First build the complete raw original inventory Y_c, then apply content reuse shares; this is not current download-operation electricity. Purchased complete-original stages substitute covered owned work."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
         - row_id: source_original
-          role: "Identified film or video original master"
-          name: "Identified film or video original master"
+          role: "Purchased original-master content"
+          name: "Identified recorded-video original master"
           flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "An identified source master is an upstream input, with content/rights provenance and a conserved share of its creation inventory. Receiving a master is distinct from filming, editing or producing that original. A zero licence price never means zero upstream burden."
+          property_unit: "Number of items / Item(s)"
+          description: "Only an actually supplied identified original/edition with creation-resource scope, included production equipment/EOL and reuse rights defined. A free or historical master is not zero; a complete supplier production inventory replaces covered owned creation rows rather than being added to them."
           amount:
-            expression: "Record the allocated fraction of one identified original attributable to the declared reference flow using cp_source; retain the full cross-channel reuse ledger."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
             basis:
               text: "per declared reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_source
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_creation
               source_ids:
-                - un-cpc3-video
+                - itu-l1410-2024
             ranges: []
-        - row_id: preparation_electricity_cn
-          role: "Alternating current"
-          name: "Alternating current"
+        - row_id: production_camera
+          role: "Production camera manufacture share"
+          name: "Video camera recorder"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual capture equipment, not required for all animation/rendered content. Evaluate its historical production window before original reuse allocation, not the current delivery window. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: production_microphone
+          role: "Production microphone manufacture share"
+          name: "Microphone"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual separately represented recording microphones outside a complete audio package. Evaluate its historical production window before original reuse allocation, not the current delivery window. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: production_light
+          role: "Production light fixture manufacture share"
+          name: "Video-production lighting fixture"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual production lighting, with included lamp/driver/component scope specified. Evaluate its historical production window before original reuse allocation, not the current delivery window. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: editing_computer
+          role: "Editing workstation manufacture share"
+          name: "Video-editing computer system unit"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual editing/sound/subtitle workstations; separate displays only if outside the package. Evaluate its historical production window before original reuse allocation, not the current delivery window. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: editing_display
+          role: "Editing display manufacture share"
+          name: "Computer display monitor"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual separate production displays. Evaluate its historical production window before original reuse allocation, not the current delivery window. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: render_server
+          role: "Original render server manufacture share"
+          name: "Video-rendering server computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual original-rendering stock, including the declared CPU/GPU configuration; rendition encoding is a separate role and co-hosted hardware is counted once. Evaluate its historical production window before original reuse allocation, not the current delivery window. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: production_rail
+          role: "Conditional production rail travel"
+          name: "Passenger rail transport service"
+          flow_type: "product"
+          property_unit: "Transport performance / passenger*km"
+          description: "Actual production/support passenger-km in the creation window, matched route/class/geography; other actual modes require their own atomic flows or complete original-production coverage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_creation
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: production_camera_waste
+          role: "Production camera retirement share"
+          name: "Waste Video camera recorder"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: production_microphone_waste
+          role: "Production microphone retirement share"
+          name: "Waste Microphone"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: production_light_waste
+          role: "Production light fixture retirement share"
+          name: "Waste Video-production lighting fixture"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: editing_computer_waste
+          role: "Editing workstation retirement share"
+          name: "Waste Video-editing computer system unit"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: editing_display_waste
+          role: "Editing display retirement share"
+          name: "Waste Computer display monitor"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: render_server_waste
+          role: "Original render server retirement share"
+          name: "Waste Video-rendering server computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+  - id: rendition_preparation
+    label: "Rendition and authorization preparation"
+    inputs:
+      product:
+        - row_id: preparation_electricity
+          role: "Rendition preparation electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Only actual CN grid-average user supply below 1 kV, outside provider-inclusive inventories. Attribute stage metering, reserved idle capacity and actual supporting cooling; no default data-centre location, PUE or energy per byte."
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Measure actual encode/transcode, packaging, selected audio/subtitle conversion, integrity tests, DRM and authorization support including failed jobs and updates. Preparation calendar baseline is retained even before the first request."
           amount:
-            expression: "Attributable metered kWh for the declared reference flow, recorded under cp_energy; include failed attempts and retries."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
             basis:
               text: "per declared reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "collected_record"
+              kind: "calculated_from_collection"
               collection_protocol_id: cp_energy
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
             ranges: []
-        - row_id: preparation_electricity_other
-          role: "Purchased alternating current at the declared supply point"
-          name: "Purchased alternating current at the declared supply point"
+        - row_id: transcode_server
+          role: "Rendition server manufacture share"
+          name: "Video-transcoding server computer"
           flow_type: "product"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Applies only to actual supply outside the CN below-1-kV identity above. Declare region, voltage, supplier and period; resolve a matching identity before a complete dataset is claimed. These two electricity rows are mutually exclusive for the same supply segment."
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual owned rendition/packaging stock; separate co-hosted original-render/storage roles rather than duplicate devices. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
           amount:
-            expression: "Attributable metered kWh for the declared reference flow under cp_energy, with disjoint supply segments."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
             basis:
               text: "per declared reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "collected_record"
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: encoding_service
+          role: "Purchased rendition encoding"
+          name: "Qualified video-encoding processing service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Match the actual source/rendition job class, codec/quality, compute capacity, time unit and included energy/equipment stages. Complete supplied processing replaces covered owned rows; video duration or bitrate is not power."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: authorization_service
+          role: "Purchased authorization processing"
+          name: "Digital-content authorization processing service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Only actual authorization/DRM processing at the qualified capacity/time unit, retaining failed checks and ongoing support. A license sale is not a completed download, and no legal approval is inferred."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: transcode_server_waste
+          role: "Rendition server retirement share"
+          name: "Waste Video-transcoding server computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+  - id: storage_distribution
+    label: "Storage, origin and distribution"
+    inputs:
+      product:
+        - row_id: distribution_electricity
+          role: "Owned storage and distribution electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Meter actual origin/storage/cache/router resources, replica holding, cache fill, prefetch, validation, idle reservation and all transmission attempts. Reconcile nonoverlapping meters and supplier stages rather than declaring cache hits free."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
               collection_protocol_id: cp_energy
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
             ranges: []
-        - row_id: encoding_job
-          role: "Version-specific video encoding job"
-          name: "Version-specific video encoding job"
+        - row_id: origin_server
+          role: "Origin server manufacture share"
+          name: "Content-origin server computer"
           flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional purchased job, only where the actual provider creates the declared downloadable rendition. Acceptance, packaging, checksum preparation and permitted decryption requirements are captured; transcoding, DRM and subtitle processing are not universal compulsory steps. Provider inventory replaces matching local energy/equipment."
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual owned physical stock not embedded in complete hosting/CDN/network data; shared roles and all users are partitioned once. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
           amount:
-            expression: "Allocated accepted provider job share for the declared reference flow using cp_provider; record reruns and version reuse."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
             basis:
               text: "per declared reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_provider
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cache_server
+          role: "Cache server manufacture share"
+          name: "Content-cache server computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual owned physical stock not embedded in complete hosting/CDN/network data; shared roles and all users are partitioned once. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: network_router
+          role: "Distribution router manufacture share"
+          name: "Internet-protocol router"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only actual owned physical stock not embedded in complete hosting/CDN/network data; shared roles and all users are partitioned once. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: managed_storage
+          role: "Purchased object storage"
+          name: "Managed digital-object storage service"
+          flow_type: "product"
+          property_unit: "Capacity-time / GB*h"
+          description: "Match logical/physical-copy basis, class/geography, backup and complete supplier scope. Actual stored byte-hours include pre-request and between-request holding, old versions and required replicas; no fixed bytes per film or replication factor."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cdn_distribution
+          role: "Purchased CDN distribution"
+          name: "Content delivery network distribution service"
+          flow_type: "product"
+          property_unit: "Digital information / GB"
+          description: "Use the matched actual egress-byte unit, interface/layer and included fill/cache/compute/asset stages. Retain actual retries/prefetch and substitute covered owned rows; billing GB is not a universal energy factor."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: provider_transport
+          role: "Purchased Internet transport"
+          name: "Qualified Internet transport service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Match capacity, route/geography, availability/time and lifecycle stages; include idle reservation and failures. Avoid network stages already inside complete CDN/access modules."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: origin_server_waste
+          role: "Origin server retirement share"
+          name: "Waste Content-origin server computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cache_server_waste
+          role: "Cache server retirement share"
+          name: "Waste Content-cache server computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: network_router_waste
+          role: "Distribution router retirement share"
+          name: "Waste Internet-protocol router"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+  - id: user_endpoints
+    label: "Local receipt and conditional later use"
+    inputs:
+      product:
+        - row_id: receipt_electricity
+          role: "Local receipt and required-support electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Measure actual receiving, decrypting if required, writing and completeness/integrity validation through the declared local acceptance gate. This includes failures/resumes; contract-required support needed to fulfil the promised download/rights function remains in the primary frame after acceptance, while discretionary later local playback/retention is not automatically included."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: local_use_electricity
+          role: "Conditional local retention and playback electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Only the separately declared discretionary postreceipt-use extension (primary contractual download/rights support is accounted separately and not duplicated): actual storage/retention states, decode/display/audio/playback, standby and support with explicit duration/coverage. Reconcile receipt/play intervals and concurrent use once; no full viewing or people count is inferred. Unknown future use is a gap, not zero."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_energy
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_laptop
+          role: "Receiver laptop manufacture share"
+          name: "Laptop computer"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual separate device in the selected receipt/use boundary. Integrated components and complete device packages substitute covered parts; accounts, viewers, streams and downloads do not each create a physical device. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_desktop
+          role: "Receiver desktop manufacture share"
+          name: "Desktop computer system unit"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual separate device in the selected receipt/use boundary. Integrated components and complete device packages substitute covered parts; accounts, viewers, streams and downloads do not each create a physical device. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_display
+          role: "Receiver display manufacture share"
+          name: "Computer display monitor"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual separate device in the selected receipt/use boundary. Integrated components and complete device packages substitute covered parts; accounts, viewers, streams and downloads do not each create a physical device. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_smartphone
+          role: "Receiver smartphone manufacture share"
+          name: "Smartphone"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual separate device in the selected receipt/use boundary. Integrated components and complete device packages substitute covered parts; accounts, viewers, streams and downloads do not each create a physical device. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_television
+          role: "Receiver television manufacture share"
+          name: "Television set"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual separate device in the selected receipt/use boundary. Integrated components and complete device packages substitute covered parts; accounts, viewers, streams and downloads do not each create a physical device. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_player
+          role: "Local video player manufacture share"
+          name: "Digital video playback appliance"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual separate device in the selected receipt/use boundary. Integrated components and complete device packages substitute covered parts; accounts, viewers, streams and downloads do not each create a physical device. Identify unique physical components, observed held slices, actual calendar life and all-use shares; complete supplier stages substitute covered devices."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: subscriber_access
+          role: "Conditional receiving access"
+          name: "Qualified retail Internet access service"
+          flow_type: "product"
+          property_unit: "Time / h"
+          description: "Include the actual subscriber access share needed by the declared local delivery boundary, capacity/technology/geography and commissioned time, including idle/outage. Match exact supplier scope and remove overlap with provider transport/CDN."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_supplier
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        []
+      waste:
+        - row_id: receiver_laptop_waste
+          role: "Receiver laptop retirement share"
+          name: "Waste Laptop computer"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_desktop_waste
+          role: "Receiver desktop retirement share"
+          name: "Waste Desktop computer system unit"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_display_waste
+          role: "Receiver display retirement share"
+          name: "Waste Computer display monitor"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_smartphone_waste
+          role: "Receiver smartphone retirement share"
+          name: "Waste Smartphone"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_television_waste
+          role: "Receiver television retirement share"
+          name: "Waste Television set"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: receiver_player_waste
+          role: "Local video player retirement share"
+          name: "Waste Digital video playback appliance"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Only the separate modeled lifecycle end-of-life stage absent from the complete supplier package: use measured/certified kg per matching unit, the same observation-held/calendar-life and all-use share and evidenced treatment. This is attributed lifecycle EOL in its applicable historical-creation or delivery frame, not a claim the device was physically discarded then; observed disposal is a separately labeled alternative, never added for the same device/stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+      elementary:
+        []
+  - id: asset_support
+    label: "Conditional equipment deployment and repair"
+    inputs:
+      product:
+        - row_id: initial_freight
+          role: "Conditional initial equipment freight"
+          name: "Road freight transport service"
+          flow_type: "product"
+          property_unit: "Transport performance / tonne*km"
+          description: "Actual initial deployment outside complete equipment packages, measured shipment tonnes*route km with device-to-shipment shares. Use the asset applicable creation or operational frame and lifecycle fraction, not current delivery counts applied to historical equipment. Retirement transport requires its own supplier coverage or explicit measured gap."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: equipment_repair
+          role: "Conditional actual equipment repair"
+          name: "Electronic equipment repair service"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Actual qualified repair jobs in their production/operational period, with replaced parts, travel, energy and treatment scope. They are direct activity, not manufacture amortization. A complete repair module substitutes covered components/travel once."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_assets
+              source_ids:
+                - itu-l1410-2024
             ranges: []
       waste:
         []
@@ -221,68 +1153,85 @@ process_inventory:
         []
       elementary:
         []
-  - id: storage
-    label: "Download-object storage"
+  - id: site_utilities
+    label: "Conditional cooling and backup"
     inputs:
       product:
-        - row_id: storage_electricity_cn
-          role: "Alternating current"
-          name: "Alternating current"
+        - row_id: backup_diesel
+          role: "Backup-generator diesel"
+          name: "Diesel fuel"
           flow_type: "product"
-          flow_ref:
-            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Only actual CN grid-average user supply below 1 kV, outside provider-inclusive inventories. Attribute stage metering, reserved idle capacity and actual supporting cooling; no default data-centre location, PUE or energy per byte."
+          property_unit: "Mass / kg"
+          description: "Include actual fuel use for tests, outages and standby support from mass stock balance, with measured density/temperature for litre conversion. Do not add internally generated electricity as another purchased input."
           amount:
-            expression: "Attributable metered kWh for the declared reference flow, recorded under cp_energy; include failed attempts and retries."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
             basis:
               text: "per declared reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_energy
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
             ranges: []
-        - row_id: storage_electricity_other
-          role: "Purchased alternating current at the declared supply point"
-          name: "Purchased alternating current at the declared supply point"
+        - row_id: r134a_receipt
+          role: "External R134a product receipt"
+          name: "1,1,1,2-Tetrafluoroethane refrigerant"
           flow_type: "product"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Applies only to actual supply outside the CN below-1-kV identity above. Declare region, voltage, supplier and period; resolve a matching identity before a complete dataset is claimed. These two electricity rows are mutually exclusive for the same supply segment."
+          property_unit: "Mass / kg"
+          description: "Only actual R134a systems: P_in is external product received into represented equipment plus associated fresh/recovered on-site storage, with virgin/regenerated/returned routes separated. Internal recovery/recharge cancels and is not new production; charge inside acquired equipment is I_asset, not a second standalone receipt."
           amount:
-            expression: "Attributable metered kWh for the declared reference flow under cp_energy, with disjoint supply segments."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
             basis:
               text: "per declared reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_energy
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
             ranges: []
-        - row_id: storage_reservation
-          role: "Version-specific object-storage reservation"
-          name: "Version-specific object-storage reservation"
+        - row_id: cooling_water
+          role: "Cooling make-up water"
+          name: "Tap water"
           flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional purchased reservation with one defined object set, region, replicas, backup, retention period and contracted capacity. It is a specified technosphere delivery, not bytes of electricity. Provider inventory must identify whether cooling and hardware are included."
+          property_unit: "Volume / m3"
+          description: "Only actual water-cooled/evaporative systems: retain native make-up m3 and its source/conditions. Reconcile every water-bearing inlet, blowdown, vapour, liquid drift, other transfer and storage on a common water-component mass basis using that stream's evidenced temperature/composition-specific density and water mass fraction. Other sources need their own atomic identity; do not add raw volumes at unlike conditions."
           amount:
-            expression: "Allocated fraction of one contracted reservation attributable to the declared reference flow using cp_provider; preserve actual byte-hours as supporting activity metadata."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
             basis:
               text: "per declared reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_provider
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
               source_ids:
-                - gsf-sci110
+                - itu-l1410-2024
+            ranges: []
+        - row_id: backup_battery
+          role: "Lead-acid backup-battery share"
+          name: "Lead-acid stationary battery"
+          flow_type: "product"
+          property_unit: "Number of items / Item(s)"
+          description: "Only the actual lead-acid route; retain model/capacity, stock, replacement history and calendar useful life including idle/protection. Other chemistries require separate cards and supplier LCIs."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
             ranges: []
       waste:
         []
@@ -290,129 +1239,165 @@ process_inventory:
         []
     outputs:
       product:
-        []
+        - row_id: r134a_return
+          role: "Usable R134a product returned outside"
+          name: "Reusable 1,1,1,2-Tetrafluoroethane refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "P_out records usable product actually exported/returned, distinct from recovered waste and air loss. It closes the balance and creates no automatic avoided-virgin-production credit."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
       waste:
-        []
+        - row_id: spent_battery
+          role: "Lead-acid battery retirement share"
+          name: "Spent lead-acid battery"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "When not covered by upstream lifecycle data, use the same calendar stock/life share, measured battery mass and actual qualified treatment/recycling route. Do not double count a complete battery-package end-of-life stage."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: cooling_blowdown
+          role: "Cooling blowdown sent to treatment"
+          name: "Cooling-water blowdown"
+          flow_type: "waste"
+          property_unit: "Volume / m3"
+          description: "Meter actual blowdown in its native m3 with its own temperature, composition, density and water mass fraction; send to documented treatment. Use its water-component mass only for the balance, without converting the native exchange twice. Direct water discharge requires separately matched receiving-compartment/pollutant cards; collected liquid drift sent to treatment is not an air emission."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: recovered_r134a
+          role: "Recovered R134a sent outside"
+          name: "Recovered 1,1,1,2-Tetrafluoroethane refrigerant waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "W_out is recovered waste leaving the equipment/storage boundary for external regeneration or treatment, with weights and destinations. It is neither internal recovery nor a direct air emission; avoid treatment overlap with complete supplier packages."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
       elementary:
-        []
-  - id: network
-    label: "Network transfer"
+        - row_id: diesel_co2
+          role: "Diesel fossil CO2 to air"
+          name: "Carbon dioxide, fossil, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Integrate calibrated load-state-specific CO2 kg/h over matched actual generator operating hours including tests/startups, with fossil provenance. Missing test/load coverage is not a zero factor; other actual combustion species need separate supported cards."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: r134a_air
+          role: "R134a loss to air"
+          name: "1,1,1,2-Tetrafluoroethane, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Close the complete represented-equipment plus associated on-site storage mass balance under calc_utilities; account external product/waste/charged-equipment movements once. Purchases and internal recovery do not by themselves equal air losses."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: water_evaporation
+          role: "Cooling-water evaporation to air"
+          name: "Water vapour, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record water-vapour component kg, not humid-air or mixed-exhaust total mass. A balance-derived value is permitted only when all other water-mass terms including liquid drift, transfers and storage are supported; otherwise the vapour amount remains unresolved. Inventory kg is not converted again. Do not turn an unexplained volume residual or all make-up into evaporation."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+        - row_id: water_liquid_drift
+          role: "Liquid cooling-water drift to air"
+          name: "Water, liquid aerosol, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Conditional on actual liquid droplets leaving the cooling system into air: the elementary amount is water-component kg W_drift, obtained from measured droplet solution mass times its evidenced water mass fraction or a once-only volume/density bridge. Vapour is a separate exchange; salts/other carried species require their own cards. Captured drift returned internally is not an air output; a different actual receiving compartment needs a separately matched elementary flow."
+          amount:
+            expression: "Final native amount attributable to one complete delivery in the selected accounting frame; per declared reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per declared reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_utilities
+              source_ids:
+                - itu-l1410-2024
+            ranges: []
+  - id: video_delivery
+    label: "Complete local download delivery"
     inputs:
       product:
-        - row_id: network_electricity_cn
-          role: "Alternating current"
-          name: "Alternating current"
-          flow_type: "product"
-          flow_ref:
-            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Only actual CN grid-average user supply below 1 kV, outside provider-inclusive inventories. Attribute stage metering, reserved idle capacity and actual supporting cooling; no default data-centre location, PUE or energy per byte."
-          amount:
-            expression: "Attributable metered kWh for the declared reference flow, recorded under cp_energy; include failed attempts and retries."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_energy
-              source_ids:
-                - gsf-sci110
-            ranges: []
-        - row_id: network_electricity_other
-          role: "Purchased alternating current at the declared supply point"
-          name: "Purchased alternating current at the declared supply point"
-          flow_type: "product"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Applies only to actual supply outside the CN below-1-kV identity above. Declare region, voltage, supplier and period; resolve a matching identity before a complete dataset is claimed. These two electricity rows are mutually exclusive for the same supply segment."
-          amount:
-            expression: "Attributable metered kWh for the declared reference flow under cp_energy, with disjoint supply segments."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_energy
-              source_ids:
-                - gsf-sci110
-            ranges: []
-        - row_id: network_transfer
-          role: "Specified-route video file transfer job"
-          name: "Specified-route video file transfer job"
-          flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Purchased network/CDN transfer job from the declared origin or cache to the declared recipient. Keep backbone, access network and customer router scopes explicit. Count one defined delivery job; preserve actual bytes, cache hits, transport retries and failed work separately."
-          amount:
-            expression: "Attributable accepted transfer-job share for the declared reference flow under cp_provider; do not convert GB directly to kWh."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_provider
-              source_ids:
-                - gsf-sci110
-            ranges: []
-      waste:
         []
-      elementary:
-        []
-    outputs:
-      product:
-        []
-      waste:
-        []
-      elementary:
-        []
-  - id: receipt
-    label: "Local receipt and integrity verification"
-    inputs:
-      product:
-        - row_id: receipt_electricity_cn
-          role: "Alternating current"
-          name: "Alternating current"
-          flow_type: "product"
-          flow_ref:
-            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Only actual CN grid-average user supply below 1 kV, outside provider-inclusive inventories. Attribute stage metering, reserved idle capacity and actual supporting cooling; no default data-centre location, PUE or energy per byte."
-          amount:
-            expression: "Attributable metered kWh for the declared reference flow, recorded under cp_energy; include failed attempts and retries."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_energy
-              source_ids:
-                - gsf-sci110
-            ranges: []
-        - row_id: receipt_electricity_other
-          role: "Purchased alternating current at the declared supply point"
-          name: "Purchased alternating current at the declared supply point"
-          flow_type: "product"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Applies only to actual supply outside the CN below-1-kV identity above. Declare region, voltage, supplier and period; resolve a matching identity before a complete dataset is claimed. These two electricity rows are mutually exclusive for the same supply segment."
-          amount:
-            expression: "Attributable metered kWh for the declared reference flow under cp_energy, with disjoint supply segments."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_energy
-              source_ids:
-                - gsf-sci110
-            ranges: []
       waste:
         []
       elementary:
@@ -420,323 +1405,462 @@ process_inventory:
     outputs:
       product:
         - row_id: reference_download
-          role: "Complete verified video download"
-          name: "Complete verified video download"
+          role: "Complete local video delivery"
+          name: "Complete local recorded-video download delivery"
           flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "One complete declared video object/package stored on the local device and verified against acceptance evidence; segments, partial files and extra copies within one package are not additional accepted outputs."
+          property_unit: "Number of items / Item(s)"
+          description: "Exactly one accepted complete scoped local video-download object under the selected accounting frame. Neither a licence, byte range, segment, playback run nor viewer is another reference output."
           amount:
-            expression: "1 item"
+            expression: "1 Item(s)"
             value_mode: "fixed_value"
-            specificity: "product_specific"
+            specificity: "site_specific"
             basis:
               text: "per declared reference flow"
               kind: "reference_flow"
             evidence:
-              kind: "source_rule"
-              collection_protocol_id: cp_delivery
+              kind: "method_formula"
+              collection_protocol_id: cp_reference
               source_ids:
-                - un-cpc3-video
-                - apple-video-download
+                - itu-l1410-2024
             ranges: []
-      waste:
-        []
-      elementary:
-        []
-  - id: assets
-    label: "Owned supporting equipment"
-    inputs:
-      product:
-        - row_id: server_hardware
-          role: "Configured video-delivery server"
-          name: "Configured video-delivery server"
-          flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional attributable owned device fraction outside provider-inclusive inventories. Identify the actual device configuration; account for production and end-of-life upstream, using documented reserved time, resource share and actual expected installed life. No default lifetime or device mass is prescribed."
-          amount:
-            expression: "Record the attributable fraction of one identified device for the declared reference flow using cp_device."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_device
-              source_ids:
-                - gsf-sci110
-            ranges: []
-        - row_id: router_hardware
-          role: "Configured network router"
-          name: "Configured network router"
-          flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional attributable owned device fraction outside provider-inclusive inventories. Identify the actual device configuration; account for production and end-of-life upstream, using documented reserved time, resource share and actual expected installed life. No default lifetime or device mass is prescribed."
-          amount:
-            expression: "Record the attributable fraction of one identified device for the declared reference flow using cp_device."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_device
-              source_ids:
-                - gsf-sci110
-            ranges: []
-        - row_id: receiver_hardware
-          role: "Configured download-receiving computer"
-          name: "Configured download-receiving computer"
-          flow_type: "product"
-          property_unit: "Number of items 01846770-4cfe-4a25-8ad9-919d8d378345 / item"
-          description: "Conditional attributable owned device fraction outside provider-inclusive inventories. Identify the actual device configuration; account for production and end-of-life upstream, using documented reserved time, resource share and actual expected installed life. No default lifetime or device mass is prescribed."
-          amount:
-            expression: "Record the attributable fraction of one identified device for the declared reference flow using cp_device."
-            value_mode: "foreground_record"
-            specificity: "product_specific"
-            basis:
-              text: "per declared reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "collected_record"
-              collection_protocol_id: cp_device
-              source_ids:
-                - gsf-sci110
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        []
       waste:
         []
       elementary:
         []
 allocation_rules:
-  - rule_id: allocation_subdivide
-    applies_to: "energy and providers"
-    rule: "Prefer job/stage subdivision and direct metering. For shared facilities use a documented causal allocation based on measured or reserved resources/time, validated against total meters. Retain unused/idle support shares and reconcile residuals. Bytes, duration, users or revenue alone are not measured electricity."
+  - rule_id: al_physical
+    applies_to: "Physical pools"
+    rule: "Subdivide direct activities first, then use supported physical reservation/work/use relationships across all roles/products. Baseline and variable resources reconcile to resource-appropriate metering/measurement ledgers including idle/preload/failures. Fractions finite in[0,1] sum to one including other and unresolved shares; unlike bytes, durations and license counts are not additive drivers."
     source_ids:
-      - gsf-sci110
-  - rule_id: allocation_reuse
-    applies_to: "original and prepared rendition"
-    rule: "Maintain one conserved original/rendition ledger across downloads, streams, broadcast and other uses. Subdivide separable rendition work first. For a genuinely shared undivided workload, document the finite supported beneficiaries and shares; allocate the download-route pool across complete comparable deliveries, including failed work in the numerator. Prospective delivery counts need a labelled scenario, later reconciliation and sensitivity. No arbitrary default exploitation life or download count."
+      - itu-l1410-2024
+  - rule_id: al_content
+    applies_to: "Original and rendition reuse"
+    rule: "For each original or rendition-production batch conserve its finite inventory across actual versions/channels/cohorts, other uses and unresolved remainder. Dedicated whole-cohort Y_c requires matched all-period resources/outcomes/D_C; annual subsets require supported shares and carry/residual closure. Physical asset service allocation inside Y_c and content reuse allocation of Y_c are different objects, each applied once. No assumed future copies or indefinite reuse lifetime."
     source_ids:
-      - un-cpc3-video
-      - gsf-sci110
-  - rule_id: allocation_devices
-    applies_to: "owned devices"
-    rule: "Use device-specific reserved-time fraction of expected installed life multiplied by the resource fraction, with actual configuration and upstream inventory. Evidence must support both fractions and life; revalidate replacement/retirement. Split unlike hardware configurations and preserve device-unit properties."
+      - itu-l1410-2024
+  - rule_id: al_endpoint
+    applies_to: "Endpoint uses"
+    rule: "Partition physical device/energy among receipt, postreceipt use and all other active/offline/concurrent functions using supported use data and justified reservation/storage alternatives. Counts of accounts/streams/copies do not create devices or humans. Charging/PoE losses and site supply already including endpoints are counted once."
     source_ids:
-      - gsf-sci110
-  - rule_id: allocation_outputs
-    applies_to: "multiple products and failures"
-    rule: "Do not average unequal renditions without declaring a measured representative mix. Bundled episodes reconcile individual manifests and shared overhead; failed/aborted copies do not add accepted outputs. Revenue allocation requires separate justified sensitivity and never turns currency into product count."
+      - itu-l1410-2024
+  - rule_id: al_eol
+    applies_to: "Capital and disposal"
+    rule: "Initial deployment follows the asset lifecycle share; actual repairs are their own period activity. Assess ITU7.3.3.6 and match supplier recycling conventions. Modeled lifecycle EOL and actual-period disposal are alternative representations per asset/stage, not additive. Verify retirement collection/transport/treatment coverage or keep explicit gaps; no automatic reuse/recycling/avoided-streaming credit."
     source_ids:
-      - un-cpc3-video
-  - rule_id: allocation_rule_5
-    applies_to: "foreground_burden_allocation"
-    rule: "For one rendition and allocation period, subdivide disjoint pools before normalization. Let N be the actual complete accepted delivery count, strictly greater than zero. Attributable metered electricity E, purchased job share J and device share H in that pool enter one delivery as E/N, J/N and H/N, preserving their respective kWh and item numerator units. Original inventory burden B enters only through the evidenced download-route share s, giving B × s/N per delivery; reconcile shares across all channels and remaining beneficiaries. Shared prepared-rendition work is allocated once in the same way. A separately metered individual delivery uses its own record without division by another pool’s N. Separate unlike renditions into pools or document the actual representative mix; never mix periods or repeat provider-inclusive activities."
-    source_ids: []
+      - itu-l1410-2024
 dataset_production:
   collection_protocols:
+    - protocol_id: cp_reference
+      process_id: "video_delivery"
+      flow_role: "Reference and frame"
+      record_type: "Content/specification records"
+      raw_fields: "content/original/edition/rendition/cut; tracks/language/quality/compatibility; complete bounded object and manifest; rights/expiry; local endpoint; accounting_frame; annual W and cohort C/horizon; delivery-only or use-extension boundary"
+      collection_method: "Validate actual supplied function and homogeneous comparison qualifiers, not price/format alone; record one complete unit and its chosen numerator/denominator frame."
+      unit: "Item(s); h"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
+    - protocol_id: cp_cohort
+      process_id: "video_delivery_storage_distribution"
+      flow_role: "Requests and temporal closure"
+      record_type: "Cohort/work-in-progress ledger"
+      raw_fields: "unique request/authorization/recipient-copy IDs; eligibility and retries; all successes/failures/abandonments; creation-to-contract-required download/rights support periods; distinguish optional local-use support; pre-request and between-request support; carry-in/out/WIP; N_success,C and N_success(W); unresolved future commitments"
+      collection_method: "Close every actual finite cohort member by evidenced terminal state and contract-required promised-download/rights support (not all future playback), and all attributable calendar resources, before full-cohort normalization; cutoff/unknown is not failed or abandoned. Annual throughput keeps exactly W resources and W-completions, with unresolved shares and WIP shown; no fictional future output."
+      unit: "request; delivery; h"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
+    - protocol_id: cp_creation
+      process_id: "source_creation"
+      flow_role: "Raw original production"
+      record_type: "Historical production inventory"
+      raw_fields: "original/batch c; true W_prod,c; capture/edit/render/audio/subtitle/update resources; raw electricity/materials/travel; physical equipment IDs/windows/lives/service shares and EOL; complete supplied original scope; Y_c and unresolved production stages"
+      collection_method: "Build Y_c first from actual production-window resources with conserved physical pools. Separate historical production hardware from current delivery assets. Supplier coverage substitutes the exact raw stages; existing/free masters do not remove missing creation burdens."
+      unit: "native resource units; h; passenger*km"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
+    - protocol_id: cp_reuse
+      process_id: "source_creation_rendition_preparation"
+      flow_role: "Content reuse ledger"
+      record_type: "Original/version beneficiary allocation"
+      raw_fields: "Y_c; versions/channels/cohorts and all other beneficiaries; supported alpha; dedicated cohort all-period denominator; annual subsets/carry/residuals; finite actual reuse/support window; unknown future/unallocated remainder"
+      collection_method: "Reconcile production inventory across all beneficiaries once. Do not use future sales assumptions or present-year download counts to erase historical creation. Material unallocated Y_c prevents a complete product result."
+      unit: "fraction; native inventory units"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
+    - protocol_id: cp_jobs
+      process_id: "rendition_preparation"
+      flow_role: "Rendition and authorization work"
+      record_type: "Job/state graph"
+      raw_fields: "source/rendition/track IDs; encode/package/test/DRM jobs; failed/repeated/version-update work; actual CPU/GPU/time/energy; accepted artifacts; supplier embedded scope"
+      collection_method: "Distinguish actual work and complete content objects. Co-hosted roles share devices; a codec/bitrate label or media duration does not define energy."
+      unit: "h; bytes; measured work"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
     - protocol_id: cp_delivery
-      process_id: "receipt"
-      flow_role: "reference_download"
-      record_type: "acceptance log"
-      raw_fields: "title; version; complete byte/track manifest; duration; download ID; device; completion; hash/integrity; rights/expiry; failed/retry IDs"
-      collection_method: "Match producer manifest and client completion/integrity evidence; verify compatibility/permitted playback without counting playback as delivery work"
-      unit: "item"
-      frequency: "each delivery"
-      temporal_coverage: "actual delivery cycle and allocation period"
-      site_scope: "origin/cache to identified local device"
+      process_id: "storage_distribution_user_endpoints_video_delivery"
+      flow_role: "Local completion"
+      record_type: "Manifest/range/receipt evidence"
+      raw_fields: "canonical request/recipient copy; expected complete rendition/track manifest; version/strong validator; byte ranges/chunks/ABR/resume graph; local stored coverage/parse/integrity/compatibility; required licence state; endpoint completion t; failures and retry aliases"
+      collection_method: "Apply full application/local-acceptance criteria before counting one delivery. Merge duplicate representations only under consistent content identity; retain all actual network work. A validated local cache can satisfy a declared job, but a cache hit/HTTP code alone is not a new download."
+      unit: "delivery; bytes; s"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
       aggregation_rule: "per declared reference flow"
-      quality_evidence: "signed manifest; logs; rejected attempts; rights evidence"
-    - protocol_id: cp_source
-      process_id: "preparation"
-      flow_role: "source_original"
-      record_type: "source and reuse ledger"
-      raw_fields: "original ID/version; provenance; creation inventory; channel shares; beneficiaries; measured/prospective deliveries; revisions"
-      collection_method: "Inspect source acceptance/provenance and scoped upstream inventory; reconcile all beneficiaries and conserve original/rendition burden once"
-      unit: "item"
-      frequency: "each original/rendition and reconciliation"
-      temporal_coverage: "actual preparation/reuse period"
-      site_scope: "declared origin and upstream creator"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
+    - protocol_id: cp_calendar
+      process_id: "source_creation_rendition_preparation_storage_distribution_user_endpoints_asset_support_site_utilities"
+      flow_role: "Conserved calendar pools"
+      record_type: "Period/resource ownership ledger"
+      raw_fields: "unique physical/native-unit pool b; disjoint UTC intervals including no-request periods; measured Z_x,b; baseline/variable/reserved/storage/cache/support states; cohort C shares; other functions; unresolved residual; complete weight denominators; pre/post support boundaries"
+      collection_method: "Reconcile each pool total to cohort allocations+other+unresolved, including pre-request/between-request idle. Link all-period allocations to cohort units and W-only allocations to throughput units. A residual is a visible completeness finding, not excluded energy."
+      unit: "native units; h; fractions"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
       aggregation_rule: "per declared reference flow"
-      quality_evidence: "source manifests; allocation and missing-data ledger"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
     - protocol_id: cp_energy
-      process_id: "preparation_storage_network_receipt"
-      flow_role: "electricity"
-      record_type: "meter and job log"
-      raw_fields: "stage; region; voltage; meter start/end; kWh; reserved time/resources; cooling scope; retries; pool totals; delivery count"
-      collection_method: "Calibrated submeter or integrated measured power trace; time-align jobs/storage/network/receipt; document causal shares and reconcile full supply meters including idle support"
-      unit: "kWh"
-      frequency: "each job and storage interval"
-      temporal_coverage: "complete preparation/storage/delivery pool period"
-      site_scope: "each owned supply point; provider interfaces excluded"
+      process_id: "source_creation_rendition_preparation_storage_distribution_user_endpoints"
+      flow_role: "Actual energy"
+      record_type: "Meters and load tests"
+      raw_fields: "AC meter hierarchy; kWh; production or operating frame; baseline/variable states; all jobs/roles/users; cooling/PUE; charging/PoE loss bridge; calendar idle coverage; supplier overlaps"
+      collection_method: "Calibrate and reconcile nonoverlapping actual supply pools. A facility-total meter already includes its overhead; energy embedded in supplied original/compute/CDN stages is not added again."
+      unit: "kWh; h"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
       aggregation_rule: "per declared reference flow"
-      quality_evidence: "calibration; meter coverage; share/residual balance; supply invoice"
-    - protocol_id: cp_provider
-      process_id: "preparation_storage_network"
-      flow_role: "purchased technical delivery"
-      record_type: "provider primary records"
-      raw_fields: "job/reservation ID; accepted scope; byte manifest; actual byte-hours; cache/replicas; network path; failures; included power/cooling/hardware; allocated job count"
-      collection_method: "Read actual contract, acceptance and supplier activity inventory; keep one technical job/reservation identity with explicit included scope; reconcile provider and owned interfaces"
-      unit: "item"
-      frequency: "each accepted job/reservation and reporting interval"
-      temporal_coverage: "matching allocation period"
-      site_scope: "actual provider locations and delivery interfaces"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
+    - protocol_id: cp_assets
+      process_id: "source_creation_rendition_preparation_storage_distribution_user_endpoints_asset_support_site_utilities"
+      flow_role: "Assets and transport"
+      record_type: "Stock/life/repair/treatment records"
+      raw_fields: "unique device/model/component; applicable W_prod,c or operational frame; held/in-service bounds/disjoint stock slices; actual calendar life/year bridge; kg/unit; all-role use; initial shipment tonnes/km/shares; actual-period repair jobs/parts/travel; modeled EOL versus disposal; retirement transport coverage"
+      collection_method: "Use stage-appropriate observed held-time intersection rather than age/powered years. Historical production equipment is evaluated inside Y_c before content reuse. Initial freight follows capital fraction, actual repairs direct; complete supplier stages substitute copies."
+      unit: "Item(s); kg; h; year; tonne*km"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
       aggregation_rule: "per declared reference flow"
-      quality_evidence: "contract; acceptance; activity records; boundary statement; gaps"
-    - protocol_id: cp_device
-      process_id: "assets"
-      flow_role: "device share"
-      record_type: "asset and reservation register"
-      raw_fields: "device ID/configuration; production/end-of-life inventory; reserved time; resource share; expected installed life; retirement; provider coverage"
-      collection_method: "Inspect asset register and measured/reserved workload; substantiate device-life estimate and resource fractions; exclude already provider-accounted devices"
-      unit: "item"
-      frequency: "each device and actual usage period"
-      temporal_coverage: "actual installed life and reserved interval"
-      site_scope: "declared servers, routers and receiving computers"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
+    - protocol_id: cp_supplier
+      process_id: "source_creation_rendition_preparation_storage_distribution_user_endpoints"
+      flow_role: "Supplier modules"
+      record_type: "Qualified scope/unit matrix"
+      raw_fields: "original/encoding/authorization/storage/CDN/network/access function; native unit/capacity/geography/quality; bytes layer/interface; logical/physical copies; creation/energy/assets/EOL/transport included; owner-stage duplicates"
+      collection_method: "Match actual unit and functional/stage scope; money,h,GB,GB*h and licences are not interchangeable power/count factors. Replace covered owned stages and retain unsupported supply gaps."
+      unit: "Item(s); h; GB; GB*h"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
       aggregation_rule: "per declared reference flow"
-      quality_evidence: "configuration; supplier LCI; life/share evidence; reconciliation"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
+    - protocol_id: cp_endpoint
+      process_id: "user_endpoints"
+      flow_role: "Receipt versus later use"
+      record_type: "Device/copy/state timeline"
+      raw_fields: "copy-to-device graph; receipt/write/validation intervals; contract-required download/rights support boundaries versus discretionary local retention/playback support; actual retention/delete/end-support dates; decode/display/audio/play states and quality; storage reservation; all other active/offline/concurrent uses; wall/charging/PoE boundary; observed zero versus unknown future"
+      collection_method: "Partition physical use/energy once and keep primary contractual download/rights support and optional discretionary local-use scopes separate. Player state is not human attention; complete extension requires the same delivered cohort and full stated support coverage or an explicit unresolved remainder."
+      unit: "s; h; bytes; kWh"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
+    - protocol_id: cp_utilities
+      process_id: "site_utilities"
+      flow_role: "Fuel/fluid/elementary balances"
+      record_type: "Stocks, measurement and recovery tests"
+      raw_fields: "diesel stocks/density/calibrated CO2 rate and time; R134a equipment+fresh/recovered storage B0/B1; external product P_in/P_out; bulk waste W_out; contained precharge I_asset/O_asset; factory LCI coverage/internal transfers; water stream phase/V_i/m_i/temperature/composition/rho_i/f_water,i; vapor/drift/storage"
+      collection_method: "Close physical inventory and environmental attribution separately: factory-precharged equipment changes site stocks but does not create another standalone refrigerant-production input. Drained charge is not also exported inside equipment; internal transfers cancel."
+      unit: "kg; kg/h; h; m3; kg/m3; kg/kg"
+      frequency: "Event/state and calendar reconciliation"
+      temporal_coverage: "Actual creation or operating intervals; full C horizon or same annual W, explicitly labeled"
+      site_scope: "All physical pools, content beneficiaries and supplier stages"
+      aggregation_rule: "per declared reference flow"
+      quality_evidence: "Raw identities, period coverage, unit bridges, positive finite denominators and residual closure before normalization"
   calculation_rules:
-    - id: calculate_delivery
-      applies_to: "all inventory rows"
-      rule: "Sum nonduplicated attributable exchange quantities for the one declared complete delivery after original/rendition/provider/device allocation; output is exactly 1 item. Keep numerator units and failed work, while reconciling allocated totals to the original meters and finite reuse pools."
-      inputs:
-        - cp_delivery
-        - cp_source
-        - cp_energy
-        - cp_provider
-        - cp_device
-      output: "per declared reference flow"
-      source_ids:
-        - un-cpc3-video
-        - gsf-sci110
-    - id: calculate_metrics
-      applies_to: "qualifiers"
-      rule: "Reconcile segments/bytes/tracks to the complete rendition manifest and accepted local object. Byte/time records characterize storage/transfer workload, not a direct energy or quality conversion."
-      inputs:
-        - cp_delivery
-        - cp_provider
-      output: "accepted completeness and activity records"
-      source_ids:
-        - un-cpc3-video
-        - apple-video-download
-  data_quality_requirements:
-    - id: quality_product
+    - id: calc_reference
       applies_to: "reference_download"
-      requirement: "Bind edition/rendition, duration, quality, sound/subtitle tracks, device, integrity and rights conditions. Do not compare incompatible content as equal counted items."
-      evidence: "cp_delivery; apple-video-download"
-    - id: quality_period
-      applies_to: "all processes"
-      requirement: "Cover actual preparation and storage pools, transfer attempts and local receipt, matching sites/periods and regional supply. Missing telemetry remains explicit."
-      evidence: "cp_energy; cp_provider"
-    - id: quality_allocation
-      applies_to: "all inputs"
-      requirement: "Disclose measured versus prospective counts, reserved versus used shares, expected device life, original exploitation boundaries, residuals and sensitivity. No universal energy/GB, retention, loss or lifetime value."
-      evidence: "cp_source; cp_energy; cp_device"
-    - id: quality_identity
-      applies_to: "all inputs"
-      requirement: "Verify each actual flow reference property/unit, configuration, region and supplier scope; blank identities and missing upstream inventories remain gaps."
-      evidence: "cp_provider; cp_device; supplier originals"
+      rule: "Select accounting_frame before normalization. For cohort_complete, identify finite actual cohort C and its full resource/support horizon P_C; D=N_success,C after every actual member has an evidenced terminal state and all contractual support required to fulfil the promised download/rights function is closed (not all future local playback); failures/abandonments must be real outcomes, never inferred from cutoff or missing observation. Open/partial membership prevents a complete-cohort result even when some successes can be counted. Include attributable pools before/between requests and required support through P_C; open future outcomes/support prevent a complete-cohort result. For calendar_throughput use actual annual UTC W=[t0,t1), H_ref=elapsed hours and D=N_success,p(W), exactly local completions in W. Its numerator is allocated W-activity and matching annual lifecycle/content shares, not full multi-year resources. Keep annual scenario/resource tables for either frame; never divide one-year resources by multi-year counts or invent annual rights. Reference output is fixed1 Item(s), not D. D=0/unknown permits totals only."
+      inputs:
+        - cp_reference
+        - cp_cohort
+        - cp_delivery
+        - P_C
+        - W
+        - D
+      output: "Selected-frame denominator and fixed output"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_complete
+      applies_to: "Local content acceptance"
+      rule: "For each canonical request/recipient-copy/job, validate the full declared bounded content and required rendition/track components at its actual local endpoint. Apply version/cut/quality/compatibility and stated licence criteria, then deduplicate retry/resume/range/ABR aliases of that same job. Overlapping byte ranges contribute once to completeness only if content/version/strong-validator and application scope agree; every actual attempt remains resource work. Independent requested delivery to another endpoint or a newly defined job may be distinct under explicit identity rules, never one per chunk/licence/viewer. Count eligible completion t in W only for throughput; full C uses its complete outcome ledger. Temporary buffers, advertised length or HTTP status alone do not create completion."
+      inputs:
+        - cp_delivery
+        - "content/track manifest"
+        - version
+        - endpoint
+        - "completion t"
+      output: "N_success,C or N_success,p(W)"
+      source_ids:
+        - unsd-cpc3-2025
+        - ietf-rfc9111-2022
+    - id: calc_calendar
+      applies_to: "Calendar-pool conservation"
+      rule: "For every native exchange x and unique physical calendar pool b over disjoint intervals, measure Z_x,b including job-free idle/reservation/storage/holding/cache/support. Reconcile Z_x,b=sum_C a_b,C*Z_x,b+a_b,other*Z_x,b+a_b,U*Z_x,b, with finite nonnegative fractions summing1 across complete beneficiaries. Use supported baseline reservations and variable work/load relationships, not output counts alone; all driver denominators positive finite. Cohort numerator includes sum over all attributable b in P_C, including pre-request/between-request periods, not only request active time. Throughput numerator uses only b intersect W with supported boundary prorating/measurement and carry-in/out bookkeeping. Material U or uncovered intervals remain incomplete and cannot be omitted from a claimed complete unit. Other-function allocation needs evidence, not a balancing dump. Creation pools route to Y_c first and are not also directly added to C."
+      inputs:
+        - cp_calendar
+        - "measured Z_x"
+        - b
+        - a_b
+        - "C/other/U"
+        - P_C
+        - W
+      output: "Conserved native-unit cohort/calendar resources"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_creation
+      applies_to: "Historical raw originals"
+      rule: "For each original/update c identify true creation W_prod,c and build raw inventory Y_x,c from actual electricity/materials/travel, complete supplied stages and production equipment service/manufacture/initial freight/EOL. Shared physical production pools across originals and operational roles are partitioned once; assets use their held-time/life shares in W_prod,c under calc_assets before inclusion in Y_c. Then apply content-reuse alpha in calc_reuse to Y_c. Do not use current delivery W for historical equipment, reapply hardware amortization to a complete Y_c, or count the same raw creation both directly and inside a supplied master. Missing historical resource scope remains a gap even if the original is free/existing. Actual current distribution operations remain separate."
+      inputs:
+        - cp_creation
+        - W_prod
+        - c
+        - "production pools"
+        - cp_assets
+        - "supplier scope"
+      output: "Raw original inventory Y_x,c"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_reuse
+      applies_to: "Content/rendition allocation"
+      rule: "For each finite Y_c conserve supported alpha across actual versions/channels/cohorts, other functions and unresolved/future remainder: sum alpha=1. Full dedicated-cohort Y_c may enter only its matched all-period cohort resource account with complete cohort identity/outcomes/D_C. For an annual subset use Y_c*sum alpha_c,p,W supported by the complete beneficiary ledger, including carry-in/out, failed/abandoned and residual allocations; do not put all Y_c into every year or a partial completion subset. If a finite reuse time window is justified, time-based allocation is an alternative with its actual bounds and complete version/function shares, not an assumed infinite life. Missing beneficiary/window evidence remains U, preventing completeness. Asset-service share inside Y_c and alpha of Y_c each apply once. Reusable rendition/encode batches follow the same rule and cannot also remain fully expensed in direct operations."
+      inputs:
+        - cp_reuse
+        - Y_c
+        - alpha
+        - C
+        - W
+        - "residual and other-function accounts"
+      output: "Content/rendition contribution to selected frame"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_energy
+      applies_to: "Electricity rows"
+      rule: "Measured AC kWh*3.6=MJ. For each stage-appropriate calendar pool reconcile baseline B_b+variable V_b to the actual meter. Attribute B by supported reservation/availability drivers and V by measured work/load relationship across all users/roles, retaining idle/failed/preload intervals. Missing/zero driver totals require another justified split or review, never removal of positive metered load. No extra PUE on an already facility-total meter; charging/PoE supply bridges once. Raw original-production energy enters Y_c, then reuse allocation; current distribution/receipt/use energy enters its own conserved pools. Divide the final selected-frame attributable amount by D once."
+      inputs:
+        - cp_energy
+        - cp_calendar
+        - "stage/window"
+        - B_b
+        - V_b
+        - drivers
+        - D
+      output: "MJ per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_assets
+      applies_to: "Hardware and capital freight"
+      rule: "For unique asset g use stage-appropriate calendar frame F: historical W_prod,c for creation, actual operating pool intervals for delivery/use. Split disjoint stock-change slices s; T_g,s=duration_hours(F intersect held/in-service_g intersect s)/H_ref,F, with H_ref,F actual evidenced reference-year hours/year bridge. L_g is positive finite calendar useful life in the same convention, not powered years or historical age. Raw equivalent manufacture=sum_s N_g,s*T_g,s/L_g; held idle/off/outage/protection remains and overlapping roles share a physical asset once. Initial deployment tonnes*actual route km uses the same capital fraction and measured shipment shares. Modeled lifecycle EOL uses that factor times measured kg/matching unit and evidenced treatment fractions/fates; actual-period disposal and modeled lifecycle EOL are alternative representations, never added for the same asset and same stage. Verify EOL collection/transport/treatment supplier scope or retain separate actual flow/mass/distance gaps. Actual repair jobs are direct period activity; complete parts/travel modules replace covered stages. Creation-stage results enter Y_c before content alpha; operational results enter calendar pools. Then normalize D once, never repeat asset fractions inside complete supplied data."
+      inputs:
+        - cp_assets
+        - "applicable F"
+        - H_ref
+        - F
+        - "N/T/L"
+        - "kg/unit"
+        - freight
+        - treatment
+        - D
+      output: "Item(s), kg or tonne*km per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_storage
+      applies_to: "managed_storage and local retention"
+      rule: "For each matched storage class integrate stored_bytes(t)/10^9 over actual elapsed hours in its calendar intervals, including pre-request/between-request originals/renditions, replicas and old versions. Match logical/physical-copy supplier basis once. Cohort sums the supported allocated intervals over P_C; throughput integrates only W, preserving carry-in/out holdings. GiB/month conversion requires actual byte/calendar evidence, no fixed month/replication. Classify postreceipt storage by the promised function: evidenced contract-required download/rights retention/support remains in the primary frame and its cohort closure; discretionary local retention belongs only to the stated optional use extension and same delivered cohort. Do not presume all future storage/playback contract-required; unknown future retention is not zero or an infinite amortization window."
+      inputs:
+        - cp_supplier
+        - cp_calendar
+        - cp_endpoint
+        - "storage timeline"
+        - "P_C/W"
+        - D
+      output: "GB*h per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+        - ietf-rfc9317-2022
+    - id: calc_transfer
+      applies_to: "CDN and network activity"
+      rule: "Use actual native byte counters at a specified interface/direction/layer, including retries, fills, prefetch, authorization/ads/validation and transport overhead as covered by the matched supplier unit. GB=10^9 bytes on that same layer; compressed payload, uncompressed content, framing and received useful content differ. A transfer graph deduplicates observations of the same handoff for activity totals while retaining genuinely different legs and retransmission work. No bitrate or traffic-to-power conversion is assumed. Allocate to the selected calendar/cohort account and divide D once."
+      inputs:
+        - cp_supplier
+        - cp_delivery
+        - cp_calendar
+        - "measured interface bytes"
+        - D
+      output: "Matched GB/activity per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+        - ietf-rfc9111-2022
+    - id: calc_endpoint
+      applies_to: "Receipt and optional use"
+      rule: "Partition actual physical device states across receipt/write/checks, postreceipt retention/play and all other active/offline/concurrent functions with supported complete denominators. Use measured supply energy and loss bridge once; do not add endpoints already inside site/router supply. In the extension, union duplicate representations of one player/device state, retain real repeated plays and separate devices as resource work, but never multiply download output by plays/people. Keep same-copy cohort and actual/declared modeled support horizon; missing future retention/use remains an explicit incomplete extension. Contract-required primary support remains included separately; delivery-only has no presumed discretionary future playback."
+      inputs:
+        - cp_endpoint
+        - cp_calendar
+        - cp_assets
+        - "measured device states"
+        - D
+      output: "Native endpoint resources per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+        - ietf-rfc9317-2022
+    - id: calc_utilities
+      applies_to: "site_utilities"
+      rule: "Diesel follows actual stock/mass bridge; fossil CO2=sum calibrated load-specific kg/h*actual matching h, including tests/startups. R134a boundary is represented equipment plus fresh/recovered on-site storage: E=B0+P_in+I_asset-B1-P_out-W_out-O_asset. B0/B1 include installed/storage stocks; P_in external bulk product, P_out usable bulk product exported, W_out bulk recovered waste exported, I_asset/O_asset charge contained in entering/leaving equipment. Factory precharge inside a complete equipment LCI is an inventory inflow I_asset but not another independent refrigerant-production input; equipment-contained outbound charge is not also bulk P_out/W_out. Drained charge is removed from O_asset, internal recovery/recharge/transfers cancel. Do not infer air loss from purchases; negative/unclosed balances require investigation. Water uses water-component kg: W_makeup+W_other_in=W_blowdown+W_vapour+W_drift+W_other_out+delta_W_storage. For each liquid stream separately W_i=V_i*rho_i*f_water,i with its own temperature/composition, positive finite density and finite fraction in[0,1]; native liquid mass uses m_i*f_water,i, native vapor/drift water kg is already W_i. Compute storage states separately. Keep native input/blowdown m3 and elementary water kg separate, convert each bridge once; do not add mixed raw volumes then one density or dump unknown residual into vapor. Carried solutes need their own species. Put every actual utility row in its stage/calendar pool, then selected-frame allocation/D once."
+      inputs:
+        - cp_utilities
+        - "stocks and equipment charge"
+        - "calibrated emissions"
+        - "native streams/rho/f_water"
+        - "calendar allocation"
+        - D
+      output: "kg or m3 per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+    - id: calc_normalize
+      applies_to: "All non-reference rows"
+      rule: "For each native row x, selected-frame numerator X_x equals conserved original/rendition contributions plus all attributable direct calendar/supplier/asset resources for that exact frame, after stage substitutions. A_x=X_x/D. The expanded energy/assets/content/utilities formulas already produce this same result and are not allocated/divided again. Fixed reference output1 Item(s) is excluded. All quantities/shares finite; every used D, reference-year bridge, life, reuse/window or load/all-use denominator positive finite, fractions in[0,1]. Zero D or material unresolved pool returns totals/incomplete status, not zero unit burden. A complete-cohort value and annual throughput mean are not silently compared as equivalent lifecycle results."
+      inputs:
+        - "All collection protocols"
+        - frame
+        - "conserved resources"
+        - D
+      output: "Native amount per declared reference flow"
+      source_ids:
+        - itu-l1410-2024
+  data_quality_requirements:
+    - id: dq_content
+      applies_to: "Content/frame"
+      requirement: "Match content/rendition/tracks/quality/rights and accounting frame before comparison; do not average unlike films into an unqualified item."
+      evidence: "cp_reference; cp_delivery"
+    - id: dq_temporal
+      applies_to: "Period closure"
+      requirement: "Keep annual tables, cohort outcomes, WIP/carry, all calendar pools and original-reuse residuals. Missing support or production evidence remains an explicit completeness gap."
+      evidence: "cp_cohort; cp_calendar; cp_creation; cp_reuse"
+    - id: dq_physical
+      applies_to: "Resources"
+      requirement: "Collect actual meters/devices/lives/masses/freight/repairs, supplier stage coverage, fluid inventories and optional local use; no invented power/life/bitrate or viewers."
+      evidence: "Declared collection protocols"
 validation_rules:
-  - rule_id: validate_reference
-    applies_to: "reference_download"
-    rule: "Require the complete declared locally stored rendition and one accepted delivery record. Reject streamed-only sessions, segmented partials, original rights transfers and byte/user/revenue units substituted for the product."
+  - rule_id: vr_reference
+    applies_to: "Reference/frame"
+    rule: "Require homogeneous content/version/quality/rights, complete local acceptance and exactly1 Item(s), with chosen cohort_complete or calendar_throughput numerator/denominator and positive finite D. No byte/segment/licence/play/person substitutes for complete downloads."
     source_ids:
-      - un-cpc3-video
-      - apple-video-download
-  - rule_id: validate_basis
-    applies_to: "all inventory rows"
-    rule: "Require the same per declared reference flow denominator in both languages, linked protocols and preserved numerator units. Each stage pool and accepted-output count must reconcile. Reject kg only when used to replace the complete-video reference output or item denominator; evidenced native mass/kg inputs, wastes and direct emissions remain valid numerators per the same accepted item. Arbitrary bytes-to-energy conversions fail."
+      - unsd-cpc3-2025
+      - itu-l1410-2024
+  - rule_id: vr_calendar
+    applies_to: "Conservation"
+    rule: "Reconcile every physical/native calendar pool including no-request idle/holding to cohorts+other+unresolved and show its route into units. Material unresolved residual or uncovered pre/post interval blocks completeness; listing idle only in annual totals is insufficient."
     source_ids:
-      - gsf-sci110
-  - rule_id: validate_scope
-    applies_to: "all processes"
-    rule: "Require origin, cache, network, local-receipt, owned/provider electricity/cooling/equipment and source-original scopes. A missing actual route, direct exchange or upstream dataset makes dataset coverage incomplete. Conditional absence requires evidence."
+      - itu-l1410-2024
+  - rule_id: vr_history
+    applies_to: "Creation/reuse"
+    rule: "Require true production-window raw Y_c and equipment service/capital/EOL before content alpha; check supplier substitution and complete beneficiary/carry ledgers. Reject applying current W to historical production or all Y_c to a partial annual completion subset."
     source_ids:
-      - gsf-sci110
-      - un-cpc3-video
-  - rule_id: validate_conservation
-    applies_to: "allocation"
-    rule: "Reconcile reuse and shared-resource ledgers across all beneficiaries. Reject double-counted provider/owned power or hardware and the full original burden repeated per download. Unknown original shares cannot be silently zeroed."
+      - itu-l1410-2024
+  - rule_id: vr_units
+    applies_to: "Finite quantities and scope"
+    rule: "All quantities/fractions finite; used D, year bridges, lives, reuse/support windows, densities/conversions and load/all-use denominators positive finite; fractions in[0,1]. Normalize once, preserve failed/retry work, verify native supplier units and exact asset/EOL/transport and fluid scopes."
     source_ids:
-      - gsf-sci110
-  - rule_id: validate_claim
-    applies_to: "dataset"
-    rule: "Report checks performed/skipped, coverage, identity gaps, allocation uncertainties and upstream exclusions. Candidate methodology and structural checks do not establish scientific approval, legal rights, complete lifecycle coverage or an SCI-conformant score."
+      - itu-l1410-2024
+  - rule_id: vr_claim
+    applies_to: "Claims"
+    rule: "Receipt/HTTP/player state does not establish human viewing, legal approval or scientific approval. Delivery-only cannot claim full use lifecycle; annual throughput is not full cohort footprint. Unverified UUIDs, historical resources or future support remain explicit coverage gaps."
     source_ids:
-      - un-cpc3-video
-      - gsf-sci110
+      - itu-l1410-2024
+      - ietf-rfc9111-2022
+      - ietf-rfc9317-2022
 published_dataset_profile:
-  dataset_role: "Foreground inventory for one complete video download with separately linked source and infrastructure layers"
+  dataset_role: "Specified complete local-video download inventory with explicit cohort or throughput frame and optional use extension"
   downstream_use: "secondary_dataset; background_dataset"
-  allowed_use: "Evidence-complete rendition/site/period-specific download input or comparison with equivalent complete delivery quality and declared upstream scope"
-  excluded_use: "Generic impact per GB/user/license; equal-quality assumption across unlike films/renditions; perpetual-rights or compliance claims; full cradle-to-gate claims with missing source/provider/device layers"
-  required_metadata: "All reference qualifiers, actual route/period, source/reuse ledger, job/provider interfaces, supply conditions, metering, complete delivery/failed work, hardware and upstream scope"
-  required_quality_disclosure: "Meter and count uncertainty; storage/cache/replica coverage; incomplete network/provider/source layers; unresolved identities; prospective reuse/device-life sensitivity"
-  update_trigger: "Changed rendition/quality/rights, file manifest, sites/supply, caching/storage period, network path, provider scopes, equipment, original allocation or measured delivery performance"
+  allowed_use: "Matched recorded-content/quality delivery and accounting boundaries with demonstrated creation/calendar/supplier coverage"
+  excluded_use: "Generic impact per GB/licence/viewer; unlike-content equivalence; full lifecycle claim from throughput or delivery-only gate; avoided-streaming claim"
+  required_metadata: "All reference qualifiers; C/P_C/D or W/H_ref/D; production W_prod,c/Y_c; calendar+reuse residual ledgers; actual supplier/asset/endpoint/utility scopes"
+  required_quality_disclosure: "Measured/modelled scope, unresolved identities/resources/future support, acceptance confidence, hardware/content allocation and frame limitations"
+  update_trigger: "Changed content/rendition/rights, calendar support/cohort frame, cache/network/supplier/device scope, creation/reuse allocation or actual measured resource states"
 data_sources:
-  - id: "un-cpc3-video"
+  - id: "unsd-cpc3-2025"
     type: "official_guidance"
-    reference: "UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, printed/PDF p.441, 84331–84332; https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
-    used_for: "Downloadable locally stored video versus streaming; classification only, no LCA quantity or coefficient"
-  - id: "apple-video-download"
-    type: "handbook"
-    reference: "Apple Support, Download and stream shows, movies, sports, and events from your Apple TV subscription and Apple TV channels, 118239; Download sections and Limits for downloads; https://support.apple.com/en-us/118239"
-    used_for: "Real local-download route and device/expiry restrictions; provider-specific example only, no universal retention period or file size"
-  - id: "gsf-sci110"
+    reference: "UNSD CPC Version3.0 Explanatory Notes,30June2025,PDF441–442 subclasses84331/84332/84341/84342/84391/84392/84393. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    used_for: "Whole locally downloadable recorded-video category and neighbouring functions; no LCA coefficient"
+  - id: "itu-l1410-2024"
     type: "standard"
-    reference: "Green Software Foundation, Software Carbon Intensity Specification 1.1.0; Energy, Embodied emissions and Software boundary; https://sci.greensoftware.foundation/"
-    used_for: "Computing energy, supporting infrastructure and reserved-time/resource attribution principles only; no full video LCA approval or default coefficients"
-  - id: "unsd-cpc3-white-2026"
+    reference: "ITU-T L.1410(11/2024),7.2.2.4,7.2.3.5.1,7.3.2.3,7.3.3.1,7.3.3.6,7.3.3.8–9. https://www.itu.int/rec/T-REC-L.1410-202411-I/en"
+    used_for: "Annual scenarios and optional specific FU, ICT lifecycle and allocation. Cohort/calendar/creation ledgers and fluid equations are declared author methods, not source-prescribed global factors or full-conformity proof"
+  - id: "ietf-rfc9111-2022"
+    type: "standard"
+    reference: "IETF RFC9111 HTTP Caching,2022,2,3.3–3.4,4.2 introduction,4.3.3. https://www.rfc-editor.org/rfc/rfc9111.txt"
+    used_for: "Conditional cache/partial/strong-validator/304 context, not complete video acceptance or energy factors"
+  - id: "ietf-rfc9317-2022"
     type: "official_guidance"
-    reference: "UNSD CPC Version 3.0, October 2026 white-cover pre-edited version, code 84331, PDF pages 764. https://unsdsna.azure-api.net/files/pages/cpc/CPC3_Ver3_Draft_Publication_2026-10-23_for_Website.pdf"
-    used_for: "Scoped product classification boundary; no scientific, study or publication approval"
+    reference: "IETF RFC9317 Operational Considerations for Streaming Media,October2022,Informational,1.1,1.2 opening,3.4. https://www.rfc-editor.org/rfc/rfc9317.txt"
+    used_for: "Conditional download-and-play/stream, player/consumer and cache-preload/refresh/truncation distinctions; high-bitrate scope does not restrict CPC or supply environmental coefficients"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6e4ea5c4bfd7c070ab41a19aa9bbbb81a4137512add7196393c24df49db9b88b"
+  source_sha256: "sha256:af4bad20c4e1d582820dfd4dc2f5f71a67ee92f4544577b50961249a4211e377"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5513"
+    - unit_id: "normative_6511"
       family: "system_boundary"
       span:
         start:
-          offset: 5513
-          line: 60
+          offset: 6511
+          line: 64
           column: 1
         end:
-          offset: 8348
-          line: 80
+          offset: 13803
+          line: 90
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of the identified existing master through completion of the specified locally stored copy |\n| starting_condition_role | Download-production/delivery foreground gate with upstream original-creation linkage |\n| product_classification_scope | Downloadable recorded video content; no genre-specific route assumption |\n| recursive_input_rule | Record a reused downloadable rendition as one identified upstream version with its conserved burden share. Stop at its upstream dataset; do not multiply the original by requests, copies or licences |\n| upstream_dataset_requirement | Original creation, matched electricity, actual equipment production/end-of-life and provider storage/transfer inventories with explicit interfaces; unknowns remain incomplete |\n| disclosure | Original reuse and rendering period; retention/cache/replicas; origin and receiving device; network segments; provider cooling/asset coverage; failures; excluded playback/post-receipt storage; missing upstream layers |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_delivery | all stages | Include actual master ingestion, rendition preparation/acceptance, packaging, object retention/cache, authorization, transfer, local writing and integrity checks up to accepted receipt. Include failed work, partial transfers and retries. Later playback, long-term local retention and deletion belong to a separately stated use/end-of-life scenario. | un-cpc3-video; apple-video-download |\n| boundary_original | source_original | Separate original filming/editing and reusable assets from download operations. A linked original inventory must disclose its creation scope and allocation across actual exploitation routes. This gate alone is not cradle-to-gate; omitted original creation may not be labelled zero. | un-cpc3-video |\n| boundary_infrastructure | supporting infrastructure | Map origin, cache, backbone/access, router and receiving device interfaces. Include attributable reserved/idle capacity, cooling, backup, failover and monitoring in owned measurements or specified supplier inventories. If a site uses water, fuel, a refrigerant, a consumable or produces waste/direct releases, add each actually identified atomic exchange with measured amount and medium; do not infer absence from a digital output or invent manufacturing emissions. | gsf-sci110 |\n| boundary_provider | owned/provider stages | Purchased jobs must identify accepted technical delivery and embedded scope. Electricity/equipment already embedded in a provider inventory may not be added as owned inputs. Missing provider electricity, cooling, network or device production is a data gap, not a reason to omit the actual route. | gsf-sci110 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified original production/reuse contribution plus actual complete local-download service and accounting frame |\n| starting_condition_role | Full upstream creation linkage and preparation/holding/delivery with contract-required download/rights support; optional discretionary local use separately stated |\n| product_classification_scope | Whole downloadable locally storable recorded-video category with specific neighbouring-function exclusions |\n| recursive_input_rule | Match exact original/rendition/technical supplier function/unit/stages; complete stages substitute owned copies while retaining upstream burden |\n| upstream_dataset_requirement | Original raw creation, matched electricity/ICT goods/transport/repair/EOL, storage/CDN/network and actual site/endpoint resources; unknown scope remains incomplete |\n| disclosure | Complete C versus annual throughput; calendar residuals and pre/post support; historical creation; source/owned overlaps; delivery/use scope and unverified identities |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| sb_category | Category | Cover electronic files containing films and other video recordings that can be downloaded and locally stored: feature/short/episode/instructional and other actual recorded content, without a universal genre, format, duration, resolution or business model. Distinguish streamed-only content84332, audio, games/software and the specific adult-content84393 boundary by actual supplied function; ordinary video format alone does not override a more specific category. Uncertain mixed outputs require review. | `unsd-cpc3-2025` |\n| sb_profile_download | Download profile | One Item(s) is one accepted complete locally stored delivery of the declared bounded content/version, rendition or explicitly bundled renditions, cut, selected audio/subtitles, codec/container, quality, compatibility and rights/expiry state. A separately specified authorized excerpt is its own bounded object, not a full film; arbitrary chunks/ranges are not complete outputs. Purchase/rental/subscription/zero price does not create or equate deliveries, and no annual entitlement is presumed. | `unsd-cpc3-2025` |\n| sb_frame_cohort | cohort_complete | A complete-download footprint uses finite identified cohort C, all its actual successful/failed/abandoned requests and the matched full support/resource horizon, including attributable pre-request and between-request holding, idle/reservation, preparation and later contractual support required to fulfil the promised download/rights function, not all future local playback. D=N_success,C. Reconcile all calendar pools and creation-reuse shares to C/other functions/unresolved. Every cohort member must have an evidenced real terminal success/failure/abandonment state and required support closure. A reporting cutoff or missing observation is not failure/abandonment and does not close a pending member. A partial/open cohort may report totals or a clearly limited analysis, never a complete-cohort footprint. Missing future support/outcomes or material unresolved pools prevent a complete result; never invent future deliveries or infinite content life. | `itu-l1410-2024` |\n| sb_frame_calendar | calendar_throughput | Alternatively report the explicitly limited same-period throughput mean X_p(W)/N_success,p(W), for actual UTC annual W and completed local acceptances in W. Retain annual scenario totals, carry-in/out work-in-progress and matching resource allocation. This is not a full request/cohort lifecycle result; do not combine a one-year numerator with multi-year completions or put all dedicated production into a partially completed year. Keep accounting frames separate even though both use Item(s). | `itu-l1410-2024` |\n| sb_creation | Original creation | Include original creation and updates through a matched complete master-production inventory or actual raw creation resources in W_prod,c, including power, equipment service/capital/EOL, production transport and relevant materials. Existing/free/historical originals are not zero. First allocate physical production resources to Y_c, then allocate content reuse to versions/channels/cohorts once. Historical equipment uses W_prod,c rather than current delivery W. Complete supplied originals replace covered owned stages. | `itu-l1410-2024` |\n| sb_calendar_pools | Calendar resources | Cover request-free calendar intervals as well as job execution: content holding, storage/replicas, cache warm/refresh, authorization support, idle equipment and reserved network capacity. For each disjoint native-unit pool, allocated cohort shares plus other-function and unresolved shares conserve the measured total. Idle listed only in an annual appendix has not thereby entered a unit result. Unresolved material shares remain visible and block completeness, not an invented zero or future beneficiary. | `itu-l1410-2024`; `ietf-rfc9317-2022` |\n| sb_acceptance | Local completeness | Verify the agreed complete local content/track/segment manifest, version and actual readable storage endpoint; required offline-license/decryption state is checked only as specified in the delivered function. Merge resumed/range/ABR representations only with consistent content/version and supported validators; keep every real attempt as resource work. HTTP200/206/304 or a checksum alone does not prove complete playable content, actual playback or a viewer. Temporary streaming buffers are not a verified complete local download; early playback timing alone does not settle the supplied-product boundary. | `unsd-cpc3-2025`; `ietf-rfc9111-2022`; `ietf-rfc9317-2022` |\n| sb_profile_use | Optional local-use extension | Specified local writing/acceptance defines completion; primary inventory also includes contractual support necessary to fulfil the promised download/rights function after that event, with actual scope and closure evidenced for complete C. This does not make all future playback mandatory. A separately labeled discretionary local retention/playback extension uses the same delivered-copy cohort and actual or evidenced modeled postreceipt retention, decode/display/audio/standby and end-of-support horizon. Receipt/play intervals and shared device use are partitioned once. Playback minutes, playback runs, licenses and viewer-person-hours are different metrics, not additional downloads; zero observed play requires complete coverage, while unknown future play remains a gap. Delivery-only results cannot claim a full use lifecycle. | `itu-l1410-2024`; `ietf-rfc9317-2022` |\n| sb_supplier | Supplier and atomic stages | Map actual original, encoding/DRM, origin/storage/CDN, backbone/access and local-device ownership/stages. Complete supplier hardware/energy/retirement stages replace separately modeled copies. Include failures/retries, ads, software/support and actual site utilities; add each missing concrete material, travel mode, prop, peripheral, waste or elementary species separately, or retain a clearly incomplete upstream original. No universal bitrate/GB-to-energy, life, cache saving or factory emission factor is supplied. | `itu-l1410-2024`; `ietf-rfc9317-2022` |\n\n\n"
       headings:
         - kind: "heading"
           span:
             start:
-              offset: 208
-              line: 8
+              offset: 277
+              line: 10
               column: 1
             end:
-              offset: 251
-              line: 8
-              column: 44
-          text: "# Complete film and video download delivery"
+              offset: 310
+              line: 10
+              column: 34
+          text: "# Films and other video downloads"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 5513
-              line: 60
+              offset: 6511
+              line: 64
               column: 1
             end:
-              offset: 5534
-              line: 60
+              offset: 6532
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -751,40 +1875,40 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26069"
+    - unit_id: "normative_75419"
       family: "allocation"
       span:
         start:
-          offset: 26069
-          line: 424
+          offset: 75419
+          line: 1071
           column: 1
         end:
-          offset: 28743
-          line: 435
+          offset: 77385
+          line: 1081
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | energy and providers | Prefer job/stage subdivision and direct metering. For shared facilities use a documented causal allocation based on measured or reserved resources/time, validated against total meters. Retain unused/idle support shares and reconcile residuals. Bytes, duration, users or revenue alone are not measured electricity. | gsf-sci110 |\n| allocation_reuse | original and prepared rendition | Maintain one conserved original/rendition ledger across downloads, streams, broadcast and other uses. Subdivide separable rendition work first. For a genuinely shared undivided workload, document the finite supported beneficiaries and shares; allocate the download-route pool across complete comparable deliveries, including failed work in the numerator. Prospective delivery counts need a labelled scenario, later reconciliation and sensitivity. No arbitrary default exploitation life or download count. | un-cpc3-video; gsf-sci110 |\n| allocation_devices | owned devices | Use device-specific reserved-time fraction of expected installed life multiplied by the resource fraction, with actual configuration and upstream inventory. Evidence must support both fractions and life; revalidate replacement/retirement. Split unlike hardware configurations and preserve device-unit properties. | gsf-sci110 |\n| allocation_outputs | multiple products and failures | Do not average unequal renditions without declaring a measured representative mix. Bundled episodes reconcile individual manifests and shared overhead; failed/aborted copies do not add accepted outputs. Revenue allocation requires separate justified sensitivity and never turns currency into product count. | un-cpc3-video |\n\nFor one rendition and allocation period, subdivide disjoint pools before normalization. Let N be the actual complete accepted delivery count, strictly greater than zero. Attributable metered electricity E, purchased job share J and device share H in that pool enter one delivery as E/N, J/N and H/N, preserving their respective kWh and item numerator units. Original inventory burden B enters only through the evidenced download-route share s, giving B × s/N per delivery; reconcile shares across all channels and remaining beneficiaries. Shared prepared-rendition work is allocated once in the same way. A separately metered individual delivery uses its own record without division by another pool’s N. Separate unlike renditions into pools or document the actual representative mix; never mix periods or repeat provider-inclusive activities.\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| al_physical | Physical pools | Subdivide direct activities first, then use supported physical reservation/work/use relationships across all roles/products. Baseline and variable resources reconcile to resource-appropriate metering/measurement ledgers including idle/preload/failures. Fractions finite in[0,1] sum to one including other and unresolved shares; unlike bytes, durations and license counts are not additive drivers. | `itu-l1410-2024` |\n| al_content | Original and rendition reuse | For each original or rendition-production batch conserve its finite inventory across actual versions/channels/cohorts, other uses and unresolved remainder. Dedicated whole-cohort Y_c requires matched all-period resources/outcomes/D_C; annual subsets require supported shares and carry/residual closure. Physical asset service allocation inside Y_c and content reuse allocation of Y_c are different objects, each applied once. No assumed future copies or indefinite reuse lifetime. | `itu-l1410-2024` |\n| al_endpoint | Endpoint uses | Partition physical device/energy among receipt, postreceipt use and all other active/offline/concurrent functions using supported use data and justified reservation/storage alternatives. Counts of accounts/streams/copies do not create devices or humans. Charging/PoE losses and site supply already including endpoints are counted once. | `itu-l1410-2024` |\n| al_eol | Capital and disposal | Initial deployment follows the asset lifecycle share; actual repairs are their own period activity. Assess ITU7.3.3.6 and match supplier recycling conventions. Modeled lifecycle EOL and actual-period disposal are alternative representations per asset/stage, not additive. Verify retirement collection/transport/treatment coverage or keep explicit gaps; no automatic reuse/recycling/avoided-streaming credit. | `itu-l1410-2024` |\n\n\n"
       headings:
         - kind: "heading"
           span:
             start:
-              offset: 208
-              line: 8
+              offset: 277
+              line: 10
               column: 1
             end:
-              offset: 251
-              line: 8
-              column: 44
-          text: "# Complete film and video download delivery"
+              offset: 310
+              line: 10
+              column: 34
+          text: "# Films and other video downloads"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 26069
-              line: 424
+              offset: 75419
+              line: 1071
               column: 1
             end:
-              offset: 26109
-              line: 424
+              offset: 75459
+              line: 1071
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -799,40 +1923,40 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34186"
+    - unit_id: "normative_104417"
       family: "validation"
       span:
         start:
-          offset: 34186
-          line: 463
+          offset: 104417
+          line: 1130
           column: 1
         end:
-          offset: 35996
-          line: 473
+          offset: 106222
+          line: 1141
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | reference_download | Require the complete declared locally stored rendition and one accepted delivery record. Reject streamed-only sessions, segmented partials, original rights transfers and byte/user/revenue units substituted for the product. | un-cpc3-video; apple-video-download |\n| validate_basis | all inventory rows | Require the same per declared reference flow denominator in both languages, linked protocols and preserved numerator units. Each stage pool and accepted-output count must reconcile. Reject kg only when used to replace the complete-video reference output or item denominator; evidenced native mass/kg inputs, wastes and direct emissions remain valid numerators per the same accepted item. Arbitrary bytes-to-energy conversions fail. | gsf-sci110 |\n| validate_scope | all processes | Require origin, cache, network, local-receipt, owned/provider electricity/cooling/equipment and source-original scopes. A missing actual route, direct exchange or upstream dataset makes dataset coverage incomplete. Conditional absence requires evidence. | gsf-sci110; un-cpc3-video |\n| validate_conservation | allocation | Reconcile reuse and shared-resource ledgers across all beneficiaries. Reject double-counted provider/owned power or hardware and the full original burden repeated per download. Unknown original shares cannot be silently zeroed. | gsf-sci110 |\n| validate_claim | dataset | Report checks performed/skipped, coverage, identity gaps, allocation uncertainties and upstream exclusions. Candidate methodology and structural checks do not establish scientific approval, legal rights, complete lifecycle coverage or an SCI-conformant score. | un-cpc3-video; gsf-sci110 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| vr_reference | Reference/frame | Require homogeneous content/version/quality/rights, complete local acceptance and exactly1 Item(s), with chosen cohort_complete or calendar_throughput numerator/denominator and positive finite D. No byte/segment/licence/play/person substitutes for complete downloads. | `unsd-cpc3-2025`; `itu-l1410-2024` |\n| vr_calendar | Conservation | Reconcile every physical/native calendar pool including no-request idle/holding to cohorts+other+unresolved and show its route into units. Material unresolved residual or uncovered pre/post interval blocks completeness; listing idle only in annual totals is insufficient. | `itu-l1410-2024` |\n| vr_history | Creation/reuse | Require true production-window raw Y_c and equipment service/capital/EOL before content alpha; check supplier substitution and complete beneficiary/carry ledgers. Reject applying current W to historical production or all Y_c to a partial annual completion subset. | `itu-l1410-2024` |\n| vr_units | Finite quantities and scope | All quantities/fractions finite; used D, year bridges, lives, reuse/support windows, densities/conversions and load/all-use denominators positive finite; fractions in[0,1]. Normalize once, preserve failed/retry work, verify native supplier units and exact asset/EOL/transport and fluid scopes. | `itu-l1410-2024` |\n| vr_claim | Claims | Receipt/HTTP/player state does not establish human viewing, legal approval or scientific approval. Delivery-only cannot claim full use lifecycle; annual throughput is not full cohort footprint. Unverified UUIDs, historical resources or future support remain explicit coverage gaps. | `itu-l1410-2024`; `ietf-rfc9111-2022`; `ietf-rfc9317-2022` |\n\n\n"
       headings:
         - kind: "heading"
           span:
             start:
-              offset: 208
-              line: 8
+              offset: 277
+              line: 10
               column: 1
             end:
-              offset: 251
-              line: 8
-              column: 44
-          text: "# Complete film and video download delivery"
+              offset: 310
+              line: 10
+              column: 34
+          text: "# Films and other video downloads"
           depth: 1
         - kind: "heading"
           span:
             start:
-              offset: 34186
-              line: 463
+              offset: 104417
+              line: 1130
               column: 1
             end:
-              offset: 34208
-              line: 463
+              offset: 104439
+              line: 1130
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -849,235 +1973,287 @@ normative_context:
           markdown: "---\n"
   bindings:
     - pointer: "/system_boundary/rules/0"
-      rule_id: "boundary_delivery"
+      rule_id: "sb_category"
       identity_kind: "explicit"
-      unit_id: "normative_5513"
+      unit_id: "normative_6511"
       source_span:
         start:
-          offset: 6689
-          line: 75
+          offset: 7702
+          line: 79
           column: 1
         end:
-          offset: 7112
-          line: 75
-          column: 424
+          offset: 8253
+          line: 79
+          column: 552
     - pointer: "/system_boundary/rules/1"
-      rule_id: "boundary_original"
+      rule_id: "sb_profile_download"
       identity_kind: "explicit"
-      unit_id: "normative_5513"
+      unit_id: "normative_6511"
       source_span:
         start:
-          offset: 7113
-          line: 76
+          offset: 8254
+          line: 80
           column: 1
         end:
-          offset: 7452
-          line: 76
-          column: 340
+          offset: 8812
+          line: 80
+          column: 559
     - pointer: "/system_boundary/rules/2"
-      rule_id: "boundary_infrastructure"
+      rule_id: "sb_frame_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_5513"
+      unit_id: "normative_6511"
       source_span:
         start:
-          offset: 7453
-          line: 77
+          offset: 8813
+          line: 81
           column: 1
         end:
-          offset: 7989
-          line: 77
-          column: 537
+          offset: 9827
+          line: 81
+          column: 1015
     - pointer: "/system_boundary/rules/3"
-      rule_id: "boundary_provider"
+      rule_id: "sb_frame_calendar"
       identity_kind: "explicit"
-      unit_id: "normative_5513"
+      unit_id: "normative_6511"
       source_span:
         start:
-          offset: 7990
-          line: 78
+          offset: 9828
+          line: 82
           column: 1
         end:
-          offset: 8346
-          line: 78
-          column: 357
+          offset: 10387
+          line: 82
+          column: 560
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "sb_creation"
+      identity_kind: "explicit"
+      unit_id: "normative_6511"
+      source_span:
+        start:
+          offset: 10388
+          line: 83
+          column: 1
+        end:
+          offset: 10966
+          line: 83
+          column: 579
+    - pointer: "/system_boundary/rules/5"
+      rule_id: "sb_calendar_pools"
+      identity_kind: "explicit"
+      unit_id: "normative_6511"
+      source_span:
+        start:
+          offset: 10967
+          line: 84
+          column: 1
+        end:
+          offset: 11558
+          line: 84
+          column: 592
+    - pointer: "/system_boundary/rules/6"
+      rule_id: "sb_acceptance"
+      identity_kind: "explicit"
+      unit_id: "normative_6511"
+      source_span:
+        start:
+          offset: 11559
+          line: 85
+          column: 1
+        end:
+          offset: 12268
+          line: 85
+          column: 710
+    - pointer: "/system_boundary/rules/7"
+      rule_id: "sb_profile_use"
+      identity_kind: "explicit"
+      unit_id: "normative_6511"
+      source_span:
+        start:
+          offset: 12269
+          line: 86
+          column: 1
+        end:
+          offset: 13194
+          line: 86
+          column: 926
+    - pointer: "/system_boundary/rules/8"
+      rule_id: "sb_supplier"
+      identity_kind: "explicit"
+      unit_id: "normative_6511"
+      source_span:
+        start:
+          offset: 13195
+          line: 87
+          column: 1
+        end:
+          offset: 13800
+          line: 87
+          column: 606
     - pointer: "/allocation_rules/0"
-      rule_id: "allocation_subdivide"
+      rule_id: "al_physical"
       identity_kind: "explicit"
-      unit_id: "normative_26069"
+      unit_id: "normative_75419"
       source_span:
         start:
-          offset: 26182
-          line: 428
+          offset: 75532
+          line: 1075
           column: 1
         end:
-          offset: 26558
-          line: 428
-          column: 377
+          offset: 75982
+          line: 1075
+          column: 451
     - pointer: "/allocation_rules/1"
-      rule_id: "allocation_reuse"
+      rule_id: "al_content"
       identity_kind: "explicit"
-      unit_id: "normative_26069"
+      unit_id: "normative_75419"
       source_span:
         start:
-          offset: 26559
-          line: 429
+          offset: 75983
+          line: 1076
           column: 1
         end:
-          offset: 27148
-          line: 429
-          column: 590
+          offset: 76530
+          line: 1076
+          column: 548
     - pointer: "/allocation_rules/2"
-      rule_id: "allocation_devices"
+      rule_id: "al_endpoint"
       identity_kind: "explicit"
-      unit_id: "normative_26069"
+      unit_id: "normative_75419"
       source_span:
         start:
-          offset: 27149
-          line: 430
+          offset: 76531
+          line: 1077
           column: 1
         end:
-          offset: 27515
-          line: 430
-          column: 367
+          offset: 76919
+          line: 1077
+          column: 389
     - pointer: "/allocation_rules/3"
-      rule_id: "allocation_outputs"
+      rule_id: "al_eol"
       identity_kind: "explicit"
-      unit_id: "normative_26069"
+      unit_id: "normative_75419"
       source_span:
         start:
-          offset: 27516
-          line: 431
+          offset: 76920
+          line: 1078
           column: 1
         end:
-          offset: 27896
-          line: 431
-          column: 381
-    - pointer: "/allocation_rules/4"
-      rule_id: "allocation_rule_5"
-      identity_kind: "snapshot_local"
-      unit_id: "normative_26069"
-      source_span:
-        start:
-          offset: 27898
-          line: 433
-          column: 1
-        end:
-          offset: 28741
-          line: 433
-          column: 844
+          offset: 77382
+          line: 1078
+          column: 463
     - pointer: "/validation_rules/0"
-      rule_id: "validate_reference"
+      rule_id: "vr_reference"
       identity_kind: "explicit"
-      unit_id: "normative_34186"
+      unit_id: "normative_104417"
       source_span:
         start:
-          offset: 34281
-          line: 467
+          offset: 104512
+          line: 1134
           column: 1
         end:
-          offset: 34587
-          line: 467
-          column: 307
+          offset: 104853
+          line: 1134
+          column: 342
     - pointer: "/validation_rules/1"
-      rule_id: "validate_basis"
+      rule_id: "vr_calendar"
       identity_kind: "explicit"
-      unit_id: "normative_34186"
+      unit_id: "normative_104417"
       source_span:
         start:
-          offset: 34588
-          line: 468
+          offset: 104854
+          line: 1135
           column: 1
         end:
-          offset: 35074
-          line: 468
-          column: 487
+          offset: 105177
+          line: 1135
+          column: 324
     - pointer: "/validation_rules/2"
-      rule_id: "validate_scope"
+      rule_id: "vr_history"
       identity_kind: "explicit"
-      unit_id: "normative_34186"
+      unit_id: "normative_104417"
       source_span:
         start:
-          offset: 35075
-          line: 469
+          offset: 105178
+          line: 1136
           column: 1
         end:
-          offset: 35393
-          line: 469
-          column: 319
+          offset: 105494
+          line: 1136
+          column: 317
     - pointer: "/validation_rules/3"
-      rule_id: "validate_conservation"
+      rule_id: "vr_units"
       identity_kind: "explicit"
-      unit_id: "normative_34186"
+      unit_id: "normative_104417"
       source_span:
         start:
-          offset: 35394
-          line: 470
+          offset: 105495
+          line: 1137
           column: 1
         end:
-          offset: 35675
-          line: 470
-          column: 282
+          offset: 105852
+          line: 1137
+          column: 358
     - pointer: "/validation_rules/4"
-      rule_id: "validate_claim"
+      rule_id: "vr_claim"
       identity_kind: "explicit"
-      unit_id: "normative_34186"
+      unit_id: "normative_104417"
       source_span:
         start:
-          offset: 35676
-          line: 471
+          offset: 105853
+          line: 1138
           column: 1
         end:
-          offset: 35994
-          line: 471
-          column: 319
+          offset: 106219
+          line: 1138
+          column: 367
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5513"
+      unit_id: "normative_6511"
       source_span:
         start:
-          offset: 5513
-          line: 60
-          column: 1
-        end:
-          offset: 5534
-          line: 60
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5513"
-      source_span:
-        start:
-          offset: 5562
+          offset: 6511
           line: 64
           column: 1
         end:
-          offset: 6616
-          line: 71
-          column: 234
-    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
-      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26069"
+          offset: 6532
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6511"
       source_span:
         start:
-          offset: 26069
-          line: 424
+          offset: 6560
+          line: 68
           column: 1
         end:
-          offset: 26109
-          line: 424
+          offset: 7629
+          line: 75
+          column: 184
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
+      unit_id: "normative_75419"
+      source_span:
+        start:
+          offset: 75419
+          line: 1071
+          column: 1
+        end:
+          offset: 75459
+          line: 1071
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34186"
+      unit_id: "normative_104417"
       source_span:
         start:
-          offset: 34186
-          line: 463
+          offset: 104417
+          line: 1130
           column: 1
         end:
-          offset: 34208
-          line: 463
+          offset: 104439
+          line: 1130
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1086,5 +2262,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6e4ea5c4bfd7c070ab41a19aa9bbbb81a4137512add7196393c24df49db9b88b"
-  generated_content_sha256: "sha256:2c708c6593c924f09678832e767729719a736b6426f61b54a1c86993bf56edc1"
+    sha256: "sha256:af4bad20c4e1d582820dfd4dc2f5f71a67ee92f4544577b50961249a4211e377"
+  generated_content_sha256: "sha256:eeb4c95e7684ea63f3a62acdfaa29b72c4f0aadee0aaa4aa29a9a57e6454d4f9"

@@ -1,35 +1,38 @@
 schema_version: 1
 id: pcr.business-and-production-services.telecommunications-broadcasting-and-information-supply-services.films-and-other-video-downloads
 title:
-  en-US: Complete film and video download delivery
-  zh-CN: 完整电影与视频下载交付
+  en-US: Films and other video downloads
+  zh-CN: 电影和其他视频下载
 status: candidate
 pcr_kind: product_category_rule
 content_maturity: authored_methodology
-version: 0.1.0
-domains: [ business-and-production-services ]
+domains:
+  - business-and-production-services
 modules:
   core:
-    [
-      pcr-minimum-content,
-      unit-of-analysis,
-      reference-flow,
-      inventory-flow-taxonomy,
-      system-boundary,
-      allocation,
-      data-quality,
-      validation-rules
-    ]
-target_entities: [ flow, process, lifecyclemodel, dataset ]
+    - pcr-minimum-content
+    - unit-of-analysis
+    - reference-flow
+    - inventory-flow-taxonomy
+    - system-boundary
+    - allocation
+    - data-quality
+    - validation-rules
+target_entities:
+  - flow
+  - process
+  - lifecyclemodel
 languages:
   canonical: en-US
-  available: [ en-US, zh-CN ]
+  available:
+    - en-US
+    - zh-CN
 translation_status:
   zh-CN: aligned
 classification_refs:
   - system: CPC
-    version: '3.0'
-    code: '84331'
+    version: "3.0"
+    code: "84331"
     title: Films and other video downloads
     mapping_type: exact
 review_metadata:
@@ -37,80 +40,74 @@ review_metadata:
   inventory_contract:
     atomic_flows: v1
     localized_flow_names: tiangong_zh_v1
+  semantic_boundary: Whole downloadable locally storable film/other-recorded-video category; content/version/quality/rights bounded; delivery and optional later use distinct; full cohort and annual throughput distinct.
+  reuse_assessment: Read-only existing digital-content/complete-video-download candidate substantially overlaps the complete local-delivery route. The explicitly assigned retained scaffold ID is preserved; consolidation/mapping governance remains unresolved and no other PCR is changed.
+  identity_verification:
+    count: Official state100 Number of items/Units of items support Item(s), not the video-product identity.
+    electricity: Official state100 AC use-point flow and energy property/group support MJ and kWh3.6; supplier/voltage/geography/mix needs matched LCI.
   unresolved_flow_identities:
-    - row_id: source_original
-      reason: "Bounded public candidates and direct reads do not establish Identified film or video
-        original master with its declared complete content, technical route/configuration and count
-        reference. Retain blank UUID; identity resolution remains required before complete dataset
-        use. This is not a claim that the database lacks such a flow."
-    - row_id: preparation_electricity_other
-      reason: "Actual supply outside verified CN below-1-kV user identity needs a matching
-        regional/voltage flow; no generic supply identity is asserted."
-    - row_id: storage_electricity_other
-      reason: "Actual supply outside verified CN below-1-kV user identity needs a matching
-        regional/voltage flow; no generic supply identity is asserted."
-    - row_id: network_electricity_other
-      reason: "Actual supply outside verified CN below-1-kV user identity needs a matching
-        regional/voltage flow; no generic supply identity is asserted."
-    - row_id: receipt_electricity_other
-      reason: "Actual supply outside verified CN below-1-kV user identity needs a matching
-        regional/voltage flow; no generic supply identity is asserted."
-    - row_id: encoding_job
-      reason: "Bounded public candidates and direct reads do not establish Version-specific video encoding
-        job with its declared complete content, technical route/configuration and count reference.
-        Retain blank UUID; identity resolution remains required before complete dataset use. This is
-        not a claim that the database lacks such a flow."
-    - row_id: storage_reservation
-      reason: "Bounded public candidates and direct reads do not establish Version-specific object-storage
-        reservation with its declared complete content, technical route/configuration and count
-        reference. Retain blank UUID; identity resolution remains required before complete dataset
-        use. This is not a claim that the database lacks such a flow."
-    - row_id: network_transfer
-      reason: "Bounded public candidates and direct reads do not establish Specified-route video file
-        transfer job with its declared complete content, technical route/configuration and count
-        reference. Retain blank UUID; identity resolution remains required before complete dataset
-        use. This is not a claim that the database lacks such a flow."
-    - row_id: reference_download
-      reason: "Bounded public candidates and direct reads do not establish Complete verified video
-        download with its declared complete content, technical route/configuration and count
-        reference. Retain blank UUID; identity resolution remains required before complete dataset
-        use. This is not a claim that the database lacks such a flow."
-    - row_id: server_hardware
-      reason: "Bounded public candidates and direct reads do not establish Configured video-delivery
-        server with its declared complete content, technical route/configuration and count
-        reference. Retain blank UUID; identity resolution remains required before complete dataset
-        use. This is not a claim that the database lacks such a flow."
-    - row_id: router_hardware
-      reason: "Bounded public candidates and direct reads do not establish Configured network router with
-        its declared complete content, technical route/configuration and count reference. Retain
-        blank UUID; identity resolution remains required before complete dataset use. This is not a
-        claim that the database lacks such a flow."
-    - row_id: receiver_hardware
-      reason: "Bounded public candidates and direct reads do not establish Configured download-receiving
-        computer with its declared complete content, technical route/configuration and count
-        reference. Retain blank UUID; identity resolution remains required before complete dataset
-        use. This is not a claim that the database lacks such a flow."
-  evidence_limitations:
-    - Official CPC notes distinguish downloadable locally stored recordings from streams; they do
-      not define an LCA factor or universal quality.
-    - Apple documentation is a real provider-specific route example; its device and expiry
-      restrictions are not universal download rules.
-    - SCI 1.1.0 supports computing energy and hardware attribution only; this PCR does not claim an
-      SCI-conformant full score.
-    - Actual original production and cross-channel reuse, rendition work, storage, network,
-      receiving device and supplier inventories are required; unknowns cannot be zeroed.
-    - No actual factory/provider measurements are supplied; no default energy per byte, file size,
-      lifetime, loss, download count, regional data centre or direct emission is prescribed.
-  unresolved_range_evidence:
-    - Collect actual complete delivery, original/rendition reuse pools, metered power, provider
-      technical jobs and reserved device time/resources; no universal numerical range is supported.
-  classification_decision:
-    status: accepted
-    code: "84331"
-    mapping_type: exact
-    decision_ref: docs/adr/2026-11-27-review-149-existing-methods-original-ids.md
-    review_ref: docs/reviews/pcr149-original-ids-20261127/84331.json
-    decided_by: codex-primary-controller
-    decided_at_utc: 2026-11-27T15:15:00.859Z
-    scope: A complete locally stored downloadable video file matches; streaming, original production and
-      broadcasting remain excluded.
+    - reference_product_reference_download
+    - source_original
+    - production_camera
+    - production_camera_waste
+    - production_microphone
+    - production_microphone_waste
+    - production_light
+    - production_light_waste
+    - editing_computer
+    - editing_computer_waste
+    - editing_display
+    - editing_display_waste
+    - render_server
+    - render_server_waste
+    - production_rail
+    - transcode_server
+    - transcode_server_waste
+    - encoding_service
+    - authorization_service
+    - origin_server
+    - origin_server_waste
+    - cache_server
+    - cache_server_waste
+    - network_router
+    - network_router_waste
+    - managed_storage
+    - cdn_distribution
+    - provider_transport
+    - receiver_laptop
+    - receiver_laptop_waste
+    - receiver_desktop
+    - receiver_desktop_waste
+    - receiver_display
+    - receiver_display_waste
+    - receiver_smartphone
+    - receiver_smartphone_waste
+    - receiver_television
+    - receiver_television_waste
+    - receiver_player
+    - receiver_player_waste
+    - subscriber_access
+    - initial_freight
+    - equipment_repair
+    - backup_diesel
+    - r134a_receipt
+    - cooling_water
+    - backup_battery
+    - r134a_return
+    - spent_battery
+    - cooling_blowdown
+    - recovered_r134a
+    - diesel_co2
+    - r134a_air
+    - water_evaporation
+    - water_liquid_drift
+    - reference_download
+  unresolved_unit_support: Other Time/Mass/information/capacity/transport property/group UUID links remain unverified; human-readable units specify collection only.
+  unresolved_evidence:
+    - Actual complete content/rendition/track/quality/rights/local endpoint acceptance, canonical copy/request and chosen accounting frame require foreground proof; service-product UUID remains unverified.
+    - Finite full cohort and contract-required promised-download/rights support closure (distinct from optional later playback/retention), annual carry/WIP and every pre/between/post-request calendar pool need complete conservation to actual cohorts/other/unresolved. Missing future/resource shares prevent complete unit coverage.
+    - Historical creation Y_c must include true W_prod,c power/equipment service/capital/EOL/transport/materials before conserved content reuse; no current-window substitute, fictional future copies or infinite reuse life.
+    - All physical inventory/lives/held slices/masses/initial freight/actual repairs/EOL treatment and retirement transport need actual stage-matched evidence; complete suppliers substitute covered stages once.
+    - Matched original/encoding/authorization/storage/CDN/network/access and actual device/energy/retention/playback/charging/PoE scopes remain required; delivery-only cannot claim complete local use or human viewing.
+    - Full equipment+storage refrigerant precharge movements and separate factory-LCI production coverage, calibrated combustion and stream-specific common-water-mass balances require actual records.
+    - Scientific and formal translation reviews remain pending; structure/measurement checks do not establish legal approval, actual viewers, full production completeness or whole-ITU conformity.
