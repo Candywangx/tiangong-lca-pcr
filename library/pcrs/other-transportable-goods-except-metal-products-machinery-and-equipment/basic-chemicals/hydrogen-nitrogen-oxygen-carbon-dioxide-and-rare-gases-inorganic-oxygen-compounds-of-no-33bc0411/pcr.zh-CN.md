@@ -598,4 +598,3 @@ G为共同采集期间厂门验收最终GOX质量，单位kg。原始记录保�
 | eiga-air-gases-pcf-2026 | handbook | EIGA，《建立空气气体产品碳足迹的方法》，Doc167/26，2026年7月。https://www.eiga.eu/uploads/documents/DOC167.pdf | 第4.1节，印刷5/PDF8页，物种状态范围及质量压力纯度声明单位；第4.3节年度数据；第4.5–4.6节，印刷6–8/PDF9–11页，清单、电功率分配守恒及PP33限制。明确披露本PCR厂门与完整LCI差异。 |
 | linde-air-separation-2019 | handbook | 林德工程，《空分的历史与技术进步》，2019。https://assets.linde.com/-/media/global/engineering/engineering/home/products-and-services/process-plants/air-separation-plants/air-separation-plants-history-and-technological-progress-2019.pdf | 印刷/PDF10–11页：压缩、水冷、可再生分子筛净化、透平制冷、内部产品泵送及O2/N2/Ar精馏返回链接。仅生产者技术示例，无固定压力配方或收率。 |
 | jrc-cww-bref-2016 | official_guidance | 欧盟委员会JRC，《化工行业公共废水和废气处理管理系统BREF》，2016。https://publications.jrc.ec.europa.eu/repository/bitstream/JRC103096/jrc103096_cww_bref_10_2016.pdf | BAT2，印刷543/PDF573页：源过程物流登记及特征；BAT3/4，印刷544/PDF574页：流量参数监测及配对浓度流量依据。适配物理分离，不自动套法律限值或频率默认值。 |
-
