@@ -93,11 +93,11 @@ These cards describe common individual exchanges, conditional where stated. No e
 
 ##### Product flows
 
-###### Alternating current (`prep_electricity`)
+###### Electricity, alternating current (`prep_electricity`)
 
 Meter attributable preparation, audition and project-support electricity. This UUID applies only to CN grid-average user supply below 1 kV. Other supply needs a specific verified flow and the same measured accounting.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable measured exchange amount per declared reference flow; cp_energy_prepare; cp_energy_capture; cp_energy_finish.
 - Value mode: `foreground_record`
@@ -114,11 +114,11 @@ Meter attributable preparation, audition and project-support electricity. This U
 
 ##### Product flows
 
-###### Alternating current (`capture_electricity`)
+###### Electricity, alternating current (`capture_electricity`)
 
 Meter recording, monitoring, recorder charging and actual studio ventilation/support. Apply the same CN below-1-kV condition; exclude provider-covered energy to avoid duplication.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable measured exchange amount per declared reference flow; cp_energy_prepare; cp_energy_capture; cp_energy_finish.
 - Value mode: `foreground_record`
@@ -225,11 +225,11 @@ Conditional on actual production travel by this route. Retain trip distance, pas
 
 ##### Product flows
 
-###### Alternating current (`finish_electricity`)
+###### Electricity, alternating current (`finish_electricity`)
 
 Meter editing, mixing, actual mastering, verification, pre-acceptance backups and operator-side delivery. Apply the same CN below-1-kV condition. Record actual processing hours and support; no conversion from track duration or GB to electricity.
 
-- Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable measured exchange amount per declared reference flow; cp_energy_prepare; cp_energy_capture; cp_energy_finish.
 - Value mode: `foreground_record`

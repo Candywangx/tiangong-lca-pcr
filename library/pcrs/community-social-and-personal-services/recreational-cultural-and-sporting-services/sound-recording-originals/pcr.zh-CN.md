@@ -93,11 +93,11 @@ status: candidate
 
 ##### 产品流
 
-###### 交流电（`prep_electricity`）
+###### 电力，交流电（`prep_electricity`）
 
 计量准备、试录和项目支持的归属电量。此 UUID 仅适用于中国电网平均组合、到用户、低于1千伏的供电。其他供电须单独核验具体流并采用同一实测核算。
 
-- 选定流：交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每声明的参考流的归属实测交换量；cp_energy_prepare; cp_energy_capture; cp_energy_finish。
 - 数值来源模式：`foreground_record`
@@ -114,11 +114,11 @@ status: candidate
 
 ##### 产品流
 
-###### 交流电（`capture_electricity`）
+###### 电力，交流电（`capture_electricity`）
 
 计量录制、监听、录音机充电及实际录音室通风和支持用电。适用同一中国低于1千伏条件；排除已由供应商清单覆盖的电量，避免重复。
 
-- 选定流：交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每声明的参考流的归属实测交换量；cp_energy_prepare; cp_energy_capture; cp_energy_finish。
 - 数值来源模式：`foreground_record`
@@ -225,11 +225,11 @@ status: candidate
 
 ##### 产品流
 
-###### 交流电（`finish_electricity`）
+###### 电力，交流电（`finish_electricity`）
 
 计量编辑、混音、实际母带处理、核验、验收前备份及运营者侧交付用电。适用同一中国低于1千伏条件。记录实际处理时数及支持用电；不从录音时长或 GB 推算电量。
 
-- 选定流：交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
+- 选定流：电力，交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：净热值, 低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：每声明的参考流的归属实测交换量；cp_energy_prepare; cp_energy_capture; cp_energy_finish。
 - 数值来源模式：`foreground_record`
