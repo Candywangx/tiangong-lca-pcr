@@ -1,4 +1,4 @@
-import migration from '../../../docs/reviews/pcr91-upstream-original-id-20261210/migration-report.json' with {type:'json'};
+import restorations from '../../../classifications/migrations/original-pcr-id-restorations.json' with {type:'json'};
 import { middleware } from '../../../middleware.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,6 +7,10 @@ import {createHash} from 'node:crypto';
 import layoutProof from '../../../docs/reviews/pcr168-page-layout-20261129/retained-routes.json' with {type:'json'};
 import anchorLedger from '../compatibility/published-chapter-anchors.json' with {type:'json'};
 import published from '../compatibility/published-chapters.json' with {type:'json'};
+const migration = { pairs: restorations.aliases.map(alias => ({
+  sourcePath: alias.source_pcr_path,
+  targetPath: 'library/pcrs/' + alias.target.pcr_id.slice('pcr.'.length).split('.').join('/'),
+})) };
 
 test('published chapter routes restore exact query and fragment in both languages', () => {
   assert.ok(CHAPTER_ALIASES.length >= layoutProof.prior.routes + layoutProof.removed);

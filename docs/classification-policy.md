@@ -137,3 +137,8 @@ physical inventory and lifecycle states. `library/indexes/pcr-index.yaml` enumer
 `list --scope legacy` browsing inventories surviving scaffolds. Read alias membership from the registry and its
 verified count from `library/catalog.yaml`. CPC `98000` and bulk physical
 migration are still pending; do not describe the pilot as completion of physical migration.
+
+
+### Explicit material identity restorations
+
+`classifications/migrations/original-pcr-id-restorations.json` is the reviewed source of explicit terminal canonical-PCR locators. It uses the existing alias registry schema and does not create a PCR or accept a classification edge. `aliases:build` combines it with leaf retirements, validates all semantics before replacing bytes, and `catalog:build` pins the resulting registry. Missing input is compatible with repositories without explicit restorations; malformed, duplicate, chained, unsafe or unresolved entries fail closed. `resolve --pcr` reports `legacy_id_redirect` with a copyable command; guidance/content commands reject the former ID. A caller must separately establish applicability of the target, especially after a substantive product-boundary change.

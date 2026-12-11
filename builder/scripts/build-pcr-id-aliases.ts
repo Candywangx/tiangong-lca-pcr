@@ -25,7 +25,7 @@ import {
   assertManagedRealPathContained,
   readManagedUtf8File,
 } from "../../packages/pcr-core/src/managed-file-read.ts";
-import { readPcrIdAliases } from "../../packages/pcr-core/src/pcr-id-aliases.ts";
+import { assertPcrIdAliasEntries, isPcrIdAlias, readPcrIdAliases } from "../../packages/pcr-core/src/pcr-id-aliases.ts";
 import { parseYaml, renderYaml } from "../../packages/pcr-core/src/yaml-lite.ts";
 
 const REPOSITORY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -36,8 +36,9 @@ export const CPC_3_LEAF_SLUGS_PATH =
 export const CPC_3_ACCEPTED_MAPPING_PATH = "classifications/mappings/cpc-3.0-to-pcr.yaml";
 export const PCR_ID_ALIAS_DECISION_REF =
   "docs/adr/0003-retire-cpc-leaf-derived-pcr-identities.md";
+export const PCR_ID_RESTORATIONS_PATH = "classifications/migrations/original-pcr-id-restorations.json";
 
-export function createPcrIdAliasRegistry({ leafSlugs, mapping: rawMapping, sourceManifest }: {leafSlugs:unknown;mapping:unknown;sourceManifest?:(leaf:LeafSlugIdentity)=>unknown}) {
+export function createPcrIdAliasRegistry({ leafSlugs, mapping: rawMapping, sourceManifest, canonicalReplacements = [] }: {leafSlugs:unknown;mapping:unknown;sourceManifest?:(leaf:LeafSlugIdentity)=>unknown;canonicalReplacements?:readonly PcrIdAlias[]}) {
   assertLeafSlugInventory(leafSlugs);
   assertClassificationMapping(rawMapping, {
     entityKind: "classification mapping",
@@ -105,6 +106,14 @@ export function createPcrIdAliasRegistry({ leafSlugs, mapping: rawMapping, sourc
       decision_ref: PCR_ID_ALIAS_DECISION_REF,
     });
   }
+  for (const alias of canonicalReplacements) {
+    if (alias.target.kind !== "canonical_pcr" || alias.reason !== "canonical_pcr_replacement") {
+      throw new Error("explicit identity restorations require terminal canonical PCR locators");
+    }
+    aliases.push(structuredClone(alias));
+  }
+  uniqueMap(aliases, (alias) => alias.source_pcr_id, "alias source");
+  uniqueMap(aliases, (alias) => alias.source_pcr_path, "alias source path");
   aliases.sort((left, right) => compareText(left.source_pcr_id, right.source_pcr_id));
 
   const registry = {
@@ -123,7 +132,7 @@ export function createPcrIdAliasRegistry({ leafSlugs, mapping: rawMapping, sourc
 export function buildOrCheckPcrIdAliases(root = REPOSITORY_ROOT, { checkOnly = false } = {}) {
   const leafSlugs: unknown = JSON.parse(readManagedUtf8(root, CPC_3_LEAF_SLUGS_PATH));
   const mapping = parseYaml(readManagedUtf8(root, CPC_3_ACCEPTED_MAPPING_PATH));
-  const registry = createPcrIdAliasRegistry({ leafSlugs, mapping, sourceManifest: (leaf) => {
+  const registry = createPcrIdAliasRegistry({ leafSlugs, mapping, canonicalReplacements: readCanonicalReplacements(root), sourceManifest: (leaf) => {
     const relativePath = `${leaf.pcr_dir}/manifest.yaml`;
     try {
       assertPathChain(root, relativePath, { finalKind: "file" });
@@ -133,6 +142,8 @@ export function buildOrCheckPcrIdAliases(root = REPOSITORY_ROOT, { checkOnly = f
     }
     return parseYaml(readManagedUtf8(root, relativePath));
   } });
+  // Invalid targets, decision references, collisions and chains must not replace a valid registry.
+  assertPcrIdAliasEntries({ root, aliases: registry.aliases });
   const content = renderYaml(registry);
 
   if (checkOnly) {
@@ -156,6 +167,21 @@ export function buildOrCheckPcrIdAliases(root = REPOSITORY_ROOT, { checkOnly = f
   }
 
   return { path: PCR_ID_ALIASES_PATH, registry, content };
+}
+
+function readCanonicalReplacements(root: string): PcrIdAlias[] {
+  try {
+    assertPathChain(root, PCR_ID_RESTORATIONS_PATH, { finalKind: "file" });
+  } catch (error) {
+    if (errorCode(error) === "ENOENT") return [];
+    throw error;
+  }
+  const document: unknown = JSON.parse(readManagedUtf8(root, PCR_ID_RESTORATIONS_PATH));
+  assertPcrIdAliases(document, { entityKind: "PCR identity restorations", source: PCR_ID_RESTORATIONS_PATH });
+  if (!isUnknownRecord(document) || !Array.isArray(document.aliases) || !document.aliases.every(isPcrIdAlias)) {
+    throw new Error("invalid explicit PCR identity restoration entries");
+  }
+  return document.aliases;
 }
 
 function assertLeafSlugInventory(document: unknown): asserts document is LeafSlugInventory {
