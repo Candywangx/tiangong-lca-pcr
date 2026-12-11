@@ -169,6 +169,12 @@ review_metadata:
     - row_id: discarded_ldpe_film
       reason_code: material_or_gate_mismatch
       explanation: Candidates include PET, unspecified mixed plastics and cleaned polyethylene at a recycling plant; these do not establish discarded LDPE wrapping film at the actual transfer gate.
+    - row_id: post_harvest_r134a
+      reason_code: supply_route_not_verified
+      explanation: R134a is physically identified, but the actual manufacture/reclamation route and handover are not established. The historical 2026-10-19 identity selection does not verify route compatibility; keep the UUID unbound until compatible official identity and actual provider evidence are paired.
+    - row_id: distribution_r134a
+      reason_code: supply_route_not_verified
+      explanation: R134a is physically identified, but the actual manufacture/reclamation route and handover are not established. The historical 2026-10-19 identity selection does not verify route compatibility; keep the UUID unbound until compatible official identity and actual provider evidence are paired.
   unresolved:
     - code: reference_product_flow_uuid
       severity: blocking_before_active
@@ -183,11 +189,10 @@ review_metadata:
     atomic_flows: v1
     localized_flow_names: tiangong_zh_v1
   mapping_review:
-    decision_ref: docs/adr/cpc-01962.md
-    relation: narrower
-    scope: Fresh undyed cut flowers and corresponding decorative articles; preservation/dyeing and materially transformed routes excluded.
     status: accepted
-    decided_at_utc: 2026-10-19T03:22:49Z
+    mapping_type: narrower
+    decision_ref: docs/adr/2026-12-10-repair-01962-measurement-and-conformance.md
+    scope: Reaffirm the same fresh-undyed product-class association after measurement/conformance repair. No scientific approval, translation approval, activation or publication.
   methodology_repair:
     date: 2026-10-19
     reference: Exactly one consumer-purchase stem; intermediate counts follow measured node stocks and loss attribution.
@@ -212,12 +217,6 @@ review_metadata:
       unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
       evidence_ref: docs/reviews/cpc-01962-20261019/identity-decisions.json
       explanation: The generic foreground alternating-current flow explicitly leaves provider geography, technology and voltage unspecified, uses 1 MJ, and its canonical energy unit group includes kWh=3.6 MJ. Country-grid variants are excluded. Binding establishes exchange identity only; the PCR still requires the actual supply profile and compatible background provider.
-    - row_id: post_harvest_r134a
-      flow_uuid: 210b4222-adda-4097-9e79-f2c9a6c172e4
-      flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
-      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
-      evidence_ref: docs/reviews/cpc-01962-20261019/identity-decisions.json
-      explanation: Generic refrigerant R134a (tetrafluoroethane), product flow, 1 kg mass reference; no imposed geography or equipment route. Ship/processing-plant make-up proxies were excluded. Applicability still requires actual R134a charging records.
     - row_id: packaging_ldpe_film
       flow_uuid: 2cecd3a7-d90e-44b4-aec5-1d9dfb907477
       flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
@@ -242,12 +241,6 @@ review_metadata:
       unit_group_uuid: 93a60a57-a3c8-11da-a746-0800200c9a66
       evidence_ref: docs/reviews/cpc-01962-20261019/identity-decisions.json
       explanation: The generic foreground alternating-current flow explicitly leaves provider geography, technology and voltage unspecified, uses 1 MJ, and its canonical energy unit group includes kWh=3.6 MJ. Country-grid variants are excluded. Binding establishes exchange identity only; the PCR still requires the actual supply profile and compatible background provider.
-    - row_id: distribution_r134a
-      flow_uuid: 210b4222-adda-4097-9e79-f2c9a6c172e4
-      flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200b9a66
-      unit_group_uuid: 93a60a57-a4c8-11da-a746-0800200c9a66
-      evidence_ref: docs/reviews/cpc-01962-20261019/identity-decisions.json
-      explanation: Generic refrigerant R134a (tetrafluoroethane), product flow, 1 kg mass reference; no imposed geography or equipment route. Ship/processing-plant make-up proxies were excluded. Applicability still requires actual R134a charging records.
     - row_id: consumer_electricity
       flow_uuid: 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
       flow_property_uuid: 93a60a56-a3c8-11da-a746-0800200c9a66
@@ -255,13 +248,13 @@ review_metadata:
       evidence_ref: docs/reviews/cpc-01962-20261019/identity-decisions.json
       explanation: The generic foreground alternating-current flow explicitly leaves provider geography, technology and voltage unspecified, uses 1 MJ, and its canonical energy unit group includes kWh=3.6 MJ. Country-grid variants are excluded. Binding establishes exchange identity only; the PCR still requires the actual supply profile and compatible background provider.
   uuid_lookup_review:
-    date_utc: 2026-10-19T05:40:20.171Z
+    date_utc: 2026-12-10T10:03:51.908Z
     reviewed_rows: 50
-    verified_rows: 10
-    verified_distinct_flows: 5
-    unresolved_rows: 40
-    evidence_ref: docs/reviews/cpc-01962-20261019/identity-decisions.json
-    scope: Read-only searches and direct/support reads; no database records created or changed. A verified generic exchange identity does not establish an actual supplier, quantity or background dataset match.
+    verified_rows: 8
+    verified_distinct_flows: 4
+    unresolved_rows: 42
+    evidence_ref: docs/reviews/01962-measurement-repair-20261210/repair-report.json
+    scope: Local hash-bound archive and canonical support re-review. Eight compatible selected identities are retained, two R134a selections held for supply-route evidence. No new live query or platform write; actual supplier, quantities and background provider remain separate.
   flow_card_review:
     date_utc: 2026-10-19T06:17:56.466Z
     reviewed_cards: 50
@@ -270,4 +263,28 @@ review_metadata:
     merged_cards: 0
     reference: docs/reviews/cpc-01962-20261019/flow-card-decisions.json
     conclusion: Each card retains an independent measurement, accounting, boundary or validation function. Consolidated common identity, normalization, hand-off and utility/treatment safeguards; retained card-specific protocols, units, UUIDs and conditions.
-updated_at_utc: 2026-10-19T06:17:56.466Z
+  source_uuid_lookup_review:
+    date_utc: 2026-10-19T05:40:20.171Z
+    reviewed_rows: 50
+    verified_rows: 10
+    verified_distinct_flows: 5
+    unresolved_rows: 40
+    evidence_ref: docs/reviews/cpc-01962-20261019/identity-decisions.json
+    scope: Historical source review at fc80587af0c8722086f0e78fea7b9ef9eed0ceba; counts describe that archived source, not the current selections.
+  measurement_repair:
+    performed_at_utc: 2026-12-10T10:03:51.908Z
+    source_commit: fc80587af0c8722086f0e78fea7b9ef9eed0ceba
+    status: verified_local
+    reference_output_row_id: delivered_stem
+    reference_quantity: 1 Item(s)
+    denominator: Matched conforming stems at consumer purchase after complete-stage coverage and stock/transfer/loss reconciliation.
+    source_review: docs/reviews/cpc-01962-20261019/README.md
+    current_review: docs/reviews/01962-measurement-repair-20261210/repair-report.json
+    performed_checks: 253
+    skipped_checks: 0
+  candy_delivery:
+    base_commit: 9377b39168bf6aa67e33cf880dd55e1739d2c1a3
+    source_repair_commit: 2aac7955ff6103b299a63f35db8043877f349a2b
+    evidence_ref: docs/reviews/01962-candy-delivery-20261211/report.json
+    note: Candy main already contains the count-reference repair; this delivery strengthens atomic-input completeness, refrigerant attribution and route-aware identity disclosure. Current Candy headings/process order and original ID are retained.
+updated_at_utc: 2026-12-10T10:03:51.908Z
