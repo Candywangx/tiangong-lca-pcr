@@ -364,11 +364,11 @@ dataset_production:
       raw_fields: "Commission/booking ID, performer and programme, agreed date and place, rehearsal windows, aborted or substituted preparatory activity"
       collection_method: "Match preparation and attempts to the actual artist engagement and requirements. Preserve cancellations and substitutions by booking ID and link to the recital without creating an output."
       unit: "min; record"
-      frequency: "Each preparatory booking, rehearsal or cancelled attempt"
-      temporal_coverage: "Each preparatory booking, rehearsal or cancelled attempt"
-      site_scope: "Each preparatory booking, rehearsal or cancelled attempt"
+      frequency: "At booking confirmation and for each programme change, preparation or rehearsal attempt, substitution, postponement or cancellation."
+      temporal_coverage: "From confirmed commission through programme-specific preparation and handover to the venue rehearsal or recital, with unresolved attempts carried to their documented outcome."
+      site_scope: "The artist and booking or hiring parties, and the actual locations used for programme-specific practice and preparation."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for contract and preparation register"
+      quality_evidence: "Dated agreement and agreed programme, actual preparation or rehearsal log, and traceable cancellation, substitution or rescheduling records by booking ID."
     - protocol_id: cp_engagement_recital
       process_id: "recital"
       flow_role: "accepted_solo_piano_recital"
@@ -376,11 +376,11 @@ dataset_production:
       raw_fields: "Booking ID, actual date/venue and performance duration, programme and technical state, interruptions, authority and acceptance evidence"
       collection_method: "Check actual eligible solo recital and referenced quality against the booking. Count unique accepted delivery; associate same-booking rehearsals or changes without making a second output."
       unit: "item; min"
-      frequency: "Each actual recital and acceptance"
-      temporal_coverage: "Each actual recital and acceptance"
-      site_scope: "Each actual recital and acceptance"
+      frequency: "Record each actual scheduled or rescheduled appearance, interruption and hirer decision on acceptance."
+      temporal_coverage: "From venue rehearsal and readiness on the assigned instrument through the actual live playing windows, including breaks or stoppage, to confirmed acceptance or closure of the attempt."
+      site_scope: "The actual host venue and resident acoustic grand, with records from the soloist and the authorized hirer or their delegate."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for actual solo performance and acceptance log"
+      quality_evidence: "Matched booking and recital records, as-played programme with timed actual play and interruptions, and dated hirer acknowledgement or equivalent evidence by appearance ID."
     - protocol_id: cp_travel
       process_id: "prepare"
       flow_role: "artist movement and conditional accommodation"
@@ -400,11 +400,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for artist preparation equipment and documented related use states, standby and supplier boundary"
       collection_method: "Record actual electricity for artist preparation equipment and documented related use states using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for artist preparation equipment and documented related use states"
-      temporal_coverage: "Each metered interval for artist preparation equipment and documented related use states"
-      site_scope: "Each metered interval for artist preparation equipment and documented related use states"
+      frequency: "At each attributable preparation session and for distinct logged meter intervals or representative measured equipment states."
+      temporal_coverage: "Across programme-specific practice from booking to venue handover, including attributable readiness, repeated preparation and standby."
+      site_scope: "The artist's actual practice location and directly attributable equipment outlets, circuits or submeters, identified by supply region."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Timestamped calibrated meter readings or equipment-state power and duration records, with sampling basis and uncertainty. Reconcile coincident uses to the relevant parent interval and identify the handover to venue rehearsal."
     - protocol_id: cp_power_recital
       process_id: "recital"
       flow_role: "recital_rehearsal_electricity; recital_artist_electricity"
@@ -412,11 +412,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for separate venue rehearsal and actual recital loads and intervals, standby and supplier boundary"
       collection_method: "Record actual electricity for separate venue rehearsal and actual recital loads and intervals using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for separate venue rehearsal and actual recital loads and intervals"
-      temporal_coverage: "Each metered interval for separate venue rehearsal and actual recital loads and intervals"
-      site_scope: "Each metered interval for separate venue rehearsal and actual recital loads and intervals"
+      frequency: "At the boundaries of each venue rehearsal and recital block, and for distinct measured intervals or representative operating states."
+      temporal_coverage: "Cover assigned-instrument rehearsal and performance as separate windows at the venue, including attributable readiness, breaks, standby or aborted activity through release."
+      site_scope: "The host's identifiable rehearsal and recital support circuits or metered devices for the soloist, with shared supplies identified."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Calibration and timestamped load or device-state records aligned to the rehearsal and live run sheets, with uncertainty and other simultaneous uses. Close both windows to the same parent loads where shared."
     - protocol_id: cp_asset_recital
       process_id: "recital"
       flow_role: "resident_piano_tuning"
@@ -424,23 +424,23 @@ dataset_production:
       raw_fields: "Persistent piano and work-order IDs, tuning supplier, actual tuning activity and date, recital scope and provider coverage"
       collection_method: "Match only actual commissioned tuning work attributable to the recital. Link to the same piano record under cp_asset_support and keep the service separate from the installed instrument burden; remove overlapping owner/supplier maintenance."
       unit: "h; item"
-      frequency: "Each actual attributable tuning service"
-      temporal_coverage: "Each actual attributable tuning service"
-      site_scope: "Each actual attributable tuning service"
+      frequency: "For each completed tuning intervention commissioned for the booking, including any documented repeat or change in the scope served."
+      temporal_coverage: "From the actual tuning work window through verified completion and the booking window supported by that intervention, including other engagements served if shared."
+      site_scope: "The installed resident acoustic grand at the host venue and the technician or provider who performed the work there."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for tuning work order and instrument link"
+      quality_evidence: "Completed dated technician work order and owner or host instrument record linked by piano ID to cp_asset_support. Confirm actual users and any already bundled maintenance."
     - protocol_id: cp_asset_support
       process_id: "support"
       flow_role: "acoustic_grand_piano_share"
       record_type: "Piano asset and share ledger"
-      raw_fields: "Persistent piano ID, owned/hired and component inventory, used duration/rehearsal, all-user lifetime units, remaining and assigned fractions, maintenance and owner/provider boundary"
-      collection_method: "Link venue piano use to the same physical instrument and allocate by evidenced compatible lifetime driver. Reconcile all assigned and remaining fractions to one. Identify tuning via work-order ID and exclude it where already separately counted."
+      raw_fields: "Persistent piano ID, actual site and ownership or custody, component inventory, actual preparation, rehearsal or performance duty, all-user lifetime units, remaining and assigned fractions, maintenance and owner/provider boundary"
+      collection_method: "Link actual use to each physical instrument and allocate each instrument on a compatible, evidenced lifetime basis across all users. Include a preparatory instrument only where its identity and material use for this engagement are demonstrated. Where one instrument serves several phases, reconcile its actual duty under the same ID. Reconcile all assigned and remaining fractions to one. Identify tuning via work-order ID and exclude it where already separately counted."
       unit: "item; h; cycle"
-      frequency: "Each piano deployment and whole-life register update"
-      temporal_coverage: "Each piano deployment and whole-life register update"
-      site_scope: "Each piano deployment and whole-life register update"
+      frequency: "For every attributable preparation, rehearsal or performance use; update for material changes in use, provision or the life estimate, and at transfer or retirement."
+      temporal_coverage: "Link relevant preparation, rehearsal and recital use of each identified instrument to its full actual or evidenced life, including past, current and remaining duty across all users."
+      site_scope: "The resident acoustic grand at the actual host venue and any evidenced preparatory instrument at its actual practice location, with owner, hire or maintenance records for each instrument."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for piano asset and share ledger"
+      quality_evidence: "Host, owner or provider inventory and use logs linking physical instrument ID, actual site, ownership or custody and material use to the engagement. Retain a supported common duty basis for all users of each instrument, remaining-life uncertainty, custody or disposal evidence where applicable, and tuning work-order cross-check against cp_asset_recital."
   calculation_rules:
     - id: accepted_recital_normalization
       applies_to: "accepted_solo_piano_recital and associated input rows"
@@ -549,7 +549,7 @@ data_sources:
     used_for: "Evidence for separately accounting for people travel, freight, accommodation and locally supplied stock. Touring production quantities are not solo performance defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bce9fd671ae55e9a8d1343763d72e757a2d580f6566419ee57fe84354da3294a"
+  source_sha256: "sha256:7c80a31ee22e9a57024623ca29a41851ac24df21a60f3b60c91163b547dffae2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6939"
@@ -648,15 +648,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30787"
+    - unit_id: "normative_33394"
       family: "validation"
       span:
         start:
-          offset: 30787
+          offset: 33394
           line: 286
           column: 1
         end:
-          offset: 31865
+          offset: 34472
           line: 293
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_solo_delivery` | `accepted_solo_piano_recital` | Reject venue hire, full production, promotion, accompanist or ensemble work, recording, transported piano, rehearsal only or unconfirmed performance. Verify one linked real site and unique completed accepted performance per reference item. Require consent for changes that affected the delivered programme, documented alongside actual performance. | `unsd-96310`; `mu-l2`; `tbs-event`; `spielberg-rider` |\n| `validate_inventory_reconciliation` | all eight foreground input rows | Reject nonpositive outcome denominator, overlap in utilities or travel, absent performed tuning evidence or missing asset lifecycle basis. Check acceptance, attempts, shared assets and supplier coverage independently. Compare delivered programme length and required rehearsal, travel scope, venue support, instrument inventory and the actual treatment of incomplete and shared work. | `spielberg-rider`; `galway-piano`; `greenbook-travel` |\n\n"
@@ -676,11 +676,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30787
+              offset: 33394
               line: 286
               column: 1
             end:
-              offset: 30809
+              offset: 33416
               line: 286
               column: 23
           text: "## 9. Validation Rules"
@@ -778,27 +778,27 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_solo_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_30787"
+      unit_id: "normative_33394"
       source_span:
         start:
-          offset: 30882
+          offset: 33489
           line: 290
           column: 1
         end:
-          offset: 31348
+          offset: 33955
           line: 290
           column: 467
     - pointer: "/validation_rules/1"
       rule_id: "validate_inventory_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_30787"
+      unit_id: "normative_33394"
       source_span:
         start:
-          offset: 31349
+          offset: 33956
           line: 291
           column: 1
         end:
-          offset: 31863
+          offset: 34470
           line: 291
           column: 515
   diagnostics:
@@ -840,14 +840,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30787"
+      unit_id: "normative_33394"
       source_span:
         start:
-          offset: 30787
+          offset: 33394
           line: 286
           column: 1
         end:
-          offset: 30809
+          offset: 33416
           line: 286
           column: 23
 projection_metadata:
@@ -857,5 +857,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bce9fd671ae55e9a8d1343763d72e757a2d580f6566419ee57fe84354da3294a"
-  generated_content_sha256: "sha256:8d7e922ee36007c5abba1cbc04a2e3e540b5190ae86088fb220e0cf7bc27fb6a"
+    sha256: "sha256:7c80a31ee22e9a57024623ca29a41851ac24df21a60f3b60c91163b547dffae2"
+  generated_content_sha256: "sha256:88cd372f965e6f255ee4b192f3b39bdb631cb80f2f52ca61b1e44e1a1ca48484"
