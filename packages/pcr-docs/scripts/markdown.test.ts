@@ -56,17 +56,6 @@ function rendered(result: ReturnType<typeof renderMarkdown>) {
     return parseHTML("<html><body>" + html + "</body></html>").document;
   });
 }
-test('block verification returns the complete actual DOM marker order without changing HTML', () => {
-  const result = renderMarkdown(source, 'marker-order');
-  const document = rendered(result)[0]!;
-  const before = document.documentElement.outerHTML;
-  const expected = [...document.querySelectorAll('[data-source-node]')].map(node => node.getAttribute('data-source-node'));
-  assert.deepEqual(verifyRenderedBlocks(document, result.inventory, result.parts[0]!.sourceNodeIds), expected);
-  assert.equal(document.documentElement.outerHTML, before);
-  const extra = document.createElement('div'); extra.setAttribute('data-source-node', 'unknown-extra');
-  document.body.appendChild(extra);
-  assert.deepEqual(verifyRenderedBlocks(document, result.inventory, result.parts[0]!.sourceNodeIds), [...expected, 'unknown-extra']);
-});
 test("source inventory survives splitting, nested structures, footnotes and exact code whitespace", () => {
   const inventory = inventoryMarkdown(source, "fixture");
   const result = renderMarkdown(source, "fixture", { maxHtmlBytes: 280 });

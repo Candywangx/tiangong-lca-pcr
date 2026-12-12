@@ -50,8 +50,8 @@ stage starts; the 4,090-page verification pass then takes about 114 seconds.
 Next compilation itself takes 4.5 seconds, so adding a Next cache would miss the
 main bottleneck and require a separate relocated-build/coverage proof.
 
-The implemented change selects each source's links once, retains the original
-first-match rule, uses membership sets, and returns the DOM marker order already
+An explored change selected each source's links once, retained the original
+first-match rule, used membership sets, and returned the DOM marker order already
 observed by block verification. Complete source/block/table/list/code/link/order,
 unexpected-marker and document-boundary checks still execute on fresh originals
 and HTML. No content, generated output, resource budget or acceptance predicate
@@ -63,7 +63,7 @@ four actual baseline English PCR sources (520,948 / 241,071 / 89,183 / 61,767 by
 unrelated corpus-link report. Median source verification is 674.2 ms before and
 594.5 ms after (11.8% lower). Both implementations pass all original checks,
 release cached DOM, and reject a mutated document boundary with the same error.
-These macOS microbenchmarks do not establish a hosted end-to-end time reduction.
+An [empty-link sensitivity run](source-verification-empty-links-benchmark.json) is neutral (611.5 ms before / 614.7 ms after). A scan of actual canonical Markdown finds no inline relative links, so the synthetic link table does not establish a representative full-path benefit. This verifier candidate was withdrawn; source verification remains unchanged while actual generation profiling proceeds. These microbenchmarks never establish a hosted end-to-end time reduction.
 
 [Artifact compression comparison](upload-compression.json) is a rejected
 alternative. ZIP level 0 saves about two CPU seconds for the 172.6 MB mixed sample

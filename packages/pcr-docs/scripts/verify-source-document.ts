@@ -30,16 +30,14 @@ export function verifySourceDocument(source: SourceDocument, context: SourceVeri
   const rawTargets=unknownField(rawMapping,"anchorTargets");
   requireThat(isUnknownRecord(rawTargets)&&Object.values(rawTargets).every(value=>typeof value === "string"),"Invalid source anchor mapping");
   const anchorTargets=rawTargets as Record<string,string>;
-  // The report covers the complete corpus. Select this source's links once,
-  // preserving Array.find's first-match semantics for duplicate originals.
-  const sourceLinks = new Map<string, string>();
-  for (const link of report.links) {
-    if (link.source === source.sourcePath && !sourceLinks.has(link.original)) sourceLinks.set(link.original, link.target);
-  }
   const resolveLink = (value: string) => {
     if (value.startsWith("#"))
       return anchorTargets[decodeURIComponent(value.slice(1))]!;
-    return sourceLinks.get(value) ?? value;
+    return (
+      report.links.find(
+        (link) => link.source === source.sourcePath && link.original === value,
+      )?.target ?? value
+    );
   };
   const pages = manifest.pages.filter(
     (p) => p.sourcePath === source.sourcePath,
@@ -49,25 +47,26 @@ export function verifySourceDocument(source: SourceDocument, context: SourceVeri
   const orderedSource = inventory
     .filter((node) => !node.isFootnote)
     .map((node) => node.id);
-  const orderedSourceIds = new Set(orderedSource);
   requireThat(
     allIds.length === inventory.length &&
       new Set(allIds).size === inventory.length,
     "Source coverage mismatch " + source.sourcePath,
   );
   for (const page of pages) {
-    const pageSourceIds = new Set(page.sourceNodeIds);
     const document = readPage(page.url);
-    const renderedIds = verifyRenderedBlocks(document, inventory, page.sourceNodeIds, {
+    verifyRenderedBlocks(document, inventory, page.sourceNodeIds, {
       verifyLinks: true,
       resolveLink,
     });
+    const renderedIds = [
+      ...document.querySelectorAll("[data-source-node]"),
+    ].map((node) => node.getAttribute("data-source-node"));
     requireThat(
       renderedIds.length === page.sourceNodeIds.length &&
-        renderedIds.every((id) => id!==null&&pageSourceIds.has(id)),
+        renderedIds.every((id) => id!==null&&page.sourceNodeIds.includes(id)),
       "Unexpected source marker " + page.url,
     );
-    actualOrder.push(...renderedIds.filter((id):id is string=>id!==null&&orderedSourceIds.has(id)));
+    actualOrder.push(...renderedIds.filter((id):id is string=>id!==null&&orderedSource.includes(id)));
     requireThat(
       document.querySelector(
         '[data-source-document="' + source.sourcePath + '"]',
