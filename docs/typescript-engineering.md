@@ -347,6 +347,13 @@ revision workspaces and optional language files select full mode. Missing,
 unproven or non-ancestral base history also selects full mode. Reusable invocation
 or declared reusable inputs always select full mode, including an empty
 `product_tag`; a tag's truthiness never reduces formal release qualification. Generation (`PCR_DOCS_GENERATE_WORKERS=2` in CI, supported `1` through `4`), post-generation search packing (2 bounded workers when generation workers > 1), and source/exported-page verification (`PCR_SOURCE_VERIFY_WORKERS=4` in CI, supported `1` through `4`) in `web-build` use bounded child workers with explicit per-worker heap ceilings so aggregate RSS stays well within the unchanged 6 GB budget while producing byte-for-byte identical outputs.
+The measured two-worker generator uses up to 128 PCRs per owned synchronous
+read session; other parallel pool sizes retain their 64-record cap. Every
+session still verifies its complete source bindings before and after reading.
+This amortizes repeated whole-source dependency checks while retaining input
+order, canonical earliest failures, worker cleanup and every source/history gate.
+Heap ceilings and the 6,000,000,000-byte RSS gate are unchanged. See the
+[real-corpus parity and memory measurements](reviews/ci-qualification-20261212/generation-real-corpus.json).
 
 Both modes run runtime/migration/strict type checks and complete global lint,
 alias/catalog/chain freshness and source-history invariants. Changed current PCRs

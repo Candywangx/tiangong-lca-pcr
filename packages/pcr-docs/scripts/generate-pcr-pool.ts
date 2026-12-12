@@ -71,7 +71,10 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
   const createChild = options.createChild ?? fork;
   const children: ChildState[] = [];
   const outcomes = new Map<number, { result?: PcrEntryResult; error?: Error }>();
-  const chunkSize = Math.min(64, Math.max(1, Math.ceil(context.pcrs.length / workerCount)));
+  // The default two-worker CI pool amortizes whole-source freshness checks over
+  // 128 records. Real-corpus parity/RSS measurements qualify this configuration;
+  // larger pools retain their existing smaller batch and heap envelopes.
+  const chunkSize = Math.min(workerCount === 2 ? 128 : 64, Math.max(1, Math.ceil(context.pcrs.length / workerCount)));
   let nextIndex = 0;
   let frontier = 0;
   let firstFailure = Infinity;
