@@ -449,11 +449,11 @@ dataset_production:
       raw_fields: "Anonymized visit/entry ID, actual gate time and route permission, access opening, refused and interrupted admissions, visit-group scope"
       collection_method: "Record admissions and access state directly at the gate. Match the same anonymized visit to qualified exit observations; admissions, refusals and interrupted visits do not independently count as completed visits."
       unit: "item; min"
-      frequency: "Each observed admission, interruption or access-state change at site gates"
-      temporal_coverage: "Each observed admission, interruption or access-state change at site gates"
-      site_scope: "Each observed admission, interruption or access-state change at site gates"
+      frequency: "For each timed session, record actual entry and refusals, including eligible ticket-exempt people, and log each verified closure or reopening."
+      temporal_coverage: "From opening preparations through the day's admission sessions and end-of-shift gate reconciliation in the declared operating period, including zero-admission interruptions."
+      site_scope: "The operated ticket check, entry control and screening points for the interior route."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for admission and access-state ledger"
+      quality_evidence: "Timestamped gate and access-state logs with anonymized visit or bounded session keys; use observations to cross-check sampled gate counts and report repeats, tally corrections and discrepancies."
     - protocol_id: cp_visits_visit
       process_id: "visit"
       flow_role: "completed_monument_visit"
@@ -461,11 +461,11 @@ dataset_production:
       raw_fields: "Anonymized visit ID, actual qualified access/service and exit, partial or interrupted state, link to recorded admission, completion criterion"
       collection_method: "Check observed access and exit against the declared route and eligible admission. Count each qualified completed visit once, retaining interrupted cases with actual attributable burdens."
       unit: "item; min"
-      frequency: "Each qualified completed visit and matched exit at site"
-      temporal_coverage: "Each qualified completed visit and matched exit at site"
-      site_scope: "Each qualified completed visit and matched exit at site"
+      frequency: "For each observed attempt, record route outcome and exit, and reconcile each bounded session when cohort counts are used."
+      temporal_coverage: "From linked screened admission to observation access and return or early exit; include interrupted or evacuated sessions and record any later retry against the original attempt."
+      site_scope: "The actual public interior circuit from lift access through the observation level and any authorized accessible return path to operator-controlled egress."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for qualified visit completion and exit log"
+      quality_evidence: "Matched anonymized admission, observation and egress records. When using counters, document the sample or manual cross-check, coverage and discrepancy or correction for repeat circulation and partial visits."
     - protocol_id: cp_electricity_admit
       process_id: "admit"
       flow_role: "screening_electricity"
@@ -473,23 +473,23 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for screening load and admission equipment, distinguishing opening/standby, standby and supplier boundary"
       collection_method: "Record actual electricity for screening load and admission equipment, distinguishing opening/standby using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for screening load and admission equipment, distinguishing opening/standby"
-      temporal_coverage: "Each metered interval for screening load and admission equipment, distinguishing opening/standby"
-      site_scope: "Each metered interval for screening load and admission equipment, distinguishing opening/standby"
+      frequency: "At admission state changes, each planned meter reading within the observed period, and representative measured samples of screening states."
+      temporal_coverage: "Cover setup and opening, occupied sessions, idle readiness, attributable routine checks and shutdown or closures in the same reporting period as admission logs."
+      site_scope: "The screening facility and identifiable admission equipment circuits, including only demonstrated attributable off-monument booking loads."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Calibrated circuit or equipment readings with state, timestamps and sample coverage linked to the gate diary. Verify scope and reconcile shared or parent readings for matching intervals, including other loads."
     - protocol_id: cp_electricity_visit
       process_id: "visit"
       flow_role: "elevator_electricity; interior_zone_electricity"
       record_type: "Stage equipment meter and activity log"
-      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for lift trips and conditioned interior visitor zones, recorded separately, standby and supplier boundary"
-      collection_method: "Record actual electricity for lift trips and conditioned interior visitor zones, recorded separately using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
+      raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for lift trips and evidenced interior visitor-zone loads, including lighting, interpretation equipment and required readiness, with any eligible electric conditioning measured separately, plus standby and supplier boundary"
+      collection_method: "Record lift and evidenced interior visitor-zone electricity separately by meter differences or by integrating measured power over compatible intervals. Verify actual lighting and interpretation use and attributable readiness. Include conditioning only where electrically supplied, documented as required for the visit and measured separately before pooling the zone total. Match parent and interval IDs to other activities for closure; assign each branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for lift trips and conditioned interior visitor zones, recorded separately"
-      temporal_coverage: "Each metered interval for lift trips and conditioned interior visitor zones, recorded separately"
-      site_scope: "Each metered interval for lift trips and conditioned interior visitor zones, recorded separately"
+      frequency: "For each metered interval and representative measured lift or interior-zone operating state, logging outages and restart times."
+      temporal_coverage: "Cover occupied and empty lift cycles, staff use, zone operation, idle readiness and attributable routine testing or downtime matched to the actual visits and closure diary."
+      site_scope: "The identified lift supply and evidenced lighting, interpretation equipment and readiness circuits serving the interior visitor route, with any eligible conditioning separately identified and shared feeds traced to the upstream meter."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Calibrated time-matched readings and a circuit map, lift duty records and interior-zone state logs. Disclose sample coverage and uncertainty, and reconcile apportioned and other loads to the same parent supply."
     - protocol_id: cp_care
       process_id: "maintain"
       flow_role: "actual routine tasks, physical supplies and sorted outputs"
@@ -639,7 +639,7 @@ data_sources:
     used_for: "Dated documented historic fabric, interior finishes, maintenance work categories and the memorial and visiting purposes. No currently executed tasks or quantities established."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8fe78118388ad058a3b952abd1a711538f7da6dc1a4c3e7a19782803b9b3a962"
+  source_sha256: "sha256:99681f0ca3e88c22a299efa118086e981abe2a12211d437731cc660e549717cd"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7353"
@@ -738,15 +738,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36066"
+    - unit_id: "normative_37707"
       family: "validation"
       span:
         start:
-          offset: 36066
+          offset: 37707
           line: 348
           column: 1
         end:
-          offset: 37066
+          offset: 38707
           line: 355
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_monument_visitor_output` | `completed_monument_visit` | Reject ticket inventory, group reservations, park-wide footfall, planned capacity, empty rides or routine-personnel access as output. Require traceable actual admission, observation access and delivered exit on the declared historic site route. | `unsd-96412`; `visit-plan`; `admission-route`; `actual-visits` |\n| `verify_energy_and_lifecycle` | all input and waste rows | Reject overlapping loads and supplier bundles, unsupported fresh/discarded mass or water fate, and charges for disconnected scopes. Verify actual roles of closed intervals and repeats, proportionate known lifetime shares and source limits. Compare studies only with declared equivalent routes, service quality, support factors, open periods, and split of care and access activities. | `closure-schedule`; `historic-fabric`; `elevator-predesign`; `retrofit-scope` |\n\n"
@@ -766,11 +766,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36066
+              offset: 37707
               line: 348
               column: 1
             end:
-              offset: 36088
+              offset: 37729
               line: 348
               column: 23
           text: "## 9. Validation Rules"
@@ -868,27 +868,27 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "verify_monument_visitor_output"
       identity_kind: "explicit"
-      unit_id: "normative_36066"
+      unit_id: "normative_37707"
       source_span:
         start:
-          offset: 36161
+          offset: 37802
           line: 352
           column: 1
         end:
-          offset: 36538
+          offset: 38179
           line: 352
           column: 378
     - pointer: "/validation_rules/1"
       rule_id: "verify_energy_and_lifecycle"
       identity_kind: "explicit"
-      unit_id: "normative_36066"
+      unit_id: "normative_37707"
       source_span:
         start:
-          offset: 36539
+          offset: 38180
           line: 353
           column: 1
         end:
-          offset: 37064
+          offset: 38705
           line: 353
           column: 526
   diagnostics:
@@ -930,14 +930,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36066"
+      unit_id: "normative_37707"
       source_span:
         start:
-          offset: 36066
+          offset: 37707
           line: 348
           column: 1
         end:
-          offset: 36088
+          offset: 37729
           line: 348
           column: 23
 projection_metadata:
@@ -947,5 +947,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8fe78118388ad058a3b952abd1a711538f7da6dc1a4c3e7a19782803b9b3a962"
-  generated_content_sha256: "sha256:8b3a0eba62a590a258f5ecf558f1b9f46b223f0374da98882967acca800b1d5f"
+    sha256: "sha256:99681f0ca3e88c22a299efa118086e981abe2a12211d437731cc660e549717cd"
+  generated_content_sha256: "sha256:f7900f1e72f43b5392899316707c7330d705f1714d4ab6ff4fa772330de4739e"
