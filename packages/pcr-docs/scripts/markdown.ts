@@ -520,8 +520,10 @@ export function verifyRenderedBlocks(
 ) {
   const expected = new Map(inventory.map((node) => [node.id, node]));
   const markers = new Map<string|null,Element[]>();
+  const renderedIds: Array<string | null> = [];
   for (const node of document.querySelectorAll("[data-source-node]")) {
     const id = node.getAttribute("data-source-node");
+    renderedIds.push(id);
     const matches = markers.get(id) ?? [];
     matches.push(node);
     markers.set(id, matches);
@@ -623,6 +625,9 @@ export function verifyRenderedBlocks(
         throw new Error("Code whitespace changed at " + id);
     }
   }
+  // Return the actual DOM order already observed above. Source verification
+  // still checks extra markers and full-document order without rescanning HTML.
+  return renderedIds;
 }
 
 /** Every removed logical URL and its complete anchor set must have one verified physical owner. */

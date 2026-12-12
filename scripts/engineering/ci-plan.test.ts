@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { classifyQualification, createCiPlan, isReusableContext, verifyCiPlan } from './ci-plan.ts';
+import { classifyQualification, createCiPlan, isReusableContext, verifiedReviewEvidence, verifyCiPlan } from './ci-plan.ts';
 const pcr = 'library/pcrs/machinery/general/machine/pcr.en-US.md';
 const decision = (paths: readonly string[], options: Partial<{event:string;reusable:boolean;verifiedDiff:boolean;forceFull:boolean}> = {}) => classifyQualification({event:'pull_request',reusable:false,verifiedDiff:true,paths,...options});
 
@@ -116,4 +116,106 @@ test('command creates once and verifies against fresh workflow context', t => {
   assert.equal(forced.status,1);assert.match(forced.stderr,/changed/);
   const forcedLabel=spawnSync(process.execPath,[script,'verify',output],{cwd:f.root,env:{...env,CI_FORCE_FULL:'true'},encoding:'utf8'});
   assert.equal(forcedLabel.status,1);assert.match(forcedLabel.stderr,/changed/);
+});
+
+test('full decisions name the first unsupported path without changing the gate reason', () => {
+  const plan = decision([pcr, 'docs/reviews/unregistered/report.json']);
+  assert.equal(plan.mode, 'full');
+  assert.equal(plan.reason, 'code-shared-or-unknown-change');
+  assert.equal(plan.firstUnsupportedPath, 'docs/reviews/unregistered/report.json');
+  assert.equal(decision(['README.md', 'packages/pcr-docs/app/page.tsx']).firstUnsupportedPath, 'packages/pcr-docs/app/page.tsx');
+});
+
+function reviewRepository(t: import('node:test').TestContext) {
+  const f = repository(t);
+  const folder = 'docs/reviews/registered-evidence/';
+  const file = `${folder}report.json`;
+  mkdirSync(path.join(f.root, 'config'), { recursive: true });
+  writeFileSync(path.join(f.root, 'config/ci-review-evidence.json'), JSON.stringify({ schema: 1, roots: [folder] }));
+  f.git('add', '.'); f.git('commit', '-qm', 'register reviewed evidence');
+  const base = f.git('rev-parse', 'HEAD');
+  mkdirSync(path.join(f.root, folder), { recursive: true });
+  writeFileSync(path.join(f.root, file), '{}\n');
+  writeFileSync(path.join(f.root, pcr), 'updated canonical source\n');
+  const commit = () => { f.git('add', '.'); f.git('commit', '-qm', 'candidate'); return f.git('rev-parse', 'HEAD'); };
+  const context = () => ({ ...f.context, base, head: f.git('rev-parse', 'HEAD') });
+  return { ...f, folder, file, commit, context };
+}
+
+test('registered regular evidence joins pr-data; docs-only and pr-code keep their existing work', t => {
+  const f = reviewRepository(t); const head = f.commit();
+  const plan = createCiPlan(f.root, f.context());
+  assert.equal(plan.mode, 'pr-data'); assert.deepEqual(verifyCiPlan(f.root, plan, f.context()), plan);
+  const verifiedReviewPaths = verifiedReviewEvidence(f.root, [f.file], f.context().base, head);
+  assert.deepEqual(verifiedReviewPaths, [f.file]);
+  assert.equal(classifyQualification({event:'pull_request',reusable:false,verifiedDiff:true,paths:[f.file],verifiedReviewPaths}).mode, 'docs-only');
+  assert.equal(classifyQualification({event:'pull_request',reusable:false,verifiedDiff:true,paths:[f.file,'builder/cli/index.ts'],verifiedReviewPaths}).mode, 'pr-code');
+  const webChange = classifyQualification({event:'pull_request',reusable:false,verifiedDiff:true,paths:[pcr,f.file,'packages/pcr-docs/scripts/category-titles.ts'],verifiedReviewPaths});
+  assert.equal(webChange.mode, 'full'); assert.equal(webChange.firstUnsupportedPath, 'packages/pcr-docs/scripts/category-titles.ts');
+  for (const override of [{event:'push'}, {reusable:true}, {forceFull:true}])
+    assert.equal(createCiPlan(f.root, {...f.context(), ...override}).mode, 'full');
+  f.git('rm', f.file); f.git('commit', '-qm', 'remove evidence');
+  assert.equal(createCiPlan(f.root, { ...f.context(), base: head }).mode, 'docs-only');
+});
+
+test('registry edits, code references, unregistered roots and unsafe evidence always fall back to full', async t => {
+  for (const variant of ['registry-edit', 'missing-registry', 'malformed-registry', 'duplicate-root', 'reference', 'basename-reference', 'canonical-reference', 'docs-code-reference', 'unregistered', 'executable', 'symlink', 'script', 'nested', 'metadata'] as const) {
+    await t.test(variant, child => {
+      const f = reviewRepository(child);
+      const registry = path.join(f.root, 'config/ci-review-evidence.json');
+      if (variant === 'registry-edit') writeFileSync(registry, JSON.stringify({schema:1,roots:[f.folder, 'docs/reviews/another/']}));
+      if (variant === 'missing-registry') f.git('rm', 'config/ci-review-evidence.json');
+      if (variant === 'malformed-registry') writeFileSync(registry, '{');
+      if (variant === 'duplicate-root') writeFileSync(registry, JSON.stringify({schema:1,roots:[f.folder, f.folder]}));
+      if (variant === 'reference' || variant === 'basename-reference') {
+        mkdirSync(path.join(f.root, 'packages'), {recursive:true});
+        writeFileSync(path.join(f.root, 'packages/input.ts'), `export const fixture = '${variant === 'reference' ? f.file : f.folder.split('/')[2]}';\n`);
+      }
+      if (variant === 'canonical-reference') writeFileSync(path.join(f.root, pcr), `Evidence: ${f.file}\n`);
+      if (variant === 'docs-code-reference') writeFileSync(path.join(f.root, 'docs/consumer.ts'), `export const input = '${f.file}';`);
+      if (variant === 'unregistered') {
+        mkdirSync(path.join(f.root, 'docs/reviews/unregistered'), {recursive:true});
+        writeFileSync(path.join(f.root, 'docs/reviews/unregistered/report.json'), '{}');
+      }
+      if (variant === 'executable') chmodSync(path.join(f.root, f.file), 0o755);
+      if (variant === 'symlink') { rmSync(path.join(f.root, f.file)); symlinkSync('../../README.md', path.join(f.root, f.file)); }
+      if (variant === 'script') writeFileSync(path.join(f.root, f.folder, 'run.ts'), 'throw new Error();');
+      if (variant === 'nested') {
+        mkdirSync(path.join(f.root, f.folder, 'nested'), {recursive:true});
+        writeFileSync(path.join(f.root, f.folder, 'nested/report.json'), '{}');
+      }
+      if (variant === 'metadata') writeFileSync(path.join(f.root, f.folder, 'package.json'), '{}');
+      f.commit();
+      assert.equal(createCiPlan(f.root, f.context()).mode, 'full');
+      if (['missing-registry','malformed-registry','duplicate-root','reference','basename-reference','canonical-reference','docs-code-reference','executable','symlink'].includes(variant))
+        assert.deepEqual(verifiedReviewEvidence(f.root, [f.file], f.context().base, f.context().head), []);
+    });
+  }
+});
+
+test('pre-existing referenced fixtures and executable base modes cannot become evidence by deletion or chmod', t => {
+  const f = reviewRepository(t); chmodSync(path.join(f.root, f.file), 0o755);
+  const base = f.commit(); chmodSync(path.join(f.root, f.file), 0o644); f.commit();
+  assert.equal(createCiPlan(f.root, {...f.context(), base}).mode, 'full');
+  assert.equal(verifiedReviewEvidence(f.root, [f.file], base, f.context().head).length, 0);
+});
+
+test('a reviewed root used by unchanged source is still a fixture and cannot reduce', t => {
+  const f = reviewRepository(t);
+  mkdirSync(path.join(f.root, 'packages'), {recursive:true});
+  writeFileSync(path.join(f.root, 'packages/input.test.ts'), `import proof from '../${f.file}' with {type:'json'};\n`);
+  const base = f.commit(); writeFileSync(path.join(f.root, f.file), '{"changed":true}'); f.commit();
+  assert.equal(createCiPlan(f.root, {...f.context(), base}).mode, 'full');
+});
+
+test('a malformed, unknown or non-regular registry grants no review path authority', t => {
+  const f = reviewRepository(t);
+  for (const value of [null, [], true, {}, {schema:2,roots:[f.folder]}, {schema:1,roots:'all'},
+    {schema:1,roots:[f.folder],extra:true}, {schema:1,roots:['docs/reviews/../']}, {schema:1,roots:[null]}]) {
+    writeFileSync(path.join(f.root, 'config/ci-review-evidence.json'), JSON.stringify(value)); f.commit();
+    assert.deepEqual(verifiedReviewEvidence(f.root, [f.file], f.context().base, f.context().head), [], JSON.stringify(value));
+  }
+  rmSync(path.join(f.root, 'config/ci-review-evidence.json'));
+  symlinkSync('../README.md', path.join(f.root, 'config/ci-review-evidence.json')); f.commit();
+  assert.deepEqual(verifiedReviewEvidence(f.root, [f.file], f.context().base, f.context().head), []);
 });

@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-12-07
+lastReviewedAt: 2026-12-12
 lastReviewedNote: "PCR #209 reviewed actual Main #213 integration: accepted-CPC intent titles, summary boundaries, static sibling/contextual links, Organization JSON-LD and mobile metadata coexist with source-backed inspector and the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #211 reviewed the source-only single-host last-mile kernel: exact canonical coverage URL, trusted source binding, complete cold origin GET and SHA/length checks, real native HEAD representation, HTTP ranges/validators and explicit Zone/Route transport ownership. No new public hostname, deployment/DNS mutation, navigation change, source-data change or native acceptance waiver is introduced. Actual provider permissions, production cold/framing tests, stable publication and workspace integration remain separate gates. PCR #211 reviewed the optional exact-path Cloudflare Worker assembler: current/candidate release.json and canonical raw-row proofs, bounded transitional pins with candidate-only stable acceptance, same-host authoritative origin transport, real representations and signed64-bit range compatibility. Proxying the existing record is a separate approval affecting the hostname; no second public host, source data/package change, provider mutation, credential transfer or native acceptance waiver is authorized. PCR #209/#211 reviewed the explicit 2026-11-30 user-authorized direct-EdgeOne exception only for canonical CPC JSON negotiated br/gzip HEAD versus verified identity GET. Positive origin/path/actual-AE scoping, optional declared coded HEAD length, exact identity length and all other framing/headers/GET decoding/SHA/Range gates are retained. Structured release proof validation, source/offline/navigation/108 identity contracts and fresh exact-source CI remain required. No CF proxy, vendor wait or new Preview gates this accepted case; normal expected-head merge is authorized, publication/root verification remain separate. PCR #215 reviewed the 0.4.16 forward recovery from immutable 0.4.15/d8: Node transport host is not authority, fixed protected GitHub OIDC claims remain, native Request transfer preserves one bounded raw stream despite the legacy body getter, and diagnostics retain only safe HTTP status/phase. Recovery is closed to the exact old source and unchanged four-field original table with a fresh schema2 full-reuse signature; post-flip real OIDC verification remains mandatory before stable channels. Canonical108/432, raw originals, offline dependency closure, v4 navigation and the sole accepted CPC HEAD policy are unchanged; no old tag/package overwrite or manual promotion."
-lastReviewedCommit: 25afac6aed5d40a674622d52eab7fb7cd60279ec
+lastReviewedCommit: 89d99286dcb3a7db62752f4e9e601f0d10dcbec1
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
@@ -209,6 +209,11 @@ finishes the complete value-only source inventory before the renderer modifies
 its syntax tree. No syntax-tree references or caches are exposed through the
 public inventory API. The complete export verifier independently reads original
 source and compares the rendered blocks, tables, links, rules and ordering.
+It indexes each document's reported links with first-match ownership and uses
+membership sets for marker checks. The block verifier returns the same complete
+DOM marker order it already observes, including unexpected markers; the source
+verifier still rejects extras and reordered blocks. These lookups never reuse a
+prior build's evidence or alter rendered/source bytes.
 
 Generated metadata lives in `.generated/site.json`; page HTML and complete
 structured data are separate artifacts read only at build time. Physical downloads

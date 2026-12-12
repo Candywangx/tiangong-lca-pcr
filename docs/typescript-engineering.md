@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 25afac6aed5d40a674622d52eab7fb7cd60279ec
-lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged."
+lastReviewedAt: 2026-12-12
+lastReviewedCommit: 89d99286dcb3a7db62752f4e9e601f0d10dcbec1
+lastReviewedNote: "PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. PCR #209 reviewed explicit split-job packaging: same-source CI invocation, complete successful build/tree and raw cardinality proof replace an unavailable producer-private report only through the authenticated handoff. Legacy and ordinary report checks, source-byte integrity, publication and root gates remain unchanged. PCR #237 reviewed explicit inert-evidence registration, exact-source mode/reference guards and full-decision diagnostics; retained code/product gates and complete source verification with indexed link/marker lookups. Scientific/publication status and root integration remain separate."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
@@ -311,6 +311,35 @@ change selects full mode.
 For `pull_request` events only (never `push` to `main`, `workflow_call`, or PRs labeled `ci:full`), two additional fail-closed reduced lanes avoid unnecessary 50-minute static-site and sealed-product rebuilds:
 - `docs-only`: strictly top-level repository docs/governance files (`AGENTS.md`, `README.md`, `.docpact/config.yaml`, `docs/<name>.md`) run `plan`, `contracts` (runtime, migration, strict typechecks), and `validate`.
 - `pr-code`: strictly non-web, non-release code/test paths (`builder/cli/**`, `builder/goal-harness/**`, `builder/lib/**` excluding `pcr-document-history.ts`, `packages/tiangong-pcr-cli/**`, `packages/pcr-viewer/**`, `skills/**`, `tests/**`, optionally alongside `docs-only` files) run `plan`, full `contracts`, all eight `test-shards`, and `validate`.
+
+Reviewed inert evidence can accompany those PR lanes and `pr-data`. The owned
+`config/ci-review-evidence.json` registry contains explicit `docs/reviews/<directory>/`
+roots. Register a root only after reviewing its consumers: evidence is never a
+build, runtime, configuration or test input. Registration changes themselves
+select full qualification; an evidence directory cannot opt itself into a reduced
+lane in the same PR. Initial registration covers the historical scoped-59,
+upstream-64 and PR30 upstream-scope Markdown/JSON records, which have no tracked
+non-document consumers. Existing review directories imported by website tests
+remain unregistered. The CPC 71/81/82/85 evidence in PR #235 is also unregistered:
+its mapping decision references are packaged by the offline library, and the PR
+additionally changes website category-title code. It must still select full mode.
+
+Every plan and verification rechecks the registry from the exact source commit,
+scans tracked non-document inputs (including canonical data and mappings) for the registered root or directory name, and
+requires ordinary non-executable Git blobs in both base and head. Only direct
+Markdown, JSON and opaque `.tar.gz` evidence files qualify; implicit package or
+TypeScript configuration names, symlinks, executable modes, nested files and
+unknown extensions select full mode. Missing/malformed registration, unavailable
+Git proof or a source reference also selects full. Registry review must consider
+indirect/dynamic consumers as well: the reference guard detects accidental literal
+references and does not replace that review. `main` pushes, reusable releases
+and `ci:full` retain their original lane selection and full product evidence.
+
+Full decisions include `firstUnsupportedPath` when a path blocks the otherwise
+applicable reduced lane. The JSON plan remains exact-source bound, and the stable
+aggregate still requires the same jobs and honest coverage disposition for each
+selected lane. Registration changes do not waive source, methodology or release
+qualification.
 
 Unknown paths, shared modules, `packages/pcr-core/**`, `packages/pcr-docs/**`, `builder/scripts/**`, `builder/lib/pcr-document-history.ts`, classification-system
 sources, schemas, vocabularies, dependencies, workflows, engineering harnesses, release history,

@@ -20,7 +20,7 @@ export interface SourceFixture {
 }
 
 /** Tiny original Markdown/DOM inputs, with independent files for real child processes. */
-export function sourceFixture(count = 3): SourceFixture {
+export function sourceFixture(count = 3, paragraphFor: (index: number) => string = index => `A bounded paragraph for ${index}.`): SourceFixture {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pcr-source-verification-'));
   const app = path.join(root, 'app');
   const out = path.join(app, 'out');
@@ -30,7 +30,7 @@ export function sourceFixture(count = 3): SourceFixture {
   const pages: SourceVerificationRun['manifest']['pages'][number][] = [];
   for (let index = 0; index < count; index++) {
     const sourcePath = `sources/document-${index}.md`;
-    const source = `---\ntitle: Source ${index}\n---\n# Source ${index}\n\nA bounded paragraph for ${index}.\n\n- first\n- second\n`;
+    const source = `---\ntitle: Source ${index}\n---\n# Source ${index}\n\n${paragraphFor(index)}\n\n- first\n- second\n`;
     fs.writeFileSync(path.join(root, sourcePath), source);
     const rendered = renderMarkdown(source, sourcePath);
     const url = `/document-${index}/`;
