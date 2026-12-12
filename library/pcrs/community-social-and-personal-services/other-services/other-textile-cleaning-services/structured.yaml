@@ -953,11 +953,11 @@ dataset_production:
       raw_fields: "Customer and lot/cart IDs, scope and soil class, composition, count, gross incoming mass and tare, visible contamination, initial quarantine or refusal"
       collection_method: "Identify and weigh actual incoming lots; inspect contamination and isolate out-of-route material. Link original lots to wash and return while keeping incoming count/wet mass separate from accepted conditioned dry output."
       unit: "item; kg"
-      frequency: "Each pickup and receipt of a soiled towel lot"
-      temporal_coverage: "Each pickup and receipt of a soiled towel lot"
-      site_scope: "Each pickup and receipt of a soiled towel lot"
+      frequency: "At every pickup and receiving check for each soiled lot or cart, and whenever a lot is quarantined or refused"
+      temporal_coverage: "From identification at the hotel through plant receipt and sorting, retaining opening lots and corrections until the handoff is reconciled"
+      site_scope: "Actual hotel loading dock and laundry receiving area, including the gross and tare weighing point and quarantine area"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for soiled towel receipt and quarantine log"
+      quality_evidence: "Signed pickup and receipt by lot or cart ID, calibrated scale and tare records, composition and soil checks, and opening, received and quarantined or refused inventory reconciliation"
     - protocol_id: cp_custody_return
       process_id: "return"
       flow_role: "damaged_towels"
@@ -965,11 +965,11 @@ dataset_production:
       raw_fields: "Lot and item IDs, damage or loss state, separated counts and net kg, actual repair/rework, rejection and destination, customer confirmation"
       collection_method: "Match damaged and missing items to the incoming lot and actual return/disposition without treating them as accepted. Reconcile issued, rejected, lost, accepted and still-open items and use cp_accept for conditioned dry mass."
       unit: "item; kg"
-      frequency: "Each damage, quarantine, replacement or actual disposition before return close"
-      temporal_coverage: "Each damage, quarantine, replacement or actual disposition before return close"
-      site_scope: "Each damage, quarantine, replacement or actual disposition before return close"
+      frequency: "At each finding of damage or loss, each repair, replacement or disposition, and at each open-lot follow-up"
+      temporal_coverage: "From the first discrepancy on the incoming lot through attempted correction and final return or disposition, carrying forward still-open items"
+      site_scope: "Laundry inspection, segregation and dispatch stations, the hotel's actual receipt point, and any verified disposition receiver"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for damaged and missing textile disposition register"
+      quality_evidence: "Item and originating-lot records, tared weights, rework or replacement records and actual receiver or customer confirmations, with accepted, rejected, lost and open items reconciled to custody"
     - protocol_id: cp_accept
       process_id: "return"
       flow_role: "accepted_towel_service"
@@ -989,11 +989,11 @@ dataset_production:
       raw_fields: "Water-heater burner, gas and electricity meter IDs, branch/time readings, heating value and basis, water flow and inlet/outlet temperatures, auxiliary demand, stack and tested or matched emission basis, distribution or recovery"
       collection_method: "Measure actual gas and auxiliary electricity separately. Match fossil CO₂, methane, N₂O and CO to the heater combustion basis and technology. Reconcile fuel/heat and upstream gas supply by meter and time; internally delivered heat is attributed by metered service without adding fuel again in wash."
       unit: "MJ; kWh; kg; L; °C"
-      frequency: "Each water heating programme or source-meter and stack sampling interval"
-      temporal_coverage: "Each water heating programme or source-meter and stack sampling interval"
-      site_scope: "Each water heating programme or source-meter and stack sampling interval"
+      frequency: "For each heating programme or source-meter interval, and at every stack sampling event"
+      temporal_coverage: "From heater start-up through the cohort's hot-water draws and shutdown, including attributable standby, heat recovery and hot water used for rewash"
+      site_scope: "Actual water-heater burner and stack or sampling port, inlet and outlet temperature and flow points, gas and auxiliary-electricity meters, and linked site utility connections"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for water-heater gas, auxiliary power and flue log"
+      quality_evidence: "Gas and electricity meter calibration, timed run and temperature/flow records, utility invoices and confirmed heating-value basis, and representative stack sampling QA or matched combustion evidence with the heater and control configuration. Close each shared meter to its source reading."
     - protocol_id: cp_plant_wash
       process_id: "wash"
       flow_role: "wash_electricity"
@@ -1001,11 +1001,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for washer drives, controls and separately metered wash-cycle electricity, standby and supplier boundary"
       collection_method: "Record actual electricity for washer drives, controls and separately metered wash-cycle electricity using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for washer drives, controls and separately metered wash-cycle electricity"
-      temporal_coverage: "Each metered interval for washer drives, controls and separately metered wash-cycle electricity"
-      site_scope: "Each metered interval for washer drives, controls and separately metered wash-cycle electricity"
+      frequency: "For every metered wash-cycle and associated standby interval, with rewash cycles logged separately"
+      temporal_coverage: "Across all washer service for the cohort, from cycle preparation through spin, including pauses, standby and rework and the same intervals of other use on shared circuits"
+      site_scope: "Actual washer-extractors and drive/control electricity meters or measured power points, and their parent circuits at the laundry connection"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Meter calibration or verified power observations, matched machine, programme, batch and timestamp records, and reconciliation of assigned and unrelated electricity with the source meter and utility records. Distinguish internal water-heater service from wash electricity."
     - protocol_id: cp_plant_dry
       process_id: "dry"
       flow_role: "dryer_gas; dryer_electricity; dryer_fossil_co2; dryer_methane; dryer_nitrous_oxide; dryer_co"
@@ -1013,11 +1013,11 @@ dataset_production:
       raw_fields: "Dryer burner, gas and electricity meters and interval IDs, gas quantity and heating basis, actual cycle/idle, chamber and flue logs, measured or supported combustion data"
       collection_method: "Measure drying fuel and electricity at the actual source, link fossil CO₂, methane, N₂O and CO to that dryer basis, and close with shared utility totals. Deduct unrelated loads and separate combustion water from load moisture in cp_water_dry."
       unit: "MJ; kWh; kg"
-      frequency: "Each dryer cycle, standby interval and representative stack observation"
-      temporal_coverage: "Each dryer cycle, standby interval and representative stack observation"
-      site_scope: "Each dryer cycle, standby interval and representative stack observation"
+      frequency: "At each dryer cycle and standby interval, with repeat cycles separate, and at every representative stack observation"
+      temporal_coverage: "From dryer start-up through batch drying and shutdown over the cohort, including idle intervals, any redrying and the matching combustion observations"
+      site_scope: "Actual dryer burner, gas and electricity metering points and stack sampling port at the laundry, linked to the shared utility connection"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for dryer gas, electrical and flue log"
+      quality_evidence: "Calibrated meters, matched load and cycle logs, utility records and verified gas heating-value basis, and representative stack QA or combustion evidence matched to the dryer and its controls. Close shared load to the source reading and distinguish combustion water from towel moisture."
     - protocol_id: cp_plant_pretreat
       process_id: "pretreat"
       flow_role: "pretreat_electricity"
@@ -1025,11 +1025,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for effluent-pretreatment equipment and its actually observed duty and standby, standby and supplier boundary"
       collection_method: "Record actual electricity for effluent-pretreatment equipment and its actually observed duty and standby using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for effluent-pretreatment equipment and its actually observed duty and standby"
-      temporal_coverage: "Each metered interval for effluent-pretreatment equipment and its actually observed duty and standby"
-      site_scope: "Each metered interval for effluent-pretreatment equipment and its actually observed duty and standby"
+      frequency: "For each metered pretreatment operating and standby interval, including additional duty caused by repeat loads"
+      temporal_coverage: "From the cohort's first effluent reaching the system through completed handling of its final discharge, including idle or recirculation intervals and any rewash effluent"
+      site_scope: "Actual effluent-pretreatment equipment at the laundry and its electricity submeter or power measurement point, linked to the parent utility meter"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Meter calibration or verified power observations, interval-matched discharge and equipment-duty records and parent-meter reconciliation of attributable, shared and unrelated electricity with the site utility records"
     - protocol_id: cp_plant_return
       process_id: "return"
       flow_role: "finish_electricity"
@@ -1037,11 +1037,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for inspection, folding, packing and delivery-preparation electrical equipment, standby and supplier boundary"
       collection_method: "Record actual electricity for inspection, folding, packing and delivery-preparation electrical equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for inspection, folding, packing and delivery-preparation electrical equipment"
-      temporal_coverage: "Each metered interval for inspection, folding, packing and delivery-preparation electrical equipment"
-      site_scope: "Each metered interval for inspection, folding, packing and delivery-preparation electrical equipment"
+      frequency: "For each measured finishing-equipment run and separately identified support interval, recording repeat work by lot"
+      temporal_coverage: "From inspection of the cohort after drying through final folding, packing and dispatch preparation, including idle support and redo attributable to corrected deliveries"
+      site_scope: "Actual plant inspection, folding, packing and dispatch-preparation power points and the relevant branch and parent meters"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Meter calibration or verified power trace, time-linked finishing and rework logs, and reconciliation of equipment, shared support and unrelated consumption against the source meter and site utility records"
     - protocol_id: cp_water_wash
       process_id: "wash"
       flow_role: "wash_water"
@@ -1049,11 +1049,11 @@ dataset_production:
       raw_fields: "Wash batch/programme, inlet and reuse meter IDs, initial/final meter readings, fresh and reclaimed volumes, rinse and rewash, retained textile moisture sent onward"
       collection_method: "Trace measured inlet liquid to wash formulas and programme. Keep fresh water and internal reuse separate, link transferred moisture and discharge by batch and close water balance once using actual receiver/dryer records."
       unit: "L; kg"
-      frequency: "Each measured wash batch, rinse and repeat at the washer"
-      temporal_coverage: "Each measured wash batch, rinse and repeat at the washer"
-      site_scope: "Each measured wash batch, rinse and repeat at the washer"
+      frequency: "For every batch, record each wash, rinse and rewash separately and link the post-spin transfer to that batch"
+      temporal_coverage: "Follow the same towel batch from the start of washing through all rinses and repeat work to its post-spin handoff to drying"
+      site_scope: "Actual washer-extractor, fresh-water inlet meter and internal reclaimed-water metering point serving that washer"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for fresh intake and internal reuse meter ledger"
+      quality_evidence: "Calibration records for the fresh and reclaimed water meters and dated opening and closing readings tied to the batch and programme, with utility connection records. Reconcile water to matched sewer and dryer records, including carried textile moisture, and cancel internal reuse in the site balance."
     - protocol_id: cp_water_pretreat
       process_id: "pretreat"
       flow_role: "sewer_effluent; wet_lint"
@@ -1061,11 +1061,11 @@ dataset_production:
       raw_fields: "Pretreatment and lot IDs, inlet and sewer outlet readings, sampling/time/volume, pH and relevant concentrations, tared wet lint and capture route, receiver and treatment scope"
       collection_method: "Volume-match representative outlet chemistry at the actual sewer connection, weigh captured wet lint on its declared wet basis and trace sorted destination. Reconcile to wash and internal recirculation without recording fresh water again."
       unit: "L; kg; mg/L"
-      frequency: "Each pretreatment shift, actual sewer transfer and representative sampling"
-      temporal_coverage: "Each pretreatment shift, actual sewer transfer and representative sampling"
-      site_scope: "Each pretreatment shift, actual sewer transfer and representative sampling"
+      frequency: "For every pretreatment shift, sewer transfer and wet-lint removal, and at each scheduled representative effluent sampling event"
+      temporal_coverage: "From receipt of the matched wash discharges through pretreatment, reuse or purge and final sewer transfer, including rinse and rewash, over volume-matched sampling windows"
+      site_scope: "Actual pretreatment inlet and outlet, recirculation and purge points, sewer handoff and sampling point, and wet-lint collection and verified receiver"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for sewer transfer and wet lint ledger"
+      quality_evidence: "Calibrated volume meters and tared lint weights, link between samples and discharge volume/time, representative sampling and laboratory QA for material pollutants, utility/connection proof and treatment or lint receiver records. Reconcile discharge, recirculation and captured residues once in the cohort water balance."
     - protocol_id: cp_water_dry
       process_id: "dry"
       flow_role: "dryer_lint; dryer_water_vapour"
@@ -1073,11 +1073,11 @@ dataset_production:
       raw_fields: "Dryer and load IDs, measured postspin and dry mass, actual moisture/airflow and observation duration, tared dry lint and receptor, fuel/combustion water evidence"
       collection_method: "Determine attributable textile moisture released from matched loads, separate combustion water, weigh captured dry lint and record actual treatment. Link to the washer transfer and reuse records without duplicating sewer or wet-lint outputs."
       unit: "kg"
-      frequency: "Each matched dryer load and exhaust or lint observation"
-      temporal_coverage: "Each matched dryer load and exhaust or lint observation"
-      site_scope: "Each matched dryer load and exhaust or lint observation"
+      frequency: "For each matched dryer load and redrying pass, and whenever exhaust is sampled or lint is removed"
+      temporal_coverage: "From the load's post-spin weighing through drying and any repeat drying to the measured dry endpoint, with exhaust observations matched to operating conditions"
+      site_scope: "Actual post-spin and final weighing stations, the dryer exhaust measurement or sampling point, lint capture, and the verified lint receiver"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for drying moisture and lint record"
+      quality_evidence: "Calibrated scales and verified exhaust instruments, paired tared mass and matched airflow/moisture records with representative sampling QA where used, basis for separating combustion water, and lint weights and treatment receipts. Close retained, released and discharged water with wash and pretreatment records."
     - protocol_id: cp_chem
       process_id: "wash"
       flow_role: "detergent; wash_alkali; wash_bleach; wash_sour"
@@ -1097,11 +1097,11 @@ dataset_production:
       raw_fields: "Trip, stop and lot IDs; vehicle/fuel, actual loaded and empty distances, payload, shared occupancy and provider scope"
       collection_method: "Record physical transport leg once under the route ledger for combined or separate pickup and return; allocate actual shares and close to the full trip. Use return record for package issues, not duplicate mileage."
       unit: "vehicle-km; tonne-km"
-      frequency: "Each actual attributable pickup or return vehicle leg"
-      temporal_coverage: "Each actual attributable pickup or return vehicle leg"
-      site_scope: "Each actual attributable pickup or return vehicle leg"
+      frequency: "Record each physical trip leg and loading or delivery stop, including empty legs and changed routes"
+      temporal_coverage: "From first attributable pickup through final delivery and any actual corrective return, including empty travel attributable to the cohort"
+      site_scope: "Actual hotel loading and receipt docks, laundry receiving and dispatch points and the verified route of the contractor or carrier"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for actual transport legs and provider ledger"
+      quality_evidence: "Carrier route or dispatch proof, stop and custody records, documented distances and payloads, and empty-mileage and shared-load calculations that close to the physical trip without a second entry at return"
     - protocol_id: cp_route_return
       process_id: "return"
       flow_role: "return_wrap"
@@ -1109,11 +1109,11 @@ dataset_production:
       raw_fields: "Return order/lot and trip IDs, wrap grade, actually issued tared net kg, reuse or return, provider packaging and receipt"
       collection_method: "Weigh actual separate wrap used for protected delivery; match custody and packaging count or mass without repeating transport quantities. Link to the same physical trip and exclude any provider packaging already counted."
       unit: "kg; item"
-      frequency: "Each protected return and actual wrap issue, reuse or receipt"
-      temporal_coverage: "Each protected return and actual wrap issue, reuse or receipt"
-      site_scope: "Each protected return and actual wrap issue, reuse or receipt"
+      frequency: "At every issue, reuse or return of protective wrap and every protected delivery receipt"
+      temporal_coverage: "From issue for the outbound lot through delivery and acceptance corrections, following reusable or discarded material to actual return or disposition"
+      site_scope: "Actual laundry packaging and dispatch points, hotel receipt point and recorded packaging return or waste handoff location"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for protective wrap issue and delivery custody register"
+      quality_evidence: "Tared packaging weights and issue, reuse or disposition records, matched lot and physical trip identifiers and customer receipts, and checks against carrier packaging coverage"
     - protocol_id: cp_assets
       process_id: "assets"
       flow_role: "allocated plant machinery and reusable carts"
@@ -1287,7 +1287,7 @@ data_sources:
     used_for: "Physical allocation after subdivision, life-cycle boundary and data quality; specific drivers require actual site evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7f68869eaa21cbeeb3aa323860d7b3b76cf2de20bf8f3001af301ca5cb691dd7"
+  source_sha256: "sha256:085641bbee5c76ede698b9c46dd8c48501ce045fec69c6e06d6ee168e4896554"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6169"
@@ -1386,15 +1386,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_59544"
+    - unit_id: "normative_63591"
       family: "validation"
       span:
         start:
-          offset: 59544
+          offset: 63591
           line: 737
           column: 1
         end:
-          offset: 61573
+          offset: 65620
           line: 747
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | service eligibility | Require an independent operated contractor, paid customer-owned towel job and the declared fuel, textile, cleaning and sewer routes. Reject self-service, solvent, pressing-only, household employment and out-of-scope textiles or soil. Split combined books and reject unknown mixed process or custody. | unsd-cpc3-other-textile-2025; long-island-hotel-laundry |\n| `validate_output` | accepted_towel_service | Require verified delivered dry accepted mass strictly above zero, required qualifiers and actual end times. Reject gross intake, basket, wet mass, machine rating, billing weight, retry output and unsupported acceptance as denominators. | long-island-hotel-laundry; eu-pef-annex-i |\n| `validate_treatment` | wash and drying streams | Require actual water, pretreatment, receiving sewer and treatment link. Reject unaccounted bypass or missing material treatment/balance. Keep screened solids and lint separate from wastewater, constituent mass and actual direct releases. Reject treating whole raw effluent as elementary emissions or copy-pasting disposal jurisdictions. | pwd-commercial-lint-2013; epa-watersense-laundry-2023 |\n| `validate_fuel` | heat, utility and stack accounting | Reject duplicate gas/useful heat, whole-plant allocations without physical accounting, blanket absence of direct combustion emissions and dryer emission factors selected from unrelated boilers. Require actual fuel performance and confirmed upstream versus foreground emission scope. | epa-natural-gas-combustion; unimac-industrial-tumble; eu-pef-annex-i |\n| `validate_shares` | assets, loops and coverage | Verify actual logs for routes, rewash, returns, asset life fractions and supplier scope. Reject resetting asset shares, duplicate truck and provider transport, or an unsupported full-lifecycle claim where material flow, supplier, emission or treatment linkage is missing. | eu-pef-annex-i |\n\n"
@@ -1414,11 +1414,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 59544
+              offset: 63591
               line: 737
               column: 1
             end:
-              offset: 59566
+              offset: 63613
               line: 737
               column: 23
           text: "## 9. Validation Rules"
@@ -1555,66 +1555,66 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_59544"
+      unit_id: "normative_63591"
       source_span:
         start:
-          offset: 59639
+          offset: 63686
           line: 741
           column: 1
         end:
-          offset: 60041
+          offset: 64088
           line: 741
           column: 403
     - pointer: "/validation_rules/1"
       rule_id: "validate_output"
       identity_kind: "explicit"
-      unit_id: "normative_59544"
+      unit_id: "normative_63591"
       source_span:
         start:
-          offset: 60042
+          offset: 64089
           line: 742
           column: 1
         end:
-          offset: 60370
+          offset: 64417
           line: 742
           column: 329
     - pointer: "/validation_rules/2"
       rule_id: "validate_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_59544"
+      unit_id: "normative_63591"
       source_span:
         start:
-          offset: 60371
+          offset: 64418
           line: 743
           column: 1
         end:
-          offset: 60816
+          offset: 64863
           line: 743
           column: 446
     - pointer: "/validation_rules/3"
       rule_id: "validate_fuel"
       identity_kind: "explicit"
-      unit_id: "normative_59544"
+      unit_id: "normative_63591"
       source_span:
         start:
-          offset: 60817
+          offset: 64864
           line: 744
           column: 1
         end:
-          offset: 61229
+          offset: 65276
           line: 744
           column: 413
     - pointer: "/validation_rules/4"
       rule_id: "validate_shares"
       identity_kind: "explicit"
-      unit_id: "normative_59544"
+      unit_id: "normative_63591"
       source_span:
         start:
-          offset: 61230
+          offset: 65277
           line: 745
           column: 1
         end:
-          offset: 61571
+          offset: 65618
           line: 745
           column: 342
   diagnostics:
@@ -1656,14 +1656,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_59544"
+      unit_id: "normative_63591"
       source_span:
         start:
-          offset: 59544
+          offset: 63591
           line: 737
           column: 1
         end:
-          offset: 59566
+          offset: 63613
           line: 737
           column: 23
 projection_metadata:
@@ -1673,5 +1673,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7f68869eaa21cbeeb3aa323860d7b3b76cf2de20bf8f3001af301ca5cb691dd7"
-  generated_content_sha256: "sha256:22de4596311f2dc0fdeff3a5154273670c4c04b29f00a60d76010d0b5179ffc9"
+    sha256: "sha256:085641bbee5c76ede698b9c46dd8c48501ce045fec69c6e06d6ee168e4896554"
+  generated_content_sha256: "sha256:8b2c374be35852de8b498747247a519900494fbd455ef2182c80b7f5fe0ff21d"
