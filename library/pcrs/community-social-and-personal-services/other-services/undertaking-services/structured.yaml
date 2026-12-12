@@ -719,11 +719,11 @@ dataset_production:
       raw_fields: "Anonymous event ID, actual print, tea, coffee and drinking-water issues, count or measured mass/volume, attendance context, returned stock and provider scope"
       collection_method: "Trace actual programme and separate refreshments consumed for the ceremony. Reconcile issues and returns by stock/event ID and pass only actual residuals to routine cleanup. Link to the ceremony closeout without duplicating attendance or accepted outputs."
       unit: "item; kg; L"
-      frequency: "Each ceremony supplies issue and actual consumption"
-      temporal_coverage: "Each ceremony supplies issue and actual consumption"
-      site_scope: "Each ceremony supplies issue and actual consumption"
+      frequency: "At each purchase or stock receipt, issue of programmes or refreshments, actual consumption and return of unused items for the case"
+      temporal_coverage: "From procurement or opening stock and pre-ceremony preparation to actual use and case closeout, including attributable preparatory issues for a rescheduled or repeated ceremony and documented carryovers"
+      site_scope: "Actual chapel stationery store and issue desk, pre-service refreshment serving point within the ceremony scope, and the supplier delivery or stock-return point"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for ceremony supplies issue and consumption ledger"
+      quality_evidence: "Anonymous event and stock IDs, itemized supplier and receipt records, actual programme counts and separately measured tea, coffee and water quantities, and issue, return and closing-stock reconciliation. Check provider coverage and link only actual residuals to the matching cleanup record."
     - protocol_id: cp_care_care
       process_id: "care"
       flow_role: "funeral_hall_cleaning_water; funeral_hall_surface_cleaner; funeral_chapel_cleaning_wastewater; discarded_coffin_supply_cardboard"
@@ -731,11 +731,11 @@ dataset_production:
       raw_fields: "Anonymous event/cleaning and material IDs, measured water and formulation dose, wastewater volume/destination, discarded packaging tared mass, actual supplier and receiver coverage"
       collection_method: "Measure job-specific cleaning inputs and discharges, trace actual segregated cardboard and waste to receivers, reconcile stock/destination against chapel issues and supplier coverage. Keep attributed cleaning and waste distinct from refreshments and supplier-included operations."
       unit: "L; kg"
-      frequency: "Each actual cleanup, wastewater discharge or waste handoff"
-      temporal_coverage: "Each actual cleanup, wastewater discharge or waste handoff"
-      site_scope: "Each actual cleanup, wastewater discharge or waste handoff"
+      frequency: "Record each cleaning or repeat cleanup task and actual dose, each wastewater discharge, and each sorted cardboard handoff"
+      temporal_coverage: "From preparation of the attributable care supplies through cleanup and any corrective work to final discharge or collection, reconciling opening, returned and carried-forward stocks at closeout"
+      site_scope: "Actual chapel and eligible on-site care areas, cleaning-water and dosing measurement points, the verified drain and wastewater receiver, and the sorted cardboard pickup or delivery point"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for cleaning dose and sorted waste receiver ledger"
+      quality_evidence: "Dated anonymous work orders, formulation and stock/return records, measured dose and water use, matched drainage volume or documented balance, tared cardboard weights and actual treatment or collection receipts. Reconcile to facility and supplier coverage so refreshments and supplier-included treatment are counted once."
   calculation_rules:
     - id: normalize_completed_attended_events
       applies_to: "completed_attended_chapel_funeral and all eligible attributed exchanges"
@@ -899,7 +899,7 @@ data_sources:
     used_for: "Named crematorium's physical cremation and own chapel are separate offerings and responsibilities. The source does not establish a recipient or fee for any studied funeral."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:19c92ef9de75a09e344229391727d3e06c94c6917345e27b2d6d862b1d205ad8"
+  source_sha256: "sha256:ecb2cadaf5d51ca98926dd4d308311fb116d559ed0328405720914660c2d9c06"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8408"
@@ -998,15 +998,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47315"
+    - unit_id: "normative_48410"
       family: "validation"
       span:
         start:
-          offset: 47315
+          offset: 48410
           line: 492
           column: 1
         end:
-          offset: 48641
+          offset: 49736
           line: 499
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_event_and_handoff` | `completed_attended_chapel_funeral`; `funeral_collection_vehicle_km`; `funeral_hearse_vehicle_km`; `funeral_custody_refrigeration_electricity` | Verify that the selected existing chapel is operated or controlled by the organizing undertaking service, with actual in-person funeral and verified closure. Confirm responsibility of actual custody, transport and separate receiving provider rather than inferring from an itemized invoice. Verify included transfer and reject technical burial or cremation as part of the reference service. | `unsd-97320`; `unsd-97310`; `gseller-chapel`; `gseller-service`; `gseller-attended`; `gseller-prices`; `cma-market`; `hinckley-cemetery` |\n| `validate_resources_and_allocation` | all physically attributed exchanges | Check disjoint electricity and heat, venue versus non-venue, refrigeration or reception coverage, asset life and actual facility and time bases, transport leg shares, separate care materials and treatment. Reject duplicate retention/removal, assumed costs or times used as physical values, and separate supplier disposition flows intermingled with the event. | `gseller-chapel`; `gseller-prices`; `gfg-hinckley`; `dignity-price`; `cma-care` |\n\n"
@@ -1026,11 +1026,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47315
+              offset: 48410
               line: 492
               column: 1
             end:
-              offset: 47337
+              offset: 48432
               line: 492
               column: 23
           text: "## 9. Validation Rules"
@@ -1128,27 +1128,27 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_event_and_handoff"
       identity_kind: "explicit"
-      unit_id: "normative_47315"
+      unit_id: "normative_48410"
       source_span:
         start:
-          offset: 47410
+          offset: 48505
           line: 496
           column: 1
         end:
-          offset: 48118
+          offset: 49213
           line: 496
           column: 709
     - pointer: "/validation_rules/1"
       rule_id: "validate_resources_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_47315"
+      unit_id: "normative_48410"
       source_span:
         start:
-          offset: 48119
+          offset: 49214
           line: 497
           column: 1
         end:
-          offset: 48639
+          offset: 49734
           line: 497
           column: 521
   diagnostics:
@@ -1190,14 +1190,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47315"
+      unit_id: "normative_48410"
       source_span:
         start:
-          offset: 47315
+          offset: 48410
           line: 492
           column: 1
         end:
-          offset: 47337
+          offset: 48432
           line: 492
           column: 23
 projection_metadata:
@@ -1207,5 +1207,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:19c92ef9de75a09e344229391727d3e06c94c6917345e27b2d6d862b1d205ad8"
-  generated_content_sha256: "sha256:1b813514326cc4c5af10316f173454581d986b96992aa42b45df914cfed9d399"
+    sha256: "sha256:ecb2cadaf5d51ca98926dd4d308311fb116d559ed0328405720914660c2d9c06"
+  generated_content_sha256: "sha256:958eaa75c8d997353e9e2ab957d59c7ee6df813d9885f123728d157e0b04b189"
