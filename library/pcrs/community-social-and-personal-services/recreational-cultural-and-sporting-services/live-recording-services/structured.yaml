@@ -628,11 +628,11 @@ dataset_production:
       raw_fields: "Job/venue ID, contract window, access and patch map, setup and line-check times, attempt and meter/rig IDs"
       collection_method: "Match each mobilization and line-check interval to the job and contracted signal boundary. Cross-link event log by job; preserve all setup attempts without treating one as accepted delivery."
       unit: "min; channels"
-      frequency: "Each setup or test at the actual venue"
-      temporal_coverage: "Each setup or test at the actual venue"
-      site_scope: "Each setup or test at the actual venue"
+      frequency: "Open a record for each work order and log each mobilization, line/soundcheck and setup attempt."
+      temporal_coverage: "Cover planning and access, mobilization, routing and setup checks through readiness for the contracted live recording, including failed checks and setup retries."
+      site_scope: "Actual performance venue and recording rig: access, patch and signal-split points, with the recording path marked relative to shared processing."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for venue setup ledger"
+      quality_evidence: "Contract/work order, cue sheet and verified patch plan showing the agreed signal and window; timestamped recorder or line-check logs linked to job, rig and setup attempts."
     - protocol_id: cp_event_capture
       process_id: "capture"
       flow_role: "Actual contracted recording and strike chronology, including interruptions and safety recordings"
@@ -640,11 +640,11 @@ dataset_production:
       raw_fields: "Job and recorder ID, live window, active channels, segment/time IDs, gaps, interruptions, safety recordings and strike time"
       collection_method: "Link each capture interval and safety event to the agreed patch/window. Track redundant takes as effort and keep acceptance in cp_accept."
       unit: "min; channels"
-      frequency: "Each live and strike interval at the venue"
-      temporal_coverage: "Each live and strike interval at the venue"
-      site_scope: "Each live and strike interval at the venue"
+      frequency: "Log each live capture interval, segment and gap, interruption, recovery or safety-recording event; record each strike."
+      temporal_coverage: "Cover the actual contracted live window and capture attempts from recording start through safe file close and strike, retaining aborted and recovered segments and backup use."
+      site_scope: "Actual performance venue and the rig, recorder and track inputs used for the contracted signal path."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for actual capture and strike log"
+      quality_evidence: "Work order and cue sheet matched to the verified patch plan, timestamped recorder logs and track manifest; preserve evidence of missing, interrupted or recovered segments and safety recordings."
     - protocol_id: cp_energy_capture
       process_id: "capture"
       flow_role: "venue_electricity"
@@ -652,11 +652,11 @@ dataset_production:
       raw_fields: "Meter/supply IDs, interval reads, setup/active/idle/strike states, source-meter kWh, venue recharge and battery state/losses"
       collection_method: "Count venue branch and backup supply input once. Match parent reading by interval with handoff and other uses; use backup discharge only to reconcile input, losses and state change."
       unit: "kWh"
-      frequency: "Venue input from soundcheck through strike and actual venue charging"
-      temporal_coverage: "Venue input from soundcheck through strike and actual venue charging"
-      site_scope: "Venue input from soundcheck through strike and actual venue charging"
+      frequency: "Meter continuously where available, otherwise read by venue stage and at each venue recharge."
+      temporal_coverage: "Cover setup and soundcheck through live capture, standby, interruptions, rework and strike, including any service-attributable charging at the venue."
+      site_scope: "Recording branch and rig inputs at the actual venue and the actual venue backup-supply charging point; link any shared circuit to its parent meter."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for venue branch and source charge log"
+      quality_evidence: "Calibrated, timestamped meter traces with instrument precision and stage durations; measured device-mode profiles and shared-load allocation reconciliation; charger input, battery state change and loss reconciliation."
     - protocol_id: cp_energy_handoff
       process_id: "handoff"
       flow_role: "verification_electricity"
@@ -664,11 +664,11 @@ dataset_production:
       raw_fields: "Site/supply and meter IDs, job, interval readings for verification, copies, storage and retry, offsite charger input and associated battery change"
       collection_method: "Measure input during integrity checking, file copy and retained storage through first delivery and acceptance. Reconcile to the parent and venue record by source/time/charge ID. Do not include venue input or internal battery discharge again."
       unit: "kWh"
-      frequency: "Verification site and offsite charging until the later of initial delivery and acceptance"
-      temporal_coverage: "Verification site and offsite charging until the later of initial delivery and acceptance"
-      site_scope: "Verification site and offsite charging until the later of initial delivery and acceptance"
+      frequency: "Meter continuously or log each verification, copying, storage and retry interval and each offsite recharge."
+      temporal_coverage: "Cover verification, copies, necessary retained storage and corrections through the later of first agreed delivery completion and acceptance, including attributable operation between those endpoints and offsite charging for the job."
+      site_scope: "Recording-operator verification and storage equipment inputs and actual offsite charging points; cross-link shared source meters to venue or other loads."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for verification branch and offsite charging log"
+      quality_evidence: "Calibrated meter traces with instrument precision and task durations; copy and retry records, delivery and acceptance timestamps; reconcile shared load and offsite charger input, battery state and losses to the venue charge ledger."
     - protocol_id: cp_accept
       process_id: "handoff"
       flow_role: "accepted_live_capture"
@@ -688,11 +688,11 @@ dataset_production:
       raw_fields: "Persistent card ID and owner, issue/return, writes, retry/backup roles, retention interval and supported card lifetime activity"
       collection_method: "Match writes and retained use to each working or safety card. Allocate used share from supported life and link disposal only by card ID. Track replicated data without counting new cards unless actually used."
       unit: "item; writes; h"
-      frequency: "Each working-card use or retention interval at capture"
-      temporal_coverage: "Each working-card use or retention interval at capture"
-      site_scope: "Each working-card use or retention interval at capture"
+      frequency: "Log each issue, write, retention interval, and return or transfer for each working or safety card."
+      temporal_coverage: "Cover original capture through the later of successful first agreed delivery and actual acceptance while cards remain in attributable use, including retries and backups; use the retained card's supported whole-life inventory for its share."
+      site_scope: "Actual venue rig, card issue/return point and any operator verification or holding location controlling those same cards."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for working-card activity register"
+      quality_evidence: "Match file manifests and checksums to card IDs and write/retention histories; retain custody records and evidenced whole-life activity for reused media."
     - protocol_id: cp_media_handoff
       process_id: "handoff"
       flow_role: "delivery_usb; delivery_box"
@@ -700,11 +700,11 @@ dataset_production:
       raw_fields: "Job and delivered media ID, ownership, new/reused and return status, issued units, component and tared packaging mass, custody receipt"
       collection_method: "Record actual delivered media and packaging components at handoff, distinguish new item and allocated reuse, and match the issue/custody IDs with cp_accept. File copies do not add physical media or outputs."
       unit: "item; kg"
-      frequency: "Each first delivery, actual replacement or packaging issue"
-      temporal_coverage: "Each first delivery, actual replacement or packaging issue"
-      site_scope: "Each first delivery, actual replacement or packaging issue"
+      frequency: "Record each physical-media and packaging issue, transfer and return, including those caused by redelivery."
+      temporal_coverage: "Cover first-delivery preparation, repeat copying, correction, redelivery and custody changes through the later of successful first agreed delivery and actual acceptance."
+      site_scope: "Operator preparation and verification points and actual first-delivery or return point at the client."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for media and packaging issue register"
+      quality_evidence: "Matched file manifest and checksums, physical item and packaging-component ledger, tare and material declarations, custody receipt or equivalent handoff record, and supplier evidence for issued packaging or media."
     - protocol_id: cp_media_support
       process_id: "support"
       flow_role: "spent_recorder_card; packaging_carton"
@@ -712,11 +712,11 @@ dataset_production:
       raw_fields: "Stock/card and waste-lot IDs, discarded count, tared net kg or verified mass by exact configuration, receiver and actual route"
       collection_method: "Weigh segregated card or carton waste and reconcile custody changes against issues, returns and closing stock. Join the same IDs across use and delivery; only verified discards are treatment outputs."
       unit: "item; kg"
-      frequency: "Each evidenced card or carton disposition"
-      temporal_coverage: "Each evidenced card or carton disposition"
-      site_scope: "Each evidenced card or carton disposition"
+      frequency: "Record each identified waste issue or disposal and each treatment handoff."
+      temporal_coverage: "Reconcile cards and cartons traceable to the capture and first delivery through their actual disposal handoff, including returns and residual stock; link retired reusable cards to their supported lifetime inventory."
+      site_scope: "Venue and operator or provider collection and verification points, including any client-origin return, through the actual treatment receiver."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for card and packaging disposal register"
+      quality_evidence: "Matched card/stock and waste-lot custody ledgers, tare and material declarations or verified exact-configuration mass record; supplier and receiver evidence for the actual treatment route."
     - protocol_id: cp_assets
       process_id: "support"
       flow_role: "splitter_share; condenser_share; dynamic_share; xlr_share; stand_share; recorder_share; workstation_share; ssd_share; backup_pack_share"
@@ -745,14 +745,14 @@ dataset_production:
       process_id: "setup"
       flow_role: "capture_van; crew_rail"
       record_type: "Mode-specific transport ledger"
-      raw_fields: "vehicle/fuel or mode; trip IDs; legs, distance, occupancy; kit mass; shared jobs; backhaul; supplier inventory and accounting basis"
-      collection_method: "Match transport records and bookings to job and route; collect actual modal legs, empty return and downstream delivery segments; reconcile shares to complete route and supplier coverage Record the actual van and rail route under the mobilization transport inventory. Link the same trip ledger to first delivery and other applicable stages. Record each physical leg once and close its service and other shares to the actual route or provider total."
+      raw_fields: "Vehicle/fuel or mode; trip and leg IDs; distance, occupancy and kit mass; shared jobs; corrective or repeat delivery, return and unladen legs; supplier inventory and accounting basis"
+      collection_method: "Match actual van and rail legs to the job, route and bookings. Use one trip ledger for mobilization, first delivery, attributable correction and redelivery, and related empty or return legs. Record each physical leg once across service stages and close shares to the actual route or provider total."
       unit: "vehicle-km; passenger-km; tonne-km"
-      frequency: "each actual inbound, return and delivery journey"
-      temporal_coverage: "all service-attributable legs through first delivery"
+      frequency: "Each actual inbound, delivery, corrective or redelivery leg and related empty or return leg."
+      temporal_coverage: "All service-attributable legs through the later of successful first agreed delivery and actual acceptance, including any attributable corrections, redelivery and related returns or empty legs between those endpoints."
       site_scope: "all origins, site and delivery endpoints"
       aggregation_rule: "per reference flow"
-      quality_evidence: "odometer, dispatch/travel records, actual occupancy and load, provider reconciliation"
+      quality_evidence: "Odometer and dispatch/travel records, actual occupancy and load, and provider reconciliation; link corrective and redelivery legs and their returns to the corresponding job and handoff records."
   calculation_rules:
     - id: service_normalization
       applies_to: "all inventory rows"
@@ -896,7 +896,7 @@ data_sources:
     used_for: "Life-cycle boundaries, subdivision and causal physical allocation, and data quality; specific concert drivers and assigned shares are determined by actual service evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8dd8798b2f227310e17a2b1f5f1a69bb3e24c6d8139e97a6e5c5c2ff2cb4b3e2"
+  source_sha256: "sha256:d19016647b81374fcf8d0ca1061725e11e374f30cd587138bbf26541d10b9335"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6491"
@@ -995,15 +995,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44632"
+    - unit_id: "normative_47448"
       family: "validation"
       span:
         start:
-          offset: 44632
+          offset: 47448
           line: 485
           column: 1
         end:
-          offset: 46552
+          offset: 49368
           line: 495
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | class and route | Require on-location commissioned capture at the declared public concert and accountable operated audio chain. Reject routine studio or studio-radio work, hire without the operator, broadcast/video or production-only records, and digital-only delivery for this physical-media variant. | unsd-cpc3-live-recording-2025; holding-venue-handoff |\n| `validate_reference` | package acceptance | Require one linked accepted package with exact contracted window, track map, time and format, integrity and playback evidence and both first delivery and acceptance. Missing material intervals or channels are unresolved unless the declared contract and acceptance establish a revised complete window. Reject a second count for safeties, file splits, edits, media or an original right. | hideaway-venue-capture; holding-venue-handoff; academy-delivery-2025 |\n| `validate_meter` | equipment and facilities | Reject use of nameplate power as metered consumption, absent standby and retry accounting, double charged battery energy and whole concert facility allocation without a measured causal relationship. Record missing data rather than assigning zero. | zoom-l20-capture; eu-pef-annex-i |\n| `validate_shares` | asset, venue and route fractions | Require lifetime total, persistent cross-project reconciliation and stock/remainder evidence; reject a whole durable asset counted again every project, unjustified share baselines and duplicate provider or trip modalities. | eu-pef-annex-i |\n| `validate_completion` | reusable inventory | Require real upstream, actual carrier/transport and waste treatment links, matching geography and unit and no operator/provider duplication. Incomplete activities, assets or timing remain disclosed before any complete lifecycle dataset claim. | eu-pef-annex-i |\n\n"
@@ -1023,11 +1023,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44632
+              offset: 47448
               line: 485
               column: 1
             end:
-              offset: 44654
+              offset: 47470
               line: 485
               column: 23
           text: "## 9. Validation Rules"
@@ -1164,66 +1164,66 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_44632"
+      unit_id: "normative_47448"
       source_span:
         start:
-          offset: 44727
+          offset: 47543
           line: 489
           column: 1
         end:
-          offset: 45106
+          offset: 47922
           line: 489
           column: 380
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_44632"
+      unit_id: "normative_47448"
       source_span:
         start:
-          offset: 45107
+          offset: 47923
           line: 490
           column: 1
         end:
-          offset: 45610
+          offset: 48426
           line: 490
           column: 504
     - pointer: "/validation_rules/2"
       rule_id: "validate_meter"
       identity_kind: "explicit"
-      unit_id: "normative_44632"
+      unit_id: "normative_47448"
       source_span:
         start:
-          offset: 45611
+          offset: 48427
           line: 491
           column: 1
         end:
-          offset: 45942
+          offset: 48758
           line: 491
           column: 332
     - pointer: "/validation_rules/3"
       rule_id: "validate_shares"
       identity_kind: "explicit"
-      unit_id: "normative_44632"
+      unit_id: "normative_47448"
       source_span:
         start:
-          offset: 45943
+          offset: 48759
           line: 492
           column: 1
         end:
-          offset: 46241
+          offset: 49057
           line: 492
           column: 299
     - pointer: "/validation_rules/4"
       rule_id: "validate_completion"
       identity_kind: "explicit"
-      unit_id: "normative_44632"
+      unit_id: "normative_47448"
       source_span:
         start:
-          offset: 46242
+          offset: 49058
           line: 493
           column: 1
         end:
-          offset: 46550
+          offset: 49366
           line: 493
           column: 309
   diagnostics:
@@ -1265,14 +1265,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44632"
+      unit_id: "normative_47448"
       source_span:
         start:
-          offset: 44632
+          offset: 47448
           line: 485
           column: 1
         end:
-          offset: 44654
+          offset: 47470
           line: 485
           column: 23
 projection_metadata:
@@ -1282,5 +1282,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8dd8798b2f227310e17a2b1f5f1a69bb3e24c6d8139e97a6e5c5c2ff2cb4b3e2"
-  generated_content_sha256: "sha256:0fc0cf139b72794ccbc7e5d7eeafc180e726001d0c82b7e1187b4f09f1513d59"
+    sha256: "sha256:d19016647b81374fcf8d0ca1061725e11e374f30cd587138bbf26541d10b9335"
+  generated_content_sha256: "sha256:d861fe83f0ac0aee5f2dc08c141bcebd96c4c51f259dd8b108257440112033ac"
