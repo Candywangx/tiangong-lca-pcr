@@ -488,11 +488,11 @@ dataset_production:
       raw_fields: "Cabinet and session IDs, opening/closing credit, coins inserted, resets, discounts or refunds, game counter cross-check"
       collection_method: "Join cash and credit changes to the observed session, recording settlement without presuming payment equals completed play. Only cp_game establishes the eligible completion count."
       unit: "item; record"
-      frequency: "Each actual cabinet credit or cash settlement interval"
-      temporal_coverage: "Each actual cabinet credit or cash settlement interval"
-      site_scope: "Each actual cabinet credit or cash settlement interval"
+      frequency: "At each observed session or cash settlement interval, and whenever pricing, credit settings or counter configuration changes or resets"
+      temporal_coverage: "From opening credit and cash balances through posting, starts, resets, reversals or replacement credits to the closing balances, carrying unused credits into their linked observation periods"
+      site_scope: "The assessed physical cabinet's coin acceptor, installed credit settings and audit counters, linked to session observations and the responsible operator's settlement point"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for cabinet cash and credit reconciliation"
+      quality_evidence: "Dated opening and closing audit snapshots with counter definitions and effective configurations, coin tallies and settlement receipts, and separate reconciliation of coins by denomination and of issued, used, reversed, reset and carried credits by class. Match to observed player-slot outcomes in cp_game, and document the basis of any sampled observations."
     - protocol_id: cp_coins_support
       process_id: "support"
       flow_role: "coin_collection_van_trip"
@@ -500,11 +500,11 @@ dataset_production:
       raw_fields: "Cabinet/cash-batch and trip IDs, completed collection points, actual van route, distance, use by other cabinets and induced empty legs"
       collection_method: "Record cash-collection trips actually driven and reconcile them to settlement IDs. Allocate each physical leg once across cabinets and other uses; ledgered cash or electronic settlement alone does not create mileage."
       unit: "vehicle-km"
-      frequency: "Each actual van collection trip and stop"
-      temporal_coverage: "Each actual van collection trip and stop"
-      site_scope: "Each actual van collection trip and stop"
+      frequency: "At each actual cash pickup and driven vehicle leg, including shared stops, attributable empty legs and return"
+      temporal_coverage: "From dispatch for an eligible collection run through pickup and cash handoff to the end of the actual route, matched to the cabinet settlement batches even if collection follows the observation period"
+      site_scope: "Actual cabinet cash pickup and other stops on the route, cash handler or provider handoff point and verified vehicle route"
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for physical cash-collection transport ledger"
+      quality_evidence: "Dated pickup and custody receipts linked to cabinet settlement IDs, verified vehicle type and trip, odometer or provider distance evidence, and a shared-route reconciliation to all cabinets and other uses including attributable empty mileage. Count each leg once and substantiate physical movement independently of the cash ledger."
     - protocol_id: cp_shared
       process_id: "support"
       flow_role: "common electricity allocated to the physical cabinet"
@@ -681,7 +681,7 @@ data_sources:
     used_for: "Earlier operator physical coin handling and deposit. No implication of Las Vegas transport, vehicle or quantity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d7d8de89b1fbcf5d0db23fe172e352793e6a144cafdaf523d2aaf9112949c909"
+  source_sha256: "sha256:118cdfdd78db4c1837b8610f710df005472cb293a0f4c6c7733f4bfc24efd36e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7499"
@@ -780,15 +780,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37199"
+    - unit_id: "normative_38364"
       family: "validation"
       span:
         start:
-          offset: 37199
+          offset: 38364
           line: 362
           column: 1
         end:
-          offset: 38654
+          offset: 39819
           line: 370
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_paid_outcome_gates` | `completed_paid_pinball_game` | Reject bundled admission, nonphysical electronic game, any redeemable prize, service or free play as eligible output, and mechanical audit totals as a completed-paid denominator. Require credit application and normal outcome at player-slot level, and compensate a qualifying replacement once only. | `unsd-96930`; `pinball-hall`; `pinball-free`; `stern-operation`; `stern-audit` |\n| `validate_load_scope_and_physical_coins` | `pinball_cabinet_electricity`; `pinball_shared_premises_electricity`; `coin_collection_van_trip` | Reject repeated cabinet meter scope, extrapolation from rating or one hour used for each concurrent player, unassigned material effects without disclosure, gross money as an activity driver, or assumed collection mileage. Require verified vehicle mode and actual boundary where modeled. | `stern-operation`; `stern-audit`; `stern-upkeep`; `pinball-history` |\n| `validate_asset_and_materials` | all care exchanges | Require actual compatible equipment basis, replacement or disposal and supplier scope, valid allocation denominator, and documented treatment for separately inventoried wastes. Reject unobserved parts and maintenance schedules adopted solely from generic guidance or unsupported treatment assumptions. | `pinball-games`; `stern-parts`; `stern-upkeep` |\n\n"
@@ -808,11 +808,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37199
+              offset: 38364
               line: 362
               column: 1
             end:
-              offset: 37221
+              offset: 38386
               line: 362
               column: 23
           text: "## 9. Validation Rules"
@@ -910,40 +910,40 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_paid_outcome_gates"
       identity_kind: "explicit"
-      unit_id: "normative_37199"
+      unit_id: "normative_38364"
       source_span:
         start:
-          offset: 37294
+          offset: 38459
           line: 366
           column: 1
         end:
-          offset: 37740
+          offset: 38905
           line: 366
           column: 447
     - pointer: "/validation_rules/1"
       rule_id: "validate_load_scope_and_physical_coins"
       identity_kind: "explicit"
-      unit_id: "normative_37199"
+      unit_id: "normative_38364"
       source_span:
         start:
-          offset: 37741
+          offset: 38906
           line: 367
           column: 1
         end:
-          offset: 38243
+          offset: 39408
           line: 367
           column: 503
     - pointer: "/validation_rules/2"
       rule_id: "validate_asset_and_materials"
       identity_kind: "explicit"
-      unit_id: "normative_37199"
+      unit_id: "normative_38364"
       source_span:
         start:
-          offset: 38244
+          offset: 39409
           line: 368
           column: 1
         end:
-          offset: 38652
+          offset: 39817
           line: 368
           column: 409
   diagnostics:
@@ -985,14 +985,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37199"
+      unit_id: "normative_38364"
       source_span:
         start:
-          offset: 37199
+          offset: 38364
           line: 362
           column: 1
         end:
-          offset: 37221
+          offset: 38386
           line: 362
           column: 23
 projection_metadata:
@@ -1002,5 +1002,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d7d8de89b1fbcf5d0db23fe172e352793e6a144cafdaf523d2aaf9112949c909"
-  generated_content_sha256: "sha256:620ffb9120aec799b89c0724fc1e65abf570546a4355c923706a0ace5576ba83"
+    sha256: "sha256:118cdfdd78db4c1837b8610f710df005472cb293a0f4c6c7733f4bfc24efd36e"
+  generated_content_sha256: "sha256:08afd3541220f4bdd658ff0eef2004a7c47f747d466d7fde1a9312905d7d6ac4"
