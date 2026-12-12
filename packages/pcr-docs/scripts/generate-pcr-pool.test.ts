@@ -220,6 +220,41 @@ test("generate pool rejects invalid pool size, worker faults, and propagates tas
   await assert.rejects(runGeneratePcrPool(baseContext, { workers: 1, createChild: makeFakeChild("early-close") }), /closed before completion/u);
 });
 
+test('large out-of-order batches preserve every input position and reject the earliest source failure', async () => {
+  for (const fail of [false, true]) {
+    const observed: number[] = [];
+    const children: Array<EventEmitter & {pid:number;connected:boolean;send:(message:Record<string,unknown>, callback?:(error:Error|null)=>void)=>boolean;kill:()=>boolean}> = [];
+    const pcrs = Array.from({length:500}, (_,index) => ({id:`pcr.${index}`,path:`library/pcrs/test/batch/item-${index}`,readiness:{} as never}));
+    const context: GeneratePcrPoolContext = {root:'/unused',stage:'/unused',origin:'https://pcr.tiangong.earth',sourceDate:'2026-12-12',
+      modified:new Map(),tracked:new Map(),pcrs,onEntry(index){observed.push(index);}};
+    const createChild = (() => {
+      const child = new EventEmitter() as typeof children[number];child.pid=9000+children.length;child.connected=true;children.push(child);
+      child.kill=()=>{child.connected=false;setImmediate(()=>child.emit('close',0));return true;};
+      child.send=(message,callback)=>{
+        callback?.(null);
+        if(message.type==='initialize')setImmediate(()=>child.emit('message',{type:'ready',pid:child.pid,heapLimitBytes:1024*1024}));
+        if(message.type==='stop')child.kill();
+        if(message.type==='batch'){
+          const items=message.items as Array<{index:number;pcr:{id:string}}>;
+          // The later 280 failure arrives before 140; neither may overtake the
+          // canonical first failure or publish entries beyond its position.
+          setTimeout(()=>{
+            if(!child.connected)return;
+            for(const item of [...items].reverse())child.emit('message',fail&&(item.index===140||item.index===280)
+              ?{type:'failure',index:item.index,pcrId:item.pcr.id,error:{name:'Error',message:`source-${item.index}`}}
+              :{type:'result',index:item.index,pcrId:item.pcr.id,result:{}});
+          },items.some(item=>item.index===140)?30:0);
+        }
+        return true;
+      };
+      return child;
+    }) as never;
+    if(fail){await assert.rejects(runGeneratePcrPool(context,{workers:2,createChild}),/source-140/u);assert.deepEqual(observed,Array.from({length:140},(_,index)=>index));}
+    else{await runGeneratePcrPool(context,{workers:2,createChild});assert.deepEqual(observed,Array.from({length:500},(_,index)=>index));}
+    assert.ok(children.every(child=>!child.connected));
+  }
+});
+
 test("verified route inventory coalesces serial and worker reading pages without changing logical searches or downloads", async () => {
   const {temporary, root: sourceRoot, pcrs: fixturePcrs} = buildMultiPcrFixture();
   const root = fs.realpathSync(sourceRoot);
