@@ -13,6 +13,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 
+import { createCatalogFixture } from "../pcr-core/fixtures/offline-distribution-fixture.ts";
 import { parsePcrMarkdownToStructured } from "../../builder/lib/markdown-projection.ts";
 import { structuredProjectionYaml } from "../../builder/lib/structured-yaml-projection.ts";
 
@@ -343,11 +344,12 @@ test("resolve prints deterministic classification mapping as JSON", () => {
   match(result.next_command, /--format json/);
 });
 
-test("resolve returns retired classification leaves as known unmapped coverage", () => {
-  const result = json(runCli([
+test("resolve returns retired classification leaves as known unmapped coverage", (t) => {
+  const root = createCatalogFixture(t, "92200");
+  const result = json(runCliAtRoot(root, [
     "resolve",
     "--classification",
-    "cpc:3.0:99000",
+    "cpc:3.0:92200",
     "--format",
     "json",
   ]));
@@ -359,8 +361,9 @@ test("resolve returns retired classification leaves as known unmapped coverage",
   match(result.next_command, /coverage list/);
 });
 
-test("resolve accepts exactly one selector and does not auto-follow retired PCR ids", () => {
-  const redirected = json(runCli([
+test("resolve accepts exactly one selector and does not auto-follow retired PCR ids", (t) => {
+  const root = createCatalogFixture(t, "92200");
+  const redirected = json(runCliAtRoot(root, [
     "resolve",
     "--pcr",
     scaffoldPcrId,
@@ -465,9 +468,10 @@ test("guidance prints Agent-facing data-production PCR rules", () => {
   assert.equal(record(guidance.readiness).usable_for_guidance, true);
 });
 
-test("guidance redirects a retired scaffold id with no JSON stdout", () => {
+test("guidance redirects a retired scaffold id with no JSON stdout", (t) => {
+  const root = createCatalogFixture(t, "92200");
   assert.throws(
-    () => runCliFailure(["guidance", "--pcr", scaffoldPcrId, "--format", "json"]),
+    () => runCliAtRoot(root, ["guidance", "--pcr", scaffoldPcrId, "--format", "json"]),
     (error) => {
       assert.equal(String(childError(error).stdout), "");
       const envelope = json(String(childError(error).stderr));
@@ -480,9 +484,10 @@ test("guidance redirects a retired scaffold id with no JSON stdout", () => {
   );
 });
 
-test("show returns the stable retired-id redirect code before content lookup", () => {
+test("show returns the stable retired-id redirect code before content lookup", (t) => {
+  const root = createCatalogFixture(t, "92200");
   assert.throws(
-    () => runCliFailure(["show", "--pcr", scaffoldPcrId]),
+    () => runCliAtRoot(root, ["show", "--pcr", scaffoldPcrId]),
     (error) => {
       assert.equal(String(childError(error).stdout), "");
       match(String(childError(error).stderr), /\[PCR_LEGACY_ID_REDIRECT\]/);
@@ -890,9 +895,10 @@ test("pagination accepts only bounded positive safe integer tokens", async (t) =
   );
 });
 
-test("JSON error envelopes retain stable retired-id redirect details", () => {
+test("JSON error envelopes retain stable retired-id redirect details", (t) => {
+  const root = createCatalogFixture(t, "92200");
   assert.throws(
-    () => runCliFailure(["guidance", "--pcr", scaffoldPcrId, "--format", "json"]),
+    () => runCliAtRoot(root, ["guidance", "--pcr", scaffoldPcrId, "--format", "json"]),
     (error) => {
       assert.equal(String(childError(error).stdout), "");
       const envelope = json(String(childError(error).stderr));
