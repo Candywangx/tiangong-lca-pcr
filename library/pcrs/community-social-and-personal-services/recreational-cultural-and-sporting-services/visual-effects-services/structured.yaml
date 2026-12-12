@@ -561,11 +561,11 @@ dataset_production:
       raw_fields: "Shot and source IDs, regions and frame range, source versions and permissions, receipt and usable source checks"
       collection_method: "Reconcile each received foreground and background asset to the shot brief and retain revised/replaced version lineage. Use asset IDs to link the subsequent composite and keep receipt independent of final acceptance."
       unit: "item; frame"
-      frequency: "Each intake or replacement of an actual source plate"
-      temporal_coverage: "Each intake or replacement of an actual source plate"
-      site_scope: "Each intake or replacement of an actual source plate"
+      frequency: "Record each plate receipt, replacement and usable-source check."
+      temporal_coverage: "From initial plate receipt through preparation of both sources for the shot; retain any subsequent replacements or exceptions before usable delivery and matching approval, or cancellation."
+      site_scope: "Client sending endpoint and actual operator/provider intake and verification systems for foreground and background plates."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for source plate custody and shot brief"
+      quality_evidence: "Shot brief and scope, authorization and versioned custody manifest with plate hashes, frame ranges and checked exceptions; dated receipt and usable-source check at the intake endpoint."
     - protocol_id: cp_shot_composite
       process_id: "composite"
       flow_role: "Shot version, actual composition and retry checks before rendering"
@@ -573,11 +573,11 @@ dataset_production:
       raw_fields: "Shot and source versions, mask/key decisions, frame ranges, actual composition attempts, revisions, retries and internal check status"
       collection_method: "Link each assembly to the actual source versions and trace revisions, set-aside attempts and the approved working composition passed to render. Only final acceptance can count the reference output."
       unit: "item; frame"
-      frequency: "Each compositing attempt or revision"
-      temporal_coverage: "Each compositing attempt or revision"
-      site_scope: "Each compositing attempt or revision"
+      frequency: "Log each keying or compositing attempt, version, internal review and revision, including abandoned attempts."
+      temporal_coverage: "From first keying through mask, edge, spill and integration checks, including reopened work after release, until the later of usable receipt and documented approval of the same version, or cancellation."
+      site_scope: "Actual compositor workstations and reference displays used for keying, integration and internal review."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for composition version and rework log"
+      quality_evidence: "Shot brief and version/frame audit linked to the two received plates; dated review and correction records identifying checked alpha, edge/motion and colour under the agreed display transform; internal sign-off on the version sent to render."
     - protocol_id: cp_shot_output
       process_id: "output"
       flow_role: "accepted_composite"
@@ -585,11 +585,11 @@ dataset_production:
       raw_fields: "Shot and composition version, rendered range and checksum, format/colour specs, QC/retake results, actual delivered copy and client acknowledgement"
       collection_method: "Match the approved composite to the actual rendered output, check delivery integrity and acceptance against the agreed range, and count the accepted shot once. Associate transfer and render retries without increasing output."
       unit: "item; frame"
-      frequency: "Each render validation and first accepted release"
-      temporal_coverage: "Each render validation and first accepted release"
-      site_scope: "Each render validation and first accepted release"
+      frequency: "Record each review or final render, validation, retake, transfer attempt and approval event."
+      temporal_coverage: "From the first render or review export through the later of usable receipt and documented approval of the same version, or cancellation; retain render, correction and transfer attempts even when approval is absent."
+      site_scope: "Actual local render nodes and operator QC/export systems, the contracted transfer system when used, and the client's agreed receiving endpoint."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for rendered shot delivery and acceptance ledger"
+      quality_evidence: "Render diagnostics and version/frame manifest covering the full required frame range and handles; agreed format, colour and channel QC and checksums; signed review or client approval and timestamped endpoint receipt/read check for the same version; retain rejected or aborted attempts."
     - protocol_id: cp_energy_ingest
       process_id: "ingest"
       flow_role: "intake_electricity"
@@ -597,11 +597,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for plate ingestion, verification, file preparation and local endpoint equipment, standby and supplier boundary"
       collection_method: "Record actual electricity for plate ingestion, verification, file preparation and local endpoint equipment using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for plate ingestion, verification, file preparation and local endpoint equipment"
-      temporal_coverage: "Each metered interval for plate ingestion, verification, file preparation and local endpoint equipment"
-      site_scope: "Each metered interval for plate ingestion, verification, file preparation and local endpoint equipment"
+      frequency: "Read each metered interval and log each plate transfer, verification or preparation task that it covers."
+      temporal_coverage: "Match the shot cohort and site operating period to receipt, verification and preparation of both plates, including standby, parallel tasks and replacement or failed transfers before service closure."
+      site_scope: "Actual local ingest workstations, file preparation devices and transfer endpoint inputs or circuits at the operator sites involved in plate receipt."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Calibration records and synchronized meter traces linked to transfer, verification and work logs; document matched benchmark and validated estimation period if needed; reconcile cohort and residual loads to relevant bills or submeters with uncertainty."
     - protocol_id: cp_energy_composite
       process_id: "composite"
       flow_role: "artist_electricity"
@@ -609,11 +609,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for artist workstation and display during actual keying and compositing, including retries, standby and supplier boundary"
       collection_method: "Record actual electricity for artist workstation and display during actual keying and compositing, including retries using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for artist workstation and display during actual keying and compositing, including retries"
-      temporal_coverage: "Each metered interval for artist workstation and display during actual keying and compositing, including retries"
-      site_scope: "Each metered interval for artist workstation and display during actual keying and compositing, including retries"
+      frequency: "Read meter intervals and log each keying, compositing or review session, including recomputation."
+      temporal_coverage: "Cover keying and compositing for the matched shot and site operating period, including simultaneous jobs, idle time, stopped attempts and attributable reopened work after release, through the later of usable receipt and documented approval of the same version, or cancellation."
+      site_scope: "Artist workstation and reference display inputs at the actual compositing sites, retaining separate device boundaries where independently metered."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Calibration and synchronized measured-state traces matched to versioned session/review logs, including reopened work; reconcile by job, parent meter and interval with render and QC records so the same load is counted once. Preserve matched benchmark and model-period validation, concurrent and residual loads, and uncertainty."
     - protocol_id: cp_energy_output
       process_id: "output"
       flow_role: "render_electricity; qc_handoff_electricity"
@@ -621,11 +621,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for render node and separate QC/export/handoff devices with measured job states, standby and supplier boundary"
       collection_method: "Record actual electricity for render node and separate QC/export/handoff devices with measured job states using meter differences or measured power integrated over compatible operating intervals. Match parent and interval IDs to other activities for closure; record this attributable branch once and exclude embedded provider loads."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for render node and separate QC/export/handoff devices with measured job states"
-      temporal_coverage: "Each metered interval for render node and separate QC/export/handoff devices with measured job states"
-      site_scope: "Each metered interval for render node and separate QC/export/handoff devices with measured job states"
+      frequency: "Read each metered interval and capture each render, QC review, export and handoff event."
+      temporal_coverage: "Cover the matched operating period from first review or render through usable delivery and approval, or cancellation; include partial, aborted and resubmitted renders, standby and any work between the two closure endpoints."
+      site_scope: "Actual local render nodes and separate reference display, QC, export and operator delivery endpoint inputs or their respective subcircuits."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for stage equipment meter and activity log"
+      quality_evidence: "Calibrated, synchronized power and job records with frame attempts, review/export and endpoint times; validated period and matched benchmark for estimates; reconcile distinct node and QC totals and residuals against parent meters and exclude compositing load already attributed for the same job and interval. Document uncertainty."
     - protocol_id: cp_energy_support
       process_id: "support"
       flow_role: "local_storage_power; cooling_power; lighting_power"
@@ -633,11 +633,11 @@ dataset_production:
       raw_fields: "Site, job, source and parent/child meter IDs, measured kWh or measured W and interval duration for shared local storage, cooling and lighting, with disjoint auxiliary circuits, standby and supplier boundary"
       collection_method: "Measure shared local storage, cooling and lighting, with disjoint auxiliary circuits by circuit. Reconcile the parent and child intervals once; close all directly assigned stages, shared attributable loads, losses and unrelated uses to the parent. Exclude already included provider supply."
       unit: "kWh; W; h"
-      frequency: "Each metered interval for shared local storage, cooling and lighting, with disjoint auxiliary circuits"
-      temporal_coverage: "Each metered interval for shared local storage, cooling and lighting, with disjoint auxiliary circuits"
-      site_scope: "Each metered interval for shared local storage, cooling and lighting, with disjoint auxiliary circuits"
+      frequency: "Read each metered circuit interval and log each storage occupancy, cooling or lighting duty interval used for physical attribution."
+      temporal_coverage: "Cover shared loads for the matching closure cohort during the site operating period, from plate intake through both usable delivery and approval, or cancellation, including concurrent work and idle loads."
+      site_scope: "Actual site storage inputs, facility cooling and lighting circuits or zones and their common parent supply; identify disjoint auxiliary branches."
       aggregation_rule: "per reference flow"
-      quality_evidence: "Dated source records and reconciliation for shared-site metering and load allocation"
+      quality_evidence: "Calibrations and synchronized circuit totals matched to storage, cooling and occupancy logs; validate any estimate for the corresponding period; reconcile bills or submeters, all users, assigned loads and unexplained residuals with documented uncertainty."
     - protocol_id: cp_data
       process_id: "support"
       flow_role: "local working storage and externally supported transfer/storage"
@@ -786,7 +786,7 @@ data_sources:
     used_for: "ICT lifetime, applicable production/use/end-of-life boundaries and transparent allocation across ICT services. Study meters, actual equipment and provider boundaries still required; no intensity provided."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6313b415cab138f2c50154e9f19917518df43215ba7f4046579c654048988638"
+  source_sha256: "sha256:e0bde909090067a1d1324bc6ced434da836113c8fcc520c9fdacd68e657ceff1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7506"
@@ -885,15 +885,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41138"
+    - unit_id: "normative_43908"
       family: "validation"
       span:
         start:
-          offset: 41138
+          offset: 43908
           line: 437
           column: 1
         end:
-          offset: 42485
+          offset: 45255
           line: 445
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_compositing_route` | applicability | Reject unsupported input/plate origin, missing chroma key or missing supplied background, full CG creation, externally hosted rendering, general multielement or deep-shot processes, editorial or grading-only outputs, and unverifiable job/phase boundaries. | `unsd-96134`; `geremia-shot`; `lee-keying`; `foundry-key`; `foundry-merge` |\n| `validate_turnover` | quality and service output | Reject incomplete frame sequence or media, untested colour/format requirements, missing actual matched acceptance and usable receipt, and duplicate output of one shot by repeated versions. Compare only compatible route, effect/edge complexity, frame handles, technical extent, acceptance requirements and service boundary. | `lee-keying`; `foundry-write` |\n| `validate_resource_closure` | energy, outsourced services, stocks and assets | Reject nonpositive reference denominator, unsupported assumptions based on device spec or traffic only, unidentified metering overlaps, missing opening/closing work, lost failed attempts, duplicated provider boundaries or full asset burdens assigned without complete driver reconciliation. Document material unquantified activity as incomplete. | `itu-ict`; `foundry-write` |\n\n"
@@ -913,11 +913,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41138
+              offset: 43908
               line: 437
               column: 1
             end:
-              offset: 41160
+              offset: 43930
               line: 437
               column: 23
           text: "## 9. Validation Rules"
@@ -1015,40 +1015,40 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_compositing_route"
       identity_kind: "explicit"
-      unit_id: "normative_41138"
+      unit_id: "normative_43908"
       source_span:
         start:
-          offset: 41233
+          offset: 44003
           line: 441
           column: 1
         end:
-          offset: 41616
+          offset: 44386
           line: 441
           column: 384
     - pointer: "/validation_rules/1"
       rule_id: "validate_turnover"
       identity_kind: "explicit"
-      unit_id: "normative_41138"
+      unit_id: "normative_43908"
       source_span:
         start:
-          offset: 41617
+          offset: 44387
           line: 442
           column: 1
         end:
-          offset: 42026
+          offset: 44796
           line: 442
           column: 410
     - pointer: "/validation_rules/2"
       rule_id: "validate_resource_closure"
       identity_kind: "explicit"
-      unit_id: "normative_41138"
+      unit_id: "normative_43908"
       source_span:
         start:
-          offset: 42027
+          offset: 44797
           line: 443
           column: 1
         end:
-          offset: 42483
+          offset: 45253
           line: 443
           column: 457
   diagnostics:
@@ -1090,14 +1090,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41138"
+      unit_id: "normative_43908"
       source_span:
         start:
-          offset: 41138
+          offset: 43908
           line: 437
           column: 1
         end:
-          offset: 41160
+          offset: 43930
           line: 437
           column: 23
 projection_metadata:
@@ -1107,5 +1107,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6313b415cab138f2c50154e9f19917518df43215ba7f4046579c654048988638"
-  generated_content_sha256: "sha256:18333ebf07ab82164db7325d19d12b170e630f7767eac374d0d964b09f15aa37"
+    sha256: "sha256:e0bde909090067a1d1324bc6ced434da836113c8fcc520c9fdacd68e657ceff1"
+  generated_content_sha256: "sha256:d4b8f455d9e55c6317d925fb3e1ce94e70d41b178983309a9142eaeb3978e6bb"
