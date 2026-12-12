@@ -622,11 +622,11 @@ dataset_production:
       raw_fields: "Custody lot, washer and meter IDs, metered mains inflow and effluent, programme and rinse, rewash, measured postspin textile load mass and tare"
       collection_method: "Measure washer supply and actual effluent, recording the water retained in the postspin textiles as an internal transfer to handover. Close inflow and discharge including retained moisture and residues. Do not use wash-throughput mass as service acceptance."
       unit: "L; kg"
-      frequency: "Each wash, rinse, rewash and postspin transfer at the home"
-      temporal_coverage: "Each wash, rinse, rewash and postspin transfer at the home"
-      site_scope: "Each wash, rinse, rewash and postspin transfer at the home"
+      frequency: "For each batch, record supply and drainage for every wash, rinse and rewash cycle, and weigh at each post-spin transfer. Where continuous monitoring is impracticable, document representative measurement by programme, load and cycle type."
+      temporal_coverage: "From intake and sorting of the matched cohort, including its initial textile moisture, through all contributing wash and support cycles to the post-spin handoff to line drying"
+      site_scope: "Actual household washer mains inlet and drain measuring points, sorting and post-spin weighing stations, and the verified municipal sewer connection"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for wash supply and effluent meter log"
+      quality_evidence: "Calibrated water meters and scales, timed and tared readings by lot, programme and cycle, and verified sewer connection or provider proof. Apply a documented balance tolerance and match inflow, actual drainage, residues and retained moisture to the same batch and drying record."
     - protocol_id: cp_water_handover
       process_id: "handover"
       flow_role: "drying_vapour"
@@ -634,11 +634,11 @@ dataset_production:
       raw_fields: "Custody lot, actual drying interval and conditions, postspin and endpoint mass/tare, observed rain, drips, drainage and interruptions"
       collection_method: "Match incoming postspin moisture with actual drying and measured endpoint. Separate evaporated, drained and reintroduced rainwater by evidence, reconcile to the washer record and keep acceptance and its denominator in cp_accept."
       unit: "kg; h"
-      frequency: "Each actual household drying interval and endpoint check"
-      temporal_coverage: "Each actual household drying interval and endpoint check"
-      site_scope: "Each actual household drying interval and endpoint check"
+      frequency: "For each load, take paired measurements at post-spin receipt and the dry endpoint, and note every drying interval and material rain, drip or interruption. If sampled, document the representative weather and load conditions."
+      temporal_coverage: "From receipt of the same washed batch through its actual outdoor drying spans and pauses to the dry endpoint, retaining repeated drying after rewash or rewetting"
+      site_scope: "Actual household post-spin sorting and weighing point, the outdoor line, any observed drip or drainage point, and the endpoint weighing station"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for line drying and moisture balance log"
+      quality_evidence: "Calibrated scale and paired tared readings with timestamps, lot and weather or interruption records, and evidence for drip, rain or solid-mass corrections. Reconcile to the washer-side record within the declared water balance tolerance and link the dry endpoint to cp_accept."
     - protocol_id: cp_supply_wash
       process_id: "wash"
       flow_role: "wash_detergent; captured_cotton_lint"
@@ -646,11 +646,11 @@ dataset_production:
       raw_fields: "Load, programme and stock lot IDs, formulation and measured dose plus rewash amount, confirmed captured lint mass/basis and lot"
       collection_method: "Measure actual issued dosage and captured lint separately by wash. Reconcile stock withdrawals and saved residues, link disposal by same waste-lot ID and avoid adding the measured dose as unusable packaging."
       unit: "kg"
-      frequency: "Each wash, actual dose or captured lint transfer"
-      temporal_coverage: "Each wash, actual dose or captured lint transfer"
-      site_scope: "Each wash, actual dose or captured lint transfer"
+      frequency: "At each detergent dose, including additional doses during rewash, and each removal or transfer of captured lint"
+      temporal_coverage: "For the matched wash cohort from stock receipt or opening balance through dosing and lint collection to reconciliation of any returned detergent or retained residues, using linked stock periods where necessary"
+      site_scope: "Actual household detergent store, washer dosing point, lint capture and tared weighing station, and the transfer point for the captured residue"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for detergent dosing and lint collection log"
+      quality_evidence: "Labelled formulation and stock lot, measured dose record and verified density if converting volume, stock issue/return reconciliation, tared lint readings with declared wet or dry basis, and waste-lot linkage to the actual collection or destination record"
     - protocol_id: cp_supply_support
       process_id: "support"
       flow_role: "waste_bottle; waste_textile"
@@ -658,11 +658,11 @@ dataset_production:
       raw_fields: "Household stock, load and waste-lot IDs, bottle and textile composition, tared net kg, returns and reuse, actual receiving or municipal route"
       collection_method: "Weigh actual separately discarded bottles and textiles, reconciling stock issue and custody balance with wash and affected lots. Distinguish returned or usable articles from verified discards; avoid duplicating captured lint or treatment already covered by another exchange."
       unit: "kg; item"
-      frequency: "Each actual household disposal, transfer or return of stock"
-      temporal_coverage: "Each actual household disposal, transfer or return of stock"
-      site_scope: "Each actual household disposal, transfer or return of stock"
+      frequency: "At each bottle or textile return, reuse, discard or actual transfer to a collector, with stock reconciled at the close of each linked period"
+      temporal_coverage: "From household stock receipt or opening balance and issue to the matched cohort through return to usable stock or actual discard and handoff, including unresolved carryover"
+      site_scope: "Actual household storage and waste segregation or weighing points and the verified collector, municipal handoff or receiving point"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Dated source records and reconciliation for discarded container and textile custody record"
+      quality_evidence: "Dated material and custody records for each stock or waste lot, composition and component identification, tared net weights with wet or dry basis where applicable, stock reconciliation and collector or receiving evidence. Check matching wash records for the same lot to avoid duplicate packaging, lint or treatment."
     - protocol_id: cp_asset
       process_id: "support"
       flow_role: "washer_share; basket_share; line_share; peg_share; retired_washer; retired_basket; retired_line; retired_peg"
@@ -811,7 +811,7 @@ data_sources:
     used_for: "One compatible model specified for cold mains water only; no default inventory quantity, operations performance or market prevalence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1b749b5dad5527613801c15e1e78cd8bf50434cf40acb68bd83a5feddf66e93b"
+  source_sha256: "sha256:cba8e795341847206b7793dbd7ad397fac7578bd4285bd6cd0bfd4916b7ed320"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5906"
@@ -910,15 +910,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39083"
+    - unit_id: "normative_41203"
       family: "validation"
       span:
         start:
-          offset: 39083
+          offset: 41203
           line: 453
           column: 1
         end:
-          offset: 41494
+          offset: 43614
           line: 464
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligibility` | employment and route | Reject an independent contractor, agency-employed service, unpaid household run, ineligible mixed load, external hot-feed route, powered drying or unsupported sewer destination. Missing employer or route evidence means eligibility is unresolved. | unsd-cpc3-domestic-2025; ca-edd-household-employer |\n| `validate_reference` | accepted_laundry_service | Require the reference row, 1 kg accepted dry textile mass, actual qualifying handover, all required qualifiers and a strictly positive verified cohort denominator. Reject paid hours, machine capacity, item count, wet mass, duplicated output and acceptance without the stipulated inspection. | ornl-bern-washer-1998 |\n| `validate_rework` | all collected exchanges | Verify cohort reconciliation and retain failed and repeat activity. Return incomplete work for correction if there are unlinked open items, unexplained rejections or missing material operating records. Missing data must remain explicitly unresolved. | ornl-bern-washer-1998; eu-pef-annex-i |\n| `validate_water` | liquid and air pathways | Reject entering full inlet water as sewer discharge when water loss or retention is known; reject undifferentiated raw effluent as an elementary emission to freshwater. Reconcile water destinations and treat only verified outdoor evaporation as water released to air. Require separate measured identity and quantity for a directly emitted constituent when observed; keep untreated constituents in the sewer flow before treatment. | ornl-bern-washer-1998 |\n| `validate_allocation` | shared equipment, utilities and travel | Reject repeated full machine burdens, unreconciled fractions, default lifetimes without evidence, or allocation by pay or work hours alone. Require observed or supported denominators and reconcile every asset's whole ledger and all shared meters and journeys. | eu-pef-annex-i |\n| `validate_completeness` | life-cycle reuse | Require actual supply, treatment, asset and travel coverage; isolate missing or mismatched identities, locations, units, dataset routes and providers. Withhold a complete life-cycle dataset claim when a material link or attribution is missing. A valid inventory does not establish hygiene, regulatory compliance or comparative equivalence. | eu-pef-annex-i |\n\n"
@@ -938,11 +938,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39083
+              offset: 41203
               line: 453
               column: 1
             end:
-              offset: 39105
+              offset: 41225
               line: 453
               column: 23
           text: "## 9. Validation Rules"
@@ -1079,79 +1079,79 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_39083"
+      unit_id: "normative_41203"
       source_span:
         start:
-          offset: 39178
+          offset: 41298
           line: 457
           column: 1
         end:
-          offset: 39528
+          offset: 41648
           line: 457
           column: 351
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_39083"
+      unit_id: "normative_41203"
       source_span:
         start:
-          offset: 39529
+          offset: 41649
           line: 458
           column: 1
         end:
-          offset: 39897
+          offset: 42017
           line: 458
           column: 369
     - pointer: "/validation_rules/2"
       rule_id: "validate_rework"
       identity_kind: "explicit"
-      unit_id: "normative_39083"
+      unit_id: "normative_41203"
       source_span:
         start:
-          offset: 39898
+          offset: 42018
           line: 459
           column: 1
         end:
-          offset: 40237
+          offset: 42357
           line: 459
           column: 340
     - pointer: "/validation_rules/3"
       rule_id: "validate_water"
       identity_kind: "explicit"
-      unit_id: "normative_39083"
+      unit_id: "normative_41203"
       source_span:
         start:
-          offset: 40238
+          offset: 42358
           line: 460
           column: 1
         end:
-          offset: 40740
+          offset: 42860
           line: 460
           column: 503
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_39083"
+      unit_id: "normative_41203"
       source_span:
         start:
-          offset: 40741
+          offset: 42861
           line: 461
           column: 1
         end:
-          offset: 41086
+          offset: 43206
           line: 461
           column: 346
     - pointer: "/validation_rules/5"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_39083"
+      unit_id: "normative_41203"
       source_span:
         start:
-          offset: 41087
+          offset: 43207
           line: 462
           column: 1
         end:
-          offset: 41492
+          offset: 43612
           line: 462
           column: 406
   diagnostics:
@@ -1193,14 +1193,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39083"
+      unit_id: "normative_41203"
       source_span:
         start:
-          offset: 39083
+          offset: 41203
           line: 453
           column: 1
         end:
-          offset: 39105
+          offset: 41225
           line: 453
           column: 23
 projection_metadata:
@@ -1210,5 +1210,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1b749b5dad5527613801c15e1e78cd8bf50434cf40acb68bd83a5feddf66e93b"
-  generated_content_sha256: "sha256:7aa9d041e08db8a56dff7a43428cb6be8c0f433f1b199d298b9fc4550b1ddae0"
+    sha256: "sha256:cba8e795341847206b7793dbd7ad397fac7578bd4285bd6cd0bfd4916b7ed320"
+  generated_content_sha256: "sha256:3bbc9b38ff9d9fb93369ef5d183e182851687a945c17c1e93d5cbd965577b7a5"
